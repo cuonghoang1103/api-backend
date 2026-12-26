@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng đo Performance và độ mượt</title>
+<meta name="tieu-de-en" content="Performance &amp; Smoothness Lab · Lesson 5.4">
+<meta name="tieu-de-vi" content="Phòng đo Performance và độ mượt · Bài 5.4">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  :root {
+    --c-js: #b45309;
+    --c-layout: #6d28d9;
+    --c-paint: #0f6e56;
+    --c-long: #a33b1f;
+    --flash: rgba(15, 110, 86, 0.24);
+    --layer: #1d4ed8;
+    --blur-bg: rgba(255, 255, 255, 0.72);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --c-js: #eab308;
+      --c-layout: #c084fc;
+      --c-paint: #6fd0ae;
+      --c-long: #f2a08a;
+      --flash: rgba(111, 208, 174, 0.24);
+      --layer: #60a5fa;
+      --blur-bg: rgba(28, 34, 37, 0.72);
+    }
+  }
+
+  .gioi-thieu { margin-bottom: var(--s4); }
+  .thanh-lenh {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s4);
+    align-items: start;
+    justify-content: space-between;
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--ke);
+    margin-bottom: var(--s4);
+  }
+  .nhom-lenh {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: start;
+  }
+  .chon-may {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .chon-may select { color: var(--chu); max-width: 100%; }
+
+  .san-hai {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: var(--s5);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .san-hai { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .lop-phu-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    margin-bottom: var(--s3);
+    font-size: var(--c1);
+  }
+  .o-tick {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .o-tick input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--nhan);
+    margin: 0;
+    flex: 0 0 auto;
+  }
+
+  .khung-trang {
+    position: relative;
+    height: 256px;
+    overflow-y: auto;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    overscroll-behavior: contain;
+  }
+  .khung-trang.lop-vien { outline: 1px dashed var(--layer); outline-offset: -2px; }
+  .dau-demo {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    padding: var(--s2) var(--s3);
+    background: var(--mat);
+    border-bottom: 1px solid var(--ke);
+    font-size: var(--c1);
+  }
+  .dau-demo.co-blur {
+    background: var(--blur-bg);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .dau-demo.lop-vien { outline: 1px dashed var(--layer); outline-offset: -2px; }
+  .dau-demo button {
+    min-height: 44px;
+    padding: 0 var(--s3);
+    font-size: var(--c1);
+  }
+  .hud-fps {
+    position: sticky;
+    top: 56px;
+    float: right;
+    margin: var(--s2) var(--s2) 0 0;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--chu);
+    color: var(--mat);
+    font-family: var(--mono);
+    font-size: 12px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .hud-fps[hidden] { display: none; }
+
+  .ds-demo {
+    display: grid;
+    gap: 0;
+    padding: 0 var(--s3);
+  }
+  .muc-demo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    padding: var(--s2) var(--s2);
+    background: var(--mat);
+    border-bottom: 1px solid var(--ke);
+    font-size: var(--c1);
+  }
+  .muc-demo.co-bong {
+    margin: var(--s1) 0;
+    border-radius: 6px;
+    border: 1px solid var(--ke);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+  .muc-demo.lop-vien { outline: 1px dashed var(--layer); outline-offset: -2px; }
+  .nhay-ve { background-color: var(--flash) !important; }
+
+  .nghi-pham {
+    margin-top: var(--s4);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--ke);
+  }
+  .tieu-de-nho {
+    font-size: var(--c1);
+    font-weight: 600;
+    color: var(--phu);
+    margin: 0 0 var(--s2);
+  }
+  .ds-nghi-pham {
+    display: grid;
+    gap: 2px;
+  }
+  .ds-nghi-pham .o-tick {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--c1);
+    line-height: 1.35;
+  }
+
+  .chi-so-luoi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s3);
+    padding-bottom: var(--s4);
+    border-bottom: 1px solid var(--ke);
+    margin-bottom: var(--s4);
+  }
+  @media (max-width: 560px) {
+    .chi-so-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .chi-so .nhan {
+    display: block;
+    font-size: 13px;
+    color: var(--phu);
+    margin-bottom: 2px;
+  }
+  .chi-so .gia-tri {
+    font-size: 22px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+  }
+  .chi-so .phu-chu {
+    display: block;
+    font-size: 12px;
+    color: var(--phu);
+    margin-top: 2px;
+  }
+  .mau-tot { color: var(--nhan); }
+  .mau-canh { color: var(--vang); }
+  .mau-hong { color: var(--canh); }
+
+  .bieu-do-khung {
+    width: 100%;
+    height: 156px;
+    display: block;
+    border-bottom: 1px solid var(--ke);
+  }
+  .chu-giai {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    font-size: 13px;
+    color: var(--phu);
+    margin: var(--s2) 0 var(--s3);
+  }
+  .cham {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .cham-js { background: var(--c-js); }
+  .cham-layout { background: var(--c-layout); }
+  .cham-paint { background: var(--c-paint); }
+  .cham-long { background: var(--c-long); }
+
+  .inp-khoi {
+    padding-top: var(--s3);
+    border-top: 1px solid var(--ke);
+    margin-top: var(--s3);
+  }
+  .thanh-inp {
+    display: flex;
+    height: 14px;
+    width: 100%;
+    background: var(--ma);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: var(--s2) 0;
+  }
+  .thanh-inp span { height: 100%; display: block; }
+  .inp-delay { background: var(--c-long); }
+  .inp-work { background: var(--c-js); }
+  .inp-paint { background: var(--c-layout); }
+  .inp-chi-tiet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    font-size: 13px;
+    color: var(--phu);
+  }
+
+  .dem-khoi {
+    margin-top: var(--s4);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--ke);
+  }
+  .dem-dau {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+  .dem-dau .tieu-de-nho { margin: 0; }
+  .dem-khoi pre {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .thu-thach-dau {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+  }
+  .thu-thach-dau h2 { margin: 0; }
+  .diem-so {
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+    color: var(--nhan);
+  }
+  .ca-thu {
+    padding: var(--s4) 0;
+    border-top: 1px solid var(--ke);
+  }
+  .ca-thu:first-of-type { padding-top: var(--s3); }
+  .ca-thu h3 { margin: 0 0 var(--s2); font-size: var(--c2); }
+  .hang-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s2);
+  }
+  .lua-chon {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s2);
+  }
+  .lua-chon button {
+    text-align: left;
+    padding: var(--s2) var(--s3);
+    line-height: 1.4;
+  }
+  .phan-hoi {
+    margin: var(--s2) 0 0;
+    font-size: var(--c1);
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">
+    <span data-en>Back to Lesson 5.4</span>
+    <span data-vi>Về bài 5.4</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Performance &amp; Smoothness Lab</span>
+  <span data-vi>Phòng đo Performance và độ mượt</span>
+</h1>
+<p class="phu gioi-thieu">
+  <span data-en>Switch device profiles, hide one suspect at a time, run a scroll pass or filter click, and inspect the simulated frames, main thread, and INP numbers (modeled, not measured on your machine).</span>
+  <span data-vi>Đổi cấu hình máy, giấu từng nghi phạm một, chạy lượt cuộn hoặc bấm nút lọc rồi đọc dải khung, luồng chính và số INP (số do mô hình giả lập, không đo trên máy bạn).</span>
+</p>
+
+<section class="san" aria-label="Interactive performance trace lab">
+  <div class="thanh-lenh">
+    <div class="nhom-lenh" role="group" aria-label="Page presets">
+      <button id="nut-hong" type="button" aria-pressed="true">
+        <span data-en>Broken page</span><span data-vi>Trang đang hỏng</span>
+      </button>
+      <button id="nut-sua" type="button" aria-pressed="false">
+        <span data-en>Fixed page</span><span data-vi>Trang đã sửa</span>
+      </button>
+    </div>
+
+    <label class="chon-may">
+      <span data-en>Machine</span><span data-vi>Loại máy</span>
+      <select id="loai-may">
+        <option value="gpu" data-en-opt="Normal GPU (1x)" data-vi-opt="Máy có GPU (1x)">Máy có GPU (1x)</option>
+        <option value="cpu4" data-en-opt="CPU 4x slower" data-vi-opt="CPU chậm 4 lần">CPU chậm 4 lần</option>
+        <option value="cpu6" data-en-opt="CPU 6x slower" data-vi-opt="CPU chậm 6 lần">CPU chậm 6 lần</option>
+        <option value="soft" data-en-opt="Software renderer (no GPU)" data-vi-opt="Vẽ phần mềm (không GPU)">Vẽ phần mềm (không GPU)</option>
+      </select>
+    </label>
+
+    <div class="nhom-lenh">
+      <button id="nut-cuon" class="chinh" type="button">
+        <span data-en>Run 2s scroll pass</span><span data-vi>Chạy lượt cuộn 2 giây</span>
+      </button>
+      <button id="nut-inp" type="button">
+        <span data-en>Test filter click (INP)</span><span data-vi>Thử bấm nút lọc (INP)</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="san-hai">
+    <div>
+      <div class="lop-phu-row">
+        <label class="o-tick">
+          <input id="bat-paint" type="checkbox">
+          <span data-en>Paint flashing</span><span data-vi>Paint flashing</span>
+        </label>
+        <label class="o-tick">
+          <input id="bat-layer" type="checkbox">
+          <span data-en>Layer borders</span><span data-vi>Layer borders</span>
+        </label>
+        <label class="o-tick">
+          <input id="bat-fps" type="checkbox" checked>
+          <span data-en>FPS meter</span><span data-vi>Bộ đo FPS</span>
+        </label>
+      </div>
+
+      <div id="khung-trang" class="khung-trang" tabindex="0" aria-label="Scrollable demo viewport">
+        <div id="dau-demo" class="dau-demo co-blur">
+          <strong data-en>Course Catalog</strong>
+          <strong data-vi>Danh mục bài học</strong>
+          <button id="nut-loc-demo" type="button">
+            <span data-en>Filter: All</span><span data-vi>Lọc: Tất cả</span>
+          </button>
+        </div>
+        <div id="hud-fps" class="hud-fps" aria-hidden="true">60 fps · 0%</div>
+        <div id="ds-demo" class="ds-demo"></div>
+      </div>
+
+      <div class="nghi-pham">
+        <p class="tieu-de-nho">
+          <span data-en>Hide one suspect at a time (checked = active on page)</span>
+          <span data-vi>Giấu từng nghi phạm một (đang tích = còn bật trên trang)</span>
+        </p>
+        <div class="ds-nghi-pham">
+          <label class="o-tick">
+            <input id="nghi-blur" type="checkbox" checked>
+            <span data-en>Sticky header <code>backdrop-filter: blur(16px)</code></span>
+            <span data-vi>Thanh dính <code>backdrop-filter: blur(16px)</code></span>
+          </label>
+          <label class="o-tick">
+            <input id="nghi-layout" type="checkbox" checked>
+            <span data-en>Scroll listener: loop cards, read <code>offsetHeight</code> + write style</span>
+            <span data-vi>Sự kiện cuộn: lặp thẻ, đọc <code>offsetHeight</code> rồi ghi style</span>
+          </label>
+          <label class="o-tick">
+            <input id="nghi-paint" type="checkbox" checked>
+            <span data-en>Card shadow &amp; border repaint on scroll</span>
+            <span data-vi>Vẽ lại bóng đổ và viền thẻ khi cuộn</span>
+          </label>
+          <label class="o-tick">
+            <input id="nghi-click" type="checkbox" checked>
+            <span data-en>Heavy 300 ms synchronous loop on filter click</span>
+            <span data-vi>Vòng lặp đồng bộ 300 ms khi bấm nút lọc</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="chi-so-luoi">
+        <div class="chi-so">
+          <span class="nhan"><span data-en>Slow (&gt; 25 ms)</span><span data-vi>Khung chậm (&gt; 25 ms)</span></span>
+          <span id="so-cham" class="gia-tri">--</span>
+          <span id="moc-cham" class="phu-chu"></span>
+        </div>
+        <div class="chi-so">
+          <span class="nhan"><span data-en>Longest frame</span><span data-vi>Khung dài nhất</span></span>
+          <span id="so-max" class="gia-tri">--</span>
+          <span id="so-longtask" class="phu-chu"></span>
+        </div>
+        <div class="chi-so">
+          <span class="nhan"><span data-en>Average FPS</span><span data-vi>FPS trung bình</span></span>
+          <span id="so-fps" class="gia-tri">--</span>
+          <span id="so-p50" class="phu-chu"></span>
+        </div>
+        <div class="chi-so">
+          <span class="nhan"><span data-en>Click INP</span><span data-vi>INP khi bấm</span></span>
+          <span id="so-inp" class="gia-tri">--</span>
+          <span id="loai-inp" class="phu-chu"></span>
+        </div>
+      </div>
+
+      <canvas id="bieu-do" class="bieu-do-khung" width="560" height="156" role="img" aria-label="Frame timeline chart"></canvas>
+      <div class="chu-giai">
+        <span><i class="cham cham-js"></i><span data-en>JS Scripting</span><span data-vi>Chạy JS</span></span>
+        <span><i class="cham cham-layout"></i><span data-en>Style &amp; Layout</span><span data-vi>Kiểu &amp; Dàn trang</span></span>
+        <span><i class="cham cham-paint"></i><span data-en>Paint &amp; Composite</span><span data-vi>Vẽ &amp; Ghép lớp</span></span>
+        <span><i class="cham cham-long"></i><span data-en>Long task (&gt; 50 ms)</span><span data-vi>Long task (&gt; 50 ms)</span></span>
+      </div>
+      <div id="tom-tat-do" class="ket" aria-live="polite"></div>
+
+      <div class="inp-khoi">
+        <p class="tieu-de-nho">
+          <span data-en>INP breakdown (Input delay + Processing + Presentation)</span>
+          <span data-vi>Tách ba chặng INP (Trễ đầu vào + Xử lý + Hiển thị)</span>
+        </p>
+        <div class="thanh-inp" aria-hidden="true">
+          <span id="bar-delay" class="inp-delay" style="width:15%"></span>
+          <span id="bar-work" class="inp-work" style="width:65%"></span>
+          <span id="bar-paint" class="inp-paint" style="width:20%"></span>
+        </div>
+        <div id="inp-chi-tiet" class="inp-chi-tiet"></div>
+      </div>
+
+      <div class="dem-khoi">
+        <div class="dem-dau">
+          <p class="tieu-de-nho">
+            <span data-en>20-line slow-frame counter output</span>
+            <span data-vi>Đầu ra bộ đếm khung chậm 20 dòng</span>
+          </p>
+          <button id="nut-30hz" type="button">
+            <span data-en>Test 30 Hz battery-saver trace</span>
+            <span data-vi>Thử chuỗi màn hình 30 Hz tiết kiệm pin</span>
+          </button>
+        </div>
+        <pre><code id="in-bo-dem"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-label="Diagnosis challenge">
+  <div class="thu-thach-dau">
+    <h2>
+      <span data-en>Diagnosis challenge (auto-graded)</span>
+      <span data-vi>Thử thách chẩn đoán (máy tự chấm)</span>
+    </h2>
+    <span id="diem-so" class="diem-so"></span>
+  </div>
+  <p class="phu">
+    <span data-en>Apply the measure-first habit on three real situations. Your score updates immediately.</span>
+    <span data-vi>Áp dụng thói quen đo trước trên ba tình huống thật. Điểm sẽ tự cập nhật ngay.</span>
+  </p>
+
+  <div class="ca-thu">
+    <h3>
+      <span data-en>1. Live isolation: fix the software-renderer scroll bug without deleting innocent features</span>
+      <span data-vi>1. Cô lập trực tiếp: chữa lỗi cuộn trên máy không GPU mà không tắt oan tính năng vô tội</span>
+    </h3>
+    <p>
+      <span data-en>Click "Load Case 1" below. It loads a software-rendered machine with three active suspects. Uncheck suspects one at a time in the lab above, re-run the scroll pass, and keep every innocent feature enabled while bringing slow frames under 5%.</span>
+      <span data-vi>Bấm "Nạp ca 1" bên dưới để dựng máy vẽ phần mềm có ba nghi phạm đang bật. Hãy tắt từng nghi phạm một ở phòng đo phía trên, chạy lại lượt cuộn, giữ nguyên các tính năng vô tội và đưa khung chậm xuống dưới 5%.</span>
+    </p>
+    <div class="hang-nut">
+      <button id="nap-ca-1" type="button">
+        <span data-en>Load Case 1</span><span data-vi>Nạp ca 1</span>
+      </button>
+      <button id="kiem-ca-1" class="chinh" type="button">
+        <span data-en>Verify Case 1</span><span data-vi>Kiểm ca 1</span>
+      </button>
+    </div>
+    <p id="kq-ca-1" class="phan-hoi" aria-live="polite"></p>
+  </div>
+
+  <div class="ca-thu">
+    <h3>
+      <span data-en>2. Read the trace: purple comb under onScroll plus a 78 ms red-flagged task</span>
+      <span data-vi>2. Đọc bản ghi: dãy vạch tím dưới onScroll kèm một thanh 78 ms có tam giác đỏ</span>
+    </h3>
+    <p>
+      <span data-en>At 4x CPU slowdown, your scroll trace shows dozens of thin purple Layout bars inside a scroll callback and a 78 ms task with a red corner triangle. What did you just catch?</span>
+      <span data-vi>Ở mức CPU chậm 4 lần, bản ghi cuộn hiện dày đặc các vạch tím Layout trong hàm cuộn cùng một tác vụ 78 ms có tam giác đỏ ở góc. Bạn vừa bắt được gì?</span>
+    </p>
+    <div class="lua-chon" data-ca="2">
+      <button type="button" data-ans="a">
+        <span data-en>A. Too many promoted GPU layers from will-change</span>
+        <span data-vi>A. Quá nhiều lớp GPU do lạm dụng will-change</span>
+      </button>
+      <button type="button" data-ans="b">
+        <span data-en>B. Forced synchronous layout (layout thrashing) and a long task (&gt; 50 ms)</span>
+        <span data-vi>B. Ép dàn trang đồng bộ (layout thrashing) và một long task (&gt; 50 ms)</span>
+      </button>
+      <button type="button" data-ans="c">
+        <span data-en>C. A normal 30 Hz battery-saver refresh rate</span>
+        <span data-vi>C. Nhịp làm mới 30 Hz bình thường của chế độ tiết kiệm pin</span>
+      </button>
+    </div>
+    <p id="kq-ca-2" class="phan-hoi" aria-live="polite"></p>
+  </div>
+
+  <div class="ca-thu">
+    <h3>
+      <span data-en>3. Diagnose INP: 165 ms input delay, 32 ms processing, 21 ms presentation</span>
+      <span data-vi>3. Chẩn đoán INP: 165 ms trễ đầu vào, 32 ms xử lý, 21 ms hiển thị</span>
+    </h3>
+    <p>
+      <span data-en>Total INP is 218 ms (Needs improvement). Which fix actually moves this click under 200 ms?</span>
+      <span data-vi>Tổng INP là 218 ms (Cần cải thiện). Cách sửa nào mới thật sự kéo cú bấm này xuống dưới 200 ms?</span>
+    </p>
+    <div class="lua-chon" data-ca="3">
+      <button type="button" data-ans="a">
+        <span data-en>A. Break up the unrelated background long task blocking the main thread</span>
+        <span data-vi>A. Chia nhỏ tác vụ nền dài đang chiếm luồng chính trước lúc người dùng bấm</span>
+      </button>
+      <button type="button" data-ans="b">
+        <span data-en>B. Micro-optimize the 32 ms click handler so it runs in 22 ms</span>
+        <span data-vi>B. Tối ưu nhỏ hàm bấm 32 ms để nó còn 22 ms</span>
+      </button>
+      <button type="button" data-ans="c">
+        <span data-en>C. Remove box-shadow from the clicked button</span>
+        <span data-vi>C. Xoá box-shadow khỏi cái nút vừa bấm</span>
+      </button>
+    </div>
+    <p id="kq-ca-3" class="phan-hoi" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  const state = {
+    device: 'gpu',
+    suspects: { blur: true, layout: true, paint: true, click: true },
+    overlays: { paint: false, layer: false, fps: true },
+    filterActive: false,
+    filterClicks: 0,
+    scrolling: false,
+    frames: [],
+    summary: null,
+    inp: { delay: 18, work: 300, paint: 64, total: 382 },
+    is30HzSample: false,
+    case1Loaded: false,
+    feedback: { 1: null, 2: null, 3: null },
+    score: { 1: false, 2: false, 3: false },
+  };
+  let scrollRafId = 0;
+
+  const DEVICE_META = {
+    gpu: { cpuMult: 1, softGpu: false, goalPct: 1 },
+    cpu4: { cpuMult: 4, softGpu: false, goalPct: 5 },
+    cpu6: { cpuMult: 6, softGpu: false, goalPct: 5 },
+    soft: { cpuMult: 1.25, softGpu: true, goalPct: 5 },
+  };
+  const IDLE_60 = Array.from({ length: 24 }, (_, i) => Number((16.5 + (i % 3) * 0.2).toFixed(1)));
+  const IDLE_30 = Array.from({ length: 24 }, (_, i) => Number((33.2 + (i % 3) * 0.2).toFixed(1)));
+
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loc = () => (UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmt = (n, d = 1) => Number(n).toLocaleString(loc(), {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  });
+
+  // Build demo feed items once
+  const listEl = $('#ds-demo');
+  const demoItems = Array.from({ length: 24 }, (_, i) => {
+    const row = document.createElement('div');
+    row.className = 'muc-demo co-bong';
+    row.dataset.cat = i % 2 === 0 ? 'core' : 'lab';
+    const title = document.createElement('span');
+    title.dataset.idx = String(i + 1);
+    const meta = document.createElement('span');
+    meta.className = 'phu';
+    meta.textContent = (12 + (i * 5) % 28) + ' min';
+    row.append(title, meta);
+    listEl.append(row);
+    return { row, title, meta, idx: i + 1 };
+  });
+
+  function updateDemoText() {
+    for (const item of demoItems) {
+      item.title.textContent = UX.t(
+        'Module ' + item.idx + ': Scroll & Paint Check',
+        'Mục ' + item.idx + ': Kiểm tra cuộn và vẽ'
+      );
+    }
+    const sel = $('#loai-may');
+    for (const opt of sel.options) {
+      opt.textContent = UX.lang === 'vi' ? opt.dataset.viOpt : opt.dataset.enOpt;
+    }
+    const btn = $('#nut-loc-demo');
+    const enSpan = btn.querySelector('[data-en]');
+    const viSpan = btn.querySelector('[data-vi]');
+    if (enSpan && viSpan) {
+      enSpan.textContent = state.filterActive ? 'Filter: Core' : 'Filter: All';
+      viSpan.textContent = state.filterActive ? 'Lọc: Cốt lõi' : 'Lọc: Tất cả';
+    }
+  }
+
+  function syncViewportClasses() {
+    const head = $('#dau-demo');
+    const frame = $('#khung-trang');
+    head.classList.toggle('co-blur', state.suspects.blur);
+    head.classList.toggle('lop-vien', state.overlays.layer && state.suspects.blur);
+    frame.classList.toggle('lop-vien', state.overlays.layer);
+    for (const item of demoItems) {
+      item.row.classList.toggle('co-bong', state.suspects.paint);
+      item.row.classList.toggle('lop-vien', state.overlays.layer && state.suspects.paint && item.idx % 3 === 0);
+      item.row.hidden = state.filterActive && item.row.dataset.cat !== 'core';
+    }
+    $('#hud-fps').hidden = !state.overlays.fps;
+  }
+
+  function flashPaintOnce() {
+    if (!state.overlays.paint) return;
+    const targets = [];
+    if (state.suspects.blur) targets.push($('#dau-demo'));
+    if (state.suspects.paint || state.suspects.layout) {
+      for (let i = 0; i < demoItems.length; i += state.suspects.paint ? 1 : 3) {
+        if (!demoItems[i].row.hidden) targets.push(demoItems[i].row);
+      }
+    }
+    for (const el of targets) el.classList.add('nhay-ve');
+    setTimeout(() => {
+      for (const el of targets) el.classList.remove('nhay-ve');
+    }, 140);
+  }
+
+  // Deterministic simulated frame model calibrated to lesson ranges (not measured on your hardware)
+  function buildTraceFrames(count = 48) {
+    const dev = DEVICE_META[state.device];
+    const s = state.suspects;
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      let js = 1.3 * dev.cpuMult + ((i * 7) % 5) * 0.18;
+      let layout = 0.8 * dev.cpuMult + ((i * 3) % 4) * 0.15;
+      let paint = 1.2 + (dev.softGpu ? 2.0 : 0.4);
+
+      if (s.layout) {
+        // Forced synchronous layout on scroll scales steeply with CPU throttle
+        const spike = i === 16 || i === 34 ? 2.6 : i % 7 === 3 ? 2.15 : 0.35;
+        js += 1.9 * dev.cpuMult * spike;
+        layout += 4.3 * dev.cpuMult * spike;
+      }
+      if (s.paint) {
+        paint += (dev.softGpu ? 2.8 : 1.6) + (i % 4 === 0 ? 1.2 : 0);
+      }
+      if (s.blur) {
+        // Mirrors cuongthai.com finding: ~0% slow on GPU, 26-32% slow on SwiftShader (29.2% here)
+        if (dev.softGpu) {
+          const wave = i % 7 === 0 ? 23.0 : i % 7 === 3 ? 19.0 : 2.6;
+          paint += wave;
+        } else {
+          paint += 1.2 + (i % 5 === 0 ? 0.6 : 0);
+        }
+      }
+
+      const workTotal = js + layout + paint;
+      // 60 Hz display quantizes clean frames to ~16.7 ms
+      const total = Math.max(16.4 + (i % 3) * 0.3, workTotal);
+      out.push({
+        js: Number(js.toFixed(1)),
+        layout: Number(layout.toFixed(1)),
+        paint: Number(paint.toFixed(1)),
+        total: Number(total.toFixed(1)),
+        longTask: js + layout > 50,
+      });
+    }
+    return out;
+  }
+
+  function build30HzFrames(count = 48) {
+    return Array.from({ length: count }, (_, i) => {
+      const total = Number((33.1 + (i % 3) * 0.3).toFixed(1));
+      return { js: 2.4, layout: 1.8, paint: 3.1, total, longTask: false };
+    });
+  }
+
+  // Exact 20-line slow-frame counter algorithm from the lesson (probes idle cadence first)
+  function summarizeFrames(frames, idleDeltas = IDLE_60) {
+    const at = (s, q) => s[Math.min(s.length - 1, Math.floor(q * s.length))];
+    const si = [...idleDeltas].sort((a, b) => a - b);
+    const idleP10 = at(si, 0.1), idleP50 = at(si, 0.5), idleP90 = at(si, 0.9);
+    const idleRatio = idleP90 / Math.max(1, idleP10);
+    const steady30Hz = idleRatio < 1.3 && idleP50 > 25 && idleP50 < 36;
+    const limit = steady30Hz ? idleP50 * 1.5 : 25;
+
+    const deltas = frames.map((f) => f.total);
+    const sorted = [...deltas].sort((a, b) => a - b);
+    const p50 = at(sorted, 0.5);
+    const slow = deltas.filter((d) => d > limit).length;
+    const slowPct = (slow / deltas.length) * 100;
+    const avg = deltas.reduce((a, b) => a + b, 0) / deltas.length;
+    const longTasks = frames.filter((f) => f.longTask).length;
+    return {
+      count: deltas.length,
+      idleP50,
+      p50,
+      ratio: idleRatio,
+      steady30Hz,
+      limit,
+      slowPct,
+      max: sorted[sorted.length - 1],
+      fps: 1000 / avg,
+      longTasks,
+    };
+  }
+
+  function computeINP() {
+    const dev = DEVICE_META[state.device];
+    const s = state.suspects;
+    const delay = Math.round((s.layout ? 28 : 10) * Math.min(dev.cpuMult, 3));
+    const work = Math.round((s.click ? 300 : 16) * (dev.cpuMult >= 4 ? 1.3 : dev.cpuMult > 1 ? 1.1 : 1));
+    const paint = Math.round((s.paint ? 32 : 12) + (s.blur && dev.softGpu ? 38 : 6));
+    return { delay, work, paint, total: delay + work + paint };
+  }
+
+  function drawChart() {
+    const canvas = $('#bieu-do');
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = canvas.clientWidth || 560;
+    const cssH = 156;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const styles = getComputedStyle(document.documentElement);
+    const cJs = styles.getPropertyValue('--c-js').trim();
+    const cLay = styles.getPropertyValue('--c-layout').trim();
+    const cPaint = styles.getPropertyValue('--c-paint').trim();
+    const cLong = styles.getPropertyValue('--c-long').trim();
+    const cPhu = styles.getPropertyValue('--phu').trim();
+    const cKe = styles.getPropertyValue('--ke').trim();
+
+    ctx.clearRect(0, 0, cssW, cssH);
+    const padL = 44, padR = 8, padT = 14, padB = 18;
+    const w = cssW - padL - padR;
+    const h = cssH - padT - padB;
+    const maxVal = Math.max(60, ...state.frames.map((f) => f.total)) * 1.08;
+    const yOf = (ms) => padT + h - (Math.min(ms, maxVal) / maxVal) * h;
+
+    // Reference lines: 16.7 ms and active limit (25 ms or 50.1 ms for 30 Hz)
+    const limitMs = state.summary ? state.summary.limit : 25;
+    const refs = [
+      { ms: 16.7, label: fmt(16.7, 1) + ' ms', color: cKe },
+      { ms: limitMs, label: fmt(limitMs, 0) + ' ms', color: cLong },
+    ];
+    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    for (const ref of refs) {
+      const y = yOf(ref.ms);
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = ref.color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(cssW - padR, y);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = cPhu;
+      ctx.textAlign = 'right';
+      ctx.fillText(ref.label, padL - 5, y + 3);
+    }
+
+    const n = state.frames.length || 1;
+    const step = w / n;
+    const barW = Math.max(3, Math.floor(step - 2));
+
+    state.frames.forEach((f, idx) => {
+      const x = padL + idx * step + 1;
+      const sumWork = Math.max(0.1, f.js + f.layout + f.paint);
+      const scale = f.total / sumWork;
+      const segs = [
+        { val: f.js * scale, col: cJs },
+        { val: f.layout * scale, col: cLay },
+        { val: f.paint * scale, col: cPaint },
+      ];
+      let curY = padT + h;
+      for (const seg of segs) {
+        const segH = (seg.val / maxVal) * h;
+        ctx.fillStyle = seg.col;
+        ctx.fillRect(x, curY - segH, barW, Math.max(1, segH));
+        curY -= segH;
+      }
+      if (f.longTask) {
+        ctx.fillStyle = cLong;
+        ctx.fillRect(x, Math.max(2, curY - 4), barW, 3);
+      }
+    });
+  }
+
+  function renderReadout() {
+    const r = state.summary;
+    const dev = DEVICE_META[state.device];
+    if (!r) return;
+
+    const slowEl = $('#so-cham');
+    slowEl.textContent = fmt(r.slowPct, 1) + '%';
+    slowEl.className = 'gia-tri ' + (r.slowPct < dev.goalPct ? 'mau-tot' : r.slowPct < 10 ? 'mau-canh' : 'mau-hong');
+    $('#moc-cham').textContent = UX.t(
+      'goal < ' + fmt(dev.goalPct, 0) + '%',
+      'mốc < ' + fmt(dev.goalPct, 0) + '%'
+    );
+
+    const maxEl = $('#so-max');
+    maxEl.textContent = fmt(r.max, 1) + ' ms';
+    maxEl.className = 'gia-tri ' + (r.max <= r.limit ? 'mau-tot' : r.max <= 50 ? 'mau-canh' : 'mau-hong');
+    $('#so-longtask').textContent = UX.t(
+      r.longTasks + ' long tasks (> 50 ms)',
+      r.longTasks + ' long task (> 50 ms)'
+    );
+
+    $('#so-fps').textContent = fmt(Math.round(r.fps), 0);
+    $('#so-p50').textContent = 'p50 ' + fmt(r.p50, 1) + ' ms';
+
+    $('#hud-fps').textContent = fmt(Math.round(r.fps), 0) + ' fps · ' + fmt(r.slowPct, 1) + '%';
+
+    // INP readout
+    const inp = state.inp;
+    const inpEl = $('#so-inp');
+    inpEl.textContent = fmt(inp.total, 0) + ' ms';
+    let inpClass = 'mau-tot', inpLabelEn = 'Good (<= 200 ms)', inpLabelVi = 'Tốt (<= 200 ms)';
+    if (inp.total > 500) {
+      inpClass = 'mau-hong'; inpLabelEn = 'Poor (> 500 ms)'; inpLabelVi = 'Kém (> 500 ms)';
+    } else if (inp.total > 200) {
+      inpClass = 'mau-canh'; inpLabelEn = 'Needs work (200-500)'; inpLabelVi = 'Cần sửa (200-500)';
+    }
+    inpEl.className = 'gia-tri ' + inpClass;
+    $('#loai-inp').textContent = UX.t(inpLabelEn, inpLabelVi);
+
+    const sumInp = Math.max(1, inp.total);
+    $('#bar-delay').style.width = ((inp.delay / sumInp) * 100).toFixed(1) + '%';
+    $('#bar-work').style.width = ((inp.work / sumInp) * 100).toFixed(1) + '%';
+    $('#bar-paint').style.width = ((inp.paint / sumInp) * 100).toFixed(1) + '%';
+    const clickTagEn = state.filterClicks ? ' (test #' + state.filterClicks + ')' : '';
+    const clickTagVi = state.filterClicks ? ' (lần thử #' + state.filterClicks + ')' : '';
+    $('#inp-chi-tiet').textContent = UX.t(
+      'Input delay ' + fmt(inp.delay, 0) + ' ms + Processing ' + fmt(inp.work, 0) + ' ms + Presentation ' + fmt(inp.paint, 0) + ' ms = ' + fmt(inp.total, 0) + ' ms' + clickTagEn,
+      'Trễ đầu vào ' + fmt(inp.delay, 0) + ' ms + Xử lý ' + fmt(inp.work, 0) + ' ms + Hiển thị ' + fmt(inp.paint, 0) + ' ms = ' + fmt(inp.total, 0) + ' ms' + clickTagVi
+    );
+
+    // Diagnosis banner
+    const banner = $('#tom-tat-do');
+    if (state.is30HzSample) {
+      banner.className = 'ket';
+      banner.textContent = UX.t(
+        '30 Hz battery-saver trace: idle p50 is ' + fmt(r.idleP50, 1) + ' ms and idle p90/p10 is ' + fmt(r.ratio, 2) + ' (< 1.30), so the counter raised its limit to ' + fmt(r.limit, 1) + ' ms and avoided a false jank alarm.',
+        'Chuỗi 30 Hz tiết kiệm pin: nhịp đứng yên idle p50 là ' + fmt(r.idleP50, 1) + ' ms và p90/p10 là ' + fmt(r.ratio, 2) + ' (< 1,30), nên bộ đếm tự nâng ngưỡng lên ' + fmt(r.limit, 1) + ' ms để không báo nhầm là giật.'
+      );
+    } else if (r.slowPct < dev.goalPct) {
+      banner.className = 'ket';
+      banner.textContent = UX.t(
+        'Pass on this machine: ' + fmt(r.slowPct, 1) + '% slow frames (below the ' + fmt(dev.goalPct, 0) + '% goal). Try switching to CPU 4x or Software renderer to make sure no hidden bottleneck remains.',
+        'Đạt trên loại máy này: ' + fmt(r.slowPct, 1) + '% khung chậm (dưới mốc ' + fmt(dev.goalPct, 0) + '%). Hãy đổi sang CPU 4x hoặc Vẽ phần mềm để chắc chắn không còn nút thắt ẩn.'
+      );
+    } else {
+      banner.className = r.slowPct >= 10 ? 'ket hong' : 'ket luu-y';
+      const hintEn = dev.softGpu && state.suspects.blur
+        ? 'Green Paint/Composite bars dominate under software rendering: try hiding the sticky backdrop-filter blur first.'
+        : state.suspects.layout
+          ? 'Purple Style & Layout bars are spiking under scroll: try hiding the scroll offsetHeight read/write listener.'
+          : 'Hide one active suspect at a time and re-run the scroll pass to confirm which rule caused the spike.';
+      const hintVi = dev.softGpu && state.suspects.blur
+        ? 'Ô xanh Paint/Composite phình to trên máy vẽ phần mềm: hãy thử tắt thanh dính backdrop-filter blur trước.'
+        : state.suspects.layout
+          ? 'Ô tím Style và Layout tăng vọt lúc cuộn: hãy thử tắt sự kiện cuộn đọc offsetHeight rồi ghi style.'
+          : 'Hãy tắt từng nghi phạm một rồi chạy lại lượt cuộn để xác nhận quy tắc nào gây khựng.';
+      banner.textContent = UX.t(
+        'Jank detected (' + fmt(r.slowPct, 1) + '% frames > ' + fmt(r.limit, 1) + ' ms). ' + hintEn,
+        'Phát hiện giật (' + fmt(r.slowPct, 1) + '% khung > ' + fmt(r.limit, 1) + ' ms). ' + hintVi
+      );
+    }
+
+    // 20-line counter output block
+    const verdict = r.slowPct >= 10 ? 'JANKY' : r.slowPct >= 3 ? 'BORDERLINE' : 'SMOOTH';
+    $('#in-bo-dem').textContent =
+      'frames: ' + fmt(r.count, 0) +
+      ' | idleP50: ' + fmt(r.idleP50, 1) + ' ms' +
+      ' | p50: ' + fmt(r.p50, 1) + ' ms' +
+      ' | limit: ' + fmt(r.limit, 1) + ' ms\n' +
+      'slowPct: ' + fmt(r.slowPct, 1) + '%' +
+      ' | maxMs: ' + fmt(r.max, 1) + ' ms' +
+      ' | fps: ' + fmt(Math.round(r.fps), 0) +
+      ' | verdict: ' + verdict;
+
+    drawChart();
+  }
+
+  function cancelScrollPass() {
+    if (scrollRafId) {
+      cancelAnimationFrame(scrollRafId);
+      scrollRafId = 0;
+    }
+    state.scrolling = false;
+  }
+
+  function refreshAll() {
+    cancelScrollPass();
+    state.is30HzSample = false;
+    state.frames = buildTraceFrames(48);
+    state.summary = summarizeFrames(state.frames, IDLE_60);
+    state.inp = computeINP();
+    syncViewportClasses();
+    updateDemoText();
+    renderReadout();
+    syncPresetButtons();
+    renderScore();
+  }
+
+  function syncPresetButtons() {
+    const allOn = state.suspects.blur && state.suspects.layout && state.suspects.paint && state.suspects.click;
+    const allOff = !state.suspects.blur && !state.suspects.layout && !state.suspects.paint && !state.suspects.click;
+    $('#nut-hong').setAttribute('aria-pressed', String(allOn));
+    $('#nut-sua').setAttribute('aria-pressed', String(allOff));
+  }
+
+  function syncCheckboxes() {
+    $('#nghi-blur').checked = state.suspects.blur;
+    $('#nghi-layout').checked = state.suspects.layout;
+    $('#nghi-paint').checked = state.suspects.paint;
+    $('#nghi-click').checked = state.suspects.click;
+    $('#loai-may').value = state.device;
+  }
+
+  // Interactive scroll pass driven by requestAnimationFrame (respects prefers-reduced-motion)
+  function runScrollPass() {
+    cancelScrollPass();
+    state.scrolling = true;
+    state.is30HzSample = false;
+    const box = $('#khung-trang');
+    const maxScroll = Math.max(1, box.scrollHeight - box.clientHeight);
+    const fullFrames = buildTraceFrames(48);
+
+    if (reducedMotion()) {
+      box.scrollTop = box.scrollTop > maxScroll / 2 ? 0 : maxScroll;
+      flashPaintOnce();
+      state.frames = fullFrames;
+      state.summary = summarizeFrames(fullFrames, IDLE_60);
+      renderReadout();
+      state.scrolling = false;
+      return;
+    }
+
+    const start = performance.now();
+    const duration = 1800;
+    let lastFlash = 0;
+
+    function step(now) {
+      if (!state.scrolling) return;
+      const p = Math.min(1, (now - start) / duration);
+      // Scroll smoothly down then back up
+      const wave = p < 0.5 ? p * 2 : (1 - p) * 2;
+      box.scrollTop = Math.round(wave * maxScroll);
+      if (now - lastFlash > 220) {
+        flashPaintOnce();
+        lastFlash = now;
+      }
+      const shown = Math.max(4, Math.round(p * fullFrames.length));
+      state.frames = fullFrames.slice(0, shown);
+      state.summary = summarizeFrames(state.frames, IDLE_60);
+      renderReadout();
+      if (p < 1) {
+        scrollRafId = requestAnimationFrame(step);
+      } else {
+        scrollRafId = 0;
+        state.scrolling = false;
+      }
+    }
+    scrollRafId = requestAnimationFrame(step);
+  }
+
+  function runFilterClick() {
+    state.filterActive = !state.filterActive;
+    state.filterClicks += 1;
+    state.inp = computeINP();
+    updateDemoText();
+    syncViewportClasses();
+    flashPaintOnce();
+    renderReadout();
+  }
+
+  // Event wiring
+  $('#nut-hong').addEventListener('click', () => {
+    state.suspects = { blur: true, layout: true, paint: true, click: true };
+    syncCheckboxes();
+    refreshAll();
+  });
+  $('#nut-sua').addEventListener('click', () => {
+    state.suspects = { blur: false, layout: false, paint: false, click: false };
+    syncCheckboxes();
+    refreshAll();
+  });
+  $('#loai-may').addEventListener('change', (e) => {
+    state.device = e.target.value;
+    refreshAll();
+  });
+  $('#nut-cuon').addEventListener('click', runScrollPass);
+  $('#nut-inp').addEventListener('click', runFilterClick);
+  $('#nut-loc-demo').addEventListener('click', runFilterClick);
+
+  $('#nut-30hz').addEventListener('click', () => {
+    cancelScrollPass();
+    state.is30HzSample = true;
+    state.frames = build30HzFrames(48);
+    state.summary = summarizeFrames(state.frames, IDLE_30);
+    renderReadout();
+  });
+
+  const bindSuspect = (id, key) => {
+    $(id).addEventListener('change', (e) => {
+      state.suspects[key] = e.target.checked;
+      refreshAll();
+    });
+  };
+  bindSuspect('#nghi-blur', 'blur');
+  bindSuspect('#nghi-layout', 'layout');
+  bindSuspect('#nghi-paint', 'paint');
+  bindSuspect('#nghi-click', 'click');
+
+  $('#bat-paint').addEventListener('change', (e) => {
+    state.overlays.paint = e.target.checked;
+    if (e.target.checked) flashPaintOnce();
+  });
+  $('#bat-layer').addEventListener('change', (e) => {
+    state.overlays.layer = e.target.checked;
+    syncViewportClasses();
+  });
+  $('#bat-fps').addEventListener('change', (e) => {
+    state.overlays.fps = e.target.checked;
+    syncViewportClasses();
+  });
+
+  // Manual scroll inside viewport also triggers paint flashing feedback
+  let manualTimer = 0;
+  $('#khung-trang').addEventListener('scroll', () => {
+    if (state.scrolling || !state.overlays.paint) return;
+    clearTimeout(manualTimer);
+    manualTimer = setTimeout(flashPaintOnce, 40);
+  }, { passive: true });
+
+  // Challenge grading
+  function renderScore() {
+    const total = Number(state.score[1]) + Number(state.score[2]) + Number(state.score[3]);
+    $('#diem-so').textContent = UX.t('Score: ' + total + ' / 3', 'Điểm: ' + total + ' / 3');
+  }
+
+  function setFeedback(id, cls, fn) {
+    state.feedback[id] = { cls, fn };
+    const out = $('#kq-ca-' + id);
+    out.className = 'phan-hoi ' + cls;
+    out.textContent = fn();
+  }
+  function rerenderFeedback() {
+    for (const id of [1, 2, 3]) {
+      const f = state.feedback[id];
+      if (!f) continue;
+      const out = $('#kq-ca-' + id);
+      out.className = 'phan-hoi ' + f.cls;
+      out.textContent = f.fn();
+    }
+  }
+
+  $('#nap-ca-1').addEventListener('click', () => {
+    state.device = 'soft';
+    state.suspects = { blur: true, layout: false, paint: true, click: true };
+    state.case1Loaded = true;
+    syncCheckboxes();
+    refreshAll();
+    setFeedback(1, 'phu', () => UX.t(
+      'Case 1 loaded: Software renderer with 3 active suspects. Now hide one suspect at a time and re-run the scroll pass.',
+      'Đã nạp ca 1: máy vẽ phần mềm với 3 nghi phạm đang bật. Giờ hãy tắt từng cái một rồi chạy lại lượt cuộn.'
+    ));
+  });
+
+  $('#kiem-ca-1').addEventListener('click', () => {
+    if (state.device !== 'soft') {
+      setFeedback(1, 'mau-hong', () => UX.t(
+        'Switch the Machine selector back to "Software renderer (no GPU)" before verifying.',
+        'Hãy để mục Loại máy ở "Vẽ phần mềm (không GPU)" trước khi kiểm.'
+      ));
+      return;
+    }
+    const actual = summarizeFrames(buildTraceFrames(48), IDLE_60);
+    if (state.suspects.blur) {
+      const pct = actual.slowPct;
+      setFeedback(1, 'mau-hong', () => UX.t(
+        'Slow frames are still ' + fmt(pct, 1) + '%. The real software-renderer culprit is still enabled.',
+        'Khung chậm vẫn đang là ' + fmt(pct, 1) + '%. Thủ phạm thật trên máy vẽ phần mềm vẫn chưa tắt.'
+      ));
+      return;
+    }
+    if (state.suspects.layout || actual.slowPct >= 5) {
+      const pct = actual.slowPct;
+      setFeedback(1, 'mau-hong', () => UX.t(
+        'Slow frames are still ' + fmt(pct, 1) + '% (>= 5%). Keep the scroll offsetHeight listener unchecked as in Case 1.',
+        'Khung chậm vẫn là ' + fmt(pct, 1) + '% (>= 5%). Hãy để nguyên sự kiện cuộn đọc offsetHeight tắt như lúc nạp ca 1.'
+      ));
+      return;
+    }
+    if (!state.suspects.paint || !state.suspects.click) {
+      setFeedback(1, 'mau-canh', () => UX.t(
+        'Close! You brought slow frames down, but you also turned off innocent features. Re-enable card shadows and filter loop so only the sticky blur is off.',
+        'Gần đúng! Khung chậm đã giảm, nhưng bạn tắt oan cả tính năng vô tội. Hãy bật lại bóng thẻ và vòng lọc để chỉ tắt đúng lớp blur dính.'
+      ));
+      return;
+    }
+    state.score[1] = true;
+    const pct = actual.slowPct;
+    setFeedback(1, 'mau-tot', () => UX.t(
+      'Correct! Hiding only backdrop-filter: blur(16px) dropped slow frames to ' + fmt(pct, 1) + '% while keeping the rest of the page intact.',
+      'Chính xác! Chỉ cần bỏ backdrop-filter: blur(16px) là khung chậm giảm còn ' + fmt(pct, 1) + '% mà không phải xoá oan phần còn lại.'
+    ));
+    renderScore();
+  });
+
+  const ANSWERS = {
+    2: {
+      ok: 'b',
+      goodEn: 'Correct! Thin purple Layout slices under one scroll callback mean forced synchronous layout, and any task > 50 ms with a red corner triangle is a long task.',
+      goodVi: 'Chính xác! Dãy vạch tím dày dưới hàm cuộn là ép dàn trang đồng bộ, còn tác vụ > 50 ms có tam giác đỏ ở góc là long task.',
+      badEn: 'Not quite. Purple bars in Main represent Style & Layout, and a red triangle marks a main-thread task over 50 ms.',
+      badVi: 'Chưa đúng. Ô tím trên dải Main là Style và Layout, còn tam giác đỏ đánh dấu tác vụ luồng chính dài hơn 50 ms.',
+    },
+    3: {
+      ok: 'a',
+      goodEn: 'Correct! Input delay is 165 ms of the 218 ms total, so breaking up the blocking background task is the only change that cuts INP well below 200 ms.',
+      goodVi: 'Chính xác! Trễ đầu vào chiếm tới 165 ms trên tổng 218 ms, nên chỉ có chia nhỏ tác vụ nền đang chắn luồng chính mới kéo INP xuống sâu dưới 200 ms.',
+      badEn: 'Look at the three phases again: 165 ms of the 218 ms happened before your click handler even started running.',
+      badVi: 'Nhìn kỹ lại ba chặng nhé: tới 165 ms trên 218 ms diễn ra trước khi hàm xử lý bấm kịp chạy.',
+    },
+  };
+
+  for (const group of $$('.lua-chon')) {
+    const id = Number(group.dataset.ca);
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-ans]');
+      if (!btn) return;
+      for (const b of $$('button[data-ans]', group)) b.setAttribute('aria-pressed', String(b === btn));
+      const cfg = ANSWERS[id];
+      const pass = btn.dataset.ans === cfg.ok;
+      state.score[id] = pass;
+      setFeedback(id, pass ? 'mau-tot' : 'mau-hong', () => (pass ? UX.t(cfg.goodEn, cfg.goodVi) : UX.t(cfg.badEn, cfg.badVi)));
+      renderScore();
+    });
+  }
+
+  window.addEventListener('resize', drawChart);
+  UX.khiDoiTieng(() => {
+    updateDemoText();
+    renderReadout();
+    renderScore();
+    rerenderFeedback();
+  });
+
+  refreshAll();
+})();
+</script>
+</body>
+</html>

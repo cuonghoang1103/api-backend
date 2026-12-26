@@ -1,0 +1,506 @@
+<span class="eyebrow">Chương 5 · Bài 5.7</span>
+<h2>Chuyển động có nghĩa: thời lượng, đường cong, thứ tự</h2>
+<p class="lead">Học xong bài này, bạn chọn được thời lượng theo mili giây, ghép đúng đường cong vào/ra, chặn trần độ trễ danh sách, canh phản hồi dưới 100 ms với khung xương và đưa bảng token CSS vào dự án. Đủ 60 khung hình/giây mới là nửa chặng, vì sai nhịp thì trang vẫn thấy chậm.</p>
+
+<h3>Một hộp thoại thanh toán chạy đủ 60 khung hình/giây mà vẫn thấy chậm</h3>
+<p>Trước buổi bảo vệ đồ án, một bạn gắn <code>transition: all 0.6s linear</code> cho hộp thoại thanh toán cả lúc mở lẫn đóng, còn 18 thẻ giỏ hàng bay lệch nhau 60 ms mỗi thẻ. DevTools báo không rớt khung nào, nhưng người kiểm thử vẫn chê chậm. Các bài <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">5.1</a> tới <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">5.6</a> giúp <em>trình duyệt</em> mượt, còn bài này thiết kế cho <em>con người</em>.</p>
+
+<h3>Bước 1: ba câu hỏi chuyển động tốt phải trả lời</h3>
+<p>Mọi chuyển động giao diện cần trả lời ít nhất một câu dưới đây. Không trả lời được câu nào thì bỏ đi.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Từ đâu tới?</span><span class="lz-t">liên tục không gian</span><span class="lz-d">Menu mở từ nút vừa bấm và ngăn kéo trượt từ đúng mép của nó để mắt giữ bản đồ màn hình.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Đang làm gì?</span><span class="lz-t">trạng thái và tiến trình</span><span class="lz-d">Nút lún nhẹ khi bấm, thanh tiến trình chạy lúc tải tệp lên, hoặc khung xương (khối xám) giữ bố cục lúc chờ dữ liệu.</span></div>
+<div class="lz-layer"><span class="lz-k">3. Xong chưa?</span><span class="lz-t">xác nhận kết quả</span><span class="lz-d">Dấu đã lưu đứng yên, dòng vừa xoá khép khoảng trống, hoặc thông báo nổi hiện ra rồi biến mất gọn.</span></div>
+</div>
+
+<h3>Bước 2: thời lượng theo quãng đường và cỡ phần tử (100 tới 300 ms)</h3>
+<p>Phần lớn chuyển cảnh nằm trong <strong>100 tới 300 ms</strong>, thời lượng tăng theo cỡ phần tử và quãng đường. Giữ <strong>pha ra bằng 70% tới 80% pha vào</strong>. Ví dụ, hộp thoại mở 220 ms thì đóng 160 ms.</p>
+<p>Như kéo ngăn kéo bàn, mắt dõi theo lúc mở để tìm đồ, còn lúc đẩy đóng bạn đã quay sang việc khác nên muốn nó khép nhanh.</p>
+<table>
+<thead><tr><th>Mẫu giao diện</th><th>Đi vào</th><th>Đi ra</th><th>Kiểu chuyển động</th></tr></thead>
+<tbody>
+<tr><td>Phản hồi siêu nhỏ (bấm nút, công tắc, ô chọn)</td><td>80–120 ms</td><td>80–100 ms</td><td>Thu nhỏ nhẹ hoặc đổi màu</td></tr>
+<tr><td>Khối nổi nhỏ (tooltip, dropdown)</td><td>140–180 ms</td><td>100–130 ms</td><td>Mờ dần và trượt 4–8 px</td></tr>
+<tr><td>Lớp phủ vừa (modal, toast, popover)</td><td>180–240 ms</td><td>140–170 ms</td><td>Mờ dần và thu phóng 0,96 tới 1</td></tr>
+<tr><td>Bảng lớn (ngăn kéo bên, bảng trượt đáy)</td><td>240–300 ms</td><td>180–220 ms</td><td>Trượt từ mép màn hình</td></tr>
+<tr><td>Thao tác tần suất cao (gõ chữ, chọn dòng bảng)</td><td>0 ms</td><td>0 ms</td><td>Đổi trạng thái ngay, không trượt</td></tr>
+</tbody>
+</table>
+
+<h3>Bước 3: đường cong tốc độ và khi nào dùng lò xo</h3>
+<p>Vật ngoài đời tăng tốc rồi phanh dần thay vì chạy đều rồi khựng (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a> về cú pháp, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a> về việc chỉ động <code>transform</code> và <code>opacity</code>).</p>
+<ul>
+<li><strong>Đi vào dùng <code>--ease-out</code></strong> (<code>cubic-bezier(0, 0, 0.2, 1)</code>). Như xe vào bãi đỗ, phần tử khởi đầu nhanh rồi phanh êm.</li>
+<li><strong>Đi ra dùng <code>--ease-in</code></strong> (<code>cubic-bezier(0.4, 0, 1, 1)</code>). Như xe rời lề, phần tử bắt đầu chậm rồi tăng tốc rút khỏi màn hình.</li>
+<li><strong>Đổi chỗ trên màn hình dùng <code>--ease-in-out</code></strong> (<code>cubic-bezier(0.4, 0, 0.2, 1)</code>). Như thang máy giữa hai tầng, phần tử chạy và dừng êm, hợp cho gạch chân tab.</li>
+<li><strong>Tránh <code>linear</code> cho đổi vị trí</strong> vì tốc độ đều như băng chuyền trông cứng. Ngoại lệ là vòng xoay hoặc thanh tiến trình chạy đều.</li>
+</ul>
+<p>Đây là <strong>đường cong kiểu Material</strong>, dứt khoát hơn từ khoá CSS cùng tên: CSS <code>ease-out</code> là <code>cubic-bezier(0, 0, 0.58, 1)</code>, <code>ease-in</code> là <code>(0.42, 0, 1, 1)</code> và <code>ease-in-out</code> là <code>(0.42, 0, 0.58, 1)</code>.</p>
+<pre><code class="language-css">/* Trước: chậm, cứng như máy, transition all */
+.modal-bad {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 600ms linear;
+}
+.modal-bad[data-state="closing"] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+/* Sau: vào nhanh, ra gọn hơn, chỉ động thuộc tính composite */
+.modal {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 220ms cubic-bezier(0, 0, 0.2, 1), opacity 220ms cubic-bezier(0, 0, 0.2, 1);
+}
+.modal[data-state="closing"] {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: transform 160ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms cubic-bezier(0.4, 0, 1, 1);
+}</code></pre>
+<p>Ở 60 ms đầu (25%) của chuyển cảnh 240 ms, <code>--ease-out</code> kiểu Material đã đi 57,8% quãng đường, CSS <code>ease-out</code> mới 37,8%, còn <code>--ease-in</code> chỉ 9,9% nên gây trễ. <strong>Lò xo (spring)</strong> chạy đàn hồi như cửa bản lề lò xo, giữ vận tốc tay và chặn giữa chừng, nên chỉ dùng cho <strong>kéo thả trực tiếp</strong> (bảng đáy, vuốt thẻ); cú bấm thông thường dùng <code>cubic-bezier</code>.</p>
+<p><strong>Thử làm sai xem sao:</strong> ở <code>.modal</code> trên, đổi đường cong mở sang <code>cubic-bezier(0.4, 0, 1, 1)</code> rồi mở thử. Trong 55 ms đầu (25% của 220 ms), hộp thoại gần như đứng im vì đi dưới 10% quãng đường, tạo cảm giác trễ. Thấy khựng rồi thì trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng <code>ease-in</code> hoặc lò xo nảy lố cho pha vào hằng ngày.</strong> Dropdown dùng <code>ease-in</code> khựng 100 ms đầu, còn nảy lố làm app công việc như đồ chơi. Soi ở tốc độ 25% trong DevTools <em>Animations</em> và đặt mặc định pha vào là <code>--ease-out</code>.</p></div>
+
+<h3>Bước 4: thứ tự xuất hiện: một khoảnh khắc chính, stagger có trần</h3>
+<p>Khi dàn dựng (<strong>choreography</strong>), chọn <strong>một khoảnh khắc chính</strong> thay vì để đầu trang, thanh bên và thẻ bay tứ phía. Với danh sách, cho thẻ lệch nhịp (<strong>stagger</strong>) <strong>20 tới 40 ms</strong> mỗi thẻ như chia bài theo thứ tự đọc, chặn trần tổng độ trễ ở <strong>120 tới 150 ms</strong> để khoảng 5 thẻ đầu dẫn nhịp, phần sau đáp cùng lúc.</p>
+<p>Gán chỉ số từ 0 (0-based) của từng thẻ vào biến <code>--i</code> (JS: <code>card.style.setProperty('--i', index)</code>, React: <code>style&#61;{{ '--i': index }}</code>), rồi bật lớp <code>.is-in</code>.</p>
+<pre><code class="language-css">/* Trước: dùng từ khoá CSS ease-out + bước 60 ms không trần -> thẻ 24 chạy lúc 1.380 ms */
+.card-bad {
+  transition: transform 220ms ease-out;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Sau: bước 30 ms chặn trần 150 ms, đủ trạng thái đầu và cuối */
+.card {
+  opacity: 0;
+  transform: translateY(var(--move-y, 12px));
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), 5) * var(--stagger-step));
+}
+.card.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}</code></pre>
+<p>Chặn trần 150 ms giúp danh sách (mỗi thẻ 220 ms) dừng ở 370 ms thay vì 1.600 ms và tránh dồn hiệu ứng chồng lên luồng chính (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>). Dù 6, 12 hay 24 thẻ, tổng thời gian vẫn vậy.</p>
+<p><strong>Thử làm sai xem sao:</strong> đổi dòng <code>transition-delay</code> của <code>.card</code> thành <code>calc(var(--i, 0) * 60ms)</code> (bỏ <code>min()</code>) rồi mở 24 thẻ. Các thẻ trượt lên nối đuôi hơn 1,5 giây, tới 1.600 ms thẻ cuối mới dừng. Xong thì lắp lại trần 5 thẻ.</p>
+
+<h3>Bước 5: phản hồi dưới 100 ms và nhịp khung xương</h3>
+<p>Jakob Nielsen (kế thừa Miller và Card cùng cộng sự) nêu ba mốc cảm nhận. Dưới <strong>0,1 giây</strong> cho cảm giác tức thì, dưới <strong>1 giây</strong> giữ nguyên mạch nghĩ, còn quá <strong>10 giây</strong> người dùng mất tập trung.</p>
+<p>Thực hành UI thêm <strong>ngưỡng chờ khung xương 150 tới 200 ms</strong> để tránh nháy (không phải của Nielsen). Như người bán quay lưng lấy đồ một thoáng (giống dữ liệu đệm 70 ms), treo biển "đợi chút" rồi hạ ngay chỉ làm khách rối mắt.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">0–100 ms</span><span class="lz-t">Tức thì (Nielsen 0,1 s)</span><span class="lz-d">Phản hồi bấm <code>scale(0.98)</code> 80–90 ms, đổi công tắc trước khi máy chủ đáp (optimistic UI) và hiện vòng focus ngay.</span></div>
+<div class="lz-step"><span class="lz-k">150–200 ms</span><span class="lz-t">Ngưỡng khung xương (thực hành)</span><span class="lz-d">Chờ trước khi hiện khung xương để dữ liệu đệm 70 ms hiện thẳng không nháy xám.</span></div>
+<div class="lz-step"><span class="lz-k">Tới 1 giây</span><span class="lz-t">Giữ mạch (Nielsen 1 s)</span><span class="lz-d">Hiện khung xương khớp bố cục thật để trang không nhảy lúc dữ liệu về.</span></div>
+<div class="lz-step"><span class="lz-k">Trên 1 s / 10 s+</span><span class="lz-t">Báo tiến trình (Nielsen 10 s)</span><span class="lz-d">Trên 1 s báo trạng thái hoặc hiện vòng xoay. Trên 10 s cần thanh phần trăm và nút huỷ.</span></div>
+</div>
+<p>Chỉ trì hoãn thì lần tải 160 tới 260 ms vẫn làm khung xương lóe rồi tắt. Hãy ghép hẹn giờ 150 ms với thời gian hiện tối thiểu 300 ms và xoá hẹn giờ ở cleanup của <code>useEffect</code> trong React.</p>
+<pre><code class="language-js">let shownAt = 0;
+const t = setTimeout(() =&gt; {
+  shownAt = Date.now();
+  showSkeleton();
+}, 150);
+const data = await fetchData(); // trong React: clearTimeout(t) ở cleanup
+clearTimeout(t);
+const hold = shownAt ? Math.max(0, 300 - (Date.now() - shownAt)) : 0;
+setTimeout(() =&gt; renderData(data), hold);</code></pre>
+<p>Cách thiết kế đủ trạng thái rỗng, tải, lỗi và thành công nằm ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">UX/UI 3.3</a>.</p>
+
+<h3>Bước 6: khi nào không nên động</h3>
+<ul>
+<li><strong>Thao tác tần suất cao:</strong> bạn giữ 0 ms cho gõ chữ, phím mũi tên trong menu, tích nhiều dòng bảng và đổi tab liên tục.</li>
+<li><strong>Hiệu ứng lặp cạnh chữ hoặc biểu mẫu:</strong> huy hiệu nảy và nút nhấp nháy liên tục làm mất tập trung.</li>
+<li><strong>Giảm chuyển động:</strong> trượt và phóng to dễ gây chóng mặt (WCAG 2.1/2.2 2.3.3). Khi bật <code>prefers-reduced-motion: reduce</code>, bạn đưa quãng trượt về 0 px. Thay vào đó, giữ rõ trạng thái bằng mờ dần 100 tới 120 ms (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>).</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: thêm trượt vào thao tác chuyên sâu, hoặc xoá sạch phản hồi khi giảm chuyển động.</strong> Hàng trượt làm điều hướng bàn phím khựng, còn ẩn biểu tượng tải khiến người dùng tưởng nút hỏng. Giữ thao tác lặp ở 0 ms và thay trượt bằng mờ dần.</p></div>
+
+<h3>Bước 7: bảng token chuyển động cho dự án</h3>
+<p>Như gom bảng màu về một chỗ, bạn đặt các mức thời lượng và ba đường cong vào biến CSS (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token">UX/UI 6.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>). Bảng dưới có sẵn token pha ra bằng 70% tới 80% pha vào.</p>
+<table>
+<thead><tr><th>Token</th><th>Mặc định</th><th>Giảm chuyển động</th><th>Dùng cho</th></tr></thead>
+<tbody>
+<tr><td><code>--dur-instant</code></td><td><code>90ms</code></td><td><code>0ms</code></td><td>Bấm nút, ô chọn, công tắc</td></tr>
+<tr><td><code>--dur-fast</code></td><td><code>150ms</code></td><td><code>100ms</code></td><td>Mở tooltip, dropdown (ra ~110 ms)</td></tr>
+<tr><td><code>--dur-exit-base</code></td><td><code>160ms</code></td><td><code>100ms</code></td><td>Đóng modal, toast, popover (73% pha vào)</td></tr>
+<tr><td><code>--dur-base</code></td><td><code>220ms</code></td><td><code>120ms</code></td><td>Mở modal, toast, popover, tab</td></tr>
+<tr><td><code>--dur-exit-slow</code></td><td><code>200ms</code></td><td><code>100ms</code></td><td>Đóng ngăn kéo, bảng trượt (71% pha vào)</td></tr>
+<tr><td><code>--dur-slow</code></td><td><code>280ms</code></td><td><code>120ms</code></td><td>Mở ngăn kéo bên, bảng trượt đáy</td></tr>
+<tr><td><code>--ease-out</code></td><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td><code>ease</code></td><td>Phần tử đi vào màn hình</td></tr>
+<tr><td><code>--ease-in</code></td><td><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td><code>ease</code></td><td>Phần tử rời màn hình</td></tr>
+<tr><td><code>--ease-in-out</code></td><td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td><td><code>ease</code></td><td>Di chuyển ngay trên màn hình</td></tr>
+</tbody>
+</table>
+<pre><code class="language-css">:root {
+  --dur-instant: 90ms;
+  --dur-fast: 150ms;
+  --dur-exit-base: 160ms;
+  --dur-base: 220ms;
+  --dur-exit-slow: 200ms;
+  --dur-slow: 280ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --stagger-step: 30ms;
+  --move-y: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 100ms;
+    --dur-exit-base: 100ms;
+    --dur-base: 120ms;
+    --dur-exit-slow: 100ms;
+    --dur-slow: 120ms;
+    --ease-out: ease;
+    --ease-in: ease;
+    --ease-in-out: ease;
+    --stagger-step: 0ms;
+    --move-y: 0px;
+  }
+}
+.dialog {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--move-y));
+  transition: transform var(--dur-exit-base) var(--ease-in), opacity var(--dur-exit-base) var(--ease-in), visibility 0s linear var(--dur-exit-base);
+}
+.dialog[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s;
+}</code></pre>
+
+<h3>Tự thử trên trang mô phỏng</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-7-chuyen-dong-co-nghia.html?lang=vi">Mở phòng thí nghiệm chuyển động có nghĩa</a></span>
+    <span class="lc-sub">So mẫu hỏng và đã sửa, xem đường cong thật, thử độ trễ khung xương và làm ba thử thách.</span>
+  </span>
+</div>
+<ol>
+<li>Chạy <strong>Mẫu hỏng</strong> để thấy trượt <code>linear</code> 600 ms và danh sách vượt 1.600 ms.</li>
+<li>Chuyển sang <strong>Mẫu đã sửa</strong> để thấy <code>--ease-out</code> (<code>0, 0, 0.2, 1</code>) đi 57,8% quãng đường ngay một phần tư đầu.</li>
+<li>Thử API <code>70 ms</code> với độ trễ khung xương <code>0 ms</code> so với <code>150 ms</code> để thấy cú nháy biến mất.</li>
+<li>Làm đủ ba thử thách có máy chấm ở cuối trang.</li>
+</ol>
+
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30 phút): token hoá chuyển động trên màn hình của bạn</strong></p>
+<p>Xong bài này, bạn có màn hình dùng token CSS: hộp thoại mở êm đóng gọn, nút bấm lún nhẹ, 12 thẻ đáp đúng nhịp và tải nhanh không nháy khung xương.</p>
+<ol>
+<li>Chọn màn hình sẵn có hoặc tạo trang gồm hộp thoại, 12 thẻ, nút bấm và hai nút giả lập tải dữ liệu.</li>
+<li>Gom thời lượng, đường cong, bước lệch và quãng trượt vào <code>:root</code> kèm <code>prefers-reduced-motion: reduce</code>, bỏ hết số viết tay.</li>
+<li>Điền chỗ trống <code>___</code> dưới đây cho hộp thoại, nút bấm, độ trễ danh sách theo <code>--i</code> và hẹn giờ khung xương.</li>
+</ol>
+<pre><code class="language-css">:root {
+  --dur-instant: ___;
+  --dur-exit-base: ___;
+  --dur-base: ___;
+  --ease-out: ___;
+  --ease-in: ___;
+  --stagger-step: ___;
+  --move-y: ___;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: ___;
+    --dur-exit-base: ___;
+    --dur-base: ___;
+    --stagger-step: ___;
+    --move-y: ___;
+  }
+}
+.btn {
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+.btn:active {
+  transform: ___;
+}
+.dialog {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--move-y));
+  transition: transform var(___) var(___), opacity var(___) var(___), visibility 0s linear var(___);
+}
+.dialog[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform var(___) var(___), opacity var(___) var(___), visibility 0s;
+}
+.card {
+  opacity: 0;
+  transform: translateY(var(--move-y));
+  transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), ___) * var(--stagger-step));
+}
+.card.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}</code></pre>
+<pre><code class="language-js">let shownAt = 0;
+const timer = setTimeout(() =&gt; {
+  shownAt = Date.now();
+  showSkeleton();
+}, ___);
+const data = await mockFetch(delayMs);
+clearTimeout(timer);
+const hold = shownAt ? Math.max(0, ___ - (Date.now() - shownAt)) : 0;
+setTimeout(() =&gt; renderData(data), hold);</code></pre>
+<ol start="4">
+<li><strong>Tự kiểm:</strong> soi đường cong ở tốc độ 25% trong DevTools <em>Animations</em>, bật <code>prefers-reduced-motion: reduce</code> ở <em>Rendering</em> và chạy đoạn đo sau trong Console.</li>
+</ol>
+<pre><code class="language-js">const s = getComputedStyle($0);
+[s.transitionDuration, s.transitionTimingFunction];</code></pre>
+<p><strong>Đạt khi:</strong> mọi chuyển cảnh dùng token CSS. Pha vào nằm trong 100 tới 300 ms, còn pha ra luôn nhanh hơn pha vào. Phản hồi bấm nằm trong 80 tới 120 ms. Thẻ thứ 12 dừng dưới 400 ms. Lần tải 80 ms không nháy khung xương, còn giảm chuyển động bỏ trượt nhưng giữ mờ dần.</p>
+</div>
+
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi đóng hộp thoại, người dùng muốn ngắm nó trượt hay làm việc tiếp ngay? Nếu danh sách dài gấp đôi, mắt nên đợi từng thẻ hay chỉ vài thẻ đầu dẫn nhịp? Khi dữ liệu về rất nhanh, bật khung xương rồi tắt ngay có ích không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem bảng token Bước 7 để tách thời lượng mở/đóng hộp thoại, ghép đường cong nhanh đầu khi mở và tăng tốc khi đóng. Nút thu nhẹ ở <code>:active</code>. Ở <code>.card</code>, điền số trần vào <code>min()</code>. Khối giảm chuyển động bỏ trượt, giữ mờ dần ngắn. Hàm tải ghép ngưỡng chờ với thời gian hiện tối thiểu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong <code>:root</code> điền <code>--dur-instant: 90ms</code>, <code>--dur-exit-base: 160ms</code>, <code>--dur-base: 220ms</code>, <code>--ease-out: cubic-bezier(0, 0, 0.2, 1)</code>, <code>--ease-in: cubic-bezier(0.4, 0, 1, 1)</code>, <code>--stagger-step: 30ms</code>, <code>--move-y: 12px</code>. Ở khối giảm chuyển động đặt lần lượt <code>0ms</code>, <code>100ms</code>, <code>120ms</code>, <code>0ms</code>, <code>0px</code>. Nút dùng <code>scale(0.98)</code>. Hộp thoại đóng dùng <code>--dur-exit-base</code> và <code>--ease-in</code> (kể cả trễ <code>visibility</code>), mở dùng <code>--dur-base</code> và <code>--ease-out</code>. Ở <code>.card</code> điền <code>5</code> vào <code>min()</code>. Trong JS điền <code>150</code> và <code>300</code>.</p></details>
+<details><summary>Mở khi đã thử: bài làm mẫu</summary><p>Lưu mã dưới đây thành tệp <code>.html</code> rồi mở trong trình duyệt để bấm thử.</p><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Thực hành token chuyển động&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --dur-instant: 90ms;
+      --dur-exit-base: 160ms;
+      --dur-base: 220ms;
+      --ease-out: cubic-bezier(0, 0, 0.2, 1);
+      --ease-in: cubic-bezier(0.4, 0, 1, 1);
+      --stagger-step: 30ms;
+      --move-y: 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --dur-instant: 0ms;
+        --dur-exit-base: 100ms;
+        --dur-base: 120ms;
+        --ease-out: ease;
+        --ease-in: ease;
+        --stagger-step: 0ms;
+        --move-y: 0px;
+      }
+    }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: transform var(--dur-instant) var(--ease-out);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .dialog {
+      position: fixed;
+      inset: 20% auto auto 50%;
+      width: min(360px, 90vw);
+      padding: 20px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      visibility: hidden;
+      opacity: 0;
+      transform: translate(-50%, var(--move-y));
+      transition: transform var(--dur-exit-base) var(--ease-in), opacity var(--dur-exit-base) var(--ease-in), visibility 0s linear var(--dur-exit-base);
+    }
+    .dialog[data-open="true"] {
+      visibility: visible;
+      opacity: 1;
+      transform: translate(-50%, 0);
+      transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .card {
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      opacity: 0;
+      transform: translateY(var(--move-y));
+      transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+      transition-delay: calc(min(var(--i, 0), 5) * var(--stagger-step));
+    }
+    .card.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .panel {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      min-height: 44px;
+    }
+    .skeleton {
+      height: 18px;
+      width: 60%;
+      border-radius: 4px;
+      background: #e2e8f0;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="bar"&gt;
+    &lt;button class="btn" id="open-dialog" type="button"&gt;Mở hộp thoại&lt;/button&gt;
+    &lt;button class="btn" id="press-btn" type="button"&gt;Thử bấm (0)&lt;/button&gt;
+    &lt;button class="btn" id="replay-cards" type="button"&gt;Chạy lại 12 thẻ&lt;/button&gt;
+    &lt;button class="btn" id="fetch-fast" type="button"&gt;Tải 80 ms&lt;/button&gt;
+    &lt;button class="btn" id="fetch-medium" type="button"&gt;Tải 220 ms&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="panel" id="fetch-box"&gt;Bấm một nút tải dữ liệu để xem nhịp khung xương.&lt;/div&gt;
+  &lt;div class="grid" id="card-grid"&gt;&lt;/div&gt;
+  &lt;div class="dialog" id="demo-dialog" data-open="false" role="dialog" aria-label="Hộp thoại mẫu"&gt;
+    &lt;p&gt;Hộp thoại mở bằng --dur-base (220 ms) và đóng bằng --dur-exit-base (160 ms).&lt;/p&gt;
+    &lt;button class="btn" id="close-dialog" type="button"&gt;Đóng hộp thoại&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    const dialog = document.getElementById('demo-dialog');
+    const grid = document.getElementById('card-grid');
+    const box = document.getElementById('fetch-box');
+    const pressBtn = document.getElementById('press-btn');
+    let clicks = 0;
+    let activeTimers = [];
+
+    document.getElementById('open-dialog').addEventListener('click', () =&gt; {
+      dialog.dataset.open = 'true';
+    });
+    document.getElementById('close-dialog').addEventListener('click', () =&gt; {
+      dialog.dataset.open = 'false';
+    });
+    pressBtn.addEventListener('click', () =&gt; {
+      clicks += 1;
+      pressBtn.textContent = `Thử bấm (${clicks})`;
+    });
+
+    function renderCards() {
+      grid.innerHTML = '';
+      const cards = [];
+      for (let i = 0; i &lt; 12; i += 1) {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.textContent = `Thẻ ${i + 1}`;
+        el.style.setProperty('--i', String(i));
+        grid.appendChild(el);
+        cards.push(el);
+      }
+      requestAnimationFrame(() =&gt; {
+        requestAnimationFrame(() =&gt; {
+          cards.forEach((el) =&gt; el.classList.add('is-in'));
+        });
+      });
+    }
+    document.getElementById('replay-cards').addEventListener('click', renderCards);
+    renderCards();
+
+    function mockFetch(ms) {
+      return new Promise((resolve) =&gt; {
+        const id = setTimeout(() =&gt; resolve(`Dữ liệu đã về sau ${ms} ms.`), ms);
+        activeTimers.push(id);
+      });
+    }
+
+    async function loadData(delayMs) {
+      activeTimers.forEach(clearTimeout);
+      activeTimers = [];
+      let shownAt = 0;
+      const gate = setTimeout(() =&gt; {
+        shownAt = Date.now();
+        box.innerHTML = '&lt;div class="skeleton" aria-label="Đang tải"&gt;&lt;/div&gt;';
+      }, 150);
+      activeTimers.push(gate);
+      const text = await mockFetch(delayMs);
+      clearTimeout(gate);
+      const hold = shownAt ? Math.max(0, 300 - (Date.now() - shownAt)) : 0;
+      const finish = setTimeout(() =&gt; {
+        box.textContent = shownAt ? `${text} Khung xương đã giữ đủ 300 ms.` : `${text} Bỏ qua khung xương nên không nháy.`;
+      }, hold);
+      activeTimers.push(finish);
+    }
+
+    document.getElementById('fetch-fast').addEventListener('click', () =&gt; loadData(80));
+    document.getElementById('fetch-medium').addEventListener('click', () =&gt; loadData(220));
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></details>
+
+<details><summary>Số đo cho người tò mò</summary>
+<p>Quãng đường đi được của cubic-bezier trong chuyển cảnh 240 ms:</p>
+<div class="out">Quãng đường đi được trong chuyển cảnh 240 ms (cubic-bezier):
+đường cong     ở 60 ms (25%)  ở 120 ms (50%)  ở 180 ms (75%)  vai trò
+linear                 25,0%           50,0%           75,0%  tốc độ đều
+css ease-out           37,8%           68,5%           90,7%  từ khoá CSS mặc định
+--ease-out             57,8%           83,9%           96,4%  Material pha vào
+--ease-in               9,9%           32,5%           63,0%  Material pha ra
+--ease-in-out          23,7%           77,6%           95,9%  Material đổi chỗ</div>
+<p>Số khung hình và thời gian dừng của danh sách:</p>
+<div class="out">Số khung hình tương ứng với thời lượng (60 Hz là 16,67 ms, 120 Hz là 8,33 ms):
+phản hồi nhỏ (bấm nút)     100 ms:  6 khung ở 60 Hz, 12 khung ở 120 Hz
+lớp phủ vừa (modal, menu)  200 ms: 12 khung ở 60 Hz, 24 khung ở 120 Hz
+bảng lớn (ngăn kéo, sheet) 280 ms: 17 khung ở 60 Hz, 34 khung ở 120 Hz
+
+Tổng thời gian tới khi thẻ cuối đứng yên (mỗi thẻ chạy 220 ms):
+cách dàn nhịp                6 thẻ     12 thẻ     24 thẻ
+bước 60 ms không trần       520 ms     880 ms    1600 ms
+bước 30 ms không trần       370 ms     550 ms     910 ms
+bước 30 ms, trần 150 ms     370 ms     370 ms     370 ms</div>
+</details>
+
+<h3>Đi làm: câu hỏi hay gặp</h3>
+<ul>
+<li><strong>Designer hoặc PM hỏi:</strong> "Cho mọi khối bay từ hai bên vào được không?"<br><strong>Trả lời tốt:</strong> Giữ một khoảnh khắc chính và chặn trần stagger quanh 150 ms để không đứt mạch đọc hay bắt người dùng chờ bấm.</li>
+<li><strong>Reviewer hỏi:</strong> "Sao một modal lại cần hai thời lượng cho mở và đóng?"<br><strong>Trả lời tốt:</strong> Mở cần khoảng 220 ms với <code>--ease-out</code> để thấy điểm xuất phát. Đóng giữ 160 ms bằng <code>--dur-exit-base</code> và <code>--ease-in</code> để đóng gọn ngay.</li>
+<li><strong>Phỏng vấn hỏi:</strong> "Lò xo hay cubic-bezier?"<br><strong>Trả lời tốt:</strong> Lò xo cho cử chỉ kéo vuốt giữ vận tốc tay và chặn giữa chừng, còn token cubic-bezier CSS hợp với cú bấm thường ngày.</li>
+</ul>
+<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> "Let us set modal enter to 220 ms with our --ease-out token (0, 0, 0.2, 1), exit to 160 ms --ease-in, cap list stagger at 150 ms, and fall back to a 120 ms opacity fade under reduced motion."</p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">duration</span><span class="v">Thời lượng tính bằng ms, từ 100 tới 300 ms cho UI.</span></div>
+  <div class="kv"><span class="k">easing</span><span class="v">Đường cong tốc độ viết bằng cubic-bezier.</span></div>
+  <div class="kv"><span class="k">ease-out</span><span class="v">Nhanh đầu và dừng êm, mặc định cho pha vào.</span></div>
+  <div class="kv"><span class="k">ease-in</span><span class="v">Tăng tốc rời đi, mặc định cho pha ra.</span></div>
+  <div class="kv"><span class="k">spring</span><span class="v">Lò xo vật lý giữ vận tốc cho kéo vuốt.</span></div>
+  <div class="kv"><span class="k">choreography</span><span class="v">Thứ tự và hướng quanh một khoảnh khắc chính.</span></div>
+  <div class="kv"><span class="k">stagger</span><span class="v">Lệch nhịp 20–40 ms giữa các thẻ, chặn trần 150 ms.</span></div>
+  <div class="kv"><span class="k">skeleton delay</span><span class="v">Ngưỡng chờ 150–200 ms trước khi hiện khung xương.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Chỉ động để trả lời từ đâu tới, đang làm gì hoặc xong chưa. Thời lượng giữ 100 tới 300 ms, pha ra bằng 70% tới 80% pha vào.</li>
+<li>Vào dùng <code>ease-out</code>, ra <code>ease-in</code>, đổi chỗ trên màn hình <code>ease-in-out</code>. Tránh <code>linear</code> cho đổi vị trí, dành lò xo cho kéo vuốt.</li>
+<li>Chọn một khoảnh khắc chính, chặn trần stagger quanh 150 ms. Phản hồi bấm dưới 100 ms. Chờ 150 tới 200 ms trước khi hiện khung xương.</li>
+<li>Giữ 0 ms cho thao tác lặp tần suất cao và gom token cùng <code>prefers-reduced-motion</code> vào CSS.</li>
+</ul>
+<p><strong>Tài liệu tham khảo:</strong> Material Design 3, Motion (<code>m3.material.io</code>), Apple HIG, Motion (<code>developer.apple.com</code>), Nielsen Norman Group, Response Time Limits (<code>nngroup.com</code>), MDN, easing-function và prefers-reduced-motion (<code>developer.mozilla.org</code>), W3C WCAG 2.2, 2.3.3 (<code>w3.org</code>), web.dev, Animations (<code>web.dev</code>).</p>
+
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-8-lab-giat-thanh-muot" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.8: Lab biến trang giật thành mượt</span><span class="lc-sub">Sửa năm lỗi chuyển động và hiệu năng thật trên một trang</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

@@ -1,0 +1,663 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.4</span>
+<h2>Small responses to a touch</h2>
+<p class="lead">By the end of this lesson you will have a hand-typed reading card with an instant press-in button, a gliding switch, a self-drawing checkmark, and a bouncy heart button. You will also prevent sticky hover on phones and explain each timing choice in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/mau.html" target="_blank" rel="noopener">the lesson model</a> and test every control, then click the replay button below. Keep DevTools closed and jot down your guesses for three questions:</p>
+<ol>
+  <li>When you hold down the save button, roughly how many pixels does it dip downward, and at peak bounce, roughly what percentage larger than its resting size does the heart grow?</li>
+  <li>Order three motions from shortest to longest by eye: the checkmark stroke, the switch slide, and the heart ring fade.</li>
+  <li>Move your pointer slowly over the first checklist row to see where it turns into a hand. What minimum height in pixels do you guess each tap target has?</li>
+</ol>
+
+<h3>Taking the model apart into layers</h3>
+<p>Tactile polish comes from five small layers working together:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Instant press-in</span><span class="lz-d">Confirms the tap under your finger right away without shifting sibling buttons.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Gliding switch</span><span class="lz-d">Slides the knob along the track, widens slightly while held, and shifts colour.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Drawn checkmark</span><span class="lz-d">Gives the box a quiet dip while drawing the tick in one continuous stroke.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Bounce and ripple</span><span class="lz-d">Pops the heart with a fading ring and blooms a ripple right where you tapped.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5</span><span class="lz-t">Touch and restraint</span><span class="lz-d">Expands finger targets, blocks sticky hover on phones, and honours reduced motion.</span></div>
+</div>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it locally. It includes light and dark tokens, card markup, SVG icons, and a filmstrip preview; type inside <code>/* Your code starts here */</code> and <code>/* Your script starts here */</code>. Need a syntax refresher? See <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">transitions and animations</a>.</p>
+
+<h3>Step 1: Under-100 ms press-in response</h3>
+<p>When a button waits even a brief beat, your hand feels like the tap missed. Interaction practice treats under 100 ms as feeling instant, like pressing a mechanical key: it dips the moment you push and rebounds softly when you let go.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-1.webp" width="920" height="690" loading="lazy" alt="Reading card with the primary button wired up and a five-frame filmstrip showing the button pressing downward with an arrow"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.btn-save</code>, fill in the two <code>transition</code> durations for transform and background colour (using the curve from Lesson 4.2). On <code>.btn-save:active</code>, fill in <code>translateY</code> and <code>scale</code> for a light dip, then shorten <code>transition-duration</code> for the press-down.</p>
+<pre><code>.btn-save {
+  transition: transform ___ cubic-bezier(0.2, 0.8, 0.2, 1), background-color ___ ease;
+}
+
+.btn-save:active {
+  transform: translateY(___) scale(___);
+  background-color: var(--accent-press);
+  transition-duration: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> holding the primary button sinks and darkens it right away without nudging sibling buttons, and releasing springs it back smoothly.</p>
+<details><summary>Hint 1: a question back</summary><p>The instant your finger lands, should the button move right away or wait a beat? Does the release need to be as hurried as the press?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep press-down below the instant-feel threshold while letting release and colour fade feel slightly softer. Nudge downward very gently and shrink just under full size so text stays crisp.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>180ms</code> and <code>140ms</code> on <code>.btn-save</code>, then <code>1px</code>, <code>0.97</code>, and <code>80ms</code> on <code>.btn-save:active</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>  .btn-save {
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 140ms ease;
+  }
+
+  .btn-save:active {
+    transform: translateY(1px) scale(0.97); /* subtle physical press without shifting layout */
+    background-color: var(--accent-press);
+    transition-duration: 80ms; /* stays under 100 ms so the press feels instant */
+  }</code></pre>
+<p>An 80 ms press stays under 100 ms for instant feel, while 180 ms gives a calm rebound.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise <code>transition-duration</code> on <code>:active</code> to <code>1500ms</code> and tap quickly. By the time your finger lifts, the button has barely sunk about a quarter of the way, making it feel sluggish. Restore the original value afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing <code>transition: all</code> or changing <code>padding</code> on press.</strong> Changing <code>padding</code> jostles the whole button row; stick to <code>transform</code> (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">cheap vs expensive properties</a>).</p></div>
+
+<h3>Step 2: A toggle switch that glides and yields</h3>
+<p>A satisfying switch behaves like a wooden window latch: pushing your thumb glides the knob along the groove instead of teleporting it. Widening the knob slightly while held adds a quiet tactile yield before it clicks across.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-2.webp" width="920" height="690" loading="lazy" alt="Toggle switch turned green with its white knob resting on the right and five fading knob frames gliding across the filmstrip"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Check the width, border, and padding of <code>.sw-track</code> along with the size of <code>.sw-knob</code> in your starter file. Fill in the slide duration on <code>.sw-knob</code>, set the checked <code>background-color</code> and <code>translateX</code>, then widen <code>width</code> while held and pull back checked <code>translateX</code> so the right edge never hits the rim.</p>
+<pre><code>.sw-track {
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.sw-knob {
+  transition: transform ___ cubic-bezier(0.34, 1.35, 0.64, 1), width 120ms ease;
+}
+
+.sw-input:checked + .sw-track {
+  background-color: ___;
+}
+
+.sw-input:checked + .sw-track .sw-knob {
+  transform: translateX(___);
+}
+
+.sw-wrap:active .sw-knob {
+  width: ___;
+}
+
+.sw-wrap:active .sw-input:checked + .sw-track .sw-knob {
+  transform: translateX(___);
+}</code></pre>
+<p><strong>You got it when:</strong> the pre-checked switch turns deep green with its white knob resting on the right with equal gaps on both sides; holding widens the knob gently without closing the right gap.</p>
+<details><summary>Hint 1: a question back</summary><p>With <code>box-sizing: border-box</code>, how wide is the inner track once you subtract both borders and side paddings, and how far must the knob slide to meet the right padding cleanly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Subtract both side borders and paddings from the track width for the true inner channel, then subtract the resting and widened knob widths for the two travel values. Keep the glide smooth without lagging, and reuse the starter accent token.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>220ms</code>, <code>var(--accent)</code>, <code>18px</code>, <code>26px</code>, and <code>14px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>  .sw-track {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .sw-knob {
+    transition: transform 220ms cubic-bezier(0.34, 1.35, 0.64, 1), width 120ms ease;
+  }
+
+  .sw-input:checked + .sw-track {
+    background-color: var(--accent);
+  }
+
+  .sw-input:checked + .sw-track .sw-knob {
+    transform: translateX(18px); /* 48px track - 2px border - 6px padding - 22px knob */
+  }
+
+  .sw-wrap:active .sw-knob {
+    width: 26px; /* expands 4px under finger pressure */
+  }
+
+  .sw-wrap:active .sw-input:checked + .sw-track .sw-knob {
+    transform: translateX(14px); /* keeps right edge pinned inside the 3px padding */
+  }</code></pre>
+<p>A 48 px track minus 2 px of border and 6 px of padding leaves a 40 px inner channel, so a 22 px knob travels 18 px and pulls back to 14 px when widened to 26 px.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> remove the final rule and hold the switch while it is on. The knob stretches all the way to the outer edge of the track, erasing the right gap. Restore it afterward.</p>
+
+<h3>Step 3: An SVG checkmark that draws itself</h3>
+<p>Instead of popping in all at once, drawing the tick from its short tail to its tall tip feels like pulling a pen across paper. In SVG, set <code>stroke-dasharray</code> and <code>stroke-dashoffset</code> slightly longer than the real stroke so it starts hidden, then pull the offset to its floor when checked.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-3.webp" width="920" height="690" loading="lazy" alt="First checklist box filled green with a crisp white checkmark and a five-frame filmstrip showing the stroke drawing progressively"></p>
+<p><strong>Try it first</strong> for about 8 minutes. The <code>.ck-tick</code> path measures about 16.3 units long. Fill in <code>stroke-dasharray</code>, the unchecked <code>stroke-dashoffset</code>, the draw <code>transition</code> duration, and the checked offset on <code>.ck-tick</code>.</p>
+<pre><code>@keyframes box-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ck-box {
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ck-tick {
+  stroke-dasharray: ___;
+  stroke-dashoffset: ___;
+  transition: stroke-dashoffset ___ cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ck-input:checked + .ck-box {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  animation: box-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ck-input:checked + .ck-box .ck-tick {
+  stroke-dashoffset: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 6.2 and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">transitions and animations</a>:</strong> <code>&lt;path d="M … L …"&gt;</code> and <code>viewBox</code> draw the checkmark geometry; <code>@keyframes</code> defines percentage motion stops so the box gives a quick dip when checked.</p></div>
+<p><strong>You got it when:</strong> the first row shows a green box with a white tick instead of Step 2's blank square; clicking the second row fills the box green and draws one smooth stroke from left to right.</p>
+<details><summary>Hint 1: a question back</summary><p>If a single dash longer than the tick is shifted off the path, how much shows? What offset brings the full stroke into view?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a whole number right above the true path length for both dash length and initial offset, then pull the offset to its floor when checked. Keep the draw duration crisp enough to read as a single pen stroke without dragging.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>18</code>, <code>18</code>, <code>180ms</code>, and <code>0</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>  @keyframes box-pop {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .ck-box {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ck-tick {
+    stroke-dasharray: 18; /* slightly longer than exact path length 16.29 */
+    stroke-dashoffset: 18;
+    transition: stroke-dashoffset 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ck-input:checked + .ck-box {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    animation: box-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ck-input:checked + .ck-box .ck-tick {
+    stroke-dashoffset: 0;
+  }</code></pre>
+<p>Exact length is 16.29 units, so 18 hides the stroke cleanly when off and lets the stroke finish slightly before the transition timer ends.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>stroke-dasharray</code> to <code>5</code>. The tick splits into two separate dashes. Restore the number you filled in afterward.</p>
+
+<h3>Step 4: Heart bounce and expanding ring</h3>
+<p>A like action carries emotion, so it can reply more playfully than a switch, like a drop hitting a teacup: the centre rebounds slightly before settling, while one thin ring spreads and fades. The accompanying script wires up the click state and blooms a self-cleaning ripple where you tap the save button.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-4.webp" width="920" height="690" loading="lazy" alt="All four filmstrip tiles active, with the fourth tile showing five heart bounce frames and expanding concentric rings"></p>
+<p><strong>Try it first</strong> for about 9 minutes. Inside <code>@keyframes heart-pop</code>, fill in both <code>scale</code> stops for the 35% overshoot peak and the 65% settle dip. Under <code>.is-liked</code>, fill in the two <code>animation</code> durations for the heart bounce and fading ring, then open the provided script below to copy it into <code>/* Your script starts here */</code>.</p>
+<pre><code>@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(___);
+  }
+  65% {
+    transform: scale(___);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ring-burst {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple-out {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.btn-like {
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.btn-like:active {
+  transform: scale(0.96);
+  transition-duration: 80ms;
+}
+
+.btn-like.is-liked {
+  border-color: var(--like);
+  background-color: var(--like-tint);
+  color: var(--like);
+}
+
+.btn-like.is-liked .heart-ico {
+  fill: var(--like);
+  stroke: var(--like);
+  animation: heart-pop ___ cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-like.is-liked .like-ring {
+  animation: ring-burst ___ cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: ripple-out 420ms ease-out forwards;
+}</code></pre>
+<details><summary>Provided script, open to copy</summary>
+<pre class="cho-san"><code>const likeBtn = document.getElementById('like-btn');
+const likeCount = document.getElementById('like-count');
+const saveBtn = document.getElementById('save-btn');
+const saveLabel = saveBtn ? saveBtn.querySelector('.save-label') : null;
+const rippleTimers = new Set();
+
+const clearRipples = () => {
+  rippleTimers.forEach((id) => clearTimeout(id));
+  rippleTimers.clear();
+  document.querySelectorAll('.ripple').forEach((el) => el.remove());
+};
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearRipples();
+});
+window.addEventListener('pagehide', clearRipples);
+
+if (likeBtn && likeCount) {
+  likeBtn.addEventListener('click', () => {
+    const next = likeBtn.getAttribute('aria-pressed') !== 'true';
+    likeBtn.setAttribute('aria-pressed', String(next));
+    likeBtn.classList.toggle('is-liked', next);
+    likeCount.textContent = String(next ? 129 : 128);
+  });
+}
+
+if (saveBtn) {
+  saveBtn.addEventListener('pointerdown', (e) => {
+    const rect = saveBtn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.4;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const dot = document.createElement('span');
+    dot.className = 'ripple';
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+    saveBtn.appendChild(dot);
+    const tid = setTimeout(() => { dot.remove(); rippleTimers.delete(tid); }, 500);
+    rippleTimers.add(tid);
+    dot.addEventListener('animationend', () => { clearTimeout(tid); rippleTimers.delete(tid); dot.remove(); }, { once: true });
+  });
+
+  saveBtn.addEventListener('click', () => {
+    const saved = saveBtn.getAttribute('aria-pressed') !== 'true';
+    saveBtn.setAttribute('aria-pressed', String(saved));
+    if (saveLabel) saveLabel.textContent = saved ? 'Đã lưu vào kệ' : 'Lưu vào kệ đọc';
+  });
+}</code></pre>
+</details>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.3 and <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">DOM and events</a>:</strong> <code>translate(-50%, -50%)</code> centres the ripple on the tap point. <code>currentColor</code> reuses the button's text colour, and <code>pointer-events: none</code> lets taps pass through. <code>aria-pressed</code> announces state to screen readers. The script uses <code>pointerdown</code>, <code>getBoundingClientRect</code>, <code>setTimeout</code>, and <code>visibilitychange</code>; that part is provided for now and taught thoroughly in DOM and events.</p></div>
+<p><strong>You got it when:</strong> clicking the heart fills it red, pops it with a fading ring, and flips 128 to 129; tapping the save button toggles its label while a ripple blooms right under the cursor and removes itself cleanly.</p>
+<details><summary>Hint 1: a question back</summary><p>To feel springy rather than stiff, should the heart snap straight back to resting size after peaking, or dip slightly below full size first?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the overshoot lively while leaving a clear gap beside the counter, then pull slightly below resting size before settling back to 1. Give both the heart pop and the fading ring enough room to read clearly without lingering.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>1.28</code>, <code>0.92</code>, <code>320ms</code>, and <code>380ms</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>  @keyframes heart-pop {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.28);
+    }
+    65% {
+      transform: scale(0.92);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ring-burst {
+    0% {
+      transform: scale(0.4);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ripple-out {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0.32;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+  }
+
+  .btn-like {
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+
+  .btn-like:active {
+    transform: scale(0.96);
+    transition-duration: 80ms;
+  }
+
+  .btn-like.is-liked {
+    border-color: var(--like);
+    background-color: var(--like-tint);
+    color: var(--like);
+  }
+
+  .btn-like.is-liked .heart-ico {
+    fill: var(--like);
+    stroke: var(--like);
+    animation: heart-pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-like.is-liked .like-ring {
+    animation: ring-burst 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    pointer-events: none;
+    animation: ripple-out 420ms ease-out forwards;
+  }</code></pre>
+<pre><code>  const likeBtn = document.getElementById('like-btn');
+  const likeCount = document.getElementById('like-count');
+  const saveBtn = document.getElementById('save-btn');
+  const saveLabel = saveBtn ? saveBtn.querySelector('.save-label') : null;
+  const rippleTimers = new Set();
+
+  const clearRipples = () => {
+    rippleTimers.forEach((id) => clearTimeout(id));
+    rippleTimers.clear();
+    document.querySelectorAll('.ripple').forEach((el) => el.remove());
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearRipples();
+  });
+  window.addEventListener('pagehide', clearRipples);
+
+  if (likeBtn && likeCount) {
+    likeBtn.addEventListener('click', () => {
+      const next = likeBtn.getAttribute('aria-pressed') !== 'true';
+      likeBtn.setAttribute('aria-pressed', String(next));
+      likeBtn.classList.toggle('is-liked', next);
+      likeCount.textContent = String(next ? 129 : 128);
+    });
+  }
+
+  if (saveBtn) {
+    saveBtn.addEventListener('pointerdown', (e) => {
+      const rect = saveBtn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.4;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const dot = document.createElement('span');
+      dot.className = 'ripple';
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+      saveBtn.appendChild(dot);
+      const tid = setTimeout(() => { dot.remove(); rippleTimers.delete(tid); }, 500);
+      rippleTimers.add(tid);
+      dot.addEventListener('animationend', () => { clearTimeout(tid); rippleTimers.delete(tid); dot.remove(); }, { once: true });
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const saved = saveBtn.getAttribute('aria-pressed') !== 'true';
+      saveBtn.setAttribute('aria-pressed', String(saved));
+      if (saveLabel) saveLabel.textContent = saved ? 'Đã lưu vào kệ' : 'Lưu vào kệ đọc';
+    });
+  }</code></pre>
+<p>Every ripple span and timer clears on animation end, tab hide, or page unload.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise the <code>35%</code> frame of <code>heart-pop</code> to <code>1.9</code>. The heart swells nearly to double size, cutting the gap to the 129 counter by more than half. Restore the number you filled in afterward.</p>
+
+<h3>Step 5: Touch has no hover</h3>
+<p>A mouse pointer is like a pen tip hovering over paper before touching down, whereas a finger on a phone lands straight on the glass. Mice can preview hover styles in midair, while touchscreens need fingertip-sized hit areas and must never leave a hover border stuck after you lift your finger.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-5.webp" width="920" height="720" loading="lazy" alt="Completed card with comfortable finger-sized rows and buttons matching the finished model"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Increase <code>min-height</code> on all five interactive targets so they fit a fingertip comfortably. Then fill in the <code>@media</code> condition so every <code>:hover</code> rule runs only on devices with real hover.</p>
+<pre><code>.btn-save,
+.btn-like,
+.btn-ghost,
+.sw-wrap,
+.ck-item {
+  min-height: ___;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: ___) and (pointer: fine) {
+  .btn-save:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .btn-like:hover {
+    border-color: var(--like);
+    color: var(--like);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--surface-soft);
+    color: var(--ink);
+  }
+
+  .sw-wrap:hover .sw-track {
+    border-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-save,
+  .btn-like,
+  .sw-track,
+  .sw-knob,
+  .ck-box,
+  .ck-tick {
+    transition-duration: 0.01ms;
+  }
+
+  .btn-like.is-liked .heart-ico,
+  .btn-like.is-liked .like-ring,
+  .ck-input:checked + .ck-box {
+    animation: none;
+  }
+
+  .ripple {
+    display: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 4.7 and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">adaptive motion</a>:</strong> <code>touch-action: manipulation</code> skips the double-tap zoom delay on phones. <code>-webkit-tap-highlight-color: transparent</code> hides the default tap flash under your finger. The <code>prefers-reduced-motion: reduce</code> block collapses transitions and disables animations when the user enables reduced motion, while keeping instant colour updates.</p></div>
+<p><strong>You got it when:</strong> the rows and buttons look visibly taller than Step 4; hovering with a mouse darkens the save button and tints the heart border red, while tapping the heart twice in touch simulation (like, then unlike) returns its border to neutral grey.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does unguarded <code>:hover</code> stick on a phone after your finger lifts? Which hardware feature query tells the browser that a pointer can actually hover?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the standard fingertip target floor for minimum height across all five controls. The media query checks whether the primary pointer has real hover capability.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>44px</code> and <code>hover</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>  .btn-save,
+  .btn-like,
+  .btn-ghost,
+  .sw-wrap,
+  .ck-item {
+    min-height: 44px;
+    touch-action: manipulation; /* removes double-tap zoom delay */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-save:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-like:hover {
+      border-color: var(--like);
+      color: var(--like);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .sw-wrap:hover .sw-track {
+      border-color: var(--accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-save,
+    .btn-like,
+    .sw-track,
+    .sw-knob,
+    .ck-box,
+    .ck-tick {
+      transition-duration: 0.01ms;
+    }
+
+    .btn-like.is-liked .heart-ico,
+    .btn-like.is-liked .like-ring,
+    .ck-input:checked + .ck-box {
+      animation: none;
+    }
+
+    .ripple {
+      display: none;
+    }
+  }</code></pre>
+<p>Pairing <code>hover: hover</code> with <code>pointer: fine</code> keeps phones from latching hover colours after release.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> temporarily remove the <code>@media</code> wrapper around the <code>:hover</code> rules (both the opening line and its closing <code>}</code>), then tap the like button twice in DevTools touch mode. The red hover border stays stuck after release. Restore the wrapper afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: stripping <code>:focus-visible</code> with <code>outline: none</code>.</strong> Keyboard Tab users lose track of focus completely; keep <code>:focus-visible</code> as in the starter file (see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y" target="_blank" rel="noopener">target size and focus</a>).</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho.html?lang=en" target="_blank" rel="noopener">Open the interactive lab to tune sliders and run the grader</a></span>
+    <span class="lc-sub">Tune six timing sliders, test sticky hover, hunt seven bugs, and grade your code.</span>
+  </span>
+</div>
+<p>Compare your three guesses against the real measurements:</p>
+<ol>
+  <li><strong>Guess 1:</strong> the save button dips 1 px (scaling to 0.97); peak heart bounce reaches 1.28x, which is 28 % above resting size.</li>
+  <li><strong>Guess 2:</strong> shortest to longest is checkmark (180 ms), switch (220 ms), and heart ring (380 ms).</li>
+  <li><strong>Guess 3:</strong> every touch target has a 44 px minimum height.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Measured value</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Save button</td><td><code>80ms</code> press, <code>180ms</code> release, <code>scale(0.97)</code></td><td>Press stays under 100 ms for instant feel; release is softer.</td></tr>
+    <tr><td>Switch glide</td><td><code>220ms</code>, <code>18px</code> (held <code>14px</code>)</td><td>40 px inner channel minus 22 px knob gives 18 px of clean travel.</td></tr>
+    <tr><td>SVG checkmark</td><td><code>180ms</code>, <code>dasharray: 18</code></td><td>True path length is 16.29, so 18 hides it cleanly.</td></tr>
+    <tr><td>Heart and ring</td><td><code>320ms</code> (<code>1.28</code>), ring <code>380ms</code></td><td>Lively without crowding 129; ring trails 60 ms past heart.</td></tr>
+    <tr><td>Touch target</td><td><code>44px</code></td><td>Fits fingertips on mobile screens and reduces mis-taps.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Save button press-in: 80 ms (under the 100 ms threshold), scale 0.97, releasing over 180 ms.
+Toggle switch: 48 px track (1 px border and 3 px padding on each side, 40 px inner channel); the knob travels 18 px at rest and 14 px while held (widened to 26 px), running over 220 ms.
+SVG checkmark: exact stroke length is 16.29 units; stroke-dasharray is set to 18 and draws over 180 ms.
+Like button: the heart peaks at 1.28x over 320 ms, and the outer ring finishes in 380 ms.
+Minimum touch target: 44 px on every primary interactive control.
+Save button text contrast: 7.92:1 in light mode, 7.54:1 in dark mode; liked text on its tinted background reaches 4.99:1 in light mode and 5.25:1 in dark mode (all above WCAG AA).</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/xau.html" target="_blank" rel="noopener">the ugly version</a> and spend five minutes hunting seven mistakes, or click them in section 2 of the interactive lab.</p>
+<details>
+  <summary>Open after looking: all 7 bugs explained</summary>
+  <ol>
+    <li>The save button uses <code>650ms linear</code> and grows <code>padding</code> on press, feeling sluggish and shifting the row.</li>
+    <li>The switch sets <code>transition: none</code> so the knob teleports and sits flush against the border.</li>
+    <li>The first checklist row is only 24 px tall, far too cramped for a thumb.</li>
+    <li>The second checklist row sets <code>stroke-dasharray: 4</code>, breaking the tick into separate dashes.</li>
+    <li>The like button blows the heart up to 1.85x over 1.1 seconds, crowding close to the counter.</li>
+    <li>The copy-link button uses unguarded <code>:hover</code> that sticks on phones and strips keyboard <code>outline</code>.</li>
+    <li>The top badge blinks endlessly and ignores <code>prefers-reduced-motion</code>.</li>
+  </ol>
+</details>
+
+<h3>Grade your work and check the solution</h3>
+<p>Paste your HTML into section 3 of <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho.html?lang=en" target="_blank" rel="noopener">the interactive lab</a> to run the isolated grader and check the overlay at 390 px and 720 px. Fix any failing items first, then open <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/loi-giai.html" target="_blank" rel="noopener">the full solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (35 minutes, by hand without AI): give the responses your own feel</strong></p>
+  <p>Adapt the card to a topic you enjoy and change at least three decisions while passing all 7 of 7 checks:</p>
+  <ul>
+    <li><strong>Keep for the grader:</strong> Keep the <code>id</code> attributes (<code>like-btn</code>, <code>like-count</code>, <code>save-btn</code>), the <code>.save-label</code> span, the control class names from the starter file, and the tap-point <code>.ripple</code> on the save button. Any effect you drop must be something the grader does not measure.</li>
+    <li><strong>Passing ranges:</strong> The save button presses down in 30 to 100 ms. The switch glides over 120 to 300 ms, and the knob travels 14 to 18 px on the 48 px track. The checkmark keeps <code>stroke-dasharray</code> between 17 and 30 and draws over 100 to 300 ms. The heart peaks between 1.12x and 1.45x over 180 to 450 ms, while its ring fades over 150 to 650 ms. Every touch target stays at least 44 px tall.</li>
+    <li><strong>Free to customize:</strong> You can freely adjust the light and dark palette (keeping AA contrast), <code>cubic-bezier</code> curves, copy, and release speed.</li>
+  </ul>
+  <p><strong>Done when:</strong> your file scores 7 of 7 in the grader, works cleanly in light and dark modes at 390 px, and has a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What you chose:</strong> three numbers or colours you changed.</li>
+    <li><strong>Why:</strong> the physical feel you aimed for.</li>
+    <li><strong>What you dropped:</strong> one effect you tried and cut.</li>
+  </ol>
+  <p>Example journal:</p>
+  <ol>
+    <li>I turned the card into a coffee brew note with a deep roast accent, tightened save press-in to 60 ms, and softened switch glide to 260 ms.</li>
+    <li>To my eye, 60 ms clicks like a brew timer, while 260 ms matches the slow pace of a morning recipe.</li>
+    <li>I tried spinning the checkmark 360 degrees on check, but it felt dizzying across three quick ticks, so I cut it.</li>
+  </ol>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When you build small touch responses like button presses, switches, or like buttons, how do you choose timing and handle touchscreens?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "From what I tried in this exercise, I keep press-down at 80 ms on <code>transform</code> so taps feel instant under 100 ms without layout shifts, and set travel motions like switches or SVG checkmarks around 180 to 220 ms so the eye can follow them. The main trade-off is capping the heart bounce at 1.28x so it stays clear of the counter next to it. On touchscreens I enforce 44 px targets, guard hover inside <code>@media (hover: hover)</code> so borders do not stick, and honour <code>prefers-reduced-motion</code> with instant colour updates."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">micro-interaction</span><span class="v">A brief motion paired with one small user action.</span></div>
+  <div class="kv"><span class="k">perceived immediacy</span><span class="v">The roughly 100 ms threshold below which a reply feels instant.</span></div>
+  <div class="kv"><span class="k">stroke-dasharray / dashoffset</span><span class="v">SVG properties that animate a line drawing itself along a path.</span></div>
+  <div class="kv"><span class="k">sticky hover</span><span class="v">A :hover state that stays latched on touchscreens after lifting your finger.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">An OS query signalling that animations should be shortened or removed.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Keep press-in under 100 ms on <code>transform</code> so taps feel immediate without layout shifts.</li>
+  <li>Give switches, checkmarks, and like buttons distinct rhythms, and always clean up spawned ripple nodes.</li>
+  <li>Touch has no hover: enforce 44 px targets, wrap <code>:hover</code> in <code>@media (hover: hover)</code>, and honour <code>prefers-reduced-motion</code>.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): @media hover</span><span class="lc-sub">Distinguishing hover-capable pointers from touchscreens</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org): Target Size</span><span class="lc-sub">Official guidance behind 44 px touch targets</span></span>
+</a>

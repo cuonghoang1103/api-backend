@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1040x800">
+<title>Góc đọc sách cuối tuần</title>
+<style>
+  :root {
+    --page-bg: #f4f2ec;
+    --page-ink: #222624;
+    --page-muted: #5d6460;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #0e1211;
+      --page-ink: #dce3df;
+      --page-muted: #939f99;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--page-ink);
+    font: 400 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 24px 40px;
+  }
+
+  .page-head {
+    margin: 0 0 24px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.2vw, 30px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+  }
+
+  .page-sub {
+    margin: 0;
+    color: var(--page-muted);
+    max-width: 60ch;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .stage {
+    padding: 16px;
+    border-radius: 28px;
+    display: flex;
+  }
+
+  .stage-light {
+    background: #e9e6dc;
+  }
+
+  .stage-dark {
+    background: #111514;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #b4b4ac;
+    overflow: hidden;
+  }
+
+  .cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #efe5cf;
+  }
+
+  .cover svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cover-text {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+    color: #ffffff;
+  }
+
+  .cover-kicker {
+    margin: 0 0 4px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #e3ebe6;
+  }
+
+  .cover-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.28;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .excerpt {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.62;
+  }
+
+  .note-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+
+  .note-label {
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 550;
+  }
+
+  .note-value {
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .meta {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    background: #6d9e8b;
+    color: #ffffff;
+    transition: background-color 140ms ease;
+  }
+
+  /* Starting state: low-contrast light card, raw inverted dark card, washed-out secondary text */
+  .card-light {
+    background: #e4e4de;
+    color: #7a827e;
+    border-color: #b4b4ac;
+  }
+
+  .card-light .note-box {
+    background: #dadad2;
+  }
+
+  .card-light .meta,
+  .card-light .note-label {
+    color: #99a19d;
+  }
+
+  .card-dark {
+    background: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+
+  .card-dark .note-box {
+    background: #0c0c0c;
+    box-shadow: 0 12px 24px #000000;
+  }
+
+  .card-dark .meta,
+  .card-dark .note-label {
+    color: #525a56;
+  }
+
+  @media (max-width: 760px) {
+    .page {
+      padding: 24px 16px 32px;
+    }
+
+    .pair {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .stage {
+      padding: 12px;
+      border-radius: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+  }
+
+  /* Your code starts here */
+
+  /* Step 1: warm light surface, deep charcoal ink, recessed note, and light button */
+  .card-light {
+    background: #fdfcf9;
+    color: #1b211e;
+    border-color: #d6d4ca;
+  }
+
+  .card-light .note-box {
+    background: #f2f0e8;
+  }
+
+  .card-light .btn {
+    background: #0f6b52;
+    color: #ffffff;
+  }
+
+  .card-light .btn:hover {
+    background: #0b5642;
+  }
+
+  .card-light .btn:focus-visible {
+    outline: 3px solid #0f6b52;
+    outline-offset: 2px;
+  }
+
+  /* Step 2: layered dark charcoal surfaces, soft ink, and bright mint dark-mode button */
+  .card-dark {
+    background: #1b211f;
+    color: #e6ece8;
+    border-color: #323c38;
+  }
+
+  .card-dark .note-box {
+    background: #252d2a;
+    box-shadow: none;
+  }
+
+  .card-dark .btn {
+    background: #68cfa9;
+    color: #0d1f18;
+  }
+
+  .card-dark .btn:hover {
+    background: #7fdab8;
+  }
+
+  .card-dark .btn:focus-visible {
+    outline: 3px solid #68cfa9;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>Góc đọc sách cuối tuần</h1>
+      <p class="page-sub">Hai địa chỉ yên tĩnh gần hồ Hoàn Kiếm, xem cạnh nhau ở nền sáng và nền tối để đọc dễ chịu vào mọi giờ trong ngày.</p>
+    </header>
+
+    <section class="pair" aria-label="Hai bản sáng và tối">
+      <div class="stage stage-light">
+        <article class="card card-light">
+          <div class="cover">
+            <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="480" height="300" fill="#ddeae4"/>
+              <circle cx="386" cy="64" r="34" fill="#f8e9be"/>
+              <path d="M0 116 L480 116 L480 300 L0 300 Z" fill="#efe5cf"/>
+              <path d="M0 104 L480 104 L480 126 L0 126 Z" fill="#c5785b"/>
+              <path d="M18 104 L52 72 L428 72 L462 104 Z" fill="#d38a6d"/>
+              <rect x="64" y="142" width="132" height="118" rx="6" fill="#d8ccb4"/>
+              <rect x="74" y="152" width="52" height="98" rx="3" fill="#6f8e7d"/>
+              <rect x="134" y="152" width="52" height="98" rx="3" fill="#6f8e7d"/>
+              <line x1="82" y1="176" x2="118" y2="176" stroke="#b9d0c2" stroke-width="3"/>
+              <line x1="82" y1="198" x2="118" y2="198" stroke="#b9d0c2" stroke-width="3"/>
+              <line x1="82" y1="220" x2="118" y2="220" stroke="#b9d0c2" stroke-width="3"/>
+              <line x1="142" y1="176" x2="178" y2="176" stroke="#b9d0c2" stroke-width="3"/>
+              <line x1="142" y1="198" x2="178" y2="198" stroke="#b9d0c2" stroke-width="3"/>
+              <line x1="142" y1="220" x2="178" y2="220" stroke="#b9d0c2" stroke-width="3"/>
+              <path d="M256 196 A66 66 0 0 1 388 196 L388 270 L256 270 Z" fill="#e5d9bf"/>
+              <path d="M270 198 A52 52 0 0 1 374 198 L374 264 L270 264 Z" fill="#f5eedc"/>
+              <rect x="286" y="218" width="18" height="42" rx="2" fill="#8fa898"/>
+              <rect x="308" y="208" width="20" height="52" rx="2" fill="#c9896b"/>
+              <rect x="332" y="224" width="16" height="36" rx="2" fill="#7c9888"/>
+              <rect x="0" y="264" width="480" height="36" fill="#f5eedc"/>
+              <circle cx="48" cy="242" r="24" fill="#88a493"/>
+              <circle cx="76" cy="252" r="18" fill="#6f8e7d"/>
+            </svg>
+            <div class="cover-text">
+              <p class="cover-kicker">Phố Đinh Lễ · 6 phút đọc</p>
+              <h2 class="cover-title">Tiệm sách cũ tầng hai sau tán bàng</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="excerpt">Cầu thang gỗ hẹp dẫn lên gian phòng nhỏ, nơi những cuốn sách dịch in từ thập niên chín mươi xếp kín ba bức tường. Sáng thứ bảy, nắng xiên qua ô cửa chớp đủ để đọc trọn một chương mà không cần bật đèn.</p>
+            <div class="note-box">
+              <span class="note-label">Giờ mở cửa</span>
+              <span class="note-value">8:30 – 19:00 hằng ngày · Tầng 2, số 5 Đinh Lễ</span>
+            </div>
+            <div class="card-foot">
+              <span class="meta">Cập nhật 14/03 · Ghi chép: Minh Quân</span>
+              <a class="btn" href="#dinh-le">Đọc bài</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="stage stage-dark">
+        <article class="card card-dark">
+          <div class="cover">
+            <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="480" height="300" fill="#f2e5c6"/>
+              <circle cx="96" cy="70" r="30" fill="#fbf3dc"/>
+              <path d="M0 124 L480 124 L480 300 L0 300 Z" fill="#efe5cf"/>
+              <rect x="0" y="114" width="480" height="16" fill="#ba7c5c"/>
+              <path d="M168 188 A72 72 0 0 1 312 188 L312 274 L168 274 Z" fill="#d9cbb0"/>
+              <path d="M184 192 A56 56 0 0 1 296 192 L296 270 L184 270 Z" fill="#f7f0df"/>
+              <rect x="206" y="206" width="68" height="58" rx="4" fill="#c79e7a"/>
+              <line x1="240" y1="206" x2="240" y2="264" stroke="#f7f0df" stroke-width="3"/>
+              <line x1="216" y1="224" x2="232" y2="224" stroke="#f7f0df" stroke-width="2.5"/>
+              <line x1="216" y1="238" x2="232" y2="238" stroke="#f7f0df" stroke-width="2.5"/>
+              <line x1="248" y1="224" x2="264" y2="224" stroke="#f7f0df" stroke-width="2.5"/>
+              <line x1="248" y1="238" x2="264" y2="238" stroke="#f7f0df" stroke-width="2.5"/>
+              <rect x="52" y="156" width="76" height="96" rx="4" fill="#e1d4b9"/>
+              <rect x="64" y="170" width="52" height="22" rx="2" fill="#7c9888"/>
+              <rect x="64" y="200" width="52" height="36" rx="2" fill="#f5eedc"/>
+              <rect x="352" y="156" width="76" height="96" rx="4" fill="#e1d4b9"/>
+              <rect x="364" y="170" width="52" height="22" rx="2" fill="#7c9888"/>
+              <rect x="364" y="200" width="52" height="36" rx="2" fill="#f5eedc"/>
+              <rect x="0" y="264" width="480" height="36" fill="#f5eedc"/>
+              <circle cx="420" cy="244" r="24" fill="#7b9987"/>
+              <circle cx="392" cy="254" r="18" fill="#648372"/>
+            </svg>
+            <div class="cover-text">
+              <p class="cover-kicker">Ngõ Tràng Tiền · 4 phút đọc</p>
+              <h2 class="cover-title">Xưởng đóng gáy sách thủ công cuối ngõ</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="excerpt">Trong căn phòng rộng chừng hai mươi mét vuông, người thợ vẫn khâu từng tép giấy bằng chỉ gai và ép bìa vải thô bằng bàn kẹp gang.</p>
+            <div class="note-box">
+              <span class="note-label">Lịch tiếp khách</span>
+              <span class="note-value">13:30 – 18:00 thứ ba đến thứ bảy · Cuối ngõ Tràng Tiền</span>
+            </div>
+            <div class="card-foot">
+              <span class="meta">Cập nhật 09/03 · Ghi chép: Thu Hà</span>
+              <a class="btn" href="#trang-tien">Đọc bài</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function luminance(hex) {
+      const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      const lin = rgb.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+    }
+
+    function contrastRatio(hexA, hexB) {
+      const l1 = luminance(hexA);
+      const l2 = luminance(hexB);
+      const hi = Math.max(l1, l2);
+      const lo = Math.min(l1, l2);
+      return +((hi + 0.05) / (lo + 0.05)).toFixed(2);
+    }
+  </script>
+</body>
+</html>

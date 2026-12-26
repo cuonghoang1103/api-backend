@@ -1,0 +1,377 @@
+<span class="eyebrow">Chương 2 · Bài 2.5</span>
+<h2>Một trang đầu, cỡ điện thoại và máy tính</h2>
+<p class="lead">Học xong bài này, bạn sẽ có trang đầu của tiệm sách Gác Hai do chính tay mình gõ. Trang đọc gọn ở cỡ điện thoại 390, mở lưới cân đối ở máy tính 1280, và bạn giải thích được từng quyết định khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/mau.html" target="_blank" rel="noopener">trang mẫu Gác Hai</a>, kéo cửa sổ từ hẹp sang rộng bằng mắt thường chưa mở DevTools, rồi ghi lại ba câu đoán để cuối bài so.</p>
+<ol>
+<li>Ở cỡ 1280, khung nội dung rộng chừng bao nhiêu và mỗi bên còn trống bao nhiêu?</li>
+<li>Từ bề rộng nào thì trang bỏ một cột để tách nhiều cột?</li>
+<li>Tiêu đề lớn nhất bắt đầu từ cỡ nào ở 390 và dừng ở cỡ nào tại 1280?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành bốn lớp</h3>
+<p>Mình tách trang mẫu thành bốn lớp từ ngoài vào trong.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1 · Khung</span><span class="lz-t">căn giữa trang</span><span class="lz-d">Lớp này chặn trần bề rộng, chừa đệm mép và tách dọc từng phần.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2 · Chữ</span><span class="lz-t">co giãn có chốt chặn</span><span class="lz-d">Lớp này giữ tiêu đề vừa mắt ở hai cỡ và chặn độ dài dòng đọc.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3 · Điện thoại</span><span class="lz-t">xếp một cột dễ bấm</span><span class="lz-d">Lớp này trải đều thanh liên kết, kéo nút rộng hết khung và tách thẻ.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 4 · Máy tính</span><span class="lz-t">đổi lưới và canh đáy</span><span class="lz-d">Lớp này đưa menu lên một hàng, chia cột nội dung và ghim đáy thẻ thẳng hàng.</span></div>
+</div>
+<p>Lưu <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy: bên trong có sẵn HTML, ba cuốn sách và tranh SVG sáng tối. Bạn nhớ <a href="/tai-lieu/ttg/phong.zip" download>tải gói phông</a> rồi giải nén thư mục <code>phong</code> cạnh thư mục bài, kẻo phông hệ thống làm chỗ xuống dòng hơi khác hình.</p>
+
+<h3>Bước 1: khung trang và nhịp khoảng cách</h3>
+<p>Mở tệp bắt đầu ra, chữ đang dán sát mép trái và các phần đè lên nhau. Trang web tốt giống như trang sách in: tờ giấy luôn chừa lề trắng quanh vùng chữ và khoảng trống trước mỗi chương mới. Xong bước này, trang đứng cân giữa và tách từng phần bằng đường kẻ mảnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-1.webp" width="1280" height="2000" loading="lazy" alt="Trang tiệm sách đã có khung căn giữa và khoảng trống tách từng phần nhưng chữ tiêu đề còn nhỏ"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.page</code>, bạn điền <code>width</code> phủ hết màn nhỏ, <code>max-width</code> chặn trần rộng, <code>margin-inline</code> căn giữa (lề hai bên) và <code>padding-inline</code> cho đệm mép. Trên <code>.hero</code>, <code>.picks</code> và <code>.session</code>, bạn điền <code>padding-block</code> (đệm trên dưới) và <code>border-top</code>.</p>
+<pre><code>.page {
+  width: ___;
+  max-width: ___;
+  margin-inline: ___;
+  padding-inline: ___;
+}
+
+.hero,
+.picks,
+.session {
+  padding-block: ___;
+  border-top: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> trên máy tính cả trang đứng cân giữa với hai lề đều nhau, còn ở 390 chữ cách mép màn hình và các phần tách nhau bằng đường kẻ mảnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu trần khung rộng bằng cả màn hình máy tính thì hai bên còn lề thở không? Trên điện thoại, mép chữ cần cách viền bao nhiêu cho dễ chịu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khung ngoài cần lấp đầy màn hình nhỏ, chặn trần vừa mắt, tự căn giữa và chừa đệm hai mép. Các phần lớn cần đệm trên dưới rộng hơn đệm mép, kèm đường kẻ mảnh phía trên dùng biến màu viền có sẵn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>.page { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px }</code> và <code>.hero, .picks, .session { padding-block: 40px; border-top: 1px solid var(--line) }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.page {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.hero,
+.picks,
+.session {
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
+}</code></pre><p>Trần 1120 điểm ảnh chừa hai lề thoáng ở máy tính, còn đệm 20 điểm ảnh giữ chữ cách viền điện thoại vừa mắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>max-width</code> và đặt <code>padding-inline</code> về <code>0</code>. Ở 1280 dòng chữ trải hết cửa sổ, còn ở 390 chữ chạm sát viền. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: cỡ chữ co giãn có giới hạn</h3>
+<p>Xong bước này, tiêu đề chính to rõ, lớn dần theo cửa sổ, và đoạn mở đầu gọn trong vài dòng. Tiêu đề lớn giống như chữ trên biển hiệu: khi nét chữ to lên, khe giữa các dòng cần khép chặt hơn chữ thường để cả câu dính thành một khối.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-2.webp" width="1280" height="2150" loading="lazy" alt="Tiêu đề chính lớn và cân đối hơn hẳn, đoạn mở đầu xuống dòng gọn trong tầm mắt"></p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Bài 3.5 (Nền tảng Web)</a>:</strong> khung mã dưới đây đã điền sẵn ba dòng bạn chưa cần tự viết. Hàm <code>clamp()</code> kẹp cỡ chữ giữa sàn và trần, ghép <code>rem</code> (cỡ chữ gốc) với <code>vw</code> (phần trăm cửa sổ) để trình duyệt vẫn phóng chữ được. Đơn vị <code>ch</code> chặn độ dài dòng theo bề rộng số không, còn <code>text-wrap: balance</code> chia đều các dòng tiêu đề.</p></div>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Giữ nguyên các dòng đã mượn sẵn. Trên <code>.hero-title</code>, bạn điền <code>line-height</code> và <code>letter-spacing</code> theo <code>em</code> (tỉ lệ theo chính cỡ chữ của phần tử đó). Trên <code>.section-title</code>, bạn điền <code>line-height</code>, còn trên <code>.hero-lead</code> bạn điền <code>margin-top</code>, <code>font-size</code> và <code>color</code>.</p>
+<pre><code>.hero-title {
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  line-height: ___;
+  letter-spacing: ___;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: ___;
+}
+
+.hero-lead {
+  margin-top: ___;
+  max-width: 48ch;
+  font-size: ___;
+  color: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tiêu đề chính lớn mượt theo cửa sổ với các dòng khít thành khối, còn đoạn mở đầu tách khỏi tiêu đề, gọn vài dòng và dịu màu hơn chữ chính.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi chữ tiêu đề to gấp hai ba lần chữ thường, nếu giữ nguyên chiều cao dòng 1,6 như đoạn văn thì hai dòng tiêu đề sẽ trông ra sao?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cả hai tiêu đề đều cần chiều cao dòng chật hơn chữ thường để các dòng bám nhau thành khối, riêng tiêu đề chính thu nhẹ khoảng cách chữ cho gọn nét. Đoạn mở đầu cần lề trên tách tiêu đề, cỡ chữ nhỉnh hơn chữ thường và sắc chữ phụ dịu hơn từ biến màu có sẵn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>.hero-title { line-height: 1.12; letter-spacing: -0.02em }</code>, <code>.section-title { line-height: 1.2 }</code> và <code>.hero-lead { margin-top: 16px; font-size: 1.0625rem; color: var(--muted) }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.hero-title {
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+}
+
+.hero-lead {
+  margin-top: 16px;
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}</code></pre><p>Hàm <code>clamp()</code> giữ tiêu đề chính từ 32 tới 52 điểm ảnh, còn phần <code>rem</code> vẫn giữ được thao tác phóng chữ của người đọc.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>font-size</code> của <code>.hero-title</code> thành <code>5vw</code>. Ở 390 chữ teo còn 19,5 điểm ảnh, lên 1280 lại phình tới 64 điểm ảnh. Xem xong thì trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết trần <code>vw</code> mà thiếu <code>rem</code>.</strong> Cỡ chữ chỉ ăn theo bề rộng cửa sổ sẽ phớt lờ cài đặt phóng to chữ của trình duyệt. Hãy luôn kẹp trong <code>clamp()</code> và cộng thêm <code>rem</code> ở vế giữa.</p></div>
+
+<h3>Bước 3: dựng bản điện thoại 390 trước</h3>
+<p>Dựng theo hướng điện thoại trước (mobile-first) giống như xếp đồ vào chiếc ba lô nhỏ trước khi sang va li lớn: bạn chốt thứ tự đọc trước, lên máy tính mới mở thêm chỗ. Xong bước này, mọi cụm ở cỡ 390 xếp thành một cột thoáng.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-3.webp" width="390" height="2150" loading="lazy" alt="Bố cục điện thoại 390 với thanh liên kết trải đều hết khung, hai nút xếp chồng rộng hết ngang, ba thẻ sách tách nhau và khung buổi đọc có đệm"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.site-nav</code>, bạn đặt <code>width</code> để hàng liên kết rộng hết khung. Trên <code>.hero</code>, <code>.hero-actions</code>, <code>.picks-grid</code> và <code>.session-inner</code>, bạn đặt <code>display</code> và <code>gap</code> để xếp dọc có khoảng hở, thêm <code>margin-top</code> cho cặp nút và <code>padding</code> cho hộp buổi đọc.</p>
+<pre><code>.site-nav {
+  width: ___;
+}
+
+.hero {
+  display: ___;
+  gap: ___;
+}
+
+.hero-actions {
+  display: ___;
+  gap: ___;
+  margin-top: ___;
+}
+
+.picks-grid {
+  display: ___;
+  gap: ___;
+}
+
+.session-inner {
+  display: ___;
+  gap: ___;
+  padding: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mở cỡ 390 trong DevTools, hàng liên kết trải đều hai mép, hai nút mở đầu rộng hết khung, ba thẻ tách nhau và chữ trong khung buổi đọc không chạm viền.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên màn hình điện thoại, hai nút bấm trải rộng hết bề ngang có dễ chạm bằng ngón cái hơn hai nút ngắn đứng cạnh nhau không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thanh liên kết cần rộng hết khung để các mục giãn đều, còn từng cụm nội dung nên xếp dọc có khoảng hở rõ. Nhóm nút cần lề trên tách khỏi đoạn mở đầu, và hộp buổi đọc cần đệm trong để chữ cách viền.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>.site-nav { width: 100% }</code>, <code>.hero { display: grid; gap: 28px }</code>, <code>.hero-actions { display: grid; gap: 12px; margin-top: 24px }</code>, <code>.picks-grid { display: grid; gap: 16px }</code> và <code>.session-inner { display: grid; gap: 20px; padding: 24px }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.site-nav {
+  width: 100%;
+}
+
+.hero {
+  display: grid;
+  gap: 28px;
+}
+
+.hero-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.picks-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.session-inner {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+}</code></pre><p>Xong bản điện thoại trước giúp trang có sẵn thứ tự đọc rõ ràng và vùng chạm thoải mái mà chưa cần media query.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>gap</code> của <code>.picks-grid</code> từ <code>16px</code> thành <code>0</code> ở cỡ điện thoại. Ba thẻ sách dính sát viền vào nhau thành một khối đặc. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: đổi bố cục ở 1280 và canh thẳng đáy thẻ</h3>
+<p>Mở Bước 3 trên máy tính 1280, trang trông như điện thoại bị kéo giãn. Xong bước này, một điểm ngắt <code>@media</code> đổi bố cục sang nhiều cột và đáy ba thẻ sách thẳng tắp như treo ba khung ảnh dựa lên cùng sợi dây ngang.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-4.webp" width="1280" height="1420" loading="lazy" alt="Trang hoàn chỉnh ở máy tính 1280 với thanh điều hướng một hàng, phần mở đầu hai cột và ba thẻ sách thẳng hàng ở đáy"></p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4 (Nền tảng Web)</a>:</strong> ba dòng chia cột dưới đây đã điền sẵn. Đơn vị <code>fr</code> chia phần chỗ trống theo tỉ lệ, <code>minmax(0, ...)</code> cho cột co về không để nội dung rộng không làm lệch lưới, còn <code>repeat(3, ...)</code> viết gọn ba cột bằng nhau.</p></div>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Giữ nguyên ba dòng chia cột đã mượn sẵn, rồi điền các chỗ trống trong <code>@media (min-width: ___)</code> và hai luật thẻ sách:</p>
+<ul>
+<li><code>.page</code>: bạn tăng <code>padding-inline</code> cho hai mép thoáng hơn.</li>
+<li><code>.site-nav</code>: bạn chỉnh <code>width</code> vừa nội dung, đẩy về phải bằng <code>justify-content</code> và nới <code>gap</code>.</li>
+<li><code>.hero</code>: bạn căn giữa dọc bằng <code>align-items</code>, rồi nới <code>gap</code> và <code>padding-block</code>.</li>
+<li><code>.hero-actions</code>: bạn đặt <code>display</code>, <code>flex-wrap</code> và <code>align-items</code> để hai nút đứng cạnh nhau.</li>
+<li><code>.picks</code> và <code>.session</code>: bạn tăng <code>padding-block</code> cho mỗi phần thoáng hơn.</li>
+<li><code>.picks-grid</code>: bạn nới <code>gap</code> giữa các thẻ.</li>
+<li><code>.session-inner</code>: bạn căn giữa dọc bằng <code>align-items</code>, rồi nới <code>gap</code> và <code>padding</code>.</li>
+<li><code>.book</code> và <code>.book-foot</code>: bạn đặt <code>display</code>, <code>flex-direction</code> và <code>gap</code> để xếp dọc thẻ, rồi dùng <code>margin-top</code> đẩy chân thẻ xuống đáy.</li>
+</ul>
+<pre><code>@media (min-width: ___) {
+  .page {
+    padding-inline: ___;
+  }
+
+  .site-nav {
+    width: ___;
+    justify-content: ___;
+    gap: ___;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: ___;
+    gap: ___;
+    padding-block: ___;
+  }
+
+  .hero-actions {
+    display: ___;
+    flex-wrap: ___;
+    align-items: ___;
+  }
+
+  .picks,
+  .session {
+    padding-block: ___;
+  }
+
+  .picks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: ___;
+  }
+
+  .session-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: ___;
+    gap: ___;
+    padding: ___ ___;
+  }
+}
+
+.book {
+  display: ___;
+  flex-direction: ___;
+  gap: ___;
+}
+
+.book-foot {
+  margin-top: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> kéo qua điểm ngắt, thanh liên kết nhảy lên cùng tên tiệm, phần mở đầu tách hai cột, hai nút đứng cạnh nhau, ba đáy thẻ thẳng tắp và không tràn ngang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Màn hình cần rộng tới khoảng nào để ba thẻ sách đứng cạnh nhau mà chữ không bị bó hẹp, và lề trên nào trong Flexbox đẩy chân thẻ xuống sát đáy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn điểm ngắt đủ rộng cho ba thẻ đứng cạnh nhau, rồi tăng đệm mép trang, đệm trên dưới các mục lớn và đệm hai chiều của hộp buổi đọc. Cho thanh liên kết co vừa nội dung về mép phải với khe rộng hơn, đặt cặp nút nằm ngang có thể xuống dòng, căn giữa dọc hai cột ở khối mở đầu và hộp buổi đọc kèm khe thoáng hơn. Trong mỗi thẻ, xếp dọc các phần có khe nhỏ rồi đẩy chân thẻ bám đáy.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong <code>@media (min-width: 840px)</code>: <code>.page { padding-inline: 40px }</code>, <code>.site-nav { width: auto; justify-content: flex-end; gap: 28px }</code>, <code>.hero { align-items: center; gap: 48px; padding-block: 64px }</code>, <code>.hero-actions { display: flex; flex-wrap: wrap; align-items: center }</code>, <code>.picks, .session { padding-block: 56px }</code>, <code>.picks-grid { gap: 24px }</code> và <code>.session-inner { align-items: center; gap: 32px; padding: 36px 40px }</code>. Thêm <code>.book { display: flex; flex-direction: column; gap: 10px }</code> và <code>.book-foot { margin-top: auto }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>@media (min-width: 840px) {
+  .page {
+    padding-inline: 40px;
+  }
+
+  .site-nav {
+    width: auto;
+    justify-content: flex-end;
+    gap: 28px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 48px;
+    padding-block: 64px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .picks,
+  .session {
+    padding-block: 56px;
+  }
+
+  .picks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .session-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 36px 40px;
+  }
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-foot {
+  margin-top: auto;
+}</code></pre><p>Một điểm ngắt 840 duy nhất đổi toàn bộ cấu trúc máy tính, còn <code>margin-top: auto</code> ghim đáy cả ba thẻ thẳng tắp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>margin-top: auto</code> ở <code>.book-foot</code> và xoá <code>.hero-actions</code> trong <code>@media</code> ở 1280. Hai nút giãn dài 570 điểm ảnh, còn chân thẻ đầu cao hơn thẻ giữa chừng bốn dòng chữ. Xem xong thì khôi phục.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết trần <code>1fr</code> thay vì <code>minmax(0, 1fr)</code>.</strong> Cột <code>1fr</code> mặc định không chịu co nhỏ hơn con rộng nhất bên trong, nên một đường dẫn dài sẽ đẩy cột phình lệch cả lưới. Dùng <code>minmax(0, 1fr)</code> để cột giữ nguyên khung, và thêm <code>overflow-wrap: anywhere</code> nếu cần bẻ chuỗi dài khỏi tràn thẻ.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng kéo thử và tự chấm</span><span class="lc-sub">Kéo chiều rộng 360 tới 1280, đổi cỡ chữ, điểm ngắt và số cột</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-2-5-trang-dau.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ bạn mở ba câu đoán lúc đầu ra so với số đo thật:</p>
+<ol>
+<li>Khung <code>.page</code> rộng tối đa 1120 gồm đệm 40 mỗi bên, nên vùng nội dung rộng 1040 và mắt thấy trống 120 mỗi bên.</li>
+<li>Trang đổi bố cục tại đúng một điểm ngắt 840 điểm ảnh.</li>
+<li>Tiêu đề chính đi từ 32 ở 390 lên trần 52 ở 1280.</li>
+</ol>
+<table>
+<thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td>Khung <code>.page</code></td><td><code>1120px</code>, đệm <code>20px</code> / <code>40px</code></td><td>Nội dung rộng 1040, trống 120 mỗi bên ở máy tính.</td></tr>
+<tr><td>Tiêu đề chính</td><td><code>clamp(2rem, 1.25rem + 2.5vw, 3.25rem)</code></td><td>Giữ cỡ 32 đến 52 và vẫn phóng theo chữ gốc.</td></tr>
+<tr><td>Đoạn mở đầu</td><td><code>max-width: 48ch</code></td><td>Giữ dòng khoảng 65 ký tự cho dễ đọc.</td></tr>
+<tr><td>Khối mở đầu</td><td><code>1.15fr</code> và <code>0.85fr</code> ở <code>840px</code></td><td>Theo mắt mình, cột chữ rộng giúp tiêu đề gọn ba dòng.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Vùng nội dung bên trong khung: 350 px ở cỡ 390 px, 1040 px ở cỡ 1280 px (mắt thấy trống 120 px mỗi bên: 80 px lề ngoài cộng 40 px đệm).
+Cỡ tiêu đề chính: 32 px ở 390 px, 41 px ở 840 px, và chạm trần 52 px ở 1280 px.
+Cỡ tiêu đề mục: 24 px ở 390 px và 32 px ở 1280 px.
+Khối mở đầu ở 1280 px: cột chữ rộng 570 px, cột hình minh hoạ rộng 422 px (tỉ lệ 1,15 so với 0,85).
+Mỗi thẻ sách ở 1280 px: rộng 331 px (chia đều 3 cột, khe hở 24 px).
+Tương phản nền sáng: chữ chính trên nền trang đạt 15,50 lần, chữ phụ trên nền thẻ đạt 7,63 lần, chữ trên nút chính đạt 6,67 lần (đều vượt ngưỡng AA 4,5 lần).
+Tương phản nền tối: chữ chính trên nền trang đạt 15,62 lần, chữ phụ trên nền thẻ đạt 7,29 lần, chữ trên nút chính đạt 6,25 lần (đều vượt ngưỡng AA 4,5 lần).</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Hãy mở <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/xau.html" target="_blank" rel="noopener">phiên bản xấu của trang này</a> (hoặc thẻ hai của trang mô phỏng) và tìm bảy lỗi trong năm phút ở cả hai cỡ 390 và 1280.</p>
+<details><summary>Đáp án 7 lỗi trên phiên bản xấu</summary>
+<ol>
+<li>Khung <code>.page</code> bỏ trần rộng và chỉ đệm 6 nên chữ dính mép.</li>
+<li>Thanh đầu trang cấm xuống dòng làm tràn 390 và vùng bấm chỉ cao 28.</li>
+<li>Tiêu đề dùng <code>5vw</code> làm chữ teo còn 19,5 ở 390 và phình 64 ở 1280.</li>
+<li>Đoạn mở đầu bỏ giới hạn <code>ch</code> và màu nhạt chỉ đạt tương phản 2,43 lần.</li>
+<li>Cặp nút mở đầu vẫn giãn hết chiều ngang trên máy tính.</li>
+<li>Lưới sách chia cứng ba cột 290 làm tràn 390 và đáy thẻ lệch nhau.</li>
+<li>Khối buổi đọc giữ một cột, bóng dày và bo góc trong bằng ngoài.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở thẻ ba của <a href="/tai-lieu/ttg/ttg-2-5-trang-dau.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán tệp vào để máy chấm ở 390 và 1280 rồi kéo thanh chồng hình so với mẫu. Đạt đủ tám tiêu chí rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (35–45 phút, không dùng AI): đổi sang dự án riêng</strong></p>
+<p>Bạn hãy đổi nội dung sang dự án riêng và thay ít nhất ba quyết định mà vẫn qua đủ tám tiêu chí. Giữ các lớp máy chấm đọc (<code>.page</code>, <code>.brand</code>, <code>.site-nav</code>, <code>.hero</code>, <code>.hero-copy</code>, <code>.hero-title</code>, <code>.hero-lead</code>, <code>.hero-actions</code>, <code>.btn</code>, <code>.hero-art</code>, <code>.picks</code>, <code>.section-title</code>, <code>.picks-grid</code>, <code>.book</code>, <code>.book-foot</code>, <code>.session-inner</code>, <code>.session-copy</code>). Máy chấm nhận <code>max-width</code> 960–1200, đệm điện thoại 16–32, đoạn mở đầu 40ch–48ch và điểm ngắt 700–1040. Bạn cũng chỉnh được tiêu đề chính 28–38 ở 390 lên 46–60 ở 1280 (dòng tối đa 1,30), tiêu đề mục 22–30 lên 26–40, hoặc tranh tỉ lệ 3/2 hay 16/10.</p>
+<p><strong>Đạt khi:</strong> trang đẹp ở nền sáng tối, đạt 8 trên 8 tiêu chí và viết xong nhật ký thiết kế ba dòng:</p>
+<ol>
+<li>Mình đã chọn thay đổi gì so với mẫu?</li>
+<li>Vì sao mình chọn quyết định đó?</li>
+<li>Mình đã thử phương án nào rồi bỏ đi?</li>
+</ol>
+<p><em>Ví dụ nhật ký thật:</em> (1) Mình thu khung về 1040, đổi tranh sang 3/2 và nâng tiêu đề lên <code>clamp(2rem, 1.1rem + 3.2vw, 3.5rem)</code> để cả vế giữa lẫn trần đạt 56. (2) Theo mắt mình, khung gọn và chữ lớn hợp với trang xưởng gốm hơn. (3) Mình thử điểm ngắt 1000 nhưng thẻ xếp dọc hơi dài nên kéo lại 860.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Khi dựng trang đầu cho điện thoại và máy tính, bạn quyết định phần nào co giãn và phần nào đổi bố cục?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Nếu chỉ thu nhỏ bản máy tính thì chữ sẽ bé và nút khó bấm. Mình dựng một cột 390 trước để chốt thứ tự đọc và kéo nút đủ dễ bấm (mức 44 cho liên kết có sẵn trong tệp bắt đầu), còn tiêu đề dùng <code>clamp()</code> ghép <code>rem</code> với <code>vw</code> để vẫn phóng chữ được. Lên 840 mới đổi sang hai cột mở đầu, nút ngang và lưới ba cột <code>minmax(0, 1fr)</code>. Đánh đổi là máy tính bảng dọc giữ một cột, đổi lại CSS gọn và không tràn ngang ở hai cỡ."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I build the 390px flow first for reading order and full-width buttons (keeping the starter's 44px links), scaling titles with <code>clamp()</code> using <code>rem</code> plus <code>vw</code> for zoom. At 840px I switch to a split hero, inline buttons, and a 3-column <code>minmax(0, 1fr)</code> grid with zero overflow."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">mobile-first</span><span class="v">Viết CSS cho màn hình hẹp trước rồi mới thêm luật màn hình lớn.</span></div>
+  <div class="kv"><span class="k">clamp()</span><span class="v">Hàm CSS cho giá trị co giãn giữa mức sàn và mức trần.</span></div>
+  <div class="kv"><span class="k">điểm ngắt</span><span class="v">Ngưỡng bề rộng màn hình nơi media query đổi bố cục.</span></div>
+  <div class="kv"><span class="k">đơn vị ch</span><span class="v">Bề rộng ký tự số không, dùng để chặn độ dài dòng đọc.</span></div>
+  <div class="kv"><span class="k">minmax(0, 1fr)</span><span class="v">Cột lưới được co về không để con rộng không làm lệch lưới.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Dựng khung <code>max-width</code> và nhịp dọc trước, rồi dùng <code>clamp()</code> ghép <code>rem</code> với <code>vw</code> cho tiêu đề.</li>
+<li>Làm bản 390 trước rồi đổi hẳn bố cục ở điểm ngắt máy tính thay vì kéo giãn.</li>
+<li>Kiểm cả 390 và 1280 để chắc không tràn ngang và đáy thẻ thẳng hàng.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: clamp() (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về cú pháp sàn, giữa và trần</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: CSS Grid Layout (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về lưới, minmax() và repeat()</span></span>
+</a>

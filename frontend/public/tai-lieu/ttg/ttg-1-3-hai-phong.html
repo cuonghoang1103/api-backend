@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thử: Chọn và phối hai phông chữ</title>
+<meta name="tieu-de-en" content="Lab: Choosing and pairing two typefaces, with Vietnamese marks">
+<meta name="tieu-de-vi" content="Phòng thử: Chọn và phối hai phông chữ, có dấu tiếng Việt">
+<link rel="stylesheet" href="chung.css">
+<link rel="stylesheet" href="phong/phong.css">
+<script src="chung.js"></script>
+<style>
+.dau a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.thanh-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.bo-cuc-keo{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr);align-items:start}
+.bo-cuc-keo>*{min-width:0}
+.keo-duoi{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.keo-duoi>*{min-width:0}
+@media (max-width:760px){.keo-duoi{grid-template-columns:1fr}}
+.khung-xem{background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s5);overflow-x:auto}
+.mau-thu{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
+.mau-thu>*{min-width:0}
+@media (max-width:680px){.mau-thu{grid-template-columns:1fr}}
+.mau-thu h3,.mau-thu p,.mau-thu blockquote{margin-top:0;max-width:none}
+.mt-byline{font-size:13px;color:var(--phu);margin-bottom:10px}
+.mt-title{margin-bottom:12px;text-wrap:balance}
+.mt-lead{font-size:18px;line-height:1.6;color:var(--phu);margin-bottom:16px;max-width:42ch}
+.mt-body p{margin-bottom:12px}
+.mt-quote{margin:16px 0;padding:12px 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);font-style:italic;font-size:19px;line-height:1.5}
+.mt-quote p{margin:0}
+.mt-card{background:var(--mat);border:1px solid var(--ke);border-radius:10px;padding:16px}
+.mt-card-title{font-size:16px;font-weight:600;line-height:1.35;margin:0 0 6px}
+.mt-card-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--ke);font-size:13px}
+.mt-card-row span:first-child{color:var(--phu)}
+.mt-card-row span:last-child{font-weight:500;text-align:right}
+.chuoi-dau{margin-top:var(--s4);padding-top:var(--s3);border-top:1px dashed var(--ke);font-size:15px}
+.chuoi-dau .nhan-nho{display:block;font-size:12px;color:var(--phu);margin-bottom:4px;font-family:var(--font)}
+.lech-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s3)}
+.the-lech{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--vang-nen);color:var(--vang)}
+.the-lech.khop{background:var(--nhan-nen);color:var(--nhan)}
+.the-lech.canh{background:var(--canh-nen);color:var(--canh)}
+
+/* Section 2: Spot the 7 bugs inside [data-xau] */
+.xau-thanh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);margin:0 0 var(--s3)}
+.xau-khung{background:#faf8f4;color:#1b201d;border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s5);font-family:'Poppins','Times New Roman',serif;font-size:15px;line-height:1.25}
+@media (prefers-color-scheme:dark){.xau-khung{background:#181c1b;color:#eceae4}}
+.xau-luoi{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start}
+.xau-luoi>*{min-width:0}
+@media (max-width:740px){.xau-luoi{grid-template-columns:1fr}}
+.xau-khung [data-loi]{cursor:pointer;border-radius:6px;padding:4px 6px;margin-left:-6px;margin-right:-6px;outline:2px solid transparent;transition:outline-color .15s,background-color .15s}
+.xau-khung [data-loi]:hover,.xau-khung [data-loi]:focus-visible{outline-color:var(--nhan)}
+.xau-khung [data-loi].goi-y{outline:2px dashed var(--vang);background:rgba(138,90,0,.1)}
+.xau-khung [data-loi].da-tim{outline:2px solid var(--nhan);background:rgba(15,110,86,.08)}
+.xau-byline{margin:0 0 10px;font-size:16px}
+.xau-h1{margin:0 0 12px;font-family:'Nunito',sans-serif;font-size:30px;font-weight:700;line-height:1.02;letter-spacing:.04em}
+.xau-lead{margin:0 0 16px;font-family:'Poppins',Georgia,serif;font-size:17px;line-height:1.4;color:#525c56}
+.xau-p1{margin:0 0 14px;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;line-height:1.22}
+.xau-h2{margin:18px 0 8px;font-family:'Fraunces',Georgia,serif;font-size:23px;font-weight:800;line-height:1.15}
+.xau-quote{margin:16px 0;padding:12px 0;border-top:1px solid #dcd7cc;border-bottom:1px solid #dcd7cc;font-family:'Be Vietnam Pro',sans-serif;font-style:normal;font-size:13px;line-height:1.4;text-transform:uppercase;letter-spacing:.08em}
+.xau-card{background:#f2efe8;border:1px solid #dcd7cc;border-radius:10px;padding:16px;color:#1b201d}
+@media (prefers-color-scheme:dark){.xau-lead{color:#a1aba5}.xau-card{background:#212725;border-color:#2e3633;color:#eceae4}.xau-quote{border-color:#2e3633}}
+.xau-card-title{margin:0 0 8px;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:26px;font-weight:400;line-height:1.15}
+.xau-list{margin:0;font-family:'Be Vietnam Pro',sans-serif;font-size:11px;line-height:1.35;color:#939b96}
+.xau-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #dcd7cc}
+@media (prefers-color-scheme:dark){.xau-row{border-top-color:#2e3633}}
+.xau-row dd{margin:0;text-align:right}
+.danh-sach-loi{display:grid;gap:var(--s2);margin-top:var(--s3)}
+
+/* Section 3: Self-grader & Overlay */
+textarea.o-ma{width:100%;min-height:190px;padding:var(--s3);font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--chu);background:var(--ma);border:1px solid var(--ke);border-radius:var(--bo);resize:vertical;margin:0 0 var(--s3)}
+.bang-cham{display:grid;gap:var(--s2);margin:var(--s3) 0 var(--s4)}
+.tieu-chi{padding:var(--s3) var(--s4);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+.tieu-chi.truot{background:var(--canh-nen)}
+.tieu-chi strong{display:block;margin-bottom:2px}
+.khung-chong-boc{overflow-x:auto;border:1px solid var(--ke);border-radius:var(--bo);background:var(--nen)}
+.khung-chong{position:relative;width:1120px;height:640px;background:var(--mat)}
+.khung-chong iframe{position:absolute;inset:0;width:1120px;height:640px;border:0;background:#fff}
+#frame-nguoi{opacity:.5}
+.lien-ket-tep{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);font-size:var(--c1);margin-top:var(--s3)}
+.lien-ket-tep a{color:var(--nhan);display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-1-3-hai-phong"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1><span data-en>Choosing and pairing two typefaces, with Vietnamese marks</span><span data-vi>Chọn và phối hai phông chữ, có dấu tiếng Việt</span></h1>
+  <p class="phu"><span data-en>Tune font pairing and Vietnamese spacing live, spot 7 real typography bugs, and grade your own HTML/CSS against the model.</span><span data-vi>Kéo thử cặp phông và nhịp chữ tiếng Việt, tìm 7 lỗi chữ thật, rồi tự chấm mã HTML/CSS của bạn so với mẫu.</span></p>
+
+  <!-- SECTION 1: LIVE TUNER -->
+  <section class="san" aria-labelledby="s1-title">
+    <h2 id="s1-title"><span data-en>1. Tune the pairing and Vietnamese rhythm</span><span data-vi>1. Kéo thử cặp phông và nhịp dấu tiếng Việt</span></h2>
+
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Heading typeface</span><span data-vi>Phông tiêu đề</span></span>
+        <select id="f-head">
+          <option value="Newsreader" selected>Newsreader (serif)</option>
+          <option value="Fraunces">Fraunces (serif)</option>
+          <option value="Be Vietnam Pro">Be Vietnam Pro (sans)</option>
+          <option value="Nunito">Nunito (sans)</option>
+          <option value="Poppins">Poppins (sans, thiếu dấu Việt)</option>
+        </select>
+      </label>
+      <label>
+        <span><span data-en>Body typeface</span><span data-vi>Phông thân bài</span></span>
+        <select id="f-body">
+          <option value="Be Vietnam Pro" selected>Be Vietnam Pro (sans)</option>
+          <option value="Nunito">Nunito (sans)</option>
+          <option value="Newsreader">Newsreader (serif)</option>
+          <option value="Poppins">Poppins (sans, thiếu dấu Việt)</option>
+        </select>
+      </label>
+      <label>
+        <span><span data-en>Heading size</span><span data-vi>Cỡ tiêu đề</span>: <span class="so" id="v-h1">44 px</span></span>
+        <input id="r-h1" type="range" min="26" max="54" step="1" value="44">
+      </label>
+      <label>
+        <span><span data-en>Heading line-height</span><span data-vi>Cao dòng tiêu đề</span>: <span class="so" id="v-h1lh">1,2</span></span>
+        <input id="r-h1lh" type="range" min="0.95" max="1.45" step="0.05" value="1.2">
+      </label>
+      <label>
+        <span><span data-en>Heading tracking</span><span data-vi>Giãn chữ tiêu đề</span>: <span class="so" id="v-track">-0,02 em</span></span>
+        <input id="r-track" type="range" min="-0.04" max="0.06" step="0.005" value="-0.02">
+      </label>
+      <label>
+        <span><span data-en>Body size</span><span data-vi>Cỡ thân bài</span>: <span class="so" id="v-body">17 px</span></span>
+        <input id="r-body" type="range" min="14" max="21" step="1" value="17">
+      </label>
+      <label>
+        <span><span data-en>Body line-height</span><span data-vi>Cao dòng thân bài</span>: <span class="so" id="v-bodylh">1,7</span></span>
+        <input id="r-bodylh" type="range" min="1.15" max="2.0" step="0.05" value="1.7">
+      </label>
+      <label>
+        <span><span data-en>Line measure</span><span data-vi>Độ rộng dòng</span>: <span class="so" id="v-ch">48 ch</span></span>
+        <input id="r-ch" type="range" min="34" max="64" step="1" value="48">
+      </label>
+    </div>
+
+    <div class="thanh-nut">
+      <button type="button" class="chinh" id="btn-reset"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+      <button type="button" id="btn-one"><span data-en>Try one typeface only</span><span data-vi>Thử một phông duy nhất</span></button>
+      <button type="button" id="btn-clash"><span data-en>Try lookalike clash</span><span data-vi>Thử hai phông na ná</span></button>
+      <button type="button" id="btn-poppins"><span data-en>Break Vietnamese (Poppins)</span><span data-vi>Làm vỡ dấu Việt (Poppins)</span></button>
+    </div>
+
+    <div class="lech-list" id="lech-list" aria-live="polite"></div>
+
+    <div class="bo-cuc-keo">
+      <div class="khung-xem" id="stage">
+        <div class="mau-thu">
+          <div>
+            <p class="mt-byline">Ghi chép của <strong>Nguyễn Minh Khôi</strong> · 08/11/2026</p>
+            <h3 class="mt-title" id="mt-title">Ở phố cũ, những tấm biển vẽ tay giữ lại nhịp thở của buổi sáng</h3>
+            <p class="mt-lead">Trước bảy giờ sáng, hàng chữ sơn dầu trên bức tường vôi cũ hiện ra rõ hơn bất cứ giờ nào trong ngày.</p>
+            <div class="mt-body" id="mt-body">
+              <p>Tiếng Việt có nhiều từ đội hai tầng dấu liền nhau như <em>ắng lặng</em>, <em>bền vững</em>, <em>đổ vỡ</em>, <em>khởi nguồn</em> hay <em>tự vệ</em>. Khi khoảng hở đủ rộng, dấu mũ không bao giờ đụng chân chữ dòng trên.</p>
+              <blockquote class="mt-quote" id="mt-quote"><p>“Một tấm biển tử tế không cố hét to hơn nhà bên cạnh; nó chỉ để người đi ngang đọc trọn câu.”</p></blockquote>
+            </div>
+            <div class="chuoi-dau" id="mt-stress">
+              <span class="nhan-nho"><span data-en>Vietnamese stacked-diacritic stress test</span><span data-vi>Chuỗi chữ thử dấu tiếng Việt xếp tầng</span></span>
+              <span>Ắc quy · Ếch · Ổi · Ửng · Ỹ · Đọc thử chữ ự, ệ, ộ, ằ, ẫ, ờ, ữ</span>
+            </div>
+          </div>
+          <aside class="mt-card" id="mt-card">
+            <h4 class="mt-card-title">Lịch đi bộ sáng Chủ nhật</h4>
+            <div class="mt-card-row"><span>Giờ đi</span><span>06:30 – 08:45</span></div>
+            <div class="mt-card-row"><span>Quãng đường</span><span>2,4 km</span></div>
+            <div class="mt-card-row"><span>Điểm hẹn</span><span>Hàng Bạc</span></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="keo-duoi">
+        <div>
+          <pre><code id="css-out"></code></pre>
+          <div class="thanh-nut" style="margin:0">
+            <button type="button" id="btn-copy"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+          </div>
+        </div>
+        <div class="ket" id="nhan-xet"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SPOT THE 7 BUGS -->
+  <section class="san" aria-labelledby="s2-title">
+    <h2 id="s2-title"><span data-en>2. Spot the 7 typography bugs</span><span data-vi>2. Tìm 7 lỗi phông chữ trong bản xấu</span></h2>
+    <div class="xau-thanh">
+      <p class="phu" style="margin:0"><span data-en>Click any element that looks wrong. Found:</span><span data-vi>Bấm vào chỗ bạn thấy sai trên bản xấu bên dưới. Đã tìm:</span> <span class="so" id="dem-loi">0/7</span></p>
+      <div class="thanh-nut" style="margin:0">
+        <button type="button" id="btn-goiy"><span data-en>Hint (highlight region)</span><span data-vi>Gợi ý vùng lỗi</span></button>
+        <button type="button" id="btn-reset-loi"><span data-en>Start over</span><span data-vi>Tìm lại</span></button>
+      </div>
+    </div>
+
+    <div class="xau-khung" data-xau>
+      <div class="xau-luoi">
+        <div>
+          <p class="xau-byline">Ghi chép của <strong>Nguyễn Minh Khôi</strong> · 08/11/2026 · 4 phút đọc</p>
+          <h3 class="xau-h1" data-loi="2" tabindex="0" role="button">Ở phố cũ, những tấm biển vẽ tay giữ lại nhịp thở của buổi sáng</h3>
+          <p class="xau-lead" data-loi="1" tabindex="0" role="button">Trước bảy giờ sáng, khi cửa sắt còn khép hờ và mặt đường vẫn giữ độ ẩm của sương đêm, hàng chữ sơn dầu trên bức tường vôi cũ hiện ra rõ hơn bất cứ giờ nào trong ngày.</p>
+          <p class="xau-p1" data-loi="3" tabindex="0" role="button">Đi dọc từ ngã tư Hàng Bạc sang Ô Quan Chưởng, bạn sẽ gặp ít nhất sáu kiểu chữ khác nhau trên cùng một dãy nhà. Hiệu cắt tóc góc phố vẫn giữ tấm bảng gỗ vẽ từ thập niên tám mươi, nét sổ đậm và nét ngang mảnh tạo nhịp điệu rất riêng.</p>
+          <h4 class="xau-h2" data-loi="4" tabindex="0" role="button">Độ ẩm của tường vôi và những dấu chữ xếp chồng</h4>
+          <blockquote class="xau-quote" data-loi="5" tabindex="0" role="button">“Một tấm biển tử tế không cố hét to hơn nhà bên cạnh; nó chỉ để người đi ngang đọc trọn một câu trong ba nhịp bước chân.”</blockquote>
+        </div>
+        <aside class="xau-card">
+          <h4 class="xau-card-title" data-loi="6" tabindex="0" role="button">Lịch đi bộ sáng Chủ nhật</h4>
+          <dl class="xau-list" data-loi="7" tabindex="0" role="button">
+            <div class="xau-row"><dt>Giờ xuất phát</dt><dd>06:30 – 08:45</dd></div>
+            <div class="xau-row"><dt>Quãng đường</dt><dd>2,4 km · 4 điểm</dd></div>
+            <div class="xau-row"><dt>Điểm hẹn</dt><dd>Ngã tư Hàng Bạc</dd></div>
+            <div class="xau-row"><dt>Điểm kết</dt><dd>Ô Quan Chưởng</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+
+    <div class="danh-sach-loi" id="ds-loi" aria-live="polite"></div>
+  </section>
+
+  <!-- SECTION 3: SELF-GRADER & OVERLAY -->
+  <section class="san" aria-labelledby="s3-title">
+    <h2 id="s3-title"><span data-en>3. Grade your code and overlay on the model</span><span data-vi>3. Tự chấm mã của bạn và chồng hình lên mẫu</span></h2>
+    <p class="phu"><span data-en>Paste your complete HTML file (or just your CSS rules). Keep the starter classes (<code>.article-title</code>, <code>.section-heading</code>, <code>.article-lead</code>, <code>.article-body</code>, <code>.pull-quote</code>, <code>.byline</code>, <code>.utility-title</code>, <code>.utility-row</code>) or the matching semantic tags inside <code>article</code> and <code>aside</code>. The grader renders your code in a script-free sandboxed iframe and measures real computed styles.</span><span data-vi>Dán toàn bộ tệp HTML của bạn (hoặc chỉ phần CSS bạn tự viết). Giữ nguyên tên lớp của tệp bắt đầu (<code>.article-title</code>, <code>.section-heading</code>, <code>.article-lead</code>, <code>.article-body</code>, <code>.pull-quote</code>, <code>.byline</code>, <code>.utility-title</code>, <code>.utility-row</code>) hoặc giữ đúng cấu trúc thẻ tương ứng trong <code>article</code> và <code>aside</code>. Máy chấm dựng trang trong iframe đã chặn script và đo trực tiếp bằng trình duyệt.</span></p>
+
+    <div class="thanh-nut">
+      <button type="button" class="chinh" id="btn-cham"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="btn-dan-mau"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="btn-dan-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <label for="o-ma" class="phu" style="display:block;margin-bottom:6px;font-size:14px"><span data-en>Your HTML or CSS</span><span data-vi>Mã HTML hoặc CSS của bạn</span></label>
+    <textarea id="o-ma" class="o-ma" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+    <div id="tom-tat-cham" class="ket" style="display:none" aria-live="polite"></div>
+    <div id="bang-cham" class="bang-cham"></div>
+
+    <h3><span data-en>Visual overlay: your page over the model</span><span data-vi>Chồng hình: bài của bạn trên bản mẫu</span></h3>
+    <div class="dieu-khien">
+      <label style="min-width:240px">
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bài của bạn</span>: <span class="so" id="v-op">50%</span></span>
+        <input id="r-op" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="khung-chong-boc">
+      <div class="khung-chong">
+        <iframe id="frame-mau" title="Model reference" src="ttg-1-3-hai-phong/mau.html" sandbox="allow-same-origin"></iframe>
+        <iframe id="frame-nguoi" title="Your submission" sandbox="allow-same-origin" srcdoc=""></iframe>
+      </div>
+    </div>
+
+    <div class="lien-ket-tep">
+      <a href="ttg-1-3-hai-phong/mau.html" target="_blank" rel="noopener"><span data-en>Open model (mau.html)</span><span data-vi>Mở mẫu (mau.html)</span></a>
+      <a href="ttg-1-3-hai-phong/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter (bat-dau.html)</span><span data-vi>Mở tệp bắt đầu (bat-dau.html)</span></a>
+      <a href="ttg-1-3-hai-phong/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly version (xau.html)</span><span data-vi>Mở bản xấu (xau.html)</span></a>
+      <a href="ttg-1-3-hai-phong/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution (loi-giai.html)</span><span data-vi>Mở lời giải (loi-giai.html)</span></a>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+  const fmt = (n, d = 2) => {
+    let s = Number(n).toFixed(d);
+    if (d > 0) s = s.replace(/\.?0+$/, '');
+    if (s === '-0') s = '0';
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const firstFont = (s) => (s || '').split(',')[0].replace(/['"]/g, '').trim().toLowerCase();
+  const SERIF_FONTS = new Set([
+    'newsreader', 'fraunces', 'georgia', 'times new roman', 'times',
+    'garamond', 'palatino', 'baskerville', 'merriweather', 'lora',
+    'playfair display', 'source serif 4', 'libre baskerville', 'serif'
+  ]);
+  const isSerif = (f) => SERIF_FONTS.has(firstFont(f));
+
+  // --- SECTION 1: LIVE TUNER ---
+  const MODEL = { head: 'Newsreader', body: 'Be Vietnam Pro', h1: 44, h1lh: 1.2, track: -0.02, bodySz: 17, bodyLh: 1.7, ch: 48 };
+  const el = {
+    head: $('#f-head'), body: $('#f-body'), h1: $('#r-h1'), h1lh: $('#r-h1lh'),
+    track: $('#r-track'), bodySz: $('#r-body'), bodyLh: $('#r-bodylh'), ch: $('#r-ch')
+  };
+
+  function stackFor(name) {
+    if (name === 'Newsreader' || name === 'Fraunces') return `'${name}', Georgia, serif`;
+    if (name === 'Poppins') return `'Poppins', Georgia, serif`;
+    return `'${name}', system-ui, -apple-system, sans-serif`;
+  }
+
+  function renderTuner() {
+    const v = {
+      head: el.head.value, body: el.body.value,
+      h1: Number(el.h1.value), h1lh: Number(el.h1lh.value), track: Number(el.track.value),
+      bodySz: Number(el.bodySz.value), bodyLh: Number(el.bodyLh.value), ch: Number(el.ch.value)
+    };
+    const headWeight = (v.head === 'Newsreader' || v.head === 'Fraunces') ? '500' : '700';
+
+    $('#v-h1').textContent = `${fmt(v.h1, 0)} px`;
+    $('#v-h1lh').textContent = fmt(v.h1lh, 2);
+    $('#v-track').textContent = `${fmt(v.track, 3)} em`;
+    $('#v-body').textContent = `${fmt(v.bodySz, 0)} px`;
+    $('#v-bodylh').textContent = fmt(v.bodyLh, 2);
+    $('#v-ch').textContent = `${fmt(v.ch, 0)} ch`;
+
+    const stage = $('#stage');
+    stage.style.fontFamily = stackFor(v.body);
+    stage.style.fontSize = v.bodySz + 'px';
+    stage.style.lineHeight = String(v.bodyLh);
+
+    const t = $('#mt-title');
+    t.style.fontFamily = stackFor(v.head);
+    t.style.fontSize = `clamp(26px, 4vw, ${v.h1}px)`;
+    t.style.fontWeight = headWeight;
+    t.style.lineHeight = String(v.h1lh);
+    t.style.letterSpacing = v.track + 'em';
+
+    const q = $('#mt-quote');
+    q.style.fontFamily = stackFor(v.head);
+    $('#mt-body').style.maxWidth = v.ch + 'ch';
+    $('#mt-card').style.fontFamily = stackFor(v.body);
+
+    const css = [
+      `body {`,
+      `  font-family: ${stackFor(v.body)};`,
+      `  font-size: ${v.bodySz}px;`,
+      `  line-height: ${v.bodyLh};`,
+      `}`,
+      `.article-title {`,
+      `  font-family: ${stackFor(v.head)};`,
+      `  font-size: clamp(30px, 4.5vw, ${v.h1}px);`,
+      `  font-weight: ${headWeight};`,
+      `  line-height: ${v.h1lh};`,
+      `  letter-spacing: ${v.track}em;`,
+      `}`,
+      `.article-body {`,
+      `  max-width: ${v.ch}ch;`,
+      `}`,
+      `.pull-quote {`,
+      `  font-family: ${stackFor(v.head)};`,
+      `  font-style: italic;`,
+      `}`
+    ].join('\n');
+    $('#css-out').textContent = css;
+
+    // Diff badges
+    const diffs = [];
+    if (v.head !== MODEL.head) diffs.push(UX.t(`Heading font: ${v.head} (model: ${MODEL.head})`, `Phông tiêu đề: ${v.head} (mẫu: ${MODEL.head})`));
+    if (v.body !== MODEL.body) diffs.push(UX.t(`Body font: ${v.body} (model: ${MODEL.body})`, `Phông thân bài: ${v.body} (mẫu: ${MODEL.body})`));
+    if (v.h1 !== MODEL.h1) diffs.push(UX.t(`Heading size: ${v.h1 > MODEL.h1 ? '+' : ''}${fmt(v.h1 - MODEL.h1, 0)} px`, `Cỡ tiêu đề: ${v.h1 > MODEL.h1 ? '+' : ''}${fmt(v.h1 - MODEL.h1, 0)} px`));
+    if (Math.abs(v.h1lh - MODEL.h1lh) > 0.001) diffs.push(UX.t(`Heading line-height: ${v.h1lh > MODEL.h1lh ? '+' : ''}${fmt(v.h1lh - MODEL.h1lh, 2)}`, `Cao dòng tiêu đề: ${v.h1lh > MODEL.h1lh ? '+' : ''}${fmt(v.h1lh - MODEL.h1lh, 2)}`));
+    if (Math.abs(v.track - MODEL.track) > 0.0005) diffs.push(UX.t(`Tracking: ${v.track > MODEL.track ? '+' : ''}${fmt(v.track - MODEL.track, 3)} em`, `Giãn chữ: ${v.track > MODEL.track ? '+' : ''}${fmt(v.track - MODEL.track, 3)} em`));
+    if (v.bodySz !== MODEL.bodySz) diffs.push(UX.t(`Body size: ${v.bodySz > MODEL.bodySz ? '+' : ''}${fmt(v.bodySz - MODEL.bodySz, 0)} px`, `Cỡ thân bài: ${v.bodySz > MODEL.bodySz ? '+' : ''}${fmt(v.bodySz - MODEL.bodySz, 0)} px`));
+    if (Math.abs(v.bodyLh - MODEL.bodyLh) > 0.001) diffs.push(UX.t(`Body line-height: ${v.bodyLh > MODEL.bodyLh ? '+' : ''}${fmt(v.bodyLh - MODEL.bodyLh, 2)}`, `Cao dòng thân bài: ${v.bodyLh > MODEL.bodyLh ? '+' : ''}${fmt(v.bodyLh - MODEL.bodyLh, 2)}`));
+    if (v.ch !== MODEL.ch) diffs.push(UX.t(`Measure: ${v.ch > MODEL.ch ? '+' : ''}${fmt(v.ch - MODEL.ch, 0)} ch`, `Độ rộng dòng: ${v.ch > MODEL.ch ? '+' : ''}${fmt(v.ch - MODEL.ch, 0)} ch`));
+
+    const box = $('#lech-list');
+    if (!diffs.length) {
+      box.innerHTML = `<span class="the-lech khop">${UX.t('Matches the model on every setting', 'Khớp hoàn toàn với bản mẫu')}</span>`;
+    } else {
+      box.innerHTML = diffs.map((d) => `<span class="the-lech">${d}</span>`).join('');
+    }
+
+    // Live typographic feedback
+    const note = $('#nhan-xet');
+    const headIsSerif = v.head === 'Newsreader' || v.head === 'Fraunces';
+    const bodyIsSerif = v.body === 'Newsreader';
+    note.className = 'ket';
+    if (v.head === 'Poppins' || v.body === 'Poppins') {
+      note.className = 'ket hong';
+      note.textContent = UX.t(
+        'Poppins has no Vietnamese glyph set in phong.css. Look at the stress test: letters like ắ, ế, ổ, ự, ệ, ơ, ư fall back to Georgia while á, à, ê, ô, đ stay in Poppins, mixing two styles inside one word.',
+        'Poppins không có bộ chữ tiếng Việt trong phong.css. Nhìn dòng thử dấu: các chữ như ắ, ế, ổ, ự, ệ, ơ, ư rơi sang phông dự phòng Georgia trong khi á, à, ê, ô, đ vẫn là Poppins, làm một từ bị chắp vá hai kiểu nét.'
+      );
+    } else if (v.head === v.body) {
+      note.textContent = UX.t(
+        `One typeface (${v.body}) throughout. Hierarchy relies on size (${fmt(v.h1 / v.bodySz)}x ratio), weight, and color. Clean and calm for product UI or utility pages.`,
+        `Một phông duy nhất (${v.body}) cho cả trang. Thứ bậc dựa vào cỡ chữ (tỉ lệ ${fmt(v.h1 / v.bodySz)} lần), độ đậm và màu. Gọn và yên tĩnh cho giao diện ứng dụng hoặc trang tra cứu.`
+      );
+    } else if (headIsSerif === bodyIsSerif) {
+      note.className = 'ket luu-y';
+      note.textContent = UX.t(
+        `${v.head} and ${v.body} belong to the same category. They differ just enough to look accidental rather than intentional. Pair across categories (serif + sans) or stick to one family.`,
+        `${v.head} và ${v.body} cùng một nhóm phông. Chúng chỉ khác nhau vừa đủ để trông như chọn nhầm chứ không tạo tương phản. Hãy phối khác nhóm (có chân + không chân) hoặc dùng một phông.`
+      );
+    } else if (v.bodyLh < 1.5 || v.h1lh < 1.1) {
+      note.className = 'ket luu-y';
+      note.textContent = UX.t(
+        `Tight line-height (${fmt(v.bodyLh)} body, ${fmt(v.h1lh)} heading): double-stacked Vietnamese accents risk brushing descenders on the line above.`,
+        `Chiều cao dòng hơi chật (thân bài ${fmt(v.bodyLh)}, tiêu đề ${fmt(v.h1lh)}): các từ đội hai tầng dấu dễ chạm vào chân chữ của dòng trên.`
+      );
+    } else {
+      note.textContent = UX.t(
+        `Clear contrast between ${v.head} (headings) and ${v.body} (body + utility card). Heading-to-body ratio is ${fmt(v.h1 / v.bodySz)}x; body line box is ${fmt(v.bodySz * v.bodyLh, 1)} px.`,
+        `Tương phản rõ giữa ${v.head} (tiêu đề) và ${v.body} (thân bài + hộp phụ). Tỉ lệ tiêu đề trên thân bài đạt ${fmt(v.h1 / v.bodySz)} lần; chiều cao dòng thân bài đạt ${fmt(v.bodySz * v.bodyLh, 1)} px.`
+      );
+    }
+  }
+
+  Object.values(el).forEach((c) => c.addEventListener('input', renderTuner));
+  $('#btn-reset').addEventListener('click', () => {
+    el.head.value = MODEL.head; el.body.value = MODEL.body; el.h1.value = MODEL.h1;
+    el.h1lh.value = MODEL.h1lh; el.track.value = MODEL.track; el.bodySz.value = MODEL.bodySz;
+    el.bodyLh.value = MODEL.bodyLh; el.ch.value = MODEL.ch; renderTuner();
+  });
+  $('#btn-one').addEventListener('click', () => {
+    el.head.value = 'Be Vietnam Pro'; el.body.value = 'Be Vietnam Pro';
+    el.h1.value = 38; el.h1lh.value = 1.2; el.track.value = -0.02; renderTuner();
+  });
+  $('#btn-clash').addEventListener('click', () => {
+    el.head.value = 'Nunito'; el.body.value = 'Be Vietnam Pro';
+    el.h1.value = 34; el.h1lh.value = 1.05; el.track.value = 0.03; renderTuner();
+  });
+  $('#btn-poppins').addEventListener('click', () => {
+    el.head.value = 'Newsreader'; el.body.value = 'Poppins';
+    el.bodyLh.value = 1.3; renderTuner();
+  });
+  $('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#css-out').textContent);
+      $('#btn-copy').textContent = UX.t('Copied!', 'Đã chép!');
+      setTimeout(() => { $('#btn-copy').textContent = UX.t('Copy CSS', 'Chép CSS'); }, 1400);
+    } catch {}
+  });
+
+  // --- SECTION 2: SPOT THE 7 BUGS ---
+  const BUGS = {
+    1: {
+      en: ['Missing Vietnamese glyphs (Poppins)', 'Poppins lacks Vietnamese glyphs, so letters like ắ, ế, ổ, ự, ệ, ơ, ư fall back to Georgia while á, à, ê, ô, đ stay in Poppins, breaking stroke consistency inside words.', 'Use a typeface with full Vietnamese support such as Be Vietnam Pro.'],
+      vi: ['Phông thiếu bộ chữ tiếng Việt (Poppins)', 'Poppins thiếu bộ chữ Việt nên các chữ như ắ, ế, ổ, ự, ệ, ơ, ư rơi sang phông dự phòng Georgia, còn á, à, ê, ô, đ vẫn là Poppins, làm từng từ chắp vá hai kiểu nét.', 'Đổi sang phông hỗ trợ đủ tiếng Việt như Be Vietnam Pro.']
+    },
+    2: {
+      en: ['Lookalike sans pairing + cramped heading', 'Nunito on the headline sits too close in category to a sans body, while line-height 1.02 and positive tracking make lines collide and letters drift apart.', 'Pair a contrasting serif like Newsreader at line-height 1.2 and letter-spacing -0.02em.'],
+      vi: ['Phối hai phông không chân na ná và ép dòng tiêu đề', 'Tiêu đề dùng Nunito na ná thân bài không chân, lại ép line-height 1,02 và giãn chữ dương làm dấu tiếng Việt đụng dòng trên.', 'Đổi sang phông có chân tương phản như Newsreader với line-height 1,2 và letter-spacing -0,02em.']
+    },
+    3: {
+      en: ['Cramped body line-height and unrestricted width', 'Line-height 1.22 leaves almost no gap for double-stacked Vietnamese marks, and removing max-width stretches lines wider than the model (around 750 px).', 'Raise body line-height to 1.7 at 17px and cap .article-body at 48ch.'],
+      vi: ['Chiều cao dòng thân bài chật và dòng dài hơn mẫu', 'Line-height 1,22 khiến các từ hai tầng dấu sát rạt nhau, còn bỏ giới hạn bề rộng làm cột chữ kéo rộng tới chừng 750 px, dài hơn mẫu.', 'Tăng line-height thân bài lên 1,7 ở cỡ 17px và giới hạn .article-body khoảng 48ch.']
+    },
+    4: {
+      en: ['Third competing typeface (Fraunces 800)', 'Introducing Fraunces for the subheading alongside Nunito and Newsreader creates three conflicting voices on one page.', 'Reuse the main heading family (Newsreader at weight 500) for .section-heading.'],
+      vi: ['Kéo thêm phông thứ ba (Fraunces đậm 800)', 'Đặt Fraunces ở tiêu đề mục bên cạnh Nunito và Newsreader làm cả trang có ba giọng nói giằng co nhau.', 'Dùng lại cùng họ phông của tiêu đề chính (Newsreader độ đậm 500) cho .section-heading.']
+    },
+    5: {
+      en: ['Uppercase stretched quote, smaller than body', 'All-caps Vietnamese diacritics at 14px with wide letter-spacing are slow to scan and lose the pull-quote voice.', 'Use Newsreader italic at 21px with normal casing and line-height 1.55.'],
+      vi: ['Trích dẫn in hoa kéo giãn, nhỏ hơn thân bài', 'Chữ hoa toàn bộ có dấu tiếng Việt ở cỡ 14px và giãn chữ rộng vừa khó đọc vừa đánh mất giọng trích dẫn.', 'Chuyển về Newsreader nghiêng, cỡ 21px, viết thường tự nhiên với line-height 1,55.']
+    },
+    6: {
+      en: ['Oversized italic serif inside a compact utility card', 'Putting 27px italic Newsreader on the sidebar card title steals attention from the article and feels fussy in a narrow box.', 'Keep one typeface (Be Vietnam Pro) in the utility card at 18px, weight 600.'],
+      vi: ['Nhét phông có chân nghiêng quá to vào hộp phụ', 'Đặt Newsreader nghiêng cỡ 27px làm tiêu đề hộp lịch vừa rườm rà trong khung hẹp vừa tranh chú ý với bài chính.', 'Giữ một phông duy nhất (Be Vietnam Pro) trong hộp phụ ở cỡ 18px, độ đậm 600.']
+    },
+    7: {
+      en: ['Tiny low-contrast schedule list', '11px grey text (#939b96 on #f2efe8, 2.48:1) fails AA contrast and is too small to scan comfortably.', 'Raise schedule rows to 14px with AA ink colors.'],
+      vi: ['Bảng lịch chữ quá nhỏ và tương phản kém', 'Chữ 11px màu nhạt (#939b96 trên #f2efe8 chỉ đạt 2,48 lần) không đạt chuẩn AA và quá nhỏ để quét nhanh.', 'Nâng cỡ chữ lên 14px với màu đạt chuẩn AA.']
+    }
+  };
+
+  const found = new Set();
+  function renderBugs() {
+    $('#dem-loi').textContent = `${found.size}/7`;
+    const list = $('#ds-loi');
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [ten, viSao, sua] = BUGS[id][UX.lang];
+      return `<div class="ket"><strong>#${id} · ${ten}</strong><br>${viSao} <em>${UX.t('Fix:', 'Cách sửa:')}</em> ${sua}</div>`;
+    }).join('');
+  }
+
+  $$('.xau-khung [data-loi]').forEach((node) => {
+    const pick = () => {
+      const id = Number(node.dataset.loi);
+      node.classList.remove('goi-y');
+      node.classList.add('da-tim');
+      found.add(id);
+      renderBugs();
+    };
+    node.addEventListener('click', pick);
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+    });
+  });
+
+  $('#btn-goiy').addEventListener('click', () => {
+    $$('.xau-khung [data-loi]').forEach((n) => n.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const target = $(`.xau-khung [data-loi="${i}"]`);
+        if (target) { target.classList.add('goi-y'); target.focus(); }
+        break;
+      }
+    }
+  });
+
+  $('#btn-reset-loi').addEventListener('click', () => {
+    found.clear();
+    $$('.xau-khung [data-loi]').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    renderBugs();
+  });
+
+  // --- SECTION 3: SELF-GRADER & OVERLAY ---
+  const FALLBACK_BASE = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../phong/phong.css"><style>:root{--bg:#faf8f4;--surface:#f2efe8;--ink:#1b201d;--muted:#525c56;--rule:#dcd7cc;--accent:#1e5c4a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}.page{max-width:1120px;margin:0 auto;padding:28px 24px 48px}.masthead{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:32px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}h1,h2,p,blockquote{margin-top:0}.byline{margin-bottom:12px}.article-title{margin-bottom:16px}.article-lead{margin-bottom:24px}.article-body p{margin-bottom:16px}.section-heading{margin:28px 0 10px}.pull-quote{margin:24px 0;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.pull-quote p{margin:0}.utility-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:22px}.utility-title{margin-bottom:6px}.utility-note{margin-bottom:16px}.utility-list{margin:0}.utility-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}.utility-row dt{color:var(--muted)}.utility-row dd{margin:0;text-align:right}.utility-footnote{margin:14px 0 0}__USER_CSS__</style></head><body><div class="page"><header class="masthead"><div class="brand"><span>Sổ Tay Phố</span></div><span>Số 14 · Tháng 11</span></header><main class="layout"><article class="article"><p class="byline">Ghi chép của <strong>Nguyễn Minh Khôi</strong> · 08/11/2026 · 4 phút đọc</p><h1 class="article-title">Ở phố cũ, những tấm biển vẽ tay giữ lại nhịp thở của buổi sáng</h1><p class="article-lead">Trước bảy giờ sáng, khi cửa sắt còn khép hờ và mặt đường vẫn giữ độ ẩm của sương đêm, hàng chữ sơn dầu trên bức tường vôi cũ hiện ra rõ hơn bất cứ giờ nào trong ngày.</p><div class="article-body"><p class="p1">Đi dọc từ ngã tư Hàng Bạc sang Ô Quan Chưởng, bạn sẽ gặp ít nhất sáu kiểu chữ khác nhau trên cùng một dãy nhà.</p><h2 class="section-heading">Độ ẩm của tường vôi và những dấu chữ xếp chồng</h2><p>Tiếng Việt có nhiều từ đội hai tầng dấu liền nhau như <em>ắng lặng</em>, <em>bền vững</em>, <em>đổ vỡ</em>, <em>khởi nguồn</em> hay <em>tự vệ</em>.</p><blockquote class="pull-quote"><p>“Một tấm biển tử tế không cố hét to hơn nhà bên cạnh; nó chỉ để người đi ngang đọc trọn một câu trong ba nhịp bước chân.”</p></blockquote><p>Buổi trưa, nắng gắt phủ lên mặt tiền khiến các nét chữ quá mảnh bị loá.</p></div></article><aside class="utility-card"><h2 class="utility-title">Lịch đi bộ sáng Chủ nhật</h2><p class="utility-note">Tuyến ngắn đi thong thả, dừng chụp ảnh ở bốn góc phố cũ.</p><dl class="utility-list"><div class="utility-row"><dt>Giờ xuất phát</dt><dd>06:30 – 08:45</dd></div><div class="utility-row"><dt>Quãng đường</dt><dd>2,4 km · 4 điểm</dd></div></dl><p class="utility-footnote">Mặc giày đế mềm.</p></aside></main></div></body></html>`;
+
+  const FALLBACK_SOLUTION_CSS = `body{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:17px;line-height:1.7}.article-title{font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,4.5vw,44px);font-weight:500;line-height:1.2;letter-spacing:-0.02em;text-wrap:balance}.section-heading{font-family:'Newsreader',Georgia,serif;font-size:24px;font-weight:500;line-height:1.3;letter-spacing:-0.01em}.article-lead{font-size:19px;line-height:1.6;color:var(--muted);max-width:42ch}.article-body{max-width:48ch}.pull-quote{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:21px;line-height:1.55}.byline{font-size:14px;line-height:1.5;color:var(--muted)}.utility-title{font-size:18px;font-weight:600;line-height:1.35}.utility-note,.utility-row{font-size:14px;line-height:1.55}.utility-note{color:var(--muted)}.utility-row dd{font-weight:500}.utility-footnote{font-size:13px;line-height:1.55;color:var(--muted)}`;
+  const FALLBACK_UGLY_CSS = `body{font-family:'Poppins',Georgia,serif;font-size:15px;line-height:1.25}.byline{font-size:16px}.article-title{font-family:'Nunito',sans-serif;font-size:32px;font-weight:700;line-height:1.02;letter-spacing:0.04em}.article-body{max-width:none}.section-heading{font-family:'Fraunces',Georgia,serif;font-size:25px;font-weight:800}.pull-quote{font-family:'Be Vietnam Pro',sans-serif;font-style:normal;font-size:14px;text-transform:uppercase}.utility-title{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:27px}`;
+
+  function sanitizeHtml(raw) {
+    const cleaned = raw.replace(/<script[\s\S]*?<\/script>/gi, '');
+    const isFullDoc = /<body|<html|<style/i.test(cleaned);
+    let doc = isFullDoc ? cleaned : FALLBACK_BASE.replace('__USER_CSS__', cleaned);
+    const fontHref = new URL('phong/phong.css', location.href).href;
+    doc = doc.replace(/href=["']\.\.\/phong\/phong\.css["']/g, `href="${fontHref}"`);
+    return doc;
+  }
+
+  function runGrader() {
+    const raw = $('#o-ma').value.trim();
+    if (!raw) return;
+    const frame = $('#frame-nguoi');
+    const onLoad = async () => {
+      frame.removeEventListener('load', onLoad);
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      if (!doc || !win) return;
+      try { await doc.fonts.ready; } catch {}
+
+      const body = doc.body;
+      const h1 = doc.querySelector('.article-title, article h1, h1');
+      const h2 = doc.querySelector('.section-heading, article h2');
+      const lead = doc.querySelector('.article-lead, article h1 + p');
+      const bodyWrap = doc.querySelector('.article-body, article > div');
+      const quote = doc.querySelector('.pull-quote, blockquote');
+      const utilTitle = doc.querySelector('.utility-title, aside h2, aside h3');
+      const utilRow = doc.querySelector('.utility-row, aside dl > div, aside dt');
+      const byline = doc.querySelector('.byline, article > p:first-child');
+
+      const cs = (n) => (n ? win.getComputedStyle(n) : null);
+      const bCs = cs(body), hCs = cs(h1), h2Cs = cs(h2), lCs = cs(lead), qCs = cs(quote), uCs = cs(utilTitle), rCs = cs(utilRow), byCs = cs(byline);
+
+      const bFont = firstFont(bCs?.fontFamily);
+      const bSize = parseFloat(bCs?.fontSize || '0');
+      const bLh = parseFloat(bCs?.lineHeight || '0') / (bSize || 1);
+
+      const hFont = firstFont(hCs?.fontFamily);
+      const hSize = parseFloat(hCs?.fontSize || '0');
+      const hLh = parseFloat(hCs?.lineHeight || '0') / (hSize || 1);
+      const hTrack = hCs?.letterSpacing === 'normal' ? 0 : parseFloat(hCs?.letterSpacing || '0');
+      const ratio = hSize / (bSize || 1);
+
+      const h2Font = firstFont(h2Cs?.fontFamily);
+      const h2Size = parseFloat(h2Cs?.fontSize || '0');
+
+      const leadSize = parseFloat(lCs?.fontSize || '0');
+      const leadLh = parseFloat(lCs?.lineHeight || '0') / (leadSize || 1);
+      const leadW = lead ? lead.getBoundingClientRect().width : 0;
+      const leadMuted = Boolean(lCs && bCs && lCs.color !== bCs.color);
+
+      const measureW = bodyWrap ? bodyWrap.getBoundingClientRect().width : 0;
+      const bwCs = cs(bodyWrap);
+      const qFont = firstFont(qCs?.fontFamily);
+      const qSize = parseFloat(qCs?.fontSize || '0');
+      const qLh = parseFloat(qCs?.lineHeight || '0') / (qSize || 1);
+      const qItalic = qCs?.fontStyle === 'italic';
+
+      const uFont = firstFont(uCs?.fontFamily);
+      const uSize = parseFloat(uCs?.fontSize || '0');
+      const uWeight = parseFloat(uCs?.fontWeight || '400');
+      const rSize = parseFloat(rCs?.fontSize || '0');
+      const bySize = parseFloat(byCs?.fontSize || '0');
+      const byMuted = Boolean(byCs && bCs && byCs.color !== bCs.color);
+
+      const vietSansOk = ['be vietnam pro', 'nunito'].includes(bFont) && bSize >= 17 && bSize <= 19;
+      const bodyLhOk = bLh >= 1.55 && bLh <= 1.85;
+      const contrastPairOk = hFont && hFont !== bFont && isSerif(hCs?.fontFamily || '') && ratio >= 1.8 && ratio <= 3.0 && h2Font === hFont && h2Size >= 20 && h2Size <= 28 && h2Size < hSize;
+      const hRhythmOk = hLh >= 1.12 && hLh <= 1.35 && hTrack < 0 && hTrack >= -3;
+      const measureOk = Boolean(bwCs && bwCs.maxWidth !== 'none') && measureW >= 420 && measureW <= 650;
+      const leadOk = Boolean(lCs && lCs.maxWidth !== 'none') && leadSize >= 18 && leadSize >= bSize && leadSize <= 23 && leadLh >= 1.45 && leadLh <= 1.75 && leadMuted && leadW > 0 && leadW <= (measureW > 0 ? measureW : 650) + 2;
+      const quoteOk = qItalic && qFont === hFont && qSize >= 18 && qLh >= 1.4;
+      const singleCardOk = uFont === bFont && uWeight >= 600 && uSize >= 16 && uSize <= 21 && bySize > 0 && bySize <= 15 && byMuted && rSize > 0 && rSize <= 15;
+
+      const checks = [
+        {
+          ok: vietSansOk,
+          en: ['1. Vietnamese-safe body typeface & size', `Measured: ${bFont || 'none'}, ${fmt(bSize, 1)} px`, 'Target: Be Vietnam Pro or Nunito, 17–19 px', 'Set font-family and font-size on body (Step 1).'],
+          vi: ['1. Phông thân bài đủ dấu Việt và cỡ đọc', `Đo được: ${bFont || 'trống'}, ${fmt(bSize, 1)} px`, 'Cần: Be Vietnam Pro hoặc Nunito, 17–19 px', 'Kiểm lại font-family và font-size trên body (Bước 1).']
+        },
+        {
+          ok: bodyLhOk,
+          en: ['2. Body line-height for stacked marks', `Measured: ${fmt(bLh, 2)}`, 'Target: 1.55–1.85', 'Adjust line-height on body (Step 1).'],
+          vi: ['2. Chiều cao dòng thân bài cho dấu xếp tầng', `Đo được: ${fmt(bLh, 2)}`, 'Cần: 1,55–1,85', 'Chỉnh line-height trên body (Bước 1).']
+        },
+        {
+          ok: contrastPairOk,
+          en: ['3. Contrasting serif pairing on headings', `Measured: title ${hFont || 'none'} (ratio ${fmt(ratio, 2)}x), section ${h2Font || 'none'} ${fmt(h2Size, 0)} px`, 'Target: serif family (Newsreader/Fraunces) differing from body, title ratio 1.8–3.0x, section heading same serif at 20–28 px', 'Set font-family and font-size on .article-title and .section-heading (Step 2).'],
+          vi: ['3. Phối phông có chân tương phản cho tiêu đề chính và mục', `Đo được: tiêu đề chính ${hFont || 'trống'} (tỉ lệ ${fmt(ratio, 2)} lần), tiêu đề mục ${h2Font || 'trống'} ${fmt(h2Size, 0)} px`, 'Cần: phông có chân (Newsreader/Fraunces) khác thân bài, tỉ lệ tiêu đề chính 1,8–3,0 lần, tiêu đề mục cùng phông có chân ở 20–28 px', 'Chỉnh font-family và font-size trên .article-title và .section-heading (Bước 2).']
+        },
+        {
+          ok: hRhythmOk,
+          en: ['4. Display heading line-height & tight tracking', `Measured: line-height ${fmt(hLh, 2)}, tracking ${fmt(hTrack, 2)} px`, 'Target: line-height 1.12–1.35 and negative letter-spacing (-3 to -0.1 px)', 'Set line-height and negative letter-spacing on .article-title (Step 2).'],
+          vi: ['4. Khoảng thở dòng và độ khít tiêu đề lớn', `Đo được: line-height ${fmt(hLh, 2)}, giãn chữ ${fmt(hTrack, 2)} px`, 'Cần: line-height 1,12–1,35 và letter-spacing âm (-3 tới -0,1 px)', 'Chỉnh line-height và letter-spacing âm trên .article-title (Bước 2).']
+        },
+        {
+          ok: measureOk,
+          en: ['5. Comfortable reading line width', `Measured: .article-body width ${fmt(measureW, 0)} px`, 'Target: max-width set, rendered width 420–650 px (roughly 37–56ch at 17px)', 'Add max-width: 48ch on .article-body (Step 3).'],
+          vi: ['5. Độ dài dòng đọc vừa tầm mắt', `Đo được: bề rộng .article-body đạt ${fmt(measureW, 0)} px`, 'Cần: có đặt max-width, bề rộng 420–650 px (khoảng 37–56ch ở cỡ 17 px)', 'Đặt max-width: 48ch trên .article-body (Bước 3).']
+        },
+        {
+          ok: leadOk,
+          en: ['6. Muted intro lead bridging headline to body', `Measured: ${fmt(leadSize, 0)} px, line-height ${fmt(leadLh, 2)}, width ${fmt(leadW, 0)} px, muted color: ${leadMuted ? 'yes' : 'no'}`, 'Target: 18–23 px (at least body size), line-height 1.45–1.75, muted color, max-width set and no wider than body', 'Style .article-lead with font-size, line-height, color: var(--muted), and max-width: 42ch (Step 3).'],
+          vi: ['6. Đoạn dẫn dịu giọng làm cầu nối', `Đo được: ${fmt(leadSize, 0)} px, cao dòng ${fmt(leadLh, 2)}, rộng ${fmt(leadW, 0)} px, màu chữ phụ: ${leadMuted ? 'có' : 'chưa'}`, 'Cần: 18–23 px (không nhỏ hơn thân bài), cao dòng 1,45–1,75, màu chữ phụ, có max-width không rộng hơn thân bài', 'Chỉnh .article-lead với font-size, line-height, color: var(--muted) và max-width: 42ch (Bước 3).']
+        },
+        {
+          ok: quoteOk,
+          en: ['7. Italic pull quote reusing the heading family', `Measured: ${qFont || 'none'}, ${qItalic ? 'italic' : 'upright'}, ${fmt(qSize, 0)} px, line-height ${fmt(qLh, 2)}`, 'Target: italic, same family as .article-title, >= 18 px, line-height >= 1.4', 'Style .pull-quote with Newsreader italic (Step 3).'],
+          vi: ['7. Trích dẫn nghiêng dùng lại họ phông tiêu đề', `Đo được: ${qFont || 'trống'}, ${qItalic ? 'nghiêng' : 'đứng'}, ${fmt(qSize, 0)} px, line-height ${fmt(qLh, 2)}`, 'Cần: chữ nghiêng, cùng họ phông .article-title, từ 18 px, line-height từ 1,4', 'Chỉnh .pull-quote bằng Newsreader nghiêng (Bước 3).']
+        },
+        {
+          ok: singleCardOk,
+          en: ['8. One typeface for utility card & quiet metadata', `Measured: card title ${uFont || 'none'} ${fmt(uSize, 0)} px (w${uWeight}), rows ${fmt(rSize, 0)} px, byline ${fmt(bySize, 0)} px (${byMuted ? 'muted' : 'primary ink'})`, 'Target: card title uses body family, weight >= 600, 16–21 px; rows <= 15 px; byline <= 15 px in muted color', 'Check Step 4 rules on .byline, .utility-title, and .utility-row.'],
+          vi: ['8. Một phông duy nhất cho hộp phụ và dòng tác giả', `Đo được: tiêu đề hộp ${uFont || 'trống'} ${fmt(uSize, 0)} px (đậm ${uWeight}), hàng lịch ${fmt(rSize, 0)} px, dòng tác giả ${fmt(bySize, 0)} px (${byMuted ? 'màu phụ' : 'màu chính'})`, 'Cần: tiêu đề hộp cùng phông thân bài, đậm từ 600, 16–21 px; hàng lịch <= 15 px; dòng tác giả <= 15 px và màu phụ', 'Kiểm lại Bước 4 trên .byline, .utility-title và .utility-row.']
+        }
+      ];
+
+      const passed = checks.filter((c) => c.ok).length;
+      const sum = $('#tom-tat-cham');
+      sum.style.display = 'block';
+      sum.className = passed === checks.length ? 'ket' : 'ket hong';
+      sum.textContent = UX.t(
+        `Result: ${passed}/${checks.length} criteria met.`,
+        `Kết quả: đạt ${passed}/${checks.length} tiêu chí.`
+      );
+
+      $('#bang-cham').innerHTML = checks.map((c) => {
+        const [title, meas, need, fix] = c[UX.lang];
+        const status = c.ok ? UX.t('Met', 'Đạt') : UX.t('Needs fix', 'Cần sửa');
+        return `<div class="tieu-chi${c.ok ? '' : ' truot'}"><strong>${title} — ${status}</strong>${meas}. ${need}.${c.ok ? '' : ' ' + fix}</div>`;
+      }).join('');
+    };
+
+    frame.addEventListener('load', onLoad);
+    frame.srcdoc = sanitizeHtml(raw);
+  }
+
+  async function loadSample(file, fallbackCss) {
+    try {
+      const res = await fetch(`ttg-1-3-hai-phong/${file}`);
+      if (!res.ok) throw new Error('fetch');
+      $('#o-ma').value = await res.text();
+    } catch {
+      $('#o-ma').value = FALLBACK_BASE.replace('__USER_CSS__', fallbackCss);
+    }
+    runGrader();
+  }
+
+  $('#btn-cham').addEventListener('click', runGrader);
+  $('#btn-dan-mau').addEventListener('click', () => loadSample('loi-giai.html', FALLBACK_SOLUTION_CSS));
+  $('#btn-dan-xau').addEventListener('click', () => loadSample('xau.html', FALLBACK_UGLY_CSS));
+  $('#r-op').addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    $('#v-op').textContent = `${val}%`;
+    $('#frame-nguoi').style.opacity = String(val / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderTuner();
+    renderBugs();
+    if ($('#o-ma').value.trim()) runGrader();
+  });
+
+  renderTuner();
+  renderBugs();
+})();
+</script>
+</body>
+</html>

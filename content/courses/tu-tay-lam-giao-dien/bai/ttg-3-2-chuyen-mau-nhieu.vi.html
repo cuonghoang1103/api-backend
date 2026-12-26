@@ -1,0 +1,329 @@
+<span class="eyebrow">Chương 3 · Bài 3.2</span>
+<h2>Chuyển màu và hạt nhiễu</h2>
+<p class="lead">Cuối bài này, bạn sẽ tự tay dựng một tờ ấn phẩm gồm bìa giấy loang màu đặt cạnh trang mục lục phẳng. Bạn sẽ học cách làm mượt lớp tối, trộn màu OKLCH có lớp dự phòng, tạo hạt giấy bằng SVG và giữ phẳng đúng chỗ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/mau.html" target="_blank" rel="noopener">tờ ấn phẩm mẫu</a> ở thẻ riêng và ngắm một phút ở cỡ máy tính lẫn điện thoại. Đừng mở DevTools vội, hãy đoán bằng mắt ba điều:</p>
+<ol>
+  <li>Vùng giữa bìa tươi hơn cách trộn thường mấy lần và ngả sang sắc gì?</li>
+  <li>Lớp hạt mịn trên bìa có độ đậm mấy phần trăm để trông như thớ giấy mà không đục chữ?</li>
+  <li>Chữ mục lục đạt tương phản gấp mấy lần chuẩn 4,5, và vì sao nút chính cũng giữ phẳng?</li>
+</ol>
+<p>Ghi lại ba câu đoán để cuối bài mình cùng so.</p>
+
+<h3>Mổ tờ ấn phẩm thành từng lớp chất liệu</h3>
+<p>Ta tách tờ ấn phẩm thành bốn lớp từ dưới lên.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Nền bìa</span><span class="lz-t">Dải màu đổ chéo</span><span class="lz-d">Tạo ánh sáng ấm lạnh tự nhiên trên mặt bìa.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp tối đáy</span><span class="lz-t">Màn che dịu sau chữ</span><span class="lz-d">Sẫm dần về đáy để chữ sáng rõ mà không lộ mép cắt.</span></div>
+  <div class="lz-layer"><span class="lz-k">Hạt giấy</span><span class="lz-t">Chất nhám bằng SVG</span><span class="lz-d">Giảm vẻ trơn nhựa và thường dùng che nấc màu 8 bit.</span></div>
+  <div class="lz-layer"><span class="lz-k">Nửa mục lục</span><span class="lz-t">Khối bài viết và nút</span><span class="lz-d">Đặt bốn bài viết cùng hai nút trên mặt phẳng tách khỏi bìa.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và <a href="/tai-lieu/ttg/phong.zip">gói phông</a>, giải nén thư mục <code>phong</code> cạnh thư mục bài rồi mở trong trình duyệt. Tệp đã có sẵn khung hai cột, biến màu sáng tối, hình SVG nhỏ và chỗ <code>/* Your code starts here */</code>. Lúc mới mở, mặt bìa là màu xanh biển đặc còn nửa mục lục trong suốt.</p>
+
+<h3>Bước 1: Dựng dải màu nền và lớp tối nhiều điểm dừng</h3>
+<p>Một lớp tối sau chữ (scrim) nếu chỉ có hai điểm dừng sẽ cắt ngang bìa thành bậc thềm gãy thay vì trượt êm như con dốc nhiều bậc nhỏ. Xong bước này, bìa có dải màu đổ chéo kèm lớp tối tăng cong êm ái.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-1.webp" width="1040" height="590" loading="lazy" alt="Bìa ấn phẩm đã có dải màu đổ chéo và lớp tối êm ở nửa dưới nhưng vùng giữa hơi xỉn"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Thuộc tính <code>background-image</code> chồng các <code>linear-gradient</code> theo dấu phẩy, lớp trước nằm trên. Mỗi dòng màu kèm phần trăm là một điểm dừng dọc chiều đổ, còn số sau dấu <code>/</code> trong <code>rgb()</code> là độ đục từ <code>0</code> (trong suốt) tới <code>1</code> (đặc). Đặt lớp tối đi thẳng xuống với ba mức độ đục tăng cong, còn lớp dưới đổ chéo xuống góc phải.</p>
+<pre><code>.cover {
+  background-image:
+    linear-gradient(
+      ___,
+      rgb(12 24 28 / 0) 0%,
+      rgb(12 24 28 / ___) 38%,
+      rgb(12 24 28 / ___) 70%,
+      rgb(12 24 28 / ___) 100%
+    ),
+    linear-gradient(___, var(--cover-a) 0%, var(--cover-b) 100%);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bìa sáng ấm góc trên trái, trầm mát góc dưới phải và nửa dưới sẫm dần không lộ mép ngang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên vòng tròn CSS, hướng đi thẳng xuống và hướng chéo xuống dưới phải là bao nhiêu độ? Muốn tối chậm ở đầu, hai mốc giữa thấp hay cao hơn đường thẳng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Góc đo từ hướng lên đỉnh, theo chiều kim đồng hồ. Giữ mức đáy dưới một nửa, còn hai mốc giữa thấp hơn mức chia đều theo khoảng cách.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Góc lớp tối là <code>180deg</code>, ba mức độ đục là <code>0.08</code>, <code>0.24</code>, <code>0.44</code> và góc nền là <code>135deg</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.cover {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgb(12 24 28 / 0) 0%,
+      rgb(12 24 28 / 0.08) 38%,
+      rgb(12 24 28 / 0.24) 70%,
+      rgb(12 24 28 / 0.44) 100%
+    ),
+    linear-gradient(135deg, var(--cover-a) 0%, var(--cover-b) 100%);
+}</code></pre><p>Bốn mốc cong làm lớp tối trượt êm sau tiêu đề và giữ lớp dự phòng sRGB.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> rút lớp tối còn hai mốc <code>rgb(12 24 28 / 0) 54%</code> và <code>rgb(12 24 28 / 0.44) 100%</code>. Nhìn kỹ ngay trên hình đường chân trời sẽ thấy một mép mờ nơi bóng tối đột ngột bắt đầu. Xem xong thì trả lại bốn mốc.</p>
+
+<h3>Bước 2: Chuyển sang không gian OKLCH có dự phòng</h3>
+<p>Giữa bìa sau Bước 1 có dải nâu xám hơi đục vì sRGB trộn thẳng qua tâm bánh xe màu. Trộn trong OKLCH (Bài 1.4) giống đi vòng theo vành bánh xe nên giữ được độ tươi. Cú pháp này chạy từ Chrome và Edge 111, Safari 16.2, Firefox 127, nên ta bọc trong một quy tắc hỏi trình duyệt trước để máy cũ giữ Bước 1.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-2.webp" width="1040" height="590" loading="lazy" alt="Bìa ấn phẩm sau khi chuyển sang không gian OKLCH với vùng giữa sáng và giàu sắc hơn"></p>
+<p><strong>Bạn thử trước</strong> 6 phút. Điền quy tắc hỏi trình duyệt ở đầu khối và cụm chọn không gian màu vào điều kiện kiểm tra. Ở lớp nền dưới, chỗ đầu là góc nền của Bước 1, chỗ sau là cụm không gian màu.</p>
+<pre><code>___ (background: linear-gradient(___, red, blue)) {
+  .cover {
+    background-image:
+      /* chép lớp tối bạn đã viết ở Bước 1 vào đây */,
+      linear-gradient(___ ___, var(--cover-a) 0%, var(--cover-b) 100%);
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dải nâu xám đục ở giữa bìa biến mất, thay bằng sắc chuyển tươi nối mượt hai góc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Quy tắc bắt đầu bằng dấu a còng nào kiểm tra trình duyệt có hiểu cú pháp CSS mới? Hai từ nào trong hàm chuyển màu yêu cầu trộn bằng OKLCH?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng quy tắc bắt đầu bằng dấu a còng để kiểm tra hỗ trợ trình duyệt, giữ góc chéo của Bước 1, rồi đặt cụm chọn không gian màu vào cả hai dấu ngoặc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>@supports</code> ở đầu khối, giữ góc nền <code>135deg</code> từ Bước 1 và đặt <code>in oklch</code> cho cả hai chỗ không gian màu.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>@supports (background: linear-gradient(in oklch, red, blue)) {
+  .cover {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgb(12 24 28 / 0) 0%,
+        rgb(12 24 28 / 0.08) 38%,
+        rgb(12 24 28 / 0.24) 70%,
+        rgb(12 24 28 / 0.44) 100%
+      ),
+      linear-gradient(135deg in oklch, var(--cover-a) 0%, var(--cover-b) 100%);
+  }
+}</code></pre><p>Máy cũ giữ Bước 1, còn máy mới nâng vùng giữa lên sắc khoáng tươi hơn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>in oklch</code> thành <code>in oklch longer hue</code>. Bìa quét ngược vòng bánh xe qua sắc tím hồng lạc hẳn tông biển. Xem xong trả lại <code>in oklch</code>.</p>
+
+<h3>Bước 3: Tạo lớp hạt giấy đơn sắc bằng bộ lọc SVG</h3>
+<p>Màu bìa đã sạch nhưng bề mặt vẫn trơn như nhựa. Ta thêm hạt nhiễu bằng <code>&lt;feTurbulence&gt;</code> giống thớ bột giấy in để tạo độ nhám, rồi đặt <code>&lt;feColorMatrix&gt;</code> ngay dưới để rút sạch chấm màu RGB về đơn sắc.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-3.webp" width="1040" height="590" loading="lazy" alt="Lớp hạt nhiễu đơn sắc mịn phủ kín sau chữ trên mặt bìa trước khi hoà trộn"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Dán khối SVG vào đầu <code>&lt;section class="cover"&gt;</code>, ngay trên <code>&lt;header class="cover-top"&gt;</code>, cùng đoạn CSS <code>.grain</code> cho sẵn. Chọn kiểu <code>type</code> êm như giấy và độ mịn <code>baseFrequency</code>, rồi đặt số tầng <code>numOctaves</code> và <code>values</code> để rút cạn màu.</p>
+<pre><code>&lt;svg class="grain" aria-hidden="true"&gt;
+  &lt;filter id="paper-grain"&gt;
+    &lt;feTurbulence type="___" baseFrequency="___" numOctaves="___" stitchTiles="stitch" /&gt;
+    &lt;feColorMatrix type="saturate" values="___" /&gt;
+  &lt;/filter&gt;
+  &lt;rect width="100%" height="100%" filter="url(#paper-grain)" /&gt;
+&lt;/svg&gt;</code></pre>
+<pre class="cho-san"><code>.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 6.8 và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking" target="_blank" rel="noopener">bài Position và ngữ cảnh xếp chồng</a>:</strong> <code>aria-hidden="true"</code> ẩn hình trang trí khỏi trình đọc màn hình. <code>inset: 0</code> đặt bốn cạnh bằng 0 để phủ kín bìa, còn <code>pointer-events: none</code> ngăn lớp hạt nhận cú bấm. <code>stitchTiles="stitch"</code> giúp các ô nhiễu nối liền mép, còn <code>z-index: 0</code> xếp lớp hạt vào đúng tầng trong bìa.</p></div>
+<p><strong>Đúng rồi khi:</strong> mặt bìa sau chữ phủ kín hạt muối tiêu đơn sắc mịn và không có chấm màu loang lổ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Kiểu nhiễu SVG nào cho hạt êm như thớ giấy thay vì vằn gắt? Hệ số bão hoà nào rút sạch màu sắc?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn kiểu nhiễu mềm tự nhiên thay vì vằn gắt, tần số gần một cho hạt mảnh, số tầng vừa phải cho nhẹ máy và mức bão hoà tắt sạch màu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong SVG điền <code>type="fractalNoise"</code>, <code>baseFrequency="0.78"</code>, <code>numOctaves="3"</code> và <code>values="0"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>&lt;svg class="grain" aria-hidden="true"&gt;
+  &lt;filter id="paper-grain"&gt;
+    &lt;feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" /&gt;
+    &lt;feColorMatrix type="saturate" values="0" /&gt;
+  &lt;/filter&gt;
+  &lt;rect width="100%" height="100%" filter="url(#paper-grain)" /&gt;
+&lt;/svg&gt;</code></pre><pre><code>.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}</code></pre><p>Tần số 0,78 cho hạt mảnh, ba tầng đủ tự nhiên, còn <code>saturate</code> bằng 0 khử sạch chấm màu.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>baseFrequency</code> xuống <code>0.15</code> và xoá <code>&lt;feColorMatrix&gt;</code>. Mặt bìa lập tức loang lổ chấm màu to thô. Xem xong khôi phục cả hai.</p>
+
+<h3>Bước 4: Hoà hạt vào lớp màu và đặt lưới dự phòng nhẹ</h3>
+<p>Tấm hạt ở Bước 3 đang che kín nền màu. Ta dùng <code>mix-blend-mode</code> ở độ mờ thấp để hạt thấm vào nền như mực thấm vào giấy nhám, kèm khối dự phòng hạ độ mờ khi máy không hỗ trợ.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-4.webp" width="1040" height="590" loading="lazy" alt="Lớp hạt giấy đã hoà mịn vào nền màu khoáng OKLCH tạo bề mặt nhám nhẹ"></p>
+<p><strong>Bạn thử trước</strong> 6 phút. Đặt <code>opacity</code> nhẹ cùng <code>mix-blend-mode</code> giữ độ sâu cho <code>.grain</code>. Trong <code>@supports not</code>, điền lại đúng chế độ đó rồi hạ <code>opacity</code> mỏng hơn nữa.</p>
+<pre><code>.cover {
+  isolation: isolate;
+}
+
+.grain {
+  opacity: ___;
+  mix-blend-mode: ___;
+}
+
+@supports not (mix-blend-mode: ___) {
+  .grain {
+    opacity: ___;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .grain {
+    display: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Bài 5.6</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking" target="_blank" rel="noopener">bài Position và ngữ cảnh xếp chồng</a>:</strong> <code>isolation: isolate</code> khoá ngữ cảnh xếp chồng để hạt chỉ hoà trộn trong <code>.cover</code>. Khối <code>@media (prefers-reduced-transparency: reduce)</code> cùng <code>display: none</code> tắt hạt khi người dùng giảm độ trong suốt.</p></div>
+<p><strong>Đúng rồi khi:</strong> nền đất nung sang xanh biển hiện rõ trở lại kèm độ nhám giấy rất khẽ mà màu vẫn trong.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bạn muốn thấy chất giấy trước hay thấy từng chấm hạt trước, và độ mờ cần kéo về phía nào? Chế độ hoà trộn nào vừa nâng điểm sáng vừa dìm điểm tối?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ độ mờ chính thật nhẹ cùng chế độ hoà trộn bảo toàn tương phản. Lặp lại đúng tên chế độ đó trong điều kiện dự phòng và hạ độ mờ dự phòng mỏng hơn nữa.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>opacity: 0.16</code>, <code>mix-blend-mode: overlay</code> ở cả hai chỗ và độ mờ dự phòng <code>0.06</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.cover {
+  isolation: isolate;
+}
+
+.grain {
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+
+@supports not (mix-blend-mode: overlay) {
+  .grain {
+    opacity: 0.06;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .grain {
+    display: none;
+  }
+}</code></pre><p>Chế độ <code>overlay</code> mờ 0,16 giữ trọn chiều sâu OKLCH và hai lưới cuối bảo vệ máy cũ lẫn người cần giảm độ trong suốt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>overlay</code> thành <code>normal</code>. Một màng xám phủ lên làm màu bìa bạc đi ngay. Xem xong trả lại <code>overlay</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy hiệu năng: đặt bộ lọc SVG trên vùng cuộn lớn hay có hoạt hình.</strong> Trình duyệt tính <code>&lt;feTurbulence&gt;</code> từng điểm ảnh khi vẽ lại (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">Bài 5.2</a>). Bìa <code>.cover</code> đứng yên nên ít phải vẽ lại, còn với nền rộng trên máy yếu bạn nên thay bằng ô ảnh hạt 160 nhân 160 lặp <code>background-repeat: repeat</code>.</p></div>
+
+<h3>Bước 5: Giữ vùng đọc phẳng và biết lúc dừng tay</h3>
+<p>Một cuốn sách đẹp chỉ in giấy gân lên bìa, còn trang mục lục luôn phẳng để đọc nhanh. Chính ranh giới giữa hai nửa mới làm chất liệu có chủ đích.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-5.webp" width="1040" height="590" loading="lazy" alt="Nửa phải hoàn thiện thành mặt giấy phẳng với bốn bài viết rõ chữ và nút chính màu đặc"></p>
+<p><strong>Bạn thử trước</strong> 5 phút. Trước hết, tắt <code>background-image</code> cho cả <code>.reading</code> và <code>.btn-primary</code> để bỏ lớp chuyển màu. Đặt <code>background-color</code> của <code>.reading</code> bằng biến mặt giấy cho nền đọc phẳng. Trên <code>.btn-primary</code>, dùng biến màu nhấn cho <code>background-color</code> cùng <code>border-color</code>, rồi đặt <code>color</code> bằng biến mực đi cặp.</p>
+<pre><code>.reading,
+.btn-primary {
+  background-image: ___;
+}
+
+.reading {
+  background-color: ___;
+}
+
+.toc-link:hover {
+  background-color: var(--bg);
+}
+
+.btn-primary {
+  background-color: ___;
+  border-color: ___;
+  color: ___;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nửa phải tách rõ thành tờ giấy phẳng, bốn bài viết rõ từng dấu tiếng Việt và nút Đọc số này nổi bật bằng màu đặc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong khối biến màu ở tệp bắt đầu, biến nào đặt cho mặt giấy phẳng và cặp biến nào dành cho nút nhấn? Từ khoá nào tắt lớp ảnh nền?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thuộc tính ảnh nền dùng từ khoá bỏ sạch ảnh. Trong <code>:root</code>, tìm biến bề mặt đọc cho khung phải, rồi tìm biến màu nhấn dùng cho cả nền lẫn viền nút cùng biến mực đi cặp.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>none</code> cho <code>background-image</code>, <code>var(--surface)</code> cho <code>.reading</code>, rồi <code>var(--accent)</code> cho cả <code>background-color</code> lẫn <code>border-color</code> và <code>var(--accent-ink)</code> cho <code>color</code> của <code>.btn-primary</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>.reading,
+.btn-primary {
+  background-image: none;
+}
+
+.reading {
+  background-color: var(--surface);
+}
+
+.toc-link:hover {
+  background-color: var(--bg);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}</code></pre><p>Nền phẳng giữ tương phản đều khắp mục lục và làm nổi bật mặt bìa bên trái.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> chép <code>background-image</code> từ Bước 2 sang <code>.reading</code>. Gần như mọi chữ ở nửa phải đều chìm vào nền tối, cả tên bài viết. Xem xong trả lại nền phẳng.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy quen gặp: nghĩ OKLCH tự xoá hết vệt sọc.</strong> Màn hình 8 bit chỉ có 256 bậc mỗi kênh, giống cầu thang ít bậc kéo dọc hành lang dài nên giãn thành vệt sọc (banding). OKLCH chỉ tránh vệt xám giữa hai sắc xa nhau chứ không tăng thêm bậc màu, nên dải tối rộng vẫn cần lớp hạt rất nhẹ.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu.html?lang=vi" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Mở trang mô phỏng 3.2 để kéo thử và tự chấm</span><span class="lc-sub">Kéo góc màu, bật tắt OKLCH, thử hạt SVG, tìm 7 lỗi và chấm mã trực tiếp</span></span>
+  </a>
+</div>
+<p>So ba câu đoán lúc đầu với số đo thật:</p>
+<ol>
+  <li>Riêng dải màu giữa bìa (chưa tính lớp tối) ngả sang <strong>xanh rêu ấm</strong>, với độ tươi gấp <strong>3,52 lần</strong> cách trộn sRGB.</li>
+  <li>Lớp hạt SVG dùng độ đậm <strong>16%</strong> ở chế độ <code>overlay</code> để hiện thớ giấy mà không đục chữ.</li>
+  <li>Chữ mục lục đạt tương phản <strong>15,91 lần</strong> (hơn 3,5 lần chuẩn 4,5), còn nút chính giữ phẳng để khỏi tranh với bìa.</li>
+</ol>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Nền bìa</td><td><code>135deg in oklch</code></td><td>Sáng chéo tự nhiên, dải màu giữa tươi gấp 3,52 lần sRGB</td></tr>
+    <tr><td>Lớp tối đáy</td><td>0 / 0,08 / 0,24 / 0,44</td><td>Tăng cong làm mượt mép bóng sau tiêu đề</td></tr>
+    <tr><td>Hạt SVG</td><td><code>0.78</code> · <code>3</code> tầng · <code>overlay 0.16</code></td><td>Hạt đơn sắc mảnh, thấm màu không đục chữ</td></tr>
+    <tr><td>Mục lục &amp; nút</td><td><code>#fffdf9</code> · <code>#1b5563</code> phẳng</td><td>Tương phản 15,91 và 7,84 lần, tạo chỗ nghỉ</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Độ tươi vùng giữa dải màu sáng chưa tính lớp tối (sRGB): 0,0260; ở OKLCH: 0,0915 (gấp 3,52 lần, màu #47642a; cộng lớp tối 0,14 thành #3f5928).
+Độ tươi vùng giữa dải màu tối chưa tính lớp tối (sRGB): 0,0185; ở OKLCH: 0,0683 (gấp 3,69 lần).
+Số bậc nguyên 8 bit giữa hai đầu bìa sáng: kênh đỏ 131 bậc, kênh xanh lá chỉ 8 bậc.
+Tương phản chữ tiêu đề trên riêng dải màu sáng (chưa tính lớp tối): góc sáng 5,59 lần, vùng giữa OKLCH 6,34 lần, góc tối 7,84 lần.
+Tương phản chữ tiêu đề khi cộng thêm lớp tối đáy: vùng giữa OKLCH (đục 0,14) đạt 7,42 lần, góc đáy (đục 0,44) đạt 11,53 lần.
+Tương phản chữ mục lục trên nền giấy phẳng: tên bài 15,91 lần, dòng phụ 6,72 lần; chữ trên nút chính phẳng: 7,84 lần.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> để tự tìm 7 lỗi trong 5 phút trước khi mở đáp án hoặc bấm kiểm ở mục 2 trên trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi ở phiên bản xấu</summary>
+<ol>
+  <li>Mặt bìa (<code>data-loi="1"</code>) trộn sRGB làm vùng giữa tụt thành nâu xám.</li>
+  <li>Dòng phụ (<code>data-loi="2"</code>) ép sát mép 8 điểm ảnh và mờ trên góc sáng.</li>
+  <li>Khối tiêu đề (<code>data-loi="3"</code>) dùng lớp tối hai mốc nên lộ vạch ngang.</li>
+  <li>Vùng đọc (<code>data-loi="4"</code>) đổ nền tím xanh làm trôi tương phản chữ.</li>
+  <li>Mục lục (<code>data-loi="5"</code>) phủ hạt thô 0,18 còn nguyên chấm màu RGB.</li>
+  <li>Nút chính (<code>data-loi="6"</code>) đổ ba màu gắt, bóng dày và cao chỉ 32 điểm ảnh.</li>
+  <li>Nút phụ (<code>data-loi="7"</code>) chìm vào nền và xoá vòng chọn bằng <code>outline: none</code>.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục 3 trên trang mô phỏng, dán HTML và CSS vừa gõ rồi bấm Chấm bài để đo thật và kéo thanh chồng hình. Xong thì mở <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để so sau cùng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Bài làm chính (30–45 phút, tự tay làm không dùng AI)</strong></p>
+<p>Đổi ít nhất <strong>ba quyết định chất liệu</strong> mà vẫn qua 7/7 tiêu chí máy chấm. Giữ lớp <code>.cover</code>, <code>.grain</code>, <code>.reading</code>, <code>.btn-primary</code> cùng <code>&lt;feTurbulence&gt;</code> và <code>&lt;feColorMatrix&gt;</code> trong <code>.cover</code>.</p>
+<ul>
+  <li><strong>Bìa:</strong> đổi <code>--cover-a</code>, <code>--cover-b</code>, góc tuỳ ý; giữ hai lớp chuyển màu (từ 5 điểm dừng), <code>in oklch</code> trong <code>@supports</code>, lớp sRGB dự phòng ngoài <code>@supports</code> và tương phản cả hai đầu từ 4,5 lần.</li>
+  <li><strong>Hạt:</strong> <code>baseFrequency</code> trong <code>0.45</code>–<code>1.15</code>, <code>numOctaves</code> trong <code>2</code>–<code>4</code>, <code>saturate</code> tối đa <code>0.15</code>, <code>opacity</code> trong <code>0.06</code>–<code>0.28</code>, hoà trộn <code>overlay</code>, <code>soft-light</code> hay <code>multiply</code> kèm <code>isolation: isolate</code> và đủ hai lưới dự phòng.</li>
+  <li><strong>Vùng đọc và nút:</strong> đổi <code>--surface</code>, <code>--accent</code> (hex hay <code>oklch()</code>), giữ <code>background-image: none</code>, nền đặc, nút cao từ 44px và tên bài lẫn dòng phụ đạt 4,5 lần.</li>
+</ul>
+<p><strong>Đạt khi:</strong> qua 7/7 tiêu chí, ổn ở sáng tối, không tràn ngang ở 390px và có <strong>nhật ký thiết kế</strong> ba dòng.</p>
+<ol>
+  <li><strong>Chọn gì:</strong> nêu ba thay đổi bạn giữ lại.</li>
+  <li><strong>Vì sao:</strong> giải thích bằng mắt và số đo.</li>
+  <li><strong>Bỏ gì:</strong> nêu một cách thử rồi bỏ.</li>
+</ol>
+<p><em>Ví dụ đạt chuẩn:</em> 1. Mình chọn đỏ gạch <code>#8f3b2e</code> sang chàm <code>#21445c</code> góc <code>150deg</code>, hạt <code>0.92</code> ở <code>soft-light</code> mờ <code>0.22</code>, giấy kem <code>#faf6ee</code> và nút <code>#8f3b2e</code>. 2. Theo mắt mình, <code>soft-light</code> giữ góc chàm dịu hơn <code>overlay</code>, còn đỏ gạch đạt tương phản 6,99 lần với chữ ngà. 3. Mình thử mờ hạt 0,32 nhưng chữ bị đục nên bỏ.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> Khi dựng nền chuyển màu có hạt giấy bằng CSS, bạn tránh xỉn màu, lộ mép, nặng máy và vỡ ở trình duyệt cũ thế nào?</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> Mình đặt lớp tối sRGB bốn mốc trước rồi bọc <code>in oklch</code> trong <code>@supports</code> để dải màu giữa không xỉn xám và không lộ mép, trong khi máy cũ vẫn an toàn. Mình thêm hạt SVG <code>feTurbulence</code> đơn sắc ở <code>overlay</code> 0,16 để tạo chất giấy và làm dịu sọc 8 bit theo kinh nghiệm thực tế. Vì bộ lọc SVG tốn công vẽ lại, mình giữ bìa tĩnh, tắt hạt với <code>prefers-reduced-transparency</code> và để vùng đọc phẳng.</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> I place a four-stop sRGB scrim first, then upgrade to <code>in oklch</code> inside <code>@supports</code> so distant hues stay vivid on modern browsers. A monochrome <code>feTurbulence</code> overlay at 0.16 adds paper tooth on a static cover, turns off for <code>prefers-reduced-transparency</code>, and leaves the reading panel flat.</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">banding</span><span class="v">vệt sọc sinh ra khi màn hình 8 bit thiếu bậc nguyên giữa hai màu.</span></div>
+  <div class="kv"><span class="k">scrim</span><span class="v">lớp che mờ đặt sau chữ để giữ tương phản mà không che nền.</span></div>
+  <div class="kv"><span class="k">OKLCH interpolation</span><span class="v">trộn màu trong OKLCH giúp vùng chuyển giữ được độ tươi.</span></div>
+  <div class="kv"><span class="k">feTurbulence</span><span class="v">bộ lọc SVG sinh vân nhiễu ngẫu nhiên làm chất liệu giấy.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">quy tắc CSS kiểm tra hỗ trợ trình duyệt trước khi chạy cú pháp mới.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lớp tối nhiều điểm dừng làm mượt mép bóng, còn hạt mịn tạo chất giấy và thường giúp che sọc 8 bit.</li>
+  <li>Bọc <code>in oklch</code> trong <code>@supports</code> giữ màu tươi trên máy mới mà an toàn ở máy cũ.</li>
+  <li>Khử màu hạt <code>&lt;feTurbulence&gt;</code>, đặt trên vùng tĩnh có lưới dự phòng và giữ vùng đọc phẳng.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — linear-gradient() (developer.mozilla.org)</span><span class="lc-sub">Cú pháp điểm dừng và không gian trộn màu trong CSS</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — feTurbulence (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về bộ lọc tạo hạt nhiễu SVG</span></span>
+</a>

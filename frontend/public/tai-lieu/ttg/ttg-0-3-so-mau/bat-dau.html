@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ mẫu giao diện của mình</title>
+<style>
+  :root {
+    --nen: #f6f4ef;
+    --mat: #ffffff;
+    --gieng: #efece4;
+    --ghi-chu: #f7f4eb;
+    --chu: #1c1f1d;
+    --phu: #525a55;
+    --ke: #dedad0;
+    --nhan: #1b5e4b;
+    --nhan-nen: #e5f1ec;
+    --canh: #a8331c;
+    --canh-nen: #fbeae6;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --nen: #141716;
+      --mat: #1c201e;
+      --gieng: #161a18;
+      --ghi-chu: #222724;
+      --chu: #edece6;
+      --phu: #a2aba5;
+      --ke: #303834;
+      --nhan: #6fd0ad;
+      --nhan-nen: #17352b;
+      --canh: #f29a86;
+      --canh-nen: #3b2019;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 16px/1.4 var(--font);
+  }
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+  .mo-dau {
+    margin: 0 0 20px;
+    max-width: 60ch;
+    line-height: 1.55;
+    color: var(--phu);
+  }
+  .bo-loc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+  }
+  .muc[hidden] { display: none; }
+  .muc-dau {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .muc-ten {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 650;
+  }
+  .muc-nguon {
+    margin: 0;
+    font-size: 13px;
+    color: var(--phu);
+  }
+  .nhip-chu {
+    margin: 0;
+    font-size: 14px;
+    color: var(--phu);
+  }
+  .nhip-chu strong {
+    color: var(--chu);
+    font-weight: 650;
+  }
+  :focus-visible {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+  }
+
+  /* Four hand-typed live specimens inside .san-mau */
+  .mau-nut {
+    font: 600 15px/1 var(--font);
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--nhan);
+    border-radius: 8px;
+    background: var(--nhan);
+    color: var(--mat);
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    transition: transform 90ms ease, filter 120ms ease;
+  }
+  .mau-nut:hover { filter: brightness(1.06); }
+  .mau-nut:active { transform: translateY(1px); }
+
+  .mau-nhap {
+    width: 100%;
+    max-width: 280px;
+    display: grid;
+    gap: 5px;
+    text-align: left;
+  }
+  .mau-nhap label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--chu);
+  }
+  .mau-nhap input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    font: 400 14px/1 var(--font);
+    color: var(--chu);
+    background: var(--mat);
+    border: 1.5px solid var(--canh);
+    border-radius: 8px;
+  }
+  .mau-loi {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--canh);
+  }
+
+  .mau-muc {
+    width: 100%;
+    max-width: 300px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mau-muc li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ke);
+    font-size: 14px;
+  }
+  .mau-muc li:last-child { border-bottom: 0; }
+  .mau-muc span {
+    font-size: 13px;
+    color: var(--phu);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mau-cap-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .mau-nut-phu {
+    font: 500 15px/1 var(--font);
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    cursor: pointer;
+  }
+  .mau-nut-phu:hover { border-color: var(--nhan); }
+
+  /* Your code starts here */
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sổ mẫu giao diện của mình</h1>
+    <p class="mo-dau">Nơi giữ lại những mảnh giao diện tự tay gõ lại sau khi mổ xẻ. Mỗi mẫu đều đi kèm lý do vì sao nó dễ chịu, để khi cần dựng trang mới có thể mở ra đối chiếu ngay.</p>
+  </header>
+
+  <section class="nhip-tuan" aria-label="Nhịp thêm mẫu mỗi tuần">
+    <p class="nhip-chu"><strong>Tuần 12: 2 trên 3 mẫu (67%)</strong> · Còn 1 mẫu nữa là đủ nhịp tuần này.</p>
+    <div class="ba-o" aria-hidden="true">
+      <span class="o-mau da-co"></span>
+      <span class="o-mau da-co"></span>
+      <span class="o-mau"></span>
+    </div>
+  </section>
+
+  <nav class="bo-loc" aria-label="Lọc mẫu theo thẻ">
+    <button type="button" class="nut-loc" data-the="tat-ca" aria-pressed="true">Tất cả (4)</button>
+    <button type="button" class="nut-loc" data-the="trang-thai" aria-pressed="false">trạng-thái (2)</button>
+    <button type="button" class="nut-loc" data-the="khoang-cach" aria-pressed="false">khoảng-cách (3)</button>
+    <button type="button" class="nut-loc" data-the="tuong-phan" aria-pressed="false">tương-phản (3)</button>
+  </nav>
+
+  <section class="danh-sach" aria-label="Các mẫu đã lưu">
+    <article class="muc" data-the="trang-thai tuong-phan">
+      <div class="muc-dau">
+        <span class="ma-mau">nut-chinh-an-nhe</span>
+        <h2 class="muc-ten">Nút chính ấn nhẹ</h2>
+        <p class="muc-nguon">Gõ lại từ trang thanh toán · 18/03</p>
+      </div>
+      <div class="san-mau">
+        <button type="button" class="mau-nut">Lưu thay đổi</button>
+      </div>
+      <p class="ly-do"><strong>Vì sao mẫu này ổn</strong>Chữ sáng nổi hẳn trên nền xanh đậm nên không phải tìm nút. Khi ấn xuống, nút lún nhẹ như phím đàn thật để người bấm biết lệnh đã ăn.</p>
+      <div class="the-nhom">
+        <span class="the">trạng-thái</span>
+        <span class="the">tương-phản</span>
+      </div>
+    </article>
+
+    <article class="muc" data-the="trang-thai khoang-cach">
+      <div class="muc-dau">
+        <span class="ma-mau">o-nhap-bao-loi</span>
+        <h2 class="muc-ten">Ô nhập báo lỗi rõ chỗ sai</h2>
+        <p class="muc-nguon">Gõ lại từ biểu mẫu đăng ký · 16/03</p>
+      </div>
+      <div class="san-mau">
+        <div class="mau-nhap">
+          <label for="mau-email">Email nhận hoá đơn</label>
+          <input id="mau-email" type="email" value="minh.tran@gmail" aria-invalid="true" aria-describedby="mau-loi-email">
+          <p class="mau-loi" id="mau-loi-email">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 4.5v4.2M8 11.4v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            Thiếu phần đuôi sau dấu chấm, ví dụ .com
+          </p>
+        </div>
+      </div>
+      <p class="ly-do"><strong>Vì sao mẫu này ổn</strong>Người khó phân biệt màu đỏ vẫn nhận ra lỗi ngay vì có thêm biểu tượng chấm than đặt ngay sát dòng hướng dẫn. Khoảng hở giữa nhãn, ô nhập và dòng lỗi đủ gọn để mắt gom cả ba thành một cụm.</p>
+      <div class="the-nhom">
+        <span class="the">trạng-thái</span>
+        <span class="the">khoảng-cách</span>
+      </div>
+    </article>
+
+    <article class="muc" data-the="khoang-cach tuong-phan">
+      <div class="muc-dau">
+        <span class="ma-mau">dong-muc-luc-thoang</span>
+        <h2 class="muc-ten">Dòng mục lục tách bằng đường mảnh</h2>
+        <p class="muc-nguon">Gõ lại từ trang tài liệu · 12/03</p>
+      </div>
+      <div class="san-mau">
+        <ul class="mau-muc">
+          <li><strong>Bài 0.2 · Tập nhìn</strong><span>15 phút</span></li>
+          <li><strong>Bài 0.3 · Lập sổ mẫu</strong><span>25 phút</span></li>
+        </ul>
+      </div>
+      <p class="ly-do"><strong>Vì sao mẫu này ổn</strong>Không cần đóng từng dòng vào hộp riêng mà mắt vẫn tách rõ từng bài nhờ đường kẻ mảnh và khoảng thở trên dưới. Phần thời lượng hạ sắc nhạt hơn và căn thẳng cột giúp lướt danh sách rất nhanh.</p>
+      <div class="the-nhom">
+        <span class="the">khoảng-cách</span>
+        <span class="the">tương-phản</span>
+      </div>
+    </article>
+
+    <article class="muc" data-the="khoang-cach tuong-phan">
+      <div class="muc-dau">
+        <span class="ma-mau">nhom-nut-hai-cap</span>
+        <h2 class="muc-ten">Hai nút cạnh nhau rõ chính phụ</h2>
+        <p class="muc-nguon">Gõ lại từ hộp thoại xác nhận · 10/03</p>
+      </div>
+      <div class="san-mau">
+        <div class="mau-cap-nut">
+          <button type="button" class="mau-nut">Gửi bài</button>
+          <button type="button" class="mau-nut-phu">Lưu nháp</button>
+        </div>
+      </div>
+      <p class="ly-do"><strong>Vì sao mẫu này ổn</strong>Chỉ một nút được tô đặc nên mắt chọn ngay hành động chính. Nút phụ rút xuống viền mảnh để vẫn rõ ràng mà không tranh chỗ với nút chính.</p>
+      <div class="the-nhom">
+        <span class="the">khoảng-cách</span>
+        <span class="the">tương-phản</span>
+      </div>
+    </article>
+  </section>
+</main>
+<script>
+  const nutLoc = document.querySelectorAll('.nut-loc');
+  const cacMuc = document.querySelectorAll('.muc');
+  nutLoc.forEach((nut) => {
+    nut.addEventListener('click', () => {
+      const chon = nut.dataset.the;
+      nutLoc.forEach((b) => b.setAttribute('aria-pressed', String(b === nut)));
+      cacMuc.forEach((muc) => {
+        const the = (muc.dataset.the || '').split(' ');
+        muc.hidden = chon !== 'tat-ca' && !the.includes(chon);
+      });
+    });
+  });
+</script>
+</body>
+</html>

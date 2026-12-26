@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.4 — Mô phỏng: Vẽ robot bằng hình tròn và chữ nhật</title>
+<meta name="tieu-de-en" content="6.4 — Interactive Lab: Drawing a robot from circles and rectangles">
+<meta name="tieu-de-vi" content="6.4 — Mô phỏng: Vẽ robot bằng hình tròn và chữ nhật">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .nhom-nut { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s4); }
+  .keo-luoi { display: grid; gap: var(--s5); grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); align-items: start; }
+  .keo-luoi > *, .xau-luoi > *, .cham-luoi > * { min-width: 0; }
+  .khung-hinh { display: grid; place-items: center; padding: var(--s4); border-radius: var(--bo); border: 1px solid var(--ke); background: var(--stage-bg, #efeee7); }
+  .khung-hinh.toi { --stage-bg: #13191b; --r-shell-lit: #529482; --r-shell-shade: #346457; --r-metal-lit: #768a83; --r-metal-shade: #51625c; --r-visor: #0e1614; --r-visor-hi: #233832; --r-eye: #86f7d1; --r-mouth: #62dbb4; --r-signal-lit: #f4ad52; --r-signal-shade: #c97f26; --r-panel: #1a2c27; --r-shadow: rgba(0, 0, 0, 0.45); }
+  .khung-hinh:not(.toi) { --stage-bg: #efeee7; --r-shell-lit: #3e7365; --r-shell-shade: #2a5247; --r-metal-lit: #667872; --r-metal-shade: #485752; --r-visor: #15201d; --r-visor-hi: #2b423c; --r-eye: #7ef2cb; --r-mouth: #58d4ac; --r-signal-lit: #eb9834; --r-signal-shade: #c27419; --r-panel: #1f332e; --r-shadow: rgba(21, 32, 29, 0.14); }
+  .khung-hinh svg { display: block; width: 100%; max-width: 300px; height: auto; }
+  .thanh-luoi { display: grid; gap: var(--s3) var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 0 0 var(--s4); }
+  .truong { display: grid; gap: var(--s1); font-size: var(--c1); }
+  .truong-dau { display: flex; justify-content: space-between; gap: var(--s2); align-items: baseline; }
+  .truong-dau span:first-child { color: var(--phu); }
+  .chi-so-hang { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--c1); margin: 0 0 var(--s3); color: var(--phu); }
+  .ma-hop { position: relative; max-width: 100%; }
+  .ma-hop pre { margin: 0; font-size: 13px; line-height: 1.5; max-height: 280px; white-space: pre-wrap; overflow-wrap: break-word; }
+  .ma-thanh { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); font-size: var(--c1); color: var(--phu); }
+  .lech-ds { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2); font-size: var(--c1); }
+  .lech-ds li { background: var(--vang-nen); padding: 4px 10px; border-radius: 6px; }
+  .lech-ds li.khop { background: var(--nhan-nen); }
+  .xau-luoi { display: grid; gap: var(--s5); grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); align-items: start; }
+  [data-xau] { display: grid; place-items: center; padding: var(--s3); border-radius: var(--bo); border: 1px solid var(--ke); background: #f5f7fa; }
+  [data-xau] svg { display: block; width: 100%; max-width: 300px; height: auto; filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.32)); }
+  [data-xau] [data-loi] { cursor: pointer; }
+  [data-xau] [data-loi]:focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px; }
+  .vong-goi-y { fill: none; stroke: var(--canh); stroke-width: 3; stroke-dasharray: 6 4; pointer-events: none; }
+  .vong-da-tim { fill: none; stroke: var(--nhan); stroke-width: 2.5; pointer-events: none; }
+  .ds-loi { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); }
+  .ds-loi li { padding: var(--s2) var(--s3); border: 1px solid var(--ke); border-radius: 8px; font-size: var(--c1); }
+  .ds-loi li.xong { background: var(--nhan-nen); border-color: var(--nhan); }
+  .o-ma { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 0 0 var(--s3); }
+  textarea { width: 100%; min-height: 170px; padding: var(--s3); font: 400 13px/1.5 var(--mono); color: inherit; background: var(--ma); border: 1px solid var(--ke); border-radius: 8px; resize: vertical; }
+  .cham-luoi { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items: start; margin-top: var(--s4); }
+  .chong-khung { position: relative; width: 100%; max-width: min(320px, 100%); aspect-ratio: 1 / 1; margin: 0 auto; border-radius: var(--bo); border: 1px solid var(--ke); overflow: hidden; background: #efeee7; --r-shell-lit: #3e7365; --r-shell-shade: #2a5247; --r-metal-lit: #667872; --r-metal-shade: #485752; --r-visor: #15201d; --r-visor-hi: #2b423c; --r-eye: #7ef2cb; --r-mouth: #58d4ac; --r-signal-lit: #eb9834; --r-signal-shade: #c27419; --r-panel: #1f332e; --r-shadow: rgba(21, 32, 29, 0.14); }
+  @media (prefers-color-scheme: dark) {
+    .chong-khung { background: #13191b; --r-shell-lit: #529482; --r-shell-shade: #346457; --r-metal-lit: #768a83; --r-metal-shade: #51625c; --r-visor: #0e1614; --r-visor-hi: #233832; --r-eye: #86f7d1; --r-mouth: #62dbb4; --r-signal-lit: #f4ad52; --r-signal-shade: #c97f26; --r-panel: #1a2c27; --r-shadow: rgba(0, 0, 0, 0.45); }
+  }
+  .chong-mau, .chong-bai { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .chong-mau { display: grid; place-items: center; padding: 12px; }
+  .chong-mau svg { width: 100%; height: 100%; display: block; }
+  .chong-bai iframe { width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+  .tep-link { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: var(--c1); margin: 0 0 var(--s4); }
+  .tep-link a { color: var(--nhan); }
+  .dat-badge { font-weight: 650; color: var(--nhan); }
+  .truot-badge { font-weight: 650; color: var(--canh); }
+  @media (max-width: 780px) {
+    .keo-luoi, .xau-luoi, .cham-luoi { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-6-4-ve-robot">
+      <span data-en>Back to lesson 6.4</span><span data-vi>Về bài học 6.4</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>6.4 — Drawing a robot from circles and rectangles</span>
+    <span data-vi>6.4 — Vẽ một con robot từ hình tròn và chữ nhật</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust proportions and two-tone light, hunt seven real beginner flaws, then paste your own SVG and measure it against the reference.</span>
+    <span data-vi>Kéo thử tỉ lệ và ánh sáng hai sắc độ, tìm bảy lỗi thật ở bản xấu, rồi dán mã SVG của bạn để máy đo và chồng hình lên mẫu.</span>
+  </p>
+
+  <div class="tep-link">
+    <a href="ttg-6-4-ve-robot/mau.html" target="_blank" rel="noopener"><span data-en>Open reference (mau.html)</span><span data-vi>Mở trang mẫu (mau.html)</span></a>
+    <a href="ttg-6-4-ve-robot/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly version (xau.html)</span><span data-vi>Mở bản xấu (xau.html)</span></a>
+    <a href="ttg-6-4-ve-robot/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution (loi-giai.html)</span><span data-vi>Mở lời giải (loi-giai.html)</span></a>
+  </div>
+
+  <!-- SECTION 1: KÉO THỬ -->
+  <section class="san" aria-labelledby="t1">
+    <h2 id="t1"><span data-en>1. Explore proportions and two-tone light</span><span data-vi>1. Kéo thử tỉ lệ và ánh sáng hai sắc độ</span></h2>
+
+    <div class="nhom-nut" role="group" aria-label="Tùy chọn mẫu và góc nhìn" data-aria-en="Presets and view options" data-aria-vi="Tùy chọn mẫu và góc nhìn">
+      <button type="button" id="btn-ve-mau" class="chinh"><span data-en>Reset to reference</span><span data-vi>Về mẫu chuẩn</span></button>
+      <button type="button" data-preset="nang"><span data-en>Heavy industrial</span><span data-vi>Dáng nặng công nghiệp</span></button>
+      <button type="button" data-preset="nho"><span data-en>Compact mascot</span><span data-vi>Dáng nhỏ thân thiện</span></button>
+      <button type="button" id="btn-nen-san" aria-pressed="false"><span data-en>Dark stage</span><span data-vi>Nền tối</span></button>
+    </div>
+
+    <div class="keo-luoi">
+      <div>
+        <div class="khung-hinh" id="san-keo">
+          <svg id="svg-keo" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Xem trước con robot tương tác" data-aria-en="Interactive robot preview" data-aria-vi="Xem trước con robot tương tác"></svg>
+        </div>
+        <div class="chi-so-hang" id="chi-so-ty-le" style="margin-top:12px"></div>
+      </div>
+
+      <div>
+        <div class="thanh-luoi">
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Head width</span><span data-vi>Rộng đầu</span>
+              <span class="so" id="val-headW">144</span>
+            </span>
+            <input type="range" id="in-headW" min="100" max="168" step="2" value="144">
+          </label>
+
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Torso width</span><span data-vi>Rộng thân</span>
+              <span class="so" id="val-torsoW">104</span>
+            </span>
+            <input type="range" id="in-torsoW" min="84" max="152" step="2" value="104">
+          </label>
+
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Head corner rx</span><span data-vi>Bo góc đầu rx</span>
+              <span class="so" id="val-headRx">30</span>
+            </span>
+            <input type="range" id="in-headRx" min="10" max="42" step="1" value="30">
+          </label>
+
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Visor corner rx</span><span data-vi>Bo góc kính rx</span>
+              <span class="so" id="val-visorRx">14</span>
+            </span>
+            <input type="range" id="in-visorRx" min="4" max="36" step="1" value="14">
+          </label>
+
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Eye radius r</span><span data-vi>Bán kính mắt r</span>
+              <span class="so" id="val-eyeR">12</span>
+            </span>
+            <input type="range" id="in-eyeR" min="5" max="16" step="1" value="12">
+          </label>
+
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Eye vertical cy</span><span data-vi>Độ cao mắt cy</span>
+              <span class="so" id="val-eyeY">110</span>
+            </span>
+            <input type="range" id="in-eyeY" min="96" max="122" step="1" value="110">
+          </label>
+
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Shadow band px</span><span data-vi>Dải bóng hai sắc</span>
+              <span class="so" id="val-shade">12</span>
+            </span>
+            <input type="range" id="in-shade" min="0" max="22" step="1" value="12">
+          </label>
+
+          <label class="truong">
+            <span class="truong-dau">
+              <span data-en>Light direction</span><span data-vi>Hướng sáng</span>
+              <span class="so" id="val-light">Top-left</span>
+            </span>
+            <select id="in-light">
+              <option value="tl" selected>Top-left (ref)</option>
+              <option value="tr">Top-right</option>
+              <option value="mixed">Mixed (head vs torso)</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-bottom:12px">
+          <ul class="lech-ds" id="lech-ds"></ul>
+        </div>
+
+        <div class="ma-hop">
+          <div class="ma-thanh">
+            <span><span data-en>Changed SVG lines</span><span data-vi>Các dòng SVG đang đổi</span></span>
+            <button type="button" id="btn-chep"><span data-en>Copy SVG</span><span data-vi>Chép mã</span></button>
+          </div>
+          <pre><code id="ma-keo"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TÌM LỖI -->
+  <section class="san" aria-labelledby="t2">
+    <h2 id="t2"><span data-en>2. Find all 7 flaws in the ugly robot</span><span data-vi>2. Tìm 7 lỗi trên con robot xấu</span></h2>
+    <p class="phu">
+      <span data-en>Click (or Tab and press Enter) directly on the broken parts of the robot below. Found:</span>
+      <span data-vi>Bấm trực tiếp (hoặc dùng Tab rồi Enter) vào chỗ bạn thấy sai trên con robot dưới đây. Đã tìm:</span>
+      <strong class="so" id="dem-loi">0/7</strong>
+    </p>
+
+    <div class="nhom-nut">
+      <button type="button" id="btn-goi-y"><span data-en>Hint (highlight area)</span><span data-vi>Gợi ý (khoanh vùng)</span></button>
+      <button type="button" id="btn-hien-het"><span data-en>Reveal all</span><span data-vi>Hiện cả 7 lỗi</span></button>
+      <button type="button" id="btn-lam-lai"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    </div>
+
+    <div class="xau-luoi">
+      <div data-xau id="khung-xau">
+        <svg id="svg-xau" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Con robot xấu có bảy vùng để bấm tìm lỗi" data-aria-en="Ugly robot with seven clickable areas" data-aria-vi="Con robot xấu có bảy vùng để bấm tìm lỗi">
+          <defs>
+            <clipPath id="xau-clip-head"><rect x="100" y="72" width="120" height="80" rx="28"/></clipPath>
+            <clipPath id="xau-clip-torso"><rect x="83" y="160" width="154" height="98" rx="18"/></clipPath>
+          </defs>
+
+          <g data-loi="7" tabindex="0" role="button" aria-label="Vùng chân và sàn" data-aria-en="Legs and floor area" data-aria-vi="Vùng chân và sàn">
+            <rect x="96" y="298" width="112" height="11" rx="2" fill="rgba(0, 0, 0, 0.52)"/>
+            <rect x="122" y="254" width="22" height="32" rx="4" fill="#8492a6"/>
+            <rect x="176" y="254" width="22" height="32" rx="4" fill="#8492a6"/>
+          </g>
+
+          <g data-loi="5" tabindex="0" role="button" aria-label="Vùng hai tay" data-aria-en="Arms area" data-aria-vi="Vùng hai tay">
+            <rect x="52" y="166" width="20" height="58" rx="8" fill="#3b82f6"/>
+            <rect x="248" y="186" width="20" height="58" rx="8" fill="#3b82f6"/>
+          </g>
+
+          <g clip-path="url(#xau-clip-torso)" data-loi="1" tabindex="0" role="button" aria-label="Vùng thân" data-aria-en="Torso area" data-aria-vi="Vùng thân">
+            <rect x="83" y="160" width="154" height="98" rx="18" fill="#1d4ed8"/>
+            <rect x="67" y="152" width="154" height="98" rx="18" fill="#3b82f6"/>
+          </g>
+
+          <g data-loi="6" tabindex="0" role="button" aria-label="Vùng tấm ngực" data-aria-en="Chest panel area" data-aria-vi="Vùng tấm ngực">
+            <rect x="114" y="184" width="92" height="50" rx="6" fill="#d1d5db"/>
+            <circle cx="132" cy="204" r="8" fill="#ef4444"/>
+            <circle cx="154" cy="204" r="8" fill="#22c55e"/>
+            <rect x="168" y="196" width="28" height="7" rx="2" fill="#facc15"/>
+            <rect x="168" y="207" width="28" height="7" rx="2" fill="#a855f7"/>
+            <rect x="124" y="220" width="72" height="6" rx="2" fill="#f97316"/>
+          </g>
+
+          <rect x="148" y="150" width="24" height="14" fill="#8492a6"/>
+          <rect x="90" y="100" width="10" height="24" rx="5" fill="#8492a6"/>
+          <rect x="220" y="100" width="10" height="24" rx="5" fill="#8492a6"/>
+          <rect x="157" y="46" width="6" height="26" fill="#8492a6"/>
+          <circle cx="160" cy="42" r="8" fill="#ef4444"/>
+
+          <g clip-path="url(#xau-clip-head)" data-loi="4" tabindex="0" role="button" aria-label="Vùng đầu" data-aria-en="Head area" data-aria-vi="Vùng đầu">
+            <rect x="100" y="72" width="120" height="80" rx="28" fill="#1d4ed8"/>
+            <rect x="120" y="86" width="120" height="80" rx="28" fill="#3b82f6"/>
+          </g>
+
+          <rect x="112" y="84" width="96" height="56" rx="28" fill="#334155" data-loi="2" tabindex="0" role="button" aria-label="Vùng kính" data-aria-en="Visor area" data-aria-vi="Vùng kính"/>
+
+          <g data-loi="3" tabindex="0" role="button" aria-label="Vùng mắt" data-aria-en="Eyes area" data-aria-vi="Vùng mắt">
+            <rect x="134" y="88" width="52" height="28" fill="transparent"/>
+            <circle cx="151" cy="99" r="4.5" fill="#cbd5e1"/>
+            <circle cx="169" cy="99" r="4.5" fill="#cbd5e1"/>
+            <rect x="152" y="128" width="16" height="3" fill="#94a3b8"/>
+          </g>
+
+          <g id="xau-lop-dau"></g>
+        </svg>
+      </div>
+
+      <div>
+        <div class="ket" id="loi-chi-tiet" aria-live="polite">
+          <span data-en>Click any part of the robot on the left to test your eye.</span>
+          <span data-vi>Bấm vào bất kỳ bộ phận nào của con robot bên trái để thử mắt nhìn.</span>
+        </div>
+        <ul class="ds-loi" id="ds-loi"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TỰ CHẤM + CHỒNG HÌNH -->
+  <section class="san" aria-labelledby="t3">
+    <h2 id="t3"><span data-en>3. Grade your code and overlay on the reference</span><span data-vi>3. Tự chấm mã và chồng hình lên mẫu</span></h2>
+    <p class="phu">
+      <span data-en>Paste your HTML (or full single-file page) and CSS below. Your code renders in a script-free sandboxed iframe and is measured directly with getBBox and getComputedStyle.</span>
+      <span data-vi>Dán mã HTML (hoặc cả tệp HTML đơn) và CSS của bạn vào dưới đây. Mã chạy trong iframe không bật script và được đo trực tiếp bằng getBBox cùng getComputedStyle.</span>
+    </p>
+
+    <div class="o-ma">
+      <label class="truong">
+        <span><span data-en>HTML / SVG (or full HTML file)</span><span data-vi>Mã HTML / SVG (hoặc cả tệp HTML)</span></span>
+        <textarea id="in-html" spellcheck="false" placeholder="<svg class=&quot;robot&quot; viewBox=&quot;0 0 320 320&quot;>...</svg>"></textarea>
+      </label>
+      <label class="truong">
+        <span><span data-en>CSS (optional if pasted inside &lt;style&gt;)</span><span data-vi>Mã CSS (để trống nếu đã nằm trong &lt;style&gt;)</span></span>
+        <textarea id="in-css" spellcheck="false" placeholder=":root { --shell-lit: #3e7365; ... }"></textarea>
+      </label>
+    </div>
+
+    <div class="nhom-nut">
+      <button type="button" id="btn-cham" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="btn-dan-mau"><span data-en>Paste reference solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="btn-dan-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+      <button type="button" id="btn-xoa"><span data-en>Clear</span><span data-vi>Xoá</span></button>
+    </div>
+
+    <div class="ket" id="tong-diem" aria-live="polite">
+      <span data-en>Click "Paste reference solution" or "Paste ugly version" to test the grader, or paste your own code.</span>
+      <span data-vi>Bấm "Dán lời giải mẫu" hoặc "Dán bản xấu" để thử máy chấm, hoặc dán mã do bạn tự gõ.</span>
+    </div>
+
+    <div class="cham-luoi">
+      <div class="cuon">
+        <table>
+          <thead>
+            <tr>
+              <th><span data-en>Check</span><span data-vi>Tiêu chí</span></th>
+              <th><span data-en>Measured</span><span data-vi>Đo được</span></th>
+              <th><span data-en>Target &amp; fix</span><span data-vi>Cần đạt &amp; chỗ sửa</span></th>
+            </tr>
+          </thead>
+          <tbody id="bang-cham"></tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="truong" style="margin-bottom:8px">
+          <span class="truong-dau">
+            <span data-en>Overlay opacity (yours over reference)</span><span data-vi>Độ mờ lớp chồng (bài bạn trên mẫu)</span>
+            <span class="so" id="val-opacity">55%</span>
+          </span>
+          <input type="range" id="in-opacity" min="0" max="100" step="5" value="55">
+        </div>
+        <div class="chong-khung">
+          <div class="chong-mau" id="chong-mau"></div>
+          <div class="chong-bai" id="chong-bai" style="opacity:0.55">
+            <iframe id="cham-frame" sandbox="allow-same-origin" title="Grader preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const REF = { headW: 144, torsoW: 104, headRx: 30, visorRx: 14, eyeR: 12, eyeY: 110, shade: 12, light: 'tl' };
+  const state = { ...REF, darkStage: false };
+  const fmt = (n, d = 0) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d, maximumFractionDigits: d
+  }).format(n);
+
+  function buildRobotSVG(s) {
+    const headX = Math.round(160 - s.headW / 2);
+    const headY = 60, headH = 104;
+    const torsoX = Math.round(160 - s.torsoW / 2);
+    const torsoY = 174, torsoH = 80;
+    const inset = 16;
+    const visorX = headX + inset;
+    const visorY = headY + inset;
+    const visorW = Math.max(48, s.headW - inset * 2);
+    const visorH = headH - inset * 2;
+    const eyeSpread = Math.min(Math.round(visorW * 0.215), 28);
+    const eyeLX = 160 - eyeSpread;
+    const eyeRX = 160 + eyeSpread;
+    const hlDx = s.light === 'tr' ? 4 : -4;
+    const headDx = s.light === 'tl' ? -s.shade : s.shade;
+    const headDy = s.light === 'mixed' ? Math.round(s.shade * 0.8) : -Math.round(s.shade * 0.8);
+    const torsoDx = s.light === 'tr' ? s.shade : -s.shade;
+    const torsoDy = -Math.round(s.shade * 0.65);
+    const leftArmX = torsoX - 22;
+    const rightArmX = torsoX + s.torsoW + 2;
+    const leftEarX = headX - 12;
+    const rightEarX = headX + s.headW - 2;
+    const leftMetal = s.light === 'tr' ? 'var(--r-metal-shade)' : 'var(--r-metal-lit)';
+    const rightMetal = s.light === 'tr' ? 'var(--r-metal-lit)' : 'var(--r-metal-shade)';
+    const panelW = Math.min(68, s.torsoW - 24);
+    const panelX = Math.round(160 - panelW / 2);
+    const cR = Math.max(2, Math.round(s.eyeR / 3));
+    const rightArmDx = Math.round((torsoDx * 0.375) * 0.788 - (torsoDy * 0.515) * 0.6157);
+    const rightArmDy = Math.round((torsoDx * 0.375) * 0.6157 + (torsoDy * 0.515) * 0.788);
+
+    return `
+      <defs>
+        <clipPath id="k-head"><rect x="${headX}" y="${headY}" width="${s.headW}" height="${headH}" rx="${s.headRx}"/></clipPath>
+        <clipPath id="k-torso"><rect x="${torsoX}" y="${torsoY}" width="${s.torsoW}" height="${torsoH}" rx="24"/></clipPath>
+        <clipPath id="k-al"><rect x="${leftArmX}" y="188" width="20" height="52" rx="10"/></clipPath>
+        <clipPath id="k-ar"><rect x="${rightArmX}" y="188" width="20" height="52" rx="10"/></clipPath>
+        <clipPath id="k-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+      </defs>
+      <ellipse cx="160" cy="292" rx="${Math.round(s.torsoW * 0.62)}" ry="8" fill="var(--r-shadow)"/>
+      <g>
+        <rect x="128" y="246" width="20" height="36" rx="10" fill="${leftMetal}"/>
+        <rect x="172" y="246" width="20" height="36" rx="10" fill="${rightMetal}"/>
+        <rect x="120" y="272" width="30" height="16" rx="8" fill="${leftMetal}"/>
+        <rect x="170" y="272" width="30" height="16" rx="8" fill="${rightMetal}"/>
+      </g>
+      <g transform="rotate(10 ${torsoX} 198)">
+        <circle cx="${torsoX}" cy="198" r="9" fill="${leftMetal}"/>
+        <g clip-path="url(#k-al)">
+          <rect x="${leftArmX}" y="188" width="20" height="52" rx="10" fill="var(--r-shell-shade)"/>
+          <rect x="${leftArmX + Math.round(torsoDx * 0.35)}" y="${188 + Math.round(torsoDy * 0.5)}" width="20" height="52" rx="10" fill="var(--r-shell-lit)"/>
+        </g>
+        <circle cx="${leftArmX + 10}" cy="242" r="8" fill="${leftMetal}"/>
+      </g>
+      <g transform="rotate(-38 ${torsoX + s.torsoW} 198)">
+        <circle cx="${torsoX + s.torsoW}" cy="198" r="9" fill="${rightMetal}"/>
+        <g clip-path="url(#k-ar)">
+          <rect x="${rightArmX}" y="188" width="20" height="52" rx="10" fill="var(--r-shell-shade)"/>
+          <rect x="${rightArmX + rightArmDx}" y="${188 + rightArmDy}" width="20" height="52" rx="10" fill="var(--r-shell-lit)"/>
+        </g>
+        <circle cx="${rightArmX + 10}" cy="242" r="8" fill="${rightMetal}"/>
+      </g>
+      <g clip-path="url(#k-torso)">
+        <rect x="${torsoX}" y="${torsoY}" width="${s.torsoW}" height="${torsoH}" rx="24" fill="var(--r-shell-shade)"/>
+        <rect x="${torsoX + torsoDx}" y="${torsoY + torsoDy}" width="${s.torsoW}" height="${torsoH}" rx="24" fill="var(--r-shell-lit)"/>
+      </g>
+      <g>
+        <rect x="${panelX}" y="196" width="${panelW}" height="34" rx="10" fill="var(--r-panel)"/>
+        <circle cx="${panelX + 18}" cy="213" r="7" fill="var(--r-eye)"/>
+        <circle cx="${panelX + 18 + (hlDx > 0 ? 2 : -2)}" cy="211" r="2" fill="#ffffff"/>
+        <rect x="${panelX + 34}" y="206" width="${Math.max(12, panelW - 46)}" height="5" rx="2.5" fill="var(--r-signal-lit)"/>
+        <rect x="${panelX + 34}" y="215" width="${Math.max(8, panelW - 54)}" height="5" rx="2.5" fill="var(--r-mouth)"/>
+      </g>
+      <rect x="144" y="160" width="32" height="18" rx="6" fill="var(--r-metal-shade)"/>
+      <rect x="${leftEarX}" y="96" width="14" height="32" rx="7" fill="${leftMetal}"/>
+      <rect x="${rightEarX}" y="96" width="14" height="32" rx="7" fill="${rightMetal}"/>
+      <rect x="148" y="54" width="24" height="8" rx="4" fill="${leftMetal}"/>
+      <rect x="157" y="40" width="6" height="16" rx="3" fill="var(--r-metal-shade)"/>
+      <g clip-path="url(#k-bulb)">
+        <circle cx="160" cy="32" r="9" fill="var(--r-signal-shade)"/>
+        <circle cx="${160 + (s.light === 'tr' ? 3 : -3)}" cy="29" r="9" fill="var(--r-signal-lit)"/>
+      </g>
+      <circle cx="${160 + (s.light === 'tr' ? 3 : -3)}" cy="29" r="2.5" fill="#ffffff"/>
+      <g clip-path="url(#k-head)">
+        <rect x="${headX}" y="${headY}" width="${s.headW}" height="${headH}" rx="${s.headRx}" fill="var(--r-shell-shade)"/>
+        <rect x="${headX + headDx}" y="${headY + headDy}" width="${s.headW}" height="${headH}" rx="${s.headRx}" fill="var(--r-shell-lit)"/>
+      </g>
+      <rect x="${visorX}" y="${visorY}" width="${visorW}" height="${visorH}" rx="${s.visorRx}" fill="var(--r-visor)"/>
+      <rect x="${visorX + 8}" y="${visorY + 6}" width="28" height="4" rx="2" fill="var(--r-visor-hi)"/>
+      <circle cx="160" cy="127" r="10" fill="var(--r-mouth)"/>
+      <circle cx="160" cy="120" r="13" fill="var(--r-visor)"/>
+      <circle cx="${eyeLX}" cy="${s.eyeY}" r="${s.eyeR}" fill="var(--r-eye)"/>
+      <circle cx="${eyeLX + hlDx}" cy="${s.eyeY - Math.round(s.eyeR * 0.33)}" r="${cR}" fill="#ffffff"/>
+      <circle cx="${eyeRX}" cy="${s.eyeY}" r="${s.eyeR}" fill="var(--r-eye)"/>
+      <circle cx="${eyeRX + hlDx}" cy="${s.eyeY - Math.round(s.eyeR * 0.33)}" r="${cR}" fill="#ffffff"/>
+    `;
+  }
+
+  function renderExplorer() {
+    UX.$('#svg-keo').innerHTML = buildRobotSVG(state);
+    UX.$('#san-keo').classList.toggle('toi', state.darkStage);
+    UX.$('#btn-nen-san').setAttribute('aria-pressed', String(state.darkStage));
+
+    const ids = ['headW', 'torsoW', 'headRx', 'visorRx', 'eyeR', 'eyeY', 'shade'];
+    ids.forEach((k) => {
+      UX.$('#in-' + k).value = state[k];
+      UX.$('#val-' + k).textContent = fmt(state[k]) + ' px';
+    });
+    UX.$('#in-light').value = state.light;
+    const lightNames = {
+      tl: UX.t('Top-left (ref)', 'Trên-trái (mẫu)'),
+      tr: UX.t('Top-right', 'Trên-phải'),
+      mixed: UX.t('Mixed (conflict)', 'Lẫn hướng (sai)')
+    };
+    UX.$('#val-light').textContent = lightNames[state.light];
+
+    const opts = UX.$('#in-light').options;
+    opts[0].textContent = lightNames.tl;
+    opts[1].textContent = lightNames.tr;
+    opts[2].textContent = lightNames.mixed;
+
+    const ratio = state.headW / state.torsoW;
+    const idealVisorRx = Math.max(4, state.headRx - 16);
+    const rxDiff = state.visorRx - idealVisorRx;
+    UX.$('#chi-so-ty-le').innerHTML = `
+      <span>${UX.t('Head / Torso:', 'Đầu / Thân:')} <strong class="so">${fmt(ratio, 2)}×</strong></span>
+      <span>${UX.t('Concentric target:', 'Bo kính đồng tâm:')} <strong class="so">${fmt(idealVisorRx)} px</strong> (${rxDiff === 0 ? UX.t('exact', 'chuẩn') : (rxDiff > 0 ? '+' : '') + fmt(rxDiff) + ' px'})</span>
+    `;
+
+    const labels = {
+      headW: UX.t('Head width', 'Rộng đầu'),
+      torsoW: UX.t('Torso width', 'Rộng thân'),
+      headRx: UX.t('Head rx', 'Bo góc đầu'),
+      visorRx: UX.t('Visor rx', 'Bo góc kính'),
+      eyeR: UX.t('Eye r', 'Bán kính mắt'),
+      eyeY: UX.t('Eye cy', 'Độ cao mắt'),
+      shade: UX.t('Shadow band', 'Dải bóng')
+    };
+    const diffs = [];
+    ids.forEach((k) => {
+      const d = state[k] - REF[k];
+      if (d !== 0) diffs.push(`<li>${labels[k]}: <span class="so">${fmt(state[k])}</span> (${d > 0 ? '+' : ''}${fmt(d)})</li>`);
+    });
+    if (state.light !== REF.light) {
+      diffs.push(`<li>${UX.t('Light', 'Hướng sáng')}: ${lightNames[state.light]}</li>`);
+    }
+    UX.$('#lech-ds').innerHTML = diffs.length
+      ? diffs.join('')
+      : `<li class="khop">${UX.t('All 8 settings match the reference.', 'Cả 8 thông số đang khớp mẫu chuẩn.')}</li>`;
+
+    const headX = Math.round(160 - state.headW / 2);
+    const torsoX = Math.round(160 - state.torsoW / 2);
+    const headDx = state.light === 'tl' ? -state.shade : state.shade;
+    const headDy = state.light === 'mixed' ? Math.round(state.shade * 0.8) : -Math.round(state.shade * 0.8);
+    const torsoDx = state.light === 'tr' ? state.shade : -state.shade;
+    const torsoDy = -Math.round(state.shade * 0.65);
+    const visorW = Math.max(48, state.headW - 32);
+    const eyeSpread = Math.min(Math.round(visorW * 0.215), 28);
+    const eyeLX = 160 - eyeSpread;
+    const eyeRX = 160 + eyeSpread;
+    const hlDx = state.light === 'tr' ? 4 : -4;
+    const hlCy = state.eyeY - Math.round(state.eyeR * 0.33);
+    const cR = Math.max(2, Math.round(state.eyeR / 3));
+    const leftArmX = torsoX - 22;
+    const rightArmX = torsoX + state.torsoW + 2;
+    const leftEarX = headX - 12;
+    const rightEarX = headX + state.headW - 2;
+    const leftMetalCls = state.light === 'tr' ? 'metal-shade' : 'metal-lit';
+    const rightMetalCls = state.light === 'tr' ? 'metal-lit' : 'metal-shade';
+    const shadowRx = Math.round(state.torsoW * 0.62);
+    const bulbShiftX = 160 + (state.light === 'tr' ? 3 : -3);
+    const panelW = Math.min(68, state.torsoW - 24);
+    const panelX = Math.round(160 - panelW / 2);
+    const panelHlX = panelX + 18 + (hlDx > 0 ? 2 : -2);
+    const bar1W = Math.max(12, panelW - 46);
+    const bar2W = Math.max(8, panelW - 54);
+    const rightArmDx = Math.round((torsoDx * 0.375) * 0.788 - (torsoDy * 0.515) * 0.6157);
+    const rightArmDy = Math.round((torsoDx * 0.375) * 0.6157 + (torsoDy * 0.515) * 0.788);
+    UX.$('#ma-keo').textContent = [
+      `<!-- ${UX.t('clipPath inside <defs>', 'clipPath trong <defs>')} -->`,
+      `<clipPath id="clip-head"><rect x="${headX}" y="60" width="${state.headW}" height="104" rx="${state.headRx}"/></clipPath>`,
+      `<clipPath id="clip-torso"><rect x="${torsoX}" y="174" width="${state.torsoW}" height="80" rx="24"/></clipPath>`,
+      `<clipPath id="clip-arm-left"><rect x="${leftArmX}" y="188" width="20" height="52" rx="10"/></clipPath>`,
+      `<clipPath id="clip-arm-right"><rect x="${rightArmX}" y="188" width="20" height="52" rx="10"/></clipPath>`,
+      `<!-- ${UX.t('Floor shadow and legs', 'Bóng sàn và chân')} -->`,
+      `<ellipse id="ground-shadow" cx="160" cy="292" rx="${shadowRx}" ry="8" class="ground-shadow"/>`,
+      `<g id="legs">`,
+      `  <rect x="128" y="246" width="20" height="36" rx="10" class="${leftMetalCls}"/>`,
+      `  <rect x="172" y="246" width="20" height="36" rx="10" class="${rightMetalCls}"/>`,
+      `  <rect x="120" y="272" width="30" height="16" rx="8" class="${leftMetalCls}"/>`,
+      `  <rect x="170" y="272" width="30" height="16" rx="8" class="${rightMetalCls}"/>`,
+      `</g>`,
+      `<!-- ${UX.t('Arms', 'Hai tay')} -->`,
+      `<g id="arm-left" transform="rotate(10 ${torsoX} 198)">`,
+      `  <circle cx="${torsoX}" cy="198" r="9" class="${leftMetalCls}"/>`,
+      `  <g clip-path="url(#clip-arm-left)">`,
+      `    <rect x="${leftArmX}" y="188" width="20" height="52" rx="10" class="shell-shade"/>`,
+      `    <rect x="${leftArmX + Math.round(torsoDx * 0.35)}" y="${188 + Math.round(torsoDy * 0.5)}" width="20" height="52" rx="10" class="shell-lit"/>`,
+      `  </g>`,
+      `  <circle cx="${leftArmX + 10}" cy="242" r="8" class="${leftMetalCls}"/>`,
+      `</g>`,
+      `<g id="arm-right" transform="rotate(-38 ${torsoX + state.torsoW} 198)">`,
+      `  <circle cx="${torsoX + state.torsoW}" cy="198" r="9" class="${rightMetalCls}"/>`,
+      `  <g clip-path="url(#clip-arm-right)">`,
+      `    <rect x="${rightArmX}" y="188" width="20" height="52" rx="10" class="shell-shade"/>`,
+      `    <rect x="${rightArmX + rightArmDx}" y="${188 + rightArmDy}" width="20" height="52" rx="10" class="shell-lit"/>`,
+      `  </g>`,
+      `  <circle cx="${rightArmX + 10}" cy="242" r="8" class="${rightMetalCls}"/>`,
+      `</g>`,
+      `<!-- ${UX.t('Torso and chest panel', 'Thân và tấm ngực')} -->`,
+      `<rect x="${torsoX}" y="174" width="${state.torsoW}" height="80" rx="24" class="shell-shade"/>`,
+      `<rect x="${torsoX + torsoDx}" y="${174 + torsoDy}" width="${state.torsoW}" height="80" rx="24" class="shell-lit"/>`,
+      `<g id="chest-panel">`,
+      `  <rect x="${panelX}" y="196" width="${panelW}" height="34" rx="10" class="panel"/>`,
+      `  <circle cx="${panelX + 18}" cy="213" r="7" class="eye"/>`,
+      `  <circle cx="${panelHlX}" cy="211" r="2" class="catchlight"/>`,
+      `  <rect x="${panelX + 34}" y="206" width="${bar1W}" height="5" rx="2.5" class="signal-lit"/>`,
+      `  <rect x="${panelX + 34}" y="215" width="${bar2W}" height="5" rx="2.5" class="mouth"/>`,
+      `</g>`,
+      `<!-- ${UX.t('Ears and antenna', 'Tai và ăng ten')} -->`,
+      `<rect x="${leftEarX}" y="96" width="14" height="32" rx="7" class="${leftMetalCls}"/>`,
+      `<rect x="${rightEarX}" y="96" width="14" height="32" rx="7" class="${rightMetalCls}"/>`,
+      `<rect x="148" y="54" width="24" height="8" rx="4" class="${leftMetalCls}"/>`,
+      `<circle cx="${bulbShiftX}" cy="29" r="9" class="signal-lit"/>`,
+      `<circle cx="${bulbShiftX}" cy="29" r="2.5" class="catchlight"/>`,
+      `<!-- ${UX.t('Head, visor, eyes, and catchlights', 'Đầu, kính, mắt và đốm sáng')} -->`,
+      `<rect x="${headX}" y="60" width="${state.headW}" height="104" rx="${state.headRx}" class="shell-shade"/>`,
+      `<rect x="${headX + headDx}" y="${60 + headDy}" width="${state.headW}" height="104" rx="${state.headRx}" class="shell-lit"/>`,
+      `<rect id="visor" x="${headX + 16}" y="76" width="${visorW}" height="72" rx="${state.visorRx}" class="visor"/>`,
+      `<rect x="${headX + 24}" y="82" width="28" height="4" rx="2" class="visor-hi"/>`,
+      `<circle cx="${eyeLX}" cy="${state.eyeY}" r="${state.eyeR}" class="eye"/>`,
+      `<circle cx="${eyeLX + hlDx}" cy="${hlCy}" r="${cR}" class="catchlight"/>`,
+      `<circle cx="${eyeRX}" cy="${state.eyeY}" r="${state.eyeR}" class="eye"/>`,
+      `<circle cx="${eyeRX + hlDx}" cy="${hlCy}" r="${cR}" class="catchlight"/>`
+    ].join('\n');
+  }
+
+  ['headW', 'torsoW', 'headRx', 'visorRx', 'eyeR', 'eyeY', 'shade'].forEach((k) => {
+    UX.$('#in-' + k).addEventListener('input', (e) => {
+      state[k] = Number(e.target.value);
+      renderExplorer();
+    });
+  });
+  UX.$('#in-light').addEventListener('change', (e) => { state.light = e.target.value; renderExplorer(); });
+  UX.$('#btn-ve-mau').addEventListener('click', () => { Object.assign(state, REF); renderExplorer(); });
+  UX.$('#btn-nen-san').addEventListener('click', () => { state.darkStage = !state.darkStage; renderExplorer(); });
+  UX.$$('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.preset === 'nang') Object.assign(state, { headW: 112, torsoW: 146, headRx: 14, visorRx: 8, eyeR: 7, eyeY: 100, shade: 14, light: 'tl' });
+    if (b.dataset.preset === 'nho') Object.assign(state, { headW: 158, torsoW: 94, headRx: 36, visorRx: 20, eyeR: 14, eyeY: 114, shade: 10, light: 'tl' });
+    renderExplorer();
+  }));
+  UX.$('#btn-chep').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(UX.$('#ma-keo').textContent); } catch {}
+    const btn = UX.$('#btn-chep');
+    btn.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btn.innerHTML = '<span data-en>Copy SVG</span><span data-vi>Chép mã</span>'; }, 1400);
+  });
+
+  // SECTION 2: FIND THE 7 FLAWS
+  const FLAWS = {
+    1: {
+      box: [79, 156, 162, 106],
+      en: ['1. Inverted head-to-body ratio', 'The 154px torso dwarfs the 120px head (0.78×), making the robot feel bulky and impersonal instead of friendly.', 'Widen the head to 144px and slim the torso to 104px so the head leads at 1.38×.'],
+      vi: ['1. Sai tỉ lệ đầu và thân', 'Thân rộng 154px áp đảo đầu 120px (tỉ lệ 0,78×), khiến nhân vật trông nặng nề và cứng thay vì thân thiện.', 'Nới đầu lên 144px và thu thân về 104px để đầu rộng hơn thân 1,38 lần.']
+    },
+    2: {
+      box: [108, 80, 104, 64],
+      en: ['2. Identical inner and outer corner radius', 'Both head and visor use rx="28" despite a 12px inset, which makes the diagonal corner gap swell from 12px to nearly 17px so the rim bulges at every bend.', 'Subtract the inset from the outer radius: 28 - 12 = 16px (in the reference, 30 - 16 = 14px) so the corner gap stays even all the way around.'],
+      vi: ['2. Bo góc trong bằng đúng bo góc ngoài', 'Cả đầu và kính mặt đều dùng rx="28" dù lùi vào 12px, khiến khe ở góc chéo phình ra từ 12px lên gần 17px và viền dày cộp ở bốn góc.', 'Lấy bán kính ngoài trừ độ lùi vào: 28 - 12 = 16px (bản mẫu: 30 - 16 = 14px) để khe quanh góc đều bằng cạnh thẳng.']
+    },
+    3: {
+      box: [134, 88, 52, 46],
+      en: ['3. Eyes too small, high, and pinched together', 'Tiny 4.5px eyes sit close to the top rim with no catchlights, making the face look vacant and tense.', 'Grow eyes to r="12", space them 48px center-to-center around cy="110", and add top-left catchlights.'],
+      vi: ['3. Mắt quá nhỏ, đặt cao và dính sát nhau', 'Hai mắt bán kính chỉ 4,5px lại bị đẩy sát mép trên và thiếu đốm sáng, khiến gương mặt vô hồn.', 'Tăng mắt lên r="12", đặt cách tâm 48px quanh cy="110" và thêm đốm sáng góc trên trái.']
+    },
+    4: {
+      box: [96, 68, 128, 88],
+      en: ['4. Conflicting light directions', 'The head is shaded on the top-left while the torso is shaded on the bottom-right, breaking the sense of one physical object.', 'Keep one top-left light source so every lit rect shifts up-left and every shadow sits bottom-right.'],
+      vi: ['4. Hai hướng ánh sáng đánh nhau', 'Đầu bị đổ bóng ở góc trên trái trong khi thân lại đổ bóng ở góc dưới phải, phá vỡ cảm giác cùng một vật thể.', 'Giữ một nguồn sáng duy nhất từ trên trái để mọi mảng sáng dịch lên trái và bóng đều nằm dưới phải.']
+    },
+    5: {
+      box: [46, 160, 228, 90],
+      en: ['5. Floating, misaligned arms', 'Both arms hover 11px away from the torso with no shoulder joints and sit 20px apart in height.', 'Connect each arm to the torso edge with a shoulder circle at the same y="198" height.'],
+      vi: ['5. Hai tay rời khỏi thân và lệch độ cao', 'Tay trôi lơ lửng cách thân 11px, không có khớp vai và hai bên lệch cao tới 20px.', 'Gắn mỗi tay vào mép thân qua khớp tròn vai cùng độ cao y="198".']
+    },
+    6: {
+      box: [110, 180, 100, 58],
+      en: ['6. Clashing colors and failing contrast', 'Five bright default colors compete on a pale grey panel, where the yellow bar drops to 1.04:1 contrast.', 'Use one dark panel surface with the same teal eye color and a single warm amber accent.'],
+      vi: ['6. Màu chọi nhau và mất tương phản', 'Năm màu tươi mặc định tranh nhau trên nền xám nhạt, riêng thanh vàng chỉ đạt tương phản 1,04:1.', 'Dùng một tấm ngực tối màu cùng màu xanh mắt và một điểm nhấn cam ấm duy nhất.']
+    },
+    7: {
+      box: [92, 250, 122, 64],
+      en: ['7. Floating feet and heavy blurry drop-shadow', 'A heavy CSS drop-shadow blurs the silhouette while a harsh black rectangle sits detached below the feet.', 'Remove filter: drop-shadow and place a soft elliptical contact shadow right under the feet at cy="292".'],
+      vi: ['7. Chân lơ lửng và bóng đổ mờ nặng', 'Bóng filter: drop-shadow làm đục cả hình, còn vệt bóng đen hình chữ nhật nằm tách rời dưới chân.', 'Bỏ filter: drop-shadow và đặt một hình elip bóng tiếp xúc mềm ngay sát đế chân ở cy="292".']
+    }
+  };
+
+  const found = new Set();
+  let hintedId = null;
+  let lastClicked = null;
+
+  function renderFlaws() {
+    UX.$('#dem-loi').textContent = `${found.size}/7`;
+    const overlay = UX.$('#xau-lop-dau');
+    let marks = '';
+    found.forEach((id) => {
+      const [x, y, w, h] = FLAWS[id].box;
+      marks += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="vong-da-tim"/>`;
+    });
+    if (hintedId && !found.has(hintedId)) {
+      const [x, y, w, h] = FLAWS[hintedId].box;
+      marks += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="vong-goi-y"/>`;
+    }
+    overlay.innerHTML = marks;
+
+    if (lastClicked && FLAWS[lastClicked]) {
+      const [title, why, fix] = FLAWS[lastClicked][UX.lang === 'vi' ? 'vi' : 'en'];
+      UX.$('#loi-chi-tiet').innerHTML = `<strong>${title}</strong><br>${why}<br><strong>${UX.t('Fix:', 'Cách sửa:')}</strong> ${fix}`;
+    } else {
+      UX.$('#loi-chi-tiet').innerHTML = UX.t(
+        'Click any part of the robot on the left to test your eye.',
+        'Bấm vào bất kỳ bộ phận nào của con robot bên trái để thử mắt nhìn.'
+      );
+    }
+
+    const items = [];
+    for (let i = 1; i <= 7; i++) {
+      const ok = found.has(i);
+      const [title] = FLAWS[i][UX.lang === 'vi' ? 'vi' : 'en'];
+      items.push(`<li class="${ok ? 'xong' : ''}">${ok ? title : UX.t(`Flaw #${i} — not found yet`, `Lỗi #${i} — chưa tìm thấy`)}</li>`);
+    }
+    UX.$('#ds-loi').innerHTML = items.join('');
+  }
+
+  function pickFlaw(id) {
+    found.add(id);
+    lastClicked = id;
+    if (hintedId === id) hintedId = null;
+    renderFlaws();
+  }
+
+  UX.$$('#svg-xau [data-loi]').forEach((el) => {
+    const id = Number(el.getAttribute('data-loi'));
+    el.addEventListener('click', (e) => { e.stopPropagation(); pickFlaw(id); });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickFlaw(id); }
+    });
+  });
+
+  UX.$('#btn-goi-y').addEventListener('click', () => {
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) { hintedId = i; break; }
+    }
+    renderFlaws();
+  });
+  UX.$('#btn-hien-het').addEventListener('click', () => {
+    for (let i = 1; i <= 7; i++) found.add(i);
+    hintedId = null;
+    lastClicked = 1;
+    renderFlaws();
+  });
+  UX.$('#btn-lam-lai').addEventListener('click', () => {
+    found.clear();
+    hintedId = null;
+    lastClicked = null;
+    renderFlaws();
+  });
+
+  // SECTION 3: AUTO-GRADER + OVERLAY
+  const SOL_CSS = `:root {
+  --shell-lit: #3e7365;
+  --shell-shade: #2a5247;
+  --metal-lit: #667872;
+  --metal-shade: #485752;
+  --visor: #15201d;
+  --visor-hi: #2b423c;
+  --eye: #7ef2cb;
+  --mouth: #58d4ac;
+  --catchlight: #ffffff;
+  --signal-lit: #eb9834;
+  --signal-shade: #c27419;
+  --panel: #1f332e;
+  --ground-shadow: rgba(21, 32, 29, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shell-lit: #529482;
+    --shell-shade: #346457;
+    --metal-lit: #768a83;
+    --metal-shade: #51625c;
+    --visor: #0e1614;
+    --visor-hi: #233832;
+    --eye: #86f7d1;
+    --mouth: #62dbb4;
+    --signal-lit: #f4ad52;
+    --signal-shade: #c97f26;
+    --panel: #1a2c27;
+    --ground-shadow: rgba(0, 0, 0, 0.45);
+  }
+}
+.robot { display: block; width: 100%; height: auto; }
+.ground-shadow { fill: var(--ground-shadow); }
+.shell-lit { fill: var(--shell-lit); }
+.shell-shade { fill: var(--shell-shade); }
+.metal-lit { fill: var(--metal-lit); }
+.metal-shade { fill: var(--metal-shade); }
+.visor { fill: var(--visor); }
+.visor-hi { fill: var(--visor-hi); }
+.eye { fill: var(--eye); }
+.mouth { fill: var(--mouth); }
+.catchlight { fill: var(--catchlight); }
+.signal-lit { fill: var(--signal-lit); }
+.signal-shade { fill: var(--signal-shade); }
+.panel { fill: var(--panel); }`;
+
+  const SOL_HTML = `<svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc">
+  <title id="robot-title">Kibi — robot đồng hành</title>
+  <desc id="robot-desc">Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.</desc>
+  <defs>
+    <clipPath id="clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+    <clipPath id="clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+    <clipPath id="clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+    <clipPath id="clip-arm-left"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+    <clipPath id="clip-arm-right"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+  </defs>
+  <ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+  <g id="legs">
+    <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+    <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+    <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+    <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+  </g>
+  <g id="arms">
+    <g id="arm-left" transform="rotate(10 108 198)">
+      <circle cx="108" cy="198" r="9" class="metal-lit"/>
+      <g clip-path="url(#clip-arm-left)">
+        <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+        <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+      </g>
+      <circle cx="96" cy="242" r="8" class="metal-lit"/>
+    </g>
+    <g id="arm-right" transform="rotate(-38 212 198)">
+      <circle cx="212" cy="198" r="9" class="metal-shade"/>
+      <g clip-path="url(#clip-arm-right)">
+        <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+        <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+      </g>
+      <circle cx="224" cy="242" r="8" class="metal-shade"/>
+    </g>
+  </g>
+  <g id="torso" clip-path="url(#clip-torso)">
+    <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+    <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+  </g>
+  <g id="chest-panel">
+    <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+    <circle cx="144" cy="213" r="7" class="eye"/>
+    <circle cx="142" cy="211" r="2" class="catchlight"/>
+    <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+    <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+  </g>
+  <rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+  <g id="ears">
+    <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+    <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+  </g>
+  <g id="antenna">
+    <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+    <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+    <g clip-path="url(#clip-bulb)">
+      <circle cx="160" cy="32" r="9" class="signal-shade"/>
+      <circle cx="157" cy="29" r="9" class="signal-lit"/>
+    </g>
+    <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+  </g>
+  <g id="head" clip-path="url(#clip-head)">
+    <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+    <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+  </g>
+  <g id="face">
+    <rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+    <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+    <g id="mouth">
+      <circle cx="160" cy="127" r="10" class="mouth"/>
+      <circle cx="160" cy="120" r="13" class="visor"/>
+    </g>
+    <g id="eyes">
+      <circle cx="136" cy="110" r="12" class="eye"/>
+      <circle cx="132" cy="106" r="4" class="catchlight"/>
+      <circle cx="184" cy="110" r="12" class="eye"/>
+      <circle cx="180" cy="106" r="4" class="catchlight"/>
+    </g>
+  </g>
+</svg>`;
+
+  const BAD_CSS = `.robot { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 12px rgba(0, 0, 0, 0.32)); }
+.shell-lit { fill: #3b82f6; }
+.shell-shade { fill: #1d4ed8; }
+.metal { fill: #8492a6; }
+.visor { fill: #334155; }
+.eye { fill: #cbd5e1; }
+.mouth { fill: #94a3b8; }
+.signal { fill: #ef4444; }`;
+
+  const BAD_HTML = `<svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Con robot có bảy lỗi thiết kế">
+  <defs>
+    <clipPath id="bad-head"><rect x="100" y="72" width="120" height="80" rx="28"/></clipPath>
+    <clipPath id="bad-torso"><rect x="83" y="160" width="154" height="98" rx="18"/></clipPath>
+  </defs>
+  <g id="legs-shadow" data-loi="7">
+    <rect x="96" y="298" width="112" height="11" rx="2" fill="rgba(0, 0, 0, 0.52)"/>
+    <rect x="122" y="254" width="22" height="32" rx="4" class="metal"/>
+    <rect x="176" y="254" width="22" height="32" rx="4" class="metal"/>
+  </g>
+  <g id="arms" data-loi="5">
+    <rect x="52" y="166" width="20" height="58" rx="8" class="shell-lit"/>
+    <rect x="248" y="186" width="20" height="58" rx="8" class="shell-lit"/>
+  </g>
+  <g id="torso" clip-path="url(#bad-torso)" data-loi="1">
+    <rect x="83" y="160" width="154" height="98" rx="18" class="shell-shade"/>
+    <rect x="67" y="152" width="154" height="98" rx="18" class="shell-lit"/>
+  </g>
+  <g id="chest-panel" data-loi="6">
+    <rect x="114" y="184" width="92" height="50" rx="6" fill="#d1d5db"/>
+    <circle cx="132" cy="204" r="8" fill="#ef4444"/>
+    <circle cx="154" cy="204" r="8" fill="#22c55e"/>
+    <rect x="168" y="196" width="28" height="7" rx="2" fill="#facc15"/>
+    <rect x="168" y="207" width="28" height="7" rx="2" fill="#a855f7"/>
+    <rect x="124" y="220" width="72" height="6" rx="2" fill="#f97316"/>
+  </g>
+  <rect id="neck" x="148" y="150" width="24" height="14" class="metal"/>
+  <g id="ears">
+    <rect x="90" y="100" width="10" height="24" rx="5" class="metal"/>
+    <rect x="220" y="100" width="10" height="24" rx="5" class="metal"/>
+  </g>
+  <g id="antenna">
+    <rect x="157" y="46" width="6" height="26" class="metal"/>
+    <circle cx="160" cy="42" r="8" class="signal"/>
+  </g>
+  <g id="head" clip-path="url(#bad-head)" data-loi="4">
+    <rect x="100" y="72" width="120" height="80" rx="28" class="shell-shade"/>
+    <rect x="120" y="86" width="120" height="80" rx="28" class="shell-lit"/>
+  </g>
+  <rect id="visor" x="112" y="84" width="96" height="56" rx="28" class="visor" data-loi="2"/>
+  <g id="eyes" data-loi="3">
+    <rect x="134" y="88" width="52" height="28" fill="transparent"/>
+    <circle cx="151" cy="99" r="4.5" class="eye"/>
+    <circle cx="169" cy="99" r="4.5" class="eye"/>
+    <rect x="152" y="128" width="16" height="3" class="mouth"/>
+  </g>
+</svg>`;
+
+  function buildRefThumb() {
+    UX.$('#chong-mau').innerHTML = `<svg viewBox="0 0 320 320" width="320" height="320">${buildRobotSVG(REF)}</svg>`;
+  }
+
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  // Transform an element's unclipped getBBox into root SVG viewBox coordinates (respects translate/rotate).
+  function unclippedBox(el, svg) {
+    const b = el.getBBox();
+    const rootCtm = svg.getScreenCTM();
+    const elCtm = el.getScreenCTM();
+    if (!rootCtm || !elCtm) return b;
+    const m = rootCtm.inverse().multiply(elCtm);
+    const pts = [
+      [b.x, b.y],
+      [b.x + b.width, b.y],
+      [b.x, b.y + b.height],
+      [b.x + b.width, b.y + b.height]
+    ].map(([x, y]) => {
+      const p = svg.createSVGPoint();
+      p.x = x; p.y = y;
+      return p.matrixTransform(m);
+    });
+    const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+    return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+  }
+
+  // Transform an element's rendered bounding box (respects transform + clip-path) into root SVG viewBox coordinates.
+  function renderedBox(el, svg) {
+    const r = el.getBoundingClientRect();
+    const rootCtm = svg.getScreenCTM();
+    if (!rootCtm || (r.width === 0 && r.height === 0)) return unclippedBox(el, svg);
+    const inv = rootCtm.inverse();
+    const p1 = svg.createSVGPoint(); p1.x = r.left; p1.y = r.top;
+    const p2 = svg.createSVGPoint(); p2.x = r.right; p2.y = r.bottom;
+    const a = p1.matrixTransform(inv), b = p2.matrixTransform(inv);
+    return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
+  }
+
+  function circleInViewBox(c, svg) {
+    const cx = Number(c.getAttribute('cx') || 0);
+    const cy = Number(c.getAttribute('cy') || 0);
+    const r = Number(c.getAttribute('r') || 0);
+    const rootCtm = svg.getScreenCTM();
+    const elCtm = c.getScreenCTM();
+    if (!rootCtm || !elCtm) return { cx, cy, r };
+    const m = rootCtm.inverse().multiply(elCtm);
+    const p = svg.createSVGPoint(); p.x = cx; p.y = cy;
+    const q = p.matrixTransform(m);
+    const scale = Math.hypot(m.a, m.b) || 1;
+    return { cx: q.x, cy: q.y, r: r * scale };
+  }
+
+  let lastResults = null;
+
+  function renderGradeTable(results) {
+    if (!results) {
+      UX.$('#bang-cham').innerHTML = '';
+      return;
+    }
+    const passCount = results.filter((r) => r.ok).length;
+    UX.$('#tong-diem').className = passCount === results.length ? 'ket' : (passCount >= 4 ? 'ket luu-y' : 'ket hong');
+    UX.$('#tong-diem').innerHTML = UX.t(
+      `Passed <strong>${passCount}/${results.length}</strong> checks. Adjust any failed item and grade again.`,
+      `Đạt <strong>${passCount}/${results.length}</strong> tiêu chí. Sửa các mục chưa đạt rồi bấm chấm lại.`
+    );
+    UX.$('#bang-cham').innerHTML = results.map((r) => `
+      <tr>
+        <td><span class="${r.ok ? 'dat-badge' : 'truot-badge'}">${r.ok ? UX.t('PASS', 'ĐẠT') : UX.t('FAIL', 'CHƯA')}</span> · ${esc(UX.lang === 'vi' ? r.nameVi : r.nameEn)}</td>
+        <td class="so">${esc(UX.lang === 'vi' ? r.gotVi : r.gotEn)}</td>
+        <td>${esc(UX.lang === 'vi' ? r.fixVi : r.fixEn)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function runGrader() {
+    let rawHtml = UX.$('#in-html').value.trim();
+    let rawCss = UX.$('#in-css').value.trim();
+    if (!rawHtml) {
+      UX.$('#tong-diem').className = 'ket luu-y';
+      UX.$('#tong-diem').textContent = UX.t('Paste your HTML/SVG first.', 'Hãy dán mã HTML/SVG trước.');
+      return;
+    }
+
+    // Strip any script tags for defense-in-depth (iframe also omits allow-scripts)
+    rawHtml = rawHtml.replace(/<script[\s\S]*?<\/script>/gi, '');
+
+    // If user pasted a full HTML document, extract its style and svg cleanly so overlay matches 1:1
+    const styleMatch = rawHtml.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+    if (styleMatch && !rawCss) rawCss = styleMatch[1];
+    const svgMatch = rawHtml.match(/<svg[\s\S]*?<\/svg>/i);
+    const bodySvg = svgMatch ? svgMatch[0] : rawHtml;
+
+    const srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>
+      *{box-sizing:border-box}
+      ${rawCss}
+      html,body{margin:0!important;width:100%!important;height:100%!important;min-height:0!important;display:grid!important;place-items:center!important;padding:12px!important;background:transparent!important}
+      svg{width:100%!important;height:100%!important;max-width:296px!important;max-height:296px!important;display:block!important}
+    </style></head><body>${bodySvg}</body></html>`;
+
+    const frame = UX.$('#cham-frame');
+    frame.onload = () => {
+      try {
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        const svg = doc.querySelector('svg');
+        const results = [];
+
+        // 1. Canvas & viewBox
+        const vb = svg ? (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number) : [];
+        const svgRect = svg ? svg.getBoundingClientRect() : { width: 0, height: 0 };
+        const vbOk = vb.length === 4 && vb[2] >= 200 && vb[3] >= 200 && Math.abs(vb[2] / vb[3] - 1) <= 0.25 && svgRect.width >= 160;
+        results.push({
+          ok: vbOk,
+          nameEn: 'SVG canvas & viewBox',
+          nameVi: 'Khung SVG và viewBox',
+          gotEn: svg ? `viewBox="${svg.getAttribute('viewBox') || 'none'}" (${Math.round(svgRect.width)}px)` : 'No <svg>',
+          gotVi: svg ? `viewBox="${svg.getAttribute('viewBox') || 'không có'}" (${Math.round(svgRect.width)}px)` : 'Thiếu <svg>',
+          fixEn: 'Use a square viewBox (e.g. 0 0 320 320) so coordinates stay symmetric.',
+          fixVi: 'Đặt viewBox vuông (ví dụ 0 0 320 320) để dễ căn trục giữa.'
+        });
+
+        if (!svg) { lastResults = results; renderGradeTable(results); return; }
+
+        const readRx = (el) => {
+          if (!el) return 0;
+          const cs = win.getComputedStyle(el);
+          const raw = cs ? cs.rx : '';
+          if (raw && raw !== 'auto') {
+            const parsed = parseFloat(raw);
+            if (Number.isFinite(parsed)) return parsed;
+          }
+          const attr = parseFloat(el.getAttribute('rx'));
+          return Number.isFinite(attr) ? attr : 0;
+        };
+
+        const shapeSel = 'rect, circle, ellipse, path';
+        const headGroup = svg.querySelector('#head');
+        const headEl = (headGroup && headGroup.querySelector(shapeSel)) ||
+          svg.querySelector('#clip-head rect, #clip-head circle, #clip-head ellipse, #clip-head path') ||
+          [...svg.querySelectorAll(shapeSel)].find((r) => {
+            if (r.id === 'visor' || r.closest('#face, #visor, #torso, #arms, #legs, #antenna, #ears, #chest-panel, defs')) return false;
+            const b = unclippedBox(r, svg); return b.y >= 40 && b.y <= 90 && b.width >= 90 && b.height >= 60;
+          });
+        const torsoGroup = svg.querySelector('#torso');
+        const torsoEl = (torsoGroup && torsoGroup.querySelector(shapeSel)) ||
+          svg.querySelector('#clip-torso rect, #clip-torso circle, #clip-torso ellipse, #clip-torso path') ||
+          [...svg.querySelectorAll(shapeSel)].find((r) => {
+            if (r === headEl || r.id === 'visor' || r.closest('#head, #face, #arms, #legs, #chest-panel, defs')) return false;
+            const b = unclippedBox(r, svg); return b.y >= 150 && b.y <= 190 && b.width >= 75 && b.height >= 60;
+          });
+
+        // 2. Head-to-torso width ratio
+        const hBox = headEl ? unclippedBox(headEl, svg) : null;
+        const tBox = torsoEl ? unclippedBox(torsoEl, svg) : null;
+        const ratio = (hBox && tBox && tBox.width > 0) ? hBox.width / tBox.width : 0;
+        const ratioOk = ratio >= 1.15 && ratio <= 1.65;
+        results.push({
+          ok: ratioOk,
+          nameEn: 'Head / torso ratio',
+          nameVi: 'Tỉ lệ rộng đầu / thân',
+          gotEn: ratio ? `${fmt(ratio, 2)}× (${Math.round(hBox.width)} / ${Math.round(tBox.width)})` : 'Missing head/torso',
+          gotVi: ratio ? `${fmt(ratio, 2)}× (${Math.round(hBox.width)} / ${Math.round(tBox.width)})` : 'Không thấy đầu/thân',
+          fixEn: 'Aim for 1.15×–1.65× (ref 1.38×). Adjust width on #head and #torso.',
+          fixVi: 'Cần 1,15×–1,65× (mẫu 1,38×). Chỉnh chiều rộng trên #head và #torso.'
+        });
+
+        // 3. Concentric visor corners
+        const visorById = svg.querySelector('#visor');
+        const visor = visorById || [...svg.querySelectorAll('rect')].find((r) => {
+          if (r === headEl || !hBox || r.closest('#head, #torso, defs')) return false;
+          const b = unclippedBox(r, svg);
+          return b.x > hBox.x && b.y > hBox.y &&
+            (b.x + b.width) < (hBox.x + hBox.width) &&
+            (b.y + b.height) < (hBox.y + hBox.height) &&
+            b.width >= 50;
+        });
+        const vBox = visor ? unclippedBox(visor, svg) : null;
+        const headIsRect = Boolean(headEl && headEl.tagName.toLowerCase() === 'rect');
+        const headRx = headIsRect ? readRx(headEl) : 0;
+        const visorRx = visor ? readRx(visor) : -1;
+        const inset = (hBox && vBox) ? Math.round(vBox.x - hBox.x) : 0;
+        const expectedRx = Math.max(0, headRx - inset);
+        const rxOk = Boolean(headIsRect && visor && visorRx > 0 && visorRx < headRx && Math.abs(visorRx - expectedRx) <= 4);
+        let rxGotEn, rxGotVi, rxFixEn, rxFixVi;
+        if (!headEl) {
+          rxGotEn = 'Missing #head';
+          rxGotVi = 'Không thấy #head';
+          rxFixEn = 'Add #head as a rounded <rect> and place #visor inside it.';
+          rxFixVi = 'Thêm #head dạng <rect> bo góc và đặt #visor bên trong.';
+        } else if (!headIsRect) {
+          const tag = headEl.tagName.toLowerCase();
+          rxGotEn = `head is <${tag}> (must be <rect> with rx)`;
+          rxGotVi = `đầu là <${tag}> (đầu phải là <rect> có rx)`;
+          rxFixEn = 'Use a <rect> with rx for #head so concentric visor corners can be measured (ref 30 - 16 = 14).';
+          rxFixVi = 'Đầu phải là <rect> có rx để đo bo góc kính đồng tâm (mẫu 30 - 16 = 14).';
+        } else if (!visor) {
+          rxGotEn = 'No #visor found inside head';
+          rxGotVi = 'Không thấy #visor nằm trong đầu';
+          rxFixEn = 'Add <rect id="visor"> inside the head bounds with rx equal to head rx minus inset.';
+          rxFixVi = 'Thêm <rect id="visor"> nằm gọn trong đầu với rx bằng bo đầu trừ độ lùi.';
+        } else {
+          const idNoteEn = visorById ? '' : ' (missing #visor id)';
+          const idNoteVi = visorById ? '' : ' (không thấy #visor)';
+          rxGotEn = `head rx=${fmt(headRx)}, inset=${inset}, visor rx=${fmt(visorRx)}${idNoteEn}`;
+          rxGotVi = `đầu rx=${fmt(headRx)}, lùi=${inset}, kính rx=${fmt(visorRx)}${idNoteVi}`;
+          rxFixEn = `Set visor rx near ${fmt(expectedRx)} (outer rx minus inset, ref 30 - 16 = 14)${visorById ? '' : ', and keep id="visor"'}.`;
+          rxFixVi = `Đặt rx của kính gần ${fmt(expectedRx)} (bo ngoài trừ độ lùi, mẫu 30 - 16 = 14)${visorById ? '' : ', và giữ id="visor"'}.`;
+        }
+        results.push({
+          ok: rxOk,
+          nameEn: 'Concentric visor radius',
+          nameVi: 'Bo góc kính đồng tâm',
+          gotEn: rxGotEn,
+          gotVi: rxGotVi,
+          fixEn: rxFixEn,
+          fixVi: rxFixVi
+        });
+
+        // 4. Eyes inside visor, balanced spacing, catchlights inside each eye
+        const eyeGroup = svg.querySelector('#eyes') || svg.querySelector('#face') || svg;
+        const rawCircles = [...eyeGroup.querySelectorAll('circle')].filter((c) => !c.closest('#mouth, #chest-panel, #arms, #antenna, defs'));
+        const circleData = rawCircles.map((c) => ({ el: c, ...circleInViewBox(c, svg) }));
+        const eyeCandidates = circleData.filter((c) => c.r >= 4 && (!vBox || (c.cx >= vBox.x - 10 && c.cx <= vBox.x + vBox.width + 10 && c.cy >= vBox.y - 10 && c.cy <= vBox.y + vBox.height + 10)));
+        const byClass = eyeCandidates.filter((c) => c.el.classList.contains('eye'));
+        const mainEyes = (byClass.length >= 2 ? byClass : [...eyeCandidates].sort((a, b) => b.r - a.r)).slice(0, 2);
+        let eyeR = 0, eyeDist = 0, eyesInsideVisor = false, eyesWithCatchlight = 0, oversizedCatchlights = 0;
+        if (mainEyes.length === 2) {
+          eyeR = (mainEyes[0].r + mainEyes[1].r) / 2;
+          eyeDist = Math.abs(mainEyes[1].cx - mainEyes[0].cx);
+          eyesInsideVisor = !vBox || mainEyes.every((e) => (
+            e.cx - e.r >= vBox.x - 1 &&
+            e.cx + e.r <= vBox.x + vBox.width + 1 &&
+            e.cy - e.r >= vBox.y - 1 &&
+            e.cy + e.r <= vBox.y + vBox.height + 1
+          ));
+          mainEyes.forEach((eye) => {
+            const inside = circleData.filter((cl) => (
+              cl.el !== eye.el &&
+              cl.r > 0 &&
+              Math.hypot(cl.cx - eye.cx, cl.cy - eye.cy) + cl.r <= eye.r + 1.5
+            ));
+            if (inside.some((cl) => cl.r <= eye.r * 0.5)) {
+              eyesWithCatchlight++;
+            } else if (inside.length > 0) {
+              oversizedCatchlights++;
+            }
+          });
+        }
+        const eyeOk = mainEyes.length === 2 &&
+          mainEyes.every((e) => e.r >= 8 && e.r <= 15) &&
+          eyeDist >= 36 && eyeDist <= 64 &&
+          eyesInsideVisor &&
+          eyesWithCatchlight === 2;
+        const clInfoEn = (oversizedCatchlights > 0 && eyesWithCatchlight < 2)
+          ? `catchlight too large for eye (${oversizedCatchlights}/2)`
+          : `catchlights=${eyesWithCatchlight}/2`;
+        const clInfoVi = (oversizedCatchlights > 0 && eyesWithCatchlight < 2)
+          ? `đốm sáng quá to so với mắt (${oversizedCatchlights}/2)`
+          : `đốm sáng=${eyesWithCatchlight}/2`;
+        results.push({
+          ok: eyeOk,
+          nameEn: 'Eyes inside visor & catchlights',
+          nameVi: 'Mắt trong kính và đốm sáng',
+          gotEn: mainEyes.length === 2
+            ? `r=${fmt(eyeR, 1)}, dist=${Math.round(eyeDist)}, in visor=${eyesInsideVisor ? 'yes' : 'no'}, ${clInfoEn}`
+            : 'Missing 2 eyes',
+          gotVi: mainEyes.length === 2
+            ? `r=${fmt(eyeR, 1)}, cách tâm=${Math.round(eyeDist)}, trong kính=${eyesInsideVisor ? 'có' : 'lòi'}, ${clInfoVi}`
+            : 'Thiếu 2 mắt tròn',
+          fixEn: 'Keep both eyes inside #visor (r 8–15, spacing 36–64) and place 1 catchlight inside each eye (r ≤ half eye r).',
+          fixVi: 'Đặt cả 2 mắt gọn trong #visor (r 8–15, cách tâm 36–64) và 1 đốm sáng trong từng mắt (r ≤ nửa bán kính mắt).'
+        });
+
+        // 5. Consistent two-tone lighting (measure both dx and dy after transforms, and verify real clipPath)
+        const hasValidClip = (shapeEl, groupEl) => {
+          let node = shapeEl;
+          while (node && node !== svg) {
+            const comp = win.getComputedStyle(node).clipPath || '';
+            const attr = node.getAttribute('clip-path') || '';
+            const raw = (comp && comp !== 'none') ? comp : attr;
+            if (raw && raw !== 'none') {
+              const m = raw.match(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/i);
+              if (m) {
+                const cp = doc.getElementById(m[1]);
+                if (cp && cp.tagName.toLowerCase() === 'clippath' && cp.querySelector('rect, circle, ellipse, path, polygon')) {
+                  return true;
+                }
+              }
+            }
+            if (node === groupEl) break;
+            node = node.parentElement;
+          }
+          return false;
+        };
+        const headShapes = [...svg.querySelectorAll('#head rect, #head circle, #head ellipse, #head path')];
+        const torsoShapes = [...svg.querySelectorAll('#torso rect, #torso circle, #torso ellipse, #torso path')];
+        let twoToneOk = false, lightInfoEn = 'Single tone', lightInfoVi = 'Chỉ một sắc độ';
+        if (headShapes.length >= 2 && torsoShapes.length >= 2) {
+          const hFills = headShapes.map((r) => win.getComputedStyle(r).fill);
+          const tFills = torsoShapes.map((r) => win.getComputedStyle(r).fill);
+          const hDiffColor = hFills[0] !== hFills[1];
+          const tDiffColor = tFills[0] !== tFills[1];
+          const hB0 = unclippedBox(headShapes[0], svg), hB1 = unclippedBox(headShapes[1], svg);
+          const tB0 = unclippedBox(torsoShapes[0], svg), tB1 = unclippedBox(torsoShapes[1], svg);
+          const hDx = Math.round(hB1.x - hB0.x), hDy = Math.round(hB1.y - hB0.y);
+          const tDx = Math.round(tB1.x - tB0.x), tDy = Math.round(tB1.y - tB0.y);
+          const sameDir = (hDx !== 0 || hDy !== 0) && Math.sign(hDx) === Math.sign(tDx) && Math.sign(hDy) === Math.sign(tDy);
+          const headClipped = hasValidClip(headShapes[1], headGroup);
+          const torsoClipped = hasValidClip(torsoShapes[1], torsoGroup);
+          const clipsOk = headClipped && torsoClipped;
+          twoToneOk = hDiffColor && tDiffColor && sameDir && clipsOk;
+          if (!clipsOk) {
+            const miss = [!headClipped && '#head', !torsoClipped && '#torso'].filter(Boolean).join(', ');
+            lightInfoEn = `missing valid clipPath on ${miss}`;
+            lightInfoVi = `thiếu clipPath hợp lệ ở ${miss}`;
+          } else {
+            lightInfoEn = `head (${hDx}, ${hDy}), torso (${tDx}, ${tDy}) — ${sameDir ? 'aligned' : 'conflicting'}`;
+            lightInfoVi = `đầu (${hDx}, ${hDy}), thân (${tDx}, ${tDy}) — ${sameDir ? 'cùng hướng' : 'ngược hướng'}`;
+          }
+        }
+        results.push({
+          ok: twoToneOk,
+          nameEn: 'Consistent two-tone shading',
+          nameVi: 'Ánh sáng hai sắc độ cùng hướng',
+          gotEn: lightInfoEn,
+          gotVi: lightInfoVi,
+          fixEn: 'Use 2 clipped rects with distinct fills in #head and #torso (pointing to real <clipPath> definitions), shifted in the same x and y direction (e.g. -12, -10).',
+          fixVi: 'Dùng 2 rect khác màu gắn clip-path trỏ tới <clipPath> có thật ở #head và #torso, dịch cùng chiều x và y (ví dụ -12, -10).'
+        });
+
+        // 6. Arms connected & shoulders aligned (measures shoulder joint position so any arm angle passes)
+        let armsOk = false, armInfoEn = 'Arms not found (#arms)', armInfoVi = 'Chưa thấy nhóm #arms';
+        const armGroup = svg.querySelector('#arms');
+        if (armGroup && tBox) {
+          const leftById = svg.querySelector('#arm-left');
+          const rightById = svg.querySelector('#arm-right');
+          let left, right;
+          if (leftById && rightById) {
+            left = { el: leftById, box: renderedBox(leftById, svg) };
+            right = { el: rightById, box: renderedBox(rightById, svg) };
+          } else {
+            const pair = [...armGroup.children].slice(0, 2);
+            if (pair.length === 2) {
+              const boxes = pair.map((el) => ({ el, box: renderedBox(el, svg) }))
+                .sort((a, b) => (a.box.x + a.box.width / 2) - (b.box.x + b.box.width / 2));
+              left = boxes[0];
+              right = boxes[1];
+            }
+          }
+          if (left && right) {
+            const lb = left.box, rb = right.box;
+            const onTorsoY = (y) => y >= tBox.y - 24 && y <= tBox.y + tBox.height * 0.65;
+            const targetY = tBox.y + tBox.height * 0.3;
+
+            const pickShoulder = (el, edgeX) => {
+              const cs = [...el.querySelectorAll('circle')].map((c) => circleInViewBox(c, svg));
+              if (!cs.length) return null;
+              cs.sort((a, b) => Math.hypot(a.cx - edgeX, a.cy - targetY) - Math.hypot(b.cx - edgeX, b.cy - targetY));
+              return cs[0];
+            };
+            const shL = pickShoulder(left.el, tBox.x);
+            const shR = pickShoulder(right.el, tBox.x + tBox.width);
+
+            if (shL && shR) {
+              const shGapL = tBox.x - (shL.cx + shL.r);
+              const shGapR = (shR.cx - shR.r) - (tBox.x + tBox.width);
+              const attachOk = shL.cx <= tBox.x + 10 && shGapL <= 4 &&
+                shR.cx >= tBox.x + tBox.width - 10 && shGapR <= 4;
+              const yDiff = Math.abs(shL.cy - shR.cy);
+              const verticalOk = onTorsoY(shL.cy) && onTorsoY(shR.cy) && yDiff <= 6;
+              armsOk = attachOk && verticalOk;
+              armInfoEn = `shoulder gap L/R=${Math.round(shGapL)}/${Math.round(shGapR)}px, y diff=${Math.round(yDiff)}px`;
+              armInfoVi = `khớp vai trái/phải=${Math.round(shGapL)}/${Math.round(shGapR)}px, lệch vai=${Math.round(yDiff)}px`;
+            } else {
+              const gapL = tBox.x - (lb.x + lb.width);
+              const gapR = rb.x - (tBox.x + tBox.width);
+              const leftOutside = lb.x < tBox.x - 4;
+              const rightOutside = (rb.x + rb.width) > (tBox.x + tBox.width + 4);
+              const attachOk = leftOutside && rightOutside && gapL >= -18 && gapL <= 4 && gapR >= -18 && gapR <= 4;
+              const yDiff = Math.abs(lb.y - rb.y);
+              const verticalOk = onTorsoY(lb.y) && onTorsoY(rb.y) && yDiff <= 14;
+              armsOk = attachOk && verticalOk;
+              armInfoEn = `gap L/R=${Math.round(gapL)}/${Math.round(gapR)}px, y diff=${Math.round(yDiff)}px`;
+              armInfoVi = `hở trái/phải=${Math.round(gapL)}/${Math.round(gapR)}px, lệch cao=${Math.round(yDiff)}px`;
+            }
+          }
+        }
+        results.push({
+          ok: armsOk,
+          nameEn: 'Connected arms & aligned shoulders',
+          nameVi: 'Tay gắn thân, khớp vai cân',
+          gotEn: armInfoEn,
+          gotVi: armInfoVi,
+          fixEn: 'Keep #arm-left and #arm-right inside #arms with shoulder joints attached to the torso edges and aligned at the same y.',
+          fixVi: 'Đặt #arm-left và #arm-right trong #arms có khớp vai gắn sát mép thân và giữ hai khớp vai cùng độ cao y.'
+        });
+
+        // 7. Ground shadow near feet, zero drop-shadow/blur filter anywhere, real dark mode, a11y
+        const torsoCx = tBox ? tBox.x + tBox.width / 2 : 160;
+        const legsEl = svg.querySelector('#legs');
+        const legsBottom = legsEl ? renderedBox(legsEl, svg).y + renderedBox(legsEl, svg).height : 288;
+        const hasEllipseShadow = [...svg.querySelectorAll('ellipse')].some((el) => {
+          const eb = renderedBox(el, svg);
+          const ecx = eb.x + eb.width / 2;
+          const ecy = eb.y + eb.height / 2;
+          return eb.width >= 40 && eb.height >= 4 && eb.height <= 36 &&
+            Math.abs(ecx - torsoCx) <= 40 &&
+            ecy >= Math.min(260, legsBottom - 16) && ecy <= Math.max(316, legsBottom + 24);
+        });
+        const noHeavyBlur = [svg, ...svg.querySelectorAll('*')].every((el) => {
+          const f = win.getComputedStyle(el).filter;
+          return (!f || f === 'none') && !el.getAttribute('filter');
+        });
+        const hasA11y = Boolean(svg.querySelector('title') || svg.getAttribute('aria-label') || svg.getAttribute('aria-labelledby'));
+        // Check real CSSOM rules (ignores comments) and also accept CSS light-dark()
+        const strippedCss = rawCss.replace(/\/\*[\s\S]*?\*\//g, '');
+        let hasDark = /\blight-dark\s*\(/i.test(strippedCss);
+        if (!hasDark) {
+          for (const sheet of [...doc.styleSheets]) {
+            try {
+              for (const rule of [...sheet.cssRules]) {
+                if (rule.type === 4 && /prefers-color-scheme\s*:\s*dark/i.test(rule.conditionText || rule.media.mediaText) && rule.cssRules.length > 0) {
+                  hasDark = true;
+                  break;
+                }
+              }
+            } catch {}
+            if (hasDark) break;
+          }
+        }
+        const polishOk = hasEllipseShadow && noHeavyBlur && hasA11y && hasDark;
+        const missingEn = [!hasEllipseShadow && 'contact shadow under feet', !noHeavyBlur && 'remove filter/drop-shadow', !hasA11y && '<title>/aria', !hasDark && 'dark mode'].filter(Boolean);
+        const missingVi = [!hasEllipseShadow && 'bóng tiếp xúc dưới chân', !noHeavyBlur && 'bỏ filter/drop-shadow', !hasA11y && '<title>/aria', !hasDark && 'nền tối'].filter(Boolean);
+        results.push({
+          ok: polishOk,
+          nameEn: 'Grounding, dark mode & a11y',
+          nameVi: 'Bóng tiếp xúc, nền tối và trợ năng',
+          gotEn: polishOk ? 'All 4 present' : `Missing: ${missingEn.join(', ')}`,
+          gotVi: polishOk ? 'Đủ cả 4 mục' : `Thiếu: ${missingVi.join(', ')}`,
+          fixEn: 'Place a soft <ellipse> shadow under the feet (near y=292), avoid CSS/SVG filters, add <title>, and support prefers-color-scheme: dark or light-dark().',
+          fixVi: 'Đặt bóng <ellipse> mềm sát đế chân (quanh y=292), bỏ filter/drop-shadow, có <title> và khối prefers-color-scheme: dark hoặc light-dark().'
+        });
+
+        lastResults = results;
+        renderGradeTable(results);
+      } catch (err) {
+        UX.$('#tong-diem').className = 'ket hong';
+        UX.$('#tong-diem').textContent = UX.t('Could not measure iframe: ', 'Không đo được iframe: ') + err.message;
+      }
+    };
+    frame.srcdoc = srcdoc;
+  }
+
+  UX.$('#btn-cham').addEventListener('click', runGrader);
+  UX.$('#btn-dan-mau').addEventListener('click', () => {
+    UX.$('#in-html').value = SOL_HTML;
+    UX.$('#in-css').value = SOL_CSS;
+    runGrader();
+  });
+  UX.$('#btn-dan-xau').addEventListener('click', () => {
+    UX.$('#in-html').value = BAD_HTML;
+    UX.$('#in-css').value = BAD_CSS;
+    runGrader();
+  });
+  UX.$('#btn-xoa').addEventListener('click', () => {
+    UX.$('#in-html').value = '';
+    UX.$('#in-css').value = '';
+    UX.$('#cham-frame').srcdoc = '';
+    lastResults = null;
+    renderGradeTable(null);
+    UX.$('#tong-diem').className = 'ket';
+    UX.$('#tong-diem').textContent = UX.t('Cleared. Paste your code to grade.', 'Đã xoá. Dán mã của bạn để chấm.');
+  });
+  UX.$('#in-opacity').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    UX.$('#val-opacity').textContent = `${fmt(v)}%`;
+    UX.$('#chong-bai').style.opacity = String(v / 100);
+  });
+
+  function refreshAll() {
+    UX.$$('[data-aria-en][data-aria-vi]').forEach((el) => {
+      el.setAttribute('aria-label', UX.lang === 'vi' ? el.getAttribute('data-aria-vi') : el.getAttribute('data-aria-en'));
+    });
+    renderExplorer();
+    renderFlaws();
+    if (lastResults) renderGradeTable(lastResults);
+  }
+
+  buildRefThumb();
+  UX.khiDoiTieng(refreshAll);
+  addEventListener('DOMContentLoaded', refreshAll);
+})();
+</script>
+</body>
+</html>

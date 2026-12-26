@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản xấu — Sổ mẫu giao diện</title>
+<style>
+  :root {
+    --nen: #f3f3f3;
+    --mat: #ffffff;
+    --chu: #1c1f1d;
+    --phu: #6b7280;
+    --ke: #d4d4d4;
+    --nhan: #1b5e4b;
+    --canh: #a8331c;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 16px/1.45 var(--font);
+  }
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .mo-dau {
+    margin: 0 0 16px;
+    color: var(--phu);
+  }
+
+  /* Mistake 1: heavy dark drop shadow and cramped tiny progress ticks on the weekly bar */
+  .nhip-tuan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #c7c7c7;
+    border-radius: 3px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    margin-bottom: 14px;
+  }
+  .nhip-chu { margin: 0; font-size: 13px; }
+  .ba-o { display: flex; gap: 3px; }
+  .o-mau {
+    width: 12px;
+    height: 4px;
+    background: #dcdcdc;
+  }
+  .o-mau.da-co { background: #1b5e4b; }
+
+  /* Mistake 2: filter buttons too short (< 44px) and low-contrast active pill */
+  .bo-loc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0 0 14px;
+  }
+  .nut-loc {
+    min-height: 26px;
+    padding: 2px 8px;
+    font: 500 12px/1 var(--font);
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #333333;
+    cursor: pointer;
+  }
+  .nut-loc[aria-pressed="true"] {
+    background: #8fd8bc;
+    border-color: #8fd8bc;
+    color: #ffffff;
+  }
+
+  /* Mistake 3: cramped grid gap and tiny 6px card padding pushing text into borders */
+  .danh-sach {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 8px;
+  }
+  .muc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 6px;
+    background: var(--mat);
+    border: 1px solid #bdbdbd;
+    border-radius: 20px;
+  }
+  .muc[hidden] { display: none; }
+  .muc-dau { display: flex; flex-direction: column; gap: 2px; }
+  .muc-ten { margin: 0; font-size: 17px; }
+  .muc-nguon { margin: 0; font-size: 12px; color: var(--phu); }
+
+  /* Mistake 4: vague non-descriptive slug with no visual structure */
+  .ma-mau {
+    font-size: 12px;
+    color: #777777;
+  }
+
+  /* Mistake 5: stage has overly rounded 20px corners clashing with the card, tiny padding, no floor height */
+  .san-mau {
+    display: block;
+    padding: 4px;
+    background: #eaeaea;
+    border: 1px solid #d0d0d0;
+    border-radius: 20px;
+  }
+
+  /* Mistake 6: empty vague "why" note in low-contrast grey with tight line-height */
+  .ly-do {
+    margin: 0;
+    padding: 6px;
+    background: #f5f5f5;
+    font-size: 13px;
+    line-height: 1.15;
+    color: #9ca3af;
+  }
+  .ly-do strong { display: block; color: #9ca3af; }
+
+  /* Mistake 7: unaligned non-wrapping tag row with clashing bright colors */
+  .the-nhom {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .the {
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .the:nth-child(odd) { background: #fde047; color: #b91c1c; }
+  .the:nth-child(even) { background: #f472b6; color: #1e3a8a; }
+
+  /* Specimen styles */
+  .mau-nut {
+    font: 600 15px/1 var(--font);
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--nhan);
+    border-radius: 8px;
+    background: var(--nhan);
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .mau-nhap { width: 100%; max-width: 280px; display: grid; gap: 4px; }
+  .mau-nhap label { font-size: 13px; font-weight: 600; }
+  .mau-nhap input {
+    width: 100%; min-height: 38px; padding: 0 10px;
+    border: 1.5px solid var(--canh); border-radius: 6px;
+  }
+  .mau-loi { margin: 0; font-size: 13px; color: var(--canh); }
+  .mau-muc { width: 100%; list-style: none; margin: 0; padding: 0; }
+  .mau-muc li {
+    display: flex; justify-content: space-between;
+    padding: 7px 0; border-bottom: 1px solid #dedede; font-size: 14px;
+  }
+  .mau-muc li:last-child { border-bottom: 0; }
+  .mau-cap-nut { display: flex; gap: 8px; }
+  .mau-nut-phu {
+    min-height: 44px; padding: 0 14px; border: 1px solid #cccccc;
+    border-radius: 8px; background: #ffffff; color: #1c1f1d;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sổ mẫu giao diện của mình</h1>
+    <p class="mo-dau">Nơi giữ lại những mảnh giao diện tự tay gõ lại sau khi mổ xẻ.</p>
+  </header>
+
+  <section class="nhip-tuan" data-loi="1" aria-label="Nhịp thêm mẫu mỗi tuần">
+    <p class="nhip-chu"><strong>Tuần 12: 2 trên 3 mẫu (67%)</strong></p>
+    <div class="ba-o" aria-hidden="true">
+      <span class="o-mau da-co"></span>
+      <span class="o-mau da-co"></span>
+      <span class="o-mau"></span>
+    </div>
+  </section>
+
+  <nav class="bo-loc" data-loi="2" aria-label="Lọc mẫu theo thẻ">
+    <button type="button" class="nut-loc" data-the="tat-ca" aria-pressed="true">Tất cả (4)</button>
+    <button type="button" class="nut-loc" data-the="trang-thai" aria-pressed="false">trạng-thái (2)</button>
+    <button type="button" class="nut-loc" data-the="khoang-cach" aria-pressed="false">khoảng-cách (3)</button>
+    <button type="button" class="nut-loc" data-the="tuong-phan" aria-pressed="false">tương-phản (3)</button>
+  </nav>
+
+  <section class="danh-sach" aria-label="Các mẫu đã lưu">
+    <article class="muc" data-loi="3" data-the="trang-thai tuong-phan">
+      <div class="muc-dau">
+        <span class="ma-mau" data-loi="4">mau-dep-01</span>
+        <h2 class="muc-ten">Nút chính ấn nhẹ</h2>
+        <p class="muc-nguon">Gõ lại từ trang thanh toán · 18/03</p>
+      </div>
+      <div class="san-mau">
+        <button type="button" class="mau-nut">Lưu thay đổi</button>
+      </div>
+      <p class="ly-do"><strong>Ghi chú</strong>Nhìn khá ổn, lưu lại dùng sau.</p>
+      <div class="the-nhom">
+        <span class="the">trạng-thái</span>
+        <span class="the">tương-phản</span>
+      </div>
+    </article>
+
+    <article class="muc" data-the="trang-thai khoang-cach">
+      <div class="muc-dau">
+        <span class="ma-mau">mau-hay-02</span>
+        <h2 class="muc-ten">Ô nhập báo lỗi rõ chỗ sai</h2>
+        <p class="muc-nguon">Gõ lại từ biểu mẫu đăng ký · 16/03</p>
+      </div>
+      <div class="san-mau" data-loi="5">
+        <div class="mau-nhap">
+          <label for="xau-email">Email nhận hoá đơn</label>
+          <input id="xau-email" type="email" value="minh.tran@gmail">
+          <p class="mau-loi">Thiếu phần đuôi sau dấu chấm, ví dụ .com</p>
+        </div>
+      </div>
+      <p class="ly-do"><strong>Ghi chú</strong>Báo lỗi đỏ khá rõ, nhớ xem lại sau khi làm biểu mẫu đăng ký cho đồ án cuối kỳ môn lập trình web.</p>
+      <div class="the-nhom">
+        <span class="the">trạng-thái</span>
+        <span class="the">khoảng-cách</span>
+      </div>
+    </article>
+
+    <article class="muc" data-the="khoang-cach tuong-phan">
+      <div class="muc-dau">
+        <span class="ma-mau">danh-sach-03</span>
+        <h2 class="muc-ten">Dòng mục lục tách bằng đường mảnh</h2>
+        <p class="muc-nguon">Gõ lại từ trang tài liệu · 12/03</p>
+      </div>
+      <div class="san-mau">
+        <ul class="mau-muc">
+          <li><strong>Bài 0.2 · Tập nhìn</strong><span>15 phút</span></li>
+          <li><strong>Bài 0.3 · Lập sổ mẫu</strong><span>25 phút</span></li>
+        </ul>
+      </div>
+      <p class="ly-do" data-loi="6"><strong>Ghi chú</strong>Đẹp, lưu lại dùng sau.</p>
+      <div class="the-nhom">
+        <span class="the">khoảng-cách</span>
+        <span class="the">tương-phản</span>
+      </div>
+    </article>
+
+    <article class="muc" data-the="khoang-cach tuong-phan">
+      <div class="muc-dau">
+        <span class="ma-mau">nut-04</span>
+        <h2 class="muc-ten">Hai nút cạnh nhau rõ chính phụ</h2>
+        <p class="muc-nguon">Gõ lại từ hộp thoại xác nhận · 10/03</p>
+      </div>
+      <div class="san-mau">
+        <div class="mau-cap-nut">
+          <button type="button" class="mau-nut">Gửi bài</button>
+          <button type="button" class="mau-nut-phu">Lưu nháp</button>
+        </div>
+      </div>
+      <p class="ly-do"><strong>Ghi chú</strong>Hai nút đặt cạnh nhau cho dễ bấm.</p>
+      <div class="the-nhom" data-loi="7">
+        <span class="the">khoảng-cách</span>
+        <span class="the">tương-phản</span>
+        <span class="the">nút-bấm</span>
+        <span class="the">xác-nhận</span>
+      </div>
+    </article>
+  </section>
+</main>
+</body>
+</html>

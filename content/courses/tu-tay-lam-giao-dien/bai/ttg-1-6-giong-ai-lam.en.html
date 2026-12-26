@@ -1,0 +1,483 @@
+<span class="eyebrow">Chapter 1 · Lesson 1.6</span>
+<h2>Why so many interfaces look machine-made, and how to avoid it</h2>
+<p class="lead">By the end of this lesson, you will have a hand-coded HTML and CSS page for a reading notebook called Reading Log, recognise the defaults that make interfaces look identical, and know how to fix them in twenty minutes.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/mau.html" target="_blank" rel="noopener">Reading Log model page</a> at desktop and phone width with DevTools closed. Jot down three short guesses by eye to check at the end:</p>
+<ol>
+  <li>Across the whole page, how many blocks are enclosed in a bordered box with its own surface fill?</li>
+  <li>Under the intro, how does your eye know which of the two actions is primary before reading the labels?</li>
+  <li>In the lower half, what separates the three columns instead of bordered cards and round icons?</li>
+</ol>
+
+<h3>Breaking the model into four layers</h3>
+<p>Interfaces look machine-made when every choice stays on the default setting. We divide Reading Log into four clear layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Frame and type</span><span class="lz-t">opens the story cleanly</span><span class="lz-d">Keeps content in a tidy reading width so the headline leads and the intro copy follows underneath.</span></div>
+  <div class="lz-layer"><span class="lz-k">Actions</span><span class="lz-t">points to the first click</span><span class="lz-d">Places two choices side by side with clear priority so readers know which action comes first.</span></div>
+  <div class="lz-layer"><span class="lz-k">Note sheet</span><span class="lz-t">shows a real product sample</span><span class="lz-d">Displays a live book note with a quote and reading progress in the right column.</span></div>
+  <div class="lz-layer"><span class="lz-k">Three features</span><span class="lz-t">summarises core benefits</span><span class="lz-d">Lays out three short points below without pulling attention away from the hero above.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it locally. It holds the HTML, top bar, and colour tokens; write your CSS below <code>/* Your code starts here */</code>. For a layout refresher, see the <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid lesson</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox lesson</a>. This page uses its own fonts, so <a href="/tai-lieu/ttg/phong.zip" download>download the font pack</a>, unzip it, and keep the <code>phong</code> folder right next to your lesson folder. Without it, the text falls back to system fonts.</p>
+
+<h3>Step 1: a framed page and a deliberate type voice</h3>
+<p>Machine-made pages love centring every line across a wide screen in one flat sans-serif voice. Picture an open notebook on a wooden desk: generous margins hold your gaze in the centre, a serif headline speaks from the left, and the sample note backs it up on the right (building on hierarchy in Lesson 1.1 and font pairing in Lesson 1.3). After this step, the page sits centred in two balanced columns with a crisp serif headline and muted intro copy.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-1.webp" width="1120" height="880" loading="lazy" alt="Reading Log page after step 1: centred two-column layout with a two-line serif headline and muted lead copy"></p>
+<p><strong>Try it first</strong> for 5 minutes. On <code>.page</code>, set <code>max-width</code> to align with the top bar. On <code>.hero</code>, set the <code>gap</code> between the two columns. On <code>.hero h1</code>, pick the serif <code>font-family</code> and tighten <code>line-height</code>. On <code>.lead</code>, step <code>color</code> to muted ink (review breakpoints in the <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">responsive design lesson</a>).</p>
+<pre><code>.page {
+  max-width: ___;
+  margin: 0 auto;
+  padding: 44px 24px 52px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: ___;
+  align-items: center;
+}
+.hero h1 {
+  font-family: ___;
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  line-height: ___;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  max-width: 16ch;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: ___;
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>minmax(0, 1.15fr)</code> sets a floor and ceiling on a grid column so long content cannot push the other column aside. <code>clamp(32px, 4.2vw, 48px)</code> scales font size with the viewport width (<code>vw</code>) while locking it between 32px and 48px. The <code>ch</code> unit measures width in <code>0</code> characters to cap line length by character count.</p></div>
+<p><strong>You got it when:</strong> content moves off the left edge, the two-line serif headline sits beside the note preview, the lead drops into softer ink, and phone width stacks into one column.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do large display headlines need tighter line spacing than body text, and why should a page cap its maximum width instead of spanning the whole screen?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Set <code>.page</code> wider than <code>.top</code> by twice the horizontal padding so both inner edges align. Give the two <code>.hero</code> columns a wider gap than mobile, look up the serif font token and muted ink token in the starter variables, and pull headline line height just above one.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>max-width: 1040px</code>, <code>gap: 48px</code>, <code>font-family: var(--font-serif)</code>, <code>line-height: 1.12</code>, and <code>color: var(--muted)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 44px 24px 52px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  max-width: 16ch;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}</code></pre><p>The <code>1040px</code> frame lines up cleanly with the header, while <code>1.12</code> leading holds both headline lines together as one anchor.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.hero</code> to a centred single <code>1fr</code> column and raise headline <code>line-height</code> to <code>1.65</code>; the block loosens in the middle of the page like a generic template. Undo those lines afterward.</p>
+
+<h3>Step 2: one grounded primary button and one quiet link</h3>
+<p>Generated templates routinely paint a purple-blue gradient onto the main button and place a heavy second boxed button right beside it. Picture two people shouting at the same volume: nobody knows who to listen to. After this step, one solid terracotta button leads the page beside a quiet underlined link.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-2.webp" width="1120" height="900" loading="lazy" alt="Reading Log page after step 2: one solid terracotta button paired with a quiet underlined secondary link"></p>
+<p><strong>Try it first</strong> for 4 minutes. On <code>.btn-primary</code>, set a tap-safe <code>min-height</code>, solid accent <code>background</code>, and button ink <code>color</code>. On <code>.btn-link</code>, match that <code>min-height</code> and keep <code>text-decoration</code> underlined. On <code>:focus-visible</code>, add a clear <code>outline</code> for keyboards.</p>
+<pre><code>.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: ___;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: ___;
+  color: ___;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: ___;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: ___;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+.btn-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.btn-primary:focus-visible,
+.btn-link:focus-visible {
+  outline: ___;
+  outline-offset: 3px;
+}</code></pre>
+<p><strong>You got it when:</strong> your eye lands straight on the solid terracotta button, the secondary link stays quiet beside it, and pressing Tab draws a clear focus ring around each control.</p>
+<details><summary>Hint 1: a question back</summary><p>If you viewed the page in greyscale, could you still spot the primary action at first glance?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give both the primary button and the secondary link the same WCAG AAA touch-target height. Look in the starter variables for a matching accent fill and button-text pair, keep the secondary link underlined, and draw the keyboard focus ring as a solid outline in the accent colour.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>min-height: 44px</code> on both <code>.btn-primary</code> and <code>.btn-link</code>, <code>background: var(--accent)</code>, <code>color: var(--accent-ink)</code>, <code>text-decoration: underline</code>, and <code>outline: 3px solid var(--accent)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+.btn-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.btn-primary:focus-visible,
+.btn-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}</code></pre><p>Using <code>--accent-ink</code> flips button text automatically between light and dark themes so contrast clears AA in both.</p></details>
+<p><strong>Now break it on purpose:</strong> add <code>background: var(--ink); color: var(--bg); padding: 0 20px; border-radius: 8px; text-decoration: none;</code> to <code>.btn-link</code>. Both controls immediately turn into heavy blocks competing for the same click. Remove those lines afterward.</p>
+
+<h3>Step 3: one quiet note sheet, no nested boxes and no heavy shadow</h3>
+<p>Automated layouts often float a card over a thick dark shadow and trap the quote in a second bordered box. Like a postcard lying flat on a wooden desk, the paper casts only a razor-thin shade right along its edge instead of hovering in a dark halo; that tight edge shade is a contact shadow. After this step, the note sheet is the lone bordered surface on the page with a terracotta progress bar.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-3.webp" width="1120" height="900" loading="lazy" alt="Reading Log page after step 3: single-layer note sheet with hairline border, italic serif quote, and terracotta progress bar at 67 percent"></p>
+<p><strong>Try it first</strong> for 5 minutes. On <code>.preview</code>, add a hairline <code>border</code> and contact <code>box-shadow</code>. On <code>.book-quote</code>, set serif <code>font-family</code> and italic <code>font-style</code> so type separates the quote without an inner box. On <code>.progress-row</code>, add the <code>border-top</code> divider. On <code>.progress-fill</code>, set <code>width</code> to match 4 of 6 chapters.</p>
+<pre><code>.preview {
+  background: var(--surface);
+  border: ___;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: ___;
+}
+.book-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.book-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.book-quote {
+  font-family: ___;
+  font-style: ___;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 16px;
+  border-top: ___;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.progress-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+.progress-fill {
+  width: ___;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}</code></pre>
+<p><strong>You got it when:</strong> the note card lifts gently via a hairline border and light shadow, the italic quote breathes without an inner box, and the terracotta bar fills two thirds of the track.</p>
+<details><summary>Hint 1: a question back</summary><p>Once italic serif type already sets the quote apart from the book title, does an extra bordered box around it add any information?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Find the hairline colour token in the starter variables for both the card border and the progress row divider, and use the contact shadow token for the card shadow. Style the quote with the serif font token in italics, and round four divided by six to the nearest whole percent.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>border: 1px solid var(--line)</code>, <code>box-shadow: var(--shadow)</code>, <code>font-family: var(--font-serif)</code>, <code>font-style: italic</code>, <code>border-top: 1px solid var(--line)</code>, and <code>width: 67%</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.preview {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.book-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.book-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.book-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 20px;
+}
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.progress-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink);
+}
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+.progress-fill {
+  width: 67%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}</code></pre><p>A <code>1px</code> border and <code>2px</code> contact shadow keep the sheet grounded, and <code>67%</code> matches 4 of 6 chapters.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>box-shadow</code> on <code>.preview</code> to <code>0 24px 48px rgba(0, 0, 0, 0.28)</code> and give <code>.book-quote</code> a <code>var(--bg)</code> fill, <code>1px solid var(--line)</code> border, <code>12px</code> padding, and <code>12px</code> radius. The sheet immediately looks detached in grey fog, and an extra bordered box cuts through the middle of the note. Undo those lines afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: nested boxes.</strong> Like a gift wrapped inside a second box so you keep unwrapping before reaching what is inside, drawing another bordered box inside a card adds four extra edges to filter out. Before tweaking an inner border, ask whether that inner box should exist at all.</p></div>
+
+<h3>Step 4: three unboxed features</h3>
+<p>The lower half of landing pages often gets three bordered cards topped with stars, bolts, and clocks. Like a clean printed table of contents, one horizontal rule and whitespace divide the three columns while numbers 01, 02, and 03 mark the order. After this step, the lower half forms three balanced open columns under a single hairline rule.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/buoc-4.webp" width="1120" height="720" loading="lazy" alt="Completed Reading Log page after step 4: hairline rule separating the hero from three unboxed feature columns headed by terracotta numerals 01, 02, and 03"></p>
+<p><strong>Try it first</strong> for 3 minutes. On <code>.features</code>, set a clean <code>gap</code> between the three columns and separate the strip above with <code>border-top</code>. On <code>.feature-num</code>, apply the accent <code>color</code>.</p>
+<pre><code>.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: ___;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: ___;
+}
+.feature-num {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: ___;
+  margin-bottom: 8px;
+}
+.feature h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.feature p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .features {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5 and the <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Typography lesson</a>:</strong> <code>repeat(3, minmax(0, 1fr))</code> builds three equal columns that resist being stretched by long text. <code>font-variant-numeric: tabular-nums</code> gives every digit the same width so stacked numbers and live percentages stay aligned.</p></div>
+<p><strong>You got it when:</strong> one hairline separates three open columns and terracotta numbers 01, 02, and 03 mark the order without any card boxes or decorative icon circles.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does removing the borders around these three columns make the sample note card above stand out more clearly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a spacing multiple of eight for the gap, look up the hairline colour token for the top divider, and use the accent token for the numerals.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>gap: 32px</code>, <code>border-top: 1px solid var(--line)</code>, and <code>color: var(--accent)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.feature-num {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.feature h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.feature p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .features {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+}</code></pre><p>A <code>32px</code> gap and one hairline rule group each column visually while keeping the whole page at a single bordered box.</p></details>
+<p><strong>Now break it on purpose:</strong> add <code>background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px;</code> to <code>.feature</code>; the box count jumps from one to four and the page feels heavier. Undo those lines afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: scattered decorative icons and purple-blue gradients.</strong> Stars and bolts rarely speed up scanning because readers still read the heading. Meanwhile, a bright purple-blue gradient drops white button text below the 4.5:1 AA contrast floor on both ends. If a detail does not help people read or click, cut it.</p></div>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Open the Lesson 1.6 interactive lab</span><span class="lc-sub">Turn every dial off the model, find 7 flaws, and grade your code</span></span>
+  <span class="lc-cta">Open lab</span>
+</a>
+<p>Compare your three guesses: the model has 1 bordered surface box (the note card); only the primary button carries a solid fill; and the lower strip relies on a 1px hairline, 32px column gaps, and numbers 01, 02, and 03.</p>
+<table>
+  <thead><tr><th>Part</th><th>Model value</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td>Frame and type</td><td>The page frame caps at <code>1040px</code>. The headline scales between <code>32px</code> and <code>48px</code> with a line height of <code>1.12</code>.</td><td>The frame aligns with the header and holds two crisp serif lines as the anchor.</td></tr>
+    <tr><td>Primary button</td><td>The button stands at least <code>44px</code> tall with a solid <code>#9a3b1c</code> fill.</td><td>It meets the 44px WCAG AAA touch target (AA is 24px) and reaches 6.79:1 contrast.</td></tr>
+    <tr><td>Note sheet</td><td>The note sheet uses a <code>1px</code> border, a <code>2px</code> shadow blur, and zero inner boxes.</td><td>It rests flat like paper on a desk, while italic serif sets the quote apart.</td></tr>
+    <tr><td>Feature strip</td><td>Three columns sit <code>32px</code> apart under a single <code>1px</code> top rule.</td><td>This layout keeps the total page box count at 1 and drops decorative icons.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Main ink on light paper background: 15.83:1, clears AAA
+Muted copy on light paper background: 6.56:1, clears AA
+Primary button text on light terracotta accent: 6.79:1, clears AA
+Primary button text on dark terracotta accent: 6.25:1, clears AA
+White text on the ugly purple-blue button: 3.96:1 on the lighter purple stop and 4.47:1 on the darker indigo stop, both miss AA (needs 4.50:1)
+Four-sided bordered boxes on the page: 1 in the model, 11 in the ugly version</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/xau.html" target="_blank" rel="noopener">ugly version of Reading Log</a> or switch to tab "2. Spot 7 flaws" in the lab. Spot all 7 flaws in 5 minutes before opening the answers.</p>
+<details><summary>Answers: the 7 flaws in the ugly version</summary>
+<ol>
+  <li>Flaw 1: a tiny all-caps pill floats above the headline and distracts from the main point.</li>
+  <li>Flaw 2: the purple-blue gradient makes white button text fail AA contrast on both ends.</li>
+  <li>Flaw 3: a dark filled secondary button with a thick border fights the primary button for attention.</li>
+  <li>Flaw 4: three boxed vanity stats (12,000+, 99.8%, 24/7) wedge into the hero without proving anything real.</li>
+  <li>Flaw 5: a 48px drop shadow makes the note card hover awkwardly in grey fog.</li>
+  <li>Flaw 6: an extra bordered box wraps the quote inside the note card, adding four redundant edges.</li>
+  <li>Flaw 7: three boxed cards with generic icon circles add clutter without saying anything beyond the headings.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay it</h3>
+<p>Open tab "3. Self-grader &amp; overlay" in the lab, paste your HTML and CSS, and click Grade my code. Try "Paste model solution" and "Paste ugly version", slide the overlay opacity, and open the <a href="/tai-lieu/ttg/ttg-1-6-giong-ai-lam/loi-giai.html" target="_blank" rel="noopener">model solution file</a> last to compare its comments.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (30 to 45 minutes, no AI): give the page your own voice without clutter</strong></p>
+<p>Start from your coded page, swap the text to a small project of your own, and change at least three visual choices while passing all 7 checks.</p>
+<p>Keep the class names as they are; once you make your changes, click Grade my code in the lab.</p>
+<details><summary>What the grader checks</summary>
+<ul>
+  <li>The <code>.page</code> container stays between 720px and 1120px wide with two side-by-side columns inside <code>.hero</code>.</li>
+  <li>The <code>h1</code> heading uses a serif font from 32px to 56px that is at least 1.8 times larger than <code>.lead</code>. Its line height sits between 1.00 and 1.28, it is not centred, and its colour differs from <code>.lead</code>.</li>
+  <li>The <code>.btn-primary</code> button has a solid fill and stands at least 44px tall; <code>.btn-link</code> is also at least 44px tall with no fill, no border, and an underline. Both show an <code>outline</code> on <code>:focus-visible</code>.</li>
+  <li>The <code>.preview</code> card has a fill and hairline border, at most 12px of shadow blur plus spread on any layer, zero nested boxes, and an italic <code>.book-quote</code> (or <code>blockquote</code>). The solid <code>.progress-track</code> and <code>.progress-fill</code> bar is 4px to 12px tall and filled from 64% to 70%.</li>
+  <li>The <code>.features</code> section has a top border (or <code>hr</code>), three unboxed columns, three accent-coloured <code>.feature-num</code> labels, and zero <code>svg</code> icons.</li>
+</ul>
+</details>
+<p><strong>Done when:</strong> you pass 7 of 7 checks, the layout holds at 390px and 1280px in light and dark mode, and you finish a 3-line <strong>design journal</strong>:</p>
+<ol>
+  <li><strong>What I chose:</strong> the three visual changes you made from the model.</li>
+  <li><strong>Why:</strong> how each choice serves your subject.</li>
+  <li><strong>What I cut:</strong> one default habit you tried or considered and deleted.</li>
+</ol>
+<p><em>Film log example:</em> 1. Switched the accent to deep moss <code>#1b5e4a</code>, corners to 6px, and the headline to Fraunces at 44px. 2. Cooler green and crisper edges suit a cinema log better than warm terracotta paper. 3. Almost added three total-films stat boxes under the button, saw they distracted from the review, and cut them.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Many student portfolios look like the same AI template. What did you do here to make this interface feel deliberate?"</p>
+<p><strong>Sample 30-second answer:</strong> "I compared a cluttered version full of nested boxes, heavy shadows, and a purple-blue gradient against a page I hand-coded myself. I kept one hairline card for the sample, cut decorative icons and vanity stats, and turned the second button into a plain underlined link. The screen is quieter, but to my eye people grasp the main point faster, and primary button contrast rose from 3.96:1 to 6.79:1. If I use AI during rough exploration, I still trim extra boxes and check contrast by hand."</p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">focal point</span><span class="v">The single spot on a screen where you want a reader's eye to land first.</span></div>
+  <div class="kv"><span class="k">nested boxes</span><span class="v">Placing bordered cards inside other bordered cards, adding noise without clarity.</span></div>
+  <div class="kv"><span class="k">contact shadow</span><span class="v">A subtle shadow right against an edge that grounds a surface on the page.</span></div>
+  <div class="kv"><span class="k">hairline border</span><span class="v">A quiet 1px line that separates regions cleanly without boxing every item.</span></div>
+  <div class="kv"><span class="k">tabular numerals</span><span class="v">Equal-width digits, like on a digital clock, so stacked rows and live percentages stay aligned.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Interfaces look machine-made when every choice stays on defaults: nested boxes, purple-blue gradients, thick shadows, and scattered icons.</li>
+  <li>Avoid that look by committing to one focal point, keeping boxes scarce, and cutting details that do not help people read or act.</li>
+  <li>Whitespace, a 1px hairline, and clear typographic contrast separate sections cleanly without enclosing every block in a card.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · CSS Grid Layout</span><span class="lc-sub">developer.mozilla.org · Official reference for two-dimensional grids and minmax</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 · Contrast (Minimum)</span><span class="lc-sub">w3.org · The 4.5:1 minimum contrast standard for body text</span></span>
+</a>

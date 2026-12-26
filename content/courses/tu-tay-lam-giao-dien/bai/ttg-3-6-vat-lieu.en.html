@@ -1,0 +1,448 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.6</span>
+<h2>Making paper, metal and neon</h2>
+<p class="lead">By the end of this lesson, you will hand-code a plain CSS bench with cotton paper, brushed aluminium, and a glass neon sign, complete with paint-cost trade-offs, <code>@supports</code> fallbacks, and a lightweight mode for slower devices.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading further, open the <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/mau.html" target="_blank" rel="noopener">finished model</a> in a new tab and study all three cards for two minutes in light and dark modes. Jot your answers on paper so we can compare them at the end:</p>
+<ol>
+  <li>How many times wider is the soft shadow blur under paper compared to metal, and about how many pixels is the paper corner radius?</li>
+  <li>What percentage of the gradient line does the diagonal sheen on metal cover, and roughly how many degrees from horizontal does the bright streak tilt?</li>
+  <li>What opacity percentage does paper grain stop at, and roughly what contrast ratio does the neon core reach on its dark housing?</li>
+</ol>
+<p>Hold off on DevTools for now and estimate by eye first.</p>
+
+<h3>Three questions and four layers</h3>
+<p>Before writing material CSS, I always ask three questions: where does the light come from, is the surface matte or glossy, and what does the cut edge do? Those answers split the page into four layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Cotton paper</span><span class="lz-d">A matte surface uses tight corners, a faint top catch-light, fine grain, and a wide soft shadow.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Brushed metal</span><span class="lz-d">Metal gathers light into a narrow diagonal sheen with fine brush lines and a sharp bevel.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Glass neon</span><span class="lz-d">An emissive tube sits inside a dark box, keeping a near-white core before spilling layered glow.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Fallback and cost</span><span class="lz-d">Upgrades live inside <code>@supports</code>, hover motion stays cheap, and a lightweight toggle trims heavy layers.</span></div>
+</div>
+<p>Save the <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/bat-dau.html" target="_blank" rel="noopener">starter file</a> to your machine and open it in your browser. It already includes the HTML structure, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>, light and dark <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">colour tokens</a>, and the lightweight button script. Start writing CSS after <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: build the cut edge and soft shadow for paper</h3>
+<p>In the starter file, all three cards sit flat against the desk. After this step, the first card lifts off like a thick postcard on wood: a thin dark seam hugs the edge while ambient light casts a much softer blur beneath it.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-1.webp" width="1120" height="480" loading="lazy" alt="First card shows warm cotton paper, subtle corners and soft shadow"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Ease the corners slightly with <code>border-radius</code>. On <code>box-shadow</code>, stack an <code>inset</code> top highlight, a tight contact shadow, and a wide diffuse shadow.</p>
+<pre><code>.paper {
+  --card-muted: var(--paper-muted);
+  --card-rule: var(--paper-rule);
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: ___;
+  box-shadow:
+    inset 0 ___ 0 var(--paper-top),
+    0 ___ 2px var(--paper-contact),
+    0 ___ ___ var(--paper-shadow);
+}</code></pre>
+<p><strong>You got it when:</strong> the first card floats over a soft shadow with no harsh edge, corners are barely eased, and the upper rim catches thin light.</p>
+<details><summary>Hint 1: a question back</summary><p>When thick cardstock rests near a desk under gentle light, is the upper highlight thin or chunky, and should the ambient blur spread wider than its vertical drop?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a very small corner radius for cut stock. Keep the top inset edge and close contact drop very thin, then give the outer layer a moderate drop with a much wider blur.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>border-radius: 6px</code> with <code>inset 0 1px 0 var(--paper-top)</code>, <code>0 1px 2px var(--paper-contact)</code>, and <code>0 12px 28px var(--paper-shadow)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>.paper {
+  --card-muted: var(--paper-muted);
+  --card-rule: var(--paper-rule);
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 var(--paper-top),
+    0 1px 2px var(--paper-contact),
+    0 12px 28px var(--paper-shadow);
+}</code></pre>
+<p>Splitting contact and ambient shadows (Lesson 3.1) lifts paper naturally while painting only once.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>12px 28px</code> to <code>12px 2px</code>. A faint, sharp-edged strip sticks out beneath the card instead of a soft ambient shadow. Put <code>12px 28px</code> back afterward.</p>
+
+<h3>Step 2: overlay fine paper grain with <code>@supports</code></h3>
+<p>A flat cream box still looks slightly painted up close. After this step, the surface gains light tooth like laying a fibrous film sheet over cardstock: <code>mix-blend-mode: multiply</code> blends the two layers so light areas leave the cream base untouched while darker fibers gently deepen the surface.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-2.webp" width="1120" height="480" loading="lazy" alt="Paper card with fine fibrous grain layered subtly over the warm cream surface"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Tile the SVG grain using <code>background-size</code>, keep <code>opacity</code> very light so letters stay crisp, and set <code>pointer-events</code> so clicks pass through.</p>
+<pre><code>.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--paper-grain);
+  background-size: ___;
+  opacity: ___;
+  pointer-events: ___;
+}
+
+@supports (mix-blend-mode: multiply) {
+  .paper::after {
+    mix-blend-mode: multiply;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now:</strong> <code>inset</code> (taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Lesson 12.1, Web Foundations</a>) sets all four edges of a positioned element at once. And <code>@supports</code> only runs the CSS inside it when the browser understands that feature.</p></div>
+<p><strong>You got it when:</strong> zooming into open paper space reveals fine matte grain instead of a flat cream fill, letters stay sharp, and dark mode does not look muddy.</p>
+<details><summary>Hint 1: a question back</summary><p>If a full-size pseudo-element sits over the card without letting pointer events through, can readers still highlight the address?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the square tile size to the SVG grain in the starter file, keep the overlay faint enough that letters stay crisp, and decide whether the grain layer or the text below should receive clicks.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>background-size: 160px 160px</code>, <code>opacity: 0.09</code>, and <code>pointer-events: none</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--paper-grain);
+  background-size: 160px 160px;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+@supports (mix-blend-mode: multiply) {
+  .paper::after {
+    mix-blend-mode: multiply;
+  }
+}</code></pre>
+<p>Tiling a small SVG noise background rasterises once, costing far less than a live SVG filter, while older browsers fall back cleanly to plain <code>opacity</code>.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise <code>opacity</code> to <code>0.45</code>. The card turns into a dusty photocopy and letters lose crispness. Return it to <code>0.09</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: applying live <code>filter: url(#noise)</code> directly to a card containing text.</strong> Live filters soften glyphs and trigger costly pixel work on modest phones. Move grain onto a static repeating pseudo-element with <code>pointer-events: none</code>.</p></div>
+
+<h3>Step 3: build the narrow specular band and bevel for metal</h3>
+<p>Tilt an aluminium ruler under an overhead lamp: most of the bar stays muted while one narrow bright streak slices diagonally across it and a thin highlight hugs the top edge. After this step, the middle card becomes crisp brushed aluminium.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-3.webp" width="1120" height="480" loading="lazy" alt="Middle card renders brushed aluminium with a narrow diagonal sheen and bevel"></p>
+<p><strong>Try it first</strong> for about 8 minutes. The horizontal brush lines use <code>repeating-linear-gradient</code> (Lesson 3.2). Angle <code>linear-gradient</code> to match the top-left lamp, pack three stops tightly around the bright peak, and choose a shorter vertical shadow drop than paper in <code>box-shadow</code>.</p>
+<pre><code>.metal {
+  --card-muted: var(--metal-muted);
+  --card-rule: var(--metal-rule);
+  color: var(--metal-ink);
+  border: 1px solid var(--metal-edge);
+  border-radius: 10px;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--metal-hair) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      ___,
+      var(--metal-dark) 0%,
+      var(--metal-mid) ___,
+      var(--metal-shine) ___,
+      var(--metal-mid) ___,
+      var(--metal-dark) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 var(--metal-top),
+    inset 0 -1px 0 var(--metal-bottom),
+    0 ___ 16px var(--metal-shadow);
+}</code></pre>
+<p><strong>You got it when:</strong> a tight diagonal highlight cuts across brushed grey lines, the top edge gleams while the bottom darkens, and the shadow looks crisper than paper.</p>
+<details><summary>Hint 1: a question back</summary><p>On an aluminium ruler under an overhead lamp, is the bright glare wide or narrow? Which three stops control how wide it gets?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Top-left light tilts slightly past a right angle. Put the peak near halfway, tuck both mid-tone stops symmetrically close, and make the shadow shorter than Step 1.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>125deg</code>, stops <code>38%</code>, <code>47%</code>, and <code>56%</code>, and vertical shadow offset <code>8px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>.metal {
+  --card-muted: var(--metal-muted);
+  --card-rule: var(--metal-rule);
+  color: var(--metal-ink);
+  border: 1px solid var(--metal-edge);
+  border-radius: 10px;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--metal-hair) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      125deg,
+      var(--metal-dark) 0%,
+      var(--metal-mid) 38%,
+      var(--metal-shine) 47%,
+      var(--metal-mid) 56%,
+      var(--metal-dark) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 var(--metal-top),
+    inset 0 -1px 0 var(--metal-bottom),
+    0 8px 16px var(--metal-shadow);
+}</code></pre>
+<p>Tight stops produce the steep reflection of brushed metal, and static gradients stay cheap as long as you never animate <code>background-image</code> directly.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>38%</code> and <code>56%</code> to <code>5%</code> and <code>95%</code>. The glint smears wide and turns metal into dull grey plastic. Return them afterward.</p>
+
+<h3>Step 4: build the hot core and layered halo for neon</h3>
+<p>Pass a real neon sign at dusk and notice the centre of the glass burns nearly white, while saturated colour lives in the halo fading across the black backing box. For the nested frame, picture two stacked bowls: the inner bowl must curve tighter than the outer one by the exact gap between them. After this step, the right card gets a concentric lit frame and crisp glowing lettering.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-4.webp" width="1120" height="480" loading="lazy" alt="Right card renders a black box with a concentric glowing frame and neon sign"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Compute <code>border-radius</code> for <code>.neon-tube</code> from the outer box radius, border width, and padding. The inner <code>inset</code> tube glow is ready; fill the two outer <code>box-shadow</code> blur radii, then assign the brightest core variable to <code>color</code> and fill the middle blur in <code>text-shadow</code> on <code>.neon-sign</code>.</p>
+<pre><code>.neon {
+  --card-muted: var(--neon-muted);
+  --card-rule: var(--neon-rule);
+  background-color: var(--neon-box);
+  color: var(--neon-ink);
+  border: 1px solid var(--neon-frame);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 24px var(--neon-spill),
+    0 12px 26px var(--neon-shadow);
+}
+
+.neon-tube {
+  border: 2px solid var(--neon-core);
+  border-radius: ___;
+  padding: 12px;
+  box-shadow:
+    inset 0 0 10px var(--neon-glow),
+    0 0 ___ var(--neon-glow),
+    0 0 ___ var(--neon-deep);
+}
+
+.neon-sign {
+  color: ___;
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 4px var(--neon-core),
+    0 0 ___ var(--neon-glow),
+    0 0 34px var(--neon-deep);
+}</code></pre>
+<p><strong>You got it when:</strong> the dark seam between case and lit frame is equally thick at all four corners, the letters glow near-white inside a coral halo, and strokes stay cleanly separated.</p>
+<details><summary>Hint 1: a question back</summary><p>When the lit tube sits inside a rounded box with both a border and padding, how must the inner radius relate to the outer radius, border width, and padding so corners stay uniform?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep both curves concentric by subtracting both border width and padding from the outer radius. Keep the first outer tube glow tight around the glass and spread the last one softly across the backing. Give the heading the brightest core token and put the middle blur between core flare and wide halo.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>border-radius: 5px</code> with outer tube blurs <code>12px</code> and <code>32px</code>; set <code>color: var(--neon-core)</code> and middle blur <code>14px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>.neon {
+  --card-muted: var(--neon-muted);
+  --card-rule: var(--neon-rule);
+  background-color: var(--neon-box);
+  color: var(--neon-ink);
+  border: 1px solid var(--neon-frame);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 24px var(--neon-spill),
+    0 12px 26px var(--neon-shadow);
+}
+
+.neon-tube {
+  border: 2px solid var(--neon-core);
+  border-radius: 5px;
+  padding: 12px;
+  box-shadow:
+    inset 0 0 10px var(--neon-glow),
+    0 0 12px var(--neon-glow),
+    0 0 32px var(--neon-deep);
+}
+
+.neon-sign {
+  color: var(--neon-core);
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 4px var(--neon-core),
+    0 0 14px var(--neon-glow),
+    0 0 34px var(--neon-deep);
+}</code></pre>
+<p>Outer 16px minus 1px border and 10px padding gives 5px concentric corners, and the near-white core preserves crisp contrast on the black box.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>.neon-sign</code> <code>color</code> to <code>var(--neon-glow)</code> and delete the <code>4px</code> shadow. The letters collapse into a blurry orange smudge. Restore both lines afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: animating <code>box-shadow</code> or <code>text-shadow</code> directly for a neon flicker.</strong> Recomputing three wide blurs every frame drops frames on slower phones, visible in DevTools Paint flashing. Keep glows static and animate only <code>opacity</code> or <code>transform</code>.</p></div>
+
+<h3>Step 5: <code>@supports</code> upgrade and lightweight mode</h3>
+<p>Like a stage dimmer when generator power drops, you switch off extra accent lights while keeping the main spotlights. After this step, OKLCH browsers (Lesson 1.4) on wide-gamut P3 screens get a vivid glow beyond sRGB, and the lightweight toggle genuinely trims heavy layers.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-5.webp" width="1120" height="480" loading="lazy" alt="Three material cards with lightweight mode active: paper grain hidden, metal simplified, and neon trimmed to one thin glow"></p>
+<p><strong>Try it first</strong> for about 7 minutes. The hover lift and <code>prefers-reduced-motion</code> block are ready to copy as given. Upgrade <code>--neon-glow</code> to a wide-gamut OKLCH colour inside <code>@supports</code>. Then hide <code>.paper::after</code> with <code>display</code> in <code>.bench.lite</code>, and trim both tube <code>box-shadow</code> and sign <code>text-shadow</code> to one tight rim.</p>
+<pre><code>.swatch {
+  transition: transform 180ms ease;
+}
+
+.swatch:hover {
+  transform: translateY(-3px);
+}
+
+@supports (color: oklch(0 0 0)) {
+  .neon {
+    --neon-glow: ___;
+  }
+}
+
+.bench.lite .paper::after {
+  display: ___;
+}
+
+.bench.lite .metal {
+  background-image: linear-gradient(
+    125deg,
+    var(--metal-dark) 0%,
+    var(--metal-mid) 50%,
+    var(--metal-dark) 100%
+  );
+}
+
+.bench.lite .neon-tube {
+  box-shadow: 0 0 ___ var(--neon-glow);
+}
+
+.bench.lite .neon-sign {
+  text-shadow: 0 0 ___ var(--neon-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch {
+    transition: none;
+  }
+
+  .swatch:hover {
+    transform: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 5.2 and 5.6:</strong> <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a> measures why <code>transform</code> skips shadow repaints, and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a> covers <code>prefers-reduced-motion</code>.</p></div>
+<p><strong>You got it when:</strong> clicking the lightweight button hides paper grain and trims neon halos to one thin rim while all three materials stay distinct, and hover lifts cleanly.</p>
+<details><summary>Hint 1: a question back</summary><p>Why declare a plain hex colour in <code>:root</code> first and only assign OKLCH inside <code>@supports</code> instead of using OKLCH directly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the same lightness and coral hue as the hex baseline while pushing chroma beyond sRGB inside the feature query. Under lightweight mode, remove the grain overlay from layout and shrink both neon glows to one matching tight blur.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>oklch(0.68 0.25 34)</code>, <code>none</code>, <code>6px</code>, and <code>6px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>.swatch {
+  transition: transform 180ms ease;
+}
+
+.swatch:hover {
+  transform: translateY(-3px);
+}
+
+@supports (color: oklch(0 0 0)) {
+  .neon {
+    --neon-glow: oklch(0.68 0.25 34);
+  }
+}
+
+.bench.lite .paper::after {
+  display: none;
+}
+
+.bench.lite .metal {
+  background-image: linear-gradient(
+    125deg,
+    var(--metal-dark) 0%,
+    var(--metal-mid) 50%,
+    var(--metal-dark) 100%
+  );
+}
+
+.bench.lite .neon-tube {
+  box-shadow: 0 0 6px var(--neon-glow);
+}
+
+.bench.lite .neon-sign {
+  text-shadow: 0 0 6px var(--neon-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch {
+    transition: none;
+  }
+
+  .swatch:hover {
+    transform: none;
+  }
+}</code></pre>
+<p>Older browsers keep the sRGB hex baseline, modern browsers upgrade via <code>@supports</code>, and <code>.bench.lite</code> trims grain and wide blurs on weak hardware.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>transition</code> to <code>all 180ms ease</code> and add <code>box-shadow: 0 20px 44px var(--paper-shadow)</code> on <code>.paper:hover</code>. Enable Paint flashing and move your pointer onto and off the paper card: it flashes green throughout each transition as the shadow repaints. Restore <code>transform</code>, delete the added <code>.paper:hover</code> rule, and hover again to confirm the flash stops.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Open Lab 3.6 to pull the live sliders</span>
+    <span class="lc-sub">Tune paper grain, metal sheen, neon halo, and copy the exact CSS changing</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-3-6-vat-lieu.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Now check your three opening guesses. Paper blur is 28px against 16px on metal (nearly double) and paper corners are 6px. The metal highlight spans 18 percent of the gradient line (38 to 56 percent); the gradient runs at 125 degrees, so the perpendicular bright streak tilts roughly 55 degrees from horizontal. Paper grain sits at 9 percent (<code>0.09</code>), and the neon core hits 17.15:1 contrast against its dark case.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model measurement</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Paper</td><td><code>6px</code> radius, <code>0.09</code> grain, <code>28px</code> blur</td><td>Cut-stock corners, tiled grain cheaper than live filters, and two-tier soft shadow.</td></tr>
+    <tr><td>Brushed metal</td><td><code>125deg</code>, <code>38–47–56%</code>, <code>inset 1px</code></td><td>An 18-percent specular band along the gradient line plus crisp twin bevels read as aluminium.</td></tr>
+    <tr><td>Neon sign</td><td>Core <code>#fff5ef</code>, <code>16 / 1 / 10 / 5px</code></td><td>Bright core hits 17.15:1 contrast and concentric corners avoid a 14.56px bulge.</td></tr>
+    <tr><td>Fallback</td><td><code>.bench.lite</code>, <code>@supports</code></td><td>Cuts paint load on slower devices and keeps sRGB safe on older browsers.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Paper heading ink on light paper: 15.26:1, meets AAA
+Paper secondary ink on light paper: 6.79:1, meets AA
+Paper heading ink on dark-mode parchment: 12.10:1, meets AAA
+Metal heading ink on light brushed aluminium (darkest stop): 9.53:1, meets AAA
+Metal secondary ink on light brushed aluminium (darkest stop): 5.14:1, meets AA
+Metal heading ink on dark brushed titanium (brightest sheen): 6.64:1, meets AA
+Metal secondary ink on dark brushed titanium (brightest sheen): 5.35:1, meets AA
+Neon core text on matte black housing: 17.15:1, meets AAA
+Neon body text on matte black housing: 15.10:1, meets AAA
+Relative luminance of neon core: 0.93
+Concentric neon corners (outer 16, border 1, padding 10, inner 5): diagonal gap is 10.00 px, matching the sides
+When inner radius matches outer (16): diagonal gap from inner border edge swells to 14.56 px</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/xau.html" target="_blank" rel="noopener">ugly version</a> (or section 2 of the lab) and hunt 7 flaws in 5 minutes before checking the answers.</p>
+<details><summary>Open after hunting: answers for all 7 flaws</summary>
+<ol>
+  <li>Paper uses a harsh 6px black shadow and 22px corners that lose the cardstock feel.</li>
+  <li>Paper grain sits at 0.45 opacity with no <code>pointer-events: none</code>.</li>
+  <li>Metal stretches its gradient across 0 to 100 percent with no bevels, looking like plastic.</li>
+  <li>Metal body copy drops below AA contrast and uses negative side margins.</li>
+  <li>The inner neon tube repeats 18px across 12px padding, bulging all four corners.</li>
+  <li>The neon heading uses saturated orange without a white core, zero tracking, and one smudge blur.</li>
+  <li>The lightweight button is 24px tall, removes keyboard focus, and does nothing.</li>
+</ol>
+</details>
+
+<h3>Self-check and overlay comparison</h3>
+<p>Open section 3 of the <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu.html?lang=en" target="_blank" rel="noopener">interactive lab</a>, paste your body HTML and CSS to measure all 8 criteria, slide the overlay to check alignment, and open the <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/loi-giai.html" target="_blank" rel="noopener">full solution</a> last.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, by hand without AI)</strong></p>
+<p>Adapt these three cards for a fictional event of your own with at least three deliberate changes while passing all 8 grader criteria. Keep the classes <code>.bench</code>, <code>.paper</code>, <code>.metal</code>, <code>.neon</code>, <code>.neon-tube</code>, <code>.neon-sign</code>, <code>.desc</code>, and <code>.bench.lite</code>. The grader tells you which criteria have not passed yet.</p>
+<details><summary>Passing ranges and example changes</summary>
+<p><strong>Grader passing ranges:</strong> The paper card needs a 2–12px radius, an <code>inset</code> top edge, and a 14–44px outer blur, while its grain keeps 0.03–0.20 opacity with <code>pointer-events: none</code> and <code>mix-blend-mode</code> inside <code>@supports</code>. The metal card needs at least four stops with a highlight span of at most 32 percent, two <code>inset</code> bevels, and an outer shadow. The neon sign needs a core luminance of at least 0.75, at least two text glows (max blur at least 16px), and two tube shadows including an <code>inset</code>, with inner radius within 2px of outer minus border and padding (outer at least 8px, padding at least 6px). Body copy across all three cards needs at least 4.5:1 contrast, hover animates only <code>transform</code> with <code>prefers-reduced-motion</code>, an OKLCH upgrade lives in <code>@supports</code>, and <code>.bench.lite</code> hides grain while trimming glows.</p>
+<p><strong>Example changes guaranteed to pass:</strong> You can tighten the paper corners to <code>4px</code> for a crisper cut edge. The metal card can switch to brushed brass at 135 degrees using <code>#b59d6d</code>, <code>#d4be8e</code>, and <code>#f5e8c4</code> with <code>--metal-ink: #20180c</code> and <code>--metal-muted: #2f2614</code> (update the dark-mode metal tokens too if keeping brass in both themes). The neon card can move to cyan with <code>--neon-core: #f0fffe</code>, <code>--neon-glow: #18d8c4</code>, <code>oklch(0.80 0.18 182)</code>, <code>--neon-deep: rgba(12, 168, 152, 0.55)</code>, and <code>--neon-spill: rgba(24, 216, 196, 0.18)</code>, paired with an 18px outer radius, 1px border, 10px padding, and 7px inner radius.</p>
+</details>
+<p><strong>Done when:</strong> clean at 390px and 1280px in both themes, scoring 8 of 8 in the grader, with a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li><strong>What I chose:</strong> list your three deliberate changes.</li>
+  <li><strong>Why:</strong> tie each choice to lighting, contrast, or tactile behaviour.</li>
+  <li><strong>What I cut:</strong> name one effect dropped for clarity or paint cost.</li>
+</ol>
+<p><em>Example:</em> 1. I changed metal to brushed brass at 135 degrees, switched neon to cyan, and tightened paper corners to 4px. 2. Warm brass pairs naturally with cream stock, while a near-white cyan core keeps high contrast on dark backing. 3. I tried a pulsing <code>text-shadow</code> flicker on the sign and cut it because it hurt reading and triggered constant repaints.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you build believable paper, metal, or neon in plain CSS while keeping paint performance healthy on slower devices?"</p>
+<p><strong>A 30-second spoken answer:</strong> "I ask three questions first: where light hits, whether the surface is matte or specular, and how the edge reacts. Paper uses subtle tiled grain and a soft two-layer shadow, brushed metal needs a narrow highlight band plus a crisp bevel, and neon needs a near-white core on dark backing before its halo. Because large blurs are costly to repaint, I keep them static, animate only <code>transform</code>, guard upgrades with <code>@supports</code>, ship a lightweight fallback, and check hover repaints in Paint flashing."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">specular highlight</span><span class="v">A narrow, high-contrast light band reflected off smooth metal.</span></div>
+  <div class="kv"><span class="k">diffuse shadow</span><span class="v">A wide, soft shadow produced by scattered ambient light.</span></div>
+  <div class="kv"><span class="k">bevel</span><span class="v">Paired bright top and dark bottom inset edges showing cut thickness.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">A CSS feature query that enables upgrades only when supported.</span></div>
+  <div class="kv"><span class="k">repaint cost</span><span class="v">The browser work spent re-rasterising blurs, filters, or blend layers.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Ask three questions before styling any material: where light comes from, matte or glossy, and what the edge does.</li>
+  <li>Paper needs subtle grain and soft shadows; metal needs a narrow highlight band and bevels; neon needs a near-white core on dark backing before its layered halo.</li>
+  <li>Animate only <code>transform</code>, keep an sRGB baseline before <code>@supports</code>, and include a lightweight mode for slower devices.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@supports" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: @supports</span><span class="lc-sub">developer.mozilla.org · Feature queries for safe progressive CSS upgrades</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: mix-blend-mode</span><span class="lc-sub">developer.mozilla.org · Blending overlay textures into underlying surfaces</span></span>
+</a>

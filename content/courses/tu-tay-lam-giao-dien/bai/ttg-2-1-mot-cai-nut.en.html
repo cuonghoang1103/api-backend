@@ -1,0 +1,381 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.1</span>
+<h2>Rebuilding one button, pixel for pixel</h2>
+<p class="lead">One button looks like three lines of CSS, yet it holds over fifteen small decisions about padding, radius, border, shadow, and six states. By the end of this lesson, you will have typed a button by hand that matches the reference pixel for pixel in light and dark modes, and you can defend every number in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/mau.html" target="_blank" rel="noopener">reference button model</a> in your browser, hover, press and hold, then tap Tab across the row without opening DevTools yet. Write down three guesses to compare at the end:</p>
+<ol>
+  <li>How many pixels tall is the primary button, and roughly how many times wider is horizontal padding than vertical padding?</li>
+  <li>What is the largest blur radius of the resting shadow in pixels, and how thick is the button border in pixels?</li>
+  <li>How many pixels downward does the pressed button move, and how many pixels separate the keyboard focus ring from the button edge?</li>
+</ol>
+<p>Jot your guesses on paper; wherever your eye misses is where you learn fastest.</p>
+
+<h3>Peeling the button into four layers</h3>
+<p>Before typing code, let us split the button into four clear jobs:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Box, padding, and type</span><span class="lz-d">Keeps tap targets generous, centers the icon with text, and holds labels on one line.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Color, border, and depth</span><span class="lz-d">Ensures readable contrast, frames the edge cleanly, and lifts the button subtly off the card.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Hover, press, and focus</span><span class="lz-d">Gives crisp pointer feedback and draws a clear focus halo for keyboard navigation.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Disabled and loading</span><span class="lz-d">Separates unavailable actions from in-flight requests so users never double-submit.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/bat-dau.html" target="_blank" rel="noopener">starter file</a> and open it beside your editor. It already includes HTML for three label lengths, the SVG icon, six state cells, and light and dark tokens; write your CSS below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: box proportions, padding, and crisp type</h3>
+<p>A default button looks cramped and small. By the end of this step, it stands tall, roomy, and balanced to the eye. Padding around text works like a mat around a photo: because letters already carry vertical air, side padding needs to be wider.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-1.webp" width="960" height="620" loading="lazy" alt="Buttons now have generous padding, rounded corners, and centered icons while keeping default browser grey fills"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Fill in eight blanks in <code>.btn</code>: <code>align-items</code> and <code>justify-content</code> center the icon and label on both axes, and <code>gap</code> adds space between them. Next, <code>min-height</code> keeps a comfortable tap target, <code>padding</code> opens the sides wider than top and bottom, and <code>border-radius</code> softens the four corners. Finally, <code>font-size</code> sets a tidy label size and <code>font-weight</code> gives the letters slightly more presence than body copy.</p>
+<pre><code>.btn {
+  display: inline-flex;
+  align-items: ___;
+  justify-content: ___;
+  gap: ___;
+  min-width: 88px;
+  min-height: ___;
+  padding: ___;
+  border-radius: ___;
+  font-family: inherit;
+  font-size: ___;
+  font-weight: ___;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">Web Foundations 3.1</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">3.3</a>, and <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">UX/UI 5.1</a>:</strong> <code>inline-flex</code> hugs the button content while centering children, and <code>flex-shrink: 0</code> keeps the icon from squishing. <code>font-family: inherit</code> pulls the page font into the native button. <code>white-space: nowrap</code> keeps the label on one line. The <code>em</code> unit scales with the current font size.</p></div>
+<p><strong>You got it when:</strong> the short Save button is no longer tiny, the paper-plane icon sits centered on the label, and all three top buttons stand tall at the same height.</p>
+<details><summary>Hint 1: a question back</summary><p>Since letters already carry vertical air, should side padding be wider or narrower than vertical padding? Should the icon sit centered with the text, and should button labels feel slightly bolder than body text?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Align the icon and label on the middle axis in both directions with a small gap between them. Aim for a comfortable finger tap height, widen side padding past vertical padding on the Lesson 1.2 scale, soften the corners modestly without making a pill, and pick a size slightly trimmer than body copy with medium-bold weight so diacritics stay crisp.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>align-items: center</code>, <code>justify-content: center</code>, <code>gap: 8px</code>, <code>min-height: 44px</code>, <code>padding: 12px 20px</code>, <code>border-radius: 10px</code>, <code>font-size: 15px</code>, and <code>font-weight: 600</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}</code></pre><p>Right now the button measures 46 pixels tall because of the default browser border; replacing that border in Step 2 trims the height down. Keeping <code>min-width: 88px</code> protects short labels.</p></details>
+<p><strong>Now break it on purpose:</strong> try each quick change below, then undo it.</p>
+<ul>
+  <li>Temporarily change <code>display</code> to <code>inline-block</code>: the icon rides high and crowds the label.</li>
+  <li>Temporarily change padding to <code>padding: 8px 8px</code>: on the two longer buttons, the label ends hug the side walls while top and bottom air feels taller, whereas Save stays wide thanks to <code>min-width</code>.</li>
+</ul>
+
+<h3>Step 2: surface color, crisp border, and layered depth</h3>
+<p>Default grey fills and native borders look rough and add extra height. By the end of this step, the button has a deep green fill, white text, and a tidy edge. A thin border works like a picture frame that locks the button edge cleanly against the card.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-2.webp" width="960" height="620" loading="lazy" alt="Buttons now have deep green fills, crisp white labels, thin borders, and tidy layered shadows"></p>
+<p><strong>Try it first</strong> for about 6 minutes. In a new <code>.btn</code> rule, fill in <code>background-color</code> from the fill token, <code>color</code> from the label token, and <code>border</code> to frame the edge.</p>
+<pre><code>.btn {
+  background-color: ___;
+  color: ___;
+  border: ___;
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 1px 2px var(--btn-shadow-near),
+    0 4px 10px -2px var(--btn-shadow-far);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 3.1:</strong> Comma-separated <code>box-shadow</code> layers stack subtle depth. The <code>inset</code> keyword draws a fine catch-light inside the top edge. The negative <code>-2px</code> spread tucks the outer shadow underneath instead of smudging the sides.</p></div>
+<p><strong>You got it when:</strong> default grey disappears, the label stands out sharply, a fine bright gleam catches the top edge, and the bottom casts a neat soft lift.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does a solid button still benefit from a thin border one shade darker instead of removing the border altogether?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the top of the starter file for the button fill, label, and border variables, then keep the border solid and thin so height stays locked.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>background-color: var(--btn-bg)</code>, <code>color: var(--btn-ink)</code>, and <code>border: 1px solid var(--btn-border)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.btn {
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
+  border: 1px solid var(--btn-border);
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 1px 2px var(--btn-shadow-near),
+    0 4px 10px -2px var(--btn-shadow-far);
+}</code></pre><p>Negative <code>-2px</code> spread keeps the outer shadow tucked underneath rather than smudging past the sides. An 18-pixel line box plus 24 pixels of vertical padding and a 1-pixel border on each edge locks height at 44 pixels.</p></details>
+<p><strong>Now break it on purpose:</strong> try each quick change below, then undo it.</p>
+<ul>
+  <li>Temporarily remove the <code>border</code> line: the default browser border returns and the button grows to 46 pixels tall instead of 44.</li>
+  <li>Swap the whole <code>box-shadow</code> for <code>0 12px 24px rgba(0, 0, 0, 0.38)</code>: the button looks detached in muddy grey haze.</li>
+</ul>
+
+<h3>Step 3: hover, press, and the keyboard focus ring</h3>
+<p>Without a clear focus sign, Tab users get lost immediately. By the end of this step, hover, press, and keyboard focus all respond clearly. <code>:focus-visible</code> works like a hallway motion light: it turns on for keyboard navigation and stays off on mouse clicks.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-3.webp" width="960" height="620" loading="lazy" alt="Hover deepens in tone, pressed sits subtly lower with collapsed shadow, and focus displays a clean offset ring"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Fill in four blanks: <code>background-color</code> on hover and active shifts the button tone as you interact, <code>outline</code> draws the focus ring, and <code>outline-offset</code> separates it from the button edge.</p>
+<pre><code>.btn {
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 90ms ease,
+    border-color 140ms ease;
+}
+
+.btn:hover:not(:disabled),
+.btn.is-hover {
+  background-color: ___;
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 2px 4px var(--btn-shadow-near),
+    0 6px 14px -2px var(--btn-shadow-far);
+}
+
+.btn:active:not(:disabled),
+.btn.is-active {
+  background-color: ___;
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px var(--btn-shadow-near);
+}
+
+.btn:focus-visible,
+.btn.is-focus {
+  outline: ___;
+  outline-offset: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 3.1, 4.2, 4.4, and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">5.2</a>:</strong> <code>transition</code> makes color and shadow changes glide smoothly (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>). Hover <code>box-shadow</code> deepens the outer layers slightly. <code>transform: translateY(1px)</code> drops the pressed button without shifting neighbors. <code>:not(:disabled)</code> keeps locked buttons still (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">Web Foundations 3.1</a>).</p></div>
+<p><strong>You got it when:</strong> Default, Hover, and Pressed show three clear tones, Pressed sits slightly lower with no outer shadow, and Focus displays an even ring separated by a crisp white gap.</p>
+<details><summary>Hint 1: a question back</summary><p>As you hover and then press down, should the fill stay identical or shift tone at each step? And if a green focus ring touches a dark green button edge directly, can your eye separate them easily?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the top of the starter file for the dedicated hover and pressed fill variables. For keyboard focus, draw a solid ring with the focus ring variable and push it outward by a small gap so the card surface cuts between them.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Hover uses <code>background-color: var(--btn-bg-hover)</code>, pressed uses <code>background-color: var(--btn-bg-active)</code>, and focus uses <code>outline: 2px solid var(--btn-ring)</code> with <code>outline-offset: 3px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.btn {
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 90ms ease,
+    border-color 140ms ease;
+}
+
+.btn:hover:not(:disabled),
+.btn.is-hover {
+  background-color: var(--btn-bg-hover);
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 2px 4px var(--btn-shadow-near),
+    0 6px 14px -2px var(--btn-shadow-far);
+}
+
+.btn:active:not(:disabled),
+.btn.is-active {
+  background-color: var(--btn-bg-active);
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px var(--btn-shadow-near);
+}
+
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 2px solid var(--btn-ring);
+  outline-offset: 3px;
+}</code></pre><p>A 1-pixel <code>transform</code> gives tactile weight without shifting neighbors, and the 3-pixel gap separates the focus ring from the button fill in both themes (see Lesson 4.4 and Lesson 10.3).</p></details>
+<p><strong>Now break it on purpose:</strong> try each quick change below, then undo it.</p>
+<ul>
+  <li>Replace the press <code>transform</code> with <code>margin-top: 8px</code> so the shift stands out: the caption underneath gets pushed down too.</li>
+  <li>Change <code>:focus-visible</code> to <code>:focus</code> and click a button in Chrome: the focus ring appears even without keyboard navigation.</li>
+  <li>Temporarily add <code>border-width: 4px</code> on hover and sweep across the top row: neighboring buttons get pushed and the row jumps.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: changing border width on hover causes layout shift, or writing <code>outline: none</code> leaves keyboard users blind.</strong> Keep borders constant across states and always style <code>:focus-visible</code> clearly (see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">UX/UI Lesson 7.2</a>).</p></div>
+
+<h3>Step 4: disabled and loading states</h3>
+<p>If a disabled button keeps its raised shadow, users keep clicking it in vain. By the end of this step, disabled and loading states read cleanly at a glance. A disabled button is like an unplugged switch: flat, muted, and marked with a blocked cursor.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-4.webp" width="960" height="620" loading="lazy" alt="Disabled button lies flat in muted grey while the loading button shows a steady spinning ring beside its label"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Fill in five blanks on <code>.btn:disabled</code>: <code>background-color</code>, <code>color</code>, and <code>border-color</code> switch the button to muted disabled tones, <code>box-shadow</code> flattens the surface, and <code>cursor</code> signals it is blocked.</p>
+<pre><code>.btn:disabled {
+  background-color: ___;
+  color: ___;
+  border-color: ___;
+  box-shadow: ___;
+  cursor: ___;
+  transform: none;
+}
+
+.btn.is-loading {
+  background-color: var(--btn-bg-hover);
+  pointer-events: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--btn-spinner-track);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 1.8s;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.7, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">5.6</a>, 8.2, and 10.4:</strong> <code>pointer-events: none</code> blocks clicks on the loading button, so setting <code>cursor</code> there has no effect. <code>currentColor</code> matches the spinner arc to the label color in both themes. <code>@keyframes</code> and <code>animation</code> rotate the ring smoothly (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>). <code>prefers-reduced-motion: reduce</code> turns off transitions and slows the spinner for motion-sensitive users.</p></div>
+<p><strong>You got it when:</strong> the Disabled cell sits flat in muted tones with a blocked cursor, and the Loading cell shows a steady rotating ring next to its text without changing button height.</p>
+<details><summary>Hint 1: a question back</summary><p>What false cue does a disabled button send if it keeps its vivid fill, raised shadow, and pointer cursor?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For the disabled button, use the dedicated disabled fill, label, and border variables from the top of the starter file, remove all surface elevation, and pick a cursor that signals the control cannot be pressed.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>background-color: var(--btn-disabled-bg)</code>, <code>color: var(--btn-disabled-ink)</code>, <code>border-color: var(--btn-disabled-border)</code>, <code>box-shadow: none</code>, and <code>cursor: not-allowed</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.btn:disabled {
+  background-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-ink);
+  border-color: var(--btn-disabled-border);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.is-loading {
+  background-color: var(--btn-bg-hover);
+  pointer-events: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--btn-spinner-track);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 1.8s;
+  }
+}</code></pre><p>Dedicated disabled tokens beat lowering <code>opacity</code> because contrast stays predictable across themes. A 16-pixel spinner stays shorter than the 18-pixel line box so button height never jumps.</p></details>
+<p><strong>Now break it on purpose:</strong> try each quick change below, then undo it.</p>
+<ul>
+  <li>Temporarily remove the <code>box-shadow</code> and <code>cursor</code> lines in <code>.btn:disabled</code>: the disabled button keeps its raised shadow and shows a hand cursor as if clickable.</li>
+  <li>Remove the <code>pointer-events</code> line and hover over the Loading button: the hand cursor returns and clicking still presses the button.</li>
+  <li>Change <code>.spinner</code> to <code>28px</code> square: the Loading button grows 10 pixels taller because the spinner exceeds the text line height.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Trap: only lowering <code>opacity</code> for disabled buttons, or assuming <code>pointer-events: none</code> blocks keyboard clicks too.</strong> Lowering opacity keeps the raised shadow so users keep clicking. Meanwhile <code>pointer-events: none</code> only stops mouse and touch; to block Enter or Space while loading, also set <code>disabled</code> or guard clicks in JavaScript.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut.html?lang=en" target="_blank" rel="noopener"><span class="lc-title">Open the Lesson 2.1 interactive lab</span></a><span class="lc-sub">Drag seven button measurements live, hunt seven bugs, and grade your code</span></span>
+</div>
+<p>Pull out your three guesses from the start and compare:</p>
+<ol>
+  <li><strong>Height and padding:</strong> the button stands 44 pixels tall; 20px side padding over 12px vertical padding is roughly 1.67x.</li>
+  <li><strong>Shadow and border:</strong> the resting shadow stacks three layers with 10px max blur, and the border is 1 pixel thick.</li>
+  <li><strong>Press and focus:</strong> pressing shifts down 1 pixel via <code>translateY(1px)</code>, and the 2px focus ring sits 3 pixels outside the edge.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Button part</th><th>Model value</th><th>Why this number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Box and type</td><td><code>44px</code>, <code>padding: 12px 20px</code>, <code>15px</code></td><td>Meets 44px at WCAG AAA (2.5.5), while wider sides balance optical weight.</td></tr>
+    <tr><td>Width and radius</td><td><code>min-width: 88px</code>, <code>10px</code></td><td>Protects short one-word labels and aligns neatly beside inputs.</td></tr>
+    <tr><td>Border and shadow</td><td><code>1px</code> border, 3 layers, blur <code>10px</code></td><td>Locks the edge, keeps height steady, and avoids muddy shadow fog.</td></tr>
+    <tr><td>Hover, press, focus</td><td><code>translateY(1px)</code>, offset <code>3px</code></td><td>Tactile click without layout shift; clear ring separated from the button fill.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Computed button height: 12 + 18 + 12 + 2 = 44 px (meets WCAG AAA 2.5.5; AA minimum is 24 px)
+Horizontal to vertical padding ratio: 20 divided by 12 is 1.67x
+Light mode contrast: default label 7.89:1, hover 10.15:1, focus ring on card 7.89:1 (all clear AA)
+Dark mode contrast: default label 7.73:1, hover 9.17:1, focus ring on card 9.18:1 (all clear AA)</div></details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/xau.html" target="_blank" rel="noopener">ugly version</a> (or click straight inside Part 2 of the interactive lab) and find all seven bugs in five minutes.</p>
+<details><summary>Open after hunting: the seven bugs in the ugly version</summary><ol>
+  <li>The short Save button uses cramped padding that drops height to around 26 pixels.</li>
+  <li>The icon button uses <code>inline-block</code> instead of <code>inline-flex</code>, leaving the icon sitting high on the baseline with zero gap against the text.</li>
+  <li>The Default state puts white text on bright mint for under 2:1 contrast with a muddy 24-pixel black blur.</li>
+  <li>The Hover state swells the border from 1px to 3px, adding 4 pixels of size and shifting neighbors.</li>
+  <li>The Keyboard focus state strips the outline with <code>outline: none</code>, stranding Tab users.</li>
+  <li>The Disabled button keeps its shadow and pointer cursor, pretending to be clickable.</li>
+  <li>The Loading button hides the spinner and leaves clicks active, inviting double submission.</li>
+</ol></details>
+
+<h3>Grade your build and overlay it</h3>
+<p>Open Part 3 of the <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut.html?lang=en" target="_blank" rel="noopener">Lesson 2.1 interactive lab</a>, paste your body HTML and CSS, and press Grade my code. Scrub the opacity slider over the model; once you clear all eight checks, open the <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/loi-giai.html" target="_blank" rel="noopener">reference solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, typed by hand without AI)</strong></p>
+  <p>From the button you built, customize at least three decisions to fit your taste while still passing all eight grader checks. Keep <code>.btn</code>, <code>.spinner</code>, and all nine starter IDs (the <code>#btn-*</code> and <code>#st-*</code> elements).</p>
+  <p>Customize freely, then press Grade my code; if any check fails, the grader will tell you what to fix.</p>
+  <p><strong>Done when:</strong> your build looks sharp in light and dark modes, never overflows at 390 pixels wide, scores 8 out of 8, and includes the three-line design journal below.</p>
+</div>
+<details><summary>What ranges the grader accepts</summary><ul>
+  <li><strong>Step 1:</strong> the button stands 40 to 52 pixels tall with a 4 to 24 pixel radius, vertical padding of at least 8 pixels, and horizontal padding of at least 12 pixels that stays at least 4 pixels wider than vertical padding. It uses <code>inline-flex</code> or <code>flex</code> centering with a 4 to 14 pixel <code>gap</code>, the inherited body font, weight 500 or above, and single-line text.</li>
+  <li><strong>Step 2:</strong> label contrast reaches at least 4.5:1, the solid border is 1 to 2 pixels thick, and the shadow includes an <code>inset</code> layer with a maximum blur of 16 pixels.</li>
+  <li><strong>Step 3:</strong> hovering changes both fill and shadow with at most 1 pixel of size shift; pressing shifts downward by 0.5 to 3 pixels with a different shadow, and the focus outline is at least 2 pixels thick with a 1 to 6 pixel offset.</li>
+  <li><strong>Step 4:</strong> the disabled button changes fill, removes its shadow, and uses a <code>not-allowed</code> or <code>default</code> cursor; the loading button blocks clicks and shows an animated 12 to 22 pixel spinner whose top arc matches the text color.</li>
+</ul></details>
+<p>Beside your file, write a three-line <strong>design journal</strong> covering what you changed, why you picked it, and what you cut. Here is one realistic example (still clears all 8 checks):</p>
+<ol>
+  <li>I switched the button token palette to deep indigo starting at <code>#224170</code> for both themes, raised padding to <code>14px 24px</code> for a 48-pixel height, tightened corners to <code>6px</code>, and set focus offset to <code>4px</code>.</li>
+  <li>Crisper corners match the note app I am building, and white text measures 10.2:1 contrast.</li>
+  <li>I tried a <code>24px</code> pill radius first, but next to my <code>6px</code> search input the shapes clashed, so I cut it.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When you build a reusable primary button from scratch, what details do you look at beyond background color and border radius?"</p>
+<p><strong>Sample 30-second answer:</strong> "From measuring my buttons in DevTools, I watch three things: steady geometry with a 44-pixel AAA target and a fixed 1-pixel border so hover never shifts layout, all six states with an offset <code>:focus-visible</code> ring and a 16-pixel spinner shorter than the line box, and dedicated disabled tokens instead of lowering opacity so contrast stays predictable."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">touch target</span><span class="v">The tap area a finger can hit reliably without brushing a nearby control (WCAG AA requires 24px minimum; AAA recommends 44px).</span></div>
+  <div class="kv"><span class="k">optical balance</span><span class="v">Tuning spacing to how the eye perceives weight rather than pure arithmetic.</span></div>
+  <div class="kv"><span class="k">inset box-shadow</span><span class="v">A shadow drawn inside an element edge, often used as a hairline top catch-light.</span></div>
+  <div class="kv"><span class="k">:focus-visible</span><span class="v">A CSS pseudo-class showing a focus ring for keyboard navigation while keeping clicks clean.</span></div>
+  <div class="kv"><span class="k">layout shift</span><span class="v">Unwanted movement of nearby controls when an element changes box size.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A polished button pairs a 44-pixel AAA touch target, wider side padding, a 1-pixel border, and subtle layered depth.</li>
+  <li>Even a 1- or 2-pixel slip in border thickness, press shift, or icon alignment stands out immediately.</li>
+  <li>Ship all six states every time: default, hover, pressed, keyboard focus, disabled, and loading.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: :focus-visible (developer.mozilla.org)</span><span class="lc-sub">Official reference on keyboard focus visibility</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Target Size (Minimum) (w3.org)</span><span class="lc-sub">Target Size (Minimum): at least 24×24 CSS pixels at Level AA</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">🎨</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Contrast (Minimum) (w3.org)</span><span class="lc-sub">Minimum 4.5:1 contrast standard for normal text at Level AA</span></span>
+</a>

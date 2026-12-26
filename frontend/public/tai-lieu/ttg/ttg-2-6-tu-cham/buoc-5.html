@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x1000">
+<title>Bàn tự chấm chồng ảnh</title>
+<style>
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --surface-2: #efeee8;
+  --ink: #1b211e;
+  --muted: #525c56;
+  --line: #dad9d0;
+  --accent: #0f6e56;
+  --on-accent: #ffffff;
+  --ok-bg: #e2f1ea;
+  --warn: #a6371b;
+  --warn-bg: #fbeae4;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131719;
+    --surface: #1b2124;
+    --surface-2: #232b2f;
+    --ink: #eaedea;
+    --muted: #a2aca6;
+    --line: #313b3f;
+    --accent: #6fd0ae;
+    --on-accent: #10241d;
+    --ok-bg: #16372e;
+    --warn: #f49981;
+    --warn-bg: #3f231b;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+img, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 16px 36px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.bench {
+  display: grid;
+  gap: 18px;
+}
+
+.notes-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 620;
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 44px;
+}
+
+.slider-label input[type="range"] {
+  width: 108px;
+  accent-color: var(--accent);
+}
+
+.file-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.file-btn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.file-btn:focus-within,
+.btn:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.frame-box {
+  margin: 0;
+}
+
+.frame-cap {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.p1 { width: 84.7%; }
+.p2 { width: 98.0%; }
+.p3 { width: 99.8%; }
+
+/* Step 1: lock the frame ratio and stack both screenshots */
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.overlay-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.shot-mine {
+  opacity: 0.5;
+}
+
+/* Step 2: difference blend mode and 44px controls */
+.overlay-frame.is-diff .shot-mine {
+  opacity: 1;
+  mix-blend-mode: difference;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+/* Step 3: match the Canvas frame and compute pixel differences */
+.diff-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+#diffCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Step 4: filter subpixel noise and separate real fixes */
+.triage-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.triage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+.badge-fix {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge-skip {
+  background: var(--ok-bg);
+  color: var(--accent);
+}
+
+/* Step 5: round scorecard with aligned numbers and live logging */
+.round-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.round-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  align-items: center;
+}
+
+.round-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.round-score {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--accent);
+}
+
+.round-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.round-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.save-btn {
+  width: 100%;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <h1>Bàn tự chấm chồng ảnh</h1>
+      <p class="sub">Đặt ảnh bài làm lên đúng khung ảnh mẫu, soi từng chỗ lệch rồi ghi điểm qua từng vòng.</p>
+    </div>
+  </header>
+
+  <main class="bench">
+    <section class="panel" aria-label="Khung so sánh ảnh chụp">
+      <div class="controls">
+        <div class="control-group" role="group" aria-label="Chọn vòng mẫu">
+          <button type="button" class="btn" data-round="0" aria-pressed="true">Vòng 1</button>
+          <button type="button" class="btn" data-round="1" aria-pressed="false">Vòng 2</button>
+          <button type="button" class="btn" data-round="2" aria-pressed="false">Vòng 3</button>
+        </div>
+        <div class="control-group" role="group" aria-label="Chế độ chồng ảnh">
+          <button type="button" class="btn" id="btnBlend" aria-pressed="false">Chồng mờ</button>
+          <button type="button" class="btn" id="btnDiff" aria-pressed="true">Soi hiệu số</button>
+        </div>
+        <label class="slider-label">
+          <span>Độ mờ</span>
+          <input id="opacityInput" type="range" min="0" max="100" value="50">
+        </label>
+        <label class="slider-label">
+          <span>Lọc nhiễu</span>
+          <input id="tolInput" type="range" min="0" max="60" value="24">
+        </label>
+        <div class="control-group">
+          <label class="file-btn">Chọn ảnh mẫu<input type="file" id="fileRef" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+          <label class="file-btn">Chọn ảnh bài làm<input type="file" id="fileMine" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <figure class="frame-box">
+          <div class="overlay-frame is-diff" id="overlayFrame">
+            <img class="shot shot-ref" id="imgRef" alt="Ảnh mẫu chuẩn" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'640'%20height%3D'360'%20viewBox%3D'0%200%20640%20360'%3E%3Crect%20width%3D'640'%20height%3D'360'%20fill%3D'%23f6f5f0'%2F%3E%3Crect%20x%3D'110'%20y%3D'30'%20width%3D'420'%20height%3D'300'%20rx%3D'16'%20fill%3D'%23ffffff'%20stroke%3D'%23dbd9d0'%2F%3E%3Cdefs%3E%3CclipPath%20id%3D'c'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'136'%20rx%3D'8'%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D'url(%23c)'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'136'%20fill%3D'%23e4efe9'%2F%3E%3Ccircle%20cx%3D'468'%20cy%3D'78'%20r%3D'18'%20fill%3D'%23e6c88a'%2F%3E%3Cpath%20d%3D'M118%20150%20Q230%2092%20350%20132%20T522%20118%20L522%20174%20L118%20174%20Z'%20fill%3D'%2386b8a5'%2F%3E%3Cpath%20d%3D'M118%20174%20Q260%20116%20402%20152%20T522%20142%20L522%20174%20Z'%20fill%3D'%231f6e57'%2F%3E%3C%2Fg%3E%3Ctext%20x%3D'130'%20y%3D'206'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'19'%20font-weight%3D'600'%20fill%3D'%231b211e'%3ES%E1%BB%95%20tay%20b%E1%BB%91%20c%E1%BB%A5c%20web%20c%C4%83n%20b%E1%BA%A3n%3C%2Ftext%3E%3Ctext%20x%3D'130'%20y%3D'230'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20fill%3D'%23525c56'%3ES%C3%A1u%20b%C3%A0i%20th%E1%BB%B1c%20h%C3%A0nh%20t%E1%BB%B1%20g%C3%B5%20t%E1%BB%AB%20khung%20tr%E1%BA%AFng.%3C%2Ftext%3E%3Crect%20x%3D'130'%20y%3D'248'%20width%3D'220'%20height%3D'6'%20rx%3D'3'%20fill%3D'%23e6e4dc'%2F%3E%3Crect%20x%3D'130'%20y%3D'248'%20width%3D'147'%20height%3D'6'%20rx%3D'3'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'364'%20y%3D'255'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'13'%20fill%3D'%23525c56'%3E4%20%2F%206%20b%C3%A0i%20%C2%B7%2067%25%3C%2Ftext%3E%3Crect%20x%3D'130'%20y%3D'274'%20width%3D'132'%20height%3D'36'%20rx%3D'8'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'196'%20y%3D'297'%20text-anchor%3D'middle'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'600'%20fill%3D'%23ffffff'%3EH%E1%BB%8Dc%20ti%E1%BA%BFp%3C%2Ftext%3E%3Ctext%20x%3D'282'%20y%3D'297'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'500'%20fill%3D'%230f6e56'%3EXem%20m%E1%BB%A5c%20l%E1%BB%A5c%3C%2Ftext%3E%3C%2Fsvg%3E">
+            <img class="shot shot-mine" id="imgMine" alt="Ảnh bài làm cần chấm" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'640'%20height%3D'360'%20viewBox%3D'0%200%20640%20360'%3E%3Crect%20width%3D'640'%20height%3D'360'%20fill%3D'%23f6f5f0'%2F%3E%3Crect%20x%3D'110'%20y%3D'30'%20width%3D'420'%20height%3D'300'%20rx%3D'4'%20fill%3D'%23fafaf7'%20stroke%3D'%23dbd9d0'%2F%3E%3Cdefs%3E%3CclipPath%20id%3D'c1'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'116'%20rx%3D'16'%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D'url(%23c1)'%3E%3Crect%20x%3D'118'%20y%3D'38'%20width%3D'404'%20height%3D'116'%20fill%3D'%23e4efe9'%2F%3E%3Ccircle%20cx%3D'468'%20cy%3D'72'%20r%3D'18'%20fill%3D'%23e6c88a'%2F%3E%3Cpath%20d%3D'M118%20132%20Q230%2076%20350%20114%20T522%20100%20L522%20154%20L118%20154%20Z'%20fill%3D'%2386b8a5'%2F%3E%3Cpath%20d%3D'M118%20154%20Q260%2098%20402%20134%20T522%20124%20L522%20154%20Z'%20fill%3D'%231f6e57'%2F%3E%3C%2Fg%3E%3Ctext%20x%3D'144'%20y%3D'188'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'19'%20font-weight%3D'600'%20fill%3D'%231b211e'%3ES%E1%BB%95%20tay%20b%E1%BB%91%20c%E1%BB%A5c%20web%20c%C4%83n%20b%E1%BA%A3n%3C%2Ftext%3E%3Ctext%20x%3D'144'%20y%3D'212'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20fill%3D'%23525c56'%3ES%C3%A1u%20b%C3%A0i%20th%E1%BB%B1c%20h%C3%A0nh%20t%E1%BB%B1%20g%C3%B5%20t%E1%BB%AB%20khung%20tr%E1%BA%AFng.%3C%2Ftext%3E%3Crect%20x%3D'144'%20y%3D'232'%20width%3D'220'%20height%3D'6'%20rx%3D'3'%20fill%3D'%23e6e4dc'%2F%3E%3Crect%20x%3D'144'%20y%3D'232'%20width%3D'147'%20height%3D'6'%20rx%3D'3'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'378'%20y%3D'239'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'13'%20fill%3D'%23525c56'%3E4%20%2F%206%20b%C3%A0i%20%C2%B7%2067%25%3C%2Ftext%3E%3Crect%20x%3D'144'%20y%3D'258'%20width%3D'114'%20height%3D'34'%20rx%3D'4'%20fill%3D'%230f6e56'%2F%3E%3Ctext%20x%3D'201'%20y%3D'280'%20text-anchor%3D'middle'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'600'%20fill%3D'%23ffffff'%3EH%E1%BB%8Dc%20ti%E1%BA%BFp%3C%2Ftext%3E%3Ctext%20x%3D'276'%20y%3D'280'%20font-family%3D'system-ui%2Csans-serif'%20font-size%3D'14'%20font-weight%3D'500'%20fill%3D'%230f6e56'%3EXem%20m%E1%BB%A5c%20l%E1%BB%A5c%3C%2Ftext%3E%3C%2Fsvg%3E">
+          </div>
+          <figcaption class="frame-cap">Khung chồng hai ảnh chụp cùng cỡ</figcaption>
+        </figure>
+
+        <figure class="frame-box">
+          <div class="diff-frame">
+            <canvas id="diffCanvas" width="640" height="360"></canvas>
+          </div>
+          <figcaption class="frame-cap" id="diffSummary">Chưa chạy so điểm ảnh</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="notes-grid">
+      <section class="panel triage">
+        <h2>Phân loại chỗ lệch</h2>
+        <ul class="triage-list">
+          <li class="triage-item">
+            <span class="badge badge-fix">Đáng sửa</span>
+            <span>Ảnh bìa hụt chiều cao kéo toàn bộ phần chữ và thanh tiến độ xô lên trên.</span>
+          </li>
+          <li class="triage-item">
+            <span class="badge badge-fix">Đáng sửa</span>
+            <span>Nút chính lệch vị trí, hẹp hơn bản mẫu và bo góc trong phình ra ở bốn góc.</span>
+          </li>
+          <li class="triage-item">
+            <span class="badge badge-skip">Bỏ qua</span>
+            <span>Viền mảnh quanh dấu tiếng Việt do cách làm mượt phông khác nhẹ giữa hai máy.</span>
+          </li>
+          <li class="triage-item">
+            <span class="badge badge-skip">Bỏ qua</span>
+            <span>Sắc nền thẻ chênh rất nhỏ do nén ảnh chụp, mắt thường gần như không phân biệt được.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel rounds">
+        <h2>Sổ điểm qua từng vòng</h2>
+        <ol class="round-list" id="roundList">
+          <li class="round-row">
+            <span class="round-name">Vòng 1 · Chép lần đầu</span>
+            <span class="round-score">84,7%</span>
+            <span class="round-bar"><span class="round-fill p1"></span></span>
+          </li>
+          <li class="round-row">
+            <span class="round-name">Vòng 2 · Sửa đệm và bo góc</span>
+            <span class="round-score">98,0%</span>
+            <span class="round-bar"><span class="round-fill p2"></span></span>
+          </li>
+          <li class="round-row">
+            <span class="round-name">Vòng 3 · Căn lại nút và chữ</span>
+            <span class="round-score">99,8%</span>
+            <span class="round-bar"><span class="round-fill p3"></span></span>
+          </li>
+        </ol>
+        <button type="button" class="btn save-btn" id="saveRound">Lưu điểm hiện tại vào sổ</button>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const overlayFrame = document.getElementById('overlayFrame');
+const imgRef = document.getElementById('imgRef');
+const imgMine = document.getElementById('imgMine');
+const diffCanvas = document.getElementById('diffCanvas');
+const diffCtx = diffCanvas.getContext('2d');
+const diffSummary = document.getElementById('diffSummary');
+const opacityInput = document.getElementById('opacityInput');
+const tolInput = document.getElementById('tolInput');
+const btnBlend = document.getElementById('btnBlend');
+const btnDiff = document.getElementById('btnDiff');
+const roundList = document.getElementById('roundList');
+const saveRoundBtn = document.getElementById('saveRound');
+const roundBtns = [...document.querySelectorAll('[data-round]')];
+
+const svgUri = (svg) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+
+const SAMPLE_ROUNDS = [
+  imgMine.src,
+  svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f6f5f0"/><rect x="110" y="30" width="420" height="300" rx="16" fill="#fafaf7" stroke="#dbd9d0"/><defs><clipPath id="c2"><rect x="118" y="38" width="404" height="136" rx="16"/></clipPath></defs><g clip-path="url(#c2)"><rect x="118" y="38" width="404" height="136" fill="#e4efe9"/><circle cx="468" cy="78" r="18" fill="#e6c88a"/><path d="M118 150 Q230 92 350 132 T522 118 L522 174 L118 174 Z" fill="#86b8a5"/><path d="M118 174 Q260 116 402 152 T522 142 L522 174 Z" fill="#1f6e57"/></g><text x="130" y="206" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#1b211e">Sổ tay bố cục web căn bản</text><text x="130" y="230" font-family="system-ui,sans-serif" font-size="14" fill="#525c56">Sáu bài thực hành tự gõ từ khung trắng.</text><rect x="130" y="248" width="220" height="6" rx="3" fill="#e6e4dc"/><rect x="130" y="248" width="147" height="6" rx="3" fill="#0f6e56"/><text x="364" y="255" font-family="system-ui,sans-serif" font-size="13" fill="#525c56">4 / 6 bài · 67%</text><rect x="130" y="264" width="116" height="36" rx="8" fill="#0f6e56"/><text x="188" y="287" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Học tiếp</text><text x="266" y="287" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0f6e56">Xem mục lục</text></svg>`),
+  svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360"><rect width="640" height="360" fill="#f6f5f0"/><rect x="110" y="30" width="420" height="300" rx="16" fill="#fafaf7" stroke="#dbd9d0"/><defs><clipPath id="c3"><rect x="118" y="38" width="404" height="136" rx="8"/></clipPath></defs><g clip-path="url(#c3)"><rect x="118" y="38" width="404" height="136" fill="#e4efe9"/><circle cx="468" cy="78" r="18" fill="#e6c88a"/><path d="M118 150 Q230 92 350 132 T522 118 L522 174 L118 174 Z" fill="#86b8a5"/><path d="M118 174 Q260 116 402 152 T522 142 L522 174 Z" fill="#1f6e57"/></g><text x="130" y="206" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#1b211e">Sổ tay bố cục web căn bản</text><text x="130" y="230" font-family="system-ui,sans-serif" font-size="14" fill="#525c56">Sáu bài thực hành tự gõ từ khung trắng.</text><rect x="130" y="248" width="220" height="6" rx="3" fill="#e6e4dc"/><rect x="130" y="248" width="147" height="6" rx="3" fill="#0f6e56"/><text x="364" y="255" font-family="system-ui,sans-serif" font-size="13" fill="#525c56">4 / 6 bài · 67%</text><rect x="130" y="274" width="132" height="36" rx="8" fill="#0f6e56"/><text x="196" y="297" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#ffffff">Học tiếp</text><text x="283" y="297" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="#0f6e56">Xem mục lục</text></svg>`)
+];
+
+let lastResult = null;
+
+function runComparison() {
+  if (typeof compareToCanvas !== 'function') return;
+  if (!imgRef.complete || !imgMine.complete || !imgRef.naturalWidth || !imgMine.naturalWidth) return;
+  const tol = typeof getTolerance === 'function' ? getTolerance() : 0;
+  lastResult = compareToCanvas(imgRef, imgMine, tol);
+  if (lastResult && typeof formatSummary === 'function') {
+    diffSummary.textContent = formatSummary(lastResult, tol);
+  } else if (lastResult) {
+    const pct = lastResult.matchPct.toFixed(1).replace('.', ',');
+    const px = lastResult.changed.toLocaleString('vi-VN');
+    diffSummary.textContent = `Khớp ${pct}% · ${px} điểm ảnh lệch (chưa lọc nhiễu)`;
+  }
+}
+
+roundBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.round);
+    roundBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    imgMine.src = SAMPLE_ROUNDS[idx];
+  });
+});
+
+btnBlend.addEventListener('click', () => {
+  overlayFrame.classList.remove('is-diff');
+  imgMine.style.opacity = (Number(opacityInput.value) / 100).toFixed(2);
+  btnBlend.setAttribute('aria-pressed', 'true');
+  btnDiff.setAttribute('aria-pressed', 'false');
+});
+
+btnDiff.addEventListener('click', () => {
+  overlayFrame.classList.add('is-diff');
+  imgMine.style.opacity = '';
+  btnDiff.setAttribute('aria-pressed', 'true');
+  btnBlend.setAttribute('aria-pressed', 'false');
+});
+
+opacityInput.addEventListener('input', () => {
+  overlayFrame.classList.remove('is-diff');
+  btnBlend.setAttribute('aria-pressed', 'true');
+  btnDiff.setAttribute('aria-pressed', 'false');
+  imgMine.style.opacity = (Number(opacityInput.value) / 100).toFixed(2);
+});
+
+tolInput.addEventListener('input', runComparison);
+
+function bindFile(input, target) {
+  input.addEventListener('change', () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { target.src = reader.result; };
+    reader.readAsDataURL(file);
+  });
+}
+
+bindFile(document.getElementById('fileRef'), imgRef);
+bindFile(document.getElementById('fileMine'), imgMine);
+
+imgRef.addEventListener('load', runComparison);
+imgMine.addEventListener('load', runComparison);
+
+saveRoundBtn.addEventListener('click', () => {
+  if (lastResult && typeof appendRoundRow === 'function') {
+    appendRoundRow(lastResult.matchPct);
+  }
+});
+
+/* Step 3: draw both images onto Canvas and compare RGBA pixels */
+function compareToCanvas(refImg, mineImg, tolerance) {
+  const w = diffCanvas.width;
+  const h = diffCanvas.height;
+  const bufA = document.createElement('canvas');
+  const bufB = document.createElement('canvas');
+  bufA.width = bufB.width = w;
+  bufA.height = bufB.height = h;
+
+  const ctxA = bufA.getContext('2d', { willReadFrequently: true });
+  const ctxB = bufB.getContext('2d', { willReadFrequently: true });
+  ctxA.drawImage(refImg, 0, 0, w, h);
+  ctxB.drawImage(mineImg, 0, 0, w, h);
+
+  const a = ctxA.getImageData(0, 0, w, h).data;
+  const b = ctxB.getImageData(0, 0, w, h).data;
+  const out = diffCtx.createImageData(w, h);
+  let changed = 0;
+
+  for (let i = 0; i < a.length; i += 4) {
+    const delta = Math.max(
+      Math.abs(a[i] - b[i]),
+      Math.abs(a[i + 1] - b[i + 1]),
+      Math.abs(a[i + 2] - b[i + 2])
+    );
+    if (delta > tolerance) {
+      changed++;
+      out.data[i] = 217;
+      out.data[i + 1] = 72;
+      out.data[i + 2] = 38;
+      out.data[i + 3] = 255;
+    } else {
+      const gray = Math.round(a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114);
+      out.data[i] = gray;
+      out.data[i + 1] = gray;
+      out.data[i + 2] = gray;
+      out.data[i + 3] = 68;
+    }
+  }
+
+  diffCtx.putImageData(out, 0, 0);
+  const total = w * h;
+  return { matchPct: ((total - changed) / total) * 100, changed, total };
+}
+
+/* Step 4: read tolerance threshold so small noise is ignored */
+function getTolerance() {
+  const v = parseInt(tolInput.value, 10);
+  return Number.isNaN(v) ? 24 : v;
+}
+
+function formatSummary(res, tol) {
+  const pct = res.matchPct.toFixed(1).replace('.', ',');
+  const px = res.changed.toLocaleString('vi-VN');
+  return tol > 0
+    ? `Khớp ${pct}% · ${px} điểm ảnh lệch (đã lọc nhiễu)`
+    : `Khớp ${pct}% · ${px} điểm ảnh lệch (chưa lọc nhiễu)`;
+}
+
+/* Step 5: append a new round row into the scorecard */
+function appendRoundRow(matchPct) {
+  const n = roundList.children.length + 1;
+  const pct = Math.max(0, Math.min(100, matchPct));
+  const li = document.createElement('li');
+  li.className = 'round-row';
+  const name = document.createElement('span');
+  name.className = 'round-name';
+  name.textContent = `Vòng ${n} · Bản vừa chấm`;
+  const score = document.createElement('span');
+  score.className = 'round-score';
+  score.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+  const bar = document.createElement('span');
+  bar.className = 'round-bar';
+  const fill = document.createElement('span');
+  fill.className = 'round-fill';
+  fill.style.width = `${pct.toFixed(1)}%`;
+  bar.appendChild(fill);
+  li.append(name, score, bar);
+  roundList.appendChild(li);
+}
+
+window.addEventListener('load', runComparison);
+</script>
+</body>
+</html>

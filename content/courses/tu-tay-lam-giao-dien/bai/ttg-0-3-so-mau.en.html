@@ -1,0 +1,376 @@
+<span class="eyebrow">Section 0 · Lesson 0.3</span>
+<h2>Keeping your own swatch book</h2>
+<p class="lead">By the end of this lesson, you will own a single-file HTML swatch book that opens straight in any browser: you will build its layout and hand-type a live sample of your own with a role-based slug, problem tags, and why it works.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading on, open the <a href="/tai-lieu/ttg/ttg-0-3-so-mau/mau.html" target="_blank" rel="noopener">finished swatch book model</a>, click the green button labeled <code>Lưu thay đổi</code>, and resize your window to phone width. Jot your visual guesses for these three questions on paper so we can compare at the end:</p>
+<ol>
+  <li>Is the gap between two cards wider or narrower than the card padding, and by roughly how many pixels?</li>
+  <li>Do the outer card and inner stage share the same corner radius, or what pixel value would you guess for each?</li>
+  <li>About how tall are the filter buttons, and how many times wider is each weekly slot than its height?</li>
+</ol>
+
+<h3>Taking the swatch book apart into three layers</h3>
+<p>Think of a swatch book like a tailor's sample book: real fabric pinned beside notes on when to use it, instead of a folder of screenshots with no reasons. Our page has three layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Grid and stage</span><span class="lz-t">Live code beside the reason</span><span class="lz-d">Keep everything in one HTML file and separate the working sample from its explanation.</span></div>
+  <div class="lz-layer"><span class="lz-k">Names and tags</span><span class="lz-t">Retrieve patterns months later</span><span class="lz-d">Label each entry with a short role-based slug plus calm tag pills and top filter buttons.</span></div>
+  <div class="lz-layer"><span class="lz-k">Weekly cadence</span><span class="lz-t">Stay steady every week</span><span class="lz-d">Show your three-swatch weekly progress the moment you open the file.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-0-3-so-mau/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it locally as <code>so-mau.html</code>. It already includes light and dark variables, four live specimens, the filter script, and the <code>/* Your code starts here */</code> marker.</p>
+
+<h3>Step 1: build the card grid, live stage, and "why" note</h3>
+<p>In the starter file, all four entries stack flat and controls blend into plain text. After this step, each entry sits in its own card, the live snippet rests centered on a recessed stage, and the written reason sits cleanly underneath.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-3-so-mau/buoc-1.webp" width="1120" height="1210" loading="lazy" alt="Four entries separated into bordered cards with a centered recessed stage and a warm explanation box"></p>
+<p><strong>Try it first</strong> for about 5 minutes. A button is much shorter than an input with an error line, so <code>min-height</code> works like a minimum water level in a tank: it never drops lower, yet it still rises when you pour more in. Fill in the properties for the <code>.danh-sach</code> grid, <code>.muc</code> card, <code>.san-mau</code> stage, and <code>.ly-do</code> note:</p>
+<pre><code>.danh-sach {
+  display: ___;
+  grid-template-columns: ___;
+  gap: ___;
+}
+.muc {
+  display: ___;
+  flex-direction: ___;
+  gap: ___;
+  padding: ___;
+  background: ___;
+  border: ___;
+  border-radius: ___;
+}
+.san-mau {
+  display: ___;
+  place-items: ___;
+  min-height: ___;
+  padding: ___;
+  background: ___;
+  border: ___;
+  border-radius: ___;
+}
+.ly-do {
+  margin: ___;
+  padding: ___;
+  background: ___;
+  border-radius: ___;
+  font-size: ___;
+  line-height: ___;
+}
+.ly-do strong {
+  display: ___;
+  margin-bottom: ___;
+  font-size: ___;
+  color: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 1.2, 1.3, 2.2, and 2.5:</strong> <code>repeat(auto-fit, minmax(min(100%, 380px), 1fr))</code> fits two columns on desktop and one on phones (Lesson 2.5, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>). Use <code>place-items: center</code> to center the stage, <code>1px solid var(--ke)</code> for hairline borders, <code>line-height: 1.55</code> to keep notes airy (Lesson 1.3), and the existing color variables <code>--mat</code>, <code>--gieng</code>, <code>--ghi-chu</code>, and <code>--phu</code>. The <code>gap</code> separates cards (Lesson 1.2). Inner stage corners step down below the card corners so they fit together (Lesson 2.2).</p></div>
+<p><strong>You got it when:</strong> entries form two bordered columns on desktop, the button stage sits roomy rather than hugging its button tightly, and each note rests in a warm tinted box.</p>
+<details><summary>Hint 1: a question back</summary><p>What would happen to a taller sample like the email input with an error line if you set a fixed <code>height</code> instead of <code>min-height</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use an auto-fitting grid for the list, stack each bordered card vertically, give the stage a floor height, and keep the note box airy.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>display: grid</code> and <code>gap: 24px</code> on <code>.danh-sach</code>; <code>display: flex</code>, <code>flex-direction: column</code>, <code>gap: 16px</code>, <code>padding: 20px</code>, and <code>border-radius: 14px</code> on <code>.muc</code>; <code>min-height: 112px</code>, <code>padding: 16px</code>, and <code>border-radius: 8px</code> on <code>.san-mau</code>; <code>margin: 0</code>, <code>padding: 12px 14px</code>, <code>border-radius: 6px</code>, and <code>font-size: 14px</code> on <code>.ly-do</code>; and <code>display: block</code>, <code>margin-bottom: 4px</code>, and <code>font-size: 13px</code> on <code>.ly-do strong</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>.danh-sach {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px;
+}
+.muc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: var(--mat);
+  border: 1px solid var(--ke);
+  border-radius: 14px;
+}
+.san-mau {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding: 16px;
+  background: var(--gieng);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+}
+.ly-do {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--ghi-chu);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ly-do strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--phu);
+}</code></pre>
+<p>A 112-pixel floor stops short button stages from shrinking tight while taller inputs still grow with their content.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> temporarily remove <code>min-height</code> from <code>.san-mau</code>. The button stage drops from 112 pixels to about 78 pixels, looking noticeably shallower beside the taller email-input stage. Restore <code>112px</code> afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: saving screenshots with "looks nice" as the only note.</strong> Two weeks later you will forget what worked. Retype the live snippet and write two concrete sentences so Lesson 11.1 has real material to uncover your taste.</p></div>
+
+<h3>Step 2: role-based naming, bottom-aligned tags, and roomy filters</h3>
+<p>Vague names like <code>mau-dep-01</code> hide what you need later, so name entries by role such as <code>nut-chinh-an-nhe</code>. After this step, each slug sits on a pale green badge, filter buttons become roomy pills, and tag rows line up flush along the bottom of every card.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-3-so-mau/buoc-2.webp" width="1120" height="1240" loading="lazy" alt="Monospace tinted slugs, pill-shaped filter buttons with an active green state, and bottom-aligned tag rows"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Size each filter like an elevator button so your thumb taps it cleanly on a phone without aiming. Fill in the properties for the <code>.ma-mau</code> slug, <code>.the-nhom</code> tag row, each <code>.the</code> pill, and the <code>.nut-loc</code> filter buttons:</p>
+<pre><code>.ma-mau {
+  display: ___;
+  width: ___;
+  font-family: ___;
+  font-size: ___;
+  color: ___;
+  background: ___;
+  padding: ___;
+  border-radius: ___;
+}
+.the-nhom {
+  display: ___;
+  flex-wrap: ___;
+  gap: ___;
+  margin-top: ___;
+}
+.the {
+  font-size: ___;
+  color: ___;
+  border: ___;
+  border-radius: ___;
+  padding: ___;
+}
+.nut-loc {
+  min-height: ___;
+  padding: ___;
+  border: ___;
+  border-radius: ___;
+  background: ___;
+  color: ___;
+  font: ___;
+  font-size: ___;
+  cursor: ___;
+}
+.nut-loc:hover {
+  border-color: ___;
+}
+.nut-loc[aria-pressed="true"] {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 2.1 and 10.3:</strong> use <code>display: inline-block</code>, <code>width: fit-content</code>, and <code>var(--mono)</code> so the slug wraps its text (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Box model</a>). Use <code>6px</code> for the slug corners and <code>999px</code> for pill ends (Lesson 2.1). <code>margin-top: auto</code> pins tags to the card floor (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>). <code>[aria-pressed="true"]</code> fills the active button with <code>--nhan</code> and <code>--mat</code> and announces it to screen readers (Lesson 10.3); use <code>--nhan-nen</code>, <code>--chu</code>, <code>--phu</code>, and <code>--ke</code> for the remaining colors.</p></div>
+<p><strong>You got it when:</strong> the filter bar becomes roomy pills with the first button filled green, each slug sits on a tinted monospace chip, and tag rows line up flush across every row.</p>
+<details><summary>Hint 1: a question back</summary><p>About how wide is a thumbpad on a phone screen, and how tall should a filter button be so you can tap it cleanly without hitting its neighbor?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give the slug and tag pills compact sizing, let the tag row wrap while pinned to the bottom, and set a generous minimum height on the filter button with clear hover and active states.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>font-size: 13px</code> and <code>padding: 2px 8px</code> on <code>.ma-mau</code>; <code>display: flex</code>, <code>flex-wrap: wrap</code>, and <code>gap: 8px</code> on <code>.the-nhom</code>; <code>font-size: 13px</code> and <code>padding: 3px 10px</code> on <code>.the</code>; and <code>min-height: 44px</code>, <code>padding: 0 14px</code>, <code>font: inherit</code>, <code>font-size: 14px</code>, <code>cursor: pointer</code> on <code>.nut-loc</code> with <code>font-weight: 600</code> when pressed.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>.ma-mau {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--nhan);
+  background: var(--nhan-nen);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.the-nhom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.the {
+  font-size: 13px;
+  color: var(--phu);
+  border: 1px solid var(--ke);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.nut-loc {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ke);
+  border-radius: 999px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.nut-loc:hover {
+  border-color: var(--nhan);
+}
+.nut-loc[aria-pressed="true"] {
+  background: var(--nhan);
+  border-color: var(--nhan);
+  color: var(--mat);
+  font-weight: 600;
+}</code></pre>
+<p>At 44 pixels tall, filter buttons keep thumb taps comfortable on phones, well above the 24-pixel AA floor.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> lower <code>min-height</code> on <code>.nut-loc</code> to <code>24px</code> and tap the filters with your thumb at phone width: each button shrinks to nearly half its height and becomes easy to mistap. Restore <code>44px</code> afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: inventing dozens of fuzzy tags.</strong> Tagging with vague words like <code>clean</code> or <code>blue</code> makes filtering useless. From experience, five to seven problem-based tags (states, spacing, contrast) keep lookup fast.</p></div>
+
+<h3>Step 3: add a weekly three-swatch cadence bar</h3>
+<p>Adding three entries a week works like a three-day workout habit: light enough to sustain all semester, yet you collect nearly fifty hand-typed patterns. Right now the weekly line sits bare and its three slots are invisible. After this step, a crisp cadence bar sits above the filters.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-3-so-mau/buoc-3.webp" width="1120" height="1290" loading="lazy" alt="A tidy weekly cadence bar sits above the filters showing two filled green pills and one open slot"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Give each <code>.o-mau</code> slot a slim horizontal bar shape so you can count weekly progress the moment you open the file. Fill in the properties for the <code>.nhip-tuan</code> bar, <code>.ba-o</code> group, each <code>.o-mau</code> slot, and the filled <code>.da-co</code> state:</p>
+<pre><code>.nhip-tuan {
+  display: ___;
+  flex-wrap: ___;
+  align-items: ___;
+  justify-content: ___;
+  gap: ___;
+  padding: ___;
+  background: ___;
+  border: ___;
+  border-radius: ___;
+  margin-bottom: ___;
+}
+.ba-o {
+  display: ___;
+  gap: ___;
+}
+.o-mau {
+  width: ___;
+  height: ___;
+  border-radius: ___;
+  background: ___;
+  border: ___;
+}
+.o-mau.da-co {
+  background: ___;
+  border-color: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.2:</strong> use <code>display: flex</code>, <code>flex-wrap: wrap</code>, <code>align-items: center</code>, and <code>justify-content: space-between</code> to push text and slots to opposite ends (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>). A <code>20px</code> bottom margin separates the bar from filters, and <code>gap: 12px 16px</code> gives wrapped items room (Lesson 1.2). Use <code>12px</code> corners on the bar, <code>999px</code> on slots, and colors from <code>--mat</code>, <code>--gieng</code>, <code>--ke</code>, and <code>--nhan</code>.</p></div>
+<p><strong>You got it when:</strong> the weekly progress line rests in a white hairline bar right above the filter buttons, with three horizontal pills on the right showing two filled green slots and one open slot.</p>
+<details><summary>Hint 1: a question back</summary><p>Should the three weekly slots at the top of the page read as wide horizontal bars or tiny dots so you can count your progress at a glance?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Style the cadence bar as a bordered white strip with neat padding, line the three slots up in a row, shape each <code>.o-mau</code> as a slim horizontal bar, and fill completed slots with the accent color.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>padding: 14px 18px</code> on <code>.nhip-tuan</code>; <code>display: flex</code> and <code>gap: 8px</code> on <code>.ba-o</code>; <code>width: 44px</code> and <code>height: 10px</code> on <code>.o-mau</code>; and <code>background: var(--nhan)</code> plus <code>border-color: var(--nhan)</code> on <code>.o-mau.da-co</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>.nhip-tuan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  background: var(--mat);
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.ba-o {
+  display: flex;
+  gap: 8px;
+}
+.o-mau {
+  width: 44px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--gieng);
+  border: 1px solid var(--ke);
+}
+.o-mau.da-co {
+  background: var(--nhan);
+  border-color: var(--nhan);
+}</code></pre>
+<p>Three 44-by-10-pixel pills make two-thirds weekly progress unmistakable without overpowering the swatch cards below.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> shrink <code>.o-mau</code> <code>width</code> to <code>12px</code>. The three horizontal bars shrivel into tiny 12-by-10-pixel dots that are hard to scan at a glance. Restore <code>44px</code> afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Interactive lab: drag parameters, hunt bugs, and grade your file</span><span class="lc-sub">Adjust six real swatch-book values and watch the layout and CSS update live</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-0-3-so-mau.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Compare your three opening guesses with the real numbers:</p>
+<ol>
+  <li>The card gap is <code>24px</code> and the card padding is <code>20px</code>. The outer gap is four pixels wider than the inner padding.</li>
+  <li>The outer shell uses <code>14px</code> corners while the inner stage drops to <code>8px</code>.</li>
+  <li>Filter buttons are at least <code>44px</code> tall. Each weekly slot measures <code>44px</code> by <code>10px</code>, making it 4.4 times wider than tall.</li>
+</ol>
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td>Grid and card</td><td>Gap <code>24px</code>, padding <code>20px</code>, radius <code>14px</code></td><td>Outer spacing wider than inner padding separates each entry cleanly.</td></tr>
+    <tr><td>Stage</td><td>Floor height <code>112px</code>, radius <code>8px</code></td><td>The floor stops short button stages from shrinking tight while taller inputs still grow, and inner corners fit the card.</td></tr>
+    <tr><td>Note</td><td>Size <code>14px</code>, line-height <code>1.55</code></td><td>This size steps quietly below body text while keeping multi-line notes airy.</td></tr>
+    <tr><td>Filters and slots</td><td>Height <code>44px</code>; slot <code>44 × 10px</code></td><td>A 44px button is comfortable to tap, well above the 24px minimum, and the slots can be read at a glance.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Light mode: main text on card surface reaches 16.63:1 contrast, passing AA.
+Light mode: note text on note surface reaches 15.12:1, and secondary label reaches 6.47:1.
+Light mode: slug text on tinted badge reaches 6.59:1, and active filter text reaches 7.64:1.
+Dark mode: main text on card surface reaches 13.92:1, and slug text on dark tint reaches 7.15:1.
+The swatch grid forms 2 columns on desktop at 488 pixels per card, and collapses to 1 column at 350 pixels wide on a 390-pixel phone screen.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-0-3-so-mau/xau.html" target="_blank" rel="noopener">ugly version</a>, find all 7 mistakes in 5 minutes, then check the key:</p>
+<details><summary>Answer key for the 7 mistakes</summary>
+<ol>
+  <li><strong>Mistake 1 (weekly bar):</strong> A heavy dark shadow feels out of place and 12-pixel ticks are too tiny.</li>
+  <li><strong>Mistake 2 (filters):</strong> Buttons are only 26 pixels tall and white text on pale green fails contrast.</li>
+  <li><strong>Mistake 3 (card shell):</strong> 6-pixel padding and an 8-pixel gap push text into borders and crowd cards.</li>
+  <li><strong>Mistake 4 (slug):</strong> Vague names like <code>mau-dep-01</code> hide the component's role later.</li>
+  <li><strong>Mistake 5 (stage):</strong> No floor height leaves button stages squashed, and overly rounded 20-pixel corners clash with the card.</li>
+  <li><strong>Mistake 6 (why note):</strong> A hollow filler line; pale grey text fails AA contrast, and 1.15 line height is cramped.</li>
+  <li><strong>Mistake 7 (tags):</strong> Clashing yellow and pink fills, disabled wrapping, and missing bottom alignment break order.</li>
+</ol>
+</details>
+
+<h3>Grade and overlay your page</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-0-3-so-mau.html?lang=en" target="_blank" rel="noopener">interactive lab</a>, paste HTML and CSS from <code>so-mau.html</code> into Section 3 to check all seven criteria, and drag the overlay handle. Open the <a href="/tai-lieu/ttg/ttg-0-3-so-mau/loi-giai.html" target="_blank" rel="noopener">full solution</a> only after passing.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, by hand, no AI)</strong></p>
+  <p>From <code>so-mau.html</code>, hand-type at least one new entry (with a role-based slug, <code>data-the</code> tags, updated filter counts, and a concrete "why" note) plus at least two changes to colors, fonts, or proportions. Keep these class names for the grader:</p>
+  <ul>
+    <li>The <code>.danh-sach</code> container uses Grid or Flexbox with a 16–32px gap. Every <code>.muc</code> card needs a border, 16–28px padding, and 8–20px outer corners.</li>
+    <li>Every <code>.san-mau</code> stage stands 96–180px tall, with at least 12px padding and inner corners tighter than the card.</li>
+    <li>Every <code>.ly-do</code> note needs at least 40 characters, 10px horizontal padding, a 1.45–1.75 line height, and AA contrast.</li>
+    <li>Include at least three lowercase hyphenated <code>.ma-mau</code> slugs in monospace with a background, rounded corners, and at least 6px horizontal padding.</li>
+    <li>Every <code>.the-nhom</code> row holding <code>.the</code> pills wraps with at least a 6px gap and stays pinned to the bottom. Every <code>.nut-loc</code> in <code>.bo-loc</code> is at least 44px tall with a distinct active fill.</li>
+    <li>The <code>.nhip-tuan</code> bar uses Flexbox with a border, at least 10px padding, items pushed to opposite ends, and at least 12px above <code>.bo-loc</code>. Inside <code>.ba-o</code>, three <code>.o-mau</code> slots are at least 28×6px with a distinct <code>.da-co</code> color.</li>
+  </ul>
+  <p><strong>Done when:</strong> your file passes all seven checks and looks clean at 390px and 1280px in light and dark modes, paired with a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> your new hand-typed entry and two style decisions you changed.</li>
+    <li><strong>Why:</strong> why those changes fit how you read and use your book.</li>
+    <li><strong>What I dropped:</strong> one experiment you tried and cut because it added noise.</li>
+  </ol>
+  <p><em>Example:</em> "I switched the accent to deep indigo (<code>#1d4ed8</code>), tightened card corners to 10 pixels, and hand-typed a search input saved as <code>o-tim-kiem-nhanh</code>. Slightly crisper corners fit my eye when scanning many samples. I tried a faint dot grid in the stage, then cut it because it cluttered the text."</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Without a designer, how do you keep spacing and UI details consistent instead of guessing?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "I used to save screenshots and still guess details while coding. Now I keep a single-file HTML swatch book and retype three real UI pieces a week with two sentences on why each works. When I start a new screen, I filter by problem tag (states, spacing, or contrast) and open live specimens with their slugs and notes."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">swatch book</span><span class="v">A personal file holding hand-typed UI pieces alongside written notes on why they work.</span></div>
+  <div class="kv"><span class="k">live specimen</span><span class="v">A working HTML and CSS snippet you can click and inspect.</span></div>
+  <div class="kv"><span class="k">role-based slug</span><span class="v">A short hyphenated label naming a pattern by its job.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">The tappable area of a control; WCAG AA (2.5.8) requires 24×24px minimum, while we pick 44px AAA (2.5.5) for comfort.</span></div>
+  <div class="kv"><span class="k">cadence</span><span class="v">A steady habit, like three new entries a week.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A swatch book beats a screenshot folder because you retype live code and explain why it works.</li>
+  <li>One self-contained HTML file with role-based names and short tags retrieves patterns in seconds.</li>
+  <li>Adding three entries a week builds a real reference library without burning you out.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference on CSS Grid layout and the minmax() function</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI WCAG 2.2 (w3.org)</span><span class="lc-sub">WCAG 2.2 minimum target size guideline (2.5.8)</span></span>
+</a>

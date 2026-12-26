@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sáng sớm ở phố cũ — Ghi chép dạo bộ</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #f2efe8;
+  --ink: #1b201d;
+  --muted: #525c56;
+  --rule: #dcd7cc;
+  --accent: #1e5c4a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141716;
+    --surface: #1c211f;
+    --ink: #eceae4;
+    --muted: #a1aba5;
+    --rule: #2e3633;
+    --accent: #7cc9ae;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+h1, h2, p, blockquote {
+  margin-top: 0;
+}
+
+.byline {
+  margin-bottom: 12px;
+}
+
+.article-title {
+  margin-bottom: 16px;
+}
+
+.article-lead {
+  margin-bottom: 24px;
+}
+
+.article-body p {
+  margin-bottom: 16px;
+}
+
+.article-body p:last-child {
+  margin-bottom: 0;
+}
+
+.section-heading {
+  margin: 28px 0 10px;
+}
+
+.pull-quote {
+  margin: 24px 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pull-quote p {
+  margin: 0;
+}
+
+.utility-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.route-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+.utility-title {
+  margin-bottom: 6px;
+}
+
+.utility-note {
+  margin-bottom: 16px;
+}
+
+.utility-list {
+  margin: 0;
+}
+
+.utility-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.utility-row dt {
+  color: var(--muted);
+}
+
+.utility-row dd {
+  margin: 0;
+  text-align: right;
+}
+
+.utility-footnote {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Step 1: readable body typeface with Vietnamese diacritics and generous line height */
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; /* full Vietnamese glyphs, open apertures */
+  font-size: 17px; /* comfortable reading size for long-form prose */
+  line-height: 1.7; /* extra leading keeps double-stacked Vietnamese marks apart */
+}
+
+/* Step 2: contrasting editorial serif for display headings */
+.article-title {
+  font-family: 'Newsreader', Georgia, serif; /* modulated serif contrasts with uniform sans body */
+  font-size: clamp(30px, 4.5vw, 44px); /* scales smoothly from 390px phone to desktop */
+  font-weight: 500; /* refined display weight avoids chunky strokes at 44px */
+  line-height: 1.2; /* compact display leading; leaves ~1.4px ink gap for Ở under g at 44px */
+  letter-spacing: -0.02em; /* slight negative tracking holds large serif letters together */
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Step 3: comfortable reading measure, lead bridge, and true italic pull quote */
+.article-lead {
+  font-size: 19px; /* bridges the jump from 44px headline to 17px body */
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 42ch; /* ~539px at 19px, slightly narrower than the body column */
+}
+
+.article-body {
+  max-width: 48ch; /* ~552px at 17px, keeping roughly 58–67 Vietnamese characters per full line */
+}
+
+.pull-quote {
+  font-family: 'Newsreader', Georgia, serif; /* reuse the display family instead of adding a third font */
+  font-style: italic; /* true italic cut bundled in phong.css */
+  font-size: 21px;
+  line-height: 1.55;
+}
+
+/* Step 4: one typeface is enough for metadata and utility cards */
+.byline {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.utility-title {
+  font-size: 18px; /* inherits Be Vietnam Pro — no serif needed inside a compact utility card */
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.utility-note,
+.utility-row {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.utility-note {
+  color: var(--muted);
+}
+
+.utility-row dd {
+  font-weight: 500; /* separates values from muted labels without a second font */
+}
+
+.utility-footnote {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M11 3V19M6 8H8.5M6 12H8.5M13.5 8H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Sổ Tay Phố</span>
+      </div>
+      <span>Số 14 · Tháng 11</span>
+    </header>
+
+    <main class="layout">
+      <article class="article">
+        <p class="byline">Ghi chép của <strong>Nguyễn Minh Khôi</strong> · <time datetime="2026-11-08">08/11/2026</time> · 4 phút đọc</p>
+        <h1 class="article-title">Ở phố cũ, những tấm biển vẽ tay giữ lại nhịp thở của buổi sáng</h1>
+        <p class="article-lead">Trước bảy giờ sáng, khi cửa sắt còn khép hờ và mặt đường vẫn giữ độ ẩm của sương đêm, hàng chữ sơn dầu trên bức tường vôi cũ hiện ra rõ hơn bất cứ giờ nào trong ngày.</p>
+
+        <div class="article-body">
+          <p class="p1">Đi dọc từ ngã tư Hàng Bạc sang Ô Quan Chưởng, bạn sẽ gặp ít nhất sáu kiểu chữ khác nhau trên cùng một dãy nhà. Hiệu cắt tóc góc phố vẫn giữ tấm bảng gỗ vẽ từ thập niên tám mươi, nét sổ đậm và nét ngang mảnh tạo nhịp điệu rất riêng. Sát vách là tiệm sửa đồng hồ nhỏ xíu với hàng chữ gọn, thẳng, dễ đọc từ bên kia đường dù trời nhiều mây.</p>
+
+          <h2 class="section-heading">Độ ẩm của tường vôi và những dấu chữ xếp chồng</h2>
+
+          <p>Điều khiến người đi ngang dễ bỏ lỡ nằm ở khoảng trống phía trên mỗi dòng chữ. Tiếng Việt có nhiều từ đội hai tầng dấu liền nhau như <em>ắng lặng</em>, <em>bền vững</em>, <em>đổ vỡ</em>, <em>khởi nguồn</em> hay <em>tự vệ</em>. Khi người thợ vẽ chừa khoảng hở rộng rãi giữa hai hàng, dấu mũ và dấu thanh không bao giờ đụng vào chân chữ của dòng trên.</p>
+
+          <blockquote class="pull-quote">
+            <p>“Một tấm biển tử tế không cố hét to hơn nhà bên cạnh; nó chỉ để người đi ngang đọc trọn một câu trong ba nhịp bước chân.”</p>
+          </blockquote>
+
+          <p>Buổi trưa, nắng gắt phủ lên mặt tiền khiến các nét chữ quá mảnh bị loá, chỉ những tấm bảng đặt đủ thoáng và rõ nét mới còn đọc được từ yên xe. Tới chiều muộn, khi đèn đường bật sáng, nhịp điệu của dãy phố lại dịu xuống như một trang sách mở sẵn trên bàn gỗ.</p>
+        </div>
+      </article>
+
+      <aside class="utility-card" aria-labelledby="walk-title">
+        <svg class="route-svg" viewBox="0 0 256 64" fill="none" aria-hidden="true">
+          <path d="M18 46C56 46 66 20 108 20C148 20 162 42 204 42C222 42 232 32 238 22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5"/>
+          <circle cx="18" cy="46" r="4.5" fill="currentColor"/>
+          <circle cx="108" cy="20" r="3.5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          <circle cx="186" cy="40" r="3.5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          <circle cx="238" cy="22" r="4.5" fill="currentColor"/>
+        </svg>
+        <h2 class="utility-title" id="walk-title">Lịch đi bộ sáng Chủ nhật</h2>
+        <p class="utility-note">Tuyến ngắn đi thong thả, dừng chụp ảnh ở bốn góc phố cũ.</p>
+        <dl class="utility-list">
+          <div class="utility-row"><dt>Giờ xuất phát</dt><dd>06:30 – 08:45</dd></div>
+          <div class="utility-row"><dt>Quãng đường</dt><dd>2,4 km · 4 điểm</dd></div>
+          <div class="utility-row"><dt>Điểm hẹn</dt><dd>Ngã tư Hàng Bạc</dd></div>
+          <div class="utility-row"><dt>Điểm kết</dt><dd>Ô Quan Chưởng</dd></div>
+        </dl>
+        <p class="utility-footnote">Mặc giày đế mềm; mang theo sổ tay nhỏ nếu muốn ghi lại mẫu chữ dọc đường.</p>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

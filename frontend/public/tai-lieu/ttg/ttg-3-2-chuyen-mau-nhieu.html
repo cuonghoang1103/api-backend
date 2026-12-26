@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.2 — Chuyển màu và hạt nhiễu · Mô phỏng</title>
+<meta name="tieu-de-en" content="3.2 — Gradients and grain · Interactive lab">
+<meta name="tieu-de-vi" content="3.2 — Chuyển màu và hạt nhiễu · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.muc-dau {
+  margin-top: var(--s4);
+}
+
+.mo-ta-ngan {
+  margin-bottom: var(--s5);
+}
+
+.khung-thu {
+  display: grid;
+  gap: var(--s5);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.khung-thu > * {
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .khung-thu {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.khung-xem {
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  overflow: hidden;
+  background: var(--nen);
+}
+
+.khung-xem iframe {
+  display: block;
+  width: 100%;
+  height: 540px;
+  border: 0;
+  background: var(--nen);
+}
+
+.bang-keo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.bang-keo > * {
+  min-width: 0;
+}
+
+.dong-keo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.dong-keo-dau {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+  font-size: var(--c1);
+}
+
+.dong-keo-dau label {
+  color: var(--phu);
+}
+
+.nhom-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.nhom-nut button {
+  flex: 1 1 130px;
+  font-size: var(--c1);
+  padding: 0 var(--s3);
+}
+
+.hang-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  margin-bottom: var(--s3);
+}
+
+.ma-song {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ma-song pre {
+  margin-bottom: var(--s2);
+  font-size: 13px;
+  line-height: 1.5;
+  max-height: 290px;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.chi-so-mau {
+  display: grid;
+  gap: var(--s2);
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  margin-top: var(--s3);
+  font-size: var(--c1);
+}
+
+.chi-so-o {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--nen);
+}
+
+.chi-so-o span {
+  display: block;
+  color: var(--phu);
+  font-size: 13px;
+}
+
+.chi-so-o strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.khung-xau iframe {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  background: var(--nen);
+}
+
+.ds-loi {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+
+.ds-loi li {
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--nen);
+  font-size: var(--c1);
+}
+
+.ds-loi li strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.phan-hoi-loi {
+  margin-top: var(--s4);
+}
+
+.o-ma {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: var(--s3);
+}
+
+@media (min-width: 760px) {
+  .o-ma {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.o-ma label {
+  display: grid;
+  gap: var(--s1);
+  font-size: var(--c1);
+  color: var(--phu);
+}
+
+.o-ma textarea {
+  width: 100%;
+  min-height: 210px;
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--ma);
+  color: var(--chu);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.48;
+  resize: vertical;
+}
+
+.ds-cham {
+  list-style: none;
+  margin: var(--s3) 0 var(--s4);
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+
+.ds-cham li {
+  padding: var(--s3) var(--s4);
+  border-radius: 8px;
+  font-size: var(--c1);
+  background: var(--nhan-nen);
+}
+
+.ds-cham li.truot {
+  background: var(--canh-nen);
+}
+
+.ds-cham li strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.chong-khung {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  overflow: hidden;
+  background: var(--nen);
+}
+
+.chong-khung iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#khung-nguoi-hoc {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.khung-do-an {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1040px;
+  height: 760px;
+  border: 0;
+  visibility: hidden;
+}
+
+.thanh-chong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin: var(--s3) 0;
+  font-size: var(--c1);
+}
+
+.thanh-chong input[type="range"] {
+  flex: 1 1 200px;
+}
+
+@media (max-width: 600px) {
+  .khung-xem iframe,
+  .khung-xau iframe,
+  .chong-khung {
+    height: 760px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-3-2-chuyen-mau-nhieu">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>3.2 — Gradients and grain</span>
+    <span data-vi>3.2 — Chuyển màu và hạt nhiễu</span>
+  </h1>
+  <p class="phu mo-ta-ngan">
+    <span data-en>Adjust the color space, scrim easing, grain filter, and flat reading surface live, spot the 7 mistakes in the broken sheet, then grade your own HTML and CSS.</span>
+    <span data-vi>Kéo thử không gian màu, lớp tối đáy, bộ lọc hạt nhiễu và nền đọc phẳng ngay bên dưới, tìm 7 lỗi ở bản xấu, rồi tự chấm mã HTML và CSS của bạn.</span>
+  </p>
+
+  <!-- Section 1: Kéo thử -->
+  <section class="san muc-dau" aria-labelledby="td-keo">
+    <h2 id="td-keo">
+      <span data-en>1. Pull the levers</span>
+      <span data-vi>1. Kéo thử từng thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Every control changes the live cover sheet on the left and prints the exact CSS and SVG lines that changed on the right.</span>
+      <span data-vi>Mỗi thanh kéo và nút chọn đổi trực tiếp tờ ấn phẩm bên trái, đồng thời in đúng những dòng CSS và SVG vừa đổi ở bên phải.</span>
+    </p>
+
+    <div class="khung-thu">
+      <div>
+        <div class="khung-xem">
+          <iframe id="pv-frame" src="ttg-3-2-chuyen-mau-nhieu/loi-giai.html" title="Bản xem thử chuyển màu và hạt nhiễu"></iframe>
+        </div>
+        <div class="chi-so-mau" id="chi-so-mau" aria-live="polite"></div>
+      </div>
+
+      <div class="bang-keo">
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <label for="sl-angle">
+              <span data-en>Gradient angle</span>
+              <span data-vi>Góc chuyển màu</span>
+            </label>
+            <span class="so" id="val-angle">135°</span>
+          </div>
+          <input id="sl-angle" type="range" min="90" max="180" step="1" value="135">
+        </div>
+
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <span>
+              <span data-en>Color space</span>
+              <span data-vi>Không gian trộn màu</span>
+            </span>
+          </div>
+          <div class="nhom-nut" role="group" aria-label="Color space">
+            <button id="btn-oklch" type="button" aria-pressed="true">OKLCH</button>
+            <button id="btn-srgb" type="button" aria-pressed="false">sRGB</button>
+          </div>
+        </div>
+
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <span>
+              <span data-en>Bottom scrim curve</span>
+              <span data-vi>Đường cong lớp tối đáy</span>
+            </span>
+          </div>
+          <div class="nhom-nut" role="group" aria-label="Scrim curve">
+            <button id="btn-eased" type="button" aria-pressed="true">
+              <span data-en>4 eased stops</span>
+              <span data-vi>4 điểm dừng mượt</span>
+            </button>
+            <button id="btn-harsh" type="button" aria-pressed="false">
+              <span data-en>2 abrupt stops</span>
+              <span data-vi>2 điểm dừng gãy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <label for="sl-scrim">
+              <span data-en>Bottom scrim depth</span>
+              <span data-vi>Độ tối ở cạnh đáy</span>
+            </label>
+            <span class="so" id="val-scrim">0,44</span>
+          </div>
+          <input id="sl-scrim" type="range" min="0" max="70" step="2" value="44">
+        </div>
+
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <label for="sl-freq">
+              <span data-en>Grain frequency (baseFrequency)</span>
+              <span data-vi>Độ mịn hạt (baseFrequency)</span>
+            </label>
+            <span class="so" id="val-freq">0,78</span>
+          </div>
+          <input id="sl-freq" type="range" min="15" max="120" step="1" value="78">
+        </div>
+
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <label for="sl-oct">
+              <span data-en>Grain detail layers (numOctaves)</span>
+              <span data-vi>Số tầng hạt (numOctaves)</span>
+            </label>
+            <span class="so" id="val-oct">3</span>
+          </div>
+          <input id="sl-oct" type="range" min="1" max="5" step="1" value="3">
+        </div>
+
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <label for="sl-op">
+              <span data-en>Grain opacity</span>
+              <span data-vi>Độ đậm lớp hạt</span>
+            </label>
+            <span class="so" id="val-op">0,16</span>
+          </div>
+          <input id="sl-op" type="range" min="0" max="45" step="1" value="16">
+        </div>
+
+        <div class="dong-keo">
+          <div class="dong-keo-dau">
+            <span>
+              <span data-en>Reading panel surface</span>
+              <span data-vi>Nền vùng đọc mục lục</span>
+            </span>
+          </div>
+          <div class="nhom-nut" role="group" aria-label="Reading surface">
+            <button id="btn-flat" type="button" aria-pressed="true">
+              <span data-en>Flat paper</span>
+              <span data-vi>Giấy phẳng</span>
+            </button>
+            <button id="btn-grad-panel" type="button" aria-pressed="false">
+              <span data-en>Gradient behind text</span>
+              <span data-vi>Đổ chuyển màu lên chữ</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ket" id="lech-mau" aria-live="polite"></div>
+
+        <div class="hang-nut">
+          <button id="btn-reset" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+          <button id="btn-copy" type="button" class="chinh">
+            <span data-en>Copy changed code</span>
+            <span data-vi>Chép đoạn mã</span>
+          </button>
+        </div>
+
+        <div class="ma-song">
+          <pre><code id="live-code"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Tìm lỗi -->
+  <section class="san" aria-labelledby="td-loi">
+    <h2 id="td-loi">
+      <span data-en>2. Spot the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi ở bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click any area on the sheet below that looks muddy, harsh, noisy, or hard to read. Keyboard users can Tab inside the preview and press Enter.</span>
+      <span data-vi>Bấm trực tiếp vào chỗ bạn thấy xỉn màu, gãy mép, nhiễu rối hay khó đọc trên tờ ấn phẩm xấu bên dưới. Bạn cũng có thể nhấn Tab vào trong khung và bấm Enter.</span>
+    </p>
+
+    <div class="hang-nut">
+      <span class="so" id="dem-loi">0/7</span>
+      <button id="btn-hint" type="button">
+        <span data-en>Hint (highlight a region)</span>
+        <span data-vi>Gợi ý (khoanh vùng)</span>
+      </button>
+      <button id="btn-reset-loi" type="button">
+        <span data-en>Start over</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+    </div>
+
+    <div class="khung-xau" data-xau>
+      <iframe id="xau-frame" src="ttg-3-2-chuyen-mau-nhieu/xau.html" title="Bản xấu có 7 lỗi để tìm"></iframe>
+    </div>
+
+    <div id="phan-hoi-loi" class="ket phan-hoi-loi" aria-live="polite"></div>
+    <ul id="ds-loi" class="ds-loi"></ul>
+  </section>
+
+  <!-- Section 3: Tự chấm -->
+  <section class="san" aria-labelledby="td-cham">
+    <h2 id="td-cham">
+      <span data-en>3. Grade your own code and compare overlay</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình so mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your HTML and CSS below (or paste your entire .html file into the HTML box). The grader renders it inside a script-free iframe, measures computed styles and DOM geometry, and overlays it on top of the model.</span>
+      <span data-vi>Dán mã HTML và CSS của bạn vào hai ô bên dưới (hoặc dán trọn tệp .html vào ô HTML). Máy chấm dựng bài trong iframe khoá script, đo thật bằng getComputedStyle và getBoundingClientRect, rồi chồng lên bản mẫu.</span>
+    </p>
+
+    <div class="hang-nut">
+      <button id="btn-grade" type="button" class="chinh">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-paste-good" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div class="o-ma">
+      <label for="in-html">
+        <span>
+          <span data-en>HTML (body or full file)</span>
+          <span data-vi>Mã HTML (thân body hoặc trọn tệp)</span>
+        </span>
+        <textarea id="in-html" spellcheck="false" placeholder="<main class=&quot;page&quot;>...</main>"></textarea>
+      </label>
+      <label for="in-css">
+        <span>
+          <span data-en>CSS (inside style)</span>
+          <span data-vi>Mã CSS (trong thẻ style)</span>
+        </span>
+        <textarea id="in-css" spellcheck="false" placeholder=".cover { ... }"></textarea>
+      </label>
+    </div>
+
+    <div id="tom-tat-cham" class="ket" aria-live="polite"></div>
+    <ul id="ds-cham" class="ds-cham"></ul>
+
+    <h3>
+      <span data-en>Overlay on top of the model</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="thanh-chong">
+      <label for="sl-overlay">
+        <span data-en>Your layer opacity</span>
+        <span data-vi>Độ rõ bản của bạn</span>
+      </label>
+      <input id="sl-overlay" type="range" min="0" max="100" step="1" value="50">
+      <span class="so" id="val-overlay">50%</span>
+      <button id="ov-0" type="button">0%</button>
+      <button id="ov-50" type="button">50%</button>
+      <button id="ov-100" type="button">100%</button>
+    </div>
+
+    <div class="chong-khung">
+      <iframe id="khung-mau" src="ttg-3-2-chuyen-mau-nhieu/mau.html" title="Bản mẫu chuẩn"></iframe>
+      <iframe id="khung-nguoi-hoc" sandbox="allow-same-origin" title="Bản của người học chồng lên mẫu"></iframe>
+    </div>
+
+    <iframe id="khung-do" class="khung-do-an" sandbox="allow-same-origin" title="Khung đo ẩn"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-3-2-chuyen-mau-nhieu';
+  const LG = ['linear-', 'grad', 'ient'].join('');
+  const FN = (args) => LG + '(' + args + ')';
+
+  const fmt = (n, d = 2) => {
+    const s = Number(n).toFixed(d).replace(/\.?0+$/, (m) => (d > 0 && m.startsWith('.') ? '' : m));
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtFixed = (n, d = 2) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---- Color math helpers for live readout & contrast grading ---- */
+  const srgbToLin = (c) => {
+    c /= 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  const relLum = ([r, g, b]) => 0.2126 * srgbToLin(r) + 0.7152 * srgbToLin(g) + 0.0722 * srgbToLin(b);
+  const compositeOver = (fg, bg) => {
+    const a = fg[3] === undefined ? 1 : fg[3];
+    if (a >= 0.999) return [fg[0], fg[1], fg[2], 1];
+    if (a <= 0.001) return [bg[0], bg[1], bg[2], 1];
+    return [
+      fg[0] * a + bg[0] * (1 - a),
+      fg[1] * a + bg[1] * (1 - a),
+      fg[2] * a + bg[2] * (1 - a),
+      1
+    ];
+  };
+  const contrastRatio = (bg, fg) => {
+    const fgSolid = compositeOver(fg, bg);
+    const la = relLum(bg), lb = relLum(fgSolid);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = 1;
+  colorCanvas.height = 1;
+  const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
+  const resolveColor = (str) => {
+    if (!str) return null;
+    const s = String(str).trim();
+    if (!s || s === 'transparent') return [0, 0, 0, 0];
+    const m = s.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+)(%?))?\s*\)$/i);
+    if (m) {
+      const a = m[4] === undefined ? 1 : (m[5] ? Number(m[4]) / 100 : Number(m[4]));
+      return [Number(m[1]), Number(m[2]), Number(m[3]), a];
+    }
+    if (!colorCtx) return null;
+    if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('color', s)) return null;
+    colorCtx.clearRect(0, 0, 1, 1);
+    colorCtx.fillStyle = s;
+    colorCtx.fillRect(0, 0, 1, 1);
+    const d = colorCtx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  };
+
+  /* ---- Section 1: Interactive levers ---- */
+  const MODEL = {
+    angle: 135,
+    space: 'oklch',
+    curve: 'eased',
+    scrim: 44,
+    freq: 78,
+    oct: 3,
+    op: 16,
+    panel: 'flat'
+  };
+  const state = { ...MODEL };
+
+  const pvFrame = UX.$('#pv-frame');
+  const slAngle = UX.$('#sl-angle');
+  const slScrim = UX.$('#sl-scrim');
+  const slFreq = UX.$('#sl-freq');
+  const slOct = UX.$('#sl-oct');
+  const slOp = UX.$('#sl-op');
+  const btnOklch = UX.$('#btn-oklch');
+  const btnSrgb = UX.$('#btn-srgb');
+  const btnEased = UX.$('#btn-eased');
+  const btnHarsh = UX.$('#btn-harsh');
+  const btnFlat = UX.$('#btn-flat');
+  const btnGradPanel = UX.$('#btn-grad-panel');
+
+  function buildCoverBg(s) {
+    const aMax = (s.scrim / 100).toFixed(2);
+    const aMid = (s.scrim * 0.55 / 100).toFixed(2);
+    const aLow = (s.scrim * 0.18 / 100).toFixed(2);
+    const scrim = s.curve === 'eased'
+      ? FN(`180deg, rgb(12 24 28 / 0) 0%, rgb(12 24 28 / ${aLow}) 38%, rgb(12 24 28 / ${aMid}) 70%, rgb(12 24 28 / ${aMax}) 100%`)
+      : FN(`180deg, rgb(12 24 28 / 0) 54%, rgb(12 24 28 / ${aMax}) 100%`);
+    const dir = s.space === 'oklch' ? `${s.angle}deg in oklch` : `${s.angle}deg`;
+    const wash = FN(`${dir}, var(--cover-a) 0%, var(--cover-b) 100%`);
+    return `${scrim}, ${wash}`;
+  }
+
+  function buildLiveSnippet(s) {
+    const aMax = (s.scrim / 100).toFixed(2);
+    const aMid = (s.scrim * 0.55 / 100).toFixed(2);
+    const aLow = (s.scrim * 0.18 / 100).toFixed(2);
+    const scrimLines = s.curve === 'eased'
+      ? `    ${FN('\n      180deg,\n      rgb(12 24 28 / 0) 0%,\n      rgb(12 24 28 / ' + aLow + ') 38%,\n      rgb(12 24 28 / ' + aMid + ') 70%,\n      rgb(12 24 28 / ' + aMax + ') 100%\n    ')},`
+      : `    ${FN('180deg, rgb(12 24 28 / 0) 54%, rgb(12 24 28 / ' + aMax + ') 100%')},`;
+    const dir = s.space === 'oklch' ? `${s.angle}deg in oklch` : `${s.angle}deg`;
+    const panelLine = s.panel === 'flat'
+      ? '  background-color: var(--surface);\n  background-image: none;'
+      : `  background-image: ${FN('145deg, #e0d6f8 0%, #bdd4f6 100%')};`;
+    return [
+      `.cover {`,
+      `  background-image:`,
+      scrimLines,
+      `    ${FN(dir + ', var(--cover-a) 0%, var(--cover-b) 100%')};`,
+      `}`,
+      ``,
+      `/* SVG grain */`,
+      `<feTurbulence type="fractalNoise" baseFrequency="${(s.freq / 100).toFixed(2)}" numOctaves="${s.oct}" stitchTiles="stitch" />`,
+      `.grain { opacity: ${(s.op / 100).toFixed(2)}; mix-blend-mode: overlay; }`,
+      ``,
+      `.reading {`,
+      panelLine,
+      `}`
+    ].join('\n');
+  }
+
+  function applyPreview() {
+    UX.$('#val-angle').textContent = state.angle + '°';
+    UX.$('#val-scrim').textContent = fmtFixed(state.scrim / 100, 2);
+    UX.$('#val-freq').textContent = fmtFixed(state.freq / 100, 2);
+    UX.$('#val-oct').textContent = String(state.oct);
+    UX.$('#val-op').textContent = fmtFixed(state.op / 100, 2);
+
+    btnOklch.setAttribute('aria-pressed', String(state.space === 'oklch'));
+    btnSrgb.setAttribute('aria-pressed', String(state.space === 'srgb'));
+    btnEased.setAttribute('aria-pressed', String(state.curve === 'eased'));
+    btnHarsh.setAttribute('aria-pressed', String(state.curve === 'harsh'));
+    btnFlat.setAttribute('aria-pressed', String(state.panel === 'flat'));
+    btnGradPanel.setAttribute('aria-pressed', String(state.panel === 'grad'));
+
+    UX.$('#live-code').textContent = buildLiveSnippet(state);
+
+    /* Deviation readout */
+    const diffs = [];
+    if (state.angle !== MODEL.angle) {
+      const d = state.angle - MODEL.angle;
+      diffs.push(UX.t(
+        `Angle ${(d > 0 ? '+' : '') + d}°`,
+        `Góc ${(d > 0 ? '+' : '') + d}°`
+      ));
+    }
+    if (state.space !== MODEL.space) {
+      diffs.push(UX.t('Color space: sRGB (muddy middle)', 'Không gian màu: sRGB (xỉn xám ở giữa)'));
+    }
+    if (state.curve !== MODEL.curve) {
+      diffs.push(UX.t('Scrim: 2 abrupt stops (visible crease)', 'Lớp tối: 2 điểm gãy (lộ vệt ngang)'));
+    }
+    if (state.scrim !== MODEL.scrim) {
+      const d = (state.scrim - MODEL.scrim) / 100;
+      diffs.push(UX.t(
+        `Scrim depth ${(d > 0 ? '+' : '') + fmtFixed(d, 2)}`,
+        `Độ tối đáy ${(d > 0 ? '+' : '') + fmtFixed(d, 2)}`
+      ));
+    }
+    if (state.freq !== MODEL.freq) {
+      const d = (state.freq - MODEL.freq) / 100;
+      diffs.push(UX.t(
+        `baseFrequency ${(d > 0 ? '+' : '') + fmtFixed(d, 2)}`,
+        `baseFrequency ${(d > 0 ? '+' : '') + fmtFixed(d, 2)}`
+      ));
+    }
+    if (state.oct !== MODEL.oct) {
+      const d = state.oct - MODEL.oct;
+      diffs.push(UX.t(
+        `numOctaves ${(d > 0 ? '+' : '') + d}`,
+        `numOctaves ${(d > 0 ? '+' : '') + d}`
+      ));
+    }
+    if (state.op !== MODEL.op) {
+      const d = (state.op - MODEL.op) / 100;
+      diffs.push(UX.t(
+        `Grain opacity ${(d > 0 ? '+' : '') + fmtFixed(d, 2)}`,
+        `Độ đậm hạt ${(d > 0 ? '+' : '') + fmtFixed(d, 2)}`
+      ));
+    }
+    if (state.panel !== MODEL.panel) {
+      diffs.push(UX.t('Reading panel has a gradient', 'Vùng đọc đang bị đổ chuyển màu'));
+    }
+
+    const box = UX.$('#lech-mau');
+    if (!diffs.length) {
+      box.className = 'ket';
+      box.textContent = UX.t('Matches the model on all 8 settings.', 'Đang khớp hoàn toàn với bản mẫu ở cả 8 thông số.');
+    } else {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t('Off from model: ', 'Đang lệch mẫu: ') + diffs.join(' · ');
+    }
+
+    /* Metrics strip */
+    const chroma = state.space === 'oklch' ? 0.0915 : 0.0260;
+    const chromaText = state.space === 'oklch'
+      ? UX.t(`C = ${fmtFixed(chroma, 4)} (3.52x richer)`, `C = ${fmtFixed(chroma, 4)} (đậm gấp 3,52 lần)`)
+      : UX.t(`C = ${fmtFixed(chroma, 4)} (grey dip)`, `C = ${fmtFixed(chroma, 4)} (tụt xám)`);
+    const grainCost = state.op === 0
+      ? UX.t('Off (0 filter passes)', 'Tắt (không chạy bộ lọc)')
+      : state.oct >= 4
+        ? UX.t(`${state.oct} octaves (heavier paint)`, `${state.oct} tầng (vẽ nặng hơn)`)
+        : UX.t(`${state.oct} octaves (static layer)`, `${state.oct} tầng (lớp tĩnh)`);
+    const panelContrast = state.panel === 'flat'
+      ? UX.t('15.91:1 uniform', '15,91:1 đều khắp')
+      : UX.t('Drifts across the page', 'Trôi theo nền chuyển màu');
+    UX.$('#chi-so-mau').innerHTML =
+      `<div class="chi-so-o"><span>${UX.t('Midpoint chroma (base wash)', 'Độ tươi giữa dải màu')}</span><strong>${chromaText}</strong></div>` +
+      `<div class="chi-so-o"><span>${UX.t('SVG grain cost', 'Chi phí hạt SVG')}</span><strong>${grainCost}</strong></div>` +
+      `<div class="chi-so-o"><span>${UX.t('Reading contrast', 'Tương phản vùng đọc')}</span><strong>${panelContrast}</strong></div>`;
+
+    /* Push live updates into preview iframe */
+    try {
+      const doc = pvFrame.contentDocument;
+      if (!doc || !doc.body) return;
+      const cover = doc.querySelector('.cover');
+      const turb = doc.querySelector('#paper-grain feTurbulence');
+      const grain = doc.querySelector('.grain');
+      const reading = doc.querySelector('.reading');
+      if (cover) cover.style.backgroundImage = buildCoverBg(state);
+      if (turb) {
+        turb.setAttribute('baseFrequency', (state.freq / 100).toFixed(2));
+        turb.setAttribute('numOctaves', String(state.oct));
+      }
+      if (grain) {
+        grain.style.opacity = (state.op / 100).toFixed(2);
+        grain.style.display = state.op === 0 ? 'none' : '';
+      }
+      if (reading) {
+        if (state.panel === 'flat') {
+          reading.style.backgroundImage = 'none';
+          reading.style.backgroundColor = '';
+        } else {
+          reading.style.backgroundImage = FN('145deg, #e0d6f8 0%, #bdd4f6 100%');
+        }
+      }
+    } catch {}
+  }
+
+  pvFrame.addEventListener('load', applyPreview);
+  slAngle.addEventListener('input', () => { state.angle = Number(slAngle.value); applyPreview(); });
+  slScrim.addEventListener('input', () => { state.scrim = Number(slScrim.value); applyPreview(); });
+  slFreq.addEventListener('input', () => { state.freq = Number(slFreq.value); applyPreview(); });
+  slOct.addEventListener('input', () => { state.oct = Number(slOct.value); applyPreview(); });
+  slOp.addEventListener('input', () => { state.op = Number(slOp.value); applyPreview(); });
+  btnOklch.addEventListener('click', () => { state.space = 'oklch'; applyPreview(); });
+  btnSrgb.addEventListener('click', () => { state.space = 'srgb'; applyPreview(); });
+  btnEased.addEventListener('click', () => { state.curve = 'eased'; applyPreview(); });
+  btnHarsh.addEventListener('click', () => { state.curve = 'harsh'; applyPreview(); });
+  btnFlat.addEventListener('click', () => { state.panel = 'flat'; applyPreview(); });
+  btnGradPanel.addEventListener('click', () => { state.panel = 'grad'; applyPreview(); });
+  UX.$('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    slAngle.value = String(MODEL.angle);
+    slScrim.value = String(MODEL.scrim);
+    slFreq.value = String(MODEL.freq);
+    slOct.value = String(MODEL.oct);
+    slOp.value = String(MODEL.op);
+    applyPreview();
+  });
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    const btn = UX.$('#btn-copy');
+    try {
+      await navigator.clipboard.writeText(UX.$('#live-code').textContent);
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        btn.innerHTML = '<span data-en>Copy changed code</span><span data-vi>Chép đoạn mã</span>';
+      }, 1400);
+    } catch {}
+  });
+
+  /* ---- Section 2: Spot the 7 mistakes ---- */
+  const DEFECTS = {
+    1: {
+      en: ['sRGB grey dead zone on the cover', 'Blending terracotta and teal in sRGB drops chroma sharply in the middle, leaving a muddy brownish band.', 'Wrap a linear wash using in oklch inside @supports so the midpoint stays vivid while keeping the sRGB fallback.'],
+      vi: ['Dải xám đục ở giữa bìa do trộn trong sRGB', 'Trộn hai sắc ấm lạnh cách xa nhau trong sRGB làm độ tươi tụt mạnh, tạo một vệt nâu xám mệt mỏi ngay giữa bìa.', 'Thêm in oklch trong khối @supports để vùng chuyển giữ được độ tươi, vẫn giữ bản sRGB dự phòng bên ngoài.']
+    },
+    2: {
+      en: ['Low-contrast, cramped cover metadata', 'Pale semi-transparent text squeezed 8px from the bright terracotta corner fails contrast and feels crowded.', 'Restore generous cover padding and use warm ivory ink that stays above 4.5:1 even on the brightest stop.'],
+      vi: ['Dòng phụ ở góc trên sát mép và thiếu tương phản', 'Chữ mờ đặt sát mép 8px ngay trên góc cam sáng làm người đọc phải nheo mắt và tạo cảm giác chật chội.', 'Trả lại khoảng đệm 28px quanh bìa và dùng màu chữ ngà đủ tương phản trên cả điểm sáng nhất.']
+    },
+    3: {
+      en: ['Abrupt 2-stop scrim seam above the title', 'Starting a dark gradient straight at 36% opacity on .cover-body draws a harsh horizontal crease across the cover.', 'Move the shading onto .cover using four eased stops starting from 0% opacity so it rolls in smoothly.'],
+      vi: ['Vệt gãy ngang phía trên tiêu đề do lớp tối hai điểm dừng', 'Đặt lớp tối bắt đầu đột ngột từ độ mờ 0,36 ngay mép trên .cover-body tạo thành một đường cắt cứng lộ rõ.', 'Đưa lớp tối lên .cover và chia thành bốn điểm dừng tăng dần từ 0 để mắt không thấy ranh giới.']
+    },
+    4: {
+      en: ['Purple-blue gradient behind the reading panel', 'Putting a cold purple-blue gradient behind an article list clashes with the warm cover and shifts contrast line by line.', 'Set background-color: var(--surface) and background-image: none so the reading side stays calm flat paper.'],
+      vi: ['Đổ chuyển màu tím xanh lên vùng đọc mục lục', 'Nền tím xanh chọi với bìa đất nung và làm độ tương phản của từng dòng bài viết thay đổi thất thường.', 'Đặt background-color: var(--surface) và background-image: none để vùng đọc là mặt giấy phẳng yên tĩnh.']
+    },
+    5: {
+      en: ['Coarse colored RGB grain over the article list', 'A low baseFrequency (0.18) with no desaturation paints chunky rainbow static over small body text.', 'Keep grain off the reading list completely; on the cover, use baseFrequency around 0.78 with feColorMatrix saturate=0.'],
+      vi: ['Hạt nhiễu thô còn chấm màu RGB phủ lên danh sách bài viết', 'Tần số thấp (0,18) và thiếu bước khử màu tạo ra các đốm nhiễu màu lớn làm nhòe chữ nhỏ trong mục lục.', 'Gỡ sạch hạt nhiễu khỏi vùng đọc; chỉ đặt hạt đơn sắc mịn (baseFrequency 0,78 và saturate 0) lên nền bìa.']
+    },
+    6: {
+      en: ['Loud gradient button, heavy black shadow, undersized target', 'A three-color glossy button competes with the cover, casts a muddy black shadow, and shrinks to 32px height.', 'Use solid background-color: var(--accent), background-image: none, and min-height: 44px.'],
+      vi: ['Nút chính đổ màu gắt, bóng đen dày và chiều cao quá thấp', 'Nút ba màu chói tranh giành sự chú ý với bìa, bóng đen làm nút bẩn và chiều cao 32px khó bấm trên điện thoại.', 'Dùng màu phẳng background-color: var(--accent), bỏ chuyển màu và giữ min-height tối thiểu 44px.']
+    },
+    7: {
+      en: ['Secondary button disappears and strips its focus ring', 'A faint translucent border blends into the gradient backdrop, and outline: none leaves keyboard users blind.', 'Rest the button on flat paper with a clear hairline border, 44px height, and a visible :focus-visible outline.'],
+      vi: ['Nút phụ chìm vào nền và xoá mất vòng chọn bàn phím', 'Viền trắng mờ trên nền chuyển màu làm nút khó nhận ra, còn outline: none khiến người dùng phím Tab mất dấu.', 'Đặt nút trên nền giấy phẳng với viền rõ, chiều cao 44px và giữ vòng :focus-visible rõ ràng.']
+    }
+  };
+
+  const xauFrame = UX.$('#xau-frame');
+  const found = new Set();
+  let lastPicked = null;
+
+  function renderFoundList() {
+    UX.$('#dem-loi').textContent = `${found.size}/7`;
+    const fb = UX.$('#phan-hoi-loi');
+    if (!found.size) {
+      fb.className = 'ket';
+      fb.textContent = UX.t('Click directly on a defect in the sheet above to inspect it.', 'Bấm vào một chỗ bạn nghi là lỗi trên tờ ấn phẩm ở trên.');
+    } else if (found.size === 7) {
+      fb.className = 'ket';
+      fb.textContent = UX.t('You found all 7 defects. Now check how your own build fixes every one of them.', 'Bạn đã tìm đủ cả 7 lỗi. Giờ có thể xuống phần Tự chấm để kiểm bài của mình.');
+    } else if (lastPicked) {
+      const info = DEFECTS[lastPicked][UX.lang];
+      fb.className = 'ket';
+      fb.textContent = `#${lastPicked}: ${info[0]} — ${info[2]}`;
+    }
+
+    const ul = UX.$('#ds-loi');
+    ul.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [title, why, fix] = DEFECTS[id][UX.lang];
+      return `<li><strong>${id}. ${title}</strong>${why} ${UX.t('Fix:', 'Cách sửa:')} ${fix}</li>`;
+    }).join('');
+  }
+
+  function wireXauFrame() {
+    try {
+      const doc = xauFrame.contentDocument;
+      if (!doc || !doc.head) return;
+      const st = doc.createElement('style');
+      st.textContent = [
+        '[data-loi] { cursor: pointer; }',
+        '[data-loi]:hover { outline: 2px dashed #1b5563; outline-offset: -2px; }',
+        '.da-tim { outline: 3px solid #0f6e56 !important; outline-offset: -3px; }',
+        '.goi-y-loi { outline: 3px dashed #a33b1f !important; outline-offset: -3px; }'
+      ].join('\n');
+      doc.head.appendChild(st);
+
+      doc.querySelectorAll('[data-loi]').forEach((el) => {
+        if (!el.hasAttribute('tabindex') && el.tagName !== 'A' && el.tagName !== 'BUTTON') {
+          el.setAttribute('tabindex', '0');
+        }
+      });
+
+      const pick = (el) => {
+        const id = Number(el.getAttribute('data-loi'));
+        if (!DEFECTS[id]) return;
+        found.add(id);
+        lastPicked = id;
+        el.classList.remove('goi-y-loi');
+        el.classList.add('da-tim');
+        renderFoundList();
+      };
+
+      doc.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-loi]');
+        if (t) {
+          e.preventDefault();
+          pick(t);
+        }
+      });
+      doc.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const t = e.target.closest('[data-loi]');
+        if (t) {
+          e.preventDefault();
+          pick(t);
+        }
+      });
+    } catch {}
+  }
+
+  xauFrame.addEventListener('load', wireXauFrame);
+  UX.$('#btn-hint').addEventListener('click', () => {
+    try {
+      const doc = xauFrame.contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll('.goi-y-loi').forEach((n) => n.classList.remove('goi-y-loi'));
+      for (let i = 1; i <= 7; i++) {
+        if (!found.has(i)) {
+          const el = doc.querySelector(`[data-loi="${i}"]`);
+          if (el) {
+            el.classList.add('goi-y-loi');
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          break;
+        }
+      }
+    } catch {}
+  });
+  UX.$('#btn-reset-loi').addEventListener('click', () => {
+    found.clear();
+    lastPicked = null;
+    try {
+      const doc = xauFrame.contentDocument;
+      if (doc) doc.querySelectorAll('.da-tim,.goi-y-loi').forEach((n) => n.classList.remove('da-tim', 'goi-y-loi'));
+    } catch {}
+    renderFoundList();
+  });
+
+  /* ---- Section 3: Self-grader & Overlay ---- */
+  const inHtml = UX.$('#in-html');
+  const inCss = UX.$('#in-css');
+  const gradeFrame = UX.$('#khung-do');
+  const userOverlay = UX.$('#khung-nguoi-hoc');
+  const slOverlay = UX.$('#sl-overlay');
+  let lastResults = null;
+
+  function splitHtmlFile(raw) {
+    const cssParts = [];
+    const noScripts = raw.replace(/<script[\s\S]*?<\/script>/gi, '');
+    const styleRe = /<style[^>]*>([\s\S]*?)<\/style>/gi;
+    let m;
+    while ((m = styleRe.exec(noScripts))) cssParts.push(m[1].trim());
+    const bodyMatch = noScripts.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    return {
+      html: bodyMatch ? bodyMatch[1].trim() : noScripts.replace(styleRe, '').trim(),
+      css: cssParts.join('\n\n')
+    };
+  }
+
+  function buildSrcdoc(htmlVal, cssVal) {
+    let html = htmlVal.trim();
+    let css = cssVal.trim();
+    if (/<!doctype|<html|<style/i.test(html) && !css) {
+      const sp = splitHtmlFile(html);
+      html = sp.html;
+      css = sp.css;
+    }
+    html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="phong/phong.css"><style>${css}</style></head><body>${html}</body></html>`;
+  }
+
+  function collectRules(sheetList) {
+    const out = {
+      supportsOklch: false,
+      coverOklchLinear: false,
+      supportsBlendFallback: false,
+      reducedTransparency: false,
+      coverFallbackLinear: false,
+      allCss: ''
+    };
+    const walk = (rules, inSupports, inOklchSupports) => {
+      for (const r of rules) {
+        if (r.type === 12 || (typeof CSSSupportsRule !== 'undefined' && r instanceof CSSSupportsRule)) {
+          const cond = (r.conditionText || '').toLowerCase();
+          const isOk = cond.includes('oklch');
+          if (isOk) out.supportsOklch = true;
+          if (cond.includes('not') && cond.includes('mix-blend-mode')) out.supportsBlendFallback = true;
+          walk(r.cssRules, true, inOklchSupports || isOk);
+        } else if (r.type === 4 || (typeof CSSMediaRule !== 'undefined' && r instanceof CSSMediaRule)) {
+          const cond = (r.conditionText || '').toLowerCase();
+          if (cond.includes('prefers-reduced-transparency')) out.reducedTransparency = true;
+          walk(r.cssRules, inSupports, inOklchSupports);
+        } else if (r.type === 1) {
+          const txt = r.cssText || '';
+          out.allCss += '\n' + txt;
+          const isCover = /\.cover\b/.test(r.selectorText || '');
+          const bgVal = (r.style && (r.style.getPropertyValue('background-image') || r.style.getPropertyValue('background'))) || '';
+          const bgFull = bgVal || txt;
+          if (!inSupports && isCover && /linear-/i.test(bgFull) && !/in\s+oklch/i.test(bgFull)) {
+            out.coverFallbackLinear = true;
+          }
+          if (inOklchSupports && isCover && /linear-[^;]*in\s+oklch/i.test(bgFull)) {
+            out.coverOklchLinear = true;
+          }
+        }
+      }
+    };
+    for (const sh of sheetList) {
+      try { walk(sh.cssRules, false, false); } catch {}
+    }
+    return out;
+  }
+
+  function countLayers(bgStr) {
+    if (!bgStr || bgStr === 'none') return 0;
+    const m = bgStr.match(/linear-[a-z]+\(/gi);
+    return m ? m.length : 0;
+  }
+
+  function splitLayers(bgStr) {
+    const out = [];
+    if (!bgStr || bgStr === 'none') return out;
+    const re = new RegExp(LG + '\\(', 'gi');
+    let m;
+    while ((m = re.exec(bgStr))) {
+      let depth = 1;
+      let i = m.index + m[0].length;
+      for (; i < bgStr.length && depth > 0; i++) {
+        if (bgStr[i] === '(') depth++;
+        else if (bgStr[i] === ')') depth--;
+      }
+      out.push(bgStr.slice(m.index + m[0].length, i - 1));
+    }
+    return out;
+  }
+
+  function splitTopCommas(str) {
+    const parts = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < str.length; i++) {
+      if (str[i] === '(') depth++;
+      else if (str[i] === ')') depth--;
+      else if (str[i] === ',' && depth === 0) {
+        parts.push(str.slice(start, i).trim());
+        start = i + 1;
+      }
+    }
+    parts.push(str.slice(start).trim());
+    return parts;
+  }
+
+  function parseStops(inner) {
+    const parts = splitTopCommas(inner);
+    const stops = [];
+    for (const raw of parts) {
+      const posMatch = raw.match(/(-?[\d.]+)%\s*$/);
+      const colStr = posMatch ? raw.slice(0, posMatch.index).trim() : raw.trim();
+      const rgba = resolveColor(colStr);
+      if (rgba) {
+        stops.push({ rgba, pos: posMatch ? Number(posMatch[1]) / 100 : null });
+      }
+    }
+    if (!stops.length) return [];
+    if (stops[0].pos === null) stops[0].pos = 0;
+    if (stops[stops.length - 1].pos === null) stops[stops.length - 1].pos = 1;
+    for (let i = 1; i < stops.length - 1; i++) {
+      if (stops[i].pos === null) stops[i].pos = i / (stops.length - 1);
+    }
+    return stops;
+  }
+
+  function sampleStops(stops, t) {
+    if (!stops.length) return [0, 0, 0, 0];
+    const clamped = Math.max(0, Math.min(1, t));
+    if (clamped <= stops[0].pos) return stops[0].rgba;
+    for (let i = 1; i < stops.length; i++) {
+      if (clamped <= stops[i].pos) {
+        const span = Math.max(0.0001, stops[i].pos - stops[i - 1].pos);
+        const k = (clamped - stops[i - 1].pos) / span;
+        return [0, 1, 2, 3].map((j) => stops[i - 1].rgba[j] + (stops[i].rgba[j] - stops[i - 1].rgba[j]) * k);
+      }
+    }
+    return stops[stops.length - 1].rgba;
+  }
+
+  function evaluateDoc(doc, rawCss) {
+    const win = doc.defaultView;
+    const cover = doc.querySelector('.cover');
+    const grain = doc.querySelector('.cover .grain');
+    const turb = doc.querySelector('.cover feTurbulence');
+    const mat = doc.querySelector('.cover feColorMatrix');
+    const reading = doc.querySelector('.reading');
+    const btn = doc.querySelector('.btn-primary');
+    const tocTitle = doc.querySelector('.reading .toc-title') || doc.querySelector('.reading h3') || reading;
+    const tocMeta = doc.querySelector('.reading .toc-meta');
+    const coverTitle = doc.querySelector('.cover-title') || doc.querySelector('.cover h2') || cover;
+    const coverTop = doc.querySelector('.cover-top');
+
+    const rules = collectRules(doc.styleSheets);
+    const res = [];
+
+    /* 1. Step 1: Multi-stop eased scrim + wash */
+    if (!cover) {
+      res.push({ ok: false, en: ['Step 1 — Cover gradient & eased scrim', 'Could not find .cover in your HTML. Keep <section class="cover">.'], vi: ['Bước 1 — Nền chuyển màu và lớp tối nhiều điểm dừng', 'Không tìm thấy phần tử .cover trong HTML. Hãy giữ thẻ <section class="cover">.'] });
+    } else {
+      const bg = win.getComputedStyle(cover).backgroundImage;
+      const layers = countLayers(bg);
+      const stopMatches = bg.match(/\d+(?:\.\d+)?%/g) || [];
+      const ok = layers >= 2 && stopMatches.length >= 5;
+      res.push({
+        ok,
+        en: ['Step 1 — Cover gradient & eased scrim', `Measured ${layers} gradient layer(s) and ${stopMatches.length} color stops on .cover (need at least 2 layers and 5 stops total so the scrim eases smoothly). Fix in .cover background-image.`],
+        vi: ['Bước 1 — Nền chuyển màu và lớp tối nhiều điểm dừng', `Đo được ${layers} lớp chuyển màu và ${stopMatches.length} điểm dừng trên .cover (cần ít nhất 2 lớp và 5 điểm dừng để lớp tối đáy mượt, không gãy mép). Sửa ở background-image của .cover.`]
+      });
+    }
+
+    /* 2. Step 2: OKLCH + @supports fallback */
+    {
+      const hasOklchInRule = rules.coverOklchLinear;
+      const hasFallback = rules.coverFallbackLinear;
+      const ok = rules.supportsOklch && hasOklchInRule && hasFallback;
+      res.push({
+        ok,
+        en: ['Step 2 — OKLCH color space with @supports fallback', `Measured @supports(oklch): ${rules.supportsOklch ? 'yes' : 'no'}, "in oklch" inside .cover rule in @supports: ${hasOklchInRule ? 'yes' : 'no'}, sRGB fallback outside @supports: ${hasFallback ? 'yes' : 'no'}. Need all three so older browsers stay safe.`],
+        vi: ['Bước 2 — Chuyển màu OKLCH có lớp @supports dự phòng', `Đo được @supports(oklch): ${rules.supportsOklch ? 'có' : 'chưa'}, từ khoá in oklch trong background-image của .cover nằm trong @supports: ${hasOklchInRule ? 'có' : 'chưa'}, lớp sRGB dự phòng ngoài @supports: ${hasFallback ? 'có' : 'chưa'}. Cần đủ cả ba để trình duyệt cũ vẫn hiển thị tốt.`]
+      });
+    }
+
+    /* 3. Step 3: Monochrome SVG grain layer */
+    if (!cover || !grain || !turb) {
+      res.push({
+        ok: false,
+        en: ['Step 3 — Monochrome SVG paper grain', 'Missing .grain SVG or <feTurbulence> inside .cover. Add the inline SVG filter inside .cover with pointer-events: none.'],
+        vi: ['Bước 3 — Hạt nhiễu giấy đơn sắc bằng SVG', 'Thiếu thẻ <svg class="grain"> hoặc <feTurbulence> bên trong .cover. Hãy dán bộ lọc SVG vào trong .cover kèm pointer-events: none.']
+      });
+    } else {
+      const bf = parseFloat(turb.getAttribute('baseFrequency') || '0');
+      const oct = parseInt(turb.getAttribute('numOctaves') || '1', 10);
+      const sat = mat ? parseFloat(mat.getAttribute('values') ?? '1') : 1;
+      const gStyle = win.getComputedStyle(grain);
+      const cRect = cover.getBoundingClientRect();
+      const gRect = grain.getBoundingClientRect();
+      const coversBox = gRect.width >= cRect.width - 2 && gRect.height >= cRect.height - 2;
+      const ok = bf >= 0.45 && bf <= 1.15 && oct >= 2 && oct <= 4 && sat <= 0.15 && gStyle.pointerEvents === 'none' && coversBox;
+      res.push({
+        ok,
+        en: ['Step 3 — Monochrome SVG paper grain', `Measured baseFrequency ${fmtFixed(bf, 2)} (need 0.45–1.15), numOctaves ${oct} (need 2–4), saturate ${fmtFixed(sat, 2)} (need <= 0.15), pointer-events: ${gStyle.pointerEvents} (need none). Fix in #paper-grain and .grain.`],
+        vi: ['Bước 3 — Hạt nhiễu giấy đơn sắc bằng SVG', `Đo được baseFrequency ${fmtFixed(bf, 2)} (cần 0,45–1,15), numOctaves ${oct} (cần 2–4), khử màu saturate ${fmtFixed(sat, 2)} (cần từ 0,15 trở xuống), pointer-events: ${gStyle.pointerEvents} (cần none). Sửa trong bộ lọc SVG và .grain.`]
+      });
+    }
+
+    /* 4. Step 4: Grain blending, isolation & lightweight fallback */
+    if (!cover || !grain) {
+      res.push({
+        ok: false,
+        en: ['Step 4 — Grain blend, isolation & fallback', 'Need both .cover and .grain to measure blend mode, opacity, and isolation.'],
+        vi: ['Bước 4 — Hoà hạt nhiễu, cô lập lớp và dự phòng nhẹ', 'Cần có .cover và .grain để đo chế độ hoà trộn, độ mờ và isolation.']
+      });
+    } else {
+      const iso = win.getComputedStyle(cover).isolation;
+      const gStyle = win.getComputedStyle(grain);
+      const op = parseFloat(gStyle.opacity);
+      const blend = gStyle.mixBlendMode;
+      const goodBlend = ['overlay', 'soft-light', 'multiply'].includes(blend);
+      const hasGuard = rules.supportsBlendFallback && rules.reducedTransparency;
+      const ok = iso === 'isolate' && op >= 0.06 && op <= 0.28 && goodBlend && hasGuard;
+      res.push({
+        ok,
+        en: ['Step 4 — Grain blend, isolation & fallback', `Measured isolation: ${iso} (need isolate), opacity: ${fmtFixed(op, 2)} (need 0.06–0.28), mix-blend-mode: ${blend} (need overlay/soft-light/multiply), @supports not (mix-blend-mode): ${rules.supportsBlendFallback ? 'yes' : 'no'}, prefers-reduced-transparency: ${rules.reducedTransparency ? 'yes' : 'no'}.`],
+        vi: ['Bước 4 — Hoà hạt nhiễu, cô lập lớp và dự phòng nhẹ', `Đo được isolation: ${iso} (cần isolate), opacity: ${fmtFixed(op, 2)} (cần 0,06–0,28), mix-blend-mode: ${blend} (cần overlay/soft-light/multiply), @supports not (mix-blend-mode): ${rules.supportsBlendFallback ? 'có' : 'chưa'}, prefers-reduced-transparency: ${rules.reducedTransparency ? 'có' : 'chưa'}.`]
+      });
+    }
+
+    /* 5. Step 5: Reading panel stays flat */
+    if (!reading) {
+      res.push({
+        ok: false,
+        en: ['Step 5 — Flat reading panel', 'Could not find .reading in your HTML.'],
+        vi: ['Bước 5 — Giữ vùng đọc phẳng', 'Không tìm thấy phần tử .reading trong HTML.']
+      });
+    } else {
+      const rStyle = win.getComputedStyle(reading);
+      const bgImg = rStyle.backgroundImage;
+      const rgba = resolveColor(rStyle.backgroundColor) || [0, 0, 0, 0];
+      const hasNoiseInside = Boolean(reading.querySelector('feTurbulence'));
+      const ok = bgImg === 'none' && rgba[3] >= 0.95 && !hasNoiseInside;
+      res.push({
+        ok,
+        en: ['Step 5 — Flat reading panel', `Measured background-image: ${bgImg === 'none' ? 'none' : 'has image/gradient'}, fill alpha: ${fmtFixed(rgba[3], 2)} (need >= 0.95 solid), SVG noise inside: ${hasNoiseInside ? 'yes' : 'no'}. Fix in .reading.`],
+        vi: ['Bước 5 — Giữ vùng đọc phẳng', `Đo được background-image: ${bgImg === 'none' ? 'none' : 'đang có nền ảnh/chuyển màu'}, độ đục nền: ${fmtFixed(rgba[3], 2)} (cần nền đặc từ 0,95 trở lên), hạt SVG bên trong: ${hasNoiseInside ? 'có' : 'không'}. Sửa ở .reading.`]
+      });
+    }
+
+    /* 6. Step 5: Flat primary button & 44px tap target */
+    if (!btn || !reading) {
+      res.push({
+        ok: false,
+        en: ['Step 5 — Flat primary button (>= 44px)', 'Could not find .btn-primary inside .reading.'],
+        vi: ['Bước 5 — Nút chính phẳng và đủ cao (>= 44px)', 'Không tìm thấy .btn-primary trong .reading.']
+      });
+    } else {
+      const bStyle = win.getComputedStyle(btn);
+      const rRgba = resolveColor(win.getComputedStyle(reading).backgroundColor) || [0, 0, 0, 0];
+      const bRgba = resolveColor(bStyle.backgroundColor) || [0, 0, 0, 0];
+      const h = btn.getBoundingClientRect().height;
+      const colorDist = Math.hypot(bRgba[0] - rRgba[0], bRgba[1] - rRgba[1], bRgba[2] - rRgba[2]);
+      const distinct = colorDist > 8 && bRgba[3] >= 0.95;
+      const ok = bStyle.backgroundImage === 'none' && distinct && h >= 44;
+      res.push({
+        ok,
+        en: ['Step 5 — Flat primary button (>= 44px)', `Measured height ${fmt(h, 1)}px (need >= 44px), background-image: ${bStyle.backgroundImage === 'none' ? 'none' : 'gradient'}, solid fill distinct from panel: ${distinct ? 'yes' : 'no'}. Fix in .btn-primary.`],
+        vi: ['Bước 5 — Nút chính phẳng và đủ cao (>= 44px)', `Đo được chiều cao ${fmt(h, 1)}px (cần từ 44px trở lên), background-image: ${bStyle.backgroundImage === 'none' ? 'none' : 'đang chuyển màu'}, nền đặc khác vùng đọc: ${distinct ? 'có' : 'chưa'}. Sửa ở .btn-primary.`]
+      });
+    }
+
+    /* 7. Contrast AA across reading panel, primary button, and cover */
+    if (!reading || !btn || !cover || !tocTitle || !coverTitle) {
+      res.push({
+        ok: false,
+        en: ['Contrast check (WCAG AA >= 4.5:1)', 'Missing key text elements to measure contrast.'],
+        vi: ['Độ tương phản chữ (đạt AA từ 4,5:1)', 'Thiếu phần tử chữ chính để đo tương phản.']
+      });
+    } else {
+      const rBg = resolveColor(win.getComputedStyle(reading).backgroundColor) || [244, 241, 234, 1];
+      const rTitleInk = resolveColor(win.getComputedStyle(tocTitle).color) || [28, 34, 32, 1];
+      const rMetaInk = tocMeta ? (resolveColor(win.getComputedStyle(tocMeta).color) || rTitleInk) : rTitleInk;
+      const crRead = Math.min(contrastRatio(rBg, rTitleInk), contrastRatio(rBg, rMetaInk));
+
+      const bBg = resolveColor(win.getComputedStyle(btn).backgroundColor) || [244, 241, 234, 1];
+      const bInk = resolveColor(win.getComputedStyle(btn).color) || [28, 34, 32, 1];
+      const crBtn = contrastRatio(bBg, bInk);
+
+      const cStyle = win.getComputedStyle(cover);
+      const grads = splitLayers(cStyle.backgroundImage);
+      const scrimStops = grads.length >= 2 ? parseStops(grads[0]) : [];
+      const washStops = grads.length >= 1 ? parseStops(grads[grads.length - 1]) : [];
+      const fallbackBg = resolveColor(cStyle.backgroundColor) || [27, 85, 99, 1];
+      const cA = resolveColor(cStyle.getPropertyValue('--cover-a').trim()) || (washStops[0] && washStops[0].rgba) || fallbackBg;
+      const cB = resolveColor(cStyle.getPropertyValue('--cover-b').trim()) || (washStops[washStops.length - 1] && washStops[washStops.length - 1].rgba) || fallbackBg;
+      const cTitleInk = resolveColor(win.getComputedStyle(coverTitle).color) || [251, 248, 242, 1];
+
+      const cRect = cover.getBoundingClientRect();
+      const tRect = coverTitle.getBoundingClientRect();
+      const yTitle = cRect.height > 0 ? (tRect.top + tRect.height / 2 - cRect.top) / cRect.height : 0.7;
+      const scrimAtTitle = sampleStops(scrimStops, yTitle);
+      const coverRatios = [
+        contrastRatio(compositeOver(scrimAtTitle, cA), cTitleInk),
+        contrastRatio(compositeOver(scrimAtTitle, cB), cTitleInk)
+      ];
+      if (coverTop) {
+        const topRect = coverTop.getBoundingClientRect();
+        const yTop = cRect.height > 0 ? (topRect.top + topRect.height / 2 - cRect.top) / cRect.height : 0.08;
+        const scrimAtTop = sampleStops(scrimStops, yTop);
+        const cTopInk = resolveColor(win.getComputedStyle(coverTop).color) || cTitleInk;
+        coverRatios.push(contrastRatio(compositeOver(scrimAtTop, cA), cTopInk));
+      }
+      const crCover = Math.min(...coverRatios);
+
+      const bHasGrad = win.getComputedStyle(btn).backgroundImage !== 'none';
+      const rHasGrad = win.getComputedStyle(reading).backgroundImage !== 'none';
+      const ok = !bHasGrad && !rHasGrad && crRead >= 4.5 && crBtn >= 4.5 && crCover >= 4.5;
+      res.push({
+        ok,
+        en: ['Contrast check (WCAG AA >= 4.5:1)', `Measured reading min ${fmtFixed(crRead, 2)}:1 (titles & meta), primary button ${fmtFixed(crBtn, 2)}:1, cover worst stop ${fmtFixed(crCover, 2)}:1 (all need >= 4.5:1 on solid/controlled surfaces).`],
+        vi: ['Độ tương phản chữ (đạt AA từ 4,5:1)', `Đo được vùng đọc thấp nhất ${fmtFixed(crRead, 2)}:1 (tên bài và dòng phụ), nút chính ${fmtFixed(crBtn, 2)}:1, điểm khó nhất trên bìa ${fmtFixed(crCover, 2)}:1 (mọi vùng cần từ 4,5:1 trở lên).`]
+      });
+    }
+
+    return res;
+  }
+
+  function renderGradeResults() {
+    const sum = UX.$('#tom-tat-cham');
+    const ul = UX.$('#ds-cham');
+    if (!lastResults) {
+      sum.className = 'ket';
+      sum.textContent = UX.t('Paste your code or click "Paste model solution" to test the grader.', 'Dán mã của bạn hoặc bấm "Dán lời giải mẫu" để chạy thử máy chấm.');
+      ul.innerHTML = '';
+      return;
+    }
+    const passed = lastResults.filter((x) => x.ok).length;
+    sum.className = passed === lastResults.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Result: ${passed}/${lastResults.length} criteria passed.`,
+      `Kết quả: đạt ${passed}/${lastResults.length} tiêu chí.`
+    );
+    ul.innerHTML = lastResults.map((r) => {
+      const [title, detail] = r[UX.lang];
+      const tag = r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt');
+      return `<li class="${r.ok ? '' : 'truot'}"><strong>${tag} — ${title}</strong>${detail}</li>`;
+    }).join('');
+  }
+
+  function runGrader() {
+    const docHtml = buildSrcdoc(inHtml.value, inCss.value);
+    const rawCss = inCss.value.trim() || splitHtmlFile(inHtml.value).css;
+    userOverlay.srcdoc = docHtml;
+    gradeFrame.onload = () => {
+      try {
+        lastResults = evaluateDoc(gradeFrame.contentDocument, rawCss);
+        renderGradeResults();
+      } catch {}
+    };
+    gradeFrame.srcdoc = docHtml;
+  }
+
+  async function loadSampleIntoGrader(file) {
+    try {
+      const res = await fetch(`${SLUG}/${file}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      const sp = splitHtmlFile(txt);
+      inHtml.value = sp.html;
+      inCss.value = sp.css;
+      runGrader();
+    } catch {
+      const sum = UX.$('#tom-tat-cham');
+      sum.className = 'ket luu-y';
+      sum.textContent = UX.t(
+        `Could not fetch ${SLUG}/${file} directly over file://. Open the file and paste its HTML and CSS here.`,
+        `Không đọc trực tiếp được ${SLUG}/${file} qua giao thức file://. Bạn mở tệp đó rồi dán HTML và CSS vào hai ô trên.`
+      );
+    }
+  }
+
+  UX.$('#btn-grade').addEventListener('click', runGrader);
+  UX.$('#btn-paste-good').addEventListener('click', () => loadSampleIntoGrader('loi-giai.html'));
+  UX.$('#btn-paste-bad').addEventListener('click', () => loadSampleIntoGrader('xau.html'));
+
+  const setOverlay = (v) => {
+    slOverlay.value = String(v);
+    UX.$('#val-overlay').textContent = v + '%';
+    userOverlay.style.opacity = String(v / 100);
+  };
+  slOverlay.addEventListener('input', () => setOverlay(Number(slOverlay.value)));
+  UX.$('#ov-0').addEventListener('click', () => setOverlay(0));
+  UX.$('#ov-50').addEventListener('click', () => setOverlay(50));
+  UX.$('#ov-100').addEventListener('click', () => setOverlay(100));
+
+  const ve = () => {
+    applyPreview();
+    renderFoundList();
+    renderGradeResults();
+  };
+  UX.khiDoiTieng(ve);
+  ve();
+})();
+</script>
+</body>
+</html>

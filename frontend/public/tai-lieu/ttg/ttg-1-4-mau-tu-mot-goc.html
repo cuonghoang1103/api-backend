@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.4 — Cả bảng màu từ một màu gốc với OKLCH</title>
+<meta name="tieu-de-en" content="1.4 — A whole palette from one colour with OKLCH">
+<meta name="tieu-de-vi" content="1.4 — Cả bảng màu từ một màu gốc với OKLCH">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.muc-dau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2) var(--s4);margin-bottom:var(--s3)}
+.muc-dau h2{margin:0}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.nut-nho{min-height:44px;padding:0 var(--s3);font-size:var(--c1)}
+.khung-keo{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.khung-keo > *{min-width:0}
+@media (max-width:820px){.khung-keo{grid-template-columns:minmax(0,1fr)}}
+.bang-truot{display:grid;gap:var(--s3);margin:0 0 var(--s4)}
+.hang-truot{display:grid;gap:2px;min-width:0}
+.hang-truot input[type="range"]{width:100%;min-width:0}
+.nhan-truot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px var(--s2);font-size:var(--c1)}
+.nhan-truot .phu{margin:0}
+.lech{font-size:var(--c1);padding:var(--s2) var(--s3);border-radius:8px;background:var(--ma);margin:0 0 var(--s4)}
+.mau-dai{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s2);margin:0 0 var(--s4)}
+@media (max-width:560px){.mau-dai{grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr))}}
+.o-mau{border:1px solid var(--ke);border-radius:8px;overflow:hidden;font-size:12px}
+.o-mau i{display:block;height:36px}
+.o-mau span{display:block;padding:4px 6px;font-family:var(--mono);background:var(--mat);color:var(--chu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Live workshop mini preview driven strictly by OKLCH custom properties */
+.xem-truoc{--p-h:38;--p-bg:oklch(96.5% 0.01 var(--p-h));--p-surface:oklch(99% 0.003 var(--p-h));--p-subtle:oklch(93.5% 0.014 var(--p-h));--p-border:oklch(87% 0.016 var(--p-h));--p-ink:oklch(22% 0.016 var(--p-h));--p-muted:oklch(47% 0.016 var(--p-h));--p-accent:oklch(50% 0.12 var(--p-h));--p-accent-hover:oklch(43% 0.12 var(--p-h));--p-on-accent:oklch(99% 0.003 var(--p-h));--p-soft:oklch(93% 0.03 var(--p-h));--p-accent-ink:oklch(38% 0.09 var(--p-h));background:var(--p-bg);color:var(--p-ink);border:1px solid var(--ke);border-radius:12px;padding:18px;margin:0 0 var(--s4)}
+.xt-dau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--p-border);font-size:13.5px}
+.xt-hieu{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+.xt-hieu svg{color:var(--p-accent)}
+.xt-luoi{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.xt-luoi > *{min-width:0}
+@media (max-width:560px){.xt-luoi{grid-template-columns:minmax(0,1fr)}}
+.xt-the{background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px;padding:16px}
+.xt-the h3{margin:0 0 6px;font-size:17px;line-height:1.25;color:var(--p-ink)}
+.xt-mo-ta{margin:0 0 12px;font-size:13.5px;color:var(--p-muted);max-width:none}
+.xt-dong{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:7px 0;border-top:1px solid var(--p-border);font-size:13px}
+.xt-gio{color:var(--p-muted);font-variant-numeric:tabular-nums}
+.xt-chu-y{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--p-subtle);border:1px solid var(--p-border);font-size:13px;color:var(--p-ink);max-width:none}
+.xt-nhan{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--p-soft);color:var(--p-accent-ink);font-size:12px;font-weight:600}
+.xt-tien-do{height:5px;border-radius:999px;background:var(--p-subtle);overflow:hidden;margin:10px 0 12px}
+.xt-tien-do span{display:block;width:67%;height:100%;background:var(--p-accent)}
+.xt-gia{margin:0 0 10px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.xt-nut-nhom{display:grid;gap:8px}
+.xt-nut-chinh{display:block;text-align:center;padding:9px 12px;border-radius:8px;background:var(--p-accent);color:var(--p-on-accent);font-size:13.5px;font-weight:600;cursor:default}
+.xt-nut-chinh:hover{background:var(--p-accent-hover)}
+.xt-nut-phu{display:block;text-align:center;padding:8px 12px;border-radius:8px;background:var(--p-surface);border:1px solid var(--p-border);color:var(--p-ink);font-size:13px;font-weight:550}
+.do-tuong-phan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:var(--s2);margin:0 0 var(--s4);font-size:var(--c1)}
+.chi-so{background:var(--ma);border-radius:8px;padding:var(--s2) var(--s3)}
+.chi-so.hong{background:var(--canh-nen)}
+.chi-so b{display:block;font-variant-numeric:tabular-nums}
+.ma-hop{position:relative;min-width:0}
+.ma-hop pre{margin:0;font-size:13px;line-height:1.55;max-height:360px;max-width:100%;overflow:auto}
+.ma-hop pre code{font-size:13px}
+
+/* Section 2: interactive ugly version for spotting 7 mistakes */
+[data-xau]{background:oklch(91% 0.085 38);color:#000000;border-radius:12px;padding:18px;border:1px solid var(--ke);margin:0 0 var(--s4);cursor:pointer}
+[data-xau].da-tim{outline:2px solid #0f6e56;outline-offset:2px}
+[data-xau].goi-y{outline:3px solid #a33b1f;outline-offset:3px}
+[data-xau] [data-loi]{cursor:pointer;position:relative;transition:outline-color .15s}
+[data-xau] [data-loi]:hover{outline:2px dashed #1d2320;outline-offset:2px}
+[data-xau] [data-loi].da-tim{outline:2px solid #0f6e56;outline-offset:2px}
+[data-xau] [data-loi].goi-y{outline:3px solid #a33b1f;outline-offset:3px}
+.xau-luoi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.xau-luoi > *{min-width:0}
+@media (max-width:640px){.xau-luoi{grid-template-columns:minmax(0,1fr)}}
+.xau-the{background:#ffffff;color:#000000;border:2px solid #cbd5e1;border-radius:12px;padding:16px}
+.xau-the h3{margin:0 0 6px;font-size:18px;color:#000000}
+.xau-lead{margin:0 0 12px;font-size:13.5px;color:oklch(75% 0.008 38);max-width:none}
+.xau-lich{list-style:none;margin:10px 0 0;padding:0}
+.xau-lich li{display:flex;gap:10px;padding:7px 0;border-top:1px solid #cbd5e1;font-size:13.5px}
+.xau-gio{color:oklch(75% 0.008 38);flex:none;width:96px;font-variant-numeric:tabular-nums}
+.xau-note{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:oklch(66% 0.16 38);color:#ffffff;font-size:13px;max-width:none}
+.xau-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:oklch(88% 0.14 165);color:oklch(34% 0.12 165);font-size:12.5px;font-weight:600}
+.xau-tien-do{height:5px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:10px 0 14px}
+.xau-tien-do span{display:block;width:67%;height:100%;background:oklch(68% 0.16 165)}
+.xau-gia{margin:0 0 12px;font-size:21px;font-weight:700}
+.xau-nut-nhom{display:grid;gap:8px}
+.xau-btn-1{min-height:44px;border:0;border-radius:8px;background:oklch(75% 0.14 38);color:#ffffff;font:inherit;font-size:14px;font-weight:600}
+.xau-btn-2{min-height:44px;border:0;border-radius:8px;background:oklch(54% 0.16 250);color:#ffffff;font:inherit;font-size:13.5px;font-weight:600}
+.ds-loi{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.ds-loi li{padding:var(--s2) var(--s3);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+
+/* Section 3: Self-grader + overlay */
+.o-nhap-ma{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:0 0 var(--s3)}
+.o-nhap-ma > *{min-width:0}
+textarea.code-in{box-sizing:border-box;width:100%;max-width:100%;min-height:190px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical}
+.bang-cham{list-style:none;margin:var(--s3) 0;padding:0;display:grid;gap:var(--s2)}
+.bang-cham li{padding:var(--s3);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+.bang-cham li.hong{background:var(--canh-nen)}
+.chong-khung{position:relative;width:100%;height:560px;border:1px solid var(--ke);border-radius:10px;overflow:hidden;background:var(--mat)}
+.chong-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#ffffff}
+.khung-an{position:fixed;left:-9999px;top:0;width:960px;height:700px;border:0;visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-1-4-mau-tu-mot-goc"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>1.4 — A whole palette from one colour with OKLCH</span>
+  <span data-vi>1.4 — Cả bảng màu từ một màu gốc với OKLCH</span>
+</h1>
+<p class="phu">
+  <span data-en>Turn the three OKLCH knobs to watch a full palette shift together, spot seven colour mistakes, and grade your own code.</span>
+  <span data-vi>Vặn thử ba nút của OKLCH để thấy cả bảng màu đổi theo cùng một gốc, tìm bảy lỗi màu và tự chấm mã của bạn.</span>
+</p>
+
+<!-- Section 1: Drag and explore -->
+<section class="san" aria-labelledby="muc-1">
+  <div class="muc-dau">
+    <h2 id="muc-1">
+      <span data-en>1. Try the knobs</span>
+      <span data-vi>1. Kéo thử các nút vặn</span>
+    </h2>
+    <div class="hang-nut" style="margin:0">
+      <button type="button" class="nut-nho" id="che-do-sang" aria-pressed="true"><span data-en>Light</span><span data-vi>Nền sáng</span></button>
+      <button type="button" class="nut-nho" id="che-do-toi" aria-pressed="false"><span data-en>Dark</span><span data-vi>Nền tối</span></button>
+      <button type="button" class="nut-nho" id="ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+    </div>
+  </div>
+
+  <div class="hang-nut" role="group" aria-label="Preset hues">
+    <button type="button" class="nut-nho preset" data-h="38" aria-pressed="true"><span data-en>Terracotta (38°)</span><span data-vi>Đất nung (38°)</span></button>
+    <button type="button" class="nut-nho preset" data-h="165" aria-pressed="false"><span data-en>Celadon (165°)</span><span data-vi>Men ngọc (165°)</span></button>
+    <button type="button" class="nut-nho preset" data-h="250" aria-pressed="false"><span data-en>Cobalt (250°)</span><span data-vi>Men chàm (250°)</span></button>
+    <button type="button" class="nut-nho preset" data-h="340" aria-pressed="false"><span data-en>Plum (340°)</span><span data-vi>Mận chín (340°)</span></button>
+  </div>
+
+  <div class="khung-keo">
+    <div>
+      <div class="xem-truoc" id="xem-truoc">
+        <div class="xt-dau">
+          <span class="xt-hieu">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M5 12h18c0 6.2-3.8 10-9 10S5 18.2 5 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 22h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Xưởng Gốm Mộc</span>
+          </span>
+          <span class="xt-gio">Lịch cuối tuần</span>
+        </div>
+        <div class="xt-luoi">
+          <div class="xt-the">
+            <h3>Buổi nặn chén trà bằng tay</h3>
+            <p class="xt-mo-ta">Tự tay xoay một chiếc chén gốm đất thô theo dáng bạn thích.</p>
+            <div class="xt-dong"><span class="xt-gio">14:00 – 14:30</span><span>Làm quen đất sét</span></div>
+            <div class="xt-dong"><span class="xt-gio">14:30 – 16:00</span><span>Tạo dáng và tỉa miệng</span></div>
+            <p class="xt-chu-y">Đã gồm đất sét, men gốm và hai lần nung lò.</p>
+          </div>
+          <div class="xt-the">
+            <span class="xt-nhan">Còn 4 trên 12 chỗ</span>
+            <div class="xt-tien-do"><span></span></div>
+            <p class="xt-gia">320.000 đ</p>
+            <div class="xt-nut-nhom">
+              <span class="xt-nut-chinh">Giữ một chỗ</span>
+              <span class="xt-nut-phu">Lưu lịch nhắc</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mau-dai" id="mau-dai" aria-label="Palette swatches"></div>
+      <div class="do-tuong-phan" id="do-tuong-phan"></div>
+      <p class="lech" id="lech-mau" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <div class="bang-truot">
+        <label class="hang-truot">
+          <span class="nhan-truot"><span><span data-en>Base hue (--h)</span><span data-vi>Góc màu gốc (--h)</span></span><span class="so" id="val-h">38°</span></span>
+          <input type="range" id="r-h" min="0" max="360" step="1" value="38">
+        </label>
+        <label class="hang-truot">
+          <span class="nhan-truot"><span><span data-en>Canvas tint chroma (--bg C)</span><span data-vi>Độ đậm pha nền (--bg C)</span></span><span class="so" id="val-nc">0,010</span></span>
+          <input type="range" id="r-nc" min="0" max="0.06" step="0.002" value="0.01">
+        </label>
+        <label class="hang-truot">
+          <span class="nhan-truot"><span><span data-en>Muted ink lightness (--ink-muted L)</span><span data-vi>Độ sáng chữ phụ (--ink-muted L)</span></span><span class="so" id="val-ml">47%</span></span>
+          <input type="range" id="r-ml" min="35" max="78" step="1" value="47">
+        </label>
+        <label class="hang-truot">
+          <span class="nhan-truot"><span><span data-en>Accent lightness (--accent L)</span><span data-vi>Độ sáng màu nhấn (--accent L)</span></span><span class="so" id="val-al">50%</span></span>
+          <input type="range" id="r-al" min="34" max="78" step="1" value="50">
+        </label>
+        <label class="hang-truot">
+          <span class="nhan-truot"><span><span data-en>Accent chroma (--accent C)</span><span data-vi>Độ đậm màu nhấn (--accent C)</span></span><span class="so" id="val-ac">0,12</span></span>
+          <input type="range" id="r-ac" min="0" max="0.20" step="0.01" value="0.12">
+        </label>
+      </div>
+
+      <div class="ma-hop">
+        <div class="hang-nut" style="margin-bottom:var(--s2)">
+          <button type="button" class="nut-nho chinh" id="chep-css"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+          <a class="nut-nho" style="display:inline-flex;align-items:center" href="ttg-1-4-mau-tu-mot-goc/mau.html" target="_blank" rel="noopener"><span data-en>Open full model</span><span data-vi>Mở trang mẫu đầy đủ</span></a>
+        </div>
+        <pre><code id="css-ra"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Spot the 7 mistakes -->
+<section class="san" aria-labelledby="muc-2">
+  <div class="muc-dau">
+    <h2 id="muc-2">
+      <span data-en>2. Spot the 7 colour mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi màu</span>
+    </h2>
+    <span class="so" id="dem-loi">0 / 7</span>
+  </div>
+  <p class="phu">
+    <span data-en>Click any area below that breaks the palette rules. You can also open the standalone ugly page to inspect it at full size.</span>
+    <span data-vi>Bấm vào từng vùng bên dưới mà bạn thấy sai màu. Bạn cũng có thể mở trang bản xấu đầy đủ để soi ở cỡ thật.</span>
+  </p>
+  <div class="hang-nut">
+    <button type="button" class="nut-nho" id="nut-goi-y"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button type="button" class="nut-nho" id="nut-lam-lai"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    <a class="nut-nho" style="display:inline-flex;align-items:center" href="ttg-1-4-mau-tu-mot-goc/xau.html" target="_blank" rel="noopener"><span data-en>Open full ugly page</span><span data-vi>Mở trang bản xấu đầy đủ</span></a>
+  </div>
+
+  <div data-xau id="khung-xau" data-loi="1" tabindex="0">
+    <div class="xau-luoi">
+      <div class="xau-the" data-loi="2" tabindex="0">
+        <h3>Buổi nặn chén trà bằng tay</h3>
+        <p class="xau-lead" data-loi="3" tabindex="0">Tự tay xoay một chiếc chén gốm đất thô theo dáng bạn thích, chọn màu men và mang về sau khi nung.</p>
+        <ul class="xau-lich" data-loi="3" tabindex="0">
+          <li><span class="xau-gio">14:00 – 14:30</span><span>Làm quen đất sét và cắt phôi</span></li>
+          <li><span class="xau-gio">14:30 – 16:00</span><span>Tạo dáng chén bằng tay và tỉa miệng</span></li>
+          <li><span class="xau-gio">16:00 – 16:45</span><span>Phủ men lót và ghi phiếu hẹn</span></li>
+        </ul>
+        <p class="xau-note" data-loi="5" tabindex="0">Đã bao gồm đất sét, tạp dề, men gốm và hai lần nung lò tại quận Phú Nhuận.</p>
+      </div>
+      <div class="xau-the" data-loi="2" tabindex="0">
+        <span class="xau-badge" data-loi="4" tabindex="0">Còn 4 trên 12 chỗ</span>
+        <div class="xau-tien-do" data-loi="4" tabindex="0"><span></span></div>
+        <p class="xau-gia">320.000 đ</p>
+        <div class="xau-nut-nhom">
+          <button type="button" class="xau-btn-1" data-loi="6">Giữ một chỗ</button>
+          <button type="button" class="xau-btn-2" data-loi="7">Lưu lịch nhắc</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="phan-hoi-loi" class="ket" style="display:none" aria-live="polite"></div>
+  <ul class="ds-loi" id="ds-loi"></ul>
+</section>
+
+<!-- Section 3: Self-grader and overlay -->
+<section class="san" aria-labelledby="muc-3">
+  <div class="muc-dau">
+    <h2 id="muc-3">
+      <span data-en>3. Grade your code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã và chồng hình lên mẫu</span>
+    </h2>
+    <span class="so" id="diem-cham"></span>
+  </div>
+  <p class="phu">
+    <span data-en>Paste your HTML body and CSS below, or load the model solution or ugly version to test the grader. Your code renders inside a script-free sandboxed iframe and is measured with getComputedStyle.</span>
+    <span data-vi>Dán phần thân HTML và CSS của bạn vào hai ô dưới, hoặc bấm nạp lời giải mẫu hay bản xấu để thử máy chấm. Mã được dựng trong iframe không chạy script và đo thật bằng getComputedStyle.</span>
+  </p>
+
+  <div class="hang-nut">
+    <button type="button" class="nut-nho chinh" id="nut-cham"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button type="button" class="nut-nho" id="dan-loi-giai"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button type="button" class="nut-nho" id="dan-ban-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+
+  <div class="o-nhap-ma">
+    <label>
+      <span class="phu"><span data-en>HTML (inside &lt;body&gt;)</span><span data-vi>HTML (bên trong thẻ &lt;body&gt;)</span></span>
+      <textarea class="code-in" id="nhap-html" spellcheck="false"></textarea>
+    </label>
+    <label>
+      <span class="phu"><span data-en>CSS (inside &lt;style&gt;)</span><span data-vi>CSS (bên trong thẻ &lt;style&gt;)</span></span>
+      <textarea class="code-in" id="nhap-css" spellcheck="false"></textarea>
+    </label>
+  </div>
+
+  <ul class="bang-cham" id="bang-cham" aria-live="polite"></ul>
+
+  <h3>
+    <span data-en>Visual overlay: your page over the model</span>
+    <span data-vi>Chồng hình: bản của bạn trên trang mẫu</span>
+  </h3>
+  <div class="dieu-khien">
+    <label style="min-width:min(100%,220px)">
+      <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="val-op">100%</span></span>
+      <input type="range" id="r-op" min="0" max="100" step="5" value="100">
+    </label>
+  </div>
+  <div class="chong-khung">
+    <iframe id="khung-mau" title="Model page" src="ttg-1-4-mau-tu-mot-goc/mau.html"></iframe>
+    <iframe id="khung-ban" title="Your page" sandbox="allow-same-origin" srcdoc=""></iframe>
+  </div>
+  <iframe id="khung-toi" class="khung-an" title="Dark mode probe" aria-hidden="true" tabindex="-1" sandbox="allow-same-origin" srcdoc=""></iframe>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  const fmt = (n, d = 2) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* Exact OKLCH / OKLab <-> linear sRGB <-> WCAG luminance math */
+  function oklabToLinear(L, a, b) {
+    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+    const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+    const l = l_ * l_ * l_;
+    const m = m_ * m_ * m_;
+    const s = s_ * s_ * s_;
+    return [
+      +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+    ];
+  }
+
+  function oklchToLinear(L, C, H) {
+    const rad = (H * Math.PI) / 180;
+    return oklabToLinear(L, C * Math.cos(rad), C * Math.sin(rad));
+  }
+
+  function linearToOklch(r, g, b) {
+    const l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b;
+    const m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b;
+    const s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b;
+    const l_ = Math.cbrt(l), m_ = Math.cbrt(m), s_ = Math.cbrt(s);
+    const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+    const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+    const bv = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+    const C = Math.hypot(a, bv);
+    let H = (Math.atan2(bv, a) * 180) / Math.PI;
+    if (H < 0) H += 360;
+    return [L, C, H];
+  }
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const srgbToLin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const lum = (rgb) => {
+    const [r, g, b] = rgb.map(clamp01);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratioLin = (a, b) => {
+    const la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  const ratioOklch = (c1, c2) => ratioLin(oklchToLinear(...c1), oklchToLinear(...c2));
+  const hueDiff = (h1, h2) => {
+    const d = Math.abs(h1 - h2) % 360;
+    return d > 180 ? 360 - d : d;
+  };
+
+  /* Parse computed CSS color (rgb, rgba, oklch, oklab, color(srgb ...)) into { lin, oklch } */
+  function parseColor(str) {
+    if (!str) return null;
+    const s = str.trim();
+    let m = s.match(/^oklch\(\s*([+-]?[\d.eE+-]+|none)(%?)\s+([+-]?[\d.eE+-]+|none)\s+([+-]?[\d.eE+-]+|none)/i);
+    if (m) {
+      const L = m[1] === 'none' ? 0 : (m[2] === '%' ? parseFloat(m[1]) / 100 : parseFloat(m[1]));
+      const C = m[3] === 'none' ? 0 : parseFloat(m[3]);
+      const H = m[4] === 'none' ? 0 : parseFloat(m[4]);
+      return { oklch: [L, C, H], lin: oklchToLinear(L, C, H) };
+    }
+    m = s.match(/^oklab\(\s*([+-]?[\d.eE+-]+|none)(%?)\s+([+-]?[\d.eE+-]+|none)(%?)\s+([+-]?[\d.eE+-]+|none)(%?)/i);
+    if (m) {
+      const L = m[1] === 'none' ? 0 : (m[2] === '%' ? parseFloat(m[1]) / 100 : parseFloat(m[1]));
+      const a = m[3] === 'none' ? 0 : (m[4] === '%' ? parseFloat(m[3]) * 0.004 : parseFloat(m[3]));
+      const b = m[5] === 'none' ? 0 : (m[6] === '%' ? parseFloat(m[5]) * 0.004 : parseFloat(m[5]));
+      const C = Math.hypot(a, b);
+      let H = (Math.atan2(b, a) * 180) / Math.PI;
+      if (H < 0) H += 360;
+      return { oklch: [L, C, H], lin: oklabToLinear(L, a, b) };
+    }
+    m = s.match(/^color\(\s*srgb\s+([+-]?[\d.eE+-]+)\s+([+-]?[\d.eE+-]+)\s+([+-]?[\d.eE+-]+)/i);
+    if (m) {
+      const lin = [parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3])].map(srgbToLin);
+      return { lin, oklch: linearToOklch(...lin) };
+    }
+    m = s.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+    if (m) {
+      const lin = [parseFloat(m[1]) / 255, parseFloat(m[2]) / 255, parseFloat(m[3]) / 255].map(srgbToLin);
+      return { lin, oklch: linearToOklch(...lin) };
+    }
+    return null;
+  }
+
+  /* ===== Section 1: Palette knobs ===== */
+  const MODEL_LIGHT = { h: 38, nc: 0.01, ml: 47, al: 50, ac: 0.12 };
+  const MODEL_DARK = { h: 38, nc: 0.01, ml: 74, al: 74, ac: 0.11 };
+  const lightState = { ml: MODEL_LIGHT.ml, al: MODEL_LIGHT.al, ac: MODEL_LIGHT.ac };
+  const darkState = { ml: MODEL_DARK.ml, al: MODEL_DARK.al, ac: MODEL_DARK.ac };
+  let darkMode = false;
+
+  const rH = $('#r-h'), rNc = $('#r-nc'), rMl = $('#r-ml'), rAl = $('#r-al'), rAc = $('#r-ac');
+  const stage = $('#xem-truoc');
+
+  function syncModeSliders(toDark) {
+    const prev = darkMode ? darkState : lightState;
+    prev.ml = +rMl.value;
+    prev.al = +rAl.value;
+    prev.ac = +rAc.value;
+    darkMode = toDark;
+    const next = darkMode ? darkState : lightState;
+    rMl.min = darkMode ? '50' : '35';
+    rMl.max = darkMode ? '90' : '78';
+    rAl.min = darkMode ? '50' : '34';
+    rAl.max = darkMode ? '90' : '78';
+    rMl.value = String(next.ml);
+    rAl.value = String(next.al);
+    rAc.value = String(next.ac);
+  }
+
+  function getTokens() {
+    const h = +rH.value;
+    const nc = +rNc.value;
+    const ml = +rMl.value;
+    const al = +rAl.value;
+    const ac = +rAc.value;
+    const scale = nc / 0.01;
+    if (!darkMode) {
+      return {
+        h, nc, ml, al, ac,
+        bg: [0.965, nc, h],
+        surface: [0.99, +(0.003 * scale).toFixed(4), h],
+        subtle: [0.935, +(0.014 * scale).toFixed(4), h],
+        border: [0.87, +(0.016 * scale).toFixed(4), h],
+        ink: [0.22, +(0.016 * scale).toFixed(4), h],
+        muted: [ml / 100, +(0.016 * scale).toFixed(4), h],
+        accent: [al / 100, ac, h],
+        accentHover: [Math.max(0.20, (al - 7) / 100), ac, h],
+        onAccent: [0.99, 0.003, h],
+        soft: [0.93, +(ac * 0.25).toFixed(4), h],
+        accentInk: [0.38, +(ac * 0.75).toFixed(4), h],
+      };
+    }
+    return {
+      h, nc, ml, al, ac,
+      bg: [0.18, nc, h],
+      surface: [0.23, +(0.012 * scale).toFixed(4), h],
+      subtle: [0.28, +(0.014 * scale).toFixed(4), h],
+      border: [0.35, +(0.016 * scale).toFixed(4), h],
+      ink: [0.94, +(0.008 * scale).toFixed(4), h],
+      muted: [ml / 100, +(0.014 * scale).toFixed(4), h],
+      accent: [al / 100, ac, h],
+      accentHover: [Math.min(0.92, (al + 6) / 100), +Math.max(0, ac - 0.01).toFixed(3), h],
+      onAccent: [0.18, 0.018, h],
+      soft: [0.29, +(ac * (0.038 / 0.11)).toFixed(3), h],
+      accentInk: [0.86, +(ac * (0.075 / 0.11)).toFixed(3), h],
+    };
+  }
+
+  const cssOklch = ([L, C, H]) => `oklch(${+(L * 100).toFixed(1)}% ${+C.toFixed(3)} var(--h))`;
+
+  function renderKnobs() {
+    const t = getTokens();
+    const ref = darkMode ? MODEL_DARK : MODEL_LIGHT;
+    $('#val-h').textContent = `${t.h}°`;
+    $('#val-nc').textContent = fmt(t.nc, 3);
+    $('#val-ml').textContent = `${t.ml}%`;
+    $('#val-al').textContent = `${t.al}%`;
+    $('#val-ac').textContent = fmt(t.ac, 2);
+
+    $$('.preset').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.h === t.h)));
+    $('#che-do-sang').setAttribute('aria-pressed', String(!darkMode));
+    $('#che-do-toi').setAttribute('aria-pressed', String(darkMode));
+
+    stage.style.setProperty('--p-h', t.h);
+    stage.style.setProperty('--p-bg', cssOklch(t.bg));
+    stage.style.setProperty('--p-surface', cssOklch(t.surface));
+    stage.style.setProperty('--p-subtle', cssOklch(t.subtle));
+    stage.style.setProperty('--p-border', cssOklch(t.border));
+    stage.style.setProperty('--p-ink', cssOklch(t.ink));
+    stage.style.setProperty('--p-muted', cssOklch(t.muted));
+    stage.style.setProperty('--p-accent', cssOklch(t.accent));
+    stage.style.setProperty('--p-accent-hover', cssOklch(t.accentHover));
+    stage.style.setProperty('--p-on-accent', cssOklch(t.onAccent));
+    stage.style.setProperty('--p-soft', cssOklch(t.soft));
+    stage.style.setProperty('--p-accent-ink', cssOklch(t.accentInk));
+
+    const swatches = [
+      ['--bg', t.bg],
+      ['--surface', t.surface],
+      ['--ink', t.ink],
+      ['--accent', t.accent],
+      ['--accent-soft', t.soft],
+    ];
+    $('#mau-dai').innerHTML = swatches.map(([name, val]) =>
+      `<div class="o-mau"><i style="background:oklch(${(val[0]*100).toFixed(1)}% ${val[1].toFixed(3)} ${val[2]})"></i><span>${name}</span></div>`
+    ).join('');
+
+    const rBtn = ratioOklch(t.onAccent, t.accent);
+    const rMuted = ratioOklch(t.muted, t.subtle);
+    const rBadge = ratioOklch(t.accentInk, t.soft);
+    const metrics = [
+      [UX.t('Primary button', 'Nút chính'), rBtn],
+      [UX.t('Muted ink on note', 'Chữ phụ trên ghi chú'), rMuted],
+      [UX.t('Status badge', 'Nhãn trạng thái'), rBadge],
+    ];
+    $('#do-tuong-phan').innerHTML = metrics.map(([label, val]) => {
+      const ok = val >= 4.5;
+      const suffix = UX.lang === 'vi' ? `${fmt(val, 2)} lần` : `${fmt(val, 2)}:1`;
+      const state = ok ? UX.t('AA pass', 'Đạt AA') : UX.t('Below AA', 'Dưới AA');
+      return `<div class="chi-so${ok ? '' : ' hong'}"><span>${label}</span><b>${suffix} · ${state}</b></div>`;
+    }).join('');
+
+    const diffs = [];
+    if (t.h !== ref.h) diffs.push(`${UX.t('Hue', 'Góc màu')}: ${t.h - ref.h > 0 ? '+' : ''}${t.h - ref.h}°`);
+    if (Math.abs(t.nc - ref.nc) > 0.0005) diffs.push(`${UX.t('Canvas chroma', 'Pha nền')}: ${t.nc - ref.nc > 0 ? '+' : ''}${fmt(t.nc - ref.nc, 3)}`);
+    if (t.ml !== ref.ml) diffs.push(`${UX.t('Muted L', 'Sáng chữ phụ')}: ${t.ml - ref.ml > 0 ? '+' : ''}${t.ml - ref.ml}%`);
+    if (t.al !== ref.al) diffs.push(`${UX.t('Accent L', 'Sáng nhấn')}: ${t.al - ref.al > 0 ? '+' : ''}${t.al - ref.al}%`);
+    if (Math.abs(t.ac - ref.ac) > 0.001) diffs.push(`${UX.t('Accent C', 'Đậm nhấn')}: ${t.ac - ref.ac > 0 ? '+' : ''}${fmt(t.ac - ref.ac, 2)}`);
+
+    $('#lech-mau').textContent = diffs.length
+      ? `${UX.t('Differs from model:', 'Đang lệch mẫu:')} ${diffs.join(' · ')}`
+      : UX.t('Matches the model values exactly.', 'Đang khớp đúng mọi thông số của mẫu.');
+
+    if (!darkMode) {
+      $('#css-ra').textContent = `:root {
+  --h: ${t.h};
+  --bg: ${cssOklch(t.bg)};
+  --surface: ${cssOklch(t.surface)};
+  --surface-subtle: ${cssOklch(t.subtle)};
+  --border: ${cssOklch(t.border)};
+  --ink: ${cssOklch(t.ink)};
+  --ink-muted: ${cssOklch(t.muted)};
+  --accent: ${cssOklch(t.accent)};
+  --accent-hover: ${cssOklch(t.accentHover)};
+  --on-accent: ${cssOklch(t.onAccent)};
+  --accent-soft: ${cssOklch(t.soft)};
+  --accent-ink: ${cssOklch(t.accentInk)};
+}`;
+    } else {
+      $('#css-ra').textContent = `:root {
+  --h: ${t.h};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: ${cssOklch(t.bg)};
+    --surface: ${cssOklch(t.surface)};
+    --surface-subtle: ${cssOklch(t.subtle)};
+    --border: ${cssOklch(t.border)};
+    --ink: ${cssOklch(t.ink)};
+    --ink-muted: ${cssOklch(t.muted)};
+    --accent: ${cssOklch(t.accent)};
+    --accent-hover: ${cssOklch(t.accentHover)};
+    --on-accent: ${cssOklch(t.onAccent)};
+    --accent-soft: ${cssOklch(t.soft)};
+    --accent-ink: ${cssOklch(t.accentInk)};
+  }
+}`;
+    }
+  }
+
+  [rH, rNc, rMl, rAl, rAc].forEach((el) => el.addEventListener('input', renderKnobs));
+  $$('.preset').forEach((b) => b.addEventListener('click', () => { rH.value = b.dataset.h; renderKnobs(); }));
+  $('#che-do-sang').addEventListener('click', () => { if (darkMode) syncModeSliders(false); renderKnobs(); });
+  $('#che-do-toi').addEventListener('click', () => { if (!darkMode) syncModeSliders(true); renderKnobs(); });
+  $('#ve-mau').addEventListener('click', () => {
+    Object.assign(lightState, { ml: MODEL_LIGHT.ml, al: MODEL_LIGHT.al, ac: MODEL_LIGHT.ac });
+    Object.assign(darkState, { ml: MODEL_DARK.ml, al: MODEL_DARK.al, ac: MODEL_DARK.ac });
+    darkMode = false;
+    rMl.min = '35'; rMl.max = '78';
+    rAl.min = '34'; rAl.max = '78';
+    rH.value = String(MODEL_LIGHT.h);
+    rNc.value = String(MODEL_LIGHT.nc);
+    rMl.value = String(MODEL_LIGHT.ml);
+    rAl.value = String(MODEL_LIGHT.al);
+    rAc.value = String(MODEL_LIGHT.ac);
+    renderKnobs();
+  });
+  $('#chep-css').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#css-ra').textContent);
+      const btn = $('#chep-css');
+      const old = btn.innerHTML;
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { btn.innerHTML = old; }, 1200);
+    } catch {}
+  });
+
+  /* ===== Section 2: Spot 7 mistakes ===== */
+  const LOI = {
+    1: {
+      ten: ['Over-tinted page background', 'Nền trang pha màu quá đậm'],
+      viSao: ['Chroma 0.085 turns the canvas loud orange, fighting the cards instead of stepping back.', 'Độ đậm 0,085 biến nền thành màu cam gắt, tranh mắt với hai thẻ nội dung.'],
+      sua: ['Drop --bg chroma to around 0.01 and raise lightness to 96.5%.', 'Hạ độ đậm của --bg xuống khoảng 0,01 và nâng độ sáng lên 96,5%.'],
+    },
+    2: {
+      ten: ['Pure black text and cold blue-gray border', 'Chữ đen kịt và viền xám lạnh lạc tông'],
+      viSao: ['Pure #000 ink and a cool #cbd5e1 border feel pasted onto the warm clay page.', 'Chữ #000 và viền xám xanh #cbd5e1 nhìn như cắt từ trang khác dán sang nền đất ấm.'],
+      sua: ['Tint --surface, --border, and --ink with the same base hue --h at low chroma.', 'Pha cùng góc màu --h với độ đậm nhỏ vào --surface, --border và --ink.'],
+    },
+    3: {
+      ten: ['Muted secondary text is too faint', 'Chữ phụ quá nhạt'],
+      viSao: ['At 75% lightness on white, contrast drops to about 2.2:1 so descriptions and schedule times are hard to read.', 'Ở độ sáng 75% trên nền trắng, tương phản tụt xuống khoảng 2,2 lần khiến đoạn dẫn và giờ học rất khó đọc.'],
+      sua: ['Darken --ink-muted lightness to around 47% so it clears 4.5:1 contrast.', 'Hạ độ sáng --ink-muted xuống khoảng 47% để vẫn dịu mà vượt mức 4,5 lần.'],
+    },
+    4: {
+      ten: ['Clashing second accent hue on status and progress', 'Nhãn trạng thái và thanh tiến độ nhảy sang góc màu chọi nhau'],
+      viSao: ['Bright cyan-green accents (hue 165) clash with the warm terracotta palette (hue 38).', 'Nhãn trạng thái và thanh tiến độ màu xanh ngọc gắt (góc 165) chọi hẳn với bảng màu đất nung ấm (góc 38).'],
+      sua: ['Build --accent, --accent-soft, and --accent-ink from the exact same --h as the button.', 'Dựng --accent, --accent-soft và --accent-ink từ đúng góc màu --h của nút chính.'],
+    },
+    5: {
+      ten: ['Strong accent painted onto a plain note', 'Phủ màu nhấn đậm lên khung ghi chú thường'],
+      viSao: ['A bright orange info box steals attention away from the actual booking button.', 'Khung ghi chú màu cam rực kéo mất sự chú ý khỏi nút đặt chỗ chính.'],
+      sua: ['Move informational notes onto --surface-subtle with normal neutral ink.', 'Đưa khung ghi chú về nền trung tính --surface-subtle và chữ --ink.'],
+    },
+    6: {
+      ten: ['Primary button is too light for white text', 'Nút chính quá sáng khiến chữ trắng chìm'],
+      viSao: ['Lightness 75% with white text drops contrast below 2.4:1, failing AA.', 'Độ sáng 75% đi cùng chữ trắng kéo tương phản xuống dưới 2,4 lần, trượt chuẩn đọc.'],
+      sua: ['Bring --accent lightness down to about 50% so light text stays above 5:1.', 'Hạ độ sáng --accent về khoảng 50% để chữ sáng vượt mức 5 lần.'],
+    },
+    7: {
+      ten: ['Secondary button competes with the primary button', 'Nút phụ tô màu đậm tranh chỗ nút chính'],
+      viSao: ['A saturated blue fill gives two loud calls to action and makes the user hesitate.', 'Nút phụ đổ xanh đậm tạo hai điểm gào ngang nhau khiến mắt không biết bấm nút nào.'],
+      sua: ['Keep secondary buttons neutral with --surface background, --border, and --ink.', 'Giữ nút phụ ở thang trung tính với nền --surface, viền --border và chữ --ink.'],
+    },
+  };
+
+  const timDuoc = new Set();
+  const khungXau = $('#khung-xau');
+
+  function renderFound() {
+    $('#dem-loi').textContent = `${timDuoc.size} / 7`;
+    const list = $('#ds-loi');
+    list.innerHTML = [...timDuoc].sort((a, b) => a - b).map((id) => {
+      const it = LOI[id];
+      return `<li><strong>#${id} · ${UX.t(it.ten[0], it.ten[1])}:</strong> ${UX.t(it.viSao[0], it.viSao[1])} <em>${UX.t(it.sua[0], it.sua[1])}</em></li>`;
+    }).join('');
+  }
+
+  function pickMistake(el) {
+    const id = Number(el.dataset.loi);
+    if (!LOI[id]) return;
+    khungXau.classList.remove('goi-y');
+    $$('[data-xau] [data-loi]').forEach((n) => n.classList.remove('goi-y'));
+    if (id === 1) khungXau.classList.add('da-tim');
+    else khungXau.querySelectorAll(`[data-loi="${id}"]`).forEach((n) => n.classList.add('da-tim'));
+    timDuoc.add(id);
+    const it = LOI[id];
+    const box = $('#phan-hoi-loi');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>#${id} · ${UX.t(it.ten[0], it.ten[1])}</strong><br>${UX.t(it.viSao[0], it.viSao[1])} ${UX.t(it.sua[0], it.sua[1])}`;
+    renderFound();
+  }
+
+  khungXau.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-loi]');
+    if (!t) return;
+    if (t === khungXau && e.target !== khungXau && !e.target.classList.contains('xau-luoi')) return;
+    e.stopPropagation();
+    pickMistake(t);
+  });
+  khungXau.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const t = e.target.closest('[data-loi]');
+      if (!t) return;
+      if (t === khungXau && e.target !== khungXau) return;
+      e.preventDefault();
+      pickMistake(t);
+    }
+  });
+  $('#nut-goi-y').addEventListener('click', () => {
+    khungXau.classList.remove('goi-y');
+    $$('[data-xau] [data-loi]').forEach((n) => n.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!timDuoc.has(i)) {
+        const el = khungXau.matches(`[data-loi="${i}"]`) ? khungXau : khungXau.querySelector(`[data-loi="${i}"]`);
+        if (el) { el.classList.add('goi-y'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        break;
+      }
+    }
+  });
+  $('#nut-lam-lai').addEventListener('click', () => {
+    timDuoc.clear();
+    $$('[data-xau] [data-loi]').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    khungXau.classList.remove('da-tim', 'goi-y');
+    $('#phan-hoi-loi').style.display = 'none';
+    renderFound();
+  });
+
+  /* ===== Section 3: Self-grader + overlay ===== */
+  const FALLBACK_HTML = `<div class="page">
+  <header class="topbar">
+    <div class="brand"><span>Xưởng Gốm Mộc</span></div>
+    <nav class="nav"><a class="nav-link is-current" href="#lich">Lịch cuối tuần</a><a class="nav-link" href="#mau">Tác phẩm mẫu</a></nav>
+  </header>
+  <main class="layout">
+    <section class="sheet">
+      <h1>Buổi nặn chén trà bằng tay</h1>
+      <p class="lead">Tự tay xoay một chiếc chén gốm đất thô theo dáng bạn thích.</p>
+      <ol class="schedule"><li class="schedule-item"><span class="schedule-time">14:00 – 14:30</span><span class="schedule-desc">Làm quen đất sét và cắt phôi</span></li></ol>
+      <p class="note">Đã bao gồm đất sét, tạp dề, men gốm và hai lần nung lò.</p>
+    </section>
+    <aside class="summary">
+      <div class="status-row"><span class="badge">Còn 4 trên 12 chỗ</span><span class="meta">Đã giữ 67%</span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <p class="price">320.000 đ</p>
+      <div class="slots"><button type="button" class="slot is-active">Thứ Bảy · 14:00</button><button type="button" class="slot">Chủ Nhật · 09:30</button></div>
+      <div class="actions"><button type="button" class="btn btn-primary">Giữ một chỗ</button><button type="button" class="btn btn-ghost">Lưu lịch nhắc</button></div>
+    </aside>
+  </main>
+</div>`;
+
+  const FALLBACK_SOL_CSS = `:root{--h:38;--bg:oklch(96.5% 0.01 var(--h));--surface:oklch(99% 0.003 var(--h));--surface-subtle:oklch(93.5% 0.014 var(--h));--border:oklch(87% 0.016 var(--h));--ink:oklch(22% 0.016 var(--h));--ink-muted:oklch(47% 0.016 var(--h));--accent:oklch(50% 0.12 var(--h));--accent-hover:oklch(43% 0.12 var(--h));--on-accent:oklch(99% 0.003 var(--h));--accent-soft:oklch(93% 0.03 var(--h));--accent-ink:oklch(38% 0.09 var(--h))}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 system-ui,sans-serif}.page{max-width:960px;margin:0 auto;padding:24px 20px}.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}.sheet,.summary{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px}.schedule-time,.lead,.meta{color:var(--ink-muted)}.note,.progress-track{background:var(--surface-subtle);border:1px solid var(--border);padding:14px;border-radius:10px}.progress-track{height:6px;padding:0;border:0;margin:12px 0}.progress-fill{width:67%;height:100%;background:var(--accent)}.badge,.slot.is-active{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent);padding:5px 12px;border-radius:999px}.btn-primary{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);padding:10px 16px;border-radius:10px}.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--border);padding:10px 16px;border-radius:10px}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:oklch(18% 0.01 var(--h));--surface:oklch(23% 0.012 var(--h));--surface-subtle:oklch(28% 0.014 var(--h));--border:oklch(35% 0.016 var(--h));--ink:oklch(94% 0.008 var(--h));--ink-muted:oklch(74% 0.014 var(--h));--accent:oklch(74% 0.11 var(--h));--accent-hover:oklch(80% 0.1 var(--h));--on-accent:oklch(18% 0.018 var(--h));--accent-soft:oklch(29% 0.038 var(--h));--accent-ink:oklch(86% 0.075 var(--h))}}`;
+
+  const FALLBACK_BAD_CSS = `*{box-sizing:border-box}body{margin:0;background:oklch(91% 0.085 38);color:#000;font:400 15px/1.6 system-ui,sans-serif}.page{max-width:960px;margin:0 auto;padding:24px 20px}.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}.sheet,.summary{background:#fff;color:#000;border:2px solid #cbd5e1;border-radius:16px;padding:26px}.schedule-time,.lead,.meta{color:oklch(75% 0.008 38)}.note{background:oklch(66% 0.16 38);color:#fff;padding:14px;border-radius:10px}.progress-track{height:6px;background:#e2e8f0;margin:12px 0}.progress-fill{width:67%;height:100%;background:oklch(68% 0.16 165)}.badge,.slot.is-active{background:oklch(88% 0.14 165);color:oklch(34% 0.12 165);padding:5px 12px;border-radius:999px}.btn-primary{background:oklch(75% 0.14 38);color:#fff;border:0;padding:10px 16px;border-radius:10px}.btn-ghost{background:oklch(54% 0.16 250);color:#fff;border:0;padding:10px 16px;border-radius:10px}`;
+
+  function extractParts(fullHtml) {
+    const css = [...fullHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1].trim()).join('\n\n');
+    const bodyMatch = fullHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    const body = (bodyMatch ? bodyMatch[1] : fullHtml).replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+    return { html: body, css };
+  }
+
+  async function loadSample(path, fallbackCss) {
+    try {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error('status');
+      const parts = extractParts(await res.text());
+      $('#nhap-html').value = parts.html;
+      $('#nhap-css').value = parts.css;
+    } catch {
+      $('#nhap-html').value = FALLBACK_HTML;
+      $('#nhap-css').value = fallbackCss;
+    }
+    gradeNow();
+  }
+
+  function buildSrcdoc(html, css) {
+    const safeHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${safeHtml}</body></html>`;
+  }
+
+  function forceDarkCss(css) {
+    return css
+      .replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi, '(min-width: 0px)')
+      .replace(/\(\s*prefers-color-scheme\s*:\s*light\s*\)/gi, '(max-width: 0px)');
+  }
+
+  let gradeRun = 0;
+
+  function gradeNow() {
+    const run = ++gradeRun;
+    const rawHtml = $('#nhap-html').value.trim();
+    const rawCss = $('#nhap-css').value.trim();
+    const frame = $('#khung-ban');
+    const darkFrame = $('#khung-toi');
+    let pending = 2;
+    const done = () => {
+      if (run !== gradeRun) return;
+      pending -= 1;
+      if (pending === 0) measureFrame(frame, darkFrame, rawCss);
+    };
+    frame.onload = done;
+    darkFrame.onload = done;
+    frame.srcdoc = buildSrcdoc(rawHtml, rawCss);
+    darkFrame.srcdoc = buildSrcdoc(rawHtml, forceDarkCss(rawCss));
+  }
+
+  function readColors(frame) {
+    const doc = frame.contentDocument;
+    const win = frame.contentWindow;
+    if (!doc || !win) return null;
+    const cs = (sel) => {
+      const el = doc.querySelector(sel);
+      return el ? win.getComputedStyle(el) : null;
+    };
+    const bgOf = (sel) => { const s = cs(sel); return s ? parseColor(s.backgroundColor) : null; };
+    const fgOf = (sel) => { const s = cs(sel); return s ? parseColor(s.color) : null; };
+    const bdOf = (sel) => { const s = cs(sel); return s ? parseColor(s.borderTopColor) : null; };
+    return {
+      isDark: !!(win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches),
+      bodyBg: bgOf('body'),
+      sheetBg: bgOf('.sheet'),
+      sheetBd: bdOf('.sheet'),
+      noteBg: bgOf('.note'),
+      h1Fg: fgOf('.sheet h1') || fgOf('body'),
+      mutedFg: fgOf('.schedule-time') || fgOf('.meta'),
+      btnBg: bgOf('.btn-primary'),
+      btnFg: fgOf('.btn-primary'),
+      badgeBg: bgOf('.badge'),
+      badgeFg: fgOf('.badge'),
+      progBg: bgOf('.progress-fill'),
+      ghostBg: bgOf('.btn-ghost'),
+      ghostFg: fgOf('.btn-ghost'),
+    };
+  }
+
+  function measureFrame(frame, darkFrame, rawCss) {
+    const cur = readColors(frame);
+    const dk = readColors(darkFrame);
+    if (!cur) return;
+    const { isDark, bodyBg, sheetBg, sheetBd, noteBg, h1Fg, mutedFg, btnBg, btnFg, badgeBg, badgeFg, progBg, ghostBg, ghostFg } = cur;
+    const results = [];
+    const add = (ok, titleEn, titleVi, msgEn, msgVi) => results.push({ ok, titleEn, titleVi, msgEn, msgVi });
+
+    // 1. Tinted quiet page background
+    if (bodyBg) {
+      const [L, C] = bodyBg.oklch;
+      const ok = isDark
+        ? (L >= 0.12 && L <= 0.24 && C >= 0.004 && C <= 0.025)
+        : (L >= 0.93 && L < 0.98 && C >= 0.004 && C <= 0.025);
+      add(ok,
+        'Step 1 · Tinted page background (--bg)',
+        'Bước 1 · Nền trang nhẹ có pha màu (--bg)',
+        `Measured L=${fmt(L*100,1)}%, C=${fmt(C,3)}. Need ${isDark ? 'L 12%–24%' : 'L 93% to under 98%'} and C 0.004–0.025 on body.`,
+        `Đo được L=${fmt(L*100,1)}%, C=${fmt(C,3)}. Cần ${isDark ? 'L từ 12% đến 24%' : 'L từ 93% đến dưới 98%'} và C từ 0,004 đến 0,025 trên body.`
+      );
+    } else add(false, 'Step 1 · Tinted page background', 'Bước 1 · Nền trang', 'Missing body.', 'Không thấy thẻ body.');
+
+    // 2. Lifted card surface + recessed note + tinted border
+    if (sheetBg && noteBg && sheetBd) {
+      const [sL, sC] = sheetBg.oklch;
+      const [nL, nC] = noteBg.oklch;
+      const [, bC] = sheetBd.oklch;
+      const lifted = bodyBg ? sL > bodyBg.oklch[0] + 0.01 : true;
+      const ok = isDark
+        ? (sL >= 0.18 && sL <= 0.30 && sC <= 0.02 && lifted && nL >= 0.22 && nL <= 0.36 && nC >= 0.005 && nC <= 0.028 && bC >= 0.005)
+        : (sL >= 0.97 && sC <= 0.012 && lifted && nL >= 0.88 && nL <= 0.96 && nC >= 0.005 && nC <= 0.028 && bC >= 0.005);
+      add(ok,
+        'Step 1 · Card surface, recessed note, and tinted border',
+        'Bước 1 · Mặt thẻ, khung ghi chú và viền pha sắc',
+        `Card L=${fmt(sL*100,1)}% C=${fmt(sC,3)}, note L=${fmt(nL*100,1)}% C=${fmt(nC,3)}, border C=${fmt(bC,3)}. Keep card over 1 point brighter than body, note low-chroma tinted (C 0.005–0.028), and border C >= 0.005.`,
+        `Thẻ L=${fmt(sL*100,1)}% C=${fmt(sC,3)}, ghi chú L=${fmt(nL*100,1)}% C=${fmt(nC,3)}, viền C=${fmt(bC,3)}. Cần thẻ sáng hơn nền trên 1 điểm, khung ghi chú pha nhẹ (C 0,005–0,028) và viền C từ 0,005 trở lên.`
+      );
+    } else add(false, 'Step 1 · Card and note', 'Bước 1 · Thẻ và ghi chú', 'Need .sheet and .note elements.', 'Cần có phần tử .sheet và .note.');
+
+    // 3. Tinted primary ink
+    if (h1Fg && sheetBg) {
+      const [L, C] = h1Fg.oklch;
+      const cr = ratioLin(h1Fg.lin, sheetBg.lin);
+      const ok = isDark
+        ? (L >= 0.86 && L <= 0.98 && C >= 0.004 && C <= 0.035 && cr >= 10)
+        : (L >= 0.14 && L <= 0.32 && C >= 0.004 && C <= 0.035 && cr >= 10);
+      add(ok,
+        'Step 2 · Tinted primary ink (--ink)',
+        'Bước 2 · Chữ chính pha màu gốc (--ink)',
+        `Measured L=${fmt(L*100,1)}%, C=${fmt(C,3)}, contrast ${fmt(cr,2)}:1. Need C 0.004–0.035 (not pure #000/#fff) and contrast >= 10:1.`,
+        `Đo được L=${fmt(L*100,1)}%, C=${fmt(C,3)}, tương phản ${fmt(cr,2)} lần. Cần C từ 0,004 đến 0,035 (không dùng đen/trắng thuần) và tương phản từ 10 lần trở lên.`
+      );
+    } else add(false, 'Step 2 · Primary ink', 'Bước 2 · Chữ chính', 'Missing heading inside .sheet.', 'Thiếu tiêu đề bên trong .sheet.');
+
+    // 4. Readable tinted muted ink
+    if (mutedFg && sheetBg) {
+      const [L, C] = mutedFg.oklch;
+      const cr = ratioLin(mutedFg.lin, sheetBg.lin);
+      const ok = isDark
+        ? (L >= 0.64 && L <= 0.84 && C >= 0.004 && C <= 0.035 && cr >= 4.5)
+        : (L >= 0.38 && L <= 0.56 && C >= 0.004 && C <= 0.035 && cr >= 4.5);
+      add(ok,
+        'Step 2 · Readable muted ink (--ink-muted)',
+        'Bước 2 · Chữ phụ dịu mà đạt chuẩn đọc (--ink-muted)',
+        `Measured L=${fmt(L*100,1)}%, C=${fmt(C,3)}, contrast ${fmt(cr,2)}:1. Need ${isDark ? 'L 64%–84%' : 'L 38%–56%'}, C 0.004–0.035, contrast >= 4.5:1 on .schedule-time.`,
+        `Đo được L=${fmt(L*100,1)}%, C=${fmt(C,3)}, tương phản ${fmt(cr,2)} lần. Cần ${isDark ? 'L 64%–84%' : 'L 38%–56%'}, C 0,004–0,035 và tương phản từ 4,5 lần trở lên trên .schedule-time.`
+      );
+    } else add(false, 'Step 2 · Muted ink', 'Bước 2 · Chữ phụ', 'Missing .schedule-time.', 'Thiếu phần tử .schedule-time.');
+
+    // 5. Primary CTA accent + contrast
+    if (btnBg && btnFg) {
+      const [L, C] = btnBg.oklch;
+      const cr = ratioLin(btnFg.lin, btnBg.lin);
+      const ok = C >= 0.08 && C <= 0.22 && cr >= 4.5;
+      add(ok,
+        'Step 3 · Strong primary button (--accent)',
+        'Bước 3 · Nút chính bằng màu nhấn (--accent)',
+        `Measured L=${fmt(L*100,1)}%, C=${fmt(C,3)}, text contrast ${fmt(cr,2)}:1. Need C 0.08–0.22 and contrast >= 4.5:1 on .btn-primary.`,
+        `Đo được L=${fmt(L*100,1)}%, C=${fmt(C,3)}, tương phản chữ ${fmt(cr,2)} lần. Cần C từ 0,08 đến 0,22 và tương phản chữ từ 4,5 lần trở lên trên .btn-primary.`
+      );
+    } else add(false, 'Step 3 · Primary button', 'Bước 3 · Nút chính', 'Missing .btn-primary.', 'Thiếu nút .btn-primary.');
+
+    // 6. Soft accent badge + progress fill same hue
+    if (badgeBg && badgeFg && btnBg && progBg) {
+      const [bL, bC, bH] = badgeBg.oklch;
+      const [, pC, pH] = progBg.oklch;
+      const [, , aH] = btnBg.oklch;
+      const dBadge = hueDiff(bH, aH);
+      const dProg = hueDiff(pH, aH);
+      const cr = ratioLin(badgeFg.lin, badgeBg.lin);
+      const softRange = isDark ? (bL >= 0.22 && bL <= 0.38 && bC >= 0.02 && bC <= 0.07) : (bL >= 0.86 && bL <= 0.96 && bC >= 0.015 && bC <= 0.06);
+      const ok = softRange && cr >= 4.5 && dBadge <= 25 && pC >= 0.08 && dProg <= 25;
+      add(ok,
+        'Step 4 · Soft accent pill and progress bar match base hue',
+        'Bước 4 · Nhãn nhấn nhạt và thanh tiến độ cùng góc màu',
+        `Badge L=${fmt(bL*100,1)}%, C=${fmt(bC,3)}, hue gap ${fmt(dBadge,0)}°, contrast ${fmt(cr,2)}:1; progress C=${fmt(pC,3)}. Keep both within 25° of .btn-primary.`,
+        `Nhãn L=${fmt(bL*100,1)}%, C=${fmt(bC,3)}, lệch góc ${fmt(dBadge,0)}°, tương phản ${fmt(cr,2)} lần; thanh tiến độ C=${fmt(pC,3)}. Giữ cả hai lệch không quá 25° so với .btn-primary.`
+      );
+    } else add(false, 'Step 4 · Soft accent', 'Bước 4 · Màu nhấn nhạt', 'Missing .badge or .progress-fill.', 'Thiếu .badge hoặc .progress-fill.');
+
+    // 7. Restraint: secondary button stays neutral
+    if (ghostBg && ghostFg) {
+      const [gL, gC] = ghostBg.oklch;
+      const [gfL] = ghostFg.oklch;
+      const ok = isDark
+        ? (gL >= 0.16 && gL <= 0.32 && gC <= 0.025 && gfL >= 0.80)
+        : (gL >= 0.90 && gC <= 0.025 && gfL <= 0.35);
+      add(ok,
+        'Step 4 · Accent restraint on secondary button (.btn-ghost)',
+        'Bước 4 · Dùng màu nhấn ít: nút phụ giữ trung tính (.btn-ghost)',
+        `Measured .btn-ghost bg L=${fmt(gL*100,1)}%, C=${fmt(gC,3)}, ink L=${fmt(gfL*100,1)}%. Keep secondary button neutral (C <= 0.025) with standard ink.`,
+        `Đo được .btn-ghost nền L=${fmt(gL*100,1)}%, C=${fmt(gC,3)}, chữ L=${fmt(gfL*100,1)}%. Cần giữ nút phụ trung tính (C tối đa 0,025) với chữ chuẩn.`
+      );
+    } else add(false, 'Step 4 · Secondary button', 'Bước 4 · Nút phụ', 'Missing .btn-ghost.', 'Thiếu nút .btn-ghost.');
+
+    // 8. Real computed dark mode palette check (forced prefers-color-scheme: dark probe, variable-name agnostic)
+    const hasDarkQuery = /@media[^{]*prefers-color-scheme\s*:\s*dark/i.test(rawCss);
+    if (hasDarkQuery && dk && dk.bodyBg && dk.sheetBg && dk.noteBg && dk.h1Fg && dk.mutedFg && dk.btnBg && dk.btnFg && dk.badgeBg && dk.badgeFg) {
+      const [dbL, dbC] = dk.bodyBg.oklch;
+      const [dsL, dsC] = dk.sheetBg.oklch;
+      const [dnL, dnC] = dk.noteBg.oklch;
+      const [dhL, dhC] = dk.h1Fg.oklch;
+      const [dmL, dmC] = dk.mutedFg.oklch;
+      const [, daC, daH] = dk.btnBg.oklch;
+      const [dpL, dpC, dpH] = dk.badgeBg.oklch;
+      const crH1 = ratioLin(dk.h1Fg.lin, dk.sheetBg.lin);
+      const crMuted = ratioLin(dk.mutedFg.lin, dk.sheetBg.lin);
+      const crBtn = ratioLin(dk.btnFg.lin, dk.btnBg.lin);
+      const crBadge = ratioLin(dk.badgeFg.lin, dk.badgeBg.lin);
+      const sameHue = btnBg ? hueDiff(daH, btnBg.oklch[2]) <= 25 : true;
+      const okBg = dbL >= 0.12 && dbL <= 0.24 && dbC >= 0.004 && dbC <= 0.025;
+      const okSheet = dsL >= 0.18 && dsL <= 0.30 && dsC <= 0.02 && dsL > dbL + 0.01;
+      const okNote = dnL >= 0.22 && dnL <= 0.36 && dnC >= 0.005 && dnC <= 0.028;
+      const okH1 = dhL >= 0.86 && dhL <= 0.98 && dhC >= 0.004 && dhC <= 0.035 && crH1 >= 10;
+      const okMuted = dmL >= 0.64 && dmL <= 0.84 && dmC >= 0.004 && dmC <= 0.035 && crMuted >= 4.5;
+      const okBtn = daC >= 0.08 && daC <= 0.22 && crBtn >= 4.5 && sameHue;
+      const okBadge = dpL >= 0.22 && dpL <= 0.38 && dpC >= 0.02 && dpC <= 0.07 && crBadge >= 4.5 && hueDiff(dpH, daH) <= 25;
+      const ok = okBg && okSheet && okNote && okH1 && okMuted && okBtn && okBadge;
+      const missesEn = [];
+      const missesVi = [];
+      if (!okBg) { missesEn.push('dark body'); missesVi.push('nền tối body'); }
+      if (!okSheet) { missesEn.push('dark .sheet'); missesVi.push('thẻ .sheet tối'); }
+      if (!okNote) { missesEn.push('dark .note'); missesVi.push('khung .note tối'); }
+      if (!okH1) { missesEn.push('dark primary ink'); missesVi.push('chữ chính tối'); }
+      if (!okMuted) { missesEn.push('dark muted ink'); missesVi.push('chữ phụ tối'); }
+      if (!okBtn) { missesEn.push('dark .btn-primary'); missesVi.push('nút .btn-primary tối'); }
+      if (!okBadge) { missesEn.push('dark .badge'); missesVi.push('nhãn .badge tối'); }
+      add(ok,
+        'Step 4 · Complete dark mode palette on the same hue',
+        'Bước 4 · Trọn bảng màu nền tối cùng góc màu',
+        ok
+          ? `Dark probe passed: body L=${fmt(dbL*100,1)}%, card L=${fmt(dsL*100,1)}%, heading ${fmt(crH1,1)}:1, muted ${fmt(crMuted,1)}:1, button ${fmt(crBtn,1)}:1.`
+          : `Dark probe measured body L=${fmt(dbL*100,1)}%, card L=${fmt(dsL*100,1)}%, heading ${fmt(crH1,1)}:1, button ${fmt(crBtn,1)}:1. Fix inside @media (prefers-color-scheme: dark): ${missesEn.join(', ')}.`,
+        ok
+          ? `Đo thật nền tối đạt: nền L=${fmt(dbL*100,1)}%, thẻ L=${fmt(dsL*100,1)}%, chữ chính ${fmt(crH1,1)} lần, chữ phụ ${fmt(crMuted,1)} lần, nút chính ${fmt(crBtn,1)} lần.`
+          : `Đo thật nền tối: nền L=${fmt(dbL*100,1)}%, thẻ L=${fmt(dsL*100,1)}%, chữ chính ${fmt(crH1,1)} lần, nút chính ${fmt(crBtn,1)} lần. Cần chỉnh trong @media (prefers-color-scheme: dark): ${missesVi.join(', ')}.`
+      );
+    } else {
+      add(false,
+        'Step 4 · Complete dark mode palette on the same hue',
+        'Bước 4 · Trọn bảng màu nền tối cùng góc màu',
+        'Add @media (prefers-color-scheme: dark) updating canvas, cards, note, inks, button, and badge on the same base hue.',
+        'Cần thêm khối @media (prefers-color-scheme: dark) cập nhật đủ nền, thẻ, ghi chú, chữ chính, chữ phụ, nút chính và nhãn theo cùng góc màu.'
+      );
+    }
+
+    const passed = results.filter((r) => r.ok).length;
+    $('#diem-cham').textContent = UX.t(`${passed} / ${results.length} passed`, `Đạt ${passed} / ${results.length}`);
+    $('#bang-cham').innerHTML = results.map((r) =>
+      `<li class="${r.ok ? '' : 'hong'}"><strong>${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Chưa đạt')} · ${UX.t(r.titleEn, r.titleVi)}</strong><br>${UX.t(r.msgEn, r.msgVi)}</li>`
+    ).join('');
+  }
+
+  $('#nut-cham').addEventListener('click', gradeNow);
+  $('#dan-loi-giai').addEventListener('click', () => loadSample('ttg-1-4-mau-tu-mot-goc/loi-giai.html', FALLBACK_SOL_CSS));
+  $('#dan-ban-xau').addEventListener('click', () => loadSample('ttg-1-4-mau-tu-mot-goc/xau.html', FALLBACK_BAD_CSS));
+  $('#r-op').addEventListener('input', () => {
+    const v = $('#r-op').value;
+    $('#val-op').textContent = `${v}%`;
+    $('#khung-ban').style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderKnobs();
+    renderFound();
+    if ($('#nhap-css').value.trim()) gradeNow();
+  });
+
+  renderKnobs();
+  renderFound();
+  loadSample('ttg-1-4-mau-tu-mot-goc/loi-giai.html', FALLBACK_SOL_CSS);
+})();
+</script>
+</body>
+</html>

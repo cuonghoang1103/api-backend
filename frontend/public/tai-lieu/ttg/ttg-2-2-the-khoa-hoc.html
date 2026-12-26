@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.2 — Mô phỏng thẻ khoá học</title>
+<meta name="tieu-de-en" content="2.2 — Course Card Lab">
+<meta name="tieu-de-vi" content="2.2 — Mô phỏng thẻ khoá học">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.thanh-phu{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;margin:0 0 var(--s4);font-size:var(--c1)}
+.thanh-phu a{color:var(--nhan);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s2);border-radius:8px}
+.thanh-phu a:hover{text-decoration:underline}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.nhom-nut.cach-duoi{margin-bottom:var(--s3)}
+.nhom-nut button{min-height:44px;padding:0 var(--s3);font-size:var(--c1)}
+.bo-keo{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:0 0 var(--s4)}
+.bo-keo label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.dong-nhan{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.dong-nhan .so{color:var(--chu)}
+.khung-xem{background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);margin:0 0 var(--s4)}
+.luoi-mau{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:stretch}
+
+/* Live course card preview inside playground */
+.pv-card{display:flex;flex-direction:column;background:var(--mat);color:var(--chu);text-decoration:none;box-shadow:inset 0 0 0 1px var(--ke),0 1px 2px rgba(26,31,28,.05),0 6px 16px -4px rgba(26,31,28,.06);transition:transform 160ms ease,box-shadow 160ms ease}
+.pv-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--nhan),0 2px 4px rgba(26,31,28,.06),0 12px 24px -6px rgba(26,31,28,.10)}
+.pv-cover{position:relative;overflow:hidden;background:var(--ma)}
+.pv-cover svg{display:block;width:100%;height:100%}
+.pv-body{display:flex;flex-direction:column;flex:1;min-width:0}
+.pv-title{margin:0 0 8px;line-height:1.4;font-weight:650;letter-spacing:-0.015em;color:var(--chu)}
+.pv-desc{margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--phu)}
+.pv-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:16px;font-size:13px;color:var(--phu)}
+.pv-pill{padding:2px 8px;border-radius:6px;background:var(--nhan-nen);color:var(--nhan);font-weight:600}
+.pv-prog{padding-top:12px;border-top:1px solid var(--ke)}
+.pv-prog.ghim{margin-top:auto}
+.pv-phead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px}
+.pv-track{height:6px;border-radius:999px;background:var(--ma);overflow:hidden}
+.pv-fill{height:100%;border-radius:999px;background:var(--nhan)}
+.ma-ket{margin:0;font-size:13px;line-height:1.55}
+.danh-sach-lech{margin:var(--s2) 0 0;padding-left:18px;font-size:var(--c1)}
+.danh-sach-lech li{margin-bottom:4px}
+
+/* Section 2: Ugly version bug hunt */
+.thanh-diem{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:space-between;align-items:center;margin:0 0 var(--s4)}
+[data-xau]{background:#f4f4f2;color:#1f2421;border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s5) var(--s4);margin:0 0 var(--s4)}
+[data-xau] .xau-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch}
+[data-xau] .xau-card{display:block;background:#ffffff;border-radius:20px;padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.30);color:#1f2421;cursor:pointer;position:relative}
+[data-xau] .xau-card-tight{padding:0;overflow:hidden}
+[data-xau] .xau-cover-1{height:224px;overflow:hidden;background:#1d352e}
+[data-xau] .xau-cover-2{height:144px;border-radius:20px;overflow:hidden;background:#1f2e3d}
+[data-xau] .xau-cover-1 svg,[data-xau] .xau-cover-2 svg{display:block;width:100%;height:100%}
+[data-xau] .xau-body-1{padding:6px 6px 8px}
+[data-xau] .xau-body-2{padding:14px 6px 8px}
+[data-xau] .xau-title-1{margin:0 0 6px;font-size:18px;line-height:1.4;font-weight:650}
+[data-xau] .xau-title-2{margin:0 0 6px;font-size:15px;line-height:1.45;font-weight:500;color:#363c38}
+[data-xau] .xau-desc{margin:0 0 12px;font-size:14px;line-height:1.5;color:#555e58}
+[data-xau] .xau-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;color:#adb3af}
+[data-xau] .xau-pill{padding:2px 8px;border-radius:6px;background:#f3e8ff;color:#7c3aed;font-weight:600}
+[data-xau] .xau-prog{padding-top:10px;border-top:1px solid #ecebe5}
+[data-xau] .xau-phead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+[data-xau] .xau-track{height:6px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+[data-xau] .xau-fill{height:100%;border-radius:999px;background:#22c55e}
+[data-xau] [data-loi],[data-xau] [data-vung]{cursor:pointer}
+[data-xau] [data-loi]:hover,[data-xau] [data-vung]:hover{outline:1px solid rgba(26,31,28,.24);outline-offset:2px}
+[data-xau] [data-loi].da-tim{outline:3px solid #0d634d;outline-offset:2px}
+[data-xau] [data-loi].goi-y{outline:3px dashed #a33b1f;outline-offset:3px}
+.ds-loi{display:grid;gap:var(--s2);margin:var(--s3) 0 0;padding:0;list-style:none}
+.ds-loi li{padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;font-size:var(--c1);background:var(--nen)}
+
+/* Section 3: Self-grader and overlay */
+textarea{width:100%;min-height:190px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical}
+.nhan-o{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);margin-bottom:var(--s3)}
+.nhan-dat{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:650;background:var(--nhan-nen);color:var(--nhan)}
+.nhan-truot{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:650;background:var(--canh-nen);color:var(--canh)}
+.khung-an{position:absolute;left:-9999px;top:0;width:1120px;height:900px;border:0;visibility:hidden}
+.khung-chong-boc{overflow-x:auto;padding-bottom:var(--s2)}
+.khung-chong{position:relative;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--nen);height:540px;margin:0 auto}
+.khung-chong iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.chong-dk{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:end;margin:var(--s4) 0 var(--s3)}
+.chong-dk label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu);min-width:210px}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-2-2-the-khoa-hoc"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>2.2 — Rebuilding a course card</span><span data-vi>2.2 — Dựng lại thẻ khoá học</span></h1>
+<p class="phu"><span data-en>Adjust real parameters, hunt all seven mistakes in the rough draft, then paste your own HTML and CSS to measure and overlay against the target.</span><span data-vi>Kéo thử các thông số thật, tìm đủ bảy lỗi trong bản xấu, rồi dán HTML và CSS tự gõ để đo và chồng hình với mẫu.</span></p>
+
+<nav class="thanh-phu" aria-label="Lab sections and files">
+  <a href="#keo-thu"><span data-en>1. Playground</span><span data-vi>1. Kéo thử</span></a>
+  <a href="#tim-loi"><span data-en>2. Spot 7 mistakes</span><span data-vi>2. Tìm 7 lỗi</span></a>
+  <a href="#tu-cham"><span data-en>3. Self-grader</span><span data-vi>3. Tự chấm</span></a>
+  <a href="ttg-2-2-the-khoa-hoc/mau.html" target="_blank" rel="noopener"><span data-en>Open sample</span><span data-vi>Mở mẫu</span></a>
+  <a href="ttg-2-2-the-khoa-hoc/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter</span><span data-vi>Mở tệp bắt đầu</span></a>
+  <a href="ttg-2-2-the-khoa-hoc/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly draft</span><span data-vi>Mở bản xấu</span></a>
+  <a href="ttg-2-2-the-khoa-hoc/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution</span><span data-vi>Mở lời giải</span></a>
+</nav>
+
+<section id="keo-thu" class="san">
+  <h2><span data-en>1. Pull the levers</span><span data-vi>1. Kéo thử thông số</span></h2>
+  <p class="phu"><span data-en>Two cards share one row with uneven Vietnamese copy lengths (including stacked diacritics). Watch how outer radius, cover radius, aspect ratio, clamping, and bottom pinning react together.</span><span data-vi>Hai thẻ đứng cạnh nhau trên cùng một hàng với độ dài chữ tiếng Việt khác hẳn nhau. Kéo để thấy bo góc ngoài, bo góc trong, tỉ lệ ảnh, cắt dòng và ghim đáy tác động lẫn nhau ra sao.</span></p>
+
+  <div class="bo-keo">
+    <label>
+      <span class="dong-nhan"><span><span data-en>Outer radius</span><span data-vi>Bo góc ngoài</span></span><span class="so" id="v-rout">16 px</span></span>
+      <input id="r-out" type="range" min="0" max="28" step="1" value="16">
+    </label>
+    <label>
+      <span class="dong-nhan"><span><span data-en>Card inset padding</span><span data-vi>Đệm ngoài thẻ</span></span><span class="so" id="v-pout">8 px</span></span>
+      <input id="p-out" type="range" min="0" max="20" step="1" value="8">
+    </label>
+    <label>
+      <span class="dong-nhan"><span><span data-en>Cover inner radius</span><span data-vi>Bo góc trong ảnh</span></span><span class="so" id="v-rin">8 px</span></span>
+      <input id="r-in" type="range" min="0" max="28" step="1" value="8">
+    </label>
+    <label>
+      <span class="dong-nhan"><span><span data-en>Title size</span><span data-vi>Cỡ chữ tiêu đề</span></span><span class="so" id="v-title">18 px</span></span>
+      <input id="fs-title" type="range" min="14" max="24" step="1" value="18">
+    </label>
+    <label>
+      <span class="dong-nhan"><span><span data-en>Body extra side pad</span><span data-vi>Đệm ngang thêm thân</span></span><span class="so" id="v-pbody">8 px</span></span>
+      <input id="p-body" type="range" min="0" max="20" step="2" value="8">
+    </label>
+  </div>
+
+  <div class="dieu-khien">
+    <div>
+      <p class="phu"><span data-en>Cover ratio</span><span data-vi>Tỉ lệ ảnh bìa</span></p>
+      <div class="nhom-nut" id="ratio-group">
+        <button type="button" data-ratio="16/9" aria-pressed="true">16 / 9</button>
+        <button type="button" data-ratio="4/3" aria-pressed="false">4 / 3</button>
+        <button type="button" data-ratio="1/1" aria-pressed="false">1 / 1</button>
+        <button type="button" data-ratio="21/9" aria-pressed="false">21 / 9</button>
+      </div>
+    </div>
+    <div>
+      <p class="phu"><span data-en>Text length &amp; alignment</span><span data-vi>Độ dài chữ &amp; căn đáy</span></p>
+      <div class="nhom-nut">
+        <button type="button" id="btn-concentric" aria-pressed="false"><span data-en>Match concentric</span><span data-vi>Khớp đồng tâm</span></button>
+        <button type="button" id="btn-clamp" aria-pressed="true"><span data-en>Clamp 2 lines</span><span data-vi>Cắt 2 dòng</span></button>
+        <button type="button" id="btn-pin" aria-pressed="true"><span data-en>Pin progress</span><span data-vi>Ghim tiến độ</span></button>
+        <button type="button" id="btn-copy-len" aria-pressed="false"><span data-en>Stress long text</span><span data-vi>Thử chữ siêu dài</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="khung-xem">
+    <div class="luoi-mau" id="pv-grid">
+      <a class="pv-card" id="pv-card-1" href="#keo-thu">
+        <div class="pv-cover" id="pv-cover-1">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="640" height="360" fill="#1d352e"/>
+            <rect x="64" y="56" width="236" height="248" rx="14" fill="#f4f1e8"/>
+            <text x="96" y="198" fill="#1d352e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="112" font-weight="700" letter-spacing="-4">Aa</text>
+            <rect x="336" y="128" width="196" height="18" rx="5" fill="#f4f1e8" fill-opacity="0.88"/>
+            <rect x="336" y="164" width="224" height="12" rx="4" fill="#f4f1e8" fill-opacity="0.34"/>
+            <line x1="336" y1="242" x2="512" y2="242" stroke="#7ad9b7" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="pv-body" id="pv-body-1">
+          <h3 class="pv-title pv-clamp" id="pv-title-1">Chữ viết và khoảng trống</h3>
+          <p class="pv-desc pv-clamp" id="pv-desc-1">Thiết lập thang cỡ chữ dễ đọc và nhịp đệm 4/8.</p>
+          <div class="pv-meta">
+            <span class="pv-pill">Chương 1</span>
+            <span>6 bài học · 3g 20p</span>
+          </div>
+          <div class="pv-prog ghim" id="pv-prog-1">
+            <div class="pv-phead"><span class="phu">4 / 6 bài</span><span class="so">67%</span></div>
+            <div class="pv-track"><div class="pv-fill" id="pv-fill-1"></div></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="pv-card" id="pv-card-2" href="#keo-thu">
+        <div class="pv-cover" id="pv-cover-2">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="640" height="360" fill="#1f2e3d"/>
+            <rect x="84" y="48" width="272" height="264" rx="40" fill="none" stroke="#f4f1e8" stroke-width="3"/>
+            <rect x="108" y="72" width="224" height="132" rx="16" fill="#f4f1e8" fill-opacity="0.12" stroke="#e7b964" stroke-width="3"/>
+            <circle cx="124" cy="88" r="6" fill="#e7b964"/>
+            <rect x="392" y="96" width="164" height="64" rx="12" fill="#f4f1e8" fill-opacity="0.1"/>
+            <rect x="392" y="184" width="164" height="80" rx="12" fill="#f4f1e8" fill-opacity="0.1"/>
+          </svg>
+        </div>
+        <div class="pv-body" id="pv-body-2">
+          <h3 class="pv-title pv-clamp" id="pv-title-2">Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài</h3>
+          <p class="pv-desc pv-clamp" id="pv-desc-2">Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết mã để mọi chi tiết đứng vững trên cả điện thoại lẫn màn hình rộng.</p>
+          <div class="pv-meta">
+            <span class="pv-pill">Chương 2</span>
+            <span>6 bài học · 5g 10p</span>
+          </div>
+          <div class="pv-prog ghim" id="pv-prog-2">
+            <div class="pv-phead"><span class="phu">2 / 6 bài</span><span class="so">33%</span></div>
+            <div class="pv-track"><div class="pv-fill" id="pv-fill-2"></div></div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="hai">
+    <pre class="ma-ket"><code id="css-out"></code></pre>
+    <div>
+      <div class="nhom-nut cach-duoi">
+        <button type="button" class="chinh" id="btn-copy-css"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+        <button type="button" id="btn-reset-pv"><span data-en>Reset to sample</span><span data-vi>Về mẫu</span></button>
+      </div>
+      <div id="pv-diff" class="ket" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tim-loi" class="san">
+  <h2><span data-en>2. Spot the 7 mistakes</span><span data-vi>2. Tìm 7 lỗi trong bản xấu</span></h2>
+  <p class="phu"><span data-en>Click (or Tab and press Enter on) the parts that look off. Each real defect comes from a common first-draft mistake.</span><span data-vi>Bấm (hoặc bấm Tab rồi Enter) vào chỗ bạn thấy sai. Bảy lỗi đều là lỗi thật người mới rất hay mắc khi tự dựng thẻ.</span></p>
+
+  <div class="thanh-diem">
+    <p class="so" id="dem-loi" aria-live="polite">0 / 7</p>
+    <div class="nhom-nut">
+      <button type="button" id="btn-goi-y"><span data-en>Hint (highlight area)</span><span data-vi>Gợi ý khoanh vùng</span></button>
+      <button type="button" id="btn-reset-loi"><span data-en>Reset hunt</span><span data-vi>Làm lại</span></button>
+    </div>
+  </div>
+
+  <div data-xau>
+    <div class="xau-grid">
+      <div class="xau-card xau-card-tight" data-loi="5" data-k="c1-shell" tabindex="0" role="button">
+        <div class="xau-cover-1" data-loi="1" data-k="c1-cover" tabindex="0" role="button">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="640" height="360" fill="#1d352e"/>
+            <rect x="64" y="56" width="236" height="248" rx="14" fill="#f4f1e8"/>
+            <text x="96" y="198" fill="#1d352e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="112" font-weight="700" letter-spacing="-4">Aa</text>
+            <rect x="336" y="132" width="196" height="18" rx="5" fill="#f4f1e8" fill-opacity="0.88"/>
+            <circle cx="480" cy="245" r="36" fill="#7ad9b7" fill-opacity="0.45"/>
+          </svg>
+        </div>
+        <div class="xau-body-1" data-loi="3" data-k="c1-body" tabindex="0" role="button">
+          <div class="xau-title-1" data-vung="ok" data-k="c1-title" tabindex="0" role="button">Chữ viết và khoảng trống</div>
+          <p class="xau-desc" data-vung="ok" data-k="c1-desc" tabindex="0" role="button">Thiết lập cỡ chữ dễ đọc và nhịp đệm 4/8.</p>
+          <div class="xau-meta" data-loi="6" data-k="c1-meta" tabindex="0" role="button">
+            <span class="xau-pill">Chương 1</span>
+            <span>6 bài học · 3g 20p</span>
+          </div>
+          <div class="xau-prog" data-loi="4" data-k="c1-prog" tabindex="0" role="button">
+            <div class="xau-phead"><span>4 / 6 bài</span><span>67%</span></div>
+            <div class="xau-track"><div class="xau-fill" id="xau-fill-1"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="xau-card" data-loi="5" data-k="c2-shell" tabindex="0" role="button">
+        <div class="xau-cover-2" data-loi="2" data-k="c2-cover" tabindex="0" role="button">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="640" height="360" fill="#1f2e3d"/>
+            <rect x="84" y="48" width="272" height="264" rx="40" fill="none" stroke="#f4f1e8" stroke-width="3"/>
+            <rect x="116" y="80" width="208" height="128" rx="16" fill="#f4f1e8" fill-opacity="0.12" stroke="#e7b964" stroke-width="3"/>
+            <rect x="400" y="96" width="164" height="64" rx="12" fill="#f4f1e8" fill-opacity="0.1"/>
+          </svg>
+        </div>
+        <div class="xau-body-2" data-vung="ok" data-k="c2-body" tabindex="0" role="button">
+          <div class="xau-title-2" data-loi="7" data-k="c2-title" tabindex="0" role="button">Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài</div>
+          <p class="xau-desc" data-loi="4" data-k="c2-desc" tabindex="0" role="button">Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết từng dòng mã cho đến khi mọi chi tiết đứng vững trên cả màn hình điện thoại hẹp lẫn máy tính để bàn rộng mà không làm xô lệch hàng lưới hay vỡ bố cục.</p>
+          <div class="xau-meta" data-loi="6" data-k="c2-meta" tabindex="0" role="button">
+            <span class="xau-pill">Chương 2</span>
+            <span>6 bài học · 5g 10p</span>
+          </div>
+          <div class="xau-prog" data-vung="ok" data-k="c2-prog" tabindex="0" role="button">
+            <div class="xau-phead"><span>2 / 6 bài</span><span>33%</span></div>
+            <div class="xau-track"><div class="xau-fill" id="xau-fill-2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loi-thong-bao" class="ket luu-y" aria-live="polite">
+    <span data-en>Click any suspicious detail on the two cards above to inspect it.</span>
+    <span data-vi>Bấm vào bất kỳ chi tiết nào bạn thấy chưa ổn trên hai thẻ phía trên để kiểm tra.</span>
+  </div>
+  <ul class="ds-loi" id="ds-loi-tim"></ul>
+</section>
+
+<section id="tu-cham" class="san">
+  <h2><span data-en>3. Self-grader &amp; overlay check</span><span data-vi>3. Tự chấm &amp; chồng hình</span></h2>
+  <p class="phu"><span data-en>Paste your own HTML and CSS below (or paste one complete HTML file into the HTML box). Your code runs in a script-free sandboxed iframe and is measured with real DOM geometry and WCAG contrast math.</span><span data-vi>Dán HTML và CSS bạn tự gõ vào hai ô dưới (hoặc dán nguyên cả tệp HTML vào ô HTML). Mã chạy trong iframe cô lập không có script và được đo thật bằng kích thước DOM cùng công thức tương phản WCAG.</span></p>
+
+  <div class="nhom-nut cach-duoi" id="cham-actions">
+    <button type="button" class="chinh" id="btn-cham"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="btn-dan-mau"><span data-en>Paste sample solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button type="button" id="btn-dan-xau"><span data-en>Paste ugly draft</span><span data-vi>Dán bản xấu</span></button>
+    <button type="button" id="btn-xoa-ma"><span data-en>Clear</span><span data-vi>Xoá</span></button>
+  </div>
+
+  <div class="hai">
+    <label class="nhan-o">
+      <span><span data-en>Your HTML (cards markup or full file)</span><span data-vi>HTML của bạn (phần thẻ hoặc cả tệp)</span></span>
+      <textarea id="in-html" spellcheck="false" placeholder="<section class=&quot;course-grid&quot;>...</section>"></textarea>
+    </label>
+    <label class="nhan-o">
+      <span><span data-en>Your CSS</span><span data-vi>CSS của bạn</span></span>
+      <textarea id="in-css" spellcheck="false" placeholder=".card-link { border-radius: 16px; padding: 8px; ... }"></textarea>
+    </label>
+  </div>
+
+  <div id="cham-tong" class="ket luu-y" aria-live="polite">
+    <span data-en>Paste your code or test the grader with the sample solution and ugly draft buttons.</span>
+    <span data-vi>Dán mã của bạn hoặc bấm thử hai nút Dán lời giải mẫu và Dán bản xấu để xem máy chấm hoạt động.</span>
+  </div>
+
+  <div class="cuon">
+    <table>
+      <thead>
+        <tr>
+          <th><span data-en>Criterion</span><span data-vi>Tiêu chí</span></th>
+          <th><span data-en>Measured</span><span data-vi>Đo được</span></th>
+          <th><span data-en>Target</span><span data-vi>Cần đạt</span></th>
+          <th><span data-en>Status</span><span data-vi>Kết quả</span></th>
+          <th><span data-en>Where to fix</span><span data-vi>Sửa ở đâu</span></th>
+        </tr>
+      </thead>
+      <tbody id="bang-cham"></tbody>
+    </table>
+  </div>
+
+  <h3><span data-en>Overlay comparison</span><span data-vi>Chồng hình với mẫu</span></h3>
+  <p class="phu"><span data-en>Slide opacity to spot 1–2 px shifts in cover ratio, corners, padding, and bottom progress alignment against mau.html.</span><span data-vi>Kéo thanh độ trong suốt để soi độ lệch 1–2 px ở tỉ lệ ảnh, bo góc, đệm và đường thẳng hàng của thanh tiến độ so với mau.html.</span></p>
+
+  <div class="chong-dk">
+    <label>
+      <span class="dong-nhan"><span><span data-en>Top layer opacity</span><span data-vi>Độ rõ lớp trên</span></span><span class="so" id="v-op">0.50</span></span>
+      <input id="sl-op" type="range" min="0" max="100" step="5" value="50">
+    </label>
+    <div class="nhom-nut">
+      <button type="button" id="w-720" aria-pressed="true">720 px</button>
+      <button type="button" id="w-390" aria-pressed="false">390 px</button>
+      <button type="button" id="btn-swap" aria-pressed="false"><span data-en>Swap top layer</span><span data-vi>Đổi lớp trên</span></button>
+    </div>
+  </div>
+
+  <div class="khung-chong-boc">
+    <div class="khung-chong" id="khung-chong">
+      <iframe id="frame-mau" sandbox="allow-same-origin" title="Sample target"></iframe>
+      <iframe id="frame-ban" sandbox="allow-same-origin" title="Your submission overlay"></iframe>
+    </div>
+  </div>
+
+  <iframe id="frame-do" class="khung-an" sandbox="allow-same-origin" title="Hidden desktop measurement frame"></iframe>
+  <iframe id="frame-do-390" class="khung-an" sandbox="allow-same-origin" title="Hidden 390px overflow measurement frame"></iframe>
+  <iframe id="frame-do-dark" class="khung-an" sandbox="allow-same-origin" title="Hidden alternate theme measurement frame"></iframe>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  function fmt(n, digits = 0) {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return new Intl.NumberFormat(loc, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+  }
+
+  /* =========================================================
+     SECTION 1: LIVE PLAYGROUND
+     ========================================================= */
+  const SAMPLE = { rOut: 16, pOut: 8, rIn: 8, fsTitle: 18, pBody: 8, ratio: '16/9', clamp: true, pin: true, stress: false };
+  const state = { ...SAMPLE };
+
+  $('#pv-fill-1').style.width = '67%';
+  $('#pv-fill-2').style.width = '33%';
+  $('#xau-fill-1').style.width = '67%';
+  $('#xau-fill-2').style.width = '33%';
+
+  function renderPlayground() {
+    $('#v-rout').textContent = fmt(state.rOut) + ' px';
+    $('#v-pout').textContent = fmt(state.pOut) + ' px';
+    $('#v-rin').textContent = fmt(state.rIn) + ' px';
+    $('#v-title').textContent = fmt(state.fsTitle) + ' px';
+    $('#v-pbody').textContent = fmt(state.pBody) + ' px';
+
+    [$('#pv-card-1'), $('#pv-card-2')].forEach((c) => {
+      c.style.borderRadius = state.rOut + 'px';
+      c.style.padding = state.pOut + 'px';
+    });
+    [$('#pv-cover-1'), $('#pv-cover-2')].forEach((cv) => {
+      cv.style.borderRadius = state.rIn + 'px';
+      cv.style.aspectRatio = state.ratio.replace('/', ' / ');
+    });
+    [$('#pv-body-1'), $('#pv-body-2')].forEach((b) => {
+      b.style.padding = `16px ${state.pBody}px 8px`;
+    });
+    [$('#pv-title-1'), $('#pv-title-2')].forEach((t) => {
+      t.style.fontSize = state.fsTitle + 'px';
+      t.classList.toggle('pv-clamp', state.clamp);
+    });
+    [$('#pv-desc-1'), $('#pv-desc-2')].forEach((d) => {
+      d.classList.toggle('pv-clamp', state.clamp);
+    });
+    [$('#pv-prog-1'), $('#pv-prog-2')].forEach((p) => {
+      p.classList.toggle('ghim', state.pin);
+    });
+
+    if (state.stress) {
+      $('#pv-title-2').textContent = 'Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài, giữ vững độ sắc nét của dấu tiếng Việt trên mọi cỡ màn hình';
+      $('#pv-desc-2').textContent = 'Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết từng dòng mã để chữ có dấu chồng như ế, ộ, ữ vẫn thoáng mắt trên điện thoại hẹp, máy tính bảng lẫn màn hình máy tính rộng mà không xô lệch hàng lưới.';
+    } else {
+      $('#pv-title-2').textContent = 'Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài';
+      $('#pv-desc-2').textContent = 'Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết mã để mọi chi tiết đứng vững trên cả điện thoại lẫn màn hình rộng.';
+    }
+
+    const ratioPretty = state.ratio.replace('/', ' / ');
+    const clampLines = state.clamp
+      ? '  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;'
+      : '  /* unclamped */';
+    const pinLine = state.pin ? '  margin-top: auto;' : '  margin-top: 0;';
+
+    $('#css-out').textContent =
+`.card-link {
+  border-radius: ${state.rOut}px;
+  padding: ${state.pOut}px;
+}
+.card-cover {
+  aspect-ratio: ${ratioPretty};
+  border-radius: ${state.rIn}px;
+}
+.card-body {
+  padding: 16px ${state.pBody}px 8px;
+}
+.card-title {
+  font-size: ${state.fsTitle}px;
+${clampLines}
+}
+.card-desc {
+${clampLines}
+}
+.card-progress {
+${pinLine}
+}`;
+
+    const diffs = [];
+    const targetInner = Math.max(0, state.rOut - state.pOut);
+    if (state.rOut !== SAMPLE.rOut) {
+      const d = state.rOut - SAMPLE.rOut;
+      diffs.push(UX.t(
+        `Outer radius: ${fmt(state.rOut)} px (${d > 0 ? '+' : ''}${fmt(d)} px vs sample ${fmt(SAMPLE.rOut)} px)`,
+        `Bo góc ngoài: ${fmt(state.rOut)} px (${d > 0 ? '+' : ''}${fmt(d)} px so với mẫu ${fmt(SAMPLE.rOut)} px)`
+      ));
+    }
+    if (state.pOut !== SAMPLE.pOut) {
+      const d = state.pOut - SAMPLE.pOut;
+      diffs.push(UX.t(
+        `Card padding: ${fmt(state.pOut)} px (${d > 0 ? '+' : ''}${fmt(d)} px vs sample ${fmt(SAMPLE.pOut)} px)`,
+        `Đệm ngoài thẻ: ${fmt(state.pOut)} px (${d > 0 ? '+' : ''}${fmt(d)} px so với mẫu ${fmt(SAMPLE.pOut)} px)`
+      ));
+    }
+    if (state.rIn !== SAMPLE.rIn) {
+      const d = state.rIn - SAMPLE.rIn;
+      diffs.push(UX.t(
+        `Inner cover radius: ${fmt(state.rIn)} px (${d > 0 ? '+' : ''}${fmt(d)} px vs sample ${fmt(SAMPLE.rIn)} px)`,
+        `Bo góc trong ảnh: ${fmt(state.rIn)} px (${d > 0 ? '+' : ''}${fmt(d)} px so với mẫu ${fmt(SAMPLE.rIn)} px)`
+      ));
+    }
+    if (state.fsTitle !== SAMPLE.fsTitle) {
+      const d = state.fsTitle - SAMPLE.fsTitle;
+      diffs.push(UX.t(
+        `Title size: ${fmt(state.fsTitle)} px (${d > 0 ? '+' : ''}${fmt(d)} px vs sample ${fmt(SAMPLE.fsTitle)} px)`,
+        `Cỡ tiêu đề: ${fmt(state.fsTitle)} px (${d > 0 ? '+' : ''}${fmt(d)} px so với mẫu ${fmt(SAMPLE.fsTitle)} px)`
+      ));
+    }
+    if (state.pBody !== SAMPLE.pBody) {
+      const total = state.pOut + state.pBody;
+      const d = state.pBody - SAMPLE.pBody;
+      diffs.push(UX.t(
+        `Body side padding: ${fmt(state.pBody)} px (${d > 0 ? '+' : ''}${fmt(d)} px; total edge inset ${fmt(total)} px)`,
+        `Đệm ngang thân: ${fmt(state.pBody)} px (${d > 0 ? '+' : ''}${fmt(d)} px; tổng lùi mép ${fmt(total)} px)`
+      ));
+    }
+    if (state.ratio !== SAMPLE.ratio) {
+      const [rw, rh] = state.ratio.split('/').map(Number);
+      diffs.push(UX.t(
+        `Cover ratio: ${ratioPretty} (${fmt(rw / rh, 2)} vs sample 16 / 9 = ${fmt(16 / 9, 2)})`,
+        `Tỉ lệ ảnh: ${ratioPretty} (${fmt(rw / rh, 2)} so với mẫu 16 / 9 = ${fmt(16 / 9, 2)})`
+      ));
+    }
+    if (!state.clamp) {
+      diffs.push(UX.t('Line clamp is off: long copy stretches card height unevenly.', 'Đang tắt cắt 2 dòng: chữ dài kéo phình chiều cao thẻ.'));
+    }
+    if (!state.pin) {
+      diffs.push(UX.t('Progress pinning is off: progress bars no longer line up across the row.', 'Đang tắt ghim tiến độ: thanh tiến độ hai thẻ lệch hàng nhau.'));
+    }
+
+    const box = $('#pv-diff');
+    const concWarn = state.rIn !== targetInner
+      ? `<p class="phu">${UX.t(
+          `Not concentric: inner radius is ${fmt(state.rIn)} px, while outer ${fmt(state.rOut)} px minus ${fmt(state.pOut)} px padding calls for ${fmt(targetInner)} px.`,
+          `Chưa đồng tâm: bo góc trong đang là ${fmt(state.rIn)} px, cần ${fmt(targetInner)} px để khớp bo ngoài ${fmt(state.rOut)} px trừ đệm ${fmt(state.pOut)} px.`
+        )}</p>`
+      : '';
+    if (diffs.length === 0) {
+      box.className = 'ket';
+      box.innerHTML = UX.t(
+        `Matches the sample exactly: outer ${fmt(16)} px - padding ${fmt(8)} px = inner ${fmt(8)} px, ratio ${fmt(16 / 9, 2)}, total text inset ${fmt(16)} px.`,
+        `Đang khớp đúng mẫu: bo ngoài ${fmt(16)} px - đệm ${fmt(8)} px = bo trong ${fmt(8)} px, tỉ lệ ${fmt(16 / 9, 2)}, tổng lùi chữ ${fmt(16)} px.`
+      );
+    } else {
+      box.className = 'ket luu-y';
+      const head = UX.t(`${fmt(diffs.length)} setting(s) differ from the sample:`, `Có ${fmt(diffs.length)} thông số đang lệch mẫu:`);
+      box.innerHTML = `<strong>${head}</strong><ul class="danh-sach-lech">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>${concWarn}`;
+    }
+  }
+
+  $('#r-out').addEventListener('input', (e) => { state.rOut = Number(e.target.value); renderPlayground(); });
+  $('#p-out').addEventListener('input', (e) => { state.pOut = Number(e.target.value); renderPlayground(); });
+  $('#r-in').addEventListener('input', (e) => { state.rIn = Number(e.target.value); renderPlayground(); });
+  $('#fs-title').addEventListener('input', (e) => { state.fsTitle = Number(e.target.value); renderPlayground(); });
+  $('#p-body').addEventListener('input', (e) => { state.pBody = Number(e.target.value); renderPlayground(); });
+
+  $$('#ratio-group button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.ratio = btn.dataset.ratio;
+      $$('#ratio-group button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderPlayground();
+    });
+  });
+
+  $('#btn-concentric').addEventListener('click', () => {
+    state.rIn = Math.max(0, state.rOut - state.pOut);
+    $('#r-in').value = String(state.rIn);
+    renderPlayground();
+  });
+
+  $('#btn-clamp').addEventListener('click', (e) => {
+    state.clamp = !state.clamp;
+    e.currentTarget.setAttribute('aria-pressed', String(state.clamp));
+    renderPlayground();
+  });
+
+  $('#btn-pin').addEventListener('click', (e) => {
+    state.pin = !state.pin;
+    e.currentTarget.setAttribute('aria-pressed', String(state.pin));
+    renderPlayground();
+  });
+
+  $('#btn-copy-len').addEventListener('click', (e) => {
+    state.stress = !state.stress;
+    e.currentTarget.setAttribute('aria-pressed', String(state.stress));
+    renderPlayground();
+  });
+
+  $('#btn-reset-pv').addEventListener('click', () => {
+    Object.assign(state, SAMPLE);
+    $('#r-out').value = String(SAMPLE.rOut);
+    $('#p-out').value = String(SAMPLE.pOut);
+    $('#r-in').value = String(SAMPLE.rIn);
+    $('#fs-title').value = String(SAMPLE.fsTitle);
+    $('#p-body').value = String(SAMPLE.pBody);
+    $$('#ratio-group button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ratio === SAMPLE.ratio)));
+    $('#btn-clamp').setAttribute('aria-pressed', 'true');
+    $('#btn-pin').setAttribute('aria-pressed', 'true');
+    $('#btn-copy-len').setAttribute('aria-pressed', 'false');
+    renderPlayground();
+  });
+
+  $('#btn-copy-css').addEventListener('click', async () => {
+    const text = $('#css-out').textContent;
+    const btn = $('#btn-copy-css');
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {}
+    if (!ok) {
+      try {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        ok = document.execCommand('copy');
+        tmp.remove();
+      } catch {}
+    }
+    const old = btn.innerHTML;
+    btn.textContent = ok ? UX.t('Copied', 'Đã chép') : UX.t('Copy failed', 'Không chép được');
+    setTimeout(() => { btn.innerHTML = old; }, 1400);
+  });
+
+  /* =========================================================
+     SECTION 2: SPOT THE 7 MISTAKES
+     ========================================================= */
+  const REGION_LABELS = {
+    'c1-shell': { en: 'Card 1 shell', vi: 'Vỏ thẻ 1' },
+    'c1-cover': { en: 'Card 1 cover', vi: 'Ảnh bìa thẻ 1' },
+    'c1-body': { en: 'Card 1 body area', vi: 'Vùng thân thẻ 1' },
+    'c1-title': { en: 'Card 1 title', vi: 'Tiêu đề thẻ 1' },
+    'c1-desc': { en: 'Card 1 description', vi: 'Mô tả thẻ 1' },
+    'c1-meta': { en: 'Card 1 metadata', vi: 'Thông tin phụ thẻ 1' },
+    'c1-prog': { en: 'Card 1 progress block', vi: 'Khối tiến độ thẻ 1' },
+    'c2-shell': { en: 'Card 2 shell', vi: 'Vỏ thẻ 2' },
+    'c2-cover': { en: 'Card 2 cover', vi: 'Ảnh bìa thẻ 2' },
+    'c2-body': { en: 'Card 2 body area', vi: 'Vùng thân thẻ 2' },
+    'c2-title': { en: 'Card 2 title', vi: 'Tiêu đề thẻ 2' },
+    'c2-desc': { en: 'Card 2 description', vi: 'Mô tả thẻ 2' },
+    'c2-meta': { en: 'Card 2 metadata', vi: 'Thông tin phụ thẻ 2' },
+    'c2-prog': { en: 'Card 2 progress block', vi: 'Khối tiến độ thẻ 2' }
+  };
+
+  const BUGS = {
+    1: {
+      en: { name: '1. Distorted cover aspect ratio', why: 'Card 1 forces height: 224px with preserveAspectRatio="none" while Card 2 is 144px tall, warping circles into ovals and breaking the top rhythm.', fix: 'Use aspect-ratio: 16 / 9 and overflow: hidden on .card-cover; use preserveAspectRatio="xMidYMid slice" for inline SVG and object-fit: cover for raster images.' },
+      vi: { name: '1. Sai tỉ lệ ảnh bìa', why: 'Thẻ 1 ép chiều cao 224px kèm preserveAspectRatio="none" trong khi thẻ 2 cao 144px, làm hình tròn bị kéo méo thành bầu dục và hai ảnh bìa lệch hàng nhau.', fix: 'Đặt aspect-ratio: 16 / 9 và overflow: hidden trên .card-cover; dùng preserveAspectRatio="xMidYMid slice" cho SVG nội tuyến và object-fit: cover cho thẻ img.' }
+    },
+    2: {
+      en: { name: '2. Inner radius equals outer radius', why: 'The card has border-radius: 20px and padding: 12px, yet the cover also uses border-radius: 20px, so the diagonal corner gap widens to about 17px instead of staying 12px.', fix: 'Subtract outer padding from outer radius (inner = outer - padding, e.g., 16px - 8px = 8px).' },
+      vi: { name: '2. Bo góc trong bằng bo góc ngoài', why: 'Thẻ ngoài bo 20px và đệm 12px nhưng ảnh bên trong cũng bo 20px, khiến khoảng hở dọc góc chéo 45 độ phình rộng tới gần 17px thay vì đều 12px như cạnh thẳng.', fix: 'Lấy bo góc ngoài trừ đi phần đệm (bo trong = bo ngoài - đệm, ví dụ 16px - 8px = 8px).' }
+    },
+    3: {
+      en: { name: '3. Text jammed against the card edge', why: 'Card 1 has zero outer padding and only 6px of body padding, so the title and description collide with the border and feel unfinished.', fix: 'Keep a steady 16px total inset from the outer card edges using the 4/8 spacing scale.' },
+      vi: { name: '3. Chữ sát mép thẻ', why: 'Thẻ 1 không có đệm ngoài và thân chỉ đệm 6px, khiến tiêu đề và mô tả gần như dính vào cạnh thẻ, rất bí mắt.', fix: 'Giữ tổng khoảng lùi từ mép thẻ tới chữ ít nhất 16px theo thang 4/8.' }
+    },
+    4: {
+      en: { name: '4. Unaligned progress bars across uneven copy', why: 'Card 2 leaves its summary unclamped, while Card 1 has short text and no margin-top: auto on .card-progress, leaving dead white space underneath and misaligning the progress bars.', fix: 'Clamp title and description to 2 lines, make .card-body a flex column (flex: 1), and add margin-top: auto to .card-progress.' },
+      vi: { name: '4. Thanh tiến độ lệch hàng khi chữ dài ngắn khác nhau', why: 'Mô tả thẻ 2 không cắt dòng, còn khối tiến độ thẻ 1 không có margin-top: auto nên bị kéo lên cao, bỏ lại khoảng trắng thừa ở đáy và làm lệch hàng hai thanh tiến độ.', fix: 'Cắt tiêu đề và mô tả ở 2 dòng, đặt .card-body là cột flex (flex: 1), rồi ghim .card-progress bằng margin-top: auto.' }
+    },
+    5: {
+      en: { name: '5. Heavy, muddy drop shadow', why: 'A single dark shadow (0 14px 30px rgba(0,0,0,0.30)) on both cards makes the edges look smeared and floating awkwardly off the page.', fix: 'Use a crisp 1px inset ring plus two soft low-opacity shadow layers instead of one thick dark blur.' },
+      vi: { name: '5. Bóng đổ quá dày và bẩn', why: 'Một lớp bóng đen lớn (0 14px 30px rgba(0,0,0,0.30)) trên cả hai thẻ làm viền trông xám xịt và lơ lửng giả tạo.', fix: 'Thay bằng vòng viền mảnh 1px kết hợp hai lớp bóng mờ nhạt ở độ đục 5–6%.' }
+    },
+    6: {
+      en: { name: '6. Low-contrast meta text and clashing accent', why: 'Meta text #adb3af on white scores only 2.13:1 (fails WCAG AA 4.5:1), while a loud purple pill fights the bright green progress bar.', fix: 'Darken muted text to at least 4.5:1 (#646e68 is 5.29:1) and stick to one calm accent color.' },
+      vi: { name: '6. Tương phản yếu và màu chọi', why: 'Chữ phụ #adb3af trên nền trắng chỉ đạt 2,13:1 (trượt chuẩn AA 4,5:1), còn nhãn tím chói đánh nhau với thanh tiến độ xanh lá tươi.', fix: 'Làm đậm chữ phụ tối thiểu 4,5:1 (#646e68 đạt 5,29:1) và chỉ dùng một màu nhấn xuyên suốt.' }
+    },
+    7: {
+      en: { name: '7. Weak title hierarchy and missing interactive states', why: 'Card 2 sets the title at 15px weight 500 (nearly identical to 14px body text), and both cards strip focus outlines (outline: none on .bad-card) with zero hover feedback.', fix: 'Raise the title to 18px weight 650 and keep crisp :hover and :focus-visible states.' },
+      vi: { name: '7. Thiếu thứ bậc chữ và trạng thái rê/chọn phím', why: 'Tiêu đề thẻ 2 chỉ cỡ 15px nét 500 (gần bằng mô tả 14px), đồng thời cả hai thẻ đều bị xoá vòng focus (outline: none trên .bad-card) và thiếu trạng thái rê chuột.', fix: 'Nâng tiêu đề lên 18px nét 650 và giữ trạng thái :hover cùng vòng :focus-visible rõ ràng.' }
+    }
+  };
+
+  const found = new Set();
+  let lastBugId = null;
+  let lastNeutral = false;
+
+  function renderBugUI() {
+    $$('[data-xau] [data-k]').forEach((el) => {
+      const lbl = REGION_LABELS[el.dataset.k];
+      if (lbl) el.setAttribute('aria-label', lbl[UX.lang]);
+    });
+    $('#dem-loi').textContent = UX.t(
+      `Found ${fmt(found.size)} / 7`,
+      `Đã tìm ${fmt(found.size)} / 7`
+    );
+    const list = $('#ds-loi-tim');
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const b = BUGS[id][UX.lang];
+      return `<li><strong>${b.name}:</strong> ${b.fix}</li>`;
+    }).join('');
+    const box = $('#loi-thong-bao');
+    if (lastNeutral) {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(
+        'This region is not one of the 7 main mistakes. Compare cover ratio, nested corners, padding, contrast, alignment, and shadow against the sample.',
+        'Vùng này chưa phải một trong 7 lỗi chính. Thử so tỉ lệ ảnh, bo góc, khoảng đệm, tương phản, căn đáy và bóng đổ với bản mẫu.'
+      );
+    } else if (lastBugId && BUGS[lastBugId]) {
+      const b = BUGS[lastBugId][UX.lang];
+      box.className = 'ket';
+      box.innerHTML = `<strong>${b.name}</strong><br>${b.why}<br><strong>${UX.t('Fix:', 'Cách sửa:')}</strong> ${b.fix}`;
+    }
+  }
+
+  function inspectBug(id) {
+    $$('[data-xau] [data-loi].goi-y').forEach((n) => n.classList.remove('goi-y'));
+    found.add(id);
+    lastBugId = id;
+    lastNeutral = false;
+    $$(`[data-xau] [data-loi="${id}"]`).forEach((n) => n.classList.add('da-tim'));
+    renderBugUI();
+  }
+
+  function handleRegionActivate(target) {
+    if (!target) return;
+    if (target.dataset.loi) {
+      inspectBug(Number(target.dataset.loi));
+    } else if (target.dataset.vung) {
+      lastNeutral = true;
+      renderBugUI();
+    }
+  }
+
+  $('[data-xau]').addEventListener('click', (e) => {
+    const target = e.target.closest('[data-loi], [data-vung]');
+    if (!target) return;
+    e.stopPropagation();
+    handleRegionActivate(target);
+  });
+
+  $('[data-xau]').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target.closest('[data-loi], [data-vung]');
+    if (!target) return;
+    e.preventDefault();
+    e.stopPropagation();
+    handleRegionActivate(target);
+  });
+
+  $('#btn-goi-y').addEventListener('click', () => {
+    $$('[data-xau] [data-loi].goi-y').forEach((n) => n.classList.remove('goi-y'));
+    lastNeutral = false;
+    for (let id = 1; id <= 7; id++) {
+      if (!found.has(id)) {
+        const el = id === 5 ? $('[data-xau] [data-k="c2-shell"]') : $(`[data-xau] [data-loi="${id}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+          const box = $('#loi-thong-bao');
+          box.className = 'ket luu-y';
+          box.textContent = UX.t(
+            'Hint: inspect the dashed-outline region on the ugly cards above and click it when you spot why it looks off.',
+            'Gợi ý: nhìn kỹ vùng vừa được khoanh nét đứt trên thẻ xấu phía trên rồi bấm vào đó.'
+          );
+          return;
+        }
+      }
+    }
+    const box = $('#loi-thong-bao');
+    box.className = 'ket';
+    box.textContent = UX.t('You already found all 7 mistakes.', 'Bạn đã tìm đủ cả 7 lỗi rồi.');
+  });
+
+  $('#btn-reset-loi').addEventListener('click', () => {
+    found.clear();
+    lastBugId = null;
+    lastNeutral = false;
+    $$('[data-xau] [data-loi]').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    const box = $('#loi-thong-bao');
+    box.className = 'ket luu-y';
+    box.textContent = UX.t(
+      'Click any suspicious detail on the two cards above to inspect it.',
+      'Bấm vào bất kỳ chi tiết nào bạn thấy chưa ổn trên hai thẻ phía trên để kiểm tra.'
+    );
+    renderBugUI();
+  });
+
+  /* =========================================================
+     SECTION 3: SELF-GRADER & OVERLAY
+     ========================================================= */
+  const GOOD_HTML = `<main class="page">
+  <header class="page-header">
+    <h1 class="page-title">Thẻ khoá học dựng bằng tay</h1>
+    <p class="page-sub">Ba khoá học có độ dài tên và mô tả khác nhau, xếp cùng một hàng để bạn quan sát bố cục.</p>
+  </header>
+
+  <section class="course-grid" aria-label="Danh sách khoá học">
+    <article class="course-card">
+      <a class="card-link" href="#khoa-chu-viet">
+        <div class="card-cover">
+          <svg viewBox="0 -30 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect y="-30" width="640" height="420" fill="#1d352e"/>
+            <g stroke="#7ad9b7" stroke-opacity="0.14" stroke-width="1">
+              <line x1="0" y1="72" x2="640" y2="72"/>
+              <line x1="0" y1="144" x2="640" y2="144"/>
+              <line x1="0" y1="216" x2="640" y2="216"/>
+              <line x1="0" y1="288" x2="640" y2="288"/>
+              <line x1="128" y1="-30" x2="128" y2="390"/>
+              <line x1="256" y1="-30" x2="256" y2="390"/>
+              <line x1="384" y1="-30" x2="384" y2="390"/>
+              <line x1="512" y1="-30" x2="512" y2="390"/>
+            </g>
+            <rect x="64" y="56" width="236" height="248" rx="14" fill="#f4f1e8"/>
+            <text x="96" y="198" fill="#1d352e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">Aa</text>
+            <rect x="96" y="232" width="136" height="10" rx="5" fill="#1d352e" fill-opacity="0.22"/>
+            <rect x="96" y="254" width="96" height="10" rx="5" fill="#1d352e" fill-opacity="0.14"/>
+            <rect x="336" y="88" width="240" height="28" rx="6" fill="#7ad9b7" fill-opacity="0.22"/>
+            <rect x="336" y="132" width="196" height="18" rx="5" fill="#f4f1e8" fill-opacity="0.88"/>
+            <rect x="336" y="166" width="224" height="12" rx="4" fill="#f4f1e8" fill-opacity="0.34"/>
+            <rect x="336" y="190" width="176" height="12" rx="4" fill="#f4f1e8" fill-opacity="0.24"/>
+            <line x1="336" y1="242" x2="512" y2="242" stroke="#7ad9b7" stroke-width="2"/>
+            <line x1="336" y1="234" x2="336" y2="250" stroke="#7ad9b7" stroke-width="2"/>
+            <line x1="424" y1="234" x2="424" y2="250" stroke="#7ad9b7" stroke-width="2"/>
+            <line x1="512" y1="234" x2="512" y2="250" stroke="#7ad9b7" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Chữ viết và khoảng trống</h2>
+          <p class="card-desc">Thiết lập thang cỡ chữ dễ đọc, chiều cao dòng thoáng cho dấu tiếng Việt và nhịp đệm 4/8 nhất quán.</p>
+          <div class="card-meta">
+            <span class="meta-pill">Chương 1</span>
+            <span>6 bài học</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>3g 20p</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-head">
+              <span class="progress-label">4 / 6 bài</span>
+              <span class="progress-value">67%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ khoá học 67%">
+              <div class="progress-fill" data-progress="67"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="course-card">
+      <a class="card-link" href="#khoa-thanh-phan">
+        <div class="card-cover">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="640" height="360" fill="#1f2e3d"/>
+            <g stroke="#e7b964" stroke-opacity="0.14" stroke-width="1">
+              <line x1="0" y1="90" x2="640" y2="90"/>
+              <line x1="0" y1="180" x2="640" y2="180"/>
+              <line x1="0" y1="270" x2="640" y2="270"/>
+              <line x1="160" y1="0" x2="160" y2="360"/>
+              <line x1="320" y1="0" x2="320" y2="360"/>
+              <line x1="480" y1="0" x2="480" y2="360"/>
+            </g>
+            <rect x="84" y="48" width="272" height="264" rx="28" fill="none" stroke="#f4f1e8" stroke-width="3"/>
+            <rect x="108" y="72" width="224" height="132" rx="14" fill="#f4f1e8" fill-opacity="0.12" stroke="#e7b964" stroke-width="2.5"/>
+            <rect x="108" y="228" width="164" height="14" rx="6" fill="#f4f1e8" fill-opacity="0.86"/>
+            <rect x="108" y="256" width="224" height="10" rx="5" fill="#f4f1e8" fill-opacity="0.28"/>
+            <rect x="392" y="96" width="164" height="64" rx="12" fill="#f4f1e8" fill-opacity="0.09" stroke="#f4f1e8" stroke-opacity="0.22"/>
+            <rect x="412" y="116" width="96" height="10" rx="5" fill="#e7b964"/>
+            <rect x="412" y="136" width="124" height="8" rx="4" fill="#f4f1e8" fill-opacity="0.45"/>
+            <rect x="392" y="184" width="164" height="80" rx="12" fill="#f4f1e8" fill-opacity="0.09" stroke="#f4f1e8" stroke-opacity="0.22"/>
+            <rect x="412" y="208" width="124" height="10" rx="5" fill="#f4f1e8" fill-opacity="0.25"/>
+            <rect x="412" y="208" width="82" height="10" rx="5" fill="#e7b964"/>
+            <rect x="412" y="234" width="76" height="8" rx="4" fill="#f4f1e8" fill-opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài</h2>
+          <p class="card-desc">Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết mã để mọi chi tiết đứng vững trên cả điện thoại lẫn màn hình rộng.</p>
+          <div class="card-meta">
+            <span class="meta-pill">Chương 2</span>
+            <span>6 bài học</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>5g 10p</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-head">
+              <span class="progress-label">2 / 6 bài</span>
+              <span class="progress-value">33%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ khoá học 33%">
+              <div class="progress-fill" data-progress="33"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="course-card">
+      <a class="card-link" href="#khoa-be-mat">
+        <div class="card-cover">
+          <svg viewBox="0 -60 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect y="-60" width="640" height="480" fill="#332924"/>
+            <circle cx="148" cy="76" r="140" fill="#e29a7c" fill-opacity="0.12"/>
+            <rect x="116" y="132" width="260" height="164" rx="18" fill="#1d1714" fill-opacity="0.45"/>
+            <rect x="136" y="108" width="260" height="164" rx="18" fill="#473a34" stroke="#f4f1e8" stroke-opacity="0.18" stroke-width="2"/>
+            <rect x="164" y="76" width="260" height="164" rx="18" fill="#f4f1e8"/>
+            <rect x="192" y="108" width="128" height="16" rx="6" fill="#332924"/>
+            <rect x="192" y="138" width="196" height="10" rx="5" fill="#332924" fill-opacity="0.28"/>
+            <rect x="192" y="158" width="152" height="10" rx="5" fill="#332924" fill-opacity="0.18"/>
+            <rect x="192" y="196" width="84" height="22" rx="6" fill="#e29a7c" fill-opacity="0.35"/>
+            <circle cx="516" cy="140" r="46" fill="#e29a7c" fill-opacity="0.22" stroke="#e29a7c" stroke-width="2"/>
+            <circle cx="516" cy="140" r="18" fill="#f4f1e8"/>
+            <line x1="480" y1="176" x2="432" y2="224" stroke="#e29a7c" stroke-dasharray="6 6" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Ánh sáng, bóng đổ và bề mặt</h2>
+          <p class="card-desc">Bóng nhiều lớp mềm mại và đường viền mảnh sắc nét.</p>
+          <div class="card-meta">
+            <span class="meta-pill">Chương 3</span>
+            <span>6 bài học</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>4g 00p</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-head">
+              <span class="progress-label">Hoàn thành</span>
+              <span class="progress-value">100%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ khoá học 100%">
+              <div class="progress-fill" data-progress="100"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+  </section>
+</main>`;
+
+  const GOOD_CSS = `/* Step 1: Tokens and page grid */
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --border: #e3e1d8;
+  --border-subtle: #eeece4;
+  --border-hover: #c9c6ba;
+  --ink: #1a1f1c;
+  --ink-muted: #555e58;
+  --ink-subtle: #646e68;
+  --accent: #0d634d;
+  --accent-soft: #e6f2ec;
+  --track: #e9e8e0;
+  --cover-ring: rgba(26, 31, 28, 0.08);
+  --ring: inset 0 0 0 1px var(--border);
+  --ring-hover: inset 0 0 0 1px var(--border-hover);
+  --shadow: 0 1px 2px rgba(26, 31, 28, 0.05), 0 6px 16px -4px rgba(26, 31, 28, 0.06);
+  --shadow-hover: 0 2px 4px rgba(26, 31, 28, 0.06), 0 12px 24px -6px rgba(26, 31, 28, 0.10);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131718; --surface: #1b2123; --border: #2c3538; --border-subtle: #252d30; --border-hover: #3f4b4f;
+    --ink: #eef1ef; --ink-muted: #a6b0aa; --ink-subtle: #8f9a94;
+    --accent: #7ad9b7; --accent-soft: #1a352d; --track: #2b3437; --cover-ring: rgba(255, 255, 255, 0.08);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 20px -6px rgba(0, 0, 0, 0.36);
+    --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.34), 0 14px 28px -6px rgba(0, 0, 0, 0.48);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+.page { max-width: 1088px; margin: 0 auto; padding: 40px 24px 64px; }
+.page-header { margin-bottom: 32px; }
+.page-title { margin: 0 0 8px; font-size: clamp(24px, 3.5vw, 30px); line-height: 1.25; font-weight: 680; letter-spacing: -0.02em; }
+.page-sub { margin: 0; max-width: 60ch; font-size: 15px; color: var(--ink-muted); }
+.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+
+/* Step 2: Card shell, concentric outer radius, and states */
+.course-card { display: flex; min-width: 0; }
+.card-link { display: flex; flex-direction: column; width: 100%; padding: 8px; border-radius: 16px; background: var(--surface); box-shadow: var(--ring), var(--shadow); color: inherit; text-decoration: none; transition: transform 180ms ease, box-shadow 180ms ease; }
+.card-link:hover { transform: translateY(-2px); box-shadow: var(--ring-hover), var(--shadow-hover); }
+.card-link:active { transform: translateY(0); }
+.card-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .card-link { transition: none; } .card-link:hover { transform: none; } }
+
+/* Step 3: Fixed 16:9 cover with inner concentric radius */
+.card-cover { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--track); }
+.card-cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--cover-ring); pointer-events: none; }
+.card-cover svg, .card-cover img { display: block; width: 100%; height: 100%; }
+.card-cover img { object-fit: cover; }
+
+/* Step 4: Body spacing, typographic hierarchy, and line clamping */
+.card-body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 16px 8px 8px; }
+.card-title { margin: 0 0 8px; font-size: 18px; line-height: 1.4; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-desc { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 16px; font-size: 13px; line-height: 1.4; color: var(--ink-subtle); }
+.meta-pill { padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.meta-dot { opacity: 0.55; }
+
+/* Step 5: Bottom-pinned progress block */
+.card-progress { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 13px; line-height: 1.3; }
+.progress-label { color: var(--ink-subtle); }
+.progress-value { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--ink); }
+.progress-track { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.progress-fill[data-progress="33"] { width: 33%; }
+.progress-fill[data-progress="67"] { width: 67%; }
+.progress-fill[data-progress="100"] { width: 100%; }
+@media (max-width: 480px) { .page { padding: 24px 16px 48px; } }`;
+
+  const BAD_HTML = `<main class="page">
+  <h1 class="page-title">Thẻ khoá học — tìm 7 lỗi sai</h1>
+  <p class="page-sub">So hai thẻ này với bản mẫu. Bảy lỗi quen thuộc của người mới đang nằm rải ở tỉ lệ ảnh, bo góc, khoảng đệm, tương phản và trạng thái.</p>
+  <section class="bad-grid">
+    <a class="bad-card bad-card-tight" href="#xau-1">
+      <div class="bad-cover-1">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="640" height="360" fill="#1d352e"/>
+          <rect x="64" y="56" width="236" height="248" rx="14" fill="#f4f1e8"/>
+          <text x="96" y="198" fill="#1d352e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="112" font-weight="700">Aa</text>
+          <circle cx="480" cy="245" r="36" fill="#7ad9b7" fill-opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="bad-body-1">
+        <h2 class="bad-title-1">Chữ viết và khoảng trống</h2>
+        <p class="bad-desc">Thiết lập cỡ chữ dễ đọc và nhịp đệm 4/8.</p>
+        <div class="bad-meta"><span class="bad-pill">Chương 1</span><span>6 bài học · 3g 20p</span></div>
+        <div class="bad-progress">
+          <div class="bad-progress-head"><span>4 / 6 bài</span><span>67%</span></div>
+          <div class="bad-track"><div class="bad-fill p67"></div></div>
+        </div>
+      </div>
+    </a>
+    <a class="bad-card" href="#xau-2">
+      <div class="bad-cover-2">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="640" height="360" fill="#1f2e3d"/>
+          <rect x="116" y="80" width="208" height="128" rx="16" fill="#f4f1e8" fill-opacity="0.12" stroke="#e7b964" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="bad-body-2">
+        <h2 class="bad-title-2">Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài</h2>
+        <p class="bad-desc">Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết từng dòng mã cho đến khi mọi chi tiết đứng vững trên cả màn hình điện thoại hẹp lẫn máy tính để bàn rộng mà không làm xô lệch hàng lưới hay vỡ bố cục.</p>
+        <div class="bad-meta"><span class="bad-pill">Chương 2</span><span>6 bài học · 5g 10p</span></div>
+        <div class="bad-progress">
+          <div class="bad-progress-head"><span>2 / 6 bài</span><span>33%</span></div>
+          <div class="bad-track"><div class="bad-fill p33"></div></div>
+        </div>
+      </div>
+    </a>
+  </section>
+</main>`;
+
+  const BAD_CSS = `* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #f4f4f2; color: #1f2421; font: 400 16px/1.5 ui-sans-serif, system-ui, sans-serif; }
+.page { max-width: 780px; margin: 0 auto; padding: 40px 24px 64px; }
+.page-title { margin: 0 0 8px; font-size: 26px; line-height: 1.25; font-weight: 650; }
+.page-sub { margin: 0 0 28px; color: #5a635e; font-size: 15px; }
+.bad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 24px; align-items: stretch; }
+.bad-card { display: block; background: #ffffff; border-radius: 20px; padding: 12px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.30); color: inherit; text-decoration: none; outline: none; }
+.bad-card-tight { padding: 0; overflow: hidden; }
+.bad-cover-1 { height: 224px; overflow: hidden; background: #1d352e; }
+.bad-cover-2 { height: 144px; border-radius: 20px; overflow: hidden; background: #1f2e3d; }
+.bad-cover-1 svg, .bad-cover-2 svg { display: block; width: 100%; height: 100%; }
+.bad-body-1 { padding: 6px 6px 8px; }
+.bad-body-2 { padding: 14px 6px 8px; }
+.bad-title-1 { margin: 0 0 6px; font-size: 18px; line-height: 1.4; font-weight: 650; }
+.bad-title-2 { margin: 0 0 6px; font-size: 15px; line-height: 1.45; font-weight: 500; color: #363c38; }
+.bad-desc { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #555e58; }
+.bad-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: #adb3af; }
+.bad-pill { padding: 2px 8px; border-radius: 6px; background: #f3e8ff; color: #7c3aed; font-weight: 600; }
+.bad-progress { padding-top: 10px; border-top: 1px solid #ecebe5; }
+.bad-progress-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.bad-track { height: 6px; border-radius: 999px; background: #e5e7eb; overflow: hidden; }
+.bad-fill { height: 100%; border-radius: 999px; background: #22c55e; }
+.bad-fill.p67 { width: 67%; }
+.bad-fill.p33 { width: 33%; }`;
+
+  function buildSrcdoc(html, css) {
+    const cleanHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    if (/<html[\s>]/i.test(cleanHtml)) {
+      if (css.trim()) {
+        return cleanHtml.replace(/<\/head>/i, `<style>${css}</style></head>`);
+      }
+      return cleanHtml;
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${cleanHtml}</body></html>`;
+  }
+
+  function parseRgb(str) {
+    if (!str) return null;
+    const m = str.match(/rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+))?\s*\)/i);
+    if (!m) return null;
+    return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+  }
+
+  function blendOver(fg, bg) {
+    const a = fg.a + bg.a * (1 - fg.a);
+    if (a <= 0) return { r: 255, g: 255, b: 255, a: 0 };
+    return {
+      r: (fg.r * fg.a + bg.r * bg.a * (1 - fg.a)) / a,
+      g: (fg.g * fg.a + bg.g * bg.a * (1 - fg.a)) / a,
+      b: (fg.b * fg.a + bg.b * bg.a * (1 - fg.a)) / a,
+      a
+    };
+  }
+
+  function effectiveBg(el, win, forceDark) {
+    const chain = [];
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const c = parseRgb(win.getComputedStyle(cur).backgroundColor);
+      if (c && c.a > 0) {
+        chain.push(c);
+        if (c.a >= 0.99) break;
+      }
+      cur = cur.parentElement;
+    }
+    const darkCanvas = forceDark !== undefined
+      ? forceDark
+      : (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches
+          && /dark/i.test(win.getComputedStyle(win.document.documentElement).colorScheme || ''));
+    let out = darkCanvas ? { r: 19, g: 23, b: 24, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = chain.length - 1; i >= 0; i--) {
+      out = blendOver(chain[i], out);
+    }
+    return out;
+  }
+
+  function lum({ r, g, b }) {
+    const f = (c) => {
+      const v = c / 255;
+      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+
+  function contrastRatio(fgStr, bgColor) {
+    const rawFg = parseRgb(fgStr) || { r: 0, g: 0, b: 0, a: 1 };
+    const fg = rawFg.a < 1 ? blendOver(rawFg, bgColor) : rawFg;
+    const l1 = lum(fg);
+    const l2 = lum(bgColor);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function hasCardParts(el) {
+    return Boolean(
+      el.querySelector('svg, img, [class*="cover"]') &&
+      el.querySelector('h1, h2, h3, h4, [class*="title"]')
+    );
+  }
+
+  function descendVisualShell(el, win) {
+    let cur = el;
+    while (cur.children.length === 1 && hasCardParts(cur.children[0])) {
+      const child = cur.children[0];
+      const cs = win.getComputedStyle(child);
+      const bg = parseRgb(cs.backgroundColor);
+      const hasVisual = (parseFloat(cs.borderTopLeftRadius) || 0) > 0
+        || (parseFloat(cs.paddingLeft) || 0) > 0
+        || (bg && bg.a > 0)
+        || (cs.boxShadow && cs.boxShadow !== 'none');
+      if (hasVisual || child.tagName === 'A') {
+        cur = child;
+      } else {
+        break;
+      }
+    }
+    return cur;
+  }
+
+  function findCardShells(doc, win) {
+    // 1. Prefer explicit card shell links/containers over outer <article> wrappers
+    const direct = [...doc.querySelectorAll('.card-link, .bad-card, article > a')].filter(hasCardParts);
+    if (direct.length > 0) {
+      const out = [];
+      for (const el of direct) {
+        if (!out.some((s) => s.contains(el) || el.contains(s))) out.push(el);
+      }
+      return out;
+    }
+
+    // 2. Fallback to <article> cards, descending to any single visual inner shell
+    const articles = [...doc.querySelectorAll('article')].filter(hasCardParts);
+    if (articles.length > 0) {
+      return articles.map((a) => descendVisualShell(a, win));
+    }
+
+    // 3. Structural fallback: deepest containers that hold both a cover and a heading
+    const cands = [...doc.querySelectorAll('a, li, div, section')].filter((el) => {
+      if (el.tagName === 'BODY' || el.tagName === 'MAIN') return false;
+      return hasCardParts(el);
+    });
+    const leaves = cands.filter((el) => !cands.some((other) => other !== el && el.contains(other)));
+    return leaves.map((el) => descendVisualShell(el, win));
+  }
+
+  function groupByRows(items) {
+    const rows = [];
+    for (const item of items) {
+      const top = item.card.getBoundingClientRect().top;
+      let row = rows.find((r) => Math.abs(r.top - top) <= 6);
+      if (!row) {
+        row = { top, items: [] };
+        rows.push(row);
+      }
+      row.items.push(item);
+    }
+    return rows;
+  }
+
+  function splitShadowLayers(shadowStr) {
+    if (!shadowStr || shadowStr === 'none') return [];
+    const layers = [];
+    let depth = 0, cur = '';
+    for (const ch of shadowStr) {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) {
+        if (cur.trim()) layers.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) layers.push(cur.trim());
+    return layers;
+  }
+
+  function hasHeavyDropShadow(shadowStr, isLightCard) {
+    const layers = splitShadowLayers(shadowStr);
+    for (const layer of layers) {
+      const col = parseRgb(layer);
+      const rest = layer.replace(/rgba?\([^)]*\)/gi, '').replace(/\binset\b/gi, '');
+      const nums = [...rest.matchAll(/-?[\d.]+/g)].map((m) => parseFloat(m[0]));
+      const [ox = 0, oy = 0, blur = 0, spread = 0] = nums;
+      // Ignore hairline 1-2px rings (0px 0px 0px 1px) used instead of border
+      if (Math.abs(ox) === 0 && Math.abs(oy) === 0 && Math.abs(blur) === 0 && Math.abs(spread) <= 2) {
+        continue;
+      }
+      const alpha = col ? col.a : 1;
+      if (isLightCard && alpha >= 0.24) return true;
+      if (!isLightCard && alpha >= 0.65) return true;
+    }
+    return false;
+  }
+
+  function inspectFocusRules(doc) {
+    let hasFocusVisible = false;
+    let strippedOutline = false;
+
+    function walkRules(ruleList) {
+      if (!ruleList) return;
+      for (const rule of ruleList) {
+        if (rule.type === 1 && rule.selectorText) {
+          const sel = rule.selectorText;
+          const st = rule.style;
+          const outVal = (st.getPropertyValue('outline') || '').trim().toLowerCase();
+          const outStyle = (st.getPropertyValue('outline-style') || '').trim().toLowerCase();
+          const outWidth = (st.getPropertyValue('outline-width') || '').trim().toLowerCase();
+          const shVal = (st.getPropertyValue('box-shadow') || '').trim().toLowerCase();
+
+          if (/:focus-visible\b/i.test(sel)) {
+            const visibleOutline = (outVal && !/^(none|0|0px)$/.test(outVal))
+              || (outStyle && outStyle !== 'none' && outWidth !== '0px');
+            const visibleShadow = Boolean(shVal && shVal !== 'none');
+            if (visibleOutline || visibleShadow) hasFocusVisible = true;
+          } else {
+            const removesOutline = /^(none|0|0px)$/.test(outVal) || outStyle === 'none' || outWidth === '0px';
+            if (removesOutline) strippedOutline = true;
+          }
+        }
+        if (rule.cssRules) {
+          walkRules(rule.cssRules);
+        }
+      }
+    }
+
+    for (const sheet of doc.styleSheets) {
+      try { walkRules(sheet.cssRules); } catch {}
+    }
+    return { hasFocusVisible, strippedOutline };
+  }
+
+  function extractDarkCss(doc) {
+    const chunks = [];
+    function walk(ruleList) {
+      if (!ruleList) return;
+      for (const rule of ruleList) {
+        if (rule.type === 4 && /prefers-color-scheme\s*:\s*dark/i.test(rule.conditionText || rule.media?.mediaText || '')) {
+          for (const inner of rule.cssRules) chunks.push(inner.cssText);
+        } else if (rule.cssRules) {
+          walk(rule.cssRules);
+        }
+      }
+    }
+    for (const sheet of doc.styleSheets) {
+      try { walk(sheet.cssRules); } catch {}
+    }
+    return chunks.join('\n');
+  }
+
+  function findCover(card, win) {
+    const explicit = card.querySelector('.card-cover, .bad-cover-1, .bad-cover-2, [class*="cover"]');
+    if (explicit && explicit !== card) return explicit;
+    const media = card.querySelector('svg, img');
+    if (!media) return null;
+    const parent = media.parentElement;
+    if (parent && parent !== card && !parent.querySelector('h1, h2, h3, h4, p')) {
+      const pcs = win.getComputedStyle(parent);
+      const mcs = win.getComputedStyle(media);
+      const pRad = parseFloat(pcs.borderTopLeftRadius) || 0;
+      const mRad = parseFloat(mcs.borderTopLeftRadius) || 0;
+      if (pRad > 0 || pcs.overflow === 'hidden' || pcs.overflowX === 'hidden' || (pcs.aspectRatio && pcs.aspectRatio !== 'auto')) {
+        return parent;
+      }
+      if (mRad > 0 || (mcs.aspectRatio && mcs.aspectRatio !== 'auto')) {
+        return media;
+      }
+      return parent;
+    }
+    return media;
+  }
+
+  function extractCardItems(doc, win) {
+    return findCardShells(doc, win).map((card) => ({
+      card,
+      cover: findCover(card, win),
+      title: card.querySelector('h1, h2, h3, h4, [class*="title"]') || null,
+      desc: card.querySelector('p, [class*="desc"]') || null,
+      meta: card.querySelector('.card-meta, .bad-meta, [class*="meta"]') || null,
+      prog: card.querySelector('.card-progress, .bad-progress, div[class*="progress"]:not([class*="head"]):not([class*="track"]):not([class*="fill"]), section[class*="progress"], footer[class*="progress"]')
+        || card.querySelector('[role="progressbar"], progress')
+        || [...card.querySelectorAll('div, section, footer')].reverse().find((el) => el.querySelector('div:empty, span:empty') && /%/.test(el.textContent || ''))
+        || null
+    }));
+  }
+
+  function measureThemeContrast(doc, win, isDark) {
+    const themeItems = extractCardItems(doc, win);
+    let minContrast = 99;
+    let worst = { en: 'text', vi: 'chữ' };
+    const seen = new Set();
+
+    function checkEl(el, labelEn, labelVi) {
+      if (!el || seen.has(el)) return;
+      if (el.getAttribute('aria-hidden') === 'true' || el.closest('[aria-hidden="true"]')) return;
+      if (!el.textContent || !el.textContent.trim()) return;
+      seen.add(el);
+      const bg = effectiveBg(el, win, isDark);
+      const c = contrastRatio(win.getComputedStyle(el).color, bg);
+      if (c < minContrast) {
+        minContrast = c;
+        worst = { en: labelEn, vi: labelVi };
+      }
+    }
+
+    for (const { card, title, desc, meta, prog } of themeItems) {
+      checkEl(title, 'title', 'tiêu đề');
+      checkEl(desc, 'desc', 'mô tả');
+      if (meta) {
+        checkEl(meta, 'meta', 'chữ phụ');
+        for (const el of meta.querySelectorAll('span, a, strong, small, p')) {
+          const isPill = /pill|badge|tag/i.test(el.className || '');
+          checkEl(el, isPill ? 'chapter pill' : 'meta', isPill ? 'nhãn chương' : 'chữ phụ');
+        }
+      }
+      for (const pill of card.querySelectorAll('.meta-pill, .bad-pill, [class*="pill"], [class*="badge"], [class*="tag"]')) {
+        checkEl(pill, 'chapter pill', 'nhãn chương');
+      }
+      if (prog) {
+        for (const el of prog.querySelectorAll('.progress-label, .progress-value, span, p, small, strong, b, em')) {
+          if (el.children.length === 0) {
+            const isVal = /value/i.test(el.className || '') || /%/.test(el.textContent || '');
+            checkEl(el, isVal ? 'progress value' : 'progress label', isVal ? 'số tiến độ' : 'nhãn tiến độ');
+          }
+        }
+      }
+    }
+    return { minContrast, worst };
+  }
+
+  let lastResults = null;
+
+  function renderGradeTable() {
+    if (!lastResults) return;
+    const passed = lastResults.filter((r) => r.ok).length;
+    const tong = $('#cham-tong');
+    tong.className = passed === lastResults.length ? 'ket' : (passed >= 5 ? 'ket luu-y' : 'ket hong');
+    tong.textContent = UX.t(
+      `Result: ${fmt(passed)} / ${fmt(lastResults.length)} criteria passed.`,
+      `Kết quả: đạt ${fmt(passed)} / ${fmt(lastResults.length)} tiêu chí.`
+    );
+    $('#bang-cham').innerHTML = lastResults.map((r) => `<tr>
+      <td>${r.name[UX.lang]}</td>
+      <td class="so">${r.measured[UX.lang]}</td>
+      <td>${r.target[UX.lang]}</td>
+      <td><span class="${r.ok ? 'nhan-dat' : 'nhan-truot'}">${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Chưa đạt')}</span></td>
+      <td>${r.fix[UX.lang]}</td>
+    </tr>`).join('');
+  }
+
+  function gradeFrames(altContrast) {
+    const doc = $('#frame-do').contentDocument;
+    const doc390 = $('#frame-do-390').contentDocument;
+    if (!doc || !doc.body) return;
+    const win = $('#frame-do').contentWindow;
+    const items = extractCardItems(doc, win);
+    const cards = items.map((x) => x.card);
+
+    if (cards.length === 0) {
+      lastResults = [{
+        name: { en: 'Card markup detected', vi: 'Nhận diện cấu trúc thẻ' },
+        measured: { en: '0 cards', vi: '0 thẻ' },
+        target: { en: 'At least 1 card with cover + heading', vi: 'Ít nhất 1 thẻ có ảnh bìa + tiêu đề' },
+        ok: false,
+        fix: { en: 'Wrap each card with an SVG/img cover and a heading (h2/h3).', vi: 'Bọc mỗi thẻ có ảnh bìa (SVG/img) và tiêu đề (h2/h3).' }
+      }];
+      renderGradeTable();
+      return;
+    }
+
+    const rows = groupByRows(items);
+
+    // 1. Cover aspect ratio ~16:9 and uniform heights within each row
+    const covers = items.map((x) => x.cover).filter(Boolean);
+    const ratios = covers.map((cv) => {
+      const r = cv.getBoundingClientRect();
+      return r.height > 0 ? r.width / r.height : 0;
+    });
+    let hDiff = 0;
+    for (const row of rows) {
+      const hs = row.items.map((x) => x.cover && x.cover.getBoundingClientRect().height).filter((h) => h > 0);
+      if (hs.length > 1) hDiff = Math.max(hDiff, Math.max(...hs) - Math.min(...hs));
+    }
+    const ratioOk = ratios.length > 0 && ratios.every((x) => x >= 1.65 && x <= 1.90) && hDiff <= 2;
+    const ratioStr = ratios.length ? ratios.map((x) => fmt(x, 2)).join(' / ') : '0';
+
+    // 2. Concentric border radius (outer 12-22px, inner > 0, and outer - actual inset ~= inner)
+    const radChecks = items.map(({ card, cover }) => {
+      const cs = win.getComputedStyle(card);
+      const outR = parseFloat(cs.borderTopLeftRadius) || 0;
+      const cardRect = card.getBoundingClientRect();
+      const covRect = cover ? cover.getBoundingClientRect() : null;
+      const inset = covRect
+        ? Math.max(0, Math.round(covRect.left - cardRect.left))
+        : (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.borderLeftWidth) || 0);
+      const inR = cover ? (parseFloat(win.getComputedStyle(cover).borderTopLeftRadius) || 0) : 0;
+      const concentricDiff = Math.abs((outR - inset) - inR);
+      return { outR, inset, inR, ok: outR >= 12 && outR <= 22 && inR > 0 && inR < outR && concentricDiff <= 2.5 };
+    });
+    const radOk = radChecks.every((x) => x.ok);
+    const sampleRad = radChecks.find((x) => !x.ok) || radChecks[0];
+
+    // 3. Body breathing room (horizontal inset >= 14px)
+    const insets = items.map(({ card, title }) => {
+      if (!title) return 0;
+      return Math.round(title.getBoundingClientRect().left - card.getBoundingClientRect().left);
+    });
+    const minInset = insets.length ? Math.min(...insets) : 0;
+    const padOk = minInset >= 14 && minInset <= 28;
+
+    // 4. Title-to-body hierarchy
+    const hierChecks = items.filter((x) => x.title).map(({ title, desc }) => {
+      const ts = win.getComputedStyle(title);
+      const tSize = parseFloat(ts.fontSize) || 0;
+      const tWeight = parseFloat(ts.fontWeight) || 400;
+      const dSize = desc ? (parseFloat(win.getComputedStyle(desc).fontSize) || 14) : 14;
+      return { tSize, tWeight, diff: tSize - dSize, ok: tSize >= 17 && tWeight >= 600 && (tSize - dSize) >= 3 };
+    });
+    const hierOk = hierChecks.length > 0 && hierChecks.every((x) => x.ok);
+    const worstHier = hierChecks.find((x) => !x.ok) || hierChecks[0];
+
+    // 5. Bottom-aligned progress bars (compared per row), clamped title & description, and visible progress fill
+    function hasVisibleProgressFill(prog) {
+      if (!prog) return false;
+      if (prog.tagName === 'PROGRESS') {
+        const r = prog.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      }
+      const nativeProg = prog.querySelector('progress');
+      if (nativeProg) {
+        const r = nativeProg.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) return true;
+      }
+      const isVisibleBar = (el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return false;
+        const bg = parseRgb(win.getComputedStyle(el).backgroundColor);
+        return Boolean(bg && bg.a > 0);
+      };
+      const directCands = [...prog.querySelectorAll('.progress-fill, .bad-fill, [class*="fill"], [data-progress], [role="progressbar"] > *')];
+      if (directCands.length > 0) {
+        return directCands.some(isVisibleBar);
+      }
+      const leaves = [...prog.querySelectorAll('div, span')].filter((el) => el.children.length === 0 && !el.textContent.trim());
+      return leaves.some((el) => {
+        if (!isVisibleBar(el)) return false;
+        const parent = el.parentElement;
+        if (!parent || parent === prog) return false;
+        const pr = parent.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return pr.height > 0 && pr.height <= 24 && r.height <= pr.height + 1 && r.width <= pr.width + 1;
+      });
+    }
+
+    let progDiff = 0;
+    let totalProgs = 0;
+    for (const row of rows) {
+      const bottoms = row.items.map((x) => x.prog && x.prog.getBoundingClientRect().bottom).filter((v) => typeof v === 'number');
+      totalProgs += bottoms.length;
+      if (bottoms.length > 1) progDiff = Math.max(progDiff, Math.round(Math.max(...bottoms) - Math.min(...bottoms)));
+    }
+    const titleOverflow = items.some(({ title }) => {
+      if (!title) return false;
+      const ts = win.getComputedStyle(title);
+      const lh = parseFloat(ts.lineHeight) || (parseFloat(ts.fontSize) * 1.4);
+      return title.getBoundingClientRect().height > lh * 2.6;
+    });
+    const descOverflow = items.some(({ desc }) => {
+      if (!desc) return false;
+      const ds = win.getComputedStyle(desc);
+      const lh = parseFloat(ds.lineHeight) || (parseFloat(ds.fontSize) * 1.5);
+      return desc.getBoundingClientRect().height > lh * 2.6;
+    });
+    const fillOk = totalProgs > 0 && items.filter((x) => x.prog).every((x) => hasVisibleProgressFill(x.prog));
+    const alignOk = totalProgs > 0 && progDiff <= 2 && !titleOverflow && !descOverflow && fillOk;
+    const alignNotesEn = [
+      `row diff ${fmt(progDiff)} px`,
+      titleOverflow ? 'title > 2 lines' : '',
+      descOverflow ? 'desc > 2 lines' : '',
+      !fillOk ? 'progress fill hidden' : ''
+    ].filter(Boolean).join(', ');
+    const alignNotesVi = [
+      `lệch cùng hàng ${fmt(progDiff)} px`,
+      titleOverflow ? 'tiêu đề > 2 dòng' : '',
+      descOverflow ? 'mô tả > 2 dòng' : '',
+      !fillOk ? 'chưa thấy phần tô thanh' : ''
+    ].filter(Boolean).join(', ');
+
+    // 6. WCAG AA text contrast (>= 4.5:1) across title, desc, meta, pill, and progress in light (and dark if defined)
+    const mainIsDark = Boolean(win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches);
+    const mainContrast = measureThemeContrast(doc, win, mainIsDark);
+    let minContrast = mainContrast.minContrast;
+    let worstPairEn = `${mainIsDark ? 'dark' : 'light'} · ${mainContrast.worst.en}`;
+    let worstPairVi = `${mainIsDark ? 'nền tối' : 'nền sáng'} · ${mainContrast.worst.vi}`;
+    if (altContrast && altContrast.minContrast < minContrast) {
+      minContrast = altContrast.minContrast;
+      worstPairEn = `${altContrast.isDark ? 'dark' : 'light'} · ${altContrast.worst.en}`;
+      worstPairVi = `${altContrast.isDark ? 'nền tối' : 'nền sáng'} · ${altContrast.worst.vi}`;
+    }
+    const contrastOk = minContrast >= 4.5;
+
+    // 7. Subtle elevation, real :focus-visible check via stylesheets, and no horizontal overflow at 390px
+    let heavyShadow = false;
+    for (const { card } of items) {
+      const cs = win.getComputedStyle(card);
+      const cardBg = effectiveBg(card, win);
+      const isLightCard = lum(cardBg) > 0.5;
+      if (hasHeavyDropShadow(cs.boxShadow, isLightCard)) heavyShadow = true;
+    }
+    const { hasFocusVisible, strippedOutline } = inspectFocusRules(doc);
+    const focusOk = hasFocusVisible;
+    const focusStatusEn = focusOk ? 'focus ok' : (strippedOutline ? 'outline removed' : 'missing :focus-visible');
+    const focusStatusVi = focusOk ? 'focus ổn' : (strippedOutline ? 'bị xoá outline' : 'thiếu :focus-visible');
+
+    let overflow390 = false;
+    if (doc390 && doc390.documentElement) {
+      const win390 = $('#frame-do-390').contentWindow;
+      const vw390 = doc390.documentElement.clientWidth || 390;
+      const docOver = doc390.documentElement.scrollWidth > vw390 + 1
+        || (doc390.body ? doc390.body.scrollWidth > vw390 + 1 : false);
+      const cards390 = win390 ? findCardShells(doc390, win390) : [];
+      const cardOver = cards390.some((c) => {
+        const r = c.getBoundingClientRect();
+        const pr = c.parentElement && c.parentElement.tagName === 'ARTICLE'
+          ? c.parentElement.getBoundingClientRect()
+          : null;
+        return r.width > vw390 + 1 || r.right > vw390 + 1 || r.left < -1
+          || (pr ? pr.width > vw390 + 1 || pr.right > vw390 + 1 : false);
+      });
+      overflow390 = docOver || cardOver;
+    }
+    const polishOk = !heavyShadow && focusOk && !overflow390;
+
+    // 8. Multi-column grid on desktop (1120px) with visible column gap
+    const neededInRow = cards.length >= 3 ? 3 : 2;
+    const firstRow = rows[0] ? [...rows[0].items] : [];
+    firstRow.sort((a, b) => a.card.getBoundingClientRect().left - b.card.getBoundingClientRect().left);
+    let minGap = 0;
+    if (firstRow.length > 1) {
+      const gaps = [];
+      for (let i = 1; i < firstRow.length; i++) {
+        gaps.push(Math.round(firstRow[i].card.getBoundingClientRect().left - firstRow[i - 1].card.getBoundingClientRect().right));
+      }
+      minGap = Math.min(...gaps);
+    }
+    const gridOk = cards.length >= 2 && firstRow.length >= neededInRow && minGap >= 8;
+
+    lastResults = [
+      {
+        name: { en: '1. Cover ratio (16:9) & equal height', vi: '1. Tỉ lệ ảnh bìa (16:9) & bằng chiều cao' },
+        measured: { en: `ratio ${ratioStr}, height diff ${fmt(Math.round(hDiff))} px`, vi: `tỉ lệ ${ratioStr}, lệch cao ${fmt(Math.round(hDiff))} px` },
+        target: { en: '1.65–1.90, diff <= 2 px', vi: '1,65–1,90, lệch <= 2 px' },
+        ok: ratioOk,
+        fix: { en: 'Set aspect-ratio: 16 / 9 and overflow: hidden on .card-cover.', vi: 'Đặt aspect-ratio: 16 / 9 và overflow: hidden cho .card-cover.' }
+      },
+      {
+        name: { en: '2. Concentric corners (inner < outer)', vi: '2. Bo góc đồng tâm (trong < ngoài)' },
+        measured: { en: `outer ${fmt(sampleRad.outR)} px, inset ${fmt(sampleRad.inset)} px, inner ${fmt(sampleRad.inR)} px`, vi: `ngoài ${fmt(sampleRad.outR)} px, lùi ${fmt(sampleRad.inset)} px, trong ${fmt(sampleRad.inR)} px` },
+        target: { en: 'outer 12–22 px; inner > 0 and = outer - inset (±2 px)', vi: 'bo ngoài 12–22 px; bo trong > 0 và bằng bo ngoài trừ khoảng lùi (±2 px)' },
+        ok: radOk,
+        fix: { en: 'Set .card-link border-radius: 16px, padding: 8px, and .card-cover border-radius: 8px.', vi: 'Đặt .card-link bo 16px, đệm 8px, và .card-cover bo 8px.' }
+      },
+      {
+        name: { en: '3. Text inset from card edge', vi: '3. Khoảng đệm chữ cách mép thẻ' },
+        measured: { en: `min ${fmt(minInset)} px`, vi: `nhỏ nhất ${fmt(minInset)} px` },
+        target: { en: '14–28 px', vi: '14–28 px' },
+        ok: padOk,
+        fix: { en: 'Keep 8px card padding + 8px body horizontal padding = 16px total inset.', vi: 'Giữ đệm thẻ 8px + đệm ngang thân 8px = tổng 16px.' }
+      },
+      {
+        name: { en: '4. Title vs body hierarchy', vi: '4. Thứ bậc tiêu đề so với mô tả' },
+        measured: { en: `${fmt(worstHier.tSize)} px / w${fmt(worstHier.tWeight)} (+${fmt(worstHier.diff)} px)`, vi: `${fmt(worstHier.tSize)} px / nét ${fmt(worstHier.tWeight)} (+${fmt(worstHier.diff)} px)` },
+        target: { en: '>= 17 px, weight >= 600, diff >= 3 px', vi: '>= 17 px, nét >= 600, chênh >= 3 px' },
+        ok: hierOk,
+        fix: { en: 'Set .card-title to font-size: 18px and font-weight: 650 (vs 14px description).', vi: 'Đặt .card-title cỡ 18px, độ đậm 650 (so với mô tả 14px).' }
+      },
+      {
+        name: { en: '5. Line clamp & bottom-pinned progress', vi: '5. Cắt dòng & ghim đáy thanh tiến độ' },
+        measured: { en: alignNotesEn, vi: alignNotesVi },
+        target: { en: 'same-row diff <= 2 px, title & desc <= 2 lines, visible fill', vi: 'lệch cùng hàng <= 2 px, tiêu đề & mô tả <= 2 dòng, thấy phần tô' },
+        ok: alignOk,
+        fix: { en: 'Clamp .card-title and .card-desc to 2 lines, add flex: 1 on .card-body, margin-top: auto on .card-progress, and give .progress-fill non-zero height, width, and background.', vi: 'Cắt 2 dòng cho cả .card-title lẫn .card-desc, thêm flex: 1 cho .card-body, margin-top: auto cho .card-progress, và đặt chiều cao, bề rộng cùng màu nền cho .progress-fill.' }
+      },
+      {
+        name: { en: '6. WCAG AA text contrast', vi: '6. Độ tương phản chữ chuẩn AA' },
+        measured: { en: `min ${fmt(minContrast, 2)}:1 (${worstPairEn})`, vi: `thấp nhất ${fmt(minContrast, 2)}:1 (${worstPairVi})` },
+        target: { en: '>= 4.50:1 for all text (light & dark)', vi: '>= 4,50:1 cho mọi chữ (sáng & tối)' },
+        ok: contrastOk,
+        fix: { en: 'Ensure titles, descriptions, metadata, pills, and progress labels clear 4.5:1 in both light and dark themes.', vi: 'Giữ tiêu đề, mô tả, chữ phụ, nhãn chương và nhãn tiến độ đạt >= 4,5:1 ở cả nền sáng lẫn nền tối.' }
+      },
+      {
+        name: { en: '7. Subtle shadow, focus & 390px fit', vi: '7. Bóng nhẹ, focus & gọn ở 390px' },
+        measured: {
+          en: `${heavyShadow ? 'heavy shadow' : 'soft shadow'}, ${focusStatusEn}, ${overflow390 ? '390px overflows' : '390px fits'}`,
+          vi: `${heavyShadow ? 'bóng quá dày' : 'bóng nhẹ'}, ${focusStatusVi}, ${overflow390 ? 'tràn 390px' : 'gọn 390px'}`
+        },
+        target: { en: 'soft shadow, :focus-visible, no overflow', vi: 'bóng nhẹ, có :focus-visible, không tràn' },
+        ok: polishOk,
+        fix: { en: 'Use low-opacity shadow (<= 10%), keep :focus-visible outline, and ensure every card fits within 390px.', vi: 'Giảm độ đục bóng (<= 10%), giữ vòng :focus-visible và bảo đảm mọi thẻ nằm gọn trong 390px.' }
+      },
+      {
+        name: { en: '8. Multi-column row at 1120px', vi: '8. Lưới nhiều cột ở 1120px' },
+        measured: {
+          en: `${fmt(firstRow.length)} card(s) in row 1, gap ${fmt(minGap)} px`,
+          vi: `${fmt(firstRow.length)} thẻ trên hàng đầu, khe ${fmt(minGap)} px`
+        },
+        target: {
+          en: `${fmt(neededInRow)} cards on one row, gap >= 8 px`,
+          vi: `${fmt(neededInRow)} thẻ cùng một hàng, khe >= 8 px`
+        },
+        ok: gridOk,
+        fix: { en: 'Use display: grid with repeat(auto-fit, minmax(min(100%, 300px), 1fr)) and gap >= 8px on .course-grid.', vi: 'Đặt display: grid, grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) và gap >= 8px cho .course-grid.' }
+      }
+    ];
+
+    renderGradeTable();
+  }
+
+  function fitOverlayHeight() {
+    const box = $('#khung-chong');
+    void box.offsetWidth;
+    const measureFrame = (fr) => {
+      try {
+        const d = fr.contentDocument;
+        if (!d || !d.body || !d.body.innerHTML.trim()) return 0;
+        void d.body.offsetHeight;
+        const main = d.body.firstElementChild;
+        return main ? Math.ceil(main.getBoundingClientRect().height) : Math.ceil(d.documentElement.scrollHeight);
+      } catch {
+        return 0;
+      }
+    };
+    const h = Math.max(measureFrame($('#frame-mau')), measureFrame($('#frame-ban')), 280);
+    box.style.height = h + 'px';
+  }
+
+  function watchFrameResize(fr) {
+    try {
+      const w = fr.contentWindow;
+      if (w) w.addEventListener('resize', fitOverlayHeight);
+    } catch {}
+  }
+
+  let pendingLoads = 0;
+  let gradeSeq = 0;
+  function runGrade() {
+    const seq = ++gradeSeq;
+    const html = $('#in-html').value;
+    const css = $('#in-css').value;
+    const src = buildSrcdoc(html, css);
+
+    pendingLoads = 2;
+    const onOne = () => {
+      if (seq !== gradeSeq) return;
+      pendingLoads--;
+      if (pendingLoads > 0) return;
+      const doc = $('#frame-do').contentDocument;
+      const win = $('#frame-do').contentWindow;
+      const darkCss = doc ? extractDarkCss(doc) : '';
+      const browserIsDark = Boolean(win && win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (darkCss) {
+        const altSrc = browserIsDark
+          ? src.replace(/prefers-color-scheme\s*:\s*dark/gi, 'max-width: 0px')
+          : src.replace(/<\/head>/i, `<style>:root { color-scheme: dark; }\n${darkCss}</style></head>`);
+        const fDark = $('#frame-do-dark');
+        fDark.style.width = '1120px';
+        fDark.onload = () => {
+          if (seq !== gradeSeq) return;
+          const dDoc = fDark.contentDocument;
+          const dWin = fDark.contentWindow;
+          const alt = dDoc && dDoc.body ? { ...measureThemeContrast(dDoc, dWin, !browserIsDark), isDark: !browserIsDark } : null;
+          gradeFrames(alt);
+        };
+        fDark.srcdoc = altSrc;
+      } else {
+        gradeFrames(null);
+      }
+    };
+
+    const fDo = $('#frame-do');
+    const f390 = $('#frame-do-390');
+    fDo.style.width = '1120px';
+    f390.style.width = '390px';
+    fDo.onload = onOne;
+    f390.onload = onOne;
+    fDo.srcdoc = src;
+    f390.srcdoc = src;
+
+    const fBan = $('#frame-ban');
+    fBan.onload = () => { watchFrameResize(fBan); fitOverlayHeight(); };
+    fBan.srcdoc = src;
+  }
+
+  // Overlay controls
+  let swapped = false;
+  function updateOverlay() {
+    const op = Number($('#sl-op').value) / 100;
+    $('#v-op').textContent = fmt(op, 2);
+    const fMau = $('#frame-mau');
+    const fBan = $('#frame-ban');
+    if (swapped) {
+      fMau.style.zIndex = '2';
+      fMau.style.opacity = String(op);
+      fBan.style.zIndex = '1';
+      fBan.style.opacity = '1';
+    } else {
+      fMau.style.zIndex = '1';
+      fMau.style.opacity = '1';
+      fBan.style.zIndex = '2';
+      fBan.style.opacity = String(op);
+    }
+  }
+
+  function setOverlayWidth(px) {
+    $('#khung-chong').style.width = px + 'px';
+    $('#w-720').setAttribute('aria-pressed', String(px === 720));
+    $('#w-390').setAttribute('aria-pressed', String(px === 390));
+    fitOverlayHeight();
+    setTimeout(fitOverlayHeight, 60);
+  }
+
+  $('#sl-op').addEventListener('input', updateOverlay);
+  $('#w-720').addEventListener('click', () => setOverlayWidth(720));
+  $('#w-390').addEventListener('click', () => setOverlayWidth(390));
+  $('#btn-swap').addEventListener('click', (e) => {
+    swapped = !swapped;
+    e.currentTarget.setAttribute('aria-pressed', String(swapped));
+    updateOverlay();
+  });
+
+  $('#btn-cham').addEventListener('click', runGrade);
+  $('#btn-dan-mau').addEventListener('click', () => {
+    $('#in-html').value = GOOD_HTML;
+    $('#in-css').value = GOOD_CSS;
+    runGrade();
+  });
+  $('#btn-dan-xau').addEventListener('click', () => {
+    $('#in-html').value = BAD_HTML;
+    $('#in-css').value = BAD_CSS;
+    runGrade();
+  });
+  $('#btn-xoa-ma').addEventListener('click', () => {
+    $('#in-html').value = '';
+    $('#in-css').value = '';
+    $('#bang-cham').innerHTML = '';
+    lastResults = null;
+    $('#cham-tong').className = 'ket luu-y';
+    $('#cham-tong').textContent = UX.t(
+      'Paste your code or test the grader with the sample solution and ugly draft buttons.',
+      'Dán mã của bạn hoặc bấm thử hai nút Dán lời giải mẫu và Dán bản xấu để xem máy chấm hoạt động.'
+    );
+    $('#frame-ban').srcdoc = '';
+    requestAnimationFrame(fitOverlayHeight);
+  });
+
+  $$('.pv-card').forEach((c) => c.addEventListener('click', (e) => e.preventDefault()));
+
+  // Init
+  const fMau = $('#frame-mau');
+  fMau.onload = () => { watchFrameResize(fMau); fitOverlayHeight(); };
+  fMau.srcdoc = buildSrcdoc(GOOD_HTML, GOOD_CSS);
+  setOverlayWidth(window.innerWidth < 520 ? 390 : 720);
+  updateOverlay();
+  renderPlayground();
+  renderBugUI();
+
+  UX.khiDoiTieng(() => {
+    renderPlayground();
+    renderBugUI();
+    renderGradeTable();
+    updateOverlay();
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bóng đổ nhiều lớp — Mô phỏng và tự chấm</title>
+<meta name="tieu-de-en" content="Layered shadows — Interactive lab and self-grader">
+<meta name="tieu-de-vi" content="Bóng đổ nhiều lớp — Mô phỏng và tự chấm">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .intro-links{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+  .intro-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--nhan);text-decoration:none;font-size:var(--c1);font-weight:500}
+  .intro-links a:hover{border-color:var(--nhan)}
+  .lab-grid{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+  .controls{display:grid;gap:var(--s3)}
+  .ctrl-row{display:grid;gap:4px}
+  .ctrl-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--c1)}
+  .ctrl-head span:first-child{color:var(--phu)}
+  .btn-group{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0}
+  .stage-box{border-radius:12px;padding:var(--s6) var(--s4);border:1px solid var(--ke);background:#f1efe9;color:#1e211e;transition:background-color 160ms ease,color 160ms ease}
+  .stage-box[data-mode="dark"]{background:#121518;color:#eceee9;border-color:#2c333a}
+  .stage-cards{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:var(--s5)}
+  .demo-card{border-radius:14px;padding:18px;background:#fcfbf8;border:1px solid rgba(43,38,29,.08)}
+  .stage-box[data-mode="dark"] .demo-card{background:#1b2025;border-color:rgba(255,255,255,.08)}
+  .demo-card.is-focus{background:#ffffff;border-color:rgba(43,38,29,.12)}
+  .stage-box[data-mode="dark"] .demo-card.is-focus{background:#242b32;border-color:rgba(255,255,255,.13)}
+  .demo-k{font-size:12px;color:#545b55;margin:0 0 6px;font-weight:600}
+  .stage-box[data-mode="dark"] .demo-k{color:#a8b1ab}
+  .demo-t{font-size:16px;font-weight:650;margin:0 0 6px;line-height:1.3}
+  .demo-p{font-size:13px;color:#545b55;margin:0;line-height:1.45}
+  .stage-box[data-mode="dark"] .demo-p{color:#a8b1ab}
+  .demo-tray{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);border-radius:14px;padding:14px 18px;background:#ffffff;border:1px solid rgba(43,38,29,.12)}
+  .stage-box[data-mode="dark"] .demo-tray{background:#242b32;border-color:rgba(255,255,255,.13)}
+  .demo-pill{padding:8px 14px;border-radius:9px;background:#195948;color:#ffffff;font-size:13px;font-weight:600}
+  .stage-box[data-mode="dark"] .demo-pill{background:#6bc7ab;color:#0e1e19}
+  .code-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:var(--s4) 0 var(--s2)}
+  .drift-list{margin:var(--s3) 0 0;padding-left:18px;font-size:var(--c1)}
+  .xau-wrap{border-radius:12px;padding:var(--s5) var(--s4);background:#f1efe9;color:#1e211e;border:1px solid var(--ke);margin-bottom:var(--s4)}
+  .xau-wrap [data-loi]{cursor:pointer;position:relative;transition:outline-color 140ms ease}
+  .xau-wrap [data-loi]:hover{outline:2px dashed #0f6e56;outline-offset:4px}
+  .xau-wrap [data-loi][data-hint="1"]{outline:3px dashed #8a5a00;outline-offset:5px}
+  .xau-wrap [data-loi][data-found="1"]{outline:3px solid #0f6e56;outline-offset:4px}
+  .xau-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}
+  .xau-h1{margin:0 0 4px;font-size:24px;line-height:1.2;font-weight:680;text-shadow:2px 3px 5px rgba(0,0,0,.34);padding:4px 0}
+  .xau-sub{margin:0;font-size:14px;color:#545b55}
+  .xau-theme{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(43,38,29,.12);background:#fcfbf8;color:#1e211e;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+  .xau-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:22px}
+  .xau-card{border-radius:14px;padding:18px;background:#fcfbf8;display:flex;flex-direction:column;gap:8px}
+  .xau-c1{box-shadow:0 14px 28px rgba(0,0,0,.3)}
+  .xau-c2{background:#ffffff;box-shadow:-12px -8px 20px rgba(0,0,0,.22)}
+  .xau-c3{box-shadow:0 2px 12px 6px rgba(0,0,0,.18)}
+  .xau-card h3{margin:0;font-size:16px;font-weight:650}
+  .xau-card p{margin:0;font-size:13px;color:#545b55}
+  .xau-tray{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:14px;background:#fcfbf8;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .xau-btn{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#195948;color:#ffffff;font-weight:600;font-size:14px;box-shadow:0 8px 18px rgba(0,0,0,.42)}
+  .found-log{display:grid;gap:var(--s2);margin-top:var(--s3)}
+  .code-inputs{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:var(--s3)}
+  .code-inputs label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+  textarea{width:100%;min-height:210px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--ma);color:var(--chu);font-family:var(--mono);font-size:13px;line-height:1.45;resize:vertical}
+  .grade-list{display:grid;gap:var(--s2);margin:var(--s4) 0}
+  .grade-item{border-radius:8px;padding:var(--s3) var(--s4);background:var(--nhan-nen)}
+  .grade-item.fail{background:var(--canh-nen)}
+  .grade-item p{margin:4px 0 0;font-size:var(--c1);max-width:none}
+  .overlay-shell{position:relative;border:1px solid var(--ke);border-radius:12px;overflow:hidden;background:#f1efe9;height:540px}
+  .overlay-shell iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .overlay-top{pointer-events:none}
+  .hidden-frame{position:absolute;left:-9999px;top:0;width:1040px;height:680px;border:0;visibility:hidden}
+  .narrow-frame{position:absolute;left:-9999px;top:0;width:390px;height:800px;border:0;visibility:hidden}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-3-1-bong-nhieu-lop"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>3.1 — Layered shadows lab</span><span data-vi>3.1 — Phòng thí nghiệm bóng đổ nhiều lớp</span></h1>
+<p class="phu">
+  <span data-en>Drag the light and shadow parameters, hunt down seven real shadow mistakes, then grade your own HTML and CSS against the model.</span>
+  <span data-vi>Kéo thử nguồn sáng và từng lớp bóng, tìm bảy lỗi hay gặp trên bản xấu, rồi tự chấm mã HTML và CSS của bạn so với mẫu.</span>
+</p>
+<div class="intro-links">
+  <a href="ttg-3-1-bong-nhieu-lop/mau.html" target="_blank" rel="noopener"><span data-en>Open model</span><span data-vi>Mở tệp mẫu</span></a>
+  <a href="ttg-3-1-bong-nhieu-lop/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter</span><span data-vi>Mở tệp bắt đầu</span></a>
+  <a href="ttg-3-1-bong-nhieu-lop/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly version</span><span data-vi>Mở bản xấu</span></a>
+  <a href="ttg-3-1-bong-nhieu-lop/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution</span><span data-vi>Mở lời giải</span></a>
+</div>
+
+<section class="san" aria-labelledby="sec-drag">
+  <h2 id="sec-drag"><span data-en>1. Drag the light and layers</span><span data-vi>1. Kéo thử nguồn sáng và các lớp bóng</span></h2>
+  <p class="phu">
+    <span data-en>Adjust the raised middle card below. Switch between one layer and three layers, or flip light and dark surfaces, to see why layered shadows read like real light.</span>
+    <span data-vi>Chỉnh thẻ đang mở bên dưới. Thử bật qua lại giữa một lớp và ba lớp bóng, hoặc đổi nền sáng tối để thấy khác biệt bằng mắt.</span>
+  </p>
+
+  <div class="lab-grid">
+    <div class="controls">
+      <div class="btn-group" role="group" aria-label="Shadow modes">
+        <button type="button" id="btn-layers-3" aria-pressed="true"><span data-en>3 layers (model)</span><span data-vi>3 lớp (mẫu)</span></button>
+        <button type="button" id="btn-layers-1" aria-pressed="false"><span data-en>1 single layer</span><span data-vi>1 lớp duy nhất</span></button>
+        <button type="button" id="btn-theme-light" aria-pressed="true"><span data-en>Light desk</span><span data-vi>Nền sáng</span></button>
+        <button type="button" id="btn-theme-dark" aria-pressed="false"><span data-en>Dark desk</span><span data-vi>Nền tối</span></button>
+        <button type="button" id="btn-rim" aria-pressed="true"><span data-en>Top rim: on</span><span data-vi>Viền sáng trên: bật</span></button>
+        <button type="button" id="btn-reset"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+      </div>
+
+      <label class="ctrl-row">
+        <span class="ctrl-head"><span data-en>Shadow horizontal offset (x)</span><span data-vi>Độ lệch ngang của bóng (x)</span><span class="so" id="val-x">0 px</span></span>
+        <input id="sl-x" type="range" min="-16" max="16" step="1" value="0">
+      </label>
+      <label class="ctrl-row">
+        <span class="ctrl-head"><span data-en>Contact vertical offset (y1)</span><span data-vi>Độ lệch dọc bóng gần (y1)</span><span class="so" id="val-y1">1 px</span></span>
+        <input id="sl-y1" type="range" min="0" max="8" step="1" value="1">
+      </label>
+      <label class="ctrl-row">
+        <span class="ctrl-head"><span data-en>Contact blur (blur1)</span><span data-vi>Độ mờ bóng gần (blur1)</span><span class="so" id="val-b1">2 px</span></span>
+        <input id="sl-b1" type="range" min="0" max="12" step="1" value="2">
+      </label>
+      <label class="ctrl-row">
+        <span class="ctrl-head"><span data-en>Far vertical offset (y3)</span><span data-vi>Độ lệch dọc bóng xa (y3)</span><span class="so" id="val-y3">18 px</span></span>
+        <input id="sl-y3" type="range" min="4" max="44" step="1" value="18">
+      </label>
+      <label class="ctrl-row">
+        <span class="ctrl-head"><span data-en>Far blur (blur3)</span><span data-vi>Độ mờ bóng xa (blur3)</span><span class="so" id="val-b3">32 px</span></span>
+        <input id="sl-b3" type="range" min="6" max="64" step="1" value="32">
+      </label>
+      <label class="ctrl-row">
+        <span class="ctrl-head"><span data-en>Far shadow strength (alpha)</span><span data-vi>Độ đậm bóng xa (alpha)</span><span class="so" id="val-a">11 %</span></span>
+        <input id="sl-a" type="range" min="3" max="65" step="1" value="11">
+      </label>
+
+      <div id="drift-box" class="ket" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <div class="stage-box" id="stage-box" data-mode="light">
+        <div class="stage-cards">
+          <div class="demo-card" id="demo-rest">
+            <p class="demo-k"><span data-en>Resting tier</span><span data-vi>Tầng nghỉ</span></p>
+            <p class="demo-t"><span data-en>Clear sentences</span><span data-vi>Viết câu rõ ý</span></p>
+            <p class="demo-p"><span data-en>144 / 180 pages · sits close to the desk.</span><span data-vi>144 / 180 trang · nằm sát mặt bàn.</span></p>
+          </div>
+          <div class="demo-card is-focus" id="demo-raised">
+            <p class="demo-k"><span data-en>Raised tier (controlled)</span><span data-vi>Tầng nâng (đang kéo)</span></p>
+            <p class="demo-t"><span data-en>Everyday objects</span><span data-vi>Vật dụng bình thường</span></p>
+            <p class="demo-p"><span data-en>105 / 150 pages · lifted one step higher.</span><span data-vi>105 / 150 trang · nhấc cao hơn một bậc.</span></p>
+          </div>
+        </div>
+        <div class="demo-tray" id="demo-tray">
+          <div>
+            <p class="demo-t" style="margin:0 0 2px;font-size:14px"><span data-en>Floating session tray</span><span data-vi>Khay phiên đọc nổi</span></p>
+            <p class="demo-p"><span data-en>Follows the same overhead light source.</span><span data-vi>Cùng một hướng sáng với các thẻ phía trên.</span></p>
+          </div>
+          <span class="demo-pill" id="demo-btn"><span data-en>Save note</span><span data-vi>Lưu ghi chú</span></span>
+        </div>
+      </div>
+
+      <div class="code-bar">
+        <strong style="font-size:14px"><span data-en>Live CSS for the raised card</span><span data-vi>Dòng CSS đang áp cho thẻ tầng nâng</span></strong>
+        <button type="button" id="btn-copy"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+      </div>
+      <pre><code id="live-css"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="sec-hunt">
+  <h2 id="sec-hunt"><span data-en>2. Find the 7 shadow mistakes</span><span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span></h2>
+  <p class="phu">
+    <span data-en>Click directly on any part of the ugly desk below that looks off. Every element with a real shadow flaw responds when clicked.</span>
+    <span data-vi>Bấm thẳng vào chỗ bạn thấy sai trên bàn đọc xấu bên dưới. Mỗi phần tử dính lỗi sẽ phản hồi khi bạn bấm đúng.</span>
+  </p>
+
+  <div class="btn-group">
+    <span class="ket" id="hunt-score" style="margin:0;display:inline-flex;align-items:center">0 / 7</span>
+    <button type="button" id="btn-hint"><span data-en>Hint (highlight region)</span><span data-vi>Gợi ý (khoanh vùng)</span></button>
+    <button type="button" id="btn-hunt-reset"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+  </div>
+
+  <div class="xau-wrap" id="xau-stage" data-xau>
+    <div class="xau-head">
+      <div>
+        <div class="xau-h1" tabindex="0" role="button" data-loi="7">Bàn đọc tuần này</div>
+        <p class="xau-sub">Ba cuốn đang mở · Đã đọc 384 trên 600 trang (64 %)</p>
+      </div>
+      <button type="button" class="xau-theme" data-loi="6">Nền tối</button>
+    </div>
+    <div class="xau-grid">
+      <div class="xau-card xau-c1" tabindex="0" role="button" data-loi="1">
+        <h3>Nghệ thuật viết câu rõ ý</h3>
+        <p>Trần Minh Quân · 144 / 180 trang (80 %)</p>
+        <p>Ghi chú chương 4: cắt bỏ trạng từ thừa trước khi sửa cấu trúc câu.</p>
+      </div>
+      <div class="xau-card xau-c2" tabindex="0" role="button" data-loi="2">
+        <h3>Thiết kế những vật dụng bình thường</h3>
+        <p>Lê Hoài Nam dịch · 105 / 150 trang (70 %)</p>
+        <p>Tay nắm cửa tốt cho thấy cách mở ngay từ hình dáng.</p>
+      </div>
+      <div class="xau-card xau-c3" tabindex="0" role="button" data-loi="3">
+        <h3>Sổ tay in ấn và sắp chữ</h3>
+        <p>Nguyễn Thảo Vy · 135 / 270 trang (50 %)</p>
+        <p>Phần lưới trang và khoảng lề trong sách bỏ túi.</p>
+      </div>
+    </div>
+    <div class="xau-tray" tabindex="0" role="button" data-loi="4">
+      <div>
+        <strong>Phiên đọc chiều nay · 35 phút tập trung</strong>
+        <p style="margin:2px 0 0;font-size:13px;color:#545b55">Trang 105 · Đánh dấu đoạn về dấu hiệu nhận biết</p>
+      </div>
+      <button type="button" class="xau-btn" data-loi="5">Lưu ghi chú</button>
+    </div>
+  </div>
+
+  <div id="hunt-feedback" class="ket luu-y" aria-live="polite"></div>
+  <div id="hunt-log" class="found-log"></div>
+</section>
+
+<section class="san" aria-labelledby="sec-grade">
+  <h2 id="sec-grade"><span data-en>3. Grade your code and compare overlay</span><span data-vi>3. Tự chấm mã và chồng hình với mẫu</span></h2>
+  <p class="phu">
+    <span data-en>Paste your HTML and CSS (or paste your entire standalone HTML file into the HTML box). The grader renders it inside a script-free iframe and measures real computed shadows in both light and dark themes.</span>
+    <span data-vi>Dán mã HTML và CSS của bạn (hoặc dán nguyên tệp HTML vào ô HTML). Máy chấm dựng bài trong iframe không chạy script, rồi đo trực tiếp bóng đổ thật ở cả nền sáng lẫn nền tối.</span>
+  </p>
+
+  <div class="code-inputs">
+    <label>
+      <span>HTML <span class="phu">(<span data-en>body markup or full HTML file</span><span data-vi>thân HTML hoặc nguyên tệp</span>)</span></span>
+      <textarea id="in-html" spellcheck="false"></textarea>
+    </label>
+    <label>
+      <span>CSS <span class="phu">(<span data-en>optional if already inside &lt;style&gt;</span><span data-vi>để trống nếu đã nằm trong &lt;style&gt;</span>)</span></span>
+      <textarea id="in-css" spellcheck="false"></textarea>
+    </label>
+  </div>
+
+  <div class="btn-group">
+    <button type="button" id="btn-grade" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="btn-paste-sol"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button type="button" id="btn-paste-bad"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+
+  <div id="grade-summary" class="ket" aria-live="polite" style="display:none"></div>
+  <div id="grade-results" class="grade-list"></div>
+
+  <h3><span data-en>Overlay your build on top of the model</span><span data-vi>Chồng bản của bạn lên trên mẫu</span></h3>
+  <div class="dieu-khien">
+    <label style="min-width:220px">
+      <span><span data-en>Your build opacity:</span><span data-vi>Độ rõ bản của bạn:</span> <span class="so" id="val-ov">50 %</span></span>
+      <input id="sl-ov" type="range" min="0" max="100" step="5" value="50">
+    </label>
+    <button type="button" id="btn-ov-theme" aria-pressed="false"><span data-en>Preview dark mode</span><span data-vi>Xem chồng ở nền tối</span></button>
+  </div>
+  <div class="overlay-shell" id="overlay-shell">
+    <iframe id="model-frame" src="ttg-3-1-bong-nhieu-lop/mau.html" title="Model preview"></iframe>
+    <iframe id="user-overlay" class="overlay-top" sandbox="allow-same-origin" title="Your build overlay" style="opacity:0.5"></iframe>
+  </div>
+
+  <iframe id="grade-frame" class="hidden-frame" sandbox="allow-same-origin" title="Grader desktop sandbox"></iframe>
+  <iframe id="grade-narrow" class="narrow-frame" sandbox="allow-same-origin" title="Grader mobile sandbox"></iframe>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$, $$ = UX.$$;
+  const fmt = (n, d = 0) => {
+    const s = d ? Number(n).toFixed(d) : String(Math.round(n));
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- 1. INTERACTIVE SHADOW LAB ---------- */
+  const MODEL_LIGHT = { x: 0, y1: 1, b1: 2, y3: 18, b3: 32, a: 11, layers: 3, rim: true };
+  const MODEL_DARK  = { x: 0, y1: 1, b1: 2, y3: 18, b3: 32, a: 54, layers: 3, rim: true };
+  const state = { ...MODEL_LIGHT, dark: false };
+
+  const sl = { x: $('#sl-x'), y1: $('#sl-y1'), b1: $('#sl-b1'), y3: $('#sl-y3'), b3: $('#sl-b3'), a: $('#sl-a') };
+  const vl = { x: $('#val-x'), y1: $('#val-y1'), b1: $('#val-b1'), y3: $('#val-y3'), b3: $('#val-b3'), a: $('#val-a') };
+
+  function buildRaisedShadow(s) {
+    const rgb = s.dark ? '0, 0, 0' : '43, 38, 29';
+    const aFar = (s.a / 100).toFixed(2);
+    const aMid = Math.max(0.03, (s.a / 100) * (s.dark ? 0.88 : 0.72)).toFixed(2);
+    const aNear = Math.max(0.03, (s.a / 100) * (s.dark ? 0.89 : 0.72)).toFixed(2);
+    const y2 = Math.round((s.y1 + s.y3) / 3);
+    const b2 = Math.round((s.b1 + s.b3) / 2.8);
+    const parts = [];
+    if (s.rim) parts.push(`inset 0 1px 0 rgba(255, 255, 255, ${s.dark ? '0.12' : '0.8'})`);
+    if (s.layers === 1) {
+      parts.push(`${s.x}px ${s.y3}px ${s.b3}px rgba(${rgb}, ${aFar})`);
+    } else {
+      parts.push(`${Math.round(s.x * 0.25)}px ${s.y1}px ${s.b1}px rgba(${rgb}, ${aNear})`);
+      parts.push(`${Math.round(s.x * 0.55)}px ${y2}px ${b2}px -2px rgba(${rgb}, ${aMid})`);
+      parts.push(`${s.x}px ${s.y3}px ${s.b3}px -6px rgba(${rgb}, ${aFar})`);
+    }
+    return parts;
+  }
+
+  function renderLab() {
+    vl.x.textContent = `${fmt(state.x)} px`;
+    vl.y1.textContent = `${fmt(state.y1)} px`;
+    vl.b1.textContent = `${fmt(state.b1)} px`;
+    vl.y3.textContent = `${fmt(state.y3)} px`;
+    vl.b3.textContent = `${fmt(state.b3)} px`;
+    vl.a.textContent = `${fmt(state.a)} %`;
+
+    const box = $('#stage-box');
+    box.dataset.mode = state.dark ? 'dark' : 'light';
+    $('#btn-layers-3').setAttribute('aria-pressed', String(state.layers === 3));
+    $('#btn-layers-1').setAttribute('aria-pressed', String(state.layers === 1));
+    $('#btn-theme-light').setAttribute('aria-pressed', String(!state.dark));
+    $('#btn-theme-dark').setAttribute('aria-pressed', String(state.dark));
+    $('#btn-rim').setAttribute('aria-pressed', String(state.rim));
+    $('#btn-rim').innerHTML = state.rim
+      ? `<span data-en>Top rim: on</span><span data-vi>Viền sáng trên: bật</span>`
+      : `<span data-en>Top rim: off</span><span data-vi>Viền sáng trên: tắt</span>`;
+
+    const rgb = state.dark ? '0, 0, 0' : '43, 38, 29';
+    const rim = state.rim ? `inset 0 1px 0 rgba(255, 255, 255, ${state.dark ? '0.12' : '0.8'}), ` : '';
+    const aRestN = state.dark ? '0.48' : '0.08';
+    const aRestF = state.dark ? '0.54' : '0.11';
+
+    $('#demo-rest').style.boxShadow =
+      `${rim}${Math.round(state.x * 0.25)}px 1px 2px rgba(${rgb}, ${aRestN}), ${Math.round(state.x * 0.5)}px 6px 16px -4px rgba(${rgb}, ${aRestF})`;
+
+    const raisedParts = buildRaisedShadow(state);
+    $('#demo-raised').style.boxShadow = raisedParts.join(', ');
+
+    $('#demo-tray').style.boxShadow =
+      `${rim}${Math.round(state.x * 0.3)}px 2px 4px rgba(${rgb}, ${aRestN}), ${Math.round(state.x * 0.7)}px 12px 20px -4px rgba(${rgb}, ${aRestN}), ${Math.round(state.x * 1.3)}px 28px 48px -10px rgba(${rgb}, ${aRestF})`;
+
+    $('#demo-btn').style.boxShadow =
+      `inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 2px rgba(15, 48, 39, 0.22), 0 4px 10px -2px rgba(15, 48, 39, 0.28)`;
+
+    $('#live-css').textContent = `.book-card.is-reading {\n  box-shadow:\n    ${raisedParts.join(',\n    ')};\n}`;
+
+    const ref = state.dark ? MODEL_DARK : MODEL_LIGHT;
+    const diffs = [];
+    const addDiff = (en, vi, cur, target, unit) => {
+      const d = cur - target;
+      if (d !== 0) {
+        const sign = d > 0 ? '+' : '';
+        diffs.push(UX.t(`${en}: ${fmt(cur)} ${unit} (${sign}${fmt(d)} ${unit} from model)`, `${vi}: ${fmt(cur)} ${unit} (lệch mẫu ${sign}${fmt(d)} ${unit})`));
+      }
+    };
+    if (state.layers !== ref.layers) diffs.push(UX.t('Layer count: 1 layer (model uses 3 layers)', 'Số lớp bóng: 1 lớp (mẫu dùng 3 lớp)'));
+    if (state.rim !== ref.rim) diffs.push(UX.t('Top catch-light rim: off (model turns it on)', 'Viền sáng cạnh trên: đang tắt (mẫu bật)'));
+    addDiff('Shadow x', 'Lệch ngang bóng x', state.x, ref.x, 'px');
+    addDiff('Near y1', 'Bóng gần y1', state.y1, ref.y1, 'px');
+    addDiff('Near blur1', 'Mờ gần blur1', state.b1, ref.b1, 'px');
+    addDiff('Far y3', 'Bóng xa y3', state.y3, ref.y3, 'px');
+    addDiff('Far blur3', 'Mờ xa blur3', state.b3, ref.b3, 'px');
+    addDiff('Far alpha', 'Độ đậm bóng xa', state.a, ref.a, '%');
+
+    const db = $('#drift-box');
+    if (!diffs.length) {
+      db.className = 'ket';
+      db.textContent = UX.t('Matches the model values for this theme.', 'Đang khớp hoàn toàn với thông số mẫu của nền này.');
+    } else {
+      db.className = 'ket luu-y';
+      db.innerHTML = `<strong>${UX.t('Off from model:', 'Các thông số đang lệch mẫu:')}</strong><ul class="drift-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+  }
+
+  Object.entries(sl).forEach(([k, el]) => {
+    el.addEventListener('input', () => { state[k] = Number(el.value); renderLab(); });
+  });
+  $('#btn-layers-3').addEventListener('click', () => { state.layers = 3; renderLab(); });
+  $('#btn-layers-1').addEventListener('click', () => { state.layers = 1; renderLab(); });
+  $('#btn-theme-light').addEventListener('click', () => {
+    state.dark = false; state.a = MODEL_LIGHT.a; sl.a.value = String(state.a); renderLab();
+  });
+  $('#btn-theme-dark').addEventListener('click', () => {
+    state.dark = true; state.a = MODEL_DARK.a; sl.a.value = String(state.a); renderLab();
+  });
+  $('#btn-rim').addEventListener('click', () => { state.rim = !state.rim; renderLab(); });
+  $('#btn-reset').addEventListener('click', () => {
+    const ref = state.dark ? MODEL_DARK : MODEL_LIGHT;
+    Object.assign(state, ref);
+    Object.keys(sl).forEach((k) => { sl[k].value = String(state[k]); });
+    renderLab();
+  });
+  $('#btn-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#live-css').textContent); } catch {}
+    const b = $('#btn-copy');
+    const prev = b.innerHTML;
+    b.textContent = UX.t('Copied!', 'Đã chép!');
+    setTimeout(() => { b.innerHTML = prev; }, 1400);
+  });
+
+  /* ---------- 2. FIND THE 7 MISTAKES ---------- */
+  const FLAWS = {
+    1: {
+      en: ['Heavy single black shadow', 'One dark 0.30 black blur looks like soot smeared around the card and erases the crisp resting crease.', 'Split it into a tight 1px/2px contact layer and a soft translucent ambient layer tinted from the warm desk.'],
+      vi: ['Một lớp bóng đen đặc', 'Một lớp bóng đen độ mờ 28 px và độ đậm 0,3 làm quanh thẻ trông như vết khói bẩn và mất hẳn nếp tiếp xúc sắc.', 'Tách thành lớp bóng tiếp xúc gần (1 px, mờ 2 px) và lớp bóng toả mềm pha màu ấm nhẹ hơn nhiều.']
+    },
+    2: {
+      en: ['Reversed light direction', 'Shadow offsets (-12px, -8px) throw the shadow up and left while the other cards cast downward, breaking the shared desk illusion.', 'Keep horizontal offset at 0 and vertical offsets positive so every element obeys one overhead lamp.'],
+      vi: ['Nguồn sáng đánh ngược hướng', 'Bóng đổ lên trên và sang trái (-12 px, -8 px) trong khi các thẻ khác đổ xuống dưới, làm thẻ như cắt ghép từ bức ảnh khác.', 'Giữ lệch ngang bằng 0 và lệch dọc dương trên mọi tầng để cả trang dùng chung một đèn trần.']
+    },
+    3: {
+      en: ['Positive spread halo', 'Adding +6px positive spread pushes a thick grey outline outside all four edges, including the top edge that should face the light.', 'Use zero spread on the contact layer and negative spread (-4px to -10px) on far layers so side edges stay crisp.'] ,
+      vi: ['Độ loang dương làm phình bóng bốn cạnh', 'Độ loang dương 6 px đẩy một quầng xám dày trồi lên cả cạnh trên, nơi đáng lẽ đang đón sáng.', 'Đặt độ loang bằng 0 cho bóng gần và dùng độ loang âm (-4 px tới -10 px) cho lớp bóng xa.']
+    },
+    4: {
+      en: ['Inverted elevation hierarchy', 'The floating session tray has a tiny 1px shadow smaller than the resting cards above it, so the highest layer looks sunken.', 'Give the floating tray three deeper layers reaching farther than both the resting and raised cards.'],
+      vi: ['Đảo ngược thứ bậc độ cao', 'Khay nổi phía dưới lại chỉ có lớp bóng nông 1 px, nhỏ hơn cả thẻ nghỉ ở trên nên trông như bị lún xuống bàn.', 'Cho khay nổi ba lớp bóng sâu và rộng hơn cả thẻ nghỉ lẫn thẻ đang mở.']
+    },
+    5: {
+      en: ['Muddy pure-black shadow on a colored button', 'Pure black at 0.42 opacity turns the underside of a green button bruised and grey, with no top catch-light.', 'Tint the button shadow with a dark pine shade and add a subtle inset top highlight.'],
+      vi: ['Bóng đen gắt trên nút có màu', 'Bóng đen thuần độ đậm 0,42 làm phần đáy nút xanh bị thâm xỉn và thiếu độ khối.', 'Pha bóng nút bằng xanh rêu đậm thay vì đen thuần, kèm một viền sáng mảnh bên trong cạnh trên.']
+    },
+    6: {
+      en: ['Heavy shadow on a quiet utility button', 'The secondary theme toggle casts a deeper shadow than a primary surface, pulling attention away from the reading desk.', 'Keep utility buttons flat with a hairline border so shadows stay reserved for real elevation tiers.'],
+      vi: ['Đổ bóng dày lên nút phụ trên thanh tiêu đề', 'Nút đổi nền chỉ là công cụ phụ nhưng lại đổ bóng đậm, tranh mất sự chú ý khỏi phần nội dung chính.', 'Giữ nút phụ phẳng với một đường viền mảnh, chỉ dùng bóng nhiều lớp cho các tầng nội dung chính.']
+    },
+    7: {
+      en: ['Fuzzy text-shadow on a light-mode heading', 'Adding a blurred dark drop shadow to dark body or heading text makes the letters look dirty and harder to read.', 'Remove text-shadow completely on light backgrounds and rely on clean contrast and weight instead.'],
+      vi: ['Đổ bóng mờ lên chữ tiêu đề nền sáng', 'Bóng chữ mờ màu đen sau chữ tối làm nét chữ bị nhòe và bẩn mắt.', 'Bỏ hẳn text-shadow trên nền sáng, dùng độ đậm chữ và tương phản cao để tạo thứ bậc.']
+    }
+  };
+
+  const found = new Set();
+  let lastFlawId = null;
+
+  function renderHunt() {
+    $('#hunt-score').textContent = `${found.size} / 7`;
+    const fb = $('#hunt-feedback');
+    if (!lastFlawId) {
+      fb.className = 'ket luu-y';
+      fb.textContent = UX.t('Click any element in the ugly desk above that has a shadow mistake.', 'Bấm vào một phần tử trên bàn đọc xấu ở trên nơi bạn thấy bóng đổ bị sai.');
+    } else {
+      const [name, why, fix] = FLAWS[lastFlawId][UX.lang];
+      fb.className = 'ket';
+      fb.innerHTML = `<strong>#${lastFlawId} — ${name}:</strong> ${why} <em>${UX.t('Fix:', 'Cách sửa:')}</em> ${fix}`;
+    }
+    const log = $('#hunt-log');
+    log.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [name, , fix] = FLAWS[id][UX.lang];
+      return `<div class="ket" style="margin:0"><strong>#${id} · ${name}</strong> — ${fix}</div>`;
+    }).join('');
+  }
+
+  function handleHuntPick(target) {
+    const el = target.closest('[data-loi]');
+    if (!el) return;
+    const id = Number(el.dataset.loi);
+    $$('#xau-stage [data-hint="1"]').forEach((x) => x.removeAttribute('data-hint'));
+    found.add(id);
+    el.dataset.found = '1';
+    lastFlawId = id;
+    renderHunt();
+  }
+
+  $('#xau-stage').addEventListener('click', (e) => handleHuntPick(e.target));
+  $('#xau-stage').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const el = e.target.closest('[data-loi]');
+      if (el) { e.preventDefault(); handleHuntPick(el); }
+    }
+  });
+  $('#btn-hint').addEventListener('click', () => {
+    $$('#xau-stage [data-hint="1"]').forEach((x) => x.removeAttribute('data-hint'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = $(`#xau-stage [data-loi="${i}"]`);
+        if (el) {
+          el.dataset.hint = '1';
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          $('#hunt-feedback').className = 'ket luu-y';
+          $('#hunt-feedback').textContent = UX.t('Look closely at the highlighted dashed area and inspect its shadow.', 'Hãy nhìn kỹ vùng vừa được khoanh nét đứt và soi phần bóng đổ của nó.');
+        }
+        return;
+      }
+    }
+    $('#hunt-feedback').className = 'ket';
+    $('#hunt-feedback').textContent = UX.t('You found all 7 mistakes!', 'Bạn đã tìm đủ cả 7 lỗi!');
+  });
+  $('#btn-hunt-reset').addEventListener('click', () => {
+    found.clear();
+    lastFlawId = null;
+    $$('#xau-stage [data-loi]').forEach((x) => { x.removeAttribute('data-found'); x.removeAttribute('data-hint'); });
+    renderHunt();
+  });
+
+  /* ---------- 3. SELF-GRADER & OVERLAY ---------- */
+  function splitLayers(str) {
+    if (!str || str === 'none') return [];
+    const out = []; let cur = ''; let depth = 0;
+    for (const ch of str) {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function parseColorInfo(colorStr) {
+    if (!colorStr) return { alpha: 0, bright: false };
+    let alpha = 1;
+    let bright = false;
+    const slash = colorStr.match(/\/\s*([\d.]+)(%?)\s*\)/);
+    if (slash) {
+      alpha = Number(slash[1]) / (slash[2] ? 100 : 1);
+    } else if (/^rgba|^hsla/i.test(colorStr)) {
+      const parts = colorStr.slice(colorStr.indexOf('(') + 1, -1).split(',');
+      if (parts.length >= 4) alpha = Number(parts[3]);
+    }
+    if (/^rgba?\(/i.test(colorStr)) {
+      const nums = colorStr.match(/[\d.]+/g)?.map(Number) ?? [];
+      if (nums.length >= 3) bright = (nums[0] + nums[1] + nums[2]) / 3 >= 180;
+    } else if (/^oklab|^oklch/i.test(colorStr)) {
+      const m = colorStr.match(/\(\s*([\d.]+)(%?)/);
+      if (m) bright = (Number(m[1]) / (m[2] ? 100 : 1)) >= 0.65;
+    } else if (/^color\(/i.test(colorStr)) {
+      const nums = colorStr.match(/[\d.]+/g)?.map(Number) ?? [];
+      if (nums.length >= 3) bright = (nums[0] + nums[1] + nums[2]) / 3 >= 0.7;
+    }
+    return { alpha: Number.isFinite(alpha) ? alpha : 1, bright };
+  }
+
+  function parseShadow(str) {
+    return splitLayers(str).map((layer) => {
+      const inset = /\binset\b/i.test(layer);
+      const colMatch = layer.match(/(?:rgba?|oklch|oklab|color|hsla?)\([^)]+\)/i);
+      const color = parseColorInfo(colMatch ? colMatch[0] : '');
+      const clean = layer.replace(/(?:rgba?|oklch|oklab|color|hsla?)\([^)]+\)/gi, '').replace(/\binset\b/gi, '');
+      const nums = [...clean.matchAll(/(-?\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
+      const [x = 0, y = 0, blur = 0, spread = 0] = nums;
+      return { inset, x, y, blur, spread, alpha: color.alpha, bright: color.bright, reach: y + spread + blur / 2 };
+    });
+  }
+
+  function inspectCssom(doc) {
+    let hasSupports = false;
+    let darkMediaShadow = false;
+    let darkMediaRim = false;
+    let hasReduced = false;
+    let hasHoverTransform = false;
+    let hasHoverAfterOpacity = false;
+
+    function walk(rules, inDarkMedia, inReduced) {
+      if (!rules) return;
+      for (const rule of rules) {
+        if (rule.type === 12) {
+          if (rule.cssRules && rule.cssRules.length > 0) hasSupports = true;
+          walk(rule.cssRules, inDarkMedia, inReduced);
+        } else if (rule.type === 4) {
+          const cond = rule.conditionText || (rule.media && rule.media.mediaText) || '';
+          const isDark = inDarkMedia || /prefers-color-scheme:\s*dark/i.test(cond);
+          const isRed = inReduced || /prefers-reduced-motion/i.test(cond);
+          if (/prefers-reduced-motion/i.test(cond) && rule.cssRules && rule.cssRules.length > 0) {
+            hasReduced = true;
+          }
+          walk(rule.cssRules, isDark, isRed);
+        } else if (rule.type === 1) {
+          const sel = rule.selectorText || '';
+          const txt = rule.cssText || '';
+          if (inDarkMedia) {
+            if (/--shadow\S*\s*:|box-shadow\s*:/i.test(txt)) darkMediaShadow = true;
+            if (/--rim\S*\s*:|\binset\b/i.test(txt)) darkMediaRim = true;
+          }
+          if (!inReduced) {
+            const parts = sel.split(',').map((s) => s.trim());
+            const isCardHover = parts.some((s) => /\.book-card:(?:hover|focus-within)\b/i.test(s) && !/::?after\b/i.test(s));
+            const isAfterHover = parts.some((s) => /\.book-card:(?:hover|focus-within)::?after\b/i.test(s));
+            if (isCardHover && rule.style.transform && rule.style.transform !== 'none') {
+              hasHoverTransform = true;
+            }
+            if (isAfterHover && rule.style.opacity !== '' && Number(rule.style.opacity) > 0) {
+              hasHoverAfterOpacity = true;
+            }
+          }
+        }
+      }
+    }
+
+    for (const sheet of doc.styleSheets) {
+      try { walk(sheet.cssRules, false, false); } catch {}
+    }
+    return {
+      hasSupports,
+      hasDarkMediaShadow: darkMediaShadow && darkMediaRim,
+      hasReduced,
+      hasHoverTransform,
+      hasHoverAfterOpacity
+    };
+  }
+
+  function buildDoc(htmlIn, cssIn) {
+    const rawH = htmlIn.trim();
+    const rawC = cssIn.trim();
+    if (/<!doctype|<html\b/i.test(rawH)) {
+      const stripped = rawH.replace(/<script[\s\S]*?<\/script>/gi, '');
+      if (!rawC) return stripped;
+      return stripped.replace(/<\/head>/i, `<style>${rawC}</style></head>`);
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${rawC}</style></head><body>${rawH}</body></html>`;
+  }
+
+  function extractCssText(htmlIn, cssIn) {
+    const fromHtml = [...htmlIn.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+    return `${fromHtml}\n${cssIn}`;
+  }
+
+  let lastResults = null;
+
+  function renderGradeResults() {
+    if (!lastResults) return;
+    const passCount = lastResults.filter((r) => r.pass).length;
+    const sum = $('#grade-summary');
+    sum.style.display = 'block';
+    sum.className = passCount === lastResults.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passCount} of ${lastResults.length} checks.`,
+      `Đạt ${passCount} trên ${lastResults.length} tiêu chí.`
+    );
+    $('#grade-results').innerHTML = lastResults.map((r) => {
+      const title = UX.lang === 'vi' ? r.viTitle : r.enTitle;
+      const detail = UX.lang === 'vi' ? r.viDetail : r.enDetail;
+      const badge = r.pass ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt');
+      return `<div class="grade-item${r.pass ? '' : ' fail'}"><strong>[${badge}] ${title}</strong><p>${detail}</p></div>`;
+    }).join('');
+  }
+
+  function loadIframe(frame, doc) {
+    return new Promise((resolve) => {
+      frame.onload = () => resolve(frame);
+      frame.srcdoc = doc;
+    });
+  }
+
+  async function runGrader() {
+    const htmlIn = $('#in-html').value;
+    const cssIn = $('#in-css').value;
+    if (!htmlIn.trim() && !cssIn.trim()) return;
+    const docStr = buildDoc(htmlIn, cssIn);
+
+    const [deskFrame, mobFrame] = await Promise.all([
+      loadIframe($('#grade-frame'), docStr),
+      loadIframe($('#grade-narrow'), docStr)
+    ]);
+    const ovFrame = $('#user-overlay');
+    ovFrame.srcdoc = docStr;
+
+    const d = deskFrame.contentDocument;
+    const w = deskFrame.contentWindow;
+    const card = d.querySelector('.book-card:not(.is-reading)') || d.querySelector('.book-card');
+    const active = d.querySelector('.book-card.is-reading');
+    const tray = d.querySelector('.quick-note');
+    const btn = d.querySelector('.btn-note');
+
+    if (!card || !active || !tray || !btn) {
+      lastResults = [{
+        pass: false,
+        enTitle: 'Required classes missing',
+        viTitle: 'Thiếu lớp HTML cần đo',
+        enDetail: 'Keep .book-card, .book-card.is-reading, .quick-note, and .btn-note from bat-dau.html.',
+        viDetail: 'Cần giữ đủ các lớp .book-card, .book-card.is-reading, .quick-note và .btn-note từ bat-dau.html.'
+      }];
+      renderGradeResults();
+      return;
+    }
+
+    const cssom = inspectCssom(d);
+    const fmtR = (n) => fmt(n, Number.isInteger(n) ? 0 : 1);
+
+    d.documentElement.dataset.theme = 'light';
+    const shCard = parseShadow(w.getComputedStyle(card).boxShadow);
+    const shActive = parseShadow(w.getComputedStyle(active).boxShadow);
+    const shTray = parseShadow(w.getComputedStyle(tray).boxShadow);
+    const shBtn = parseShadow(w.getComputedStyle(btn).boxShadow);
+
+    const outCard = shCard.filter((l) => !l.inset);
+    const outActive = shActive.filter((l) => !l.inset);
+    const outTray = shTray.filter((l) => !l.inset);
+    const outBtn = shBtn.filter((l) => !l.inset);
+
+    const minBlurCard = outCard.length ? Math.min(...outCard.map((l) => l.blur)) : 99;
+    const maxBlurCard = outCard.length ? Math.max(...outCard.map((l) => l.blur)) : 0;
+    const maxSpreadCard = outCard.length ? Math.max(...outCard.map((l) => l.spread)) : 99;
+    const c1 = outCard.length >= 2 && minBlurCard <= 4 && maxBlurCard >= 10 && maxSpreadCard <= 1;
+
+    const reachCard = outCard.length ? Math.max(...outCard.map((l) => l.reach)) : 0;
+    const reachActive = outActive.length ? Math.max(...outActive.map((l) => l.reach)) : 0;
+    const reachTray = outTray.length ? Math.max(...outTray.map((l) => l.reach)) : 0;
+    const c2 = outActive.length >= 3 && outTray.length >= 3 && reachCard < reachActive && reachActive < reachTray;
+
+    const allOuter = [...outCard, ...outActive, ...outTray];
+    const xs = allOuter.map((l) => l.x);
+    const ys = allOuter.map((l) => l.y);
+    const xDiff = xs.length ? Math.max(...xs) - Math.min(...xs) : 99;
+    const maxAbsX = xs.length ? Math.max(...xs.map(Math.abs)) : 99;
+    const allDown = ys.length > 0 && ys.every((y) => y > 0);
+    const c3 = allDown && maxAbsX <= 4 && xDiff <= 4;
+
+    const maxLightAlpha = allOuter.length ? Math.max(...allOuter.map((l) => l.alpha)) : 1;
+    const hasLightRim = shCard.some((l) => l.inset) && shTray.some((l) => l.inset);
+    const hasSupports = cssom.hasSupports;
+    const c4 = maxLightAlpha <= 0.22 && hasLightRim && outBtn.length >= 2 && hasSupports;
+
+    /* Toggle dark mode to measure Step 4 */
+    d.documentElement.dataset.theme = 'dark';
+    const shCardDark = parseShadow(w.getComputedStyle(card).boxShadow);
+    const shTrayDark = parseShadow(w.getComputedStyle(tray).boxShadow);
+    const darkRimAny = shCardDark.find((l) => l.inset && l.bright);
+    const darkRim = shCardDark.find((l) => l.inset && l.bright && l.alpha >= 0.05 && l.alpha <= 0.3);
+    const darkOuter = [...shCardDark, ...shTrayDark].filter((l) => !l.inset);
+    const maxDarkAlpha = darkOuter.length ? Math.max(...darkOuter.map((l) => l.alpha)) : 0;
+    const c5 = Boolean(darkRim) && maxDarkAlpha >= 0.3 && maxDarkAlpha > maxLightAlpha && cssom.hasDarkMediaShadow;
+    d.documentElement.dataset.theme = 'light';
+
+    /* Measure Step 5 ::after & compositor transitions */
+    const csCard = w.getComputedStyle(card);
+    const csAfter = w.getComputedStyle(card, '::after');
+    const afterOuter = parseShadow(csAfter.boxShadow).filter((l) => !l.inset);
+    const cardAnchored = csCard.position !== 'static';
+    const afterRadiusOk = csAfter.borderRadius === csCard.borderRadius && parseFloat(csAfter.borderRadius) > 0;
+    const transProps = csCard.transitionProperty.split(',').map((s) => s.trim());
+    const safeTrans = transProps.includes('transform') && !transProps.includes('box-shadow') && !transProps.includes('all');
+    const hasReduced = cssom.hasReduced;
+    const c6 = cardAnchored && afterRadiusOk
+      && csAfter.content !== 'none' && csAfter.position === 'absolute' && csAfter.pointerEvents === 'none'
+      && Number(csAfter.opacity) === 0 && afterOuter.length >= 2
+      && cssom.hasHoverTransform && cssom.hasHoverAfterOpacity && safeTrans && hasReduced;
+
+    /* Measure 390px overflow and tap target */
+    const md = mobFrame.contentDocument;
+    const overflow = md.documentElement.scrollWidth > md.documentElement.clientWidth + 1;
+    const btnRect = md.querySelector('.btn-note')?.getBoundingClientRect();
+    const btnH = btnRect ? Math.round(btnRect.height) : 0;
+    const c7 = !overflow && btnH >= 40;
+
+    lastResults = [
+      {
+        pass: c1,
+        enTitle: 'Step 1 — Layered resting card shadow',
+        viTitle: 'Bước 1 — Bóng nhiều lớp cho thẻ nghỉ',
+        enDetail: `Measured ${outCard.length} outer layers, near blur ${fmt(minBlurCard)} px, far blur ${fmt(maxBlurCard)} px, max spread ${fmt(maxSpreadCard)} px. Need >= 2 layers, near blur <= 4 px, far blur >= 10 px, spread <= 1 px on .book-card.`,
+        viDetail: `Đo được ${outCard.length} lớp bóng ngoài, mờ gần ${fmt(minBlurCard)} px, mờ xa ${fmt(maxBlurCard)} px, độ loang lớn nhất ${fmt(maxSpreadCard)} px. Cần từ 2 lớp trở lên, mờ gần tối đa 4 px, mờ xa tối thiểu 10 px và không loang dương quá 1 px ở .book-card.`
+      },
+      {
+        pass: c2,
+        enTitle: 'Step 2 — Three rising elevation tiers',
+        viTitle: 'Bước 2 — Ba bậc độ cao tăng dần',
+        enDetail: `Measured vertical reach (y + spread + blur/2): resting ${fmtR(reachCard)} px, active ${fmtR(reachActive)} px (${outActive.length} layers), tray ${fmtR(reachTray)} px (${outTray.length} layers). Need strictly rising reach and >= 3 outer layers on .book-card.is-reading and .quick-note.`,
+        viDetail: `Đo được tầm vươn dọc (y + loang + mờ/2): thẻ nghỉ ${fmtR(reachCard)} px, thẻ đang mở ${fmtR(reachActive)} px (${outActive.length} lớp), khay nổi ${fmtR(reachTray)} px (${outTray.length} lớp). Cần tăng dần theo đúng thứ tự và tối thiểu 3 lớp bóng ngoài trên .book-card.is-reading và .quick-note.`
+      },
+      {
+        pass: c3,
+        enTitle: 'Step 2 — One consistent overhead light',
+        viTitle: 'Bước 2 — Cùng một nguồn sáng cho cả trang',
+        enDetail: `Measured max |x| = ${fmt(maxAbsX)} px, horizontal mismatch ${fmt(xDiff)} px, all downward = ${allDown}. Need |x| <= 4 px, mismatch <= 4 px, and positive y on all outer layers.`,
+        viDetail: `Đo được lệch ngang lớn nhất ${fmt(maxAbsX)} px, độ chênh hướng giữa các tầng ${fmt(xDiff)} px, tất cả đổ xuống = ${allDown ? 'có' : 'không'}. Cần |x| tối đa 4 px, chênh hướng tối đa 4 px và lệch dọc y dương.`
+      },
+      {
+        pass: c4,
+        enTitle: 'Step 3 — Subtle tint, top catch-light, button shadow, and @supports',
+        viTitle: 'Bước 3 — Bóng nhẹ, viền sáng cạnh trên, nút có khối và @supports',
+        enDetail: `Measured max light alpha ${fmt(maxLightAlpha, 2)}, inset rim = ${hasLightRim}, button layers = ${outBtn.length}, @supports rule = ${hasSupports}. Need alpha <= 0.22, inset rim on cards/tray, >= 2 outer layers on .btn-note, and a real @supports rule.`,
+        viDetail: `Đo được độ đậm bóng nền sáng lớn nhất ${fmt(maxLightAlpha, 2)}, viền sáng cạnh trên = ${hasLightRim ? 'có' : 'chưa'}, lớp bóng nút = ${outBtn.length}, khối @supports = ${hasSupports ? 'có' : 'chưa'}. Cần độ đậm tối đa 0,22, có inset cạnh trên, nút có từ 2 lớp bóng và có luật @supports thật.`
+      },
+      {
+        pass: c5,
+        enTitle: 'Step 4 — Dark mode rim and deeper shadows',
+        viTitle: 'Bước 4 — Nền tối có viền sáng cạnh trên và bóng đậm hơn',
+        enDetail: `In dark mode: top rim alpha ${darkRimAny ? fmt(darkRimAny.alpha, 2) : '0.00'} (need 0.05–0.30), max outer alpha ${fmt(maxDarkAlpha, 2)} (vs ${fmt(maxLightAlpha, 2)} in light), @media (prefers-color-scheme: dark) shadow/rim = ${cssom.hasDarkMediaShadow}. Need dark alpha >= 0.30 and a subtle inset rim in both :root[data-theme="dark"] and @media (prefers-color-scheme: dark).`,
+        viDetail: `Khi bật nền tối: độ đậm viền sáng cạnh trên ${darkRimAny ? fmt(darkRimAny.alpha, 2) : '0,00'} (cần 0,05–0,30), bóng ngoài lớn nhất ${fmt(maxDarkAlpha, 2)} (so với ${fmt(maxLightAlpha, 2)} ở nền sáng), khối @media (prefers-color-scheme: dark) cho bóng và viền = ${cssom.hasDarkMediaShadow ? 'có' : 'chưa'}. Cần bóng đen từ 0,30 và viền sáng mảnh trong cả :root[data-theme="dark"] lẫn @media (prefers-color-scheme: dark).`
+      },
+      {
+        pass: c6,
+        enTitle: 'Step 5 — Zero-repaint hover lift and reduced motion',
+        viTitle: 'Bước 5 — Nâng thẻ không vẽ lại bóng và tôn trọng giảm chuyển động',
+        enDetail: `Measured card position = ${csCard.position}, ::after border-radius = ${csAfter.borderRadius} (card ${csCard.borderRadius}), ::after layers = ${afterOuter.length}, pointer-events = ${csAfter.pointerEvents}, initial opacity = ${csAfter.opacity}, hover transform = ${cssom.hasHoverTransform}, hover ::after opacity = ${cssom.hasHoverAfterOpacity}, card transition = ${csCard.transitionProperty}, prefers-reduced-motion = ${hasReduced}. Anchor .book-card, copy its radius to ::after, reveal ::after opacity and lift transform on hover/focus-within, and include prefers-reduced-motion.`,
+        viDetail: `Đo được position thẻ = ${csCard.position}, border-radius của ::after = ${csAfter.borderRadius} (thẻ ${csCard.borderRadius}), ::after có ${afterOuter.length} lớp bóng, pointer-events = ${csAfter.pointerEvents}, opacity đầu = ${csAfter.opacity}, luật nâng transform = ${cssom.hasHoverTransform ? 'có' : 'chưa'}, luật hiện ::after opacity = ${cssom.hasHoverAfterOpacity ? 'có' : 'chưa'}, transition = ${csCard.transitionProperty}, prefers-reduced-motion = ${hasReduced ? 'có' : 'chưa'}. Hãy neo .book-card, kế thừa bo góc cho ::after, chỉ động transform cùng opacity khi rê hoặc Tab vào thẻ và thêm khối prefers-reduced-motion.`
+      },
+      {
+        pass: c7,
+        enTitle: 'Responsive fit at 390 px and tap target height',
+        viTitle: 'Gọn gàng ở 390 px và chiều cao nút bấm',
+        enDetail: `At 390 px: horizontal overflow = ${overflow}, .btn-note height = ${fmt(btnH)} px. Need zero horizontal overflow and button height >= 40 px.`,
+        viDetail: `Ở bề rộng 390 px: tràn ngang = ${overflow ? 'có' : 'không'}, chiều cao .btn-note = ${fmt(btnH)} px. Cần không tràn ngang và nút cao tối thiểu 40 px.`
+      }
+    ];
+    renderGradeResults();
+    syncOverlayTheme();
+  }
+
+  function syncOverlayTheme() {
+    const dark = $('#btn-ov-theme').getAttribute('aria-pressed') === 'true';
+    $('#overlay-shell').style.background = dark ? '#121518' : '#f1efe9';
+    for (const id of ['model-frame', 'user-overlay']) {
+      try {
+        const d = $('#' + id).contentDocument;
+        if (d && d.documentElement) d.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    }
+  }
+
+  async function loadSample(relPath, fallback) {
+    try {
+      const res = await fetch(relPath);
+      if (res.ok) return await res.text();
+    } catch {}
+    return fallback;
+  }
+
+  const FALLBACK_BODY = `<main class="desk"><header class="desk-head"><div><h1>Bàn đọc tuần này</h1><p class="desk-sub">Ba cuốn đang mở · Đã đọc 384 trên 600 trang (64 %)</p></div><button type="button" class="theme-btn" id="theme-toggle">Nền tối</button></header><section class="shelf"><article class="book-card" id="sach-1"><h2><a class="book-title-link" href="#sach-1">Nghệ thuật viết câu rõ ý</a></h2><p class="book-meta">Trần Minh Quân</p><p class="book-excerpt">Ghi chú chương 4: cắt bỏ trạng từ thừa trước khi sửa cấu trúc câu.</p></article><article class="book-card is-reading" id="sach-2"><h2><a class="book-title-link" href="#sach-2">Thiết kế những vật dụng bình thường</a></h2><p class="book-meta">Lê Hoài Nam dịch</p><p class="book-excerpt">Chương 2 giải thích vì sao một tay nắm cửa tốt không cần biển hướng dẫn đẩy hay kéo.</p></article><article class="book-card" id="sach-3"><h2><a class="book-title-link" href="#sach-3">Sổ tay in ấn và sắp chữ</a></h2><p class="book-meta">Nguyễn Thảo Vy</p><p class="book-excerpt">Phần lưới trang và khoảng lề trong sách bỏ túi.</p></article></section><aside class="quick-note"><div><p class="note-title">Phiên đọc chiều nay · 35 phút tập trung</p></div><button type="button" class="btn-note">Lưu ghi chú</button></aside></main>`;
+  const FALLBACK_SOL = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{--bg:#f1efe9;--surface:#fcfbf8;--surface-high:#fff;--ink:#1e211e;--muted:#545b55;--accent:#195948;--accent-ink:#fff;--line:rgba(43,38,29,.08);--line-strong:rgba(43,38,29,.12);--shadow-near:rgba(43,38,29,.08);--shadow-far:rgba(43,38,29,.09);--rim-top:rgba(255,255,255,.8);--rim-edge:inset 0 1px 0 var(--rim-top)}@supports (color:color-mix(in oklch,black,transparent)){:root{--shadow-color:oklch(24% .02 80);--shadow-near:color-mix(in oklch,var(--shadow-color) 8%,transparent);--shadow-far:color-mix(in oklch,var(--shadow-color) 11%,transparent)}}:root[data-theme="dark"]{--bg:#121518;--surface:#1b2025;--surface-high:#242b32;--ink:#eceee9;--muted:#a8b1ab;--accent:#6bc7ab;--accent-ink:#0e1e19;--line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.13);--rim-top:rgba(255,255,255,.12);--shadow-near:rgba(0,0,0,.48);--shadow-far:rgba(0,0,0,.54)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rim-top:rgba(255,255,255,.12);--shadow-near:rgba(0,0,0,.48);--shadow-far:rgba(0,0,0,.54)}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 system-ui,sans-serif}.desk{max-width:1040px;margin:0 auto;padding:24px}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;margin-bottom:28px}.book-card{position:relative;padding:22px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--rim-edge),0 1px 2px var(--shadow-near),0 6px 16px -4px var(--shadow-far);transition:transform 200ms cubic-bezier(.2,.8,.2,1)}.book-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:0 2px 4px var(--shadow-near),0 10px 20px -4px var(--shadow-near),0 24px 40px -8px var(--shadow-far);transition:opacity 200ms cubic-bezier(.2,.8,.2,1)}.book-card:hover,.book-card:focus-within{transform:translateY(-3px)}.book-card:hover::after,.book-card:focus-within::after{opacity:1}.book-card.is-reading{background:var(--surface-high);border-color:var(--line-strong);box-shadow:var(--rim-edge),0 1px 2px var(--shadow-near),0 6px 12px -2px var(--shadow-near),0 18px 32px -6px var(--shadow-far)}.quick-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:16px;background:var(--surface-high);border:1px solid var(--line-strong);box-shadow:var(--rim-edge),0 2px 4px var(--shadow-near),0 12px 20px -4px var(--shadow-near),0 28px 48px -10px var(--shadow-far)}.btn-note{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 2px rgba(15,48,39,.22),0 4px 10px -2px rgba(15,48,39,.28)}@media (prefers-reduced-motion:reduce){.book-card,.book-card::after{transition:none}.book-card:hover,.book-card:focus-within{transform:none;border-color:var(--accent)}}</style></head><body>${FALLBACK_BODY}</body></html>`;
+  const FALLBACK_BAD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#f1efe9;color:#1e211e;font:400 15px/1.55 system-ui,sans-serif}.desk{max-width:1040px;margin:0 auto;padding:24px}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;margin-bottom:28px}.book-card{padding:22px;border-radius:14px;background:#fcfbf8;box-shadow:0 14px 28px rgba(0,0,0,.3);transition:box-shadow 250ms ease}.book-card.is-reading{background:#fff;box-shadow:-12px -8px 20px rgba(0,0,0,.22)}.quick-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:16px;background:#fcfbf8;box-shadow:0 1px 2px rgba(0,0,0,.08)}.btn-note{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#195948;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.42)}</style></head><body>${FALLBACK_BODY}</body></html>`;
+
+  function splitIntoEditors(fullHtml) {
+    const css = [...fullHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1].trim()).join('\n\n');
+    const body = (fullHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? fullHtml).replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+    $('#in-html').value = body;
+    $('#in-css').value = css;
+  }
+
+  $('#btn-grade').addEventListener('click', runGrader);
+  $('#btn-paste-sol').addEventListener('click', async () => {
+    const txt = await loadSample('ttg-3-1-bong-nhieu-lop/loi-giai.html', FALLBACK_SOL);
+    splitIntoEditors(txt);
+    runGrader();
+  });
+  $('#btn-paste-bad').addEventListener('click', async () => {
+    const txt = await loadSample('ttg-3-1-bong-nhieu-lop/xau.html', FALLBACK_BAD);
+    splitIntoEditors(txt);
+    runGrader();
+  });
+  $('#sl-ov').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#val-ov').textContent = `${fmt(v)} %`;
+    $('#user-overlay').style.opacity = String(v / 100);
+  });
+  $('#btn-ov-theme').addEventListener('click', (e) => {
+    const cur = e.currentTarget.getAttribute('aria-pressed') === 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(!cur));
+    syncOverlayTheme();
+  });
+  $('#model-frame').addEventListener('load', syncOverlayTheme);
+  $('#user-overlay').addEventListener('load', syncOverlayTheme);
+
+  const rerenderAll = () => {
+    renderLab();
+    renderHunt();
+    renderGradeResults();
+    $('#val-ov').textContent = `${fmt(Number($('#sl-ov').value))} %`;
+  };
+  UX.khiDoiTieng(rerenderAll);
+  addEventListener('DOMContentLoaded', rerenderAll);
+})();
+</script>
+</body></html>

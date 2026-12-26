@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Năm trang web mẫu để tập nhìn</title>
+<style>
+  :root {
+    --page-bg: #f1efe9;
+    --page-ink: #1b221e;
+    --page-muted: #55605a;
+    --frame-bg: #ffffff;
+    --frame-bar: #eae7df;
+    --frame-line: #d9d5cb;
+    --frame-dot: #c3beb2;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #131716;
+      --page-ink: #e9ecea;
+      --page-muted: #a3aea8;
+      --frame-bg: #1b211f;
+      --frame-bar: #232b28;
+      --frame-line: #313b37;
+      --frame-dot: #4b5752;
+      color-scheme: dark;
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--page-ink);
+    font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  .gallery {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 32px 24px 56px;
+  }
+  .gallery-head {
+    margin-bottom: 32px;
+  }
+  .gallery-head h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .gallery-sub {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 15px;
+    color: var(--page-muted);
+  }
+  .sites {
+    display: grid;
+    gap: 32px;
+  }
+  .browser {
+    background: var(--frame-bg);
+    border: 1px solid var(--frame-line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--frame-bar);
+    border-bottom: 1px solid var(--frame-line);
+    font-size: 13px;
+    color: var(--page-muted);
+  }
+  .browser-dots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .browser-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--frame-dot);
+    display: block;
+  }
+  .browser-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+  .browser-kind {
+    margin-left: auto;
+    font-size: 12px;
+  }
+  @media (max-width: 640px) {
+    .gallery {
+      padding: 20px 16px 40px;
+    }
+    .browser-kind {
+      display: none;
+    }
+  }
+
+  /* ================================================================
+     SITE 1: Nhat bao Song Hong
+     ================================================================ */
+  .news-site {
+    background: #faf7f2;
+    color: #1d1a17;
+    padding: 24px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  .news-mast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #1d1a17;
+  }
+  .news-brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1d1a17;
+  }
+  .news-date {
+    font-size: 14px;
+    color: #5a534c;
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .news-lead {
+    padding-right: 16px;
+    border-right: 1px solid #dfd8cd;
+  }
+  .news-kicker {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8c2f1b;
+  }
+  .news-h {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1d1a17;
+  }
+  .news-meta {
+    margin: 8px 0 16px;
+    font-size: 14px;
+    color: #5a534c;
+  }
+  .news-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    border: 1px solid #dfd8cd;
+  }
+  .news-p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #1d1a17;
+  }
+  .news-side {
+    display: grid;
+    gap: 16px;
+  }
+  .news-brief {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #dfd8cd;
+  }
+  .news-brief:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .news-brief h3 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1d1a17;
+  }
+  .news-brief p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #5a534c;
+  }
+  .news-foot {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid #dfd8cd;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    color: #5a534c;
+  }
+  .news-link {
+    color: #8c2f1b;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 720px) {
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+    .news-lead {
+      padding-right: 0;
+      padding-bottom: 16px;
+      border-right: 0;
+      border-bottom: 1px solid #dfd8cd;
+    }
+  }
+
+  /* ================================================================
+     SITE 2: Tiem rang Doi Che
+     ================================================================ */
+  .cafe-site {
+    background: #f6f1e7;
+    color: #2a2018;
+    padding: 24px;
+  }
+  .cafe-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .cafe-h {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #2a2018;
+  }
+  .cafe-sub {
+    margin: 6px 0 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #615347;
+  }
+  .cafe-hours {
+    font-size: 14px;
+    color: #615347;
+  }
+  .cafe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cafe-card {
+    background: #fffdf9;
+    border: 1px solid #e6dccd;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(42, 32, 24, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cafe-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cafe-art {
+    width: 54px;
+    height: 54px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .cafe-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2a2018;
+  }
+  .cafe-origin {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #615347;
+  }
+  .cafe-p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #2a2018;
+  }
+  .cafe-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #efe7da;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cafe-price {
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #2a2018;
+  }
+  .cafe-btn {
+    display: inline-block;
+    background: #6f4222;
+    color: #fffdf9;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 640px) {
+    .cafe-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ================================================================
+     SITE 3: Tram lenh Nhip
+     ================================================================ */
+  .tool-site {
+    background: #f3f6f9;
+    color: #17222d;
+    padding: 20px;
+  }
+  .tool-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .tool-h {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #17222d;
+  }
+  .tool-sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #4f5d6b;
+  }
+  .tool-btn {
+    display: inline-block;
+    background: #1c5787;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .tool-list {
+    display: grid;
+    gap: 8px;
+  }
+  .tool-row {
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+    padding: 12px 16px;
+    box-shadow: 0 1px 3px rgba(23, 34, 45, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .tool-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #17222d;
+  }
+  .tool-host {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: #4f5d6b;
+    margin-top: 4px;
+  }
+  .tool-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tool-ms {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #17222d;
+  }
+  .tool-pill {
+    background: #e1effa;
+    color: #1c5787;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ================================================================
+     SITE 4: Minh Khoi
+     ================================================================ */
+  .bio-site {
+    background: #f9f9f6;
+    color: #18201c;
+    padding: 32px;
+  }
+  .bio-inner {
+    max-width: 600px;
+  }
+  .bio-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .bio-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .bio-h {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #18201c;
+  }
+  .bio-role {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #525e58;
+  }
+  .bio-p {
+    margin: 0 0 24px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #18201c;
+  }
+  .bio-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .bio-item {
+    padding-top: 16px;
+    border-top: 1px solid #e1e3dc;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+  }
+  .bio-item-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #18201c;
+  }
+  .bio-item-sub {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #525e58;
+  }
+  .bio-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1b5e4b;
+    text-decoration: none;
+  }
+
+  /* ================================================================
+     SITE 5: Tiem gom Song Cau
+     ================================================================ */
+  .shop-site {
+    background: #f7f4ef;
+    color: #231e1a;
+    padding: 24px;
+  }
+  .shop-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+  .shop-h {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #231e1a;
+  }
+  .shop-sub {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: #5d544c;
+  }
+  .shop-promo {
+    background: #efe6db;
+    border: 1px solid #dfd2c3;
+    border-radius: 8px;
+    padding: 11px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #4b3d32;
+  }
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .shop-card {
+    background: #ffffff;
+    border: 1px solid #e4ddd4;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(35, 30, 26, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+  .shop-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .shop-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #231e1a;
+  }
+  .shop-price {
+    margin: 8px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #5d544c;
+  }
+  .shop-btn {
+    margin-top: 19px;
+    display: inline-block;
+    align-self: flex-start;
+    background: #9a4622;
+    color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 640px) {
+    .shop-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="gallery">
+  <header class="gallery-head">
+    <h1>Năm trang web mẫu để tập nhìn</h1>
+    <p class="gallery-sub">Mỗi khung dưới đây là một trang web nhỏ có tính cách riêng. Hãy nhìn bằng mắt và ghi số đoán ra giấy trước khi mở DevTools để đo.</p>
+  </header>
+
+  <main class="sites">
+    <!-- Trang 1: Báo chí -->
+    <section class="browser" id="trang-bao" aria-label="Nhật báo Sông Hồng">
+      <div class="browser-bar">
+        <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="browser-url">songhong.vn</span>
+        <span class="browser-kind">Trang 1 · Báo chí</span>
+      </div>
+      <div class="news-site">
+        <div class="news-mast">
+          <span class="news-brand">Nhật báo Sông Hồng</span>
+          <span class="news-date">Thứ Bảy, 26 tháng 12</span>
+        </div>
+        <div class="news-grid">
+          <article class="news-lead">
+            <p class="news-kicker">Đô thị và kiến trúc</p>
+            <h2 class="news-h">Cầu gỗ đi bộ ra bãi giữa mở cửa đón người dân sáng cuối tuần</h2>
+            <p class="news-meta">Lan Anh · Đọc trong 4 phút</p>
+            <svg class="news-img" viewBox="0 0 480 210" aria-hidden="true">
+              <rect width="480" height="210" fill="#efe9df"/>
+              <rect y="138" width="480" height="72" fill="#d9cfc0"/>
+              <path d="M0 144 Q120 132 240 144 T480 144" fill="none" stroke="#b9ab97" stroke-width="2"/>
+              <path d="M24 138 Q135 76 240 138 Q345 76 456 138" fill="none" stroke="#8c2f1b" stroke-width="4"/>
+              <line x1="24" y1="114" x2="456" y2="114" stroke="#1d1a17" stroke-width="3"/>
+              <line x1="92" y1="114" x2="92" y2="138" stroke="#1d1a17" stroke-width="2"/>
+              <line x1="168" y1="114" x2="168" y2="138" stroke="#1d1a17" stroke-width="2"/>
+              <line x1="312" y1="114" x2="312" y2="138" stroke="#1d1a17" stroke-width="2"/>
+              <line x1="388" y1="114" x2="388" y2="138" stroke="#1d1a17" stroke-width="2"/>
+              <circle cx="386" cy="54" r="18" fill="#d8b89c"/>
+            </svg>
+            <p class="news-p">Lối đi bằng gỗ lim rộng bốn mét nối bờ đê với vườn chuối giữa sông, chỉ cho người đi bộ và xe đạp dắt tay qua lại vào ban ngày.</p>
+          </article>
+          <aside class="news-side">
+            <div class="news-brief">
+              <h3>Thư viện quận mở phòng đọc muộn tới chín giờ tối</h3>
+              <p>Thêm ba mươi chỗ ngồi gần cửa sổ hướng ra vườn cây để sinh viên ôn thi cuối kỳ.</p>
+            </div>
+            <div class="news-brief">
+              <h3>Bản đồ cây cổ thụ nội đô được cập nhật bằng dữ liệu mở</h3>
+              <p>Người dân có thể tra tuổi cây, loài cây và báo cành gãy ngay trên điện thoại.</p>
+            </div>
+          </aside>
+        </div>
+        <div class="news-foot">
+          <span>Chuyên mục Đời sống · Bản in cuối tuần</span>
+          <a class="news-link" href="#trang-bao">Đọc trọn bài</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trang 2: Quán cà phê -->
+    <section class="browser" id="trang-cafe" aria-label="Tiệm rang Đồi Chè">
+      <div class="browser-bar">
+        <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="browser-url">doiche.vn</span>
+        <span class="browser-kind">Trang 2 · Quán cà phê</span>
+      </div>
+      <div class="cafe-site">
+        <div class="cafe-head">
+          <div>
+            <h2 class="cafe-h">Tiệm rang Đồi Chè</h2>
+            <p class="cafe-sub">Rang mẻ nhỏ mỗi sáng thứ Năm tại Đà Lạt, gửi đi trong ngày.</p>
+          </div>
+          <span class="cafe-hours">Mở cửa 07:00 – 20:00</span>
+        </div>
+        <div class="cafe-grid">
+          <article class="cafe-card">
+            <div class="cafe-top">
+              <svg class="cafe-art" viewBox="0 0 54 54" aria-hidden="true">
+                <rect width="54" height="54" fill="#efe6d8"/>
+                <rect x="13" y="18" width="24" height="20" rx="5" fill="#6f4222"/>
+                <path d="M37 22 h4 a4 4 0 0 1 0 8 h-4" fill="none" stroke="#6f4222" stroke-width="3"/>
+                <path d="M19 13 q3 -4 0 -7 M26 13 q3 -4 0 -7" fill="none" stroke="#a68160" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h3 class="cafe-name">Cầu Đất rang vừa</h3>
+                <p class="cafe-origin">Pha giấy lọc · Gói 250 g</p>
+              </div>
+            </div>
+            <p class="cafe-p">Hương vỏ cam chín, hậu ngọt nhẹ như đường mía, dễ uống cả buổi sáng mà không gắt.</p>
+            <div class="cafe-foot">
+              <span class="cafe-price">185.000 đ</span>
+              <a class="cafe-btn" href="#trang-cafe">Đặt gói này</a>
+            </div>
+          </article>
+          <article class="cafe-card">
+            <div class="cafe-top">
+              <svg class="cafe-art" viewBox="0 0 54 54" aria-hidden="true">
+                <rect width="54" height="54" fill="#efe6d8"/>
+                <rect x="16" y="12" width="22" height="30" rx="4" fill="#d9c6ae"/>
+                <rect x="16" y="24" width="22" height="18" rx="3" fill="#6f4222"/>
+                <rect x="21" y="18" width="6" height="6" rx="1" fill="#fffdf9"/>
+                <rect x="29" y="21" width="5" height="5" rx="1" fill="#fffdf9"/>
+              </svg>
+              <div>
+                <h3 class="cafe-name">Ủ lạnh hạt mật ong</h3>
+                <p class="cafe-origin">Chai thuỷ tinh · 500 ml</p>
+              </div>
+            </div>
+            <p class="cafe-p">Ủ chậm mười sáu giờ trong nước mát, rót ra ly đá là thơm rõ mùi ca cao dịu.</p>
+            <div class="cafe-foot">
+              <span class="cafe-price">110.000 đ</span>
+              <a class="cafe-btn" href="#trang-cafe">Đặt chai này</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trang 3: Công cụ -->
+    <section class="browser" id="trang-cong-cu" aria-label="Trạm lệnh Nhịp">
+      <div class="browser-bar">
+        <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="browser-url">nhip.dev</span>
+        <span class="browser-kind">Trang 3 · Công cụ</span>
+      </div>
+      <div class="tool-site">
+        <div class="tool-head">
+          <div>
+            <h2 class="tool-h">Trạm lệnh Nhịp</h2>
+            <p class="tool-sub">Theo dõi độ trễ ba máy chủ kiểm thử trong 24 giờ gần nhất.</p>
+          </div>
+          <a class="tool-btn" href="#trang-cong-cu">Đo lại ngay</a>
+        </div>
+        <div class="tool-list">
+          <div class="tool-row">
+            <div>
+              <div class="tool-name">Cổng dữ liệu Hà Nội</div>
+              <div class="tool-host">api-hn.nhip.dev</div>
+            </div>
+            <div class="tool-right">
+              <span class="tool-ms">42 ms</span>
+              <span class="tool-pill">Ổn định</span>
+            </div>
+          </div>
+          <div class="tool-row">
+            <div>
+              <div class="tool-name">Kho ảnh tĩnh Đà Nẵng</div>
+              <div class="tool-host">cdn-dn.nhip.dev</div>
+            </div>
+            <div class="tool-right">
+              <span class="tool-ms">19 ms</span>
+              <span class="tool-pill">Ổn định</span>
+            </div>
+          </div>
+          <div class="tool-row">
+            <div>
+              <div class="tool-name">Hàng đợi gửi thư TP.HCM</div>
+              <div class="tool-host">mail-sg.nhip.dev</div>
+            </div>
+            <div class="tool-right">
+              <span class="tool-ms">68 ms</span>
+              <span class="tool-pill">Ổn định</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trang 4: Trang cá nhân -->
+    <section class="browser" id="trang-ca-nhan" aria-label="Trang cá nhân Minh Khôi">
+      <div class="browser-bar">
+        <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="browser-url">minhkhoi.dev</span>
+        <span class="browser-kind">Trang 4 · Trang cá nhân</span>
+      </div>
+      <div class="bio-site">
+        <div class="bio-inner">
+          <div class="bio-top">
+            <svg class="bio-avatar" viewBox="0 0 56 56" aria-hidden="true">
+              <rect width="56" height="56" fill="#e1ece7"/>
+              <circle cx="28" cy="22" r="10" fill="#1b5e4b"/>
+              <path d="M12 48 c2 -11 10 -15 16 -15 s14 4 16 15" fill="#1b5e4b"/>
+            </svg>
+            <div>
+              <h2 class="bio-h">Minh Khôi</h2>
+              <p class="bio-role">Sinh viên năm tư · Viết công cụ web nhỏ tại Đà Nẵng</p>
+            </div>
+          </div>
+          <p class="bio-p">Mình thích làm những trang nhỏ mở là chạy ngay, ít nút bấm nhưng rõ ràng. Dưới đây là hai sản phẩm mình tự tay dựng và ghi chép lại trong năm nay.</p>
+          <ul class="bio-list">
+            <li class="bio-item">
+              <div>
+                <div class="bio-item-title">Lịch học kỳ nhẹ cho sinh viên</div>
+                <p class="bio-item-sub">Xuất thời khoá biểu ra ảnh rõ nét cho điện thoại, không cần đăng nhập.</p>
+              </div>
+              <a class="bio-link" href="#trang-ca-nhan">Xem ghi chú</a>
+            </li>
+            <li class="bio-item">
+              <div>
+                <div class="bio-item-title">Thước đo tương phản tiếng Việt</div>
+                <p class="bio-item-sub">So màu chữ và màu nền trực tiếp trên trình duyệt theo chuẩn WCAG.</p>
+              </div>
+              <a class="bio-link" href="#trang-ca-nhan">Xem ghi chú</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trang 5: Cửa hàng -->
+    <section class="browser" id="trang-cua-hang" aria-label="Tiệm gốm Sông Cầu">
+      <div class="browser-bar">
+        <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="browser-url">gomsongcau.vn</span>
+        <span class="browser-kind">Trang 5 · Cửa hàng</span>
+      </div>
+      <div class="shop-site">
+        <div class="shop-head">
+          <div>
+            <h2 class="shop-h">Tiệm gốm Sông Cầu</h2>
+            <p class="shop-sub">Đồ gốm vuốt tay nung củi, mỗi mẻ chỉ có mười hai chiếc.</p>
+          </div>
+        </div>
+        <div class="shop-promo">Đóng gói hai lớp giấy sóng, giao toàn quốc trong ba ngày làm việc.</div>
+        <div class="shop-grid">
+          <article class="shop-card">
+            <svg class="shop-art" viewBox="0 0 280 140" aria-hidden="true">
+              <rect width="280" height="140" fill="#f1ebe2"/>
+              <ellipse cx="140" cy="116" rx="44" ry="8" fill="#dfd5c7"/>
+              <path d="M124 34 h32 l-4 18 c14 14 18 36 8 58 h-40 c-10 -22 -6 -44 8 -58 z" fill="#b7967a"/>
+              <path d="M126 34 h28 v6 h-28 z" fill="#9a4622"/>
+            </svg>
+            <h3 class="shop-name">Bình hoa men tro cổ hẹp</h3>
+            <p class="shop-price">320.000 đ</p>
+            <a class="shop-btn" href="#trang-cua-hang">Thêm vào giỏ</a>
+          </article>
+          <article class="shop-card">
+            <svg class="shop-art" viewBox="0 0 280 140" aria-hidden="true">
+              <rect width="280" height="140" fill="#f1ebe2"/>
+              <ellipse cx="140" cy="114" rx="46" ry="8" fill="#dfd5c7"/>
+              <path d="M104 54 h72 l-8 54 h-56 z" fill="#9a4622"/>
+              <path d="M104 54 h72 v8 h-72 z" fill="#c9a587"/>
+            </svg>
+            <h3 class="shop-name">Tách trà đất nung mộc</h3>
+            <p class="shop-price">140.000 đ</p>
+            <a class="shop-btn" href="#trang-cua-hang">Thêm vào giỏ</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

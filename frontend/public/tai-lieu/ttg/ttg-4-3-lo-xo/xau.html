@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đài Mây — Phiên bản có lỗi</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --track: #ece9e1;
+  --ink: #1a211e;
+  --muted: #55605b;
+  --line: #dedbd2;
+  --accent: #0f6e56;
+  --accent-soft: #e3f1ec;
+  --accent-ink: #ffffff;
+  --curve: #7c6750;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  padding: 24px 16px;
+}
+
+.stage {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.motion-guard {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--track);
+  margin-bottom: 22px;
+}
+
+.pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 16px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: clamp(13px, 3.2vw, 15px);
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent-ink);
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.scene-art {
+  width: 108px;
+  height: 108px;
+  border-radius: 14px;
+  background: var(--track);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.scene-body {
+  transition: transform 650ms cubic-bezier(0.34, 2.2, 0.64, 1);
+}
+
+.scene-body.fading {
+  transform: translateY(14px) scale(0.95);
+}
+
+.scene-body h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 620;
+}
+
+.scene-body p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 54ch;
+}
+
+.scene-meta {
+  font-size: 13px;
+  color: #b4b8b2;
+  margin-bottom: 14px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: inline-block;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.strips {
+  padding-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rail-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.strip-box {
+  position: relative;
+  height: 50px;
+  border-radius: 12px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.strip-ghost {
+  position: absolute;
+  top: 9px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.rail-curve .strip-ghost {
+  background: var(--curve);
+}
+
+.strip-ghost.is-last {
+  box-shadow: inset 0 0 0 2px var(--surface);
+}
+
+.strip-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.curve-live {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--track);
+  margin-bottom: 8px;
+  padding: 3px;
+}
+
+.curve-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: 5px;
+  background: var(--curve);
+  transition: transform 1400ms linear;
+}
+
+@media (max-width: 560px) {
+  .stage {
+    padding: 20px 16px;
+  }
+  .scene {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .scene-art {
+    width: 84px;
+    height: 84px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 15c2.2-3 4.8-3 7 0s4.8 3 7 0"/>
+          <path d="M6 10c1.8-2.2 4.2-2.2 6 0s4.2 2.2 6 0"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Đài Mây</h1>
+        <p>Chọn âm nền cho phiên làm việc yên tĩnh.</p>
+      </div>
+    </div>
+    <button id="reduce-toggle" class="motion-guard" data-loi="6" type="button" aria-pressed="false">Giảm chuyển động</button>
+  </header>
+
+  <div class="track" data-loi="2" role="tablist" aria-label="Không gian âm thanh">
+    <div class="pill" id="pill" aria-hidden="true"></div>
+    <button class="tab" role="tab" aria-selected="true" data-index="0" type="button">Mưa hiên</button>
+    <button class="tab" role="tab" aria-selected="false" data-index="1" type="button">Quán khuya</button>
+    <button class="tab" role="tab" aria-selected="false" data-index="2" type="button">Đèn bàn</button>
+    <button class="tab" role="tab" aria-selected="false" data-index="3" type="button">Tàu đêm</button>
+  </div>
+
+  <section class="scene" aria-live="polite">
+    <div class="scene-art" id="scene-art" aria-hidden="true"></div>
+    <div class="scene-body" id="scene-body" data-loi="4">
+      <h2 id="scene-title">Quán cà phê khuya</h2>
+      <p id="scene-desc">Tiếng tách sứ chạm đĩa nhỏ và máy pha cà phê từ xa, giữ nền âm vừa đủ ấm khi làm việc một mình.</p>
+      <div class="scene-meta" id="scene-meta" data-loi="7">Tạp âm dịu · Độ ấm vừa · 60 phút</div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-interrupt" data-loi="3" type="button">Đổi giữa chừng</button>
+        <button class="btn" id="btn-replay" type="button">Chạy lại</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="strips" aria-label="Vệt chuyển động">
+    <div class="rail-spring" data-loi="1">
+      <div class="rail-head">
+        <span class="rail-label">Chuyển động chính</span>
+        <span>Vệt năm khung hình</span>
+      </div>
+      <div class="strip-box" id="strip-spring"></div>
+    </div>
+
+    <div class="rail-curve" data-loi="5">
+      <div class="rail-head">
+        <span class="rail-label">Bản đối chiếu</span>
+        <span>So song song</span>
+      </div>
+      <div class="curve-live" aria-hidden="true"><div class="curve-pill" id="curve-pill"></div></div>
+      <div class="strip-box" id="strip-curve"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SCENES = [
+  {
+    title: 'Mưa hiên nhà',
+    desc: 'Tiếng mưa rơi đều trên mái tôn cũ, xen lẫn gió nhẹ qua khung cửa gỗ. Hợp cho lúc đọc tài liệu dài hoặc viết ghi chú.',
+    meta: 'Không lời · Nhịp chậm · 45 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 24h32"/><path d="M16 24c0-7 5.5-12 12-12s12 5 12 12"/><path d="M18 32l-3 9M28 32l-3 11M38 32l-3 9"/></svg>'
+  },
+  {
+    title: 'Quán cà phê khuya',
+    desc: 'Tiếng tách sứ chạm đĩa nhỏ và máy pha cà phê từ xa, giữ nền âm vừa đủ ấm khi làm việc một mình.',
+    meta: 'Tạp âm dịu · Độ ấm vừa · 60 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 26h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V26z"/><path d="M34 29h4a4 4 0 0 1 0 8h-4"/><path d="M20 15c0 3 2 3 2 6M27 14c0 3 2 3 2 6"/></svg>'
+  },
+  {
+    title: 'Đèn bàn nửa đêm',
+    desc: 'Căn phòng yên tĩnh chỉ còn tiếng giấy lật chậm và đồng hồ kim nhỏ. Dành cho những giờ cần gom trọn sự chú ý vào một bản nháp.',
+    meta: 'Rất tĩnh · Gần như lặng · 30 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26l6-12h10l6 12H18z"/><path d="M29 26v16"/><path d="M20 42h18"/></svg>'
+  },
+  {
+    title: 'Chuyến tàu đêm',
+    desc: 'Nhịp bánh sắt lăn đều trên đường ray xa dần khỏi ga, tạo cảm giác trôi đều để viết mã liền mạch không ngắt quãng.',
+    meta: 'Nhịp đều · Trầm ấm · 50 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="14" y="14" width="28" height="22" rx="6"/><path d="M14 26h28M20 36l-4 8M36 36l4 8M18 41h20"/></svg>'
+  }
+];
+
+const trackEl = document.querySelector('.track');
+const tabs = [...document.querySelectorAll('.tab')];
+const pillEl = document.getElementById('pill');
+const curvePillEl = document.getElementById('curve-pill');
+const sceneBody = document.getElementById('scene-body');
+const sceneTitle = document.getElementById('scene-title');
+const sceneDesc = document.getElementById('scene-desc');
+const sceneMeta = document.getElementById('scene-meta');
+const sceneArt = document.getElementById('scene-art');
+const stripSpringEl = document.getElementById('strip-spring');
+const stripCurveEl = document.getElementById('strip-curve');
+const btnInterrupt = document.getElementById('btn-interrupt');
+const btnReplay = document.getElementById('btn-replay');
+
+const SPRING = {
+  stiffness: 240,
+  damping: 4,
+  mass: 1
+};
+
+const pill = { x: 0, v: 0, target: 0 };
+let rafId = 0;
+let lastTime = 0;
+let cutTimer = 0;
+
+function tabWidth() {
+  return (trackEl.clientWidth - 12) / 4;
+}
+
+function tabX(index) {
+  return index * tabWidth();
+}
+
+function applyPill() {
+  pillEl.style.left = `${6 + pill.x}px`;
+}
+
+function stepSpring(s, dt) {
+  const pull = -SPRING.stiffness * (s.x - s.target);
+  const drag = -SPRING.damping * s.v;
+  const accel = (pull + drag) / SPRING.mass;
+  s.v += accel * dt;
+  s.x += s.v * dt;
+}
+
+function tick(now) {
+  const dt = (now - lastTime) / 1000;
+  lastTime = now;
+  stepSpring(pill, dt);
+  applyPill();
+  rafId = requestAnimationFrame(tick);
+}
+
+function startSpring() {
+  if (rafId) return;
+  lastTime = performance.now();
+  rafId = requestAnimationFrame(tick);
+}
+
+function showScene(index) {
+  tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === index)));
+  const item = SCENES[index];
+  sceneBody.classList.add('fading');
+  setTimeout(() => {
+    sceneTitle.textContent = item.title;
+    sceneDesc.textContent = item.desc;
+    sceneMeta.textContent = item.meta;
+    sceneArt.innerHTML = item.art;
+    sceneBody.classList.remove('fading');
+  }, 160);
+}
+
+function moveCurveTo(index) {
+  curvePillEl.style.transform = `translate3d(${tabX(index)}px, 0, 0)`;
+}
+
+function moveToTab(index) {
+  showScene(index);
+  pill.target = tabX(index);
+  pill.v = 0;
+  startSpring();
+  moveCurveTo(index);
+}
+
+function drawBadStrip(container, xs) {
+  const w = tabWidth();
+  const opacities = [0.16, 0.30, 0.46, 0.72, 1];
+  container.innerHTML = '';
+  xs.forEach((x, idx) => {
+    const g = document.createElement('div');
+    g.className = 'strip-ghost' + (idx === xs.length - 1 ? ' is-last' : '');
+    g.style.left = `${6 + x}px`;
+    g.style.width = `${Math.max(24, w)}px`;
+    g.style.opacity = String(opacities[idx]);
+    container.appendChild(g);
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const w = tabWidth();
+  sceneArt.innerHTML = SCENES[1].art;
+  tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === 1)));
+  pill.x = tabX(1);
+  pill.target = pill.x;
+  applyPill();
+  curvePillEl.style.transition = 'none';
+  moveCurveTo(1);
+  requestAnimationFrame(() => { curvePillEl.style.transition = ''; });
+
+  const sim = { x: 0, v: 0, target: tabX(2) };
+  const badPoints = [];
+  for (let f = 0; f <= 48; f++) {
+    if ([0, 8, 14, 24, 38].includes(f)) badPoints.push(sim.x);
+    stepSpring(sim, 1 / 60);
+  }
+  drawBadStrip(stripSpringEl, badPoints);
+  drawBadStrip(stripCurveEl, [0, w * 0.5, w * 1.0, w * 1.5, w * 2.0]);
+
+  tabs.forEach((btn, i) => btn.addEventListener('click', () => moveToTab(i)));
+  btnReplay.addEventListener('click', () => {
+    pill.x = 0;
+    pill.v = 0;
+    applyPill();
+    moveToTab(2);
+  });
+  btnInterrupt.addEventListener('click', () => {
+    clearTimeout(cutTimer);
+    pill.x = 0;
+    pill.v = 0;
+    applyPill();
+    moveToTab(3);
+    cutTimer = setTimeout(() => moveToTab(1), 80);
+  });
+});
+</script>
+</body>
+</html>

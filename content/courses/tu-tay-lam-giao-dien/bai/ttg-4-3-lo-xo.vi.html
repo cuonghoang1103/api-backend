@@ -1,0 +1,395 @@
+<span class="eyebrow">Chương 4 · Bài 4.3</span>
+<h2>Lò xo, từ công thức trở lên</h2>
+<p class="lead">Xong bài này, bạn sẽ tự gõ bộ máy lò xo hai mươi dòng để lái thanh chọn âm nền Đài Mây, hiểu vì sao ngắt giữa chừng vẫn mượt và giải thích được từng con số khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/mau.html" target="_blank" rel="noopener">mẫu Đài Mây</a>, bấm qua bốn thẻ và nút Đổi giữa chừng. Ghi ba câu đoán ra giấy, cuối bài mình so.</p>
+<ol>
+  <li>Bấm từ thẻ đầu sang thẻ cuối, viên thuốc đi lố mấy phần trăm quãng đường (1%, 4%, hay 15%)?</li>
+  <li>Trên màn hình rộng, từ lúc bấm sang thẻ cuối tới khi đứng yên mất khoảng bao nhiêu (250 ms, 770 ms, hay 1.400 ms)?</li>
+  <li>Khi bấm Đổi giữa chừng, viên thuốc còn trôi thêm về phía cũ mấy phần trăm quãng đường (2%, 10%, hay 30%)?</li>
+</ol>
+
+<h3>Mổ mẫu thành từng lớp</h3>
+<p>Đài Mây chia làm ba lớp rõ việc.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Công thức và vòng lặp</span><span class="lz-t">tính lực và tự tắt</span><span class="lz-d">Hàm vật lý tính bước nhích theo vị trí và vận tốc, còn vòng lặp chạy đều rồi dừng khi yên.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Đổi hướng và đối chiếu</span><span class="lz-t">giữ đà và so sánh</span><span class="lz-d">Thanh chính chỉ thay đích để giữ quán tính, còn hàng dưới chạy đường cong CSS để so.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · An toàn và dọn dẹp</span><span class="lz-t">giảm động và giữ pin</span><span class="lz-d">Trang tôn trọng chế độ giảm chuyển động, dừng khi tab ẩn và huỷ khung hẹn lúc rời trang.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu bat-dau.html</a> về máy. Tệp có sẵn bốn thẻ, hình SVG, màu sáng tối và bộ vẽ vệt năm khung hình; bạn gõ tiếp ở cuối <code>&lt;style&gt;</code> và <code>&lt;script&gt;</code>.</p>
+
+<h3>Bước 1: công thức lực kéo và lực cản</h3>
+<p>Lò xo không chốt sẵn thời lượng như Bài 4.2 mà sinh ra từ vật lý. Hãy hình dung cánh cửa gắn tay đẩy thuỷ lực: lực kéo cửa là độ cứng (<code>stiffness</code>), ống dầu hãm tốc là độ cản (<code>damping</code>), còn sức nặng cánh cửa là khối lượng (<code>mass</code>). Xong bước này, dải năm khung hình bên dưới sẽ tự vẽ đường trượt.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-1.webp" width="860" height="660" loading="lazy" alt="Giao diện Đài Mây sau Bước 1 với năm bóng mờ trượt từ Mưa hiên sang Đèn bàn có mũi tên hướng"></p>
+<p><strong>Bạn thử trước</strong> ở cuối <code>&lt;script&gt;</code>. Bạn điền ba số <code>stiffness</code>, <code>damping</code> và <code>mass</code> trong <code>SPRING</code>. Trong <code>stepSpring</code>, đối tượng <code>s</code> giữ vị trí <code>x</code>, vận tốc <code>v</code> và đích <code>target</code>, còn <code>dt</code> là số giây giữa hai khung hình. Dòng <code>drag</code> cản hướng đang chạy, và dòng cuối cộng đoạn nhích vào <code>s.x</code>.</p>
+<pre><code>/* Step 1 — Spring constants and one physics step */
+const SPRING = {
+  stiffness: ___,  /* pull strength toward the target */
+  damping: ___,    /* drag opposing current velocity */
+  mass: ___        /* inertia resisting sudden speed changes */
+};
+
+function stepSpring(s, dt) {
+  const pull = -SPRING.stiffness * (s.x - s.target);
+  const drag = -SPRING.damping * ___;
+  const accel = (pull + drag) / SPRING.mass;
+  s.v += accel * dt;
+  s.x += ___ * dt;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dải chính hiện năm bóng mờ trải từ Mưa hiên sang Đèn bàn kèm mũi tên, thay vì một khối đứng im.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để lực cản luôn chống lại hướng đang chạy, ta phải nhân độ cản với thuộc tính nào của <code>s</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Độ cứng nút bấm ở mức vài trăm, khối lượng nhẹ, còn độ cản chọn mức trung bình. Trong hàm, hãy nghĩ xem lực cản phụ thuộc vào cái gì, và vị trí đổi theo cái gì.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>stiffness: 240</code>, <code>damping: 20</code>, <code>mass: 1</code> và <code>s.v</code> cho cả hai chỗ trống trong <code>stepSpring</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>/* Step 1 — Spring constants and one physics step */
+const SPRING = {
+  stiffness: 240,  /* pull strength toward the target */
+  damping: 20,     /* drag opposing current velocity */
+  mass: 1          /* inertia resisting sudden speed changes */
+};
+
+function stepSpring(s, dt) {
+  const pull = -SPRING.stiffness * (s.x - s.target);
+  const drag = -SPRING.damping * s.v;
+  const accel = (pull + drag) / SPRING.mass;
+  s.v += accel * dt;
+  s.x += s.v * dt;
+}</code></pre>
+<p>Cập nhật <code>s.v</code> trước rồi mới cộng vào <code>s.x</code> giúp bước tính ổn định ở 60 khung hình mỗi giây.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>damping</code> từ <code>20</code> xuống <code>4</code> rồi tải lại. Dải năm khung hình bắn vọt qua đích rồi lắc ngược lại như cửa hỏng ống dầu. Xem xong bạn trả lại <code>20</code>.</p>
+
+<h3>Bước 2: vòng lặp hai mươi dòng và ngưỡng dừng êm</h3>
+<p>Bước 1 mới tính được một nhịp nên viên thuốc trên thanh chọn vẫn đứng im. Hãy nghĩ tới người chạy tiếp sức cầm đồng hồ bấm giờ: khi chân sát vạch đích với tốc độ gần tắt thì bấm dừng cho nhẹ máy. Xong bước này, viên thuốc thật sẽ trượt êm về thẻ bạn bấm.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-2.webp" width="860" height="660" loading="lazy" alt="Giao diện Đài Mây sau Bước 2 với viên thuốc xanh trên thanh chọn đã trượt tới thẻ Đèn bàn"></p>
+<p><strong>Bạn thử trước</strong> ngay dưới Bước 1. Dòng đầu của <code>tick</code> đã kẹp sẵn trần <code>0.05</code> giây cho <code>dt</code> để máy lỡ khựng không đẩy viên thuốc văng xa. Bạn điền hai ngưỡng nghỉ cho khoảng cách cùng vận tốc, đặt <code>rafId</code> về trạng thái trống khi dừng, rồi hẹn khung tiếp theo bằng tên hàm lặp.</p>
+<pre><code>/* Step 2 — Twenty-line loop with dt clamp and rest threshold */
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05); /* cap dt to prevent jumps after a stall */
+  lastTime = now;
+  stepSpring(pill, dt);
+  applyPill();
+  if (Math.abs(pill.target - pill.x) &lt; ___ &amp;&amp; Math.abs(pill.v) &lt; ___) {
+    pill.x = pill.target;
+    pill.v = 0;
+    applyPill();
+    rafId = ___;
+    return;
+  }
+  rafId = requestAnimationFrame(___);
+}
+
+function startSpring() {
+  if (rafId) return;
+  lastTime = performance.now();
+  rafId = requestAnimationFrame(tick);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.3:</strong> <code>requestAnimationFrame</code> gọi hàm trước mỗi lần vẽ màn hình, còn <code>performance.now()</code> đo mốc thời gian chính xác ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm thẻ nào viên thuốc xanh cũng trượt tới rồi dừng hẳn, và nút Chạy lại kéo nó chạy từ Mưa hiên sang Đèn bàn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu chỉ kiểm tra khoảng cách sát đích mà quên kiểm tra vận tốc, điều gì xảy ra khi viên thuốc lao nhanh qua vạch đích?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt hai ngưỡng nghỉ nhỏ hơn một điểm ảnh. Khi dừng thì xoá <code>rafId</code> về trạng thái rảnh, còn chưa dừng thì truyền chính hàm khung hình vào <code>requestAnimationFrame</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>0.5</code> cho cả hai ngưỡng nghỉ, đặt <code>rafId = 0</code> khi dừng và gọi <code>requestAnimationFrame(tick)</code> ở cuối hàm.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>/* Step 2 — Twenty-line loop with dt clamp and rest threshold */
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05); /* cap dt to prevent jumps after a stall */
+  lastTime = now;
+  stepSpring(pill, dt);
+  applyPill();
+  if (Math.abs(pill.target - pill.x) &lt; 0.5 &amp;&amp; Math.abs(pill.v) &lt; 0.5) {
+    pill.x = pill.target;
+    pill.v = 0;
+    applyPill();
+    rafId = 0;
+    return;
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function startSpring() {
+  if (rafId) return;
+  lastTime = performance.now();
+  rafId = requestAnimationFrame(tick);
+}</code></pre>
+<p>Trần <code>dt</code> giữ công thức an toàn lúc máy khựng, còn kiểm tra cả vị trí lẫn vận tốc giúp vòng lặp tắt sạch.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi cả hai ngưỡng dừng từ <code>0.5</code> lên <code>50</code> rồi bấm từ Mưa hiên sang Tàu đêm. Lúc vừa đi lố 10 tới 22 điểm ảnh (tuỳ màn hình), viên thuốc giật ngược về thẻ đích trong một khung hình. Xem xong trả lại <code>0.5</code>.</p>
+
+<h3>Bước 3: ngắt giữa chừng mà vẫn giữ quán tính</h3>
+<p>Đây là chỗ lò xo bỏ xa đường cong cố định. Giống như đạp xe lao sang phải rồi chợt rẽ trái: xe không xoá vận tốc cũ trong chớp mắt, mà hãm dần đà cũ rồi vòng lại thành khúc cua mềm. Xong bước này, nút Đổi giữa chừng hoạt động và dải trên vẽ đường vòng mượt.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-3.webp" width="860" height="660" loading="lazy" alt="Giao diện Đài Mây sau Bước 3 với dải chuyển động chính hiện khúc cua tròn quay về Quán khuya"></p>
+<p><strong>Bạn thử trước</strong> dưới Bước 2. Trong <code>moveToTab</code>, gán <code>pill.target</code> qua hàm đổi chỉ số thẻ sang toạ độ rồi gọi hàm bật vòng lặp mà không chạm <code>pill.v</code>. Trong <code>runInterruptDemo</code>, huỷ <code>cutTimer</code> cũ và điền độ trễ ngắt theo mili-giây.</p>
+<pre><code>/* Step 3 — Redirect mid-flight while keeping current velocity */
+let cutTimer = 0;
+
+function moveToTab(index) {
+  activeIndex = index;
+  showScene(index);
+  pill.target = ___; /* keep pill.v untouched so turns stay smooth */
+  ___();
+}
+
+function runInterruptDemo() {
+  ___(cutTimer);
+  pill.x = tabX(0);
+  pill.v = 0;
+  applyPill();
+  moveToTab(3);
+  cutTimer = setTimeout(() =&gt; {
+    moveToTab(1);
+  }, ___); /* redirect mid-flight while velocity is still high */
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bấm Đổi giữa chừng thì viên thuốc lao sang Tàu đêm rồi vòng mượt về Quán khuya, còn dải chính vẽ khúc cua tròn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao trong <code>moveToTab</code> ta chỉ đổi <code>pill.target</code> mà tuyệt đối không gán lại <code>pill.v</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng hàm đổi chỉ số sang toạ độ trong tệp bắt đầu và hàm bật vòng lặp ở Bước 2. Dùng hàm chuẩn huỷ <code>setTimeout</code> cũ và cắt dưới một phần mười giây.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống lần lượt là <code>tabX(index)</code>, <code>startSpring</code>, <code>clearTimeout</code> và <code>80</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>/* Step 3 — Redirect mid-flight while keeping current velocity */
+let cutTimer = 0;
+
+function moveToTab(index) {
+  activeIndex = index;
+  showScene(index);
+  pill.target = tabX(index); /* keep pill.v untouched so turns stay smooth */
+  startSpring();
+}
+
+function runInterruptDemo() {
+  clearTimeout(cutTimer);
+  pill.x = tabX(0);
+  pill.v = 0;
+  applyPill();
+  moveToTab(3);
+  cutTimer = setTimeout(() =&gt; {
+    moveToTab(1);
+  }, 80); /* redirect mid-flight while velocity is still high */
+}</code></pre>
+<p>Vì <code>startSpring</code> không mở thêm vòng lặp mới khi đã chạy, chỉ duy nhất <code>pill.target</code> thay đổi nên quán tính tự vòng lại mượt.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> thêm <code>pill.v = 0;</code> ngay trước <code>startSpring();</code> rồi tải lại và bấm Đổi giữa chừng. Viên thuốc khựng gắt giữa đường như đụng tường và dải chính đổi thành góc vuông. Xem xong nhớ xoá dòng đó đi.</p>
+
+<h3>Bước 4: so với đường cong cố định và chọn đúng công cụ</h3>
+<p>Lò xo không phải lúc nào cũng thắng. Đường cong CSS giống bảng giờ tàu chạy một mạch rất gọn, nhưng khi đổi ga giữa đường thì bỏ vận tốc cũ nên hướng chạy đổi giật cục. Xong bước này, hàng đối chiếu chạy song song và chữ mô tả mờ dần êm.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-4.webp" width="860" height="660" loading="lazy" alt="Giao diện Đài Mây sau Bước 4 với hai dải song song cho thấy khúc cua tròn của lò xo trên góc gãy của đường cong"></p>
+<p><strong>Bạn thử trước</strong> ở cuối <code>&lt;style&gt;</code> và <code>&lt;script&gt;</code>. Đặt <code>transition</code> gồm thời lượng và <code>cubic-bezier</code> cho <code>.curve-pill</code>, thêm <code>transition</code> ngắn cho <code>opacity</code> của <code>.scene-body</code>, rồi điền giá trị vị trí vào <code>translate3d</code> trong <code>moveCurveTo</code>.</p>
+<pre><code>/* Step 4 — Fixed CSS curve for comparison and quiet text fade */
+.curve-pill {
+  transition: transform ___ ___;
+}
+
+.scene-body {
+  transition: opacity ___ ___; /* non-spatial fade needs no bounce */
+}</code></pre>
+<pre><code>/* Step 4 — Drive the fixed-curve comparison rail alongside the spring */
+function moveCurveTo(index) {
+  const x = tabX(index);
+  curvePillEl.style.transform = `translate3d(${___}px, 0, 0)`;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 12.2 và Bài 5.2:</strong> cú pháp <code>transition</code> ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 nền tảng web</a>, còn lý do dùng <code>translate3d</code> ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm thẻ thì thanh nâu lướt chậm dần, chữ mô tả mờ đi êm, và hàng Bản đối chiếu hiện năm bóng mờ bẻ góc gắt dưới khúc cua tròn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao ta nên dùng đường cong ngắn cho <code>opacity</code> của đoạn chữ thay vì cho chữ nảy theo lò xo?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thanh đối chiếu đặt thời lượng gần nửa giây kèm đường cong giảm tốc cubic-bezier như Bài 4.2, còn độ mờ chữ ngắn hơn nhiều và dùng từ khoá giảm tốc cơ bản của CSS. Trong JS, hàm này vừa tính ra một giá trị, hãy nghĩ xem chuỗi <code>translate3d</code> cần giá trị nào.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>420ms cubic-bezier(0.22, 1, 0.36, 1)</code> cho <code>.curve-pill</code>, <code>180ms ease-out</code> cho <code>.scene-body</code> và <code>x</code> cho <code>translate3d</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>/* Step 4 — Fixed CSS curve for comparison and quiet text fade */
+.curve-pill {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-body {
+  transition: opacity 180ms ease-out; /* non-spatial fade needs no bounce */
+}</code></pre>
+<pre><code>/* Step 4 — Drive the fixed-curve comparison rail alongside the spring */
+function moveCurveTo(index) {
+  const x = tabX(index);
+  curvePillEl.style.transform = `translate3d(${x}px, 0, 0)`;
+}</code></pre>
+<p>Đặt hai dải cạnh nhau cho thấy rõ: đi thẳng thì đường cong rất đẹp, nhưng ngắt giữa chừng thì lò xo hơn hẳn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.curve-pill</code> thành <code>transition: transform 1400ms linear</code> rồi bấm qua các thẻ. Thanh nâu bò chậm đều hơn một giây rồi khựng đột ngột trong khi viên thuốc xanh đã dừng từ lâu. Xem xong bạn trả lại đường cong cũ.</p>
+
+<h3>Bước 5: giảm chuyển động, dừng khi ẩn tab và dọn khi rời trang</h3>
+<p>Chuyển động tử tế luôn biết lúc nào nên dừng. Giống người gác đèn phòng thu: khách dễ chóng mặt thì đổi cảnh tĩnh ngay, phòng vắng thì tắt đèn, cuối ngày thì rút phích cắm. Xong bước này, nút Giảm chuyển động sáng rõ và vòng lặp luôn tắt gọn khi ẩn tab hay rời trang.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-3-lo-xo/buoc-5.webp" width="860" height="660" loading="lazy" alt="Giao diện Đài Mây hoàn chỉnh sau Bước 5 với nút Giảm chuyển động ở góc trên đã sáng rõ"></p>
+<p><strong>Bạn thử trước</strong> ở cuối <code>&lt;style&gt;</code> và <code>&lt;script&gt;</code>. Trong CSS, điền từ khoá cho <code>prefers-reduced-motion</code> và đặt <code>transition-duration</code> gần bằng không. Tiếp theo, chỉnh <code>opacity</code> và <code>pointer-events</code> của <code>.motion-guard</code> để nút sáng và bấm được. Dưới JS, hoàn thiện <code>matchMedia</code> cùng thuộc tính khớp trong <code>shouldReduceMotion</code>; phần ẩn tab và rời trang đã viết sẵn.</p>
+<pre><code>/* Step 5 — Respect prefers-reduced-motion and activate the toggle */
+@media (prefers-reduced-motion: ___) {
+  .curve-pill,
+  .scene-body {
+    transition-duration: ___;
+  }
+}
+
+.motion-guard {
+  opacity: ___;
+  pointer-events: ___;
+}</code></pre>
+<pre><code>/* Step 5 — Check reduced motion, pause on hidden tab, clean up on exit */
+const reducedQuery = window.matchMedia('(prefers-reduced-motion: ___)');
+
+function shouldReduceMotion() {
+  return reducedQuery.___;
+}
+
+function stopSpring() {
+  if (!rafId) return;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+}
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (document.hidden) {
+    stopSpring();
+  } else if (pill.x !== pill.target) {
+    startSpring();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  clearTimeout(cutTimer);
+  stopSpring();
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.3, Bài 5.6 và Bài 7.7:</strong> <code>cancelAnimationFrame</code> huỷ khung hình đã hẹn ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>, còn <code>window.matchMedia</code> đọc cài đặt máy ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>. Sự kiện <code>visibilitychange</code> cùng <code>document.hidden</code> báo khi tab khuất, còn <code>pagehide</code> dọn dẹp lúc rời trang ở Bài 7.7.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút Giảm chuyển động sáng rõ và bấm được, bật giả lập giảm chuyển động trong DevTools thì cả viên thuốc xanh lẫn thanh nâu nhảy thẳng tới đích. Bấm Đổi giữa chừng rồi chuyển tab ngay, quay lại thấy Console không có dòng đỏ nào.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao đã có luật CSS <code>@media</code> rồi mà ta vẫn phải kiểm tra <code>matchMedia</code> trong JavaScript?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Truy vấn media ở cả CSS lẫn JS dùng chung từ khoá tiếng Anh chỉ việc giảm chuyển động, còn thời lượng đặt nhỏ hơn một mili-giây. Với <code>.motion-guard</code>, trả độ rõ về mức đầy đủ và mở lại nhận chuột mặc định; trong <code>shouldReduceMotion</code>, đọc thuộc tính đúng sai của <code>reducedQuery</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trong CSS điền <code>reduce</code>, <code>0.01ms</code>, <code>1</code> và <code>auto</code>; trong JS điền <code>reduce</code> và <code>matches</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>/* Step 5 — Respect prefers-reduced-motion and activate the toggle */
+@media (prefers-reduced-motion: reduce) {
+  .curve-pill,
+  .scene-body {
+    transition-duration: 0.01ms;
+  }
+}
+
+.motion-guard {
+  opacity: 1;
+  pointer-events: auto;
+}</code></pre>
+<pre><code>/* Step 5 — Check reduced motion, pause on hidden tab, clean up on exit */
+const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function shouldReduceMotion() {
+  return reducedQuery.matches;
+}
+
+function stopSpring() {
+  if (!rafId) return;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+}
+
+document.addEventListener('visibilitychange', () =&gt; {
+  if (document.hidden) {
+    stopSpring();
+  } else if (pill.x !== pill.target) {
+    startSpring();
+  }
+});
+
+window.addEventListener('pagehide', () =&gt; {
+  clearTimeout(cutTimer);
+  stopSpring();
+});</code></pre>
+<p>CSS không dừng vòng lặp JavaScript được nên cần cả hai lớp bảo vệ để tiết kiệm pin.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tạm đổi <code>return reducedQuery.matches;</code> thành <code>return false;</code>, bật giả lập <code>prefers-reduced-motion: reduce</code> trong DevTools rồi bấm thẻ. Thanh nâu nhảy ngay nhờ CSS, còn viên thuốc xanh vẫn trượt lò xo. Xem xong trả lại <code>reducedQuery.matches</code>.</p>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-4-3-lo-xo.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng Bài 4.3</span><span class="lc-sub">Kéo thử thông số và tự chấm mã</span></span>
+</a>
+<p>Bạn so ba câu đoán đầu bài với số đo thật:</p>
+<ul>
+  <li><strong>Câu 1:</strong> viên thuốc đi lố 4,3% quãng đường ở mọi độ rộng màn hình.</li>
+  <li><strong>Câu 2:</strong> trên khung rộng 780 px, viên thuốc đứng yên sau 767 ms.</li>
+  <li><strong>Câu 3:</strong> nhờ giữ vận tốc, viên thuốc trôi thêm 9,5% quãng đường trong 33 ms rồi mới quay đầu.</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Độ cứng, độ cản, khối lượng</td><td><code>240</code>, <code>20</code>, <code>1</code></td><td>Tỉ số cản 0,65 (dưới 1 nghĩa là còn nảy). Độ đi lố 4,3% theo mắt mình vừa gọn vừa có hồn.</td></tr>
+    <tr><td>Trần <code>dt</code> và ngưỡng nghỉ</td><td><code>0.05</code> s, <code>0.5</code></td><td>Chặn văng xa khi khựng máy và tắt vòng lặp dưới nửa điểm ảnh.</td></tr>
+    <tr><td>Đường cong đối chiếu</td><td><code>420ms</code>, <code>cubic-bezier(0.22, 1, 0.36, 1)</code></td><td>Đẹp khi chạy một mạch, làm rõ góc gãy khi bị ngắt.</td></tr>
+    <tr><td>Chữ mô tả đổi cảnh</td><td><code>opacity 180ms ease-out</code></td><td>Độ mờ không có quán tính nên đường cong ngắn dịu hơn lò xo.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Lò xo mẫu (độ cứng 240, độ cản 20, khối lượng 1): tỉ số cản 0,65, đi lố 4,3% ở mọi cỡ màn hình, đạt đỉnh lúc 250 ms; đứng yên sau 750 ms trên quãng 360 px của trang mô phỏng, 767 ms ở khung mẫu 780 px (532,5 px) và 517 ms ở màn 390 px.
+Ngưỡng cản tới hạn ở độ cứng 240 và khối lượng 1 là 31,0 (cao hơn mức mẫu 55%); khi đặt độ cản 31 trên quãng 360 px, độ đi lố còn 0,0 px và dừng sau 917 ms.
+Khi hạ độ cản xuống 4 (bản xấu) trên quãng 360 px: viên thuốc đi lố tới 238,0 px (66,1%) và rung tới 3,6 giây mới đứng yên.
+Ngắt giữa chừng sau 80 ms khi lao từ thẻ đầu sang thẻ cuối để quay về thẻ hai: giữ vận tốc tạo đà trôi êm 9,5% quãng đường trong 33 ms kể từ khung đổi đích (50,6 px ở khung 780 px, 22,4 px ở màn 390 px, 34,2 px trên quãng 360 px) và dừng lúc 650 ms; xoá vận tốc về 0 làm đà trôi bằng 0,0 px.
+Tương phản chữ trên viên thuốc: nền sáng đạt 6,20 lần, nền tối đạt 9,00 lần, đều vượt chuẩn AA.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: quên chặn trần <code>dt</code>.</strong> Nếu để <code>(now - lastTime) / 1000</code> chạy tự do, một cú khựng nửa giây đẩy viên thuốc văng xa hàng chục nghìn điểm ảnh rồi mới bò về. Luôn kẹp trần 0,05 giây và dừng khi ẩn tab.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: gắn lò xo lên cả chữ và màu nền.</strong> Độ mờ hay màu rê chuột không có quán tính ngoài đời thật nên cho nảy chỉ làm mỏi mắt. Chỉ dùng lò xo cho vật di chuyển hay bị ngắt.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, tìm 7 lỗi trong năm phút rồi mới mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi (mở sau khi tìm)</summary>
+<ol>
+  <li><strong>Lỗi 1 (vệt chính):</strong> độ cản 4 làm viên thuốc vọt quá đích hơn 66% và rung tới 3,6 giây.</li>
+  <li><strong>Lỗi 2 (thanh thẻ):</strong> bo góc trong 16 px bằng góc ngoài dù đệm 6 px nên khe góc phình rộng.</li>
+  <li><strong>Lỗi 3 (Đổi giữa chừng):</strong> đặt <code>pill.v = 0</code> làm viên thuốc khựng gắt giữa đường.</li>
+  <li><strong>Lỗi 4 (khối chữ):</strong> cho đoạn mô tả nảy lố theo chiều dọc thay vì mờ dần dịu.</li>
+  <li><strong>Lỗi 5 (hàng đối chiếu):</strong> chạy đều <code>1400ms linear</code> vừa chậm vừa cứng nhắc.</li>
+  <li><strong>Lỗi 6 (Giảm chuyển động):</strong> thiếu luật <code>prefers-reduced-motion</code> và nút tắt vô hiệu.</li>
+  <li><strong>Lỗi 7 (thông tin phụ):</strong> chữ xám nhạt tương phản yếu kèm bóng đen dày.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán tệp tự gõ vào mục 3 của <a href="/tai-lieu/ttg/ttg-4-3-lo-xo.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng Bài 4.3</a> để chấm và chồng hình. Đạt 7 trên 7 rồi bạn mở <a href="/tai-lieu/ttg/ttg-4-3-lo-xo/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30–45 phút, tự tay không dùng AI)</strong></p>
+  <p>Đổi ít nhất ba quyết định: chỉnh lò xo, đổi chủ đề bốn thẻ và chọn màu nhấn cho hai nền. Giữ nguyên <code>.track</code>, <code>.pill</code>, <code>.curve-pill</code>, <code>.scene-body</code> cùng <code>stepSpring</code>, <code>tick</code>, <code>startSpring</code>, <code>moveToTab</code>, <code>runInterruptDemo</code>, <code>moveCurveTo</code>, <code>shouldReduceMotion</code>, <code>stopSpring</code>.</p>
+  <ul>
+    <li>Lò xo: <code>stiffness</code> 180 tới 340, <code>damping</code> 20 tới 30, <code>mass</code> 0,8 tới 1,2.</li>
+    <li>Đường cong và mờ chữ: <code>.curve-pill</code> 180 tới 700 ms không tuyến tính, <code>.scene-body</code> dùng <code>opacity</code> 80 tới 350 ms.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> đổi từ ba quyết định, đạt 7 trên 7 ở máy chấm, đẹp ở 390 px và 1280 px, và đủ nhật ký thiết kế.</p>
+</div>
+<p>Ghi ba dòng <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+  <li>Bạn đã đổi gì về lò xo, màu sắc và chủ đề?</li>
+  <li>Vì sao cảm giác đó hợp với chủ đề bạn chọn?</li>
+  <li>Bạn đã thử phương án nào rồi bỏ đi, vì sao?</li>
+</ol>
+<p>Ví dụ thực tế: 1. Mình đổi sang bốn bộ lọc ảnh phim, độ cứng 320 và độ cản 24 với màu nhấn xanh mực. 2. Theo mắt mình, độ lố 2,7% dừng trong 650 ms hợp máy ảnh cơ hơn kiểu mềm. 3. Mình thử khối lượng 2,2 nhưng chậm tay nên trả về 1.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "CSS đã có <code>cubic-bezier</code> rồi, vì sao cần viết lò xo bằng JavaScript?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Đường cong CSS gọn cho chuyển động một mạch và làm mờ chữ, nhưng khi ngắt giữa chừng, đường cong mới bỏ vận tốc cũ nên hướng chạy đổi giật cục. Lò xo hai mươi dòng chỉ đổi đích và giữ vận tốc nên vòng đầu mượt không khựng lại. Đánh đổi là phải chặn <code>dt</code>, tôn trọng giảm chuyển động và dừng khi ẩn tab, nên mình chỉ dùng lò xo cho vật hay bị ngắt và để độ mờ cùng màu sắc cho CSS."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "CSS curves suit one-way moves and fades, yet interrupting them mid-flight discards old velocity so direction snaps abruptly. A twenty-line spring updates only the target and preserves velocity, turning smoothly. Because it needs a <code>dt</code> cap, reduced-motion guards, and loop cleanup, I reserve springs for interruptible controls and leave opacity and color to CSS."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">stiffness</span><span class="v">độ cứng: quyết định lực lò xo kéo vật về đích mạnh hay nhẹ.</span></div>
+  <div class="kv"><span class="k">damping</span><span class="v">độ cản: lực hãm tỉ lệ vận tốc giúp vật dừng êm.</span></div>
+  <div class="kv"><span class="k">mass</span><span class="v">khối lượng: độ ì làm vật tăng tốc chậm và khó phanh hơn.</span></div>
+  <div class="kv"><span class="k">overshoot</span><span class="v">độ đi lố: khoảng vật vượt qua đích trước khi thu về.</span></div>
+  <div class="kv"><span class="k">damping ratio</span><span class="v">tỉ số cản: cho biết lò xo nảy dưới một hay dừng êm từ một trở lên.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lò xo sinh chuyển động từ độ cứng, độ cản và khối lượng chứ không ép sẵn thời lượng.</li>
+  <li>Dùng lò xo cho vật hay bị ngắt, đường cong ngắn cho độ mờ, và luôn tôn trọng <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — Window.requestAnimationFrame() (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về vòng lặp khung hình</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion (developer.mozilla.org)</span><span class="lc-sub">Hướng dẫn đọc tùy chọn giảm chuyển động</span></span>
+</a>

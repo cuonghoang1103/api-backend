@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="440x380">
+<title>Kibi — Bước 2: kính mặt đồng tâm, đôi mắt và nụ cười</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --muted: #56615b;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #13191b;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a1aea8;
+      --shell-lit: #529482;
+      --shell-shade: #346457;
+      --metal-lit: #768a83;
+      --metal-shade: #51625c;
+      --visor: #0e1614;
+      --visor-hi: #233832;
+      --eye: #86f7d1;
+      --mouth: #62dbb4;
+      --catchlight: #ffffff;
+      --signal-lit: #f4ad52;
+      --signal-shade: #c97f26;
+      --panel: #1a2c27;
+      --ground-shadow: rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+  }
+
+  .robot {
+    display: block;
+    width: 100%;
+    max-width: 288px;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .desc {
+    margin: 0 0 20px;
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  .trait {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+    max-width: 36ch;
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .robot {
+      max-width: 248px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage">
+      <svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc">
+        <title id="robot-title">Kibi — robot đồng hành</title>
+        <desc id="robot-desc">Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.</desc>
+
+        <ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+
+        <g id="legs">
+          <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+          <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+          <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+          <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+        </g>
+
+        <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+
+        <rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+
+        <g id="ears">
+          <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+          <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+        </g>
+
+        <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+
+        <g id="face">
+          <rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+          <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+          <g id="mouth">
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+          </g>
+          <g id="eyes">
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="132" cy="106" r="4" class="catchlight"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+            <circle cx="180" cy="106" r="4" class="catchlight"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

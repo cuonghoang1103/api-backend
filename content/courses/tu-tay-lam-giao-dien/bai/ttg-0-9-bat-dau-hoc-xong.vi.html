@@ -1,0 +1,689 @@
+<span class="eyebrow">Mục 0 · Bắt đầu tại đây (2/2)</span>
+<h2>Học xong làm được gì, và học thế nào khi AI không làm hộ</h2>
+<p class="lead">Cuối bài, bạn sẽ tự tay dựng một trang kế hoạch học và nắm rõ cách tự luyện suốt cả khoá.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong/mau.html" target="_blank" rel="noopener">trang mẫu</a> trên máy tính rồi thu về cỡ điện thoại. Chưa mở công cụ đo, bạn đoán bằng mắt ba câu sau rồi ghi lại:</p>
+<ol>
+  <li>Đệm trong thẻ bước rộng hơn hay hẹp hơn khe ngoài, và góc thẻ bo chừng bao nhiêu?</li>
+  <li>Thanh tiến độ mảnh cỡ nào, và đệm hộp nhật ký cuối trang rộng hơn hay hẹp hơn đệm thẻ bước?</li>
+  <li>Nút xanh ở đáy trang cao bao nhiêu để ngón tay bấm trúng ngay lần đầu?</li>
+</ol>
+
+<h3>Bốn thói quen của cả khoá</h3>
+<p>Học làm giao diện giống tập nấu ăn: bạn tự nấu nồi đầu tiên rồi mới nhờ đầu bếp góp ý, thay vì đặt món sẵn bày lên đĩa.</p>
+<ul>
+  <li><strong>Nhịp sáu bước:</strong> mỗi bài bạn nhìn mẫu, đoán bằng mắt, tự gõ trước, so mẫu, đổi theo gu riêng rồi nói lại lý do.</li>
+  <li><strong>Ba nấc gợi ý:</strong> bạn tự thử trước rồi mới mở dần từng nấc khi vướng, còn mã đầy đủ chỉ mở sau khi chạy xong bản tự làm.</li>
+  <li><strong>Bốn chặng sản phẩm:</strong> sản phẩm riêng của bạn lớn dần qua bốn chặng, từ các thành phần lẻ ở đầu khoá tới trang cá nhân ở cuối khoá.</li>
+  <li><strong>Hỏi AI trung thực:</strong> bạn tự gõ bản đầu rồi mới dán vào nhờ AI soát lỗi hẹp như tương phản hay tràn màn hình.</li>
+</ul>
+
+<h3>Mổ trang mẫu thành bốn lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Lưới sáu bước</span><span class="lz-d">Tách sáu bước học thành sáu thẻ thoáng mắt.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Tiến độ và bốn chặng</span><span class="lz-d">Cho thấy sản phẩm lớn dần qua bốn chặng học.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Hai khung nguyên tắc</span><span class="lz-d">Đặt luật mở gợi ý cạnh cách hỏi AI sau khi tự làm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Hộp nhật ký thiết kế</span><span class="lz-d">Chứa ba dòng quyết định và nút hành động rõ trạng thái.</span></div>
+</div>
+<p>Lưu <a href="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> thành <code>ke-hoach.html</code>. Tệp đã có sẵn HTML, chữ mẫu, SVG và biến màu. Cần ôn cú pháp thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Box model</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>.</p>
+
+<h3>Bước 1: dựng lưới sáu bước học cho thoáng mắt</h3>
+<p>Sáu bước đang xếp dọc như danh sách nháp. Đệm trong giống viền trắng quanh bức ảnh đóng khung: đủ rộng thì mỗi thẻ tách khối rõ, còn chữ sát mép sẽ bí mắt. Xong bước này, sáu thẻ xếp ba cột trên máy tính và chữ có khoảng thở đều.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong/buoc-1.webp" width="920" height="1940" loading="lazy" alt="Trang kế hoạch sau bước một với sáu thẻ nhịp học xếp ba cột, còn phần dưới vẫn là chữ thô"></p>
+<p><strong>Bạn thử trước</strong> trong 6 phút. Trước khi điền, mở mục <em>CSS nền bước 1</em> và dán vào dưới dòng <code>/* Your code starts here */</code>. Tiếp theo, bạn bo góc thẻ bằng <code>border-radius</code> và mở đệm bằng <code>padding</code>.</p>
+<details><summary>CSS nền bước 1</summary><pre><code>.step-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+}
+
+.step-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-num {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.step-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}</code></pre></details>
+<pre><code>.step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.step-item {
+  border-radius: ___;
+  padding: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>repeat(auto-fit, minmax(220px, 1fr))</code> tự chia cột theo màn hình, giữ mỗi thẻ ít nhất 220px.</p></div>
+<p><strong>Đúng rồi khi:</strong> sáu thẻ chia hai hàng ba cột ở máy tính, dồn một cột khi kéo hẹp và chữ cách đều viền.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đệm trong mỗi thẻ nên rộng hơn hay hẹp hơn khe ngoài để mắt gom chữ về đúng thẻ? Góc thẻ nên bo mềm vừa phải hay gần như vuông?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bo mềm <code>border-radius</code> vừa phải để giữ nét gọn và đặt <code>padding</code> nhỉnh hơn khe ngoài một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>12px</code> cho <code>border-radius</code> và <code>18px</code> cho <code>padding</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: Six-step study loop grid */
+  .step-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 3 cols on desktop, 1 on 390px */
+    gap: 16px; /* wide enough to separate the six beats clearly */
+  }
+
+  .step-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px; /* slightly larger than the 16px gap so each card breathes */
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .step-num {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .step-desc {
+    margin: 0;
+    font-size: 14px; /* one clear step below the 16px title */
+    line-height: 1.55;
+    color: var(--muted); /* muted ink keeps AA contrast while lowering visual weight */
+  }</code></pre><p>Đệm 18px lớn hơn khe 16px giúp mắt gom chữ về đúng thẻ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>padding</code> của <code>.step-item</code> xuống <code>6px</code>. Chữ áp sát viền làm cả sáu thẻ trông chật bí. Xem xong thì trả lại giá trị bạn đã điền.</p>
+
+<h3>Bước 2: dựng thanh tiến độ và danh sách bốn chặng</h3>
+<p>Thanh tiến độ chưa hiện vì chưa có chiều cao, còn bốn chặng vẫn thô. Nhãn trạng thái giống sách bìa cứng trên kệ chật, giữ nguyên độ rộng không chịu bóp méo (<code>flex-shrink</code>). Xong bước này, thanh tiến độ nằm gọn trên bốn chặng và nhãn đứng một dòng.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong/buoc-2.webp" width="920" height="1820" loading="lazy" alt="Trang kế hoạch sau bước hai có thanh tiến độ mảnh và đủ bốn chặng học, còn phần dưới chưa tạo kiểu"></p>
+<p><strong>Bạn thử trước</strong> trong 7 phút. Trước khi điền, mở mục <em>CSS nền bước 2</em> và dán vào dưới dòng <code>/* Your code starts here */</code>. Tiếp theo, bạn đặt độ dày <code>.track</code> bằng <code>height</code>, chiều dài <code>.fill</code> bằng <code>width</code> và khoá bề rộng nhãn bằng <code>flex-shrink</code>.</p>
+<details><summary>CSS nền bước 2</summary><pre><code>.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 40px 0 12px;
+}
+
+.progress-head .section-title {
+  margin: 0;
+}
+
+.progress-meta {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.stage-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.stage-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.stage-row:first-child {
+  border-top: 0;
+}
+
+.stage-row.is-active {
+  background: var(--accent-soft);
+}
+
+.stage-range {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.stage-row.is-active .stage-range {
+  color: var(--accent);
+}
+
+.stage-name {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.stage-desc {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.status-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.stage-row.is-active .status-pill {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}</code></pre></details>
+<pre><code>.track {
+  height: ___;
+}
+
+.fill {
+  width: ___;
+}
+
+.stage-info {
+  min-width: 0;
+}
+
+.status-pill {
+  flex-shrink: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations Bài 3.3</a>:</strong> <code>min-width: 0</code> cho phép cột chữ trong hàng flex co lại và tự xuống dòng, còn <code>max-width: 56ch</code> giữ dòng chữ không quá dài, cứ để nguyên.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh mảnh tô đúng một phần tư chiều dài, và nhãn trạng thái luôn đứng một dòng ở màn hẹp.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nhãn ghi một trên bốn chặng thì phần tô chiếm bao nhiêu phần trăm? Thuộc tính <code>flex-shrink</code> nhận số mấy để nhãn giữ nguyên bề rộng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ <code>.track</code> mảnh hơn dòng chữ và đặt <code>width</code> của <code>.fill</code> đúng tỉ lệ nhãn nêu. Trên <code>.status-pill</code>, tắt hẳn việc co của <code>flex-shrink</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>8px</code> cho <code>height</code>, <code>25%</code> cho <code>width</code> và <code>0</code> cho <code>flex-shrink</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: Progress bar and four-stage roadmap */
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 40px 0 12px;
+  }
+
+  .progress-head .section-title {
+    margin: 0;
+  }
+
+  .progress-meta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track {
+    height: 8px; /* slim bookmark proportion, does not compete with headings */
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .fill {
+    width: 25%; /* matches 1 of 4 stages exactly */
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+
+  .stage-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .stage-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stage-row:first-child {
+    border-top: 0;
+  }
+
+  .stage-row.is-active {
+    background: var(--accent-soft); /* soft tint highlights the current stage without hurting contrast */
+  }
+
+  .stage-info {
+    min-width: 0;
+  }
+
+  .stage-range {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .stage-row.is-active .stage-range {
+    color: var(--accent);
+  }
+
+  .stage-name {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .stage-desc {
+    margin: 0;
+    max-width: 56ch; /* comfortable reading measure */
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .status-pill {
+    flex-shrink: 0; /* keeps the label on one line when text beside it is long */
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .stage-row.is-active .status-pill {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+  }</code></pre><p>Thanh 8px nhường chỗ cho bốn chặng, còn <code>flex-shrink: 0</code> và <code>min-width: 0</code> giữ hàng gọn ở 390px.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đặt <code>flex-shrink: 1</code> cho <code>.status-pill</code> rồi thu về 390px. Khối chữ bên cạnh ép hẹp nhãn, khiến Đang làm và Sắp tới gãy thành hai dòng. Xem xong thì trả lại giá trị bạn đã điền.</p>
+
+<h3>Bước 3: dựng hai khung nguyên tắc, hộp nhật ký và nút bấm</h3>
+<p>Cuối trang vẫn là hai danh sách thô và một liên kết gạch chân. Nút bấm giống nút thang máy: đủ cao bằng đầu ngón tay thì bạn bấm trúng ngay mà không phải nhắm. Xong bước này, trang hoàn chỉnh ở cả nền sáng lẫn tối.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong/buoc-3.webp" width="920" height="1850" loading="lazy" alt="Trang kế hoạch hoàn chỉnh sau bước ba gồm sáu bước học, bốn chặng, hai khung nguyên tắc, hộp nhật ký và nút bấm"></p>
+<p><strong>Bạn thử trước</strong> trong 7 phút. Trước khi điền, mở mục <em>CSS nền bước 3</em> và dán vào dưới dòng <code>/* Your code starts here */</code>. Bạn mở đệm <code>.journal</code> bằng <code>padding</code> và đặt chiều cao tối thiểu <code>.action-btn</code> bằng <code>min-height</code>.</p>
+<details><summary>CSS nền bước 3</summary><pre><code>.rule-grid {
+  gap: 16px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.panel h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.journal {
+  margin-top: 40px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.journal-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.journal-list {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.journal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.journal-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.action-btn:hover {
+  opacity: 0.9;
+}
+
+.action-btn:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-btn {
+    transition: none;
+  }
+}</code></pre></details>
+<pre><code>.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.journal {
+  padding: ___;
+}
+
+.action-btn {
+  min-height: ___;
+}
+
+.action-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước:</strong> <code>minmax(280px, 1fr)</code> (Bài 2.5) xếp hai khung ngang rồi dồn một cột ở màn hẹp. <code>:focus-visible</code> cùng <code>outline</code>, <code>outline-offset</code> (Bài 10.3) vẽ vòng sáng khi bấm Tab. Trong CSS nền, <code>transition</code> và <code>transform</code> (Bài 4.4 và 5.2) tạo độ lún nhẹ khi bấm, còn <code>prefers-reduced-motion</code> (Bài 4.7) tắt chuyển động cho người cần hạn chế.</p></div>
+<p><strong>Đúng rồi khi:</strong> hai khung xếp ngang, hộp nhật ký thoáng, nút đủ cao để chạm và nhấn Tab hiện vòng sáng tách mép.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đệm hộp nhật ký cuối trang nên rộng hơn hay hẹp hơn đệm thẻ ở Bước 1? Nút bấm cần cao cỡ nào để đầu ngón tay chạm trúng ngay?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cho <code>.journal</code> đệm rộng hơn thẻ bước một và đặt <code>min-height</code> của <code>.action-btn</code> theo mức vùng chạm thoải mái AAA.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>24px</code> cho <code>padding</code> và <code>44px</code> cho <code>min-height</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: Rule panels, design journal, and action button */
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2 equal panels on desktop, 1 on mobile */
+    gap: 16px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+
+  .panel h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .rule-list {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .journal {
+    margin-top: 40px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px; /* generous padding anchors the closing reflection block */
+  }
+
+  .journal-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .journal-list {
+    margin: 0 0 20px;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .journal-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .journal-note {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px; /* WCAG 2.2 AAA (2.5.5) comfortable target; AA (2.5.8) minimum is 24px */
+    padding: 0 18px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .action-btn:hover {
+    opacity: 0.9;
+  }
+
+  .action-btn:active {
+    transform: translateY(1px);
+  }
+
+  .action-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px; /* breathing gap keeps the focus ring distinct from the dark fill */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .action-btn {
+      transition: none;
+    }
+  }</code></pre><p>Chiều cao 44px theo khuyến nghị WCAG 2.2 AAA (2.5.5), còn <code>:focus-visible</code> giữ lối đi rõ cho bàn phím.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>min-height</code> xuống <code>26px</code>. Nút mỏng hẳn lại nên rất dễ bấm trượt ở điện thoại. Xem xong thì trả lại giá trị bạn đã điền.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title"><a href="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng của bài 0.9</a></span><span class="lc-sub">Kéo thử sáu thông số, tìm bảy lỗi, tự chấm và chồng hình lên mẫu</span></span>
+</div>
+<p>Giờ bạn đối chiếu ba câu đoán đầu bài với bảng số đo dưới đây. Riêng hộp nhật ký cuối trang dùng đệm 24px, rộng hơn đệm thẻ bước.</p>
+<table>
+  <thead>
+    <tr><th>Phần trên trang</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Khe lưới và đệm thẻ</td><td><code>16px</code>, <code>18px</code></td><td>Đệm lớn hơn khe giúp mắt gom chữ về đúng thẻ (kinh nghiệm bố cục).</td></tr>
+    <tr><td>Bo góc thẻ bước</td><td><code>12px</code></td><td>Làm mềm khối hộp mà vẫn giữ nét gọn.</td></tr>
+    <tr><td>Thanh tiến độ</td><td>cao <code>8px</code>, tô <code>25%</code></td><td>Mảnh hơn tiêu đề và khớp đúng 1 trên 4 chặng.</td></tr>
+    <tr><td>Nút hành động</td><td>cao từ <code>44px</code></td><td>Khuyến nghị WCAG 2.2 AAA (2.5.5), vượt sàn 24×24px của AA (2.5.8).</td></tr>
+  </tbody>
+</table>
+<p>Độ tương phản giống phấn viết trên bảng: phấn trắng trên bảng xanh đọc rõ từ cuối lớp, còn phấn xám trên nền sáng dễ nhoè, nên chuẩn AA giữ mức chênh sáng tối thiểu cho chữ thường.</p>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--muted</code> thành <code>#b4bab6</code> rồi đọc lại chữ phụ trên nền sáng. Tương phản tụt dưới 2 lần khiến chữ mờ hẳn đi, xem xong thì trả về như cũ.</p>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Bản mẫu nền sáng: chữ chính trên thẻ đạt 16,66 lần, chữ phụ đạt 7,02 lần, chữ nút trên màu nhấn đạt 7,90 lần (cả ba đều vượt chuẩn AA 4,50 lần).
+Bản mẫu nền tối: chữ chính trên thẻ đạt 14,48 lần, chữ phụ đạt 7,22 lần, chữ nút trên màu nhấn đạt 8,21 lần.
+Bản xấu: dòng mở đầu chỉ đạt 1,79 lần và hàng chặng đang làm chỉ đạt 2,15 lần, đều dưới ngưỡng 4,50 lần.
+Thanh tiến độ bản mẫu tô đúng 25 % khớp 1 trên 4 chặng, còn bản xấu tô tới 62 %.
+Nút hành động bản mẫu cao 44 px, còn bản xấu chỉ cao 26 px.</div></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nhờ AI viết hộ bản đầu.</strong> Đọc mã AI luôn xuôi mắt, nhưng khi phỏng vấn yêu cầu sửa trực tiếp bạn sẽ khựng ngay. Xem thêm <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-3-ai-thiet-ke">bài Công cụ AI trong thiết kế</a>.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: để hình vẽ mâu thuẫn với số.</strong> Người xem thấy ngay khi chữ ghi một trên bốn chặng mà thanh tô quá nửa. Luôn tính tỉ lệ từ số thật.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> hoặc mục hai của trang mô phỏng và tìm đủ bảy lỗi trong năm phút.</p>
+<details><summary>Đáp án bảy lỗi</summary>
+  <ol>
+    <li>Chữ mở đầu quá nhạt nên tương phản tụt dưới hai lần.</li>
+    <li>Thẻ bước dính sát nhau và chữ mô tả dưới ngưỡng AA.</li>
+    <li>Thanh tiến độ dày 24px và tô 62 % dù mới qua một chặng.</li>
+    <li>Hàng đang làm dùng nền xanh gắt gây chói mắt.</li>
+    <li>Nhãn trạng thái bị ép bề rộng nên gãy hai dòng.</li>
+    <li>Hai khung nguyên tắc bị bọc viền dày và đổ bóng nặng.</li>
+    <li>Nút bấm chỉ cao 26px và xoá mất vòng phím.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán <code>ke-hoach.html</code> vào mục ba của <a href="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để đo bảy tiêu chí và chồng hình, rồi mới mở <a href="/tai-lieu/ttg/ttg-0-9-bat-dau-hoc-xong/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30 đến 45 phút, không nhờ AI viết mã)</strong></p>
+  <p>Bạn tự đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt 7/7 tiêu chí, đồng thời giữ nguyên các lớp CSS bên dưới.</p>
+  <details><summary>Lớp cần giữ và khoảng số</summary>
+    <ul>
+      <li>Lưới <code>.step-grid</code> chia 2 hoặc 3 cột ở 920px, dồn 1 cột ở 390px và giữ khe từ 12 đến 24px. Thẻ <code>.step-item</code> dùng đệm 14 đến 28px và bo góc 8 đến 20px, còn <code>.step-desc</code> nhỏ hơn <code>.step-name</code> ở cỡ 13 đến 15px và đạt AA.</li>
+      <li>Thanh <code>.track</code> dày từ 6 đến 12px và <code>.fill</code> tô từ 23 đến 27 %. Hàng <code>.stage-row</code> có đệm từ 14px, <code>.is-active</code> đạt AA, <code>.stage-desc</code> đặt <code>max-width</code>, còn <code>.status-pill</code> đứng một dòng ở 390px.</li>
+      <li>Lưới <code>.rule-grid</code> chia 2 cột ở 920px và 1 cột ở 390px với khe từ 12px. Khung <code>.panel</code> không đổ bóng, còn đệm của <code>.journal</code> nằm từ 18 đến 36px.</li>
+      <li>Nút <code>.action-btn</code> cao từ 44px, bo góc từ 6 đến 14px, đạt AA, có vòng focus rõ và không tràn ngang ở 920px hay 390px.</li>
+    </ul>
+  </details>
+  <p>Nếu đổi màu nhấn, bạn sửa riêng cả hai giao diện. Ở <code>:root</code> nền sáng, đỏ đất <code>#9c3d1e</code> đi cùng nền nhạt <code>#fbece6</code> giữ chữ trắng đạt 6,77 lần. Ở nền tối <code>prefers-color-scheme: dark</code>, bạn dùng <code>#f09575</code> trên nền <code>#331d16</code> với chữ nút <code>#1d0c07</code> để đạt 8,36 lần.</p>
+  <p><strong>Đạt khi:</strong> bạn tự đổi ít nhất ba quyết định, qua 7/7 ở cả nền sáng lẫn nền tối và viết xong nhật ký ba dòng.</p>
+</div>
+<p>Cuối buổi, viết <strong>nhật ký thiết kế</strong> ba dòng như ví dụ thật này:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> mình đổi màu nhấn sang đỏ đất, nới khe lưới lên 20px và tăng đệm nhật ký lên 28px.</li>
+  <li><strong>Vì sao:</strong> màu đất hợp nền giấy ấm, khe rộng tách sáu bước rõ mà nút vẫn vượt 6 lần tương phản.</li>
+  <li><strong>Bỏ gì:</strong> mình thử viền đậm quanh hộp nhật ký rồi gỡ vì kéo mắt lệch xuống đáy trang.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Trang này nhìn gọn quá, bạn có nhờ AI sinh hộ không?"</p>
+<p>Chỉ kể đúng phần bạn đã làm thật.</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mình tự gõ bản đầu, rồi nhờ AI soát tương phản nền tối và lỗi 390px sau khi chạy xong. Mình chọn đệm 18px trên khe 16px, thanh 25 % khớp nhãn, giữ nhãn một dòng và bỏ bóng đổ. Mình giữ nhật ký ba dòng và có thể sửa trực tiếp ngay."</p>
+<p><strong>Bản tiếng Anh:</strong> "I hand-coded the first draft and only asked AI afterward to check dark contrast and 390px wrapping. I chose 18px padding, a 25% bar, and single-line pills, backed by a three-line journal."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Nhịp sáu bước</span><span class="v">Nhìn, đoán, tự gõ, so mẫu, biến thành của mình và nói lại.</span></div>
+  <div class="kv"><span class="k">Ba nấc gợi ý</span><span class="v">Hỏi ngược, chỉ hướng rồi mới tới dòng cụ thể để bạn tự suy.</span></div>
+  <div class="kv"><span class="k">Nhật ký thiết kế</span><span class="v">Ba dòng chọn gì, vì sao và bỏ gì làm bằng chứng phỏng vấn.</span></div>
+  <div class="kv"><span class="k">Phản biện sau tự làm</span><span class="v">Nhờ AI soi lỗi bản tự gõ thay vì xin bản nháp đầu.</span></div>
+  <div class="kv"><span class="k">Vùng chạm thoải mái</span><span class="v">WCAG 2.2 AA (2.5.8) đòi 24×24px, còn 44×44px là AAA (2.5.5).</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Mọi bài đi theo một nhịp: nhìn, đoán, tự gõ, so mẫu, sửa theo gu riêng và nói lại.</li>
+  <li>Mở gợi ý từng nấc sau khi tự thử, và chỉ nhờ AI soát bản tự làm.</li>
+  <li>Sản phẩm riêng lớn dần qua bốn chặng kèm nhật ký ba dòng.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về CSS Grid và auto-fit</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org)</span><span class="lc-sub">Chuẩn tương phản (AA) và vùng chạm (2.5.8, 2.5.5)</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-0-4-cach-hoc" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations · Bài 0.4: Cách học khoá này</span><span class="lc-sub">Giữ nhịp tự học đều đặn để đi hết khoá</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

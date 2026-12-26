@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="920x580">
+<title>Đăng ký lớp học phần — Bước 5</title>
+<style>
+  :root {
+    --page-bg: #f6f5f0;
+    --surface: #ffffff;
+    --field-bg: #ffffff;
+    --sheet-border: #e2e1d8;
+    --ink: #181c1a;
+    --muted: #525c57;
+    --placeholder: #69736e;
+    --border: #858e89;
+    --border-hover: #525c57;
+    --accent: #0f6e56;
+    --accent-ring: rgba(15, 110, 86, 0.22);
+    --autofill-bg: #eef6f2;
+    --error: #b42318;
+    --error-bg: #fff6f5;
+    --error-ring: rgba(180, 35, 24, 0.22);
+    --success: #146c43;
+    --success-ring: rgba(20, 108, 67, 0.22);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #121617;
+      --surface: #191f21;
+      --field-bg: #13181a;
+      --sheet-border: #293235;
+      --ink: #edf0ee;
+      --muted: #a1aca6;
+      --placeholder: #8c9892;
+      --border: #636f6a;
+      --border-hover: #8c9892;
+      --accent: #5cc9a3;
+      --accent-ring: rgba(92, 201, 163, 0.28);
+      --autofill-bg: #192924;
+      --error: #f4857a;
+      --error-bg: #241718;
+      --error-ring: rgba(244, 133, 122, 0.28);
+      --success: #63d19a;
+      --success-ring: rgba(99, 209, 154, 0.28);
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 16px;
+    display: grid;
+    place-items: start center;
+    background: var(--page-bg);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--font);
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 720px;
+    padding: 28px 32px;
+    background: var(--surface);
+    border: 1px solid var(--sheet-border);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(24, 28, 26, 0.04), 0 8px 24px rgba(24, 28, 26, 0.05);
+  }
+
+  .sheet-head {
+    margin-bottom: 22px;
+  }
+
+  .sheet-head h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .sheet-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  .sheet-foot {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px solid var(--sheet-border);
+  }
+
+  .foot-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .submit-btn {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #ffffff;
+    font: 600 14px/1 var(--font);
+    cursor: pointer;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .submit-btn {
+      color: #0d1c17;
+    }
+  }
+
+  .submit-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 620px) {
+    .sheet {
+      padding: 22px 18px;
+    }
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Step 1: Field anatomy — label, input box, and helper text */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--field-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .input::placeholder {
+    color: var(--placeholder);
+  }
+
+  .hint,
+  .msg {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Step 2: Hover, focus ring, and browser autofill */
+  .input:hover {
+    border-color: var(--border-hover);
+  }
+
+  .input:focus,
+  .input.is-focused {
+    outline: 2px solid transparent;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3.5px var(--accent-ring);
+  }
+
+  .input:-webkit-autofill,
+  .input:-webkit-autofill:hover,
+  .input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .input:-webkit-autofill:focus {
+    box-shadow: 0 0 0 1000px var(--autofill-bg) inset, 0 0 0 3.5px var(--accent-ring);
+  }
+
+  /* Step 3: Error and success states beyond color alone */
+  .control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .status-icon {
+    position: absolute;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  .is-error .input {
+    border-color: var(--error);
+    background: var(--error-bg);
+    padding-right: 40px;
+  }
+
+  .is-error .input:focus {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3.5px var(--error-ring);
+  }
+
+  .is-error .status-icon,
+  .is-error .msg {
+    color: var(--error);
+  }
+
+  .is-valid .input {
+    border-color: var(--success);
+    padding-right: 40px;
+  }
+
+  .is-valid .input:focus {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3.5px var(--success-ring);
+  }
+
+  .is-valid .status-icon,
+  .is-valid .msg {
+    color: var(--success);
+  }
+
+  .msg {
+    font-weight: 500;
+  }
+
+  /* Step 4: Password field and show/hide toggle */
+  .field-password .input {
+    padding-right: 68px;
+  }
+
+  .toggle-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    min-width: 56px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toggle-btn:hover {
+    color: var(--ink);
+  }
+
+  .toggle-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+
+  /* Step 5: Search field with leading icon and clear button */
+  .field-search .input {
+    padding-left: 42px;
+    padding-right: 44px;
+  }
+
+  .field-search .input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .icon-left {
+    position: absolute;
+    left: 13px;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .clear-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 0 9px 9px 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .clear-btn:hover {
+    color: var(--ink);
+  }
+
+  .clear-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+
+  .clear-btn[hidden] {
+    display: none;
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="sheet-head">
+    <h1>Đăng ký lớp học phần</h1>
+    <p>Điền thông tin bên dưới để giữ chỗ thực hành cho học kỳ mới.</p>
+  </header>
+
+  <form class="form-grid" novalidate>
+    <div class="field field-full field-search">
+      <label class="field-label" for="course-search">Tìm lớp học phần</label>
+      <div class="control">
+        <svg class="icon-left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input class="input" id="course-search" name="course" type="search" value="Thiết kế giao diện" placeholder="Gõ mã môn hoặc tên giảng viên" aria-describedby="course-hint">
+        <button class="clear-btn" type="button" aria-label="Xoá từ khoá tìm kiếm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="hint" id="course-hint">Gõ mã môn hoặc tên giảng viên để lọc nhanh danh sách lớp.</p>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="full-name">Họ và tên</label>
+      <div class="control">
+        <input class="input is-focused" id="full-name" name="name" type="text" autocomplete="name" placeholder="Ví dụ: Trần Bảo Ngọc" aria-describedby="name-hint">
+      </div>
+      <p class="hint" id="name-hint">Tên này sẽ in trên phiếu xác nhận hoàn thành môn.</p>
+    </div>
+
+    <div class="field is-valid">
+      <label class="field-label" for="username">Tên tài khoản</label>
+      <div class="control">
+        <input class="input" id="username" name="username" type="text" autocomplete="username" value="minhkhoi.dev" aria-invalid="false" aria-describedby="username-msg">
+        <svg class="status-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M8.5 12.5l2.3 2.3 4.7-5.1"></path>
+        </svg>
+      </div>
+      <p class="msg" id="username-msg">Tên tài khoản còn trống, bạn có thể dùng ngay.</p>
+    </div>
+
+    <div class="field is-error">
+      <label class="field-label" for="student-email">Thư điện tử</label>
+      <div class="control">
+        <input class="input" id="student-email" name="email" type="email" autocomplete="email" value="minhkhoi@sv" aria-invalid="true" aria-describedby="email-msg">
+        <svg class="status-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 8v5"></path>
+          <circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle>
+        </svg>
+      </div>
+      <p class="msg" id="email-msg">Thiếu đuôi tên miền, ví dụ minhkhoi@sv.edu.vn.</p>
+    </div>
+
+    <div class="field field-password">
+      <label class="field-label" for="new-password">Mật khẩu mới</label>
+      <div class="control">
+        <input class="input" id="new-password" name="password" type="password" autocomplete="new-password" value="HocTap2026!" aria-describedby="password-hint">
+        <button class="toggle-btn" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+      </div>
+      <p class="hint" id="password-hint">Tối thiểu tám ký tự, nên có chữ hoa và chữ số.</p>
+    </div>
+
+    <div class="sheet-foot">
+      <p class="foot-note">Thông tin có thể chỉnh lại trước ngày chốt lớp.</p>
+      <button class="submit-btn" type="submit">Lưu hồ sơ</button>
+    </div>
+  </form>
+</main>
+<script>
+  document.addEventListener('focusin', () => {
+    document.querySelectorAll('.is-focused').forEach((el) => el.classList.remove('is-focused'));
+  }, { once: true });
+
+  const pass = document.getElementById('new-password');
+  const toggle = document.querySelector('.toggle-btn');
+  if (pass && toggle) {
+    toggle.addEventListener('click', () => {
+      const shown = pass.type === 'text';
+      pass.type = shown ? 'password' : 'text';
+      toggle.textContent = shown ? 'Hiện' : 'Ẩn';
+      toggle.setAttribute('aria-pressed', String(!shown));
+      toggle.setAttribute('aria-label', shown ? 'Hiện mật khẩu' : 'Ẩn mật khẩu');
+    });
+  }
+
+  const search = document.getElementById('course-search');
+  const clear = document.querySelector('.clear-btn');
+  if (search && clear) {
+    const sync = () => { clear.hidden = search.value.length === 0; };
+    sync();
+    search.addEventListener('input', sync);
+    clear.addEventListener('click', () => {
+      search.value = '';
+      sync();
+      search.focus();
+    });
+  }
+
+  document.querySelector('form')?.addEventListener('submit', (e) => e.preventDefault());
+</script>
+</body>
+</html>

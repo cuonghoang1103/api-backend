@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vé triển lãm Gốm mộc &amp; Giấy dó — Tệp bắt đầu</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+  :root {
+    --bg: #e4dccd;
+    --paper: #faf7f0;
+    --paper-deep: #efe8db;
+    --ink: #1f1c18;
+    --muted: #595249;
+    --line: #d4cab9;
+    --accent: #943d20;
+    --accent-soft: #f2e1d7;
+    --shadow-tight: rgba(31, 28, 24, 0.14);
+    --shadow-soft: rgba(31, 28, 24, 0.16);
+    --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141311;
+      --paper: #25221e;
+      --paper-deep: #1d1a17;
+      --ink: #f2ede4;
+      --muted: #b5ada1;
+      --line: #3c3731;
+      --accent: #e58e6d;
+      --accent-soft: #3a261f;
+      --shadow-tight: rgba(0, 0, 0, 0.36);
+      --shadow-soft: rgba(0, 0, 0, 0.48);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.6 var(--font-sans);
+    padding: 28px 20px 40px;
+  }
+
+  .desk {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  .desk-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .desk-head h1 {
+    margin: 0;
+    font: 600 clamp(22px, 3vw, 28px)/1.2 var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  .desk-date {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .pass {
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .pass-art {
+    aspect-ratio: 5 / 2;
+    background: var(--paper-deep);
+    overflow: hidden;
+  }
+
+  .pass-art svg,
+  .print-frame svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pass-body {
+    padding: 22px 24px 18px;
+  }
+
+  .pass-title {
+    margin: 0 0 8px;
+    font: 600 24px/1.25 var(--font-serif);
+    color: var(--ink);
+  }
+
+  .pass-desc {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 50ch;
+  }
+
+  .program-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 2px 32px 6px 0;
+    margin: 0;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  .program-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .program-list li {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .pass-stub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 14px 24px;
+    background: var(--paper-deep);
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .pass-code {
+    font: 600 14px/1 var(--font-mono);
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  .print-card {
+    background: var(--paper);
+    padding: 20px;
+  }
+
+  .print-frame {
+    aspect-ratio: 4 / 3;
+    background: var(--paper-deep);
+    overflow: hidden;
+  }
+
+  .print-title {
+    margin: 16px 0 6px;
+    font: 600 19px/1.3 var(--font-serif);
+    color: var(--ink);
+  }
+
+  .print-note {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .print-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font: 600 14px/1 var(--font-sans);
+    cursor: pointer;
+  }
+
+  .print-toggle:hover {
+    background: var(--accent-soft);
+  }
+
+  .print-toggle[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .print-toggle:focus-visible,
+  .program-list:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 780px) {
+    .showcase {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pass-body {
+      padding: 18px 18px 16px;
+    }
+
+    .pass-stub {
+      padding: 12px 18px;
+    }
+  }
+
+  /* Your code starts here */
+</style>
+</head>
+<body>
+<main class="desk">
+  <header class="desk-head">
+    <h1>Xưởng Gốm mộc &amp; Giấy dó</h1>
+    <p class="desk-date">14 – 22 tháng 11, 2026 · 29 Hàng Bài, Hà Nội</p>
+  </header>
+
+  <section class="showcase" aria-label="Thẻ triển lãm và bản in giấy dó">
+    <div class="pass-wrap">
+      <article class="pass">
+        <div class="pass-art" aria-hidden="true">
+          <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="240" fill="#d9cbb7"/>
+            <path d="M0 182 H600 V240 H0 Z" fill="#c3b199"/>
+            <line x1="0" y1="182" x2="600" y2="182" stroke="#8f7c64" stroke-width="1.5"/>
+            <ellipse cx="300" cy="182" rx="185" ry="12" fill="#a8957c" opacity="0.55"/>
+            <path d="M110 240 V96 A190 190 0 0 1 490 96 V240" fill="none" stroke="#c0af97" stroke-width="1.5"/>
+            <!-- Celadon tea bowl -->
+            <path d="M126 144 C126 172 152 184 182 184 C212 184 238 172 238 144 Z" fill="#5e7869"/>
+            <ellipse cx="182" cy="144" rx="56" ry="9" fill="#779383"/>
+            <path d="M142 158 C154 166 178 168 202 162" fill="none" stroke="#8aa595" stroke-width="2" stroke-linecap="round"/>
+            <!-- Botanical branch behind vase -->
+            <path d="M312 72 C336 44 374 28 416 26" fill="none" stroke="#4c4338" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M352 45 C364 31 378 28 386 38 C372 46 360 49 352 45 Z" fill="#5e7869"/>
+            <path d="M388 30 C402 19 418 20 424 30 C410 37 397 37 388 30 Z" fill="#6f8b7b"/>
+            <path d="M342 54 C330 43 324 31 334 24 C346 34 348 45 342 54 Z" fill="#5e7869"/>
+            <!-- Hero terracotta vase -->
+            <path d="M276 74 L326 74 L320 96 C348 112 356 144 342 184 L260 184 C246 144 254 112 282 96 Z" fill="#9c4527"/>
+            <path d="M286 106 C272 126 270 152 278 174" fill="none" stroke="#be6746" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="301" cy="74" rx="25" ry="5" fill="#743018"/>
+            <!-- Small cream pitcher -->
+            <path d="M402 122 L446 122 C458 140 458 166 446 184 L402 184 C390 166 390 140 402 122 Z" fill="#efe6d6"/>
+            <path d="M448 134 C466 134 466 164 448 164" fill="none" stroke="#efe6d6" stroke-width="5" stroke-linecap="round"/>
+            <line x1="398" y1="156" x2="450" y2="156" stroke="#c8b79e" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="pass-body">
+          <h2 class="pass-title">Thẻ vào cửa triển lãm mùa thu</h2>
+          <p class="pass-desc">Ba mươi hai tác phẩm gốm nung củi và tranh khắc gỗ in tay trên giấy dó từ hai làng nghề Bát Tràng và Đông Hồ.</p>
+          <div class="program-fade">
+            <ul class="program-list" tabindex="0" aria-label="Các trạm tham quan">
+              <li>09:00 · Xưởng gốm men tro</li>
+              <li>10:30 · In tranh khắc gỗ giấy dó</li>
+              <li>13:00 · Bàn xoay đất sét</li>
+              <li>14:30 · Lò nung củi truyền thống</li>
+              <li>16:00 · Trò chuyện cùng nghệ nhân</li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="pass-stub">
+          <span>Cổng Đông · Lượt 04 · 09:00 – 17:30</span>
+          <span class="pass-code">MÃ 0428</span>
+        </footer>
+      </article>
+    </div>
+
+    <div class="print-wrap">
+      <article class="print-card" id="printCard">
+        <div class="print-frame" aria-hidden="true">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#e6dcc9"/>
+            <!-- Archival border & crop marks revealed when opened -->
+            <rect x="18" y="18" width="364" height="264" fill="none" stroke="#8a7a64" stroke-width="1.5"/>
+            <path d="M10 18 H26 M18 10 V26 M374 18 H390 M382 10 V26 M10 282 H26 M18 274 V290 M374 282 H390 M382 274 V290" stroke="#6f604c" stroke-width="1.5"/>
+            <!-- Soft warm sun disc -->
+            <circle cx="200" cy="138" r="78" fill="#d8c3a5"/>
+            <!-- Table line -->
+            <line x1="48" y1="232" x2="352" y2="232" stroke="#7c6c58" stroke-width="1.8"/>
+            <!-- Branch -->
+            <path d="M206 102 C226 68 258 52 292 58" fill="none" stroke="#3c352d" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M236 74 C244 58 260 54 268 64 C256 74 244 77 236 74 Z" fill="#546e60"/>
+            <path d="M268 60 C282 48 298 50 302 62 C288 68 276 66 268 60 Z" fill="#546e60"/>
+            <circle cx="222" cy="84" r="5" fill="#943d20"/>
+            <circle cx="256" cy="52" r="4.5" fill="#943d20"/>
+            <!-- Ash-glaze ceramic jar -->
+            <path d="M174 102 L226 102 L220 124 C256 140 264 188 242 232 L158 232 C136 188 144 140 180 124 Z" fill="#526a5d"/>
+            <path d="M180 124 C194 134 206 134 220 124" fill="none" stroke="#d9cbb7" stroke-width="3"/>
+            <path d="M168 156 C188 164 212 164 232 156" fill="none" stroke="#789284" stroke-width="2"/>
+            <path d="M176 144 C162 168 162 196 174 220" fill="none" stroke="#88a394" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="200" cy="102" rx="26" ry="5.5" fill="#3a4d43"/>
+            <!-- Craftsman seal near lower-right corner (revealed on open) -->
+            <rect x="334" y="238" width="32" height="32" rx="3" fill="#943d20"/>
+            <path d="M342 246 H358 M350 246 V262 M343 254 H357" stroke="#faf7f0" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h3 class="print-title">Bản in số 08 — Bình men tro</h3>
+        <p class="print-note">Khắc gỗ hai bản màu trên giấy dó điệp khổ nhỏ. Bấm để mở trọn khung ngắm và thấy dấu triện ở góc dưới.</p>
+        <button class="print-toggle" id="printToggle" type="button" aria-pressed="false">Xem trọn bản in</button>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+  const printCard = document.getElementById('printCard');
+  const printToggle = document.getElementById('printToggle');
+  if (printCard && printToggle) {
+    printToggle.addEventListener('click', () => {
+      const open = printCard.classList.toggle('is-open');
+      printToggle.setAttribute('aria-pressed', String(open));
+      printToggle.textContent = open ? 'Thu gọn khung ngắm' : 'Xem trọn bản in';
+    });
+  }
+</script>
+</body>
+</html>

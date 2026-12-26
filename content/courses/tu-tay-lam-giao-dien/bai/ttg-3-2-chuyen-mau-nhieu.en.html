@@ -1,0 +1,328 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.2</span>
+<h2>Gradients and grain</h2>
+<p class="lead">By the end of this lesson, you will build a publication sheet with a mineral-washed cover beside a flat table of contents. You will learn to ease a scrim, blend in OKLCH with a safe fallback, create lightweight SVG grain, and keep reading surfaces flat.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/mau.html" target="_blank" rel="noopener">the model sheet</a> in a separate tab and look closely for a minute on both desktop and phone widths. Keep DevTools closed and guess three things by eye:</p>
+<ol>
+  <li>Roughly how many times richer is the cover's middle than standard mixing, and what hue does it shift toward?</li>
+  <li>Roughly what opacity percentage gives the fine paper grain its tactile tooth without clouding the typography?</li>
+  <li>Roughly how many times higher than the 4.5 AA floor is the flat reading list contrast, and why does the primary button also stay flat?</li>
+</ol>
+<p>Jot your three guesses down now; we will check them against the real measurements in Compare with the model.</p>
+
+<h3>Peeling the sheet into material layers</h3>
+<p>We split the sheet into four layers from bottom to top.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Cover wash</span><span class="lz-t">Diagonal mineral pigment base</span><span class="lz-d">Brings natural warm-to-cool depth while keeping the center clean.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bottom scrim</span><span class="lz-t">Soft darkening veil behind the title</span><span class="lz-d">Deepens toward the bottom edge so light text reads cleanly without a hard edge.</span></div>
+  <div class="lz-layer"><span class="lz-k">Paper grain</span><span class="lz-t">Fine texture from an SVG filter</span><span class="lz-d">Takes off digital smoothness and is commonly used to soften tiny 8-bit tonal steps.</span></div>
+  <div class="lz-layer"><span class="lz-k">Reading panel</span><span class="lz-t">Container for the article list and buttons</span><span class="lz-d">Holds the four article entries and two actions on a separate surface beside the cover.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/bat-dau.html" target="_blank" rel="noopener">the starter file</a> along with <a href="/tai-lieu/ttg/phong.zip">the font bundle</a>, unzip the <code>phong</code> folder next to your lesson folder, and open the HTML file in your browser. It already holds the two-column grid, light and dark tokens, horizon SVG mark, and <code>/* Your code starts here */</code>. Right now the cover is solid teal and the reading half is transparent.</p>
+
+<h3>Step 1: Build the base wash and a multi-stop eased scrim</h3>
+<p>A two-stop darkening veil behind text (called a scrim) cuts across the cover like an abrupt ledge instead of gliding down like a gentle multi-step ramp. After this step, the cover gets a diagonal wash topped with a curved bottom scrim.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-1.webp" width="1040" height="590" loading="lazy" alt="Cover panel with a diagonal wash and smooth bottom shading while the center band still looks slightly muted"></p>
+<p><strong>Try it first</strong> for about 8 minutes. The <code>background-image</code> property stacks <code>linear-gradient</code> layers separated by commas, with the first layer on top. Each color and percentage marks a stop along the gradient, and the number after <code>/</code> in <code>rgb()</code> sets opacity from <code>0</code> (transparent) to <code>1</code> (solid). Point the top scrim straight down with three curved opacity stops, and point the lower wash diagonally toward the bottom-right.</p>
+<pre><code>.cover {
+  background-image:
+    linear-gradient(
+      ___,
+      rgb(12 24 28 / 0) 0%,
+      rgb(12 24 28 / ___) 38%,
+      rgb(12 24 28 / ___) 70%,
+      rgb(12 24 28 / ___) 100%
+    ),
+    linear-gradient(___, var(--cover-a) 0%, var(--cover-b) 100%);
+}</code></pre>
+<p><strong>You got it when:</strong> the cover glows warm at the top-left, cools at the bottom-right, and darkens smoothly behind the title with no horizontal ridge.</p>
+<details><summary>Hint 1: a question back</summary><p>On the CSS angle compass, how many degrees point straight down and how many point from top-left to bottom-right? To darken slowly at first, should the middle stops sit below or above a straight line?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Gradient angles measure clockwise starting from straight up. Keep the bottom darkness below half so the pigment still breathes, and hold both middle stops below a linear ramp.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>180deg</code> for the scrim, <code>0.08</code>, <code>0.24</code>, and <code>0.44</code> for the three alphas, and <code>135deg</code> for the diagonal wash.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.cover {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgb(12 24 28 / 0) 0%,
+      rgb(12 24 28 / 0.08) 38%,
+      rgb(12 24 28 / 0.24) 70%,
+      rgb(12 24 28 / 0.44) 100%
+    ),
+    linear-gradient(135deg, var(--cover-a) 0%, var(--cover-b) 100%);
+}</code></pre><p>Four curved stops smooth the ramp behind the title, while this sRGB wash acts as a reliable fallback for the next step.</p></details>
+<p><strong>Now break it on purpose:</strong> swap the scrim to just two stops: <code>rgb(12 24 28 / 0) 54%</code> and <code>rgb(12 24 28 / 0.44) 100%</code>. Look closely right above the horizon mark and you will spot a faint edge where the darkening abruptly begins. Put all four stops back afterward.</p>
+
+<h3>Step 2: Switch to OKLCH interpolation with a fallback</h3>
+<p>The middle of the cover looks slightly muddy after Step 1 because sRGB blends straight through the grey core of the color wheel. Mixing in OKLCH (from Lesson 1.4) walks around the hue rim so midtones stay lively. Because Chrome and Edge 111, Safari 16.2, and Firefox 127 onward support this syntax, we wrap it in a feature-query rule that asks the browser first whether it understands the syntax so older engines keep Step 1.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-2.webp" width="1040" height="590" loading="lazy" alt="Cover panel upgraded to OKLCH interpolation with a cleaner, richer transition across the middle"></p>
+<p><strong>Try it first</strong> for 6 minutes. Place the feature-query at-rule at the top and the color-space phrase inside the query condition. In the lower wash, the first blank is the cover angle from Step 1, and the second blank is the color-space phrase.</p>
+<pre><code>___ (background: linear-gradient(___, red, blue)) {
+  .cover {
+    background-image:
+      /* copy the scrim gradient you wrote in Step 1 here */,
+      linear-gradient(___ ___, var(--cover-a) 0%, var(--cover-b) 100%);
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the dull greyish-brown middle vanishes and gives way to a clean, vibrant sweep between both corners.</p>
+<details><summary>Hint 1: a question back</summary><p>Which CSS at-rule tests whether a browser understands modern syntax before running a block? Which two words inside a gradient request OKLCH interpolation?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the CSS at-rule that checks browser support for a modern declaration, keep the diagonal angle from Step 1, and place the color-space interpolation phrase in both gradient spots.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>@supports</code> at the top, keep <code>135deg</code> from Step 1, and put <code>in oklch</code> in both color-space blanks.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>@supports (background: linear-gradient(in oklch, red, blue)) {
+  .cover {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgb(12 24 28 / 0) 0%,
+        rgb(12 24 28 / 0.08) 38%,
+        rgb(12 24 28 / 0.24) 70%,
+        rgb(12 24 28 / 0.44) 100%
+      ),
+      linear-gradient(135deg in oklch, var(--cover-a) 0%, var(--cover-b) 100%);
+  }
+}</code></pre><p>Older browsers skip this block and keep Step 1, while modern browsers automatically unlock a richer center tone.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>in oklch</code> to <code>in oklch longer hue</code>. The wash immediately swings the long way around through bright magenta and violet that clash with the coastal mood. Change it back to <code>in oklch</code>.</p>
+
+<h3>Step 3: Add a monochrome SVG paper grain layer</h3>
+<p>The colors are rich now, yet the surface still feels plastic. We add grain with SVG <code>&lt;feTurbulence&gt;</code>, like tiny paper fibers that add tactile warmth, and place <code>&lt;feColorMatrix&gt;</code> right below to strip colored RGB dots down to monochrome.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-3.webp" width="1040" height="590" loading="lazy" alt="Fine monochrome paper noise covers the panel behind the text before blending is added"></p>
+<p><strong>Try it first</strong> for 8 minutes. Paste the SVG at the top of <code>&lt;section class="cover"&gt;</code>, right before <code>&lt;header class="cover-top"&gt;</code>, and copy the <code>.grain</code> block into your CSS. Pick the paper-like <code>type</code> and fineness <code>baseFrequency</code>, then set <code>numOctaves</code> and <code>values</code> to strip all color.</p>
+<pre><code>&lt;svg class="grain" aria-hidden="true"&gt;
+  &lt;filter id="paper-grain"&gt;
+    &lt;feTurbulence type="___" baseFrequency="___" numOctaves="___" stitchTiles="stitch" /&gt;
+    &lt;feColorMatrix type="saturate" values="___" /&gt;
+  &lt;/filter&gt;
+  &lt;rect width="100%" height="100%" filter="url(#paper-grain)" /&gt;
+&lt;/svg&gt;</code></pre>
+<pre class="cho-san"><code>.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 6.8 and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking" target="_blank" rel="noopener">Position and the stacking context</a>:</strong> <code>aria-hidden="true"</code> hides decorative SVG from screen readers. <code>inset: 0</code> sets all four edges to zero to fill the cover, and <code>pointer-events: none</code> keeps the grain from catching clicks. <code>stitchTiles="stitch"</code> joins noise tiles seamlessly at the edges, while <code>z-index: 0</code> places the grain on the right layer inside the cover.</p></div>
+<p><strong>You got it when:</strong> fine monochrome salt-and-pepper grain fills the cover behind the text with zero rainbow dots.</p>
+<details><summary>Hint 1: a question back</summary><p>Which SVG turbulence type produces soft paper-like noise instead of sharp streaks? What saturation level strips every trace of color?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose the softer organic noise mode instead of harsh streaks, set frequency near one for crisp pixel-scale specks, keep octaves moderate, and strip color completely.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>type="fractalNoise"</code>, <code>baseFrequency="0.78"</code>, <code>numOctaves="3"</code>, and <code>values="0"</code> in the SVG.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>&lt;svg class="grain" aria-hidden="true"&gt;
+  &lt;filter id="paper-grain"&gt;
+    &lt;feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" /&gt;
+    &lt;feColorMatrix type="saturate" values="0" /&gt;
+  &lt;/filter&gt;
+  &lt;rect width="100%" height="100%" filter="url(#paper-grain)" /&gt;
+&lt;/svg&gt;</code></pre><pre><code>.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}</code></pre><p>A frequency of 0.78 keeps the tooth near pixel scale, three octaves feel organic, and zero saturation turns RGB static into clean paper pulp.</p></details>
+<p><strong>Now break it on purpose:</strong> lower <code>baseFrequency</code> to <code>0.15</code> and remove <code>&lt;feColorMatrix&gt;</code>. The cover turns into coarse rainbow blotches. Restore both lines afterward.</p>
+
+<h3>Step 4: Blend the grain softly and add lightweight fallbacks</h3>
+<p>The grey sheet from Step 3 currently hides your gradient. We use <code>mix-blend-mode</code> at low opacity so grain sinks into the wash like ink into textured paper, then add a lighter fallback when blend modes are missing.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-4.webp" width="1040" height="590" loading="lazy" alt="Subtle monochrome paper grain blended smoothly into the OKLCH cover wash"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Give <code>.grain</code> a subtle <code>opacity</code> and a contrast-preserving <code>mix-blend-mode</code>. Inside <code>@supports not</code>, repeat that same blend mode name in the condition and drop <code>opacity</code> even lower.</p>
+<pre><code>.cover {
+  isolation: isolate;
+}
+
+.grain {
+  opacity: ___;
+  mix-blend-mode: ___;
+}
+
+@supports not (mix-blend-mode: ___) {
+  .grain {
+    opacity: ___;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .grain {
+    display: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Lesson 5.6</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking" target="_blank" rel="noopener">Position and the stacking context</a>:</strong> <code>isolation: isolate</code> traps the stacking context inside <code>.cover</code> so the grain blends only with the cover wash rather than the page behind it. The <code>@media (prefers-reduced-transparency: reduce)</code> block with <code>display: none</code> turns grain off when the system asks for reduced transparency.</p></div>
+<p><strong>You got it when:</strong> the warm-to-cool wash shines through again with a quiet matte paper tooth that never clouds the colors or text.</p>
+<details><summary>Hint 1: a question back</summary><p>Do you want to feel paper texture before noticing individual specks, and which way should opacity move? Which blend mode lifts highlights and deepens darks using the layer below?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep main opacity very restrained with the classic contrast-preserving blend mode, repeat that same mode inside the fallback check, and make the fallback opacity even fainter.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>opacity: 0.16</code>, <code>mix-blend-mode: overlay</code> in both spots, and fallback opacity <code>0.06</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.cover {
+  isolation: isolate;
+}
+
+.grain {
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+
+@supports not (mix-blend-mode: overlay) {
+  .grain {
+    opacity: 0.06;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .grain {
+    display: none;
+  }
+}</code></pre><p>Blending with <code>overlay</code> at 0.16 preserves OKLCH depth, while both fallback blocks protect older browsers and sensitive readers.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>overlay</code> to <code>normal</code>. A grey film washes over the cover and mutes the pigment. Switch back to <code>overlay</code> afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Performance trap: running live SVG filters on large scrolling or animated surfaces.</strong> Browsers compute <code>&lt;feTurbulence&gt;</code> per pixel on repaint (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">Lesson 5.2</a>). Our static <code>.cover</code> rarely repaints, while wide backdrops on weak phones work better with a 160 by 160 pixel tile repeated via <code>background-repeat: repeat</code>.</p></div>
+
+<h3>Step 5: Keep the reading panel deliberately flat</h3>
+<p>A fine book puts textured paper on the cover and keeps the contents page flat so eyes scan fast. That boundary between one rich surface and one calm flat page makes the material feel intentional.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/buoc-5.webp" width="1040" height="590" loading="lazy" alt="Right reading panel finished as flat ivory paper with readable article entries and a solid teal button"></p>
+<p><strong>Try it first</strong> for 5 minutes. Clear <code>background-image</code> on both <code>.reading</code> and <code>.btn-primary</code> so neither carries a gradient. Set <code>background-color</code> on <code>.reading</code> to the flat paper token. On <code>.btn-primary</code>, fill <code>background-color</code> and <code>border-color</code> with the accent token, and set <code>color</code> to its paired ink token.</p>
+<pre><code>.reading,
+.btn-primary {
+  background-image: ___;
+}
+
+.reading {
+  background-color: ___;
+}
+
+.toc-link:hover {
+  background-color: var(--bg);
+}
+
+.btn-primary {
+  background-color: ___;
+  border-color: ___;
+  color: ___;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}</code></pre>
+<p><strong>You got it when:</strong> the right half lifts cleanly as flat paper, all four articles scan easily, and the primary button stands out in solid sea-teal.</p>
+<details><summary>Hint 1: a question back</summary><p>In the starter tokens, which variable names the flat surface and which pair belongs to the accent button? What keyword ensures no image draws behind the list or button?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the keyword that turns background images off completely. Then check <code>:root</code> in the starter file for the surface token, the accent token for both fill and border, and its paired ink token.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>none</code> for <code>background-image</code>, <code>var(--surface)</code> on <code>.reading</code>, then <code>var(--accent)</code> for both <code>background-color</code> and <code>border-color</code> plus <code>var(--accent-ink)</code> for <code>color</code> on <code>.btn-primary</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>.reading,
+.btn-primary {
+  background-image: none;
+}
+
+.reading {
+  background-color: var(--surface);
+}
+
+.toc-link:hover {
+  background-color: var(--bg);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}</code></pre><p>A flat surface locks contrast evenly across every article row and lets the mineral cover lead without competition.</p></details>
+<p><strong>Now break it on purpose:</strong> copy <code>background-image</code> from Step 2 onto <code>.reading</code>. Almost all dark text on the right half sinks into the dark wash, including the four article titles, and both halves fight for attention. Switch back to flat paper afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Common trap: assuming OKLCH alone eliminates all banding.</strong> An 8-bit display only has 256 levels per channel, like a staircase with too few steps stretching down a hallway so each step widens into a stripe (banding). OKLCH fixes the grey dead zone between distant hues rather than adding more levels, so wide dark gradients still need subtle grain.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu.html?lang=en" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Open the 3.2 interactive lab to pull levers and self-grade</span><span class="lc-sub">Toggle OKLCH vs sRGB, tweak scrim and SVG grain live, spot 7 defects, and grade your code</span></span>
+  </a>
+</div>
+<p>Compare your three guesses from the start with the measured numbers:</p>
+<ol>
+  <li>On the bare gradient wash (without the scrim), the cover center shifts toward <strong>warm moss</strong> with <strong>3.52 times</strong> the richness of sRGB.</li>
+  <li>The monochrome SVG grain runs at <strong>16%</strong> opacity in <code>overlay</code> mode so it feels like paper without clouding the type.</li>
+  <li>Reading list text hits <strong>15.91:1</strong> contrast (over 3.5 times the 4.5 AA floor), and the primary button stays solid so it never fights the cover.</li>
+</ol>
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Why this value</th></tr></thead>
+  <tbody>
+    <tr><td>Cover wash</td><td><code>135deg in oklch</code></td><td>Natural diagonal light with 3.52x richer bare-wash midtones than sRGB</td></tr>
+    <tr><td>Bottom scrim</td><td>4 stops: 0 / 0.08 / 0.24 / 0.44</td><td>Curved ramp removes the horizontal ridge above the title</td></tr>
+    <tr><td>SVG grain</td><td><code>0.78</code> · <code>3</code> octaves · <code>overlay 0.16</code></td><td>Pixel-scale monochrome tooth that integrates without dulling text</td></tr>
+    <tr><td>Panel &amp; button</td><td><code>#fffdf9</code> · <code>#1b5563</code> flat</td><td>15.91:1 and 7.84:1 contrast with visual rest beside the cover</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Light cover bare-wash midpoint chroma without scrim (sRGB): 0.0260; in OKLCH: 0.0915 (3.52x richer, #47642a; with 0.14 scrim: #3f5928).
+Dark cover bare-wash midpoint chroma without scrim (sRGB): 0.0185; in OKLCH: 0.0683 (3.69x richer).
+8-bit integer steps between the light cover endpoints: 131 steps in red, only 8 steps in green.
+Cover title contrast on the bare light wash (no scrim): brightest corner 5.59:1, OKLCH midpoint 6.34:1, darkest corner 7.84:1.
+Cover title contrast with the bottom scrim: OKLCH midpoint (0.14 alpha) 7.42:1, bottom corner (0.44 alpha) 11.53:1.
+Reading list ink on flat paper: titles 15.91:1, metadata 6.72:1; primary button ink on solid accent: 7.84:1.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/xau.html" target="_blank" rel="noopener">the ugly version</a> to spot all 7 defects in 5 minutes before checking below, or click them live in section 2 of the interactive lab.</p>
+<details><summary>Answers: the 7 mistakes in the ugly version</summary>
+<ol>
+  <li>The cover wash (<code>data-loi="1"</code>) blends in sRGB, collapsing the middle into muddy brownish grey.</li>
+  <li>The top metadata row (<code>data-loi="2"</code>) sits cramped 8 pixels from the edge in faint ink over the bright corner.</li>
+  <li>The title block (<code>data-loi="3"</code>) uses an abrupt two-stop scrim that leaves a sharp horizontal crease.</li>
+  <li>The reading panel (<code>data-loi="4"</code>) adds a cold purple-blue gradient that clashes and shifts contrast.</li>
+  <li>The article list (<code>data-loi="5"</code>) overlays coarse 0.18 colored RGB noise on top of small text.</li>
+  <li>The primary button (<code>data-loi="6"</code>) uses a loud three-color gradient, heavy black shadow, and 32-pixel height.</li>
+  <li>The secondary button (<code>data-loi="7"</code>) fades into the backdrop and strips keyboard focus with <code>outline: none</code>.</li>
+</ol>
+</details>
+
+<h3>Self-check and overlay</h3>
+<p>Open section 3 of the interactive lab, paste your HTML and CSS, and click Grade my code to measure real DOM styles and scrub the overlay over the model. Then open <a href="/tai-lieu/ttg/ttg-3-2-chuyen-mau-nhieu/loi-giai.html" target="_blank" rel="noopener">the model solution</a> for a final line-by-line check.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, by hand without AI)</strong></p>
+<p>Change at least <strong>three material decisions</strong> to fit your own edition while still passing all 7 grader checks. Keep <code>.cover</code>, <code>.grain</code>, <code>.reading</code>, and <code>.btn-primary</code> plus <code>&lt;feTurbulence&gt;</code> and <code>&lt;feColorMatrix&gt;</code> inside <code>.cover</code>.</p>
+<ul>
+  <li><strong>Cover:</strong> change <code>--cover-a</code>, <code>--cover-b</code>, and angle freely; keep at least two gradient layers (5 or more stops), <code>in oklch</code> inside <code>@supports</code>, an sRGB fallback outside it, and 4.5:1 contrast on both endpoints.</li>
+  <li><strong>Grain:</strong> keep <code>baseFrequency</code> in <code>0.45</code>–<code>1.15</code>, <code>numOctaves</code> in <code>2</code>–<code>4</code>, <code>saturate</code> up to <code>0.15</code>, <code>opacity</code> in <code>0.06</code>–<code>0.28</code>, and <code>overlay</code>, <code>soft-light</code>, or <code>multiply</code> with <code>isolation: isolate</code> plus both fallback guards.</li>
+  <li><strong>Reading side:</strong> change <code>--surface</code> and <code>--accent</code> (hex or <code>oklch()</code>); keep <code>background-image: none</code>, solid fills, a 44-pixel minimum button height, and 4.5:1 contrast for titles and metadata.</li>
+</ul>
+<p><strong>Done when:</strong> your sheet passes 7/7 in the grader, holds up in light and dark modes with zero overflow at 390 pixels, and includes a three-line <strong>design journal</strong>.</p>
+<ol>
+  <li><strong>What you chose:</strong> list the three changes you kept.</li>
+  <li><strong>Why:</strong> explain with both your eye and your measurements.</li>
+  <li><strong>What you cut:</strong> name one option you tried and dropped because it felt fake or hurt legibility.</li>
+</ol>
+<p><em>Verified passing example:</em> 1. I chose brick red <code>#8f3b2e</code> to deep indigo <code>#21445c</code> at <code>150deg</code>, grain <code>0.92</code> in <code>soft-light</code> at <code>0.22</code> opacity, and cream paper <code>#faf6ee</code> with a <code>#8f3b2e</code> button. 2. To my eye, <code>soft-light</code> keeps the dark indigo calmer than <code>overlay</code>, and brick red hits 6.99:1 contrast behind the ivory text. 3. I tried 0.32 grain opacity for newsprint texture, but the title looked dusty so I cut it.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> When building a textured gradient surface in CSS, how do you avoid muddy midtones, harsh scrim edges, slow repaints on weak devices, and broken styles in older browsers?</p>
+<p><strong>Sample answer (30 seconds):</strong> Distant hues turn muddy in sRGB, and two-stop scrims leave an edge. I place an sRGB four-stop scrim first, then upgrade to <code>in oklch</code> inside <code>@supports</code> so the bare wash stays over three times richer while older browsers stay safe. I add a desaturated SVG <code>feTurbulence</code> overlay at 0.16 for matte paper tooth and to soften 8-bit steps in practice. Because live filters cost paint time, I keep the cover static, turn grain off for <code>prefers-reduced-transparency</code>, and leave the reading side flat.</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">banding</span><span class="v">visible stripes when 8-bit channels lack enough integer steps between colors.</span></div>
+  <div class="kv"><span class="k">scrim</span><span class="v">a soft translucent veil behind text that protects contrast without hiding the artwork.</span></div>
+  <div class="kv"><span class="k">OKLCH interpolation</span><span class="v">blending colors in OKLCH so midtones keep even lightness and chroma.</span></div>
+  <div class="kv"><span class="k">feTurbulence</span><span class="v">an SVG filter primitive that generates procedural noise textures like paper grain.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">a CSS feature query that applies modern syntax only when a browser supports it.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A curved multi-stop scrim smooths hard edges, and subtle grain adds matte tooth while commonly helping disguise 8-bit banding on dark gradients.</li>
+  <li>Wrapping <code>in oklch</code> inside <code>@supports</code> keeps distant hues vivid while preserving an sRGB fallback.</li>
+  <li>Desaturate SVG <code>&lt;feTurbulence&gt;</code> grain, keep it on static layers with both fallback guards, and keep reading panels flat.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — linear-gradient() (developer.mozilla.org)</span><span class="lc-sub">Official syntax for color stops and color interpolation spaces</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feTurbulence" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — feTurbulence (developer.mozilla.org)</span><span class="lc-sub">Official reference for SVG noise filter attributes</span></span>
+</a>

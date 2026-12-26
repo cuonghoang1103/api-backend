@@ -1,0 +1,319 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.3</span>
+<h2>Borders, frosted glass, and what they cost</h2>
+<p class="lead">By the end of this lesson, you will build an ambient audio player with real frosted glass, a one-sided lit border, a safe <code>@supports</code> fallback, and a blur-free look-alike card.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/mau.html" target="_blank" rel="noopener">finished model page</a> in light and dark mode without DevTools, estimate these three details by eye, and write them down to compare at the end.</p>
+<ol>
+  <li>Roughly what percentage of the pine hills behind the main card does its background fill block?</li>
+  <li>Roughly how many pixels wide is the blur radius behind the main card, and how many pixels is its outer corner radius?</li>
+  <li>How many times higher is the opacity declared on the top lit border of the main card than on its left border?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>Believable frosted glass stacks four layers from back to front.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">A scenic backdrop with contrast</span><span class="lz-d">The warm sun and pine hills give the glass real light to diffuse.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Fallback fill and frosted body</span><span class="lz-d">The card starts opaque, then lowers opacity and blurs when supported.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">A one-sided lit border</span><span class="lz-d">The top glows brightest, the left glows softly, and the bottom stays dark.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Slim sticky bar and cheap sibling card</span><span class="lz-d">The scrolling bar shrinks its blur area, and the playlist card skips blur.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/bat-dau.html" target="_blank" rel="noopener">starter file</a> to your machine. It holds the HTML, hillside SVG art, and colour tokens (review CSS variables in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations Lesson 12.4</a>). Write your rules below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Build the safe fallback surface and card shape</h3>
+<p>After this step, the main player forms a rounded, nearly solid card that reads clearly without blur. Think of placing a solid backing card behind the text so the hills never slice through the words. The slash inside <code>rgb()</code> sets opacity from 0 to 1 on our colour variable.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-1.webp" width="1120" height="860" loading="lazy" alt="Main player card shaped with soft rounded corners, an almost opaque readable fill, and a gentle shadow lifting it off the hills"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Use <code>border-radius</code> to make outer corners wider than the progress box, and use <code>background</code> for a nearly solid fill. Add <code>box-shadow</code> for a gentle lift like in Lesson 3.1.</p>
+<pre><code>.glass-card {
+  border-radius: ___;
+  background: rgb(var(--surface-rgb) / ___);
+  box-shadow: 0 14px 32px rgb(var(--shadow-rgb) / ___);
+}</code></pre>
+<p><strong>You got it when:</strong> the main card forms a rounded, nearly solid panel instead of floating naked over the hills.</p>
+<details><summary>Hint 1: a question back</summary><p>If a browser ignores backdrop blur, how solid must the fill be so the dark ridge never cuts through the text?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make the outer corner radius larger than the inner progress box, keep the fallback nearly opaque, and keep the shadow soft.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>border-radius: 20px</code>, background opacity <code>0.90</code>, and shadow opacity <code>0.14</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Safe opaque fallback surface before adding blur */
+.glass-card {
+  border-radius: 20px;
+  background: rgb(var(--surface-rgb) / 0.90);
+  box-shadow: 0 14px 32px rgb(var(--shadow-rgb) / 0.14);
+}</code></pre><p>An opacity of 0.90 keeps text legible whenever frosted glass is unavailable.</p></details>
+<p><strong>Now break it on purpose:</strong> lower the background opacity to <code>0.30</code> and look at the lower half of the card. The dark hills show straight through and cut across the button row; restore your value afterward.</p>
+
+<h3>Step 2: Open translucency safely inside <code>@supports</code></h3>
+<p>After this step, the main card lowers its opacity only when the browser confirms it supports blur. Think of removing the solid backing only once you know the frame holds frosted glass. In CSS, <code>@supports</code> checks whether the browser understands a property (Safari before version 18 needed <code>-webkit-backdrop-filter</code>).</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-2.webp" width="1120" height="860" loading="lazy" alt="Main player card lowered to a translucent fill so the warm sun and crisp green hills show cleanly through behind the text"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Test the standard blur property and its Safari prefix inside <code>@supports</code> with a tiny value. Inside, lower <code>background</code> into a translucent tint.</p>
+<pre><code>@supports (___) or (___) {
+  .glass-card {
+    background: rgb(var(--surface-rgb) / ___);
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the main card turns translucent so the warm sun and hillside contours appear behind the text (still crisp without blur).</p>
+<details><summary>Hint 1: a question back</summary><p>If an older browser ignores the <code>@supports</code> block, which fill does the main card fall back to?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Inside <code>@supports</code>, test both the standard backdrop blur property and its <code>-webkit-</code> version with any tiny value. Bring opacity into the middle range for contrast.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>backdrop-filter: blur(1px)</code> and <code>-webkit-backdrop-filter: blur(1px)</code>, with opacity <code>0.58</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Lower opacity only when @supports confirms blur works */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-card {
+    background: rgb(var(--surface-rgb) / 0.58);
+  }
+}</code></pre><p>Gating inside <code>@supports</code> ensures the 0.58 fill only runs when blur works.</p></details>
+<p><strong>Now break it on purpose:</strong> change both conditions inside <code>@supports</code> to <code>blur(abc)</code>. The browser skips the block and the card snaps back to its nearly solid Step 1 fill; restore your conditions afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: skipping <code>@supports</code> or making glass too transparent.</strong> Putting 0.30 opacity outside leaves older browsers with an unreadable ghost card. Always ship a fallback at 0.85 or higher first.</p></div>
+
+<h3>Step 3: Blur and warm up the backdrop with <code>backdrop-filter</code></h3>
+<p>After this step, the sharp hillside lines behind the main card melt into soft frosted light while the text stays crisp. Picture a steamy bathroom pane that scatters sharp silhouettes while keeping gentle colour. The <code>backdrop-filter</code> property filters pixels rendered right behind an element.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-3.webp" width="1120" height="860" loading="lazy" alt="Main player card transformed into translucent frosted glass with the warm sun and green hills melting softly behind crisp text"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Add these two lines inside your Step 2 <code>@supports</code> block. Combine <code>blur()</code> with <code>saturate()</code> on <code>-webkit-backdrop-filter</code> and <code>backdrop-filter</code> so edges soften while hues stay lively.</p>
+<pre><code>.glass-card {
+  -webkit-backdrop-filter: ___;
+  backdrop-filter: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the sharp sun and hill edges from Step 2 soften into a warm glow while the text stays crisp.</p>
+<details><summary>Hint 1: a question back</summary><p>When you lay a translucent tint over a blurred scene, do the colours behind it look richer or more washed out?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pair a moderate blur radius with a gentle saturation lift, and write the same value on both lines.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill both filter lines with <code>blur(16px) saturate(1.4)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Frosted glass blur and saturation inside @supports */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-card {
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+}</code></pre><p>The <code>blur()</code> function softens harsh edges while <code>saturate()</code> keeps warm tones lively.</p></details>
+<p><strong>Now break it on purpose:</strong> remove the <code>saturate(...)</code> part and raise the number inside <code>blur()</code> to <code>40px</code>. The sun and hills dissolve into a pale wash with muted orange; restore your values afterward.</p>
+
+<h3>Step 4: Add a one-sided lit border for real thickness</h3>
+<p>After this step, the glass gains slab thickness as the top edge catches a bright highlight, the left glows gently, and the bottom drops into shadow, like cut glass under a ceiling lamp. A uniform border always looks flat.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-4.webp" width="1120" height="860" loading="lazy" alt="Frosted glass card framed by a crisp lit top edge and softer left rim that separate it cleanly from the pale sky"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Set <code>border</code> to a quiet dark hairline for bottom and right. Brighten <code>border-top-color</code> and <code>border-left-color</code> for overhead-left light, stepping down from top to left.</p>
+<pre><code>.glass-card {
+  border: 1px solid rgb(var(--edge-rgb) / ___);
+  border-top-color: rgb(var(--highlight-rgb) / ___);
+  border-left-color: rgb(var(--highlight-rgb) / ___);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    0 14px 32px rgb(var(--shadow-rgb) / 0.14);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 3.6:</strong> the <code>inset</code> keyword draws a shadow inside the box, and the <code>1px</code> vertical offset puts that thin highlight along the top edge (most visible in dark mode).</p></div>
+<p><strong>You got it when:</strong> the top rim catches a fine sunlit hairline, the left rim glows gently, and the bottom stays grounded.</p>
+<details><summary>Hint 1: a question back</summary><p>With light from above and slightly left, which edge shines brightest and which two edges sit in shadow?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the base border faint. Make the top edge brightest and soften the left edge noticeably.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set opacities to <code>0.14</code> for base border, <code>0.72</code> for top, and <code>0.36</code> for left.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Directional lit border and inner top specular edge */
+.glass-card {
+  border: 1px solid rgb(var(--edge-rgb) / 0.14);
+  border-top-color: rgb(var(--highlight-rgb) / 0.72);
+  border-left-color: rgb(var(--highlight-rgb) / 0.36);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    0 14px 32px rgb(var(--shadow-rgb) / 0.14);
+}</code></pre><p>That top-to-bottom brightness gap gives physical slab thickness without extra HTML.</p></details>
+<p><strong>Now break it on purpose:</strong> apply a uniform <code>1px solid</code> highlight border using <code>--highlight-rgb</code> at the opacity you chose for the top edge, and remove the top and left overrides. The bottom edge glows unnaturally from below; undo it after checking.</p>
+
+<h3>Step 5: Keep the sticky glass bar slim and measure scroll cost</h3>
+<p>After this step, the top bar becomes a slim frosted strip that keeps links clear while scrolling with a smaller blur radius than the hero card. Every scroll forces fresh backdrop reads and neighbor blending, like blurring live video sixty times a second.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-5.webp" width="1120" height="860" loading="lazy" alt="Top navigation bar styled as a slim frosted strip with a lit top edge and clear readable links"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Set a near-solid fallback <code>background</code> on <code>.glass-bar</code>, then reuse your two Step 2 <code>@supports</code> conditions. Inside, keep <code>background</code> more opaque than the hero card so links stay clear. Shrink blur on <code>-webkit-backdrop-filter</code> and <code>backdrop-filter</code>.</p>
+<pre><code>.glass-bar {
+  border-radius: 14px;
+  background: rgb(var(--surface-rgb) / ___);
+  border: 1px solid rgb(var(--edge-rgb) / 0.12);
+  border-top-color: rgb(var(--highlight-rgb) / 0.68);
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.08);
+}
+
+@supports (___) or (___) {
+  .glass-bar {
+    background: rgb(var(--surface-rgb) / ___);
+    -webkit-backdrop-filter: ___;
+    backdrop-filter: ___;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar,
+  .glass-card {
+    background: rgb(var(--surface-rgb) / 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>:</strong> the <code>@media (prefers-reduced-transparency: reduce)</code> block disables blur and raises opacity to 0.96 when the OS reduces transparency.</p></div>
+<p><strong>You got it when:</strong> the top bar forms a slim frosted strip, and scrolling the main card underneath keeps every menu link crisp.</p>
+<details><summary>Hint 1: a question back</summary><p>Should a sticky menu bar be more opaque or more transparent than the hero card, and should its blur radius be smaller or larger?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Reuse the Step 2 <code>@supports</code> conditions. Keep fallback and frosted fills more opaque than the hero card, with smaller blur and milder saturation.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>0.92</code> for fallback, the Step 2 <code>@supports</code> query, <code>0.72</code> for the frosted bar, and <code>blur(10px) saturate(1.25)</code> for both filters.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: Compact sticky glass bar with a smaller blur budget */
+.glass-bar {
+  border-radius: 14px;
+  background: rgb(var(--surface-rgb) / 0.92);
+  border: 1px solid rgb(var(--edge-rgb) / 0.12);
+  border-top-color: rgb(var(--highlight-rgb) / 0.68);
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.08);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-bar {
+    background: rgb(var(--surface-rgb) / 0.72);
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: blur(10px) saturate(1.25);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar,
+  .glass-card {
+    background: rgb(var(--surface-rgb) / 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}</code></pre><p>Measure real scroll cost in Performance at 4x CPU slowdown, covered in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Lesson 5.4</a> and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Lesson 5.5</a>.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>.glass-bar</code> to <code>blur(34px)</code> and scroll at 4x CPU slowdown in Performance. Wider blur demands more work per frame; check the timeline cost, then restore your values.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: putting <code>backdrop-filter</code> on multiple large panels or nesting blur inside blur.</strong> Overlapping blurred layers add work and make the screen murky. Keep real blur for one focal panel and a slim bar.</p></div>
+
+<h3>Step 6: Build the cheap look-alike for the secondary card</h3>
+<p>After this step, the Up Next playlist turns into a nearly solid card matching the hero card without live blur. Picture thick vellum beside frosted glass: keep the lit border and raise opacity so compact rows stay quiet and readable.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-6.webp" width="1120" height="860" loading="lazy" alt="Secondary playlist card on the right styled as a rounded nearly solid panel with a matching lit top border and no backdrop-filter"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Match <code>border-radius</code> to the main card, and set a high-opacity <code>background</code>. Disable <code>backdrop-filter</code>, and match <code>border-top-color</code> so both panels share one light direction.</p>
+<pre><code>.lite-card {
+  border-radius: ___;
+  background: rgb(var(--surface-rgb) / ___);
+  backdrop-filter: ___;
+  border: 1px solid rgb(var(--edge-rgb) / 0.14);
+  border-top-color: rgb(var(--highlight-rgb) / ___);
+  border-left-color: rgb(var(--highlight-rgb) / 0.36);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    inset 0 18px 24px -18px rgb(var(--highlight-rgb) / 0.40),
+    0 10px 26px rgb(var(--shadow-rgb) / 0.10);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 3.6:</strong> the second <code>inset</code> shadow uses a negative spread of <code>-18px</code> to pull the glow away from both sides, visible most clearly in dark mode.</p></div>
+<p><strong>You got it when:</strong> the Up Next panel forms a nearly solid card with the same lit top and left edges as the hero card, blocking the hills behind the list.</p>
+<details><summary>Hint 1: a question back</summary><p>Aside from blur, which cue from Step 4 helps two panels read as one material family?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the outer radius to the hero card, keep the fill nearly solid, disable backdrop filtering, and match the top rim highlight.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use radius <code>20px</code>, opacity <code>0.92</code>, <code>backdrop-filter: none</code>, and top edge <code>0.72</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 6</summary><pre><code>/* Step 6: Lightweight look-alike without backdrop-filter */
+.lite-card {
+  border-radius: 20px;
+  background: rgb(var(--surface-rgb) / 0.92);
+  backdrop-filter: none;
+  border: 1px solid rgb(var(--edge-rgb) / 0.14);
+  border-top-color: rgb(var(--highlight-rgb) / 0.72);
+  border-left-color: rgb(var(--highlight-rgb) / 0.36);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    inset 0 18px 24px -18px rgb(var(--highlight-rgb) / 0.40),
+    0 10px 26px rgb(var(--shadow-rgb) / 0.10);
+}</code></pre><p>Sharing the lit rim keeps both surfaces in one family while saving real GPU work.</p></details>
+<p><strong>Now break it on purpose:</strong> lower the opacity of the secondary card to <code>0.55</code> while keeping backdrop filtering off. The sharp green hill contour slices right behind the playlist rows; restore your value afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo.html?lang=en">Open the Frosted Glass and Borders Lab</a></span>
+    <span class="lc-sub">Drag five real parameters, toggle backdrop scrolling, and watch contrast update live.</span>
+  </span>
+</div>
+<p>Check your three guesses from the start. The hero card blocks 58% of the background. Its blur radius is 16 px with a 20 px outer corner radius. Top border opacity is 0.72, twice the 0.36 on the left. The top edge also adds a 0.55 <code>inset</code> line.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model measurement</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Hero fallback</td><td><code>0.90</code> fill, <code>20px</code> radius</td><td>Keeps text readable without <code>backdrop-filter</code> and sits wider than the 12 px inner box.</td></tr>
+    <tr><td>Hero frosted glass</td><td><code>0.58</code>, <code>blur(16px) saturate(1.4)</code></td><td>Softens hill edges, preserves warm hues, and holds AA body contrast.</td></tr>
+    <tr><td>One-sided lit rim</td><td>top <code>0.72</code>, left <code>0.36</code>, base <code>0.14</code></td><td>Overhead-left light plus a 0.55 <code>inset</code> top line for glass thickness.</td></tr>
+    <tr><td>Compact sticky bar</td><td><code>0.72</code>, <code>blur(10px) saturate(1.25)</code></td><td>58 px tall on desktop, 54 px on phone with tight blur to trim scroll work.</td></tr>
+    <tr><td>Cheap look-alike</td><td><code>0.92</code>, <code>backdrop-filter: none</code></td><td>Avoids live backdrop reads while matching the lit rim and a 0.40 sheen (dark mode).</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Main heading on frosted glass (light mode, dark hill behind): 7.79:1, exceeds AA
+Body description on frosted glass (light mode, dark hill behind): 5.36:1, passes AA
+Main heading on frosted glass (dark mode, bright moon behind): 7.31:1, exceeds AA
+Body description on frosted glass (dark mode, bright moon behind): 5.09:1, passes AA
+Body description on lightweight card (92% opacity, no blur): 9.36:1, passes AAA
+Body description on the ugly version (16% opacity): drops to 1.36:1, below AA
+Compact sticky bar (58 px tall on desktop, 54 px on a 390 x 844 phone): 19,548 sq CSS px (5.9% of viewport), 72% opacity, 10 px blur
+Bloated ugly sticky bar (92 px tall on a 390 x 844 phone, 34 px blur): 33,304 sq CSS px (10.1% of viewport), covering 1.7x the area of the compact bar</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/xau.html" target="_blank" rel="noopener">the ugly version</a> and take 5 minutes to spot all 7 flaws before checking the answer key.</p>
+<details>
+  <summary>Answer key: all 7 flaws in the ugly version</summary>
+  <ol>
+    <li>The sticky bar is 92 px tall and uses an expensive <code>blur(34px)</code> filter while scrolling.</li>
+    <li>The main card drops opacity to 0.16 with weak <code>blur(3px)</code> and a flat 2 px border.</li>
+    <li>Pale grey description text drops contrast below WCAG AA readability.</li>
+    <li>The inner progress box nests a second <code>backdrop-filter</code> and border, cluttering the card.</li>
+    <li>The pause button shrinks to 34 px, adds a dark shadow, and removes the focus ring.</li>
+    <li>The secondary card wastes a heavy <code>blur(26px)</code> filter instead of using the cheap material.</li>
+    <li>The middle playlist row squeezes padding to 3 px right against a harsh 2 px border.</li>
+  </ol>
+</details>
+
+<h3>Grade yourself and overlay against the model</h3>
+<p>Open Section 3 of the <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo.html?lang=en">interactive lab</a> to paste your code, run all 7 checks, and slide the overlay, then open the <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/loi-giai.html" target="_blank" rel="noopener">model solution</a> as a final reference.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main project (30 to 45 minutes, written by hand without AI)</strong></p>
+  <p>Make at least three custom material choices while passing all 7 checks. Customize the SVG palette, track copy, and glass tint freely, while keeping these five classes: <code>.glass-bar</code>, <code>.glass-card</code>, <code>.lite-card</code>, <code>.track-desc</code>, and <code>.btn-play</code>.</p>
+  <ul>
+    <li>Keep corner radii on both cards between 12 px and 28 px. Keep fallback fills outside <code>@supports</code> at 0.85 or higher on both card and bar, and keep <code>prefers-reduced-transparency</code>.</li>
+    <li>For the main card inside <code>@supports</code>, pick an opacity between 0.52 and 0.75. Keep <code>blur</code> between 8 px and 24 px. Keep <code>saturate</code> between 1.10 and 1.80. Step border brightness down from top to left to bottom. Keep the border 1 to 2 px thick, and keep both the outer shadow and the <code>inset</code> highlight on the main card.</li>
+    <li>Keep the sticky bar at 76 px or shorter. Inside <code>@supports</code>, pick a bar opacity between 0.60 and 0.85. Keep its <code>blur</code> between 4 px and 16 px, never higher than the main card.</li>
+    <li>Keep <code>backdrop-filter: none</code> on the secondary card, keep its opacity at 0.85 or higher, and keep a lit top edge on it. Body text must reach at least 4.50:1 contrast over your SVG backdrop. Keep the play button at least 44 px wide and tall, and never nest blur inside either card.</li>
+  </ul>
+  <p><strong>Done when:</strong> you pass 7 out of 7 checks at 390 px and 1280 px in both themes, with your three-line design journal.</p>
+  <ol>
+    <li>What did you choose to change?</li>
+    <li>Why did your eye feel it worked?</li>
+    <li>What did you try and drop?</li>
+  </ol>
+  <p>Example journal: (1) I tightened card corners to 14 px, raised hero glass opacity to 0.66, and shifted the SVG to a morning bay. (2) To my eye, crisper corners and denser frost felt cooler. (3) I tried matching the left border to 0.72, but the corner looked harsh so I pulled it back to 0.34.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real question:</strong> "If a design calls for <code>backdrop-filter</code> on a sticky navbar and several cards, how do you keep scrolling smooth on weak phones and safe on older browsers?"</p>
+<p><strong>30-second spoken answer:</strong> "A sticky <code>backdrop-filter</code> bar forces fresh backdrop reads each frame, so wider blur radii cost more work. I keep live blur on one hero card and a slim 10-pixel bar, switching secondary cards to a 0.92 fill with a lit rim. I write an opaque fallback first, gate blur in <code>@supports</code>, respect <code>prefers-reduced-transparency</code>, and profile scrolling in Performance at 4x CPU slowdown."</p>
+
+<h3>🗂 Key terms</h3>
+<details>
+  <summary>Open the 5 key terms</summary>
+  <div class="kv-grid">
+    <div class="kv"><span class="k">backdrop-filter</span><span class="v">A CSS property that blurs or filters pixels rendered behind an element.</span></div>
+    <div class="kv"><span class="k">@supports</span><span class="v">A CSS feature query that runs a block only when the browser understands the tested declaration.</span></div>
+    <div class="kv"><span class="k">directional border</span><span class="v">Asymmetric border colours that brighten light-facing edges and darken shadow edges for depth.</span></div>
+    <div class="kv"><span class="k">inset box-shadow</span><span class="v">A shadow drawn inside a box; a <code>1px</code> vertical offset turns it into a crisp top highlight.</span></div>
+    <div class="kv"><span class="k">saturate()</span><span class="v">A filter function that lifts colour richness so hues diffused through frosted glass stay warm rather than washed out.</span></div>
+  </div>
+</details>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Believable frosted glass combines four layers: an opaque fallback, a translucent tint, <code>blur()</code> with <code>saturate()</code>, and a one-sided lit rim.</li>
+  <li>Always gate blur in <code>@supports</code> with <code>-webkit-backdrop-filter</code> first, and measure sticky bar frames in Performance at 4x CPU slowdown.</li>
+  <li>Secondary cards using a near-solid fill, matching lit top border, and soft <code>inset</code> sheen fit right in at zero blur cost.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference for backdrop-filter syntax and support</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@supports" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Guide to writing @supports feature queries safely</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.5: Real case study on a blurred menu causing scroll jank</span><span class="lc-sub">Deep dive into measuring backdrop blur cost on a real page</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

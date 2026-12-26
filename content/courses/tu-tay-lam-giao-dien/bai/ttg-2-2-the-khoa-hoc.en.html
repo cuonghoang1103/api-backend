@@ -1,0 +1,549 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.2</span>
+<h2>Rebuilding a course card</h2>
+<p class="lead">By the end of this lesson, you will have one hand-typed HTML file holding a row of three course cards that looks sharp in light and dark mode, and you can explain every choice in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Leave DevTools closed for two minutes and trust your eyes first. Open the <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/mau.html" target="_blank" rel="noopener">sample (mau.html)</a> and jot down your guesses for these three questions so we can compare them at the end.</p>
+<ol>
+  <li>Is the text inset from the outer card edge equal to or double the white band around the cover?</li>
+  <li>At the top-left corner, is the cover radius smaller than the card shell radius or equal to it?</li>
+  <li>The three cards have very different text lengths, so what keeps all three progress bars level?</li>
+</ol>
+
+<h3>Dissecting the card into five layers</h3>
+<p>Random CSS tweaks quickly break a card row. Split the card into five single-purpose layers before writing code.</p>
+
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">1 · Cover</span><span class="lz-t">Top anchor</span><span class="lz-d">A locked frame that keeps the top of every card in the row level.</span></div>
+  <div class="lz-layer"><span class="lz-k">2 · Title</span><span class="lz-t">First stop</span><span class="lz-d">The boldest text in the card, trimmed cleanly if a name runs long.</span></div>
+  <div class="lz-layer"><span class="lz-k">3 · Description</span><span class="lz-t">Short summary</span><span class="lz-d">Calmer copy that lets readers scan what the course covers.</span></div>
+  <div class="lz-layer"><span class="lz-k">4 · Metadata</span><span class="lz-t">Chapter, lessons, time</span><span class="lz-d">Compact secondary details paired with one calm accent pill.</span></div>
+  <div class="lz-layer"><span class="lz-k">5 · Progress</span><span class="lz-t">Level bottom shelf</span><span class="lz-d">Count and bar that always sit flush at the bottom regardless of copy length.</span></div>
+</div>
+
+<p>Open the <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/bat-dau.html" target="_blank" rel="noopener">starter file (bat-dau.html)</a> and save a copy as <code>card.html</code>. It already includes light and dark color tokens, page styles, and the HTML for three cards with SVG covers. Type each step's CSS below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: set up the responsive three-column grid</h3>
+<p>Before shaping each card, mark out the columns, like ruling lines in a notebook. After this step, three cards sit side by side on desktop and fold into one column on phones (refresher: <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Design tokens</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-1.webp" width="1120" height="780" loading="lazy" alt="Warm paper page with header and three-column grid holding three course cards with uneven SVG covers and unstyled copy before adding card shells"></p>
+<p><strong>Try it first</strong> for about 5 minutes. The <code>box-sizing: border-box</code> rule is already filled in so padding in Step 2 stays inside each card's width. Your job is to turn on grid layout for <code>.course-grid</code> and add an even column gap from the 4/8 scale.</p>
+<pre><code class="language-css">* {
+  box-sizing: border-box;
+}
+
+.course-grid {
+  display: ___;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>repeat(auto-fit, minmax(min(100%, 300px), 1fr))</code> fits three columns at least 300px wide on desktop and folds to one column on phones because <code>min()</code> keeps a track from growing wider than the screen.</p></div>
+<p><strong>You got it when:</strong> on desktop, the three cards move into three equal columns with an even gap. Narrow the window to 390px to confirm they fold into one column with no horizontal scrollbar.</p>
+<details><summary>Hint 1: a question back</summary><p>With <code>grid-template-columns</code> already declared, which display mode puts the three cards into those columns, and which property adds space between them?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Turn on two-dimensional grid layout on <code>.course-grid</code>, then pick a roomy column gap from the 4/8 scale so the three cards breathe.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>display: grid;</code> and <code>gap: 24px;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code class="language-css">* {
+  box-sizing: border-box;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}</code></pre><p>Turning on <code>display: grid</code> with <code>gap: 24px</code> puts all three cards into an even row with clear spacing.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>gap</code> to <code>0</code>, and the three covers touch edge to edge in one unbroken strip. Change it back once you see it.</p>
+
+<h3>Step 2: build the card shell, outer corners, and states</h3>
+<p>A crisp card feels like heavy cardstock resting on warm paper: sharp edge, light shadow, and clear hover or keyboard feedback (refresher: <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">The box model</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Transitions</a>; states are in Lesson 2.1, shadows in Lesson 3.1).</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-2.webp" width="1120" height="780" loading="lazy" alt="Three equal-height white rounded card shells holding uneven square-cornered SVG covers and unstyled copy on the warm paper grid"></p>
+<p><strong>Try it first</strong> for about 8 minutes. First, give <code>.course-card</code> a layout mode that stretches <code>.card-link</code> so all three shells match in height. Next, add shell padding and outer corners on <code>.card-link</code>. Finally, lift the card gently on hover and offset the <code>:focus-visible</code> ring outside the shell, just like in Lesson 2.1.</p>
+<pre><code class="language-css">.course-card {
+  display: ___;
+  min-width: 0;
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: ___;
+  border-radius: ___;
+  background: var(--surface);
+  box-shadow: var(--ring), var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-link:hover {
+  transform: translateY(___);
+  box-shadow: var(--ring-hover), var(--shadow-hover);
+}
+
+.card-link:active {
+  transform: translateY(0);
+}
+
+.card-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: ___;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link {
+    transition: none;
+  }
+  .card-link:hover {
+    transform: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 3.1, Lesson 4.7, and <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>:</strong> <code>min-width: 0</code> lets a card cell shrink around a long unbroken word instead of pushing the grid column wide. The <code>--ring</code> token uses an <code>inset</code> shadow to draw an inner border without shifting padding, paired with the multi-layer <code>--shadow</code> (Lesson 3.1). The <code>prefers-reduced-motion</code> block disables motion for people sensitive to animation (Lesson 4.7).</p></div>
+<p><strong>You got it when:</strong> all three white shells match in height without default link underlines, hover nudges the card gently upward, and Tab draws an accent ring.</p>
+<details><summary>Hint 1: a question back</summary><p>The grid stretches each <code>article</code> to full row height, so does the <code>a</code> link inside automatically stretch with it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give <code>article</code> a layout mode that stretches its child to match the row height. On the card shell, choose a small padding step from the 4/8 scale and make the outer radius larger than that padding. Lift the card slightly on hover, and offset the focus ring cleanly outside the shell.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>display: flex;</code>, <code>padding: 8px;</code>, <code>border-radius: 16px;</code>, <code>transform: translateY(-2px);</code>, and <code>outline-offset: 3px;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code class="language-css">.course-card {
+  display: flex;
+  min-width: 0;
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--ring), var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ring-hover), var(--shadow-hover);
+}
+
+.card-link:active {
+  transform: translateY(0);
+}
+
+.card-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link {
+    transition: none;
+  }
+  .card-link:hover {
+    transform: none;
+  }
+}</code></pre><p>Setting <code>display: flex</code> on <code>.course-card</code> stretches all three <code>.card-link</code> shells to match the row height.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove the <code>display</code> line on <code>.course-card</code>, and the three shells drop to uneven heights because each <code>a</code> only grows as tall as its own copy. Restore it once you see it.</p>
+
+<h3>Step 3: level covers and parallel corners</h3>
+<p>Three covers of different heights leave the top of the card row uneven. After this step, any image sits at the same height and curves in parallel with the outer shell like two lanes rounding one bend.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-3.webp" width="1120" height="770" loading="lazy" alt="Three cards with equal-height covers whose corners curve cleanly with the card shell above unstyled copy"></p>
+<p><strong>Try it first</strong> for about 8 minutes. The <code>16 / 9</code> frame ratio is already set on <code>.card-cover</code>. Your job is to compute the cover radius from the outer shell and padding in Step 2, then use <code>overflow</code> to clip the image cleanly at those corners.</p>
+<pre><code class="language-css">.card-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: ___;
+  overflow: ___;
+  background: var(--track);
+}
+
+.card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--cover-ring);
+  pointer-events: none;
+}
+
+.card-cover svg,
+.card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-cover img {
+  object-fit: cover;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 3.3, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Responsive design</a>, and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Position</a>:</strong> <code>aspect-ratio: 16 / 9</code> locks the frame proportion so all three covers share the same height at every screen width. <code>object-fit: cover</code> crops raster <code>&lt;img&gt;</code> photos to fill the frame without stretching when you swap out the SVGs. The <code>::after</code> rule uses <code>position: absolute</code>, <code>inset: 0</code>, and <code>pointer-events: none</code> to draw a subtle border around the cover (Lesson 3.3) without blocking clicks.</p></div>
+<p><strong>You got it when:</strong> all three cover bottoms line up straight and the white band around each corner looks as even as the straight edges.</p>
+<details><summary>Hint 1: a question back</summary><p>If two nested curves run parallel, do they share one center, and how much shorter must the inner radius be?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Subtract the shell padding from the outer radius in Step 2 (called concentric radius), then hide the part of the cover spilling past those rounded corners.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>border-radius: 8px;</code> and <code>overflow: hidden;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code class="language-css">.card-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--track);
+}
+
+.card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--cover-ring);
+  pointer-events: none;
+}
+
+.card-cover svg,
+.card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-cover img {
+  object-fit: cover;
+}</code></pre><p>Outer 16px minus 8px padding gives an 8px inner curve sharing the same center, and <code>overflow: hidden</code> clips the cover to that corner.</p></details>
+<p><strong>Now break it on purpose:</strong> match the cover radius to the outer shell radius from Step 2 so the diagonal corner gap widens past 11px, or try <code>0px</code> to pinch it near 5px. Return it to the previous value once you see it.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: using <code>object-fit: cover</code> on inline SVG.</strong> That property applies to replaced elements such as <code>&lt;img&gt;</code> and <code>&lt;video&gt;</code>; it does not change how an inline <code>&lt;svg&gt;</code> scales. For inline SVG, set <code>preserveAspectRatio="xMidYMid slice"</code> to avoid stretching.</p>
+</div>
+
+<h3>Step 4: body breathing room, type hierarchy, and line clamping</h3>
+<p>The three cards have very different title and summary lengths. After this step, copy sits comfortably away from the card edge, type steps down clearly from title to metadata, and long text trims cleanly at two lines like a newspaper box that only fits two lines.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-4.webp" width="1120" height="610" loading="lazy" alt="Three cards showing bold titles, trimmed summaries ending with an ellipsis on the long card, and chapter pills above unstyled progress text"></p>
+<p><strong>Try it first</strong> for about 10 minutes. First, let <code>.card-body</code> stretch into leftover card height and add padding. Next, set clear font sizes and roomy line heights on the title and summary for stacked diacritics, then cap both blocks with line clamping so overflow turns into an ellipsis. Finally, fill in the metadata size and subtle ink, style the chapter pill with the accent tokens, and dim the separator dot.</p>
+<pre><code class="language-css">.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: ___;
+  min-width: 0;
+  padding: ___ ___ ___;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: ___;
+  line-height: ___;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: ___;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-desc {
+  margin: 0 0 16px;
+  font-size: ___;
+  line-height: ___;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: ___;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 16px;
+  font-size: ___;
+  line-height: 1.4;
+  color: ___;
+}
+
+.meta-pill {
+  padding: 2px 8px;
+  border-radius: ___;
+  background: ___;
+  color: ___;
+  font-weight: 600;
+}
+
+.meta-dot {
+  opacity: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Typography (UX/UI 5.1)</a>:</strong> <code>letter-spacing: -0.015em</code> tightens letter spacing slightly in proportion to the font size (<code>em</code>) so the heading looks compact.</p></div>
+<p><strong>You got it when:</strong> titles lead summaries clearly, metadata looks calm beside a soft accent pill, and the middle card trims cleanly on line two with an ellipsis.</p>
+<details><summary>Hint 1: a question back</summary><p>The shell already adds padding along the outer edge; how much farther inward does the text sit compared with the cover, and how does the type step down from title to metadata?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Let <code>.card-body</code> fill leftover height with <code>flex</code> and add horizontal padding to pair with the shell. Step sizes down cleanly from title to summary to metadata, using the quietest ink token on the metadata row. Leave roomy line height for stacked accents and apply the same line cap to title and summary. Give the chapter pill a small radius with the soft accent background and accent ink tokens, and dim the separator dot with opacity.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>.card-body</code> to <code>flex: 1; padding: 16px 8px 8px;</code>, <code>.card-title</code> to <code>font-size: 18px; line-height: 1.4; -webkit-line-clamp: 2;</code>, and <code>.card-desc</code> to <code>font-size: 14px; line-height: 1.55; -webkit-line-clamp: 2;</code>. On metadata, use <code>font-size: 13px; color: var(--ink-subtle);</code>, set the pill to <code>border-radius: 6px; background: var(--accent-soft); color: var(--accent);</code>, and set <code>opacity: 0.55;</code> on <code>.meta-dot</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code class="language-css">.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 16px 8px 8px;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-subtle);
+}
+
+.meta-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.meta-dot {
+  opacity: 0.55;
+}</code></pre><p>Combining 8px on the shell with 8px on the body gives an exact 16px inset, and a 1.4 line height keeps stacked accents airy.</p></details>
+<p><strong>Now break it on purpose:</strong> delete <code>-webkit-line-clamp</code> on <code>.card-desc</code>, and the middle summary expands into several lines. Restore it, then drop <code>line-height</code> on <code>.card-title</code> to <code>1.15</code> so stacked accents nearly touch the line above. Return it to the previous value once you see it.</p>
+
+<h3>Step 5: pin the progress bar to the bottom</h3>
+<p>A card with a short title still finishes higher than one with a long title. Imagine a spring sitting right above the progress block: it expands to absorb spare room and pushes every bar onto one shared shelf (review flex spacing in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-5.webp" width="1120" height="630" loading="lazy" alt="Three finished course cards with thin dividers and bottom-pinned progress bars aligned across the row"></p>
+<p><strong>Try it first</strong> for about 7 minutes. First, push <code>.card-progress</code> to the bottom of the card. Next, push the lesson count and percentage to opposite ends. Finally, keep the track slim, fill its height with the accent token, and match each width to <code>data-progress</code>.</p>
+<pre><code class="language-css">.card-progress {
+  margin-top: ___;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.progress-head {
+  display: flex;
+  justify-content: ___;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.progress-label {
+  color: var(--ink-subtle);
+}
+
+.progress-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.progress-track {
+  height: ___;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: ___;
+  border-radius: 999px;
+  background: ___;
+}
+
+.progress-fill[data-progress="33"] { width: ___; }
+.progress-fill[data-progress="67"] { width: ___; }
+.progress-fill[data-progress="100"] { width: ___; }</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Typography (UX/UI 5.1)</a>:</strong> <code>font-variant-numeric: tabular-nums</code> gives every digit the same width so percentages stay aligned when values change.</p></div>
+<p><strong>You got it when:</strong> the divider and progress bar sit on the same pixel across desktop cards, and each colored fill matches its percentage.</p>
+<details><summary>Hint 1: a question back</summary><p>Inside a vertical flex column, which <code>margin-top</code> value claims all leftover space above it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about which top margin value absorbs all spare space above the progress block to pin it to the bottom. In the header row, push the label and percentage to opposite edges. Keep the track slim, fill the track's full height, set the fill background to the page's accent color token, and match each width to its <code>data-progress</code> attribute.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>margin-top: auto;</code>, <code>justify-content: space-between;</code>, <code>.progress-track { height: 6px; }</code>, <code>.progress-fill { height: 100%; background: var(--accent); }</code>, and widths <code>33%</code>, <code>67%</code>, <code>100%</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code class="language-css">.card-progress {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.progress-label {
+  color: var(--ink-subtle);
+}
+
+.progress-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.progress-fill[data-progress="33"] { width: 33%; }
+.progress-fill[data-progress="67"] { width: 67%; }
+.progress-fill[data-progress="100"] { width: 100%; }</code></pre><p>Because <code>.card-body</code> carries <code>flex: 1</code>, <code>margin-top: auto</code> pushes the progress block flush against the bottom padding.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove the <code>margin-top</code> line on <code>.card-progress</code>, and the bars on the two shorter-title cards creep up by about one line. Restore it once you see it.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: <code>margin-top: auto</code> does nothing.</strong> Usually <code>.course-card</code> is missing <code>display: flex</code> or <code>.card-body</code> is missing <code>flex: 1</code>. Inspect the boxes in DevTools to see which parent stopped stretching.</p>
+</div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Interactive lab: pull levers, hunt mistakes, and self-grade</span>
+    <span class="lc-sub">
+      <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc.html?lang=en" target="_blank" rel="noopener">Open Course Card Lab</a>
+      ·
+      <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/mau.html" target="_blank" rel="noopener">Open sample (mau.html)</a>
+    </span>
+  </span>
+</div>
+
+<p>Pull out your scratch paper and check your guesses. Text sits twice as far from the edge as the cover band (16px vs. 8px). The cover radius is smaller than the shell radius by the exact padding so corner gaps stay even. Progress bars align thanks to <code>flex: 1</code> and <code>margin-top: auto</code>.</p>
+
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td>Shell (<code>.card-link</code>)</td><td>radius <code>16px</code>, padding <code>8px</code>, <code>inset 1px</code> ring</td><td>Matches the 4/8 scale without shifting padding by 1px.</td></tr>
+    <tr><td>Cover (<code>.card-cover</code>)</td><td><code>16 / 9</code>, radius <code>8px</code></td><td>Levels cover heights and keeps both curves concentric.</td></tr>
+    <tr><td>Body (<code>.card-body</code>)</td><td>padding <code>16px 8px 8px</code></td><td>Adds onto the 8px shell for an exact 16px text inset.</td></tr>
+    <tr><td>Type scale</td><td><code>18px</code>, <code>14px</code>, <code>13px</code></td><td>Sets clear reading hierarchy from title down to metadata.</td></tr>
+    <tr><td>Progress (<code>.card-progress</code>)</td><td><code>margin-top: auto</code>, height <code>6px</code></td><td>Pins bars to one baseline while staying slim.</td></tr>
+  </tbody>
+</table>
+
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Light title (#1a1f1c on #ffffff): 16.71:1, clears WCAG AA
+Light description (#555e58 on #ffffff): 6.71:1, clears WCAG AA
+Light metadata (#646e68 on #ffffff): 5.29:1, clears WCAG AA
+Light chapter pill (#0d634d on #e6f2ec): 6.28:1, clears WCAG AA
+Dark title (#eef1ef on #1b2123): 14.33:1, clears WCAG AA
+Dark metadata (#8f9a94 on #1b2123): 5.60:1, clears WCAG AA
+Dark chapter pill (#7ad9b7 on #1a352d): 7.82:1, clears WCAG AA
+Ugly draft metadata (#adb3af on #ffffff): 2.13:1, fails WCAG AA
+Diagonal gap with 8px inner radius (concentric): 8.0 px, matching the 8 px straight edge
+Diagonal gap with 16px inner radius (equal to outer): widens to 11.3 px
+Diagonal gap with 0px inner radius (square corner): pinches down to 4.7 px
+16:9 cover on a 330.7 px card: 314.7 x 177.0 px (ratio 1.78)</div>
+</details>
+
+<h3>The ugly version: find seven mistakes in five minutes</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/xau.html" target="_blank" rel="noopener">xau.html</a> or Section 2 of the lab, set a five-minute timer, and find all seven defects before checking the list.</p>
+
+<details>
+  <summary>All 7 mistakes in xau.html (matching data-loi 1 to 7)</summary>
+  <ol>
+    <li><strong>Mistake 1:</strong> the covers hard-code mismatched heights and the first SVG uses <code>preserveAspectRatio="none"</code>, warping circles.</li>
+    <li><strong>Mistake 2:</strong> Card 2 sets both shell and cover radius to 20px, widening the diagonal gap to nearly 17px.</li>
+    <li><strong>Mistake 3:</strong> Card 1 leaves only 6px of body padding so text nearly touches the edge.</li>
+    <li><strong>Mistake 4:</strong> Card 2 leaves its summary unclamped, while Card 1's progress block lacks <code>margin-top: auto</code>, misaligning the row.</li>
+    <li><strong>Mistake 5:</strong> both cards cast a heavy dark shadow that smears their edges.</li>
+    <li><strong>Mistake 6:</strong> faint gray metadata on both cards fails AA while a purple pill clashes with a green bar.</li>
+    <li><strong>Mistake 7:</strong> Card 2 makes its title barely larger than the summary, and both cards strip the keyboard focus ring.</li>
+  </ol>
+</details>
+
+<h3>Self-grade and overlay against the model</h3>
+<p>Paste your hand-typed code into Section 3 of the <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc.html?lang=en" target="_blank" rel="noopener">Course Card Lab</a> to run all eight checks and slide the overlay. Open <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/loi-giai.html" target="_blank" rel="noopener">loi-giai.html</a> last to compare structure.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (30–45 min, no AI) · Remix the card while passing the grader</strong></p>
+  <p>Duplicate your file to make it yours. You may rename every CSS class freely, as long as each card keeps a cover, an <code>h2</code> title, a description, and a visible progress fill. Keep <code>role="progressbar"</code> on the bar so the grader and screen readers can find it. Keep these grader thresholds:</p>
+  <ul>
+    <li>Three cards share one desktop row with at least an 8px gap and fit cleanly at 390px.</li>
+    <li>Covers stay near 16:9, and outer corners sit between 12px and 22px with concentric inner corners.</li>
+    <li>Text sits 14px to 28px from the outer edge, shadows stay light, and cards keep a <code>:focus-visible</code> ring.</li>
+    <li>Titles must be at least 17px, weight 600 or heavier, and at least 3px larger than the description.</li>
+    <li>Copy caps at two lines, progress bars align at the bottom with visible fills, and all text clears AA contrast in both themes.</li>
+  </ul>
+  <p>Inside those rails, change at least three choices: pick a new accent palette, try another concentric radius set, move the pill above the title, or swap shadows for a crisp border.</p>
+  <p><strong>Done when:</strong> your file opens offline and displays cleanly in both light and dark themes, passes 8/8 Self-grader checks, and includes the three-line journal below.</p>
+</div>
+
+<p>Write a three-line <strong>design journal</strong> after you finish:</p>
+<ol>
+  <li><strong>What I chose:</strong> what did you change?</li>
+  <li><strong>Why:</strong> what goal does each change serve?</li>
+  <li><strong>What I cut:</strong> what did you try and drop?</li>
+</ol>
+<p>Example: <em>What I chose:</em> I switched to a terracotta accent, used 20px outer, 12px padding, and 8px inner radii, and moved the pill above the title. <em>Why:</em> it feels warmer and puts chapters first. <em>What I cut:</em> square 0px corners broke concentric alignment, so I dropped them.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Course titles vary wildly in length. How did you keep the card grid aligned, and why did you choose those corner radii?"</p>
+<p>Speak your answer in 30 seconds (problem, decision, trade-off, evidence), and stay honest about what you built yourself.</p>
+<ul>
+  <li><strong>Sample answer:</strong> "Uneven titles misalign progress bars across a row. I locked 16:9 covers, stretched the body to pin progress, and clamped copy to two lines so cards stay compact. Subtracting padding from outer radius keeps corner gaps even. The trade-off is long titles clip until opened. I verified alignment, 390px fit, and AA contrast."</li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">aspect-ratio</span><span class="v">Locks a frame's width-to-height proportion across every screen size.</span></div>
+  <div class="kv"><span class="k">concentric radius</span><span class="v">Subtracting inset padding from the outer radius so nested curves share one center.</span></div>
+  <div class="kv"><span class="k">line clamp</span><span class="v">Capping multi-line copy at a set line count and ending overflow with an ellipsis.</span></div>
+  <div class="kv"><span class="k">margin-top: auto</span><span class="v">Absorbing leftover vertical space in a flex column to pin an item to the bottom.</span></div>
+  <div class="kv"><span class="k">min-width: 0</span><span class="v">Lets flex items or grid items with an <code>auto</code> track minimum shrink instead of stretching the column.</span></div>
+</div>
+
+<h3>📌 Summary and sources</h3>
+<ul>
+  <li>Split the card into five single-purpose layers before writing CSS.</li>
+  <li>Lock covers to <code>16 / 9</code> and subtract padding from the outer radius for concentric corners.</li>
+  <li>Combine <code>display: flex</code>, <code>flex: 1</code>, and <code>margin-top: auto</code> so progress bars align at the bottom, and use two-line clamps to keep cards from growing too tall.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN · aspect-ratio</span><span class="lc-sub">developer.mozilla.org · CSS aspect-ratio reference</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-line-clamp" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN · -webkit-line-clamp</span><span class="lc-sub">developer.mozilla.org · Multi-line clamping reference</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI · Contrast (Minimum)</span><span class="lc-sub">w3.org · WCAG 2.1 AA contrast guideline</span></span>
+</a>

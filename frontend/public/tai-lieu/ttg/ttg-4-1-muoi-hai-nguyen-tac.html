@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng 4.1 — Mười hai nguyên tắc hoạt hình trên một nút bấm</title>
+<meta name="tieu-de-en" content="Lab 4.1 — Twelve animation principles on one button">
+<meta name="tieu-de-vi" content="Mô phỏng 4.1 — Mười hai nguyên tắc hoạt hình trên một nút bấm">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .playground-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .playground-grid > * {
+    min-width: 0;
+  }
+
+  .playground-grid pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 820px) {
+    .playground-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .stage-box {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s4);
+  }
+
+  .live-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-bottom: var(--s4);
+  }
+
+  .demo-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--nhan);
+    color: var(--mat);
+    font: 600 15px/1.2 var(--font);
+    white-space: nowrap;
+    cursor: pointer;
+    transform-origin: center bottom;
+    transition: transform 160ms ease-out, background-color 140ms ease-out;
+  }
+
+  .demo-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .demo-btn .d-icon {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .demo-btn .d-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--nhan);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .strip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 20px 8px 16px;
+    border-radius: 8px;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .strip::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 15px;
+    border-bottom: 1px dashed var(--ke);
+    pointer-events: none;
+  }
+
+  .s-frame {
+    position: relative;
+    z-index: 1;
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .s-arrow {
+    flex: 0 0 auto;
+    color: var(--phu);
+    opacity: 0.6;
+    font-size: 12px;
+  }
+
+  .strip .demo-btn {
+    min-height: 32px;
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 12px;
+    border-radius: 7px;
+    pointer-events: none;
+  }
+
+  .strip .demo-btn .d-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  @media (max-width: 620px) {
+    .strip .d-label {
+      display: none;
+    }
+    .strip .demo-btn {
+      padding: 6px 10px;
+    }
+  }
+
+  .sliders {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s4);
+  }
+
+  .ctrl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px var(--s3);
+    font-size: var(--c1);
+  }
+
+  .ctrl input[type="range"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .delta-tag {
+    font-size: 12px;
+    color: var(--phu);
+    margin-left: 6px;
+  }
+
+  .delta-tag.lech {
+    color: var(--canh);
+    font-weight: 600;
+  }
+
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+
+  .code-head h3 {
+    margin: 0;
+  }
+
+  .metrics-line {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin-top: var(--s3);
+  }
+
+  /* Ugly version section (wrapped in [data-xau]) */
+  .xau-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+  }
+
+  .xau-board {
+    display: grid;
+    gap: 10px;
+  }
+
+  .xau-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .xau-card > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 720px) {
+    .xau-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .xau-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 720px) {
+    .xau-bottom {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .xau-target {
+    cursor: pointer;
+    border-radius: 8px;
+    transition: outline-color 140ms ease;
+  }
+
+  .xau-target.hinted {
+    outline: 3px dashed var(--vang);
+    outline-offset: 3px;
+  }
+
+  .xau-target.found {
+    outline: 3px solid var(--nhan);
+    outline-offset: 3px;
+  }
+
+  .xau-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--nhan);
+    color: var(--mat);
+    font: 600 14px/1.2 var(--font);
+    cursor: pointer;
+  }
+
+  .xau-btn.quiet {
+    background: var(--ma);
+    color: var(--chu);
+    border: 1px solid var(--ke);
+  }
+
+  .xau-note {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--phu);
+  }
+
+  .xau-mini-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 14px 8px;
+    border-radius: 8px;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .xau-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--nhan);
+    color: var(--mat);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .xau-pill.quiet {
+    background: var(--ma);
+    color: var(--chu);
+    border: 1px solid var(--ke);
+  }
+
+  .xau-pill.ringed {
+    box-shadow: 0 0 0 4px var(--nhan-nen);
+  }
+
+  .xau-feedback-list {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  /* Grader section */
+  textarea.code-in {
+    width: 100%;
+    min-height: 220px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+  }
+
+  .grade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+
+  .grade-list {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--mat);
+  }
+
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  #cham-frame {
+    position: absolute;
+    width: 960px;
+    height: 600px;
+    left: -9999px;
+    top: 0;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>
+<style id="dyn-kf"></style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-4-1-muoi-hai-nguyen-tac">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Twelve animation principles on one button</span>
+    <span data-vi>Mười hai nguyên tắc hoạt hình trên một nút bấm</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Tune timing, squash, overshoot, and icon follow-through, hunt down seven real motion bugs, then grade your own file in a sandbox.</span>
+    <span data-vi>Kéo thử thời lượng, độ dẹt, độ vọt quá và độ trễ biểu tượng, tìm bảy lỗi chuyển động thật rồi tự chấm tệp bạn vừa gõ.</span>
+  </p>
+
+  <!-- Section 1: Try the sliders -->
+  <section class="san" aria-labelledby="sec-keo">
+    <h2 id="sec-keo">
+      <span data-en>1. Try the sliders</span>
+      <span data-vi>1. Kéo thử thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Pick one of the three personalities or drag any slider. Click the live button to feel the motion; the five-frame filmstrip below updates immediately.</span>
+      <span data-vi>Chọn một trong ba tính cách hoặc kéo từng thanh. Bấm nút thật để cảm nhận nhịp; dải phim năm khung bên dưới đổi ngay lập tức.</span>
+    </p>
+
+    <div class="presets" role="group" aria-label="Button personalities">
+      <button type="button" data-preset="calm" aria-pressed="false">
+        <span data-en>Calm (Tea shop)</span>
+        <span data-vi>Điềm tĩnh (Tiệm trà)</span>
+      </button>
+      <button type="button" data-preset="playful" aria-pressed="true">
+        <span data-en>Playful (Music app)</span>
+        <span data-vi>Vui tay (Giai Điệu)</span>
+      </button>
+      <button type="button" data-preset="crisp" aria-pressed="false">
+        <span data-en>Crisp (Warehouse)</span>
+        <span data-vi>Sắc gọn (Kho vận)</span>
+      </button>
+      <button type="button" id="reset-model">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="playground-grid">
+      <div class="stage-box">
+        <div class="live-bar">
+          <button id="live-btn" class="demo-btn" type="button">
+            <span class="d-label" data-en>Complete lesson</span>
+            <span class="d-label" data-vi>Hoàn thành bài</span>
+            <span class="d-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="d-ring" aria-hidden="true"></span>
+          </button>
+          <button id="replay-one" type="button">
+            <span data-en>Replay click</span>
+            <span data-vi>Chạy lại cú bấm</span>
+          </button>
+        </div>
+
+        <div class="strip" id="play-strip" aria-hidden="true">
+          <div class="s-frame" data-p="0" style="opacity:0.42"><span class="demo-btn"><span class="d-label"><span data-en>Complete</span><span data-vi>Hoàn thành</span></span><span class="d-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d-ring"></span></span></div>
+          <span class="s-arrow">→</span>
+          <div class="s-frame" data-p="0.25" style="opacity:0.68"><span class="demo-btn"><span class="d-label"><span data-en>Complete</span><span data-vi>Hoàn thành</span></span><span class="d-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d-ring"></span></span></div>
+          <span class="s-arrow">→</span>
+          <div class="s-frame" data-p="0.5" style="opacity:0.96"><span class="demo-btn"><span class="d-label"><span data-en>Complete</span><span data-vi>Hoàn thành</span></span><span class="d-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d-ring"></span></span></div>
+          <span class="s-arrow">→</span>
+          <div class="s-frame" data-p="0.75" style="opacity:0.78"><span class="demo-btn"><span class="d-label"><span data-en>Complete</span><span data-vi>Hoàn thành</span></span><span class="d-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d-ring"></span></span></div>
+          <span class="s-arrow">→</span>
+          <div class="s-frame" data-p="1" style="opacity:1"><span class="demo-btn"><span class="d-label"><span data-en>Complete</span><span data-vi>Hoàn thành</span></span><span class="d-icon"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d-ring"></span></span></div>
+        </div>
+
+        <p class="metrics-line" id="area-readout"></p>
+
+        <div class="sliders">
+          <label class="ctrl">
+            <span><span data-en>Duration</span><span data-vi>Thời lượng</span></span>
+            <span><span class="so" id="v-dur"></span><span class="delta-tag" id="d-dur"></span></span>
+            <input id="r-dur" type="range" min="120" max="800" step="10" value="440">
+          </label>
+          <label class="ctrl">
+            <span><span data-en>Squash width (scaleX)</span><span data-vi>Độ dẹt ngang (scaleX)</span></span>
+            <span><span class="so" id="v-sqx"></span><span class="delta-tag" id="d-sqx"></span></span>
+            <input id="r-sqx" type="range" min="0.84" max="1.20" step="0.005" value="1.08">
+          </label>
+          <label class="ctrl">
+            <span><span data-en>Squash height (scaleY)</span><span data-vi>Độ dẹt dọc (scaleY)</span></span>
+            <span><span class="so" id="v-sqy"></span><span class="delta-tag" id="d-sqy"></span></span>
+            <input id="r-sqy" type="range" min="0.72" max="1.04" step="0.005" value="0.88">
+          </label>
+          <label class="ctrl">
+            <span><span data-en>Overshoot lift (translateY)</span><span data-vi>Độ vọt quá lên trên (translateY)</span></span>
+            <span><span class="so" id="v-lift"></span><span class="delta-tag" id="d-lift"></span></span>
+            <input id="r-lift" type="range" min="-14" max="0" step="1" value="-5">
+          </label>
+          <label class="ctrl">
+            <span><span data-en>Icon follow-through delay</span><span data-vi>Độ trễ biểu tượng theo sau</span></span>
+            <span><span class="so" id="v-lag"></span><span class="delta-tag" id="d-lag"></span></span>
+            <input id="r-lag" type="range" min="0" max="280" step="5" value="45">
+          </label>
+        </div>
+
+        <div class="toggles">
+          <button id="toggle-ring" type="button" aria-pressed="true">
+            <span data-en>Secondary echo ring</span>
+            <span data-vi>Vòng sáng phụ</span>
+          </button>
+          <button id="toggle-reduce" type="button" aria-pressed="false">
+            <span data-en>Simulate reduced motion</span>
+            <span data-vi>Thử chế độ giảm chuyển động</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-head">
+          <h3>
+            <span data-en>Live CSS</span>
+            <span data-vi>Mã CSS đang chạy</span>
+          </h3>
+          <button id="copy-css" type="button">
+            <span data-en>Copy CSS</span>
+            <span data-vi>Chép CSS</span>
+          </button>
+        </div>
+        <pre><code id="css-out"></code></pre>
+        <div class="ket" id="diff-summary"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Spot the 7 mistakes -->
+  <section class="san" aria-labelledby="sec-loi">
+    <h2 id="sec-loi">
+      <span data-en>2. Spot the seven motion mistakes</span>
+      <span data-vi>2. Tìm bảy lỗi chuyển động trên bản xấu</span>
+    </h2>
+    <div class="xau-toolbar">
+      <p class="phu" style="margin:0">
+        <span data-en>Click each broken area in the board below. Found: </span>
+        <span data-vi>Bấm vào từng vùng có lỗi trong bảng bên dưới. Đã tìm được: </span>
+        <strong class="so" id="loi-count">0 / 7</strong>
+      </p>
+      <div class="toggles" style="margin:0">
+        <button id="loi-hint" type="button">
+          <span data-en>Hint (highlight area)</span>
+          <span data-vi>Gợi ý khoanh vùng</span>
+        </button>
+        <button id="loi-reset" type="button">
+          <span data-en>Start over</span>
+          <span data-vi>Tìm lại</span>
+        </button>
+        <a href="ttg-4-1-muoi-hai-nguyen-tac/xau.html" target="_blank" rel="noopener">
+          <span data-en>Open full ugly page</span>
+          <span data-vi>Mở trọn tệp bản xấu</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="xau-board" data-xau>
+      <div class="xau-card">
+        <div>
+          <strong><span data-en>Moc Lan Tea Shop</span><span data-vi>Tiệm trà Mộc Lan</span></strong>
+          <p class="xau-note"><span data-en>Calm craft store</span><span data-vi>Cửa hàng thủ công, nhịp êm và thư thả</span></p>
+          <div style="margin-top:8px">
+            <button type="button" class="xau-btn xau-target" data-loi="5" id="xau-shift-btn">
+              <span data-en>Order tea box</span><span data-vi>Đặt hộp trà</span> →
+            </button>
+            <p class="xau-note" id="xau-shift-cap"><span data-en>Ships in 2 days in the city</span><span data-vi>Giao trong 2 ngày ở nội thành</span></p>
+          </div>
+        </div>
+        <div class="xau-mini-strip xau-target" data-loi="3" tabindex="0" role="button" aria-label="Moc Lan Tea Shop filmstrip">
+          <span class="xau-pill" style="opacity:0.45"><span data-en>Rest</span><span data-vi>Nghỉ</span></span>
+          <span class="xau-pill" style="transform:translateY(5px) rotate(-6deg) scale(1.14,0.8);opacity:0.75"><span data-en>Press</span><span data-vi>Nhấn</span></span>
+          <span class="xau-pill" style="transform:translateY(-9px) rotate(6deg) scale(0.92,1.14)"><span data-en>Lift</span><span data-vi>Bật</span></span>
+          <span class="xau-pill" style="opacity:0.8"><span data-en>Rest</span><span data-vi>Nghỉ</span></span>
+        </div>
+      </div>
+
+      <div class="xau-card">
+        <div>
+          <strong><span data-en>Giai Dieu Music App</span><span data-vi>Ứng dụng Giai Điệu</span></strong>
+          <p class="xau-note"><span data-en>Playful daily practice</span><span data-vi>Luyện đàn mỗi ngày, nhịp bật vui tay</span></p>
+          <div style="margin-top:8px">
+            <button type="button" class="xau-btn xau-target" data-loi="2">
+              <span data-en>Complete lesson</span><span data-vi>Hoàn thành bài</span>
+              <span style="display:inline-block;transform:translateX(8px)">→</span>
+            </button>
+            <p class="xau-note"><span data-en>Inspect the icon timing on click</span><span data-vi>Quan sát nhịp mũi tên khi bấm</span></p>
+          </div>
+        </div>
+        <div class="xau-mini-strip xau-target" data-loi="1" tabindex="0" role="button" aria-label="Giai Dieu Music App filmstrip">
+          <span class="xau-pill" style="opacity:0.45"><span data-en>Rest</span><span data-vi>Nghỉ</span></span>
+          <span class="xau-pill" style="transform:scale(0.84,0.84);opacity:0.75"><span data-en>Press</span><span data-vi>Nhấn</span></span>
+          <span class="xau-pill" style="transform:scale(1.02,1.02)"><span data-en>Return</span><span data-vi>Về</span></span>
+          <span class="xau-pill" style="opacity:0.85"><span data-en>Rest</span><span data-vi>Nghỉ</span></span>
+        </div>
+      </div>
+
+      <div class="xau-card xau-target" data-loi="4" tabindex="0" role="button" aria-label="Bac Warehouse Tool row">
+        <div>
+          <strong><span data-en>Bac Warehouse Tool</span><span data-vi>Kho Vận Bắc</span></strong>
+          <p class="xau-note"><span data-en>High-frequency order tool</span><span data-vi>Công cụ xử lý đơn liên tục</span></p>
+          <div style="margin-top:8px">
+            <span class="xau-btn"><span data-en>Confirm order</span><span data-vi>Xác nhận đơn</span></span>
+          </div>
+        </div>
+        <div class="xau-mini-strip">
+          <span class="xau-pill" style="opacity:0.45">0 ms</span>
+          <span class="xau-pill" style="transform:translateY(4px) scale(0.93);opacity:0.7">300 ms</span>
+          <span class="xau-pill" style="transform:translateY(-4px) scale(1.04);opacity:0.9">650 ms</span>
+          <span class="xau-pill">900 ms</span>
+        </div>
+      </div>
+
+      <div class="xau-bottom">
+        <div class="xau-card xau-target" style="grid-template-columns:minmax(0,1fr)" data-loi="6" tabindex="0" role="button" aria-label="Frequent utility action card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+            <div>
+              <strong><span data-en>Frequent utility action</span><span data-vi>Tác vụ lặp lại hằng ngày</span></strong>
+              <p class="xau-note"><span data-en>Clicked 50 times a session</span><span data-vi>Bấm năm chục lần mỗi buổi</span></p>
+            </div>
+            <span class="xau-btn quiet"><span data-en>Save draft</span><span data-vi>Lưu nháp</span></span>
+          </div>
+          <div class="xau-mini-strip">
+            <span class="xau-pill quiet" style="opacity:0.5"><span data-en>Rest</span><span data-vi>Nghỉ</span></span>
+            <span class="xau-pill quiet ringed" style="transform:translateY(5px) rotate(-5deg)"><span data-en>Press</span><span data-vi>Nhấn</span></span>
+            <span class="xau-pill quiet ringed" style="transform:translateY(-8px) rotate(5deg)"><span data-en>Lift</span><span data-vi>Bật</span></span>
+          </div>
+        </div>
+
+        <div class="xau-card xau-target" style="grid-template-columns:minmax(0,1fr)" data-loi="7" tabindex="0" role="button" aria-label="Reduced motion and keyboard card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+            <div>
+              <strong><span data-en>Reduced motion &amp; keyboard</span><span data-vi>Giảm chuyển động &amp; phím Tab</span></strong>
+              <p class="xau-note"><span data-en>Clear feedback without moving</span><span data-vi>Vẫn phản hồi rõ ràng mà không di chuyển</span></p>
+            </div>
+            <span class="xau-btn"><span data-en>Save</span><span data-vi>Lưu bài</span></span>
+          </div>
+          <div class="xau-mini-strip">
+            <span class="xau-pill" style="opacity:0.5"><span data-en>Rest</span><span data-vi>Nghỉ</span></span>
+            <span class="xau-pill ringed" style="transform:translateY(5px) rotate(-5deg)"><span data-en>Press</span><span data-vi>Nhấn</span></span>
+            <span class="xau-pill ringed" style="transform:translateY(-8px) rotate(5deg)"><span data-en>Lift</span><span data-vi>Bật</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xau-feedback-list" id="loi-log" aria-live="polite"></div>
+  </section>
+
+  <!-- Section 3: Self-grader & Overlay -->
+  <section class="san" aria-labelledby="sec-cham">
+    <h2 id="sec-cham">
+      <span data-en>3. Grade your code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. It runs inside an isolated sandbox (scripts allowed, no same-origin access) with a 3-second timeout, measures your real CSS rules and computed styles, and checks seven criteria.</span>
+      <span data-vi>Dán toàn bộ tệp HTML bạn tự gõ vào ô dưới. Mã chạy trong khung cách ly (có giờ hết hạn 3 giây), đo trực tiếp các luật CSS và giá trị tính toán thật của trình duyệt rồi chấm bảy tiêu chí.</span>
+    </p>
+
+    <label for="code-input" class="sr-only">
+      <span data-en>Your HTML and CSS code</span>
+      <span data-vi>Mã HTML và CSS của bạn</span>
+    </label>
+    <textarea id="code-input" class="code-in" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+    <div class="grade-actions">
+      <button id="run-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="paste-good" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div id="grade-summary" class="ket" style="display:none" aria-live="polite"></div>
+    <div id="grade-list" class="grade-list"></div>
+
+    <iframe id="cham-frame" sandbox="allow-scripts" title="Sandbox grader"></iframe>
+
+    <h3>
+      <span data-en>Visual overlay: your file on top of the model</span>
+      <span data-vi>Chồng hình: bản của bạn đặt lên trên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="min-width:min(240px,100%)">
+        <span><span data-en>Your layer opacity: </span><span data-vi>Độ đậm lớp của bạn: </span><span class="so" id="ov-val">50 %</span></span>
+        <input id="ov-range" type="range" min="0" max="100" step="5" value="50">
+      </label>
+      <a href="ttg-4-1-muoi-hai-nguyen-tac/mau.html" target="_blank" rel="noopener">
+        <span data-en>Open model in new tab</span>
+        <span data-vi>Mở mẫu ở thẻ mới</span>
+      </a>
+    </div>
+    <div class="overlay-wrap">
+      <iframe id="ov-model" src="ttg-4-1-muoi-hai-nguyen-tac/mau.html" title="Model preview"></iframe>
+      <iframe id="ov-user" sandbox="allow-scripts" title="Your code overlay" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- Section 1: Sliders & live filmstrip ---------- */
+  const PRESETS = {
+    calm: {
+      dur: 360, sqx: 0.985, sqy: 0.985, dip: 2, pDip: 28,
+      lift: -2, stx: 1.015, sty: 1.015, pLift: 62, settle: null,
+      lag: 30, ring: true,
+      iconFrames: [[55, 3]],
+      en: 'Order tea box', vi: 'Đặt hộp trà', sEn: 'Order', sVi: 'Đặt trà'
+    },
+    playful: {
+      dur: 440, sqx: 1.08, sqy: 0.88, dip: 4, pDip: 24,
+      lift: -5, stx: 0.95, sty: 1.07, pLift: 52,
+      settle: { p: 78, y: 1, sx: 1.01, sy: 0.99 },
+      lag: 45, ring: true,
+      iconFrames: [[24, -3], [58, 5], [82, -1]],
+      en: 'Complete lesson', vi: 'Hoàn thành bài', sEn: 'Complete', sVi: 'Hoàn thành'
+    },
+    crisp: {
+      dur: 180, sqx: 0.97, sqy: 0.97, dip: 2, pDip: 25,
+      lift: 0, stx: 1, sty: 1, pLift: 55, settle: null,
+      lag: 20, ring: false,
+      iconFrames: [[30, 2], [60, 0]],
+      en: 'Confirm order', vi: 'Xác nhận đơn', sEn: 'Confirm', sVi: 'Xác nhận'
+    }
+  };
+
+  let curPreset = 'playful';
+  const state = { ...PRESETS.playful, reduced: false };
+  let playTimer = null;
+
+  const rDur = $('#r-dur'), rSqx = $('#r-sqx'), rSqy = $('#r-sqy'), rLift = $('#r-lift'), rLag = $('#r-lag');
+  const liveBtn = $('#live-btn');
+  const dynStyle = $('#dyn-kf');
+
+  const fmtScale = (n) => {
+    const d = Math.abs(Math.round(n * 100) - n * 100) > 0.01 ? 3 : 2;
+    return fmt(n, d);
+  };
+  const cssScale = (sx, sy) => {
+    const a = Number(sx.toFixed(3));
+    const b = Number(sy.toFixed(3));
+    return Math.abs(a - b) < 0.0005 ? `scale(${a})` : `scale(${a}, ${b})`;
+  };
+
+  function deltaText(cur, base, unit, dec = 0) {
+    const diff = Number((cur - base).toFixed(dec));
+    if (Math.abs(diff) < 0.0001) return { txt: t('(matches model)', '(khớp mẫu)'), lech: false };
+    const sign = diff > 0 ? '+' : '';
+    const d = dec === 3 && Math.abs(Math.round(diff * 100) - diff * 100) < 0.01 ? 2 : dec;
+    return { txt: `(${sign}${fmt(diff, d)}${unit})`, lech: true };
+  }
+
+  function updateLab() {
+    const base = PRESETS[curPreset];
+    $('#v-dur').textContent = `${state.dur} ms`;
+    $('#v-sqx').textContent = fmtScale(state.sqx);
+    $('#v-sqy').textContent = fmtScale(state.sqy);
+    $('#v-lift').textContent = `${state.lift} px`;
+    $('#v-lag').textContent = `${state.lag} ms`;
+
+    const checks = [
+      ['#d-dur', deltaText(state.dur, base.dur, ' ms', 0)],
+      ['#d-sqx', deltaText(state.sqx, base.sqx, '', 3)],
+      ['#d-sqy', deltaText(state.sqy, base.sqy, '', 3)],
+      ['#d-lift', deltaText(state.lift, base.lift, ' px', 0)],
+      ['#d-lag', deltaText(state.lag, base.lag, ' ms', 0)]
+    ];
+    let diffCount = 0;
+    checks.forEach(([sel, info]) => {
+      const el = $(sel);
+      el.textContent = info.txt;
+      el.className = 'delta-tag' + (info.lech ? ' lech' : '');
+      if (info.lech) diffCount++;
+    });
+    if (state.ring !== base.ring) diffCount++;
+
+    const dx = state.sqx - base.sqx;
+    const dy = state.sqy - base.sqy;
+    const stx = Math.abs(dx) < 0.0005 ? base.stx : Number(Math.max(0.90, Math.min(1.06, base.stx - dx * 0.65)).toFixed(3));
+    const sty = Math.abs(dy) < 0.0005 ? base.sty : Number(Math.max(0.95, Math.min(1.12, base.sty - dy * 0.65)).toFixed(3));
+    const dip = base.dip;
+    const area = state.sqx * state.sqy;
+
+    $('#area-readout').textContent = t(
+      `Squash area ratio: ${fmt(area, 2)}x (${fmt((area - 1) * 100, 1)}% vs rest). Ideal rubbery squash stays close to 1.00x.`,
+      `Tỉ lệ diện tích lúc dẹt: ${fmt(area, 2)} lần (${fmt((area - 1) * 100, 1)} % so với lúc nghỉ). Dẹt giữ thể tích (trên màn hình là diện tích) tốt khi số này gần 1,00.`
+    );
+
+    const restScale = curPreset === 'playful' ? 'scale(1, 1)' : 'scale(1)';
+    const dipScale = curPreset === 'playful' ? `scale(${Number(state.sqx.toFixed(3))}, ${Number(state.sqy.toFixed(3))})` : cssScale(state.sqx, state.sqy);
+    const liftScale = curPreset === 'playful' ? `scale(${Number(stx.toFixed(3))}, ${Number(sty.toFixed(3))})` : cssScale(stx, sty);
+    const settleLine = base.settle
+      ? `\n  ${base.settle.p}% { transform: translateY(${state.lift === 0 ? 0 : base.settle.y}px) scale(${base.settle.sx}, ${base.settle.sy}); }`
+      : '';
+    const iconLines = base.iconFrames.map(([p, x]) => `  ${p}% { transform: translateX(${x === 0 ? '0' : x + 'px'}); }`).join('\n');
+
+    const kfCss = state.reduced
+      ? `@media all {
+  #live-btn.is-playing, #play-strip .demo-btn,
+  #live-btn.is-playing .d-icon, #play-strip .d-icon,
+  #live-btn.is-playing .d-ring, #play-strip .d-ring { animation: none; }
+  #live-btn.is-playing, #play-strip .s-frame[data-p="0.25"] .demo-btn, #play-strip .s-frame[data-p="0.5"] .demo-btn { filter: brightness(0.82); }
+}`
+      : `@keyframes lab-press {
+  0% { transform: translateY(0) ${restScale}; }
+  ${base.pDip}% { transform: translateY(${dip}px) ${dipScale}; }
+  ${base.pLift}% { transform: translateY(${state.lift === 0 ? '0' : state.lift + 'px'}) ${liftScale}; }${settleLine}
+  100% { transform: translateY(0) ${restScale}; }
+}
+@keyframes lab-icon {
+  0% { transform: translateX(0); }
+${iconLines}
+  100% { transform: translateX(0); }
+}
+@keyframes lab-ring {
+  0% { transform: scale(1); opacity: 0; }
+  24% { transform: scale(1); opacity: ${state.ring ? 0.55 : 0}; }
+  100% { transform: scale(1.16, 1.42); opacity: 0; }
+}
+#live-btn.is-playing, #play-strip .demo-btn { animation: lab-press ${state.dur}ms ease-out both; }
+#live-btn.is-playing .d-icon, #play-strip .d-icon { animation: lab-icon ${state.dur}ms ease-out ${state.lag}ms both; }
+#live-btn.is-playing .d-ring, #play-strip .d-ring { animation: lab-ring ${state.dur}ms ease-out both; }`;
+
+    dynStyle.textContent = kfCss;
+
+    $$('#play-strip .s-frame').forEach((fr) => {
+      const p = Number(fr.dataset.p);
+      const b = $('.demo-btn', fr);
+      const ic = $('.d-icon', fr);
+      const rg = $('.d-ring', fr);
+      b.style.animationPlayState = 'paused';
+      b.style.animationDelay = `${Math.round(-state.dur * p)}ms`;
+      ic.style.animationPlayState = 'paused';
+      ic.style.animationDelay = `${Math.round(-state.dur * p + state.lag)}ms`;
+      rg.style.animationPlayState = 'paused';
+      rg.style.animationDelay = `${Math.round(-state.dur * p)}ms`;
+    });
+
+    const kfName = curPreset === 'playful' ? 'btn-press' : curPreset === 'calm' ? 'btn-calm' : 'btn-crisp';
+    const snippet = state.reduced
+      ? `@media (prefers-reduced-motion: reduce) {\n  .btn, .btn-icon, .btn-ring { animation: none; }\n  .btn:hover { transform: none; }\n  .btn.is-playing { background-color: var(--accent-active); }\n  .btn-quiet.is-playing { transform: none; background-color: var(--quiet-hover); }\n}`
+      : `.btn {\n  --dur: ${state.dur}ms;\n  transform-origin: center bottom;\n}\n.btn-icon { --lag: ${state.lag}ms; }\n\n@keyframes ${kfName} {\n  0% { transform: translateY(0) ${restScale}; }\n  ${base.pDip}% { transform: translateY(${dip}px) ${dipScale}; }\n  ${base.pLift}% { transform: translateY(${state.lift === 0 ? '0' : state.lift + 'px'}) ${liftScale}; }${settleLine}\n  100% { transform: translateY(0) ${restScale}; }\n}\n/* Secondary ring: ${state.ring ? 'on' : 'off'} */`;
+    $('#css-out').textContent = snippet;
+
+    const sumEl = $('#diff-summary');
+    if (diffCount === 0 && !state.reduced) {
+      sumEl.className = 'ket';
+      sumEl.textContent = t('All sliders match this personality model.', 'Mọi thông số đang khớp đúng với mẫu của tính cách này.');
+    } else if (state.reduced) {
+      sumEl.className = 'ket luu-y';
+      sumEl.textContent = t('Reduced-motion preview is on: bounce is off and click feedback uses a calm color shift.', 'Đang bật thử chế độ giảm chuyển động: tắt bật nảy và giữ phản hồi bằng đổi sắc nút.');
+    } else {
+      sumEl.className = 'ket luu-y';
+      sumEl.textContent = t(`${diffCount} setting(s) differ from the model. Click "Reset to model" to snap back.`, `Có ${diffCount} thông số đang lệch mẫu. Bấm "Về mẫu" để đưa về chuẩn.`);
+    }
+
+    const pObj = PRESETS[curPreset];
+    $$('#live-btn .d-label[data-en]').forEach((el) => (el.textContent = pObj.en));
+    $$('#live-btn .d-label[data-vi]').forEach((el) => (el.textContent = pObj.vi));
+    $$('#play-strip .d-label [data-en]').forEach((el) => (el.textContent = pObj.sEn));
+    $$('#play-strip .d-label [data-vi]').forEach((el) => (el.textContent = pObj.sVi));
+  }
+
+  function triggerLive() {
+    clearTimeout(playTimer);
+    liveBtn.classList.remove('is-playing');
+    void liveBtn.offsetWidth;
+    liveBtn.classList.add('is-playing');
+    const ms = state.reduced ? 180 : state.dur + state.lag + 100;
+    playTimer = setTimeout(() => liveBtn.classList.remove('is-playing'), ms);
+  }
+
+  function applyPreset(name) {
+    curPreset = name;
+    const p = PRESETS[name];
+    state.dur = p.dur; state.sqx = p.sqx; state.sqy = p.sqy; state.lift = p.lift; state.lag = p.lag; state.ring = p.ring;
+    rDur.value = p.dur; rSqx.value = p.sqx; rSqy.value = p.sqy; rLift.value = p.lift; rLag.value = p.lag;
+    $$('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === name)));
+    $('#toggle-ring').setAttribute('aria-pressed', String(state.ring));
+    updateLab();
+  }
+
+  $$('[data-preset]').forEach((b) => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+  $('#reset-model').addEventListener('click', () => { state.reduced = false; $('#toggle-reduce').setAttribute('aria-pressed', 'false'); applyPreset(curPreset); });
+  rDur.addEventListener('input', () => { state.dur = Number(rDur.value); updateLab(); });
+  rSqx.addEventListener('input', () => { state.sqx = Number(rSqx.value); updateLab(); });
+  rSqy.addEventListener('input', () => { state.sqy = Number(rSqy.value); updateLab(); });
+  rLift.addEventListener('input', () => { state.lift = Number(rLift.value); updateLab(); });
+  rLag.addEventListener('input', () => { state.lag = Number(rLag.value); updateLab(); });
+  $('#toggle-ring').addEventListener('click', (e) => {
+    state.ring = !state.ring;
+    e.currentTarget.setAttribute('aria-pressed', String(state.ring));
+    updateLab();
+  });
+  $('#toggle-reduce').addEventListener('click', (e) => {
+    state.reduced = !state.reduced;
+    e.currentTarget.setAttribute('aria-pressed', String(state.reduced));
+    updateLab();
+  });
+  liveBtn.addEventListener('click', triggerLive);
+  $('#replay-one').addEventListener('click', triggerLive);
+  $('#copy-css').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#css-out').textContent); } catch {}
+  });
+
+  /* ---------- Section 2: Spot 7 mistakes ---------- */
+  const BUGS = {
+    1: {
+      en: ['Uniform shrink with centered origin', 'Scaling both axes to 0.84 shrinks area by 29% and pulls the button away from the cursor.', 'Anchor transform-origin to center bottom and widen horizontally while flattening vertically (1.08, 0.88).'],
+      vi: ['Co đều hai chiều với tâm ở giữa', 'Thu cả ngang lẫn dọc về 0,84 làm hụt 29 % diện tích, nút trông như tụt ra xa con trỏ.', 'Đặt transform-origin: center bottom và cho dẹt ngang trong lúc hạ thấp (1,08 và 0,88).']
+    },
+    2: {
+      en: ['Follow-through delay too long (280 ms)', 'The arrow only starts while the button body is already settling back and peaks after the body has stopped, reading as UI lag.', 'Keep icon follow-through around 30 to 60 ms so it overlaps the main press.'],
+      vi: ['Độ trễ biểu tượng quá lâu (280 ms)', 'Mũi tên chỉ bắt đầu khi thân nút đang bật về và vươn xa nhất lúc thân đã đứng yên, mắt đọc thành độ trễ giật cục thay vì quán tính.', 'Giữ độ trễ biểu tượng khoảng 30 tới 60 ms để chồng nhịp với thân nút.']
+    },
+    3: {
+      en: ['Wrong personality: cartoon tilt on a calm brand', 'Rotating 6 degrees and leaping 13 px fights the quiet tone of an artisan tea shop.', 'Remove rotation, cut vertical travel to 2 px, and smooth the motion over 360 ms.'] ,
+      vi: ['Lệch tính cách: xoay nghiêng và bật quá cao ở tiệm trà', 'Nghiêng 6 độ và nhảy 13 px phá vỡ cảm giác thư thả của thương hiệu thủ công.', 'Bỏ xoay, giảm độ nhích xuống 2 px và giữ nhịp êm khoảng 360 ms.']
+    },
+    4: {
+      en: ['Sluggish 900 ms confirmation in a daily tool', 'Waiting nearly a second on every order click feels broken when repeated hundreds of times.', 'Drop duration to 140–200 ms with zero overshoot so work stays snappy.'],
+      vi: ['Nút xác nhận kho vận chạy lê thê 900 ms', 'Chờ gần một giây cho mỗi cú bấm lặp lại hàng trăm lần khiến người dùng tưởng hệ thống treo.', 'Rút thời lượng xuống 140–200 ms và bỏ hoàn toàn đoạn vọt quá.']
+    },
+    5: {
+      en: ['Animating margin-top shifts neighboring layout', 'Changing margin-top pushes the caption underneath on every hover and click, triggering layout work.', 'Move the button with transform: translateY(...) so surrounding text stays rock-steady.'],
+      vi: ['Dùng margin-top để dịch nút làm nhảy dòng bên dưới', 'Đổi margin-top đẩy dòng chữ giao hàng nhảy lên xuống mỗi lần rê chuột và buộc trình duyệt tính lại bố cục.', 'Đổi sang transform: translateY(...) để chữ xung quanh đứng yên hoàn toàn.']
+    },
+    6: {
+      en: ['Over-animated routine utility button', 'A "Save draft" button clicked 50 times a session steals focus when it bounces and flashes a ring.', 'Strip the keyframes and echo ring on .btn-quiet; keep a crisp 110 ms 1 px press.'],
+      vi: ['Nút phụ lặp lại vẫn nảy mạnh và bung vòng sáng', 'Nút "Lưu nháp" bấm hàng chục lần mà nhảy tưng bừng sẽ gây mệt mắt và tranh chỗ với nút chính.', 'Tắt hoạt hình nảy và ẩn vòng sáng trên .btn-quiet, chỉ giữ cú ấn 1 px trong 110 ms.']
+    },
+    7: {
+      en: ['Missing focus outline and reduced-motion guard', 'Removing outline blinds keyboard users, and bouncing in reduced-motion mode causes discomfort.', 'Keep a 3 px :focus-visible outline and replace motion with a calm color shift in @media (prefers-reduced-motion: reduce).'],
+      vi: ['Xoá vòng chọn bàn phím và bỏ quên chế độ giảm chuyển động', 'Đặt outline: none làm người dùng phím Tab mất dấu, còn giữ bật nảy khi tắt hiệu ứng động gây khó chịu.', 'Giữ viền :focus-visible dày 3 px và đổi sang phản hồi đổi màu trong @media (prefers-reduced-motion: reduce).']
+    }
+  };
+
+  const found = new Set();
+  function renderFound() {
+    $('#loi-count').textContent = `${found.size} / 7`;
+    const log = $('#loi-log');
+    log.innerHTML = '';
+    [...found].sort((a, b) => a - b).forEach((id) => {
+      const [name, why, fix] = window.UX.lang === 'vi' ? BUGS[id].vi : BUGS[id].en;
+      const div = document.createElement('div');
+      div.className = 'ket';
+      div.innerHTML = `<strong>#${id} · ${name}</strong><br>${why} <em>${t('Fix:', 'Cách sửa:')}</em> ${fix}`;
+      log.appendChild(div);
+    });
+  }
+
+  function markBug(el) {
+    const id = Number(el.dataset.loi);
+    if (!id) return;
+    if (id === 5) {
+      const cap = $('#xau-shift-cap');
+      cap.style.transform = 'translateY(8px)';
+      setTimeout(() => { cap.style.transform = ''; }, 300);
+    }
+    el.classList.remove('hinted');
+    el.classList.add('found');
+    found.add(id);
+    renderFound();
+  }
+
+  $$('[data-xau] [data-loi]').forEach((el) => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); markBug(el); });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); markBug(el); }
+    });
+  });
+
+  $('#loi-hint').addEventListener('click', () => {
+    $$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('hinted'));
+    const next = $$('[data-xau] [data-loi]').find((el) => !found.has(Number(el.dataset.loi)));
+    if (next) {
+      next.classList.add('hinted');
+      next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  $('#loi-reset').addEventListener('click', () => {
+    found.clear();
+    $$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('found', 'hinted'));
+    renderFound();
+  });
+
+  /* ---------- Section 3: Sandboxed srcdoc Auto-grader ---------- */
+  const gradeFrame = $('#cham-frame');
+  const ovModel = $('#ov-model');
+  const ovUser = $('#ov-user');
+  const codeInput = $('#code-input');
+  let activeToken = null;
+  let gradeTimeout = null;
+
+  async function loadSample(file) {
+    for (const path of [`ttg-4-1-muoi-hai-nguyen-tac/${file}`, `tep/${file}`]) {
+      try {
+        const res = await fetch(path);
+        if (res.ok) return await res.text();
+      } catch {}
+    }
+    return null;
+  }
+
+  // Fallback check for overlay model iframe when opened locally beside tep/
+  loadSample('mau.html').then((html) => {
+    if (html && location.protocol !== 'file:') {
+      fetch('ttg-4-1-muoi-hai-nguyen-tac/mau.html').then((r) => {
+        if (!r.ok) ovModel.src = 'tep/mau.html';
+      }).catch(() => { ovModel.src = 'tep/mau.html'; });
+    }
+  });
+
+  $('#paste-good').addEventListener('click', async () => {
+    const txt = await loadSample('loi-giai.html');
+    if (txt) { codeInput.value = txt; runGrader(); }
+  });
+
+  $('#paste-bad').addEventListener('click', async () => {
+    const txt = await loadSample('xau.html');
+    if (txt) { codeInput.value = txt; runGrader(); }
+  });
+
+  function buildProbe(token) {
+    return `<script>(function(){
+  try {
+    var out = {
+      hasBtn: false, originYRatio: 0, btnTransMs: 0,
+      hasPlayKf: false, kfAnimatesLayout: false, hasSquash: false, hasOvershoot: false,
+      iconAnim: '', iconLagMs: -1, ringAnim: '', ringAnimatesTransformAndOpacity: false,
+      durCalm: 0, durPlay: 0, durCrisp: 0, nameCalm: '', namePlay: '', nameCrisp: '', crispRingOff: false,
+      quietAnim: '', quietRingHidden: false, quietHasPress: false, quietPressY: 0, quietTransMs: 999,
+      hasFocusVisible: false, focusVisibleNone: false,
+      hasReducedMedia: false, reducedStopsAnim: false
+    };
+    var toMs = function(v) {
+      if (!v) return 0;
+      var m = String(v).match(/([\\d.]+)\\s*(ms|s)/i);
+      if (!m) return parseFloat(v) || 0;
+      return m[2].toLowerCase() === 's' ? parseFloat(m[1]) * 1000 : parseFloat(m[1]);
+    };
+    var parseMatrix = function(mStr) {
+      if (!mStr || mStr === 'none') return { sx: 1, sy: 1, ty: 0 };
+      var m2 = mStr.match(/^matrix\\(([^)]+)\\)$/);
+      if (m2) {
+        var v = m2[1].split(',').map(parseFloat);
+        return { sx: Math.hypot(v[0], v[1]), sy: Math.hypot(v[2], v[3]), ty: v[5] };
+      }
+      var m3 = mStr.match(/^matrix3d\\(([^)]+)\\)$/);
+      if (m3) {
+        var u = m3[1].split(',').map(parseFloat);
+        return { sx: Math.hypot(u[0], u[1], u[2]), sy: Math.hypot(u[4], u[5], u[6]), ty: u[13] };
+      }
+      return { sx: 1, sy: 1, ty: 0 };
+    };
+    var safeMatches = function(el, sel) {
+      if (!el || !sel) return false;
+      try { return el.matches(sel); } catch (e) { return false; }
+    };
+
+    var btn = document.querySelector('.mood-playful button.btn') || document.querySelector('button.btn') || document.querySelector('.btn');
+    var stripPlayBtn = document.querySelector('.mood-playful .strip .btn') || document.querySelector('.strip .btn');
+    if (btn) btn.classList.add('is-playing');
+
+    var kfMap = {};
+    var kfRules = {};
+    var reducedMediaRules = [];
+    var scanRules = function(rules, inReduced) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.type === 4) {
+          var cond = (r.conditionText || (r.media && r.media.mediaText) || '');
+          var isRed = /prefers-reduced-motion\\s*:\\s*reduce/i.test(cond);
+          if (isRed) {
+            out.hasReducedMedia = true;
+            reducedMediaRules.push(r);
+          }
+          scanRules(r.cssRules || [], inReduced || isRed);
+        } else if (r.type === 7) {
+          var frames = [];
+          for (var j = 0; j < r.cssRules.length; j++) frames.push(r.cssRules[j].cssText);
+          kfMap[r.name] = frames.join(' ');
+          kfRules[r.name] = r;
+        } else if (r.type === 1) {
+          var sel = r.selectorText || '';
+          var st = r.style;
+          var txt = st ? st.cssText : '';
+          if (inReduced && st) {
+            var an = (st.animationName || '').trim();
+            var stopsAnim = an !== '' && an.split(',').every(function(x) { return x.trim().toLowerCase() === 'none'; });
+            if (stopsAnim) {
+              var parts = sel.split(',');
+              for (var k = 0; k < parts.length; k++) {
+                var p = parts[k].trim();
+                if (safeMatches(btn, p) || safeMatches(stripPlayBtn, p)) {
+                  out.reducedStopsAnim = true;
+                  break;
+                }
+              }
+            }
+          }
+          if (!inReduced && /:focus-visible/i.test(sel) && st && (st.outlineStyle || st.outlineWidth || /outline/i.test(txt))) {
+            var fParts = sel.split(',');
+            var matchesBtn = false;
+            for (var f = 0; f < fParts.length; f++) {
+              if (!/:focus-visible/i.test(fParts[f])) continue;
+              var baseSel = fParts[f].replace(/:focus-visible/gi, '').trim() || '*';
+              if (safeMatches(btn, baseSel)) { matchesBtn = true; break; }
+            }
+            if (matchesBtn) {
+              var isOff = st.outlineStyle === 'none' || st.outlineWidth === '0px' || /outline\\s*:\\s*(none|0(?:px)?)/i.test(txt);
+              if (isOff) { out.focusVisibleNone = true; out.hasFocusVisible = false; }
+              else { out.hasFocusVisible = true; out.focusVisibleNone = false; }
+            }
+          }
+        }
+      }
+    };
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      try { scanRules(document.styleSheets[s].cssRules || [], false); } catch(e) {}
+    }
+    if (btn) btn.classList.remove('is-playing');
+
+    /* Disable prefers-reduced-motion media blocks before measuring live animations */
+    for (var rm = 0; rm < reducedMediaRules.length; rm++) {
+      try { reducedMediaRules[rm].media.mediaText = 'not all'; } catch(e) {}
+    }
+
+    if (btn) {
+      out.hasBtn = true;
+      var cs = getComputedStyle(btn);
+      var rect = btn.getBoundingClientRect();
+      var oParts = (cs.transformOrigin || '0px 0px').split(' ');
+      var oy = parseFloat(oParts[1] || '0');
+      out.originYRatio = rect.height > 0 ? oy / rect.height : 0;
+      out.btnTransMs = toMs(cs.transitionDuration);
+    }
+
+    var measureMood = function(sel) {
+      var el = document.querySelector(sel + ' .strip .btn') || document.querySelector(sel + ' .btn');
+      if (!el) return { dur: 0, name: '' };
+      var cs = getComputedStyle(el);
+      var dur = toMs(cs.animationDuration) || toMs(cs.getPropertyValue('--dur'));
+      var name = (cs.animationName || '').split(',')[0].trim();
+      return { dur: dur, name: name };
+    };
+    var mCalm = measureMood('.mood-calm');
+    var mPlay = measureMood('.mood-playful');
+    var mCrisp = measureMood('.mood-crisp');
+    out.durCalm = mCalm.dur; out.nameCalm = mCalm.name;
+    out.durPlay = mPlay.dur; out.namePlay = mPlay.name;
+    out.durCrisp = mCrisp.dur; out.nameCrisp = mCrisp.name;
+
+    var crispRing = document.querySelector('.mood-crisp .demo .btn-ring') || document.querySelector('.mood-crisp .btn-ring');
+    if (crispRing) {
+      var crBtn = crispRing.closest('.btn');
+      if (crBtn) crBtn.classList.add('is-playing');
+      var crCs = getComputedStyle(crispRing);
+      var crName = (crCs.animationName || '').split(',')[0].trim();
+      out.crispRingOff = crName === 'none' || crCs.display === 'none';
+      if (crBtn) crBtn.classList.remove('is-playing');
+    }
+
+    var playKfRule = (mPlay.name && mPlay.name !== 'none') ? kfRules[mPlay.name] : null;
+    if (playKfRule) {
+      out.hasPlayKf = true;
+      var dummy = document.createElement('div');
+      dummy.style.cssText = 'position:fixed;left:-9999px;top:0;width:160px;height:44px;visibility:hidden;';
+      document.body.appendChild(dummy);
+      for (var kfIdx = 0; kfIdx < playKfRule.cssRules.length; kfIdx++) {
+        var kf = playKfRule.cssRules[kfIdx];
+        if (/\\b(margin|padding|width|height|top|left)\\s*:/i.test(kf.cssText)) out.kfAnimatesLayout = true;
+        if (kf.style && kf.style.transform) {
+          dummy.style.transform = kf.style.transform;
+          var mx = parseMatrix(getComputedStyle(dummy).transform);
+          if (mx.sx > 1.01 && mx.sy < 0.98) out.hasSquash = true;
+          if (mx.ty < -1) out.hasOvershoot = true;
+        }
+      }
+      dummy.remove();
+    }
+
+    var ic = document.querySelector('.mood-playful .demo .btn-icon') || document.querySelector('.mood-playful .btn-icon') || document.querySelector('.btn-icon');
+    if (ic) {
+      var pBtn = ic.closest('.btn');
+      if (pBtn) pBtn.classList.add('is-playing');
+      var ics = getComputedStyle(ic);
+      out.iconAnim = (ics.animationName || '').split(',')[0].trim();
+      out.iconLagMs = toMs(ics.animationDelay) || toMs(ics.getPropertyValue('--lag'));
+      if (pBtn) pBtn.classList.remove('is-playing');
+    }
+
+    var rg = document.querySelector('.mood-playful .demo .btn-ring') || document.querySelector('.mood-playful .btn-ring') || document.querySelector('.btn-ring');
+    if (rg) {
+      var rBtn = rg.closest('.btn');
+      if (rBtn) rBtn.classList.add('is-playing');
+      var rcs = getComputedStyle(rg);
+      out.ringAnim = (rcs.animationName || '').split(',')[0].trim();
+      var rBody = kfMap[out.ringAnim] || '';
+      out.ringAnimatesTransformAndOpacity = /transform\\s*:/i.test(rBody) && /opacity\\s*:/i.test(rBody);
+      if (rBtn) rBtn.classList.remove('is-playing');
+    }
+
+    var qb = document.querySelector('.btn-quiet');
+    if (qb) {
+      var qBase = getComputedStyle(qb);
+      out.quietTransMs = toMs(qBase.transitionDuration);
+      qb.style.transition = 'none';
+      qb.classList.add('is-playing');
+      void qb.offsetWidth;
+      var qcs = getComputedStyle(qb);
+      out.quietAnim = (qcs.animationName || '').split(',')[0].trim();
+      var qmx = parseMatrix(qcs.transform);
+      out.quietPressY = qmx.ty;
+      out.quietHasPress = qmx.ty >= 0.5 && qmx.ty <= 3;
+      var qrg = qb.querySelector('.btn-ring');
+      if (qrg) {
+        var qrcs = getComputedStyle(qrg);
+        out.quietRingHidden = qrcs.display === 'none';
+      }
+      qb.classList.remove('is-playing');
+      qb.style.transition = '';
+    }
+
+    window.parent.postMessage({ type: 'ttg41-grade', token: ${JSON.stringify(token)}, data: out }, '*');
+  } catch (err) {
+    window.parent.postMessage({ type: 'ttg41-grade', token: ${JSON.stringify(token)}, error: String(err) }, '*');
+  }
+})();<\/script>`;
+  }
+
+  function renderGrade(d) {
+    const checks = [
+      {
+        ok: d.hasBtn && d.originYRatio >= 0.8 && d.btnTransMs >= 100 && d.btnTransMs <= 240,
+        en: ['Step 1: bottom anchor & hover transition', `Measured originY = ${fmt(d.originYRatio * 100, 0)}%, transition = ${Math.round(d.btnTransMs)} ms. Needs originY ≥ 80% (center bottom) and transition 100–240 ms on .btn.`],
+        vi: ['Bước 1: tâm ở cạnh đáy & chuyển cảnh rê chuột', `Đo được tâm dọc = ${fmt(d.originYRatio * 100, 0)} %, transition = ${Math.round(d.btnTransMs)} ms. Cần tâm dọc ≥ 80 % (center bottom) và transition 100–240 ms trên .btn.`]
+      },
+      {
+        ok: d.hasPlayKf && !d.kfAnimatesLayout && d.hasSquash && d.hasOvershoot,
+        en: ['Step 1: volume-preserving squash & upward overshoot', `Squash wide+flat: ${d.hasSquash ? 'yes' : 'no'}, upward overshoot (< -1 px): ${d.hasOvershoot ? 'yes' : 'no'}, layout props animated: ${d.kfAnimatesLayout ? 'yes (avoid)' : 'no'}. Edit @keyframes btn-press.`],
+        vi: ['Bước 1: dẹt ngang giữ diện tích và vọt quá', `Dẹt ngang hạ thấp: ${d.hasSquash ? 'có' : 'chưa'}, vọt quá lên trên (< -1 px): ${d.hasOvershoot ? 'có' : 'chưa'}, động thuộc tính bố cục: ${d.kfAnimatesLayout ? 'có (cần bỏ)' : 'không'}. Kiểm tra @keyframes btn-press.`]
+      },
+      {
+        ok: d.iconAnim && d.iconAnim !== 'none' && d.iconLagMs >= 20 && d.iconLagMs <= 90 && d.ringAnim && d.ringAnim !== 'none' && d.ringAnimatesTransformAndOpacity,
+        en: ['Step 2: icon follow-through (20–90 ms) & echo ring', `Measured icon delay = ${Math.round(d.iconLagMs)} ms, icon anim = ${d.iconAnim || 'none'}, ring = ${d.ringAnim || 'none'}. Keep delay 20–90 ms on .btn-icon and transform+opacity on .btn-ring.`],
+        vi: ['Bước 2: biểu tượng theo sau (20–90 ms) & vòng sáng', `Đo được độ trễ mũi tên = ${Math.round(d.iconLagMs)} ms, hoạt hình mũi tên = ${d.iconAnim || 'none'}, vòng sáng = ${d.ringAnim || 'none'}. Giữ trễ 20–90 ms trên .btn-icon và transform + opacity trên .btn-ring.`]
+      },
+      {
+        ok: d.durCrisp >= 120 && d.durCrisp <= 220 && d.durCalm >= 280 && d.durCalm <= 420 && d.durPlay >= 360 && d.durPlay <= 540 && d.durCrisp < d.durPlay && d.nameCalm !== d.namePlay && d.nameCrisp !== d.namePlay && d.crispRingOff,
+        en: ['Step 3: three distinct button personalities', `Measured crisp = ${Math.round(d.durCrisp)} ms (${d.nameCrisp || 'none'}, ring off: ${d.crispRingOff ? 'yes' : 'no'}), calm = ${Math.round(d.durCalm)} ms (${d.nameCalm || 'none'}), playful = ${Math.round(d.durPlay)} ms (${d.namePlay || 'none'}). Needs crisp 120–220 ms with ring off, calm 280–420 ms, playful 360–540 ms and separate keyframes.`],
+        vi: ['Bước 3: ba tính cách khác nhau rõ rệt', `Đo được sắc gọn = ${Math.round(d.durCrisp)} ms (${d.nameCrisp || 'none'}, tắt vòng sáng: ${d.crispRingOff ? 'có' : 'chưa'}), điềm tĩnh = ${Math.round(d.durCalm)} ms (${d.nameCalm || 'none'}), vui tay = ${Math.round(d.durPlay)} ms (${d.namePlay || 'none'}). Cần sắc gọn 120–220 ms có tắt vòng sáng, điềm tĩnh 280–420 ms, vui tay 360–540 ms với ba keyframes riêng.`]
+      },
+      {
+        ok: d.quietAnim === 'none' && d.quietRingHidden && d.quietHasPress && d.quietTransMs >= 60 && d.quietTransMs <= 150,
+        en: ['Step 4: restraint on routine .btn-quiet', `Measured .btn-quiet animation = ${d.quietAnim || 'none'}, ring display:none = ${d.quietRingHidden ? 'yes' : 'no'}, press = ${fmt(d.quietPressY, 1)} px, transition = ${Math.round(d.quietTransMs)} ms. Needs animation: none, display: none on ring, 0.5–3 px press, transition 60–150 ms.`],
+        vi: ['Bước 4: dừng lại trên nút lặp lại .btn-quiet', `Đo được hoạt hình .btn-quiet = ${d.quietAnim || 'none'}, vòng sáng display: none = ${d.quietRingHidden ? 'có' : 'chưa'}, cú ấn = ${fmt(d.quietPressY, 1)} px, transition = ${Math.round(d.quietTransMs)} ms. Cần animation: none, ẩn vòng bằng display: none, cú ấn 0,5–3 px và transition 60–150 ms.`]
+      },
+      {
+        ok: d.hasFocusVisible && !d.focusVisibleNone,
+        en: ['Step 4: visible keyboard focus ring', `Found .btn:focus-visible outline: ${d.hasFocusVisible ? 'yes' : 'no'}. Add a clear outline on .btn:focus-visible (never outline: none).`],
+        vi: ['Bước 4: vòng chọn bàn phím rõ ràng', `Có viền .btn:focus-visible: ${d.hasFocusVisible ? 'có' : 'chưa'}. Đặt outline rõ trên .btn:focus-visible (không dùng outline: none).`]
+      },
+      {
+        ok: d.hasReducedMedia && d.reducedStopsAnim,
+        en: ['Step 5: prefers-reduced-motion guard', `Found @media (prefers-reduced-motion: reduce): ${d.hasReducedMedia ? 'yes' : 'no'}, disables button animations: ${d.reducedStopsAnim ? 'yes' : 'no'}. Add the media query to turn off bounce animations on buttons.`],
+        vi: ['Bước 5: luật tôn trọng prefers-reduced-motion', `Có @media (prefers-reduced-motion: reduce): ${d.hasReducedMedia ? 'có' : 'chưa'}, tắt hoạt hình trên nút: ${d.reducedStopsAnim ? 'có' : 'chưa'}. Thêm khối @media để tắt hoạt hình nảy mà vẫn giữ phản hồi màu.`]
+      }
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    const sum = $('#grade-summary');
+    sum.style.display = 'block';
+    sum.className = passed === checks.length ? 'ket' : 'ket hong';
+    sum.textContent = t(
+      `Result: ${passed} / ${checks.length} criteria passed.`,
+      `Kết quả: đạt ${passed} / ${checks.length} tiêu chí.`
+    );
+
+    const list = $('#grade-list');
+    list.innerHTML = '';
+    checks.forEach((c) => {
+      const [title, desc] = window.UX.lang === 'vi' ? c.vi : c.en;
+      const box = document.createElement('div');
+      box.className = c.ok ? 'ket' : 'ket hong';
+      box.innerHTML = `<strong>${c.ok ? t('Pass', 'Đạt') : t('Fix', 'Cần sửa')} · ${title}</strong><br>${desc}`;
+      list.appendChild(box);
+    });
+  }
+
+  let lastData = null;
+
+  function runGrader() {
+    const raw = codeInput.value.trim();
+    if (!raw) return;
+    const wrapped = /<html/i.test(raw) ? raw : `<!doctype html><html><head><style>${raw}</style></head><body></body></html>`;
+    ovUser.srcdoc = wrapped;
+
+    clearTimeout(gradeTimeout);
+    activeToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+    const probe = buildProbe(activeToken);
+    const injected = /<\/body>/i.test(wrapped) ? wrapped.replace(/<\/body>/i, probe + '</body>') : wrapped + probe;
+    gradeFrame.srcdoc = injected;
+
+    gradeTimeout = setTimeout(() => {
+      gradeFrame.srcdoc = '';
+      activeToken = null;
+      const sum = $('#grade-summary');
+      sum.style.display = 'block';
+      sum.className = 'ket hong';
+      sum.textContent = t(
+        'Timed out after 3 seconds. Check for an infinite loop in your script.',
+        'Hết thời gian 3 giây. Kiểm tra xem mã của bạn có vòng lặp vô hạn không.'
+      );
+    }, 3000);
+  }
+
+  function onMessage(ev) {
+    if (ev.source !== gradeFrame.contentWindow) return;
+    const msg = ev.data;
+    if (!msg || msg.type !== 'ttg41-grade' || msg.token !== activeToken) return;
+    clearTimeout(gradeTimeout);
+    activeToken = null;
+    if (msg.error) {
+      const sum = $('#grade-summary');
+      sum.style.display = 'block';
+      sum.className = 'ket hong';
+      sum.textContent = t('Sandbox error: ', 'Lỗi khi đo mã: ') + msg.error;
+      return;
+    }
+    lastData = msg.data;
+    renderGrade(lastData);
+  }
+
+  $('#run-grade').addEventListener('click', runGrader);
+  window.addEventListener('message', onMessage);
+
+  $('#ov-range').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#ov-val').textContent = `${v} %`;
+    ovUser.style.opacity = String(v / 100);
+  });
+
+  function onVisibility() {
+    if (document.hidden) {
+      clearTimeout(playTimer);
+      liveBtn.classList.remove('is-playing');
+    }
+  }
+
+  function cleanup() {
+    clearTimeout(playTimer);
+    clearTimeout(gradeTimeout);
+    window.removeEventListener('message', onMessage);
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('pagehide', cleanup);
+  }
+
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', cleanup);
+
+  khiDoiTieng(() => {
+    updateLab();
+    renderFound();
+    if (lastData) renderGrade(lastData);
+  });
+
+  applyPreset('playful');
+})();
+</script>
+</body>
+</html>

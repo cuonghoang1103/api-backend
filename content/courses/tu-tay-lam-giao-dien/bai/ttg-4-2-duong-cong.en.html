@@ -1,0 +1,282 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.2</span>
+<h2>Timing curves, and making your own cubic-bezier</h2>
+<p class="lead">By the end of this lesson, you will have a hand-coded motion showcase on your machine with your own <code>cubic-bezier</code> curves for entering, exiting, shifting on screen, gentle bounce, and reduced motion. If you want to review basic <code>transition</code> syntax, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Lesson 12.2 of Web Foundations</a>; physics springs come next in Lesson 4.3.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/mau.html" target="_blank" rel="noopener">finished model</a> in your browser and click each button to watch both the live motion and the six equal-time ghost frames below each card. Keep DevTools closed and jot down three guesses to check at the end:</p>
+<ol>
+  <li>On the <strong>New notification</strong> card, after the first 20% of time (ghost one to ghost two), has the toast traveled about a third, half, or more than two-thirds of the way?</li>
+  <li>Compare the first two cards: do you guess the exit is shorter than the entrance by about a tenth, nearly a third, or a full half?</li>
+  <li>On the <strong>Pin badge</strong> card, roughly how far past the dashed finish line does the overshoot reach: 5%, 10%, or 30%?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>The model page is built from four focused layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layout shell</span><span class="lz-t">grid and light/dark surfaces</span><span class="lz-d">This layer arranges the four cards and bottom bar cleanly on both phone and desktop screens.</span></div>
+  <div class="lz-layer"><span class="lz-k">Start and end states</span><span class="lz-t">start and end positions</span><span class="lz-d">Each button toggles one CSS class so the element switches between its two resting positions.</span></div>
+  <div class="lz-layer"><span class="lz-k">Motion rhythm</span><span class="lz-t">the curves you write</span><span class="lz-d">This layer controls how fast each element moves at every moment and how long the trip takes.</span></div>
+  <div class="lz-layer"><span class="lz-k">Six-frame filmstrip</span><span class="lz-t">six ghost frames</span><span class="lz-d">Each strip reads your actual CSS curve and draws six fading marks at equal time intervals.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it as <code>index.html</code>. The HTML, light and dark tokens, buttons, and filmstrip script are ready, and all five items start on a flat linear curve. Write your CSS right below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Read a curve as speed, craft the entrance</h3>
+<p>Picture coasting a bicycle into a parking spot: you arrive fast, then squeeze the brakes to slow smoothly to a stop. On a graph of time versus distance, that line shoots steeply up at the start and flattens near the end; in CSS you write it with <code>cubic-bezier</code>. The graph is a unit square where the curve runs from the bottom-left corner to the top-right corner. Its four numbers are <code>x1, y1, x2, y2</code>, the positions of the two handles: horizontal x is time, vertical y is distance, with 0 at the floor and 1 at the ceiling. After this step, the toast arrives crisply and brakes softly into place.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-1.webp" width="1120" height="700" loading="lazy" alt="Page after Step 1 with the toast filmstrip bunched near the finish while the other three cards stay even"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Define <code>--ease-enter</code> on <code>:root</code> for an arrival curve that slows into the end. On <code>.motion-item</code>, set <code>transition-property</code> to the two cheap movement and fade properties instead of <code>all</code>; on <code>.toast-card</code>, give <code>transition-duration</code> a crisp length.</p>
+<pre><code>:root {
+  --ease-enter: ___;
+}
+
+.motion-item {
+  transition-property: ___;
+}
+
+.toast-card {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-enter);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.1:</strong> CSS custom properties on <code>:root</code> keep your curves in one place to reuse with <code>var(…)</code>.</p></div>
+<p><strong>You got it when:</strong> only the toast filmstrip stretches wide between ghost one and ghost two while the final ghosts bunch beside the dashed line.</p>
+<details><summary>Hint 1: a question back</summary><p>To climb steeply at the start and flatten at the end, should the two handles sit near the floor or high along the ceiling?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about how far the toast should travel right at the start before slowing down, which properties can animate without shifting layout, and how crisp the duration should feel.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>--ease-enter: cubic-bezier(0.22, 1, 0.36, 1)</code>, on <code>.motion-item</code> set <code>transition-property: transform, opacity</code>, and on <code>.toast-card</code> set <code>transition-duration: 280ms</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: enter curve (fast start, soft landing) */
+:root {
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* steep launch, gentle brake */
+}
+
+.motion-item {
+  transition-property: transform, opacity;
+}
+
+.toast-card {
+  transition-duration: 280ms;
+  transition-timing-function: var(--ease-enter);
+}</code></pre><p>Pinning both vertical values to 1 launches briskly on frame one and brakes smoothly across 280 ms.</p></details>
+<p><strong>Now break it on purpose:</strong> change the four numbers in <code>--ease-enter</code> to <code>0, 0, 1, 1</code>. The six marks spread evenly again and the toast hits a hard wall. Change them back when done.</p>
+
+<h3>Step 2: Flip the speed profile for the exit</h3>
+<p>When you dismiss a card, you are done with it: like sliding a sheet out of a folder, it nudges loose for a moment and whips away so you can move on. Here you build the inverse shape, flat first and steep at the end, called ease-in.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-2.webp" width="1120" height="700" loading="lazy" alt="Page after Step 2 with the dismiss filmstrip clustered on the left and leaping wide to the right"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Add <code>--ease-exit</code> on <code>:root</code> for a curve that starts gently and speeds up into the exit. On <code>.dismiss-card</code>, make <code>transition-duration</code> shorter than Step 1.</p>
+<pre><code>:root {
+  --ease-exit: ___;
+}
+
+.dismiss-card {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-exit);
+}</code></pre>
+<p><strong>You got it when:</strong> the dismiss filmstrip packs its early ghosts on the left before leaping wide to the dashed line, opposite to the toast, and clears noticeably faster.</p>
+<details><summary>Hint 1: a question back</summary><p>To stay flat at the start and shoot upward at the end, should both handles stay near the ceiling or near the floor?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the start of the curve flat before it climbs steeply to the top-right corner, and pick a clearly shorter duration than Step 1.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Define <code>--ease-exit: cubic-bezier(0.55, 0, 0.85, 0.36)</code> and <code>transition-duration: 200ms</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: exit curve (gentle pull, brisk departure) */
+:root {
+  --ease-exit: cubic-bezier(0.55, 0, 0.85, 0.36); /* accelerates cleanly off screen */
+}
+
+.dismiss-card {
+  transition-duration: 200ms; /* shorter than enter so exit gets out of the way */
+  transition-timing-function: var(--ease-exit);
+}</code></pre><p>Accelerating into the edge at 200 ms clears the card cleanly without keeping the user waiting.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>transition-duration</code> on <code>.dismiss-card</code> to <code>900ms</code>. The card drags out for nearly a second and makes the interface feel sluggish. Restore <code>200ms</code> afterward.</p>
+
+<h3>Step 3: Smooth both ends for the tab shift</h3>
+<p>The highlight pill in the third card stays in front of your eyes from start to finish. Like a train traveling between two nearby stations, it ramps up softly, moves fastest through the middle, and brakes gently into its stop. That symmetric S-curve is called ease-in-out, and the tab label color should shift on the same beat.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-3.webp" width="1120" height="700" loading="lazy" alt="Page after Step 3 with the tab shift filmstrip clustered at both ends and wide in the middle"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Define <code>--ease-shift</code> on <code>:root</code> with mirrored handles for a clean S-curve. Then give both <code>.tab-thumb</code> and <code>.tab-btn</code> the same <code>transition-duration</code> so pill and label color stay locked together.</p>
+<pre><code>:root {
+  --ease-shift: ___;
+}
+
+.tab-thumb {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-shift);
+}
+
+.tab-btn {
+  transition-property: color;
+  transition-duration: ___;
+  transition-timing-function: var(--ease-shift);
+}</code></pre>
+<p><strong>You got it when:</strong> the tab filmstrip bunches at both left and right edges with a wide middle stride, and switching tabs moves the pill and text color in lockstep.</p>
+<details><summary>Hint 1: a question back</summary><p>If a curve needs to be flat at both ends and steep in the middle, how should the two handles sit around the center of the square?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Both ends of the curve must lie flat, with the two handles mirrored across the center of the square. Choose one duration between your exit and entrance times for both selectors.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--ease-shift: cubic-bezier(0.65, 0, 0.35, 1)</code> and <code>transition-duration: 260ms</code> on both <code>.tab-thumb</code> and <code>.tab-btn</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: on-screen shift curve (smooth both ends) */
+:root {
+  --ease-shift: cubic-bezier(0.65, 0, 0.35, 1); /* symmetric S-curve for visible travel */
+}
+
+.tab-thumb {
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-shift);
+}
+
+.tab-btn {
+  transition-property: color;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-shift);
+}</code></pre><p>Mirrored horizontal values create a balanced S-curve, and sharing 260 ms keeps the label color glued to the pill.</p></details>
+<p><strong>Now break it on purpose:</strong> switch <code>.tab-thumb</code> to <code>var(--ease-exit)</code>. The pill creeps off the start and bangs hard into the far edge. Switch it back afterward.</p>
+
+<h3>Step 4: Pull a handle above the ceiling for a gentle bounce</h3>
+<p>In <code>cubic-bezier</code>, horizontal values must stay between 0 and 1 because time cannot go backward, but vertical values can rise above 1. Like tossing a small object onto a soft cushion, it dips slightly past the finish mark and settles back into place; that small trip past 100 percent is called overshoot. After this step, the Pin badge will hop slightly past its target and settle back into place.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-4.webp" width="1120" height="700" loading="lazy" alt="Page after Step 4 with the warm pin badge filmstrip showing a ghost poking past the dashed line"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Add <code>--ease-bounce</code> on <code>:root</code> with the first vertical coordinate lifted above 1. On <code>.pin-badge</code>, pick a slightly longer <code>transition-duration</code> so the settle-back reads smoothly.</p>
+<pre><code>:root {
+  --ease-bounce: ___;
+}
+
+.pin-badge {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-bounce);
+}</code></pre>
+<p><strong>You got it when:</strong> on the warm filmstrip, the fourth ghost pokes cleanly past the dashed finish line before the final solid mark lands right back on it.</p>
+<details><summary>Hint 1: a question back</summary><p>Among the four coordinates in <code>cubic-bezier</code>, which one lifts the first handle above the ceiling?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Lift only the first handle moderately above the top edge so the curve peaks briefly before settling back, and give the badge a slightly longer duration than the first three cards.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1)</code> and <code>transition-duration: 360ms</code> on <code>.pin-badge</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: playful overshoot curve (y1 pulled above 1) */
+:root {
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* pulls past finish, then settles back */
+}
+
+.pin-badge {
+  transition-duration: 360ms; /* extra room for the settle back */
+  transition-timing-function: var(--ease-bounce);
+}</code></pre><p>Lifting the first vertical value to 1.56 adds a crisp pop, and 360 ms gives the settle-back room to read.</p></details>
+<p><strong>Now break it on purpose:</strong> push the first vertical value from <code>1.56</code> up to <code>2.4</code>. The ghost flies to the far wall and the badge shoots far past its slot before pulling back. Return it to <code>1.56</code>.</p>
+
+<h3>Step 5: Respect people who ask for reduced motion</h3>
+<p>Sliding across the screen can make some people feel dizzy, so in this step you drop the slide and keep only a fade. Picture a stage spotlight: instead of the actor running across the stage, the light simply fades up where they stand. After this step, elements jump to their end position immediately and fade smoothly. The <code>prefers-reduced-motion</code> query handles the whole page (Lesson 4.7 covers when to skip motion completely), and the bottom <code>.reduced-preview</code> strip lets you verify it visually right away.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-5.webp" width="1120" height="700" loading="lazy" alt="Finished page after Step 5 with the top four filmstrips keeping their arrows and only the bottom reduced-motion strip stacked in place"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Complete the <code>prefers-reduced-motion</code> query, then inside <code>.motion-item</code> narrow <code>transition-property</code> to drop sideways travel. Shorten <code>transition-duration</code> and pick a simple built-in <code>transition-timing-function</code>, then repeat those same three lines inside <code>.reduced-preview .motion-item</code>.</p>
+<pre><code>@media (prefers-reduced-motion: ___) {
+  .motion-item {
+    transition-property: ___;
+    transition-duration: ___;
+    transition-timing-function: ___;
+  }
+}
+
+.reduced-preview .motion-item {
+  /* repeat the same three lines as above */
+}</code></pre>
+<p><strong>You got it when:</strong> on the bottom strip, the horizontal arrow disappears and the six ghosts stack in place; clicking the button fades the toast cleanly with zero sideways slide.</p>
+<details><summary>Hint 1: a question back</summary><p>To drop sideways sliding while keeping gentle visual feedback, which of <code>transform</code> and <code>opacity</code> should stay animated?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The keyword after the colon asks the page to lessen movement. Drop whatever makes motion dizzying, keep the duration shorter than all four cards above, and pick a simple built-in timing keyword instead of <code>cubic-bezier</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>@media (prefers-reduced-motion: reduce)</code>; inside both selectors set <code>transition-property: opacity</code>, <code>transition-duration: 120ms</code>, and <code>transition-timing-function: ease-out</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .motion-item {
+    transition-property: opacity; /* drop sliding transform, keep gentle fade */
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+.reduced-preview .motion-item {
+  transition-property: opacity;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}</code></pre><p>Dropping <code>transform</code> makes position changes instant while preserving a calm 120 ms opacity fade.</p></details>
+<p><strong>Now break it on purpose:</strong> inside <code>.reduced-preview .motion-item</code>, change <code>opacity</code> to <code>transform, opacity</code>. The horizontal arrow returns on the bottom strip and the toast slides sideways when clicked; change it back to <code>opacity</code> afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title"><a href="/tai-lieu/ttg/ttg-4-2-duong-cong.html?lang=en">Open the interactive timing-curve lab</a></span><span class="lc-sub">Drag both handles live, see how far you drift from the model, and play every curve</span></span>
+</div>
+<p>Pull out the three guesses from the start and compare them with the real measurements:</p>
+<ol>
+  <li><strong>Guess 1:</strong> by 20 percent of the time, the toast has already covered 67.4 percent, over two-thirds of the whole trip.</li>
+  <li><strong>Guess 2:</strong> the exit takes 200 ms, which is 80 ms shorter (nearly a third) than the 280 ms entrance; from UI craft experience, brisker exits feel lighter.</li>
+  <li><strong>Guess 3:</strong> the pin badge peaks at 109.8 percent, poking about 10 percent past the finish before settling cleanly to 100 percent.</li>
+</ol>
+<table>
+  <thead><tr><th>Role</th><th>Model values</th><th>Why these numbers</th></tr></thead>
+  <tbody>
+    <tr><td>Entering toast</td><td><code>cubic-bezier(0.22, 1, 0.36, 1)</code>, 280 ms</td><td>Responds immediately, then brakes softly for reading.</td></tr>
+    <tr><td>Exiting card</td><td><code>cubic-bezier(0.55, 0, 0.85, 0.36)</code>, 200 ms</td><td>Accelerates off screen and finishes faster than entering.</td></tr>
+    <tr><td>On-screen tab</td><td><code>cubic-bezier(0.65, 0, 0.35, 1)</code>, 260 ms</td><td>Already visible, so both ends need soft acceleration.</td></tr>
+    <tr><td>Pin badge</td><td><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code>, 360 ms</td><td>Gentle 10 percent overshoot with room to settle back.</td></tr>
+    <tr><td>Reduced motion</td><td><code>opacity</code>, 120 ms, <code>ease-out</code></td><td>Preserves clear feedback with zero sideways travel.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Entering toast (280 ms): at 20% of time it covers 67.4%, at halfway 96.1%, at 80% of time 99.9%; peak speed is 4.5x linear.
+Exiting card (200 ms): at 20% of time it covers 1.8%, at halfway 13.5%, at 80% of time 46.3%; peak speed is 4.3x linear.
+Sliding tab thumb (260 ms): at 20% of time it covers 4.2%, at halfway 50.0%, at 80% of time 95.8%; peak speed is 2.9x linear.
+Pin badge with bounce (360 ms): at 20% of time it covers 70.3%, at halfway 108.7%, at 80% of time 104.2%; peak speed is 4.6x linear, peaking at 109.8% before settling to 100%.</div></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: putting one default <code>ease</code> on both entrances and exits.</strong> Closing cards brake while leaving and hold the user up; split your curves by role and keep exits shorter than entrances.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing <code>transition: all</code> or pushing a vertical handle too high.</strong> Using <code>all</code> animates layout properties that drop frames (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>), and pulling a vertical handle above 2 flings the element far past its target; always list <code>transform</code> and <code>opacity</code> explicitly.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/xau.html" target="_blank" rel="noopener">ugly version</a> and try to spot all 7 flaws within 5 minutes by clicking every button, reading all five filmstrips, and pressing Tab.</p>
+<details><summary>Answers: the 7 mistakes in the ugly version</summary><ol>
+  <li><strong>Mistake 1:</strong> Entering toast uses flat <code>linear</code> timing and slams into a hard stop.</li>
+  <li><strong>Mistake 2:</strong> Exiting card reverses into an ease-out curve stretched to 950 ms.</li>
+  <li><strong>Mistake 3:</strong> Tab shift uses <code>cubic-bezier(0.85, 0, 1, 0)</code> and bangs into the opposite edge.</li>
+  <li><strong>Mistake 4:</strong> Pin badge pushes the first vertical handle to 2.4, flinging it far past its target before pulling back.</li>
+  <li><strong>Mistake 5:</strong> Reduced motion preview omits <code>prefers-reduced-motion</code> and keeps sliding sideways.</li>
+  <li><strong>Mistake 6:</strong> Replay button removes <code>:focus-visible</code> and uses <code>transition: all 750ms</code> on padding.</li>
+  <li><strong>Mistake 7:</strong> Header subtitle uses pale low-contrast grey below AA and touches the heading.</li>
+</ol></details>
+
+<h3>Grade your work and overlay it</h3>
+<p>Paste your full <code>index.html</code> into the <strong>Auto-grader</strong> on the <a href="/tai-lieu/ttg/ttg-4-2-duong-cong.html?lang=en">interactive lab</a> to measure all 8 checks and slide an opacity overlay over the model. Afterward, open the <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/loi-giai.html" target="_blank" rel="noopener">model solution</a> for a final comparison.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, by hand without AI):</strong> make at least three intentional changes to fit your own taste while still passing the grader. Keep the classes <code>.toast-card</code>, <code>.dismiss-card</code>, <code>.tab-thumb</code>, <code>.tab-btn</code>, <code>.pin-badge</code>, <code>.motion-item</code>, <code>.reduced-preview</code> and root tokens <code>--ease-enter</code>, <code>--ease-exit</code>, <code>--ease-shift</code>. Passing ranges:</p>
+  <ul>
+    <li><strong>The entering toast</strong> should last from 180 to 400 ms. By 20% of the time it needs to cover at least 45% of the distance, by 80% at least 90%, and it must not overshoot the target.</li>
+    <li><strong>The exiting card</strong> should last from 120 to 260 ms and finish faster than the entrance. By 20% of the time it should cover at most 15% of the distance, and by 80% at most 65%.</li>
+    <li><strong>The tab thumb</strong> should last from 180 to 360 ms without overshooting the target. By 20% of the time it should cover at most 20% of the distance, by 80% at least 80%, and <code>.tab-btn</code> must use the same duration and the same curve as <code>.tab-thumb</code>.</li>
+    <li><strong>The pin badge</strong> should last from 300 to 480 ms and peak between 103% and 122%. Accent color and sample text are yours to change freely.</li>
+  </ul>
+  <p><strong>Done when:</strong> you score 8 out of 8 in the grader, look crisp in light and dark modes with zero overflow at 390 px, and write a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> name the three curves or values you changed.</li>
+    <li><strong>Why:</strong> describe how it felt to your own eye on real clicks.</li>
+    <li><strong>What I dropped:</strong> note one option you tried and cut, and why.</li>
+  </ol>
+  <p><strong>Example journal:</strong></p>
+  <ol>
+    <li>I tightened the entrance to 220 ms with <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, lowered the pin bounce to <code>y1 = 1.35</code>, and switched the accent to deep indigo.</li>
+    <li>To my eye, a note app gets clicked all day, so a brisker arrival and lighter bounce feel less tiring.</li>
+    <li>I tried a 360 ms entrance, but clicking it three times in a row felt laggy, so I dropped it.</li>
+  </ol>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why did you author custom <code>cubic-bezier</code> curves instead of using CSS's default <code>ease</code> everywhere?"</p>
+<p><strong>A 30-second answer:</strong> "To my eye, putting default <code>ease</code> on every transition makes exits brake while leaving and linger in the user's way. I organized motion into three <code>:root</code> tokens: a 280 ms ease-out curve for arriving elements, a shorter 200 ms ease-in curve so dismissals clear fast, and a symmetric 260 ms ease-in-out curve for on-screen shifts. The trade-off is maintaining a few shared tokens, but the measurements show the difference: at 20% of the time, the entrance has already covered 67% while the exit has covered only 2%. I pair it with a 120 ms opacity-only fallback for <code>prefers-reduced-motion</code>."</p>
+
+<h3>🗂 Key terms (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">cubic-bezier</span><span class="v">a CSS function using four coordinates for two handles to shape motion speed.</span></div>
+  <div class="kv"><span class="k">ease-out</span><span class="v">an arrival curve that launches fast and brakes gently into its resting spot.</span></div>
+  <div class="kv"><span class="k">ease-in</span><span class="v">an exit curve that starts softly and accelerates off the screen.</span></div>
+  <div class="kv"><span class="k">overshoot</span><span class="v">a short trip past 100 percent made by pulling a vertical handle above 1.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">a CSS media query detecting when the user requests less movement.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Read a timing curve by its slope: steep sections move fast, flat sections slow down.</li>
+  <li>Use ease-out for entering, a shorter ease-in for exiting, and ease-in-out for on-screen shifts; pull a vertical handle above 1 for a gentle bounce.</li>
+  <li>Store curves as <code>:root</code> tokens, animate only <code>transform</code> and <code>opacity</code>, and always honor <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) - CSS easing-function</span><span class="lc-sub">Official reference for cubic-bezier and timing functions</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.7 - Meaningful motion: duration, curve, choreography</span><span class="lc-sub">Combining custom curves with Chapter 5 smoothness techniques</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

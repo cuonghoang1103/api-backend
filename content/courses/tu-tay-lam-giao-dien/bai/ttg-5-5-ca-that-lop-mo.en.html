@@ -1,0 +1,380 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.5</span>
+<h2>A real case: the blurred header that made our own site stutter</h2>
+<p class="lead">After this lesson, you can isolate scroll stutter with measurements instead of guesses. You will understand why sticky <code>backdrop-filter: blur(16px)</code> hurts machines without a GPU, choose among three fast replacements that pass WCAG AA contrast, and fix two DOM/CSS bugs that freeze scrolling on slower CPUs.</p>
+
+<h3>The bug nobody expected: Case LOPMO2512</h3>
+<p>On December 25, 2026, the script <code>do-muot.mjs</code> opened Chromium across simulated machines, scrolled cuongthai.com, and counted slow frames over 25&nbsp;ms. Snow fell, a pixel robot walked below, and the sticky bar used <code>backdrop-filter: blur(16px)</code>.</p>
+<p>Every hardware-GPU profile, even at <strong>4x CPU throttle</strong>, kept slow frames <strong>near 0%</strong>. On a software renderer (SwiftShader, no GPU), <strong>12 to 35%</strong> of scroll frames ran slow. Everyone blamed snow and the robot because they moved visibly.</p>
+<p>Hiding one suspect at a time showed that hiding snow or the robot barely moved the numbers. On a dedicated test page, keeping the blur drove <strong>26 to 32%</strong> slow frames. Removing only <code>backdrop-filter: blur(16px)</code> dropped that to <strong>0 to 0.3%</strong>.</p>
+
+<h3>Why a sticky blurred bar recalculates every frame</h3>
+<p>From <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a> and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Lesson 5.1</a>, a solid <code>position: sticky</code> bar paints once, so scrolling easily stays inside the 16.67&nbsp;ms frame budget. Think of a solid wooden ruler resting across the top of a notebook: pages slide underneath, yet the ruler itself never changes.</p>
+<p>Adding <code>backdrop-filter: blur(16px)</code> turns that wooden ruler into frosted glass. Every time the page shifts underneath, the colors showing through the glass change, so the browser has to re-blur the bar on every frame.</p>
+<div class="lz-flow">
+<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Page scrolls</span><span class="lz-d">New text and cards move under the 64&nbsp;px bar.</span></div>
+<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Read backdrop</span><span class="lz-d">The compositor reads back fresh pixels behind the bar.</span></div>
+<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Blur 16&nbsp;px</span><span class="lz-d">Each output pixel averages a wide horizontal and vertical neighborhood.</span></div>
+<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Composite</span><span class="lz-d">Tint and links draw on top, repeating 60 times a second.</span></div>
+</div>
+<p>To gauge how fast the work grows, we use an upper-bound model of an unoptimized two-pass separable Gaussian blur at +/-2 sigma. Here <code>sigma</code> is the blur spread inside <code>blur()</code> (16&nbsp;px here), a tap is one neighbor pixel read, and DPR is device pixels per CSS pixel along one axis. At DPR&nbsp;1, each pixel takes 130 taps, and at DPR&nbsp;2 it takes 258 taps.</p>
+<p>Across a 1366×64&nbsp;px sticky bar at DPR&nbsp;1, the model upper bound hits 11.4 million reads per frame. On a 1440×64&nbsp;px bar at DPR&nbsp;2, that climbs to 95.1 million reads per frame, while a solid fill costs 0 backdrop reads. This is a model upper bound rather than Chrome's exact count because engines like Skia downsample or approximate large blurs, yet running it every frame on a CPU is still heavy (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>).</p>
+<pre><code class="language-javascript">// chay/1-blur-cost-en.mjs (unoptimized 2-pass +/-2 sigma model at 60 fps)
+const devPx = cssW * dpr * cssH * dpr;
+const taps = (4 * 16 * dpr + 1) * 2;</code></pre>
+
+<h3>Why hardware GPUs hide this bug</h3>
+<p>A hardware GPU is like a workshop with hundreds of assistants painting the 64&nbsp;px frosted strip in parallel, so the blur finishes on time. The CPU main thread is the shop manager handling JavaScript, style calculation, layout, and paint. DevTools 4x CPU throttling slows only the manager, not the GPU assistants.</p>
+<p>Virtual machines, remote desktops, older laptops with blocklisted drivers, or browsers without hardware acceleration fall back to a <strong>software rasterizer</strong> such as SwiftShader, <code>llvmpipe</code>, or Basic Render Driver. Without those GPU assistants, the CPU has to blend every blurred pixel by hand on every frame.</p>
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: testing only at 4x CPU throttle on a GPU laptop.</strong> You spot it when a page with <code>backdrop-filter</code> passes 4x CPU checks without ever testing with GPU off. Run one scroll pass with hardware acceleration disabled or under SwiftShader (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Lesson 5.4</a>).</p></div>
+
+<h3>How we found it: hide one suspect at a time</h3>
+<p>Hunting scroll jank works like tracing a tripped breaker at home: you flip off one circuit at a time and test again instead of blaming the loudest appliance. Measure a baseline over two or three scroll passes, then hide one suspect at a time in DevTools or CSS and re-measure at the same scroll speed (<a href="/courses/tailwind-css/learn?lessonSlug=tw-5-4-hoat-anh">Tailwind 5.4</a>, <a href="/courses/react/learn?lessonSlug=rx-8-1-do">React 8.1</a>).</p>
+<p>On cuongthai.com, we kept snow and the robot intact. Starting at <strong>tier 1</strong> of the smoothness controller (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>), the bar switches to a solid matching fill. Reading the WebGL renderer once while idle sends software renderers to tier 1 while hardware GPUs stay at tier 0.</p>
+<pre><code class="language-css">:root {
+  --surface-solid: #f7f6f2;
+  --border-subtle: #dcdcd3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-solid: #14181a;
+    --border-subtle: #333c3f;
+  }
+}
+/* Before */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(247, 246, 242, 0.72);
+  backdrop-filter: blur(16px);
+}
+/* After: tier 1+ (including software renderers) uses a solid fill */
+html[data-nac="1"] .site-header,
+html[data-nac="2"] .site-header,
+html[data-nac="3"] .site-header {
+  background: var(--surface-solid);
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--border-subtle);
+}</code></pre>
+
+<h3>Three replacements, contrast math, and when to pick each</h3>
+<pre><code class="language-css">/* 1. Solid + 1px hairline border */
+.header-solid {
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--border-subtle);
+}
+/* 2. Near-solid translucent (0.92 to 0.96 alpha, no blur) */
+.header-near-solid {
+  background: rgba(247, 246, 242, 0.94);
+  border-bottom: 1px solid var(--border-subtle);
+}
+/* 3. Blur only at top (scrollY &lt; 8px), solid while scrolling */
+.header-idle-blur {
+  background: rgba(247, 246, 242, 0.80);
+  backdrop-filter: blur(12px);
+}
+.header-idle-blur.is-scrolled {
+  background: var(--surface-solid);
+  backdrop-filter: none;
+}</code></pre>
+<pre><code class="language-javascript">// Required for option 3: toggle .is-scrolled once scroll passes 8px
+const header = document.querySelector('.header-idle-blur');
+const syncHeader = () =&gt; header.classList.toggle('is-scrolled', window.scrollY &gt;= 8);
+window.addEventListener('scroll', syncHeader, { passive: true });
+syncHeader();</code></pre>
+<p>Dropping blur while keeping low opacity easily fails WCAG 2.1 AA contrast (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">UX/UI 5.2</a>). Criterion 1.4.3 requires at least <strong>4.5:1</strong> for normal text. Only large text may drop to 3:1, defined as 24&nbsp;px or larger, or 18.66&nbsp;px bold or larger.</p>
+<p>In light mode, we measure worst-case contrast for <code>#1d2320</code> text on a <code>#f7f6f2</code> bar over a <code>#0f172a</code> dark hero. In dark mode, we measure <code>#e9ecea</code> text on a <code>#14181a</code> bar over a <code>#ffffff</code> white card. Staying at <strong>0.92 to 0.96</strong> alpha keeps contrast in both themes well above 4.5:1.</p>
+<p><strong>Now break it on purpose:</strong> in the simulator below, switch to <strong>Preview: Dark mode</strong> and change Header style from <strong>Near-solid 94%</strong> to <strong>Low opacity 55% (no blur)</strong>. Scroll a white card behind the bar. The white card bleeds through the dark strip, pulling contrast down to 3.34:1 and failing AA. Once you see that, switch back to <strong>Near-solid 94%</strong> or <strong>Solid</strong>.</p>
+<table>
+<thead><tr><th>Option</th><th>Scroll blur cost</th><th>Worst-case contrast</th><th>When to pick it</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Solid + 1&nbsp;px border</strong></td><td>0 backdrop reads</td><td>Fixed, safest (light 14.78:1 / dark 15.02:1)</td><td>Default for apps, docs, dashboards, tier 1 fallback</td></tr>
+<tr><td><strong>2. Near-solid (92–96%)</strong></td><td>1 blend/px (no blur pass)</td><td>Safe above 4.5:1 in both themes</td><td>When subtle depth is wanted without blur cost</td></tr>
+<tr><td><strong>3. Blur only at top</strong></td><td>0 past 8&nbsp;px scroll</td><td>Safe on scroll, verify hero top</td><td>Landing pages with a clean hero at scroll zero</td></tr>
+<tr><td><strong>4. Always blur(16px)</strong></td><td>Re-blurs every frame (up to 11.4M model reads at 1366×64, DPR&nbsp;1)</td><td>Varies with content beneath</td><td>Only if gated on hardware GPU with solid fallback</td></tr>
+</tbody>
+</table>
+
+<h3>Real case 2: the pixel village that froze scrolling for 324 ms</h3>
+<p>On December 24, 2026, the homepage pixel village stalled the main thread at <strong>4x slower CPU</strong>. While scrolling, <strong>7%</strong> of frames crossed 25&nbsp;ms. One frame froze for <strong>324&nbsp;ms</strong> right at scroll start. On a 60&nbsp;Hz display, that equals about 19 consecutive frozen frames.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">1. Mid-scroll build</span><span class="lz-t">150–200&nbsp;ms layout</span><span class="lz-d">Creating ~<strong>600 elements</strong> as scroll hit the village.</span></div>
+<div class="lz-layer"><span class="lz-k">2. Style churn</span><span class="lz-t">300–1,500 elements</span><span class="lz-d">Animations recalculated styles on 300 to 1,500 elements per frame.</span></div>
+<div class="lz-layer"><span class="lz-k">3. <code>body:has(...)</code></span><span class="lz-t">Whole-page scope</span><span class="lz-d">Every change invalidated styles across the whole page.</span></div>
+</div>
+<p>Building 600 elements mid-scroll is like waiting until guests knock on the door before chopping vegetables for the whole banquet. Build in small chunks while idle, pause animations while scrolling, and batch DOM reads before writes (<a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>).</p>
+<p>Putting <code>:has()</code> on <code>body</code> is like announcing over the whole building's loudspeaker every time one room flips a light switch, making every floor stop and check. Move that state to a local class on the village container instead.</p>
+<pre><code class="language-javascript">// Before: 600 nodes mid-scroll + body:has(.village[data-night="1"]) .lamp
+// After:  chunked idle build + local class (.village.is-night .lamp)
+const village = document.querySelector('.village');
+const makeTile = (i) =&gt; {
+  const el = document.createElement('span');
+  el.className = i % 7 === 0 ? 'tile lamp' : 'tile';
+  return el;
+};
+let built = 0;
+const schedule = (fn) =&gt; ('requestIdleCallback' in window
+  ? requestIdleCallback(fn)
+  : setTimeout(() =&gt; fn({ timeRemaining: () =&gt; 8 }), 50));
+
+function buildChunk(deadline) {
+  const frag = document.createDocumentFragment();
+  let count = 0;
+  while (built &lt; 600 &amp;&amp; (count === 0 || (deadline.timeRemaining() &gt; 4 &amp;&amp; count &lt; 60))) {
+    frag.append(makeTile(built++));
+    count += 1;
+  }
+  village.append(frag);
+  if (built &lt; 600) schedule(buildChunk);
+}
+schedule(buildChunk);
+
+const setNight = (on) =&gt; village.classList.toggle('is-night', on);</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: placing <code>:has()</code> on <code>body</code> or <code>:root</code> for frequent toggles.</strong> You spot it in DevTools Performance when a small toggle creates a Recalculate Style block hitting hundreds or thousands of elements. Put a simple class on the narrowest container instead.</p></div>
+
+<h3>Interactive simulator and practice</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🕹️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo.html?lang=en">Interactive simulator: blurred header and 600-node spike</a></span>
+    <span class="lc-sub">Switch profiles, hide suspects one by one, check live contrast, and pass the 3-step check.</span>
+    <ul>
+      <li>Run the 2s scroll test on <strong>Software renderer (SwiftShader)</strong> in the broken preset.</li>
+      <li>Hide snow, hide robot, then switch the bar to <strong>Solid</strong> and watch slow frames drop near 0%.</li>
+      <li>Switch preview to <strong>Dark mode</strong> and compare <strong>Near-solid 94%</strong> vs <strong>Low opacity 55%</strong>.</li>
+      <li>Test <strong>4x slower CPU</strong> comparing mid-scroll 600-node build vs idle pre-build.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (30 minutes): reproduce and fix both cases locally</strong></p>
+<p>When you finish, you will have a local HTML page where you first trigger both scroll stutters yourself and then bring slow frames down to zero while keeping AA contrast.</p>
+<ol>
+  <li>Build the broken page with a 64&nbsp;px sticky blurred header (<code>.bar</code>) and 80 alternating dark and white <code>.card</code> items. Below them, add a <code>.village</code> section that inserts 600 <code>.box</code> elements inside <code>IntersectionObserver</code>, plus a wide <code>body:has(.box-active) .card</code> rule with a timer toggling <code>.box-active</code> on one box every 250&nbsp;ms.</li>
+  <li>Record a 3s scroll in DevTools <strong>Performance</strong> at 4x CPU throttle, and note both the mid-scroll mount/layout duration and the Recalculate Style element count.</li>
+  <li>Launch Chromium with SwiftShader software rendering like <code>do-muot.mjs</code>, record scrolling again, and hide one suspect at a time.</li>
+  <li>Fill in the fix skeleton below to drop blur without losing safe contrast, move the 600-box creation into chunked <code>requestIdleCallback</code> batches, scope <code>body:has(...)</code> to the narrowest container, and re-measure.</li>
+</ol>
+<pre><code class="language-css">/* Skeleton to fill in: fix the sticky bar and narrow the selector */
+.bar {
+  background: ___;
+  backdrop-filter: ___;
+  border-bottom: ___;
+}
+.___ .box-flag {
+  background: #0f6e56;
+}</code></pre>
+<pre><code class="language-javascript">// Quick Console check to paste after your fix
+const barStyle = getComputedStyle(document.querySelector('.bar'));
+console.log('backdropFilter:', barStyle.backdropFilter);
+console.log('pre-built boxes:', document.querySelectorAll('.village .box').length);
+console.log('still has body:has:', [...document.styleSheets].some((s) =&gt;
+  [...s.cssRules].some((r) =&gt; r.cssText.includes('body:has'))));</code></pre>
+<p><strong>Done when:</strong> the SwiftShader trace shows zero slow frames over 25&nbsp;ms from the bar. Bar text passes WCAG 1.4.3 AA at 4.5:1 or higher over both dark and white cards. At 4x CPU throttle, the 600-box build leaves the scroll segment, and Recalculate Style shrinks to the local container instead of all 80 cards. Next lab: <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-8-lab-giat-thanh-muot">Lesson 5.8</a>.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary>
+<p>If you turn off blur yet keep low opacity, what happens to the bar text when a white card slides behind a dark header? Why wait until scroll starts to create hundreds of boxes? How many elements does the browser have to re-check when you place <code>:has()</code> on <code>body</code>?</p>
+</details>
+
+<details><summary>Hint 2: a direction</summary>
+<p>Launch Chromium with the flags that route ANGLE through SwiftShader and disable GPU rasterization. On the sticky bar, disable the backdrop filter and use a solid fill with a hairline border or a near-solid fill. For the village, append small chunks with <code>DocumentFragment</code> inside <code>requestIdleCallback</code> (with a <code>setTimeout</code> fallback), and move the state class down onto the village container.</p>
+</details>
+
+<details><summary>Hint 3: the exact line</summary>
+<p>SwiftShader flags like <code>do-muot.mjs</code>: <code>--use-gl=angle --use-angle=swiftshader --disable-gpu-rasterization --enable-unsafe-swiftshader</code>.</p>
+<p>The three blanks in <code>.bar</code> are <code>var(--surface-solid)</code> (or <code>rgba(247, 246, 242, 0.94)</code> in light mode and <code>rgba(20, 24, 26, 0.94)</code> in dark mode), <code>none</code>, and <code>1px solid var(--border-subtle)</code>. The selector blank is <code>village.is-active</code>, mark target boxes with <code>box-flag</code>, and the timer calls <code>village.classList.toggle('is-active')</code>. The chunk loop uses <code>while (built &lt; 600 &amp;&amp; (count === 0 || (deadline.timeRemaining() &gt; 4 &amp;&amp; count &lt; 60)))</code>.</p>
+</details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<p>Save this code as an <code>.html</code> file, open it in a browser, click the theme button to check contrast, and re-measure.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;title&gt;Worked example 5.5&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #f7f6f2;
+      --ink: #1d2320;
+      --surface-solid: #f7f6f2;
+      --border-subtle: #dcdcd3;
+    }
+    html.dark {
+      --bg: #14181a;
+      --ink: #e9ecea;
+      --surface-solid: #14181a;
+      --border-subtle: #333c3f;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .bar {
+      position: sticky;
+      top: 0;
+      height: 64px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-solid);
+      backdrop-filter: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .theme-btn {
+      padding: 8px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .list {
+      max-width: 720px;
+      margin: 16px auto;
+      display: grid;
+      gap: 12px;
+      padding: 0 16px;
+    }
+    .card {
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+    .card.is-dark {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .card.is-white {
+      background: #ffffff;
+      color: #1d2320;
+    }
+    .village {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(12px, 1fr));
+      gap: 2px;
+    }
+    .box {
+      height: 10px;
+      border-radius: 2px;
+      background: #59625d;
+    }
+    .village.is-active .box-flag {
+      background: #0f6e56;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="bar"&gt;
+    &lt;strong&gt;Solid sticky bar (AA contrast)&lt;/strong&gt;
+    &lt;button id="theme-btn" class="theme-btn" type="button"&gt;Toggle light / dark&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id="cards" class="list"&gt;&lt;/section&gt;
+    &lt;section id="village" class="village" aria-label="600-box village"&gt;&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const cards = document.querySelector('#cards');
+    const cardFrag = document.createDocumentFragment();
+    for (let i = 0; i &lt; 80; i++) {
+      const el = document.createElement('article');
+      el.className = i % 2 === 0 ? 'card is-dark' : 'card is-white';
+      el.textContent = `Card ${i + 1}`;
+      cardFrag.append(el);
+    }
+    cards.append(cardFrag);
+
+    const village = document.querySelector('#village');
+    let built = 0;
+    const schedule = (fn) =&gt; ('requestIdleCallback' in window
+      ? requestIdleCallback(fn)
+      : setTimeout(() =&gt; fn({ timeRemaining: () =&gt; 8 }), 50));
+
+    function buildChunk(deadline) {
+      const frag = document.createDocumentFragment();
+      let count = 0;
+      while (built &lt; 600 &amp;&amp; (count === 0 || (deadline.timeRemaining() &gt; 4 &amp;&amp; count &lt; 60))) {
+        const box = document.createElement('span');
+        box.className = built % 7 === 0 ? 'box box-flag' : 'box';
+        frag.append(box);
+        built += 1;
+        count += 1;
+      }
+      village.append(frag);
+      if (built &lt; 600) schedule(buildChunk);
+    }
+    schedule(buildChunk);
+
+    setInterval(() =&gt; village.classList.toggle('is-active'), 250);
+    document.querySelector('#theme-btn').addEventListener('click', () =&gt; {
+      document.documentElement.classList.toggle('dark');
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p><strong>1. Upper-bound blur read model (<code>chay/1-blur-cost-en.mjs</code>)</strong></p>
+<div class="out">Model upper bound (unoptimized 2-pass Gaussian, sigma = 16px):
+1366x64 DPR 1 (naive 2-pass +/-2s):  87,424 px x 130 taps =  11.4M reads/frame (  682M/s at 60 fps)
+1440x64 DPR 2 (naive 2-pass +/-2s): 368,640 px x 258 taps =  95.1M reads/frame ( 5707M/s at 60 fps)
+1366x64 DPR 1 (rgba 0.94, no blur):   87,424 px x   1 blend =  0.09M reads/frame (no blur pass)
+1366x64 DPR 1 (solid opaque fill):    87,424 px x   0 reads =  0.00M backdrop reads/frame</div>
+<p><strong>2. WebGL software renderer detection (<code>chay/3-renderer-detect-en.mjs</code>)</strong></p>
+<div class="out">ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero))) -> software -> tier 1 (solid)
+llvmpipe (LLVM 15.0.7, 256 bits)                            -> software -> tier 1 (solid)
+Microsoft Basic Render Driver                               -> software -> tier 1 (solid)
+(WebGL unavailable)                                         -> software -> tier 1 (solid)
+ANGLE (Apple, Apple M2, OpenGL 4.1)                         -> hardware GPU -> tier 0
+ANGLE (NVIDIA, NVIDIA GeForce RTX 3060)                     -> hardware GPU -> tier 0</div>
+<p><strong>3. WCAG 2.1 contrast ratios (<code>chay/2-header-contrast-en.mjs</code>)</strong></p>
+<div class="out">Light solid 1.00 over dark hero          14.78:1  PASS AA
+Light near-solid 0.94 over dark hero     13.14:1  PASS AA
+Light translucent 0.55 over dark hero     5.13:1  PASS AA
+Dark solid 1.00 over white card          15.02:1  PASS AA
+Dark near-solid 0.94 over white card     12.83:1  PASS AA
+Dark translucent 0.55 over white card     3.34:1  FAIL AA (&lt; 4.5:1)</div>
+<p><strong>4. Case 2 frame budget multiples (<code>chay/4-case2-budget-en.mjs</code>)</strong></p>
+<div class="out">60 Hz frame budget:          16.67 ms (slow-frame threshold: 25.00 ms)
+Mid-scroll layout 150-200ms: 9.0x-12.0x a 60 Hz frame
+Worst scroll frame 324 ms:   19.4x a 60 Hz frame (~19 frames frozen)</div>
+</details>
+
+<h3>At work: designer, reviewer, and interview questions</h3>
+<ul>
+  <li><strong>Designer: "Without blur the bar looks flat."</strong> Show the software trace, keep blur on hardware GPUs (or at scroll zero), and use a solid or 94% fill with a 1&nbsp;px border on software renderers.</li>
+  <li><strong>PR reviewer: "4x CPU throttle is 60 fps on my laptop."</strong> CPU throttling leaves the GPU at full speed. Sticky blur cost shows up on software rasterizers like SwiftShader.</li>
+  <li><strong>Interviewer: "How do you debug scroll jank?"</strong> Measure under both 4x CPU throttle and software rendering, isolate one suspect at a time, inspect long tasks and style-recalc scope in Performance, and prove the fix with before-and-after numbers.</li>
+</ul>
+<p><strong>Workplace phrase:</strong> "Isolating suspects under SwiftShader caught sticky <code>backdrop-filter: blur(16px)</code>. On an isolated test page it drove 26–32% slow frames, and switching to a solid bar dropped it to 0–0.3% while keeping AA contrast."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">backdrop-filter</span><span class="v">CSS property applying blur or effects to pixels behind an element.</span></div>
+  <div class="kv"><span class="k">software rasterizer</span><span class="v">CPU graphics fallback (SwiftShader, llvmpipe) without a GPU.</span></div>
+  <div class="kv"><span class="k">SwiftShader</span><span class="v">CPU Vulkan/OpenGL renderer Chromium uses for software rendering (enabled in tests via <code>--use-gl=angle --use-angle=swiftshader --disable-gpu-rasterization --enable-unsafe-swiftshader</code>).</span></div>
+  <div class="kv"><span class="k">style invalidation</span><span class="v">Marking DOM nodes whose CSS must recalculate after a change.</span></div>
+  <div class="kv"><span class="k">requestIdleCallback</span><span class="v">API running low-priority DOM setup when idle instead of mid-scroll.</span></div>
+  <div class="kv"><span class="k">WCAG 1.4.3 (AA)</span><span class="v">4.5:1 contrast for normal text (3:1 for large text from 24&nbsp;px or 18.66&nbsp;px bold).</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Case LOPMO2512 pinpointed sticky <code>backdrop-filter: blur(16px)</code>, causing 12 to 35% slow frames on a software renderer on cuongthai.com. On a dedicated test page, keeping blur gave 26 to 32% slow frames, and removing it left 0 to 0.3%.</li>
+  <li>Testing at 4x CPU throttle hides blur cost because the GPU runs at full speed. Always add one scroll pass with hardware acceleration off.</li>
+  <li>Use a solid bar plus a 1&nbsp;px border, a 92 to 96% near-solid fill without blur, or top-only blur. Every option must clear WCAG 1.4.3 AA contrast at 4.5:1 or higher.</li>
+  <li>In Case 2 at 4x slower CPU, building ~600 elements mid-scroll (150 to 200&nbsp;ms of layout), style recalcs on 300 to 1,500 elements per frame, and <code>body:has(...)</code> combined to cause a 324&nbsp;ms frozen frame. Build while idle, pause animations on scroll, and scope classes locally.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): backdrop-filter</span><span class="lc-sub">CSS backdrop filter reference</span></span></a>
+<a class="link-card" href="https://web.dev/articles/rendering-performance" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">web.dev (web.dev): Rendering performance</span><span class="lc-sub">Pipeline costs and frame budgets</span></span></a>
+<a class="link-card" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WAI (w3.org): WCAG overview</span><span class="lc-sub">Official 1.4.3 AA contrast standard</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 5.4: Measuring smoothness</span><span class="lc-sub">Performance traces and testing without GPU</span></span><span class="lc-cta">Open</span></a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Lesson 5.6: Adapting to the device</span><span class="lc-sub">Four-tier controller and software GPU check</span></span><span class="lc-cta">Open</span></a>

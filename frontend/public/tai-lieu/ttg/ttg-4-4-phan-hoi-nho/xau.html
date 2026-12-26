@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phản hồi nhỏ khi chạm — Bản xấu</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #f0ede6;
+    --ink: #1c211e;
+    --muted: #555e58;
+    --line: #dddad0;
+    --accent: #145c47;
+    --accent-ink: #ffffff;
+    --like: #b93832;
+    --track-off: #c8c5ba;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.6 var(--font);
+  }
+
+  .stage {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 20px 32px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Bug 7: Unrequested infinite blinking badge that ignores prefers-reduced-motion */
+  @keyframes blink-loop {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.08); }
+  }
+
+  .badge-issue {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fde2c4;
+    color: #8a4300;
+    font-size: 12px;
+    font-weight: 600;
+    animation: blink-loop 1.1s ease-in-out infinite;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 650;
+  }
+
+  .card-excerpt {
+    margin: 0 0 18px;
+    color: var(--muted);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 14px 0;
+  }
+
+  .checklist {
+    display: grid;
+    gap: 2px;
+  }
+
+  /* Bug 3: Cramped 24px touch target on the first checklist item */
+  .ck-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    line-height: 1.2;
+    padding: 2px 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ck-item-tall {
+    min-height: 44px;
+    line-height: 1.6;
+    padding: 4px 4px;
+  }
+
+  .ck-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .ck-box {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    border: 1.5px solid var(--track-off);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+  }
+
+  .ck-svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .ck-tick-plain {
+    fill: none;
+    stroke: var(--accent-ink);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+
+  /* Bug 4: Broken dashed stroke and abrupt jump with no smooth draw */
+  .ck-tick {
+    fill: none;
+    stroke: var(--accent-ink);
+    stroke-width: 2.2;
+    stroke-dasharray: 4;
+    opacity: 0;
+  }
+
+  .ck-input:checked + .ck-box {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .ck-input:checked + .ck-box .ck-tick,
+  .ck-input:checked + .ck-box .ck-tick-plain {
+    opacity: 1;
+  }
+
+  /* Bug 2: Switch jumps abruptly with transition: none and awkward flush knob */
+  .sw-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 8px;
+    min-height: 30px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .sw-text {
+    display: grid;
+  }
+
+  .sw-title {
+    font-weight: 500;
+  }
+
+  .sw-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .sw-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  .sw-track {
+    width: 48px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: var(--track-off);
+    display: flex;
+    align-items: center;
+    padding: 0;
+    transition: none;
+  }
+
+  .sw-knob {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #999;
+    transition: none;
+  }
+
+  .sw-input:checked + .sw-track {
+    background-color: #00d084;
+  }
+
+  .sw-input:checked + .sw-track .sw-knob {
+    margin-left: 24px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Bug 5: Overblown 1.85x heart bounce lasting 1100ms */
+  @keyframes wild-heart {
+    0% { transform: scale(1) rotate(0deg); }
+    30% { transform: scale(1.85) rotate(-14deg); }
+    65% { transform: scale(1.45) rotate(12deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  .btn-like {
+    padding: 4px 10px;
+    min-height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 14px/1 var(--font);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .heart-ico {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+  }
+
+  .btn-like.is-liked .heart-ico {
+    fill: var(--like);
+    stroke: var(--like);
+    animation: wild-heart 1100ms linear;
+  }
+
+  /* Bug 6: Unguarded :hover that sticks on touch and removes focus outline */
+  .btn-ghost {
+    padding: 4px 10px;
+    min-height: 30px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font: 500 14px/1 var(--font);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .btn-ghost:hover {
+    background-color: #1c211e;
+    color: #ffffff;
+  }
+
+  /* Bug 1: Sluggish 650ms linear press and layout-shifting padding change */
+  .btn-save {
+    margin-left: auto;
+    padding: 7px 16px;
+    min-height: 32px;
+    border-radius: 8px;
+    border: 0;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    font: 600 14px/1 var(--font);
+    cursor: pointer;
+    transition: all 650ms linear;
+  }
+
+  .btn-save:active {
+    padding: 11px 22px;
+    background-color: #07291f;
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <article class="card">
+    <div class="card-meta">
+      <span>Sổ tay Chậm · Minh Khuê</span>
+      <span class="badge-issue" data-loi="7">Số 14 · Mới</span>
+    </div>
+    <h1 class="card-title">Ghi chép về ánh sáng ban mai</h1>
+    <p class="card-excerpt">Ba điều nhỏ làm một buổi sáng ở ban công bớt vội hơn, từ cách pha ấm trà đầu tiên tới việc tắt thông báo trên điện thoại.</p>
+
+    <div class="divider"></div>
+
+    <div class="checklist">
+      <label class="ck-item" data-loi="3">
+        <input class="ck-input" id="ck-1" type="checkbox" checked>
+        <span class="ck-box" aria-hidden="true">
+          <svg class="ck-svg" viewBox="0 0 20 20">
+            <path class="ck-tick-plain" d="M 4.5 10.5 L 8.5 14.5 L 15.5 6.5"></path>
+          </svg>
+        </span>
+        <span>Đọc hết phần mở đầu</span>
+      </label>
+      <label class="ck-item ck-item-tall" data-loi="4">
+        <input class="ck-input" id="ck-2" type="checkbox" checked>
+        <span class="ck-box" aria-hidden="true">
+          <svg class="ck-svg" viewBox="0 0 20 20">
+            <path class="ck-tick" d="M 4.5 10.5 L 8.5 14.5 L 15.5 6.5"></path>
+          </svg>
+        </span>
+        <span>Lưu lại hai câu thích nhất</span>
+      </label>
+    </div>
+
+    <label class="sw-wrap" data-loi="2">
+      <span class="sw-text">
+        <span class="sw-title">Nhắc đọc lại lúc 21:00</span>
+        <span class="sw-sub">Một thông báo nhỏ, không kèm âm thanh</span>
+      </span>
+      <input class="sw-input" id="remind-toggle" type="checkbox" role="switch" checked>
+      <span class="sw-track" aria-hidden="true">
+        <span class="sw-knob"></span>
+      </span>
+    </label>
+
+    <div class="divider"></div>
+
+    <div class="actions">
+      <button class="btn-like" id="like-btn" type="button" aria-pressed="false" data-loi="5">
+        <svg class="heart-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20.4l-1.2-1.1C6.2 15.2 3.2 12.4 3.2 8.9 3.2 6.1 5.4 4 8.1 4c1.6 0 3.1.8 3.9 2 .8-1.2 2.3-2 3.9-2 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3 6.3-7.6 10.4L12 20.4z"></path>
+        </svg>
+        <span id="like-count">128</span>
+      </button>
+
+      <button class="btn-ghost" id="copy-btn" type="button" data-loi="6">Chép liên kết</button>
+
+      <button class="btn-save" id="save-btn" type="button" aria-pressed="false" data-loi="1">Lưu vào kệ đọc</button>
+    </div>
+  </article>
+</main>
+
+<script>
+  const likeBtn = document.getElementById('like-btn');
+  const likeCount = document.getElementById('like-count');
+  likeBtn.addEventListener('click', () => {
+    const next = likeBtn.getAttribute('aria-pressed') !== 'true';
+    likeBtn.setAttribute('aria-pressed', String(next));
+    likeBtn.classList.toggle('is-liked', next);
+    likeCount.textContent = String(next ? 129 : 128);
+  });
+</script>
+</body>
+</html>

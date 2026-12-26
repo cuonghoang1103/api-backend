@@ -1,0 +1,395 @@
+<span class="eyebrow">Chapter 3 · Lesson 3.1</span>
+<h2>Layered shadows that look like light</h2>
+<p class="lead">By the end of this lesson, you will build a hand-typed HTML and CSS reading desk with realistic layered shadows in light and dark modes, an <code>@supports</code> fallback, and smooth hover lifts without repainting shadows.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/mau.html" target="_blank" rel="noopener">reading desk model</a>, toggle dark mode, and hover the cards. By eye alone, guess three things:</p>
+<ol>
+  <li>Does the shadow below the bottom tray reach around 20, 40, or nearly 70 pixels past its lower edge?</li>
+  <li>In dark mode, do the desk, resting cards, and active card share one grey, step up by a contrast ratio of about 1.1:1 to 1.2:1, or jump over 2:1?</li>
+  <li>Still in dark mode, must the black shadow opacity grow roughly two, five, or ten times stronger than in light mode?</li>
+</ol>
+<p>Jot your three guesses down to check at the end.</p>
+
+<h3>Breaking the model into light layers</h3>
+<p>The depth on the model page comes from three plain layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Desk and card surfaces</span><span class="lz-d">The desk sits as the backdrop while the three book cards and bottom tray occupy distinct foreground tiers above it.</span></div>
+  <div class="lz-layer"><span class="lz-k">Near and far shadows</span><span class="lz-d">A tight crease seats the bottom edge while wider soft layers express distance beneath.</span></div>
+  <div class="lz-layer"><span class="lz-k">Top rim and hover layer</span><span class="lz-d">A thin upper rim catches light, and the hover shadow sits pre-painted to skip per-frame repaints.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/bat-dau.html" target="_blank" rel="noopener">starter file</a> (with the HTML, SVG icons, theme tokens, and dark toggle ready), open it locally, and write under <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Pair a tight contact shadow with a soft far shadow</h3>
+<p>Set a hardcover book on a desk under an overhead lamp: along the seam sits a sharp crease, while a few millimeters outward the shadow fades softly. One <code>box-shadow</code> cannot do both jobs. After this step, the three cards sit cleanly on the desk instead of lying flat.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-1.webp" width="1120" height="640" loading="lazy" alt="Three book cards on a light desk now show hairline borders and gentle two-layer shadows while the bottom tray stays flat"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Each <code>box-shadow</code> layer takes five values in order: horizontal offset, vertical offset, blur, optional spread, and color, so the leading <code>0</code> keeps the shadow centered. Fill in a tiny vertical offset and blur for the contact seam, then a deeper offset, wider blur, and <code>spread</code> for the far layer.</p>
+<pre><code>:root {
+  --shadow-near: rgba(43, 38, 29, 0.08);
+  --shadow-far: rgba(43, 38, 29, 0.09);
+}
+
+.book-card {
+  border: 1px solid var(--line);
+  box-shadow:
+    0 ___ ___ var(--shadow-near),
+    0 ___ ___ ___ var(--shadow-far);
+}</code></pre>
+<p><strong>You got it when:</strong> the three cards separate from the desk with a crisp crease beneath each bottom border and clean side edges.</p>
+<details><summary>Hint 1: a question back</summary><p>For a card sitting on a desk, should the contact layer shift far or barely at all, and should the far layer widen or pull inward at the sides?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the first contact layer's vertical shift and blur tiny. Make the second layer deeper, much softer, and use a small negative spread to keep side edges clean.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>0 1px 2px var(--shadow-near)</code> and <code>0 6px 16px -4px var(--shadow-far)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>:root {
+  --shadow-near: rgba(43, 38, 29, 0.08);
+  --shadow-far: rgba(43, 38, 29, 0.09);
+}
+
+.book-card {
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 2px var(--shadow-near),
+    0 6px 16px -4px var(--shadow-far);
+}</code></pre><p>The near layer seats the card while negative spread trims messy side halos.</p></details>
+<p><strong>Now break it on purpose:</strong> replace both layers with one heavy shadow <code>0 14px 28px rgba(0, 0, 0, 0.3)</code>. The crisp crease vanishes and a sooty halo blooms around the card. Restore both layers afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: positive spread turns a shadow into a grey outline.</strong> A positive fourth length in <code>box-shadow</code> pushes darkness past all four sides, including the lit top edge. Keep spread at zero on contact layers and negative on far layers.</p></div>
+
+<h3>Step 2: Keep one light source and build three height tiers</h3>
+<p>Picture a postcard flat on a desk, a notebook on a low box, and your hand held higher under one ceiling lamp. Higher objects cast shadows that fall farther down and soften wider, yet all three obey one direction. After this step, the middle card lifts one notch and the bottom tray floats highest.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-2.webp" width="1120" height="640" loading="lazy" alt="The middle active book card sits higher than the two outer cards, and the bottom tray floats highest with a broad soft shadow"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Every layer keeps horizontal offset at zero for one overhead lamp. Place your Step 1 contact shadow as the first layer on <code>.book-card.is-reading</code>, then fill in the vertical offset and blur for its third layer. On <code>.quick-note</code>, fill in both pairs for the mid and far layers.</p>
+<pre><code>.book-card.is-reading {
+  background: var(--surface-high);
+  border-color: var(--line-strong);
+  box-shadow:
+    /* Step 1 contact shadow, */
+    0 6px 12px -2px var(--shadow-near),
+    0 ___ ___ -6px var(--shadow-far);
+}
+
+.quick-note {
+  background: var(--surface-high);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 ___ ___ -4px var(--shadow-near),
+    0 ___ ___ -10px var(--shadow-far);
+}</code></pre>
+<p><strong>You got it when:</strong> squinting separates three height levels from the outer cards to the middle card to the floating tray.</p>
+<details><summary>Hint 1: a question back</summary><p>As a surface rises higher off a desk, does its shadow stay close or fall farther down, and do its edges sharpen or spread wider?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make the active card's third layer deeper and wider than the second layer above it, and give both later layers on the tray larger steps than the active card.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>0 18px 32px -6px var(--shadow-far)</code> on <code>.book-card.is-reading</code>, plus <code>0 12px 20px -4px var(--shadow-near)</code> and <code>0 28px 48px -10px var(--shadow-far)</code> on <code>.quick-note</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.book-card.is-reading {
+  background: var(--surface-high);
+  border-color: var(--line-strong);
+  box-shadow:
+    0 1px 2px var(--shadow-near),
+    0 6px 12px -2px var(--shadow-near),
+    0 18px 32px -6px var(--shadow-far);
+}
+
+.quick-note {
+  background: var(--surface-high);
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 12px 20px -4px var(--shadow-near),
+    0 28px 48px -10px var(--shadow-far);
+}</code></pre><p>All three tiers share zero horizontal shift while stepping depth and blur smoothly upward.</p></details>
+<p><strong>Now break it on purpose:</strong> change the horizontal offset on all three layers of <code>.quick-note</code> from <code>0</code> to <code>-14px</code>. The tray throws its shadow left while the cards cast straight down, looking cut from another photo. Restore all three to <code>0</code>.</p>
+
+<h3>Step 3: Tinted shadows and <code>@supports</code> fallback</h3>
+<p>An <code>@supports</code> block works like checking whether a friend's kitchen has an induction stove before bringing an induction pan: modern browsers (since 2023) use the newer color mix while older ones keep the Step 1 <code>rgba()</code> fallback. After this step, the green Save Note button lifts off the tray with a subtle top rim and soft pine-tinted shadow.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-3.webp" width="1120" height="640" loading="lazy" alt="The green Save Note button now shows a subtle bright top rim and soft pine-tinted shadow lifting it off the tray while the cards keep three clean height tiers"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Add <code>var(--rim-edge),</code> as the first layer in the three <code>box-shadow</code> declarations you already wrote, then append the blocks below. Fill in a compact vertical offset and blur for the far shadow on <code>.btn-note</code>, the feature query around <code>color-mix()</code>, and the percentage for <code>--shadow-far</code>.</p>
+<pre><code>:root {
+  --rim-top: rgba(255, 255, 255, 0.8);
+  --rim-edge: inset 0 1px 0 var(--rim-top);
+}
+
+.btn-note {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(15, 48, 39, 0.22),
+    0 ___ ___ -2px rgba(15, 48, 39, 0.28);
+}
+
+___ (color: color-mix(in oklch, black, transparent)) {
+  :root {
+    --shadow-color: oklch(24% 0.02 80);
+    --shadow-near: color-mix(in oklch, var(--shadow-color) 8%, transparent);
+    --shadow-far: color-mix(in oklch, var(--shadow-color) ___, transparent);
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 3.3:</strong> Keyword <code>inset</code> draws a shadow inside the box for a thin top rim. Function <code>color-mix()</code> blends colors by percentage inside <code>oklch()</code> (Lesson 1.4).</p></div>
+<p><strong>You got it when:</strong> the Save Note button gains a faint bright top rim and soft pine-tinted shadow instead of lying flat.</p>
+<details><summary>Hint 1: a question back</summary><p>Should a low button cast a tighter or deeper far shadow than a resting card, and which CSS at-rule tests browser support before applying modern rules?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give the button a small vertical shift and soft medium blur for its lower glow. Put the support-checking at-rule before the parentheses, and pick a percentage slightly stronger than the near layer.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>0 4px 10px -2px rgba(15, 48, 39, 0.28)</code> on the button, <code>@supports</code> for the query, and <code>11%</code> for <code>--shadow-far</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>:root {
+  --rim-top: rgba(255, 255, 255, 0.8);
+  --rim-edge: inset 0 1px 0 var(--rim-top);
+}
+
+.book-card {
+  box-shadow:
+    var(--rim-edge),
+    0 1px 2px var(--shadow-near),
+    0 6px 16px -4px var(--shadow-far);
+}
+
+.book-card.is-reading {
+  box-shadow:
+    var(--rim-edge),
+    0 1px 2px var(--shadow-near),
+    0 6px 12px -2px var(--shadow-near),
+    0 18px 32px -6px var(--shadow-far);
+}
+
+.quick-note {
+  box-shadow:
+    var(--rim-edge),
+    0 2px 4px var(--shadow-near),
+    0 12px 20px -4px var(--shadow-near),
+    0 28px 48px -10px var(--shadow-far);
+}
+
+.btn-note {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(15, 48, 39, 0.22),
+    0 4px 10px -2px rgba(15, 48, 39, 0.28);
+}
+
+@supports (color: color-mix(in oklch, black, transparent)) {
+  :root {
+    --shadow-color: oklch(24% 0.02 80);
+    --shadow-near: color-mix(in oklch, var(--shadow-color) 8%, transparent);
+    --shadow-far: color-mix(in oklch, var(--shadow-color) 11%, transparent);
+  }
+}</code></pre><p>Older browsers skip <code>@supports</code> and keep the warm <code>rgba()</code> fallback from Step 1.</p></details>
+<p><strong>Now break it on purpose:</strong> change the far shadow color on <code>.btn-note</code> from deep pine <code>rgba(15, 48, 39, 0.28)</code> to pure black <code>rgba(0, 0, 0, 0.42)</code>. The underside of the green button immediately looks bruised and muddy grey against the bright tray. Restore the deep pine value afterward.</p>
+
+<h3>Step 4: Keep depth readable in dark mode</h3>
+<p>Set a charcoal box on a charcoal desk in a dim room: the shadow underneath nearly vanishes. Your eyes read height from surfaces gently separated from the desk in our starter tokens (see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Design tokens</a>), a thin light rim along the top edge, and deeper black shadows. After this step, dark mode shows three clear tiers.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-4.webp" width="1120" height="640" loading="lazy" alt="Reading desk in dark mode showing subtle upper highlights on each card and deep dark shadows separating the three elevation tiers"></p>
+<p><strong>Try it first</strong> for about 6 minutes, then click the dark-mode toggle to check your work. Fill in a gentle alpha for <code>--rim-top</code> and deeper opacities for <code>--shadow-near</code> and <code>--shadow-far</code> in both the toggle selector and system dark query.</p>
+<pre><code>:root[data-theme="dark"] {
+  --rim-top: rgba(255, 255, 255, ___);
+  --shadow-near: rgba(0, 0, 0, ___);
+  --shadow-far: rgba(0, 0, 0, ___);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rim-top: rgba(255, 255, 255, ___);
+    --shadow-near: rgba(0, 0, 0, ___);
+    --shadow-far: rgba(0, 0, 0, ___);
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> dark mode shows a whisper-thin, non-glaring top light rim on each card and deep black shadows under the active card and tray.</p>
+<details><summary>Hint 1: a question back</summary><p>On charcoal, should the white top rim feel delicate or glaring, and must black shadows become much stronger than in light mode?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep <code>--rim-top</code> very subtle so it never turns into a harsh white line, and push both black shadow tokens much stronger than light mode with the far layer slightly stronger.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>--rim-top: rgba(255, 255, 255, 0.12)</code>, <code>--shadow-near: rgba(0, 0, 0, 0.48)</code>, and <code>--shadow-far: rgba(0, 0, 0, 0.54)</code> in both blocks.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>:root[data-theme="dark"] {
+  --rim-top: rgba(255, 255, 255, 0.12);
+  --shadow-near: rgba(0, 0, 0, 0.48);
+  --shadow-far: rgba(0, 0, 0, 0.54);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rim-top: rgba(255, 255, 255, 0.12);
+    --shadow-near: rgba(0, 0, 0, 0.48);
+    --shadow-far: rgba(0, 0, 0, 0.54);
+  }
+}</code></pre><p>Both selectors beat plain <code>:root</code> from Step 3, updating every card automatically in dark mode.</p></details>
+<p><strong>Now break it on purpose:</strong> in dark mode, set <code>--rim-top</code> to <code>transparent</code>, <code>--shadow-near</code> to <code>rgba(0, 0, 0, 0.08)</code>, and <code>--shadow-far</code> to <code>rgba(0, 0, 0, 0.11)</code> in both dark-mode blocks. The bright top rim disappears and the shadows fade into the dark desk, flattening the height tiers. Restore the dark values afterward.</p>
+
+<h3>Step 5: Lift cards on hover without repainting shadows</h3>
+<p>Animating <code>box-shadow</code> directly is like re-shading a pencil shadow every millimeter you lift a sheet, forcing heavy browser redraws on every frame (see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Transitions</a>). Instead, we pre-paint the lifted shadow on the <code>::after</code> pseudo-element (a virtual CSS box attached inside the card) and animate only <code>opacity</code> and <code>transform</code>. After this step, hovering or tabbing into a card lifts it gently off the desk while a deeper shadow fades in smoothly.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/buoc-5.webp" width="1120" height="640" loading="lazy" alt="Reading desk in light mode with the pointer hovering over the first card on the left, lifting it slightly upward with a deeper and softer shadow than the other cards"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Selector <code>:focus-within</code> triggers the same lift when keyboard users press Tab onto a card link. Fill in the <code>position</code> pair anchoring <code>::after</code> inside its card, make <code>border-radius</code> copy the card's corners, and shift the card upward with <code>transform</code>.</p>
+<pre><code>.book-card {
+  position: ___;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card::after {
+  content: "";
+  position: ___;
+  inset: 0;
+  border-radius: ___;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 10px 20px -4px var(--shadow-near),
+    0 24px 40px -8px var(--shadow-far);
+  transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card:hover,
+.book-card:focus-within {
+  transform: ___;
+}
+
+.book-card:hover::after,
+.book-card:focus-within::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card,
+  .book-card::after {
+    transition: none;
+  }
+
+  .book-card:hover,
+  .book-card:focus-within {
+    transform: none;
+    border-color: var(--accent);
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.2, 4.7, and 5.2:</strong> Paint is the browser step that redraws pixels on screen (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>). Shorthand <code>inset: 0</code> sets all four edges to zero, and <code>pointer-events: none</code> lets clicks pass through the shadow layer. Function <code>cubic-bezier(...)</code> shapes the easing curve (Lesson 4.2), while <code>prefers-reduced-motion</code> disables motion for users who request it (Lesson 4.7).</p></div>
+<p><strong>You got it when:</strong> hovering or tabbing into a card lifts it smoothly with a deeper shadow, and turning on Reduce Motion swaps the slide for an accent border.</p>
+<details><summary>Hint 1: a question back</summary><p>Which pair of <code>position</code> values anchors <code>::after</code> to its card, and which keyword copies the parent's corner radius?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Anchor the card, position <code>::after</code> inside it with inherited corners, and translate the card slightly upward along the vertical axis on hover or focus.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>relative</code>, <code>absolute</code>, <code>inherit</code>, and <code>translateY(-3px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>.book-card {
+  position: relative;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 2px 4px var(--shadow-near),
+    0 10px 20px -4px var(--shadow-near),
+    0 24px 40px -8px var(--shadow-far);
+  transition: opacity 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-card:hover,
+.book-card:focus-within {
+  transform: translateY(-3px);
+}
+
+.book-card:hover::after,
+.book-card:focus-within::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-card,
+  .book-card::after {
+    transition: none;
+  }
+
+  .book-card:hover,
+  .book-card:focus-within {
+    transform: none;
+    border-color: var(--accent);
+  }
+}</code></pre><p>The hover shadow paints once on load while hover animates only <code>opacity</code> and <code>transform</code>. On long grids, use a hairline border plus one tight contact shadow.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>border-radius: inherit;</code> from <code>.book-card::after</code>, switch to dark mode, and hover a card. Look closely at the two bottom corners and you will spot a faint square shadow edge peeking past the rounded card corners. Add the line back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: animating <code>box-shadow</code> directly on long lists.</strong> Re-blurring shadows every frame costs heavy Paint work and breaks the 16.7 ms budget (Lesson 5.1), so use a hairline border plus one tight contact shadow on long grids.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Open the layered shadows interactive lab</span><span class="lc-sub">Drag light angle and blur, compare 1 vs 3 layers, hunt 7 flaws, and grade your code</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop.html?lang=en">Open lab</a>
+</div>
+<p>Check your three opening guesses against the measured numbers from the model solution:</p>
+<ul>
+  <li><strong>Guess 1:</strong> the tray shadow extends roughly 42 pixels downward (28 minus 10 plus half of 48), right near 40 pixels because CSS blur spreads only half its radius past the shadow edge.</li>
+  <li><strong>Guess 2:</strong> dark surfaces never share one grey; the surface contrast ratio steps up gently by 1.12:1 from desk to resting cards and 1.15:1 more to raised surfaces.</li>
+  <li><strong>Guess 3:</strong> dark shadows grow roughly five to six times stronger than light mode (from 8 % and 11 % up to 48 % and 54 %).</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model values</th><th>Why these numbers</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Resting card</td><td>2 outer layers, 10 px reach</td><td>Crisp contact seam with clean sides from negative spread.</td></tr>
+    <tr><td>Active card</td><td>3 outer layers, 28 px reach</td><td>Lifts one clear step above resting cards for the current book.</td></tr>
+    <tr><td>Floating tray</td><td>3 outer layers, 42 px reach</td><td>Highest tier under the same zero-offset overhead lamp.</td></tr>
+    <tr><td>Dark mode</td><td>12 % top rim, 48 % and 54 % shadows</td><td>Keeps depth clear on charcoal without a harsh white stroke.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Light theme contrast: body text on card 15.71:1, muted text 6.75:1, green button 8.19:1.
+Dark theme contrast: body text on raised card 12.25:1, muted text 6.51:1, button 8.52:1.
+Dark surface contrast steps: desk to resting card 1.12:1, resting card to raised surface 1.15:1.
+Vertical outer shadow reach (y + spread + blur/2): resting card 10 px (2 layers), active card 28 px (3 layers), floating tray 42 px (3 layers).</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/xau.html" target="_blank" rel="noopener">ugly version</a> and spend 5 minutes finding all seven shadow mistakes before opening the key.</p>
+<details><summary>Answer key for the 7 mistakes</summary>
+<ol>
+  <li><strong>First card:</strong> one heavy 0.30 black blur smears soot and erases the contact crease.</li>
+  <li><strong>Middle card:</strong> shadows cast up and left, breaking the single overhead light source.</li>
+  <li><strong>Third card:</strong> positive 6 px spread inflates an even grey halo around all four sides.</li>
+  <li><strong>Bottom tray:</strong> a flat 1 px shadow sits smaller than resting cards, inverting height.</li>
+  <li><strong>Green button:</strong> pure black at 0.42 opacity and no top highlight leave the base bruised.</li>
+  <li><strong>Theme toggle:</strong> a quiet secondary button carries a thick shadow competing with content.</li>
+  <li><strong>Main heading:</strong> blurred dark <code>text-shadow</code> on a light page muddies the letters.</li>
+</ol>
+</details>
+
+<h3>Grade your build and compare with the solution</h3>
+<p>Open section 3 of the <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop.html?lang=en">interactive lab</a>, paste your HTML and CSS to measure real shadows across both themes, and scrub the overlay over the model. Once every check passes, open the <a href="/tai-lieu/ttg/ttg-3-1-bong-nhieu-lop/loi-giai.html" target="_blank" rel="noopener">model solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, by hand with no AI)</strong></p>
+  <p>Turn the desk into a board of your own with at least three deliberate design changes while still passing all 7 grader checks:</p>
+  <ul>
+    <li><strong>Required classes:</strong> <code>.book-card</code>, <code>.book-card.is-reading</code>, <code>.quick-note</code>, and <code>.btn-note</code>.</li>
+    <li><strong>Layers and reach:</strong> resting cards need at least two outer layers, with near blur up to 4 px, far blur at least 10 px, and spread at most 1 px. Both the active card and the tray need at least three outer layers with rising vertical reach (<code>y + spread + blur/2</code>). The <code>.btn-note</code> button must be at least 40 px tall with two or more outer layers.</li>
+    <li><strong>Light, dark mode, and lift:</strong> every outer shadow must fall downward, meaning <code>y</code> is positive. Horizontal offset <code>x</code> stays between <code>-4px</code> and <code>4px</code>, and layers cannot differ by more than 4 px. In light mode, keep shadow alpha at most 0.22, add an <code>inset</code> top rim on the cards and tray, and include a real <code>@supports</code> rule. In dark mode, both dark blocks need a top rim from 0.05 to 0.30 and dark shadows of at least 0.30. For hover lifts, anchor <code>.book-card</code> with <code>position</code>, match its <code>border-radius</code> on <code>::after</code>, animate only <code>transform</code> and <code>opacity</code> on hover or focus-within, and keep <code>prefers-reduced-motion</code>.</li>
+  </ul>
+  <p><strong>Done when:</strong> the board feels yours, never overflows at 390 px, passes 7 of 7 grader checks, and includes a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> your three concrete changes.</li>
+    <li><strong>Why:</strong> what your eyes saw and why it fits.</li>
+    <li><strong>What I cut:</strong> one experiment you tried and removed.</li>
+  </ol>
+  <p><em>Example:</em> 1. I moved to cool stone grey, shifted the shadows 2 px right, and cut the hover lift to -2 px. 2. Cool-tinted shadows kept the stone clean, and a smaller lift felt calmer. 3. I tried shadowing the header too, then cut it because two floating bars competed.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real question:</strong> How do you build CSS shadows that look natural in both light and dark modes without hurting hover performance?</p>
+<p><strong>Sample answer (30 seconds):</strong> I avoid one heavy black blur because it erases the contact seam. I stack two to three layers under one light direction with a crisp contact layer, softer negative-spread far layers, and an <code>@supports</code> tint over an <code>rgba()</code> fallback. In dark mode, I pair higher surface contrast with a thin <code>inset</code> rim and fivefold stronger dark shadows. On hover, I pre-paint <code>::after</code> and animate only <code>opacity</code> and <code>transform</code>. The trade-off is an extra pseudo-element per card, so on long grids I use a hairline border, and on this desk DevTools Paint flashing confirmed no shadow repaint during the lift.</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">contact shadow</span><span class="v">A tight, sharp shadow right along the bottom seam where an object meets its surface.</span></div>
+  <div class="kv"><span class="k">ambient shadow</span><span class="v">A wider, softer shadow layer that signals how far an object floats above the desk.</span></div>
+  <div class="kv"><span class="k">spread radius</span><span class="v">The fourth length in box-shadow, where negative values trim side bleed cleanly.</span></div>
+  <div class="kv"><span class="k">inset shadow</span><span class="v">An inner shadow drawn inside the box to catch light along the top edge.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">A CSS feature query that applies modern rules only where browsers support them.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Pair a tight contact shadow with wider negative-spread layers under one shared light direction.</li>
+  <li>In dark mode, combine lighter raised surfaces, a thin <code>inset</code> top rim, and much deeper dark shadows.</li>
+  <li>Guard <code>color-mix()</code> with <code>@supports</code>, and pre-paint hover shadows on <code>::after</code> so only <code>transform</code> and <code>opacity</code> animate.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — box-shadow (developer.mozilla.org)</span><span class="lc-sub">Multiple shadow layers, negative spread, and inset highlights</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@supports" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — @supports (developer.mozilla.org)</span><span class="lc-sub">Feature queries for safe progressive fallbacks</span></span>
+</a>

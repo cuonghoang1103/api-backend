@@ -1,0 +1,399 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.8</span>
+<h2>Lab: turn a stuttering page into a smooth one</h2>
+<p class="lead">After this lab, you can take a choppy page, isolate five real smoothness bugs one by one, and fix each with numbers instead of guesses. You also learn to run a pre-pull-request (PR) check and report before-and-after results clearly in English.</p>
+
+<h3>A familiar scene: five tiny features that turn scroll into a slideshow</h3>
+<p>Picture a product page built in one sprint. The sticky header blurs the page behind it, a promo badge bobs in the corner, a scroll script equalizes card heights, a review section appends 1,000 cards on scroll, and a counter runs <code>setInterval(..., 16)</code>. Each piece looks tiny on its own and sails through review.</p>
+<p>On a laptop with a discrete GPU, the page feels fine. On an office laptop without GPU acceleration or a budget phone, those five small bugs pile up and turn scrolling into a stutter. A frame budget works like a factory conveyor belt: on a 60 Hz display, a new slot leaves every 16.67 ms, so any late frame misses the belt and shows up as jank. This lab combines <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Lesson 5.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Lesson 5.4</a>, and <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a> into one repair loop.</p>
+
+<h3>The debugging loop: baseline, isolate, fix one, re-measure</h3>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Baseline</span><span class="lz-d">Scroll under 4x CPU throttling and software render, then log slow % and max ms.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Isolate</span><span class="lz-d">Disable one suspect at a time to see which cuts jank most.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Fix one</span><span class="lz-d">Patch that confirmed bottleneck before touching another file.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Re-measure</span><span class="lz-d">Repeat the exact scroll gesture and log the new row.</span></div>
+  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Verify</span><span class="lz-d">Confirm &lt; 1% desktop, &lt; 5% weak/software, and reduced motion.</span></div>
+</div>
+<p>Measure <code>idleMs</code> first (the median <code>requestAnimationFrame</code>, or rAF, gap while the page sits still), then grade your scroll frames below. Only a true 30 Hz screen (with <code>idleMs</code> around 33 ms) raises the limit to <code>idleMs * 1.5</code>. Because of that rule, steady 33 ms stutter on a 60 Hz display still fails at the usual 25 ms cutoff. In the output, <code>p95</code> tells you that 95% of frames finished at or under that time.</p>
+<pre><code class="language-js">function analyzeFrames(deltas, idleMs = 16.7) {
+  const s = [...deltas].sort((a, b) =&gt; a - b);
+  const pick = (q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
+  const limit = idleMs &gt; 25 &amp;&amp; idleMs &lt; 36 ? idleMs * 1.5 : 25;
+  const slow = deltas.filter((v) =&gt; v &gt; limit).length;
+  return { limit: +limit.toFixed(1), pct: +((slow / deltas.length) * 100).toFixed(1), p95: +pick(0.95).toFixed(1), max: +s.at(-1).toFixed(1) };
+}</code></pre>
+<p>Across four sample recordings (full output in the collapsible section after the practice block), the broken page hits 50% slow frames (max 154 ms), while the fixed page drops to 0% (max 17.1 ms). Steady 33 ms jank on 60 Hz still fails completely (100% slow frames), whereas battery saver mode (<code>idleMs</code> at 33.4 ms) raises the limit to 50.1 ms and passes.</p>
+
+<h3>The five real bugs on our lab page (before and after)</h3>
+<p><strong>Bug 1: sticky blurred header.</strong> Sticky <code>backdrop-filter: blur(16px)</code> forces the browser to blur moving pixels underneath on every frame. Without a GPU, that is like holding a glass pane over a newspaper and smudging every letter underneath by hand with a pencil on each tiny nudge. In <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Lesson 5.5</a>, GPU laptops stayed near 0% slow frames while software rendering (SwiftShader) hit 12% to 35% frames over 25 ms. On an isolated test page, blur pushed slow frames to 26% to 32%, and removing it dropped them to 0% to 0.3%. CSS cannot detect software rendering by itself, so read the WebGL renderer string in JS, tag <code>&lt;html&gt;</code> with a class, and fall back to an opaque header (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>).</p>
+<pre><code class="language-css">/* Before */
+.header { position: sticky; top: 0; background: rgb(255 255 255 / 0.72); backdrop-filter: blur(16px); }
+/* After: opaque fallback when JS detects software rendering */
+.sw-render .header { background: #ffffff; backdrop-filter: none; border-bottom: 1px solid #dcdcd3; }</code></pre>
+<pre><code class="language-js">// Tag &lt;html&gt; when WebGL is missing or backed by a software renderer
+const gl = document.createElement('canvas').getContext('webgl');
+const dbg = gl?.getExtension('WEBGL_debug_renderer_info');
+const r = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER) || '';
+if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(r)) {
+  document.documentElement.classList.add('sw-render');
+}</code></pre>
+
+<p><strong>Bug 2: animating <code>left</code> and <code>top</code>.</strong> Changing layout coordinates triggers Layout, Paint, and Composite on every frame. Switch to <code>transform</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>) so the badge glides on the compositor thread.</p>
+<pre><code class="language-css">/* Before: Layout + Paint each frame */
+@keyframes bob-bad { from { top: 84px; left: 16px; } to { top: 96px; left: 28px; } }
+/* After: compositor only */
+@keyframes bob-good { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(12px, 12px, 0); } }</code></pre>
+<p><strong>Now break it on purpose:</strong> Open the Rendering tab in DevTools, turn on <strong>Paint flashing</strong>, and switch the promo badge animation from <code>bob-good</code> (<code>transform</code>) to <code>bob-bad</code> (<code>top</code> and <code>left</code>). Look right at the badge: a bright green rectangle flashes on every frame because the browser repaints it each tick. Switch back to <code>bob-good</code> and the green flash vanishes.</p>
+
+<p><strong>Bug 3: interleaved reads and writes (layout thrashing).</strong> Reading <code>offsetHeight</code> right after writing <code>style.minHeight</code> forces a synchronous reflow for every single card. That is like a carpenter planing one board, stopping to re-measure the whole room, and doing it again for the next board. Convert the <code>NodeList</code> to an array, read all heights in one pass, and write once on load or resize rather than on every scroll.</p>
+<pre><code class="language-js">const cards = [...document.querySelectorAll('.card')];
+// Before: N forced layouts (interleaved reset, read, write)
+for (const c of cards) { c.style.minHeight = ''; const h = c.offsetHeight; c.style.minHeight = Math.max(h, 120) + 'px'; }
+// After: batch reads, then batch writes (run on load/resize, not every scroll)
+cards.forEach((c) =&gt; { c.style.minHeight = ''; });
+const maxH = Math.max(120, ...cards.map((c) =&gt; c.offsetHeight));
+cards.forEach((c) =&gt; { c.style.minHeight = maxH + 'px'; });</code></pre>
+
+<p><strong>Bug 4: creating 1,000 DOM nodes mid-scroll.</strong> Mounting a thousand nodes at once is like shoving a whole pallet of bricks through a doorway in one trip and blocking the hall. In the pixel-village audit (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Lesson 5.5</a>), building around 600 nodes on scroll cost 150 to 200 ms of layout on its own. Combined with per-frame style recalculation and a <code>body:has(...)</code> rule, the page at 4x CPU throttling hit 7% slow frames and a 324 ms freeze. Append in 40-node <code>DocumentFragment</code> chunks, add <code>content-visibility: auto</code>, or virtualise the list (<a href="/courses/react/learn?lessonSlug=rx-13-3-danh-sach-dai">React 13.3</a>).</p>
+<pre><code class="language-js">// After: 40-node chunks per frame instead of 1,000 inside scroll
+function appendChunks(total, size = 40) {
+  let i = 0;
+  const step = () =&gt; {
+    const f = document.createDocumentFragment(), end = Math.min(i + size, total);
+    for (; i &lt; end; i++) f.append(makeCard(i));
+    list.append(f);
+    if (i &lt; total) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}</code></pre>
+
+<p><strong>Bug 5: unstoppable <code>setInterval(..., 16)</code>.</strong> It acts like a metronome ticking out of sync with the display's refresh beat. On a 60 Hz screen (16.67 ms budget), a 16 ms timer fires 62 times across 60 frames in one second so 2 frames run twice. In hidden tabs, Chrome and Firefox only throttle timers to about 1 callback per second, leaving roughly 10 wasted calls in ten seconds instead of 0 when paused. When moving to <code>requestAnimationFrame</code>, scale motion by elapsed <code>dt</code> between timestamps so 120 Hz screens do not run twice as fast as 60 Hz screens. In a related <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a> case, merging separate loops totaling 82 fps onto one shared rAF clock (not a <code>setInterval</code> test) lightened the busiest five-second window. Main-thread busy time fell from 6.6–7.4% down to 4.1–4.3%.</p>
+<pre><code class="language-js">// After: delta-time rAF paused when hidden or offscreen
+let raf = 0, inView = true, prev = 0;
+const tick = (t) =&gt; {
+  if (document.hidden || !inView) { raf = 0; prev = 0; return; }
+  const dt = prev ? Math.min(t - prev, 50) : 16.7;
+  prev = t;
+  update(dt); // scale motion by dt (ms), not a fixed step per tick
+  raf = requestAnimationFrame(tick);
+};
+const sync = () =&gt; { if (!document.hidden &amp;&amp; inView &amp;&amp; !raf) { prev = 0; raf = requestAnimationFrame(tick); } };
+document.addEventListener('visibilitychange', sync);
+new IntersectionObserver(([e]) =&gt; { inView = e.isIntersecting; sync(); }).observe(widget);
+sync();</code></pre>
+
+<table>
+  <thead>
+    <tr><th>DevTools symptom</th><th>Root cause</th><th>Fix</th><th>Pass check</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Fast on GPU, 12–35% slow on software render</td><td>Sticky <code>backdrop-filter: blur()</code></td><td>Opaque surface or software fallback</td><td>Under 1% desktop, under 5% weak</td></tr>
+    <tr><td>Purple Layout and green Paint every frame</td><td>Animating <code>left</code> / <code>top</code></td><td>Animate <code>transform</code> / <code>opacity</code></td><td>Paint flashing stays dark</td></tr>
+    <tr><td>Wall of thin purple Forced reflow slices</td><td>Interleaved DOM read/write loop</td><td>Read all geometry first, then write</td><td>1 Layout block per call</td></tr>
+    <tr><td>Single 150–300+ ms freeze on scroll</td><td>Sync build of hundreds of nodes</td><td>40-node chunks, <code>content-visibility</code>, virtualise</td><td>Max frame under 25 ms</td></tr>
+    <tr><td>Ticks keep running in background tab</td><td><code>setInterval</code> with no pause</td><td><code>rAF</code> + <code>visibilitychange</code> + observer</td><td>0 hidden-tab callbacks</td></tr>
+  </tbody>
+</table>
+
+<h3>Interactive lab: toggle each bug and watch live frame times</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot.html?lang=en">Open the live 5-bug smoothness lab</a></span>
+    <span class="lc-sub">Toggle each bug, run real scroll sweeps, log before/after rows, and pass the trace challenge.</span>
+  </span>
+</div>
+<ol>
+  <li>Leave all five bugs turned on, click <strong>Run scroll test</strong>, and click <strong>Log row to table</strong> for your baseline.</li>
+  <li>Turn off Bug 3 and Bug 4 one at a time, then re-run to watch max frame time collapse.</li>
+  <li>Turn off the remaining three bugs, then click <strong>Simulate hidden tab</strong> to confirm 0 background ticks.</li>
+  <li>Finish the <strong>Challenge</strong> at the bottom and copy the auto-generated English PR summary.</li>
+</ol>
+
+<h3>Before/after log and pre-PR self-check</h3>
+<table>
+  <thead>
+    <tr><th>Stage</th><th>Over 25 ms</th><th>Max ms</th><th>Main clue</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Baseline (5 bugs)</td><td>Log %</td><td>Log ms</td><td>Forced reflow, 1,000-node spike, blur</td></tr>
+    <tr><td>Fix 1: opaque header</td><td>Log %</td><td>Log ms</td><td>Software-render slow frames drop sharply</td></tr>
+    <tr><td>Fix 2: <code>transform</code> badge</td><td>Log %</td><td>Log ms</td><td>Per-frame Layout and Paint gone</td></tr>
+    <tr><td>Fix 3: batched reads/writes</td><td>Log %</td><td>Log ms</td><td>0 forced-reflow warnings</td></tr>
+    <tr><td>Fix 4: chunked 1,000 cards</td><td>Log %</td><td>Log ms</td><td>Scroll-entry spike gone</td></tr>
+    <tr><td>Fix 5: rAF visibility pause</td><td>&lt; 1% / &lt; 5%</td><td>&lt; 25 ms</td><td>0 hidden-tab ticks</td></tr>
+  </tbody>
+</table>
+<p>Before opening a PR touching scroll, sticky layers, motion, or large lists, check six items:</p>
+<ol>
+  <li>Test both 4x CPU throttling and software rendering without a GPU.</li>
+  <li>Stay under 1% slow frames (over 25 ms) on desktop and under 5% on weak or software devices.</li>
+  <li>Avoid animating <code>left</code>, <code>top</code>, <code>width</code>, or <code>height</code>, and provide an opaque fallback for heavy sticky blur on software rendering.</li>
+  <li>Avoid layout reads inside style-write loops, mark <code>touchstart</code>, <code>touchmove</code>, and <code>wheel</code> listeners <code>passive</code>, and avoid mounting over 500 nodes synchronously on scroll.</li>
+  <li>Use <code>requestAnimationFrame</code> paused when hidden or offscreen, and honor <code>prefers-reduced-motion</code> (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind CSS 9.5</a>).</li>
+  <li>Attach the before-and-after table plus your test profile to the PR description.</li>
+</ol>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: fixing all five bugs before measuring any.</strong> You never learn which fix mattered and may cut a harmless visual detail. Patch one suspect, re-measure on the same scroll path, and log the row first.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: testing only with 4x CPU throttling.</strong> CPU throttling catches thrashing and DOM spikes, yet misses sticky <code>backdrop-filter: blur(16px)</code> on non-GPU machines. Always add a software-render pass on a production build in Incognito.</p></div>
+
+<div class="callout ok">
+<p><strong>🧪 Practice (35 minutes): repair a 5-bug page locally</strong></p>
+<p>When you finish, you will have a local <code>lab-smooth/index.html</code> page that scrolls smoothly on weak CPUs and software renderers, backed by a six-row log.</p>
+<ol>
+  <li>Create <code>lab-smooth/index.html</code> with all five bugs: a sticky <code>blur(16px)</code> header, a badge animated with <code>left</code> and <code>top</code>, and a <code>setInterval(..., 16)</code> counter. Add a scroll loop that clears <code>minHeight = ''</code>, reads <code>offsetHeight</code>, and sets <code>Math.max(h, 120) + 'px'</code> on 120 cards (non-cumulative), plus a scroll trigger that appends 1,000 review cards.</li>
+  <li>Serve the folder with <code>npx serve</code>, open the page in Incognito Chromium, then paste <code>analyzeFrames</code> and <code>measureScroll</code> below into the Console. Record your baseline under <strong>4x CPU throttling</strong> and under <strong>software rendering</strong> by launching Chrome with <code>--disable-gpu</code> (confirm Software or SwiftShader at <code>chrome://gpu</code>).</li>
+  <li>Fill the blanks in the repair scaffold below to fix Bugs 1 through 5 one at a time. Re-run <code>measureScroll()</code> on the same scroll path after each fix and fill your six-row log.</li>
+  <li>Switch tabs for 10 seconds to verify 0 background ticks, then turn on <code>prefers-reduced-motion: reduce</code> in the Rendering tab to confirm the badge stops moving.</li>
+</ol>
+<pre><code class="language-html">&lt;!-- Fill these blanks as you fix the five bugs in lab-smooth/index.html --&gt;
+&lt;style&gt;
+  .sw-render .header {
+    background: #ffffff;
+    backdrop-filter: ___;
+    border-bottom: 1px solid #dcdcd3;
+  }
+  @keyframes bob-good {
+    from { transform: ___; }
+    to { transform: ___; }
+  }
+  @media (prefers-reduced-motion: ___) {
+    .badge { animation: ___; }
+  }
+&lt;/style&gt;
+&lt;script&gt;
+  window.addEventListener('___', equalizeCards);
+  const CHUNK_SIZE = ___;
+  const shouldPause = () =&gt; ___ || !inView;
+&lt;/script&gt;</code></pre>
+<pre><code class="language-js">// Paste in DevTools Console after analyzeFrames to record the same scroll gesture
+async function measureScroll(ms = 1600, dist = 900) {
+  const rec = (fn) =&gt; new Promise((ok) =&gt; {
+    const out = [], t0 = performance.now(); let prev = t0;
+    const step = (now) =&gt; { if (now - t0 &gt; 30) out.push(now - prev); prev = now; fn(now - t0) ? requestAnimationFrame(step) : ok(out); };
+    requestAnimationFrame(step);
+  });
+  window.scrollTo(0, 0);
+  const idle = (await rec((e) =&gt; e &lt; 250)).sort((a, b) =&gt; a - b);
+  const idleMs = idle[Math.floor(idle.length / 2)] || 16.7;
+  const deltas = await rec((e) =&gt; {
+    const p = Math.min(1, e / ms);
+    window.scrollTo(0, p &lt; 0.7 ? (p / 0.7) * dist : dist * (1 - (p - 0.7) / 0.3));
+    return p &lt; 1;
+  });
+  const res = analyzeFrames(deltas, idleMs);
+  console.table(res);
+  return res;
+}</code></pre>
+<p><strong>Done when:</strong> you have six logged rows on the same scroll gesture. Desktop stays under 1% slow frames with the longest frame under 25 ms. Both 4x CPU throttling and software rendering (<code>--disable-gpu</code>) stay under 5% slow frames. Performance shows 0 forced reflows, and hidden-tab ticks stay at 0.</p>
+</div>
+<details><summary>Hint 1: a question back</summary><p>Does the new property moving the badge force the browser to recalculate neighbor positions? If card heights only need updating when the viewport changes size rather than on scroll, which window event should trigger it? And when the user switches tabs, which browser property reports that the page is in the background?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For software rendering and reduced motion, turn the blur and animation off completely rather than softening them. Slide the badge with a compositor translation function, and trigger card equalization on viewport changes after batching all height reads before writes. Append review cards in small batches through a detached fragment across animation frames, and pause the loop when the page is out of sight.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill the blanks in order: <code>backdrop-filter: none</code>, badge motion from <code>translate3d(0, 0, 0)</code> to <code>translate3d(12px, 12px, 0)</code>, and <code>@media (prefers-reduced-motion: reduce)</code> with <code>animation: none</code>. In JS, attach <code>equalizeCards</code> to <code>'resize'</code>, set <code>CHUNK_SIZE = 40</code> using <code>DocumentFragment</code> per frame, and pause when <code>document.hidden || !inView</code>. For software rendering, match the WebGL renderer against <code>/swiftshader|llvmpipe|software|basic render/i</code> to add <code>sw-render</code> to <code>document.documentElement</code>, then call <code>sync</code> from <code>visibilitychange</code> and <code>IntersectionObserver</code>.</p></details>
+<details><summary>Open after you have tried: a worked example</summary><pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Smooth page lab&lt;/title&gt;
+  &lt;style&gt;
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f6f6f2; color: #1f1f1c; }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgb(255 255 255 / 0.72);
+      backdrop-filter: blur(16px);
+    }
+    .sw-render .header {
+      background: #ffffff;
+      backdrop-filter: none;
+      border-bottom: 1px solid #dcdcd3;
+    }
+    .badge {
+      position: fixed;
+      top: 76px;
+      right: 20px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #1b6b4a;
+      color: #ffffff;
+      animation: bob-good 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes bob-good {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(12px, 12px, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .badge { animation: none; }
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .card { padding: 14px; background: #ffffff; border: 1px solid #e2e2da; border-radius: 8px; }
+    .review {
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: #ffffff;
+      border-radius: 6px;
+      content-visibility: auto;
+      contain-intrinsic-size: 36px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="header"&gt;
+    &lt;strong&gt;Smooth product page&lt;/strong&gt;
+    &lt;span&gt;All 5 bugs fixed&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;div class="badge"&gt;Promo&lt;/div&gt;
+  &lt;main&gt;
+    &lt;p id="clock"&gt;Timer: 0s&lt;/p&gt;
+    &lt;section id="cards" class="grid"&gt;&lt;/section&gt;
+    &lt;section id="reviews"&gt;&lt;h2&gt;Reviews&lt;/h2&gt;&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const gl = document.createElement('canvas').getContext('webgl');
+    const dbg = gl?.getExtension('WEBGL_debug_renderer_info');
+    const r = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER) || '';
+    if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(r)) {
+      document.documentElement.classList.add('sw-render');
+    }
+
+    const cardsBox = document.getElementById('cards');
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i &lt; 120; i++) {
+      const el = document.createElement('article');
+      el.className = 'card';
+      el.textContent = i % 3 === 0 ? `Card ${i + 1} with extra copy to test equal card heights.` : `Card ${i + 1}`;
+      frag.append(el);
+    }
+    cardsBox.append(frag);
+
+    const cards = [...cardsBox.querySelectorAll('.card')];
+    function equalizeCards() {
+      cards.forEach((c) =&gt; { c.style.minHeight = ''; });
+      const maxH = Math.max(120, ...cards.map((c) =&gt; c.offsetHeight));
+      cards.forEach((c) =&gt; { c.style.minHeight = maxH + 'px'; });
+    }
+    equalizeCards();
+    window.addEventListener('resize', equalizeCards);
+
+    const reviewsBox = document.getElementById('reviews');
+    const CHUNK_SIZE = 40;
+    let reviewsLoaded = false;
+    function appendChunks(total, size = CHUNK_SIZE) {
+      let i = 0;
+      const step = () =&gt; {
+        const f = document.createDocumentFragment();
+        const end = Math.min(i + size, total);
+        for (; i &lt; end; i++) {
+          const item = document.createElement('div');
+          item.className = 'review';
+          item.textContent = `Review #${i + 1}`;
+          f.append(item);
+        }
+        reviewsBox.append(f);
+        if (i &lt; total) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    new IntersectionObserver(([entry], obs) =&gt; {
+      if (entry.isIntersecting &amp;&amp; !reviewsLoaded) {
+        reviewsLoaded = true;
+        appendChunks(1000, CHUNK_SIZE);
+        obs.disconnect();
+      }
+    }).observe(reviewsBox);
+
+    const clock = document.getElementById('clock');
+    let raf = 0, inView = true, prev = 0, elapsed = 0;
+    const shouldPause = () =&gt; document.hidden || !inView;
+    const tick = (t) =&gt; {
+      if (shouldPause()) { raf = 0; prev = 0; return; }
+      const dt = prev ? Math.min(t - prev, 50) : 16.7;
+      prev = t;
+      elapsed += dt;
+      clock.textContent = 'Timer: ' + Math.floor(elapsed / 1000) + 's';
+      raf = requestAnimationFrame(tick);
+    };
+    const sync = () =&gt; {
+      if (shouldPause()) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        prev = 0;
+        return;
+      }
+      if (!raf) {
+        prev = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([e]) =&gt; { inView = e.isIntersecting; sync(); }).observe(clock);
+    sync();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>Save this file as <code>lab-smooth/index.html</code> and run <code>measureScroll()</code>: the header drops blur under <code>--disable-gpu</code>, the badge stops under reduced motion, Performance shows 0 forced reflows, and the counter pauses in hidden tabs.</p></details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Output of <code>analyzeFrames</code> on four sample scroll recordings:</p>
+<div class="out">Before fixes (60 Hz, 5 bugs) | limit   25 ms | slow    50% (10/20) | p95   154 ms | max   154 ms | over limit (&gt;= 5% slow)
+After fixes  (60 Hz, 0 bugs) | limit   25 ms | slow     0% (0/20) | p95  17.1 ms | max  17.1 ms | meets desktop (&lt; 1%)
+Steady 33 ms jank on 60 Hz   | limit   25 ms | slow   100% (20/20) | p95  33.6 ms | max  33.6 ms | over limit (&gt;= 5% slow)
+Battery saver (idle 33.4 ms) | limit 50.1 ms | slow     0% (0/20) | p95  33.6 ms | max  33.6 ms | meets desktop (&lt; 1%)</div>
+<p>Frame budgets by refresh rate and drift of <code>setInterval(16)</code> on a 60 Hz display:</p>
+<div class="out"> 30 Hz: 33.33 ms per frame
+ 60 Hz: 16.67 ms per frame
+ 90 Hz: 11.11 ms per frame
+120 Hz:  8.33 ms per frame
+1 s of setInterval(16) on 60 Hz: 62 ticks across 60 frames (2 frames run twice)
+10 s hidden tab without pause: ~10 callbacks (throttled to ~1/s, vs 0 with visibility pause)</div>
+</details>
+
+<h3>Workplace Q&amp;A: presenting results in English</h3>
+<p><strong>Reviewer:</strong> "Why drop the frosted navbar on low-end machines? It looked smooth on my MacBook."</p>
+<p><strong>Answer:</strong> Share the software-rendering numbers and explain that GPU devices keep the blur while software renderers fall back to an opaque header.</p>
+<p><strong>Designer:</strong> "Does fixing jank mean deleting all animations?"</p>
+<p><strong>Answer:</strong> No. Keep purposeful 150–300 ms motion (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Lesson 5.7</a>) on <code>transform</code> and <code>opacity</code>, pause offscreen loops, and honor reduced motion.</p>
+<p><strong>PR phrasing:</strong></p>
+<ul>
+  <li><strong>PR:</strong> "Under 4x CPU throttling, scrolling hit 26% frames over 25 ms (max 154 ms) from layout thrashing and a 1,000-node spike. Batching reads/writes and chunking DOM mounts cut slow frames to 0% (max 19 ms) with no visual change."</li>
+  <li><strong>Designer:</strong> "On software rendering, sticky 16 px blur pushed slow frames to 26–32%. An opaque fallback cut it under 0.3% while keeping blur on GPU devices."</li>
+</ul>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">frame budget</span><span class="v">Max time per frame: 16.67 ms at 60 Hz, 8.33 ms at 120 Hz.</span></div>
+  <div class="kv"><span class="k">slow frame (&gt; 25 ms)</span><span class="v">Practical threshold for noticeable stutter on 60 Hz screens.</span></div>
+  <div class="kv"><span class="k">layout thrashing</span><span class="v">Alternating DOM writes and geometry reads in a loop, forcing repeated reflows.</span></div>
+  <div class="kv"><span class="k">forced synchronous layout</span><span class="v">Immediate layout triggered when JS reads geometry while styles are dirty.</span></div>
+  <div class="kv"><span class="k">compositor thread</span><span class="v">Thread that merges layers and runs transform and opacity off the main thread.</span></div>
+  <div class="kv"><span class="k">software rendering</span><span class="v">CPU pixel drawing (such as SwiftShader) when GPU acceleration is absent.</span></div>
+  <div class="kv"><span class="k">content-visibility</span><span class="v">CSS property that skips layout and paint for offscreen sections.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Follow one loop: baseline, isolate, fix one bug, re-measure, and log before/after.</li>
+  <li>Test both 4x CPU throttling and software rendering so sticky blur cannot hide behind a fast GPU.</li>
+  <li>Animate <code>transform</code> and <code>opacity</code>, batch reads before writes, and chunk large DOM mounts.</li>
+  <li>Replace <code>setInterval</code> with <code>requestAnimationFrame</code> paused when hidden or offscreen.</li>
+  <li>Target under 1% slow frames on desktop, under 5% on weak/software devices, and attach numbers to every PR.</li>
+</ul>
+
+<h3>Sources</h3>
+<ul>
+  <li>MDN (developer.mozilla.org): Rendering performance, requestAnimationFrame, Page Visibility API, content-visibility.</li>
+  <li>web.dev (web.dev): Rendering Performance, Avoid layout thrashing, Compositor-only properties.</li>
+  <li>Chrome for Developers (developer.chrome.com): Analyze runtime performance in DevTools.</li>
+  <li>W3C (w3.org): CSS Containment, Media Queries Level 5 (prefers-reduced-motion).</li>
+</ul>
+
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Lesson 5.5: Real case, the sticky blur header</span><span class="lc-sub">Production audit of sticky blur and the pixel village</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

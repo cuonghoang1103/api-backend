@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đài Mây — Không gian âm thanh tập trung</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --track: #ece9e1;
+  --ink: #1a211e;
+  --muted: #55605b;
+  --line: #dedbd2;
+  --accent: #0f6e56;
+  --accent-soft: #e3f1ec;
+  --accent-ink: #ffffff;
+  --curve: #7c6750;
+  --shadow: 0 1px 2px rgba(20, 28, 24, 0.05), 0 12px 32px rgba(20, 28, 24, 0.06);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111615;
+    --surface: #19201e;
+    --track: #232c29;
+    --ink: #eef2f0;
+    --muted: #a1aea8;
+    --line: #2f3a36;
+    --accent: #5cc9a5;
+    --accent-soft: #1b382f;
+    --accent-ink: #0d1714;
+    --curve: #c9a986;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 16px 36px rgba(0, 0, 0, 0.28);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  padding: 24px 16px;
+}
+
+.stage {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.motion-guard {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.motion-guard[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--track);
+  margin-bottom: 22px;
+}
+
+.pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 10px;
+  background: var(--accent);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: clamp(13px, 3.2vw, 15px);
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent-ink);
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.scene-art {
+  width: 108px;
+  height: 108px;
+  border-radius: 14px;
+  background: var(--track);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.scene-body h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 620;
+}
+
+.scene-body p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 54ch;
+}
+
+.scene-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.scene-body.fading {
+  opacity: 0.25;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:hover,
+.motion-guard:hover {
+  border-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.strips {
+  padding-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.rail-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.strip-box {
+  position: relative;
+  height: 50px;
+  border-radius: 12px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.strip-ghost {
+  position: absolute;
+  top: 9px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.rail-curve .strip-ghost {
+  background: var(--curve);
+}
+
+.strip-ghost.is-last {
+  box-shadow: inset 0 0 0 2px var(--surface);
+}
+
+.strip-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.curve-live {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--track);
+  margin-bottom: 8px;
+  padding: 3px;
+}
+
+.curve-pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: 5px;
+  background: var(--curve);
+  will-change: transform;
+}
+
+@media (max-width: 560px) {
+  .stage {
+    padding: 20px 16px;
+  }
+  .scene {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .scene-art {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+/* Step 4 — Fixed CSS curve for comparison and quiet text fade */
+.curve-pill {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-body {
+  transition: opacity 180ms ease-out; /* non-spatial fade needs no bounce */
+}
+
+/* Step 5 — Respect prefers-reduced-motion and activate the toggle */
+@media (prefers-reduced-motion: reduce) {
+  .curve-pill,
+  .scene-body {
+    transition-duration: 0.01ms;
+  }
+}
+
+.motion-guard {
+  opacity: 1;
+  pointer-events: auto;
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 15c2.2-3 4.8-3 7 0s4.8 3 7 0"/>
+          <path d="M6 10c1.8-2.2 4.2-2.2 6 0s4.2 2.2 6 0"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Đài Mây</h1>
+        <p>Chọn âm nền cho phiên làm việc yên tĩnh.</p>
+      </div>
+    </div>
+    <button id="reduce-toggle" class="motion-guard" type="button" aria-pressed="false">Giảm chuyển động</button>
+  </header>
+
+  <div class="track" role="tablist" aria-label="Không gian âm thanh">
+    <div class="pill" id="pill" aria-hidden="true"></div>
+    <button class="tab" role="tab" aria-selected="true" data-index="0" type="button">Mưa hiên</button>
+    <button class="tab" role="tab" aria-selected="false" data-index="1" type="button">Quán khuya</button>
+    <button class="tab" role="tab" aria-selected="false" data-index="2" type="button">Đèn bàn</button>
+    <button class="tab" role="tab" aria-selected="false" data-index="3" type="button">Tàu đêm</button>
+  </div>
+
+  <section class="scene" aria-live="polite">
+    <div class="scene-art" id="scene-art" aria-hidden="true"></div>
+    <div class="scene-body" id="scene-body">
+      <h2 id="scene-title">Mưa hiên nhà</h2>
+      <p id="scene-desc">Tiếng mưa rơi đều trên mái tôn cũ, xen lẫn gió nhẹ qua khung cửa gỗ. Hợp cho lúc đọc tài liệu dài hoặc viết ghi chú.</p>
+      <div class="scene-meta" id="scene-meta">Không lời · Nhịp chậm · 45 phút</div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-interrupt" type="button">Đổi giữa chừng</button>
+        <button class="btn" id="btn-replay" type="button">Chạy lại</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="strips" aria-label="Vệt chuyển động">
+    <div class="rail-spring">
+      <div class="rail-head">
+        <span class="rail-label">Chuyển động chính</span>
+        <span id="spring-caption">Vệt năm khung hình</span>
+      </div>
+      <div class="strip-box" id="strip-spring"></div>
+    </div>
+
+    <div class="rail-curve">
+      <div class="rail-head">
+        <span class="rail-label">Bản đối chiếu</span>
+        <span id="curve-caption">So song song</span>
+      </div>
+      <div class="curve-live" aria-hidden="true"><div class="curve-pill" id="curve-pill"></div></div>
+      <div class="strip-box" id="strip-curve"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SCENES = [
+  {
+    title: 'Mưa hiên nhà',
+    desc: 'Tiếng mưa rơi đều trên mái tôn cũ, xen lẫn gió nhẹ qua khung cửa gỗ. Hợp cho lúc đọc tài liệu dài hoặc viết ghi chú.',
+    meta: 'Không lời · Nhịp chậm · 45 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 24h32"/><path d="M16 24c0-7 5.5-12 12-12s12 5 12 12"/><path d="M18 32l-3 9M28 32l-3 11M38 32l-3 9"/></svg>'
+  },
+  {
+    title: 'Quán cà phê khuya',
+    desc: 'Tiếng tách sứ chạm đĩa nhỏ và máy pha cà phê từ xa, giữ nền âm vừa đủ ấm khi làm việc một mình.',
+    meta: 'Tạp âm dịu · Độ ấm vừa · 60 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 26h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8V26z"/><path d="M34 29h4a4 4 0 0 1 0 8h-4"/><path d="M20 15c0 3 2 3 2 6M27 14c0 3 2 3 2 6"/></svg>'
+  },
+  {
+    title: 'Đèn bàn nửa đêm',
+    desc: 'Căn phòng yên tĩnh chỉ còn tiếng giấy lật chậm và đồng hồ kim nhỏ. Dành cho những giờ cần gom trọn sự chú ý vào một bản nháp.',
+    meta: 'Rất tĩnh · Gần như lặng · 30 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26l6-12h10l6 12H18z"/><path d="M29 26v16"/><path d="M20 42h18"/></svg>'
+  },
+  {
+    title: 'Chuyến tàu đêm',
+    desc: 'Nhịp bánh sắt lăn đều trên đường ray xa dần khỏi ga, tạo cảm giác trôi đều để viết mã liền mạch không ngắt quãng.',
+    meta: 'Nhịp đều · Trầm ấm · 50 phút',
+    art: '<svg width="54" height="54" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="14" y="14" width="28" height="22" rx="6"/><path d="M14 26h28M20 36l-4 8M36 36l4 8M18 41h20"/></svg>'
+  }
+];
+
+const trackEl = document.querySelector('.track');
+const tabs = [...document.querySelectorAll('.tab')];
+const pillEl = document.getElementById('pill');
+const curvePillEl = document.getElementById('curve-pill');
+const sceneBody = document.getElementById('scene-body');
+const sceneTitle = document.getElementById('scene-title');
+const sceneDesc = document.getElementById('scene-desc');
+const sceneMeta = document.getElementById('scene-meta');
+const sceneArt = document.getElementById('scene-art');
+const stripSpringEl = document.getElementById('strip-spring');
+const stripCurveEl = document.getElementById('strip-curve');
+const btnInterrupt = document.getElementById('btn-interrupt');
+const btnReplay = document.getElementById('btn-replay');
+const reduceToggle = document.getElementById('reduce-toggle');
+
+const pill = { x: 0, v: 0, target: 0 };
+let rafId = 0;
+let lastTime = 0;
+let activeIndex = 0;
+let manualReduce = false;
+let fadeTimer = 0;
+
+function tabWidth() {
+  return ((trackEl.clientWidth || 722) - 12) / 4;
+}
+
+function tabX(index) {
+  return index * tabWidth();
+}
+
+function applyPill() {
+  pillEl.style.transform = `translate3d(${pill.x}px, 0, 0)`;
+}
+
+function showScene(index) {
+  tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === index)));
+  const item = SCENES[index];
+  clearTimeout(fadeTimer);
+  sceneBody.classList.add('fading');
+  fadeTimer = setTimeout(() => {
+    sceneTitle.textContent = item.title;
+    sceneDesc.textContent = item.desc;
+    sceneMeta.textContent = item.meta;
+    sceneArt.innerHTML = item.art;
+    sceneBody.classList.remove('fading');
+  }, 90);
+}
+
+function evalBezier(u, x1, y1, x2, y2) {
+  const clamped = Math.max(0, Math.min(1, u));
+  let lo = 0;
+  let hi = 1;
+  let t = clamped;
+  for (let i = 0; i < 14; i++) {
+    t = (lo + hi) / 2;
+    const x = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t;
+    if (x < clamped) lo = t;
+    else hi = t;
+  }
+  return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+}
+
+function drawFilmstrip(container, xs, roundTurn) {
+  const w = tabWidth();
+  const opacities = [0.15, 0.28, 0.46, 0.70, 1];
+  container.innerHTML = '';
+  const pad = 6;
+  xs.forEach((x, idx) => {
+    const g = document.createElement('div');
+    g.className = 'strip-ghost' + (idx === xs.length - 1 ? ' is-last' : '');
+    g.style.left = `${pad + x}px`;
+    g.style.width = `${Math.max(24, w)}px`;
+    g.style.opacity = String(opacities[Math.min(idx, opacities.length - 1)]);
+    container.appendChild(g);
+  });
+  if (xs.length < 2) return;
+  const boxW = container.clientWidth || (w * 4 + 12);
+  const cx = (x) => pad + x + w / 2;
+  const maxX = Math.max(...xs);
+  const endX = xs[xs.length - 1];
+  const hasTurn = maxX - endX > 6;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'strip-svg');
+  svg.setAttribute('viewBox', `0 0 ${boxW} 50`);
+  const x0 = cx(xs[0]);
+  const xPeak = cx(maxX);
+  const xEnd = cx(endX);
+  let paths = `<path d="M${x0.toFixed(1)} 16 L${xPeak.toFixed(1)} 16" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="3 3"/>`;
+  paths += `<path d="M${(xPeak - 6).toFixed(1)} 12 L${xPeak.toFixed(1)} 16 L${(xPeak - 6).toFixed(1)} 20" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (hasTurn) {
+    if (roundTurn) {
+      paths += `<path d="M${xPeak.toFixed(1)} 16 C${(xPeak + 16).toFixed(1)} 16 ${(xPeak + 16).toFixed(1)} 35 ${xPeak.toFixed(1)} 35 L${xEnd.toFixed(1)} 35" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+    } else {
+      paths += `<path d="M${xPeak.toFixed(1)} 16 L${xPeak.toFixed(1)} 35 L${xEnd.toFixed(1)} 35" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+    }
+    paths += `<path d="M${(xEnd + 6).toFixed(1)} 31 L${xEnd.toFixed(1)} 35 L${(xEnd + 6).toFixed(1)} 39" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  svg.innerHTML = paths;
+  container.appendChild(svg);
+}
+
+function sampleSpringStrip(interrupt) {
+  if (typeof stepSpring !== 'function') return { xs: [0], round: true };
+  if (!interrupt) {
+    const sim = { x: 0, v: 0, target: tabX(2) };
+    const marks = [0, 3, 7, 15, 44];
+    const xs = [];
+    for (let frame = 0; frame <= 45; frame++) {
+      if (marks.includes(frame)) xs.push(sim.x);
+      stepSpring(sim, 1 / 60);
+    }
+    return { xs, round: true };
+  }
+  const saved = { x: pill.x, v: pill.v, target: pill.target, idx: activeIndex };
+  const wasRunning = rafId;
+  pill.x = 0;
+  pill.v = 0;
+  pill.target = tabX(3);
+  const marks = [0, 4, 7, 14, 42];
+  const xs = [];
+  let keptMomentum = true;
+  for (let frame = 0; frame <= 45; frame++) {
+    if (frame === 5) {
+      const vBefore = pill.v;
+      moveToTab(1);
+      if (rafId && rafId !== wasRunning) {
+        cancelAnimationFrame(rafId);
+        rafId = wasRunning;
+      }
+      clearTimeout(fadeTimer);
+      sceneBody.classList.remove('fading');
+      keptMomentum = vBefore > 1 && pill.v > vBefore * 0.5;
+    }
+    if (marks.includes(frame)) xs.push(pill.x);
+    stepSpring(pill, 1 / 60);
+  }
+  pill.x = saved.x;
+  pill.v = saved.v;
+  pill.target = saved.target;
+  activeIndex = saved.idx;
+  tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === activeIndex)));
+  applyPill();
+  return { xs, round: keptMomentum };
+}
+
+function parseCurveCss() {
+  const cs = getComputedStyle(curvePillEl);
+  let durMs = parseFloat(cs.transitionDuration) * 1000 || 0;
+  let fn = (cs.transitionTimingFunction || '').trim();
+  if (durMs < 20) {
+    try {
+      for (const sheet of document.styleSheets) {
+        for (const rule of sheet.cssRules || []) {
+          if (rule.selectorText && rule.selectorText.includes('.curve-pill') && rule.style.transitionDuration) {
+            const d = rule.style.transitionDuration.trim();
+            const ms = d.endsWith('ms') ? parseFloat(d) : parseFloat(d) * 1000;
+            if (ms >= 20) {
+              durMs = ms;
+              if (rule.style.transitionTimingFunction) fn = rule.style.transitionTimingFunction.trim();
+            }
+          }
+        }
+      }
+    } catch {}
+  }
+  const m = fn.match(/cubic-bezier\(\s*([\d.-]+)\s*,\s*([\d.-]+)\s*,\s*([\d.-]+)\s*,\s*([\d.-]+)\s*\)/);
+  if (m) return { durMs, pts: [+m[1], +m[2], +m[3], +m[4]] };
+  if (fn === 'ease-out') return { durMs, pts: [0, 0, 0.58, 1] };
+  if (fn === 'ease-in') return { durMs, pts: [0.42, 0, 1, 1] };
+  if (fn === 'ease-in-out') return { durMs, pts: [0.42, 0, 0.58, 1] };
+  if (fn === 'ease') return { durMs, pts: [0.25, 0.1, 0.25, 1] };
+  return { durMs, pts: [0, 0, 1, 1] };
+}
+
+function sampleCurveStrip() {
+  if (typeof moveCurveTo !== 'function') return [0];
+  const { durMs, pts } = parseCurveCss();
+  if (durMs < 20) return [0];
+  const d3 = tabX(3);
+  const d1 = tabX(1);
+  const [x1, y1, x2, y2] = pts;
+  const cut = d3 * evalBezier(80 / durMs, x1, y1, x2, y2);
+  return [
+    0,
+    cut,
+    cut + (d1 - cut) * evalBezier(80 / durMs, x1, y1, x2, y2),
+    cut + (d1 - cut) * evalBezier(210 / durMs, x1, y1, x2, y2),
+    d1
+  ];
+}
+
+function renderStrips() {
+  const hasInterrupt = typeof moveToTab === 'function';
+  const springSample = sampleSpringStrip(hasInterrupt);
+  drawFilmstrip(stripSpringEl, springSample.xs, springSample.round);
+  drawFilmstrip(stripCurveEl, sampleCurveStrip(), false);
+}
+
+function selectTab(index) {
+  const reduced = manualReduce || (typeof shouldReduceMotion === 'function' && shouldReduceMotion());
+  if (reduced) {
+    activeIndex = index;
+    showScene(index);
+    pill.target = tabX(index);
+    pill.x = pill.target;
+    pill.v = 0;
+    applyPill();
+    if (typeof moveCurveTo === 'function') moveCurveTo(index);
+    return;
+  }
+  if (typeof moveToTab === 'function') {
+    moveToTab(index);
+  } else if (typeof startSpring === 'function') {
+    activeIndex = index;
+    showScene(index);
+    pill.target = tabX(index);
+    startSpring();
+  } else {
+    activeIndex = index;
+    showScene(index);
+  }
+  if (typeof moveCurveTo === 'function') moveCurveTo(index);
+}
+
+function boot() {
+  const hasLoop = typeof startSpring === 'function' && typeof tick === 'function';
+  const hasInterrupt = typeof moveToTab === 'function';
+  const hasCurve = typeof moveCurveTo === 'function';
+
+  let initialTab = 0;
+  if (hasInterrupt) {
+    initialTab = 1;
+    pill.x = tabX(initialTab);
+    pill.target = pill.x;
+    pill.v = 0;
+    applyPill();
+  } else if (hasLoop) {
+    pill.x = 0;
+    pill.v = 0;
+    pill.target = tabX(2);
+    let now = 0;
+    let settled = false;
+    for (let i = 0; i < 60; i++) {
+      lastTime = now;
+      now += 1000 / 60;
+      rafId = 1;
+      tick(now);
+      if (!rafId) {
+        settled = true;
+        break;
+      }
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (settled && Math.abs(pill.x - tabX(2)) < 2) {
+      initialTab = 2;
+    }
+  } else {
+    pill.x = 0;
+    pill.target = 0;
+    pill.v = 0;
+    applyPill();
+  }
+
+  activeIndex = initialTab;
+  const item = SCENES[initialTab];
+  tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === initialTab)));
+  sceneTitle.textContent = item.title;
+  sceneDesc.textContent = item.desc;
+  sceneMeta.textContent = item.meta;
+  sceneArt.innerHTML = item.art;
+
+  if (hasCurve) {
+    curvePillEl.style.transition = 'none';
+    moveCurveTo(initialTab);
+    curvePillEl.getBoundingClientRect();
+    curvePillEl.style.transition = '';
+  }
+
+  renderStrips();
+
+  tabs.forEach((btn, i) => btn.addEventListener('click', () => selectTab(i)));
+
+  btnReplay.addEventListener('click', () => {
+    pill.x = tabX(0);
+    pill.v = 0;
+    applyPill();
+    if (typeof moveCurveTo === 'function') {
+      curvePillEl.style.transition = 'none';
+      moveCurveTo(0);
+      curvePillEl.getBoundingClientRect();
+      curvePillEl.style.transition = '';
+    }
+    selectTab(2);
+  });
+
+  btnInterrupt.addEventListener('click', () => {
+    const reduced = manualReduce || (typeof shouldReduceMotion === 'function' && shouldReduceMotion());
+    if (reduced) {
+      selectTab(1);
+      return;
+    }
+    if (typeof runInterruptDemo === 'function') {
+      if (typeof moveCurveTo === 'function') {
+        curvePillEl.style.transition = 'none';
+        moveCurveTo(0);
+        curvePillEl.getBoundingClientRect();
+        curvePillEl.style.transition = '';
+        moveCurveTo(3);
+        setTimeout(() => moveCurveTo(1), 80);
+      }
+      runInterruptDemo();
+    }
+  });
+
+  reduceToggle.addEventListener('click', () => {
+    manualReduce = !manualReduce;
+    reduceToggle.setAttribute('aria-pressed', String(manualReduce));
+    curvePillEl.style.transition = manualReduce ? 'none' : '';
+    if (manualReduce && typeof stopSpring === 'function') {
+      stopSpring();
+      pill.x = pill.target;
+      pill.v = 0;
+      applyPill();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    pill.target = tabX(activeIndex);
+    pill.x = pill.target;
+    pill.v = 0;
+    applyPill();
+    if (typeof moveCurveTo === 'function') moveCurveTo(activeIndex);
+    renderStrips();
+  });
+}
+
+window.addEventListener('DOMContentLoaded', boot);
+window.addEventListener('load', () => {
+  pill.target = tabX(activeIndex);
+  pill.x = pill.target;
+  pill.v = 0;
+  applyPill();
+  if (typeof moveCurveTo === 'function') {
+    curvePillEl.style.transition = 'none';
+    moveCurveTo(activeIndex);
+    curvePillEl.getBoundingClientRect();
+    curvePillEl.style.transition = '';
+  }
+  renderStrips();
+});
+
+/* Step 1 — Spring constants and one physics step */
+const SPRING = {
+  stiffness: 240,  /* pull strength toward the target */
+  damping: 20,     /* drag opposing current velocity */
+  mass: 1          /* inertia resisting sudden speed changes */
+};
+
+function stepSpring(s, dt) {
+  const pull = -SPRING.stiffness * (s.x - s.target);
+  const drag = -SPRING.damping * s.v;
+  const accel = (pull + drag) / SPRING.mass;
+  s.v += accel * dt;
+  s.x += s.v * dt;
+}
+
+/* Step 2 — Twenty-line loop with dt clamp and rest threshold */
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05); /* cap dt to prevent jumps after a stall */
+  lastTime = now;
+  stepSpring(pill, dt);
+  applyPill();
+  if (Math.abs(pill.target - pill.x) < 0.5 && Math.abs(pill.v) < 0.5) {
+    pill.x = pill.target;
+    pill.v = 0;
+    applyPill();
+    rafId = 0;
+    return;
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function startSpring() {
+  if (rafId) return;
+  lastTime = performance.now();
+  rafId = requestAnimationFrame(tick);
+}
+
+/* Step 3 — Redirect mid-flight while keeping current velocity */
+let cutTimer = 0;
+
+function moveToTab(index) {
+  activeIndex = index;
+  showScene(index);
+  pill.target = tabX(index); /* keep pill.v untouched so turns stay smooth */
+  startSpring();
+}
+
+function runInterruptDemo() {
+  clearTimeout(cutTimer);
+  pill.x = tabX(0);
+  pill.v = 0;
+  applyPill();
+  moveToTab(3);
+  cutTimer = setTimeout(() => {
+    moveToTab(1);
+  }, 80); /* redirect mid-flight while velocity is still high */
+}
+
+/* Step 4 — Drive the fixed-curve comparison rail alongside the spring */
+function moveCurveTo(index) {
+  const x = tabX(index);
+  curvePillEl.style.transform = `translate3d(${x}px, 0, 0)`;
+}
+
+/* Step 5 — Check reduced motion, pause on hidden tab, clean up on exit */
+const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function shouldReduceMotion() {
+  return reducedQuery.matches;
+}
+
+function stopSpring() {
+  if (!rafId) return;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopSpring();
+  } else if (pill.x !== pill.target) {
+    startSpring();
+  }
+});
+
+window.addEventListener('pagehide', () => {
+  clearTimeout(cutTimer);
+  stopSpring();
+});
+</script>
+</body>
+</html>

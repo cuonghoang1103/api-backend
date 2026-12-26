@@ -1,0 +1,380 @@
+<span class="eyebrow">Chương 2 · Bài 2.1</span>
+<h2>Dựng lại một cái nút cho giống từng điểm ảnh</h2>
+<p class="lead">Một cái nút tưởng đơn giản nhưng chứa hơn mười lăm quyết định về đệm, bo góc, viền, bóng và sáu trạng thái. Xong bài này, bạn sẽ tự tay gõ được một nút giống mẫu từng điểm ảnh ở hai nền sáng tối.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/mau.html" target="_blank" rel="noopener">trang mẫu của cái nút</a>, thử rê chuột, nhấn giữ rồi bấm Tab mà chưa mở DevTools. Ghi lại ba câu đoán để cuối bài so:</p>
+<ol>
+  <li>Nút chính cao bao nhiêu điểm ảnh, và đệm ngang rộng gấp mấy lần đệm dọc?</li>
+  <li>Bóng đổ của nút thường có độ mờ lớn nhất là bao nhiêu, và viền nút dày mấy điểm ảnh?</li>
+  <li>Khi đang nhấn nút dịch xuống mấy điểm ảnh, còn vòng phím đứng cách mép nút mấy điểm ảnh?</li>
+</ol>
+
+<h3>Mổ cái nút thành bốn lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Khung, đệm và chữ</span><span class="lz-d">Giữ vùng bấm thoáng, căn giữa biểu tượng và giữ chữ một dòng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Màu, viền và bóng</span><span class="lz-d">Giữ tương phản rõ, đóng mép gọn và tạo độ nổi nhẹ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Rê, nhấn và chọn phím</span><span class="lz-d">Tạo phản hồi tay bấm và vẽ vòng sáng cho phím Tab.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Khoá và đang chờ</span><span class="lz-d">Tách nút bị khoá khỏi nút đang gửi để tránh bấm trùng.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Tệp đã có sẵn HTML, biểu tượng SVG và bộ biến màu sáng tối; bạn gõ CSS dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: khung nút, khoảng đệm và chữ rõ dấu</h3>
+<p>Nút mặc định vừa bé vừa chật. Xong bước này, nút đứng cao, thoáng tay bấm và cân mắt hơn. Đệm quanh chữ giống khung bo quanh bức ảnh: chữ đã có khoảng thở trên dưới nên hai bên cần rộng hơn.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-1.webp" width="960" height="620" loading="lazy" alt="Các nút đã có khung thoáng, bo góc đều và biểu tượng căn giữa chữ nhưng vẫn mang nền xám mặc định"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn điền tám chỗ trống trong <code>.btn</code>: <code>align-items</code> và <code>justify-content</code> căn giữa biểu tượng cùng chữ theo hai trục, còn <code>gap</code> tách khoảng hở giữa chúng. Tiếp theo, <code>min-height</code> giữ vùng chạm thoải mái, <code>padding</code> mở hai bên rộng hơn trên dưới và <code>border-radius</code> bo mềm bốn góc. Cuối cùng, <code>font-size</code> đặt cỡ chữ vừa mắt, còn <code>font-weight</code> làm nét chữ đậm hơn chữ thường một chút để dễ đọc.</p>
+<pre><code>.btn {
+  display: inline-flex;
+  align-items: ___;
+  justify-content: ___;
+  gap: ___;
+  min-width: 88px;
+  min-height: ___;
+  padding: ___;
+  border-radius: ___;
+  font-family: inherit;
+  font-size: ___;
+  font-weight: ___;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">Bài 3.1</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Bài 3.3 Web Foundations</a> và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Bài 5.1 UX/UI</a>:</strong> <code>inline-flex</code> ôm vừa nội dung mà vẫn căn giữa con, còn <code>flex-shrink: 0</code> giữ biểu tượng đúng cỡ. <code>font-family: inherit</code> kéo phông trang vào nút. <code>white-space: nowrap</code> giữ chữ một dòng. Đơn vị <code>em</code> tỉ lệ theo cỡ chữ hiện tại.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút Lưu không còn bé tí, biểu tượng nằm giữa chiều cao chữ và cả ba nút hàng trên cao hẳn lên bằng nhau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi chữ đã có sẵn khoảng thở trên dưới, đệm hai bên nên rộng hơn hay hẹp hơn đệm dọc? Biểu tượng nên căn giữa hay lệch đáy, và nét chữ trên nút có nên đậm hơn đoạn văn thường không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đưa biểu tượng và chữ về trục giữa hai chiều rồi tách bằng khoảng hở nhỏ. Giữ vùng bấm thoải mái, mở đệm ngang rộng hơn đệm dọc theo nhịp Bài 1.2, bo góc vừa phải chưa thành viên thuốc, chọn cỡ chữ gọn hơn thân trang một chút và độ đậm trung bình cho rõ dấu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>align-items: center</code>, <code>justify-content: center</code>, <code>gap: 8px</code>, <code>min-height: 44px</code>, <code>padding: 12px 20px</code>, <code>border-radius: 10px</code>, <code>font-size: 15px</code> và <code>font-weight: 600</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 88px;
+  min-height: 44px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}</code></pre><p>Lúc này nút cao 46 điểm ảnh vì còn viền mặc định của trình duyệt; sang Bước 2 khi đặt viền mới, chiều cao sẽ gọn lại. Nhờ <code>min-width: 88px</code>, nút một chữ vẫn cân đối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thử từng đổi nhỏ sau rồi trả lại.</p>
+<ul>
+  <li>Đổi tạm <code>display</code> thành <code>inline-block</code>: biểu tượng lệch lên và dính sát chữ.</li>
+  <li>Đổi tạm thành <code>padding: 8px 8px</code>: ở hai nút chữ dài, hai đầu chữ áp sát vách nút còn trên dưới lại hở hơn; riêng nút Lưu vẫn rộng nhờ <code>min-width</code>.</li>
+</ul>
+
+<h3>Bước 2: màu nền, viền mảnh và bóng có chiều sâu</h3>
+<p>Nút còn nền xám và viền mặc định nên vừa thô vừa dư chiều cao. Xong bước này, nút mang nền xanh, chữ trắng và mép gọn. Viền mảnh giống khung gỗ ôm bức tranh, khoá mép nút gọn với mặt thẻ.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-2.webp" width="960" height="620" loading="lazy" alt="Các nút mang nền xanh đậm, chữ trắng rõ nét, viền mảnh gọn và bóng nổi nhẹ trên mặt thẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong khối <code>.btn</code> mới, điền <code>background-color</code> từ biến màu nền, <code>color</code> cho chữ và <code>border</code> đóng mép nút.</p>
+<pre><code>.btn {
+  background-color: ___;
+  color: ___;
+  border: ___;
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 1px 2px var(--btn-shadow-near),
+    0 4px 10px -2px var(--btn-shadow-far);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.1:</strong> <code>box-shadow</code> ghép nhiều lớp bóng bằng dấu phẩy. Từ khoá <code>inset</code> rọi vệt sáng mảnh vào mép trong phía trên nút. Độ trải âm <code>-2px</code> thu bóng gọn dưới đáy thay vì lem hai bên.</p></div>
+<p><strong>Đúng rồi khi:</strong> nền xám biến mất, chữ nổi rõ trên nền xanh, cạnh trên có vệt sáng mảnh và dưới đáy có bóng mềm gọn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao nút màu đậm vẫn cần một viền mảnh đậm hơn một tông thay vì bỏ hẳn viền?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem nhóm biến màu nền, màu chữ và màu viền ở đầu tệp bắt đầu, rồi đặt viền nét liền thật mảnh để giữ chiều cao nút ổn định.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>background-color: var(--btn-bg)</code>, <code>color: var(--btn-ink)</code> và <code>border: 1px solid var(--btn-border)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.btn {
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
+  border: 1px solid var(--btn-border);
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 1px 2px var(--btn-shadow-near),
+    0 4px 10px -2px var(--btn-shadow-far);
+}</code></pre><p>Độ trải âm <code>-2px</code> gom bóng gọn dưới bụng nút. Dòng chữ 18 điểm ảnh cộng đệm dọc 24 và viền 1 điểm ảnh mỗi cạnh khoá chiều cao tròn 44.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thử từng đổi nhỏ sau rồi trả lại.</p>
+<ul>
+  <li>Xoá tạm dòng <code>border</code>: viền mặc định của trình duyệt quay lại và nút cao 46 thay vì 44 điểm ảnh.</li>
+  <li>Thay cả dòng <code>box-shadow</code> bằng <code>0 12px 24px rgba(0, 0, 0, 0.38)</code>: nút lập tức như bay trong đám khói xám bẩn.</li>
+</ul>
+
+<h3>Bước 3: rê chuột, nhấn xuống và vòng chọn bằng phím</h3>
+<p>Bấm Tab mà không thấy dấu thì người dùng bàn phím sẽ lạc lối. Xong bước này, rê, nhấn và chọn phím đều phản hồi rõ. <code>:focus-visible</code> giống đèn cảm biến hành lang: chỉ bật khi đi bằng bàn phím, còn bấm chuột thì tắt cho gọn.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-3.webp" width="960" height="620" loading="lazy" alt="Ô Rê chuột đậm hơn, ô Đang nhấn hạ nhẹ và xẹp bóng, còn ô Chọn bằng phím có vòng sáng tách mép"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Điền bốn chỗ trống: <code>background-color</code> ở trạng thái rê và nhấn đổi sắc nền theo tương tác, <code>outline</code> vẽ vòng phím rõ màu, còn <code>outline-offset</code> tách vòng sáng khỏi mép nút.</p>
+<pre><code>.btn {
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 90ms ease,
+    border-color 140ms ease;
+}
+
+.btn:hover:not(:disabled),
+.btn.is-hover {
+  background-color: ___;
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 2px 4px var(--btn-shadow-near),
+    0 6px 14px -2px var(--btn-shadow-far);
+}
+
+.btn:active:not(:disabled),
+.btn.is-active {
+  background-color: ___;
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px var(--btn-shadow-near);
+}
+
+.btn:focus-visible,
+.btn.is-focus {
+  outline: ___;
+  outline-offset: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.1, 4.2, 4.4 và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>:</strong> <code>transition</code> giúp màu và bóng đổi êm (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 Web Foundations</a>). <code>box-shadow</code> lúc rê nới nhẹ hai lớp bóng ngoài. <code>transform: translateY(1px)</code> hạ mặt nút khi nhấn mà không xô hàng cạnh bên. <code>:not(:disabled)</code> giữ nút khoá đứng yên (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">Bài 3.1 Web Foundations</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> ba ô Thường, Rê chuột và Đang nhấn tách ba sắc độ rõ, nút Đang nhấn hạ nhẹ và xẹp bóng, còn ô Chọn bằng phím có vòng sáng kèm khe hở quanh bốn cạnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi rê chuột rồi nhấn giữ, màu nền nút nên giữ nguyên hay đổi rõ sắc độ ở từng nấc? Còn nếu vòng sáng dính sát mép nút cùng tông đậm, mắt có dễ tách hai đường nét khỏi nhau không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tra đầu tệp bắt đầu để lấy hai biến màu nền riêng cho lúc rê và lúc nhấn. Với vòng phím, vẽ nét liền từ biến màu vòng chọn rồi đẩy vòng ra ngoài một khe hở nhỏ để mặt thẻ cắt giữa hai màu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trạng thái rê dùng <code>background-color: var(--btn-bg-hover)</code>, trạng thái nhấn dùng <code>background-color: var(--btn-bg-active)</code>, còn vòng phím dùng <code>outline: 2px solid var(--btn-ring)</code> và <code>outline-offset: 3px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.btn {
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 90ms ease,
+    border-color 140ms ease;
+}
+
+.btn:hover:not(:disabled),
+.btn.is-hover {
+  background-color: var(--btn-bg-hover);
+  box-shadow:
+    inset 0 1px 0 var(--btn-shine),
+    0 2px 4px var(--btn-shadow-near),
+    0 6px 14px -2px var(--btn-shadow-far);
+}
+
+.btn:active:not(:disabled),
+.btn.is-active {
+  background-color: var(--btn-bg-active);
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px var(--btn-shadow-near);
+}
+
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 2px solid var(--btn-ring);
+  outline-offset: 3px;
+}</code></pre><p>Dịch 1 điểm ảnh bằng <code>transform</code> tạo lực bấm mà không đẩy hàng, còn khe hở 3 điểm ảnh tách vòng phím khỏi mép nút ở hai nền.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thử từng đổi nhỏ sau rồi trả lại.</p>
+<ul>
+  <li>Thay dòng <code>transform</code> lúc nhấn bằng <code>margin-top: 8px</code> cho dễ thấy: chú thích bên dưới bị đẩy theo.</li>
+  <li>Đổi <code>:focus-visible</code> thành <code>:focus</code> rồi bấm chuột trên Chrome: vòng sáng hiện cả khi không dùng phím.</li>
+  <li>Thêm tạm <code>border-width: 4px</code> lúc rê rồi lia hàng nút đầu: các nút cạnh bên bị xô và cả hàng nhảy lên xuống.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đổi độ dày viền khi rê gây nhảy hàng, hoặc viết <code>outline: none</code> rồi quên vẽ lại.</strong> Giữ nguyên viền ở mọi trạng thái và luôn có luật <code>:focus-visible</code> rõ (xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2 UX/UI</a>).</p></div>
+
+<h3>Bước 4: nút đã khoá và nút đang chờ máy chủ</h3>
+<p>Nút bị khoá mà vẫn nổi bóng thì người dùng sẽ bấm uổng. Xong bước này, bạn tách rạch ròi nút khoá khỏi nút đang chờ. Nút khoá giống công tắc đã rút điện: phẳng lì, dịu màu và hiện dấu cấm.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/buoc-4.webp" width="960" height="620" loading="lazy" alt="Nút Đã khoá phẳng lì màu xám dịu, còn nút Đang chờ hiện vòng xoay tròn bên trái chữ Đang gửi"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Điền năm chỗ trống trên <code>.btn:disabled</code>: <code>background-color</code>, <code>color</code> và <code>border-color</code> đổi nút sang bộ màu dịu riêng, <code>box-shadow</code> làm phẳng bề mặt, còn <code>cursor</code> báo không bấm được.</p>
+<pre><code>.btn:disabled {
+  background-color: ___;
+  color: ___;
+  border-color: ___;
+  box-shadow: ___;
+  cursor: ___;
+  transform: none;
+}
+
+.btn.is-loading {
+  background-color: var(--btn-bg-hover);
+  pointer-events: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--btn-spinner-track);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 1.8s;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.7, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>, 8.2 và 10.4:</strong> <code>pointer-events: none</code> chặn bấm chuột ở nút đang chờ, nên không cần đặt <code>cursor</code>. <code>currentColor</code> lấy đúng màu chữ cho cung xoay ở cả hai nền. <code>@keyframes</code> và <code>animation</code> làm vòng chờ quay đều (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 Web Foundations</a>). <code>prefers-reduced-motion: reduce</code> tắt chuyển cảnh và giảm tốc vòng xoay cho người dễ chóng mặt.</p></div>
+<p><strong>Đúng rồi khi:</strong> ô Đã khoá dịu màu, phẳng không bóng và hiện dấu cấm khi rê; ô Đang chờ hiện vòng xoay cạnh chữ mà chiều cao nút không nhích điểm ảnh nào.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nút đã khoá mà vẫn giữ màu nổi bật, bóng đổ và con trỏ bàn tay thì dễ gây hiểu lầm gì cho người dùng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Với nút khoá, lấy bộ biến màu nền, chữ và viền dành riêng cho trạng thái khoá ở đầu tệp bắt đầu, tắt hẳn độ nổi của bề mặt rồi chọn kiểu con trỏ báo không bấm được.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>background-color: var(--btn-disabled-bg)</code>, <code>color: var(--btn-disabled-ink)</code>, <code>border-color: var(--btn-disabled-border)</code>, <code>box-shadow: none</code> và <code>cursor: not-allowed</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.btn:disabled {
+  background-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-ink);
+  border-color: var(--btn-disabled-border);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.is-loading {
+  background-color: var(--btn-bg-hover);
+  pointer-events: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--btn-spinner-track);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .spinner {
+    animation-duration: 1.8s;
+  }
+}</code></pre><p>Bộ màu khoá riêng giữ tương phản dễ kiểm soát hơn hạ <code>opacity</code>. Vòng xoay 16 điểm ảnh thấp hơn dòng chữ 18 điểm ảnh nên nút không cao thêm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thử từng đổi nhỏ sau rồi trả lại.</p>
+<ul>
+  <li>Xoá tạm hai dòng <code>box-shadow</code> và <code>cursor</code> trong <code>.btn:disabled</code>: nút khoá nổi bóng và hiện bàn tay như bấm được.</li>
+  <li>Xoá tạm dòng <code>pointer-events</code> rồi rê vào nút Đang chờ: bàn tay lại hiện, bấm vẫn ăn.</li>
+  <li>Đổi tạm <code>.spinner</code> thành <code>28px</code> vuông: nút Đang chờ cao thêm 10 điểm ảnh vì vòng xoay vượt dòng chữ.</li>
+</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ hạ <code>opacity</code> cho nút khoá, hoặc tưởng <code>pointer-events: none</code> chặn được cả bàn phím.</strong> Hạ độ mờ vẫn giữ bóng nổi khiến người dùng bấm uổng. Còn <code>pointer-events: none</code> chỉ chặn chuột và ngón tay; muốn chặn cả phím Enter hay Space khi đang chờ thì phải thêm <code>disabled</code> hoặc chặn trong JS.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut.html?lang=vi" target="_blank" rel="noopener"><span class="lc-title">Mở trang mô phỏng bài 2.1</span></a><span class="lc-sub">Kéo thử bảy thông số, tìm bảy lỗi trong bản xấu và tự chấm mã của bạn</span></span>
+</div>
+<p>Mở giấy ghi ba câu đoán đầu bài ra so:</p>
+<ol>
+  <li>Nút cao 44 điểm ảnh, đệm ngang 20 gấp 1,67 lần đệm dọc 12.</li>
+  <li>Độ mờ lớn nhất của bóng là 10 điểm ảnh, còn viền nút dày đúng 1 điểm ảnh.</li>
+  <li>Nhấn dịch xuống 1 điểm ảnh, còn vòng phím dày 2 và cách mép 3 điểm ảnh.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần của nút</th><th>Số đo của mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Khung và chữ</td><td><code>44px</code>, <code>padding: 12px 20px</code>, <code>15px</code></td><td>Đạt 44 điểm ảnh ở mức AAA (2.5.5), còn đệm ngang rộng để cân mắt.</td></tr>
+    <tr><td>Độ rộng và bo góc</td><td><code>min-width: 88px</code>, <code>10px</code></td><td>Giữ dáng cho nút một chữ và dễ xếp cạnh ô nhập.</td></tr>
+    <tr><td>Viền và bóng</td><td>viền <code>1px</code>, 3 lớp bóng, mờ <code>10px</code></td><td>Mép sắc, chiều cao ổn định, bóng gọn không lem bẩn.</td></tr>
+    <tr><td>Rê, nhấn và phím</td><td><code>translateY(1px)</code>, hở <code>3px</code></td><td>Lún vừa tay không đẩy hàng, vòng phím tách rõ khỏi nền đậm của nút.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Chiều cao tính toán của nút: 12 + 18 + 12 + 2 = 44 px (đạt mức AAA của WCAG, còn mức tối thiểu AA là 24 px)
+Tỉ lệ đệm ngang trên đệm dọc: 20 chia 12 bằng 1,67 lần
+Tương phản nền sáng: chữ trên nút thường 7,89 lần, khi rê chuột 10,15 lần, vòng phím trên mặt thẻ 7,89 lần (đều vượt chuẩn AA)
+Tương phản nền tối: chữ trên nút thường 7,73 lần, khi rê chuột 9,17 lần, vòng phím trên mặt thẻ 9,18 lần (đều vượt chuẩn AA)</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc bấm ở phần 2 trang mô phỏng) và tìm đủ bảy lỗi trong năm phút.</p>
+<details><summary>Mở khi đã tìm xong: bảy lỗi trong bản xấu</summary><ol>
+  <li>Nút Lưu đệm quá chật nên chỉ cao chừng 26 điểm ảnh.</li>
+  <li>Nút Gửi bài nộp dùng <code>inline-block</code> thay vì <code>inline-flex</code> làm biểu tượng lệch lên trên và dính sát chữ.</li>
+  <li>Nút Thường chữ trắng trên nền sáng có tương phản dưới hai lần và bóng mờ 24 điểm ảnh.</li>
+  <li>Nút Rê chuột tăng viền lên 3 điểm ảnh khiến nút phình to và nhảy hàng.</li>
+  <li>Nút Chọn bằng phím viết <code>outline: none</code> nên mất dấu khi bấm Tab.</li>
+  <li>Nút Đã khoá giữ bóng nổi và con trỏ bàn tay như bấm được.</li>
+  <li>Nút Đang chờ giấu vòng xoay và vẫn cho bấm lại.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở phần 3 của <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng bài 2.1</a>, dán HTML trong body cùng CSS của bạn rồi bấm Chấm bài. Đạt đủ tám tiêu chí xong hãy mở <a href="/tai-lieu/ttg/ttg-2-1-mot-cai-nut/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự tay gõ không dùng AI)</strong></p>
+  <p>Đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt đủ tám tiêu chí, giữ nguyên <code>.btn</code>, <code>.spinner</code> và chín <code>id</code> của tệp bắt đầu.</p>
+  <p>Bạn cứ đổi thoải mái, rồi bấm Chấm bài; tiêu chí nào trượt, máy sẽ nói cần sửa gì.</p>
+  <p><strong>Đạt khi:</strong> bản của bạn đẹp ở hai nền sáng tối, không tràn ngang ở 390 điểm ảnh, đạt 8 trên 8 tiêu chí và có ba dòng nhật ký thiết kế.</p>
+</div>
+<details><summary>Máy chấm cho qua khoảng nào</summary><ul>
+  <li><strong>Bước 1:</strong> nút cao từ 40 đến 52 điểm ảnh với góc bo từ 4 đến 24 điểm ảnh, đệm dọc tối thiểu 8 và đệm ngang tối thiểu 12 điểm ảnh sao cho ngang rộng hơn dọc ít nhất 4 điểm ảnh. Nút dùng <code>inline-flex</code> hoặc <code>flex</code> căn giữa dọc với <code>gap</code> từ 4 đến 14 điểm ảnh, kế thừa phông trang, chữ đậm từ 500 và giữ một dòng.</li>
+  <li><strong>Bước 2:</strong> chữ đạt tương phản tối thiểu 4,5 lần, viền nét liền dày từ 1 đến 2 điểm ảnh, còn bóng đổ có một lớp <code>inset</code> với độ mờ lớn nhất không vượt quá 16 điểm ảnh.</li>
+  <li><strong>Bước 3:</strong> khi rê chuột, màu nền và bóng đều đổi mà kích thước nút không lệch quá 1 điểm ảnh; khi nhấn, nút lún từ 0,5 đến 3 điểm ảnh kèm đổi bóng, còn vòng phím dày từ 2 điểm ảnh với khe hở từ 1 đến 6 điểm ảnh.</li>
+  <li><strong>Bước 4:</strong> nút khoá có màu nền khác, không đổ bóng và dùng con trỏ <code>not-allowed</code> hoặc <code>default</code>; nút đang chờ khoá bấm chuột và hiện vòng xoay chạy <code>animation</code> cỡ 12 đến 22 điểm ảnh có cạnh trên theo màu chữ.</li>
+</ul></details>
+<p>Ghi <strong>nhật ký thiết kế</strong> đúng ba dòng gồm đổi gì, vì sao chọn và bỏ gì. Ví dụ (vẫn đạt đủ 8 tiêu chí):</p>
+<ol>
+  <li>Mình đổi bộ biến màu nút sang xanh chàm từ <code>#224170</code> cho cả hai nền, đặt <code>padding: 14px 24px</code> (cao 48 điểm ảnh), bo góc <code>6px</code> và khe vòng phím <code>4px</code>.</li>
+  <li>Góc gọn hợp với ứng dụng ghi chú mình đang dựng, còn chữ trắng đạt tương phản 10,2 lần rất rõ.</li>
+  <li>Mình thử bo tròn <code>24px</code> nhưng đặt cạnh ô tìm kiếm góc <code>6px</code> thì lạc nhịp nên bỏ.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Khi tự dựng một nút chính dùng lại khắp ứng dụng, ngoài màu nền và bo góc, bạn để ý gì?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Theo kinh nghiệm tự đo trong DevTools, mình soi ba chỗ. Một là hình học ổn định: cao 44 điểm ảnh mức AAA, đệm ngang rộng hơn đệm dọc và giữ viền 1 điểm ảnh để rê chuột không nhảy hàng. Hai là đủ sáu trạng thái, có vòng <code>:focus-visible</code> tách mép và vòng xoay 16 điểm ảnh thấp hơn dòng chữ nên nút không giật chiều cao. Ba là biến màu riêng cho nút khoá thay vì hạ <code>opacity</code> để giữ tương phản."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I check three things: a 44px AAA target with a fixed 1px border to avoid hover shift, six states with an offset focus ring and a 16px spinner, and dedicated disabled tokens instead of opacity."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">touch target</span><span class="v">Vùng bấm để ngón tay chạm trúng không đụng nút cạnh bên (AA tối thiểu 24 điểm ảnh, AAA là 44).</span></div>
+  <div class="kv"><span class="k">optical balance</span><span class="v">Cân bằng theo cảm nhận mắt thay vì chỉ chia đều con số.</span></div>
+  <div class="kv"><span class="k">inset box-shadow</span><span class="v">Bóng đổ vào trong mép phần tử, thường tạo vệt sáng mảnh cạnh trên.</span></div>
+  <div class="kv"><span class="k">:focus-visible</span><span class="v">Bộ chọn chỉ hiện vòng sáng khi người dùng điều hướng bằng bàn phím.</span></div>
+  <div class="kv"><span class="k">layout shift</span><span class="v">Phần tử xung quanh bị đẩy nhích khi kích thước hộp đổi.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Một nút chỉn chu ghép chiều cao 44 điểm ảnh mức AAA, đệm ngang rộng hơn đệm dọc, viền 1 điểm ảnh và bóng nhiều lớp gọn.</li>
+  <li>Lệch chỉ 1 đến 2 điểm ảnh ở viền, độ lún hay trục biểu tượng là mắt đã nhận ra ngay.</li>
+  <li>Luôn dựng đủ sáu trạng thái: thường, rê chuột, đang nhấn, chọn phím, đã khoá và đang chờ.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: :focus-visible (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về vòng chọn bàn phím</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Target Size (Minimum) (w3.org)</span><span class="lc-sub">Target Size (Minimum): tối thiểu 24×24 điểm ảnh ở mức AA</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">🎨</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Contrast (Minimum) (w3.org)</span><span class="lc-sub">Chuẩn tương phản tối thiểu 4,5:1 cho chữ thường ở mức AA</span></span>
+</a>

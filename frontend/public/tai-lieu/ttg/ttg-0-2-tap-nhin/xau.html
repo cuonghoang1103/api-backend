@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiên bản xấu — Trang cửa hàng có 7 lỗi</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #f1efe9;
+    color: #231e1a;
+    font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+  .x-shell {
+    background: #f7f4ef;
+    border: 1px solid #d5cfc5;
+    border-radius: 8px;
+    padding: 13px 19px 11px 9px;
+  }
+  .x-head {
+    margin-bottom: 16px;
+  }
+  .x-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #231e1a;
+  }
+  .x-sub {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: #5d544c;
+  }
+  .x-promo {
+    background: #efe6db;
+    border: 1px solid #dfd2c3;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #4b3d32;
+  }
+  .x-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .x-card {
+    background: #ffffff;
+    border: 1px solid #d8d2c8;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 11px 29px rgba(0, 0, 0, 0.34);
+    display: flex;
+    flex-direction: column;
+  }
+  .x-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 17px;
+    margin-bottom: 12px;
+  }
+  .x-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #231e1a;
+  }
+  .x-price {
+    margin: 13px 0 0;
+    font-size: 15px;
+    color: #9ea4a0;
+  }
+  .x-btn {
+    margin-top: 19px;
+    display: inline-block;
+    align-self: flex-start;
+    background: #18b8d6;
+    color: #ffffff;
+    padding: 7px 13px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 600px) {
+    .x-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="x-shell" data-loi="1">
+    <div class="x-head">
+      <h1 class="x-title" data-loi="2">Tiệm gốm Sông Cầu</h1>
+      <p class="x-sub">Đồ gốm vuốt tay nung củi, mỗi mẻ chỉ có mười hai chiếc.</p>
+    </div>
+    <div class="x-promo">Đóng gói hai lớp giấy sóng, giao toàn quốc trong ba ngày làm việc.</div>
+    <div class="x-grid" data-loi="3">
+      <article class="x-card" data-loi="6">
+        <svg class="x-thumb" data-loi="4" viewBox="0 0 280 140" aria-hidden="true">
+          <rect width="280" height="140" fill="#f1ebe2"/>
+          <ellipse cx="140" cy="116" rx="44" ry="8" fill="#dfd5c7"/>
+          <path d="M124 34 h32 l-4 18 c14 14 18 36 8 58 h-40 c-10 -22 -6 -44 8 -58 z" fill="#b7967a"/>
+          <path d="M126 34 h28 v6 h-28 z" fill="#9a4622"/>
+        </svg>
+        <h2 class="x-name">Bình hoa men tro cổ hẹp</h2>
+        <p class="x-price" data-loi="5">320.000 đ</p>
+        <a class="x-btn" data-loi="7" href="#top">Thêm vào giỏ</a>
+      </article>
+      <article class="x-card" data-loi="6">
+        <svg class="x-thumb" data-loi="4" viewBox="0 0 280 140" aria-hidden="true">
+          <rect width="280" height="140" fill="#f1ebe2"/>
+          <ellipse cx="140" cy="114" rx="46" ry="8" fill="#dfd5c7"/>
+          <path d="M104 54 h72 l-8 54 h-56 z" fill="#9a4622"/>
+          <path d="M104 54 h72 v8 h-72 z" fill="#c9a587"/>
+        </svg>
+        <h2 class="x-name">Tách trà đất nung mộc</h2>
+        <p class="x-price" data-loi="5">140.000 đ</p>
+        <a class="x-btn" data-loi="7" href="#top">Thêm vào giỏ</a>
+      </article>
+    </div>
+  </section>
+</div>
+</body>
+</html>

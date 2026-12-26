@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tập san Miền Biển — Số 04</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --ink: #1c2220;
+  --ink-muted: #535d59;
+  --line: #d6d0c6;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 var(--font-sans);
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 44px;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.page-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid #c9c3d8;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 22px 44px rgb(0 0 0 / 0.28);
+}
+
+@media (min-width: 760px) {
+  .sheet {
+    grid-template-columns: 1.12fr 1fr;
+  }
+}
+
+/* Defect 1: sRGB gradient between distant hues creates a muddy grey-brown middle */
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+  min-height: 430px;
+  padding: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #d87a43 0%, #1c586b 100%);
+  overflow: hidden;
+}
+
+/* Defect 2: Cramped metadata sitting on the bright corner with weak contrast */
+.cover-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: rgb(255 245 232 / 0.62);
+}
+
+/* Defect 3: Abrupt 2-stop bottom scrim leaves a visible horizontal seam above the title */
+.cover-body {
+  position: relative;
+  z-index: 1;
+  padding: 26px 28px 32px;
+  background-image: linear-gradient(180deg, rgb(0 0 0 / 0.36) 0%, rgb(0 0 0 / 0.72) 100%);
+}
+
+.cover-mark {
+  display: block;
+  width: 64px;
+  height: 20px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  opacity: 0.78;
+}
+
+.cover-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.cover-lead {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 15px;
+  line-height: 1.58;
+  color: #f0ebe3;
+}
+
+/* Defect 4: Purple-blue gradient applied behind the reading surface */
+.reading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 28px;
+  background-image: linear-gradient(145deg, #e0d6f8 0%, #bdd4f6 100%);
+  border-top: 1px solid #c9c3d8;
+}
+
+@media (min-width: 760px) {
+  .reading {
+    border-top: 0;
+    border-left: 1px solid #c9c3d8;
+  }
+}
+
+.reading-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgb(55 48 92 / 0.18);
+}
+
+.reading-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.reading-head span {
+  font-size: 13px;
+  color: #515872;
+}
+
+/* Defect 5: Coarse colored RGB noise sitting over the article list */
+.toc-wrap {
+  position: relative;
+  margin: 12px 0 22px;
+  padding: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.toc {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.toc-noise {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.44;
+  pointer-events: none;
+}
+
+.toc-link {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 2px 10px;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 8px 8px;
+  border-radius: 6px;
+  color: #1f2433;
+  text-decoration: none;
+}
+
+.toc-num {
+  font-size: 13px;
+  color: #4f5670;
+}
+
+.toc-title {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.toc-meta {
+  grid-column: 2;
+  font-size: 13px;
+  color: #505870;
+}
+
+.reading-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Defect 6: Glossy loud gradient button with heavy black shadow and undersized height */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background-image: linear-gradient(90deg, #ff5e62 0%, #7f53ac 50%, #3b82f6 100%);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.42);
+}
+
+/* Defect 7: Faint secondary button blends into the gradient backdrop and removes focus ring */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.22);
+  color: #6b7294;
+  font-size: 14px;
+  text-decoration: none;
+  outline: none;
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <h1>Tập san Miền Biển</h1>
+    <p>Ấn phẩm quý · Phát hành tại Đà Nẵng</p>
+  </header>
+
+  <article class="sheet">
+    <section class="cover" data-loi="1" aria-labelledby="issue-title">
+      <header class="cover-top" data-loi="2">
+        <span>Số 04 · Mùa thu</span>
+        <span>Tháng 10, 2026</span>
+      </header>
+
+      <div class="cover-body" data-loi="3">
+        <svg class="cover-mark" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+          <path d="M1 14C16 14 21 5 32 5C43 5 48 14 63 14" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+          <line x1="1" y1="18.5" x2="63" y2="18.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" />
+        </svg>
+        <h2 class="cover-title" id="issue-title">Gió sớm qua đầm phá</h2>
+        <p class="cover-lead">Bốn bài ký sự về nghề làm muối, gốm đất nung và những bến ghe cũ dọc duyên hải miền Trung.</p>
+      </div>
+    </section>
+
+    <section class="reading" data-loi="4" aria-label="Mục lục số này">
+      <div class="reading-head">
+        <h3>Trong số này</h3>
+        <span>4 bài · 34 phút đọc</span>
+      </div>
+
+      <div class="toc-wrap" data-loi="5">
+        <svg class="toc-noise" aria-hidden="true">
+          <filter id="bad-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#bad-grain)" />
+        </svg>
+        <ol class="toc">
+          <li>
+            <a class="toc-link" href="#bai-1">
+              <span class="toc-num">01</span>
+              <span class="toc-title">Bình minh trên ruộng muối Sa Huỳnh</span>
+              <span class="toc-meta">Minh Quân · 8 phút đọc</span>
+            </a>
+          </li>
+          <li>
+            <a class="toc-link" href="#bai-2">
+              <span class="toc-num">02</span>
+              <span class="toc-title">Lò gốm bầu ven sông Thu Bồn và câu chuyện giữ lửa suốt ba đêm</span>
+              <span class="toc-meta">Thu Hà · 12 phút đọc</span>
+            </a>
+          </li>
+          <li>
+            <a class="toc-link" href="#bai-3">
+              <span class="toc-num">03</span>
+              <span class="toc-title">Bản đồ những bến đò cũ</span>
+              <span class="toc-meta">Hoàng Nam · 5 phút đọc</span>
+            </a>
+          </li>
+          <li>
+            <a class="toc-link" href="#bai-4">
+              <span class="toc-num">04</span>
+              <span class="toc-title">Ghi chép về màu men tro và đất sét địa phương</span>
+              <span class="toc-meta">Lan Anh · 9 phút đọc</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <div class="reading-actions">
+        <a class="btn-primary" data-loi="6" href="#doc-ngay">Đọc số này</a>
+        <a class="btn-secondary" data-loi="7" href="#tai-pdf">Tải bản PDF · 4,2 MB</a>
+      </div>
+    </section>
+  </article>
+</main>
+</body>
+</html>

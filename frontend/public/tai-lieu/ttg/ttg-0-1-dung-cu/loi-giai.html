@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phiếu xưởng đầu tiên — Lời giải</title>
+  <!-- Step 1: wire style.css from the same workshop folder -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Standalone single-file preview: in your xuong-01 folder, these CSS rules live inside style.css instead of an inline <style> tag -->
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f2f1eb;
+      --ink: #1c211f;
+      --muted: #525d58;
+      --line: #dcdbd1;
+      --accent: #0f6852;
+      --accent-soft: #e2f1eb;
+      --accent-ink: #ffffff;
+      /* System stack so DevTools Rendered Fonts shows the real OS font */
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141716;
+        --surface: #1c2120;
+        --surface-soft: #242b29;
+        --ink: #ecefe9;
+        --muted: #a3aea8;
+        --line: #303836;
+        --accent: #6ed0ae;
+        --accent-soft: #17382f;
+        --accent-ink: #111715;
+        color-scheme: dark;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* 720px keeps desktop lines calm while 20px side gutters protect 390px screens */
+    .desk {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    .desk-head {
+      margin-bottom: 20px;
+    }
+
+    .desk-head h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    .desk-sub {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    /* 24px uniform padding is easy to verify in the DevTools Box Model */
+    .sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .sketch-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .sketch-panel svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 650;
+      margin: 0 0 6px;
+    }
+
+    /* 1.6 line-height leaves clear vertical air for Vietnamese diacritics */
+    .sheet-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 0 16px;
+    }
+
+    /* 12px gap keeps the three file rows distinct without drifting apart */
+    .file-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .file-item {
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .file-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-bottom: 4px;
+    }
+
+    .file-name {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .file-role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .file-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .panel {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .measure-list {
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .measure-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 16px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border-radius: 8px;
+    }
+
+    .measure-row dt {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .measure-val {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .shot-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .shot-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 16px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .shot-label {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .shot-file {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .shot-note {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .sheet-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .status-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* 44px minimum height keeps phone taps reliable */
+    .btn-check {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-check:hover {
+      opacity: 0.92;
+    }
+
+    .btn-check:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-check[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="desk">
+    <header class="desk-head">
+      <h1>Phiếu xưởng đầu tiên</h1>
+      <p class="desk-sub">Một thư mục gọn trên máy, mở thẳng bằng trình duyệt mà không cần cài thêm khung nào.</p>
+    </header>
+
+    <article class="sheet">
+      <div class="sketch-panel">
+        <svg viewBox="0 0 640 116" width="640" height="116" role="img" aria-label="Phác thảo ba khung trên giấy nối sang thư mục gồm ba tệp HTML, CSS và JS">
+          <rect x="2" y="10" width="256" height="96" rx="8" fill="var(--surface, #ffffff)" stroke="var(--line, #dcdbd1)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <rect x="18" y="22" width="116" height="10" rx="3" fill="var(--ink, #1c211f)" opacity="0.22"/>
+          <rect x="18" y="38" width="182" height="6" rx="2" fill="var(--muted, #525d58)" opacity="0.28"/>
+          <rect x="18" y="54" width="224" height="14" rx="4" fill="var(--surface-soft, #f2f1eb)" stroke="var(--line, #dcdbd1)" stroke-width="1"/>
+          <rect x="18" y="74" width="140" height="10" rx="3" fill="var(--surface-soft, #f2f1eb)" stroke="var(--line, #dcdbd1)" stroke-width="1"/>
+          <rect x="180" y="72" width="62" height="18" rx="5" fill="var(--accent, #0f6852)"/>
+
+          <line x1="282" y1="58" x2="342" y2="58" stroke="var(--muted, #525d58)" stroke-width="1.5" stroke-linecap="round"/>
+          <polyline points="334,51 343,58 334,65" fill="none" stroke="var(--muted, #525d58)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <path d="M374 22 h64 l10 10 h182 a8 8 0 0 1 8 8 v58 a8 8 0 0 1 -8 8 h-256 a8 8 0 0 1 -8 -8 v-68 a8 8 0 0 1 8 -8 z" fill="var(--surface, #ffffff)" stroke="var(--line, #dcdbd1)" stroke-width="1.5"/>
+          <rect x="384" y="42" width="74" height="48" rx="6" fill="var(--accent-soft, #e2f1eb)" stroke="var(--accent, #0f6852)" stroke-width="1.2"/>
+          <text x="421" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--accent, #0f6852)">HTML</text>
+          <rect x="468" y="42" width="74" height="48" rx="6" fill="var(--surface-soft, #f2f1eb)" stroke="var(--line, #dcdbd1)" stroke-width="1.2"/>
+          <text x="505" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--ink, #1c211f)">CSS</text>
+          <rect x="552" y="42" width="74" height="48" rx="6" fill="var(--surface-soft, #f2f1eb)" stroke="var(--line, #dcdbd1)" stroke-width="1.2"/>
+          <text x="589" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--ink, #1c211f)">JS</text>
+        </svg>
+      </div>
+
+      <h2 class="sheet-title">Bộ ba tệp trong thư mục học</h2>
+      <p class="sheet-lead">Trước khi gõ dòng đầu tiên, bạn phác nhanh ba khung lớn ra giấy để biết mắt sẽ dừng ở đâu. Khi mọi thứ nằm gọn trong một thư mục, mở trình duyệt lên là thấy kết quả ngay.</p>
+
+      <ul class="file-list">
+        <li class="file-item">
+          <div class="file-head">
+            <span class="file-name">index.html</span>
+            <span class="file-role">Khung chữ</span>
+          </div>
+          <p class="file-desc">Giữ cấu trúc tiêu đề, đoạn văn, danh sách và nút bấm theo đúng thứ tự người đọc đi qua.</p>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="file-name">style.css</span>
+            <span class="file-role">Diện mạo</span>
+          </div>
+          <p class="file-desc">Lo phần màu nền sáng tối, khoảng đệm, khoảng hở và cỡ chữ rõ ràng trên cả điện thoại lẫn máy tính.</p>
+        </li>
+        <li class="file-item">
+          <div class="file-head">
+            <span class="file-name">app.js</span>
+            <span class="file-role">Phản hồi nhỏ</span>
+          </div>
+          <p class="file-desc">Bật tắt trạng thái khi người dùng bấm chọn.</p>
+        </li>
+      </ul>
+
+      <!-- Step 2: values read directly from DevTools Box Model and Rendered Fonts -->
+      <section class="panel" id="measure-panel">
+        <h3 class="panel-title">Phiếu ghi số đo của xưởng</h3>
+        <dl class="measure-list">
+          <div class="measure-row">
+            <dt>Đệm trong của tờ phiếu</dt>
+            <dd class="measure-val" data-do="sheet-pad">24px</dd>
+          </div>
+          <div class="measure-row">
+            <dt>Khoảng hở giữa ba tệp</dt>
+            <dd class="measure-val" data-do="list-gap">12px</dd>
+          </div>
+          <div class="measure-row">
+            <dt>Phông chữ máy đang vẽ</dt>
+            <dd class="measure-val" data-do="font">.SF NS / Segoe UI</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Step 3: dated exact-width captures and the three-box paper sketch -->
+      <section class="panel" id="shot-panel">
+        <h3 class="panel-title">Ảnh chụp hai cỡ màn hình</h3>
+        <ul class="shot-list">
+          <li class="shot-item">
+            <span class="shot-label">Cỡ điện thoại</span>
+            <code class="shot-file" data-do="shot-390">2026-03-15-390.png</code>
+          </li>
+          <li class="shot-item">
+            <span class="shot-label">Cỡ máy tính</span>
+            <code class="shot-file" data-do="shot-1280">2026-03-15-1280.png</code>
+          </li>
+          <li class="shot-item">
+            <span class="shot-label">Phác giấy trước khi gõ</span>
+            <span class="shot-note" data-do="sketch-note">3 khung: đầu trang, danh sách, chân trang</span>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="sheet-foot">
+        <p class="status-text" id="status-text">Thư mục sẵn sàng: 3 trên 3 tệp đã tạo (100%)</p>
+        <button class="btn-check" id="btn-check" type="button" aria-pressed="false">Đánh dấu đã kiểm xong</button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Step 1: wire app.js with defer -->
+  <script src="app.js" defer></script>
+  <!-- Standalone single-file preview: in your xuong-01 folder, put this script (including console.log) inside app.js -->
+  <script>
+    console.log('app.js ready');
+    const btn = document.getElementById('btn-check');
+    const status = document.getElementById('status-text');
+    if (btn && status) {
+      btn.addEventListener('click', () => {
+        const done = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!done));
+        btn.textContent = done ? 'Đánh dấu đã kiểm xong' : 'Đã kiểm hai cỡ màn hình';
+        status.textContent = done
+          ? 'Thư mục sẵn sàng: 3 trên 3 tệp đã tạo (100%)'
+          : 'Đã kiểm trên cả hai cỡ màn hình, sẵn sàng lưu vào sổ mẫu.';
+      });
+    }
+  </script>
+</body>
+</html>

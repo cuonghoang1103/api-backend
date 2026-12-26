@@ -1,0 +1,353 @@
+<span class="eyebrow">Chapter 1 · Lesson 1.1</span>
+<h2>Hierarchy: where the eye lands first</h2>
+<p class="lead">By the end of this lesson, you will have typed a clean weekend book-club sheet that works in light and dark modes from phone to desktop. More importantly, you will steer where a reader looks first and explain every choice out loud.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/mau.html" target="_blank" rel="noopener">model page</a> in a new tab and look at it for two minutes. Squint until small letters blur together, then jot down your guesses to three questions so we can check them later:</p>
+<ol>
+<li>When you squint hard, which exact two spots still stand out on the sheet?</li>
+<li>Roughly how many times larger is the headline than the short summary right under it?</li>
+<li>What makes the two bottom buttons look different so your eye chooses one before reading?</li>
+</ol>
+<p>Skip DevTools for now.</p>
+
+<h3>Peeling the model into visual layers</h3>
+<p>Break the screen into four priority tiers, like a band with lead vocals, harmony, and quiet rhythm:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Tier 1: Anchor</span><span class="lz-t">Strongest focal point</span><span class="lz-d">This layer pulls the first glance to the topic and main action.</span></div>
+<div class="lz-layer"><span class="lz-k">Tier 2: Copy</span><span class="lz-t">Main reading</span><span class="lz-d">This layer gives key facts clearly without fighting the anchor.</span></div>
+<div class="lz-layer"><span class="lz-k">Tier 3: Context</span><span class="lz-t">Quick scan</span><span class="lz-d">This layer steps back so the top stays calm on arrival.</span></div>
+<div class="lz-layer"><span class="lz-k">Tier 4: Fine print</span><span class="lz-t">Quietest tier</span><span class="lz-d">This layer waits in the background until someone commits.</span></div>
+</div>
+<p>To build those four tiers, you will pull four CSS levers: size, weight, color contrast, and open space around each group. Open the <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/bat-dau.html" target="_blank" rel="noopener">starter file</a>, save it as <code>index.html</code>, and load it in your browser. It already includes the semantic HTML, varied copy, inline SVG drawing, light and dark variables, and two-column grid (review <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a> if you need a refresher). All text starts flat so you build the hierarchy below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Quiet the secondary text before lifting the title</h3>
+<p>When a layout feels flat, beginners usually make the headline huge right away. A calmer habit goes in reverse: lower the secondary lines first, just like a movie theater dims the room lights so the screen pops on its own.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-1.webp" width="1120" height="630" loading="lazy" alt="Page after step 1: date line, detail labels, and footnote are smaller and muted while the title keeps its starter size"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Use <code>font-size</code> to drop the three supporting groups below body size, with the footnote one notch smaller still. Set <code>color</code> to the muted ink token already in the starter file so they step back while staying legible.</p>
+<pre><code>.event-meta {
+  font-size: ___;
+  color: ___;
+}
+
+.detail-label {
+  font-size: ___;
+  color: ___;
+}
+
+.event-note {
+  font-size: ___;
+  line-height: 1.5;
+  color: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the date line, row labels, and cancellation note soften into muted gray-green, and each fact value reads clearly darker than its label. The headline still looks flat; we handle that in Step 2.</p>
+<details><summary>Hint 1: a question back</summary><p>Which color token in <code>:root</code> lowers supporting text contrast while keeping it easy to read?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the lightest <code>--ink-*</code> token for all three rules. Make metadata and labels one step smaller than body copy, and step the footnote down one more notch.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>color: var(--ink-muted)</code> on all three. Set <code>font-size: 14px</code> on <code>.event-meta</code> and <code>.detail-label</code>, and <code>font-size: 13px</code> on <code>.event-note</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.event-meta {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.detail-label {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.event-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}</code></pre><p>Muted ink clears six to one on white, stepping cleanly back without hurting legibility.</p></details>
+<p><strong>Now break it on purpose:</strong> in light mode, change <code>color</code> on all three to <code>#b5bcb8</code>. The date and footnote wash straight into the white sheet (Lesson 1.5 covers contrast math). Switch back to <code>var(--ink-muted)</code> afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: muting supporting copy until it vanishes.</strong> Pale gray text looks subtle in a dark studio yet disappears on older screens or outdoors. Keep supporting copy at 13 px or above and never drop below 4.5:1 contrast.</p></div>
+
+<h3>Step 2: Build one anchor with size and weight</h3>
+<p>With background noise lowered, build the visual anchor using size and weight. Picture a speaker in a noisy room who delivers only the opening sentence loudly and firmly, then talks normally; everyone catches the main point.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-2.webp" width="1120" height="720" loading="lazy" alt="Page after step 2: the main headline is large and bold with a calmer lead paragraph right below"></p>
+<p><strong>Try it first</strong> for about 7 minutes. The headline's <code>font-size</code> is filled in for you so you can focus on the anchor contrast. On <code>.event-title</code>, raise <code>font-weight</code> to bold and tighten <code>line-height</code> so wrapped lines bind together. On <code>.event-lead</code>, nudge <code>font-size</code> slightly above body text and set <code>color</code> to the soft ink variable.</p>
+<pre><code>.event-title {
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: ___;
+  line-height: ___;
+  letter-spacing: -0.02em;
+}
+
+.event-lead {
+  font-size: ___;
+  line-height: 1.6;
+  color: ___;
+  max-width: 52ch;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>clamp()</code> scales font size with the viewport while keeping it between a minimum and maximum limit. The <code>vw</code> unit equals one percent of the current viewport width. The <code>ch</code> unit in <code>52ch</code> caps line length at about 52 zero-characters so text stays comfortable to read on wide screens.</p></div>
+<p><strong>You got it when:</strong> from arm's length, the headline separates unmistakably from the summary below and wraps into one tight bold block.</p>
+<details><summary>Hint 1: a question back</summary><p>If the title stays as thin as the summary below it, or its two lines drift apart, can you still spot the anchor immediately from arm's length?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give the title standard bold weight and tight display leading just above one. Make the lead just a touch larger than body text, using the ink token between main ink and muted ink.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>.event-title</code>: <code>font-weight: 700</code>, <code>line-height: 1.24</code>. <code>.event-lead</code>: <code>font-size: 17px</code> and <code>color: var(--ink-soft)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.event-title {
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.event-lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}</code></pre><p>The clear jump in size and weight pulls the first glance straight to the headline.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.event-lead</code> to <code>font-size: 24px</code> and <code>font-weight: 700</code> so two heavy bold blocks clash at the top. Restore both values afterward.</p>
+
+<h3>Step 3: Open space around the anchor and separate groups</h3>
+<p>The fourth lever people forget most is open space around the anchor. Galleries leave wide blank wall around a centerpiece painting so visitors walk straight to it without needing a loud frame. Here we give the hero breathing room and split the sheet into three bands (full spacing scales come in Lesson 1.2).</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-3.webp" width="1120" height="830" loading="lazy" alt="Page after step 3: open vertical space frames the hero block and cleanly separates details and buttons"></p>
+<p><strong>Try it first</strong> for about 6 minutes. In <code>.hero-block</code>, open <code>gap</code> and <code>padding-bottom</code> above the hairline divider. Set <code>margin-top</code> and <code>gap</code> on <code>.detail-list</code>, then give <code>.action-group</code> the largest <code>margin-top</code> plus an inner <code>gap</code>.</p>
+<pre><code>.hero-block {
+  gap: ___;
+  padding-bottom: ___;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-list {
+  margin-top: ___;
+  gap: ___;
+}
+
+.action-group {
+  margin-top: ___;
+  gap: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> a quick scan reveals three distinct zones, the title sits inside open air, and the buttons no longer hug the last fact row.</p>
+<details><summary>Hint 1: a question back</summary><p>Should spacing inside a group or spacing between two separate groups be wider so your eye groups items naturally?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep inner <code>gap</code> values noticeably tighter than outer breaks. Balance hero bottom padding and detail list top margin around the divider, and make the space above the action group widest.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>All three <code>gap</code> values are <code>14px</code>. Set <code>padding-bottom: 28px</code> on <code>.hero-block</code>, <code>margin-top: 24px</code> on <code>.detail-list</code>, and <code>margin-top: 32px</code> on <code>.action-group</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.hero-block {
+  gap: 14px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-list {
+  margin-top: 24px;
+  gap: 14px;
+}
+
+.action-group {
+  margin-top: 32px;
+  gap: 14px;
+}</code></pre><p>Outer breaks roughly double the inner gaps, creating three clean groups without drawing nested boxes.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>padding-bottom</code> on <code>.hero-block</code> from <code>28px</code> to <code>0</code>. The hairline divider presses right against the lead and looks lopsided against the gap below. Restore <code>28px</code> afterward.</p>
+
+<h3>Step 4: One primary button, one quiet secondary for one action anchor</h3>
+<p>One screen deserves one action anchor. Right now both bottom buttons wear the same heavy dark fill, like two bright red signs at a crossroads pointing opposite ways so walkers freeze. Give the solid accent fill to the primary action only, and step the secondary link down to a quiet outline.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-4.webp" width="1120" height="830" loading="lazy" alt="Page after step 4: the primary button stands out in deep pine green while the secondary link recedes to a thin outline"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.btn-primary</code>, set <code>background</code>, <code>border-color</code>, and <code>color</code> with the accent tokens and raise <code>font-weight</code>. On <code>.btn-secondary</code>, remove the solid fill on <code>background</code>, set <code>border-color</code> to the hairline token, pick soft ink for <code>color</code>, and nudge <code>font-weight</code> up slightly.</p>
+<pre><code>.btn-primary {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: ___;
+  padding: 12px 22px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: ___;
+  padding: 12px 18px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}</code></pre>
+<p><strong>You got it when:</strong> only one solid pine-green block sits on the sheet, while the secondary link waits quietly beside it.</p>
+<details><summary>Hint 1: a question back</summary><p>Which CSS value for <code>background</code> lets the sheet show right through the secondary button?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pull the primary button's fill, border, and label color from the main accent variables in <code>:root</code> with a semi-bold weight. Strip the secondary button's fill so the sheet shows through, borrow the hairline variable for its border, pick the softer ink variable for text, and use a medium weight.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>.btn-primary</code>: <code>var(--accent)</code>, <code>var(--accent)</code>, <code>var(--accent-ink)</code>, <code>600</code>. <code>.btn-secondary</code>: <code>transparent</code>, <code>var(--line)</code>, <code>var(--ink-soft)</code>, <code>500</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding: 12px 22px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+  font-weight: 500;
+  padding: 12px 18px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}</code></pre><p>Reserving the accent fill for one button sends the eye straight from the headline to the main action.</p></details>
+<p><strong>Now break it on purpose:</strong> copy <code>background: var(--accent)</code> and <code>color: var(--accent-ink)</code> onto <code>.btn-secondary</code>. Two identical green blocks immediately fight for attention until you restore the quiet outline.</p>
+
+<h3>Step 5: Run the squint test and quiet the last two distractions</h3>
+<p>Now run the squint test: open DevTools and add <code>filter: blur(5px)</code> to <code>.sheet</code>. Like taking off your glasses, blurring small text exposes two leftovers: the solid black seat badge in the top-right corner competes with the headline, and the stacked detail rows stretch the middle unevenly.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-5.webp" width="1120" height="710" loading="lazy" alt="Finished page after step 5: quiet top bar with a soft sage seat pill and four detail rows aligned in two neat columns"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Lower <code>font-size</code>, <code>font-weight</code>, and <code>color</code> on <code>.site-name</code>. On <code>.seat-count</code>, drop <code>font-size</code> and <code>font-weight</code>, and switch <code>color</code> and <code>background</code> to the soft accent tokens. The two-column track on <code>.detail-row</code> is filled in for you; place <code>.detail-value</code> in <code>font-size</code> and <code>font-weight</code> between the labels and lead.</p>
+<pre><code>.site-name {
+  font-size: ___;
+  font-weight: ___;
+  color: ___;
+}
+
+.seat-count {
+  font-size: ___;
+  font-weight: ___;
+  color: ___;
+  background: ___;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.detail-row {
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+.detail-value {
+  font-size: ___;
+  font-weight: ___;
+  line-height: 1.5;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Lesson 3.4 (CSS Grid)</a>:</strong> the <code>fr</code> unit takes the remaining width after the fixed column. The <code>minmax(0, 1fr)</code> track lets the text column shrink on narrow screens so long lines wrap instead of pushing past the card.</p></div>
+<p><strong>You got it when:</strong> turning <code>filter: blur(5px)</code> back on dissolves the top-right badge into the sheet, leaving only the bold headline and one green button standing out, with four crisp two-column detail rows.</p>
+<details><summary>Hint 1: a question back</summary><p>Which pair of tokens in the starter file gives the seat pill a soft tint so it disappears during a blur test?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Drop <code>.site-name</code> to supporting size with semi-bold weight and the softer ink variable. Shrink <code>.seat-count</code> to the smallest size at medium weight, using the soft accent pair from <code>:root</code>. Place <code>.detail-value</code> between the label and lead sizes at medium weight.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>.site-name</code>: <code>14px</code>, <code>600</code>, <code>var(--ink-soft)</code>; <code>.seat-count</code>: <code>13px</code>, <code>500</code>, <code>var(--accent-text)</code>, <code>var(--accent-soft)</code>; <code>.detail-value</code>: <code>15px</code>, <code>500</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>.site-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.seat-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.detail-row {
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+.detail-value {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}</code></pre><p>Softening the pill tint stops the top corner from stealing focus under blur, and two columns create one straight scanning rail.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.seat-count</code> to <code>background: #c63d28</code> with <code>color: #ffffff</code> and re-enable <code>filter: blur(5px)</code> so a red spot steals focus in the top corner. Restore the original values afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title"><a href="/tai-lieu/ttg/ttg-1-1-thu-bac.html?lang=en" target="_blank" rel="noopener">Open the Lesson 1.1 interactive simulator</a></span><span class="lc-sub">Pull the four levers, toggle 5 px blur, spot seven flaws, and grade your code</span></span>
+</div>
+<p>Check your guesses from the start of the lesson: under a 5 px blur only the bold headline and one green button remain visible, the desktop title is 2.12x the lead size, and only the primary button has a filled background.</p>
+<table>
+<thead><tr><th>Part</th><th>Model value</th><th>Why that number</th></tr></thead>
+<tbody>
+<tr><td>Headline (<code>.event-title</code>)</td><td>Font size <code>clamp(30px, 4vw, 36px)</code>, weight 700, line height 1.24.</td><td>Over double the lead on desktop so it anchors first while staying compact on phones.</td></tr>
+<tr><td>Lead and details</td><td>Lead is 17px in <code>--ink-soft</code>; details are 15px at weight 500.</td><td>Comfortable to read right after the headline without competing for focus.</td></tr>
+<tr><td>Supporting text</td><td>Sizes 14px and 13px in <code>--ink-muted</code>.</td><td>Recedes clearly while staying above 6:1 contrast on white.</td></tr>
+<tr><td>Group spacing</td><td>Hero bottom padding is 28px, list top margin is 24px, and action-group top margin is 32px.</td><td>Wider than inner gaps so three groups separate cleanly without extra boxes.</td></tr>
+<tr><td>Badge and secondary</td><td>Badge uses <code>--accent-soft</code>; secondary button uses <code>transparent</code>.</td><td>Both fade softly under blur, keeping one screen and one anchor.</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Title to lead size ratio in the model: 36 over 17 px, or 2.12x (the ugly version is only 20 over 17 px, or 1.18x).
+Title to secondary metadata size ratio: 36 over 14 px, or 2.57x.
+Contrast across the three text tiers on white: title 17.54:1, lead 10.00:1, muted metadata 6.03:1 (all clear the 4.50:1 reading floor).
+Contrast across the three text tiers in dark mode: title 14.99:1, lead 10.41:1, muted metadata 6.71:1.
+Primary button label contrast: 6.92:1 in light mode and 7.77:1 in dark mode.
+Seat badge background contrast against the white sheet: 1.15:1 in the model so it fades under a squint, versus 5.12:1 in the ugly version where it steals the eye.</div>
+</details>
+<div class="pitfall co-tieu-de"><p><strong>Trap: boosting everything at once.</strong> When every block is big, bold, and brightly filled, nothing leads and the page just shouts. Before enlarging anything, ask what beside it you can quiet first.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/xau.html" target="_blank" rel="noopener">ugly version</a> or try Section 2 in the simulator. Take five minutes to spot all seven flaws before expanding the answers:</p>
+<details><summary>Answer key for the seven flaws</summary>
+<ol>
+<li>The solid red-orange seat badge pulls your eye to the top corner before the title.</li>
+<li>The date line uses body size and semi-bold black ink, competing directly with the headline.</li>
+<li>The headline is too small and thin to act as an anchor.</li>
+<li>The lead paragraph is semi-bold full black ink pressed right against the title.</li>
+<li>The detail list is trapped in a cramped gray box with labels bolder than the answers.</li>
+<li>The secondary button wears a solid blue fill next to the primary button, creating two loud anchors.</li>
+<li>The footnote is oversized, bold, and glued right beneath the buttons.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay it on the model</h3>
+<p>Go to Section 3 of the simulator, paste your HTML and CSS, and click Grade my code to measure real computed sizes, contrast, and gaps. Drag the overlay opacity slider to compare directly over the model and toggle blur to compare silhouettes. Once all eight pass, open the <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/loi-giai.html" target="_blank" rel="noopener">model solution</a> to compare naming and comments.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, no AI)</strong></p>
+<p>Replace the copy with a real event of your own and change at least three design decisions while still passing all eight checks in the simulator:</p>
+<ul>
+<li>Keep all 13 starter class names (<code>.sheet</code>, <code>.site-name</code>, <code>.seat-count</code>, <code>.event-meta</code>, <code>.event-title</code>, <code>.event-lead</code>, <code>.detail-list</code>, <code>.detail-row</code>, <code>.detail-label</code>, <code>.detail-value</code>, <code>.btn-primary</code>, <code>.btn-secondary</code>, <code>.event-note</code>).</li>
+<li>Swap the full accent palette freely, updating <code>--accent-hover</code>, <code>--accent-text</code>, and the matching dark-mode variables together. Keep primary button text and muted copy at 4.5:1 or higher, and badge fill under 2.5:1. The contrast ratio of muted copy must be at least 3 lower than the title's contrast ratio (for example, if the title is 17:1, muted copy can be at most 14:1).</li>
+<li>Adjust the title size between 29 and 48 px, widen group gaps above 24 px, or change the label rail in <code>.detail-row</code> to <code>120px</code>. The title must be at least 1.65 times as large as the lead paragraph, with its line height between 1.05 and 1.35.</li>
+</ul>
+<p><strong>Done when:</strong> your page scores 8 of 8 in the grader, works in light and dark modes, never overflows horizontally at 390 px, passes a 5 px blur check with two anchors, and includes the three-line design journal below.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong> entry in your notebook:</p>
+<ol>
+<li>What you chose (the three decisions you changed).</li>
+<li>Why you chose them (tied to your eye and a real number).</li>
+<li>What you threw away (an idea you dropped because it added noise).</li>
+</ol>
+<p>Realistic example: chose indigo <code>#274c9c</code>, a 40 px desktop title, and a 36 px gap above the buttons; because my page is an algorithms study session needing a calm tone, the white button text hits over 8:1 contrast, and the title holds under blur; dropped a gray card around the schedule because it looked heavy when blurred.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> When a text-heavy screen feels flat and hard to scan, what order do you fix hierarchy in and how do you verify it?</p>
+<p><strong>Sample answer (30 seconds):</strong> In my experience, the best first move is quieting secondary labels, timestamps, and footnotes with smaller sizes and muted ink that clears 4.5:1 contrast. Only then do I pick one headline anchor and one filled primary button with clear size, weight, and space while turning secondary buttons into outlines. The trade-off is less attention on the quietest tier, so mandatory conditions cannot be demoted there. I verify the order with a 5 px blur test in DevTools so only the headline and primary button stand out.</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">Arranging visual prominence so the eye follows information in priority order.</span></div>
+  <div class="kv"><span class="k">visual anchor</span><span class="v">The single strongest spot on a screen where a reader's gaze lands first.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">Squinting or blurring a page to check whether hierarchy holds once small words vanish.</span></div>
+  <div class="kv"><span class="k">de-emphasis</span><span class="v">Lowering size, weight, or contrast of supporting elements before boosting the primary element.</span></div>
+  <div class="kv"><span class="k">contrast ratio</span><span class="v">The luminance ratio between two colors.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Quiet secondary labels and metadata with muted ink and smaller sizes before boosting the title, staying at 4.5:1 or higher.</li>
+  <li>Steer the eye with four levers: size, weight, color contrast, and open space around the anchor.</li>
+  <li>Keep one headline anchor and one filled primary action per screen, then verify with <code>filter: blur(5px)</code>.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official guide to font-size, font-weight, and line-height</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1 (w3.org)</span><span class="lc-sub">Official 4.5:1 minimum contrast threshold for regular text</span></span>
+</a>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xưởng in Mộc Bản — Bước 1</title>
+<meta name="chup" content="1120x840">
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+  :root {
+    --bg: #f4efe6;
+    --surface: #e8e0d2;
+    --ink: #1e1b18;
+    --muted: #595248;
+    --line: #cec4b2;
+    --accent: #8b3620;
+    --engrave-ink: #574e42;
+    --engrave-dark: rgba(24, 18, 12, 0.36);
+    --engrave-light: rgba(255, 252, 245, 0.9);
+    --ink-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160' preserveAspectRatio='none'%3E%3Crect width='360' height='160' fill='%231c3648'/%3E%3Cpath d='M-10 42 C 70 10, 145 78, 230 34 S 325 18, 370 52 L 370 160 L -10 160 Z' fill='%23562e1e'/%3E%3Cpath d='M-10 92 C 60 60, 130 124, 215 84 S 310 68, 370 102 L 370 160 L -10 160 Z' fill='%238b3620'/%3E%3Cpath d='M-10 126 C 85 104, 170 148, 260 116 S 330 112, 370 132 L 370 160 L -10 160 Z' fill='%2324453a'/%3E%3Cpath d='M0 24 Q 90 8 180 26 T 360 22' fill='none' stroke='%2324453a' stroke-width='10' opacity='0.55'/%3E%3Cpath d='M0 74 Q 110 54 220 78 T 360 66' fill='none' stroke='%231c3648' stroke-width='7' opacity='0.45'/%3E%3Cpath d='M0 112 Q 95 94 195 118 T 360 106' fill='none' stroke='%23562e1e' stroke-width='6' opacity='0.5'/%3E%3C/svg%3E");
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --surface: #22201c;
+      --ink: #efe9de;
+      --muted: #aba194;
+      --line: #3a352e;
+      --accent: #df886a;
+      --engrave-ink: #b8ae9f;
+      --engrave-dark: rgba(0, 0, 0, 0.8);
+      --engrave-light: rgba(255, 246, 232, 0.16);
+      --ink-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 160' preserveAspectRatio='none'%3E%3Crect width='360' height='160' fill='%23e6bc7c'/%3E%3Cpath d='M-10 42 C 70 10, 145 78, 230 34 S 325 18, 370 52 L 370 160 L -10 160 Z' fill='%23df886a'/%3E%3Cpath d='M-10 92 C 60 60, 130 124, 215 84 S 310 68, 370 102 L 370 160 L -10 160 Z' fill='%23b5cbbd'/%3E%3Cpath d='M-10 126 C 85 104, 170 148, 260 116 S 330 112, 370 132 L 370 160 L -10 160 Z' fill='%23e6bc7c'/%3E%3Cpath d='M0 24 Q 90 8 180 26 T 360 22' fill='none' stroke='%23b5cbbd' stroke-width='10' opacity='0.5'/%3E%3Cpath d='M0 74 Q 110 54 220 78 T 360 66' fill='none' stroke='%23e6bc7c' stroke-width='7' opacity='0.45'/%3E%3Cpath d='M0 112 Q 95 94 195 118 T 360 106' fill='none' stroke='%23df886a' stroke-width='6' opacity='0.5'/%3E%3C/svg%3E");
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 24px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1rem/1.6 var(--font-body);
+  }
+
+  .poster {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 40px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg);
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .seal {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .hero {
+    padding: 32px 0 28px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.85rem, 7.6vw, 5.15rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+
+  .hero-lead {
+    font-size: clamp(1rem, 1.6vw, 1.1rem);
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .specimens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
+    margin: 0 0 28px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 28px 26px;
+  }
+
+  .stroke-title,
+  .engrave-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.15rem, 4.5vw, 3.05rem);
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+
+  .panel-note {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+    max-width: 42ch;
+  }
+
+  .motto-band {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+
+  .reveal-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.65rem, 3.3vw, 2.3rem);
+    line-height: 1.25;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  .motto-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+
+  .motto-meta {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+    max-width: 54ch;
+  }
+
+  .replay-btn {
+    font: 600 0.94rem/1 var(--font-body);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .replay-btn:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 16px 12px;
+    }
+
+    .poster {
+      padding: 22px 18px;
+    }
+
+    .hero {
+      padding: 24px 0 22px;
+    }
+
+    .panel {
+      padding: 22px 20px;
+    }
+  }
+
+  /* Step 1: Image-filled display title with fallback */
+  .hero-title {
+    color: var(--accent); /* solid ink fallback when background-clip: text is unsupported */
+    padding-block: 0.1em; /* keeps descenders ("g", "y") and the under-dot ("ự") inside the clip box */
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .hero-title {
+      background-image: var(--ink-texture);
+      background-size: cover;
+      background-position: center;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  .hero-title::selection {
+    background: var(--accent);
+    color: #ffffff;
+    -webkit-text-fill-color: #ffffff;
+  }
+</style>
+</head>
+<body>
+  <article class="poster">
+    <header class="topbar">
+      <span class="brand">
+        <svg class="seal" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M7 16 V8 L12 12 L17 8 V16" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Xưởng in Mộc Bản
+      </span>
+      <span>Triển lãm số 04 · Thu 2026</span>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">Mực trên giấy dó</h1>
+      <p class="hero-lead">Ba mươi hai bản khắc gỗ in tay bằng mực khoáng trên giấy dó Bắc Ninh, trưng bày suốt tháng mười tại phòng triển lãm phố Hàng Bạc do giám tuyển Trần Minh Khôi thực hiện.</p>
+    </section>
+
+    <section class="specimens" aria-label="Các hạng mục trưng bày">
+      <div class="panel panel-stroke">
+        <h2 class="stroke-title">Bản in 04</h2>
+        <p class="panel-note">Mỗi tấm ván gỗ thị được đục nổi bằng tay trong hai tuần trước khi lăn mực và ép xuống tờ giấy đầu tiên.</p>
+      </div>
+
+      <div class="panel panel-engrave">
+        <h2 class="engrave-title">Chữ khắc đá</h2>
+        <p class="panel-note">Áp lực từ bàn ép gỗ để lại dấu hằn nhẹ trên mặt giấy bông dày, nhìn nghiêng sẽ thấy ánh sáng bắt vào mép chữ.</p>
+      </div>
+    </section>
+
+    <section class="motto-band">
+      <h2 class="reveal-title" id="reveal-title">
+        <span class="sr-only">Gìn giữ nghề in cũ</span>
+        <span class="reveal-visual" aria-hidden="true">
+          <span class="reveal-word">Gìn</span>
+          <span class="reveal-word">giữ</span>
+          <span class="reveal-word">nghề</span>
+          <span class="reveal-word">in</span>
+          <span class="reveal-word">cũ</span>
+        </span>
+      </h2>
+      <div class="motto-bar">
+        <p class="motto-meta">Vào cửa tự do từ 9 giờ tới 18 giờ, Thứ Ba đến Chủ Nhật hằng tuần. Có buổi in thử trực tiếp lúc 15 giờ Thứ Bảy.</p>
+        <button type="button" class="replay-btn" id="replay-btn">Xem chữ hiện lại</button>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    const replayBtn = document.getElementById('replay-btn');
+    const revealTitle = document.getElementById('reveal-title');
+    if (replayBtn && revealTitle) {
+      replayBtn.addEventListener('click', () => {
+        revealTitle.classList.remove('is-playing');
+        void revealTitle.offsetWidth;
+        revealTitle.classList.add('is-playing');
+      });
+    }
+  </script>
+</body>
+</html>

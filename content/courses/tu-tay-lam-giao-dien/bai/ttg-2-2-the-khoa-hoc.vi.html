@@ -1,0 +1,550 @@
+<span class="eyebrow">Chương 2 · Bài 2.2</span>
+<h2>Dựng lại thẻ khoá học</h2>
+<p class="lead">Học xong bài này, bạn sẽ có tệp HTML tự tay gõ chứa hàng ba thẻ khoá học gọn đẹp ở hai nền sáng tối, và giải thích được từng lựa chọn khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn khoan mở DevTools, hãy nhìn bằng mắt thường trước. Mở <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/mau.html" target="_blank" rel="noopener">mẫu thẻ khoá học (mau.html)</a> trong hai phút. Ghi đáp án ba câu sau ra giấy nháp để cuối bài mình so.</p>
+<ol>
+  <li>Chữ trong thẻ lùi xa mép vỏ bằng hay gấp đôi dải trắng quanh ảnh bìa?</li>
+  <li>Góc trên trái của ảnh bìa bo nhỏ hơn hay bằng góc của vỏ thẻ?</li>
+  <li>Chữ ba thẻ dài ngắn khác hẳn nhau, vì sao ba thanh tiến độ vẫn thẳng đáy?</li>
+</ol>
+
+<h3>Mổ chiếc thẻ thành năm lớp</h3>
+<p>Chỉnh CSS ngẫu hứng rất dễ vỡ hàng thẻ. Mình tách thẻ thành năm lớp rõ việc trước khi viết mã.</p>
+
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">1 · Ảnh bìa</span><span class="lz-t">Điểm neo trên</span><span class="lz-d">Khung ảnh giữ cùng tỉ lệ để đầu hàng thẻ đều nhau.</span></div>
+  <div class="lz-layer"><span class="lz-k">2 · Tên khoá</span><span class="lz-t">Chỗ mắt dừng</span><span class="lz-d">Tiêu đề nổi nhất thẻ và tự dừng khi quá dài.</span></div>
+  <div class="lz-layer"><span class="lz-k">3 · Mô tả</span><span class="lz-t">Tóm tắt ngắn</span><span class="lz-d">Đoạn chữ dịu hơn giúp người xem lướt nhanh.</span></div>
+  <div class="lz-layer"><span class="lz-k">4 · Phụ</span><span class="lz-t">Chương và giờ</span><span class="lz-d">Dòng chữ nhỏ kèm một nhãn chương nhấn nhẹ.</span></div>
+  <div class="lz-layer"><span class="lz-k">5 · Tiến độ</span><span class="lz-t">Chân thẻ</span><span class="lz-d">Số bài và thanh ngang luôn đứng sát đáy thẻ.</span></div>
+</div>
+
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu (bat-dau.html)</a> rồi lưu thành <code>card.html</code>. Tệp này đã có sẵn màu sáng tối, nền trang, tiêu đề và khung HTML ba thẻ kèm ba ảnh SVG. Bạn gõ CSS từng bước dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: chia lưới ba cột tự co</h3>
+<p>Trước khi tạo hình thẻ, mình kẻ khung lưới như kẻ cột trong vở. Xong bước này, ba thẻ xếp thành ba cột ngang trên màn rộng và tự gộp trên điện thoại (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Token thiết kế</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-1.webp" width="1120" height="780" loading="lazy" alt="Trang nền giấy ấm có tiêu đề và lưới ba cột chứa ba thẻ khoá học có ảnh bìa SVG cao thấp khác nhau cùng chữ thô chưa có vỏ thẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Dòng <code>box-sizing: border-box</code> đã đặt sẵn để đệm không làm phình thẻ. Bạn bật lưới cho <code>.course-grid</code> và chừa khe thoáng theo thang 4 và 8.</p>
+<pre><code class="language-css">* {
+  box-sizing: border-box;
+}
+
+.course-grid {
+  display: ___;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>repeat(auto-fit, minmax(min(100%, 300px), 1fr))</code> tự chia ba cột trên màn rộng và gộp một cột ở màn hẹp nhờ <code>min()</code> không vượt chiều rộng màn hình.</p></div>
+<p><strong>Đúng rồi khi:</strong> trên màn rộng, ba thẻ xếp thành ba cột đều có khe thoáng. Kéo về 390px, lưới gộp gọn một cột và không cuộn ngang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi đã khai báo sẵn <code>grid-template-columns</code>, <code>.course-grid</code> cần kiểu hiển thị nào để xếp ba thẻ thành hàng ngang và thuộc tính nào để tạo khe giữa các cột?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bật bố cục lưới hai chiều cho <code>.course-grid</code>, rồi chọn khe giữa các cột theo thang 4 và 8 sao cho ba thẻ tách nhau thoáng mắt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>display: grid;</code> và <code>gap: 24px;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code class="language-css">* {
+  box-sizing: border-box;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}</code></pre><p>Bật <code>display: grid</code> cùng <code>gap: 24px</code> tạo ra hàng ba cột có khe thoáng đều nhau.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>gap</code> thành <code>0</code>, ba ảnh bìa sẽ dính sát vào nhau. Xem xong thì trả lại giá trị cũ.</p>
+
+<h3>Bước 2: dựng vỏ thẻ, bo góc ngoài và trạng thái</h3>
+<p>Vỏ thẻ đẹp giống tấm bìa trên bàn giấy: mép sắc, bóng nhẹ và đáp lại khi rê chuột hay bấm Tab (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Mô hình hộp</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Chuyển cảnh</a>; trạng thái ở Bài 2.1, bóng ở Bài 3.1).</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-2.webp" width="1120" height="780" loading="lazy" alt="Ba vỏ thẻ trắng bo góc ngoài cao bằng nhau ôm ba ảnh bìa góc vuông cao thấp khác nhau và chữ chưa định dạng trên nền giấy ấm"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trước hết, bạn cho <code>.course-card</code> kiểu hiển thị kéo giãn <code>.card-link</code> để ba vỏ thẻ cao bằng nhau. Tiếp theo, bạn thêm đệm vỏ và bo góc ngoài cho <code>.card-link</code>. Cuối cùng, bạn cho thẻ nhích nhẹ khi rê chuột và tách vòng <code>:focus-visible</code> ra ngoài như ở Bài 2.1.</p>
+<pre><code class="language-css">.course-card {
+  display: ___;
+  min-width: 0;
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: ___;
+  border-radius: ___;
+  background: var(--surface);
+  box-shadow: var(--ring), var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-link:hover {
+  transform: translateY(___);
+  box-shadow: var(--ring-hover), var(--shadow-hover);
+}
+
+.card-link:active {
+  transform: translateY(0);
+}
+
+.card-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: ___;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link {
+    transition: none;
+  }
+  .card-link:hover {
+    transform: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.1, Bài 4.7 và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>:</strong> <code>min-width: 0</code> giúp ô thẻ co gọn khi gặp từ dài. Biến <code>--ring</code> dùng <code>inset</code> kẻ viền trong không lệch đệm, đi cùng bóng <code>--shadow</code> (Bài 3.1). Khối <code>prefers-reduced-motion</code> tắt chuyển động cho người dễ chóng mặt (Bài 4.7).</p></div>
+<p><strong>Đúng rồi khi:</strong> ba vỏ thẻ trắng cao bằng nhau, hết gạch chân, rê chuột nhích nhẹ và bấm Tab hiện vòng nhấn rõ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ô lưới kéo cao <code>article</code>, vậy thẻ <code>a</code> bên trong có tự cao theo không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cho <code>article</code> kiểu bố cục kéo giãn phần tử con theo hàng. Chọn đệm vỏ theo thang 4 và 8, bo góc ngoài lớn hơn đệm. Khi rê chuột chỉ nhích rất nhẹ, và tách vòng focus khỏi mép vỏ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>display: flex;</code>, <code>padding: 8px;</code>, <code>border-radius: 16px;</code>, <code>transform: translateY(-2px);</code> và <code>outline-offset: 3px;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code class="language-css">.course-card {
+  display: flex;
+  min-width: 0;
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--ring), var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ring-hover), var(--shadow-hover);
+}
+
+.card-link:active {
+  transform: translateY(0);
+}
+
+.card-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link {
+    transition: none;
+  }
+  .card-link:hover {
+    transform: none;
+  }
+}</code></pre><p>Đặt <code>display: flex</code> trên <code>.course-card</code> giúp ba vỏ <code>.card-link</code> cao bằng nhau trong cùng hàng lưới.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm bỏ dòng <code>display</code> ở <code>.course-card</code>, ba vỏ thẻ sẽ lệch chiều cao ngay. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: ảnh bìa thẳng hàng, góc cong song song</h3>
+<p>Ba ảnh bìa đang cao thấp khác nhau làm đầu hàng thẻ bị lệch. Xong bước này, ảnh cỡ nào cũng cao bằng nhau và góc ảnh cong song song góc thẻ như hai làn đường ở khúc cua.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-3.webp" width="1120" height="770" loading="lazy" alt="Ba thẻ có ảnh bìa cao bằng nhau, góc ảnh cong theo góc thẻ với dải trắng đều, bên dưới là chữ và tiến độ chưa tạo kiểu"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Tỉ lệ <code>16 / 9</code> đã đặt sẵn trên <code>.card-cover</code>. Bạn tính góc ảnh từ góc vỏ và đệm ở Bước 2, rồi dùng <code>overflow</code> ẩn phần hình tràn góc.</p>
+<pre><code class="language-css">.card-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: ___;
+  overflow: ___;
+  background: var(--track);
+}
+
+.card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--cover-ring);
+  pointer-events: none;
+}
+
+.card-cover svg,
+.card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-cover img {
+  object-fit: cover;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.3, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Thiết kế responsive</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Position</a>:</strong> <code>aspect-ratio: 16 / 9</code> khoá tỉ lệ để ba ảnh cao bằng nhau. <code>object-fit: cover</code> cắt ảnh <code>&lt;img&gt;</code> phủ kín khung không méo. Khối <code>::after</code> dùng <code>position: absolute</code>, <code>inset: 0</code> và <code>pointer-events: none</code> kẻ viền mảnh quanh ảnh (Bài 3.3) mà không chặn chuột.</p></div>
+<p><strong>Đúng rồi khi:</strong> đáy ba ảnh thẳng hàng và dải trắng quanh góc cong dày đều như cạnh thẳng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Hai đường cong muốn song song thì có chung một tâm không, và bán kính trong ngắn hơn đường ngoài bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tính góc ảnh bằng góc vỏ trừ đi phần đệm ở Bước 2 (bo góc đồng tâm, tiếng Anh là concentric radius), rồi ẩn phần hình thừa tràn ra ngoài góc bo.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>border-radius: 8px;</code> và <code>overflow: hidden;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code class="language-css">.card-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--track);
+}
+
+.card-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--cover-ring);
+  pointer-events: none;
+}
+
+.card-cover svg,
+.card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-cover img {
+  object-fit: cover;
+}</code></pre><p>Vỏ bo 16px trừ đệm 8px còn 8px để hai cung chung tâm, còn <code>overflow: hidden</code> cắt gọn ảnh theo góc bo đó.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc ảnh bằng đúng góc vỏ ở Bước 2 thì khe góc chéo phình hơn 11px, còn đổi thành <code>0px</code> thì khe bị bóp gần 5px. Xem xong thì trả lại giá trị cũ.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: dùng <code>object-fit: cover</code> cho SVG.</strong> Thuộc tính này chỉ tác động tới <code>&lt;img&gt;</code>, <code>&lt;video&gt;</code> chứ không đổi cách <code>&lt;svg&gt;</code> nội tuyến co hình; với SVG nội tuyến, bạn dùng <code>preserveAspectRatio="xMidYMid slice"</code>.</p>
+</div>
+
+<h3>Bước 4: đệm thân thẻ, thứ bậc chữ và cắt dòng</h3>
+<p>Ba thẻ có chữ dài ngắn rất lệch nhau. Xong bước này, chữ thoáng khỏi mép, rõ thứ bậc và tự gập ở dòng hai như ô tin báo chỉ chừa hai dòng.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-4.webp" width="1120" height="610" loading="lazy" alt="Ba thẻ đã có tiêu đề nổi rõ, mô tả ngắn gọn có dấu ba chấm ở thẻ dài và nhãn chương màu xanh dịu, còn phần tiến độ phía dưới chưa tạo kiểu"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Đầu tiên, bạn cho <code>.card-body</code> giãn phần cao còn lại và thêm đệm. Tiếp theo, bạn đặt cỡ chữ, dòng thoáng dấu tiếng Việt và bật cắt dòng (tiếng Anh là line clamp) cho tiêu đề lẫn mô tả. Cuối cùng, bạn chọn cỡ chữ và màu dịu cho dòng phụ, bo góc cùng màu nhấn cho nhãn chương, rồi hạ độ mờ dấu chấm ngăn cách.</p>
+<pre><code class="language-css">.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: ___;
+  min-width: 0;
+  padding: ___ ___ ___;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: ___;
+  line-height: ___;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: ___;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-desc {
+  margin: 0 0 16px;
+  font-size: ___;
+  line-height: ___;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: ___;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 16px;
+  font-size: ___;
+  line-height: 1.4;
+  color: ___;
+}
+
+.meta-pill {
+  padding: 2px 8px;
+  border-radius: ___;
+  background: ___;
+  color: ___;
+  font-weight: 600;
+}
+
+.meta-dot {
+  opacity: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Chữ (UX/UI 5.1)</a>:</strong> <code>letter-spacing: -0.015em</code> thu nhẹ khe chữ theo đơn vị <code>em</code> để tiêu đề gọn mắt hơn.</p></div>
+<p><strong>Đúng rồi khi:</strong> tiêu đề nổi rõ hơn mô tả, dòng phụ dịu kèm nhãn chương nổi nhẹ và thẻ giữa dừng gọn ở dòng hai có dấu ba chấm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vỏ thẻ đã có một lớp đệm ở mép ngoài; nhìn lại mẫu xem chữ lùi sâu hơn ảnh bìa bao nhiêu, và cỡ chữ hạ dần mấy bậc từ tiêu đề xuống dòng phụ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cho <code>.card-body</code> giãn bằng <code>flex</code> và thêm đệm ngang cộng dồn với đệm vỏ. Đặt cỡ chữ giảm dần từ tiêu đề xuống mô tả rồi dòng phụ, với dòng phụ dùng biến chữ dịu nhất. Giữ dòng thoáng cho dấu tiếng Việt và cắt cùng số dòng cho tiêu đề lẫn mô tả. Nhãn chương chọn bo góc nhỏ hơn góc ảnh cùng cặp biến nền nhấn dịu và chữ màu nhấn, rồi hạ độ mờ cho dấu chấm ngăn cách.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>.card-body</code> với <code>flex: 1; padding: 16px 8px 8px;</code>, <code>.card-title</code> với <code>font-size: 18px; line-height: 1.4; -webkit-line-clamp: 2;</code> và <code>.card-desc</code> với <code>font-size: 14px; line-height: 1.55; -webkit-line-clamp: 2;</code>. Dòng phụ dùng <code>font-size: 13px; color: var(--ink-subtle);</code>, nhãn chương dùng <code>border-radius: 6px; background: var(--accent-soft); color: var(--accent);</code> và <code>.meta-dot</code> đặt <code>opacity: 0.55;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code class="language-css">.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 16px 8px 8px;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-subtle);
+}
+
+.meta-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.meta-dot {
+  opacity: 0.55;
+}</code></pre><p>Đệm vỏ 8px cộng đệm ngang thân 8px thành tròn 16px, còn dòng 1.4 giữ dấu chồng thoáng mắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá tạm <code>-webkit-line-clamp</code> ở <code>.card-desc</code>, mô tả thẻ giữa sẽ tràn thành nhiều dòng. Bật lại rồi hạ <code>line-height</code> của <code>.card-title</code> xuống <code>1.15</code>, hai dòng tiêu đề dính sát và dấu gần chạm chân chữ trên. Xem xong thì trả lại giá trị cũ.</p>
+
+<h3>Bước 5: ghim thanh tiến độ xuống đáy thẻ</h3>
+<p>Thẻ tên ngắn vẫn kết thúc cao hơn thẻ tên dài. Hãy tưởng tượng chiếc lò xo trên khối tiến độ tự giãn để đẩy mọi thanh xuống cùng một kệ (ôn đẩy phần tử trong <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/buoc-5.webp" width="1120" height="630" loading="lazy" alt="Ba thẻ khoá học hoàn chỉnh có đường kẻ mảnh và thanh tiến độ ghim thẳng một hàng ở đáy"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trước hết, bạn đẩy <code>.card-progress</code> xuống đáy. Sau đó, bạn tách nhãn và phần trăm về hai đầu. Cuối cùng, bạn giữ rãnh thanh mảnh, tô kín chiều cao bằng màu nhấn và đặt bề rộng theo <code>data-progress</code>.</p>
+<pre><code class="language-css">.card-progress {
+  margin-top: ___;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.progress-head {
+  display: flex;
+  justify-content: ___;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.progress-label {
+  color: var(--ink-subtle);
+}
+
+.progress-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.progress-track {
+  height: ___;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: ___;
+  border-radius: 999px;
+  background: ___;
+}
+
+.progress-fill[data-progress="33"] { width: ___; }
+.progress-fill[data-progress="67"] { width: ___; }
+.progress-fill[data-progress="100"] { width: ___; }</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Chữ (UX/UI 5.1)</a>:</strong> <code>font-variant-numeric: tabular-nums</code> giữ mọi chữ số rộng bằng nhau để phần trăm thẳng cột khi đổi số.</p></div>
+<p><strong>Đúng rồi khi:</strong> đường kẻ và thanh tiến độ ba thẻ thẳng hàng ở đáy, còn phần tô màu dài đúng phần trăm từng khoá.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong cột flex, giá trị nào của <code>margin-top</code> hút trọn khoảng trống dư phía trên nó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hãy nghĩ xem lề trên nhận giá trị nào thì hút hết chỗ trống để ghim khối tiến độ xuống đáy. Đẩy nhãn và số về hai đầu. Giữ rãnh mảnh, cho phần tô cao kín rãnh, nền phần tô lấy biến màu nhấn của trang và đặt bề rộng theo đúng <code>data-progress</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>margin-top: auto;</code>, <code>justify-content: space-between;</code>, <code>.progress-track { height: 6px; }</code>, <code>.progress-fill { height: 100%; background: var(--accent); }</code> và các bề rộng <code>33%</code>, <code>67%</code>, <code>100%</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code class="language-css">.card-progress {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.progress-label {
+  color: var(--ink-subtle);
+}
+
+.progress-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.progress-fill[data-progress="33"] { width: 33%; }
+.progress-fill[data-progress="67"] { width: 67%; }
+.progress-fill[data-progress="100"] { width: 100%; }</code></pre><p>Nhờ <code>.card-body</code> có <code>flex: 1</code>, <code>margin-top: auto</code> đẩy khối tiến độ xuống sát đáy.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm bỏ dòng <code>margin-top</code> trên <code>.card-progress</code>, thanh hai thẻ tên ngắn sẽ nhích lên khoảng một dòng. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: viết <code>margin-top: auto</code> mà thanh đứng im.</strong> Thường do <code>.course-card</code> thiếu <code>display: flex</code> hoặc <code>.card-body</code> thiếu <code>flex: 1</code>. Soi hộp trong DevTools sẽ thấy chỗ đứt.</p>
+</div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Trang mô phỏng kéo thử, tìm lỗi và tự chấm</span>
+    <span class="lc-sub">
+      <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng</a>
+      ·
+      <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/mau.html" target="_blank" rel="noopener">Mở mẫu (mau.html)</a>
+    </span>
+  </span>
+</div>
+
+<p>Mở giấy nháp ra so đáp án. Chữ lùi gấp đôi dải trắng quanh ảnh bìa (16px so với 8px). Góc ảnh nhỏ hơn góc vỏ đúng bằng phần đệm để khe góc chéo đều. Thanh tiến độ thẳng đáy nhờ <code>flex: 1</code> và <code>margin-top: auto</code>.</p>
+
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số này</th></tr></thead>
+  <tbody>
+    <tr><td>Vỏ (<code>.card-link</code>)</td><td>bo <code>16px</code>, đệm <code>8px</code>, vòng <code>inset 1px</code></td><td>Theo nhịp 4/8 và vòng <code>inset</code> không làm lệch đệm.</td></tr>
+    <tr><td>Ảnh bìa (<code>.card-cover</code>)</td><td><code>16 / 9</code>, bo <code>8px</code></td><td>Đều chiều cao và giữ hai góc cong đồng tâm.</td></tr>
+    <tr><td>Thân (<code>.card-body</code>)</td><td>đệm <code>16px 8px 8px</code></td><td>Cộng 8px vỏ thành khoảng lùi chữ tròn 16px.</td></tr>
+    <tr><td>Thang chữ</td><td><code>18px</code>, <code>14px</code>, <code>13px</code></td><td>Phân bậc rõ từ tiêu đề xuống chữ phụ.</td></tr>
+    <tr><td>Tiến độ (<code>.card-progress</code>)</td><td><code>margin-top: auto</code>, cao <code>6px</code></td><td>Ghim chung đáy và giữ thanh gọn mắt.</td></tr>
+  </tbody>
+</table>
+
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Tiêu đề nền sáng (#1a1f1c trên #ffffff): 16,71 lần, đạt chuẩn AA
+Mô tả nền sáng (#555e58 trên #ffffff): 6,71 lần, đạt chuẩn AA
+Chữ phụ nền sáng (#646e68 trên #ffffff): 5,29 lần, đạt chuẩn AA
+Nhãn chương nền sáng (#0d634d trên #e6f2ec): 6,28 lần, đạt chuẩn AA
+Tiêu đề nền tối (#eef1ef trên #1b2123): 14,33 lần, đạt chuẩn AA
+Chữ phụ nền tối (#8f9a94 trên #1b2123): 5,60 lần, đạt chuẩn AA
+Nhãn chương nền tối (#7ad9b7 trên #1a352d): 7,82 lần, đạt chuẩn AA
+Chữ phụ bản xấu (#adb3af trên #ffffff): 2,13 lần, trượt chuẩn AA
+Khe góc chéo khi bo trong 8px (đồng tâm): 8,0 px, bằng đúng đệm cạnh 8 px
+Khe góc chéo khi bo trong 16px (bằng bo ngoài): phình ra 11,3 px
+Khe góc chéo khi bo trong 0px (góc vuông): bị bóp còn 4,7 px
+Ảnh bìa 16:9 trên thẻ rộng 330,7 px: 314,7 x 177,0 px (tỉ lệ 1,78)</div>
+</details>
+
+<h3>Phiên bản xấu: tìm bảy lỗi trong năm phút</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/xau.html" target="_blank" rel="noopener">xau.html</a> hoặc mục 2 trang mô phỏng, đặt năm phút tìm đủ bảy lỗi trước khi mở đáp án.</p>
+
+<details>
+  <summary>Đáp án 7 lỗi trong xau.html (khớp data-loi 1 đến 7)</summary>
+  <ol>
+    <li><strong>Lỗi 1:</strong> hai ảnh ép chiều cao lệch và SVG đầu dùng <code>preserveAspectRatio="none"</code> làm méo hình tròn.</li>
+    <li><strong>Lỗi 2:</strong> thẻ hai bo ảnh bằng bo vỏ (20px) làm khe góc chéo phình gần 17px.</li>
+    <li><strong>Lỗi 3:</strong> thẻ đầu chỉ đệm thân 6px nên chữ dính sát mép.</li>
+    <li><strong>Lỗi 4:</strong> mô tả thẻ hai không cắt dòng, còn khối tiến độ thẻ một không được ghim đáy.</li>
+    <li><strong>Lỗi 5:</strong> hai thẻ đổ bóng đen quá dày làm viền xám bẩn.</li>
+    <li><strong>Lỗi 6:</strong> chữ phụ hai thẻ quá nhạt trượt AA, còn nhãn tím chọi thanh xanh lá.</li>
+    <li><strong>Lỗi 7:</strong> tiêu đề thẻ hai gần bằng mô tả, và cả hai thẻ bị xoá vòng focus.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình với mẫu</h3>
+<p>Dán mã tự gõ vào mục 3 trên <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để chấm tám tiêu chí và chồng hình so lệch. Sửa xong rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-2-2-the-khoa-hoc/loi-giai.html" target="_blank" rel="noopener">loi-giai.html</a> đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30–45 phút, không AI) · Đổi gu vẫn đạt máy chấm</strong></p>
+  <p>Nhân bản tệp vừa dựng để đổi gu. Bạn đổi tên lớp CSS tuỳ ý, miễn mỗi thẻ còn ảnh bìa, tiêu đề <code>h2</code>, mô tả và thanh tiến độ. Thanh tiến độ cần giữ <code>role="progressbar"</code> để máy chấm và trình đọc màn hình nhận ra nó. Bản mới cần giữ các ngưỡng sau:</p>
+  <ul>
+    <li>Trên màn rộng, ba thẻ xếp cùng một hàng có khe từ 8px và vẫn gọn ở 390px.</li>
+    <li>Ảnh bìa giữ tỉ lệ quanh 16 trên 9, còn bo góc ngoài từ 12px đến 22px kèm bo trong đồng tâm.</li>
+    <li>Chữ lùi khỏi mép thẻ từ 14px đến 28px, bóng đổ giữ nhẹ và thẻ có vòng <code>:focus-visible</code>.</li>
+    <li>Tiêu đề cần từ 17px, nét từ 600 và lớn hơn mô tả ít nhất 3px.</li>
+    <li>Tiêu đề và mô tả dừng ở hai dòng, thanh tiến độ có phần tô rõ và thẳng đáy, còn mọi chữ đạt tương phản AA ở hai nền.</li>
+  </ul>
+  <p>Hãy đổi ít nhất ba quyết định: bảng màu mới, cặp bo đồng tâm khác, đưa nhãn chương lên trên tiêu đề, hoặc dùng viền mảnh thay bóng.</p>
+  <p><strong>Đạt khi:</strong> tệp mở được khi không có mạng và hiển thị đúng ở cả nền sáng lẫn nền tối, đạt 8/8 Tự chấm và có nhật ký ba dòng.</p>
+</div>
+
+<p>Viết <strong>nhật ký thiết kế</strong> ba dòng sau khi xong:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> bạn đã đổi những gì?</li>
+  <li><strong>Vì sao:</strong> mỗi thay đổi phục vụ mục đích gì?</li>
+  <li><strong>Bỏ gì:</strong> bạn đã thử gì rồi gạt đi?</li>
+</ol>
+<p>Ví dụ: <em>Chọn gì:</em> mình đổi màu nhấn sang đất nung, dùng bo ngoài 20px, đệm 12px, bo trong 8px và đưa nhãn chương lên trên. <em>Vì sao:</em> thẻ ấm hơn và dễ quét tên chương trước. <em>Bỏ gì:</em> mình thử góc vuông 0px nhưng trượt đồng tâm nên bỏ.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Tên khoá dài ngắn khác nhau, bạn giữ hàng thẻ thẳng hàng thế nào và vì sao chọn mức bo góc đó?"</p>
+<p>Nói gọn trong 30 giây (vấn đề, quyết định, đánh đổi, bằng chứng) và trung thực về phần mình tự làm.</p>
+<ul>
+  <li><strong>Tiếng Việt:</strong> "Tên dài ngắn làm thanh tiến độ lệch hàng. Mình khoá bìa 16 trên 9, giãn thân để ghim tiến độ xuống đáy và cắt hai dòng cho thẻ khỏi phình cao. Góc trong bằng góc ngoài trừ đệm để khe chéo đều. Đánh đổi là tên dài bị cắt ba chấm. Mình đã đo thẳng hàng, gọn 390px và tương phản AA."</li>
+  <li><strong>Tiếng Anh ngắn:</strong> "Uneven titles misalign progress bars. I locked 16:9 covers, stretched the body to pin progress, and clamped copy to two lines. Subtracting padding from outer radius keeps corner gaps even. Long titles clip until opened. I verified alignment, 390px fit, and AA contrast."</li>
+</ul>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">aspect-ratio</span><span class="v">Khoá tỉ lệ ngang dọc của khung ở mọi cỡ màn hình.</span></div>
+  <div class="kv"><span class="k">bo góc đồng tâm</span><span class="v">Lấy bán kính ngoài trừ khoảng lùi để hai góc cong chung tâm.</span></div>
+  <div class="kv"><span class="k">line clamp</span><span class="v">Giới hạn đoạn chữ ở số dòng cố định kèm dấu ba chấm.</span></div>
+  <div class="kv"><span class="k">margin-top: auto</span><span class="v">Hút chỗ trống phía trên trong cột flex để ghim khối xuống đáy.</span></div>
+  <div class="kv"><span class="k">min-width: 0</span><span class="v">Tháo chốt để mục flex hoặc ô lưới có cột tối thiểu <code>auto</code> co nhỏ lại được thay vì đẩy phình cột.</span></div>
+</div>
+
+<h3>📌 Tóm tắt và nguồn</h3>
+<ul>
+  <li>Mổ thẻ thành năm lớp rõ việc trước khi viết CSS.</li>
+  <li>Khoá bìa <code>16 / 9</code> và trừ phần đệm khỏi bo ngoài để hai góc cong đồng tâm.</li>
+  <li>Ghép <code>display: flex</code>, <code>flex: 1</code> và <code>margin-top: auto</code> để thanh tiến độ thẳng đáy, còn cắt hai dòng giữ thẻ không phình cao.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN · aspect-ratio</span><span class="lc-sub">developer.mozilla.org · Tỉ lệ khung hình CSS</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-line-clamp" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN · -webkit-line-clamp</span><span class="lc-sub">developer.mozilla.org · Cắt chữ nhiều dòng</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI · Contrast (Minimum)</span><span class="lc-sub">w3.org · Chuẩn tương phản WCAG 2.1 AA</span></span>
+</a>

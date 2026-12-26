@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang Giấy — Phiên bản xấu</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f7f5f0;
+    color: #1b1f1c;
+    font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  /* Flaw 1: Fixed bar with heavy muddy shadow instead of sticky + hairline */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background-color: #ffffff;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+
+  /* Flaw 3: flex space-between pulls the middle nav off-center to the left */
+  .topbar-inner {
+    max-width: 1120px;
+    height: 52px;
+    margin: 0 auto;
+    padding: 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Flaw 2: Icon misaligned downward and cramped against text */
+  .brand {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    color: #1b1f1c;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    transform: translateY(4px);
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Flaw 4 & 5: No active indicator, tiny padding, and bolding on hover shifts neighbors */
+  .nav-link {
+    display: inline-block;
+    padding: 2px 5px;
+    color: #535c56;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover {
+    color: #1b1f1c;
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-ghost {
+    padding: 5px 10px;
+    border: 1px solid #d5d8d6;
+    border-radius: 999px;
+    color: #9da39f;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Flaw 6: Low-contrast ghost link, squeezed primary button, mismatched corners, low-contrast orange */
+  .btn-primary {
+    padding: 4px 8px;
+    border-radius: 2px;
+    background-color: #ff7a00;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* No mobile collapse at all: overflows on narrow screens */
+  .mobile-menu {
+    display: none;
+  }
+
+  /* Flaw 7: No top compensation for fixed bar and no scroll-margin-top */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px 96px;
+  }
+
+  .hero {
+    padding-bottom: 48px;
+    border-bottom: 1px solid #e0ddd4;
+  }
+
+  .hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 4.5vw, 40px);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .hero-sub {
+    margin: 0;
+    color: #535c56;
+    font-size: 17px;
+  }
+
+  .section {
+    padding: 48px 0;
+    border-bottom: 1px solid #e0ddd4;
+  }
+
+  .section h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    font-weight: 650;
+  }
+
+  .section p {
+    margin: 0 0 14px;
+    color: #535c56;
+  }
+
+  .shelf-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .shelf-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 18px;
+    background-color: #ffffff;
+    border: 1px solid #e0ddd4;
+    border-radius: 12px;
+  }
+
+  .shelf-title {
+    font-weight: 600;
+  }
+
+  .shelf-meta {
+    font-size: 14px;
+    color: #535c56;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar" id="topbar" data-loi="1">
+    <div class="topbar-inner">
+      <a class="brand" href="#dau-trang" data-loi="2">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="13" height="17" rx="2.5" fill="#ffffff" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M10 7a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14l-5.5-3.2L10 21V7Z" fill="#ff7a00"/>
+        </svg>
+        <span class="brand-name">Trang Giấy</span>
+      </a>
+
+      <nav class="nav" aria-label="Điều hướng chính" data-loi="3">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#tu-sach" aria-current="page" data-loi="4">Tủ sách</a></li>
+          <li><a class="nav-link" href="#bai-doc" data-loi="5">Bài đọc</a></li>
+          <li><a class="nav-link" href="#ghi-chu">Ghi chú dài</a></li>
+          <li><a class="nav-link" href="#ve-tui-minh">Về tụi mình</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions" data-loi="6">
+        <a class="btn-ghost" href="#dang-nhap">Đăng nhập</a>
+        <a class="btn-primary" href="#bat-dau">Tạo tủ sách</a>
+      </div>
+
+      <details class="mobile-menu">
+        <summary class="menu-toggle">Mục lục</summary>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="dau-trang" data-loi="7">
+      <h1>Một góc đọc chậm, lưu ghi chú theo từng trang sách</h1>
+      <p class="hero-sub">Trang Giấy giữ lại những đoạn bạn gạch chân, xếp gọn theo từng cuốn và mở lại bất cứ lúc nào mà không lẫn vào bảng tin ồn ào.</p>
+    </section>
+
+    <section class="section" id="tu-sach">
+      <h2>Tủ sách đang mở</h2>
+      <p>Mỗi cuốn sách giữ riêng phần tóm lược ngắn và những đoạn bạn muốn đọc lại sau vài tháng.</p>
+      <ul class="shelf-list">
+        <li class="shelf-item">
+          <span class="shelf-title">Nghệ thuật nhìn kỹ</span>
+          <span class="shelf-meta">142 / 284 trang · 50%</span>
+        </li>
+        <li class="shelf-item">
+          <span class="shelf-title">Chữ và khoảng trống</span>
+          <span class="shelf-meta">96 / 240 trang · 40%</span>
+        </li>
+        <li class="shelf-item">
+          <span class="shelf-title">Ghi chép bên bàn gỗ</span>
+          <span class="shelf-meta">210 / 210 trang · 100%</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="bai-doc">
+      <h2>Bài đọc cuối tuần</h2>
+      <p>Đọc một chương dài trên màn hình thường khó hơn đọc sách giấy vì ánh mắt hay bị kéo đi bởi thanh công cụ dày đặc. Khi phần đầu trang giữ lại đúng những lối đi cần thiết, người đọc yên tâm cuộn xuống mà không thấy chật chội.</p>
+    </section>
+
+    <section class="section" id="ghi-chu">
+      <h2>Ghi chú dài gần đây</h2>
+      <p>Bạn có thể gắn thẻ theo chủ đề hoặc ngày đọc để khi cần viết bài, mọi đoạn trích đã nằm sẵn trên cùng một trang sạch sẽ.</p>
+    </section>
+
+    <section class="section" id="ve-tui-minh">
+      <h2>Về tụi mình</h2>
+      <p>Trang Giấy được làm bởi một nhóm nhỏ ở Sài Gòn thích đọc sách giấy nhưng cần chỗ lưu ghi chú bền lâu trên web.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<span class="eyebrow">Mục 0 · Bài 0.1</span>
+<h2>Dụng cụ: trình soạn mã, DevTools, bút và giấy</h2>
+<p class="lead">Học xong bài này, trên máy bạn có một thư mục ba tệp thuần mở thẳng bằng trình duyệt. Bạn sẽ phác giấy trước khi gõ, đo số thật bằng DevTools và chụp ảnh đúng cỡ.</p>
+
+<p>Nếu cần ôn trình soạn mã, bạn xem nhanh <a href="/courses/web-foundations/learn?lessonSlug=wf-1-2-vscode">bài VS Code</a>.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/mau.html" target="_blank" rel="noopener">trang mẫu</a>, kéo cửa sổ rộng rồi hẹp lại, và đoán bằng mắt ba điều:</p>
+<ol>
+  <li>Tờ phiếu trắng đang chừa đệm trong quanh chữ rộng bao nhiêu điểm ảnh?</li>
+  <li>Khoảng hở giữa ba dòng tệp rộng bao nhiêu, và nút dưới đáy cao khoảng bao nhiêu?</li>
+  <li>Máy bạn đang thật sự dùng tên phông chữ nào để vẽ trang này?</li>
+</ol>
+<p>Ghi ba câu đoán ra giấy nháp, cuối bài mình mở ra so.</p>
+
+<h3>Mổ mẫu thành ba lớp</h3>
+<p>Trước khi gõ, bạn phác ba khung xếp dọc ra giấy trong hai phút như vẽ mặt bằng trước khi xây (xem thêm <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">bài Wireframe</a>).</p>
+
+<div class="lz-stack">
+  <div class="lz-layer">
+    <span class="lz-k">Khung 1 · Đầu trang</span>
+    <span class="lz-t">Dẫn vào tờ phiếu</span>
+    <span class="lz-d">Khung này đặt tiêu đề và sơ đồ nối giấy sang ba tệp.</span>
+  </div>
+  <div class="lz-layer">
+    <span class="lz-k">Khung 2 · Nội dung chính</span>
+    <span class="lz-t">Danh sách và phiếu đo</span>
+    <span class="lz-d">Khung này xếp ba dòng tệp cùng hai ô ghi số đo và ảnh.</span>
+  </div>
+  <div class="lz-layer">
+    <span class="lz-k">Khung 3 · Chân phiếu</span>
+    <span class="lz-t">Trạng thái và nút kiểm</span>
+    <span class="lz-d">Khung này tách dòng trạng thái bên trái với nút bấm.</span>
+  </div>
+</div>
+
+<p>Tạo thư mục <code>xuong-01</code> rồi lưu <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> thành <code>index.html</code>. Khối CSS trong đó tạm tắt bằng <code>media="not all"</code> nên trang hiện chữ đen mộc trước khi bạn tách tệp.</p>
+
+<h3>Bước 1: Tạo thư mục ba tệp và nối chúng lại</h3>
+<p>Bàn làm việc gọn luôn chia ba ngăn: chữ, diện mạo và phản hồi. Xong bước này, ba tệp nối nhau và mở thẳng qua <code>file://</code>, không cần máy chủ.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-1-dung-cu/buoc-1.webp" width="840" height="860" loading="lazy" alt="Phiếu xưởng đầu tiên đã nối xong ba tệp, hiện sơ đồ phác giấy và danh sách ba tệp trong thư mục"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Tạo hai tệp trống còn lại trong <code>xuong-01</code>. Tách CSS khỏi thẻ <code>style</code> sang tệp kiểu dáng rồi xoá thẻ, chuyển mã <code>script</code> sang tệp kịch bản. Điền tên hai tệp vào <code>href</code>, <code>src</code> và thêm <code>console.log</code> ở đầu tệp kịch bản.</p>
+<pre><code>&lt;!-- index.html (trong phần head) --&gt;
+&lt;link rel="stylesheet" href="___"&gt;
+
+&lt;!-- index.html (cuối phần body) --&gt;
+&lt;script src="___" defer&gt;&lt;/script&gt;
+
+/* trong tệp kịch bản */
+console.log('___');</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">bài Từ HTML tới điểm ảnh</a>:</strong> <code>defer</code> đợi HTML đọc xong rồi mới chạy tệp kịch bản.</p></div>
+<p><strong>Đúng rồi khi:</strong> mở <code>index.html</code> thấy tờ phiếu lên khung thay vì chữ đen mộc. Nhấn <code>F12</code> (Mac: <code>Cmd + Option + I</code>) mở <strong>DevTools</strong> vào <strong>Console</strong> (Bảng điều khiển). Thấy thông báo không lỗi đỏ là đạt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Hai tệp bạn vừa tạo cạnh <code>index.html</code> tên gì, và lệnh ghi log đặt ở tệp nào với chuỗi chữ ra sao?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cả ba nằm chung thư mục nên chỉ cần ghi đúng tên tệp kèm đuôi. Dòng lệnh in thông báo đặt trong tệp kịch bản với một câu ngắn báo mã đã sẵn sàng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>style.css</code> vào <code>href</code>, <code>app.js</code> vào <code>src</code>, và gõ dòng <code>console.log('app.js ready');</code> vào tệp <code>app.js</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>&lt;!-- index.html (trong phần head) --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+
+&lt;!-- index.html (cuối phần body) --&gt;
+&lt;script src="app.js" defer&gt;&lt;/script&gt;
+
+/* app.js */
+console.log('app.js ready');</code></pre><p><code>defer</code> đợi trình duyệt đọc xong HTML rồi mới chạy mã, còn <code>console.log</code> trong <code>app.js</code> xác nhận tệp đã thật sự chạy.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi thành <code>href="styles.css"</code> rồi tải lại <code>file://</code>. Trang về chữ đen mộc, <strong>Console</strong> báo <code>net::ERR_FILE_NOT_FOUND</code> và <strong>Network</strong> (Mạng) hiện dòng đỏ. Sửa lại <code>style.css</code> rồi tải lại.</p>
+
+<h3>Bước 2: Đọc số đo thật trong thẻ Computed của DevTools</h3>
+<p>Đo bàn bằng thước luôn chắc hơn ước chừng. Thẻ <strong>Computed</strong> (Đã tính toán) trong DevTools báo đúng những gì trình duyệt vẽ: từ <strong>Box Model</strong> (ôn ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">bài Mô hình hộp</a>) ở đầu tới <strong>Rendered Fonts</strong> ở đáy thẻ. Xong bước này, tờ phiếu có khung ghi đệm, khoảng hở và phông thật.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-1-dung-cu/buoc-2.webp" width="840" height="1080" loading="lazy" alt="Tờ phiếu xưởng đã thêm khung phiếu ghi số đo phía dưới danh sách tệp, chừa sẵn ba dòng điền kết quả đo"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Mở <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/mau.html" target="_blank" rel="noopener">trang mẫu</a> cùng DevTools, bấm <code>Ctrl + Shift + C</code> (Mac: <code>Cmd + Shift + C</code>) chọn <code>.sheet</code>, <code>.file-list</code> và <code>.sheet-lead</code>. Đọc đệm xanh lá trong Box Model, đọc <code>row-gap</code> ở <strong>Computed</strong> và xem <strong>Rendered Fonts</strong> ở đáy. Dán đoạn dưới trước <code>&lt;footer class="sheet-foot"&gt;</code> rồi điền ba chỗ trống.</p>
+<pre><code>&lt;section class="panel" id="measure-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Phiếu ghi số đo của xưởng&lt;/h3&gt;
+  &lt;dl class="measure-list"&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Đệm trong của tờ phiếu&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="sheet-pad"&gt;___&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Khoảng hở giữa ba tệp&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="list-gap"&gt;___&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Phông chữ máy đang vẽ&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="font"&gt;___&lt;/dd&gt;
+    &lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/section&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.2 và <a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">bài HTML ngữ nghĩa</a>:</strong> <code>row-gap</code> là khoảng hở dọc giữa các hàng (Bài 1.2). Các thẻ <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code> ghép tên mục với số đo. Thuộc tính <code>data-do</code> đánh dấu ô cho máy chấm.</p></div>
+<p><strong>Đúng rồi khi:</strong> bên dưới danh sách tệp hiện khung phiếu ghi số đo có đủ hai con số thật và tên phông trên máy bạn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong thẻ Computed, vòng xanh lá quanh lõi nội dung đo thuộc tính nào, và danh sách phông thật nằm ở đầu hay đáy thẻ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn lần lượt tờ phiếu trắng và danh sách tệp để đọc phần đệm trong cùng khoảng hở ở thẻ Computed. Với phông chữ, bạn cuộn xuống tận đáy thẻ đó thay vì nhìn dòng khai báo CSS.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>24px</code> cho <code>sheet-pad</code>, <code>12px</code> cho <code>list-gap</code>, và tên phông thật máy bạn báo ở Rendered Fonts (ví dụ <code>.SF NS</code> hoặc <code>SF Pro Text</code> trên Mac, <code>Segoe UI</code> trên Windows, <code>Noto Sans</code> trên Linux).</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>&lt;section class="panel" id="measure-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Phiếu ghi số đo của xưởng&lt;/h3&gt;
+  &lt;dl class="measure-list"&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Đệm trong của tờ phiếu&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="sheet-pad"&gt;24px&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Khoảng hở giữa ba tệp&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="list-gap"&gt;12px&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Phông chữ máy đang vẽ&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="font"&gt;.SF NS / Segoe UI&lt;/dd&gt;
+    &lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/section&gt;</code></pre><p>Ghi trực tiếp từ Box Model và Rendered Fonts giúp bạn bỏ thói quen đoán mò bằng mắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> chọn <code>.sheet</code> ở <strong>Styles</strong>, sửa tạm <code>padding</code> thành <code>4px</code> thấy chữ sát viền. Tiếp đó chọn <code>.sheet-lead</code>, đặt <code>font-family: 'PhongKhongCo', serif</code>: Styles ghi một tên, còn <strong>Rendered Fonts</strong> báo phông có chân khác. Nhấn <code>F5</code> (Mac: <code>Cmd + R</code>) tải lại: hai thay đổi mất hết vì DevTools chỉ sửa tạm trên bộ nhớ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy sửa trong DevTools quên lưu, hoặc chỉ tin font-family.</strong> Tải lại trang là mất phần sửa thử, còn <code>font-family</code> chỉ là danh sách ưu tiên (xem bài 1.3) nên bạn luôn kiểm <strong>Rendered Fonts</strong>.</p></div>
+
+<h3>Bước 3: Chụp màn hình đúng cỡ 390 và 1280 để tự so</h3>
+<p>Soi áo trước gương đứng cố định luôn rõ hơn gương cầm tay nghiêng ngả. Chế độ <strong>Device Toolbar</strong> khoá chặt bề rộng đúng từng điểm ảnh để hai ảnh chụp chồng khít. Xong bước này, bạn có hai ảnh 390, 1280 và phiếu ghi tên của chúng.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-1-dung-cu/buoc-3.webp" width="840" height="1300" loading="lazy" alt="Tờ phiếu xưởng hoàn chỉnh có thêm mục ảnh chụp hai cỡ màn hình và dòng ghi chú phác giấy ở trên chân phiếu"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Nhấn <code>Ctrl + Shift + M</code> (Mac: <code>Cmd + Shift + M</code>) bật <strong>Device Toolbar</strong>, chọn <strong>Responsive</strong> rồi gõ <code>390</code> vào ô bề rộng. Mở <code>Ctrl + Shift + P</code> (Mac: <code>Cmd + Shift + P</code>), gõ <code>Capture screenshot</code> rồi nhấn Enter. Lặp lại với <code>1280</code>, đặt tên hai ảnh có ngày và cỡ, rồi dán đoạn dưới sau <code>#measure-panel</code> để điền ba chỗ trống.</p>
+<pre><code>&lt;section class="panel" id="shot-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Ảnh chụp hai cỡ màn hình&lt;/h3&gt;
+  &lt;ul class="shot-list"&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ điện thoại&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-390"&gt;___&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ máy tính&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-1280"&gt;___&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Phác giấy trước khi gõ&lt;/span&gt;
+      &lt;span class="shot-note" data-do="sketch-note"&gt;___&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> mục ảnh chụp hiện trên chân phiếu đủ tên hai tệp và dòng phác giấy, còn trên máy có hai ảnh PNG cho bài 2.6.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong thư mục hai mươi ảnh chụp, thông tin nào ngay trên tên tệp giúp bạn biết ảnh chụp ngày nào và cỡ màn nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghép ngày theo thứ tự năm, tháng, ngày lên đầu, nối thêm bề rộng màn hình rồi tới đuôi ảnh. Dòng cuối ghi tên ba khối đã phác trên giấy.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền kiểu <code>2026-03-15-390.png</code>, <code>2026-03-15-1280.png</code> và <code>3 khung: đầu trang, danh sách, chân trang</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>&lt;section class="panel" id="shot-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Ảnh chụp hai cỡ màn hình&lt;/h3&gt;
+  &lt;ul class="shot-list"&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ điện thoại&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-390"&gt;2026-03-15-390.png&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ máy tính&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-1280"&gt;2026-03-15-1280.png&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Phác giấy trước khi gõ&lt;/span&gt;
+      &lt;span class="shot-note" data-do="sketch-note"&gt;3 khung: đầu trang, danh sách, chân trang&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre><p>Chụp đúng hai cỡ cố định kèm ngày giúp bạn so tiến bộ qua từng vòng sửa mà không nhầm bản.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi bề rộng trong Device Toolbar từ <code>390</code> sang <code>430</code> rồi nhìn đoạn dẫn và danh sách tệp. Vùng chữ rộng thêm 40 điểm ảnh nên chữ ngắt dòng ở từ khác, làm hai ảnh không chồng khít. Đổi lại <code>390</code> trước khi chụp.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy kéo cửa sổ bằng tay khi chụp.</strong> Lệch vài chục điểm ảnh là chữ ngắt dòng khác hoặc lề xê dịch khiến ảnh không chồng khít. Hãy luôn gõ 390 và 1280 rồi chạy <code>Capture screenshot</code>.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở phòng thử tương tác bài 0.1</span>
+    <span class="lc-sub">Kéo sáu thông số, tìm bảy lỗi, rồi dán ba tệp để tự chấm và chồng hình.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-0-1-dung-cu.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+
+<p>Mở giấy nháp ra so nhé: đệm tờ phiếu là 24 điểm ảnh, còn khoảng hở danh sách là 12 điểm ảnh. Nút bấm cao từ 44 điểm ảnh, và phông thật hiện ở Rendered Fonts. Đọc phấn trắng trên bảng đen luôn rõ hơn phấn vàng trên tường kem; độ rõ giữa chữ và nền gọi là độ tương phản, với mức AA cần tối thiểu 4,50 lần (bài 1.5 sẽ đi sâu). Thử đổi màu <code>.status-text</code> thành xám rất nhạt trên nền sáng trong Styles, bạn sẽ phải nheo mắt.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Phần</th>
+      <th>Số đo ở mẫu</th>
+      <th>Vì sao chọn số đó</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Khung <code>.desk</code></td>
+      <td>Tối đa <code>720px</code>, đệm ngang <code>20px</code></td>
+      <td>Giữ cột đọc gọn trên máy tính và chừa lề ở điện thoại.</td>
+    </tr>
+    <tr>
+      <td>Tờ phiếu <code>.sheet</code></td>
+      <td>Đệm <code>24px</code>, bo góc <code>12px</code></td>
+      <td>Đệm đều bốn phía, dễ đọc ngay trong Box Model.</td>
+    </tr>
+    <tr>
+      <td>Danh sách <code>.file-list</code></td>
+      <td>Khoảng hở <code>12px</code>; đệm <code>12px 16px</code> là của <code>.file-item</code></td>
+      <td>Tách rõ ba tệp mà vẫn gắn thành một nhóm.</td>
+    </tr>
+    <tr>
+      <td>Nút <code>.btn-check</code></td>
+      <td>Cao từ <code>44px</code>, đệm <code>10px 18px</code></td>
+      <td>Vừa ngón cái trên điện thoại và đạt AA hai nền.</td>
+    </tr>
+  </tbody>
+</table>
+
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Bề rộng vùng chữ trong tờ phiếu ở màn 390 px: 300 px (trừ đệm trang 20 px mỗi bên, đệm phiếu 24 px mỗi bên và viền 1 px).
+Bề rộng vùng chữ trong tờ phiếu ở màn 1280 px: 630 px (khung trang dừng ở 720 px).
+Khoảng hở giữa ba tệp: 12 px; chiều cao tối thiểu của nút bấm: 44 px.
+Tương phản nền sáng: chữ chính 16,32 lần, chữ phụ 6,85 lần, nút bấm 6,73 lần (đều đạt mức AA).
+Tương phản nền tối: chữ chính 14,05 lần, chữ phụ 7,13 lần, nút bấm 9,76 lần (đều đạt mức AA).
+Tương phản ở bản xấu: dòng trạng thái 1,97 lần, nút bấm 2,04 lần (cả hai đều dưới mức AA 4,50 lần).</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, bật DevTools soi và tìm đủ 7 lỗi trong 5 phút.</p>
+<details>
+  <summary>Đáp án 7 lỗi ở phiên bản xấu</summary>
+  <ol>
+    <li>Khung ngoài bỏ giới hạn bề rộng và đệm ngang khiến chữ sát mép.</li>
+    <li>Tờ phiếu ép đệm quá hẹp và đổ bóng đen dày nặng nề.</li>
+    <li>Đoạn dẫn có chiều cao dòng chật làm dấu tiếng Việt sát dòng trên.</li>
+    <li>Danh sách tệp dính sát nhau và dòng giữa thụt lệch mép trái.</li>
+    <li>Phiếu đo ghi phỏng đoán thay vì số thật từ Box Model và Rendered Fonts.</li>
+    <li>Tên ảnh thiếu ngày lẫn cỡ, còn chữ xám trượt tương phản AA.</li>
+    <li>Nút quá nhỏ, nền nhạt khó đọc và tắt vòng chọn bàn phím.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và đối chiếu lời giải</h3>
+<p>Vào mục 3 của <a href="/tai-lieu/ttg/ttg-0-1-dung-cu.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán <code>index.html</code>, <code>style.css</code> và <code>app.js</code> để chấm 8 tiêu chí và chồng hình. Đạt đủ thì bạn mở <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30 đến 45 phút, tự tay làm không dùng AI)</strong></p>
+  <p>Đổi ít nhất ba quyết định theo gu riêng rồi đo lại bằng DevTools để vẫn đạt 8 tiêu chí. Hãy giữ thẻ nối tệp, lệnh <code>console.log</code> trong <code>app.js</code>, bảy lớp gốc (<code>.desk</code>, <code>.sheet</code>, <code>.sheet-lead</code>, <code>.file-list</code>, <code>.file-item</code>, <code>.status-text</code>, <code>.btn-check</code>) và sáu thẻ <code>data-do</code>. Máy chấm nhận các khoảng sau:</p>
+  <ul>
+    <li>Khung <code>.desk</code> rộng tối đa trong khoảng 640 đến 840 điểm ảnh. Đệm ngang của khung từ 16 điểm ảnh trở lên.</li>
+    <li>Tờ phiếu <code>.sheet</code> giữ đệm trong khoảng 16 đến 36 điểm ảnh và không đổ bóng dày.</li>
+    <li>Đoạn <code>.sheet-lead</code> giữ <code>line-height</code> trong khoảng 1,45 đến 1,85.</li>
+    <li>Danh sách <code>.file-list</code> giữ <code>gap</code> từ 8 đến 24 điểm ảnh. Hai số trong phiếu đo khớp thực tế trong sai số 2 điểm ảnh.</li>
+    <li>Nút <code>.btn-check</code> cao từ 44 điểm ảnh, còn chữ nút và dòng trạng thái đạt tương phản từ 4,50 lần.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> thư mục không lỗi đỏ, qua hết 8 tiêu chí, lưu hai ảnh 390 và 1280 kèm ngày cùng <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba thay đổi kèm số đo thật.</li>
+    <li><strong>Vì sao:</strong> mắt thấy gì hoặc số đo ủng hộ.</li>
+    <li><strong>Bỏ gì:</strong> một thứ thử trong DevTools rồi bỏ.</li>
+  </ol>
+  <p>Ví dụ đạt chuẩn: 1. Mình đổi màu nhấn sang <code>#1d4f8a</code>. Mình tăng đệm phiếu lên 28 điểm ảnh, tăng <code>gap</code> lên 16 điểm ảnh rồi cập nhật phiếu đo. 2. Màu <code>#1d4f8a</code> đạt tương phản 8,28 lần, cao hơn mức cần là 4,50. Theo mắt mình, khoảng rộng giúp ba tệp dễ đọc hơn. 3. Mình thử đệm 40 điểm ảnh trong DevTools nhưng ở cỡ 390 chữ bị bó nên bỏ.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Khi mới dựng một màn hình, bạn dùng công cụ nào và kiểm kết quả ra sao?"</p>
+<p><strong>Trả lời 30 giây:</strong> "Trước khi gõ, mình phác ba khung ra giấy hai phút để chốt thứ tự nhìn. Xong khung đầu, mình kiểm Console cho chắc tệp nối sạch, đọc đệm ở Box Model và xem phông thật ở Rendered Fonts. Đánh đổi là chậm hai phút đầu nhưng đỡ sửa mò về sau. Cuối cùng mình khoá Device Toolbar ở 390 và 1280 để chụp ảnh so."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I sketch three boxes first, verify loads in Console, check Box Model and Rendered Fonts, and capture 390 and 1280 screenshots."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">DevTools</span><span class="v">Bộ công cụ trong trình duyệt để soi mã, xem lỗi và đo giao diện.</span></div>
+  <div class="kv"><span class="k">Box Model</span><span class="v">Sơ đồ bốn lớp hiện nội dung, đệm, viền và lề thật của phần tử.</span></div>
+  <div class="kv"><span class="k">Rendered Fonts</span><span class="v">Mục ở đáy thẻ Computed báo tên phông thật máy bạn đang vẽ.</span></div>
+  <div class="kv"><span class="k">Device Toolbar</span><span class="v">Chế độ khoá đúng bề rộng 390 và 1280 điểm ảnh để chụp ảnh.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Một thư mục ba tệp thuần mở thẳng bằng trình duyệt là đủ để bắt đầu.</li>
+  <li>Phác ba khung ra giấy hai phút trước khi gõ giúp rõ bố cục.</li>
+  <li>Dùng DevTools kiểm Console, đo Box Model, đọc Rendered Fonts và chụp đúng cỡ 390 và 1280.</li>
+</ul>
+
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/css" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Chrome DevTools: View and change CSS</span><span class="lc-sub">developer.chrome.com · Đọc Box Model, Rendered Fonts và sửa thử CSS</span></span>
+</a>
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">
+  <span class="lc-ico">📱</span>
+  <span class="lc-body"><span class="lc-title">Chrome DevTools: Simulate mobile devices</span><span class="lc-sub">developer.chrome.com · Dùng Device Toolbar và chụp ảnh đúng cỡ</span></span>
+</a>

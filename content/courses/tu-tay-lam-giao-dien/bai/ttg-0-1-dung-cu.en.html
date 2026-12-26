@@ -1,0 +1,277 @@
+<span class="eyebrow">Section 0 · Lesson 0.1</span>
+<h2>Your tools: editor, DevTools, pen and paper</h2>
+<p class="lead">By the end of this lesson, you will have a plain three-file folder that opens directly in your browser. You will sketch on paper first, measure real spacing and fonts in DevTools, and capture exact-width screenshots.</p>
+
+<p>If you want an editor refresher first, skim <a href="/courses/web-foundations/learn?lessonSlug=wf-1-2-vscode">the VS Code lesson</a>.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/mau.html" target="_blank" rel="noopener">the model page</a>, resize from wide to narrow, and guess three things by eye:</p>
+<ol>
+  <li>How many pixels of inner padding sit around the white sheet content?</li>
+  <li>How many pixels separate the three file rows, and about how tall is the bottom button?</li>
+  <li>Which real typeface is your browser actually using to draw this page?</li>
+</ol>
+<p>Jot those three guesses on paper; we will compare them near the end.</p>
+
+<h3>Take the model apart into three layers</h3>
+<p>Before typing code, draw three stacked boxes on paper for two minutes like a floor plan before building (see <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5b-wireframes">Wireframes for developers</a> for deeper practice).</p>
+
+<div class="lz-stack">
+  <div class="lz-layer">
+    <span class="lz-k">Box 1 · Header</span>
+    <span class="lz-t">Introduces the sheet</span>
+    <span class="lz-d">This box holds the page title and a diagram linking your sketch to three files.</span>
+  </div>
+  <div class="lz-layer">
+    <span class="lz-k">Box 2 · Main content</span>
+    <span class="lz-t">File list and log</span>
+    <span class="lz-d">Three file rows sit above two boxes for measurements and captures.</span>
+  </div>
+  <div class="lz-layer">
+    <span class="lz-k">Box 3 · Footer</span>
+    <span class="lz-t">Status and button</span>
+    <span class="lz-d">A hairline divider separates the status line on the left from the button.</span>
+  </div>
+</div>
+
+<p>Create folder <code>xuong-01</code> and save <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/bat-dau.html" target="_blank" rel="noopener">the starter file</a> as <code>index.html</code>. Its CSS block is temporarily switched off with <code>media="not all"</code>, so opening it shows plain unstyled text until you split and wire your files in Step 1.</p>
+
+<h3>Step 1: Create one folder, three files, and wire them up</h3>
+<p>A tidy workbench keeps three trays: text, looks, and click reactions. After this step, all three files wire together and open straight from disk over a <code>file://</code> address, with no local server or framework setup.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-1-dung-cu/buoc-1.webp" width="840" height="860" loading="lazy" alt="Workshop sheet with all three files wired up, showing the paper-to-folder diagram and three-file list"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Create the other two empty files listed on the sheet inside <code>xuong-01</code>. Move all CSS inside the <code>style</code> tag into your stylesheet and delete that tag, and move the bottom <code>script</code> code into your script file. Then put both filenames in <code>href</code> and <code>src</code> inside <code>index.html</code>, and add a <code>console.log</code> line at the top of your script file.</p>
+<pre><code>&lt;!-- index.html (inside head) --&gt;
+&lt;link rel="stylesheet" href="___"&gt;
+
+&lt;!-- index.html (at the end of body) --&gt;
+&lt;script src="___" defer&gt;&lt;/script&gt;
+
+/* inside your script file */
+console.log('___');</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">From HTML to pixels</a>:</strong> <code>defer</code> waits until HTML finishes parsing before running the script.</p></div>
+<p><strong>You got it when:</strong> opening <code>index.html</code> renders the styled sheet instead of plain black text. Press <code>F12</code> (<code>Cmd + Option + I</code> on macOS) to open <strong>DevTools</strong> and switch to <strong>Console</strong>. Seeing your message appear with zero red errors means you passed.</p>
+<details><summary>Hint 1: a question back</summary><p>What filenames did you give the two files next to <code>index.html</code>, and which file holds the short log message proving the script ran?</p></details>
+<details><summary>Hint 2: a direction</summary><p>All three files live in one folder, so use plain filenames with extensions and no folder prefix. Place the brief ready message inside your script file.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>style.css</code> in <code>href</code>, <code>app.js</code> in <code>src</code>, and write <code>console.log('app.js ready');</code> inside <code>app.js</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>&lt;!-- index.html (inside head) --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+
+&lt;!-- index.html (at the end of body) --&gt;
+&lt;script src="app.js" defer&gt;&lt;/script&gt;
+
+/* app.js */
+console.log('app.js ready');</code></pre><p><code>defer</code> waits for HTML to parse before running JavaScript, and <code>console.log</code> inside <code>app.js</code> confirms the script really ran.</p></details>
+<p><strong>Now break it on purpose:</strong> misspell the stylesheet link in <code>index.html</code> as <code>href="styles.css"</code> and reload over <code>file://</code>. The styling vanishes back to plain black text, <strong>Console</strong> logs a red <code>net::ERR_FILE_NOT_FOUND</code>, and <strong>Network</strong> marks the file red as failed. Fix it back to <code>style.css</code> and reload.</p>
+
+<h3>Step 2: Read real values in DevTools Computed</h3>
+<p>Measuring a table with a ruler always beats squinting. In DevTools, the <strong>Computed</strong> tab reports what the browser actually drew: from the <strong>Box Model</strong> (review it in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">the Box Model lesson</a>) at the top to <strong>Rendered Fonts</strong> at the bottom. After this step, your sheet gains a card recording the real padding, gap, and typeface.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-1-dung-cu/buoc-2.webp" width="840" height="1080" loading="lazy" alt="Workshop sheet with the new measurement card added below the file list, showing three blank reading slots"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Open <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/mau.html" target="_blank" rel="noopener">the model page</a> with DevTools, press <code>Ctrl + Shift + C</code> (<code>Cmd + Shift + C</code> on macOS), and pick <code>.sheet</code>, <code>.file-list</code>, and <code>.sheet-lead</code>. Read the green padding box in Box Model, read <code>row-gap</code> in <strong>Computed</strong>, and scroll to the bottom for <strong>Rendered Fonts</strong>. Paste the block below before <code>&lt;footer class="sheet-foot"&gt;</code> and fill all three blanks.</p>
+<pre><code>&lt;section class="panel" id="measure-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Phiếu ghi số đo của xưởng&lt;/h3&gt;
+  &lt;dl class="measure-list"&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Đệm trong của tờ phiếu&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="sheet-pad"&gt;___&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Khoảng hở giữa ba tệp&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="list-gap"&gt;___&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Phông chữ máy đang vẽ&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="font"&gt;___&lt;/dd&gt;
+    &lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/section&gt;</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.2 and <a href="/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html">Semantic HTML</a>:</strong> <code>row-gap</code> sets the vertical space between rows (Lesson 1.2). The <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, and <code>&lt;dd&gt;</code> tags pair each label with its reading. The <code>data-do</code> attribute marks each slot for the self-checker.</p></div>
+<p><strong>You got it when:</strong> a tinted measurement card appears below the file list with real pixel values and the actual font from your machine.</p>
+<details><summary>Hint 1: a question back</summary><p>In Computed, which property does the green ring around the content box show, and does the drawn font list appear at the top or bottom?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick the white sheet and the file list one by one to read inner cushion and row spacing in Computed. For the font name, scroll to the very bottom of Computed instead of reading CSS rules.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Enter <code>24px</code> for <code>sheet-pad</code>, <code>12px</code> for <code>list-gap</code>, and the exact font name reported under Rendered Fonts on your machine (for example <code>.SF NS</code> or <code>SF Pro Text</code> on macOS, <code>Segoe UI</code> on Windows, or <code>Noto Sans</code> on Linux).</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>&lt;section class="panel" id="measure-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Phiếu ghi số đo của xưởng&lt;/h3&gt;
+  &lt;dl class="measure-list"&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Đệm trong của tờ phiếu&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="sheet-pad"&gt;24px&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Khoảng hở giữa ba tệp&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="list-gap"&gt;12px&lt;/dd&gt;
+    &lt;/div&gt;
+    &lt;div class="measure-row"&gt;
+      &lt;dt&gt;Phông chữ máy đang vẽ&lt;/dt&gt;
+      &lt;dd class="measure-val" data-do="font"&gt;.SF NS / Segoe UI&lt;/dd&gt;
+    &lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/section&gt;</code></pre><p>Recording real Box Model and Rendered Fonts readings trains you to measure instead of eyeballing.</p></details>
+<p><strong>Now break it on purpose:</strong> pick <code>.sheet</code> in <strong>Styles</strong>, change <code>padding</code> to <code>4px</code>, and watch text crowd the border. Next pick <code>.sheet-lead</code> and set <code>font-family: 'MissingFont', serif</code> in Styles: the declaration lists one name, while <strong>Rendered Fonts</strong> reports your machine's real serif typeface. Press <code>F5</code> (<code>Cmd + R</code> on macOS) to reload: both edits vanish because DevTools only changes memory, not disk.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: editing in DevTools without saving, or trusting font-family alone.</strong> Refreshing wipes unsaved tweaks. Meanwhile, <code>font-family</code> is only a priority list (see Lesson 1.3); always verify <strong>Rendered Fonts</strong>.</p></div>
+
+<h3>Step 3: Capture exact 390 and 1280 screenshots to compare</h3>
+<p>Checking a jacket in a fixed mirror beats tilting a pocket mirror at random angles. DevTools <strong>Device Toolbar</strong> locks exact pixel widths so screenshots always align cleanly. After this step, you will have two screenshots at 390 and 1280 pixels and a card logging their filenames.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-1-dung-cu/buoc-3.webp" width="840" height="1300" loading="lazy" alt="Complete workshop sheet with the two-size screenshot log and paper sketch row added above the footer"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Press <code>Ctrl + Shift + M</code> (<code>Cmd + Shift + M</code> on macOS) to toggle <strong>Device Toolbar</strong>, choose <strong>Responsive</strong>, and type <code>390</code> as the width. Open <code>Ctrl + Shift + P</code> (<code>Cmd + Shift + P</code> on macOS), type <code>Capture screenshot</code>, and press Enter. Repeat at <code>1280</code>, rename both PNGs with date and width, paste the block below after <code>#measure-panel</code>, and fill all three blanks.</p>
+<pre><code>&lt;section class="panel" id="shot-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Ảnh chụp hai cỡ màn hình&lt;/h3&gt;
+  &lt;ul class="shot-list"&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ điện thoại&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-390"&gt;___&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ máy tính&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-1280"&gt;___&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Phác giấy trước khi gõ&lt;/span&gt;
+      &lt;span class="shot-note" data-do="sketch-note"&gt;___&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+<p><strong>You got it when:</strong> the screenshot log sits above the footer with dated filenames for both sizes and your sketch note, and your folder holds two PNGs for Lesson 2.6.</p>
+<details><summary>Hint 1: a question back</summary><p>In a folder with twenty screenshots, what two facts in each filename tell you when it was taken and at what width?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Put year-month-day first so files sort over time, followed by the screen width and image extension. On the last row, name the three boxes from your paper sketch.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use names like <code>2026-03-15-390.png</code>, <code>2026-03-15-1280.png</code>, and <code>3 khung: đầu trang, danh sách, chân trang</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>&lt;section class="panel" id="shot-panel"&gt;
+  &lt;h3 class="panel-title"&gt;Ảnh chụp hai cỡ màn hình&lt;/h3&gt;
+  &lt;ul class="shot-list"&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ điện thoại&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-390"&gt;2026-03-15-390.png&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Cỡ máy tính&lt;/span&gt;
+      &lt;code class="shot-file" data-do="shot-1280"&gt;2026-03-15-1280.png&lt;/code&gt;
+    &lt;/li&gt;
+    &lt;li class="shot-item"&gt;
+      &lt;span class="shot-label"&gt;Phác giấy trước khi gõ&lt;/span&gt;
+      &lt;span class="shot-note" data-do="sketch-note"&gt;3 khung: đầu trang, danh sách, chân trang&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre><p>Dated captures at two fixed widths let you compare rounds cleanly without mixing versions.</p></details>
+<p><strong>Now break it on purpose:</strong> change the Device Toolbar width box from <code>390</code> to <code>430</code> and watch the intro paragraph and file list. The text column widens by 40 pixels, so lines wrap on different words and the sheet grows shorter; mismatched widths will not overlay cleanly. Set it back to <code>390</code> before capturing.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: resizing the window by hand before capturing.</strong> At phone width, being off by twenty pixels wraps lines on different words; at desktop width, the side margins shift so overlays will not align. Always type 390 and 1280 and run <code>Capture screenshot</code>.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Open the interactive lab for Lesson 0.1</span>
+    <span class="lc-sub">Drag six controls, spot seven flaws, then paste your three files to check and overlay.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-0-1-dung-cu.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+
+<p>Check your scrap paper guesses: sheet padding is 24 pixels, and list gap is 12 pixels. The bottom button stands at least 44 pixels tall, and the drawn typeface is your system font under Rendered Fonts. White chalk on a blackboard always reads more clearly than yellow chalk on a cream wall; how clearly text stands out from its background is contrast, and level AA requires at least 4.50:1 for body text (Lesson 1.5 goes deeper). Try changing <code>.status-text</code> to pale grey on the white sheet in Styles, and you will have to squint.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Part</th>
+      <th>Model value</th>
+      <th>Why this value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Frame <code>.desk</code></td>
+      <td>Max <code>720px</code>, side pad <code>20px</code></td>
+      <td>Keeps desktop lines calm and leaves phone gutters.</td>
+    </tr>
+    <tr>
+      <td>Sheet <code>.sheet</code></td>
+      <td>Padding <code>24px</code>, radius <code>12px</code></td>
+      <td>Even breathing room that reads cleanly in Box Model.</td>
+    </tr>
+    <tr>
+      <td>List <code>.file-list</code></td>
+      <td>Gap <code>12px</code>; padding <code>12px 16px</code> is on <code>.file-item</code></td>
+      <td>Separates three files while keeping them grouped.</td>
+    </tr>
+    <tr>
+      <td>Button <code>.btn-check</code></td>
+      <td>Min height <code>44px</code>, pad <code>10px 18px</code></td>
+      <td>Thumb-friendly on phones with AA contrast in both themes.</td>
+    </tr>
+  </tbody>
+</table>
+
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Usable text width inside the sheet at 390px: 300px (after 20px side gutters, 24px sheet padding, and 1px border per side).
+Usable text width inside the sheet at 1280px: 630px (column stops at 720px).
+Gap between the three file items: 12px; minimum button height: 44px.
+Light theme contrast: main text 16.32:1, secondary text 6.85:1, button 6.73:1 (all meet AA).
+Dark theme contrast: main text 14.05:1, secondary text 7.13:1, button 9.76:1 (all meet AA).
+Ugly version contrast: status line 1.97:1, button 2.04:1 (both fall below the 4.50:1 AA threshold).</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/xau.html" target="_blank" rel="noopener">the ugly version</a>, inspect it in DevTools, and spot all 7 flaws in five minutes.</p>
+<details>
+  <summary>Answers: all 7 flaws in the ugly version</summary>
+  <ol>
+    <li>The outer frame drops max-width and side padding, pushing text against edges.</li>
+    <li>The sheet squeezes padding too tight and adds a heavy dark shadow.</li>
+    <li>Cramped line height on the intro paragraph crowds accented lines together.</li>
+    <li>The file list squeezes rows together and shifts the second item right.</li>
+    <li>The measurement card records guesses instead of Box Model and Rendered Fonts readings.</li>
+    <li>Screenshot names omit dates and widths, and pale grey labels fail AA contrast.</li>
+    <li>The tiny button uses low-contrast mint and strips the keyboard focus ring.</li>
+  </ol>
+</details>
+
+<h3>Self-check and compare with the solution</h3>
+<p>Open Section 3 of <a href="/tai-lieu/ttg/ttg-0-1-dung-cu.html?lang=en" target="_blank" rel="noopener">the interactive lab</a> and paste your <code>index.html</code>, <code>style.css</code>, and <code>app.js</code> to run all eight checks and overlay your page. Once you pass 8 of 8, open <a href="/tai-lieu/ttg/ttg-0-1-dung-cu/loi-giai.html" target="_blank" rel="noopener">the full solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, written by hand without AI)</strong></p>
+  <p>Change at least three choices to fit your taste, then re-measure in DevTools so your build still passes all eight checks. Keep the file links, <code>console.log</code> in <code>app.js</code>, the seven core classes (<code>.desk</code>, <code>.sheet</code>, <code>.sheet-lead</code>, <code>.file-list</code>, <code>.file-item</code>, <code>.status-text</code>, <code>.btn-check</code>), and six <code>data-do</code> tags. The checker accepts these ranges:</p>
+  <ul>
+    <li>Keep <code>.desk</code> max-width between 640 and 840 pixels. Side padding should stay at least 16 pixels.</li>
+    <li>Keep <code>.sheet</code> padding between 16 and 36 pixels, with no heavy drop shadow.</li>
+    <li>Keep <code>.sheet-lead</code> <code>line-height</code> between 1.45 and 1.85.</li>
+    <li>Keep <code>.file-list</code> <code>gap</code> between 8 and 24 pixels. Both logged numbers must match real CSS within 2 pixels.</li>
+    <li>Keep <code>.btn-check</code> at least 44 pixels tall, and keep button and status text at least 4.50:1 in contrast.</li>
+  </ul>
+  <p><strong>Done when:</strong> your folder loads with zero Console errors, passes all eight checks, and includes dated 390 and 1280 PNGs plus a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> three changes with real re-measured numbers.</li>
+    <li><strong>Why:</strong> what your eyes noticed or which number supports it.</li>
+    <li><strong>What I dropped:</strong> one edit tried in DevTools and cut.</li>
+  </ol>
+  <p>Verified example: 1. I changed the accent to <code>#1d4f8a</code>. I also raised sheet padding to 28 pixels, raised <code>gap</code> to 16 pixels, and updated the log. 2. The color <code>#1d4f8a</code> reaches 8.28:1 contrast, above the 4.50:1 minimum. To my eye, the extra room makes the three files easier to scan. 3. I tried 40-pixel padding in DevTools, yet at 390 pixels text felt pinched, so I cut it.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When you start a new screen, what tools do you use and how do you verify your work?"</p>
+<p><strong>A 30-second spoken answer:</strong> "Before coding, I sketch three main boxes on paper for two minutes to lock the reading order. Next, I check Console for clean file loads, inspect padding in Box Model, and confirm the drawn typeface in Rendered Fonts. It takes two minutes up front, yet stops blind tweaks later. Finally, I lock Device Toolbar to 390 and 1280 pixels and save screenshots to compare."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">DevTools</span><span class="v">The browser workbench for inspecting code, spotting errors, and measuring layout.</span></div>
+  <div class="kv"><span class="k">Box Model</span><span class="v">The four-layer diagram showing real content, padding, border, and margin.</span></div>
+  <div class="kv"><span class="k">Rendered Fonts</span><span class="v">The bottom of Computed listing the actual typeface drawn on screen.</span></div>
+  <div class="kv"><span class="k">Device Toolbar</span><span class="v">The DevTools mode locking exact widths like 390 and 1280 pixels for captures.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>One folder with three plain files opened directly in the browser is enough to start.</li>
+  <li>Sketching three boxes on paper for two minutes clarifies the layout before typing code.</li>
+  <li>Use DevTools to check Console, read Box Model and Rendered Fonts, and capture exact 390 and 1280 screenshots.</li>
+</ul>
+
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/css" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Chrome DevTools: View and change CSS</span><span class="lc-sub">developer.chrome.com · Read Box Model, Rendered Fonts, and test live CSS</span></span>
+</a>
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">
+  <span class="lc-ico">📱</span>
+  <span class="lc-body"><span class="lc-title">Chrome DevTools: Simulate mobile devices</span><span class="lc-sub">developer.chrome.com · Use Device Toolbar and capture exact-width screenshots</span></span>
+</a>

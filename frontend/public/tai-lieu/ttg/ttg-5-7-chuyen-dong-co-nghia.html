@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion with a purpose — Interactive Lab</title>
+<meta name="tieu-de-en" content="5.7 Motion with a purpose — Interactive Lab">
+<meta name="tieu-de-vi" content="5.7 Chuyển động có nghĩa — Phòng thí nghiệm tương tác">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.thanh-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4)}
+.thanh-nut select{max-width:100%}
+.thanh-nut .chia{flex:1 1 auto}
+.stage-grid{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.stage-grid{grid-template-columns:minmax(0,1fr)}}
+.khung-xem{background:var(--nen);border-radius:var(--bo);padding:var(--s4);min-height:286px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:var(--s3)}
+.xem-dau{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);flex-wrap:wrap;font-size:var(--c1)}
+.dong-ho{font-family:var(--mono);font-size:var(--c1);color:var(--phu);font-variant-numeric:tabular-nums}
+.khung-noi{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:210px}
+.hop-demo{width:100%;max-width:360px;background:var(--mat);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s3);will-change:transform,opacity}
+.hop-demo.co-small{max-width:250px}
+.hop-demo.co-large{max-width:100%;align-self:stretch}
+.hop-tieu{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding-bottom:var(--s2);margin-bottom:var(--s2);border-bottom:1px solid var(--ke);font-weight:620;font-size:var(--c1)}
+.ds-demo{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ds-demo.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.ds-demo.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.ds-demo li{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:6px var(--s2);border-radius:6px;background:var(--nen);font-size:var(--c1);will-change:transform,opacity;min-width:0}
+.ds-demo.cols-2 li{padding:5px 7px;font-size:12px}
+.ds-demo.cols-3 li{padding:4px 6px;font-size:12px}
+.ds-demo li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-demo .phu-nho{color:var(--phu);font-size:12px;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.hop-demo.co-small .ds-demo.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.ds-demo.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nut-nho{min-height:44px;padding:0 var(--s3);font-size:var(--c1)}
+.nut-nhan{transition:transform 90ms cubic-bezier(0,0,0.2,1)}
+.nut-nhan.dang-an{transform:scale(0.98)}
+.bieu-do-boc{display:flex;flex-direction:column;gap:var(--s3)}
+#curve-canvas{width:100%;height:176px;display:block;border-radius:8px;background:var(--nen)}
+.chi-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);padding-top:var(--s3);border-top:1px solid var(--ke)}
+.chi-so-muc{display:flex;flex-direction:column;gap:2px}
+.chi-so-nhan{font-size:13px;color:var(--phu)}
+.chi-so-gia{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.phan-cach{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+.luoi-dk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s5);align-items:start}
+@media (max-width:860px){.luoi-dk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.luoi-dk{grid-template-columns:minmax(0,1fr)}}
+.dk-muc{display:grid;gap:var(--s1);min-width:0}
+.dk-muc label{font-size:var(--c1);color:var(--phu);display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.dk-muc select,.dk-muc input[type=range]{width:100%}
+.dk-hang-nho{display:flex;gap:var(--s2);align-items:center}
+.dk-hang-nho select{flex:1 1 auto;min-width:0}
+.sk-san{background:var(--nen);border-radius:var(--bo);padding:var(--s4);min-height:142px;display:grid;gap:var(--s2);align-content:start}
+.sk-dong{height:18px;border-radius:6px;background:var(--ke);width:100%}
+.sk-dong.ngan{width:64%}
+.sk-dong.vua{width:82%}
+.sk-that{display:grid;gap:var(--s2)}
+.sk-hang{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--ke);font-size:var(--c1)}
+.sk-hang:last-child{border-bottom:0}
+.ds-tieu-chi{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2);font-size:var(--c1)}
+.ds-tieu-chi li{display:flex;gap:var(--s2);align-items:baseline}
+.diem-pass{color:var(--nhan);font-weight:650}
+.diem-fail{color:var(--canh);font-weight:650}
+.gach-chan{border-top:1px solid var(--ke);padding-top:var(--s3);margin-top:var(--s3)}
+.an-tu-dong{font-size:var(--c1);color:var(--phu);margin-bottom:var(--s3)}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>Motion with a purpose: duration, easing, choreography</span><span data-vi>Chuyển động có nghĩa: thời lượng, đường cong, thứ tự</span></h1>
+<p class="phu"><span data-en>Compare sluggish defaults against purposeful tokens, inspect live cubic-bezier math, test skeleton delay, and pass three motion challenges.</span><span data-vi>So trực tiếp cấu hình hỏng và đã sửa, xem toán học đường cong cubic-bezier chạy thật, thử trì hoãn khung xương và vượt qua ba thử thách có máy chấm.</span></p>
+
+<section class="san" aria-labelledby="sec-stage">
+  <h2 id="sec-stage" class="sr-only"><span data-en>Interactive motion stage</span><span data-vi>Sân khấu chuyển động tương tác</span></h2>
+
+  <div class="thanh-nut" role="toolbar" aria-label="Motion presets and playback">
+    <button id="btn-broken" type="button" aria-pressed="true"><span data-en>Broken preset</span><span data-vi>Mẫu hỏng</span></button>
+    <button id="btn-fixed" type="button" aria-pressed="false"><span data-en>Fixed preset</span><span data-vi>Mẫu đã sửa</span></button>
+    <button id="btn-reduced" type="button" aria-pressed="false"><span data-en>Reduced motion</span><span data-vi>Giảm chuyển động</span></button>
+    <span class="chia" aria-hidden="true"></span>
+    <button id="btn-slow" type="button" aria-pressed="false"><span data-en>Slow 25%</span><span data-vi>Chậm 25%</span></button>
+    <button id="btn-enter" type="button" class="chinh"><span data-en>Play enter</span><span data-vi>Chạy vào</span></button>
+    <button id="btn-exit" type="button"><span data-en>Play exit</span><span data-vi>Chạy ra</span></button>
+  </div>
+
+  <div class="stage-grid">
+    <div class="khung-xem">
+      <div class="xem-dau">
+        <button id="btn-micro" type="button" class="nut-nho nut-nhan"><span data-en>Press me (90 ms feedback)</span><span data-vi>Bấm thử (phản hồi 90 ms)</span></button>
+        <span id="stage-clock" class="dong-ho" aria-live="polite">0 ms</span>
+      </div>
+      <div class="khung-noi">
+        <div id="demo-panel" class="hop-demo">
+          <div class="hop-tieu">
+            <span id="panel-title"><span data-en>Order confirmation</span><span data-vi>Xác nhận đơn hàng</span></span>
+            <span id="panel-count" class="phu-nho"></span>
+          </div>
+          <ul id="demo-list" class="ds-demo"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bieu-do-boc">
+      <canvas id="curve-canvas" width="420" height="176" aria-label="Easing curve progress over time"></canvas>
+      <div class="chi-so">
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Progress at 25% enter time</span><span data-vi>Quãng đường ở 25% pha vào</span></span>
+          <span id="m-q25" class="chi-so-gia so">--</span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Enter frames (60 / 120 Hz)</span><span data-vi>Số khung pha vào (60 / 120 Hz)</span></span>
+          <span id="m-frames" class="chi-so-gia so">--</span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Exit / Enter ratio</span><span data-vi>Tỉ lệ ra / vào</span></span>
+          <span id="m-ratio" class="chi-so-gia so">--</span>
+        </div>
+        <div class="chi-so-muc">
+          <span class="chi-so-nhan"><span data-en>Last item settles</span><span data-vi>Thẻ cuối đứng yên</span></span>
+          <span id="m-total" class="chi-so-gia so">--</span>
+        </div>
+      </div>
+      <div id="verdict-box" class="ket" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="phan-cach luoi-dk">
+    <div class="dk-muc">
+      <label for="ctl-size"><span data-en>Surface size</span><span data-vi>Cỡ phần tử</span></label>
+      <select id="ctl-size">
+        <option value="small" data-opt-en="Small (popover, tooltip)" data-opt-vi="Nhỏ (popover, tooltip)">Small (popover, tooltip)</option>
+        <option value="medium" selected data-opt-en="Medium (modal, menu)" data-opt-vi="Vừa (modal, menu)">Medium (modal, menu)</option>
+        <option value="large" data-opt-en="Large (drawer, sheet)" data-opt-vi="Lớn (ngăn kéo, bảng trượt)">Large (drawer, sheet)</option>
+      </select>
+    </div>
+
+    <div class="dk-muc">
+      <label for="ctl-enter-dur"><span><span data-en>Enter duration</span><span data-vi>Thời lượng vào</span></span><span id="val-enter-dur" class="so">220 ms</span></label>
+      <input id="ctl-enter-dur" type="range" min="0" max="800" step="10" value="220">
+    </div>
+
+    <div class="dk-muc">
+      <label for="ctl-exit-dur"><span><span data-en>Exit duration</span><span data-vi>Thời lượng ra</span></span><span id="val-exit-dur" class="so">160 ms</span></label>
+      <input id="ctl-exit-dur" type="range" min="0" max="800" step="10" value="160">
+    </div>
+
+    <div class="dk-muc">
+      <label for="ctl-enter-ease"><span data-en>Enter curve</span><span data-vi>Đường cong vào</span></label>
+      <select id="ctl-enter-ease">
+        <option value="ease-out">--ease-out (0, 0, 0.2, 1)</option>
+        <option value="ease-in">--ease-in (0.4, 0, 1, 1)</option>
+        <option value="ease-in-out">--ease-in-out (0.4, 0, 0.2, 1)</option>
+        <option value="linear" selected>linear (0, 0, 1, 1)</option>
+        <option value="bounce">overshoot (0.34, 1.56, 0.64, 1)</option>
+      </select>
+    </div>
+
+    <div class="dk-muc">
+      <label for="ctl-exit-ease"><span data-en>Exit curve</span><span data-vi>Đường cong ra</span></label>
+      <select id="ctl-exit-ease">
+        <option value="ease-in">--ease-in (0.4, 0, 1, 1)</option>
+        <option value="ease-out">--ease-out (0, 0, 0.2, 1)</option>
+        <option value="ease-in-out">--ease-in-out (0.4, 0, 0.2, 1)</option>
+        <option value="linear" selected>linear (0, 0, 1, 1)</option>
+      </select>
+    </div>
+
+    <div class="dk-muc">
+      <label for="ctl-stagger"><span><span data-en>Stagger step</span><span data-vi>Bước trễ stagger</span></span><span id="val-stagger" class="so">30 ms</span></label>
+      <input id="ctl-stagger" type="range" min="0" max="100" step="10" value="30">
+    </div>
+
+    <div class="dk-muc">
+      <label for="ctl-items"><span data-en>List items</span><span data-vi>Số thẻ danh sách</span></label>
+      <select id="ctl-items">
+        <option value="6">6</option>
+        <option value="12" selected>12</option>
+        <option value="24">24</option>
+      </select>
+    </div>
+
+    <div class="dk-muc">
+      <label for="ctl-cap"><span data-en>Stagger cap</span><span data-vi>Trần stagger</span></label>
+      <select id="ctl-cap">
+        <option value="150" selected data-opt-en="Cap at 150 ms" data-opt-vi="Chặn trần 150 ms">Cap at 150 ms</option>
+        <option value="0" data-opt-en="Uncapped" data-opt-vi="Không chặn trần">Uncapped</option>
+      </select>
+    </div>
+
+    <div class="dk-muc">
+      <label><span data-en>Live CSS token output</span><span data-vi>Token CSS hiện tại</span></label>
+      <code id="token-preview" style="display:block;padding:10px var(--s3);min-height:44px;font-size:12px;overflow-x:auto"></code>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="sec-skeleton">
+  <h2 id="sec-skeleton"><span data-en>Sub-100 ms response and skeleton delay</span><span data-vi>Phản hồi dưới 100 ms và trì hoãn khung xương</span></h2>
+  <p class="phu"><span data-en>Try a fast 70 ms API response with 0 ms skeleton delay versus a 150 ms delay. Watch how skipping the skeleton eliminates the brief (~70 ms) gray flash.</span><span data-vi>Thử API trả nhanh 70 ms khi không trì hoãn khung xương (0 ms) so với trì hoãn 150 ms. Quan sát cách bỏ khung xương giúp xoá cú nháy xám ngắn (~70 ms).</span></p>
+
+  <div class="thanh-nut">
+    <label for="sk-latency" style="font-size:var(--c1);color:var(--phu)"><span data-en>API latency:</span><span data-vi>Độ trễ API:</span></label>
+    <select id="sk-latency">
+      <option value="70" selected data-opt-en="70 ms (fast cache)" data-opt-vi="70 ms (cache nhanh)">70 ms (fast cache)</option>
+      <option value="260" data-opt-en="260 ms (normal)" data-opt-vi="260 ms (bình thường)">260 ms (normal)</option>
+      <option value="900" data-opt-en="900 ms (slow 3G)" data-opt-vi="900 ms (mạng chậm)">900 ms (slow 3G)</option>
+    </select>
+    <label for="sk-delay" style="font-size:var(--c1);color:var(--phu)"><span data-en>Skeleton delay:</span><span data-vi>Trì hoãn khung xương:</span></label>
+    <select id="sk-delay">
+      <option value="0" data-opt-en="0 ms (broken: immediate)" data-opt-vi="0 ms (hỏng: hiện ngay)">0 ms (broken: immediate)</option>
+      <option value="150" selected data-opt-en="150 ms (fixed)" data-opt-vi="150 ms (đã sửa)">150 ms (fixed)</option>
+    </select>
+    <button id="btn-fetch" type="button" class="chinh"><span data-en>Run request</span><span data-vi>Gọi dữ liệu</span></button>
+  </div>
+
+  <div id="sk-stage" class="sk-san" aria-live="polite">
+    <p class="phu" style="margin:0"><span data-en>Click "Run request" to measure the loading timeline.</span><span data-vi>Bấm "Gọi dữ liệu" để đo mốc hiện khung xương và dữ liệu.</span></p>
+  </div>
+  <div id="sk-verdict" class="ket" style="margin-top:var(--s3);display:none" role="status" aria-live="polite"></div>
+</section>
+
+<section class="san" aria-labelledby="sec-challenge">
+  <h2 id="sec-challenge"><span data-en>Auto-graded challenges</span><span data-vi>Thử thách có máy chấm</span></h2>
+  <p class="phu"><span data-en>Adjust the controls in the main lab above to satisfy each real-world scenario, then click Check.</span><span data-vi>Chỉnh các thông số ở phòng thí nghiệm phía trên cho đúng từng tình huống thật, rồi bấm Chấm bài.</span></p>
+
+  <div class="thanh-nut" role="tablist" aria-label="Challenge selector">
+    <button id="ch-tab-0" type="button" role="tab" aria-selected="true" aria-pressed="true"><span data-en>1. Confirmation modal</span><span data-vi>1. Hộp thoại xác nhận</span></button>
+    <button id="ch-tab-1" type="button" role="tab" aria-selected="false" aria-pressed="false"><span data-en>2. Large side drawer</span><span data-vi>2. Ngăn kéo bên lớn</span></button>
+    <button id="ch-tab-2" type="button" role="tab" aria-selected="false" aria-pressed="false"><span data-en>3. Bulk table checkboxes</span><span data-vi>3. Chọn nhanh bảng 24 dòng</span></button>
+    <span class="chia" aria-hidden="true"></span>
+    <span id="ch-score" class="so" style="font-size:var(--c1)"></span>
+  </div>
+
+  <p id="ch-desc"></p>
+
+  <div class="thanh-nut">
+    <button id="btn-grade" type="button" class="chinh"><span data-en>Check my settings</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-ch-reset" type="button"><span data-en>Load broken start</span><span data-vi>Nạp trạng thái hỏng</span></button>
+  </div>
+
+  <div id="ch-result" class="ket" style="display:none" role="status" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const CURVES = {
+    'ease-out':    [0.0, 0.0, 0.2, 1.0],
+    'ease-in':     [0.4, 0.0, 1.0, 1.0],
+    'ease-in-out': [0.4, 0.0, 0.2, 1.0],
+    'ease':        [0.25, 0.1, 0.25, 1.0],
+    'linear':      [0.0, 0.0, 1.0, 1.0],
+    'bounce':      [0.34, 1.56, 0.64, 1.0],
+  };
+
+  const SIZE_BOUNDS = {
+    small:  { enter: [140, 180], exit: [100, 130] },
+    medium: { enter: [180, 240], exit: [140, 170] },
+    large:  { enter: [240, 300], exit: [180, 220] },
+  };
+
+  function cubic(t, p1, p2) {
+    const u = 1 - t;
+    return 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t;
+  }
+  function cubicDeriv(t, p1, p2) {
+    const u = 1 - t;
+    return 3 * u * u * p1 + 6 * u * t * (p2 - p1) + 3 * t * t * (1 - p2);
+  }
+  function solveY(x, pts) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    const [x1, y1, x2, y2] = pts;
+    let t = x;
+    for (let i = 0; i < 12; i++) {
+      const err = cubic(t, x1, x2) - x;
+      if (Math.abs(err) < 1e-6) break;
+      const d = cubicDeriv(t, x1, x2);
+      if (Math.abs(d) < 1e-6) break;
+      t = Math.max(0, Math.min(1, t - err / d));
+    }
+    return cubic(t, y1, y2);
+  }
+
+  const fmt = (n, dec = 0) =>
+    Number(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec,
+    });
+
+  const osReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = {
+    size: 'medium',
+    enterDur: 600,
+    exitDur: 600,
+    enterEase: 'linear',
+    exitEase: 'linear',
+    stagger: 60,
+    items: 24,
+    cap: 0,
+    reduced: osReduced,
+    slow: false,
+    preset: osReduced ? 'reduced' : 'broken',
+    animId: 0,
+    playDir: 'enter',
+    playProgress: 1,
+    activeChallenge: 0,
+    passed: [false, false, false],
+    chResultOpen: false,
+    lastClock: null,
+    lastSk: null,
+  };
+
+  const el = {
+    btnBroken: UX.$('#btn-broken'),
+    btnFixed: UX.$('#btn-fixed'),
+    btnReduced: UX.$('#btn-reduced'),
+    btnSlow: UX.$('#btn-slow'),
+    btnEnter: UX.$('#btn-enter'),
+    btnExit: UX.$('#btn-exit'),
+    btnMicro: UX.$('#btn-micro'),
+    clock: UX.$('#stage-clock'),
+    panel: UX.$('#demo-panel'),
+    panelCount: UX.$('#panel-count'),
+    list: UX.$('#demo-list'),
+    canvas: UX.$('#curve-canvas'),
+    mQ25: UX.$('#m-q25'),
+    mFrames: UX.$('#m-frames'),
+    mRatio: UX.$('#m-ratio'),
+    mTotal: UX.$('#m-total'),
+    verdict: UX.$('#verdict-box'),
+    size: UX.$('#ctl-size'),
+    enterDur: UX.$('#ctl-enter-dur'),
+    exitDur: UX.$('#ctl-exit-dur'),
+    valEnterDur: UX.$('#val-enter-dur'),
+    valExitDur: UX.$('#val-exit-dur'),
+    enterEase: UX.$('#ctl-enter-ease'),
+    exitEase: UX.$('#ctl-exit-ease'),
+    stagger: UX.$('#ctl-stagger'),
+    valStagger: UX.$('#val-stagger'),
+    items: UX.$('#ctl-items'),
+    cap: UX.$('#ctl-cap'),
+    tokenPreview: UX.$('#token-preview'),
+    skLatency: UX.$('#sk-latency'),
+    skDelay: UX.$('#sk-delay'),
+    btnFetch: UX.$('#btn-fetch'),
+    skStage: UX.$('#sk-stage'),
+    skVerdict: UX.$('#sk-verdict'),
+    chTabs: [UX.$('#ch-tab-0'), UX.$('#ch-tab-1'), UX.$('#ch-tab-2')],
+    chDesc: UX.$('#ch-desc'),
+    chScore: UX.$('#ch-score'),
+    btnGrade: UX.$('#btn-grade'),
+    btnChReset: UX.$('#btn-ch-reset'),
+    chResult: UX.$('#ch-result'),
+  };
+
+  const SAMPLE_ITEMS = [
+    ['Mechanical keyboard', 'Bàn phím cơ', 1190000],
+    ['USB-C hub', 'Bộ chia USB-C', 450000],
+    ['Desk lamp', 'Đèn bàn học', 320000],
+    ['Laptop stand', 'Giá đỡ laptop', 280000],
+    ['Webcam cover', 'Nắp che webcam', 45000],
+    ['Monitor cable', 'Cáp màn hình', 160000],
+  ];
+
+  function totalDelayFor(index) {
+    if (state.reduced) return 0;
+    const raw = index * state.stagger;
+    return state.cap > 0 ? Math.min(raw, state.cap) : raw;
+  }
+
+  function effectiveEnterDur() {
+    return state.reduced ? Math.min(state.enterDur, 120) : state.enterDur;
+  }
+
+  function effectiveExitDur() {
+    return state.reduced ? Math.min(state.exitDur, 100) : state.exitDur;
+  }
+
+  function activeEnterPts() {
+    return state.reduced ? CURVES['ease'] : CURVES[state.enterEase];
+  }
+
+  function activeExitPts() {
+    return state.reduced ? CURVES['ease'] : CURVES[state.exitEase];
+  }
+
+  function renderClock() {
+    const c = state.lastClock;
+    if (!c) {
+      el.clock.textContent = '0 ms';
+    } else if (c.type === 'run') {
+      el.clock.textContent = fmt(c.ms) + ' ms' + (c.slow ? ' (25%)' : '');
+    } else if (c.type === 'done') {
+      el.clock.textContent = UX.t(`Done: ${fmt(c.ms)} ms`, `Xong: ${fmt(c.ms)} ms`);
+    } else if (c.type === 'press') {
+      el.clock.textContent = UX.t(
+        `Button pressed for ${fmt(c.ms)} ms (scale 0.98)`,
+        `Nút lún trong ${fmt(c.ms)} ms (scale 0.98)`
+      );
+    }
+  }
+
+  function buildList() {
+    el.list.innerHTML = '';
+    el.list.className = 'ds-demo' + (state.items === 12 ? ' cols-2' : state.items === 24 ? ' cols-3' : '');
+    for (let i = 0; i < state.items; i++) {
+      const li = document.createElement('li');
+      const item = SAMPLE_ITEMS[i % SAMPLE_ITEMS.length];
+      const name = document.createElement('span');
+      const meta = document.createElement('span');
+      meta.className = 'phu-nho';
+      if (state.items === 6) {
+        name.textContent = (i + 1) + '. ' + UX.t(item[0], item[1]);
+        meta.textContent = fmt(item[2]) + UX.t(' VND', ' đ');
+      } else if (state.items === 12) {
+        name.textContent = '#' + (i + 1) + ' ' + UX.t(item[0], item[1]);
+        meta.textContent = fmt(totalDelayFor(i)) + 'ms';
+      } else {
+        name.textContent = '#' + (i + 1);
+        meta.textContent = fmt(totalDelayFor(i)) + 'ms';
+      }
+      li.append(name, meta);
+      el.list.append(li);
+    }
+    el.panelCount.textContent = UX.t(
+      `${fmt(state.items)} items`,
+      `${fmt(state.items)} mục`
+    );
+  }
+
+  function applyStaticPanel(open) {
+    el.panel.className = 'hop-demo co-' + state.size;
+    el.panel.style.opacity = open ? '1' : '0';
+    el.panel.style.transform = open ? 'translate3d(0,0,0) scale(1)' : 'translate3d(0,12px,0) scale(0.98)';
+    for (const li of el.list.children) {
+      li.style.opacity = open ? '1' : '0';
+      li.style.transform = open ? 'translate3d(0,0,0)' : 'translate3d(0,10px,0)';
+    }
+  }
+
+  function drawCurve(dotX = null, dir = 'enter') {
+    const canvas = el.canvas;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth || 420;
+    const h = canvas.clientHeight || 176;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const cs = getComputedStyle(document.documentElement);
+    const cGrid = cs.getPropertyValue('--ke').trim() || '#dcdcd3';
+    const cAccent = cs.getPropertyValue('--nhan').trim() || '#0f6e56';
+    const cSub = cs.getPropertyValue('--phu').trim() || '#59625d';
+    const cWarn = cs.getPropertyValue('--canh').trim() || '#a33b1f';
+
+    const padL = 40, padR = 16, padT = 22, padB = 26;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+
+    // Grid lines
+    ctx.strokeStyle = cGrid;
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const gx = padL + (pw * i) / 4;
+      const gy = padT + (ph * i) / 4;
+      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + ph); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy); ctx.stroke();
+    }
+
+    // Labels
+    ctx.fillStyle = cSub;
+    ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText('100%', 4, padT + 4);
+    ctx.fillText('50%', 10, padT + ph / 2 + 4);
+    ctx.fillText('0%', 18, padT + ph + 4);
+    ctx.fillText('25%', padL + pw * 0.25 - 11, h - 8);
+    ctx.fillText('50%', padL + pw * 0.5 - 11, h - 8);
+    ctx.fillText('100%', padL + pw - 28, h - 8);
+
+    const enterPts = activeEnterPts();
+    const exitPts = activeExitPts();
+
+    // Exit curve (dashed)
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = cSub;
+    ctx.lineWidth = 1.75;
+    ctx.beginPath();
+    for (let s = 0; s <= 60; s++) {
+      const x = s / 60;
+      const y = solveY(x, exitPts);
+      const px = padL + x * pw;
+      const py = padT + ph - Math.max(-0.12, Math.min(1.18, y)) * ph;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Enter curve (solid)
+    ctx.strokeStyle = !state.reduced && (state.enterEase === 'linear' || state.enterEase === 'ease-in') ? cWarn : cAccent;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let s = 0; s <= 60; s++) {
+      const x = s / 60;
+      const y = solveY(x, enterPts);
+      const px = padL + x * pw;
+      const py = padT + ph - Math.max(-0.12, Math.min(1.18, y)) * ph;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Legend
+    ctx.fillStyle = cSub;
+    ctx.font = '12px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(
+      state.reduced
+        ? UX.t('Reduced motion: CSS ease (0.25, 0.1, 0.25, 1)', 'Giảm chuyển động: CSS ease (0.25, 0.1, 0.25, 1)')
+        : UX.t('Solid: enter · Dashed: exit', 'Nét liền: vào · Nét đứt: ra'),
+      padL, 14
+    );
+
+    // Moving dot
+    if (dotX !== null) {
+      const pts = dir === 'enter' ? enterPts : exitPts;
+      const y = solveY(dotX, pts);
+      const px = padL + dotX * pw;
+      const py = padT + ph - Math.max(-0.12, Math.min(1.18, y)) * ph;
+      ctx.fillStyle = dir === 'enter' ? cAccent : cSub;
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function diagnose() {
+    const issues = [];
+    const eDur = state.enterDur;
+    const xDur = state.exitDur;
+    const uncappedDelay = (state.items - 1) * state.stagger;
+    const lastDelay = state.cap > 0 ? Math.min(uncappedDelay, state.cap) : uncappedDelay;
+    const totalSettle = eDur + lastDelay;
+    const { enter: [eMin, eMax], exit: [xMin, xMax] } = SIZE_BOUNDS[state.size];
+
+    if (eDur === 0 && xDur === 0) {
+      if (state.stagger > 0) {
+        issues.push(UX.t(
+          `Instant (0 ms) controls should not stagger (${fmt(state.stagger)} ms step); set stagger to 0 ms.`,
+          `Thao tác tức thì (0 ms) không nên đặt stagger (${fmt(state.stagger)} ms); hãy đưa bước stagger về 0 ms.`
+        ));
+      }
+      return { issues, totalSettle, instant: true };
+    }
+
+    if (eDur === 0 && xDur > 0) {
+      issues.push(UX.t(
+        `Enter is 0 ms (instant), so exit (${fmt(xDur)} ms) should also be 0 ms.`,
+        `Pha vào là 0 ms (tức thì), nên pha ra (${fmt(xDur)} ms) cũng phải là 0 ms.`
+      ));
+    } else {
+      if (eDur > 300) {
+        issues.push(UX.t(
+          `Enter (${fmt(eDur)} ms) exceeds 300 ms and feels sluggish.`,
+          `Pha vào (${fmt(eDur)} ms) vượt quá 300 ms, gây cảm giác ì.`
+        ));
+      } else if (eDur > eMax) {
+        issues.push(UX.t(
+          `Enter (${fmt(eDur)} ms) is too slow for a ${state.size} surface (recommended ${eMin}–${eMax} ms).`,
+          `Pha vào (${fmt(eDur)} ms) hơi chậm với phần tử cỡ này (nên trong ${eMin}–${eMax} ms).`
+        ));
+      } else if (eDur < eMin) {
+        issues.push(UX.t(
+          `Enter (${fmt(eDur)} ms) is abrupt for a ${state.size} surface (recommended ${eMin}–${eMax} ms).`,
+          `Pha vào (${fmt(eDur)} ms) hơi gắt với phần tử cỡ này (nên trong ${eMin}–${eMax} ms).`
+        ));
+      }
+
+      if (xDur >= eDur) {
+        issues.push(UX.t(
+          `Exit (${fmt(xDur)} ms) should be faster than enter (${fmt(eDur)} ms), roughly 70–80%.`,
+          `Pha ra (${fmt(xDur)} ms) nên nhanh hơn pha vào (${fmt(eDur)} ms), khoảng 70–80%.`
+        ));
+      } else if (xDur < xMin || xDur > xMax) {
+        issues.push(UX.t(
+          `Exit (${fmt(xDur)} ms) is outside the ${xMin}–${xMax} ms range for a ${state.size} surface.`,
+          `Pha ra (${fmt(xDur)} ms) nằm ngoài dải ${xMin}–${xMax} ms của phần tử cỡ này.`
+        ));
+      }
+    }
+
+    if (eDur > 0 && state.enterEase === 'linear') {
+      issues.push(UX.t(
+        'Linear enter curve feels mechanical; use --ease-out.',
+        'Đường cong vào linear tạo cảm giác máy móc; hãy dùng --ease-out.'
+      ));
+    } else if (eDur > 0 && state.enterEase === 'ease-in') {
+      issues.push(UX.t(
+        'Ease-in on enter delays the first 100 ms; switch to --ease-out.',
+        'Dùng --ease-in cho pha vào làm khựng 100 ms đầu; đổi sang --ease-out.'
+      ));
+    } else if (eDur > 0 && state.enterEase === 'bounce') {
+      issues.push(UX.t(
+        'Overshoot bounce distracts on routine UI controls; save springs for direct gestures.',
+        'Độ nảy lố dễ gây rối cho thao tác bấm thường ngày; chỉ dùng lò xo cho kéo vuốt.'
+      ));
+    }
+    if (xDur > 0 && (state.exitEase === 'linear' || state.exitEase === 'ease-out')) {
+      issues.push(UX.t(
+        'Exit lingers; --ease-in clears the screen cleanly.',
+        'Pha ra hơi níu lại; dùng --ease-in để rút đi dứt khoát.'
+      ));
+    }
+    if (totalSettle > 450) {
+      if (state.cap === 0 && uncappedDelay > 150) {
+        issues.push(UX.t(
+          `Last of ${fmt(state.items)} items settles at ${fmt(totalSettle)} ms; cap stagger at 150 ms.`,
+          `Mục cuối trong ${fmt(state.items)} mục tới ${fmt(totalSettle)} ms mới xong; hãy chặn trần stagger 150 ms.`
+        ));
+      } else {
+        issues.push(UX.t(
+          `Last of ${fmt(state.items)} items settles at ${fmt(totalSettle)} ms; lower enter duration or stagger step.`,
+          `Mục cuối trong ${fmt(state.items)} mục tới ${fmt(totalSettle)} ms mới xong; hãy giảm thời lượng vào hoặc bước stagger.`
+        ));
+      }
+    }
+    return { issues, totalSettle, instant: false };
+  }
+
+  function updateUI() {
+    el.size.value = state.size;
+    el.enterDur.value = String(state.enterDur);
+    el.exitDur.value = String(state.exitDur);
+    el.valEnterDur.textContent = fmt(state.enterDur) + ' ms';
+    el.valExitDur.textContent = fmt(state.exitDur) + ' ms';
+    el.enterEase.value = state.enterEase;
+    el.exitEase.value = state.exitEase;
+    el.stagger.value = String(state.stagger);
+    el.valStagger.textContent = fmt(state.stagger) + ' ms';
+    el.items.value = String(state.items);
+    el.cap.value = String(state.cap);
+
+    el.btnBroken.setAttribute('aria-pressed', String(state.preset === 'broken'));
+    el.btnFixed.setAttribute('aria-pressed', String(state.preset === 'fixed'));
+    el.btnReduced.setAttribute('aria-pressed', String(state.reduced));
+    el.btnSlow.setAttribute('aria-pressed', String(state.slow));
+
+    const effEnter = effectiveEnterDur();
+    const effExit = effectiveExitDur();
+    const q25 = solveY(0.25, activeEnterPts()) * 100;
+    const f60 = Math.round(effEnter / (1000 / 60));
+    const f120 = Math.round(effEnter / (1000 / 120));
+    const ratio = effEnter > 0 ? Math.round((effExit / effEnter) * 100) : 0;
+    const { issues, totalSettle, instant } = diagnose();
+
+    el.mQ25.textContent = fmt(q25, 1) + '%';
+    el.mFrames.textContent = fmt(f60) + ' / ' + fmt(f120);
+    el.mRatio.textContent = effEnter > 0 ? fmt(ratio) + '%' : UX.t('Instant', 'Tức thì');
+    el.mTotal.textContent = fmt(state.reduced ? effEnter : totalSettle) + ' ms';
+
+    el.verdict.className = 'ket';
+    if (state.reduced) {
+      el.verdict.classList.add('luu-y');
+      el.verdict.textContent = UX.t(
+        `Reduced motion active: spatial travel is 0 px, stagger is 0 ms, and transitions fall back to a ${fmt(effEnter)} ms opacity fade using CSS ease.`,
+        `Đang bật giảm chuyển động: quãng trượt về 0 px, stagger về 0 ms, chỉ giữ mờ dần ${fmt(effEnter)} ms theo đường cong CSS ease.`
+      );
+    } else if (issues.length === 0 && instant) {
+      el.verdict.textContent = UX.t(
+        `Instant spec (0 ms): ideal for high-frequency controls across all ${fmt(state.items)} items with zero wait.`,
+        `Thông số tức thì (0 ms): đúng chuẩn cho thao tác tần suất cao trên cả ${fmt(state.items)} mục, không bắt chờ.`
+      );
+    } else if (issues.length === 0) {
+      el.verdict.textContent = UX.t(
+        `Purposeful spec: responsive --${state.enterEase} enter (${fmt(state.enterDur)} ms), faster --${state.exitEase} exit (${fmt(state.exitDur)} ms), all ${fmt(state.items)} items settled by ${fmt(totalSettle)} ms.`,
+        `Thông số chuẩn: vào nhanh bằng --${state.enterEase} (${fmt(state.enterDur)} ms), ra gọn bằng --${state.exitEase} (${fmt(state.exitDur)} ms), cả ${fmt(state.items)} mục đứng yên sau ${fmt(totalSettle)} ms.`
+      );
+    } else {
+      el.verdict.classList.add(issues.length >= 2 ? 'hong' : 'luu-y');
+      el.verdict.textContent = issues.join(' ');
+    }
+
+    const pts = CURVES[state.enterEase].join(', ');
+    el.tokenPreview.textContent = state.reduced
+      ? `opacity ${effEnter}ms ease; /* exit ${effExit}ms, move: 0px */`
+      : `transform ${state.enterDur}ms cubic-bezier(${pts}); /* exit ${state.exitDur}ms */`;
+
+    buildList();
+    applyStaticPanel(true);
+    drawCurve(null);
+    renderClock();
+    renderChallengeMeta();
+  }
+
+  function play(dir) {
+    if (state.animId) cancelAnimationFrame(state.animId);
+    state.playDir = dir;
+    const speed = state.slow ? 0.25 : 1;
+    const dur = dir === 'enter' ? effectiveEnterDur() : effectiveExitDur();
+    const pts = dir === 'enter' ? activeEnterPts() : activeExitPts();
+    const items = [...el.list.children];
+    const maxItemDelay = dir === 'enter' ? items.reduce((m, _, i) => Math.max(m, totalDelayFor(i)), 0) : 0;
+    const totalTime = Math.max(dur + maxItemDelay, 1);
+
+    const startOffset = state.reduced ? { x: 0, y: 0, s: 1 } :
+      state.size === 'small' ? { x: 0, y: -8, s: 0.97 } :
+      state.size === 'large' ? { x: -48, y: 0, s: 1 } :
+      { x: 0, y: 16, s: 0.96 };
+
+    const t0 = performance.now();
+    function step(now) {
+      const elapsedSim = (now - t0) * speed;
+      const pMain = dur <= 0 ? 1 : Math.min(1, elapsedSim / dur);
+      const easedMain = solveY(pMain, pts);
+      const val = dir === 'enter' ? easedMain : 1 - easedMain;
+
+      const tx = startOffset.x * (1 - val);
+      const ty = startOffset.y * (1 - val);
+      const sc = startOffset.s + (1 - startOffset.s) * val;
+      el.panel.style.opacity = String(Math.max(0, Math.min(1, val)));
+      el.panel.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(3)})`;
+
+      items.forEach((li, i) => {
+        if (dir === 'enter') {
+          const d = totalDelayFor(i);
+          const pi = dur <= 0 ? 1 : Math.max(0, Math.min(1, (elapsedSim - d) / dur));
+          const ei = solveY(pi, pts);
+          const iy = state.reduced ? 0 : 12 * (1 - ei);
+          li.style.opacity = String(Math.max(0, Math.min(1, ei)));
+          li.style.transform = `translate3d(0, ${iy.toFixed(2)}px, 0)`;
+        } else {
+          li.style.opacity = String(Math.max(0, Math.min(1, val)));
+          li.style.transform = 'translate3d(0,0,0)';
+        }
+      });
+
+      const shownClock = Math.min(elapsedSim, totalTime);
+      state.lastClock = { type: 'run', ms: Math.round(shownClock), slow: state.slow };
+      renderClock();
+      drawCurve(pMain, dir);
+
+      if (elapsedSim < totalTime) {
+        state.animId = requestAnimationFrame(step);
+      } else {
+        state.animId = 0;
+        const reportedTotal = dir === 'enter' ? dur + maxItemDelay : dur;
+        state.lastClock = { type: 'done', ms: reportedTotal };
+        renderClock();
+      }
+    }
+    state.animId = requestAnimationFrame(step);
+  }
+
+  function applyPreset(name) {
+    state.preset = name;
+    if (name === 'broken') {
+      state.size = 'medium';
+      state.enterDur = 600;
+      state.exitDur = 600;
+      state.enterEase = 'linear';
+      state.exitEase = 'linear';
+      state.stagger = 60;
+      state.items = 24;
+      state.cap = 0;
+      state.reduced = false;
+    } else if (name === 'fixed') {
+      state.size = 'medium';
+      state.enterDur = 220;
+      state.exitDur = 160;
+      state.enterEase = 'ease-out';
+      state.exitEase = 'ease-in';
+      state.stagger = 30;
+      state.items = 12;
+      state.cap = 150;
+      state.reduced = false;
+    }
+    updateUI();
+  }
+
+  // Event bindings for main controls
+  el.btnBroken.addEventListener('click', () => { applyPreset('broken'); play('enter'); });
+  el.btnFixed.addEventListener('click', () => { applyPreset('fixed'); play('enter'); });
+  el.btnReduced.addEventListener('click', () => {
+    state.reduced = !state.reduced;
+    state.preset = state.reduced ? 'reduced' : 'custom';
+    updateUI();
+    play('enter');
+  });
+  el.btnSlow.addEventListener('click', () => {
+    state.slow = !state.slow;
+    el.btnSlow.setAttribute('aria-pressed', String(state.slow));
+  });
+  el.btnEnter.addEventListener('click', () => play('enter'));
+  el.btnExit.addEventListener('click', () => play('exit'));
+
+  el.btnMicro.addEventListener('click', () => {
+    const t0 = performance.now();
+    el.btnMicro.classList.add('dang-an');
+    setTimeout(() => {
+      el.btnMicro.classList.remove('dang-an');
+      const dt = Math.round(performance.now() - t0);
+      state.lastClock = { type: 'press', ms: dt };
+      renderClock();
+    }, 90);
+  });
+
+  function onControlChange() {
+    state.preset = 'custom';
+    state.size = el.size.value;
+    state.enterDur = Number(el.enterDur.value);
+    state.exitDur = Number(el.exitDur.value);
+    state.enterEase = el.enterEase.value;
+    state.exitEase = el.exitEase.value;
+    state.stagger = Number(el.stagger.value);
+    state.items = Number(el.items.value);
+    state.cap = Number(el.cap.value);
+    updateUI();
+  }
+  [el.size, el.enterDur, el.exitDur, el.enterEase, el.exitEase, el.stagger, el.items, el.cap]
+    .forEach((c) => c.addEventListener('input', onControlChange));
+
+  // Section 2: Skeleton delay lab
+  let skTimers = [];
+  function clearSkTimers() { skTimers.forEach(clearTimeout); skTimers = []; }
+
+  function renderSk() {
+    const s = state.lastSk;
+    if (!s) {
+      el.skStage.innerHTML = `<p class="phu" style="margin:0">${UX.t('Click "Run request" to measure the loading timeline.', 'Bấm "Gọi dữ liệu" để đo mốc hiện khung xương và dữ liệu.')}</p>`;
+      el.skVerdict.style.display = 'none';
+      return;
+    }
+    if (s.phase === 'sending') {
+      el.skVerdict.style.display = 'none';
+      el.skStage.innerHTML = `<p class="phu" style="margin:0">${UX.t('Request sent…', 'Đang gọi API…')}</p>`;
+      return;
+    }
+    if (s.phase === 'skeleton') {
+      el.skVerdict.style.display = 'none';
+      el.skStage.innerHTML = '<div class="sk-dong vua"></div><div class="sk-dong"></div><div class="sk-dong ngan"></div>';
+      return;
+    }
+    el.skStage.innerHTML = `<div class="sk-that">
+      <div class="sk-hang"><strong>${UX.t('Invoice #4081', 'Hoá đơn #4081')}</strong><span class="so">${fmt(1190000)}${UX.t(' VND', ' đ')}</span></div>
+      <div class="sk-hang"><span>${UX.t('Status: Paid', 'Trạng thái: Đã thanh toán')}</span><span class="phu">${fmt(s.total)} ms</span></div>
+    </div>`;
+    el.skVerdict.style.display = 'block';
+    el.skVerdict.className = 'ket';
+    if (s.skipped) {
+      el.skVerdict.textContent = UX.t(
+        `Response arrived in ${fmt(s.total)} ms (under the ${fmt(s.delay)} ms gate). Skeleton skipped: zero gray flash, felt instant.`,
+        `Dữ liệu về sau ${fmt(s.total)} ms (dưới ngưỡng ${fmt(s.delay)} ms). Bỏ qua khung xương: không nháy xám, cảm giác tức thì.`
+      );
+    } else if (s.skVisible < 120) {
+      el.skVerdict.classList.add(s.delay === 0 ? 'hong' : 'luu-y');
+      el.skVerdict.textContent = s.delay === 0
+        ? UX.t(
+            `Glitchy flash! Skeleton stayed on screen for only ${fmt(s.skVisible)} ms before being replaced. Raise skeleton delay to 150 ms.`,
+            `Nháy khó chịu! Khung xương chỉ kịp hiện ${fmt(s.skVisible)} ms rồi biến mất ngay. Hãy tăng độ trễ khung xương lên 150 ms.`
+          )
+        : UX.t(
+            `Short flash (${fmt(s.skVisible)} ms): response landed just after the ${fmt(s.delay)} ms gate. Hold the skeleton for a minimum visible time (e.g. 300 ms) once shown so it does not flicker.`,
+            `Vẫn nháy ngắn (${fmt(s.skVisible)} ms): dữ liệu về ngay sau ngưỡng ${fmt(s.delay)} ms. Khi khung xương đã hiện, hãy giữ tối thiểu khoảng 300 ms để tránh chớp tắt.`
+          );
+    } else {
+      el.skVerdict.textContent = UX.t(
+        `Slow response (${fmt(s.total)} ms): skeleton appeared after ${fmt(s.delay)} ms and stayed visible for ${fmt(s.skVisible)} ms to hold the layout steady.`,
+        `Mạng chậm (${fmt(s.total)} ms): khung xương hiện sau ${fmt(s.delay)} ms và giữ bố cục ổn định suốt ${fmt(s.skVisible)} ms.`
+      );
+    }
+  }
+
+  el.btnFetch.addEventListener('click', () => {
+    clearSkTimers();
+    const latency = Number(el.skLatency.value);
+    const delay = Number(el.skDelay.value);
+    const tStart = performance.now();
+    let skeletonShownAt = null;
+
+    state.lastSk = { phase: 'sending' };
+    renderSk();
+
+    const showSk = () => {
+      skeletonShownAt = performance.now();
+      state.lastSk = { phase: 'skeleton' };
+      renderSk();
+    };
+
+    if (delay === 0) {
+      showSk();
+    } else {
+      skTimers.push(setTimeout(showSk, delay));
+    }
+
+    skTimers.push(setTimeout(() => {
+      clearSkTimers();
+      const total = Math.round(performance.now() - tStart);
+      const skVisible = skeletonShownAt === null ? 0 : Math.max(1, Math.round(performance.now() - skeletonShownAt));
+      state.lastSk = { phase: 'done', total, delay, skVisible, skipped: skeletonShownAt === null };
+      renderSk();
+    }, latency));
+  });
+
+  // Section 3: Auto-graded challenges
+  const CHALLENGES = [
+    {
+      descEn: 'Challenge 1: Configure a medium confirmation modal with 12 items. Enter must be 180 to 240 ms with --ease-out, exit must be faster than enter (140 to 170 ms) with --ease-in, and all 12 items must finish settling within 400 ms.',
+      descVi: 'Thử thách 1: Cấu hình hộp thoại xác nhận cỡ vừa (medium) có 12 mục. Pha vào 180 tới 240 ms với --ease-out, pha ra nhanh hơn pha vào (140 tới 170 ms) với --ease-in, và cả 12 mục phải đứng yên trong 400 ms.',
+      check: () => {
+        const delayLast = state.cap > 0 ? Math.min((state.items - 1) * state.stagger, state.cap) : (state.items - 1) * state.stagger;
+        const settle = state.enterDur + delayLast;
+        return [
+          [state.size === 'medium' && state.items === 12,
+            UX.t('Medium surface with 12 items', 'Cỡ vừa (medium) với 12 mục')],
+          [state.enterDur >= 180 && state.enterDur <= 240 && state.enterEase === 'ease-out',
+            UX.t(`Enter 180–240 ms + --ease-out (now ${fmt(state.enterDur)} ms, ${state.enterEase})`, `Vào 180–240 ms + --ease-out (đang là ${fmt(state.enterDur)} ms, ${state.enterEase})`)],
+          [state.exitDur >= 140 && state.exitDur <= 170 && state.exitDur < state.enterDur && state.exitEase === 'ease-in',
+            UX.t(`Exit 140–170 ms, faster than enter + --ease-in (now ${fmt(state.exitDur)} ms, ${state.exitEase})`, `Ra 140–170 ms, nhanh hơn vào + --ease-in (đang là ${fmt(state.exitDur)} ms, ${state.exitEase})`)],
+          [settle <= 400,
+            UX.t(`All 12 items settle <= 400 ms (now ${fmt(settle)} ms)`, `Cả 12 mục xong <= 400 ms (đang là ${fmt(settle)} ms)`)],
+        ];
+      },
+    },
+    {
+      descEn: 'Challenge 2: Configure a large side drawer with 6 items. Enter must be 240 to 300 ms with --ease-out, exit must be 180 to 220 ms with --ease-in, and total settle time must stay at or below 420 ms.',
+      descVi: 'Thử thách 2: Cấu hình ngăn kéo bên cỡ lớn (large) có 6 mục. Pha vào 240 tới 300 ms với --ease-out, pha ra 180 tới 220 ms với --ease-in, và tổng thời gian dừng hẳn không quá 420 ms.',
+      check: () => {
+        const delayLast = state.cap > 0 ? Math.min((state.items - 1) * state.stagger, state.cap) : (state.items - 1) * state.stagger;
+        const settle = state.enterDur + delayLast;
+        return [
+          [state.size === 'large' && state.items === 6,
+            UX.t('Large surface with 6 items', 'Cỡ lớn (large) với 6 mục')],
+          [state.enterDur >= 240 && state.enterDur <= 300 && state.enterEase === 'ease-out',
+            UX.t(`Enter 240–300 ms + --ease-out (now ${fmt(state.enterDur)} ms, ${state.enterEase})`, `Vào 240–300 ms + --ease-out (đang là ${fmt(state.enterDur)} ms, ${state.enterEase})`)],
+          [state.exitDur >= 180 && state.exitDur <= 220 && state.exitDur < state.enterDur && state.exitEase === 'ease-in',
+            UX.t(`Exit 180–220 ms + --ease-in (now ${fmt(state.exitDur)} ms, ${state.exitEase})`, `Ra 180–220 ms + --ease-in (đang là ${fmt(state.exitDur)} ms, ${state.exitEase})`)],
+          [settle <= 420,
+            UX.t(`Total settle <= 420 ms (now ${fmt(settle)} ms)`, `Tổng thời gian dừng <= 420 ms (đang là ${fmt(settle)} ms)`)],
+        ];
+      },
+    },
+    {
+      descEn: 'Challenge 3 (when NOT to animate): Staff tick 24 checkboxes per minute in a high-frequency admin table. Configure enter and exit durations at 0 ms and set stagger to 0 ms so power users never wait.',
+      descVi: 'Thử thách 3 (khi nào không nên động): Nhân viên đánh dấu 24 dòng mỗi phút trong bảng quản trị. Hãy đặt pha vào và pha ra về 0 ms và đặt bước stagger về 0 ms để không cản thao tác.',
+      check: () => {
+        return [
+          [state.items === 24,
+            UX.t('List items set to 24', 'Số mục danh sách đặt ở 24')],
+          [state.enterDur === 0 && state.exitDur === 0,
+            UX.t(`Enter and exit are 0 ms (now ${fmt(state.enterDur)} / ${fmt(state.exitDur)} ms)`, `Vào và ra đều 0 ms (đang là ${fmt(state.enterDur)} / ${fmt(state.exitDur)} ms)`)],
+          [state.stagger === 0,
+            UX.t(`Stagger step is 0 ms (now ${fmt(state.stagger)} ms)`, `Bước stagger bằng 0 ms (đang là ${fmt(state.stagger)} ms)`)],
+        ];
+      },
+    },
+  ];
+
+  function renderChallengeMeta() {
+    const c = CHALLENGES[state.activeChallenge];
+    el.chDesc.textContent = UX.t(c.descEn, c.descVi);
+    el.chTabs.forEach((b, idx) => {
+      const active = idx === state.activeChallenge;
+      b.setAttribute('aria-selected', String(active));
+      b.setAttribute('aria-pressed', String(active));
+    });
+    const done = state.passed.filter(Boolean).length;
+    el.chScore.textContent = UX.t(`Passed: ${done} / 3`, `Đạt: ${done} / 3`);
+  }
+
+  function renderChallengeResult(recordPass) {
+    if (!state.chResultOpen) {
+      el.chResult.style.display = 'none';
+      return;
+    }
+    const rows = CHALLENGES[state.activeChallenge].check();
+    const ok = rows.every((r) => r[0]);
+    if (recordPass && ok) state.passed[state.activeChallenge] = true;
+    el.chResult.style.display = 'block';
+    el.chResult.className = 'ket' + (ok ? '' : ' hong');
+    const title = ok
+      ? UX.t('Passed! Every criterion matches purposeful motion rules.', 'Đạt! Mọi tiêu chí đều đúng nguyên tắc chuyển động có nghĩa.')
+      : UX.t('Not yet. Check the failed items below and adjust the controls above:', 'Chưa đạt. Xem các mục chưa khớp bên dưới rồi chỉnh lại phía trên:');
+    const listHtml = rows.map(([pass, text]) =>
+      `<li><span class="${pass ? 'diem-pass' : 'diem-fail'}">${pass ? 'PASS' : 'FAIL'}</span><span>${text}</span></li>`
+    ).join('');
+    el.chResult.innerHTML = `<strong>${title}</strong><ul class="ds-tieu-chi">${listHtml}</ul>`;
+    renderChallengeMeta();
+  }
+
+  el.chTabs.forEach((b, idx) => {
+    b.addEventListener('click', () => {
+      state.activeChallenge = idx;
+      state.chResultOpen = false;
+      el.chResult.style.display = 'none';
+      renderChallengeMeta();
+    });
+  });
+
+  el.btnChReset.addEventListener('click', () => {
+    applyPreset('broken');
+    state.chResultOpen = false;
+    el.chResult.style.display = 'none';
+  });
+
+  el.btnGrade.addEventListener('click', () => {
+    state.chResultOpen = true;
+    renderChallengeResult(true);
+  });
+
+  function syncOptionLabels() {
+    UX.$$('option[data-opt-en]').forEach((opt) => {
+      opt.textContent = UX.lang === 'vi' ? opt.dataset.optVi : opt.dataset.optEn;
+    });
+  }
+
+  UX.khiDoiTieng(() => {
+    syncOptionLabels();
+    updateUI();
+    renderSk();
+    renderChallengeResult(false);
+  });
+
+  window.addEventListener('resize', () => drawCurve(null));
+  syncOptionLabels();
+  updateUI();
+  renderSk();
+})();
+</script>
+</body></html>

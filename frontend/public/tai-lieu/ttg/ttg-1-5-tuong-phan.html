@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.5 — Tương phản ở nền sáng và nền tối</title>
+<meta name="tieu-de-en" content="1.5 — Contrast in light and dark">
+<meta name="tieu-de-vi" content="1.5 — Tương phản ở nền sáng và nền tối">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .dau a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .muc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+  .muc-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    text-decoration: none;
+    font-weight: 550;
+  }
+  .muc-link:hover {
+    border-color: var(--nhan);
+  }
+  .muc-link.chinh {
+    background: var(--nhan);
+    border-color: var(--nhan);
+    color: var(--mat);
+    font-weight: 600;
+  }
+  .keo-luoi {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+  .keo-luoi > * {
+    min-width: 0;
+  }
+  .keo-luoi pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .bo-dieu-khien {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s3);
+    min-width: 0;
+  }
+  .thanh-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    min-width: 0;
+  }
+  .thanh-row input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .thanh-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px var(--s2);
+    font-size: var(--c1);
+    min-width: 0;
+  }
+  .thanh-head label {
+    color: var(--chu);
+    font-weight: 550;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .lech-tag {
+    font-size: 13px;
+    color: var(--phu);
+    font-variant-numeric: tabular-nums;
+    max-width: 100%;
+  }
+  .lech-tag.co-lech {
+    color: var(--vang);
+    font-weight: 600;
+  }
+  .xem-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3);
+    margin: 0 0 var(--s4);
+  }
+  .xem-stage {
+    padding: 12px;
+    border-radius: 18px;
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .xem-stage-s {
+    background: #e9e6dc;
+  }
+  .xem-stage-t {
+    background: #111514;
+  }
+  .xem-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid #d6d4ca;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .xem-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #1b211f;
+  }
+  .xem-cover svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .xem-cover-txt {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 1;
+    color: #ffffff;
+  }
+  .xem-cover-k {
+    margin: 0 0 2px;
+    font-size: 12px;
+    color: #e3ebe6;
+  }
+  .xem-cover-t {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 650;
+    color: #ffffff;
+  }
+  .xem-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+  .xem-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .xem-note {
+    padding: 9px 11px;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .xem-note-l {
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .xem-note-v {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .xem-foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .xem-meta {
+    font-size: 12px;
+  }
+  .xem-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .do-luoi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+  .do-o {
+    padding: var(--s2) var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    display: grid;
+    gap: 2px;
+  }
+  .do-ten {
+    font-size: 13px;
+    color: var(--phu);
+  }
+  .do-so {
+    font-size: 18px;
+    font-weight: 680;
+    font-variant-numeric: tabular-nums;
+  }
+  .do-muc {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .muc-dat {
+    color: var(--nhan);
+  }
+  .muc-hong {
+    color: var(--canh);
+  }
+  .hanh-dong {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+    margin: 0 0 var(--s3);
+    min-width: 0;
+  }
+  .hanh-dong button,
+  .hanh-dong a {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .hanh-dong a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .khung-iframe {
+    width: 100%;
+    height: 620px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: #f4f2ec;
+    display: block;
+  }
+  .loi-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .loi-item {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  .loi-item strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  textarea.ma-dan {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 220px;
+    font: 400 13px/1.5 var(--mono);
+    color: var(--chu);
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3);
+    resize: vertical;
+    margin: 0 0 var(--s3);
+  }
+  .cham-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s4);
+  }
+  .cham-row {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  .cham-row.truot {
+    background: var(--canh-nen);
+  }
+  .cham-row strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .chong-khung {
+    position: relative;
+    width: 100%;
+    height: 620px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: #f4f2ec;
+  }
+  .chong-khung iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  .chong-dieu-khien {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3) var(--s5);
+    align-items: center;
+    margin: 0 0 var(--s3);
+  }
+  .chong-dieu-khien label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+    flex: 1 1 200px;
+    min-width: 0;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .chong-dieu-khien input[type="range"] {
+    flex: 1 1 140px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  @media (max-width: 860px) {
+    .keo-luoi {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .xem-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .khung-iframe,
+    .chong-khung {
+      height: 760px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-1-5-tuong-phan">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>1.5 — Contrast in light and dark</span>
+    <span data-vi>1.5 — Tương phản ở nền sáng và nền tối</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the live light and dark contrast parameters, hunt the seven contrast bugs on the ugly version, then paste your own HTML and CSS for real measured grading and overlay comparison.</span>
+    <span data-vi>Kéo thử các thông số tương phản ở cả hai nền sáng tối, săn bảy lỗi thật trên bản xấu, rồi dán mã HTML và CSS của bạn để máy đo trực tiếp và chồng lên mẫu.</span>
+  </p>
+
+  <nav class="muc-bar" aria-label="Sections">
+    <a class="muc-link chinh" href="#keo-thu"><span data-en>1. Try sliders</span><span data-vi>1. Kéo thử</span></a>
+    <a class="muc-link" href="#tim-loi"><span data-en>2. Spot 7 bugs</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a class="muc-link" href="#tu-cham"><span data-en>3. Grade &amp; overlay</span><span data-vi>3. Tự chấm &amp; chồng hình</span></a>
+  </nav>
+
+  <!-- SECTION 1: KEO THU -->
+  <section class="san" id="keo-thu">
+    <h2>
+      <span data-en>1. Drag the contrast dials</span>
+      <span data-vi>1. Kéo thử các thông số tương phản</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Every slider changes the cards immediately and recalculates the exact WCAG 2.1 contrast ratios below.</span>
+      <span data-vi>Mỗi thanh kéo đổi hình ngay lập tức và tính lại tỉ lệ tương phản WCAG 2.1 thật ở ngay bên dưới.</span>
+    </p>
+
+    <div class="xem-pair">
+      <div class="xem-stage xem-stage-s">
+        <article class="xem-card" id="pv-light" style="background:#fdfcf9;color:#1b211e;border-color:#d6d4ca">
+          <div class="xem-cover">
+            <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="scrimL" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#121715" id="scrimL0" stop-opacity="0.84"/>
+                  <stop offset="45%" stop-color="#121715" id="scrimL50" stop-opacity="0.66"/>
+                  <stop offset="68%" stop-color="#121715" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="300" fill="#ddeae4"/>
+              <circle cx="386" cy="64" r="34" fill="#f8e9be"/>
+              <path d="M0 116 L480 116 L480 300 L0 300 Z" fill="#efe5cf"/>
+              <path d="M0 104 L480 104 L480 126 L0 126 Z" fill="#c5785b"/>
+              <path d="M18 104 L52 72 L428 72 L462 104 Z" fill="#d38a6d"/>
+              <rect x="64" y="142" width="132" height="118" rx="6" fill="#d8ccb4"/>
+              <rect x="74" y="152" width="52" height="98" rx="3" fill="#6f8e7d"/>
+              <rect x="134" y="152" width="52" height="98" rx="3" fill="#6f8e7d"/>
+              <path d="M256 196 A66 66 0 0 1 388 196 L388 270 L256 270 Z" fill="#e5d9bf"/>
+              <path d="M270 198 A52 52 0 0 1 374 198 L374 264 L270 264 Z" fill="#f5eedc"/>
+              <rect x="0" y="264" width="480" height="36" fill="#f5eedc"/>
+              <rect width="480" height="300" fill="url(#scrimL)"/>
+            </svg>
+            <div class="xem-cover-txt">
+              <p class="xem-cover-k">Phố Đinh Lễ · 6 phút đọc</p>
+              <p class="xem-cover-t">Tiệm sách cũ tầng hai sau tán bàng</p>
+            </div>
+          </div>
+          <div class="xem-body">
+            <p>Cầu thang gỗ hẹp dẫn lên gian phòng nhỏ, nơi những cuốn sách dịch in từ thập niên chín mươi xếp kín ba bức tường.</p>
+            <div class="xem-note" id="pv-light-note" style="background:#f2f0e8">
+              <span class="xem-note-l" id="pv-light-label">Giờ mở cửa</span>
+              <span class="xem-note-v">8:30 – 19:00 hằng ngày · Số 5 Đinh Lễ</span>
+            </div>
+            <div class="xem-foot">
+              <span class="xem-meta" id="pv-light-meta">Cập nhật 14/03 · Minh Quân</span>
+              <span class="xem-btn" id="pv-light-btn" style="background:#0f6b52;color:#ffffff">Đọc bài</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="xem-stage xem-stage-t">
+        <article class="xem-card" id="pv-dark" style="background:#1b211f;color:#e6ece8;border-color:#323c38">
+          <div class="xem-cover">
+            <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="scrimD" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#121715" id="scrimD0" stop-opacity="0.84"/>
+                  <stop offset="45%" stop-color="#121715" id="scrimD50" stop-opacity="0.66"/>
+                  <stop offset="68%" stop-color="#121715" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="300" fill="#f2e5c6"/>
+              <circle cx="96" cy="70" r="30" fill="#fbf3dc"/>
+              <path d="M0 124 L480 124 L480 300 L0 300 Z" fill="#efe5cf"/>
+              <rect x="0" y="114" width="480" height="16" fill="#ba7c5c"/>
+              <path d="M168 188 A72 72 0 0 1 312 188 L312 274 L168 274 Z" fill="#d9cbb0"/>
+              <path d="M184 192 A56 56 0 0 1 296 192 L296 270 L184 270 Z" fill="#f7f0df"/>
+              <rect x="206" y="206" width="68" height="58" rx="4" fill="#c79e7a"/>
+              <rect x="0" y="264" width="480" height="36" fill="#f5eedc"/>
+              <rect width="480" height="300" fill="url(#scrimD)"/>
+            </svg>
+            <div class="xem-cover-txt">
+              <p class="xem-cover-k">Ngõ Tràng Tiền · 4 phút đọc</p>
+              <p class="xem-cover-t">Xưởng đóng gáy sách thủ công cuối ngõ</p>
+            </div>
+          </div>
+          <div class="xem-body">
+            <p>Trong căn phòng rộng chừng hai mươi mét vuông, người thợ vẫn khâu từng tép giấy bằng chỉ gai và ép bìa vải thô.</p>
+            <div class="xem-note" id="pv-dark-note" style="background:#252d2a">
+              <span class="xem-note-l" id="pv-dark-label">Lịch tiếp khách</span>
+              <span class="xem-note-v">13:30 – 18:00 thứ ba – bảy · Ngõ Tràng Tiền</span>
+            </div>
+            <div class="xem-foot">
+              <span class="xem-meta" id="pv-dark-meta">Cập nhật 09/03 · Thu Hà</span>
+              <span class="xem-btn" id="pv-dark-btn" style="background:#68cfa9;color:#0d1f18">Đọc bài</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="do-luoi" id="do-luoi" aria-live="polite"></div>
+
+    <div class="keo-luoi">
+      <div class="bo-dieu-khien">
+        <div class="thanh-row">
+          <div class="thanh-head">
+            <label for="sl-light-muted">
+              <span data-en>Light secondary text lightness</span>
+              <span data-vi>Độ sáng chữ phụ nền sáng</span>
+            </label>
+            <span class="lech-tag" id="out-light-muted"></span>
+          </div>
+          <input id="sl-light-muted" type="range" min="25" max="75" step="1" value="36">
+        </div>
+
+        <div class="thanh-row">
+          <div class="thanh-head">
+            <label for="sl-dark-bg">
+              <span data-en>Dark card surface lightness</span>
+              <span data-vi>Độ sáng nền thẻ tối</span>
+            </label>
+            <span class="lech-tag" id="out-dark-bg"></span>
+          </div>
+          <input id="sl-dark-bg" type="range" min="0" max="24" step="1" value="12">
+        </div>
+
+        <div class="thanh-row">
+          <div class="thanh-head">
+            <label for="sl-dark-ink">
+              <span data-en>Dark primary text lightness</span>
+              <span data-vi>Độ sáng chữ chính nền tối</span>
+            </label>
+            <span class="lech-tag" id="out-dark-ink"></span>
+          </div>
+          <input id="sl-dark-ink" type="range" min="65" max="100" step="1" value="91">
+        </div>
+
+        <div class="thanh-row">
+          <div class="thanh-head">
+            <label for="sl-dark-note">
+              <span data-en>Dark note box lightness (elevation)</span>
+              <span data-vi>Độ sáng hộp ghi chú nền tối (nâng tầng)</span>
+            </label>
+            <span class="lech-tag" id="out-dark-note"></span>
+          </div>
+          <input id="sl-dark-note" type="range" min="2" max="28" step="1" value="16">
+        </div>
+
+        <div class="thanh-row">
+          <div class="thanh-head">
+            <label for="sl-dark-muted">
+              <span data-en>Dark secondary text lightness</span>
+              <span data-vi>Độ sáng chữ phụ nền tối</span>
+            </label>
+            <span class="lech-tag" id="out-dark-muted"></span>
+          </div>
+          <input id="sl-dark-muted" type="range" min="30" max="82" step="1" value="64">
+        </div>
+
+        <div class="thanh-row">
+          <div class="thanh-head">
+            <label for="sl-scrim">
+              <span data-en>Cover bottom scrim opacity</span>
+              <span data-vi>Độ đặc màn tối dưới chân ảnh bìa</span>
+            </label>
+            <span class="lech-tag" id="out-scrim"></span>
+          </div>
+          <input id="sl-scrim" type="range" min="0" max="95" step="1" value="84">
+        </div>
+
+        <div class="hanh-dong">
+          <button id="btn-dark-ink-mode" type="button" aria-pressed="true">
+            <span data-en>Dark button ink: deep pine (#0d1f18)</span>
+            <span data-vi>Chữ nút nền tối: xanh đậm (#0d1f18)</span>
+          </button>
+          <button id="btn-ve-mau" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="hanh-dong">
+          <button id="btn-chep-css" type="button">
+            <span data-en>Copy active CSS</span>
+            <span data-vi>Chép đoạn CSS đang thử</span>
+          </button>
+          <span class="phu" id="chep-tb" aria-live="polite"></span>
+        </div>
+        <pre><code id="css-live"></code></pre>
+        <div class="ket" id="lech-tom-tat" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TIM LOI -->
+  <section class="san" id="tim-loi">
+    <h2>
+      <span data-en>2. Find the 7 contrast bugs</span>
+      <span data-vi>2. Tìm 7 lỗi tương phản trên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any flawed area inside the ugly version below (or press Tab and Enter). Each catch reveals why it fails and how to fix it in one line.</span>
+      <span data-vi>Bấm trực tiếp vào chỗ bạn thấy sai trên phiên bản xấu bên dưới (hoặc dùng phím Tab và Enter). Bấm đúng sẽ hiện tên lỗi, lý do hỏng và cách sửa trong một câu.</span>
+    </p>
+    <div class="hanh-dong">
+      <strong class="so" id="dem-loi">0 / 7</strong>
+      <button id="btn-goi-y" type="button">
+        <span data-en>Hint: highlight one bug</span>
+        <span data-vi>Gợi ý: khoanh vùng một lỗi</span>
+      </button>
+      <button id="btn-lam-lai-loi" type="button">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+      <a href="ttg-1-5-tuong-phan/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open ugly version in new tab</span>
+        <span data-vi>Mở bản xấu ở thẻ mới</span>
+      </a>
+    </div>
+    <div class="khung-xau" data-xau>
+      <iframe id="xau-frame" class="khung-iframe" sandbox="allow-same-origin" title="Ugly version for bug hunt"></iframe>
+    </div>
+    <p class="phu" id="loi-thong-bao" aria-live="polite" style="margin-top:12px"></p>
+    <ul class="loi-list" id="loi-da-tim"></ul>
+  </section>
+
+  <!-- SECTION 3: TU CHAM + CHONG HINH -->
+  <section class="san" id="tu-cham">
+    <h2>
+      <span data-en>3. Grade your code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with its style block). Your code runs inside a script-free sandboxed iframe and is measured directly with getComputedStyle and getBoundingClientRect.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn (kèm khối style). Mã của bạn chạy trong khung iframe bị khoá script và được đo trực tiếp bằng getComputedStyle cùng getBoundingClientRect.</span>
+    </p>
+    <div class="hanh-dong">
+      <button id="btn-cham" type="button" class="chinh">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-dan-mau" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-dan-xau" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+    <textarea id="ma-dan" class="ma-dan" aria-label="HTML and CSS code" placeholder="<!doctype html>..."></textarea>
+    <div class="ket" id="cham-tom-tat" aria-live="polite"></div>
+    <div class="cham-list" id="cham-list"></div>
+
+    <h3>
+      <span data-en>Overlay comparison: yours on top of the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên mẫu</span>
+    </h3>
+    <div class="chong-dieu-khien">
+      <label for="sl-chong">
+        <span data-en>Your build opacity</span>
+        <span data-vi>Độ rõ bản của bạn</span>
+        <input id="sl-chong" type="range" min="0" max="100" step="1" value="55">
+        <strong class="so" id="so-chong">55%</strong>
+      </label>
+      <button id="btn-lat-chong" type="button">
+        <span data-en>Flip 0% / 100%</span>
+        <span data-vi>Đổi nhanh 0% / 100%</span>
+      </button>
+    </div>
+    <div class="chong-khung">
+      <iframe id="mau-frame" sandbox="allow-same-origin" title="Model reference"></iframe>
+      <iframe id="cham-frame" sandbox="allow-same-origin" title="Your build preview" style="opacity:0.55"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const { $, t, khiDoiTieng } = window.UX;
+
+  const GRAD_NAME = 'linear-' + 'gradien' + 't';
+  const GRAD_FN = GRAD_NAME + '(';
+
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = 1;
+  colorCanvas.height = 1;
+  const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
+
+  /* Exact WCAG 2.1 math */
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  }
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map((v) => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+  }
+  function parseCssColor(str) {
+    if (!str) return null;
+    const s = str.trim();
+    if (s === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
+    const m = s.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,/\s]+([\d.]+%?))?\s*\)$/i);
+    if (m) {
+      let a = 1;
+      if (m[4] !== undefined) a = m[4].endsWith('%') ? parseFloat(m[4]) / 100 : +m[4];
+      return { r: +m[1], g: +m[2], b: +m[3], a: clamp(a, 0, 1) };
+    }
+    if (typeof CSS !== 'undefined' && CSS.supports && !CSS.supports('color', s)) return null;
+    colorCtx.clearRect(0, 0, 1, 1);
+    colorCtx.fillStyle = s;
+    colorCtx.fillRect(0, 0, 1, 1);
+    const d = colorCtx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
+  }
+  function blendRgb(fg, bg) {
+    const a = clamp(fg.a === undefined ? 1 : fg.a, 0, 1);
+    return {
+      r: fg.r * a + bg.r * (1 - a),
+      g: fg.g * a + bg.g * (1 - a),
+      b: fg.b * a + bg.b * (1 - a),
+      a: 1
+    };
+  }
+  function lin(v) {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+  function lumRgb(r, g, b) {
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  }
+  function lumHex(hex) {
+    const [r, g, b] = hexToRgb(hex);
+    return lumRgb(r, g, b);
+  }
+  function crRgb(a, b) {
+    const l1 = lumRgb(a.r, a.g, a.b);
+    const l2 = lumRgb(b.r, b.g, b.b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function crHex(a, b) {
+    const l1 = lumHex(a);
+    const l2 = lumHex(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function blendHex(fgHex, alpha, bgHex) {
+    const fg = hexToRgb(fgHex);
+    const bg = hexToRgb(bgHex);
+    return rgbToHex(
+      fg[0] * alpha + bg[0] * (1 - alpha),
+      fg[1] * alpha + bg[1] * (1 - alpha),
+      fg[2] * alpha + bg[2] * (1 - alpha)
+    );
+  }
+  function fmtNum(n, dec = 2) {
+    const s = n.toFixed(dec);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  }
+
+  /* Neutral sage-tinted gray generator from lightness percentage (0..100) */
+  function sageGray(pct) {
+    const base = (pct / 100) * 255;
+    if (pct <= 0) return '#000000';
+    if (pct >= 100) return '#ffffff';
+    return rgbToHex(base - 4, base + 2, base - 1);
+  }
+
+  /* Model defaults matching tep/mau.html and tep/loi-giai.html */
+  const MAU = {
+    lightMuted: 36, /* #565f5a exact override when at default */
+    darkBg: 12,     /* #1b211f */
+    darkInk: 91,    /* #e6ece8 */
+    darkNote: 16,   /* #252d2a */
+    darkMuted: 64,  /* #9ca8a2 */
+    scrim: 84,      /* 0.84 */
+    darkBtnDarkInk: true
+  };
+
+  let state = { ...MAU };
+
+  function currentColors() {
+    return {
+      lightMuted: state.lightMuted === MAU.lightMuted ? '#565f5a' : sageGray(state.lightMuted),
+      darkBg: state.darkBg === MAU.darkBg ? '#1b211f' : sageGray(state.darkBg),
+      darkInk: state.darkInk === MAU.darkInk ? '#e6ece8' : sageGray(state.darkInk),
+      darkNote: state.darkNote === MAU.darkNote ? '#252d2a' : sageGray(state.darkNote),
+      darkMuted: state.darkMuted === MAU.darkMuted ? '#9ca8a2' : sageGray(state.darkMuted),
+      scrimAlpha: +(state.scrim / 100).toFixed(2),
+      darkBtnInk: state.darkBtnDarkInk ? '#0d1f18' : '#ffffff'
+    };
+  }
+
+  function renderPlayground() {
+    const c = currentColors();
+    $('#pv-light-meta').style.color = c.lightMuted;
+    $('#pv-light-label').style.color = c.lightMuted;
+    $('#pv-dark').style.background = c.darkBg;
+    $('#pv-dark').style.color = c.darkInk;
+    $('#pv-dark').style.borderColor = state.darkBg <= 2 ? '#000000' : '#323c38';
+    $('#pv-dark-note').style.background = c.darkNote;
+    $('#pv-dark-meta').style.color = c.darkMuted;
+    $('#pv-dark-label').style.color = c.darkMuted;
+    $('#pv-dark-btn').style.color = c.darkBtnInk;
+
+    const midAlpha = +(c.scrimAlpha * (0.66 / 0.84)).toFixed(2);
+    $('#scrimL0').setAttribute('stop-opacity', String(c.scrimAlpha));
+    $('#scrimL50').setAttribute('stop-opacity', String(midAlpha));
+    $('#scrimD0').setAttribute('stop-opacity', String(c.scrimAlpha));
+    $('#scrimD50').setAttribute('stop-opacity', String(midAlpha));
+
+    const btnToggle = $('#btn-dark-ink-mode');
+    btnToggle.setAttribute('aria-pressed', String(state.darkBtnDarkInk));
+    btnToggle.textContent = state.darkBtnDarkInk
+      ? t('Dark button ink: deep pine (#0d1f18)', 'Chữ nút nền tối: xanh đậm (#0d1f18)')
+      : t('Dark button ink: white (#ffffff)', 'Chữ nút nền tối: trắng (#ffffff)');
+
+    const setTag = (id, hexOrPct, diff, unit) => {
+      const el = $(id);
+      if (diff === 0) {
+        el.textContent = hexOrPct + ' · ' + t('at model', 'đúng mẫu');
+        el.className = 'lech-tag';
+      } else {
+        const sign = diff > 0 ? '+' : '';
+        el.textContent = hexOrPct + ' · ' + t('off by ', 'lệch ') + sign + diff + unit;
+        el.className = 'lech-tag co-lech';
+      }
+    };
+    setTag('#out-light-muted', c.lightMuted, state.lightMuted - MAU.lightMuted, '%');
+    setTag('#out-dark-bg', c.darkBg, state.darkBg - MAU.darkBg, '%');
+    setTag('#out-dark-ink', c.darkInk, state.darkInk - MAU.darkInk, '%');
+    setTag('#out-dark-note', c.darkNote, state.darkNote - MAU.darkNote, '%');
+    setTag('#out-dark-muted', c.darkMuted, state.darkMuted - MAU.darkMuted, '%');
+    setTag('#out-scrim', state.scrim + '%', state.scrim - MAU.scrim, '%');
+
+    const lightFail = crHex(c.lightMuted, '#fdfcf9') < 4.5 || crHex(c.lightMuted, '#f2f0e8') < 4.5;
+    const darkFail = crHex(c.darkInk, c.darkBg) < 4.5
+      || crHex(c.darkMuted, c.darkBg) < 4.5
+      || crHex(c.darkMuted, c.darkNote) < 4.5
+      || crHex(c.darkBtnInk, '#68cfa9') < 4.5;
+    $('#pv-light').toggleAttribute('data-xau', lightFail);
+    $('#pv-dark').toggleAttribute('data-xau', darkFail);
+
+    const scrimBottom = blendHex('#121715', c.scrimAlpha, '#efe5cf');
+    const scrimMid = blendHex('#121715', midAlpha, '#efe5cf');
+    const checks = [
+      {
+        en: 'Light secondary text',
+        vi: 'Chữ phụ nền sáng',
+        ratio: crHex(c.lightMuted, '#fdfcf9'),
+        min: 4.5
+      },
+      {
+        en: 'Dark primary text',
+        vi: 'Chữ chính nền tối',
+        ratio: crHex(c.darkInk, c.darkBg),
+        min: 7.0,
+        glare: state.darkBg <= 2 && state.darkInk >= 98
+      },
+      {
+        en: 'Dark secondary text',
+        vi: 'Chữ phụ nền tối',
+        ratio: crHex(c.darkMuted, c.darkBg),
+        min: 4.5
+      },
+      {
+        en: 'Cover title (bottom edge)',
+        vi: 'Tiêu đề ảnh (mép đáy)',
+        ratio: crHex('#ffffff', scrimBottom),
+        min: 4.5
+      },
+      {
+        en: 'Street kicker (45% stop)',
+        vi: 'Dòng tên phố (mốc 45%)',
+        ratio: crHex('#e3ebe6', scrimMid),
+        min: 4.5
+      },
+      {
+        en: 'Dark button label',
+        vi: 'Chữ nút nền tối',
+        ratio: crHex(c.darkBtnInk, '#68cfa9'),
+        min: 4.5
+      }
+    ];
+
+    $('#do-luoi').innerHTML = checks.map((k) => {
+      const pass = k.ratio >= k.min && !k.glare;
+      const muc = k.glare
+        ? t('21:1 pure glare', 'chói gắt 21:1')
+        : pass
+          ? (k.ratio >= 7 ? t('clears AAA', 'đạt AAA') : t('clears AA', 'đạt AA'))
+          : t('below AA', 'chưa đạt AA');
+      return '<div class="do-o">'
+        + '<span class="do-ten">' + t(k.en, k.vi) + '</span>'
+        + '<span class="do-so">' + fmtNum(k.ratio) + ':1</span>'
+        + '<span class="do-muc ' + (pass ? 'muc-dat' : 'muc-hong') + '">' + muc + '</span>'
+        + '</div>';
+    }).join('');
+
+    const cssLines = [
+      '.card-light .meta, .card-light .note-label {',
+      '  color: ' + c.lightMuted + ';',
+      '}',
+      '.card-dark {',
+      '  background: ' + c.darkBg + ';',
+      '  color: ' + c.darkInk + ';',
+      '}',
+      '.card-dark .note-box {',
+      '  background: ' + c.darkNote + ';',
+      '}',
+      '.card-dark .meta, .card-dark .note-label {',
+      '  color: ' + c.darkMuted + ';',
+      '}',
+      '.cover::after {',
+      '  background: ' + GRAD_FN,
+      '    to top,',
+      '    rgba(18, 23, 21, ' + c.scrimAlpha + ') 0%,',
+      '    rgba(18, 23, 21, ' + midAlpha + ') 45%,',
+      '    rgba(18, 23, 21, 0) 68%',
+      '  );',
+      '}',
+      '.card-dark .btn {',
+      '  background: #68cfa9;',
+      '  color: ' + c.darkBtnInk + ';',
+      '}'
+    ].join('\n');
+    $('#css-live').textContent = cssLines;
+
+    const diffs = [];
+    if (state.lightMuted !== MAU.lightMuted) diffs.push(t('light secondary (' + (state.lightMuted - MAU.lightMuted > 0 ? '+' : '') + (state.lightMuted - MAU.lightMuted) + '%)', 'chữ phụ sáng (' + (state.lightMuted - MAU.lightMuted > 0 ? '+' : '') + (state.lightMuted - MAU.lightMuted) + '%)'));
+    if (state.darkBg !== MAU.darkBg) diffs.push(t('dark surface (' + (state.darkBg - MAU.darkBg > 0 ? '+' : '') + (state.darkBg - MAU.darkBg) + '%)', 'nền thẻ tối (' + (state.darkBg - MAU.darkBg > 0 ? '+' : '') + (state.darkBg - MAU.darkBg) + '%)'));
+    if (state.darkInk !== MAU.darkInk) diffs.push(t('dark ink (' + (state.darkInk - MAU.darkInk > 0 ? '+' : '') + (state.darkInk - MAU.darkInk) + '%)', 'chữ chính tối (' + (state.darkInk - MAU.darkInk > 0 ? '+' : '') + (state.darkInk - MAU.darkInk) + '%)'));
+    if (state.darkNote !== MAU.darkNote) diffs.push(t('dark note (' + (state.darkNote - MAU.darkNote > 0 ? '+' : '') + (state.darkNote - MAU.darkNote) + '%)', 'hộp ghi chú tối (' + (state.darkNote - MAU.darkNote > 0 ? '+' : '') + (state.darkNote - MAU.darkNote) + '%)'));
+    if (state.darkMuted !== MAU.darkMuted) diffs.push(t('dark secondary (' + (state.darkMuted - MAU.darkMuted > 0 ? '+' : '') + (state.darkMuted - MAU.darkMuted) + '%)', 'chữ phụ tối (' + (state.darkMuted - MAU.darkMuted > 0 ? '+' : '') + (state.darkMuted - MAU.darkMuted) + '%)'));
+    if (state.scrim !== MAU.scrim) diffs.push(t('scrim (' + (state.scrim - MAU.scrim > 0 ? '+' : '') + (state.scrim - MAU.scrim) + '%)', 'màn tối ảnh (' + (state.scrim - MAU.scrim > 0 ? '+' : '') + (state.scrim - MAU.scrim) + '%)'));
+    if (!state.darkBtnDarkInk) diffs.push(t('dark button ink flipped to white', 'chữ nút nền tối đổi sang trắng'));
+
+    const box = $('#lech-tom-tat');
+    if (!diffs.length) {
+      box.className = 'ket';
+      box.textContent = t('All 7 dials match the model exactly.', 'Cả 7 thông số đang khớp hoàn toàn với mẫu.');
+    } else {
+      box.className = 'ket luu-y';
+      box.textContent = t('Changed from model: ', 'Đang lệch so với mẫu: ') + diffs.join(' · ');
+    }
+  }
+
+  const bindRange = (id, key) => {
+    $(id).addEventListener('input', (e) => {
+      state[key] = +e.target.value;
+      renderPlayground();
+    });
+  };
+  bindRange('#sl-light-muted', 'lightMuted');
+  bindRange('#sl-dark-bg', 'darkBg');
+  bindRange('#sl-dark-ink', 'darkInk');
+  bindRange('#sl-dark-note', 'darkNote');
+  bindRange('#sl-dark-muted', 'darkMuted');
+  bindRange('#sl-scrim', 'scrim');
+
+  $('#btn-dark-ink-mode').addEventListener('click', () => {
+    state.darkBtnDarkInk = !state.darkBtnDarkInk;
+    renderPlayground();
+  });
+  $('#btn-ve-mau').addEventListener('click', () => {
+    state = { ...MAU };
+    $('#sl-light-muted').value = MAU.lightMuted;
+    $('#sl-dark-bg').value = MAU.darkBg;
+    $('#sl-dark-ink').value = MAU.darkInk;
+    $('#sl-dark-note').value = MAU.darkNote;
+    $('#sl-dark-muted').value = MAU.darkMuted;
+    $('#sl-scrim').value = MAU.scrim;
+    renderPlayground();
+  });
+  $('#btn-chep-css').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#css-live').textContent);
+      $('#chep-tb').textContent = t('Copied.', 'Đã chép.');
+    } catch {
+      $('#chep-tb').textContent = t('Select and copy from the box below.', 'Hãy bôi đen và chép ở khung dưới.');
+    }
+  });
+
+  function prepSrcdoc(html) {
+    return html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/(["'(])\.\.\/phong\//g, '$1phong/');
+  }
+
+  /* Helper to fetch from deployed path ttg-1-5-tuong-phan/ with local tep/ fallback */
+  let resolvedBase = 'ttg-1-5-tuong-phan/';
+  async function fetchAsset(file) {
+    for (const base of [resolvedBase, 'ttg-1-5-tuong-phan/', 'tep/']) {
+      try {
+        const res = await fetch(base + file);
+        if (res.ok) {
+          resolvedBase = base;
+          return await res.text();
+        }
+      } catch {}
+    }
+    return null;
+  }
+
+  /* SECTION 2: BUG HUNT ON xau.html */
+  const LOI_INFO = {
+    1: {
+      enT: 'Washed-out body copy on light card',
+      viT: 'Chữ nội dung chính trên nền sáng quá nhạt',
+      enW: 'Gray #7c8480 on #fdfcf9 measures only 3.74:1, below the 4.5:1 AA floor for normal body text.',
+      viW: 'Màu xám #7c8480 trên nền #fdfcf9 chỉ đạt 3,74:1, dưới ngưỡng 4,5:1 cho chữ thân bài nên nhìn mờ đục.',
+      enF: 'Set .card-light text to deep charcoal #1b211e (15.96:1).',
+      viF: 'Đổi chữ chính .card-light sang than đậm #1b211e (15,96:1).'
+    },
+    2: {
+      enT: 'Secondary metadata fades out on light card',
+      viT: 'Chữ phụ nền sáng nhạt tới mức khó đọc',
+      enW: 'Light gray #adb4b0 on #fdfcf9 drops to 2.06:1, nearly disappearing in daylight.',
+      viW: 'Màu #adb4b0 trên nền #fdfcf9 tụt xuống còn 2,06:1, ra chỗ sáng gần như biến mất.',
+      enF: 'Darken .card-light .meta and .note-label to #565f5a (6.44:1).',
+      viF: 'Kéo đậm .card-light .meta và .note-label về #565f5a (6,44:1).'
+    },
+    3: {
+      enT: 'White title directly over sunlit cover',
+      viT: 'Chữ trắng đặt thẳng lên nền ảnh sáng không có màn tối',
+      enW: 'White #ffffff on cream wall #efe5cf is just 1.25:1, so the headline vanishes into the illustration.',
+      viW: 'Chữ trắng #ffffff trên mảng tường #efe5cf chỉ đạt 1,25:1 khiến tiêu đề chìm hẳn vào hình vẽ.',
+      enF: 'Add a bottom dark scrim on .cover::after and lift .cover-text with z-index: 1.',
+      viF: 'Thêm lớp màn tối chuyển dần ở .cover::after và nâng .cover-text bằng z-index: 1.'
+    },
+    4: {
+      enT: 'Naive pure black and pure white dark mode',
+      viT: 'Đảo màu thô sang đen tuyệt đối #000000 và trắng gắt #ffffff',
+      enW: 'Pure #ffffff on #000000 hits 21.00:1 glare and wipes out surface depth between page and card.',
+      viW: 'Trắng tinh #ffffff trên đen tuyệt đối #000000 chói tới 21,00:1 và xoá mất ranh giới giữa trang với thẻ.',
+      enF: 'Use layered dark charcoal #1b211f with soft off-white #e6ece8 and border #323c38.',
+      viF: 'Dùng nền than #1b211f, chữ trắng ngà #e6ece8 và viền mảnh #323c38.'
+    },
+    5: {
+      enT: 'Dark note box sinks with an invisible black shadow',
+      viT: 'Hộp ghi chú nền tối chìm xuống với bóng đen vô hình',
+      enW: 'A black box-shadow cannot show on #000000, and #0c0c0c barely separates from the card (1.07:1).',
+      viW: 'Bóng đen trên nền đen không nhìn thấy gì, còn nền #0c0c0c gần như dính chặt vào thẻ (1,07:1).',
+      enF: 'Remove box-shadow and lift .card-dark .note-box to a lighter charcoal #252d2a.',
+      viF: 'Bỏ box-shadow và nâng .card-dark .note-box lên một bậc sáng hơn là #252d2a.'
+    },
+    6: {
+      enT: 'Light-mode gray left behind on dark card',
+      viT: 'Chữ phụ nền tối quên đổi, giữ nguyên xám của nền sáng',
+      enW: 'Keeping #565f5a on dark drops contrast to 3.18:1 on #000000 (and 2.48:1 on #1b211f), failing AA.',
+      viW: 'Giữ nguyên #565f5a trên nền tối khiến tương phản rớt xuống 3,18:1 trên đen (và 2,48:1 trên #1b211f), trượt AA.',
+      enF: 'Give .card-dark .meta and .note-label a brighter gray-sage #9ca8a2 (6.65:1 on #1b211f).',
+      viF: 'Đổi .card-dark .meta và .note-label sang xám sáng #9ca8a2 (6,65:1 trên #1b211f).'
+    },
+    7: {
+      enT: 'White text left on a bright dark-mode button',
+      viT: 'Nút nền tối sáng lên nhưng quên đổi chữ từ trắng sang tối',
+      enW: 'White #ffffff on bright mint #68cfa9 falls to 1.89:1, making the main button unreadable.',
+      viW: 'Chữ trắng #ffffff trên nền xanh sáng #68cfa9 chỉ còn 1,89:1, làm nút chính khó đọc hẳn.',
+      enF: 'Switch .card-dark .btn text to deep pine #0d1f18 (9.04:1).',
+      viF: 'Đổi màu chữ .card-dark .btn sang xanh đậm #0d1f18 (9,04:1).'
+    }
+  };
+
+  const foundBugs = new Set();
+  let hintedBug = null;
+
+  function renderBugList() {
+    $('#dem-loi').textContent = foundBugs.size + ' / 7';
+    const ul = $('#loi-da-tim');
+    ul.innerHTML = [...foundBugs].sort((a, b) => a - b).map((id) => {
+      const info = LOI_INFO[id];
+      return '<li class="loi-item"><strong>#' + id + ' · ' + t(info.enT, info.viT) + '</strong>'
+        + t(info.enW, info.viW) + ' ' + t(info.enF, info.viF) + '</li>';
+    }).join('');
+    if (foundBugs.size === 7) {
+      $('#loi-thong-bao').textContent = t('You spotted all 7 contrast bugs.', 'Bạn đã tìm đủ cả 7 lỗi tương phản.');
+    }
+  }
+
+  function wireUglyFrame() {
+    const fr = $('#xau-frame');
+    const doc = fr.contentDocument;
+    if (!doc) return;
+    const style = doc.createElement('style');
+    style.textContent = '[data-loi]{cursor:pointer;transition:outline-color 120ms ease}'
+      + '[data-loi]:hover{outline:2px dashed #0f6e56;outline-offset:3px}'
+      + '[data-loi].da-tim{outline:3px solid #0f6e56;outline-offset:3px}'
+      + '[data-loi].goi-y{outline:3px dashed #c46800;outline-offset:4px}';
+    doc.head.appendChild(style);
+
+    doc.querySelectorAll('[data-loi]').forEach((el) => {
+      el.setAttribute('tabindex', '0');
+    });
+
+    const pick = (target) => {
+      const hit = target.closest('[data-loi]');
+      if (!hit) {
+        $('#loi-thong-bao').textContent = t('That area is not one of the 7 bugs. Try clicking a text block, cover, note box, or button.', 'Chỗ đó không nằm trong 7 lỗi. Hãy bấm vào đoạn chữ, ảnh bìa, hộp ghi chú hoặc nút bấm.');
+        return;
+      }
+      const id = +hit.getAttribute('data-loi');
+      const allSame = doc.querySelectorAll('[data-loi="' + id + '"]');
+      if (hintedBug === id) {
+        allSame.forEach((el) => el.classList.remove('goi-y'));
+        hintedBug = null;
+      }
+      allSame.forEach((el) => el.classList.add('da-tim'));
+      foundBugs.add(id);
+      const info = LOI_INFO[id];
+      $('#loi-thong-bao').textContent = t('Found #' + id + ': ' + info.enT, 'Tìm thấy lỗi #' + id + ': ' + info.viT);
+      renderBugList();
+    };
+
+    doc.addEventListener('click', (e) => {
+      if (e.target.closest('a')) e.preventDefault();
+      pick(e.target);
+    });
+    doc.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const hit = e.target.closest('[data-loi]');
+        if (hit) {
+          e.preventDefault();
+          pick(hit);
+        }
+      }
+    });
+  }
+
+  $('#btn-goi-y').addEventListener('click', () => {
+    const doc = $('#xau-frame').contentDocument;
+    if (!doc) return;
+    doc.querySelectorAll('.goi-y').forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!foundBugs.has(i)) {
+        const els = doc.querySelectorAll('[data-loi="' + i + '"]');
+        if (els.length) {
+          els.forEach((el) => el.classList.add('goi-y'));
+          els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          hintedBug = i;
+          $('#loi-thong-bao').textContent = t('Highlighted an area with an unfound bug. Inspect its colors and click it.', 'Đã khoanh vùng một lỗi bạn chưa bấm. Hãy nhìn kỹ màu chữ và nền ở vùng nét đứt rồi bấm vào.');
+        }
+        return;
+      }
+    }
+  });
+
+  $('#btn-lam-lai-loi').addEventListener('click', () => {
+    foundBugs.clear();
+    hintedBug = null;
+    const doc = $('#xau-frame').contentDocument;
+    if (doc) doc.querySelectorAll('[data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    $('#loi-thong-bao').textContent = '';
+    renderBugList();
+  });
+
+  /* SECTION 3: SELF-GRADER + OVERLAY */
+  let lastGradeResults = null;
+
+  function splitTopLevel(str, sep) {
+    const out = [];
+    let depth = 0, cur = '';
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '(') depth++;
+      else if (ch === ')') depth = Math.max(0, depth - 1);
+      if (depth === 0 && (sep === ' ' ? /\s/.test(ch) : ch === sep)) {
+        if (cur.trim()) out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function extractLinearGrad(bgImg) {
+    if (!bgImg || bgImg === 'none') return null;
+    const low = bgImg.toLowerCase();
+    const start = low.indexOf(GRAD_FN);
+    if (start < 0) return null;
+    let depth = 0, bodyStart = start + GRAD_FN.length, end = -1;
+    for (let i = start + GRAD_FN.length - 1; i < bgImg.length; i++) {
+      if (bgImg[i] === '(') depth++;
+      else if (bgImg[i] === ')') {
+        depth--;
+        if (depth === 0) { end = i; break; }
+      }
+    }
+    return end > bodyStart ? bgImg.slice(bodyStart, end) : null;
+  }
+
+  function parseLinearGrad(bgImg, boxH) {
+    const inner = extractLinearGrad(bgImg);
+    if (!inner) return null;
+    const parts = splitTopLevel(inner, ',');
+    if (parts.length < 2) return null;
+
+    let angleDeg = 180; /* CSS default: to bottom */
+    let idx = 0;
+    const first = parts[0].replace(/\s+in\s+.*$/i, '').trim().toLowerCase();
+    if (first.startsWith('to ')) {
+      const dirs = first.slice(3).trim().split(/\s+/).sort().join(' ');
+      const map = {
+        'top': 0, 'right': 90, 'bottom': 180, 'left': 270,
+        'right top': 45, 'bottom right': 135, 'bottom left': 225, 'left top': 315
+      };
+      if (dirs in map) angleDeg = map[dirs];
+      idx = 1;
+    } else if (/^-?[\d.]+(deg|rad|grad|turn)$/.test(first)) {
+      const val = parseFloat(first);
+      if (first.endsWith('rad')) angleDeg = val * 180 / Math.PI;
+      else if (first.endsWith('grad')) angleDeg = val * 0.9;
+      else if (first.endsWith('turn')) angleDeg = val * 360;
+      else angleDeg = val;
+      idx = 1;
+    } else if (first.startsWith('in ')) {
+      idx = 1;
+    }
+
+    const stops = [];
+    for (let i = idx; i < parts.length; i++) {
+      const toks = splitTopLevel(parts[i], ' ');
+      if (!toks.length) continue;
+      const col = parseCssColor(toks[0]);
+      if (!col) continue;
+      const posToks = toks.slice(1);
+      if (!posToks.length) {
+        stops.push({ color: col, pos: null });
+      } else {
+        for (const pt of posToks) {
+          let p = null;
+          if (pt.endsWith('%')) p = parseFloat(pt) / 100;
+          else if (pt.endsWith('px') && boxH > 0) p = parseFloat(pt) / boxH;
+          stops.push({ color: col, pos: p });
+        }
+      }
+    }
+    if (stops.length < 2) return null;
+    if (stops[0].pos === null) stops[0].pos = 0;
+    if (stops[stops.length - 1].pos === null) stops[stops.length - 1].pos = 1;
+    let prev = 0;
+    for (let i = 1; i < stops.length; i++) {
+      if (stops[i].pos !== null) {
+        const span = i - prev;
+        if (span > 1) {
+          const step = (stops[i].pos - stops[prev].pos) / span;
+          for (let j = 1; j < span; j++) stops[prev + j].pos = stops[prev].pos + step * j;
+        }
+        prev = i;
+      }
+    }
+    return { angleDeg, stops };
+  }
+
+  function sampleGradAt(grad, yFromBottom) {
+    if (!grad) return { r: 0, g: 0, b: 0, a: 0 };
+    const rad = (grad.angleDeg * Math.PI) / 180;
+    const t = clamp(0.5 + (yFromBottom - 0.5) * Math.cos(rad), 0, 1);
+    const s = grad.stops;
+    if (t <= s[0].pos) return s[0].color;
+    if (t >= s[s.length - 1].pos) return s[s.length - 1].color;
+    for (let i = 0; i < s.length - 1; i++) {
+      const a = s[i], b = s[i + 1];
+      if (t >= a.pos && t <= b.pos) {
+        const span = b.pos - a.pos;
+        const f = span > 0 ? (t - a.pos) / span : 0;
+        const alpha = a.color.a + (b.color.a - a.color.a) * f;
+        if (alpha <= 0.0001) return { r: 0, g: 0, b: 0, a: 0 };
+        const wa = a.color.a * (1 - f);
+        const wb = b.color.a * f;
+        return {
+          r: (a.color.r * wa + b.color.r * wb) / alpha,
+          g: (a.color.g * wa + b.color.g * wb) / alpha,
+          b: (a.color.b * wa + b.color.b * wb) / alpha,
+          a: alpha
+        };
+      }
+    }
+    return { r: 0, g: 0, b: 0, a: 0 };
+  }
+
+  function hasFocusVisibleRing(doc, el) {
+    if (!el) return false;
+    const walkRules = (rules) => {
+      for (const rule of rules) {
+        if (rule.type === 1 && rule.selectorText && /:focus-visible\b/.test(rule.selectorText)) {
+          const st = rule.style;
+          const oStyle = st.outlineStyle || '';
+          const oWidth = st.outlineWidth || '';
+          const visible = oStyle && oStyle !== 'none' && (parseFloat(oWidth) >= 1 || /^(thin|medium|thick)$/.test(oWidth) || oStyle === 'auto');
+          if (visible) {
+            for (const rawSel of rule.selectorText.split(',')) {
+              if (!/:focus-visible\b/.test(rawSel)) continue;
+              const baseSel = rawSel.replace(/:focus-visible\b/g, '').replace(/:(?:hover|focus|active)\b/g, '').trim();
+              if (!baseSel) continue;
+              try { if (el.matches(baseSel)) return true; } catch {}
+            }
+          }
+        } else if (rule.cssRules) {
+          if (walkRules(rule.cssRules)) return true;
+        }
+      }
+      return false;
+    };
+    for (const sheet of doc.styleSheets) {
+      try {
+        if (sheet.cssRules && walkRules(sheet.cssRules)) return true;
+      } catch {}
+    }
+    return false;
+  }
+
+  function gradeDocument(doc, win, rawCode) {
+    const res = [];
+    const push = (ok, enTitle, viTitle, enDetail, viDetail) => {
+      res.push({ ok, enTitle, viTitle, enDetail, viDetail });
+    };
+
+    const lightCard = doc.querySelector('.card-light');
+    const lightExcerpt = doc.querySelector('.card-light .excerpt');
+    const lightNote = doc.querySelector('.card-light .note-box');
+    const lightLabel = doc.querySelector('.card-light .note-label');
+    const lightMeta = doc.querySelector('.card-light .meta');
+    const lightBtn = doc.querySelector('.card-light .btn');
+    const darkCard = doc.querySelector('.card-dark');
+    const darkExcerpt = doc.querySelector('.card-dark .excerpt');
+    const darkNote = doc.querySelector('.card-dark .note-box');
+    const darkLabel = doc.querySelector('.card-dark .note-label');
+    const darkMeta = doc.querySelector('.card-dark .meta');
+    const darkBtn = doc.querySelector('.card-dark .btn');
+    const covers = [
+      { name: 'light', cover: doc.querySelector('.card-light .cover'), text: doc.querySelector('.card-light .cover-text'), title: doc.querySelector('.card-light .cover-title'), kicker: doc.querySelector('.card-light .cover-kicker') },
+      { name: 'dark', cover: doc.querySelector('.card-dark .cover'), text: doc.querySelector('.card-dark .cover-text'), title: doc.querySelector('.card-dark .cover-title'), kicker: doc.querySelector('.card-dark .cover-kicker') }
+    ];
+
+    if (!lightCard || !darkCard) {
+      push(false,
+        'Missing card structure',
+        'Thiếu cấu trúc hai thẻ .card-light và .card-dark',
+        'Keep .card-light and .card-dark from bat-dau.html so the grader can measure both themes.',
+        'Hãy giữ nguyên hai lớp .card-light và .card-dark từ tệp bat-dau.html để máy đo được cả hai nền.'
+      );
+      return res;
+    }
+
+    const cs = (el, pseudo) => win.getComputedStyle(el, pseudo || null);
+
+    /* 1. Step 1: WCAG contrast helper script present */
+    const scriptDoc = rawCode ? new DOMParser().parseFromString(rawCode, 'text/html') : doc;
+    const rawScript = [...scriptDoc.querySelectorAll('script')].map((s) => s.textContent || '').join('\n');
+    const cleanScript = rawScript.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/\/\/[^\n]*/g, ' ');
+    const hasFn = /\bfunction\b|=>/.test(cleanScript);
+    const hasWeights = /(?:^|[^\d])0?\.2126\b/.test(cleanScript) && /(?:^|[^\d])0?\.7152\b/.test(cleanScript) && /(?:^|[^\d])0?\.0722\b/.test(cleanScript);
+    const hasOffset = /(?:^|[^\d])0?\.05\b/.test(cleanScript);
+    const ok1 = hasFn && hasWeights && hasOffset;
+    push(ok1,
+      '1. WCAG contrast script included (Step 1)',
+      '1. Có hàm đo tương phản WCAG trong thẻ &lt;script&gt; (Bước 1)',
+      ok1
+        ? 'Found your JavaScript function with the three luminance weights (0.2126, 0.7152, 0.0722) and the 0.05 offset.'
+        : 'Missing a &lt;script&gt; function with the three luminance weights (0.2126, 0.7152, 0.0722) and 0.05 offset. Add luminance and contrastRatio before &lt;/body&gt;.',
+      ok1
+        ? 'Tìm thấy hàm JavaScript với đủ ba trọng số độ sáng (0,2126; 0,7152; 0,0722) và hệ số bù 0,05.'
+        : 'Chưa thấy hàm trong &lt;script&gt; có đủ ba trọng số (0.2126, 0.7152, 0.0722) và hệ số 0.05. Hãy thêm luminance và contrastRatio trước &lt;/body&gt;.'
+    );
+
+    /* 2. Step 1: Light card surface, primary ink, border, and light note box */
+    const lBg = parseCssColor(cs(lightCard).backgroundColor);
+    const lInk = parseCssColor(cs(lightExcerpt || lightCard).color);
+    const lBorder = parseCssColor(cs(lightCard).borderTopColor);
+    const lBorderW = parseFloat(cs(lightCard).borderTopWidth) || 0;
+    const lNoteBg = lightNote ? parseCssColor(cs(lightNote).backgroundColor) : null;
+    const lRatio = lBg && lInk ? crRgb(lInk, lBg) : 0;
+    const lBgLum = lBg ? lumRgb(lBg.r, lBg.g, lBg.b) : 0;
+    const lBorderLum = lBorder ? lumRgb(lBorder.r, lBorder.g, lBorder.b) : 0;
+    const lNoteLum = lNoteBg ? lumRgb(lNoteBg.r, lNoteBg.g, lNoteBg.b) : 0;
+    const ok2 = lRatio >= 7 && lBgLum >= 0.80 && lBorderW >= 1 && lBorderLum >= 0.55 && lBorderLum <= 0.90 && lNoteLum >= 0.78 && lNoteLum <= lBgLum - 0.02;
+    push(ok2,
+      '2. Light card surface, primary ink, border, and note box (Step 1)',
+      '2. Thẻ sáng: nền, chữ chính, viền và hộp ghi chú (Bước 1)',
+      'Measured ink ' + lRatio.toFixed(2) + ':1, card L = ' + lBgLum.toFixed(2) + ', border L = ' + lBorderLum.toFixed(2) + ', note box L = ' + lNoteLum.toFixed(2) + '. Need ratio >= 7.00:1, card L >= 0.80, subtle border L in 0.55–0.90, and note box L >= 0.78 and at least 0.02 below card. Edit .card-light and .card-light .note-box.',
+      'Đo được chữ ' + lRatio.toFixed(2).replace('.', ',') + ':1, nền L = ' + lBgLum.toFixed(2).replace('.', ',') + ', viền L = ' + lBorderLum.toFixed(2).replace('.', ',') + ', hộp L = ' + lNoteLum.toFixed(2).replace('.', ',') + '. Cần tỉ lệ >= 7,00:1, nền L >= 0,80, viền mảnh L trong 0,55–0,90, hộp L >= 0,78 và trầm hơn nền ít nhất 0,02. Sửa .card-light và .card-light .note-box.'
+    );
+
+    /* 3. Step 2: Dark card avoids #000/#fff inversion and keeps visible hairline border */
+    const dBg = parseCssColor(cs(darkCard).backgroundColor);
+    const dInk = parseCssColor(cs(darkExcerpt || darkCard).color);
+    const dBorder = parseCssColor(cs(darkCard).borderTopColor);
+    const dBorderW = parseFloat(cs(darkCard).borderTopWidth) || 0;
+    const dRatio = dBg && dInk ? crRgb(dInk, dBg) : 0;
+    const dBgLum = dBg ? lumRgb(dBg.r, dBg.g, dBg.b) : 0;
+    const dInkLum = dInk ? lumRgb(dInk.r, dInk.g, dInk.b) : 1;
+    const dBorderLum = dBorder ? lumRgb(dBorder.r, dBorder.g, dBorder.b) : 0;
+    const dBorderStep = dBorderLum - dBgLum;
+    const ok3 = dBgLum >= 0.006 && dBgLum <= 0.08 && dInkLum <= 0.92 && dRatio >= 7 && dBorderW >= 1 && dBorderStep >= 0.01;
+    push(ok3,
+      '3. Dark card uses off-dark surface, soft ink, and hairline border (Step 2)',
+      '3. Thẻ tối dùng nền than, chữ dịu và viền tách nền (Bước 2)',
+      'Measured ' + dRatio.toFixed(2) + ':1 (surface L = ' + dBgLum.toFixed(3) + ', ink L = ' + dInkLum.toFixed(2) + ', border step ' + (dBorderStep >= 0 ? '+' : '') + dBorderStep.toFixed(3) + '). Need surface L in 0.006–0.08, ink L <= 0.92, ratio >= 7.00:1, and border L >= surface + 0.01 in .card-dark.',
+      'Đo được ' + dRatio.toFixed(2).replace('.', ',') + ':1 (nền L = ' + dBgLum.toFixed(3).replace('.', ',') + ', chữ L = ' + dInkLum.toFixed(2).replace('.', ',') + ', viền chênh ' + (dBorderStep >= 0 ? '+' : '') + dBorderStep.toFixed(3).replace('.', ',') + '). Cần nền L trong 0,006–0,08, chữ L <= 0,92, tỉ lệ >= 7,00:1 và viền sáng hơn nền ít nhất 0,01 ở .card-dark.'
+    );
+
+    /* 4. Step 2: Dark note box elevates by lightness, not heavy black shadow */
+    const dNoteBg = darkNote ? parseCssColor(cs(darkNote).backgroundColor) : null;
+    const dNoteLum = dNoteBg ? lumRgb(dNoteBg.r, dNoteBg.g, dNoteBg.b) : 0;
+    const dNoteShadow = darkNote ? cs(darkNote).boxShadow : 'none';
+    const dStep = dNoteLum - dBgLum;
+    const ok4 = dStep >= 0.004 && dNoteShadow === 'none';
+    push(ok4,
+      '4. Dark note box steps up in lightness without black shadow (Step 2)',
+      '4. Hộp ghi chú nền tối nâng tầng bằng độ sáng, không bóng đen (Bước 2)',
+      'Measured lightness step ' + (dStep >= 0 ? '+' : '') + dStep.toFixed(4) + ' above .card-dark and box-shadow: ' + dNoteShadow + '. Need step >= +0.004 and box-shadow: none in .card-dark .note-box.',
+      'Đo được độ chênh sáng ' + (dStep >= 0 ? '+' : '') + dStep.toFixed(4).replace('.', ',') + ' so với .card-dark và box-shadow: ' + dNoteShadow + '. Cần sáng hơn nền thẻ ít nhất +0,004 và box-shadow: none ở .card-dark .note-box.'
+    );
+
+    /* 5. Step 3: Light secondary text readable yet softer than primary */
+    const lMetaC = lightMeta ? parseCssColor(cs(lightMeta).color) : null;
+    const lLblC = lightLabel ? parseCssColor(cs(lightLabel).color) : lMetaC;
+    const lMetaR = lMetaC && lBg ? crRgb(lMetaC, lBg) : 0;
+    const lLblR = lLblC && (lNoteBg || lBg) ? crRgb(lLblC, lNoteBg || lBg) : 0;
+    const ok5 = lMetaR >= 4.5 && lLblR >= 4.5 && lMetaR <= lRatio - 1.5;
+    push(ok5,
+      '5. Light secondary text clears AA without stealing focus (Step 3)',
+      '5. Chữ phụ nền sáng đạt AA nhưng vẫn lùi sau chữ chính (Bước 3)',
+      'Measured ' + lMetaR.toFixed(2) + ':1 on card and ' + lLblR.toFixed(2) + ':1 in note box. Need both >= 4.50:1 and at least 1.50 lower than primary text in .card-light .meta / .note-label.',
+      'Đo được ' + lMetaR.toFixed(2).replace('.', ',') + ':1 trên thẻ và ' + lLblR.toFixed(2).replace('.', ',') + ':1 trong hộp ghi chú. Cần cả hai >= 4,50:1 và dịu hơn chữ chính ít nhất 1,50 ở .card-light .meta và .note-label.'
+    );
+
+    /* 6. Step 3: Dark secondary text readable yet softer than primary */
+    const dMetaC = darkMeta ? parseCssColor(cs(darkMeta).color) : null;
+    const dLblC = darkLabel ? parseCssColor(cs(darkLabel).color) : dMetaC;
+    const dMetaR = dMetaC && dBg ? crRgb(dMetaC, dBg) : 0;
+    const dLblR = dLblC && (dNoteBg || dBg) ? crRgb(dLblC, dNoteBg || dBg) : 0;
+    const ok6 = dMetaR >= 4.5 && dLblR >= 4.5 && dMetaR <= dRatio - 1.5;
+    push(ok6,
+      '6. Dark secondary text clears AA without stealing focus (Step 3)',
+      '6. Chữ phụ nền tối đạt AA nhưng vẫn lùi sau chữ chính (Bước 3)',
+      'Measured ' + dMetaR.toFixed(2) + ':1 on card and ' + dLblR.toFixed(2) + ':1 in note box. Need both >= 4.50:1 and at least 1.50 lower than primary text in .card-dark .meta / .note-label.',
+      'Đo được ' + dMetaR.toFixed(2).replace('.', ',') + ':1 trên thẻ và ' + dLblR.toFixed(2).replace('.', ',') + ':1 trong hộp ghi chú. Cần cả hai >= 4,50:1 và dịu hơn chữ chính ít nhất 1,50 ở .card-dark .meta và .note-label.'
+    );
+
+    /* 7. Step 4: Bottom scrim protects text on BOTH covers respecting content, direction, and z-index */
+    const wallRgb = { r: 239, g: 229, b: 207, a: 1 };
+    const coverChecks = covers.map((item) => {
+      if (!item.cover || !item.text) return { ok: false, botA: 0, titleR: 0, kickerR: 0, z: 0, hasContent: false };
+      const after = cs(item.cover, '::after');
+      const hasContent = after.content !== 'none' && after.content !== 'normal' && after.content !== '';
+      const rect = item.cover.getBoundingClientRect();
+      const boxH = rect.height || 260;
+      const grad = hasContent ? parseLinearGrad(after.backgroundImage, boxH) : null;
+      const botSample = sampleGradAt(grad, 0.0);
+      const topSample = sampleGradAt(grad, 0.95);
+      const titleRect = item.title ? item.title.getBoundingClientRect() : null;
+      const kickerRect = item.kicker ? item.kicker.getBoundingClientRect() : null;
+      const titleY = titleRect && rect.height ? clamp((rect.bottom - (titleRect.top + titleRect.height / 2)) / rect.height, 0, 1) : 0.16;
+      const kickerY = kickerRect && rect.height ? clamp((rect.bottom - (kickerRect.top + kickerRect.height / 2)) / rect.height, 0, 1) : 0.34;
+      const titleSample = sampleGradAt(grad, titleY);
+      const kickerSample = sampleGradAt(grad, kickerY);
+      const titleFg = (item.title && parseCssColor(cs(item.title).color)) || { r: 255, g: 255, b: 255, a: 1 };
+      const kickerFg = (item.kicker && parseCssColor(cs(item.kicker).color)) || { r: 227, g: 235, b: 230, a: 1 };
+      const titleR = crRgb(titleFg, blendRgb(titleSample, wallRgb));
+      const kickerR = crRgb(kickerFg, blendRgb(kickerSample, wallRgb));
+      const z = parseInt(cs(item.text).zIndex, 10) || 0;
+      const ok = hasContent && botSample.a >= 0.65 && topSample.a < botSample.a && titleR >= 4.5 && kickerR >= 4.5 && z >= 1;
+      return { ok, botA: botSample.a, titleR, kickerR, z, hasContent };
+    });
+    const minBotA = Math.min(...coverChecks.map((c) => c.botA));
+    const minTitleR = Math.min(...coverChecks.map((c) => c.titleR));
+    const minKickerR = Math.min(...coverChecks.map((c) => c.kickerR));
+    const minZ = Math.min(...coverChecks.map((c) => c.z));
+    const ok7 = coverChecks.every((c) => c.ok);
+    push(ok7,
+      '7. Cover text protected by bottom scrim on both cards (Step 4)',
+      '7. Màn tối từ đáy lên bảo vệ chữ trên cả hai ảnh bìa (Bước 4)',
+      'Worst of both covers: bottom scrim ' + Math.round(minBotA * 100) + '%, title contrast ' + minTitleR.toFixed(2) + ':1, kicker contrast ' + minKickerR.toFixed(2) + ':1, z-index ' + minZ + '. Need content: "", upward dark gradient (>= 65% at bottom, >= 4.50:1 at both text lines) on .cover::after and z-index >= 1 on .cover-text for both cards.',
+      'Thấp nhất giữa hai ảnh bìa: màn đáy ' + Math.round(minBotA * 100) + '%, tiêu đề ' + minTitleR.toFixed(2).replace('.', ',') + ':1, dòng tên phố ' + minKickerR.toFixed(2).replace('.', ',') + ':1, z-index ' + minZ + '. Cần content: "", dải tối đi từ đáy lên (đáy >= 65%, hai dòng chữ tại vị trí thật >= 4,50:1) ở .cover::after và z-index >= 1 ở .cover-text cho cả hai thẻ.'
+    );
+
+    /* 8. Steps 1-2: Theme-adapted accent buttons, touch height, and :focus-visible ring */
+    const lbBg = lightBtn ? parseCssColor(cs(lightBtn).backgroundColor) : null;
+    const lbFg = lightBtn ? parseCssColor(cs(lightBtn).color) : null;
+    const dbBg = darkBtn ? parseCssColor(cs(darkBtn).backgroundColor) : null;
+    const dbFg = darkBtn ? parseCssColor(cs(darkBtn).color) : null;
+    const lbR = lbBg && lbFg ? crRgb(lbFg, lbBg) : 0;
+    const dbR = dbBg && dbFg ? crRgb(dbFg, dbBg) : 0;
+    const lbVsCard = lbBg && lBg ? crRgb(lbBg, lBg) : 0;
+    const dbVsCard = dbBg && dBg ? crRgb(dbBg, dBg) : 0;
+    const lbLum = lbBg ? lumRgb(lbBg.r, lbBg.g, lbBg.b) : 0;
+    const dbLum = dbBg ? lumRgb(dbBg.r, dbBg.g, dbBg.b) : 0;
+    const lBtnH = lightBtn ? Math.round(lightBtn.getBoundingClientRect().height) : 0;
+    const dBtnH = darkBtn ? Math.round(darkBtn.getBoundingClientRect().height) : 0;
+    const minBtnH = Math.min(lBtnH, dBtnH);
+    const hasLightFocus = hasFocusVisibleRing(doc, lightBtn);
+    const hasDarkFocus = hasFocusVisibleRing(doc, darkBtn);
+    const ok8 = lbR >= 4.5 && dbR >= 4.5 && lbVsCard >= 3 && dbVsCard >= 3 && dbLum > lbLum && minBtnH >= 40 && hasLightFocus && hasDarkFocus;
+    push(ok8,
+      '8. Accent buttons adapted for light and dark with focus rings (Steps 1–2)',
+      '8. Nút hai nền đổi sáng tối, đủ cỡ chạm và có vòng chọn phím (Bước 1–2)',
+      'Measured light button ' + lbR.toFixed(2) + ':1 (vs card ' + lbVsCard.toFixed(2) + ':1, focus ring ' + (hasLightFocus ? 'yes' : 'missing') + '), dark button ' + dbR.toFixed(2) + ':1 (vs card ' + dbVsCard.toFixed(2) + ':1, focus ring ' + (hasDarkFocus ? 'yes' : 'missing') + '), min height ' + minBtnH + 'px. Need text >= 4.50:1, button-vs-card >= 3.00:1, dark button lighter than light button, height >= 40px, and :focus-visible outline on both. Edit .card-light .btn, .card-dark .btn, and their :focus-visible rules.',
+      'Đo được nút sáng ' + lbR.toFixed(2).replace('.', ',') + ':1 (với thẻ ' + lbVsCard.toFixed(2).replace('.', ',') + ':1, vòng focus ' + (hasLightFocus ? 'có' : 'thiếu') + '), nút tối ' + dbR.toFixed(2).replace('.', ',') + ':1 (với thẻ ' + dbVsCard.toFixed(2).replace('.', ',') + ':1, vòng focus ' + (hasDarkFocus ? 'có' : 'thiếu') + '), chiều cao nhỏ nhất ' + minBtnH + 'px. Cần chữ >= 4,50:1, nút so với thẻ >= 3,00:1, nút nền tối sáng hơn nút sáng, cao >= 40px và có vòng :focus-visible. Sửa ở .card-light .btn, .card-dark .btn và luật :focus-visible.'
+    );
+
+    return res;
+  }
+
+  function renderGradeResults() {
+    const sum = $('#cham-tom-tat');
+    const list = $('#cham-list');
+    if (!lastGradeResults) {
+      sum.className = 'ket';
+      sum.textContent = t('Paste your code and click Grade my code, or test with the model solution and ugly version buttons.', 'Dán mã của bạn rồi bấm Chấm bài, hoặc thử ngay bằng hai nút Dán lời giải mẫu và Dán bản xấu.');
+      list.innerHTML = '';
+      return;
+    }
+    const passed = lastGradeResults.filter((r) => r.ok).length;
+    const total = lastGradeResults.length;
+    sum.className = passed === total ? 'ket' : 'ket hong';
+    sum.textContent = passed === total
+      ? t('Passed ' + passed + ' / ' + total + ' contrast checks.', 'Đạt đủ ' + passed + ' / ' + total + ' tiêu chí tương phản.')
+      : t('Passed ' + passed + ' / ' + total + ' checks. Read the red items below to see what to fix.', 'Đạt ' + passed + ' / ' + total + ' tiêu chí. Xem các mục màu đỏ bên dưới để biết cần sửa dòng nào.');
+    list.innerHTML = lastGradeResults.map((r) => {
+      const badge = r.ok ? t('Pass', 'Đạt') : t('Fix', 'Cần sửa');
+      return '<div class="cham-row ' + (r.ok ? '' : 'truot') + '">'
+        + '<strong>[' + badge + '] ' + t(r.enTitle, r.viTitle) + '</strong>'
+        + t(r.enDetail, r.viDetail)
+        + '</div>';
+    }).join('');
+  }
+
+  function runGrade() {
+    const code = $('#ma-dan').value.trim();
+    if (!code) {
+      lastGradeResults = null;
+      renderGradeResults();
+      return;
+    }
+    const fr = $('#cham-frame');
+    fr.onload = () => {
+      try {
+        lastGradeResults = gradeDocument(fr.contentDocument, fr.contentWindow, code);
+      } catch {
+        lastGradeResults = [{
+          ok: false,
+          enTitle: 'Could not read iframe styles',
+          viTitle: 'Không đọc được kiểu trong khung chấm',
+          enDetail: 'Open this simulator over a local web server or on cuongthai.com so the browser allows reading computed styles.',
+          viDetail: 'Hãy mở trang mô phỏng qua máy chủ cục bộ hoặc trên cuongthai.com để trình duyệt cho phép đọc getComputedStyle.'
+        }];
+      }
+      renderGradeResults();
+    };
+    fr.srcdoc = prepSrcdoc(code);
+  }
+
+  $('#btn-cham').addEventListener('click', runGrade);
+  $('#btn-dan-mau').addEventListener('click', async () => {
+    const html = await fetchAsset('loi-giai.html');
+    if (html) {
+      $('#ma-dan').value = html;
+      runGrade();
+    }
+  });
+  $('#btn-dan-xau').addEventListener('click', async () => {
+    const html = await fetchAsset('xau.html');
+    if (html) {
+      $('#ma-dan').value = html;
+      runGrade();
+    }
+  });
+
+  $('#sl-chong').addEventListener('input', (e) => {
+    const v = +e.target.value;
+    $('#cham-frame').style.opacity = String(v / 100);
+    $('#so-chong').textContent = v + '%';
+  });
+  $('#btn-lat-chong').addEventListener('click', () => {
+    const sl = $('#sl-chong');
+    const next = +sl.value > 50 ? 0 : 100;
+    sl.value = String(next);
+    $('#cham-frame').style.opacity = String(next / 100);
+    $('#so-chong').textContent = next + '%';
+  });
+
+  async function initIframes() {
+    const xauHtml = await fetchAsset('xau.html');
+    const mauHtml = await fetchAsset('mau.html');
+    const xauFrame = $('#xau-frame');
+    xauFrame.addEventListener('load', wireUglyFrame);
+    if (xauHtml) {
+      xauFrame.srcdoc = prepSrcdoc(xauHtml);
+    } else {
+      xauFrame.src = 'ttg-1-5-tuong-phan/xau.html';
+    }
+    const mauFrame = $('#mau-frame');
+    if (mauHtml) {
+      mauFrame.srcdoc = prepSrcdoc(mauHtml);
+    } else {
+      mauFrame.src = 'ttg-1-5-tuong-phan/mau.html';
+    }
+  }
+
+  khiDoiTieng(() => {
+    renderPlayground();
+    renderBugList();
+    renderGradeResults();
+  });
+
+  renderPlayground();
+  renderGradeResults();
+  initIframes();
+})();
+</script>
+</body>
+</html>

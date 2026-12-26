@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ Đọc — Phiên bản giống máy làm</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f4f5fb;
+  color: #1e293b;
+  font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.top {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-weight: 700;
+  font-size: 17px;
+  color: #4f46e5;
+  text-decoration: none;
+}
+.top-nav {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+.top-nav a {
+  color: #64748b;
+  text-decoration: none;
+}
+.page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
+}
+.hero-shell {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.eyebrow-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6366f1;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.hero-shell h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.25;
+  margin: 0 auto 12px;
+  max-width: 24ch;
+  color: #0f172a;
+}
+.lead {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0 auto 22px;
+  max-width: 58ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.35);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border: 2px solid #6366f1;
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+.stat-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+}
+.stat-box strong {
+  display: block;
+  font-size: 20px;
+  color: #4f46e5;
+}
+.stat-box span {
+  font-size: 12px;
+  color: #64748b;
+}
+.preview-box {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 24px 48px -6px rgba(15, 23, 42, 0.28);
+}
+.book-meta {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 2px;
+}
+.book-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.quote-inner {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #334155;
+}
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.progress-fill {
+  width: 67%;
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.feature-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+}
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eef2ff, #f3e8ff);
+  color: #6366f1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.feature-card h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+.feature-card p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .stats-row,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#dau">Sổ Đọc</a>
+  <nav class="top-nav" aria-label="Điều hướng chính">
+    <a href="#tinh-nang">Cách ghi chép</a>
+    <a href="#thu">Tủ sách mẫu</a>
+  </nav>
+</header>
+
+<main class="page" id="dau">
+  <section class="hero-shell">
+    <span class="eyebrow-pill" data-loi="1">NỀN TẢNG ĐỌC SÁCH THẾ HỆ MỚI</span>
+    <h1>Ghi lại điều đáng nhớ sau mỗi chương sách.</h1>
+    <p class="lead">Một cuốn sổ mạng gọn nhẹ cho người đọc chậm. Lưu đoạn trích, ghi vài dòng suy nghĩ, và mở lại đúng trang bạn dừng lần trước.</p>
+    <div class="actions">
+      <a class="btn-primary" href="#thu" data-loi="2">Mở cuốn sổ đầu tiên</a>
+      <a class="btn-secondary" href="#tinh-nang" data-loi="3">Xem cách ghi chép →</a>
+    </div>
+
+    <div class="stats-row" data-loi="4">
+      <div class="stat-box"><strong>12.000+</strong><span>Người đọc</span></div>
+      <div class="stat-box"><strong>99,8 %</strong><span>Hài lòng</span></div>
+      <div class="stat-box"><strong>24/7</strong><span>Đồng bộ</span></div>
+    </div>
+
+    <aside class="preview-box" id="thu" data-loi="5" aria-label="Tờ ghi chú sách mẫu">
+      <p class="book-meta">Đang đọc · Lâm Thảo</p>
+      <p class="book-title">Những cánh cửa khó mở</p>
+      <blockquote class="quote-inner" data-loi="6">“Khi một cánh cửa cần dán chữ Kéo, lỗi không nằm ở người mở.”</blockquote>
+      <div class="progress-row">
+        <span>Đã đọc 4 trên 6 chương</span>
+        <strong>67 %</strong>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="features-grid" id="tinh-nang" data-loi="7" aria-label="Ba điểm chính của Sổ Đọc">
+    <article class="feature-card">
+      <span class="icon-circle" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+      </span>
+      <h2>Một tờ cho mỗi cuốn</h2>
+      <p>Mọi đoạn trích, số trang và ghi chú riêng nằm liền trên một trang. Khi cần tìm lại một ý cũ, bạn mở đúng cuốn đó là thấy.</p>
+    </article>
+    <article class="feature-card">
+      <span class="icon-circle" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>
+      </span>
+      <h2>Ghi chú không đứt mạch đọc</h2>
+      <p>Chữ thoáng trên nền giấy ấm ở cả sáng lẫn tối. Bạn gõ vài dòng ngay lúc gấp sách rồi quay lại trang sau không bị xao nhãng.</p>
+    </article>
+    <article class="feature-card">
+      <span class="icon-circle" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <h2>Quay lại đúng trang đang dở</h2>
+      <p>Mỗi cuốn giữ sẵn số chương đã xong và đoạn trích gần nhất. Hôm sau mở lên, bạn biết ngay mình dừng ở đâu.</p>
+    </article>
+  </section>
+</main>
+</body>
+</html>

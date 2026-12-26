@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi đọc sách kỹ thuật cuối tuần</title>
+<style>
+:root {
+  --bg: #f4f2ec;
+  --surface: #ffffff;
+  --ink: #171a18;
+  --ink-soft: #3d4440;
+  --ink-muted: #5c6560;
+  --line: #d4d3cb;
+  --accent: #0f6650;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6f2ee;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 20px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+.sheet {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px 32px;
+}
+
+.site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.seat-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #c63d28;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 32px;
+  align-items: start;
+}
+
+.content {
+  min-width: 0;
+}
+
+.hero-block {
+  display: grid;
+  gap: 4px;
+}
+
+.event-meta {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.event-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.event-lead {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.detail-list {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: #f0efe9;
+  border: 1px solid #c9c8be;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.detail-row {
+  display: grid;
+  gap: 2px;
+}
+
+.detail-label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.detail-value {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.action-group {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-secondary {
+  background: #1c5ea8;
+  color: #ffffff;
+}
+
+.event-note {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  display: block;
+  color: var(--line);
+}
+
+@media (max-width: 780px) {
+  .sheet {
+    padding: 20px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .art {
+    max-width: 190px;
+    margin: 0 auto;
+  }
+}
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="site-bar">
+      <span class="site-name">Câu lạc bộ Đọc Sách Bách Khoa</span>
+      <span class="seat-count" data-loi="1">Còn 6 trên 24 chỗ</span>
+    </header>
+
+    <div class="layout">
+      <div class="content">
+        <div class="hero-block">
+          <p class="event-meta" data-loi="2">Thứ Bảy, 14 tháng 11 · 09:00 – 11:30 · Phòng 304, Thư viện Tạ Quang Bửu</p>
+          <h1 class="event-title" data-loi="3">Đọc hết một cuốn sách kỹ thuật mà không bỏ giữa chừng</h1>
+          <p class="event-lead" data-loi="4">Hai tiếng rưỡi cùng nhau mở thẳng cuốn sách bạn đang kẹt, tách phần cốt lõi khỏi phần tra cứu và chốt lịch đọc bốn tuần tới.</p>
+        </div>
+
+        <dl class="detail-list" data-loi="5">
+          <div class="detail-row">
+            <dt class="detail-label">Người dẫn</dt>
+            <dd class="detail-value">Trần Minh Quân (K65, nhóm dịch tài liệu hệ thống)</dd>
+          </div>
+          <div class="detail-row">
+            <dt class="detail-label">Chuẩn bị</dt>
+            <dd class="detail-value">Mang cuốn sách bạn từng dừng ở chương hai và một cây bút chì</dd>
+          </div>
+          <div class="detail-row">
+            <dt class="detail-label">Lệ phí</dt>
+            <dd class="detail-value">Miễn phí</dd>
+          </div>
+          <div class="detail-row">
+            <dt class="detail-label">Chỗ ngồi</dt>
+            <dd class="detail-value">Đã đăng ký 18 trên 24 người (75%), còn 6 chỗ</dd>
+          </div>
+        </dl>
+
+        <div class="action-group">
+          <div class="actions">
+            <button type="button" class="btn-primary">Giữ một chỗ</button>
+            <a href="#danh-sach" class="btn-secondary" data-loi="6">Xem sách gợi ý</a>
+          </div>
+          <p class="event-note" data-loi="7">Nếu bận đột xuất, bạn nhắn trước 24 giờ để nhường chỗ cho người trong danh sách chờ.</p>
+        </div>
+      </div>
+
+      <svg class="art" viewBox="0 0 232 280" fill="none" aria-hidden="true">
+        <rect x="28" y="24" width="176" height="232" rx="10" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="56" y1="24" x2="56" y2="256" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="78" y="64" width="96" height="10" rx="3" fill="currentColor"/>
+        <rect x="78" y="84" width="68" height="8" rx="3" fill="currentColor" opacity="0.55"/>
+        <line x1="78" y1="126" x2="174" y2="126" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="78" y1="146" x2="162" y2="146" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="78" y1="166" x2="148" y2="166" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M158 24v46l12-9 12 9V24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <circle cx="116" cy="212" r="18" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M116 202v10l7 5" stroke="var(--ink-muted)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

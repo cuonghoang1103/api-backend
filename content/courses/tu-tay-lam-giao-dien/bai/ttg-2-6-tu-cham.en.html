@@ -1,0 +1,636 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.6</span>
+<h2>Grading yourself by overlaying screenshots</h2>
+<p class="lead">By the end of this lesson, you will have a single standalone HTML file typed by hand to overlay your screenshot over a reference, inspect shifts with difference blending, measure match percentage on Canvas with noise filtering, and log your score across rounds.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/mau.html" target="_blank" rel="noopener">model grading bench</a>, switch through the rounds, and guess these three questions by eye. Write your guesses down so we can compare them at the end.</p>
+<ol>
+  <li>What width-to-height ratio do both frames lock to, and how much tighter is the inner frame corner radius than the outer white panel radius?</li>
+  <li>What minimum height do toolbar buttons keep in pixels, and what top-layer opacity does difference mode use?</li>
+  <li>What corner radius does each triage row use in pixels, and how thick is each scorecard bar in pixels?</li>
+</ol>
+
+<h3>Breaking the workbench into four layers</h3>
+<p>The page is just four layers stacked in order, with each layer owning one clear job:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Overlay frame</span><span class="lz-d">Locks both captures into one box so shifts show up right away.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Controls and difference blend</span><span class="lz-d">Switches cleanly between fade overlay and difference mode with comfortable buttons.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Canvas diff and noise filter</span><span class="lz-d">Checks every pixel to highlight layout errors while filtering out tiny color noise.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Triage and round scorecard</span><span class="lz-d">Separates real fixes from harmless noise and logs progress across rounds.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save a local copy. It already provides the HTML skeleton, light and dark color tokens, three built-in sample rounds, and button listeners. For a refresher on events, skim <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">DOM and events</a>.</p>
+
+<h3>Step 1: lock the frame ratio and stack both screenshots</h3>
+<p>In the starter file, both screenshots stack vertically, making direct comparison hard. After this step, both frames sit side by side and the two images overlap at one origin like pinning two tracing sheets onto a light table. The <code>inset</code> shorthand pins all four edges at once.</p>
+<div class="callout"><p><strong>Borrow now, study later in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid" target="_blank" rel="noopener">Web Foundations Lesson 3.4 (CSS Grid)</a>:</strong> the <code>grid-template-columns</code> line pairs <code>minmax</code> with <code>min</code> so two columns stack cleanly on phones. That line is already filled in below.</p></div>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-1.webp" width="1120" height="960" loading="lazy" alt="Left frame now overlays both same-ratio screenshots with faint double edges while the right Canvas frame is still blank"></p>
+<p><strong>Try it first</strong> for about 8 minutes below the comment in the <code>style</code> tag. Lock the proportions and corner radius of <code>.overlay-frame</code> with <code>aspect-ratio</code> and <code>border-radius</code>, stack both <code>.shot</code> images using <code>position</code>, <code>inset</code>, and <code>object-fit</code>, and fade the top shot with <code>opacity</code>.</p>
+<pre><code>.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.overlay-frame {
+  position: relative;
+  aspect-ratio: ___;
+  overflow: hidden;
+  border-radius: ___;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.shot {
+  position: ___;
+  inset: ___;
+  width: 100%;
+  height: 100%;
+  object-fit: ___;
+  display: block;
+}
+
+.shot-mine {
+  opacity: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> both screenshots overlap inside one crisp box on the left, revealing ghosted double edges along the cover bottom and primary button.</p>
+<details><summary>Hint 1: a question back</summary><p>If two images need to share one top-left origin without stretching either one, how should the inner images position and fit inside the box?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the screenshot's natural dimensions to pick the frame ratio, with corners tighter than the outer white panel. Anchor both images to all four edges, choose the fit mode that never crops any part of the shot, and lower the top layer's opacity so both images stay visible.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>16 / 9</code>, <code>10px</code>, <code>absolute</code>, <code>0</code>, <code>contain</code>, and <code>0.5</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.overlay-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.shot-mine {
+  opacity: 0.5;
+}</code></pre><p>Locking one shared aspect ratio with <code>object-fit: contain</code> ensures every double edge reflects a genuine layout offset.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>aspect-ratio</code> to <code>4 / 3</code>. The overlay frame grows a third taller (on desktop, from about 281 px to 374 px) and reveals two very pale gray bands above and below the shot. Change it back when done.</p>
+
+<h3>Step 2: reveal small shifts with color-subtraction blending</h3>
+<p>A faded overlay easily hides shifts of a few pixels. After this step, color-subtraction blending subtracts one image from the other: identical pixels turn pure black, while shifted edges glow like chalk on a blackboard. The top toolbar also becomes tall, steady, and clear about which buttons are active.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-2.webp" width="1120" height="930" loading="lazy" alt="Top controls now form a tidy row with dark teal active buttons while the left overlay turns black on matching pixels and glows on shifted edges"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Set <code>opacity</code> and <code>mix-blend-mode</code> on <code>.overlay-frame.is-diff .shot-mine</code>, give <code>.btn</code> a touch-ready <code>min-height</code>, and style pressed buttons with <code>background</code>, <code>border-color</code>, and <code>color</code>.</p>
+<pre><code>.overlay-frame.is-diff .shot-mine {
+  opacity: ___;
+  mix-blend-mode: ___;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.btn {
+  min-height: ___;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn[aria-pressed="true"] {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: 600;
+}</code></pre>
+<p><strong>You got it when:</strong> matching regions on the left turn pure black so shifted outlines shine clearly, and the active Round 1 and Difference buttons fill with solid teal.</p>
+<details><summary>Hint 1: a question back</summary><p>If two identical colors must subtract down to zero, how much of its color should the top layer contribute?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about how solid the top layer needs to be for exact subtraction, pick the color-subtraction blend mode, size buttons for touch targets, and highlight pressed buttons with the page's accent tokens.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>1</code>, <code>difference</code>, <code>44px</code>, <code>var(--accent)</code>, and <code>var(--on-accent)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.overlay-frame.is-diff .shot-mine {
+  opacity: 1;
+  mix-blend-mode: difference;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}</code></pre><p>Difference blend mode at full opacity subtracts matching RGB channels straight to zero, and a 44 px minimum height keeps every button easy to tap.</p></details>
+<p><strong>Now break it on purpose:</strong> lower <code>opacity</code> in difference mode to <code>0.5</code>. The pure black backdrop turns flat gray and swallows subtle edges. Restore the original value when done.</p>
+
+<h3>Step 3: build the Canvas pixel comparison</h3>
+<p>Your eyes can spot drift in difference mode, yet you still lack a match percentage. After this step, the right frame mirrors the left frame, and a Canvas function stamps both images onto hidden scratch buffers and checks them like squares on graph paper.</p>
+<div class="callout"><p><strong>Borrow now, study later in Lesson 7.1:</strong> <code>willReadFrequently: true</code> hints to the browser to read Canvas pixels faster, and that line is already filled in below.</p></div>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-3.webp" width="1120" height="920" loading="lazy" alt="Right Canvas frame now matches the left frame and highlights the whole card surface plus shifted elements in coral because noise filtering is not wired yet"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Add the <code>.diff-frame</code> CSS below Step 2 in the <code>style</code> tag with matching <code>aspect-ratio</code> and <code>border-radius</code>, then finish <code>compareToCanvas</code> at the bottom of the <code>script</code> tag: draw each image onto its buffer, read out the raw pixel array, advance the loop by one pixel's channels, take the magnitude of each channel gap, compare it against the threshold argument, and write the output image back to the Canvas.</p>
+<pre><code>.diff-frame {
+  aspect-ratio: ___;
+  overflow: hidden;
+  border-radius: ___;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+#diffCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}</code></pre>
+<pre><code>function compareToCanvas(refImg, mineImg, tolerance) {
+  const w = diffCanvas.width;
+  const h = diffCanvas.height;
+  const bufA = document.createElement('canvas');
+  const bufB = document.createElement('canvas');
+  bufA.width = bufB.width = w;
+  bufA.height = bufB.height = h;
+
+  const ctxA = bufA.getContext('2d', { willReadFrequently: true });
+  const ctxB = bufB.getContext('2d', { willReadFrequently: true });
+  ctxA.___(refImg, 0, 0, w, h);
+  ctxB.___(mineImg, 0, 0, w, h);
+
+  const a = ctxA.___(0, 0, w, h).data;
+  const b = ctxB.___(0, 0, w, h).data;
+  const out = diffCtx.createImageData(w, h);
+  let changed = 0;
+
+  for (let i = 0; i &lt; a.length; i += ___) {
+    const delta = Math.max(
+      Math.___(a[i] - b[i]),
+      Math.___(a[i + 1] - b[i + 1]),
+      Math.___(a[i + 2] - b[i + 2])
+    );
+    if (delta &gt; ___) {
+      changed++;
+      out.data[i] = 217;
+      out.data[i + 1] = 72;
+      out.data[i + 2] = 38;
+      out.data[i + 3] = 255;
+    } else {
+      const gray = Math.round(a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114);
+      out.data[i] = gray;
+      out.data[i + 1] = gray;
+      out.data[i + 2] = gray;
+      out.data[i + 3] = 68;
+    }
+  }
+
+  diffCtx.___(out, 0, 0);
+  const total = w * h;
+  return { matchPct: ((total - changed) / total) * 100, changed, total };
+}</code></pre>
+<p><strong>You got it when:</strong> the right box paints a coral diff map with a live percentage below. Notice that the entire white card face also turns bright coral even though it did not move, setting up Step 4.</p>
+<details><summary>Hint 1: a question back</summary><p>Which color channels make up one pixel in a Canvas array, and do we need a signed difference or only the gap size?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Reuse the overlay frame ratio and radius. Canvas 2D provides three methods to draw an image, read its pixel array, and write pixels back; each pixel stores red, green, blue, and alpha, so take the absolute channel difference and compare it against the function's threshold parameter.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>16 / 9</code>, <code>10px</code>, <code>drawImage</code>, <code>getImageData</code>, <code>4</code>, <code>abs</code>, <code>tolerance</code>, and <code>putImageData</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.diff-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+#diffCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}</code></pre><pre><code>function compareToCanvas(refImg, mineImg, tolerance) {
+  const w = diffCanvas.width;
+  const h = diffCanvas.height;
+  const bufA = document.createElement('canvas');
+  const bufB = document.createElement('canvas');
+  bufA.width = bufB.width = w;
+  bufA.height = bufB.height = h;
+
+  const ctxA = bufA.getContext('2d', { willReadFrequently: true });
+  const ctxB = bufB.getContext('2d', { willReadFrequently: true });
+  ctxA.drawImage(refImg, 0, 0, w, h);
+  ctxB.drawImage(mineImg, 0, 0, w, h);
+
+  const a = ctxA.getImageData(0, 0, w, h).data;
+  const b = ctxB.getImageData(0, 0, w, h).data;
+  const out = diffCtx.createImageData(w, h);
+  let changed = 0;
+
+  for (let i = 0; i &lt; a.length; i += 4) {
+    const delta = Math.max(
+      Math.abs(a[i] - b[i]),
+      Math.abs(a[i + 1] - b[i + 1]),
+      Math.abs(a[i + 2] - b[i + 2])
+    );
+    if (delta &gt; tolerance) {
+      changed++;
+      out.data[i] = 217;
+      out.data[i + 1] = 72;
+      out.data[i + 2] = 38;
+      out.data[i + 3] = 255;
+    } else {
+      const gray = Math.round(a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114);
+      out.data[i] = gray;
+      out.data[i + 1] = gray;
+      out.data[i + 2] = gray;
+      out.data[i + 3] = 68;
+    }
+  }
+
+  diffCtx.putImageData(out, 0, 0);
+  const total = w * h;
+  return { matchPct: ((total - changed) / total) * 100, changed, total };
+}</code></pre><p>Calling <code>drawImage</code> stamps each image, <code>getImageData</code> returns four RGBA bytes per pixel so the loop steps by four, and <code>putImageData</code> paints the diff map back.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>i += 4</code> to <code>i += 1</code>. The coral areas nearly vanish and the map turns pale gray because every channel gets overwritten with the same byte, while the Round 1 match score drops below zero. Restore <code>i += 4</code>.</p>
+
+<h3>Step 4: ignore subpixel noise and separate real fixes</h3>
+<p>In Step 3, even a tiny color tint triggers coral, like docking an essay because the paper is slightly off-white. After this step, reading the tolerance slider drops slight tint shifts and faint text fringes (stronger text-edge differences still show), while the triage list separates Fix items from Ignore items.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-4.webp" width="1120" height="1000" loading="lazy" alt="Canvas diff map is now clean across the card face, showing coral only on shifted elements, while triage items below display terracotta Fix and teal Ignore badges"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Add the CSS below Step 3 in the <code>style</code> tag to set <code>border-radius</code> on <code>.triage-item</code> and choose <code>background</code> and <code>color</code> for both badges. Then paste the JS below <code>compareToCanvas</code> in the <code>script</code> tag: parse the slider text as a base-ten integer, add a safety fallback next to <code>Number.isNaN</code> (checks for non-numbers), and inside <code>formatSummary</code> read the match-percentage field from <code>res</code> and compare <code>tol</code> against <code>0</code>.</p>
+<pre><code>.triage-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.triage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: ___;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+.badge-fix {
+  background: ___;
+  color: ___;
+}
+
+.badge-skip {
+  background: ___;
+  color: ___;
+}</code></pre>
+<pre><code>function getTolerance() {
+  const v = ___(tolInput.value, 10);
+  return Number.isNaN(v) ? ___ : v;
+}
+
+function formatSummary(res, tol) {
+  const pct = res.___.toFixed(1).replace('.', ',');
+  const px = res.changed.toLocaleString('vi-VN');
+  return tol ___ 0
+    ? `Khớp ${pct}% · ${px} điểm ảnh lệch (đã lọc nhiễu)`
+    : `Khớp ${pct}% · ${px} điểm ảnh lệch (chưa lọc nhiễu)`;
+}</code></pre>
+<p><strong>You got it when:</strong> the red wash across the white card face clears out, leaving coral bands strictly on shifted elements while terracotta Fix pills separate from teal Ignore pills below.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do we check <code>Number.isNaN(v)</code> instead of using a logical-OR fallback when someone drags the slider to zero?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep inner item corners tighter than the outer white panel and separate the two badge groups with two clearly different semantic tones. Parse the slider text as a base-ten integer with a safety fallback (the starting level comes from its HTML <code>value</code> attribute); in <code>formatSummary</code>, check which percentage field Step 3 returns on <code>res</code> and test whether <code>tol</code> is positive.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>8px</code>, <code>var(--warn-bg)</code> with <code>var(--warn)</code>, <code>var(--ok-bg)</code> with <code>var(--accent)</code>, <code>parseInt</code>, <code>24</code>, <code>matchPct</code>, and <code>&gt;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.triage-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.triage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 14px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+.badge-fix {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge-skip {
+  background: var(--ok-bg);
+  color: var(--accent);
+}</code></pre><pre><code>function getTolerance() {
+  const v = parseInt(tolInput.value, 10);
+  return Number.isNaN(v) ? 24 : v;
+}
+
+function formatSummary(res, tol) {
+  const pct = res.matchPct.toFixed(1).replace('.', ',');
+  const px = res.changed.toLocaleString('vi-VN');
+  return tol &gt; 0
+    ? `Khớp ${pct}% · ${px} điểm ảnh lệch (đã lọc nhiễu)`
+    : `Khớp ${pct}% · ${px} điểm ảnh lệch (chưa lọc nhiễu)`;
+}</code></pre><p>The starting level comes from <code>value="24"</code> in the HTML; checking <code>Number.isNaN</code> is a safety net that also lets you drag tolerance down to zero without snapping back to 24 like <code>||</code> would.</p></details>
+<p><strong>Now break it on purpose:</strong> drag the noise filter down to <code>0</code> and pick Round 3. Even with layout fixed, the card face flares red from a tiny tint gap. Slide it back up to clear the noise.</p>
+
+<h3>Step 5: finish the round scorecard</h3>
+<p>Fixing a screen without logging scores makes it easy to repeat the same slips next week. After this final step, the bottom-right list becomes a crisp lap log: percentages line up vertically using equal-width digits (called tabular numerals), progress bars grow with each round, and the Save button appends new scores live.</p>
+<div class="callout"><p><strong>Borrow now, study later in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid" target="_blank" rel="noopener">Web Foundations Lesson 3.4 (CSS Grid)</a>:</strong> <code>1fr auto</code> gives the label column the remaining space, and <code>1 / -1</code> spans the track from the first grid line to the last. Both lines are already filled in below.</p></div>
+<p><img src="/tai-lieu/ttg/ttg-2-6-tu-cham/buoc-5.webp" width="1120" height="1000" loading="lazy" alt="Completed round scorecard with right-aligned tabular percentages, growing teal progress bars on visible tracks, and a full-width Save button"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Add the CSS below Step 4 in the <code>style</code> tag to align <code>.round-score</code> with <code>font-variant-numeric</code> and <code>text-align</code>, set <code>height</code> on <code>.round-bar</code>, and set <code>display</code> on <code>.round-fill</code>. Then paste <code>appendRoundRow</code> below <code>formatSummary</code> in the <code>script</code> tag to create each element, assign its class name, set the fill's inline width, and attach child nodes to the track and list.</p>
+<pre><code>.round-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.round-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  align-items: center;
+}
+
+.round-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.round-score {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: ___;
+  text-align: ___;
+  color: var(--accent);
+}
+
+.round-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: ___;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.round-fill {
+  display: ___;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.save-btn {
+  width: 100%;
+}</code></pre>
+<pre><code>function appendRoundRow(matchPct) {
+  const n = roundList.children.length + 1;
+  const pct = Math.max(0, Math.min(100, matchPct));
+  const li = document.___('li');
+  li.___ = 'round-row';
+  const name = document.___('span');
+  name.___ = 'round-name';
+  name.textContent = `Vòng ${n} · Bản vừa chấm`;
+  const score = document.___('span');
+  score.___ = 'round-score';
+  score.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+  const bar = document.___('span');
+  bar.___ = 'round-bar';
+  const fill = document.___('span');
+  fill.___ = 'round-fill';
+  ___ = `${pct.toFixed(1)}%`;
+  bar.___(fill);
+  li.append(name, score, bar);
+  roundList.___(li);
+}</code></pre>
+<p><strong>You got it when:</strong> all three scores align down the right edge, teal bars on visible tracks grow across rounds, and clicking Save appends Round 4 right below.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does the inner fill <code>span</code> collapse to zero width unless we change its default display type?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Align fixed-width digits along one edge, size the slim track so it reads clearly, and change the inner fill display so it accepts percentage width. In JS, call the element-creation method on <code>document</code>, assign each node's class property, set the inline width on <code>fill</code>, and attach each child node to the track and list.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>tabular-nums</code>, <code>right</code>, <code>7px</code>, <code>block</code>, <code>createElement</code>, <code>className</code>, <code>fill.style.width</code>, and <code>appendChild</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>.round-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.round-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  align-items: center;
+}
+
+.round-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.round-score {
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--accent);
+}
+
+.round-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.round-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.save-btn {
+  width: 100%;
+}</code></pre><pre><code>function appendRoundRow(matchPct) {
+  const n = roundList.children.length + 1;
+  const pct = Math.max(0, Math.min(100, matchPct));
+  const li = document.createElement('li');
+  li.className = 'round-row';
+  const name = document.createElement('span');
+  name.className = 'round-name';
+  name.textContent = `Vòng ${n} · Bản vừa chấm`;
+  const score = document.createElement('span');
+  score.className = 'round-score';
+  score.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+  const bar = document.createElement('span');
+  bar.className = 'round-bar';
+  const fill = document.createElement('span');
+  fill.className = 'round-fill';
+  fill.style.width = `${pct.toFixed(1)}%`;
+  bar.appendChild(fill);
+  li.append(name, score, bar);
+  roundList.appendChild(li);
+}</code></pre><p>Using <code>createElement</code> and <code>textContent</code> keeps DOM updates safe, and logging each round proves real progress.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>display</code> on <code>.round-fill</code> to <code>inline</code>. The teal fill vanishes because an inline <code>span</code> ignores width. Change it back to <code>block</code> when done.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Interactive lab: pull parameters, hunt bugs, and self-grade</span><span class="lc-sub">Drag noise tolerance and switch rounds to watch the diff map react, plus tune opacity, radii, and button height live.</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-2-6-tu-cham.html?lang=en" target="_blank" rel="noopener">Open simulator</a>
+</div>
+<p>Check your three opening guesses against the real numbers. Question 1: both frames lock to 16 / 9, and the 10 px frame radius sits 4 px tighter than the 14 px outer white panel. Question 2: buttons keep a 44 px minimum height, and difference mode keeps the top layer at 100% opacity (<code>opacity: 1</code>). Question 3: each triage row uses an 8 px corner radius, and each scorecard bar is 7 px tall.</p>
+<table>
+  <thead><tr><th>Part</th><th>Value</th><th>Why this value</th></tr></thead>
+  <tbody>
+    <tr><td>Overlay &amp; Canvas frames</td><td><code>16 / 9</code>, <code>640 × 360</code></td><td>Matches widescreen captures while staying fast to diff live.</td></tr>
+    <tr><td>Panel, frame, item radii</td><td><code>14px</code>, <code>10px</code>, <code>8px</code></td><td>Frames sit 17 px inside a 14 px panel, so corners are not concentric; stepping down to 10 px and 8 px is a visual choice.</td></tr>
+    <tr><td>Difference blend</td><td><code>opacity: 1</code>, <code>difference</code></td><td>Identical pixels subtract to pure black so small offsets shine.</td></tr>
+    <tr><td>Noise tolerance</td><td><code>24 / 255</code></td><td>Drops slight tint noise and faint text fringes while keeping layout errors; strong text-edge differences still show.</td></tr>
+    <tr><td>Controls &amp; score bars</td><td><code>44px</code> button, <code>7px</code> bar</td><td>Touch-friendly targets paired with bars thick enough to scan quickly.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">A 640 x 360 capture holds 230,400 pixels, which is 921,600 bytes in an RGBA array.
+Shortening a 404 px cover by 20 px leaves an 8,080-pixel band mismatched, or 3.51% of the frame.
+A 1 px anti-aliasing outline around a 132 x 36 px button is only 336 pixels, or 0.15% of the frame.
+Card tint #fafaf7 against #ffffff differs by only 8 out of 255 in the blue channel, so a tolerance of 24 filters it out cleanly.
+Primary text on light surface (#1b211e on #ffffff): 16.37:1, meets AA.
+Secondary text on light surface (#525c56 on #ffffff): 6.94:1, meets AA.
+Active button text in light mode (#ffffff on #0f6e56): 6.20:1, meets AA.
+Fix badge text in light mode (#a6371b on #fbeae4): 5.65:1, meets AA.
+Primary text on dark surface (#eaedea on #1b2124): 13.80:1, meets AA.
+Secondary text on dark surface (#a2aca6 on #1b2124): 6.97:1, meets AA.
+Active button text in dark mode (#10241d on #6fd0ae): 8.75:1, meets AA.
+Fix badge text in dark mode (#f49981 on #3f231b): 6.62:1, meets AA.</div></details>
+
+<p>To grade your own builds, open DevTools device mode at one fixed width (such as 1280 px) and 100% zoom, and capture both the reference and your page. Load them using the reference and attempt upload buttons; the Canvas scales both images to 640 × 360 before comparing every pixel.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: capturing screenshots at different viewport widths or zoom levels.</strong> Every block drifts progressively right and down. Lock one exact width in DevTools at 100% zoom before every capture, as in Lesson 0.1.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: chasing a 100% pixel-identical match.</strong> Font anti-aliasing differs across machines, so keep tolerance around 24, ignore leftover text fringes, and stop once layout aligns; automated checks come in Lesson 10.5.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/xau.html" target="_blank" rel="noopener">ugly version</a> (or play in section 2 of the simulator) and hunt all 7 bugs in 5 minutes before checking the answers.</p>
+<details><summary>Open after you have hunted: answers to all 7 bugs</summary><ol>
+  <li>The overlay drops its ratio lock, stretches with <code>object-fit: fill</code>, and lowers <code>opacity</code> to 0.45 so matches turn muddy gray.</li>
+  <li>Toolbar buttons shrink to 26 px with cramped gaps, and active buttons barely separate from inactive ones.</li>
+  <li>Canvas runs at zero tolerance so tint noise floods the card red, with a heavy shadow and mismatched radius.</li>
+  <li>The diff summary uses low-contrast gray below AA and presses right against the frame edge.</li>
+  <li>The triage card adds a heavy drop shadow and paints both Fix and Ignore badges the same gray so they blend together.</li>
+  <li>Scores sit inline after round names of different lengths instead of lining up in a column (and lack <code>tabular-nums</code>), while bars shrink to 3 px with no track.</li>
+  <li>The Save button removes focus outlines, uses clashing red and blue colors, and sits flush against the list above.</li>
+</ol></details>
+
+<h3>Grade your own file</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-2-6-tu-cham.html?lang=en" target="_blank" rel="noopener">interactive simulator</a>, paste your full HTML file into section 3 to measure all 8 checks, and overlay it on the model. Open the <a href="/tai-lieu/ttg/ttg-2-6-tu-cham/loi-giai.html" target="_blank" rel="noopener">model solution</a> only after passing.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (35 minutes, no AI) — make this workbench yours</strong></p>
+  <p>Keep the selectors, attributes, and function names the grader checks (<code>.panel</code>, <code>.overlay-frame</code>, <code>.is-diff</code>, <code>#imgRef</code>, <code>#imgMine</code>, <code>.shot-mine</code>, <code>.controls .btn</code>, <code>aria-pressed</code>, <code>.diff-frame</code>, <code>#diffCanvas</code>, <code>.badge-fix</code>, <code>.badge-skip</code>, <code>.triage-item</code>, <code>.round-score</code>, <code>.round-bar</code>, <code>.round-fill</code>, <code>#diffSummary</code>, <code>compareToCanvas</code>, <code>getTolerance</code>, <code>formatSummary</code>, <code>appendRoundRow</code>), and customize at least three choices while still passing 8/8:</p>
+  <ul>
+    <li>Swap <code>--accent</code> (such as <code>#1d4ed8</code>) and the Canvas highlight color while keeping active buttons and <code>#diffSummary</code> at 4.5:1 contrast or higher.</li>
+    <li>Adjust the corner ladder: try <code>.panel</code> at <code>16px</code>, both frames at <code>12px</code>, and <code>.triage-item</code> at <code>10px</code>, or pick your own values as long as both frames stay above <code>0px</code> within 2 px of each other and <code>.triage-item</code> stays above <code>0px</code> and tighter than <code>.panel</code>.</li>
+    <li>Set buttons from <code>44px</code> upward (try <code>48px</code>) and score bars between <code>5px</code> and <code>14px</code> (try <code>10px</code>), then test two screenshots from an earlier lesson.</li>
+  </ul>
+  <p><strong>Done when:</strong> your custom file scores 8/8 in the simulator, has zero horizontal overflow at 390 px, and includes the three-line design journal below.</p>
+  <p>Write a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li>What did you choose to change?</li>
+    <li>Why did you make those choices?</li>
+    <li>What idea did you try and drop?</li>
+  </ol>
+  <p><em>Example:</em> (1) I switched the accent to deep navy, raised buttons to 48 px, and thickened the bars to 10 px. (2) To my eye, navy separates more cleanly from the coral diff map, and taller buttons feel steadier on phones. (3) I tried 16 px frame corners to match the outer panel, felt the frames looked too round against the screenshots, and stepped them back to 12 px.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real question:</strong> "How do you verify that your coded UI matches a design mockup without just eyeballing it?"</p>
+<p><strong>30-second spoken answer:</strong> "Early on I placed two windows side by side and missed four-to-eight-pixel shifts. Now I capture both at the same viewport width and 100 percent zoom, overlay them with CSS <code>mix-blend-mode: difference</code>, and run a small Canvas pixel-diff check I wrote myself. I apply a channel tolerance around 24 out of 255 to drop slight tint noise and faint fringes, ignore leftover font-smoothing edges by hand so I fix real spacing and alignment issues, and log each round to track measurable progress."</p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">mix-blend-mode: difference</span><span class="v">subtracts pixel colors between stacked layers so exact matches turn black.</span></div>
+  <div class="kv"><span class="k">getImageData</span><span class="v">Canvas method returning a flat four-byte RGBA array for every pixel.</span></div>
+  <div class="kv"><span class="k">tolerance threshold</span><span class="v">minimum channel gap required before a pixel counts as a mismatch.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">equal-width numeric digits that keep stacked percentages aligned vertically.</span></div>
+  <div class="kv"><span class="k">aspect-ratio</span><span class="v">CSS property locking a box's width-to-height proportion across viewports.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Capturing both screenshots at the same viewport width and locking one shared ratio makes overlays trustworthy.</li>
+  <li><code>mix-blend-mode: difference</code> at <code>opacity: 1</code> turns matching areas black so small edge shifts stand out.</li>
+  <li>A Canvas RGBA loop with a 24-of-255 tolerance keeps you focused on real layout fixes and tracks progress across rounds.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: CanvasRenderingContext2D.getImageData()</span><span class="lc-sub">Official documentation for RGBA pixel arrays on developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: mix-blend-mode</span><span class="lc-sub">Official documentation for CSS layer blend modes on developer.mozilla.org</span></span>
+</a>

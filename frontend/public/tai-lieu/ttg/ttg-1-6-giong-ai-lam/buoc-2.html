@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x900">
+<title>Sổ Đọc — Bước 2</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+:root {
+  --bg: #f6f3ec;
+  --surface: #fdfcf9;
+  --ink: #1b1916;
+  --muted: #5c564c;
+  --line: #ddd6c8;
+  --accent: #9a3b1c;
+  --accent-hover: #7d2e14;
+  --accent-ink: #fdfcf9;
+  --accent-soft: #f0e3da;
+  --shadow: 0 1px 2px rgba(27, 25, 22, 0.06);
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151412;
+    --surface: #1e1c19;
+    --ink: #f1ece2;
+    --muted: #aba396;
+    --line: #332f29;
+    --accent: #e07b55;
+    --accent-hover: #ea8e6b;
+    --accent-ink: #151412;
+    --accent-soft: #31251f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-sans);
+}
+.top {
+  width: calc(100% - 48px);
+  max-width: 992px;
+  margin: 0 auto;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.top-nav {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+.top-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.top-nav a:hover {
+  color: var(--ink);
+}
+.top-nav a:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Step 1: Page frame, focal split, and deliberate typography */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 44px 24px 52px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  max-width: 16ch;
+}
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 46ch;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Step 2: One grounded primary action and one stepped-back link */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+.btn-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.btn-primary:focus-visible,
+.btn-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#dau">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+      <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2.5z"/>
+    </svg>
+    <span>Sổ Đọc</span>
+  </a>
+  <nav class="top-nav" aria-label="Điều hướng chính">
+    <a href="#tinh-nang">Cách ghi chép</a>
+    <a href="#thu">Tủ sách mẫu</a>
+  </nav>
+</header>
+
+<main class="page" id="dau">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Ghi lại điều đáng nhớ sau mỗi chương sách.</h1>
+      <p class="lead">Một cuốn sổ mạng gọn nhẹ cho người đọc chậm. Lưu đoạn trích, ghi vài dòng suy nghĩ, và mở lại đúng trang bạn dừng lần trước.</p>
+      <div class="actions">
+        <a class="btn-primary" href="#thu">Mở cuốn sổ đầu tiên</a>
+        <a class="btn-link" href="#tinh-nang">Xem cách ghi chép →</a>
+      </div>
+    </div>
+
+    <aside class="preview" id="thu" aria-label="Tờ ghi chú sách mẫu">
+      <p class="book-meta">Đang đọc · Lâm Thảo</p>
+      <p class="book-title">Những cánh cửa khó mở</p>
+      <blockquote class="book-quote">“Khi một cánh cửa cần dán chữ Kéo, lỗi không nằm ở người mở.”</blockquote>
+      <div class="progress-row">
+        <span>Đã đọc 4 trên 6 chương</span>
+        <span class="progress-num">67 %</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ đọc cuốn sách mẫu">
+        <div class="progress-fill"></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="features" id="tinh-nang" aria-label="Ba điểm chính của Sổ Đọc">
+    <article class="feature">
+      <span class="feature-num">01</span>
+      <h2>Một tờ cho mỗi cuốn</h2>
+      <p>Mọi đoạn trích, số trang và ghi chú riêng nằm liền trên một trang. Khi cần tìm lại một ý cũ, bạn mở đúng cuốn đó là thấy.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-num">02</span>
+      <h2>Ghi chú không đứt mạch đọc</h2>
+      <p>Chữ thoáng trên nền giấy ấm ở cả sáng lẫn tối. Bạn gõ vài dòng ngay lúc gấp sách rồi quay lại trang sau không bị xao nhãng.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-num">03</span>
+      <h2>Quay lại đúng trang đang dở</h2>
+      <p>Mỗi cuốn giữ sẵn số chương đã xong và đoạn trích gần nhất. Hôm sau mở lên, bạn biết ngay mình dừng ở đâu.</p>
+    </article>
+  </section>
+</main>
+</body>
+</html>

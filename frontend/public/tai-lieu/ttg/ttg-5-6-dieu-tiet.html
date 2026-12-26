@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.6 — Điều tiết theo máy và giảm chuyển động</title>
+<meta name="tieu-de-en" content="5.6 — Adapting to the device: quality tiers and reduced motion">
+<meta name="tieu-de-vi" content="5.6 — Điều tiết theo máy và giảm chuyển động">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .mo-dau{margin-bottom:var(--s4)}
+  .nhom-dk{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start;margin-bottom:var(--s4)}
+  .nhom-dk .cot{display:grid;gap:var(--s2);align-content:start;min-width:0}
+  .nhom-dk select{width:100%;max-width:100%;min-width:0}
+  .nhan-nho{font-size:var(--c1);color:var(--phu);font-weight:600;margin:0}
+  .hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+  .hang-nut button{flex:0 1 auto}
+  .tach-duong{border-top:1px solid var(--ke);padding-top:var(--s4);margin-top:var(--s4)}
+  .san-choi{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+  .san-choi>*{min-width:0}
+
+  .cach-duoi{margin-bottom:var(--s4)}
+  .khung-xem{position:relative;height:216px;overflow:hidden;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);background:var(--nen)}
+  .thanh-dinh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:var(--c1);border-bottom:1px solid var(--ke)}
+  .thanh-dinh.mo-kinh{background:color-mix(in srgb,var(--mat) 72%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .thanh-dinh.nen-dac{background:var(--mat);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nhan-che-do{font-size:12px;font-family:var(--mono);padding:2px 8px;border-radius:999px;background:var(--ma);color:var(--chu)}
+  .noi-dung-cuon{padding:6px 14px;display:grid;transition:transform 260ms ease-out}
+  .dong-gia{height:40px;border-bottom:1px solid var(--ke);display:flex;align-items:center;justify-content:space-between;padding:0 2px;font-size:13px;color:var(--phu)}
+  .dong-gia:last-child{border-bottom:0}
+  .lop-hat{position:absolute;inset:42px 0 0 0;pointer-events:none;overflow:hidden}
+  .hat{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--nhan);opacity:.55;transition:transform 280ms ease-out}
+
+  /* 4-tier bar (flat underline indicator, no nested bordered boxes) */
+  .dai-nac{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-top:var(--s3)}
+  .o-nac{padding:8px 4px;border-bottom:2px solid var(--ke);text-align:center;font-size:13px;color:var(--phu)}
+  .o-nac.dang-chon{border-bottom-color:var(--nhan);color:var(--chu);font-weight:650}
+  .o-nac .san-khoa{display:block;font-size:12px;color:var(--canh);font-weight:600;margin-top:2px}
+
+  /* Telemetry KPIs and frame bars */
+  .chi-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--ke);margin-bottom:var(--s3)}
+  .chi-so .muc{min-width:0}
+  .chi-so .ten{font-size:13px;color:var(--phu)}
+  .chi-so .gia-tri{font-size:var(--c3);line-height:1.25}
+  .gia-tri.tot{color:var(--nhan)}
+  .gia-tri.canh{color:var(--canh)}
+  .gia-tri.chu-y{color:var(--vang)}
+
+  .bieu-do{position:relative;height:96px;display:flex;align-items:flex-end;gap:3px;padding:0;margin-top:20px;border-bottom:1px solid var(--ke);margin-bottom:var(--s2)}
+  .bieu-do.trong{align-items:center;justify-content:center;color:var(--phu);font-size:13px;text-align:center}
+  .cot-khung{flex:1;min-width:2px;border-radius:2px 2px 0 0;background:var(--nhan);transition:height 180ms ease-out}
+  .cot-khung.cham{background:var(--canh)}
+  .duong-nguong{position:absolute;left:0;right:0;border-top:1px dashed var(--canh);pointer-events:none}
+  .nhan-nguong{position:absolute;right:0;top:-19px;font-size:12px;font-family:var(--mono);color:var(--canh);background:var(--mat);padding:0 4px}
+  .dong-phan-vi{font-size:13px;color:var(--phu);margin-bottom:var(--s3);font-family:var(--mono)}
+
+  /* Reduced motion 3-column comparator */
+  .ba-cot{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start}
+  .cot-so{min-width:0;padding-top:var(--s3);border-top:1px solid var(--ke)}
+  .cot-so h3{margin:0 0 var(--s1);font-size:var(--c2)}
+  .san-rm{position:relative;height:112px;overflow:hidden;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);padding:12px 0;margin:var(--s2) 0}
+  .the-rm{padding:8px 0;font-size:13px}
+  .the-rm.an{opacity:0;pointer-events:none}
+  .the-rm.rm-bay{transition:transform 260ms ease-out,opacity 260ms ease-out}
+  .the-rm.rm-bay.an{transform:translateY(36px) scale(.94)}
+  .the-rm.rm-cat{transition:none}
+  .the-rm.rm-mo{transition:opacity 180ms ease-out}
+  .the-rm.rm-chuan{transition:transform 200ms ease-out,opacity 200ms ease-out}
+  .the-rm.rm-chuan.an{transform:translateY(16px)}
+  .cham-tai{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--ke);border-top-color:var(--nhan);vertical-align:-2px;margin-right:6px}
+  .cham-tai.quay{animation:quay-vong 750ms linear infinite}
+  .cham-tai.cham-nhip{border:0;background:var(--nhan)}
+  .cham-tai.nhip-mo{animation:nhip-mo 1.4s ease-in-out infinite}
+  @keyframes quay-vong{to{transform:rotate(360deg)}}
+  @keyframes nhip-mo{0%,100%{opacity:1}50%{opacity:.32}}
+  @media (prefers-reduced-motion:reduce){
+    .the-rm.rm-bay{transition-duration:260ms!important}
+    .the-rm.rm-chuan{transition-duration:200ms!important}
+    .the-rm.rm-mo{transition-duration:180ms!important}
+    .cham-tai.quay{animation-duration:750ms!important}
+    .cham-tai.nhip-mo{animation-duration:1.4s!important}
+  }
+  .thong-so-rm{font-size:13px;color:var(--phu);font-family:var(--mono);margin:0}
+
+  /* Challenge form */
+  .luoi-thu-thach{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start;margin-bottom:var(--s4)}
+  .cau-hoi{display:grid;gap:var(--s2);align-content:start;min-width:0}
+  .cau-hoi label{font-size:var(--c1);font-weight:600;color:var(--chu)}
+  .cau-hoi select{width:100%;max-width:100%;min-width:0}
+  .danh-sach-cham{margin:var(--s2) 0 0;padding-left:20px;font-size:var(--c1)}
+  .danh-sach-cham li{margin-bottom:6px}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<div class="mo-dau">
+  <h1><span data-en>Quality governor &amp; reduced motion lab</span><span data-vi>Phòng thử bộ điều tiết nấc &amp; giảm chuyển động</span></h1>
+  <p class="phu"><span data-en>Test how real frame measurement beats hardware guessing, watch the 4-tier hysteresis floor stop flickering, and compare reduced-motion transitions.</span><span data-vi>Thử cách đo khung hình thật thắng việc đoán cấu hình, xem sàn chống nhấp nháy bốn nấc và so sánh các kiểu xử lý giảm chuyển động.</span></p>
+</div>
+
+<section class="san" aria-labelledby="td-1">
+  <h2 id="td-1"><span data-en>1. Live four-tier quality governor</span><span data-vi>1. Bộ điều tiết bốn nấc chạy trực tiếp</span></h2>
+
+  <div class="nhom-dk">
+    <div class="cot">
+      <p class="nhan-nho"><span data-en>Strategy</span><span data-vi>Cách xử lý</span></p>
+      <div class="hang-nut" role="group" aria-label="Strategy">
+        <button id="che-do-sua" type="button" aria-pressed="true"><span data-en>Fixed: Measure + 4 tiers</span><span data-vi>Đã sửa: Đo khung + 4 nấc</span></button>
+        <button id="che-do-hong" type="button" aria-pressed="false"><span data-en>Broken: Guess cores + 20ms</span><span data-vi>Hỏng: Đoán nhân + 20ms</span></button>
+      </div>
+    </div>
+
+    <div class="cot">
+      <label class="nhan-nho" for="chon-may"><span data-en>Device profile</span><span data-vi>Loại máy thử</span></label>
+      <select id="chon-may">
+        <option value="gpu" data-en="Normal GPU (60 Hz, 4 cores)" data-vi="Máy có GPU thường (60 Hz, 4 nhân)">Máy có GPU thường (60 Hz, 4 nhân)</option>
+        <option value="sw" data-en="Software renderer (SwiftShader, 8 cores)" data-vi="Vẽ bằng phần mềm (SwiftShader, 8 nhân)">Vẽ bằng phần mềm (SwiftShader, 8 nhân)</option>
+        <option value="hz30" data-en="30 Hz Battery-saver phone (steady 33.3 ms)" data-vi="Điện thoại tiết kiệm pin 30 Hz (đều 33,3 ms)">Điện thoại tiết kiệm pin 30 Hz (đều 33,3 ms)</option>
+        <option value="border" data-en="Borderline laptop (stutters at Tier 1)" data-vi="Máy lưng chừng (nâng lên nấc 1 là giật lại)">Máy lưng chừng (nâng lên nấc 1 là giật lại)</option>
+        <option value="spike" data-en="Temporary CPU spike (recovers later)" data-vi="Nghẽn CPU tạm thời (sau đó êm lại)">Nghẽn CPU tạm thời (sau đó êm lại)</option>
+      </select>
+    </div>
+
+    <div class="cot">
+      <p class="nhan-nho"><span data-en>User preference (always wins)</span><span data-vi>Lựa chọn người dùng (luôn thắng)</span></p>
+      <div class="hang-nut" role="group" aria-label="User preference">
+        <button id="chon-tu-dong" type="button" aria-pressed="true"><span data-en>Auto</span><span data-vi>Tự động</span></button>
+        <button id="chon-day-du" type="button" aria-pressed="false"><span data-en>Full (0)</span><span data-vi>Đầy đủ (0)</span></button>
+        <button id="chon-nhe" type="button" aria-pressed="false"><span data-en>Light (3)</span><span data-vi>Nhẹ (3)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hang-nut cach-duoi">
+    <button id="nut-cuon" class="chinh" type="button"><span data-en>Run scroll burst (36 frames)</span><span data-vi>Chạy một đoạn cuộn (36 khung)</span></button>
+    <button id="nut-em" type="button"><span data-en>Simulate 60s calm</span><span data-vi>Giả lập 60 giây êm</span></button>
+    <button id="nut-dat-lai" type="button"><span data-en>Reset</span><span data-vi>Đặt lại</span></button>
+  </div>
+
+  <div class="san-choi">
+    <div>
+      <div class="khung-xem" aria-live="polite">
+        <div id="thanh-dinh" class="thanh-dinh mo-kinh">
+          <strong><span data-en>Sticky top bar</span><span data-vi>Thanh dính trên đầu</span></strong>
+          <span id="nhan-nav" class="nhan-che-do">blur(16px)</span>
+        </div>
+        <div id="lop-hat" class="lop-hat" aria-hidden="true"></div>
+        <div id="noi-dung-cuon" class="noi-dung-cuon">
+          <div class="dong-gia"><span><span data-en>Article card 1</span><span data-vi>Thẻ bài viết 1</span></span><span class="so" id="so-hat-hien">24</span></div>
+          <div class="dong-gia"><span><span data-en>Article card 2</span><span data-vi>Thẻ bài viết 2</span></span><span id="nhip-hien" class="so">1,0x</span></div>
+          <div class="dong-gia"><span><span data-en>Article card 3</span><span data-vi>Thẻ bài viết 3</span></span><span id="bo-ve-hien">GPU</span></div>
+          <div class="dong-gia"><span><span data-en>Article card 4</span><span data-vi>Thẻ bài viết 4</span></span><span id="thoi-gian-hien" class="so">0 s</span></div>
+        </div>
+      </div>
+
+      <div class="dai-nac" id="dai-nac" aria-label="Quality tiers">
+        <div class="o-nac dang-chon" data-nac="0"><strong>0</strong><div data-en>Full</div><div data-vi>Đủ hết</div></div>
+        <div class="o-nac" data-nac="1"><strong>1</strong><div data-en>Solid nav</div><div data-vi>Nền đặc</div></div>
+        <div class="o-nac" data-nac="2"><strong>2</strong><div data-en>60% density</div><div data-vi>60% mật độ</div></div>
+        <div class="o-nac" data-nac="3"><strong>3</strong><div data-en>Calmest</div><div data-vi>Êm nhất</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="chi-so">
+        <div class="muc">
+          <div class="ten"><span data-en>Slow frames (above cutoff)</span><span data-vi>Khung chậm (vượt ngưỡng)</span></div>
+          <div id="cs-giat" class="gia-tri so tot">0,0%</div>
+        </div>
+        <div class="muc">
+          <div class="ten"><span data-en>Median / cutoff</span><span data-vi>Trung vị / ngưỡng</span></div>
+          <div id="cs-nguong" class="gia-tri so">16,7 / 25,0 ms</div>
+        </div>
+        <div class="muc">
+          <div class="ten"><span data-en>Active tier / locked floor</span><span data-vi>Nấc hiện tại / sàn khoá</span></div>
+          <div id="cs-nac" class="gia-tri so">0 / 0</div>
+        </div>
+        <div class="muc">
+          <div class="ten"><span data-en>Steady ratio (p90 / p10)</span><span data-vi>Độ đều khung (p90 / p10)</span></div>
+          <div id="cs-deu" class="gia-tri so">1,05</div>
+        </div>
+      </div>
+
+      <div id="bieu-do" class="bieu-do" role="img" aria-label="Frame duration bars"></div>
+      <div id="dong-phan-vi" class="dong-phan-vi">p10: 16,2 ms · p50: 16,7 ms · p90: 17,1 ms · max: 18,0 ms</div>
+      <div id="thong-bao-goc" class="ket" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="td-2">
+  <h2 id="td-2"><span data-en>2. prefers-reduced-motion: fade, do not delete everything</span><span data-vi>2. prefers-reduced-motion: mờ dần, không phải xoá hết</span></h2>
+  <p class="phu"><span data-en>Toggle the simulated OS setting, then click Open / Close panel to compare three implementations side by side.</span><span data-vi>Gạt chế độ giả lập hệ điều hành, rồi bấm Mở / Đóng ngăn để so ba cách làm cạnh nhau.</span></p>
+
+  <div class="hang-nut cach-duoi">
+    <button id="rm-binh-thuong" type="button" aria-pressed="true"><span data-en>OS: Normal motion</span><span data-vi>HĐH: Chuyển động bình thường</span></button>
+    <button id="rm-giam" type="button" aria-pressed="false"><span data-en>OS: prefers-reduced-motion: reduce</span><span data-vi>HĐH: prefers-reduced-motion: reduce</span></button>
+    <button id="rm-bat-tat" class="chinh" type="button"><span data-en>Open / Close panel</span><span data-vi>Mở / Đóng ngăn</span></button>
+  </div>
+
+  <div class="ba-cot">
+    <div class="cot-so">
+      <h3><span data-en>Broken A: Ignores setting</span><span data-vi>Hỏng A: Bỏ qua tuỳ chọn</span></h3>
+      <div class="san-rm">
+        <div id="the-rm-a" class="the-rm rm-bay">
+          <strong><span data-en>Saved notification</span><span data-vi>Thông báo đã lưu</span></strong>
+          <div class="phu"><span id="tai-a" class="cham-tai"></span><span data-en>Syncing draft...</span><span data-vi>Đang đồng bộ bản nháp...</span></div>
+        </div>
+      </div>
+      <p id="ts-rm-a" class="thong-so-rm"></p>
+    </div>
+
+    <div class="cot-so">
+      <h3><span data-en>Broken B: Global animation: none</span><span data-vi>Hỏng B: Xoá sạch animation: none</span></h3>
+      <div class="san-rm">
+        <div id="the-rm-b" class="the-rm rm-cat">
+          <strong><span data-en>Saved notification</span><span data-vi>Thông báo đã lưu</span></strong>
+          <div class="phu"><span id="tai-b" class="cham-tai"></span><span data-en>Syncing draft...</span><span data-vi>Đang đồng bộ bản nháp...</span></div>
+        </div>
+      </div>
+      <p id="ts-rm-b" class="thong-so-rm"></p>
+    </div>
+
+    <div class="cot-so">
+      <h3><span data-en>Fixed: Cross-fade + clear status</span><span data-vi>Đã sửa: Mờ dần + báo trạng thái rõ</span></h3>
+      <div class="san-rm">
+        <div id="the-rm-c" class="the-rm rm-chuan">
+          <strong><span data-en>Saved notification</span><span data-vi>Thông báo đã lưu</span></strong>
+          <div class="phu"><span id="tai-c" class="cham-tai"></span><span id="chu-tai-c"></span></div>
+        </div>
+      </div>
+      <p id="ts-rm-c" class="thong-so-rm"></p>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="td-3">
+  <h2 id="td-3"><span data-en>3. Challenge: configure a production-safe governor</span><span data-vi>3. Thử thách: cấu hình bộ điều tiết đạt chuẩn chạy thật</span></h2>
+  <p class="phu"><span data-en>Pick the right engineering rule for each of the four real-world edge cases, then grade your setup.</span><span data-vi>Chọn đúng quy tắc xử lý cho bốn tình huống thực tế bên dưới, rồi bấm chấm tự động.</span></p>
+
+  <div class="luoi-thu-thach">
+    <div class="cau-hoi">
+      <label for="q1"><span data-en>1. Browser reports WebGL renderer "ANGLE (Google, SwiftShader)" on load</span><span data-vi>1. Trình duyệt báo bộ vẽ WebGL là "ANGLE (Google, SwiftShader)" lúc mở trang</span></label>
+      <select id="q1">
+        <option value="" data-en="Choose a rule..." data-vi="Chọn quy tắc...">Chọn quy tắc...</option>
+        <option value="wait" data-en="Start at Tier 0 and wait for two slow scrolls" data-vi="Bắt đầu ở nấc 0 rồi chờ hai đoạn cuộn giật">Bắt đầu ở nấc 0 rồi chờ hai đoạn cuộn giật</option>
+        <option value="tier1" data-en="Start straight at Tier 1 with floor 1 (drop sticky blur)" data-vi="Vào thẳng nấc 1, sàn 1 (bỏ lớp mờ thanh dính ngay)">Vào thẳng nấc 1, sàn 1 (bỏ lớp mờ thanh dính ngay)</option>
+        <option value="cores" data-en="Keep Tier 0 because the CPU has 8 cores" data-vi="Giữ nấc 0 vì CPU có tới 8 nhân">Giữ nấc 0 vì CPU có tới 8 nhân</option>
+      </select>
+    </div>
+
+    <div class="cau-hoi">
+      <label for="q2"><span data-en>2. Low-power phone scrolls at steady 33.3 ms per frame (30 Hz, p90/p10 = 1.04)</span><span data-vi>2. Điện thoại tiết kiệm pin cuộn đều 33,3 ms mỗi khung (30 Hz, p90/p10 = 1,04)</span></label>
+      <select id="q2">
+        <option value="" data-en="Choose a rule..." data-vi="Chọn quy tắc...">Chọn quy tắc...</option>
+        <option value="hard25" data-en="Flag 100% frames over 25 ms and drop immediately" data-vi="Báo 100% khung quá 25 ms và hạ nấc ngay lập tức">Báo 100% khung quá 25 ms và hạ nấc ngay lập tức</option>
+        <option value="scale" data-en="Detect steady 30 Hz and raise cutoff to median * 1.5 (~50 ms)" data-vi="Nhận diện màn 30 Hz đều và nâng ngưỡng lên trung vị * 1,5 (~50 ms)">Nhận diện màn 30 Hz đều và nâng ngưỡng lên trung vị * 1,5 (~50 ms)</option>
+        <option value="disable" data-en="Disable scrolling effects on all mobile devices" data-vi="Tắt toàn bộ hiệu ứng trên mọi điện thoại">Tắt toàn bộ hiệu ứng trên mọi điện thoại</option>
+      </select>
+    </div>
+
+    <div class="cau-hoi">
+      <label for="q3"><span data-en>3. After 60 s calm, governor upgrades to Tier 1, then stutters 20 s later</span><span data-vi>3. Sau 60 giây êm, bộ điều tiết nâng lên nấc 1, rồi 20 giây sau lại giật</span></label>
+      <select id="q3">
+        <option value="" data-en="Choose a rule..." data-vi="Chọn quy tắc...">Chọn quy tắc...</option>
+        <option value="retry" data-en="Drop to Tier 2 and keep retrying Tier 1 every minute" data-vi="Hạ xuống nấc 2 và cứ mỗi phút lại thử nâng lên nấc 1">Hạ xuống nấc 2 và cứ mỗi phút lại thử nâng lên nấc 1</option>
+        <option value="lock" data-en="Drop to Tier 2, lock floor = 2, and remember it across visits (up to 7 days)" data-vi="Hạ xuống nấc 2, khoá sàn = 2 và nhớ qua các lần mở (tối đa 7 ngày)">Hạ xuống nấc 2, khoá sàn = 2 và nhớ qua các lần mở (tối đa 7 ngày)</option>
+        <option value="stay" data-en="Stay at Tier 1 so the header does not change color" data-vi="Đứng yên ở nấc 1 để thanh đầu trang khỏi đổi màu">Đứng yên ở nấc 1 để thanh đầu trang khỏi đổi màu</option>
+      </select>
+    </div>
+
+    <div class="cau-hoi">
+      <label for="q4"><span data-en>4. User manually picks "Full" in Settings, while OS enables reduced motion</span><span data-vi>4. Người dùng tự chọn "Đầy đủ" trong Cài đặt, đồng thời HĐH bật giảm chuyển động</span></label>
+      <select id="q4">
+        <option value="" data-en="Choose a rule..." data-vi="Chọn quy tắc...">Chọn quy tắc...</option>
+        <option value="override" data-en="Let scroll governor silently downgrade them to Tier 2 anyway" data-vi="Vẫn để bộ đo cuộn âm thầm hạ họ xuống nấc 2">Vẫn để bộ đo cuộn âm thầm hạ họ xuống nấc 2</option>
+        <option value="nuclear" data-en="Apply * { transition: none !important; animation: none !important; }" data-vi="Gắn * { transition: none !important; animation: none !important; }">Gắn * { transition: none !important; animation: none !important; }</option>
+        <option value="respect" data-en="Keep Tier 0 per user choice; swap spatial slides for 180 ms opacity fade" data-vi="Giữ nấc 0 theo ý người dùng; đổi trượt không gian sang mờ dần 180 ms">Giữ nấc 0 theo ý người dùng; đổi trượt không gian sang mờ dần 180 ms</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="hang-nut">
+    <button id="nut-cham" class="chinh" type="button"><span data-en>Grade my 4 rules</span><span data-vi>Chấm 4 quy tắc</span></button>
+    <button id="nut-xoa-cham" type="button"><span data-en>Clear</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div id="ket-qua-cham" class="ket tach-duong" hidden role="status"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const MAX_TIER = 3, CALM_MS = 60000, PROBE_MS = 90000;
+  const CADENCE = [1, 1.35, 1.8, 2.4];
+  const PARTICLES = [24, 14, 8, 5];
+
+  const PROFILES = {
+    gpu:    { cores: 4, software: false, renderer: 'Apple M2 GPU', hz30: false },
+    sw:     { cores: 8, software: true,  renderer: 'ANGLE (Google, SwiftShader)', hz30: false },
+    hz30:   { cores: 4, software: false, renderer: 'Mobile GPU (30 Hz)', hz30: true },
+    border: { cores: 6, software: false, renderer: 'Integrated GPU', hz30: false },
+    spike:  { cores: 8, software: false, renderer: 'Desktop GPU', hz30: false },
+  };
+
+  let strategy = 'fixed'; // 'fixed' | 'broken'
+  let profileKey = 'gpu';
+  let userChoice = null; // null | 'full' | 'light'
+  let clockMs = 0;
+  let burstCount = 0;
+  let scrollToggle = false;
+  let rmReduce = false;
+  let rmOpen = true;
+  let rmPlayed = false;
+  let lastBurst = null;
+  let state = null;
+  let reasonFn = () => ({ en: '', vi: '' });
+
+  const fmt = (n, d = 1) => n.toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmtInt = (n) => Math.round(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  function makeInitialState() {
+    const p = PROFILES[profileKey];
+    clockMs = 0;
+    burstCount = 0;
+    if (strategy === 'broken') {
+      const guessed = p.cores <= 4 ? 2 : 0;
+      state = { tier: guessed, floor: 0, streak: 0, calmSince: null, upgradedAt: null, prevRatio: null, noRelief: 0 };
+      const cores = p.cores, sw = p.software;
+      reasonFn = cores <= 4
+        ? () => ({
+            en: 'Broken guess: CPU has ' + cores + ' cores (<= 4), so it stripped effects to Tier 2 before measuring a single frame.',
+            vi: 'Đoán sai: CPU có ' + cores + ' nhân (<= 4) nên cắt ngay xuống nấc 2 trước khi đo bất kỳ khung hình nào.'
+          })
+        : sw
+          ? () => ({
+              en: 'Broken guess: CPU has ' + cores + ' cores (> 4), so it assumes GPU is fast and stays at Tier 0 even on SwiftShader.',
+              vi: 'Đoán sai: CPU có ' + cores + ' nhân (> 4) nên tin máy khoẻ và giữ nấc 0 kể cả khi đang vẽ bằng SwiftShader.'
+            })
+          : () => ({
+              en: 'Broken guess: CPU has ' + cores + ' cores (> 4), so it assumes the device is fast and stays at Tier 0 without measuring a single frame.',
+              vi: 'Đoán sai: CPU có ' + cores + ' nhân (> 4) nên tin máy khoẻ và giữ nấc 0 mà chưa đo khung hình nào.'
+            });
+    } else {
+      const base = p.software ? 1 : 0;
+      state = { tier: base, floor: base, streak: 0, calmSince: null, upgradedAt: null, prevRatio: null, noRelief: 0 };
+      if (userChoice !== null) {
+        const ch = userChoice;
+        reasonFn = () => ({
+          en: 'Manual preference "' + (ch === 'full' ? 'Full' : 'Light') + '" (Tier ' + (ch === 'full' ? 0 : MAX_TIER) + ') is active: overrides automatic detection and scroll measurement.',
+          vi: 'Đang bật lựa chọn "' + (ch === 'full' ? 'Đầy đủ' : 'Nhẹ') + '" (nấc ' + (ch === 'full' ? 0 : MAX_TIER) + '): ghi đè nhận diện tự động và bộ đo cuộn.'
+        });
+      } else if (p.software) {
+        reasonFn = () => ({
+          en: 'WebGL reported SwiftShader (software renderer): started straight at Tier 1 with floor 1 to skip sticky-blur stutter.',
+          vi: 'WebGL báo SwiftShader (vẽ bằng phần mềm): vào thẳng nấc 1, sàn 1 để bỏ lớp mờ dính ngay từ đầu.'
+        });
+      } else {
+        reasonFn = () => ({
+          en: 'Default full quality (Tier 0): waiting for real scroll measurements before cutting anything.',
+          vi: 'Mặc định đủ hiệu ứng (nấc 0): chỉ hạ khi đo khung hình cuộn thật thấy giật.'
+        });
+      }
+    }
+    lastBurst = null;
+    renderAll();
+  }
+
+  function effectiveTier() {
+    if (strategy === 'broken') return state.tier;
+    if (userChoice === 'light') return MAX_TIER;
+    if (userChoice === 'full') return 0;
+    return state.tier;
+  }
+
+  function measureBurst(frames, naive) {
+    const sorted = [...frames].sort((a, b) => a - b);
+    const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+    const p10 = at(0.1), p50 = at(0.5), p90 = at(0.9);
+    const ratioSteady = p90 / Math.max(1, p10);
+    const steady30 = !naive && ratioSteady < 1.3 && p50 > 25 && p50 < 36;
+    const threshold = naive ? 20 : (steady30 ? p50 * 1.5 : 25);
+    const slow = frames.filter((ms) => ms > threshold).length;
+    return { frames, ratio: slow / frames.length, p10, p50, p90, max: sorted[sorted.length - 1], ratioSteady, threshold, steady30 };
+  }
+
+  function classify(ratio) {
+    return ratio >= 0.34 ? 'severe' : ratio >= 0.10 ? 'janky' : ratio >= 0.03 ? 'mild' : 'smooth';
+  }
+
+  function generateBurst(isCalmStep) {
+    const tier = effectiveTier();
+    const out = [];
+    for (let i = 0; i < 36; i++) {
+      const jitter = ((i * 17 + burstCount * 13) % 7) * 0.25;
+      let ms = 16.2 + jitter;
+      if (profileKey === 'hz30') {
+        ms = 33.1 + ((i * 7) % 5) * 0.15;
+      } else if (profileKey === 'sw') {
+        if (tier === 0) ms = (i % 3 === 0) ? 31.5 + jitter * 4 : 18.0 + jitter * 2;
+        else ms = 16.4 + jitter;
+      } else if (profileKey === 'border') {
+        if (!isCalmStep && tier <= 1) ms = (i % 4 === 0 || i % 7 === 0) ? 34.0 + jitter * 5 : 17.5 + jitter;
+        else ms = 16.5 + jitter;
+      } else if (profileKey === 'spike') {
+        const busy = !isCalmStep && burstCount < 2 && clockMs < 40000;
+        if (busy) ms = (i % 3 === 0) ? 36.0 + jitter * 5 : 18.2 + jitter;
+        else ms = 16.3 + jitter;
+      }
+      out.push(Number(ms.toFixed(1)));
+    }
+    return measureBurst(out, strategy === 'broken');
+  }
+
+  function runScrollBurst() {
+    burstCount += 1;
+    clockMs += 2000;
+    scrollToggle = !scrollToggle;
+    const burst = generateBurst(false);
+    lastBurst = burst;
+
+    if (strategy === 'broken') {
+      const prev = state.tier;
+      const pct = burst.ratio * 100;
+      const hadChoice = userChoice !== null;
+      if (burst.ratio >= 0.05) {
+        state.tier = Math.min(MAX_TIER, prev + 1);
+        const curTier = state.tier;
+        const dropped = curTier > prev;
+        reasonFn = dropped
+          ? () => ({
+              en: 'Broken naive rule: ' + fmt(pct) + '% frames exceeded hardcoded 20 ms cutoff, so it downgraded immediately to Tier ' + curTier + (hadChoice ? ' (and ignored your manual choice).' : '.'),
+              vi: 'Bản hỏng: ' + fmt(pct) + '% khung vượt ngưỡng cứng 20 ms nên hạ ngay xuống nấc ' + curTier + (hadChoice ? ' (và phớt lờ lựa chọn người dùng).' : '.')
+            })
+          : () => ({
+              en: 'Broken naive rule: ' + fmt(pct) + '% frames exceeded hardcoded 20 ms cutoff; already pinned at Tier ' + curTier + (hadChoice ? ' (ignoring your manual choice).' : '.'),
+              vi: 'Bản hỏng: ' + fmt(pct) + '% khung vượt ngưỡng cứng 20 ms; đã chạm đáy nấc ' + curTier + (hadChoice ? ' (phớt lờ lựa chọn người dùng).' : '.')
+            });
+      } else {
+        state.tier = Math.max(0, prev - 1);
+        const curTier = state.tier;
+        const climbed = curTier < prev;
+        reasonFn = climbed
+          ? () => ({
+              en: 'Broken naive rule: one smooth burst jumped straight back up to Tier ' + curTier + ' without waiting, causing flicker on borderline machines' + (hadChoice ? ' (ignoring your manual choice).' : '.'),
+              vi: 'Bản hỏng: mới êm một đoạn đã nhảy vội lên nấc ' + curTier + ', dễ gây nhấp nháy liên tục trên máy lưng chừng' + (hadChoice ? ' (phớt lờ lựa chọn người dùng).' : '.')
+            })
+          : () => ({
+              en: 'Broken naive rule: burst stayed under 20 ms, remaining at Tier 0' + (hadChoice ? ' (ignoring your manual choice).' : '.'),
+              vi: 'Bản hỏng: đoạn cuộn dưới 20 ms nên giữ nguyên nấc 0' + (hadChoice ? ' (phớt lờ lựa chọn người dùng).' : '.')
+            });
+      }
+      renderAll();
+      return;
+    }
+
+    if (userChoice !== null) {
+      const ch = userChoice;
+      reasonFn = () => ({
+        en: 'User selected "' + (ch === 'full' ? 'Full' : 'Light') + '": automatic governor stepped aside so your manual choice wins.',
+        vi: 'Người dùng đã chọn "' + (ch === 'full' ? 'Đầy đủ' : 'Nhẹ') + '": bộ đo tự động nhường quyền để lựa chọn thủ công luôn thắng.'
+      });
+      renderAll();
+      return;
+    }
+
+    const grade = classify(burst.ratio);
+    const pct = burst.ratio * 100;
+    if (grade === 'smooth' || grade === 'mild') {
+      state.streak = 0;
+      if (grade === 'smooth') {
+        state.calmSince = state.calmSince ?? clockMs;
+        state.prevRatio = null;
+        state.noRelief = 0;
+      }
+      const curTier = state.tier, curFloor = state.floor;
+      if (burst.steady30) {
+        const rs = burst.ratioSteady, th = burst.threshold;
+        reasonFn = () => ({
+          en: 'Steady 25–36 ms frames (p90/p10 = ' + fmt(rs, 2) + ') treated as 30 Hz refresh rate: cutoff raised to ' + fmt(th) + ' ms, keeping Tier ' + curTier + '.',
+          vi: 'Khung đều 25–36 ms (p90/p10 = ' + fmt(rs, 2) + '), coi là nhịp màn 30 Hz: nâng ngưỡng lên ' + fmt(th) + ' ms, giữ nguyên nấc ' + curTier + '.'
+        });
+      } else {
+        reasonFn = () => ({
+          en: 'Burst graded "' + grade + '" (' + fmt(pct) + '% slow): holding Tier ' + curTier + ' (floor ' + curFloor + ').',
+          vi: 'Đoạn cuộn đạt mức "' + (grade === 'smooth' ? 'êm' : 'hơi khựng') + '" (' + fmt(pct) + '% khung chậm): giữ nấc ' + curTier + ' (sàn ' + curFloor + ').'
+        });
+      }
+    } else {
+      if (state.prevRatio !== null) {
+        const improved = burst.ratio < state.prevRatio * 0.75;
+        state.noRelief = improved ? 0 : state.noRelief + 1;
+        state.prevRatio = null;
+      }
+      if (state.noRelief >= 2 && state.tier >= 2) {
+        state.streak = 0;
+        state.calmSince = null;
+        const curTier = state.tier;
+        reasonFn = () => ({
+          en: 'Two downgrades brought under 25% relief: bottleneck is outside the effects, holding at Tier ' + curTier + '.',
+          vi: 'Hạ hai lần mà không đỡ tới 25%: nguyên nhân nằm ngoài hiệu ứng, dừng cắt ở nấc ' + curTier + '.'
+        });
+      } else if (grade === 'severe' || state.streak + 1 >= 2) {
+        if (state.tier < MAX_TIER) {
+          const nextTier = state.tier + 1;
+          const bounced = state.upgradedAt !== null && (clockMs - state.upgradedAt) < PROBE_MS;
+          state.tier = nextTier;
+          if (bounced) state.floor = nextTier;
+          state.streak = 0;
+          state.calmSince = null;
+          state.upgradedAt = null;
+          state.prevRatio = burst.ratio;
+          reasonFn = bounced
+            ? () => ({
+                en: 'Stuttered within 90 s after upgrading: dropped to Tier ' + nextTier + ' and locked floor = ' + nextTier + ' (remembered up to 7 days) to stop flicker.',
+                vi: 'Giật lại trong vòng 90 giây sau khi nâng: hạ về nấc ' + nextTier + ' và khoá sàn = ' + nextTier + ' (nhớ tối đa 7 ngày) để chấm dứt nhấp nháy.'
+              })
+            : () => ({
+                en: (grade === 'severe' ? 'Severe stutter (1 burst): ' : 'Two janky bursts in a row: ') + 'stepped down fast to Tier ' + nextTier + '.',
+                vi: (grade === 'severe' ? 'Giật nặng (1 đoạn): ' : 'Hai đoạn giật liên tiếp: ') + 'hạ nhanh xuống nấc ' + nextTier + '.'
+              });
+        } else {
+          const curFloor = state.floor;
+          reasonFn = () => ({
+            en: 'Already at calmest Tier 3 (floor ' + curFloor + ').',
+            vi: 'Đã ở nấc êm nhất là nấc 3 (sàn ' + curFloor + ').'
+          });
+        }
+      } else {
+        state.streak += 1;
+        state.calmSince = null;
+        reasonFn = () => ({
+          en: 'First janky burst (' + fmt(pct) + '% slow): waiting for a second burst before stepping down.',
+          vi: 'Đoạn giật đầu tiên (' + fmt(pct) + '% chậm): chờ thêm một đoạn nữa để chắc chắn trước khi hạ nấc.'
+        });
+      }
+    }
+    renderAll();
+  }
+
+  function simulateCalm() {
+    clockMs += CALM_MS;
+    lastBurst = generateBurst(true);
+    if (strategy === 'broken') {
+      const prev = state.tier;
+      state.tier = 0;
+      reasonFn = prev > 0
+        ? () => ({
+            en: 'Broken mode jumped all the way back to Tier 0 at once without any floor.',
+            vi: 'Bản hỏng nhảy thẳng một mạch lên nấc 0 mà không hề có sàn khoá.'
+          })
+        : () => ({
+            en: 'Broken mode stays at Tier 0 (no floor or hysteresis).',
+            vi: 'Bản hỏng vẫn ở nấc 0 (không có sàn khoá hay độ trễ nâng).'
+          });
+      renderAll();
+      return;
+    }
+    if (userChoice !== null) {
+      reasonFn = () => ({
+        en: 'Manual override active: 60 s calm does not change your chosen setting.',
+        vi: 'Đang dùng lựa chọn thủ công: 60 giây êm không làm đổi mức bạn đã chọn.'
+      });
+      renderAll();
+      return;
+    }
+    if (state.tier > state.floor) {
+      state.tier -= 1;
+      state.upgradedAt = clockMs;
+      state.calmSince = clockMs;
+      state.streak = 0;
+      const curTier = state.tier;
+      reasonFn = () => ({
+        en: '60 s smooth scrolling completed: cautiously upgraded one step to Tier ' + curTier + ' (90 s probe window active).',
+        vi: 'Đủ 60 giây cuộn êm: nâng chậm một bậc lên nấc ' + curTier + ' (bắt đầu cửa sổ theo dõi 90 giây).'
+      });
+    } else {
+      const curTier = state.tier, curFloor = state.floor;
+      reasonFn = () => ({
+        en: curTier === 0
+          ? 'Already at full quality (Tier 0).'
+          : '60 s calm elapsed, but floor is locked at Tier ' + curFloor + ' (remembered up to 7 days to prevent flickering).',
+        vi: curTier === 0
+          ? 'Đã ở mức đầy đủ nhất (nấc 0).'
+          : 'Đã êm 60 giây, nhưng sàn đang khoá ở nấc ' + curFloor + ' (nhớ tối đa 7 ngày để tránh nhấp nháy).'
+      });
+    }
+    renderAll();
+  }
+
+  function renderParticles(count) {
+    const box = UX.$('#lop-hat');
+    box.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'hat';
+      const x = ((i * 37 + 11) % 92) + 4;
+      const y = ((i * 29 + (scrollToggle ? 24 : 8)) % 82) + 6;
+      dot.style.left = x + '%';
+      dot.style.top = y + '%';
+      box.appendChild(dot);
+    }
+  }
+
+  function renderAll() {
+    const tier = effectiveTier();
+    const p = PROFILES[profileKey];
+    const b = lastBurst;
+
+    // Preview nav + scroll shift + particles
+    const nav = UX.$('#thanh-dinh');
+    nav.className = 'thanh-dinh ' + (tier === 0 ? 'mo-kinh' : 'nen-dac');
+    UX.$('#nhan-nav').textContent = tier === 0 ? 'blur(16px)' : UX.t('solid token', 'nền đặc');
+    UX.$('#noi-dung-cuon').style.transform = scrollToggle ? 'translateY(-18px)' : 'translateY(0)';
+    renderParticles(PARTICLES[tier]);
+
+    UX.$('#so-hat-hien').textContent = fmtInt(PARTICLES[tier]) + ' ' + UX.t('particles', 'hạt');
+    UX.$('#nhip-hien').textContent = fmt(CADENCE[tier], 2) + 'x';
+    UX.$('#bo-ve-hien').textContent = p.software ? 'SwiftShader' : 'GPU';
+    UX.$('#thoi-gian-hien').textContent = fmtInt(clockMs / 1000) + ' s';
+
+    // Tier strip
+    UX.$$('#dai-nac .o-nac').forEach((el) => {
+      const n = Number(el.dataset.nac);
+      el.classList.toggle('dang-chon', n === tier);
+      const oldTag = el.querySelector('.san-khoa');
+      if (oldTag) oldTag.remove();
+      if (strategy === 'fixed' && state.floor === n && n > 0) {
+        const tag = document.createElement('span');
+        tag.className = 'san-khoa';
+        tag.textContent = UX.t('floor', 'sàn');
+        el.appendChild(tag);
+      }
+    });
+
+    // KPIs & frame bar chart
+    const elGiat = UX.$('#cs-giat');
+    const chart = UX.$('#bieu-do');
+    UX.$('#cs-nac').textContent = tier + ' / ' + (strategy === 'fixed' ? state.floor : 0);
+    let pct = 0;
+
+    if (!b) {
+      elGiat.textContent = '—';
+      elGiat.className = 'gia-tri so';
+      UX.$('#cs-nguong').textContent = '—';
+      UX.$('#cs-deu').textContent = '—';
+      chart.className = 'bieu-do trong';
+      chart.textContent = UX.t('Click "Run scroll burst" to measure 36 scroll frames.', 'Bấm "Chạy một đoạn cuộn" để đo 36 khung hình cuộn.');
+      UX.$('#dong-phan-vi').textContent = UX.t('No scroll burst measured yet.', 'Chưa đo đoạn cuộn nào.');
+    } else {
+      pct = b.ratio * 100;
+      elGiat.textContent = fmt(pct) + '%';
+      elGiat.className = 'gia-tri so ' + (pct >= 10 ? 'canh' : pct >= 3 ? 'chu-y' : 'tot');
+      UX.$('#cs-nguong').textContent = fmt(b.p50) + ' / ' + fmt(b.threshold) + ' ms';
+      UX.$('#cs-deu').textContent = fmt(b.ratioSteady, 2);
+
+      chart.className = 'bieu-do';
+      chart.innerHTML = '';
+      const maxScale = Math.max(55, b.max + 4, b.threshold + 8);
+      const line = document.createElement('div');
+      line.className = 'duong-nguong';
+      line.style.bottom = Math.min(96, (b.threshold / maxScale) * 100) + '%';
+      const lbl = document.createElement('span');
+      lbl.className = 'nhan-nguong';
+      lbl.textContent = fmt(b.threshold) + ' ms';
+      line.appendChild(lbl);
+      chart.appendChild(line);
+
+      for (const ms of b.frames) {
+        const bar = document.createElement('div');
+        bar.className = 'cot-khung' + (ms > b.threshold ? ' cham' : '');
+        bar.style.height = Math.max(6, (ms / maxScale) * 100) + '%';
+        bar.title = fmt(ms) + ' ms';
+        chart.appendChild(bar);
+      }
+
+      UX.$('#dong-phan-vi').textContent =
+        'p10: ' + fmt(b.p10) + ' ms · p50: ' + fmt(b.p50) + ' ms · p90: ' + fmt(b.p90) + ' ms · max: ' + fmt(b.max) + ' ms';
+    }
+
+    const r = reasonFn();
+    const box = UX.$('#thong-bao-goc');
+    box.textContent = UX.t(r.en, r.vi);
+    box.className = 'ket' + (strategy === 'broken' ? ' hong' : pct >= 10 ? ' luu-y' : '');
+
+    renderReducedMotion();
+    updateSelectLabels();
+  }
+
+  function renderReducedMotion() {
+    const a = UX.$('#the-rm-a'), b = UX.$('#the-rm-b'), c = UX.$('#the-rm-c');
+    a.className = 'the-rm rm-bay' + (rmOpen ? '' : ' an');
+    b.className = 'the-rm ' + (rmReduce ? 'rm-cat' : 'rm-chuan') + (rmOpen ? '' : ' an');
+    c.className = 'the-rm ' + (rmReduce ? 'rm-mo' : 'rm-chuan') + (rmOpen ? '' : ' an');
+
+    UX.$('#tai-a').className = 'cham-tai' + (rmPlayed ? ' quay' : '');
+    UX.$('#tai-b').className = 'cham-tai' + (rmPlayed && !rmReduce ? ' quay' : '');
+    UX.$('#tai-c').className = rmReduce
+      ? 'cham-tai cham-nhip' + (rmPlayed ? ' nhip-mo' : '')
+      : 'cham-tai' + (rmPlayed ? ' quay' : '');
+    UX.$('#chu-tai-c').textContent = rmReduce
+      ? UX.t('Loading draft (gentle opacity pulse + clear text)', 'Đang tải bản nháp (nhịp mờ nhẹ + chữ rõ)')
+      : UX.t('Syncing draft...', 'Đang đồng bộ bản nháp...');
+
+    UX.$('#ts-rm-a').textContent = rmReduce
+      ? UX.t('travel: 36 px · FAIL (ignores OS preference)', 'dịch chuyển: 36 px · HỎNG (bỏ qua cài đặt HĐH)')
+      : UX.t('travel: 36 px · duration: 260 ms', 'dịch chuyển: 36 px · thời lượng: 260 ms');
+    UX.$('#ts-rm-b').textContent = rmReduce
+      ? UX.t('duration: 0 ms · spinner frozen · transitionend: 0 · FAIL', 'thời lượng: 0 ms · vòng xoay đứng im · transitionend: 0 · HỎNG')
+      : UX.t('travel: 16 px · opacity + slide: 200 ms', 'dịch chuyển: 16 px · mờ dần + trượt: 200 ms');
+    UX.$('#ts-rm-c').textContent = rmReduce
+      ? UX.t('travel: 0 px · opacity fade: 180 ms · loader: pulse · PASS', 'dịch chuyển: 0 px · mờ dần: 180 ms · tải: nhịp mờ · ĐẠT')
+      : UX.t('travel: 16 px · opacity + slide: 200 ms', 'dịch chuyển: 16 px · mờ dần + trượt: 200 ms');
+  }
+
+  function updateSelectLabels() {
+    UX.$$('select option[data-en]').forEach((opt) => {
+      opt.textContent = UX.lang === 'vi' ? opt.dataset.vi : opt.dataset.en;
+    });
+  }
+
+  function gradeChallenge() {
+    const checks = [
+      {
+        ok: UX.$('#q1').value === 'tier1',
+        en: '1. SwiftShader check: start at Tier 1 with floor 1 so sticky blur never stutters on first scroll.',
+        vi: '1. Kiểm SwiftShader: vào thẳng nấc 1, sàn 1 để thanh mờ dính không làm giật ngay cú cuộn đầu.'
+      },
+      {
+        ok: UX.$('#q2').value === 'scale',
+        en: '2. 30 Hz battery saver: steady 33.3 ms (p90/p10 < 1.3) is treated as the screen refresh rate; raise cutoff to median * 1.5.',
+        vi: '2. Màn 30 Hz tiết kiệm pin: 33,3 ms đều nhau (p90/p10 < 1,3) được coi là nhịp màn hình; nâng ngưỡng lên trung vị * 1,5.'
+      },
+      {
+        ok: UX.$('#q3').value === 'lock',
+        en: '3. Hysteresis floor: stuttering within 90 s after an upgrade locks floor = 2 and remembers it across visits (up to 7 days).',
+        vi: '3. Sàn chống nhấp nháy: giật lại trong 90 giây sau khi nâng thì khoá sàn = 2 và nhớ qua các lần mở (tối đa 7 ngày).'
+      },
+      {
+        ok: UX.$('#q4').value === 'respect',
+        en: '4. User choice + reduced motion: keep Tier 0 per user preference and swap spatial slides for a 180 ms opacity fade.',
+        vi: '4. Lựa chọn người dùng + giảm chuyển động: giữ nấc 0 theo ý người dùng và đổi trượt sang mờ dần 180 ms.'
+      }
+    ];
+    const pass = checks.filter((x) => x.ok).length;
+    const out = UX.$('#ket-qua-cham');
+    out.hidden = false;
+    out.className = 'ket tach-duong' + (pass === 4 ? '' : pass >= 2 ? ' luu-y' : ' hong');
+    out.innerHTML =
+      '<strong>' + UX.t(pass + ' / 4 checks passed', 'Đạt ' + pass + ' / 4 tiêu chí') + '</strong>' +
+      '<ul class="danh-sach-cham">' +
+      checks.map((c) => '<li>' + (c.ok ? UX.t('[PASS] ', '[ĐẠT] ') : UX.t('[FIX] ', '[CẦN SỬA] ')) + UX.t(c.en, c.vi) + '</li>').join('') +
+      '</ul>';
+  }
+
+  function wire() {
+    const setPair = (a, b, isA) => { a.setAttribute('aria-pressed', String(isA)); b.setAttribute('aria-pressed', String(!isA)); };
+
+    UX.$('#che-do-sua').addEventListener('click', () => { strategy = 'fixed'; setPair(UX.$('#che-do-sua'), UX.$('#che-do-hong'), true); makeInitialState(); });
+    UX.$('#che-do-hong').addEventListener('click', () => { strategy = 'broken'; setPair(UX.$('#che-do-sua'), UX.$('#che-do-hong'), false); makeInitialState(); });
+    UX.$('#chon-may').addEventListener('change', (e) => { profileKey = e.target.value; makeInitialState(); });
+
+    const setChoice = (val) => {
+      userChoice = val;
+      UX.$('#chon-tu-dong').setAttribute('aria-pressed', String(val === null));
+      UX.$('#chon-day-du').setAttribute('aria-pressed', String(val === 'full'));
+      UX.$('#chon-nhe').setAttribute('aria-pressed', String(val === 'light'));
+      if (strategy === 'broken') {
+        const curTier = state.tier;
+        reasonFn = val === null
+          ? () => ({
+              en: 'Selector set to Auto (broken mode ignores manual choice anyway).',
+              vi: 'Đã chọn Tự động (bản hỏng vốn cũng bỏ qua lựa chọn thủ công).'
+            })
+          : () => ({
+              en: 'Broken mode ignores manual preference "' + (val === 'full' ? 'Full' : 'Light') + '" and stays at Tier ' + curTier + '.',
+              vi: 'Bản hỏng bỏ qua lựa chọn "' + (val === 'full' ? 'Đầy đủ' : 'Nhẹ') + '" và vẫn giữ nấc ' + curTier + '.'
+            });
+      } else {
+        reasonFn = val === null
+          ? () => ({
+              en: 'Back to Auto: measured scroll bursts and renderer detection control the tier.',
+              vi: 'Quay về Tự động: bộ đo cuộn và kiểm tra bộ vẽ sẽ điều tiết nấc.'
+            })
+          : () => ({
+              en: 'Manual preference "' + (val === 'full' ? 'Full' : 'Light') + '" applied immediately and overrides automatic measurement.',
+              vi: 'Đã áp dụng lựa chọn "' + (val === 'full' ? 'Đầy đủ' : 'Nhẹ') + '" ngay lập tức và ghi đè bộ đo tự động.'
+            });
+      }
+      renderAll();
+    };
+    UX.$('#chon-tu-dong').addEventListener('click', () => setChoice(null));
+    UX.$('#chon-day-du').addEventListener('click', () => setChoice('full'));
+    UX.$('#chon-nhe').addEventListener('click', () => setChoice('light'));
+
+    UX.$('#nut-cuon').addEventListener('click', runScrollBurst);
+    UX.$('#nut-em').addEventListener('click', simulateCalm);
+    UX.$('#nut-dat-lai').addEventListener('click', makeInitialState);
+
+    UX.$('#rm-binh-thuong').addEventListener('click', () => { rmReduce = false; setPair(UX.$('#rm-binh-thuong'), UX.$('#rm-giam'), true); renderReducedMotion(); });
+    UX.$('#rm-giam').addEventListener('click', () => { rmReduce = true; setPair(UX.$('#rm-binh-thuong'), UX.$('#rm-giam'), false); renderReducedMotion(); });
+    UX.$('#rm-bat-tat').addEventListener('click', () => { rmPlayed = true; rmOpen = !rmOpen; renderReducedMotion(); });
+
+    UX.$('#nut-cham').addEventListener('click', gradeChallenge);
+    UX.$('#nut-xoa-cham').addEventListener('click', () => {
+      ['#q1', '#q2', '#q3', '#q4'].forEach((id) => { UX.$(id).value = ''; });
+      UX.$('#ket-qua-cham').hidden = true;
+    });
+
+    UX.khiDoiTieng(() => {
+      renderAll();
+      if (!UX.$('#ket-qua-cham').hidden) gradeChallenge();
+    });
+
+    makeInitialState();
+  }
+
+  addEventListener('DOMContentLoaded', wire);
+})();
+</script>
+</body></html>

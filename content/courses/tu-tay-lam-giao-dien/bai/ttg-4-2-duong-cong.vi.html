@@ -1,0 +1,283 @@
+<span class="eyebrow">Chương 4 · Bài 4.2</span>
+<h2>Đường cong thời gian, và tự chế cubic-bezier</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có một bảng thử chuyển động tự gõ với bộ đường cong <code>cubic-bezier</code> cho nhịp vào, ra, chuyển chỗ, bật nhẹ và giảm chuyển động. Nếu cần ôn lại cú pháp <code>transition</code>, bạn xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 của Web Foundations</a>; còn lò xo vật lý nằm ở Bài 4.3.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/mau.html" target="_blank" rel="noopener">mẫu hoàn chỉnh</a> rồi bấm thử từng nút để xem cả chuyển động lẫn sáu vạch mờ bên dưới. Khoan mở DevTools, hãy ghi ba câu đoán này ra giấy để cuối bài so:</p>
+<ol>
+  <li>Ở thẻ <strong>Thông báo mới</strong>, sau 20% thời gian đầu (từ vạch thứ nhất tới vạch thứ hai), hộp đã đi được chừng một phần ba, một nửa, hay hơn hai phần ba quãng đường?</li>
+  <li>So hai thẻ đầu, bạn đoán thẻ rời đi ngắn hơn thẻ đi vào khoảng một phần mười, gần một phần ba, hay ngắn đi một nửa?</li>
+  <li>Ở thẻ <strong>Ghim trang ưa thích</strong>, vạch mờ nhô qua đường nét đứt bên phải chừng 5%, 10%, hay 30% quãng đường?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Trang mẫu chia thành bốn lớp việc:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Khung trình bày</span><span class="lz-t">lưới và màu</span><span class="lz-d">Xếp bốn thẻ và dải dưới gọn gàng ở cả hai cỡ màn hình.</span></div>
+  <div class="lz-layer"><span class="lz-k">Hai trạng thái</span><span class="lz-t">đầu và cuối</span><span class="lz-d">Mỗi cú bấm đổi một lớp CSS để vật chuyển giữa hai vị trí đứng yên.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bộ nhịp</span><span class="lz-t">phần bạn tự gõ</span><span class="lz-d">Quyết định mỗi vật nhanh chậm ra sao và đi trong bao lâu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Dải phim</span><span class="lz-t">sáu vạch mờ</span><span class="lz-d">Đọc đường cong CSS của bạn để vẽ sáu vạch ở các mốc thời gian đều nhau.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy thành <code>index.html</code>. HTML, màu sáng tối, nút bấm và dải phim đã sẵn, còn mọi vật đang chạy đường thẳng đều. Bạn gõ mã mới dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Đọc đường cong như tốc độ, tạo nhịp vào</h3>
+<p>Hãy hình dung bạn đạp xe thả dốc vào chỗ đỗ: mới tới bạn đi nhanh rồi bóp phanh chậm dần cho tới khi dừng. Trên biểu đồ thời gian và quãng đường, đường cong dốc ở đầu rồi phẳng về cuối; trong CSS ta viết bằng hàm <code>cubic-bezier</code>. Đồ thị là một ô vuông đi từ góc dưới trái tới góc trên phải, còn bốn số <code>x1, y1, x2, y2</code> là vị trí hai điểm kéo: x (hoành độ) là thời gian, y (tung độ) là quãng đường, 0 là đáy, 1 là trần. Xong bước này, thẻ Thông báo mới sẽ vào dứt khoát và hạ cánh êm.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-1.webp" width="1120" height="700" loading="lazy" alt="Trang sau Bước 1 với dải phim Thông báo mới dồn sát cuối, ba thẻ kia vẫn chia đều"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Đặt <code>--ease-enter</code> trên <code>:root</code> cho đường vào chậm dần. Trên <code>.motion-item</code>, đặt <code>transition-property</code> bằng hai thuộc tính rẻ thay cho <code>all</code>; trên <code>.toast-card</code>, điền <code>transition-duration</code>.</p>
+<pre><code>:root {
+  --ease-enter: ___;
+}
+
+.motion-item {
+  transition-property: ___;
+}
+
+.toast-card {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-enter);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.1:</strong> biến trên <code>:root</code> giúp gom bộ đường cong về một chỗ để gọi lại bằng <code>var(…)</code>.</p></div>
+<p><strong>Đúng rồi khi:</strong> riêng dải phim thẻ đầu có hai vạch đầu cách nhau rất xa và các vạch cuối xếp khít bên đường nét đứt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để đường cong dựng dốc lúc đầu rồi nằm phẳng về cuối, hai điểm kéo nên nằm sát đáy hay sát trần?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ xem lúc mới xuất phát vật cần đi được bao nhiêu để đường cong dựng lên rồi dịu dần, và thuộc tính nào đổi được mà không xô bố cục; chọn thêm một thời lượng đủ ngắn để mắt thấy gọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Viết <code>--ease-enter: cubic-bezier(0.22, 1, 0.36, 1)</code>, trên <code>.motion-item</code> đặt <code>transition-property: transform, opacity</code>, và trên <code>.toast-card</code> đặt <code>transition-duration: 280ms</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: enter curve (fast start, soft landing) */
+:root {
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* steep launch, gentle brake */
+}
+
+.motion-item {
+  transition-property: transform, opacity;
+}
+
+.toast-card {
+  transition-duration: 280ms;
+  transition-timing-function: var(--ease-enter);
+}</code></pre><p>Hai tung độ bằng 1 giúp hộp vọt nhanh từ khung đầu rồi hãm êm trong 280 ms.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi bốn số trong <code>--ease-enter</code> thành <code>0, 0, 1, 1</code>. Sáu vạch lại dàn đều và hộp khựng cứng khi dừng; xem xong thì trả lại.</p>
+
+<h3>Bước 2: Đảo ngược tốc độ cho thẻ rời đi</h3>
+<p>Khi cất thẻ đi, giống như rút tờ giấy khỏi tập hồ sơ, tay nhích nhẹ một tích tắc rồi rút vút ra ngoài để nhường chỗ ngay. Bước này ta đảo đường cong cho phẳng ở đầu và dốc ở cuối, gọi là ease-in.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-2.webp" width="1120" height="700" loading="lazy" alt="Trang sau Bước 2 với dải phim Cất thẻ dồn sát bên trái rồi nhảy dài về bên phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Tạo <code>--ease-exit</code> trên <code>:root</code> cho nhịp bắt đầu chậm rồi tăng tốc. Trên <code>.dismiss-card</code>, rút ngắn <code>transition-duration</code> so với Bước 1.</p>
+<pre><code>:root {
+  --ease-exit: ___;
+}
+
+.dismiss-card {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-exit);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dải phim của thẻ Cất thẻ dồn sát bên trái rồi nhảy rộng sang đường nét đứt, và thẻ rời đi gọn hơn lúc vào.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn khúc đầu thật chậm rồi khúc cuối vút nhanh ra ngoài, hai điểm kéo nên nằm sát trần hay sát đáy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khúc đầu cần nằm phẳng trước khi đường cong dựng dốc lên góc trên phải; chọn thời lượng ngắn hơn Bước 1 một quãng rõ rệt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--ease-exit: cubic-bezier(0.55, 0, 0.85, 0.36)</code> và <code>transition-duration: 200ms</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: exit curve (gentle pull, brisk departure) */
+:root {
+  --ease-exit: cubic-bezier(0.55, 0, 0.85, 0.36); /* accelerates cleanly off screen */
+}
+
+.dismiss-card {
+  transition-duration: 200ms; /* shorter than enter so exit gets out of the way */
+  transition-timing-function: var(--ease-exit);
+}</code></pre><p>Tăng tốc về cuối trong 200 ms giúp thẻ rời màn dứt khoát mà không làm bạn chờ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>transition-duration</code> trên <code>.dismiss-card</code> lên <code>900ms</code>. Thẻ trôi lê thê gần một giây như trang bị lag; xong thì trả lại <code>200ms</code>.</p>
+
+<h3>Bước 3: Nối hai đầu êm cho thanh trượt đổi mục</h3>
+<p>Thanh nền ở thẻ thứ ba đứng ngay trước mắt bạn từ đầu tới cuối, giống con tàu điện chạy sang ga kế bên: tăng tốc từ từ, lướt nhanh ở giữa rồi phanh êm khi tới nơi. Đường cong chữ S này gọi là ease-in-out, và màu chữ cũng đổi cùng nhịp.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-3.webp" width="1120" height="700" loading="lazy" alt="Trang sau Bước 3 với dải phim Chuyển mục xếp sát hai đầu và giãn rộng ở giữa"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Khai báo <code>--ease-shift</code> trên <code>:root</code> với hai điểm kéo đối xứng. Sau đó điền <code>transition-duration</code> giống nhau cho cả <code>.tab-thumb</code> lẫn <code>.tab-btn</code> để thanh nền và chữ đi khớp nhau.</p>
+<pre><code>:root {
+  --ease-shift: ___;
+}
+
+.tab-thumb {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-shift);
+}
+
+.tab-btn {
+  transition-property: color;
+  transition-duration: ___;
+  transition-timing-function: var(--ease-shift);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dải phim của thẻ Chuyển mục dồn sát ở hai đầu trái phải và mở rộng ở giữa; bấm đổi mục thì nền và màu chữ lướt cùng nhịp.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để đường cong phẳng ở hai đầu và dốc ở giữa, hai điểm kéo có cần đối xứng qua tâm ô vuông không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hai đầu đều phải nằm ngang và hai điểm kéo soi nhau qua tâm ô vuông. Chọn một thời lượng nằm giữa nhịp ra và nhịp vào cho cả hai bộ chọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--ease-shift: cubic-bezier(0.65, 0, 0.35, 1)</code> và dùng <code>transition-duration: 260ms</code> cho cả hai bộ chọn.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: on-screen shift curve (smooth both ends) */
+:root {
+  --ease-shift: cubic-bezier(0.65, 0, 0.35, 1); /* symmetric S-curve for visible travel */
+}
+
+.tab-thumb {
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-shift);
+}
+
+.tab-btn {
+  transition-property: color;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-shift);
+}</code></pre><p>Cặp hoành độ đối xứng tạo chữ S đều hai đầu, còn cùng mức 260 ms giữ chữ và nền luôn khớp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.tab-thumb</code> sang <code>var(--ease-exit)</code>. Thanh trượt rề rà lúc đi rồi đập sầm vào mép đối diện; xem xong thì trả lại.</p>
+
+<h3>Bước 4: Kéo điểm điều khiển vượt trần cho nút ghim</h3>
+<p>Hai hoành độ của <code>cubic-bezier</code> luôn phải nằm từ 0 tới 1 vì thời gian không chạy ngược, nhưng tung độ được phép vượt qua 1. Giống thả vật nhỏ lên tấm đệm êm, nó lún qua vạch đích một chút rồi bật lại nằm gọn đúng chỗ; độ vọt nhẹ đó gọi là overshoot. Xong bước này, huy hiệu Ghim trang sẽ vọt qua đích một chút rồi lùi về đúng chỗ.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-4.webp" width="1120" height="700" loading="lazy" alt="Trang sau Bước 4 với dải phim màu đất của thẻ Ghim trang có vạch mờ nhô qua đường nét đứt"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Thêm <code>--ease-bounce</code> trên <code>:root</code> với tung độ đầu kéo cao hơn mức 1. Trên <code>.pin-badge</code>, chọn <code>transition-duration</code> rộng hơn một chút cho phần lùi về.</p>
+<pre><code>:root {
+  --ease-bounce: ___;
+}
+
+.pin-badge {
+  transition-duration: ___;
+  transition-timing-function: var(--ease-bounce);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> trên dải phim màu đất, vạch mờ thứ tư nhô nhẹ ra ngoài đường nét đứt rồi vạch cuối nằm gọn đúng vạch đích.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong bốn số của <code>cubic-bezier</code>, số nào nâng điểm kéo thứ nhất lên cao hơn trần?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chỉ cần nâng một điểm kéo vượt qua cạnh trên một khoảng vừa phải để đường cong vọt nhẹ rồi hạ về đích; cho thời lượng nhỉnh hơn ba thẻ trước.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1)</code> và <code>transition-duration: 360ms</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: playful overshoot curve (y1 pulled above 1) */
+:root {
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* pulls past finish, then settles back */
+}
+
+.pin-badge {
+  transition-duration: 360ms; /* extra room for the settle back */
+  transition-timing-function: var(--ease-bounce);
+}</code></pre><p>Tung độ 1,56 tạo cú bật gọn, còn 360 ms cho nhịp lùi về đủ êm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng tung độ đầu từ <code>1.56</code> lên <code>2.4</code>. Vạch mờ bay sát mép phải và huy hiệu vọt quá đích rất xa rồi mới quay về; xong thì trả lại.</p>
+
+<h3>Bước 5: Tôn trọng người bật giảm chuyển động</h3>
+<p>Có người thấy chóng mặt khi vật trượt ngang, nên ở bước này ta bỏ trượt và chỉ giữ mờ dần. Hãy hình dung đèn sân khấu: diễn viên không chạy ngang nữa, đèn chỉ sáng dần tại chỗ diễn viên đứng. Sau bước này, thẻ đổi vị trí tức thì rồi mới mờ dần. Truy vấn <code>prefers-reduced-motion</code> lo cho cả trang (học sâu ở Bài 4.7), còn <code>.reduced-preview</code> ở đáy giúp bạn thấy ngay.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-2-duong-cong/buoc-5.webp" width="1120" height="700" loading="lazy" alt="Trang hoàn chỉnh sau Bước 5 với bốn dải trên giữ mũi tên và riêng dải giảm chuyển động dưới cùng gom lại thành cụm"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Điền từ khoá cho <code>prefers-reduced-motion</code>, rồi trong <code>.motion-item</code> giới hạn <code>transition-property</code> để bỏ trượt ngang. Rút ngắn <code>transition-duration</code> và đặt <code>transition-timing-function</code> dùng nhịp có sẵn đơn giản, rồi lặp lại ba dòng đó trong <code>.reduced-preview .motion-item</code>.</p>
+<pre><code>@media (prefers-reduced-motion: ___) {
+  .motion-item {
+    transition-property: ___;
+    transition-duration: ___;
+    transition-timing-function: ___;
+  }
+}
+
+.reduced-preview .motion-item {
+  /* repeat the same three lines as above */
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ở dải dưới cùng, mũi tên trượt biến mất và sáu vạch gom lại tại chỗ; bấm thử chỉ thấy thẻ hiện rõ dần mà không trượt ngang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để bỏ trượt ngang mà vẫn giữ chuyển trạng thái dịu mắt, giữa <code>transform</code> và <code>opacity</code> ta giữ cái nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Từ khoá sau dấu hai chấm yêu cầu giảm chuyển động. Cái gì làm người ta chóng mặt thì bỏ; thời lượng nên ngắn hơn mọi thẻ phía trên, còn nhịp chỉ cần từ khoá có sẵn không dùng <code>cubic-bezier</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Viết <code>@media (prefers-reduced-motion: reduce)</code>; trong cả hai bộ chọn đặt <code>transition-property: opacity</code>, <code>transition-duration: 120ms</code> và <code>transition-timing-function: ease-out</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .motion-item {
+    transition-property: opacity; /* drop sliding transform, keep gentle fade */
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+.reduced-preview .motion-item {
+  transition-property: opacity;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}</code></pre><p>Bỏ <code>transform</code> khiến vị trí đổi tức thì còn độ rõ mờ êm trong 120 ms.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> trong <code>.reduced-preview .motion-item</code>, đổi <code>opacity</code> thành <code>transform, opacity</code>. Dải phim dưới cùng hiện lại mũi tên và thẻ trượt ngang khi bạn bấm; xem xong thì trả lại <code>opacity</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title"><a href="/tai-lieu/ttg/ttg-4-2-duong-cong.html?lang=vi">Mở phòng thử đường cong thời gian</a></span><span class="lc-sub">Kéo trực tiếp hai điểm điều khiển, xem độ lệch mẫu và chạy thử</span></span>
+</div>
+<p>Mở ba câu đoán ở đầu bài ra so nhé:</p>
+<ol>
+  <li><strong>Câu 1:</strong> qua 20% thời gian đầu, hộp đã đi 67,4%, tức hơn hai phần ba quãng đường.</li>
+  <li><strong>Câu 2:</strong> thẻ rời đi tốn 200 ms, ngắn hơn gần một phần ba so với 280 ms lúc vào; theo kinh nghiệm, nhịp ra ngắn giúp tay thấy nhẹ.</li>
+  <li><strong>Câu 3:</strong> nút ghim chạm đỉnh 109,8%, nhô khoảng 10% rồi hạ về đích.</li>
+</ol>
+<table>
+  <thead><tr><th>Vai trò</th><th>Số đo chuẩn</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Thông báo vào</td><td><code>cubic-bezier(0.22, 1, 0.36, 1)</code>, 280 ms</td><td>Vào nhanh rồi phanh dài để mắt đọc kịp chữ.</td></tr>
+    <tr><td>Thẻ rời đi</td><td><code>cubic-bezier(0.55, 0, 0.85, 0.36)</code>, 200 ms</td><td>Tăng tốc rời màn và ngắn hơn lúc vào.</td></tr>
+    <tr><td>Đổi mục</td><td><code>cubic-bezier(0.65, 0, 0.35, 1)</code>, 260 ms</td><td>Đứng sẵn trên màn nên êm cả hai đầu.</td></tr>
+    <tr><td>Huy hiệu ghim</td><td><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code>, 360 ms</td><td>Vọt nhẹ quanh 10%, đủ nhịp lùi về.</td></tr>
+    <tr><td>Giảm chuyển động</td><td><code>opacity</code>, 120 ms, <code>ease-out</code></td><td>Giữ phản hồi rõ mà bỏ hẳn quãng trượt ngang.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Thông báo đi vào (280 ms): qua 20% thời gian đi được 67,4%, giữa chặng đạt 96,1%, qua 80% thời gian đạt 99,9%; tốc độ đỉnh gấp 4,5 lần đường thẳng.
+Thẻ cất rời đi (200 ms): qua 20% thời gian đi được 1,8%, giữa chặng đạt 13,5%, qua 80% thời gian đạt 46,3%; tốc độ đỉnh gấp 4,3 lần đường thẳng.
+Thanh trượt đổi mục (260 ms): qua 20% thời gian đi được 4,2%, giữa chặng đạt 50,0%, qua 80% thời gian đạt 95,8%; tốc độ đỉnh gấp 2,9 lần đường thẳng.
+Huy hiệu ghim bật nhẹ (360 ms): qua 20% thời gian đi được 70,3%, giữa chặng đạt 108,7%, qua 80% thời gian đạt 104,2%; tốc độ đỉnh gấp 4,6 lần đường thẳng, đỉnh vọt lên 109,8% rồi hạ về 100%.</div></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng chung một đường <code>ease</code> cho cả vào lẫn ra.</strong> Thẻ đóng lại sẽ phanh chậm làm bạn phải chờ; hãy tách bộ ba đường cong và giữ nhịp ra ngắn hơn nhịp vào.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết <code>transition: all</code> hoặc kéo tung độ quá cao.</strong> Từ khoá <code>all</code> kéo theo thuộc tính làm nhảy bố cục (xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>), còn kéo tung độ trên 2 làm vật vọt quá đích rất xa; hãy chỉ rõ <code>transform</code> và <code>opacity</code>.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và săn đủ 7 lỗi trong 5 phút bằng cách bấm từng nút, nhìn năm dải phim và thử phím Tab.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary><ol>
+  <li><strong>Lỗi 1:</strong> Thông báo vào dùng <code>linear</code> làm vạch mờ chia đều và khựng cứng.</li>
+  <li><strong>Lỗi 2:</strong> Thẻ rời đi dùng ngược đường vào và kéo dài tới 950 ms.</li>
+  <li><strong>Lỗi 3:</strong> Thanh trượt đổi mục dùng <code>cubic-bezier(0.85, 0, 1, 0)</code> đập mạnh vào mép đích.</li>
+  <li><strong>Lỗi 4:</strong> Huy hiệu ghim kéo tung độ đầu lên 2,4 khiến nó vọt quá đích rất xa rồi mới quay về.</li>
+  <li><strong>Lỗi 5:</strong> Khung giảm chuyển động thiếu <code>prefers-reduced-motion</code> nên vẫn trượt ngang.</li>
+  <li><strong>Lỗi 6:</strong> Nút Chạy lại mất <code>:focus-visible</code> và dùng <code>transition: all 750ms</code> đổi đệm.</li>
+  <li><strong>Lỗi 7:</strong> Dòng mô tả đầu trang dưới chuẩn tương phản AA và dính sát tiêu đề.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán trọn tệp <code>index.html</code> vào mục <strong>Tự chấm</strong> trên <a href="/tai-lieu/ttg/ttg-4-2-duong-cong.html?lang=vi">trang mô phỏng</a> để đo cả 8 tiêu chí và chồng hình lên mẫu. Sau cùng bạn mới mở <a href="/tai-lieu/ttg/ttg-4-2-duong-cong/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so từng dòng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30 đến 45 phút, tự gõ không dùng AI):</strong> đổi ít nhất ba quyết định theo gu riêng mà vẫn qua máy chấm. Giữ các lớp <code>.toast-card</code>, <code>.dismiss-card</code>, <code>.tab-thumb</code>, <code>.tab-btn</code>, <code>.pin-badge</code>, <code>.motion-item</code>, <code>.reduced-preview</code> và ba biến <code>--ease-enter</code>, <code>--ease-exit</code>, <code>--ease-shift</code>. Khoảng đạt máy chấm:</p>
+  <ul>
+    <li><strong>Thẻ đi vào</strong> nên kéo dài từ 180 đến 400 ms. Qua 20% thời gian, nó cần đi được ít nhất 45% quãng đường, qua 80% thì ít nhất 90%, và không vọt quá đích.</li>
+    <li><strong>Thẻ rời đi</strong> nên kéo dài từ 120 đến 260 ms và ngắn hơn nhịp vào. Qua 20% thời gian, nó chỉ đi tối đa 15% quãng đường, và qua 80% thì không quá 65%.</li>
+    <li><strong>Thanh trượt đổi mục</strong> nên kéo dài từ 180 đến 360 ms và không vọt quá đích. Qua 20% thời gian, nó chỉ đi tối đa 20% quãng đường, qua 80% thì ít nhất 80%, còn <code>.tab-btn</code> phải dùng cùng thời lượng và cùng đường cong với <code>.tab-thumb</code>.</li>
+    <li><strong>Huy hiệu ghim</strong> nên kéo dài từ 300 đến 480 ms và chạm đỉnh từ 103% đến 122%. Màu nhấn và chữ mẫu thì bạn đổi tự do.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> đạt 8/8 ở máy chấm, đẹp hai nền sáng tối, không tràn ở 390 px, kèm <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> nêu rõ ba thông số bạn đổi.</li>
+    <li><strong>Vì sao:</strong> nói cảm giác thật trên mắt khi bấm thử.</li>
+    <li><strong>Bỏ gì:</strong> ghi một phương án từng thử rồi loại.</li>
+  </ol>
+  <p><strong>Ví dụ nhật ký:</strong></p>
+  <ol>
+    <li>Mình rút nhịp vào còn 220 ms với <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, hạ độ nảy xuống <code>y1 = 1.35</code> và đổi màu nhấn sang xanh chàm.</li>
+    <li>Ứng dụng ghi chú bấm cả ngày nên nhịp nhanh và độ nảy nhỏ đỡ mỏi mắt hơn.</li>
+    <li>Mình thử nhịp vào 360 ms nhưng bấm liền ba lần thấy trễ tay nên bỏ.</li>
+  </ol>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn tự viết nhiều đường cong <code>cubic-bezier</code> thay vì dùng luôn <code>ease</code> mặc định?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Theo mắt mình, dùng chung <code>ease</code> làm thẻ đóng phanh chậm và vướng mắt. Mình tách ba biến trên <code>:root</code>: vào chậm dần 280 ms, ra nhanh dần 200 ms, và chuyển chỗ chữ S 260 ms. Đánh đổi là phải giữ thêm vài biến, nhưng đo ra thấy rõ: ở 20% thời gian, đường vào đã đi 67% còn đường ra mới đi 2%. Mình luôn ghép kèm mờ dần 120 ms cho <code>prefers-reduced-motion</code>."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "To my eye, default <code>ease</code> makes exits brake while leaving. I split motion into three <code>:root</code> curves: a 280 ms ease-out entrance, a 200 ms ease-in exit, and a 260 ms shift, plus a 120 ms opacity fade for <code>prefers-reduced-motion</code>."</p>
+
+<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">cubic-bezier</span><span class="v">hàm đường cong bậc ba dùng bốn toạ độ của hai điểm kéo để uốn tốc độ.</span></div>
+  <div class="kv"><span class="k">ease-out</span><span class="v">nhịp vào chậm dần, khởi đầu nhanh rồi phanh êm khi chạm đích.</span></div>
+  <div class="kv"><span class="k">ease-in</span><span class="v">nhịp ra nhanh dần, nhích nhẹ lúc đầu rồi tăng tốc rời màn hình.</span></div>
+  <div class="kv"><span class="k">overshoot</span><span class="v">độ vọt qua đích tạo ra khi kéo tung độ điểm điều khiển vượt mức 1.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">truy vấn CSS nhận biết khi người dùng bật chế độ giảm chuyển động.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đọc đường cong như độ dốc: đoạn dốc là đi nhanh, đoạn phẳng là chậm lại.</li>
+  <li>Vào dùng chậm dần, ra dùng nhanh dần ngắn hơn, đổi chỗ trên màn dùng chữ S; tung độ vượt 1 tạo độ nảy nhẹ.</li>
+  <li>Gom đường cong lên <code>:root</code>, chỉ động <code>transform</code> với <code>opacity</code> và luôn tôn trọng <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) - CSS easing-function</span><span class="lc-sub">Tài liệu chính thức về cubic-bezier và các hàm thời gian</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.7 - Chuyển động có nghĩa: thời lượng, đường cong, thứ tự</span><span class="lc-sub">Ghép đường cong vào quy trình tối ưu độ mượt ở Chương 5</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản xấu — Ba chất liệu trên cùng một bàn thử</title>
+<style>
+  :root {
+    --bg: #ebe7df;
+    --ink: #1e1c19;
+    --muted: #59544c;
+    --line: #d4cec3;
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--font-sans);
+    padding: 28px 24px 44px;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 28px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 4px;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    font-weight: 650;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  /* Flaw 7: tiny tap target, removed focus outline, no lightweight fallback */
+  .btn-lite {
+    font: 500 12px/1 var(--font-sans);
+    color: #777;
+    background: #f5f2ec;
+    border: 1px solid #d4cec3;
+    border-radius: 4px;
+    padding: 4px 8px;
+    min-height: 24px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .bench {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .swatch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    transition: all 180ms ease;
+  }
+
+  .meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tag {
+    font: 500 13px/1.3 var(--font-mono);
+  }
+
+  .mark {
+    flex: 0 0 auto;
+  }
+
+  .swatch h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 650;
+  }
+
+  .desc {
+    margin: 0;
+  }
+
+  .meta-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(30, 28, 25, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  /* Flaw 1: harsh dark drop shadow + overly round plastic corners on paper */
+  .paper {
+    background-color: #f8f4eb;
+    color: #211d18;
+    border: 1px solid #c9bfb0;
+    border-radius: 22px;
+    box-shadow: 0 16px 6px rgba(0, 0, 0, 0.42);
+  }
+
+  .paper h2 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+
+  /* Flaw 2: heavy muddy noise sitting on top of the paper copy */
+  .paper-body {
+    position: relative;
+    padding: 10px 8px;
+    margin: -10px -8px;
+    border-radius: 6px;
+  }
+
+  .paper-body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--paper-grain);
+    background-size: 160px 160px;
+    opacity: 0.45;
+  }
+
+  /* Flaw 3: wide smeared plastic gradient and missing bevel on metal */
+  .metal {
+    color: #181d23;
+    border: 1px solid #b5bec8;
+    border-radius: 10px;
+    background-image: linear-gradient(
+      125deg,
+      #aeb6c0 0%,
+      #f6f8fb 50%,
+      #aeb6c0 100%
+    );
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Flaw 4: washed-out low-contrast text hugging the card edge */
+  .metal .desc {
+    color: #8b949f;
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+
+  /* Flaw 5: inner neon corner radius equals outer radius, bulging corners */
+  .neon {
+    background-color: #12141a;
+    color: #ece8e4;
+    border: 1px solid #2a2f3a;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+  }
+
+  .neon-tube {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    border: 2px solid #ff3b14;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 0 18px #ff3b14;
+  }
+
+  /* Flaw 6: neon text uses saturated orange with no near-white core and single muddy blur */
+  .neon-sign {
+    color: #ff3b14;
+    letter-spacing: 0;
+    text-shadow: 0 0 22px #ff3b14;
+  }
+
+  .neon .meta-foot {
+    border-top-color: rgba(255, 255, 255, 0.14);
+    color: #b4b9c4;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <div>
+      <h1>Ba chất liệu trên cùng một bàn thử</h1>
+      <p>Phiếu mời, thẻ hội viên và biển phòng thu đặt cạnh nhau dưới cùng một ánh đèn.</p>
+    </div>
+    <button class="btn-lite" id="toggle-lite" type="button" data-loi="7">Chế độ nhẹ</button>
+  </header>
+
+  <main class="bench" id="bench">
+    <article class="swatch paper" id="mat-paper" data-loi="1">
+      <div class="meta-top">
+        <span class="tag">Phiếu mời · Số 042</span>
+        <svg class="mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.25"/>
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M12 2.5v3M12 18.5v3" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+      </div>
+      <div class="paper-body" data-loi="2">
+        <h2>Đêm nghe đĩa than mùa thu</h2>
+        <p class="desc">Mười hai bản thu cũ phát trực tiếp từ đầu kim. Cửa mở sớm nửa giờ để bạn chọn chỗ gần loa.</p>
+      </div>
+      <div class="meta-foot">
+        <span>Thứ Bảy, 19:30 · Kho B4, Hàng Mây</span>
+        <span class="code">1 khách</span>
+      </div>
+    </article>
+
+    <article class="swatch metal" id="mat-metal" data-loi="3">
+      <div class="meta-top">
+        <span class="tag">Thẻ hội viên · Bàn 14</span>
+        <svg class="mark" width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.25"/>
+          <path d="M1 7.5h8.5M18.5 7.5H27M1 12.5h8.5M18.5 12.5H27M9.5 1v18M18.5 1v18" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+      </div>
+      <h2>Xưởng Chế Tác Phố Cũ</h2>
+      <p class="desc" data-loi="4">Cho phép dùng máy tiện gỗ, phòng tối rửa phim và tủ dụng cụ cầm tay vào các tối trong tuần.</p>
+      <div class="meta-foot">
+        <span>Lê Minh Khôi</span>
+        <span class="code">Hạn 12/2027</span>
+      </div>
+    </article>
+
+    <article class="swatch neon" id="mat-neon">
+      <div class="neon-tube" data-loi="5">
+        <div class="meta-top">
+          <span class="tag">Phòng thu B4 · Tầng 2</span>
+          <svg class="mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="4" fill="currentColor"/>
+            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.25" stroke-dasharray="2 3"/>
+          </svg>
+        </div>
+        <h2 class="neon-sign" data-loi="6">ĐANG THU ÂM</h2>
+        <p class="desc">Vui lòng gõ nhẹ trước khi đẩy cửa. Ca tối nay kết thúc lúc 22 giờ 30 phút.</p>
+        <div class="meta-foot">
+          <span>Cổng sau, ngõ 18</span>
+          <span class="code">Mở cửa</span>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

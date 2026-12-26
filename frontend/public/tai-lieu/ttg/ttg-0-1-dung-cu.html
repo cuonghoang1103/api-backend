@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0.1 — Dụng cụ: trình soạn mã, DevTools, bút và giấy</title>
+<meta name="tieu-de-en" content="0.1 — Your tools: editor, DevTools, pen and paper">
+<meta name="tieu-de-vi" content="0.1 — Dụng cụ: trình soạn mã, DevTools, bút và giấy">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .muc-nho { color: var(--phu); font-size: var(--c1); margin: 0 0 var(--s3); }
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin: 0 0 var(--s3); }
+  .khung-xem {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s3);
+    overflow-x: auto;
+    margin: 0 0 var(--s4);
+  }
+  .khung-co {
+    margin: 0 auto;
+    width: 100%;
+    transition: width 180ms ease;
+  }
+  .khung-co[data-co="390"] { width: min(100%, 390px); }
+  .khung-co[data-co="760"] { width: min(100%, 760px); }
+
+  /* Section 1 live preview */
+  .pv-desk {
+    margin: 0 auto;
+    background: #f6f5f0;
+    color: #1c211f;
+    border-radius: 8px;
+    font-family: var(--font);
+  }
+  @media (prefers-color-scheme: dark) {
+    .pv-desk { background: #141716; color: #ecefe9; }
+  }
+  .pv-head { margin-bottom: 16px; }
+  .pv-head h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; font-weight: 650; }
+  .pv-sub { margin: 0; font-size: 14px; line-height: 1.5; color: var(--phu); max-width: 520px; }
+  .pv-sheet {
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 12px;
+  }
+  .pv-sketch {
+    background: var(--ma);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 18px;
+  }
+  .pv-sketch svg { display: block; width: 100%; height: auto; }
+  .pv-title { margin: 0 0 6px; font-size: 19px; line-height: 1.3; font-weight: 650; }
+  .pv-lead { margin: 0 0 14px; font-size: 15px; color: var(--phu); max-width: 520px; }
+  .pv-list { list-style: none; padding: 0; margin: 0; display: grid; }
+  .pv-item { padding: 10px 14px; border: 1px solid var(--ke); border-radius: 8px; }
+  .pv-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 3px; }
+  .pv-name { font-family: var(--mono); font-size: 13px; font-weight: 650; }
+  .pv-role { font-size: 12px; font-weight: 600; color: var(--nhan); }
+  .pv-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--phu); }
+  .pv-panel { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ke); }
+  .pv-panel-title { margin: 0 0 8px; font-size: 14px; font-weight: 650; }
+  .pv-mrows { display: grid; gap: 6px; }
+  .pv-mrow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 8px 12px;
+    background: var(--ma);
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .pv-mval { font-family: var(--mono); font-weight: 650; }
+  .pv-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ke);
+  }
+  .pv-status { margin: 0; font-size: 13px; color: var(--phu); }
+  .pv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--nhan);
+    border-radius: 8px;
+    background: var(--nhan);
+    color: var(--mat);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .lech-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); font-size: var(--c1); }
+  .lech-list li { background: var(--ma); border-radius: 8px; padding: var(--s2) var(--s3); }
+  .lech-list li.dung { background: var(--nhan-nen); }
+
+  /* Section 2: interactive ugly specimen wrapped in [data-xau] */
+  [data-xau] {
+    background: #f6f5f0;
+    color: #1c211f;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    margin: 0 0 var(--s4);
+    font-family: var(--font);
+  }
+  [data-xau] .u-desk {
+    padding: 12px 0;
+    cursor: pointer;
+    position: relative;
+  }
+  [data-xau] .u-head { margin-bottom: 12px; }
+  [data-xau] .u-head h3 { margin: 0 0 4px; font-size: 24px; line-height: 1.2; color: #1c211f; }
+  [data-xau] .u-head p { margin: 0; font-size: 15px; line-height: 1.45; color: #525d58; max-width: none; }
+  [data-xau] .u-sheet {
+    background: #ffffff;
+    border: 1px solid #dcdbd1;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    cursor: pointer;
+  }
+  [data-xau] .u-sketch {
+    background: #f2f1eb;
+    border: 1px solid #dcdbd1;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  [data-xau] .u-sketch svg { display: block; width: 100%; height: auto; }
+  [data-xau] .u-title { margin: 0 0 4px; font-size: 20px; line-height: 1.25; color: #1c211f; }
+  [data-xau] .u-lead {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.15;
+    color: #525d58;
+    max-width: none;
+    cursor: pointer;
+  }
+  [data-xau] .u-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2px;
+    cursor: pointer;
+  }
+  [data-xau] .u-item {
+    padding: 6px 8px;
+    border: 1px solid #dcdbd1;
+    border-radius: 8px;
+  }
+  [data-xau] .u-item:nth-child(2) { margin-left: 16px; }
+  [data-xau] .u-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 2px; }
+  [data-xau] .u-name { font-family: var(--mono); font-size: 14px; font-weight: 650; color: #1c211f; }
+  [data-xau] .u-role { font-size: 13px; font-weight: 600; color: #0f6852; }
+  [data-xau] .u-desc { margin: 0; font-size: 14px; line-height: 1.4; color: #525d58; max-width: none; }
+  [data-xau] .u-panel {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #dcdbd1;
+    cursor: pointer;
+  }
+  [data-xau] .u-ptitle { margin: 0 0 6px; font-size: 15px; font-weight: 650; color: #1c211f; }
+  [data-xau] .u-mlist { display: grid; gap: 3px; }
+  [data-xau] .u-mrow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 5px 8px;
+    background: #f2f1eb;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #525d58;
+  }
+  [data-xau] .u-srow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 5px 8px;
+    border: 1px solid #dcdbd1;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #b4bab6;
+  }
+  [data-xau] .u-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #dcdbd1;
+  }
+  [data-xau] .u-status {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #b4bab6;
+  }
+  [data-xau] .u-btn-wrap {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  [data-xau] .u-btn-wrap:focus { outline: none; }
+  [data-xau] .u-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: #4cc9b0;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  [data-xau] [data-loi]:hover { outline: 2px dashed var(--nhan); outline-offset: 2px; }
+  [data-xau] [data-loi].da-tim { outline: 2px solid var(--nhan); outline-offset: 2px; }
+  [data-xau] [data-loi].goi-y { outline: 3px dashed var(--canh); outline-offset: 3px; }
+
+  .loi-tim-list { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); font-size: var(--c1); }
+  .loi-tim-list li { background: var(--nhan-nen); border-radius: 8px; padding: var(--s2) var(--s3); }
+
+  /* Section 3: self-grader and overlay */
+  .o-dan { display: grid; gap: var(--s3); margin: 0 0 var(--s3); }
+  .o-dan label { display: grid; gap: 6px; font-size: var(--c1); font-weight: 600; }
+  textarea.ma-nhap {
+    width: 100%;
+    min-height: 190px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--ma);
+    color: var(--chu);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+    margin: 0;
+  }
+  textarea.ma-nhap.css-nhap { min-height: 130px; }
+  textarea.ma-nhap.js-nhap { min-height: 84px; }
+  .kq-list { list-style: none; padding: 0; margin: 0 0 var(--s4); display: grid; gap: var(--s2); font-size: var(--c1); }
+  .kq-list li { border-radius: 8px; padding: var(--s3); background: var(--nhan-nen); }
+  .kq-list li.truot { background: var(--canh-nen); }
+  .kq-title { font-weight: 650; display: block; margin-bottom: 2px; }
+
+  .chong-khung {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    height: 980px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--mat);
+  }
+  .chong-khung[data-co="390"] { width: min(100%, 390px); height: 1120px; }
+  .chong-khung[data-co="780"] { width: min(100%, 780px); height: 980px; }
+  .chong-khung iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  #ov-user { opacity: 0.5; }
+  #grade-frame {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 900px;
+    height: 1400px;
+    border: 0;
+    visibility: hidden;
+  }
+  .link-tep { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); font-size: var(--c1); margin-top: var(--s3); }
+  .link-tep a { color: var(--nhan); display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-0-1-dung-cu">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>0.1 — Tools lab: inspect, spot flaws, and self-check</span>
+    <span data-vi>0.1 — Phòng thử dụng cụ: đo thử, soi lỗi và tự chấm</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag six real measurements like live-editing in DevTools, hunt seven mistakes on the broken sheet, then paste your HTML to check file links, recorded measurements, and dated screenshots.</span>
+    <span data-vi>Kéo thử sáu thông số thật giống như sửa trực tiếp trong DevTools, tìm bảy lỗi trên bản hỏng, rồi dán tệp HTML bạn tự làm để chấm đường nối tệp, số đo ghi được và tên ảnh chụp.</span>
+  </p>
+
+  <!-- Section 1: Kéo thử -->
+  <section class="san" aria-labelledby="h-keo">
+    <h2 id="h-keo">
+      <span data-en>1. Live DevTools sandbox</span>
+      <span data-vi>1. Kéo thử như đang sửa trực tiếp trong DevTools</span>
+    </h2>
+    <p class="muc-nho">
+      <span data-en>Switch between 390 px and 760 px like DevTools Device Toolbar, then drag any slider to watch the Box Model numbers and CSS update right away.</span>
+      <span data-vi>Chuyển qua lại giữa 390 px và 760 px giống thanh Device Toolbar, rồi kéo từng thanh để thấy số Box Model và dòng CSS đổi ngay lập tức.</span>
+    </p>
+
+    <div class="hang-nut" role="group" aria-label="Viewport width">
+      <button type="button" class="btn-co" data-width="390" aria-pressed="false">390 px</button>
+      <button type="button" class="btn-co" data-width="760" aria-pressed="true">760 px</button>
+      <button type="button" class="btn-co" data-width="full" aria-pressed="false">
+        <span data-en>Full width</span>
+        <span data-vi>Rộng hết khung</span>
+      </button>
+      <button type="button" id="btn-reset">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="dieu-khien">
+      <label>
+        <span>.desk max-width: <strong class="so" id="v-maxw">720 px</strong></span>
+        <input type="range" id="r-maxw" min="480" max="960" step="20" value="720">
+      </label>
+      <label>
+        <span>.desk padding-inline: <strong class="so" id="v-dpad">20 px</strong></span>
+        <input type="range" id="r-dpad" min="0" max="40" step="4" value="20">
+      </label>
+      <label>
+        <span>.sheet padding: <strong class="so" id="v-spad">24 px</strong></span>
+        <input type="range" id="r-spad" min="4" max="40" step="2" value="24">
+      </label>
+      <label>
+        <span>.file-list gap: <strong class="so" id="v-gap">12 px</strong></span>
+        <input type="range" id="r-gap" min="0" max="28" step="2" value="12">
+      </label>
+      <label>
+        <span>.sheet-lead line-height: <strong class="so" id="v-lh">1,60</strong></span>
+        <input type="range" id="r-lh" min="1.1" max="2.0" step="0.05" value="1.6">
+      </label>
+      <label>
+        <span>.btn-check min-height: <strong class="so" id="v-btnh">44 px</strong></span>
+        <input type="range" id="r-btnh" min="24" max="56" step="2" value="44">
+      </label>
+    </div>
+
+    <div class="khung-xem">
+      <div class="khung-co" id="pv-stage" data-co="760">
+        <div class="pv-desk" id="pv-desk">
+          <div class="pv-head">
+            <h3>Phiếu xưởng đầu tiên</h3>
+            <p class="pv-sub">Một thư mục gọn trên máy, mở thẳng bằng trình duyệt mà không cần cài thêm khung nào.</p>
+          </div>
+          <article class="pv-sheet" id="pv-sheet">
+            <div class="pv-sketch">
+              <svg viewBox="0 0 640 116" role="img" aria-label="Phác thảo ba khung trên giấy nối sang thư mục gồm ba tệp">
+                <rect x="2" y="10" width="256" height="96" rx="8" fill="var(--mat)" stroke="var(--ke)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <rect x="18" y="22" width="116" height="10" rx="3" fill="var(--chu)" opacity="0.22"/>
+                <rect x="18" y="38" width="182" height="6" rx="2" fill="var(--phu)" opacity="0.28"/>
+                <rect x="18" y="54" width="224" height="14" rx="4" fill="var(--ma)" stroke="var(--ke)" stroke-width="1"/>
+                <rect x="18" y="74" width="140" height="10" rx="3" fill="var(--ma)" stroke="var(--ke)" stroke-width="1"/>
+                <rect x="180" y="72" width="62" height="18" rx="5" fill="var(--nhan)"/>
+                <line x1="282" y1="58" x2="342" y2="58" stroke="var(--phu)" stroke-width="1.5" stroke-linecap="round"/>
+                <polyline points="334,51 343,58 334,65" fill="none" stroke="var(--phu)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M374 22 h64 l10 10 h182 a8 8 0 0 1 8 8 v58 a8 8 0 0 1 -8 8 h-256 a8 8 0 0 1 -8 -8 v-68 a8 8 0 0 1 8 -8 z" fill="var(--mat)" stroke="var(--ke)" stroke-width="1.5"/>
+                <rect x="384" y="42" width="74" height="48" rx="6" fill="var(--nhan-nen)" stroke="var(--nhan)" stroke-width="1.2"/>
+                <text x="421" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--nhan)">HTML</text>
+                <rect x="468" y="42" width="74" height="48" rx="6" fill="var(--ma)" stroke="var(--ke)" stroke-width="1.2"/>
+                <text x="505" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--chu)">CSS</text>
+                <rect x="552" y="42" width="74" height="48" rx="6" fill="var(--ma)" stroke="var(--ke)" stroke-width="1.2"/>
+                <text x="589" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="var(--chu)">JS</text>
+              </svg>
+            </div>
+            <p class="pv-title">Bộ ba tệp trong thư mục học</p>
+            <p class="pv-lead" id="pv-lead">Trước khi gõ dòng đầu tiên, bạn phác nhanh ba khung lớn ra giấy để biết mắt sẽ dừng ở đâu. Khi mọi thứ nằm gọn trong một thư mục, mở trình duyệt lên là thấy kết quả ngay.</p>
+            <ul class="pv-list" id="pv-list">
+              <li class="pv-item">
+                <div class="pv-row"><span class="pv-name">index.html</span><span class="pv-role">Khung chữ</span></div>
+                <p class="pv-desc">Giữ cấu trúc tiêu đề, đoạn văn, danh sách và nút bấm theo đúng thứ tự người đọc đi qua.</p>
+              </li>
+              <li class="pv-item">
+                <div class="pv-row"><span class="pv-name">style.css</span><span class="pv-role">Diện mạo</span></div>
+                <p class="pv-desc">Lo phần màu nền sáng tối, khoảng đệm, khoảng hở và cỡ chữ rõ ràng trên cả điện thoại lẫn máy tính.</p>
+              </li>
+              <li class="pv-item">
+                <div class="pv-row"><span class="pv-name">app.js</span><span class="pv-role">Phản hồi nhỏ</span></div>
+                <p class="pv-desc">Bật tắt trạng thái khi người dùng bấm chọn.</p>
+              </li>
+            </ul>
+            <div class="pv-panel">
+              <p class="pv-panel-title">Phiếu ghi số đo của xưởng</p>
+              <div class="pv-mrows">
+                <div class="pv-mrow"><span>Đệm trong của tờ phiếu</span><span class="pv-mval" id="pv-m-pad">24px</span></div>
+                <div class="pv-mrow"><span>Khoảng hở giữa ba tệp</span><span class="pv-mval" id="pv-m-gap">12px</span></div>
+              </div>
+            </div>
+            <div class="pv-foot">
+              <p class="pv-status">Thư mục sẵn sàng: 3 trên 3 tệp đã tạo (100%)</p>
+              <span class="pv-btn" id="pv-btn">Đánh dấu đã kiểm xong</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="hai">
+      <div>
+        <div class="hang-nut">
+          <strong>
+            <span data-en>CSS currently active</span>
+            <span data-vi>Những dòng CSS đang đổi</span>
+          </strong>
+          <button type="button" id="btn-copy">
+            <span data-en>Copy CSS</span>
+            <span data-vi>Chép CSS</span>
+          </button>
+        </div>
+        <pre><code id="css-out"></code></pre>
+      </div>
+      <div>
+        <p class="ket" id="box-note"></p>
+        <ul class="lech-list" id="diff-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Tìm lỗi -->
+  <section class="san" aria-labelledby="h-loi">
+    <h2 id="h-loi">
+      <span data-en>2. Spot the 7 flaws</span>
+      <span data-vi>2. Tìm 7 lỗi trên bản xấu</span>
+    </h2>
+    <p class="muc-nho">
+      <span data-en>Click any area below that looks cramped, unmeasured, off-balance, or hard to read. Each click checks the element underneath.</span>
+      <span data-vi>Bấm trực tiếp vào chỗ bạn thấy chật, chưa đo thật, lệch hàng hoặc khó đọc trên bản dưới đây. Đúng chỗ thì máy mở tên lỗi và cách sửa.</span>
+    </p>
+
+    <div class="hang-nut">
+      <strong class="so" id="loi-count">0 / 7</strong>
+      <button type="button" id="btn-hint">
+        <span data-en>Hint (highlight a region)</span>
+        <span data-vi>Gợi ý (khoanh một vùng)</span>
+      </button>
+      <button type="button" id="btn-reset-loi">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+    </div>
+    <p class="ket luu-y" id="loi-msg"></p>
+
+    <div data-xau id="xau-stage">
+      <div class="u-desk" data-loi="1" tabindex="0">
+        <div class="u-head">
+          <h3>Phiếu xưởng đầu tiên</h3>
+          <p>Một thư mục gọn trên máy, mở thẳng bằng trình duyệt mà không cần cài thêm khung nào.</p>
+        </div>
+        <article class="u-sheet" data-loi="2" tabindex="0">
+          <div class="u-sketch">
+            <svg viewBox="0 0 640 116" role="img" aria-label="Phác thảo ba khung trên giấy nối sang thư mục gồm ba tệp">
+              <rect x="2" y="10" width="256" height="96" rx="8" fill="#ffffff" stroke="#dcdbd1" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <rect x="18" y="22" width="116" height="10" rx="3" fill="#1c211f" opacity="0.22"/>
+              <rect x="18" y="38" width="182" height="6" rx="2" fill="#525d58" opacity="0.28"/>
+              <rect x="18" y="54" width="224" height="14" rx="4" fill="#f2f1eb" stroke="#dcdbd1" stroke-width="1"/>
+              <rect x="18" y="74" width="140" height="10" rx="3" fill="#f2f1eb" stroke="#dcdbd1" stroke-width="1"/>
+              <rect x="180" y="72" width="62" height="18" rx="5" fill="#0f6852"/>
+              <line x1="282" y1="58" x2="342" y2="58" stroke="#525d58" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="334,51 343,58 334,65" fill="none" stroke="#525d58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M374 22 h64 l10 10 h182 a8 8 0 0 1 8 8 v58 a8 8 0 0 1 -8 8 h-256 a8 8 0 0 1 -8 -8 v-68 a8 8 0 0 1 8 -8 z" fill="#ffffff" stroke="#dcdbd1" stroke-width="1.5"/>
+              <rect x="384" y="42" width="74" height="48" rx="6" fill="#e2f1eb" stroke="#0f6852" stroke-width="1.2"/>
+              <text x="421" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#0f6852">HTML</text>
+              <rect x="468" y="42" width="74" height="48" rx="6" fill="#f2f1eb" stroke="#dcdbd1" stroke-width="1.2"/>
+              <text x="505" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1c211f">CSS</text>
+              <rect x="552" y="42" width="74" height="48" rx="6" fill="#f2f1eb" stroke="#dcdbd1" stroke-width="1.2"/>
+              <text x="589" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1c211f">JS</text>
+            </svg>
+          </div>
+          <p class="u-title">Bộ ba tệp trong thư mục học</p>
+          <p class="u-lead" data-loi="3" tabindex="0">Trước khi gõ dòng đầu tiên, bạn phác nhanh ba khung lớn ra giấy để biết mắt sẽ dừng ở đâu. Khi mọi thứ nằm gọn trong một thư mục, mở trình duyệt lên là thấy kết quả ngay.</p>
+          <ul class="u-list" data-loi="4" tabindex="0">
+            <li class="u-item">
+              <div class="u-row"><span class="u-name">index.html</span><span class="u-role">Khung chữ</span></div>
+              <p class="u-desc">Giữ cấu trúc tiêu đề, đoạn văn, danh sách và nút bấm theo đúng thứ tự người đọc đi qua.</p>
+            </li>
+            <li class="u-item">
+              <div class="u-row"><span class="u-name">style.css</span><span class="u-role">Diện mạo</span></div>
+              <p class="u-desc">Lo phần màu nền sáng tối, khoảng đệm, khoảng hở và cỡ chữ rõ ràng trên cả điện thoại lẫn máy tính.</p>
+            </li>
+            <li class="u-item">
+              <div class="u-row"><span class="u-name">app.js</span><span class="u-role">Phản hồi nhỏ</span></div>
+              <p class="u-desc">Bật tắt trạng thái khi người dùng bấm chọn.</p>
+            </li>
+          </ul>
+          <div class="u-panel" data-loi="5" tabindex="0">
+            <p class="u-ptitle">Phiếu ghi số đo của xưởng</p>
+            <div class="u-mlist">
+              <div class="u-mrow"><span>Đệm trong của tờ phiếu</span><span>vừa mắt</span></div>
+              <div class="u-mrow"><span>Khoảng hở giữa ba tệp</span><span>không nhớ</span></div>
+              <div class="u-mrow"><span>Phông chữ máy đang vẽ</span><span>chưa xem</span></div>
+            </div>
+          </div>
+          <div class="u-panel" data-loi="6" tabindex="0">
+            <p class="u-ptitle">Ảnh chụp hai cỡ màn hình</p>
+            <div class="u-mlist">
+              <div class="u-srow"><span>Cỡ điện thoại</span><span>anh1.png</span></div>
+              <div class="u-srow"><span>Cỡ máy tính</span><span>anh-moi.png</span></div>
+              <div class="u-srow"><span>Phác giấy trước khi gõ</span><span>bỏ qua</span></div>
+            </div>
+          </div>
+          <div class="u-foot">
+            <p class="u-status">Thư mục sẵn sàng: 3 trên 3 tệp đã tạo (100%)</p>
+            <span class="u-btn-wrap" data-loi="7" tabindex="0"><span class="u-btn">Đánh dấu đã kiểm xong</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <ul class="loi-tim-list" id="loi-found"></ul>
+  </section>
+
+  <!-- Section 3: Tự chấm & chồng hình -->
+  <section class="san" aria-labelledby="h-cham">
+    <h2 id="h-cham">
+      <span data-en>3. Self-check and visual overlay</span>
+      <span data-vi>3. Tự chấm phiếu xưởng và chồng hình lên mẫu</span>
+    </h2>
+    <p class="muc-nho">
+      <span data-en>Paste your three workshop files below (index.html, style.css, and app.js). The checker injects your CSS into a script-free iframe, measures computed styles and real boxes, verifies your console check in app.js, and compares your recorded numbers against what it actually measures.</span>
+      <span data-vi>Dán lần lượt ba tệp trong thư mục của bạn (index.html, style.css và app.js) vào ba ô dưới đây. Máy chèn style.css vào khung không chạy script, đo thật bằng getComputedStyle và getBoundingClientRect, kiểm lệnh console.log trong app.js rồi đối chiếu với số bạn đã ghi.</span>
+    </p>
+
+    <div class="o-dan">
+      <label for="code-input">
+        <span>index.html</span>
+        <textarea class="ma-nhap" id="code-input" aria-label="index.html input" placeholder="Dán toàn bộ tệp index.html vào đây / Paste your index.html here..."></textarea>
+      </label>
+      <label for="css-input">
+        <span>style.css</span>
+        <textarea class="ma-nhap css-nhap" id="css-input" aria-label="style.css input" placeholder="Dán toàn bộ tệp style.css vào đây / Paste your style.css here..."></textarea>
+      </label>
+      <label for="js-input">
+        <span>app.js</span>
+        <textarea class="ma-nhap js-nhap" id="js-input" aria-label="app.js input" placeholder="Dán toàn bộ tệp app.js vào đây / Paste your app.js here..."></textarea>
+      </label>
+    </div>
+
+    <div class="hang-nut">
+      <button type="button" class="chinh" id="btn-grade">
+        <span data-en>Check my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button type="button" id="btn-load-sol">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button type="button" id="btn-load-ugly">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <p class="ket" id="grade-summary"></p>
+    <ul class="kq-list" id="grade-list"></ul>
+
+    <h3>
+      <span data-en>Overlay against the model</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span>
+          <span data-en>Your build opacity</span>
+          <span data-vi>Độ rõ bản của bạn</span>:
+          <strong class="so" id="v-op">50%</strong>
+        </span>
+        <input type="range" id="r-op" min="0" max="100" step="5" value="50">
+      </label>
+      <div class="hang-nut">
+        <button type="button" class="btn-ov-co" data-ov="390" aria-pressed="false">390 px</button>
+        <button type="button" class="btn-ov-co" data-ov="780" aria-pressed="true">780 px</button>
+      </div>
+    </div>
+
+    <div class="chong-khung" id="overlay-wrap" data-co="780">
+      <iframe id="ov-model" sandbox="allow-same-origin" title="Model reference"></iframe>
+      <iframe id="ov-user" sandbox="allow-same-origin" title="Your build"></iframe>
+    </div>
+
+    <div class="link-tep">
+      <a href="ttg-0-1-dung-cu/mau.html" target="_blank" rel="noopener"><span data-en>Open model page</span><span data-vi>Mở trang mẫu</span></a>
+      <a href="ttg-0-1-dung-cu/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter file</span><span data-vi>Mở tệp bắt đầu</span></a>
+      <a href="ttg-0-1-dung-cu/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly page</span><span data-vi>Mở bản xấu</span></a>
+      <a href="ttg-0-1-dung-cu/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution</span><span data-vi>Mở lời giải</span></a>
+    </div>
+  </section>
+
+  <iframe id="grade-frame" sandbox="allow-same-origin" title="Measurement sandbox"></iframe>
+</main>
+
+<script>
+(() => {
+  const MODEL = { maxw: 720, dpad: 20, spad: 24, gap: 12, lh: 1.6, btnh: 44 };
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- Section 1: Live sliders ---------- */
+  const els = {
+    maxw: UX.$('#r-maxw'), dpad: UX.$('#r-dpad'), spad: UX.$('#r-spad'),
+    gap: UX.$('#r-gap'), lh: UX.$('#r-lh'), btnh: UX.$('#r-btnh')
+  };
+  const vals = {
+    maxw: UX.$('#v-maxw'), dpad: UX.$('#v-dpad'), spad: UX.$('#v-spad'),
+    gap: UX.$('#v-gap'), lh: UX.$('#v-lh'), btnh: UX.$('#v-btnh')
+  };
+
+  function renderPreview() {
+    const s = {
+      maxw: Number(els.maxw.value),
+      dpad: Number(els.dpad.value),
+      spad: Number(els.spad.value),
+      gap: Number(els.gap.value),
+      lh: Number(els.lh.value),
+      btnh: Number(els.btnh.value)
+    };
+    vals.maxw.textContent = fmt(s.maxw) + ' px';
+    vals.dpad.textContent = fmt(s.dpad) + ' px';
+    vals.spad.textContent = fmt(s.spad) + ' px';
+    vals.gap.textContent = fmt(s.gap) + ' px';
+    vals.lh.textContent = fmt(s.lh, 2);
+    vals.btnh.textContent = fmt(s.btnh) + ' px';
+
+    const desk = UX.$('#pv-desk');
+    desk.style.maxWidth = s.maxw + 'px';
+    desk.style.padding = '32px ' + s.dpad + 'px';
+    UX.$('#pv-sheet').style.padding = s.spad + 'px';
+    UX.$('#pv-list').style.gap = s.gap + 'px';
+    UX.$('#pv-lead').style.lineHeight = String(s.lh);
+    UX.$('#pv-btn').style.minHeight = s.btnh + 'px';
+    UX.$('#pv-m-pad').textContent = s.spad + 'px';
+    UX.$('#pv-m-gap').textContent = s.gap + 'px';
+
+    const cssText = [
+      `.desk { max-width: ${s.maxw}px; padding: 32px ${s.dpad}px; }`,
+      `.sheet { padding: ${s.spad}px; }`,
+      `.file-list { gap: ${s.gap}px; }`,
+      `.sheet-lead { line-height: ${s.lh.toFixed(2).replace(/0$/, '')}; }`,
+      `.btn-check { min-height: ${s.btnh}px; }`
+    ].join('\n');
+    UX.$('#css-out').textContent = cssText;
+
+    const inner390 = Math.max(0, 390 - s.dpad * 2 - s.spad * 2 - 2);
+    const note = UX.$('#box-note');
+    if (s.spad >= 16 && s.dpad >= 16 && s.gap >= 8 && s.btnh >= 44) {
+      note.className = 'ket';
+      note.textContent = UX.t(
+        `Box Model at 390 px: text area inside the sheet is ${fmt(inner390)} px wide, sheet padding ${fmt(s.spad)} px, list gap ${fmt(s.gap)} px.`,
+        `Số đo Box Model ở màn 390 px: vùng chữ trong tờ phiếu rộng ${fmt(inner390)} px, đệm phiếu ${fmt(s.spad)} px, khoảng hở danh sách ${fmt(s.gap)} px.`
+      );
+    } else {
+      note.className = 'ket luu-y';
+      note.textContent = UX.t(
+        `Watch closely at 390 px: inner width is ${fmt(inner390)} px, and one of your spacing or button sizes dropped below the comfortable floor.`,
+        `Nhìn kỹ ở cỡ 390 px: vùng chữ rộng ${fmt(inner390)} px, và một thông số đệm, khoảng hở hoặc chiều cao nút đang tụt dưới ngưỡng dễ nhìn.`
+      );
+    }
+
+    const rows = [
+      ['.desk max-width', s.maxw, MODEL.maxw, 'px', 0],
+      ['.desk padding-inline', s.dpad, MODEL.dpad, 'px', 0],
+      ['.sheet padding', s.spad, MODEL.spad, 'px', 0],
+      ['.file-list gap', s.gap, MODEL.gap, 'px', 0],
+      ['.sheet-lead line-height', s.lh, MODEL.lh, '', 2],
+      ['.btn-check min-height', s.btnh, MODEL.btnh, 'px', 0]
+    ];
+    const diffList = UX.$('#diff-list');
+    diffList.innerHTML = '';
+    let changed = 0;
+    for (const [label, cur, ref, unit, dec] of rows) {
+      const d = cur - ref;
+      if (Math.abs(d) > 0.001) {
+        changed++;
+        const li = document.createElement('li');
+        const sign = d > 0 ? '+' : '';
+        li.textContent = UX.t(
+          `${label}: ${fmt(cur, dec)}${unit ? ' ' + unit : ''} (${sign}${fmt(d, dec)} vs model ${fmt(ref, dec)})`,
+          `${label}: ${fmt(cur, dec)}${unit ? ' ' + unit : ''} (lệch ${sign}${fmt(d, dec)} so với mẫu ${fmt(ref, dec)})`
+        );
+        diffList.appendChild(li);
+      }
+    }
+    if (!changed) {
+      const li = document.createElement('li');
+      li.className = 'dung';
+      li.textContent = UX.t('All 6 values match the model.', 'Cả 6 thông số đều đang khớp đúng mẫu.');
+      diffList.appendChild(li);
+    }
+  }
+
+  Object.values(els).forEach((el) => el.addEventListener('input', renderPreview));
+  UX.$('#btn-reset').addEventListener('click', () => {
+    Object.keys(MODEL).forEach((k) => { els[k].value = MODEL[k]; });
+    renderPreview();
+  });
+  UX.$$('.btn-co').forEach((b) => {
+    b.addEventListener('click', () => {
+      UX.$$('.btn-co').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      UX.$('#pv-stage').dataset.co = b.dataset.width;
+    });
+  });
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    const txt = UX.$('#css-out').textContent;
+    try { await navigator.clipboard.writeText(txt); } catch {}
+    const btn = UX.$('#btn-copy');
+    const old = btn.innerHTML;
+    btn.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btn.innerHTML = old; }, 1200);
+  });
+
+  /* ---------- Section 2: Spot 7 flaws ---------- */
+  const FLAWS = {
+    1: {
+      en: ['No reading width or side padding', 'Text stretches edge to edge on desktop and touches the screen border on a 390 px phone.', 'Set max-width: 720px, margin: 0 auto, and 20px side padding on .desk.'],
+      vi: ['Không giới hạn bề rộng và thiếu đệm hai mép', 'Trên máy tính chữ kéo dẹt cả chiều ngang, còn ở điện thoại 390 px chữ chạm sát viền màn hình.', 'Đặt max-width: 720px, margin: 0 auto và đệm ngang 20px cho .desk.']
+    },
+    2: {
+      en: ['Cramped sheet padding and heavy shadow', 'An 8px inner pad squeezes every block against the border while a dark 40px shadow makes the page feel muddy.', 'Give .sheet padding: 24px and drop the heavy box-shadow in favor of a clean 1px border.'],
+      vi: ['Đệm tờ phiếu quá hẹp và đổ bóng đen dày', 'Đệm trong chỉ 8px làm mọi phần tử sát viền, còn bóng mờ 40px khiến mặt trang nặng và bẩn nền.', 'Tăng padding của .sheet lên 24px và bỏ bóng đậm, chỉ giữ viền mảnh 1px.']
+    },
+    3: {
+      en: ['Cramped line height and unbounded width', 'At line-height 1.15 with no max-width, Vietnamese accents nearly collide and lines run too long to scan.', 'Set line-height: 1.6 and max-width: 540px on .sheet-lead.'],
+      vi: ['Chiều cao dòng quá chật và dòng kéo quá dài', 'Ở line-height 1,15 không giới hạn bề rộng, dấu tiếng Việt sát nhau và mắt dễ lạc hàng.', 'Đặt line-height: 1.6 và max-width: 540px cho .sheet-lead.']
+    },
+    4: {
+      en: ['Squeezed, misaligned file list', 'A 2px gap, tight padding, and a left shift on the second item break vertical alignment.', 'Use gap: 12px, padding: 12px 16px, and keep all three rows lined up on the same left edge.'],
+      vi: ['Danh sách tệp dính sát và thụt lệch hàng', 'Khoảng hở 2px quá sít, đệm nhỏ và dòng thứ hai bị đẩy sang phải làm vỡ trục thẳng hàng.', 'Dùng gap: 12px, padding: 12px 16px và giữ cả ba mục thẳng cùng một mép trái.']
+    },
+    5: {
+      en: ['Guessed notes instead of real DevTools readings', 'Writing vague words like "looks fine" or "forgot" means nothing was verified in Box Model or Rendered Fonts.', 'Inspect the page in DevTools and record the real pixel values and the actual font from Rendered Fonts.'],
+      vi: ['Ghi phỏng đoán thay vì số đo thật từ DevTools', 'Ghi mơ hồ kiểu "vừa mắt", "không nhớ" hay "chưa xem" nghĩa là chưa đọc Box Model và Rendered Fonts.', 'Mở DevTools soi trực tiếp rồi ghi đúng số điểm ảnh và tên phông đang vẽ chữ.']
+    },
+    6: {
+      en: ['Vague screenshot names and faint contrast', 'Names like anh1.png hide the date and width, and pale grey text (#b4bab6 on white, 1.97:1) fails AA readability.', 'Name captures with date and exact width (390 and 1280) and use var(--muted) so contrast exceeds 4.50:1.'],
+      vi: ['Đặt tên ảnh mù mờ và chữ quá nhạt', 'Tên kiểu anh1.png không cho biết ngày lẫn cỡ màn hình, còn chữ xám #b4bab6 chỉ đạt 1,97 lần nên khó đọc.', 'Đặt tên ảnh có ngày và đúng cỡ 390 hoặc 1280, đồng thời dùng màu chữ đủ tương phản từ 4,50 lần.']
+    },
+    7: {
+      en: ['Tiny low-contrast button with focus outline stripped', 'At 28px tall and 2.04:1 contrast (white on pale mint) with outline: none, it is hard to tap, read, or reach by Tab.', 'Set min-height: 44px, high-contrast dark green fill (6.73:1), and a clear :focus-visible ring.'],
+      vi: ['Nút bấm quá nhỏ, màu chói và tắt vòng chọn bàn phím', 'Cao 28px, chữ trắng trên nền xanh nhạt chỉ đạt 2,04 lần và bị gỡ outline nên khó bấm lẫn khó dùng phím Tab.', 'Đặt min-height: 44px, nền xanh đậm đạt 6,73 lần và giữ vòng :focus-visible rõ ràng.']
+    }
+  };
+
+  const found = new Set();
+  function renderFlaws(lastId = null) {
+    UX.$('#loi-count').textContent = `${found.size} / 7`;
+    const msg = UX.$('#loi-msg');
+    if (found.size === 7) {
+      msg.className = 'ket';
+      msg.textContent = UX.t(
+        'You spotted all 7 flaws. Open the full ugly page anytime to inspect each one in DevTools.',
+        'Bạn đã tìm đủ cả 7 lỗi. Bạn có thể mở trang bản xấu đầy đủ để soi lại từng chỗ bằng DevTools.'
+      );
+    } else if (lastId) {
+      const f = FLAWS[lastId][UX.lang];
+      msg.className = 'ket';
+      msg.textContent = UX.t(
+        `Flaw ${lastId}: ${f[0]} — ${f[1]} Fix: ${f[2]}`,
+        `Lỗi ${lastId}: ${f[0]}. ${f[1]} Cách sửa: ${f[2]}`
+      );
+    } else {
+      msg.className = 'ket luu-y';
+      msg.textContent = UX.t(
+        'Click any suspicious area on the sheet below to start.',
+        'Hãy bấm vào một chỗ bạn thấy bất ổn trên tờ phiếu bên dưới.'
+      );
+    }
+
+    const list = UX.$('#loi-found');
+    list.innerHTML = '';
+    [...found].sort((a, b) => a - b).forEach((id) => {
+      const f = FLAWS[id][UX.lang];
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>#${id} ${f[0]}</strong>: ${f[1]} <em>${f[2]}</em>`;
+      list.appendChild(li);
+    });
+  }
+
+  function pickFlaw(el) {
+    if (!el) return;
+    const id = Number(el.dataset.loi);
+    if (!FLAWS[id]) return;
+    UX.$$('#xau-stage [data-loi].goi-y').forEach((x) => x.classList.remove('goi-y'));
+    el.classList.add('da-tim');
+    found.add(id);
+    renderFlaws(id);
+  }
+
+  UX.$('#xau-stage').addEventListener('click', (e) => {
+    const target = e.target.closest('[data-loi]');
+    pickFlaw(target);
+  });
+  UX.$('#xau-stage').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const target = e.target.closest('[data-loi]');
+      if (target) { e.preventDefault(); e.stopPropagation(); pickFlaw(target); }
+    }
+  });
+  UX.$('#btn-hint').addEventListener('click', () => {
+    UX.$$('#xau-stage [data-loi].goi-y').forEach((x) => x.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = UX.$(`#xau-stage [data-loi="${i}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          UX.$('#loi-msg').className = 'ket luu-y';
+          UX.$('#loi-msg').textContent = UX.t(
+            'Look closely at the dashed red area, then click it once you spot the flaw.',
+            'Hãy nhìn kỹ vùng vừa được khoanh nét đứt đỏ, rồi bấm vào nó khi bạn thấy điểm sai.'
+          );
+        }
+        return;
+      }
+    }
+  });
+  UX.$('#btn-reset-loi').addEventListener('click', () => {
+    found.clear();
+    UX.$$('#xau-stage [data-loi]').forEach((x) => x.classList.remove('da-tim', 'goi-y'));
+    renderFlaws(null);
+  });
+
+  /* ---------- Section 3: Self-check & overlay ---------- */
+  const sanitize = (html) => html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<link\b[^>]*>/gi, (tag) => {
+      if (/\brel\s*=\s*["']?stylesheet["']?/i.test(tag)) {
+        if (/href\s*=\s*["'](?:\.\.\/)?phong\//i.test(tag)) {
+          return tag.replace(/\.\.\/phong\//gi, 'phong/');
+        }
+        return '';
+      }
+      return tag;
+    })
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+
+  function buildSrcdoc(htmlRaw, cssRaw) {
+    const cleanHtml = sanitize(htmlRaw);
+    const cleanCss = String(cssRaw || '').replace(/<\/style/gi, '<\\/style').trim();
+    if (!cleanCss) return cleanHtml;
+    const styleTag = `<style>\n${cleanCss}\n</style>`;
+    if (/<\/head>/i.test(cleanHtml)) {
+      return cleanHtml.replace(/<\/head>/i, `${styleTag}\n</head>`);
+    }
+    return `${styleTag}\n${cleanHtml}`;
+  }
+
+  function splitBundle(fullHtml) {
+    let css = '';
+    let js = '';
+    const html = fullHtml
+      .replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, (_, body) => {
+        css += (css ? '\n\n' : '') + body.trim();
+        return '';
+      })
+      .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (whole, attrs, body) => {
+        if (/\bsrc\s*=/i.test(attrs)) return whole;
+        const t = body.trim();
+        if (t) js += (js ? '\n\n' : '') + t;
+        return '';
+      })
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    return { html, css, js };
+  }
+
+  const KNOWN_FONTS = /\.(?:sf)\s*ns|sf\s*pro|san\s*francisco|segoe|roboto|noto|ubuntu|cantarell|dejavu|liberation|helvetica|arial|inter|be\s*vietnam|pingfang|hiragino|calibri|tahoma|verdana|georgia|times|menlo|consolas|monaco|open\s*sans|source\s*sans|ibm\s*plex|fira|lato|nunito|oxygen|droid|apple\s*system|blinkmacsystemfont|aptos|meiryo|malgun|yu\s*gothic|microsoft\s*yahei|newsreader|fraunces|system-ui/i;
+
+  const FALLBACK_SOL = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><style>:root{--bg:#f6f5f0;--surface:#ffffff;--surface-soft:#f2f1eb;--ink:#1c211f;--muted:#525d58;--line:#dcdbd1;--accent:#0f6852;--accent-ink:#ffffff;--font-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.6}.desk{max-width:720px;margin:0 auto;padding:32px 20px}.sheet{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}.sheet-lead{font-size:16px;line-height:1.6;color:var(--muted);max-width:540px}.file-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}.file-item{padding:12px 16px;border:1px solid var(--line);border-radius:8px}.status-text{color:var(--muted)}.btn-check{min-height:44px;padding:10px 18px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:var(--accent-ink)}</style></head><body><main class="desk"><article class="sheet"><p class="sheet-lead">Đoạn dẫn mẫu</p><ul class="file-list"><li class="file-item">index.html</li><li class="file-item">style.css</li><li class="file-item">app.js</li></ul><section id="measure-panel"><dl><dd data-do="sheet-pad">24px</dd><dd data-do="list-gap">12px</dd><dd data-do="font">.SF NS / Segoe UI</dd></dl></section><section id="shot-panel"><code data-do="shot-390">2026-03-15-390.png</code><code data-do="shot-1280">2026-03-15-1280.png</code><span data-do="sketch-note">3 khung: đầu trang, danh sách, chân trang</span></section><footer class="sheet-foot"><p class="status-text">Thư mục sẵn sàng</p><button class="btn-check" type="button">Đánh dấu đã kiểm xong</button></footer></article></main><script src="app.js" defer><\/script><script>console.log('app.js ready');<\/script></body></html>`;
+
+  const FALLBACK_UGLY = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#f6f5f0;color:#1c211f;font-family:sans-serif}.desk{max-width:none;padding:12px 0}.sheet{background:#fff;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,0.34)}.sheet-lead{font-size:16px;line-height:1.15}.file-list{list-style:none;padding:0;display:grid;gap:2px}.file-item{padding:6px 8px}.file-item:nth-child(2){margin-left:16px}.status-text{color:#b4bab6}.btn-check{min-height:28px;padding:4px 10px;background:#4cc9b0;color:#fff;border:0}</style></head><body><main class="desk"><article class="sheet"><p class="sheet-lead">Đoạn dẫn mẫu</p><ul class="file-list"><li class="file-item">index.html</li><li class="file-item">style.css</li><li class="file-item">app.js</li></ul><section id="measure-panel"><dl><dd data-do="sheet-pad">vừa mắt</dd><dd data-do="list-gap">không nhớ</dd><dd data-do="font">chưa xem</dd></dl></section><section id="shot-panel"><code data-do="shot-390">anh1.png</code><code data-do="shot-1280">anh-moi.png</code><span data-do="sketch-note">bỏ qua</span></section><footer class="sheet-foot"><p class="status-text">Thư mục sẵn sàng</p><button class="btn-check" type="button">Đánh dấu</button></footer></article></main></body></html>`;
+
+  async function loadSample(file, fallback) {
+    for (const p of [`ttg-0-1-dung-cu/${file}`, `tep/${file}`]) {
+      try {
+        const res = await fetch(p);
+        if (res.ok) return await res.text();
+      } catch {}
+    }
+    return fallback;
+  }
+
+  function parseRgb(str) {
+    const m = String(str).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [255, 255, 255];
+  }
+  function relLum([r, g, b]) {
+    const f = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function contrastRatio(c1, c2) {
+    const l1 = relLum(parseRgb(c1)), l2 = relLum(parseRgb(c2));
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function parsePx(text) {
+    const m = String(text || '').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+    return m ? Number(m[1]) : NaN;
+  }
+
+  let lastResults = null;
+
+  function renderGradeResults(results) {
+    const sum = UX.$('#grade-summary');
+    const ul = UX.$('#grade-list');
+    ul.innerHTML = '';
+    if (!results) {
+      sum.className = 'ket luu-y';
+      sum.textContent = UX.t(
+        'Paste your HTML above (or click Paste model solution) to run all 8 checks.',
+        'Dán tệp HTML của bạn vào ô trên (hoặc bấm Dán lời giải mẫu) để máy kiểm đủ 8 tiêu chí.'
+      );
+      return;
+    }
+    const passed = results.filter((r) => r.ok).length;
+    sum.className = passed === results.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passed} of ${results.length} checks.`,
+      `Đạt ${passed} trên ${results.length} tiêu chí.`
+    );
+    results.forEach((r) => {
+      const li = document.createElement('li');
+      if (!r.ok) li.className = 'truot';
+      const title = document.createElement('span');
+      title.className = 'kq-title';
+      title.textContent = (r.ok ? '✓ ' : '✗ ') + r.name();
+      const desc = document.createElement('span');
+      desc.textContent = r.detail();
+      li.append(title, desc);
+      ul.appendChild(li);
+    });
+  }
+
+  function runGrade() {
+    const raw = UX.$('#code-input').value.trim();
+    const cssRaw = UX.$('#css-input').value.trim();
+    const jsRaw = UX.$('#js-input').value.trim();
+    const docHtml = buildSrcdoc(raw || FALLBACK_UGLY, raw ? cssRaw : '');
+    const frame = UX.$('#grade-frame');
+    UX.$('#ov-user').srcdoc = docHtml;
+
+    const noHtmlComments = raw.replace(/<!--[\s\S]*?-->/g, '');
+    const noJsComments = jsRaw.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+    const logRe = /console\.log\s*\(\s*(['"`])(?![\s_]*\1)[^'"`]{2,}\1\s*\)/i;
+    const hasCssLink = /<link\b[^>]*rel\s*=\s*["']stylesheet["'][^>]*href\s*=\s*["'](?:\.\/)?style\.css["']|<link\b[^>]*href\s*=\s*["'](?:\.\/)?style\.css["'][^>]*rel\s*=\s*["']stylesheet["']/i.test(noHtmlComments);
+    const hasJsLink = /<script\b[^>]*src\s*=\s*["'](?:\.\/)?app\.js["'][^>]*>/i.test(noHtmlComments);
+    const logInJs = logRe.test(noJsComments);
+    const hasConsoleLog = logInJs || (!jsRaw && logRe.test(noHtmlComments));
+
+    frame.onload = () => {
+      const d = frame.contentDocument;
+      const w = frame.contentWindow;
+      if (!d || !w) return;
+      const cs = (el) => (el ? w.getComputedStyle(el) : null);
+
+      const desk = d.querySelector('.desk');
+      const sheet = d.querySelector('.sheet');
+      const lead = d.querySelector('.sheet-lead');
+      const list = d.querySelector('.file-list');
+      const items = [...d.querySelectorAll('.file-item')];
+      const status = d.querySelector('.status-text');
+      const btn = d.querySelector('.btn-check');
+
+      const elPad = d.querySelector('[data-do="sheet-pad"]');
+      const elGap = d.querySelector('[data-do="list-gap"]');
+      const elFont = d.querySelector('[data-do="font"]');
+      const elShot390 = d.querySelector('[data-do="shot-390"]');
+      const elShot1280 = d.querySelector('[data-do="shot-1280"]');
+      const elSketch = d.querySelector('[data-do="sketch-note"]');
+
+      const results = [];
+
+      // 1. Step 1: style.css linked properly
+      results.push({
+        ok: hasCssLink,
+        name: () => UX.t('1. Step 1 — Stylesheet linked (style.css)', '1. Bước 1 — Nối đúng tệp style.css'),
+        detail: () => UX.t(
+          hasCssLink
+            ? 'Found <link rel="stylesheet" href="style.css"> in your HTML.'
+            : 'Missing <link rel="stylesheet" href="style.css"> inside <head>. Check for typos such as styles.css.',
+          hasCssLink
+            ? 'Đã thấy thẻ <link rel="stylesheet" href="style.css"> trong phần đầu trang.'
+            : 'Chưa thấy thẻ <link rel="stylesheet" href="style.css"> trong <head>. Kiểm lại xem bạn có gõ nhầm tên tệp không.'
+        )
+      });
+
+      // 2. Step 1: app.js linked properly
+      results.push({
+        ok: hasJsLink,
+        name: () => UX.t('2. Step 1 — Script linked (app.js)', '2. Bước 1 — Nối đúng tệp app.js'),
+        detail: () => UX.t(
+          hasJsLink
+            ? 'Found <script src="app.js"> in your HTML.'
+            : 'Missing <script src="app.js" defer><\/script> before </body>.',
+          hasJsLink
+            ? 'Đã thấy thẻ <script src="app.js"> trong trang.'
+            : 'Chưa thấy thẻ <script src="app.js" defer><\/script> ở gần cuối <body>.'
+        )
+      });
+
+      // 3. Step 1: console.log check present
+      results.push({
+        ok: hasConsoleLog,
+        name: () => UX.t('3. Step 1 — Console check in app.js', '3. Bước 1 — Có câu lệnh in ra Console trong app.js'),
+        detail: () => UX.t(
+          hasConsoleLog
+            ? (logInJs
+              ? 'Found a non-empty console.log(...) message inside app.js.'
+              : 'Found a non-empty console.log(...) message in your pasted file. In your folder, keep this line inside app.js.')
+            : 'Missing console.log(...) with a short message inside app.js so you can verify it ran in DevTools Console.',
+          hasConsoleLog
+            ? (logInJs
+              ? 'Đã thấy lệnh console.log(...) in thông báo trong ô app.js.'
+              : 'Đã thấy lệnh console.log(...) trong tệp dán vào. Trong thư mục trên máy, bạn nhớ đặt dòng này ở app.js.')
+            : 'Chưa thấy lệnh console.log(...) kèm một câu ngắn trong ô app.js để xác nhận mã đã chạy trong thẻ Console.'
+        )
+      });
+
+      // 4. Step 2: Sheet padding measured and matched within ±2px
+      {
+        const ss = cs(sheet);
+        const realPad = ss ? parseFloat(ss.paddingTop) : 0;
+        const sh = ss ? ss.boxShadow : 'none';
+        let heavyShadow = false;
+        if (sh && sh !== 'none') {
+          const blurMatch = sh.match(/(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px\s+(\d+(?:\.\d+)?)px/);
+          const alphaMatch = sh.match(/rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/);
+          if ((blurMatch && Number(blurMatch[3]) > 16) || (alphaMatch && Number(alphaMatch[1]) > 0.18)) heavyShadow = true;
+        }
+        const recPad = elPad ? parsePx(elPad.textContent) : NaN;
+        const match = !Number.isNaN(recPad) && Math.abs(recPad - realPad) <= 2;
+        const ok = realPad >= 16 && realPad <= 36 && !heavyShadow && match;
+        results.push({
+          ok,
+          name: () => UX.t('4. Step 2 — Sheet padding measured and matched', '4. Bước 2 — Đệm tờ phiếu đo đúng với Box Model'),
+          detail: () => UX.t(
+            `Real .sheet padding: ${fmt(realPad)} px; recorded in [data-do="sheet-pad"]: ${Number.isNaN(recPad) ? 'missing' : fmt(recPad) + ' px'}; heavy shadow: ${heavyShadow ? 'yes' : 'no'}. Target: 16–36 px, recorded within ±2 px, no heavy shadow.`,
+            `Đệm thật của .sheet là ${fmt(realPad)} px; bạn ghi ở [data-do="sheet-pad"]: ${Number.isNaN(recPad) ? 'chưa có số' : fmt(recPad) + ' px'}; bóng dày: ${heavyShadow ? 'có' : 'không'}. Cần đệm 16–36 px, số ghi khớp trong sai số 2 px và không đổ bóng nặng.`
+          )
+        });
+      }
+
+      // 5. Step 2: File list gap measured and matched within ±2px
+      {
+        const ls = cs(list);
+        const realGap = ls ? parseFloat(ls.rowGap) || 0 : 0;
+        const lefts = items.map((el) => el.getBoundingClientRect().left);
+        const aligned = lefts.length >= 2 && (Math.max(...lefts) - Math.min(...lefts)) <= 1.5;
+        const recGap = elGap ? parsePx(elGap.textContent) : NaN;
+        const match = !Number.isNaN(recGap) && Math.abs(recGap - realGap) <= 2;
+        const ok = realGap >= 8 && realGap <= 24 && aligned && match;
+        results.push({
+          ok,
+          name: () => UX.t('5. Step 2 — List gap measured and aligned', '5. Bước 2 — Khoảng hở danh sách đo đúng và thẳng hàng'),
+          detail: () => UX.t(
+            `Real .file-list gap: ${fmt(realGap)} px; recorded in [data-do="list-gap"]: ${Number.isNaN(recGap) ? 'missing' : fmt(recGap) + ' px'}; aligned left edge: ${aligned ? 'yes' : 'no'}. Target: 8–24 px, recorded within ±2 px.`,
+            `Khoảng hở thật của .file-list là ${fmt(realGap)} px; bạn ghi ở [data-do="list-gap"]: ${Number.isNaN(recGap) ? 'chưa có số' : fmt(recGap) + ' px'}; thẳng mép trái: ${aligned ? 'có' : 'lệch'}. Cần 8–24 px và số ghi khớp trong sai số 2 px.`
+          )
+        });
+      }
+
+      // 6. Step 2: Rendered font recorded (known OS/system typeface name)
+      {
+        const txt = elFont ? elFont.textContent.trim() : '';
+        const bad = !txt || txt.length < 3 || /___|chưa|đợi|không nhớ|vừa mắt|ghi tên|placeholder/i.test(txt);
+        const recognized = !bad && KNOWN_FONTS.test(txt);
+        const ok = recognized;
+        results.push({
+          ok,
+          name: () => UX.t('6. Step 2 — Rendered Font recorded', '6. Bước 2 — Đã ghi tên phông thật ở Rendered Fonts'),
+          detail: () => UX.t(
+            ok
+              ? `Recorded font in [data-do="font"]: "${txt}" (matches a known OS/web typeface; the sandbox cannot read your local DevTools tab directly, so confirm it matches Rendered Fonts on your machine).`
+              : `Recorded value "${txt || '(empty)'}" does not match a known OS typeface name. Open Computed > Rendered Fonts and copy the real font name (for example .SF NS, SF Pro Text, Segoe UI, Roboto, or Noto Sans).`,
+            ok
+              ? `Đã ghi tên phông ở [data-do="font"]: "${txt}" (khớp danh sách phông hệ thống/web quen gặp; khung thử không tự đọc được DevTools máy bạn nên bạn nhớ đối chiếu lại đúng với mục Rendered Fonts).`
+              : `Ô [data-do="font"] đang ghi "${txt || '(trống)'}", chưa khớp tên phông hệ thống quen gặp nào. Hãy mở thẻ Computed, cuộn xuống Rendered Fonts và chép đúng tên phông (ví dụ .SF NS, SF Pro Text, Segoe UI, Roboto hoặc Noto Sans).`
+          )
+        });
+      }
+
+      // 7. Step 3: Dated 390 & 1280 screenshots + paper sketch note
+      {
+        const s390 = elShot390 ? elShot390.textContent.trim() : '';
+        const s1280 = elShot1280 ? elShot1280.textContent.trim() : '';
+        const sk = elSketch ? elSketch.textContent.trim() : '';
+        const hasDate = (x) => /\d{4}-\d{2}-\d{2}|\d{2}-\d{2}-\d{4}|\d{8}/.test(x);
+        const ok390 = hasDate(s390) && /390/.test(s390) && /\.(png|webp|jpg)$/i.test(s390);
+        const ok1280 = hasDate(s1280) && /1280/.test(s1280) && /\.(png|webp|jpg)$/i.test(s1280);
+        const okSk = sk.length >= 6 && !/___|bỏ qua|chưa/i.test(sk);
+        const ok = ok390 && ok1280 && okSk;
+        results.push({
+          ok,
+          name: () => UX.t('7. Step 3 — Dated 390 & 1280 captures and sketch note', '7. Bước 3 — Tên hai ảnh 390, 1280 có ngày và ghi chú phác giấy'),
+          detail: () => UX.t(
+            `Phone file: "${s390 || '(empty)'}", desktop file: "${s1280 || '(empty)'}", sketch note: "${sk || '(empty)'}". Target: date + 390/1280 + .png on both files, plus a real sketch note.`,
+            `Ảnh điện thoại: "${s390 || '(trống)'}", ảnh máy tính: "${s1280 || '(trống)'}", phác giấy: "${sk || '(trống)'}". Cần tên ảnh có ngày, đúng cỡ 390 và 1280 kèm đuôi .png, và ghi chú ba khung phác giấy.`
+          )
+        });
+      }
+
+      // 8. Layout width, line height, 44px button, and AA contrast
+      {
+        const ds = cs(desk);
+        const ls = cs(lead);
+        const ss = cs(sheet);
+        const st = cs(status);
+        const bs = cs(btn);
+        const mw = ds ? parseFloat(ds.maxWidth) : NaN;
+        const pl = ds ? parseFloat(ds.paddingLeft) : 0;
+        const fs = ls ? parseFloat(ls.fontSize) : 16;
+        const lhRatio = ls && fs > 0 ? parseFloat(ls.lineHeight) / fs : 0;
+        const btnH = btn ? btn.getBoundingClientRect().height : 0;
+        const crStatus = st && ss ? contrastRatio(st.color, ss.backgroundColor) : 0;
+        const crBtn = bs ? contrastRatio(bs.color, bs.backgroundColor) : 0;
+        const ok = !Number.isNaN(mw) && mw >= 640 && mw <= 840 && pl >= 16 && lhRatio >= 1.45 && lhRatio <= 1.85 && btnH >= 44 && crStatus >= 4.5 && crBtn >= 4.5;
+        results.push({
+          ok,
+          name: () => UX.t('8. Readable page, 44 px button, and AA contrast', '8. Cột đọc gọn, nút cao từ 44 px và tương phản đạt AA'),
+          detail: () => UX.t(
+            `Measured max-width ${Number.isNaN(mw) ? 'none' : fmt(mw) + ' px'}, side pad ${fmt(pl)} px, line-height ${fmt(lhRatio, 2)}, button ${fmt(btnH)} px, contrast ${fmt(crStatus, 2)}:1 / ${fmt(crBtn, 2)}:1. Target: 640–840 px, pad ≥ 16 px, line-height 1.45–1.85, button ≥ 44 px, contrast ≥ 4.50:1.`,
+            `Đo được bề rộng ${Number.isNaN(mw) ? 'không giới hạn' : fmt(mw) + ' px'}, đệm mép ${fmt(pl)} px, chiều cao dòng ${fmt(lhRatio, 2)}, nút ${fmt(btnH)} px, tương phản ${fmt(crStatus, 2)} / ${fmt(crBtn, 2)} lần. Cần 640–840 px, đệm từ 16 px, dòng 1,45–1,85, nút từ 44 px và tương phản từ 4,50 lần.`
+          )
+        });
+      }
+
+      lastResults = results;
+      renderGradeResults(results);
+    };
+
+    frame.srcdoc = docHtml;
+  }
+
+  UX.$('#btn-grade').addEventListener('click', runGrade);
+  UX.$('#btn-load-sol').addEventListener('click', async () => {
+    const full = await loadSample('loi-giai.html', FALLBACK_SOL);
+    const parts = splitBundle(full);
+    UX.$('#code-input').value = parts.html;
+    UX.$('#css-input').value = parts.css;
+    UX.$('#js-input').value = parts.js;
+    runGrade();
+  });
+  UX.$('#btn-load-ugly').addEventListener('click', async () => {
+    UX.$('#code-input').value = await loadSample('xau.html', FALLBACK_UGLY);
+    UX.$('#css-input').value = '';
+    UX.$('#js-input').value = '';
+    runGrade();
+  });
+
+  UX.$('#r-op').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    UX.$('#v-op').textContent = v + '%';
+    UX.$('#ov-user').style.opacity = String(v / 100);
+  });
+  UX.$$('.btn-ov-co').forEach((b) => {
+    b.addEventListener('click', () => {
+      UX.$$('.btn-ov-co').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      UX.$('#overlay-wrap').dataset.co = b.dataset.ov;
+    });
+  });
+
+  loadSample('mau.html', FALLBACK_SOL).then((html) => {
+    UX.$('#ov-model').srcdoc = sanitize(html);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderPreview();
+    renderFlaws(null);
+    renderGradeResults(lastResults);
+  });
+  renderPreview();
+  renderFlaws(null);
+  renderGradeResults(null);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<span class="eyebrow">Chương 3 · Bài 3.3</span>
+<h2>Viền, kính mờ và giá phải trả</h2>
+<p class="lead">Học xong bài này, bạn tự tay dựng một trình phát nhạc nền dùng kính mờ thật, viền sáng một phía, lớp dự phòng bằng <code>@supports</code> và thẻ thay thế không làm nhòe.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/mau.html" target="_blank" rel="noopener">bản mẫu Góc Nghe</a> ở nền sáng và nền tối mà chưa mở DevTools, rồi đoán bằng mắt và ghi lại để cuối bài so.</p>
+<ol>
+  <li>Nền thẻ chính "Mưa hiên nhà gỗ" che khoảng mấy chục phần trăm cảnh đồi phía sau?</li>
+  <li>Bán kính làm nhòe sau thẻ chính rộng bao nhiêu điểm ảnh, và góc thẻ bo bao nhiêu điểm ảnh?</li>
+  <li>Độ đục khai cho viền sáng cạnh trên gấp mấy lần cạnh trái của thẻ chính?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Kính mờ thuyết phục xếp bốn lớp từ sau ra trước.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Cảnh nền có sắc độ</span><span class="lz-d">Mặt trời và rặng đồi tạo ánh sáng cho mặt kính tán qua.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Nền dự phòng và thân kính</span><span class="lz-d">Thẻ dùng nền kín trước rồi mới mở độ trong và làm nhòe.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Viền sáng một phía</span><span class="lz-d">Cạnh trên sáng rõ, cạnh trái sáng nhẹ, đáy tối đi để kính dày.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Thanh gọn và thẻ nhẹ</span><span class="lz-d">Thanh dính giữ vùng nhòe nhỏ, còn thẻ phụ bỏ hẳn lớp nhòe.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Tệp có sẵn HTML, tranh SVG và biến màu (ôn ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations Bài 12.4</a>). Bạn gõ mã dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Dựng lớp nền dự phòng và hình khối thẻ chính</h3>
+<p>Xong bước này, thẻ chính thành khối bo tròn gần đặc để chữ đọc rõ khi thiếu lớp nhòe. Giống như lót tấm bảng giấy đặc sau chữ để cảnh đồi không cắt ngang. Dấu gạch chéo trong <code>rgb()</code> gắn độ đục từ 0 đến 1 cho biến màu.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-1.webp" width="1120" height="860" loading="lazy" alt="Thẻ trình phát chính có góc bo mềm, nền gần đặc dễ đọc và bóng nâng nhẹ khỏi nền đồi thông"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Thuộc tính <code>border-radius</code> bo góc ngoài rộng hơn khung tiến độ, còn <code>background</code> đổ nền gần đặc. Thuộc tính <code>box-shadow</code> nhấc thẻ nổi nhẹ như Bài 3.1.</p>
+<pre><code>.glass-card {
+  border-radius: ___;
+  background: rgb(var(--surface-rgb) / ___);
+  box-shadow: 0 14px 32px rgb(var(--shadow-rgb) / ___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thẻ "Mưa hiên nhà gỗ" thành khối bo tròn gần đặc, chữ không còn nổi trần trên đồi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu trình duyệt bỏ qua lớp nhòe, nền thẻ cần đục tới đâu để đồi không cắt ngang chữ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Góc ngoài lớn hơn khung tiến độ bên trong, nền gần đặc hẳn và bóng đổ thật nhẹ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>border-radius: 20px</code>, nền <code>0.90</code> và bóng <code>0.14</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Safe opaque fallback surface before adding blur */
+.glass-card {
+  border-radius: 20px;
+  background: rgb(var(--surface-rgb) / 0.90);
+  box-shadow: 0 14px 32px rgb(var(--shadow-rgb) / 0.14);
+}</code></pre><p>Độ đục 0,90 giữ chữ rõ khi trình duyệt không hỗ trợ làm nhòe nền.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ độ đục nền xuống <code>0.30</code> rồi nhìn nửa dưới thẻ. Rặng đồi hiện xuyên qua và cắt ngang hàng nút. Xem xong bạn trả lại giá trị cũ.</p>
+
+<h3>Bước 2: Mở độ trong an toàn bên trong <code>@supports</code></h3>
+<p>Xong bước này, thẻ chính chỉ mở độ trong khi trình duyệt hỗ trợ làm nhòe. Giống như chỉ gỡ tấm bảng giấy đặc khi biết chắc khung lắp được kính mờ. Lệnh <code>@supports</code> kiểm xem trình duyệt có hiểu thuộc tính không (Safari trước bản 18 cần thêm <code>-webkit-backdrop-filter</code>).</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-2.webp" width="1120" height="860" loading="lazy" alt="Thẻ trình phát chính hạ độ đục xuống bán trong suốt để lộ mặt trời cam và đường đồi xanh rõ nét phía sau"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Hai nhánh <code>@supports</code> kiểm thuộc tính làm nhòe chuẩn và bản tiền tố Safari với một giá trị nhỏ. Bên trong, <code>background</code> hạ độ đục xuống bán trong suốt.</p>
+<pre><code>@supports (___) or (___) {
+  .glass-card {
+    background: rgb(var(--surface-rgb) / ___);
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nền thẻ mỏng đi, ánh cam và mép đồi hiện qua nền chữ nhưng nét vẫn sắc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu trình duyệt cũ bỏ qua khối <code>@supports</code>, thẻ chính sẽ dùng lại lớp nền nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trong ngoặc <code>@supports</code>, thử thuộc tính làm nhòe chuẩn và bản <code>-webkit-</code> với một giá trị nhỏ. Độ đục lùi về quãng giữa để giữ tương phản.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Hai nhánh là <code>backdrop-filter: blur(1px)</code> và <code>-webkit-backdrop-filter: blur(1px)</code>, độ đục <code>0.58</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Lower opacity only when @supports confirms blur works */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-card {
+    background: rgb(var(--surface-rgb) / 0.58);
+  }
+}</code></pre><p>Nhờ <code>@supports</code>, độ đục chỉ hạ xuống 0,58 khi trình duyệt chạy được lớp nhòe.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi cả hai điều kiện trong <code>@supports</code> thành <code>blur(abc)</code>. Trình duyệt bỏ qua khối này nên thẻ trở lại gần đặc như Bước 1. Xem xong bạn trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên <code>@supports</code> hoặc đặt kính quá trong.</strong> Nếu đặt độ đục 0,30 ở ngoài, trình duyệt cũ sẽ hiện thẻ loãng khó đọc. Bạn luôn đặt nền dự phòng từ 0,85 trở lên trước.</p></div>
+
+<h3>Bước 3: Làm nhòe và giữ ấm màu nền bằng <code>backdrop-filter</code></h3>
+<p>Xong bước này, đường đồi sau thẻ chính tan mềm thành kính mờ trong khi chữ vẫn sắc nét. Giống tấm kính phòng tắm bám hơi nước làm tan nét gắt mà vẫn giữ sắc màu dịu. Thuộc tính <code>backdrop-filter</code> lọc hình ảnh nằm ngay sau phần tử.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-3.webp" width="1120" height="860" loading="lazy" alt="Thẻ trình phát chính chuyển sang kính mờ dịu, ánh mặt trời và sườn đồi tan mềm phía sau dòng chữ"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Bạn thêm hai dòng sau vào trong khối <code>@supports</code> của Bước 2. Hai thuộc tính <code>-webkit-backdrop-filter</code> và <code>backdrop-filter</code> ghép <code>blur()</code> với <code>saturate()</code> để làm mềm nét mà màu vẫn tươi.</p>
+<pre><code>.glass-card {
+  -webkit-backdrop-filter: ___;
+  backdrop-filter: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mép mặt trời và sườn đồi ở Bước 2 tan mềm thành mảng sáng dịu, còn chữ vẫn rõ nét.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn phủ nền bán trong suốt lên cảnh đã nhòe, màu phía sau thường tươi lên hay nhạt đi?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghép bán kính làm nhòe vừa đủ cùng mức tăng bão hoà nhẹ, điền giống nhau cho cả hai dòng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Cả hai dòng lọc cùng điền <code>blur(16px) saturate(1.4)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Frosted glass blur and saturation inside @supports */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-card {
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+}</code></pre><p>Hàm <code>blur()</code> làm tan nét gắt, còn <code>saturate()</code> giữ sắc cam ấm khỏi nhạt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá phần <code>saturate(...)</code> và nâng số trong <code>blur()</code> lên <code>40px</code>. Mặt trời và đồi mất hình thành mảng nhạt, màu cam dịu đi. Xem xong bạn trả lại giá trị của bạn.</p>
+
+<h3>Bước 4: Vẽ viền sáng một phía như mép kính bắt đèn</h3>
+<p>Xong bước này, tấm kính trông dày hơn nhờ cạnh trên loé sáng mảnh, cạnh trái sáng nhẹ và đáy chìm vào bóng, giống miếng kính cắt dưới đèn trần. Viền đều bốn cạnh luôn làm thẻ phẳng.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-4.webp" width="1120" height="860" loading="lazy" alt="Thẻ kính mờ có đường viền sáng mảnh dọc cạnh trên và sáng dịu ở cạnh trái, tách rõ khỏi bầu trời"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Thuộc tính <code>border</code> vẽ viền tối mảnh cho cạnh dưới và phải. Hai thuộc tính <code>border-top-color</code> và <code>border-left-color</code> tô sáng hai cạnh đón đèn, giảm từ trên xuống trái.</p>
+<pre><code>.glass-card {
+  border: 1px solid rgb(var(--edge-rgb) / ___);
+  border-top-color: rgb(var(--highlight-rgb) / ___);
+  border-left-color: rgb(var(--highlight-rgb) / ___);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    0 14px 32px rgb(var(--shadow-rgb) / 0.14);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.6:</strong> từ khoá <code>inset</code> vẽ bóng vào trong hộp, còn độ lệch dọc <code>1px</code> đặt vệt sáng mảnh đó ở mép trên (rõ nhất trên nền tối).</p></div>
+<p><strong>Đúng rồi khi:</strong> cạnh trên hiện sợi sáng mảnh bắt đèn, cạnh trái dịu hơn và đáy thẻ gọn tối.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu đèn chiếu từ trên lệch trái, cạnh nào sáng nhất và hai cạnh nào nằm trong bóng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Viền chung thật mờ để không thành khung cứng. Cạnh trên sáng rõ nhất, còn cạnh trái dịu hơn hẳn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Độ đục là <code>0.14</code> cho viền chung, <code>0.72</code> cho cạnh trên và <code>0.36</code> cho cạnh trái.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Directional lit border and inner top specular edge */
+.glass-card {
+  border: 1px solid rgb(var(--edge-rgb) / 0.14);
+  border-top-color: rgb(var(--highlight-rgb) / 0.72);
+  border-left-color: rgb(var(--highlight-rgb) / 0.36);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    0 14px 32px rgb(var(--shadow-rgb) / 0.14);
+}</code></pre><p>Chênh lệch sáng tối giữa trên và đáy tạo cảm giác dày mà không thêm thẻ HTML.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi bốn cạnh sang viền sáng đều <code>1px solid</code> với <code>--highlight-rgb</code>, dùng đúng độ đục bạn đã điền cho cạnh trên, rồi bỏ hai dòng cạnh riêng. Cạnh đáy lập tức sáng ngược rất giả. Xem xong bạn hoàn tác.</p>
+
+<h3>Bước 5: Thu gọn thanh dính và đo giá khi cuộn</h3>
+<p>Xong bước này, thanh trên cùng thành dải kính mỏng gọn, đủ đục để đọc menu với bán kính nhòe nhỏ hơn thẻ chính. Mỗi lần bạn cuộn, trình duyệt phải đọc lại điểm ảnh sau thanh rồi làm nhòe lại, như quay phim làm mờ cảnh sáu mươi lần mỗi giây.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-5.webp" width="1120" height="860" loading="lazy" alt="Thanh Góc Nghe trên cùng thành dải kính mỏng gọn có viền sáng cạnh trên và chữ điều hướng rõ nét"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Ở <code>.glass-bar</code> ngoài, <code>background</code> đặt nền dự phòng gần kín, rồi bạn dùng lại hai nhánh <code>@supports</code> của Bước 2. Bên trong, <code>background</code> đục hơn thẻ chính để chữ menu luôn rõ. Hai thuộc tính <code>-webkit-backdrop-filter</code> và <code>backdrop-filter</code> dùng bán kính nhòe nhỏ hơn.</p>
+<pre><code>.glass-bar {
+  border-radius: 14px;
+  background: rgb(var(--surface-rgb) / ___);
+  border: 1px solid rgb(var(--edge-rgb) / 0.12);
+  border-top-color: rgb(var(--highlight-rgb) / 0.68);
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.08);
+}
+
+@supports (___) or (___) {
+  .glass-bar {
+    background: rgb(var(--surface-rgb) / ___);
+    -webkit-backdrop-filter: ___;
+    backdrop-filter: ___;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar,
+  .glass-card {
+    background: rgb(var(--surface-rgb) / 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>:</strong> khối <code>@media (prefers-reduced-transparency: reduce)</code> tắt lớp nhòe và nâng nền lên 0,96 khi máy bật giảm trong suốt.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh trên cùng thành dải kính gọn, và khi cuộn thẻ chính xuống dưới thanh, chữ menu vẫn rõ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thanh chứa chữ menu cần đục hơn hay trong hơn thẻ chính, và bán kính nhòe nhỏ hơn hay lớn hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hai nhánh <code>@supports</code> giống Bước 2. Nền dự phòng và nền kính đều đục hơn thẻ chính, còn bộ lọc nhòe và bão hoà nhẹ hơn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dự phòng <code>0.92</code>, điều kiện <code>@supports</code> như Bước 2, kính thanh <code>0.72</code> và lọc <code>blur(10px) saturate(1.25)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: Compact sticky glass bar with a smaller blur budget */
+.glass-bar {
+  border-radius: 14px;
+  background: rgb(var(--surface-rgb) / 0.92);
+  border: 1px solid rgb(var(--edge-rgb) / 0.12);
+  border-top-color: rgb(var(--highlight-rgb) / 0.68);
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.08);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-bar {
+    background: rgb(var(--surface-rgb) / 0.72);
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: blur(10px) saturate(1.25);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar,
+  .glass-card {
+    background: rgb(var(--surface-rgb) / 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}</code></pre><p>Bạn tự đo bằng tab Performance ở chậm CPU 4 lần, như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>.glass-bar</code> lên <code>blur(34px)</code> rồi cuộn trong Performance ở chậm CPU 4 lần. Nhòe lớn tốn công hơn, nên bạn hãy xem thời gian vẽ khung rồi trả lại giá trị của bạn.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: trải <code>backdrop-filter</code> lên nhiều thẻ lớn hoặc lồng kính trong kính.</strong> Làm nhòe chồng lớp vừa nặng máy vừa rối mắt. Bạn chỉ giữ kính thật cho thẻ chính và thanh mảnh.</p></div>
+
+<h3>Bước 6: Dựng bản thay thế gần giống mà rẻ cho thẻ phụ</h3>
+<p>Xong bước này, thẻ "Phát tiếp theo" thành mặt gần đặc đồng bộ với thẻ chính mà không làm nhòe nền. Giống tờ giấy can dày đặt cạnh tấm kính: bạn giữ viền sáng một phía và tăng độ đục để danh sách đọc yên tĩnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/buoc-6.webp" width="1120" height="860" loading="lazy" alt="Thẻ Phát tiếp theo bên phải dùng nền gần đặc, bo góc và viền sáng cạnh trên đồng bộ với thẻ chính mà không làm nhòe nền"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Thuộc tính <code>border-radius</code> bo góc khớp thẻ chính, còn <code>background</code> chọn nền gần kín. Thuộc tính <code>backdrop-filter</code> tắt hẳn bộ lọc nền, còn <code>border-top-color</code> giữ đúng hướng sáng.</p>
+<pre><code>.lite-card {
+  border-radius: ___;
+  background: rgb(var(--surface-rgb) / ___);
+  backdrop-filter: ___;
+  border: 1px solid rgb(var(--edge-rgb) / 0.14);
+  border-top-color: rgb(var(--highlight-rgb) / ___);
+  border-left-color: rgb(var(--highlight-rgb) / 0.36);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    inset 0 18px 24px -18px rgb(var(--highlight-rgb) / 0.40),
+    0 10px 26px rgb(var(--shadow-rgb) / 0.10);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 3.6:</strong> lớp <code>inset</code> thứ hai dùng độ lan truyền âm <code>-18px</code> để co vệt sáng khỏi hai cạnh bên, và thấy rõ nhất trên nền tối.</p></div>
+<p><strong>Đúng rồi khi:</strong> thẻ "Phát tiếp theo" thành khối gần đặc có cùng viền sáng trên và trái như thẻ chính, che kín rặng đồi sau danh sách.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ngoài lớp nhòe, chi tiết nào ở Bước 4 giúp mắt thấy hai thẻ thuộc cùng chất liệu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Góc ngoài cùng cỡ thẻ chính, nền gần đặc hẳn, tắt bộ lọc nền và giữ viền cạnh trên đồng bộ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền góc <code>20px</code>, nền <code>0.92</code>, <code>backdrop-filter: none</code> và cạnh trên <code>0.72</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 6</summary><pre><code>/* Step 6: Lightweight look-alike without backdrop-filter */
+.lite-card {
+  border-radius: 20px;
+  background: rgb(var(--surface-rgb) / 0.92);
+  backdrop-filter: none;
+  border: 1px solid rgb(var(--edge-rgb) / 0.14);
+  border-top-color: rgb(var(--highlight-rgb) / 0.72);
+  border-left-color: rgb(var(--highlight-rgb) / 0.36);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--highlight-rgb) / 0.55),
+    inset 0 18px 24px -18px rgb(var(--highlight-rgb) / 0.40),
+    0 10px 26px rgb(var(--shadow-rgb) / 0.10);
+}</code></pre><p>Dùng chung viền sáng giúp thẻ nhẹ hoà tông với kính thật mà máy yếu vẫn nhẹ gánh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ độ đục của thẻ nhẹ xuống <code>0.55</code> mà vẫn tắt bộ lọc nền. Mép đồi xanh sẽ cắt gắt ngay sau danh sách. Xem xong bạn trả lại giá trị của bạn.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo.html?lang=vi">Mở trang mô phỏng Kính mờ và Viền sáng</a></span>
+    <span class="lc-sub">Kéo thử 5 thông số thật, bật cuộn nền và xem độ tương phản đổi trực tiếp.</span>
+  </span>
+</div>
+<p>Mình so ba câu đoán đầu bài nhé. Nền kính chính che 58 % cảnh sau. Bán kính nhòe là 16 px cùng bo góc 20 px. Độ đục viền trên là 0,72, gấp đôi 0,36 ở cạnh trái. Riêng mép trên có thêm vệt <code>inset</code> 0,55.</p>
+<table>
+  <thead>
+    <tr><th>Phần tử</th><th>Số đo chuẩn</th><th>Vì sao chọn số này</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Thẻ chính dự phòng</td><td><code>0.90</code>, bo <code>20px</code></td><td>Giữ chữ rõ khi thiếu <code>backdrop-filter</code> và rộng hơn khung con 12 px.</td></tr>
+    <tr><td>Kính mờ thẻ chính</td><td><code>0.58</code>, <code>blur(16px) saturate(1.4)</code></td><td>Làm mềm mép đồi, giữ sắc cam ấm và đạt chuẩn đọc AA.</td></tr>
+    <tr><td>Viền sáng một phía</td><td>trên <code>0.72</code>, trái <code>0.36</code>, chung <code>0.14</code></td><td>Đèn trên trái kèm vệt <code>inset</code> 0,55 tạo cảm giác dày mép kính.</td></tr>
+    <tr><td>Thanh dính gọn</td><td><code>0.72</code>, <code>blur(10px) saturate(1.25)</code></td><td>Cao 58 px ở máy tính, 54 px ở điện thoại và nhòe gọn lúc cuộn.</td></tr>
+    <tr><td>Thẻ phụ nhẹ</td><td><code>0.92</code>, <code>backdrop-filter: none</code></td><td>Không đọc lại nền, dùng viền sáng và dải <code>inset</code> 0,40 (rõ ở nền tối).</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Tiêu đề trên thẻ kính mờ (nền sáng, đồi tối phía sau): 7,79 lần, vượt chuẩn AA
+Chữ mô tả trên thẻ kính mờ (nền sáng, đồi tối phía sau): 5,36 lần, đạt chuẩn AA
+Tiêu đề trên thẻ kính mờ (nền tối, trăng sáng phía sau): 7,31 lần, vượt chuẩn AA
+Chữ mô tả trên thẻ kính mờ (nền tối, trăng sáng phía sau): 5,09 lần, đạt chuẩn AA
+Chữ mô tả trên thẻ nhẹ không làm nhòe (độ đục 92 %): 9,36 lần, đạt chuẩn AAA
+Chữ mô tả ở bản xấu (kính đục 16 %): chỉ còn 1,36 lần, dưới chuẩn AA
+Thanh dính gọn (cao 58 px ở máy tính, 54 px ở điện thoại 390 × 844): 19 548 điểm ảnh vuông (5,9 % màn hình), độ đục 72 %, nhòe 10 px
+Thanh dính bản xấu (cao 92 px ở điện thoại 390 × 844, nhòe 34 px): 33 304 điểm ảnh vuông (10,1 % màn hình), diện tích phủ gấp 1,7 lần thanh gọn</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Hãy mở <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details>
+  <summary>Đáp án 7 lỗi của phiên bản xấu</summary>
+  <ol>
+    <li>Thanh dính dày 92 px và dùng <code>blur(34px)</code> nặng khi cuộn.</li>
+    <li>Thẻ chính quá trong ở mức 0,16, làm nhòe yếu 3 px và dùng viền phẳng 2 px đều bốn cạnh.</li>
+    <li>Chữ mô tả xám nhạt tụt tương phản dưới chuẩn AA.</li>
+    <li>Khung tiến độ lồng thêm <code>backdrop-filter</code> và viền làm thẻ rối hộp.</li>
+    <li>Nút tạm dừng nhỏ còn 34 px, bóng đen đặc và mất vòng chọn bàn phím.</li>
+    <li>Thẻ phụ gắn <code>blur(26px)</code> tốn kém thay vì dùng bản nhẹ.</li>
+    <li>Hàng danh sách ở giữa bị ép đệm còn 3 px sát vào đường viền 2 px.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Bạn vào mục 3 của <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo.html?lang=vi">trang mô phỏng</a> để dán mã, chấm đủ 7 tiêu chí và kéo chồng hình, rồi mở <a href="/tai-lieu/ttg/ttg-3-3-vien-kinh-mo/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> đối chiếu sau cùng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30 đến 45 phút, tự tay viết không dùng AI)</strong></p>
+  <p>Hãy đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt đủ 7 tiêu chí. Bạn tự do đổi màu cảnh SVG, nội dung và sắc kính, miễn giữ năm lớp <code>.glass-bar</code>, <code>.glass-card</code>, <code>.lite-card</code>, <code>.track-desc</code> và <code>.btn-play</code>.</p>
+  <ul>
+    <li>Hai thẻ bo góc từ 12 px đến 28 px. Nền dự phòng ngoài <code>@supports</code> của thẻ chính và thanh dính đục từ 0,85 trở lên, và bạn giữ khối <code>prefers-reduced-transparency</code>.</li>
+    <li>Với thẻ chính trong <code>@supports</code>, bạn chọn độ đục từ 0,52 đến 0,75. Bán kính <code>blur</code> nằm từ 8 px đến 24 px. Độ bão hoà <code>saturate</code> nằm từ 1,10 đến 1,80. Viền sáng giảm từ trên xuống trái rồi đáy. Bạn giữ viền dày 1 đến 2 px, và giữ cả bóng đổ lẫn vệt <code>inset</code> trên thẻ chính.</li>
+    <li>Thanh dính cao tối đa 76 px. Trong <code>@supports</code>, độ đục của thanh nằm từ 0,60 đến 0,85. Bán kính <code>blur</code> chạy từ 4 px đến 16 px, và không vượt quá thẻ chính.</li>
+    <li>Thẻ nhẹ vẫn để <code>backdrop-filter: none</code>, giữ độ đục từ 0,85 trở lên và có viền sáng cạnh trên. Chữ mô tả cần tương phản ít nhất 4,50 lần trên cảnh của bạn. Nút phát rộng và cao từ 44 px, và bạn đừng làm nhòe thêm lớp nào bên trong thẻ.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> qua 7 trên 7 tiêu chí ở 390 px và 1280 px ở hai nền, kèm nhật ký thiết kế ba dòng.</p>
+  <ol>
+    <li>Bạn chọn đổi gì?</li>
+    <li>Vì sao mắt bạn thấy hợp?</li>
+    <li>Bạn thử gì rồi bỏ?</li>
+  </ol>
+  <p>Ví dụ nhật ký: (1) Mình giảm bo góc còn 14 px, nâng kính lên 0,66 và đổi cảnh SVG sang vịnh sáng sớm. (2) Theo mắt mình, góc gọn và kính đặc hơn tạo cảm giác mát lành. (3) Mình thử nâng viền trái lên 0,72 nhưng thấy gắt nên hạ còn 0,34.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Nếu thiết kế muốn dùng <code>backdrop-filter</code> cho thanh dính và nhiều thẻ, bạn xử lý sao để máy yếu mượt và trình duyệt cũ không vỡ?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Cuộn lớp <code>backdrop-filter</code> buộc trình duyệt đọc lại nền mỗi khung hình, nên nhòe càng lớn càng tốn công. Mình chỉ giữ kính thật cho thẻ chính và thanh mảnh nhòe 10 px, còn thẻ phụ dùng nền 0,92 kèm viền sáng một phía. Mình viết nền dự phòng trước, bọc kính trong <code>@supports</code>, tôn trọng <code>prefers-reduced-transparency</code> và đo bằng Performance ở chậm CPU 4 lần."</p>
+<details>
+  <summary>Bản tiếng Anh ngắn (30 giây)</summary>
+  <p>"I keep live blur on one hero card and a slim 10-pixel bar, while secondary cards use a 0.92 fill with a lit rim. I gate blur in <code>@supports</code> over a solid fallback, respect <code>prefers-reduced-transparency</code>, and profile scrolling in Performance at 4x CPU slowdown."</p>
+</details>
+
+<h3>🗂 Thuật ngữ (EN / VI)</h3>
+<details>
+  <summary>Mở xem 5 thuật ngữ chính</summary>
+  <div class="kv-grid">
+    <div class="kv"><span class="k">backdrop-filter</span><span class="v">Bộ lọc nền phía sau, làm nhòe hoặc chỉnh màu hình dưới phần tử.</span></div>
+    <div class="kv"><span class="k">@supports</span><span class="v">Truy vấn tính năng CSS, chỉ chạy khối mã khi trình duyệt hiểu thuộc tính đó.</span></div>
+    <div class="kv"><span class="k">directional border</span><span class="v">Viền sáng một phía, làm sáng cạnh đón đèn để tạo cảm giác dày.</span></div>
+    <div class="kv"><span class="k">inset box-shadow</span><span class="v">Bóng vẽ vào trong hộp; độ lệch dọc <code>1px</code> tạo sợi sáng mảnh sát mép trên.</span></div>
+    <div class="kv"><span class="k">saturate()</span><span class="v">Hàm nâng độ tươi màu để lớp màu tán qua kính mờ không bị nhạt đi.</span></div>
+  </div>
+</details>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Kính mờ thật ghép bốn lớp: nền dự phòng kín, độ đục vừa tay, <code>blur()</code> cùng <code>saturate()</code> và viền sáng một phía.</li>
+  <li>Bạn luôn bọc kính trong <code>@supports</code> kèm <code>-webkit-backdrop-filter</code>, rồi đo thanh dính bằng Performance ở chậm CPU 4 lần.</li>
+  <li>Thẻ phụ dùng nền gần đặc, viền sáng cạnh trên và vệt <code>inset</code> sẽ hoà tông mà không tốn công nhòe.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về backdrop-filter</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@supports" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Hướng dẫn viết truy vấn tính năng @supports</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.5: Ca thật về thanh menu mờ gây cuộn giật</span><span class="lc-sub">Đo hiệu năng lớp mờ trên trang thật</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

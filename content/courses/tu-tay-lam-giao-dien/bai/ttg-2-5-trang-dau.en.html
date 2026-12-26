@@ -1,0 +1,376 @@
+<span class="eyebrow">Chapter 2 · Lesson 2.5</span>
+<h2>A home page, on a phone and on a desktop</h2>
+<p class="lead">By the end of this lesson, you will have a complete home page for the bookshop Gac Hai coded by hand on your machine. It reads cleanly at 390px, opens into a balanced grid at 1280px, and gives you clear reasons you can explain in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before writing CSS, open <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/mau.html" target="_blank" rel="noopener">the model home page for Gac Hai</a> and drag the window from narrow to wide by eye, without DevTools yet. I am holding back explanations for now, so jot down three quick guesses to check at the end.</p>
+<ol>
+<li>At a 1280px desktop width, roughly how wide is the centered frame and how much empty space sits outside it on each side?</li>
+<li>As you drag from phone to desktop width, around where does the page switch from one stacked column to multiple columns?</li>
+<li>Roughly what font size does the main headline start at on a 390px phone, and where does it stop growing at 1280px?</li>
+</ol>
+
+<h3>Breaking the model into four layers</h3>
+<p>We split the model into four layers from outside to inside.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1 · Page frame</span><span class="lz-t">centers the page</span><span class="lz-d">This layer sets the max width, adds edge gutters, and separates each section.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2 · Fluid type</span><span class="lz-t">scales headings inside bounds</span><span class="lz-d">This layer keeps headlines balanced at both widths and caps reading lines.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3 · Phone flow</span><span class="lz-t">stacks one easy column</span><span class="lz-d">This layer spreads the nav across the frame, widens hero buttons, and separates cards.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 4 · Desktop layout</span><span class="lz-t">changes the grid and aligns footers</span><span class="lz-d">This layer lifts the nav onto one line, splits the layout into columns, and lines up card footers.</span></div>
+</div>
+<p>Save <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/bat-dau.html" target="_blank" rel="noopener">the starter file</a> locally: it includes the HTML, three books of uneven lengths, and a light/dark SVG. Also <a href="/tai-lieu/ttg/phong.zip" download>download the font pack</a>, unzip it, and place the <code>phong</code> folder next to your lesson folder; without it, system fonts take over and line breaks will differ slightly from the screenshots.</p>
+
+<h3>Step 1: page frame and vertical rhythm</h3>
+<p>In the starter file, everything hugs the left edge and sections press straight into each other. A good web page works like a printed book page: margins frame the reading area and clear vertical space announces each new section. After this step, the page sits centered on wide screens with thin dividers between sections.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-1.webp" width="1280" height="2000" loading="lazy" alt="Bookshop page centered inside an outer frame with vertical spacing between sections while headings stay small"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.page</code>, set <code>width</code> so it fills small screens, <code>max-width</code> to cap desktop width, <code>margin-inline</code> to center horizontally (logical shorthand for left and right margins), and <code>padding-inline</code> for side gutters. On <code>.hero</code>, <code>.picks</code>, and <code>.session</code>, add <code>padding-block</code> (top and bottom padding) and <code>border-top</code>.</p>
+<pre><code>.page {
+  width: ___;
+  max-width: ___;
+  margin-inline: ___;
+  padding-inline: ___;
+}
+
+.hero,
+.picks,
+.session {
+  padding-block: ___;
+  border-top: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> on desktop the whole page sits centered with even outer margins; at 390px text stays clear of the edges and sections separate with space and thin rules.</p>
+<details><summary>Hint 1: a question back</summary><p>If the container cap matched the full desktop screen, would any outer margin remain? On a phone, how much edge padding keeps text comfortable?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Let the outer frame fill small screens, cap its width, center itself horizontally, and leave side gutters. Give the main sections taller vertical padding than the side gutters, plus a thin top border using the line color token from the starter file.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>.page { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: 20px }</code> and <code>.hero, .picks, .session { padding-block: 40px; border-top: 1px solid var(--line) }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.page {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.hero,
+.picks,
+.session {
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
+}</code></pre><p>Capping the frame at 1120px leaves generous desktop margins, while 20px gutters keep phone text away from the glass.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>max-width</code> and set <code>padding-inline: 0</code>. At 1280px lines stretch edge to edge, and at 390px text hits the screen border. Put both lines back afterward.</p>
+
+<h3>Step 2: fluid typography with limits</h3>
+<p>After this step, the main headline stands out clearly, grows smoothly with the window, and the lead paragraph wraps into a few short lines. Large display type works like lettering on a signboard: once letters grow big, line spacing needs to tighten so multi-line titles hold together as one block.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-2.webp" width="1280" height="2150" loading="lazy" alt="Hero headline now large and balanced with the intro paragraph capped to a comfortable reading width"></p>
+<div class="callout"><p><strong>Borrow for now, learn in depth in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Web Foundations Lesson 3.5</a>:</strong> three lines are pre-filled below. The <code>clamp()</code> function scales text between a floor and ceiling, pairing <code>rem</code> (root font size) with <code>vw</code> (viewport width percent) so browser zoom still works. The <code>ch</code> unit caps line length by zero-glyph width, and <code>text-wrap: balance</code> evens out headline lines.</p></div>
+<p><strong>Try it first</strong> for about 6 minutes. Keep the borrowed lines as given. On <code>.hero-title</code>, fill in <code>line-height</code> and <code>letter-spacing</code> in <code>em</code> (relative to that element's own font size). On <code>.section-title</code>, fill in <code>line-height</code>, and on <code>.hero-lead</code>, add <code>margin-top</code>, <code>font-size</code>, and <code>color</code>.</p>
+<pre><code>.hero-title {
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  line-height: ___;
+  letter-spacing: ___;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: ___;
+}
+
+.hero-lead {
+  margin-top: ___;
+  max-width: 48ch;
+  font-size: ___;
+  color: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the hero headline grows smoothly with tight lines, and the lead paragraph sits clear of it in a few shorter lines with softer ink.</p>
+<details><summary>Hint 1: a question back</summary><p>When a headline is two to three times larger than body copy, what happens to the gap between its lines if you keep the body line-height of 1.6?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Both headings need tighter line spacing than body copy so multi-line titles stay together, and the main headline benefits from slightly tighter letter tracking. Give the lead paragraph top spacing below the headline, nudge its font size slightly above body text, and apply the softer text color variable from the starter file.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>.hero-title { line-height: 1.12; letter-spacing: -0.02em }</code>, <code>.section-title { line-height: 1.2 }</code>, and <code>.hero-lead { margin-top: 16px; font-size: 1.0625rem; color: var(--muted) }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.hero-title {
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+}
+
+.hero-lead {
+  margin-top: 16px;
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}</code></pre><p>The clamp bounds hold the headline between 32px and 52px while the <code>rem</code> base preserves browser zoom.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.hero-title</code> to bare <code>5vw</code>. At 390px it shrinks to 19.5px, smaller than a section heading; at 1280px it swells to 64px. Restore the clamped rule afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: bare <code>vw</code> without <code>rem</code>.</strong> Pure viewport-width typography ignores a reader's browser text zoom. Always wrap fluid type in <code>clamp()</code> and add a <code>rem</code> base in the middle term.</p></div>
+
+<h3>Step 3: build the 390px phone layout first</h3>
+<p>Working mobile-first is like packing a small backpack before switching to a suitcase: you lock in reading order first, and wider screens only add space. After this step, every band at 390px flows in one roomy column.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-3.webp" width="390" height="2150" loading="lazy" alt="Phone layout at 390px with full-width navigation, stacked full-width hero buttons, separated book cards, and padded session box"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.site-nav</code>, set <code>width</code> so the links span the frame and spread evenly edge to edge. On <code>.hero</code>, <code>.hero-actions</code>, <code>.picks-grid</code>, and <code>.session-inner</code>, set <code>display</code> and <code>gap</code> so child elements stack in rows with clear spacing, plus <code>margin-top</code> on the button group and <code>padding</code> inside the session box.</p>
+<pre><code>.site-nav {
+  width: ___;
+}
+
+.hero {
+  display: ___;
+  gap: ___;
+}
+
+.hero-actions {
+  display: ___;
+  gap: ___;
+  margin-top: ___;
+}
+
+.picks-grid {
+  display: ___;
+  gap: ___;
+}
+
+.session-inner {
+  display: ___;
+  gap: ___;
+  padding: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> in DevTools at 390px, the nav links spread evenly from left edge to right edge, both hero buttons stack at full width, the three cards sit apart cleanly, and session copy stays clear of its border.</p>
+<details><summary>Hint 1: a question back</summary><p>On a narrow phone screen, are stacked full-width buttons easier to hit with a thumb than two cramped buttons side by side?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think through the phone layout top to bottom: let the navigation span the frame width so its links space out evenly, and arrange each vertical group so its children sit clearly apart. Give the button group extra top spacing below the lead paragraph, and pad the inside of the session box so copy stays away from its border.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>.site-nav { width: 100% }</code>, <code>.hero { display: grid; gap: 28px }</code>, <code>.hero-actions { display: grid; gap: 12px; margin-top: 24px }</code>, <code>.picks-grid { display: grid; gap: 16px }</code>, and <code>.session-inner { display: grid; gap: 20px; padding: 24px }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.site-nav {
+  width: 100%;
+}
+
+.hero {
+  display: grid;
+  gap: 28px;
+}
+
+.hero-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.picks-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.session-inner {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+}</code></pre><p>Finishing the phone view first gives you clean reading order and thumb targets before writing any media queries.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>gap</code> on <code>.picks-grid</code> from <code>16px</code> to <code>0</code> at phone width. All three book cards will press straight into one another with zero separation. Restore <code>16px</code> afterward.</p>
+
+<h3>Step 4: change the desktop layout and align card footers</h3>
+<p>Open Step 3 at 1280px and the page looks like a stretched phone. After this step, one <code>@media</code> breakpoint switches the page into a multi-column desktop layout and lines up all three card footers like three framed prints resting on one level bottom string.</p>
+<p><img src="/tai-lieu/ttg/ttg-2-5-trang-dau/buoc-4.webp" width="1280" height="1420" loading="lazy" alt="Finished desktop home page at 1280px with single-row nav, two-column hero, and three book cards aligned along their bottom footers"></p>
+<div class="callout"><p><strong>Borrow for now, learn in depth in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations Lesson 3.4</a>:</strong> the three column lines are pre-filled below. The <code>fr</code> unit splits leftover space proportionally, <code>minmax(0, ...)</code> lets a column shrink to zero so wide content cannot skew the grid, and <code>repeat(3, ...)</code> writes three equal columns cleanly.</p></div>
+<p><strong>Try it first</strong> for about 10 minutes. Keep the three borrowed column lines below, then fill in the blanks inside <code>@media (min-width: ___)</code> and the two book card rules:</p>
+<ul>
+<li><code>.page</code>: widen <code>padding-inline</code> for roomier gutters.</li>
+<li><code>.site-nav</code>: adjust <code>width</code> to wrap its links, push them right with <code>justify-content</code>, and widen <code>gap</code>.</li>
+<li><code>.hero</code>: center both columns vertically with <code>align-items</code>, and widen <code>gap</code> and <code>padding-block</code>.</li>
+<li><code>.hero-actions</code>: set <code>display</code>, <code>flex-wrap</code>, and <code>align-items</code> so both buttons sit side by side.</li>
+<li><code>.picks</code> and <code>.session</code>: increase <code>padding-block</code> for taller section spacing.</li>
+<li><code>.picks-grid</code>: widen <code>gap</code> between the cards.</li>
+<li><code>.session-inner</code>: center the row vertically with <code>align-items</code>, and widen <code>gap</code> and <code>padding</code>.</li>
+<li><code>.book</code> and <code>.book-foot</code>: set <code>display</code>, <code>flex-direction</code>, and <code>gap</code> to stack each card's parts vertically, then use <code>margin-top</code> to push each footer to the bottom.</li>
+</ul>
+<pre><code>@media (min-width: ___) {
+  .page {
+    padding-inline: ___;
+  }
+
+  .site-nav {
+    width: ___;
+    justify-content: ___;
+    gap: ___;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: ___;
+    gap: ___;
+    padding-block: ___;
+  }
+
+  .hero-actions {
+    display: ___;
+    flex-wrap: ___;
+    align-items: ___;
+  }
+
+  .picks,
+  .session {
+    padding-block: ___;
+  }
+
+  .picks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: ___;
+  }
+
+  .session-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: ___;
+    gap: ___;
+    padding: ___ ___;
+  }
+}
+
+.book {
+  display: ___;
+  flex-direction: ___;
+  gap: ___;
+}
+
+.book-foot {
+  margin-top: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> widening past the breakpoint lifts the nav beside the brand, splits the hero, puts both buttons inline, lines up all three card footers, and leaves zero overflow at 390px and 1280px.</p>
+<details><summary>Hint 1: a question back</summary><p>Roughly how wide should the viewport be before three book cards sit side by side comfortably, and which top margin in Flexbox pushes a card footer to the bottom?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a breakpoint wide enough for three cards side by side, then increase page gutters, vertical section padding, and two-axis padding on the session box. Let the nav shrink to fit its links on the right with wider spacing, put the hero buttons in a horizontal wrapping row, and center both two-column blocks vertically with wider gaps. Inside each card, stack the parts vertically with a small gap and push the footer to the bottom edge.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>@media (min-width: 840px)</code> with <code>.page { padding-inline: 40px }</code>, <code>.site-nav { width: auto; justify-content: flex-end; gap: 28px }</code>, <code>.hero { align-items: center; gap: 48px; padding-block: 64px }</code>, <code>.hero-actions { display: flex; flex-wrap: wrap; align-items: center }</code>, <code>.picks, .session { padding-block: 56px }</code>, <code>.picks-grid { gap: 24px }</code>, and <code>.session-inner { align-items: center; gap: 32px; padding: 36px 40px }</code>; then <code>.book { display: flex; flex-direction: column; gap: 10px }</code> and <code>.book-foot { margin-top: auto }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>@media (min-width: 840px) {
+  .page {
+    padding-inline: 40px;
+  }
+
+  .site-nav {
+    width: auto;
+    justify-content: flex-end;
+    gap: 28px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 48px;
+    padding-block: 64px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .picks,
+  .session {
+    padding-block: 56px;
+  }
+
+  .picks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .session-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 36px 40px;
+  }
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-foot {
+  margin-top: auto;
+}</code></pre><p>One 840px breakpoint handles every desktop layout change, while <code>margin-top: auto</code> aligns every card footer.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>margin-top: auto</code> on <code>.book-foot</code> and delete <code>.hero-actions</code> inside <code>@media</code>, then check 1280px. Both hero buttons stretch 570px wide and the first card's footer jumps roughly four lines higher than the middle card. Restore both afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: bare <code>1fr</code> instead of <code>minmax(0, 1fr)</code>.</strong> A plain <code>1fr</code> track refuses to shrink below its widest child, so one long URL can skew the whole grid. Use <code>minmax(0, 1fr)</code> to hold the track width, and add <code>overflow-wrap: anywhere</code> if long strings must break inside a card.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Open the interactive simulator and grader</span><span class="lc-sub">Drag width from 360 to 1280 and tweak fluid type, breakpoint, and columns</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-2-5-trang-dau.html?lang=en" target="_blank" rel="noopener">Open simulator</a>
+</div>
+<p>Pull out your three guesses from the start and compare them with the model:</p>
+<ol>
+<li>The <code>.page</code> frame caps at 1120px including 40px of side padding, leaving 1040px for content and 120px of visible space per side at 1280px.</li>
+<li>The page switches layout at one 840px breakpoint.</li>
+<li>The hero headline starts at 32px at 390px and stops at 52px at 1280px.</li>
+</ol>
+<table>
+<thead><tr><th>Part</th><th>Measurement</th><th>Why this number</th></tr></thead>
+<tbody>
+<tr><td><code>.page</code> frame</td><td><code>1120px</code>, padding <code>20px</code> / <code>40px</code></td><td>Content spans 1040px with 120px visible space per side on desktop and clean gutters at 390px.</td></tr>
+<tr><td>Hero headline</td><td><code>clamp(2rem, 1.25rem + 2.5vw, 3.25rem)</code></td><td>Scales from 32px to 52px while honoring browser zoom.</td></tr>
+<tr><td>Lead paragraph</td><td><code>max-width: 48ch</code></td><td>Keeps lines near 65 characters for smooth scanning.</td></tr>
+<tr><td>Hero columns</td><td><code>1.15fr</code> and <code>0.85fr</code> at <code>840px</code></td><td>To my eye, extra copy width keeps the headline in three calm lines.</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Inner content width: 350px at a 390px viewport, 1040px at 1,280px (120px of visible space on each side: 80px outer margin plus 40px padding).
+Hero headline size: 32px at 390px, 41px at 840px, and capped at 52px at 1,280px.
+Section heading size: 24px at 390px and 32px at 1,280px.
+Hero split at 1,280px: copy column is 570px wide and illustration column is 422px wide (1.15 to 0.85 ratio).
+Each book card at 1,280px: 331px wide across three equal columns with a 24px gap.
+Light theme contrast: body ink on page background is 15.50:1, muted text on cards is 7.63:1, primary button text is 6.67:1 (all above WCAG AA 4.5:1).
+Dark theme contrast: body ink on page background is 15.62:1, muted text on cards is 7.29:1, primary button text is 6.25:1 (all above WCAG AA 4.5:1).</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/xau.html" target="_blank" rel="noopener">the ugly version of this home page</a> (or tab 2 in the simulator) and hunt seven bugs in five minutes at both 390px and 1280px.</p>
+<details><summary>Answers for the 7 bugs</summary>
+<ol>
+<li>The <code>.page</code> frame drops its width cap and cuts padding to 6px, jamming phone edges.</li>
+<li>The header refuses to wrap, overflowing the right edge at 390px and shrinking tap height to 28px.</li>
+<li>The headline uses bare <code>5vw</code>, shrinking to 19.5px at 390px and swelling to 64px at 1280px.</li>
+<li>The lead drops its <code>ch</code> cap and uses pale gray text with only 2.43:1 contrast.</li>
+<li>The hero buttons stay stretched full-width on desktop instead of sitting side by side.</li>
+<li>The book grid hard-codes three 290px columns that overflow 390px and leave footers uneven.</li>
+<li>The session card stays single-column, casts a muddy shadow, and matches inner and outer corner radii.</li>
+</ol>
+</details>
+
+<h3>Grade and overlay your page</h3>
+<p>Open tab 3 of <a href="/tai-lieu/ttg/ttg-2-5-trang-dau.html?lang=en" target="_blank" rel="noopener">the simulator</a>, paste your file to grade it at 390px and 1280px, and slide the opacity overlay over the model. Open <a href="/tai-lieu/ttg/ttg-2-5-trang-dau/loi-giai.html" target="_blank" rel="noopener">the model solution</a> only after passing all eight checks.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (35 to 45 minutes, no AI): adapt the home page to your own project</strong></p>
+<p>Turn this page into your own real project and change at least three design decisions while still passing all eight grader checks. Keep the class names the grader reads (<code>.page</code>, <code>.brand</code>, <code>.site-nav</code>, <code>.hero</code>, <code>.hero-copy</code>, <code>.hero-title</code>, <code>.hero-lead</code>, <code>.hero-actions</code>, <code>.btn</code>, <code>.hero-art</code>, <code>.picks</code>, <code>.section-title</code>, <code>.picks-grid</code>, <code>.book</code>, <code>.book-foot</code>, <code>.session-inner</code>, and <code>.session-copy</code>). The grader accepts <code>max-width</code> from 960px to 1200px, phone padding from 16px to 32px, lead width from 40ch to 48ch, and a breakpoint from 700px to 1040px. You can also set the hero title from 28px to 38px at 390px and 46px to 60px at 1280px (line-height at most 1.30), section titles from 22–30px to 26–40px, or an artwork ratio like 3/2 or 16/10.</p>
+<p><strong>Done when:</strong> your page looks clean in light and dark modes, passes 8 of 8 checks, and includes the three-line design journal below:</p>
+<ol>
+<li>What did I choose to change from the model?</li>
+<li>Why did I make that choice?</li>
+<li>What alternative did I try and drop?</li>
+</ol>
+<p><em>Example of a real journal:</em> (1) I narrowed the frame to 1040px, switched the artwork to 3/2, and set the headline to <code>clamp(2rem, 1.1rem + 3.2vw, 3.5rem)</code> so both the slope and ceiling reach 56px. (2) To my eye, a tighter column and larger title suit my ceramics studio better. (3) I tried a 1000px breakpoint, but stacked cards looked too long so I returned to 860px.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When building a home page for phone and desktop, how do you decide what scales and what changes layout?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "Simply shrinking a desktop page leaves text tiny or buttons hard to tap. I build the 390px single-column flow first for reading order and full-width buttons (keeping the starter's 44px link height), and scale headings with <code>clamp()</code> using <code>rem</code> plus <code>vw</code> so zoom still works. At 840px I switch to a split hero, inline buttons, and a three-column <code>minmax(0, 1fr)</code> grid. Keeping narrow tablets single-column is the trade-off for simpler CSS, verified with zero overflow at 390px and 1280px."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">mobile-first</span><span class="v">Writing narrow-screen CSS first and layering desktop changes in min-width queries.</span></div>
+  <div class="kv"><span class="k">clamp()</span><span class="v">A CSS function that scales a value between a fixed floor and ceiling.</span></div>
+  <div class="kv"><span class="k">breakpoint</span><span class="v">The viewport width where a media query switches to another layout.</span></div>
+  <div class="kv"><span class="k">ch unit</span><span class="v">The width of the zero glyph in the current font, used to cap line lengths.</span></div>
+  <div class="kv"><span class="k">minmax(0, 1fr)</span><span class="v">A grid track allowed to shrink to zero so wide children cannot skew the grid.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Start with a centered <code>max-width</code> frame and vertical rhythm, then use <code>clamp()</code> with <code>rem</code> plus <code>vw</code> for headings.</li>
+<li>Build the 390px phone layout first, then change structure at your desktop breakpoint instead of stretching.</li>
+<li>Check both 390px and 1280px for zero horizontal overflow and aligned card footers.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: clamp() (developer.mozilla.org)</span><span class="lc-sub">Official reference for minimum, preferred, and maximum sizing</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: CSS Grid Layout (developer.mozilla.org)</span><span class="lc-sub">Official reference for CSS Grid, minmax(), and repeat()</span></span>
+</a>

@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng 3.6 — Giấy, kim loại và neon</title>
+<meta name="tieu-de-en" content="Lab 3.6 — Making paper, metal and neon">
+<meta name="tieu-de-vi" content="Mô phỏng 3.6 — Giấy, kim loại và neon">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .khung-xem {
+    width: 100%;
+    height: 460px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--nen);
+    display: block;
+  }
+  .luoi-keo {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    margin-bottom: var(--s4);
+  }
+  .o-keo {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .o-keo-dau {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+  .lech {
+    font-size: 13px;
+    color: var(--vang);
+    font-variant-numeric: tabular-nums;
+  }
+  .lech.khop {
+    color: var(--nhan);
+  }
+  .hang-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+    margin-bottom: var(--s3);
+  }
+  .ma-hop {
+    position: relative;
+  }
+  .ma-hop pre {
+    margin: 0;
+    max-height: 280px;
+  }
+  .dem-loi {
+    font-size: var(--c3);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-loi {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+  .muc-loi {
+    background: var(--nhan-nen);
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    font-size: var(--c1);
+  }
+  .muc-loi strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .o-dan {
+    width: 100%;
+    min-height: 180px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    resize: vertical;
+  }
+  .cham-ds {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+  .chong-khung {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  .chong-khung iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  #khung-chong-tren {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  @media (max-width: 720px) {
+    .khung-xem,
+    .chong-khung {
+      height: 820px;
+    }
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-3-6-vat-lieu">
+    <span data-en>Back to the lesson</span>
+    <span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>Making paper, metal and neon</span>
+  <span data-vi>Làm giấy, kim loại và neon</span>
+</h1>
+<p class="phu">
+  <span data-en>Pull the real optical levers behind each material, hunt seven realistic flaws in the broken version, then paste your own HTML and CSS to measure it against the model.</span>
+  <span data-vi>Kéo thử các thông số quang học thật của từng chất liệu, tìm bảy lỗi hay mắc ở bản xấu, rồi dán mã HTML và CSS của chính bạn để đo đối chiếu với mẫu.</span>
+</p>
+
+<!-- Phần 1: Kéo thử -->
+<section class="san" aria-labelledby="td-keo">
+  <h2 id="td-keo">
+    <span data-en>1. Pull the material levers</span>
+    <span data-vi>1. Kéo thử từng chất liệu</span>
+  </h2>
+
+  <div class="luoi-keo">
+    <label class="o-keo">
+      <span class="o-keo-dau">
+        <span><span data-en>Paper grain opacity</span><span data-vi>Độ rõ hạt giấy</span></span>
+        <span class="so" id="val-grain">0,09</span>
+      </span>
+      <input type="range" id="sl-grain" min="0" max="0.35" step="0.01" value="0.09">
+      <span class="lech khop" id="diff-grain"></span>
+    </label>
+
+    <label class="o-keo">
+      <span class="o-keo-dau">
+        <span><span data-en>Paper shadow blur</span><span data-vi>Độ loang bóng giấy</span></span>
+        <span class="so" id="val-pblur">28 px</span>
+      </span>
+      <input type="range" id="sl-pblur" min="2" max="56" step="2" value="28">
+      <span class="lech khop" id="diff-pblur"></span>
+    </label>
+
+    <label class="o-keo">
+      <span class="o-keo-dau">
+        <span><span data-en>Metal light angle</span><span data-vi>Góc sáng kim loại</span></span>
+        <span class="so" id="val-mangle">125°</span>
+      </span>
+      <input type="range" id="sl-mangle" min="80" max="170" step="5" value="125">
+      <span class="lech khop" id="diff-mangle"></span>
+    </label>
+
+    <label class="o-keo">
+      <span class="o-keo-dau">
+        <span><span data-en>Metal sheen half-width</span><span data-vi>Nửa bề rộng dải sáng</span></span>
+        <span class="so" id="val-mband">9 %</span>
+      </span>
+      <input type="range" id="sl-mband" min="3" max="40" step="1" value="9">
+      <span class="lech khop" id="diff-mband"></span>
+    </label>
+
+    <label class="o-keo">
+      <span class="o-keo-dau">
+        <span><span data-en>Neon inner glow</span><span data-vi>Quầng sát lõi neon</span></span>
+        <span class="so" id="val-nblur">14 px</span>
+      </span>
+      <input type="range" id="sl-nblur" min="0" max="36" step="2" value="14">
+      <span class="lech khop" id="diff-nblur"></span>
+    </label>
+
+    <label class="o-keo">
+      <span class="o-keo-dau">
+        <span><span data-en>Neon outer halo</span><span data-vi>Quầng loang ngoài neon</span></span>
+        <span class="so" id="val-nhalo">34 px</span>
+      </span>
+      <input type="range" id="sl-nhalo" min="0" max="64" step="2" value="34">
+      <span class="lech khop" id="diff-nhalo"></span>
+    </label>
+  </div>
+
+  <div class="hang-nut">
+    <button type="button" id="btn-lite-sim" aria-pressed="false">
+      <span data-en>Lightweight fallback: off</span>
+      <span data-vi>Chế độ nhẹ: tắt</span>
+    </button>
+    <button type="button" id="btn-reset">
+      <span data-en>Reset to model</span>
+      <span data-vi>Về mẫu</span>
+    </button>
+    <button type="button" id="btn-copy">
+      <span data-en>Copy active CSS</span>
+      <span data-vi>Chép đoạn CSS đang đổi</span>
+    </button>
+    <span class="phu" id="copy-note" aria-live="polite"></span>
+  </div>
+
+  <iframe id="khung-mau" class="khung-xem" title="Xem thử chất liệu"></iframe>
+
+  <h3>
+    <span data-en>CSS lines currently changing</span>
+    <span data-vi>Những dòng CSS đang thay đổi</span>
+  </h3>
+  <div class="ma-hop">
+    <pre><code id="ma-live"></code></pre>
+  </div>
+</section>
+
+<!-- Phần 2: Tìm lỗi -->
+<section class="san" aria-labelledby="td-loi">
+  <h2 id="td-loi">
+    <span data-en>2. Spot the 7 flaws in the ugly version</span>
+    <span data-vi>2. Tìm 7 lỗi trong phiên bản xấu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Click directly on any part that breaks the material illusion or hurts readability. Use the hint button if you get stuck.</span>
+    <span data-vi>Bấm thẳng vào chỗ bạn thấy phá hỏng cảm giác chất liệu hoặc làm khó đọc. Dùng nút gợi ý nếu muốn khoanh vùng lỗi tiếp theo.</span>
+  </p>
+
+  <div class="hang-nut">
+    <span class="dem-loi" id="dem-loi">0 / 7</span>
+    <button type="button" id="btn-goi-y">
+      <span data-en>Hint (highlight region)</span>
+      <span data-vi>Gợi ý (khoanh vùng)</span>
+    </button>
+    <button type="button" id="btn-xau-reset">
+      <span data-en>Start over</span>
+      <span data-vi>Tìm lại từ đầu</span>
+    </button>
+    <span class="phu" id="goi-y-note" aria-live="polite"></span>
+  </div>
+
+  <div data-xau>
+    <iframe id="khung-xau" class="khung-xem" title="Phiên bản xấu để tìm lỗi"></iframe>
+  </div>
+
+  <div id="loi-hien-tai" aria-live="polite"></div>
+  <div class="ds-loi" id="ds-loi"></div>
+</section>
+
+<!-- Phần 3: Tự chấm -->
+<section class="san" aria-labelledby="td-cham">
+  <h2 id="td-cham">
+    <span data-en>3. Grade your own code and overlay it on the model</span>
+    <span data-vi>3. Tự chấm mã của bạn và chồng lên mẫu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Paste your HTML and CSS below. The preview renders inside a script-free sandboxed iframe and measures real computed styles, shadow layers, highlight stop width, corner math, contrast and lightweight fallback.</span>
+    <span data-vi>Dán mã HTML và CSS của bạn vào hai ô dưới đây. Máy chấm dựng trang trong iframe không chạy script rồi đo trực tiếp kiểu tính toán, lớp bóng, bề rộng dải sáng, bo góc đồng tâm, tương phản và chế độ nhẹ.</span>
+  </p>
+
+  <div class="hang-nut">
+    <button type="button" class="chinh" id="btn-cham">
+      <span data-en>Grade my code</span>
+      <span data-vi>Chấm bài</span>
+    </button>
+    <button type="button" id="btn-dan-mau">
+      <span data-en>Paste model solution</span>
+      <span data-vi>Dán lời giải mẫu</span>
+    </button>
+    <button type="button" id="btn-dan-xau">
+      <span data-en>Paste ugly version</span>
+      <span data-vi>Dán bản xấu</span>
+    </button>
+  </div>
+
+  <div class="hai">
+    <div>
+      <label for="o-html"><strong>HTML</strong></label>
+      <textarea id="o-html" class="o-dan" spellcheck="false" placeholder="&lt;main class=&quot;bench&quot;&gt;...&lt;/main&gt;"></textarea>
+    </div>
+    <div>
+      <label for="o-css"><strong>CSS</strong></label>
+      <textarea id="o-css" class="o-dan" spellcheck="false" placeholder=".paper { ... }"></textarea>
+    </div>
+  </div>
+
+  <div id="tong-cham" aria-live="polite"></div>
+  <div class="cham-ds" id="ds-cham"></div>
+
+  <h3>
+    <span data-en>Overlay check: your version over the model</span>
+    <span data-vi>Chồng hình: bản của bạn đặt trên mẫu</span>
+  </h3>
+  <div class="dieu-khien">
+    <label>
+      <span><span data-en>Your layer opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="val-overlay">50 %</span></span>
+      <input type="range" id="sl-overlay" min="0" max="100" step="5" value="50">
+    </label>
+  </div>
+  <div class="chong-khung">
+    <iframe id="khung-chong-duoi" title="Lớp mẫu bên dưới"></iframe>
+    <iframe id="khung-chong-tren" sandbox="allow-same-origin" title="Bản của bạn bên trên"></iframe>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-3-6-vat-lieu/';
+  const DEFAULTS = { grain: 0.09, pblur: 28, mangle: 125, mband: 9, nblur: 14, nhalo: 34, lite: false };
+  const state = { ...DEFAULTS };
+  let mauDoc = null;
+  let xauDoc = null;
+  let mauHtmlCache = '';
+  let loiGiaiHtmlCache = '';
+  let xauHtmlCache = '';
+  const daTim = new Set();
+
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  async function taiTep(ten) {
+    for (const goc of [SLUG, 'tep/']) {
+      try {
+        const r = await fetch(goc + ten);
+        if (r.ok) return await r.text();
+      } catch {}
+    }
+    return '';
+  }
+
+  function tachHtmlCss(fullHtml) {
+    const styleMatch = fullHtml.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+    const bodyMatch = fullHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    const css = styleMatch ? styleMatch[1].trim() : '';
+    const html = bodyMatch ? bodyMatch[1].replace(/<script[\s\S]*?<\/script>/gi, '').trim() : fullHtml;
+    return { html, css };
+  }
+
+  function datLichLech(id, val, def, unit, decimals = 0) {
+    const el = UX.$('#' + id);
+    if (!el) return;
+    const diff = +(val - def).toFixed(decimals);
+    if (Math.abs(diff) < 1e-6) {
+      el.className = 'lech khop';
+      el.textContent = UX.t('Matches model', 'Đúng mẫu');
+    } else {
+      el.className = 'lech';
+      const sign = diff > 0 ? '+' : '−';
+      const absStr = fmt(Math.abs(diff), decimals);
+      el.textContent = UX.t(
+        `Off model by ${sign}${absStr}${unit}`,
+        `Lệch mẫu ${sign}${absStr}${unit}`
+      );
+    }
+  }
+
+  function capNhatKeo() {
+    UX.$('#val-grain').textContent = fmt(state.grain, 2);
+    UX.$('#val-pblur').textContent = `${fmt(state.pblur)} px`;
+    UX.$('#val-mangle').textContent = `${fmt(state.mangle)}°`;
+    UX.$('#val-mband').textContent = `${fmt(state.mband)} %`;
+    UX.$('#val-nblur').textContent = `${fmt(state.nblur)} px`;
+    UX.$('#val-nhalo').textContent = `${fmt(state.nhalo)} px`;
+
+    datLichLech('diff-grain', state.grain, DEFAULTS.grain, '', 2);
+    datLichLech('diff-pblur', state.pblur, DEFAULTS.pblur, ' px');
+    datLichLech('diff-mangle', state.mangle, DEFAULTS.mangle, '°');
+    datLichLech('diff-mband', state.mband, DEFAULTS.mband, ' %');
+    datLichLech('diff-nblur', state.nblur, DEFAULTS.nblur, ' px');
+    datLichLech('diff-nhalo', state.nhalo, DEFAULTS.nhalo, ' px');
+
+    const btnLite = UX.$('#btn-lite-sim');
+    btnLite.setAttribute('aria-pressed', String(state.lite));
+    btnLite.textContent = state.lite
+      ? UX.t('Lightweight fallback: on', 'Chế độ nhẹ: đang bật')
+      : UX.t('Lightweight fallback: off', 'Chế độ nhẹ: tắt');
+
+    if (mauDoc) {
+      const root = mauDoc.documentElement;
+      root.style.setProperty('--paper-grain-op', String(state.grain));
+      root.style.setProperty('--paper-shadow-blur', state.pblur + 'px');
+      root.style.setProperty('--metal-angle', state.mangle + 'deg');
+      root.style.setProperty('--metal-band', state.mband + '%');
+      root.style.setProperty('--neon-blur', state.nblur + 'px');
+      root.style.setProperty('--neon-halo', state.nhalo + 'px');
+      const bench = mauDoc.querySelector('#bench');
+      const innerBtn = mauDoc.querySelector('#toggle-lite');
+      if (bench) bench.classList.toggle('lite', state.lite);
+      if (innerBtn) innerBtn.setAttribute('aria-pressed', String(state.lite));
+    }
+
+    const low = 47 - state.mband;
+    const high = 47 + state.mband;
+    const tubeBlur = Math.max(0, state.nblur - 2);
+    const tubeHalo = Math.max(0, state.nhalo - 2);
+    const fnLg = 'linear-' + 'gradient' + '(';
+    const fnRlg = 'repeating-' + fnLg;
+    const lines = [
+      `/* Paper */`,
+      `.paper { box-shadow: inset 0 1px 0 var(--paper-top), 0 1px 2px var(--paper-contact), 0 12px ${state.pblur}px var(--paper-shadow); }`,
+      `.paper::after { opacity: ${state.grain.toFixed(2)}; }`,
+      ``,
+      `/* Metal (highlight band: ${low}% -> 47% -> ${high}%) */`,
+      `.metal {`,
+      `  background-image:`,
+      `    ${fnRlg}0deg, var(--metal-hair) 0 1px, transparent 1px 3px),`,
+      `    ${fnLg}${state.mangle}deg, var(--metal-dark) 0%, var(--metal-mid) ${low}%, var(--metal-shine) 47%, var(--metal-mid) ${high}%, var(--metal-dark) 100%);`,
+      `}`,
+      ``,
+      `/* Neon (near-white core + layered halo) */`,
+      `.neon-tube { box-shadow: inset 0 0 10px var(--neon-glow), 0 0 ${tubeBlur}px var(--neon-glow), 0 0 ${tubeHalo}px var(--neon-deep); }`,
+      `.neon-sign { text-shadow: 0 0 4px var(--neon-core), 0 0 ${state.nblur}px var(--neon-glow), 0 0 ${state.nhalo}px var(--neon-deep); }`
+    ];
+    if (state.lite) {
+      lines.push(
+        ``,
+        `/* Lightweight fallback active (.bench.lite) */`,
+        `.bench.lite .paper::after { display: none; }`,
+        `.bench.lite .metal { background-image: ${fnLg}${state.mangle}deg, var(--metal-dark) 0%, var(--metal-mid) 50%, var(--metal-dark) 100%); }`,
+        `.bench.lite .neon-tube { box-shadow: 0 0 6px var(--neon-glow); }`,
+        `.bench.lite .neon-sign { text-shadow: 0 0 6px var(--neon-glow); }`
+      );
+    }
+    UX.$('#ma-live').textContent = lines.join('\n');
+  }
+
+  const LOI_INFO = {
+    1: {
+      en: ['Harsh dark shadow and plastic corners on paper', 'A single dark 6 px blur shadow looks like a thick rubber block, and 22 px corners break the cut-cardstock silhouette.', 'Use a crisp 6 px radius, a thin bright top inset edge, and a soft two-layer shadow (2 px contact plus 28 px diffuse).'],
+      vi: ['Bóng đen đặc và góc bo quá tròn trên giấy', 'Một lớp bóng đen loang chỉ 6 px trông như miếng cao su nặng, còn góc bo 22 px làm mất dáng tấm bìa cắt tay.', 'Giữ góc bo gọn 6 px, thêm mép sáng mảnh trên cùng và chia bóng thành hai lớp (tiếp xúc 2 px và tản mềm 28 px).']
+    },
+    2: {
+      en: ['Heavy noise muddying the paper text', 'At 0.45 opacity without blend control, the grain turns into static dirt sitting right over the letters.', 'Keep grain around 0.08–0.10 opacity with pointer-events: none and mix-blend-mode: multiply inside @supports.'],
+      vi: ['Hạt nhiễu quá đậm làm bẩn mặt chữ trên giấy', 'Độ rõ 0,45 khiến lớp nhiễu thành vệt bụi xám phủ lên dòng chữ, khó đọc hẳn đi.', 'Giảm độ rõ hạt xuống khoảng 0,09, tắt pointer-events và nâng cấp bằng mix-blend-mode: multiply trong @supports.']
+    },
+    3: {
+      en: ['Wide plastic sheen and missing bevel on metal', 'Stretching the highlight across 0% to 100% makes aluminium look like glossy grey plastic, with no cut rim.', 'Pack the highlight stops tightly around the peak (38%, 47%, 56%) and add bright top plus dark bottom inset bevels.'],
+      vi: ['Dải sáng kéo loãng thành nhựa và thiếu mép vát trên kim loại', 'Vệt sáng trải đều từ 0% tới 100% làm tấm nhôm biến thành nhựa xám trơn, thiếu hẳn cạnh vát sắc.', 'Ép hẹp hai mốc quanh đỉnh sáng (38%, 47%, 56%) rồi thêm viền trong sáng phía trên và tối phía dưới.']
+    },
+    4: {
+      en: ['Low-contrast metal copy hugging the card edge', 'Mid-grey text over silver drops below AA contrast, and negative side margins jam the lines against the rim.', 'Use dark etched ink that passes AA even on the darkest stop and keep consistent 24 px inner padding.'],
+      vi: ['Chữ trên kim loại quá nhạt và dính sát mép thẻ', 'Chữ xám nhạt trên nền bạc không đạt tương phản AA, còn lề âm kéo dòng chữ sát rạt viền thẻ.', 'Dùng mực đậm đạt AA ngay trên vùng tối nhất của kim loại và giữ đều khoảng đệm 24 px.']
+    },
+    5: {
+      en: ['Inner neon corner radius matches the outer housing', 'When outer and inner corners both use 18 px across a 1 px border and 12 px padding, the diagonal gap swells to 17.38 px instead of staying even.', 'Subtract the 1 px border and padding from the outer radius (16 px minus 1 px minus 10 px gives 5 px) so the corners run concentrically.'],
+      vi: ['Bo góc trong của khung neon bằng đúng bo góc ngoài', 'Cùng bo 18 px qua viền 1 px và khoảng đệm 12 px khiến khe đen ở bốn góc chéo phình lên 17,38 px, trông lệch rõ.', 'Lấy bán kính ngoài trừ viền 1 px và khoảng đệm (16 px trừ 1 px trừ 10 px còn 5 px) để hai đường cong chạy đồng tâm.']
+    },
+    6: {
+      en: ['Neon letters lack a bright core and breathing room', 'Saturated orange text with one blurry shadow and zero tracking turns into a muddy smudge instead of a glass tube.', 'Set the letter colour to near-white core, widen letter-spacing to 0.1em, and stack a tight inner glow with a wider halo.'],
+      vi: ['Chữ neon mất lõi trắng và thiếu khe hở giữa nét', 'Chữ cam đậm đi với một lớp bóng nhoè và không giãn chữ biến biển hiệu thành vệt mờ bệt màu.', 'Đặt màu chữ là lõi gần trắng, giãn chữ 0,1em và chồng quầng sáng sát lõi với quầng loang rộng hơn.']
+    },
+    7: {
+      en: ['Cramped lightweight button with removed focus ring', 'A 24 px tall button fails the 44 px touch target, outline: none hides keyboard focus, and clicking it changes nothing.', 'Give the button at least 44 px height, a clear :focus-visible ring, and wire .bench.lite to simplify shadows and grain.'],
+      vi: ['Nút chế độ nhẹ quá bé, xoá vòng focus và không hoạt động', 'Nút cao 24 px nhỏ hơn chuẩn chạm 44 px, outline: none làm mất dấu bàn phím, và bấm vào không hề hạ hiệu ứng.', 'Đặt chiều cao tối thiểu 44 px, giữ vòng :focus-visible rõ và viết luật .bench.lite để rút gọn hạt và quầng sáng.']
+    }
+  };
+
+  function veLoiTim() {
+    UX.$('#dem-loi').textContent = `${daTim.size} / 7`;
+    const ds = UX.$('#ds-loi');
+    ds.innerHTML = '';
+    [...daTim].sort((a, b) => a - b).forEach((id) => {
+      const info = LOI_INFO[id][UX.lang === 'vi' ? 'vi' : 'en'];
+      const d = document.createElement('div');
+      d.className = 'muc-loi';
+      d.innerHTML = `<strong>#${id} — ${info[0]}</strong><span>${info[1]} ${info[2]}</span>`;
+      ds.appendChild(d);
+    });
+  }
+
+  function chonLoi(id, el) {
+    const n = Number(id);
+    if (!LOI_INFO[n]) return;
+    daTim.add(n);
+    if (el) {
+      el.setAttribute('data-found', '1');
+      el.removeAttribute('data-hint');
+    }
+    const info = LOI_INFO[n][UX.lang === 'vi' ? 'vi' : 'en'];
+    UX.$('#loi-hien-tai').innerHTML = `<div class="ket"><strong>#${n} — ${info[0]}</strong><br>${info[1]} ${info[2]}</div>`;
+    UX.$('#goi-y-note').textContent = '';
+    veLoiTim();
+  }
+
+  function ganSuKienXau(doc) {
+    xauDoc = doc;
+    const st = doc.createElement('style');
+    st.textContent = `
+      [data-loi] { cursor: pointer; }
+      [data-loi]:hover { outline: 2px dashed #0f6e56; outline-offset: 2px; }
+      [data-loi][data-hint="1"] { outline: 3px dashed #a33b1f !important; outline-offset: 4px; }
+      [data-loi][data-found="1"] { outline: 2px solid #0f6e56 !important; outline-offset: 2px; }
+    `;
+    doc.head.appendChild(st);
+    doc.querySelectorAll('[data-loi]').forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        chonLoi(el.getAttribute('data-loi'), el);
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          chonLoi(el.getAttribute('data-loi'), el);
+        }
+      });
+    });
+  }
+
+  /* Helpers for real DOM measurements in Part 3 */
+  function tachDanhSach(str) {
+    if (!str || str === 'none') return [];
+    const out = [];
+    let cur = '', depth = 0;
+    for (let i = 0; i < str.length; i++) {
+      const c = str[i];
+      if (c === '(') depth++;
+      else if (c === ')') depth--;
+      if (c === ',' && depth === 0) {
+        out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += c;
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function docBlurPx(shadowItem) {
+    const clean = shadowItem.replace(/\b(?:rgba?|hsla?|oklch|color)\([^)]*\)/gi, '').replace(/\binset\b/gi, '').trim();
+    const nums = [...clean.matchAll(/-?\d+(?:\.\d+)?px/g)].map((m) => parseFloat(m[0]));
+    return nums.length >= 3 ? nums[2] : 0;
+  }
+
+  const _cvs = document.createElement('canvas');
+  _cvs.width = 1;
+  _cvs.height = 1;
+  const _ctx = _cvs.getContext('2d', { willReadFrequently: true });
+
+  function docMauRgba(str) {
+    if (!str || !_ctx) return null;
+    const s = str.trim();
+    if (!s || s === 'transparent') return [0, 0, 0, 0];
+    _ctx.clearRect(0, 0, 1, 1);
+    _ctx.fillStyle = 'rgba(0, 0, 0, 0)';
+    _ctx.fillStyle = s;
+    _ctx.fillRect(0, 0, 1, 1);
+    const d = _ctx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  }
+
+  function docRgb(str) {
+    const c = docMauRgba(str);
+    return c && c[3] > 0 ? [c[0], c[1], c[2]] : null;
+  }
+
+  function tronMau(fgRgba, bgRgb) {
+    const a = fgRgba[3];
+    return [
+      fgRgba[0] * a + bgRgb[0] * (1 - a),
+      fgRgba[1] * a + bgRgb[1] * (1 - a),
+      fgRgba[2] * a + bgRgb[2] * (1 - a)
+    ];
+  }
+
+  function layMauNenCoBan(el, win) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const c = docMauRgba(win.getComputedStyle(cur).backgroundColor);
+      if (c && c[3] >= 0.95) return [c[0], c[1], c[2]];
+      cur = cur.parentElement;
+    }
+    return [255, 255, 255];
+  }
+
+  function layCacMauNen(el, win) {
+    const cs = win.getComputedStyle(el);
+    const base = layMauNenCoBan(el, win);
+    const layers = tachDanhSach(cs.backgroundImage);
+    const gradLayer = layers.find((l) => /(?:linear|radial|conic)-/i.test(l) && !/repeating-/i.test(l));
+    if (gradLayer) {
+      const toks = [...gradLayer.matchAll(/(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]+\)/gi)];
+      const cols = toks
+        .map((m) => docMauRgba(m[0]))
+        .filter((c) => c && c[3] > 0.05)
+        .map((c) => (c[3] >= 0.99 ? [c[0], c[1], c[2]] : tronMau(c, base)));
+      if (cols.length) return cols;
+    }
+    const bgc = docMauRgba(cs.backgroundColor);
+    if (bgc && bgc[3] > 0.05) {
+      return [bgc[3] >= 0.99 ? [bgc[0], bgc[1], bgc[2]] : tronMau(bgc, base)];
+    }
+    return [base];
+  }
+
+  function quetCssom(doc) {
+    const out = { supportsBlend: false, supportsOklch: false, hoverTransform: false, reducedMotion: false };
+    function quet(rules, inSupports, inReduced) {
+      if (!rules) return;
+      for (const r of rules) {
+        if (r.type === 12) {
+          quet(r.cssRules, [...inSupports, r.conditionText || ''], inReduced);
+        } else if (r.type === 4) {
+          const mt = r.conditionText || (r.media && r.media.mediaText) || '';
+          quet(r.cssRules, inSupports, inReduced || /prefers-reduced-motion\s*:\s*reduce/i.test(mt));
+        } else if (r.type === 1) {
+          const sel = r.selectorText || '';
+          const st = r.style;
+          const txt = r.cssText || '';
+          if (inSupports.some((c) => /mix-blend-mode/i.test(c))) {
+            if (/paper.*::?after/i.test(sel) && st.mixBlendMode && st.mixBlendMode !== 'normal') {
+              out.supportsBlend = true;
+            }
+          }
+          if (inSupports.some((c) => /oklch/i.test(c))) {
+            if (/oklch\(/i.test(txt)) {
+              out.supportsOklch = true;
+            }
+          }
+          if (!inReduced && /:hover/i.test(sel) && /\.(?:swatch|paper|metal|neon)\b|article\b/i.test(sel)) {
+            if (st.transform && st.transform !== 'none') {
+              out.hoverTransform = true;
+            }
+          }
+          if (inReduced) {
+            const tr = st.transition || st.transitionProperty || '';
+            const td = st.transitionDuration || '';
+            if (tr === 'none' || /^0m?s$/i.test(td) || st.transform === 'none' || st.animation === 'none') {
+              out.reducedMotion = true;
+            }
+          }
+        }
+      }
+    }
+    for (const sheet of doc.styleSheets) {
+      try { quet(sheet.cssRules, [], false); } catch {}
+    }
+    return out;
+  }
+
+  function lumRgb(rgb) {
+    if (!rgb) return 0;
+    const [r, g, b] = rgb.map((v) => {
+      const x = Math.max(0, Math.min(1, v / 255));
+      return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function tuongPhan(rgb1, rgb2) {
+    const l1 = lumRgb(rgb1), l2 = lumRgb(rgb2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function doBaiTrongIframe(iframe) {
+    const win = iframe.contentWindow;
+    const doc = iframe.contentDocument;
+    const kq = [];
+    const them = (ok, tenEn, tenVi, moEn, moVi) => kq.push({ ok, tenEn, tenVi, moEn, moVi });
+
+    const paper = doc.querySelector('.paper');
+    const metal = doc.querySelector('.metal');
+    const neon = doc.querySelector('.neon');
+    const tube = doc.querySelector('.neon-tube');
+    const sign = doc.querySelector('.neon-sign');
+    const bench = doc.querySelector('.bench');
+    const cssom = quetCssom(doc);
+
+    // C1: Paper edge & soft diffuse shadow (Step 1)
+    if (paper) {
+      const cs = win.getComputedStyle(paper);
+      const rad = parseFloat(cs.borderTopLeftRadius) || 0;
+      const sh = tachDanhSach(cs.boxShadow);
+      const hasInset = sh.some((s) => /\binset\b/i.test(s));
+      const outerBlurs = sh.filter((s) => !/\binset\b/i.test(s)).map(docBlurPx);
+      const maxBlur = outerBlurs.length ? Math.max(...outerBlurs) : 0;
+      const ok = rad >= 2 && rad <= 12 && hasInset && maxBlur >= 14 && maxBlur <= 44;
+      them(
+        ok,
+        'Paper cut edge and soft shadow',
+        'Mép cắt gọn và bóng tản mềm của giấy',
+        `Measured radius ${rad.toFixed(0)} px, inset top edge: ${hasInset ? 'yes' : 'no'}, max outer blur ${maxBlur.toFixed(0)} px. Needs radius 2–12 px, an inset edge, and outer blur 14–44 px on .paper.`,
+        `Đo được bo góc ${fmt(rad)} px, viền sáng trong: ${hasInset ? 'có' : 'chưa'}, độ loang bóng ngoài ${fmt(maxBlur)} px. Cần bo góc 2–12 px, có viền trong và bóng loang 14–44 px trên .paper.`
+      );
+    } else {
+      them(false, 'Paper card (.paper)', 'Thẻ giấy (.paper)', 'Missing .paper element.', 'Thiếu phần tử .paper.');
+    }
+
+    // C2: Paper grain overlay + @supports blend (Step 2)
+    if (paper) {
+      const af = win.getComputedStyle(paper, '::after');
+      const hasContent = af.content && af.content !== 'none' && af.content !== 'normal';
+      const hasBg = af.backgroundImage && af.backgroundImage !== 'none';
+      const op = parseFloat(af.opacity);
+      const pe = af.pointerEvents === 'none';
+      const ok = hasContent && hasBg && op >= 0.03 && op <= 0.20 && pe && cssom.supportsBlend;
+      them(
+        ok,
+        'Subtle paper grain with @supports blend',
+        'Hạt giấy mịn kèm hoà trộn trong @supports',
+        `Measured ::after opacity ${isNaN(op) ? 0 : op.toFixed(2)}, image: ${hasBg ? 'yes' : 'no'}, pointer-events: ${af.pointerEvents}, @supports mix-blend-mode: ${cssom.supportsBlend ? 'yes' : 'no'}. Needs grain image on .paper::after, opacity 0.03–0.20, pointer-events: none, and mix-blend-mode inside @supports.`,
+        `Đo được độ rõ ::after là ${fmt(isNaN(op) ? 0 : op, 2)}, có ảnh hạt: ${hasBg ? 'có' : 'chưa'}, pointer-events: ${af.pointerEvents}, hoà trộn trong @supports: ${cssom.supportsBlend ? 'có' : 'chưa'}. Cần nền hạt trên .paper::after, độ rõ 0,03–0,20, pointer-events: none và mix-blend-mode trong @supports.`
+      );
+    } else {
+      them(false, 'Paper grain (.paper::after)', 'Hạt giấy (.paper::after)', 'Missing .paper element.', 'Thiếu phần tử .paper.');
+    }
+
+    // C3: Metal narrow specular band & bevelled rim (Step 3)
+    if (metal) {
+      const cs = win.getComputedStyle(metal);
+      const layers = tachDanhSach(cs.backgroundImage);
+      const mainLayer = layers.find((l) => /linear/i.test(l) && !/repeating/i.test(l)) || '';
+      const stops = [...mainLayer.matchAll(/(\d+(?:\.\d+)?)%/g)].map((m) => parseFloat(m[1]));
+      let span = 100;
+      if (stops.length >= 5) span = stops[3] - stops[1];
+      else if (stops.length === 4) span = stops[2] - stops[1];
+      const sh = tachDanhSach(cs.boxShadow);
+      const insetCount = sh.filter((s) => /\binset\b/i.test(s)).length;
+      const outerCount = sh.filter((s) => !/\binset\b/i.test(s)).length;
+      const ok = stops.length >= 4 && span > 0 && span <= 32 && insetCount >= 2 && outerCount >= 1;
+      them(
+        ok,
+        'Narrow specular band and bevel on metal',
+        'Dải sáng hẹp và mép vát trên kim loại',
+        `Measured ${stops.length} stops (band span ${span.toFixed(0)}%), ${insetCount} inset bevels, ${outerCount} outer shadow. Needs ≥ 4 stops with highlight span ≤ 32%, 2 inset bevels, and an outer shadow on .metal.`,
+        `Đo được ${stops.length} mốc màu (bề rộng dải sáng ${fmt(span)}%), ${insetCount} viền vát trong, ${outerCount} bóng ngoài. Cần ít nhất 4 mốc màu với dải sáng ≤ 32%, 2 lớp viền trong và ít nhất 1 bóng ngoài trên .metal.`
+      );
+    } else {
+      them(false, 'Metal card (.metal)', 'Thẻ kim loại (.metal)', 'Missing .metal element.', 'Thiếu phần tử .metal.');
+    }
+
+    // C4: Neon near-white core & layered halo (Step 4)
+    if (sign && tube) {
+      const csSign = win.getComputedStyle(sign);
+      const csTube = win.getComputedStyle(tube);
+      const coreLum = lumRgb(docRgb(csSign.color));
+      const tSh = tachDanhSach(csSign.textShadow);
+      const tMax = tSh.length ? Math.max(...tSh.map(docBlurPx)) : 0;
+      const bSh = tachDanhSach(csTube.boxShadow);
+      const bInset = bSh.some((s) => /\binset\b/i.test(s));
+      const ok = coreLum >= 0.75 && tSh.length >= 2 && tMax >= 16 && bSh.length >= 2 && bInset;
+      them(
+        ok,
+        'Neon bright core and layered halo',
+        'Lõi sáng gần trắng và quầng nhiều lớp của neon',
+        `Measured core luminance ${coreLum.toFixed(2)}, ${tSh.length} text-shadow layers (max blur ${tMax.toFixed(0)} px), ${bSh.length} tube shadow layers (inset: ${bInset ? 'yes' : 'no'}). Needs luminance ≥ 0.75, ≥ 2 text glows (max ≥ 16 px), and ≥ 2 tube glows with inset.`,
+        `Đo được độ sáng lõi ${fmt(coreLum, 2)}, ${tSh.length} lớp bóng chữ (loang nhất ${fmt(tMax)} px), ${bSh.length} lớp bóng khung (có inset: ${bInset ? 'có' : 'chưa'}). Cần độ sáng lõi ≥ 0,75, tối thiểu 2 lớp quầng chữ (≥ 16 px) và 2 lớp bóng khung có inset.`
+      );
+    } else {
+      them(false, 'Neon core and tube', 'Lõi và khung neon', 'Missing .neon-sign or .neon-tube.', 'Thiếu .neon-sign hoặc .neon-tube.');
+    }
+
+    // C5: Concentric neon corners (Step 4 geometry: outer - border - padding)
+    if (neon && tube) {
+      const csN = win.getComputedStyle(neon);
+      const csT = win.getComputedStyle(tube);
+      const rOut = parseFloat(csN.borderTopLeftRadius) || 0;
+      const bdr = parseFloat(csN.borderTopWidth) || 0;
+      const pad = parseFloat(csN.paddingTop) || 0;
+      const rIn = parseFloat(csT.borderTopLeftRadius) || 0;
+      const target = Math.max(0, rOut - bdr - pad);
+      const diff = Math.abs(rIn - target);
+      const ok = rOut >= 8 && pad >= 6 && diff <= 2;
+      them(
+        ok,
+        'Concentric corners on neon frame',
+        'Bo góc đồng tâm trên khung neon',
+        `Measured outer ${rOut.toFixed(0)} px, border ${bdr.toFixed(0)} px, padding ${pad.toFixed(0)} px, inner ${rIn.toFixed(0)} px (target ${target.toFixed(0)} px). Needs outer ≥ 8 px, padding ≥ 6 px, and inner within ±2 px of outer minus border and padding.`,
+        `Đo được góc ngoài ${fmt(rOut)} px, viền ${fmt(bdr)} px, đệm ${fmt(pad)} px, góc trong ${fmt(rIn)} px (mục tiêu ${fmt(target)} px). Cần góc ngoài ≥ 8 px, đệm ≥ 6 px và góc trong bằng góc ngoài trừ viền và đệm (sai số tối đa 2 px).`
+      );
+    } else {
+      them(false, 'Concentric corners', 'Bo góc đồng tâm', 'Missing .neon or .neon-tube.', 'Thiếu .neon hoặc .neon-tube.');
+    }
+
+    // C6: Text contrast across all 3 materials (handles background-image & OKLCH via canvas)
+    if (paper && metal && neon) {
+      const pDesc = paper.querySelector('.desc') || paper;
+      const mDesc = metal.querySelector('.desc') || metal;
+      const nDesc = neon.querySelector('.desc') || neon;
+      const minRatio = (el, card) => {
+        const fg = docRgb(win.getComputedStyle(el).color);
+        const bgs = layCacMauNen(card, win);
+        return fg && bgs.length ? Math.min(...bgs.map((bg) => tuongPhan(fg, bg))) : 0;
+      };
+      const cPaper = minRatio(pDesc, paper);
+      const cMetal = minRatio(mDesc, metal);
+      const cNeon = minRatio(nDesc, neon);
+      const ok = cPaper >= 4.5 && cMetal >= 4.5 && cNeon >= 4.5;
+      them(
+        ok,
+        'Readable AA contrast on all three materials',
+        'Độ tương phản đạt AA trên cả ba chất liệu',
+        `Measured body contrast: paper ${cPaper.toFixed(1)}:1, metal worst stop ${cMetal.toFixed(1)}:1, neon ${cNeon.toFixed(1)}:1. All three need at least 4.5:1.`,
+        `Đo được tương phản chữ mô tả: giấy ${fmt(cPaper, 1)} lần, vùng khó nhất trên kim loại ${fmt(cMetal, 1)} lần, neon ${fmt(cNeon, 1)} lần. Cả ba cần đạt ít nhất 4,5 lần.`
+      );
+    } else {
+      them(false, 'Material contrast', 'Tương phản chất liệu', 'Missing one of the three material cards.', 'Thiếu một trong ba thẻ chất liệu.');
+    }
+
+    // C7: Cheap transform hover + prefers-reduced-motion guard (Step 5)
+    if (paper) {
+      const csP = win.getComputedStyle(paper);
+      const tp = csP.transitionProperty || '';
+      const td = parseFloat(csP.transitionDuration) || 0;
+      const reduced = win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cheapTransition = reduced
+        ? (!tp.includes('box-shadow') && (tp === 'none' || td === 0 || tp.includes('transform')))
+        : (td > 0 && tp.includes('transform') && !tp.includes('all') && !tp.includes('box-shadow'));
+      const ok = cheapTransition && cssom.hoverTransform && cssom.reducedMotion;
+      them(
+        ok,
+        'Cheap transform hover and reduced-motion guard',
+        'Chuyển động rẻ bằng transform và bảo vệ giảm chuyển động',
+        `Measured transition: ${tp} (${(td * 1000).toFixed(0)} ms), :hover transform rule: ${cssom.hoverTransform ? 'yes' : 'no'}, prefers-reduced-motion rule: ${cssom.reducedMotion ? 'yes' : 'no'}. Transition transform only, move on :hover with transform, and disable motion inside @media (prefers-reduced-motion: reduce).`,
+        `Đo được transition: ${tp} (${fmt(td * 1000)} ms), luật :hover dùng transform: ${cssom.hoverTransform ? 'có' : 'chưa'}, luật prefers-reduced-motion: ${cssom.reducedMotion ? 'có' : 'chưa'}. Chỉ động transform, rê chuột dịch bằng transform và tắt chuyển động trong @media (prefers-reduced-motion: reduce).`
+      );
+    } else {
+      them(false, 'Cheap hover motion', 'Chuyển động rê chuột rẻ', 'Missing .paper card.', 'Thiếu thẻ .paper.');
+    }
+
+    // C8: @supports OKLCH upgrade + .bench.lite fallback (Step 5)
+    if (paper && tube && bench) {
+      const normalTubeShadows = tachDanhSach(win.getComputedStyle(tube).boxShadow).length;
+      bench.classList.add('lite');
+      const afLite = win.getComputedStyle(paper, '::after');
+      const grainHidden =
+        afLite.display === 'none' ||
+        afLite.content === 'none' ||
+        afLite.visibility === 'hidden' ||
+        afLite.backgroundImage === 'none' ||
+        parseFloat(afLite.opacity) === 0;
+      const liteTubeShadows = tachDanhSach(win.getComputedStyle(tube).boxShadow);
+      const liteMaxBlur = liteTubeShadows.length ? Math.max(...liteTubeShadows.map(docBlurPx)) : 0;
+      bench.classList.remove('lite');
+
+      const liteWorks = grainHidden && (liteTubeShadows.length < normalTubeShadows || liteMaxBlur <= 10);
+      const ok = cssom.supportsOklch && liteWorks;
+      them(
+        ok,
+        'OKLCH @supports upgrade and .bench.lite fallback',
+        'Nâng cấp OKLCH trong @supports và chế độ nhẹ .bench.lite',
+        `Measured @supports OKLCH rule: ${cssom.supportsOklch ? 'yes' : 'no'}; in .bench.lite paper grain hidden: ${grainHidden ? 'yes' : 'no'}, tube glow layers: ${liteTubeShadows.length} (max blur ${liteMaxBlur.toFixed(0)} px). Add an @supports OKLCH upgrade and hide grain (display: none, opacity: 0, or content: none) plus trim neon halos under .bench.lite.`,
+        `Đo được luật OKLCH trong @supports: ${cssom.supportsOklch ? 'có' : 'chưa'}; khi bật .bench.lite, ẩn hạt giấy: ${grainHidden ? 'có' : 'chưa'}, số lớp bóng khung neon: ${liteTubeShadows.length} (loang nhất ${fmt(liteMaxBlur)} px). Cần nâng cấp màu OKLCH trong @supports và ẩn hạt giấy (display: none, opacity: 0 hoặc content: none) cùng rút gọn quầng neon trong .bench.lite.`
+      );
+    } else {
+      them(false, 'Lightweight fallback', 'Chế độ nhẹ .lite', 'Missing .bench, .paper, or .neon-tube.', 'Thiếu .bench, .paper hoặc .neon-tube.');
+    }
+
+    return kq;
+  }
+
+  let lastResults = null;
+  function veKetQuaCham() {
+    if (!lastResults) return;
+    const dat = lastResults.filter((x) => x.ok).length;
+    const tong = UX.$('#tong-cham');
+    tong.innerHTML = `<div class="ket ${dat === lastResults.length ? '' : 'hong'}"><strong>${UX.t(`Score: ${dat} / ${lastResults.length} criteria passed`, `Kết quả: đạt ${dat} / ${lastResults.length} tiêu chí`)}</strong></div>`;
+    const ds = UX.$('#ds-cham');
+    ds.innerHTML = '';
+    lastResults.forEach((r) => {
+      const d = document.createElement('div');
+      d.className = 'ket ' + (r.ok ? '' : 'hong');
+      const ten = UX.lang === 'vi' ? r.tenVi : r.tenEn;
+      const mo = UX.lang === 'vi' ? r.moVi : r.moEn;
+      const nhan = r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Cần sửa');
+      d.innerHTML = `<strong>${nhan} — ${ten}</strong><br>${mo}`;
+      ds.appendChild(d);
+    });
+  }
+
+  function chayCham() {
+    const html = UX.$('#o-html').value;
+    const css = UX.$('#o-css').value;
+    const docHtml = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${html}</body></html>`;
+    const khung = UX.$('#khung-chong-tren');
+    khung.onload = () => {
+      try {
+        lastResults = doBaiTrongIframe(khung);
+        veKetQuaCham();
+      } catch (err) {
+        UX.$('#tong-cham').innerHTML = `<div class="ket hong">${UX.t('Could not measure the preview.', 'Không đo được bản xem thử.')}</div>`;
+      }
+    };
+    khung.srcdoc = docHtml;
+  }
+
+  /* Bind controls */
+  [
+    ['sl-grain', 'grain', Number],
+    ['sl-pblur', 'pblur', Number],
+    ['sl-mangle', 'mangle', Number],
+    ['sl-mband', 'mband', Number],
+    ['sl-nblur', 'nblur', Number],
+    ['sl-nhalo', 'nhalo', Number]
+  ].forEach(([id, key, conv]) => {
+    UX.$('#' + id).addEventListener('input', (e) => {
+      state[key] = conv(e.target.value);
+      capNhatKeo();
+    });
+  });
+
+  UX.$('#btn-lite-sim').addEventListener('click', () => {
+    state.lite = !state.lite;
+    capNhatKeo();
+  });
+
+  UX.$('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, DEFAULTS);
+    UX.$('#sl-grain').value = DEFAULTS.grain;
+    UX.$('#sl-pblur').value = DEFAULTS.pblur;
+    UX.$('#sl-mangle').value = DEFAULTS.mangle;
+    UX.$('#sl-mband').value = DEFAULTS.mband;
+    UX.$('#sl-nblur').value = DEFAULTS.nblur;
+    UX.$('#sl-nhalo').value = DEFAULTS.nhalo;
+    capNhatKeo();
+  });
+
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(UX.$('#ma-live').textContent);
+      UX.$('#copy-note').textContent = UX.t('Copied!', 'Đã chép!');
+    } catch {
+      UX.$('#copy-note').textContent = UX.t('Select the box to copy.', 'Hãy bôi đen khung mã để chép.');
+    }
+    setTimeout(() => { UX.$('#copy-note').textContent = ''; }, 2000);
+  });
+
+  UX.$('#btn-goi-y').addEventListener('click', () => {
+    if (!xauDoc) return;
+    xauDoc.querySelectorAll('[data-hint]').forEach((el) => el.removeAttribute('data-hint'));
+    let nextId = null;
+    for (let i = 1; i <= 7; i++) {
+      if (!daTim.has(i)) { nextId = i; break; }
+    }
+    if (!nextId) {
+      UX.$('#goi-y-note').textContent = UX.t('You already found all 7 flaws.', 'Bạn đã tìm đủ cả 7 lỗi rồi.');
+      return;
+    }
+    const el = xauDoc.querySelector(`[data-loi="${nextId}"]`);
+    if (el) {
+      el.setAttribute('data-hint', '1');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      UX.$('#goi-y-note').textContent = UX.t(`Highlighted region for flaw #${nextId}.`, `Đã khoanh vùng chứa lỗi số ${nextId}.`);
+    }
+  });
+
+  UX.$('#btn-xau-reset').addEventListener('click', () => {
+    daTim.clear();
+    if (xauDoc) {
+      xauDoc.querySelectorAll('[data-loi]').forEach((el) => {
+        el.removeAttribute('data-found');
+        el.removeAttribute('data-hint');
+      });
+    }
+    UX.$('#loi-hien-tai').innerHTML = '';
+    UX.$('#goi-y-note').textContent = '';
+    veLoiTim();
+  });
+
+  UX.$('#btn-cham').addEventListener('click', chayCham);
+
+  UX.$('#btn-dan-mau').addEventListener('click', async () => {
+    if (!loiGiaiHtmlCache) loiGiaiHtmlCache = await taiTep('loi-giai.html');
+    const { html, css } = tachHtmlCss(loiGiaiHtmlCache);
+    UX.$('#o-html').value = html;
+    UX.$('#o-css').value = css;
+    chayCham();
+  });
+
+  UX.$('#btn-dan-xau').addEventListener('click', async () => {
+    if (!xauHtmlCache) xauHtmlCache = await taiTep('xau.html');
+    const { html, css } = tachHtmlCss(xauHtmlCache);
+    UX.$('#o-html').value = html;
+    UX.$('#o-css').value = css;
+    chayCham();
+  });
+
+  UX.$('#sl-overlay').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    UX.$('#val-overlay').textContent = `${fmt(v)} %`;
+    UX.$('#khung-chong-tren').style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    capNhatKeo();
+    veLoiTim();
+    veKetQuaCham();
+    UX.$('#val-overlay').textContent = `${fmt(Number(UX.$('#sl-overlay').value))} %`;
+  });
+
+  async function khoiDong() {
+    [mauHtmlCache, xauHtmlCache, loiGiaiHtmlCache] = await Promise.all([
+      taiTep('mau.html'),
+      taiTep('xau.html'),
+      taiTep('loi-giai.html')
+    ]);
+
+    const khungMau = UX.$('#khung-mau');
+    khungMau.onload = () => {
+      mauDoc = khungMau.contentDocument;
+      capNhatKeo();
+    };
+    khungMau.srcdoc = mauHtmlCache;
+
+    const khungXau = UX.$('#khung-xau');
+    khungXau.onload = () => {
+      ganSuKienXau(khungXau.contentDocument);
+    };
+    khungXau.srcdoc = xauHtmlCache;
+
+    UX.$('#khung-chong-duoi').srcdoc = mauHtmlCache;
+    capNhatKeo();
+    veLoiTim();
+  }
+
+  addEventListener('DOMContentLoaded', khoiDong);
+})();
+</script>
+</body></html>

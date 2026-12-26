@@ -1,0 +1,354 @@
+<span class="eyebrow">Chương 1 · Bài 1.1</span>
+<h2>Thứ bậc: mắt nhìn đâu trước</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một trang buổi đọc sách gọn mắt ở hai nền sáng tối và giải thích được vì sao mắt người đọc rơi vào đó trước tiên.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/mau.html" target="_blank" rel="noopener">trang mẫu buổi đọc sách</a> rồi nheo mắt tới khi chữ nhỏ mờ đi, ghi lại ba câu đoán để cuối bài mình so:</p>
+<ol>
+<li>Khi nheo mắt mạnh, hai mảng nào vẫn nổi rõ nhất?</li>
+<li>Tiêu đề chính lớn gấp mấy lần đoạn mở ngay dưới nó?</li>
+<li>Hai nút cuối trang khác nhau chỗ nào để mắt chọn ngay một nút?</li>
+</ol>
+<p>Đừng mở DevTools xem số vội.</p>
+
+<h3>Mổ trang mẫu thành các tầng thị giác</h3>
+<p>Bạn tách trang mẫu thành bốn tầng ưu tiên như một ban nhạc có giọng chính, tiếng đệm và nhịp nền:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Tầng 1: Điểm neo</span><span class="lz-t">Nổi bật nhất</span><span class="lz-d">Lớp này kéo mắt tới chủ đề và việc chính.</span></div>
+<div class="lz-layer"><span class="lz-k">Tầng 2: Nội dung</span><span class="lz-t">Đọc tiếp theo</span><span class="lz-d">Lớp này đưa thông tin chính mà không lấn điểm neo.</span></div>
+<div class="lz-layer"><span class="lz-k">Tầng 3: Bối cảnh</span><span class="lz-t">Tra cứu nhanh</span><span class="lz-d">Lớp này lùi nhẹ để giữ đầu trang thoáng mắt.</span></div>
+<div class="lz-layer"><span class="lz-k">Tầng 4: Ghi chú</span><span class="lz-t">Nhẹ nhất</span><span class="lz-d">Lớp này nằm ở nền, chỉ đọc tới khi cần.</span></div>
+</div>
+<p>Để dựng bốn tầng đó, bạn sẽ xoay bốn đòn bẩy trong CSS: cỡ chữ, độ đậm, tương phản màu và chỗ trống. Giờ bạn mở <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a>, lưu thành <code>index.html</code> rồi mở trên trình duyệt. Tệp có sẵn HTML, hình SVG, biến màu sáng tối và lưới (ôn lưới ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài CSS Grid</a>); bạn viết tiếp dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Hạ chữ phụ xuống trước khi nâng chữ chính</h3>
+<p>Thấy trang phẳng lì, người mới hay phóng to tiêu đề ngay. Kinh nghiệm lại đi ngược một nhịp: hãy hạ thứ phụ trước, giống rạp chiếu phim tắt đèn xung quanh để màn hình tự bật sáng.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-1.webp" width="1120" height="630" loading="lazy" alt="Trang sau bước 1: dòng ngày giờ, nhãn danh sách và chú thích cuối đã nhỏ và dịu màu hơn"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn dùng <code>font-size</code> hạ ba nhóm chữ phụ xuống dưới cỡ thường, riêng chú thích cuối nhỏ thêm một nấc. Cùng lúc, bạn đặt <code>color</code> về biến chữ mờ có sẵn.</p>
+<pre><code>.event-meta {
+  font-size: ___;
+  color: ___;
+}
+
+.detail-label {
+  font-size: ___;
+  color: ___;
+}
+
+.event-note {
+  font-size: ___;
+  line-height: 1.5;
+  color: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ngày giờ, nhãn và lưu ý cuối dịu sang xám xanh, còn phần chi tiết đậm màu hơn hẳn nhãn của nó. Tiêu đề chưa nổi, bước 2 mới lo.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Biến màu nào trong <code>:root</code> làm chữ phụ dịu xuống mà mắt vẫn đọc nhẹ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng biến nhạt nhất trong nhóm <code>--ink-*</code> cho cả ba bộ chọn. Cho ngày giờ và nhãn nhỏ hơn chữ thường một bậc, chú thích cuối nhỏ thêm một bậc nữa.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Cả ba dùng <code>color: var(--ink-muted)</code>; <code>.event-meta</code> và <code>.detail-label</code> đặt <code>font-size: 14px</code>, còn <code>.event-note</code> là <code>13px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.event-meta {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.detail-label {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.event-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}</code></pre><p>Màu <code>--ink-muted</code> giữ tương phản hơn sáu lần trên nền trắng, vừa lùi rõ vừa vượt ngưỡng đọc an toàn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> ở nền sáng, bạn đổi <code>color</code> cả ba sang <code>#b5bcb8</code>. Chữ phụ lập tức mờ lẫn vào nền trắng (Bài 1.5 đo kỹ tương phản), xem xong bạn trả lại <code>var(--ink-muted)</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hạ chữ phụ quá nhạt tới mức mất chữ.</strong> Chữ xám mờ dễ mất trên màn hình cũ hoặc ngoài trời. Bạn nên giữ cỡ từ 13 px và tương phản đạt ít nhất 4,5 lần.</p></div>
+
+<h3>Bước 2: Đặt một điểm neo bằng cỡ chữ và độ đậm</h3>
+<p>Giờ bạn dựng điểm neo thị giác bằng cỡ chữ và độ đậm. Giống người kể chuyện chỉ nâng giọng ở câu mở đầu, cả phòng sẽ nghe ra ngay ý chính.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-2.webp" width="1120" height="720" loading="lazy" alt="Trang sau bước 2: tiêu đề lớn và đậm nổi bật, đoạn giới thiệu nằm dịu ngay bên dưới"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Cỡ chữ <code>font-size</code> của <code>.event-title</code> đã đặt sẵn để bạn tập trung vào điểm neo. Ở <code>.event-title</code>, bạn tăng <code>font-weight</code> cho đậm và siết <code>line-height</code> để hai dòng ôm chặt. Ở <code>.event-lead</code>, bạn nhích nhẹ <code>font-size</code> và đổi <code>color</code> sang biến chữ dịu.</p>
+<pre><code>.event-title {
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: ___;
+  line-height: ___;
+  letter-spacing: -0.02em;
+}
+
+.event-lead {
+  font-size: ___;
+  line-height: 1.6;
+  color: ___;
+  max-width: 52ch;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> hàm <code>clamp()</code> giữ cỡ chữ tự co giãn theo bề rộng màn hình nhưng không vượt quá hai ngưỡng chặn nhỏ nhất và lớn nhất. Đơn vị <code>vw</code> bằng một phần trăm bề rộng khung nhìn hiện tại. Đơn vị <code>ch</code> trong <code>52ch</code> giới hạn độ rộng theo khoảng 52 ký tự số 0 để dòng chữ không kéo quá dài trên màn rộng.</p></div>
+<p><strong>Đúng rồi khi:</strong> đứng cách một sải tay, tiêu đề tách hẳn khỏi đoạn mở và hai dòng ôm gọn thành một khối chắc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu tiêu đề mảnh bằng đoạn mở hoặc hai dòng tiêu đề tách rời nhau, đứng xa một bước bạn có nhận ra ngay điểm mở đầu không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cho tiêu đề độ đậm chuẩn và chiều cao dòng nhỉnh hơn một để hai dòng ôm gọn. Đoạn mở nhỉnh hơn chữ thường một chút, dùng màu giữa chữ chính và chữ phụ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>.event-title</code>: <code>font-weight: 700</code>, <code>line-height: 1.24</code>. <code>.event-lead</code>: <code>font-size: 17px</code>, <code>color: var(--ink-soft)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.event-title {
+  font-size: clamp(30px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.event-lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}</code></pre><p>Cỡ chữ nhảy bậc rõ cùng nét đậm kéo ánh nhìn rơi thẳng vào tiêu đề.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.event-lead</code> thành <code>font-size: 24px</code> và <code>font-weight: 700</code>, hai khối đậm sẽ lập tức tranh nhau. Xem xong bạn trả cả hai về như cũ.</p>
+
+<h3>Bước 3: Mở chỗ trống quanh điểm neo và tách các nhóm</h3>
+<p>Đòn bẩy thứ tư hay bị quên là chỗ trống. Trong phòng tranh, bức chính luôn có mảng tường trắng bao quanh để mắt đi thẳng vào đó. Ta mở thoáng khối tiêu đề và tách ba cụm (thang khoảng cách học ở Bài 1.2).</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-3.webp" width="1120" height="830" loading="lazy" alt="Trang sau bước 3: quanh tiêu đề thoáng mắt, có khoảng trống rõ tách giới thiệu, chi tiết và cụm nút"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn tăng <code>gap</code> và <code>padding-bottom</code> cho <code>.hero-block</code> phía trên đường kẻ, đặt <code>margin-top</code> và <code>gap</code> cho <code>.detail-list</code>, rồi đặt <code>margin-top</code> rộng nhất cùng <code>gap</code> cho <code>.action-group</code>.</p>
+<pre><code>.hero-block {
+  gap: ___;
+  padding-bottom: ___;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-list {
+  margin-top: ___;
+  gap: ___;
+}
+
+.action-group {
+  margin-top: ___;
+  gap: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nhìn lướt bạn thấy ngay ba vùng tách bạch, tiêu đề có khoảng thở và nút bấm tách khỏi dòng số chỗ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khoảng cách bên trong một nhóm với khoảng cách ngăn giữa hai nhóm, khoảng nào cần lớn hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ <code>gap</code> trong cả ba khối nhỏ hơn hẳn khoảng cách ngăn ngoài. Cho đệm đáy phần đầu cân với khoảng trên danh sách, còn khoảng trên cụm nút rộng nhất.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba <code>gap</code> đều là <code>14px</code>; <code>padding-bottom: 28px</code> ở <code>.hero-block</code>, <code>margin-top: 24px</code> ở <code>.detail-list</code> và <code>margin-top: 32px</code> ở <code>.action-group</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.hero-block {
+  gap: 14px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-list {
+  margin-top: 24px;
+  gap: 14px;
+}
+
+.action-group {
+  margin-top: 32px;
+  gap: 14px;
+}</code></pre><p>Khoảng ngăn ngoài rộng gần gấp đôi khoảng trong giúp mắt gom nhóm tự nhiên mà không cần đóng khung.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>padding-bottom</code> ở <code>.hero-block</code> về <code>0</code>. Đường kẻ dính sát đoạn mở và lệch với khoảng bên dưới, xem xong bạn trả lại <code>28px</code>.</p>
+
+<h3>Bước 4: Một nút chính, một nút phụ để giữ một điểm neo hành động</h3>
+<p>Một màn chỉ nên giữ một điểm neo hành động. Hiện hai nút đều đen đặc, giống hai biển đỏ ở ngã tư chỉ hai hướng khiến người đi khựng lại. Ta tô màu nhấn cho nút chính, còn nút phụ lùi thành viền mảnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-4.webp" width="1120" height="830" loading="lazy" alt="Trang sau bước 4: nút Giữ một chỗ nổi màu xanh lục đậm, nút Xem sách gợi ý lùi thành viền mảnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Ở <code>.btn-primary</code>, bạn đặt <code>background</code>, <code>border-color</code>, <code>color</code> bằng biến màu nhấn và tăng <code>font-weight</code>. Ở <code>.btn-secondary</code>, bạn bỏ nền đặc ở <code>background</code>, đặt <code>border-color</code> theo đường kẻ, <code>color</code> theo chữ dịu và tăng nhẹ <code>font-weight</code>.</p>
+<pre><code>.btn-primary {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: ___;
+  padding: 12px 22px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: ___;
+  padding: 12px 18px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cả trang chỉ còn đúng một mảng xanh lục đậm ở nút Giữ một chỗ, nút phụ đứng nhẹ bên cạnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Giá trị nào của <code>background</code> giúp nút phụ không tô màu nền để lộ tờ giấy bên dưới?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nút chính lấy nền, viền và chữ từ cặp biến màu nhấn chính trong <code>:root</code> kèm nét bán đậm. Nút phụ bỏ màu nền, mượn biến đường kẻ làm viền, biến chữ dịu làm chữ và chọn nét vừa.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>.btn-primary</code>: <code>var(--accent)</code>, <code>var(--accent)</code>, <code>var(--accent-ink)</code>, <code>600</code>. <code>.btn-secondary</code>: <code>transparent</code>, <code>var(--line)</code>, <code>var(--ink-soft)</code>, <code>500</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding: 12px 22px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+  font-weight: 500;
+  padding: 12px 18px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}</code></pre><p>Dành màu nhấn cho đúng một nút kéo mắt thẳng từ tiêu đề xuống hành động chính.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> cho <code>.btn-secondary</code> cùng nền <code>var(--accent)</code> và chữ <code>var(--accent-ink)</code>. Hai khối xanh lập tức tranh nhau khiến mắt phải dừng lại, xem xong bạn trả lại như cũ.</p>
+
+<h3>Bước 5: Thử nheo mắt và dọn hai chỗ còn tranh mắt</h3>
+<p>Giờ bạn làm phép thử nheo mắt: mở DevTools, thêm tạm <code>filter: blur(5px)</code> vào <code>.sheet</code>. Giống lúc tháo kính cận, chữ nhỏ tan đi và lộ hai chỗ thừa lực: nhãn số chỗ đen đặc ở góc trên và bốn dòng chi tiết xếp dọc làm khúc giữa dài.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-1-thu-bac/buoc-5.webp" width="1120" height="710" loading="lazy" alt="Trang hoàn chỉnh sau bước 5: thanh trên dịu nhẹ, nhãn số chỗ nền xanh nhạt và bốn dòng chi tiết thẳng thành hai cột"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn hạ <code>font-size</code>, <code>font-weight</code> và <code>color</code> của <code>.site-name</code>. Ở <code>.seat-count</code>, bạn hạ <code>font-size</code>, <code>font-weight</code> và đổi <code>color</code> cùng <code>background</code> sang cặp biến màu nhấn nhạt. Hai cột của <code>.detail-row</code> đã chia sẵn, bạn chỉ cần chỉnh <code>font-size</code> và <code>font-weight</code> cho <code>.detail-value</code>.</p>
+<pre><code>.site-name {
+  font-size: ___;
+  font-weight: ___;
+  color: ___;
+}
+
+.seat-count {
+  font-size: ___;
+  font-weight: ___;
+  color: ___;
+  background: ___;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.detail-row {
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+.detail-value {
+  font-size: ___;
+  font-weight: ___;
+  line-height: 1.5;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4 (CSS Grid)</a>:</strong> đơn vị <code>fr</code> chia phần bề rộng còn lại sau cột cố định. Hàm <code>minmax(0, 1fr)</code> cho phép cột chữ co lại khi màn hẹp để dòng dài tự xuống hàng chứ không đẩy tràn khung.</p></div>
+<p><strong>Đúng rồi khi:</strong> bật <code>filter: blur(5px)</code> thì nhãn góc trên chìm vào nền, chỉ còn tiêu đề và nút xanh nổi rõ, bốn hàng chi tiết thẳng cột.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cặp biến màu nào giúp nhãn số chỗ chỉ mang sắc xanh nhẹ để không cướp mắt khi làm mờ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hạ <code>.site-name</code> về cỡ phụ, nét bán đậm, màu mực dịu. Đưa <code>.seat-count</code> xuống cỡ nhỏ nhất, nét vừa, dùng cặp màu nhấn nhạt trong <code>:root</code>. Đặt <code>.detail-value</code> cỡ giữa nhãn với đoạn mở, nét vừa.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>.site-name</code>: <code>14px</code>, <code>600</code>, <code>var(--ink-soft)</code>; <code>.seat-count</code>: <code>13px</code>, <code>500</code>, <code>var(--accent-text)</code>, <code>var(--accent-soft)</code>; <code>.detail-value</code>: <code>15px</code>, <code>500</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>.site-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.seat-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.detail-row {
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+.detail-value {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}</code></pre><p>Nền nhãn sát màu giấy nên chìm dưới lớp mờ, còn hai cột chi tiết giúp mắt quét thẳng một mạch.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tô <code>.seat-count</code> nền <code>#c63d28</code> chữ <code>#ffffff</code> rồi bật <code>filter: blur(5px)</code>, cục đỏ góc trên sẽ hút mắt trước cả tiêu đề. Xem xong bạn trả lại như cũ.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title"><a href="/tai-lieu/ttg/ttg-1-1-thu-bac.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng Bài 1.1</a></span><span class="lc-sub">Kéo thử bốn đòn bẩy, bật làm mờ 5 px, tìm bảy lỗi và tự chấm mã</span></span>
+</div>
+<p>Giờ bạn đối chiếu tờ giấy đoán ở đầu bài: khi làm mờ năm điểm ảnh chỉ còn tiêu đề và nút Giữ một chỗ nổi rõ, tiêu đề trên máy tính lớn gấp 2,12 lần đoạn mở, và chỉ nút chính mới có nền đặc.</p>
+<table>
+<thead><tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao số đó</th></tr></thead>
+<tbody>
+<tr><td>Tiêu đề (<code>.event-title</code>)</td><td>Cỡ chữ <code>clamp(30px, 4vw, 36px)</code>, độ đậm 700, chiều cao dòng 1,24.</td><td>Lớn hơn gấp đôi đoạn mở trên máy tính nên làm điểm neo mà vẫn gọn trên điện thoại.</td></tr>
+<tr><td>Đoạn mở và chi tiết</td><td>Đoạn mở 17px màu <code>--ink-soft</code>; chi tiết 15px, độ đậm 500.</td><td>Đủ thoáng để đọc tiếp sau tiêu đề mà không tranh mắt.</td></tr>
+<tr><td>Chữ phụ</td><td>Cỡ 14px và 13px, dùng màu <code>--ink-muted</code>.</td><td>Lùi xuống nền sau nhưng vẫn vượt tương phản sáu lần.</td></tr>
+<tr><td>Khoảng thở giữa nhóm</td><td>Đệm dưới phần đầu là 28px, khoảng trên danh sách là 24px và trên cụm nút là 32px.</td><td>Rộng hơn khoảng trong nên chia ba cụm sạch không cần hộp.</td></tr>
+<tr><td>Nhãn và nút phụ</td><td>Nền nhãn dùng <code>--accent-soft</code>, nút phụ để nền <code>transparent</code>.</td><td>Chìm khi nheo mắt để giữ đúng một màn một điểm neo.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Tỉ lệ cỡ chữ tiêu đề trên đoạn mở ở bản mẫu: 36 trên 17 px, tức 2,12 lần (bản xấu chỉ 20 trên 17 px, tức 1,18 lần).
+Tỉ lệ cỡ chữ tiêu đề trên dòng ngày giờ phụ: 36 trên 14 px, tức 2,57 lần.
+Tương phản ba tầng chữ trên nền trắng: tiêu đề 17,54 lần, đoạn mở 10,00 lần, chữ phụ 6,03 lần (tất cả đều vượt ngưỡng đọc 4,50 lần).
+Tương phản ba tầng chữ ở nền tối: tiêu đề 14,99 lần, đoạn mở 10,41 lần, chữ phụ 6,71 lần.
+Tương phản chữ trên nút chính: 6,92 lần ở nền sáng và 7,77 lần ở nền tối.
+Tương phản nền nhãn số chỗ so với nền trắng: bản mẫu chỉ 1,15 lần nên chìm khi nheo mắt, còn bản xấu vọt lên 5,12 lần nên cướp mắt ngay góc trên.</div>
+</details>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đẩy mọi thứ cùng nổi một lúc.</strong> Khi phần nào cũng to, đậm và rực màu, trang sẽ ồn và mất điểm neo. Trước khi phóng to thứ gì, bạn hãy hỏi mình hạ thứ bên cạnh được không.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> hoặc thử mục hai trong trang mô phỏng. Hẹn năm phút tự tìm đủ bảy lỗi rồi mới mở đáp án:</p>
+<details><summary>Đáp án bảy lỗi trên phiên bản xấu</summary>
+<ol>
+<li>Nhãn số chỗ tô đỏ cam đậm kéo mắt lên góc trên trước khi đọc tiêu đề.</li>
+<li>Dòng ngày giờ to bằng chữ chính, in đậm và đen nguyên bản nên tranh mắt với tiêu đề.</li>
+<li>Tiêu đề quá nhỏ và mảnh nên không tạo được điểm neo.</li>
+<li>Đoạn giới thiệu in đậm màu đen gắt và đứng sát rạt tiêu đề.</li>
+<li>Danh sách chi tiết bị nhốt trong hộp xám chật và nhãn đậm hơn giá trị.</li>
+<li>Nút phụ tô xanh dương đậm ngay cạnh nút chính, tạo hai nút cùng đòi chú ý.</li>
+<li>Chú thích cuối quá to, in đậm và dính sát hàng nút bấm.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình với mẫu</h3>
+<p>Bạn sang mục ba ở trang mô phỏng, dán mã vừa gõ rồi bấm Chấm bài và kéo thanh độ rõ để so trên mẫu. Khi đạt tám trên tám tiêu chí, bạn mở <a href="/tai-lieu/ttg/ttg-1-1-thu-bac/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> đối chiếu cách đặt tên.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Bài làm chính (30 tới 45 phút, không dùng AI)</strong></p>
+<p>Bạn đổi nội dung sang một buổi hoạt động thật của mình và thay đổi ít nhất ba quyết định thiết kế mà vẫn qua đủ tám tiêu chí máy chấm:</p>
+<ul>
+<li>Giữ nguyên đủ 13 lớp của tệp bắt đầu (<code>.sheet</code>, <code>.site-name</code>, <code>.seat-count</code>, <code>.event-meta</code>, <code>.event-title</code>, <code>.event-lead</code>, <code>.detail-list</code>, <code>.detail-row</code>, <code>.detail-label</code>, <code>.detail-value</code>, <code>.btn-primary</code>, <code>.btn-secondary</code>, <code>.event-note</code>).</li>
+<li>Tự do đổi bộ màu nhấn, nhớ đổi cả <code>--accent-hover</code>, <code>--accent-text</code> và phần nền tối. Giữ chữ nút chính và chữ phụ đạt tương phản từ 4,5 lần, còn nền nhãn dưới 2,5 lần. Tỉ lệ tương phản của chữ phụ phải thấp hơn của tiêu đề ít nhất 3 (ví dụ tiêu đề 17 thì chữ phụ tối đa 14).</li>
+<li>Bạn có thể chỉnh tiêu đề từ 29 tới 48 px, đổi khoảng ngăn nhóm trên 24 px hoặc đặt cột nhãn <code>.detail-row</code> sang <code>120px</code>. Tiêu đề phải lớn ít nhất 1,65 lần đoạn mở, và chiều cao dòng của nó nằm trong khoảng 1,05 tới 1,35.</li>
+</ul>
+<p><strong>Đạt khi:</strong> đạt 8 trên 8 trong máy chấm, sạch ở sáng tối, không tràn ở 390 px, làm mờ 5 px chỉ còn hai điểm neo và có ba dòng nhật ký thiết kế.</p>
+</div>
+<p>Ghi đúng ba dòng <strong>nhật ký thiết kế</strong> vào sổ:</p>
+<ol>
+<li>Chọn gì (ba quyết định bạn vừa đổi).</li>
+<li>Vì sao chọn (gắn với mắt nhìn và số đo).</li>
+<li>Bỏ gì (thứ bạn thử rồi gỡ đi).</li>
+</ol>
+<p>Ví dụ ba dòng: chọn xanh chàm <code>#274c9c</code>, tiêu đề 40 px và khoảng trên nút 36 px; vì buổi ôn thuật toán cần nét điềm tĩnh, nút đạt tương phản hơn tám lần; bỏ khung xám quanh lịch vì nheo mắt thấy nặng.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> Gặp một màn hình nhiều chữ trông phẳng và rối, bạn sửa thứ bậc theo thứ tự nào và kiểm ra sao?</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> Theo mắt mình, bước đầu là hạ ngày giờ, nhãn và chú thích bằng cỡ nhỏ và màu dịu vượt 4,5 lần. Sau đó mình giữ một tiêu đề đậm cùng một nút tô đặc có chỗ trống rõ, còn nút phụ thành viền mảnh. Đánh đổi là tầng phụ ít được chú ý, nên điều kiện bắt buộc không nằm ở đó. Cuối cùng mình kiểm bằng lớp mờ 5 px xem chỉ còn hai điểm neo chưa.</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> I quiet labels first with muted ink above 4.5:1. Then I keep one bold title and one filled button with space, turning secondary actions into outlines. Since the quietest tier gets less notice, key terms stay out of it; I verify with a 5 px blur.</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">Thứ bậc thị giác sắp độ nổi để mắt đi từ chính tới phụ.</span></div>
+  <div class="kv"><span class="k">visual anchor</span><span class="v">Điểm neo thị giác là chỗ nổi nhất kéo ánh mắt đầu tiên.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">Phép thử làm mờ trang để kiểm xem thứ bậc còn vững không.</span></div>
+  <div class="kv"><span class="k">de-emphasis</span><span class="v">Hạ thứ phụ là giảm cỡ hoặc màu phần nền trước khi nâng phần chính.</span></div>
+  <div class="kv"><span class="k">contrast ratio</span><span class="v">Tỉ lệ tương phản là tỉ số độ sáng giữa hai màu.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Hạ chữ phụ bằng màu dịu và cỡ nhỏ trước khi nâng tiêu đề, luôn giữ tương phản từ 4,5 lần.</li>
+  <li>Bốn đòn bẩy tạo thứ bậc là cỡ chữ, độ đậm, tương phản màu và chỗ trống quanh điểm neo.</li>
+  <li>Giữ một tiêu đề chính và một nút tô đặc trên màn hình, rồi tự kiểm bằng <code>filter: blur(5px)</code>.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Hướng dẫn cỡ chữ, độ đậm và chiều cao dòng</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1 (w3.org)</span><span class="lc-sub">Chuẩn tương phản 4,5 lần cho chữ thường</span></span>
+</a>

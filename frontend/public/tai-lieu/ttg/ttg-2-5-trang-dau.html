@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.5 — Một trang đầu, cỡ điện thoại và máy tính</title>
+<meta name="tieu-de-en" content="2.5 — A home page, on a phone and on a desktop">
+<meta name="tieu-de-vi" content="2.5 — Một trang đầu, cỡ điện thoại và máy tính">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.tab-panel[hidden]{display:none}
+.ctrl-grid{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin:0 0 var(--s4)}
+.ctrl{display:grid;gap:4px;font-size:var(--c1);color:var(--phu)}
+.ctrl-head{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.ctrl-head .so{color:var(--chu)}
+.bar{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s3)}
+.stage-wrap{width:100%;overflow:hidden;border:1px solid var(--ke);border-radius:var(--bo);background:var(--ma);position:relative}
+.stage-box{position:relative;margin:0 auto;overflow:hidden;background:var(--mat)}
+.stage-box iframe{border:0;display:block;transform-origin:top left;background:#fff}
+.code-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2);margin:var(--s4) 0 var(--s2)}
+.code-head h3{margin:0}
+.diff-list{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--ma);font-size:var(--c1);color:var(--chu)}
+.pill.lech{background:var(--vang-nen);color:var(--vang)}
+.pill.khop{background:var(--nhan-nen);color:var(--nhan)}
+.loi-grid{display:grid;gap:var(--s3);margin-top:var(--s4)}
+.loi-item{padding:var(--s3) var(--s4);border:1px solid var(--ke);border-radius:8px;background:var(--mat)}
+.loi-item strong{display:block;margin-bottom:4px;color:var(--chu)}
+.loi-item p{margin:0 0 4px;font-size:var(--c1);color:var(--phu)}
+.loi-item p:last-child{margin:0;color:var(--chu)}
+textarea.code-in{width:100%;min-height:220px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical;margin:0 0 var(--s3)}
+.check-list{display:grid;gap:var(--s2);margin:var(--s4) 0}
+.check-row{padding:var(--s3) var(--s4);border-radius:8px;background:var(--nhan-nen);display:grid;gap:4px}
+.check-row.fail{background:var(--canh-nen)}
+.check-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.check-badge{font-size:var(--c1);font-weight:650;color:var(--nhan)}
+.check-row.fail .check-badge{color:var(--canh)}
+.check-detail{font-size:var(--c1);color:var(--chu)}
+.overlay-wrap{position:relative;overflow:hidden;border:1px solid var(--ke);border-radius:var(--bo);background:var(--ma);margin-top:var(--s3)}
+.overlay-inner{position:relative;margin:0 auto;overflow:hidden}
+.overlay-inner iframe{position:absolute;top:0;left:0;border:0;transform-origin:top left}
+.overlay-inner iframe.lop-tren{pointer-events:none}
+.hidden-meas{position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;border:0}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-2-5-trang-dau"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>A home page, at 390px and 1280px</span><span data-vi>Một trang đầu, ở cỡ 390 và 1280</span></h1>
+<p class="phu"><span data-en>Drag the layout numbers, hunt the seven bugs on the broken version, then paste your own HTML and CSS to grade it at both phone and desktop widths.</span><span data-vi>Kéo thử các thông số bố cục, tìm bảy lỗi trên bản xấu, rồi dán mã HTML và CSS bạn tự viết để máy đo thật ở cả cỡ điện thoại lẫn máy tính.</span></p>
+
+<nav class="tabs" role="tablist" aria-label="Simulator modes">
+  <button id="t-keo" type="button" role="tab" aria-selected="true" aria-pressed="true" aria-controls="p-keo"><span data-en>1. Drag the numbers</span><span data-vi>1. Kéo thử</span></button>
+  <button id="t-loi" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="p-loi"><span data-en>2. Spot 7 bugs</span><span data-vi>2. Tìm 7 lỗi</span></button>
+  <button id="t-cham" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="p-cham"><span data-en>3. Grade my code</span><span data-vi>3. Tự chấm</span></button>
+</nav>
+
+<section id="p-keo" class="san tab-panel" role="tabpanel" aria-labelledby="t-keo">
+  <div class="bar">
+    <button type="button" class="vp-btn" data-vp="390"><span data-en>Phone 390px</span><span data-vi>Điện thoại 390 px</span></button>
+    <button type="button" class="vp-btn" data-vp="840"><span data-en>Breakpoint 840px</span><span data-vi>Điểm ngắt 840 px</span></button>
+    <button type="button" class="vp-btn" data-vp="1280" aria-pressed="true"><span data-en>Desktop 1280px</span><span data-vi>Máy tính 1280 px</span></button>
+    <button type="button" id="ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+  </div>
+
+  <div class="ctrl-grid">
+    <label class="ctrl">
+      <span class="ctrl-head"><span><span data-en>Viewport width</span><span data-vi>Bề rộng màn hình</span></span><span class="so" id="v-vw">1280 px</span></span>
+      <input id="c-vw" type="range" min="360" max="1280" step="10" value="1280">
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-head"><span><span data-en>Container max-width</span><span data-vi>Độ rộng tối đa khung</span></span><span class="so" id="v-max">1120 px</span></span>
+      <input id="c-max" type="range" min="760" max="1280" step="20" value="1120">
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-head"><span><span data-en>Hero min size</span><span data-vi>Cỡ sàn tiêu đề</span></span><span class="so" id="v-hmin">32 px</span></span>
+      <input id="c-hmin" type="range" min="20" max="40" step="2" value="32">
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-head"><span><span data-en>Hero max size</span><span data-vi>Cỡ trần tiêu đề</span></span><span class="so" id="v-hmax">52 px</span></span>
+      <input id="c-hmax" type="range" min="36" max="72" step="2" value="52">
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-head"><span><span data-en>Lead max-width</span><span data-vi>Độ dài dòng đoạn mở đầu</span></span><span class="so" id="v-ch">48 ch</span></span>
+      <input id="c-ch" type="range" min="30" max="80" step="2" value="48">
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-head"><span><span data-en>Desktop breakpoint</span><span data-vi>Điểm ngắt máy tính</span></span><span class="so" id="v-bp">840 px</span></span>
+      <input id="c-bp" type="range" min="600" max="1040" step="20" value="840">
+    </label>
+    <label class="ctrl">
+      <span class="ctrl-head"><span><span data-en>Book grid columns</span><span data-vi>Số cột sách máy tính</span></span><span class="so" id="v-cols">3</span></span>
+      <input id="c-cols" type="range" min="1" max="4" step="1" value="3">
+    </label>
+  </div>
+
+  <div class="diff-list" id="diff-list" aria-live="polite"></div>
+
+  <div class="stage-wrap" id="keo-wrap">
+    <div class="stage-box" id="keo-box">
+      <iframe id="keo-frame" sandbox="allow-same-origin" title="Live home page preview"></iframe>
+    </div>
+  </div>
+
+  <div class="code-head">
+    <h3><span data-en>Live CSS being changed</span><span data-vi>Những dòng CSS đang đổi</span></h3>
+    <button type="button" id="chep-css"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+  </div>
+  <pre><code id="css-out"></code></pre>
+</section>
+
+<section id="p-loi" class="san tab-panel" role="tabpanel" aria-labelledby="t-loi" hidden>
+  <div class="bar">
+    <button type="button" class="xau-vp" data-xvp="390"><span data-en>View at 390px</span><span data-vi>Xem ở 390 px</span></button>
+    <button type="button" class="xau-vp" data-xvp="1280" aria-pressed="true"><span data-en>View at 1280px</span><span data-vi>Xem ở 1280 px</span></button>
+    <button type="button" id="goi-y-loi"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button type="button" id="lam-lai-loi"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+    <span class="so" id="dem-loi">0 / 7</span>
+  </div>
+  <p class="phu" id="loi-msg"><span data-en>Click directly on any part of the broken page below that looks wrong. Switch between 390px and 1280px because some bugs only appear on a phone or a desktop.</span><span data-vi>Bấm trực tiếp vào chỗ bạn thấy sai trên trang xấu bên dưới. Nhớ đổi qua lại giữa 390 px và 1280 px vì có lỗi chỉ lộ ra trên điện thoại hoặc trên máy tính.</span></p>
+  <div data-xau class="stage-wrap" id="xau-wrap">
+    <div class="stage-box" id="xau-box">
+      <iframe id="xau-frame" sandbox="allow-same-origin" title="Broken home page with 7 bugs"></iframe>
+    </div>
+  </div>
+  <div class="loi-grid" id="loi-found" aria-live="polite"></div>
+</section>
+
+<section id="p-cham" class="san tab-panel" role="tabpanel" aria-labelledby="t-cham" hidden>
+  <p><span data-en>Paste your complete HTML file (including your CSS inside <code>&lt;style&gt;</code>) below. The grader opens it in sandboxed frames at 390px and 1280px and measures real computed sizes and positions.</span><span data-vi>Dán toàn bộ tệp HTML của bạn (gồm phần CSS trong thẻ <code>&lt;style&gt;</code>) vào ô dưới đây. Máy chấm sẽ dựng trang trong khung cách ly ở đúng 390 px và 1280 px rồi đo kích thước và vị trí thật.</span></p>
+  <textarea id="code-in" class="code-in" spellcheck="false" aria-label="HTML and CSS input"></textarea>
+  <div class="bar">
+    <button type="button" class="chinh" id="btn-cham"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="btn-dan-mau"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button type="button" id="btn-dan-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+  <div id="cham-tong" class="ket" hidden aria-live="polite"></div>
+  <div id="cham-list" class="check-list"></div>
+
+  <h3><span data-en>Overlay check against the model</span><span data-vi>Chồng hình so với mẫu</span></h3>
+  <div class="bar">
+    <button type="button" class="ov-vp" data-ov="390"><span data-en>Compare at 390px</span><span data-vi>So ở 390 px</span></button>
+    <button type="button" class="ov-vp" data-ov="1280" aria-pressed="true"><span data-en>Compare at 1280px</span><span data-vi>So ở 1280 px</span></button>
+    <label class="ctrl" style="min-width:200px">
+      <span class="ctrl-head"><span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span></span><span class="so" id="v-op">50%</span></span>
+      <input id="c-op" type="range" min="0" max="100" step="5" value="50">
+    </label>
+  </div>
+  <div class="overlay-wrap" id="ov-wrap">
+    <div class="overlay-inner" id="ov-box">
+      <iframe id="ov-mau" sandbox="allow-same-origin" title="Model layer"></iframe>
+      <iframe id="ov-ban" class="lop-tren" sandbox="allow-same-origin" title="Your layer"></iframe>
+    </div>
+  </div>
+</section>
+
+<iframe id="m-390" class="hidden-meas" sandbox="allow-same-origin" width="390" height="900" title="Measure 390"></iframe>
+<iframe id="m-1280" class="hidden-meas" sandbox="allow-same-origin" width="1280" height="1100" title="Measure 1280"></iframe>
+</main>
+<script>
+(() => {
+  const BASE = 'ttg-2-5-trang-dau/';
+  const DEF = { vw: 1280, max: 1120, hmin: 32, hmax: 52, ch: 48, bp: 840, cols: 3 };
+  const st = { ...DEF, xvp: 1280, ov: 1280, op: 50, found: new Set(), lastGrade: null };
+  const docs = { mau: '', xau: '', loi: '', bd: '' };
+  let fontHref = 'phong/phong.css';
+
+  const num = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    if (UX.lang === 'vi') {
+      const [a, b] = s.split('.');
+      const ai = a.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return b !== undefined ? ai + ',' + b : ai;
+    }
+    const [a, b] = s.split('.');
+    const ai = a.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return b !== undefined ? ai + '.' + b : ai;
+  };
+
+  async function taiTep(ten) {
+    for (const [p, fh] of [[BASE + ten, 'phong/phong.css'], [`tep/${ten}`, 'nguon/phong/phong.css']]) {
+      try {
+        const r = await fetch(p);
+        if (r.ok) { fontHref = fh; return await r.text(); }
+      } catch {}
+    }
+    return '';
+  }
+
+  function stripScripts(html) {
+    return html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+      .replace(/href=(['"])\.\.\/phong\/phong\.css\1/gi, `href=$1${fontHref}$1`);
+  }
+
+  function scaleFrame(wrapEl, boxEl, frames, simW, simH) {
+    const avail = Math.max(260, wrapEl.clientWidth - 2);
+    const scale = Math.min(1, avail / simW);
+    boxEl.style.width = Math.round(simW * scale) + 'px';
+    boxEl.style.height = Math.round(simH * scale) + 'px';
+    frames.forEach((f) => {
+      f.style.width = simW + 'px';
+      f.style.height = simH + 'px';
+      f.style.transform = `scale(${scale})`;
+    });
+  }
+
+  function buildOverrideCss() {
+    const minRem = (st.hmin / 16).toFixed(3).replace(/\.?0+$/, '');
+    const maxRem = (st.hmax / 16).toFixed(3).replace(/\.?0+$/, '');
+    const slope = Math.max(0.5, ((st.hmax - st.hmin) / 890) * 100);
+    const baseRem = Math.max(0.5, (st.hmin - (slope / 100) * 390) / 16);
+    const pref = `${baseRem.toFixed(2)}rem + ${slope.toFixed(2)}vw`;
+    const isDef = st.hmin === 32 && st.hmax === 52;
+    const clampStr = isDef ? 'clamp(2rem, 1.25rem + 2.5vw, 3.25rem)' : `clamp(${minRem}rem, ${pref}, ${maxRem}rem)`;
+    return [
+      `.page {`,
+      `  max-width: ${st.max}px;`,
+      `}`,
+      `.hero-title {`,
+      `  font-size: ${clampStr};`,
+      `}`,
+      `.hero-lead {`,
+      `  max-width: ${st.ch}ch;`,
+      `}`,
+      `@media (min-width: ${st.bp}px) {`,
+      `  .page { padding-inline: 40px; }`,
+      `  .site-nav { width: auto; justify-content: flex-end; gap: 28px; }`,
+      `  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: 48px; padding-block: 64px; }`,
+      `  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; }`,
+      `  .picks, .session { padding-block: 56px; }`,
+      `  .picks-grid { grid-template-columns: repeat(${st.cols}, minmax(0, 1fr)); gap: 24px; }`,
+      `  .session-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; padding: 36px 40px; }`,
+      `}`
+    ].join('\n');
+  }
+
+  function applyKeo() {
+    UX.$('#v-vw').textContent = num(st.vw) + ' px';
+    UX.$('#v-max').textContent = num(st.max) + ' px';
+    UX.$('#v-hmin').textContent = num(st.hmin) + ' px';
+    UX.$('#v-hmax').textContent = num(st.hmax) + ' px';
+    UX.$('#v-ch').textContent = num(st.ch) + ' ch';
+    UX.$('#v-bp').textContent = num(st.bp) + ' px';
+    UX.$('#v-cols').textContent = num(st.cols);
+
+    UX.$$('.vp-btn').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.vp) === st.vw ? 'true' : 'false'));
+
+    const css = buildOverrideCss();
+    UX.$('#css-out').textContent = css;
+
+    const diffs = [];
+    const checkDiff = (key, en, vi, unit) => {
+      const d = st[key] - DEF[key];
+      if (d !== 0) {
+        const sign = d > 0 ? '+' : '';
+        diffs.push(`${UX.t(en, vi)}: ${num(st[key])}${unit} (${sign}${num(d)}${unit})`);
+      }
+    };
+    checkDiff('max', 'max-width', 'khung tối đa', ' px');
+    checkDiff('hmin', 'hero min', 'cỡ sàn tiêu đề', ' px');
+    checkDiff('hmax', 'hero max', 'cỡ trần tiêu đề', ' px');
+    checkDiff('ch', 'lead measure', 'độ dài dòng', ' ch');
+    checkDiff('bp', 'breakpoint', 'điểm ngắt', ' px');
+    checkDiff('cols', 'columns', 'số cột', '');
+
+    const box = UX.$('#diff-list');
+    box.innerHTML = '';
+    if (!diffs.length) {
+      const p = document.createElement('span');
+      p.className = 'pill khop';
+      p.textContent = UX.t('Matches the model on every number', 'Đang khớp hoàn toàn với mẫu');
+      box.appendChild(p);
+    } else {
+      diffs.forEach((txt) => {
+        const p = document.createElement('span');
+        p.className = 'pill lech';
+        p.textContent = txt;
+        box.appendChild(p);
+      });
+    }
+
+    const frame = UX.$('#keo-frame');
+    if (docs.mau) {
+      const strippedBp = docs.mau.replace(/@media\s*\(min-width:\s*840px\)\s*\{[\s\S]*?\n\}\s*\n/, '');
+      const injected = strippedBp.replace('</style>', `\n${css}\n</style>`);
+      const h = st.vw < st.bp ? 980 : 920;
+      scaleFrame(UX.$('#keo-wrap'), UX.$('#keo-box'), [frame], st.vw, h);
+      if (frame.dataset.lastCss !== css || !frame.srcdoc) {
+        frame.dataset.lastCss = css;
+        frame.srcdoc = stripScripts(injected);
+      }
+    }
+  }
+
+  const LOI_INFO = {
+    1: {
+      vp: 1280,
+      en: ['Unbounded container and tiny edge gutter', 'Without max-width and proper padding-inline, text slams against the bezel on a phone and spans the full 1,280px screen on desktop.', 'Set max-width: 1120px, margin-inline: auto, and padding-inline: 20px (40px on desktop).'],
+      vi: ['Khung không giới hạn và lề sát mép', 'Thiếu max-width và đệm ngang chỉ còn 6 px nên chữ dính sát viền điện thoại và trải hết bề rộng 1.280 px trên máy tính.', 'Đặt max-width: 1120px, margin-inline: auto và padding-inline: 20px (40px trên máy tính).']
+    },
+    2: {
+      vp: 390,
+      en: ['Header refuses to wrap at 390px', 'flex-wrap: nowrap pushes the navigation links past the right edge on a phone and shrinks link height to 28px.', 'Allow flex-wrap: wrap so the nav drops cleanly onto its own row at 390px, and keep min-height: 44px.'],
+      vi: ['Thanh đầu trang ép một hàng, tràn ở 390 px', 'flex-wrap: nowrap đẩy các liên kết tràn khỏi mép phải điện thoại, lại ép chiều cao vùng bấm xuống 28 px.', 'Cho flex-wrap: wrap để thanh liên kết xuống hàng gọn ở 390 px và giữ min-height: 44px.']
+    },
+    3: {
+      vp: 390,
+      en: ['Raw 5vw headline without clamp()', 'At 390px the main headline shrinks to 19.5px (smaller than a section heading), while at 1,280px it balloons to 64px with loose 1.45 line-height.', 'Use clamp(2rem, 1.25rem + 2.5vw, 3.25rem) and tighten line-height to 1.12.'],
+      vi: ['Tiêu đề dùng trần 5vw không có giới hạn', 'Ở 390 px tiêu đề chính teo còn 19,5 px (nhỏ hơn cả tiêu đề mục), còn ở 1.280 px lại phình 64 px với dòng thưa 1,45.', 'Dùng clamp(2rem, 1.25rem + 2.5vw, 3.25rem) và thu chiều cao dòng xuống 1,12.']
+    },
+    4: {
+      vp: 1280,
+      en: ['Uncapped line length and low-contrast lead text', 'Removing max-width lets lines stretch across the whole text column, and pale gray (#a39d92) drops contrast to 2.43:1, failing AA.', 'Cap width at max-width: 48ch and use var(--muted) for comfortable contrast.'],
+      vi: ['Đoạn mở đầu quá dài dòng và màu quá nhạt', 'Bỏ giới hạn độ rộng làm dòng chữ trải hết cột chữ, còn màu xám nhạt (#a39d92) chỉ đạt tương phản 2,43 lần, trượt chuẩn AA.', 'Giới hạn bằng max-width: 48ch và dùng màu var(--muted) đủ độ tương phản.']
+    },
+    5: {
+      vp: 1280,
+      en: ['Desktop hero buttons stay stretched full-width', 'Keeping the mobile stacked 1fr grid on desktop turns two actions into giant full-width bars instead of changing layout.', 'Switch .hero-actions to display: flex inside the desktop media query so buttons sit side by side.'],
+      vi: ['Nút mở đầu vẫn kéo dài hết chiều ngang trên máy tính', 'Giữ nguyên lưới xếp chồng của điện thoại làm hai nút thành hai thanh ngang quá khổ thay vì đổi bố cục.', 'Trong @media máy tính, đổi .hero-actions sang display: flex để hai nút đứng cạnh nhau gọn gàng.']
+    },
+    6: {
+      vp: 390,
+      en: ['Fixed 3-column pixel grid overflows 390px', 'repeat(3, 290px) forces 902px inside a 390px phone screen and leaves book footers at three jagged heights.', 'Start with one column on mobile, switch to repeat(3, minmax(0, 1fr)) on desktop, and pin .book-foot with margin-top: auto.'],
+      vi: ['Lưới 3 cột cố định bằng pixel tràn khỏi 390 px', 'repeat(3, 290px) ép 902 px vào màn hình điện thoại 390 px, đồng thời chân ba thẻ sách lệch cao thấp.', 'Mặc định 1 cột cho điện thoại, lên máy tính đổi thành repeat(3, minmax(0, 1fr)) và ghim .book-foot bằng margin-top: auto.']
+    },
+    7: {
+      vp: 1280,
+      en: ['Unadapted callout band, muddy shadow, and equal corner radii', 'The session box stays stacked on desktop, casts a heavy black shadow, and uses 24px radius on both box and inner button.', 'Switch to a 2-column horizontal bar on desktop, drop the heavy shadow, and keep inner button radius smaller than the outer box.'],
+      vi: ['Khối lịch đọc không đổi bố cục, bóng dày và bo góc trong bằng ngoài', 'Khối này giữ nguyên một cột trên máy tính, đổ bóng đen dày và bo nút bên trong 24 px bằng đúng vỏ ngoài.', 'Đổi thành hàng 2 cột trên máy tính, bỏ bóng dày và giữ bo góc nút nhỏ hơn vỏ ngoài.']
+    }
+  };
+
+  function renderFoundList() {
+    UX.$('#dem-loi').textContent = `${st.found.size} / 7`;
+    const box = UX.$('#loi-found');
+    box.innerHTML = '';
+    [...st.found].sort((a, b) => a - b).forEach((id) => {
+      const info = LOI_INFO[id][UX.lang === 'vi' ? 'vi' : 'en'];
+      const el = document.createElement('div');
+      el.className = 'loi-item';
+      el.innerHTML = `<strong>${id}. ${info[0]}</strong><p>${info[1]}</p><p>${info[2]}</p>`;
+      box.appendChild(el);
+    });
+  }
+
+  function wireXauFrame() {
+    const f = UX.$('#xau-frame');
+    const doc = f.contentDocument;
+    if (!doc || !doc.body) return;
+    const style = doc.createElement('style');
+    style.textContent = `[data-loi]:not([data-loi="1"]){cursor:pointer}[data-loi]{transition:outline-color .15s}[data-loi].da-tim{outline:2px solid #0f6e56!important;outline-offset:2px}[data-loi].goi-y{outline:3px dashed #a33b1f!important;outline-offset:3px}`;
+    doc.head.appendChild(style);
+    st.found.forEach((id) => {
+      const el = doc.querySelector(`[data-loi="${id}"]`);
+      if (el) el.classList.add('da-tim');
+    });
+    doc.querySelectorAll('[data-loi]').forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.click();
+        }
+      });
+    });
+    doc.body.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = e.target.closest('[data-loi]');
+      if (!target) return;
+      const id = Number(target.dataset.loi);
+      if (id === 1 && e.detail > 0) {
+        const r = target.getBoundingClientRect();
+        const edge = Math.max(28, Math.round(r.width * 0.05));
+        const nearEdge = (e.clientX - r.left) <= edge || (r.right - e.clientX) <= edge;
+        if (!nearEdge) return;
+      }
+      if (!LOI_INFO[id]) return;
+      st.found.add(id);
+      target.classList.remove('goi-y');
+      target.classList.add('da-tim');
+      renderFoundList();
+    });
+  }
+
+  function renderXau() {
+    UX.$$('.xau-vp').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.xvp) === st.xvp ? 'true' : 'false'));
+    const f = UX.$('#xau-frame');
+    const h = st.xvp < 840 ? 960 : 940;
+    scaleFrame(UX.$('#xau-wrap'), UX.$('#xau-box'), [f], st.xvp, h);
+    if (docs.xau && !f.srcdoc) {
+      f.onload = wireXauFrame;
+      f.srcdoc = stripScripts(docs.xau);
+    }
+  }
+
+  function loadInFrame(frame, html) {
+    return new Promise((resolve) => {
+      frame.onload = async () => {
+        const doc = frame.contentDocument;
+        try {
+          if (doc && doc.fonts) await Promise.race([doc.fonts.ready, new Promise((r) => setTimeout(r, 800))]);
+        } catch {}
+        resolve(doc);
+      };
+      frame.srcdoc = stripScripts(html);
+    });
+  }
+
+  function prepareStudentHtml(raw) {
+    const t = raw.trim();
+    if (!t) return '';
+    if (/<html/i.test(t) || /<body/i.test(t)) return t;
+    if (docs.bd) return docs.bd.replace('/* Your code starts here */', t);
+    return t;
+  }
+
+  async function runGrade() {
+    const raw = UX.$('#code-in').value;
+    const html = prepareStudentHtml(raw);
+    if (!html) return;
+    const f390 = UX.$('#m-390'), f1280 = UX.$('#m-1280');
+    const [d390, d1280] = await Promise.all([loadInFrame(f390, html), loadInFrame(f1280, html)]);
+
+    const w390 = f390.contentWindow, w1280 = f1280.contentWindow;
+    const cs = (w, sel) => { const el = w.document.querySelector(sel); return el ? w.getComputedStyle(el) : null; };
+    const rc = (w, sel) => { const el = w.document.querySelector(sel); return el ? el.getBoundingClientRect() : null; };
+
+    const res = [];
+    const add = (ok, titleEn, titleVi, measEn, measVi, fixEn, fixVi) => {
+      res.push({ ok, titleEn, titleVi, measEn, measVi, fixEn, fixVi });
+    };
+
+    // 1. Page frame & gutters (measure real distance from viewport edges to content)
+    const p1280 = rc(w1280, '.page');
+    const c390 = rc(w390, '.hero') || rc(w390, '.site-header');
+    const pW = p1280 ? Math.round(p1280.width) : 0;
+    const gL390 = c390 ? Math.round(c390.left) : 0;
+    const gR390 = c390 ? Math.round(390 - c390.right) : 0;
+    const gutter390 = Math.min(gL390, gR390);
+    const gutterSym390 = Math.abs(gL390 - gR390) <= 4;
+    const pCentered = p1280 ? Math.abs(p1280.left - (1280 - p1280.right)) <= 4 : false;
+    const ok1 = pW >= 960 && pW <= 1200 && pCentered && gutter390 >= 16 && gutter390 <= 48 && gutterSym390;
+    add(ok1,
+      'Step 1: Centered page frame and side gutters',
+      'Bước 1: Khung trang căn giữa và đệm hai bên',
+      `Measured .page width ${num(pW)}px at 1,280px, edge-to-content gutter ${num(gutter390)}px at 390px (need 960–1,200px centered, 16–48px gutters).`,
+      `Đo được .page rộng ${num(pW)} px ở 1.280 px, khoảng trống từ mép màn hình tới nội dung là ${num(gutter390)} px ở 390 px (cần 960–1.200 px căn giữa, đệm hai bên 16–48 px).`,
+      'Set max-width (960–1200px), margin-inline: auto, and 16–48px side gutters (padding-inline or width: min(...)) on .page.',
+      'Đặt max-width (960–1200 px), margin-inline: auto và khoảng trống hai mép 16–48 px (dùng padding-inline hoặc width: min(...)) cho .page.'
+    );
+
+    // 2. Vertical section rhythm (measure real gap between header/hero and hero/picks)
+    const secGaps = (w) => {
+      const hdr = rc(w, '.site-header');
+      const hc = rc(w, '.hero-copy'), ha = rc(w, '.hero-art');
+      const pHead = rc(w, '.picks .section-head') || rc(w, '.picks-grid');
+      if (!hdr || !hc || !ha || !pHead) return { top: 0, mid: 0 };
+      const heroTop = Math.min(hc.top, ha.top);
+      const heroBot = Math.max(hc.bottom, ha.bottom);
+      return { top: Math.round(heroTop - hdr.bottom), mid: Math.round(pHead.top - heroBot) };
+    };
+    const g390 = secGaps(w390), g1280 = secGaps(w1280);
+    const ok2 = g390.top >= 28 && g390.mid >= 28 && g1280.top >= 40 && g1280.mid >= 40;
+    add(ok2,
+      'Step 1: Vertical section spacing',
+      'Bước 1: Nhịp khoảng trống dọc giữa các mục',
+      `Measured gap above .hero / between sections: ${num(g390.top)}px / ${num(g390.mid)}px at 390px and ${num(g1280.top)}px / ${num(g1280.mid)}px at 1,280px (need >= 28px on phone, >= 40px on desktop).`,
+      `Đo được khoảng cách trên .hero / giữa các phần: ${num(g390.top)} px / ${num(g390.mid)} px ở 390 px và ${num(g1280.top)} px / ${num(g1280.mid)} px ở 1.280 px (cần >= 28 px trên điện thoại, >= 40 px trên máy tính).`,
+      'Add vertical spacing (padding-block or margin-block) on .hero, .picks, and .session.',
+      'Thêm khoảng trống trên dưới (padding-block hoặc margin-block) cho .hero, .picks và .session.'
+    );
+
+    // 3. Fluid hero title and section heading with limits
+    const t390cs = cs(w390, '.hero-title'), t1280cs = cs(w1280, '.hero-title');
+    const st390cs = cs(w390, '.section-title'), st1280cs = cs(w1280, '.section-title');
+    const fs390 = t390cs ? parseFloat(t390cs.fontSize) : 0;
+    const fs1280 = t1280cs ? parseFloat(t1280cs.fontSize) : 0;
+    const lh1280 = t1280cs ? parseFloat(t1280cs.lineHeight) / Math.max(1, fs1280) : 0;
+    const st390 = st390cs ? parseFloat(st390cs.fontSize) : 0;
+    const st1280 = st1280cs ? parseFloat(st1280cs.fontSize) : 0;
+    const okHeroT = fs390 >= 28 && fs390 <= 40 && fs1280 >= 42 && fs1280 <= 60 && (fs1280 - fs390) >= 8 && lh1280 > 0 && lh1280 <= 1.3;
+    const okSecT = st390 >= 22 && st390 <= 30 && st1280 >= 26 && st1280 <= 40 && (st1280 - st390) >= 4;
+    const ok3 = okHeroT && okSecT;
+    add(ok3,
+      'Step 2: Fluid headings with floor and ceiling',
+      'Bước 2: Tiêu đề co giãn có sàn và trần',
+      `Measured .hero-title ${num(fs390, 1)}px -> ${num(fs1280, 1)}px (line-height ${num(lh1280, 2)}), .section-title ${num(st390, 1)}px -> ${num(st1280, 1)}px (need hero 28–40px to 42–60px, ratio <= 1.30; section 22–30px to 26–40px growing by >= 4px).`,
+      `Đo được .hero-title từ ${num(fs390, 1)} px lên ${num(fs1280, 1)} px (dòng ${num(lh1280, 2)}), .section-title từ ${num(st390, 1)} px lên ${num(st1280, 1)} px (cần tiêu đề chính 28–40 px lên 42–60 px, dòng <= 1,30; tiêu đề mục 22–30 px lên 26–40 px và tăng ít nhất 4 px).`,
+      'Use clamp(min, rem + vw, max) on both .hero-title and .section-title, and keep hero line-height <= 1.30.',
+      'Dùng clamp(min, rem + vw, max) cho cả .hero-title lẫn .section-title, và giữ line-height tiêu đề chính <= 1,30.'
+    );
+
+    // 4. Readable lead measure (computed max-width divided by font-size, font-independent)
+    const l1280cs = cs(w1280, '.hero-lead');
+    const lMaxPx = l1280cs && l1280cs.maxWidth !== 'none' ? parseFloat(l1280cs.maxWidth) : NaN;
+    const lFs = l1280cs ? parseFloat(l1280cs.fontSize) : 16;
+    const lEm = Number.isFinite(lMaxPx) && lFs > 0 ? lMaxPx / lFs : 0;
+    const ok4 = lEm >= 24 && lEm <= 33;
+    add(ok4,
+      'Step 2: Capped reading measure on lead paragraph',
+      'Bước 2: Giới hạn độ dài dòng đoạn mở đầu',
+      Number.isFinite(lMaxPx)
+        ? `Measured .hero-lead max-width ${num(lEm, 1)}em (${num(Math.round(lMaxPx))}px) at 1,280px (need 24–33em, roughly 40–48ch).`
+        : 'Measured .hero-lead max-width: none at 1,280px (need 24–33em, roughly 40–48ch).',
+      Number.isFinite(lMaxPx)
+        ? `Đo được max-width của .hero-lead là ${num(lEm, 1)} em (${num(Math.round(lMaxPx))} px) ở 1.280 px (cần 24–33 em, tương đương khoảng 40–48ch).`
+        : 'Đo được .hero-lead chưa đặt max-width ở 1.280 px (cần 24–33 em, tương đương khoảng 40–48ch).',
+      'Add max-width between 40ch and 48ch on .hero-lead.',
+      'Đặt max-width từ 40ch đến 48ch cho .hero-lead.'
+    );
+
+    // 5. Mobile 390px: zero horizontal overflow + full-width nav + stacked full-width buttons + tap targets
+    const ov390 = d390.documentElement.scrollWidth - d390.documentElement.clientWidth;
+    const nav390 = rc(w390, '.site-nav'), hero390 = rc(w390, '.hero');
+    const navFull390 = Boolean(nav390 && hero390 && Math.abs(nav390.right - hero390.right) <= 6 && nav390.width >= hero390.width - 6);
+    const btns390 = [...d390.querySelectorAll('.hero-actions .btn')].map((el) => el.getBoundingClientRect());
+    const navLinks390 = [...d390.querySelectorAll('.site-nav a')].map((el) => el.getBoundingClientRect().height);
+    const minNavH = navLinks390.length ? Math.round(Math.min(...navLinks390)) : 0;
+    const stacked390 = btns390.length >= 2 && btns390[1].top >= btns390[0].bottom + 4 && btns390[0].width >= 240;
+    const ok5 = ov390 <= 1 && minNavH >= 40 && navFull390 && stacked390;
+    add(ok5,
+      'Step 3: Clean 390px phone flow without overflow',
+      'Bước 3: Dòng chảy 390 px gọn, không tràn ngang',
+      `Overflow at 390px: ${num(Math.max(0, ov390))}px, full-width nav: ${navFull390 ? 'yes' : 'no'}, smallest nav tap height: ${num(minNavH)}px, stacked full-width hero buttons: ${stacked390 ? 'yes' : 'no'}.`,
+      `Độ tràn ở 390 px: ${num(Math.max(0, ov390))} px, thanh liên kết trải hết khung: ${navFull390 ? 'có' : 'chưa'}, vùng bấm nhỏ nhất ở menu: ${num(minNavH)} px, hai nút mở đầu xếp chồng hết chiều ngang: ${stacked390 ? 'có' : 'chưa'}.`,
+      'Set width: 100% on .site-nav and make .hero-actions a 1-column grid with a gap at 390px.',
+      'Đặt width: 100% cho .site-nav và đặt .hero-actions thành lưới 1 cột có gap ở 390 px.'
+    );
+
+    // 6. Desktop 1280px header & hero layout change
+    const brand1280 = rc(w1280, '.brand'), nav1280 = rc(w1280, '.site-nav');
+    const navInline1280 = Boolean(brand1280 && nav1280 && nav1280.left >= brand1280.right - 2 && Math.abs(nav1280.top - brand1280.top) < 24);
+    const copy1280 = rc(w1280, '.hero-copy'), art1280 = rc(w1280, '.hero-art');
+    const btns1280 = [...d1280.querySelectorAll('.hero-actions .btn')].map((el) => el.getBoundingClientRect());
+    const heroSide = copy1280 && art1280 && art1280.left >= copy1280.right - 2 && Math.abs(copy1280.top - art1280.top) < 140;
+    const btnsRow = btns1280.length >= 2 && Math.abs(btns1280[0].top - btns1280[1].top) < 12 && btns1280[0].width < 360;
+    const ok6 = Boolean(navInline1280 && heroSide && btnsRow);
+    add(ok6,
+      'Step 4: Desktop nav row, two-column hero, and inline buttons',
+      'Bước 4: Thanh menu một hàng, khối mở đầu hai cột và nút nằm ngang trên máy tính',
+      `At 1,280px: nav beside brand = ${navInline1280 ? 'yes' : 'no'}, copy & artwork side by side = ${heroSide ? 'yes' : 'no'}, hero buttons side by side = ${btnsRow ? 'yes' : 'no'}.`,
+      `Ở 1.280 px: menu cùng hàng tên tiệm = ${navInline1280 ? 'có' : 'chưa'}, chữ và hình đứng cạnh nhau = ${heroSide ? 'có' : 'chưa'}, hai nút nằm cùng một hàng = ${btnsRow ? 'có' : 'chưa'}.`,
+      'Inside @media (min-width: 840px), set .site-nav to width: auto, give .hero two columns, and switch .hero-actions to display: flex.',
+      'Trong @media (min-width: 840px), trả .site-nav về width: auto, chia .hero thành hai cột và đổi .hero-actions sang display: flex.'
+    );
+
+    // 7. Book grid 1->3 cols and session horizontal bar
+    const b390 = [...d390.querySelectorAll('.book')].map((el) => el.getBoundingClientRect());
+    const b1280 = [...d1280.querySelectorAll('.book')].map((el) => el.getBoundingClientRect());
+    const books1Col = b390.length >= 3 && b390[1].top >= b390[0].bottom - 1 && b390[2].top >= b390[1].bottom - 1;
+    const books3Col = b1280.length >= 3 && Math.abs(b1280[0].top - b1280[2].top) < 8 && b1280[1].left > b1280[0].right;
+    const sCopy = rc(w1280, '.session-copy'), sBtn = rc(w1280, '.session-inner .btn');
+    const sessRow = Boolean(sCopy && sBtn && sBtn.left > sCopy.right - 2);
+    const ok7 = books1Col && books3Col && sessRow;
+    add(ok7,
+      'Step 4: Book grid (1 to 3 columns) and horizontal session bar',
+      'Bước 4: Lưới sách đổi từ 1 lên 3 cột và khối lịch đọc nằm ngang',
+      `Books 1 column at 390px: ${books1Col ? 'yes' : 'no'}, 3 columns at 1,280px: ${books3Col ? 'yes' : 'no'}, session CTA on right at 1,280px: ${sessRow ? 'yes' : 'no'}.`,
+      `Sách 1 cột ở 390 px: ${books1Col ? 'có' : 'chưa'}, 3 cột ở 1.280 px: ${books3Col ? 'có' : 'chưa'}, nút lịch đọc đứng bên phải ở 1.280 px: ${sessRow ? 'có' : 'chưa'}.`,
+      'Use 1 column by default on .picks-grid, then repeat(3, minmax(0, 1fr)) and a 2-column .session-inner inside your desktop media query.',
+      'Giữ 1 cột mặc định cho .picks-grid, lên máy tính đổi sang repeat(3, minmax(0, 1fr)) và chia .session-inner thành 2 cột.'
+    );
+
+    // 8. Aligned card footers & artwork aspect ratio
+    const foots = [...d1280.querySelectorAll('.book-foot')].map((el) => el.getBoundingClientRect().bottom);
+    const footSpread = foots.length >= 3 ? Math.max(...foots) - Math.min(...foots) : 99;
+    const artRatio = art1280 && art1280.height > 0 ? art1280.width / art1280.height : 0;
+    const ok8 = footSpread <= 3 && artRatio >= 1.15 && artRatio <= 1.65;
+    add(ok8,
+      'Step 4: Aligned card footers and locked artwork proportion',
+      'Bước 4: Chân ba thẻ sách thẳng hàng và tỉ lệ hình minh hoạ cân đối',
+      `Footer bottom spread: ${num(footSpread, 1)}px (need <= 3px), artwork ratio: ${num(artRatio, 2)} (need 1.15–1.65).`,
+      `Độ lệch đáy ba thẻ sách: ${num(footSpread, 1)} px (cần <= 3 px), tỉ lệ khung hình minh hoạ: ${num(artRatio, 2)} (cần 1,15–1,65).`,
+      'Make .book a column flexbox, add margin-top: auto on .book-foot, and keep aspect-ratio between 1.15 and 1.65 on .hero-art.',
+      'Cho .book là flexbox theo cột, thêm margin-top: auto cho .book-foot và giữ aspect-ratio của .hero-art trong khoảng 1,15–1,65.'
+    );
+
+    st.lastGrade = { res, html };
+    renderGrade();
+    renderOverlay();
+  }
+
+  function renderGrade() {
+    if (!st.lastGrade) return;
+    const { res } = st.lastGrade;
+    const pass = res.filter((r) => r.ok).length;
+    const tong = UX.$('#cham-tong');
+    tong.hidden = false;
+    tong.className = 'ket' + (pass === res.length ? '' : ' hong');
+    tong.textContent = UX.t(
+      `Passed ${pass} of ${res.length} checks at 390px and 1,280px.`,
+      `Đạt ${pass} trên ${res.length} tiêu chí ở hai cỡ 390 px và 1.280 px.`
+    );
+    const list = UX.$('#cham-list');
+    list.innerHTML = '';
+    res.forEach((r) => {
+      const div = document.createElement('div');
+      div.className = 'check-row' + (r.ok ? '' : ' fail');
+      const badge = r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs work', 'Chưa đạt');
+      const title = UX.t(r.titleEn, r.titleVi);
+      const meas = UX.t(r.measEn, r.measVi);
+      const fix = r.ok ? '' : `<div class="check-detail">${UX.t('How to fix: ' + r.fixEn, 'Cách sửa: ' + r.fixVi)}</div>`;
+      div.innerHTML = `<div class="check-head"><strong>${title}</strong><span class="check-badge">${badge}</span></div><div class="check-detail">${meas}</div>${fix}`;
+      list.appendChild(div);
+    });
+  }
+
+  function renderOverlay() {
+    UX.$$('.ov-vp').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.ov) === st.ov ? 'true' : 'false'));
+    UX.$('#v-op').textContent = num(st.op) + '%';
+    const fMau = UX.$('#ov-mau'), fBan = UX.$('#ov-ban');
+    fBan.style.opacity = String(st.op / 100);
+    const h = st.ov < 840 ? 980 : 940;
+    scaleFrame(UX.$('#ov-wrap'), UX.$('#ov-box'), [fMau, fBan], st.ov, h);
+    if (docs.mau && !fMau.srcdoc) fMau.srcdoc = stripScripts(docs.mau);
+    if (st.lastGrade && st.lastGrade.html && fBan.dataset.src !== st.lastGrade.html) {
+      fBan.dataset.src = st.lastGrade.html;
+      fBan.srcdoc = stripScripts(st.lastGrade.html);
+    }
+  }
+
+  function switchTab(id) {
+    [['t-keo', 'p-keo'], ['t-loi', 'p-loi'], ['t-cham', 'p-cham']].forEach(([t, p]) => {
+      const on = t === id;
+      const tb = UX.$('#' + t);
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
+      tb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      UX.$('#' + p).hidden = !on;
+    });
+    if (id === 't-keo') applyKeo();
+    if (id === 't-loi') renderXau();
+    if (id === 't-cham') renderOverlay();
+  }
+
+  addEventListener('DOMContentLoaded', async () => {
+    [docs.mau, docs.xau, docs.loi, docs.bd] = await Promise.all([
+      taiTep('mau.html'),
+      taiTep('xau.html'),
+      taiTep('loi-giai.html'),
+      taiTep('bat-dau.html')
+    ]);
+
+    UX.$$('[role=tab]').forEach((b) => b.addEventListener('click', () => switchTab(b.id)));
+
+    const bindRange = (id, key) => {
+      UX.$('#' + id).addEventListener('input', (e) => {
+        st[key] = Number(e.target.value);
+        if (key === 'hmin' && st.hmin > st.hmax) { st.hmax = st.hmin; UX.$('#c-hmax').value = st.hmax; }
+        if (key === 'hmax' && st.hmax < st.hmin) { st.hmin = st.hmax; UX.$('#c-hmin').value = st.hmin; }
+        applyKeo();
+      });
+    };
+    bindRange('c-vw', 'vw');
+    bindRange('c-max', 'max');
+    bindRange('c-hmin', 'hmin');
+    bindRange('c-hmax', 'hmax');
+    bindRange('c-ch', 'ch');
+    bindRange('c-bp', 'bp');
+    bindRange('c-cols', 'cols');
+
+    UX.$$('.vp-btn').forEach((b) => b.addEventListener('click', () => {
+      st.vw = Number(b.dataset.vp);
+      UX.$('#c-vw').value = st.vw;
+      applyKeo();
+    }));
+
+    UX.$('#ve-mau').addEventListener('click', () => {
+      Object.assign(st, DEF);
+      UX.$('#c-vw').value = st.vw;
+      UX.$('#c-max').value = st.max;
+      UX.$('#c-hmin').value = st.hmin;
+      UX.$('#c-hmax').value = st.hmax;
+      UX.$('#c-ch').value = st.ch;
+      UX.$('#c-bp').value = st.bp;
+      UX.$('#c-cols').value = st.cols;
+      applyKeo();
+    });
+
+    UX.$('#chep-css').addEventListener('click', async () => {
+      const btn = UX.$('#chep-css');
+      try { await navigator.clipboard.writeText(UX.$('#css-out').textContent); } catch {}
+      const old = btn.innerHTML;
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { btn.innerHTML = old; }, 1200);
+    });
+
+    UX.$$('.xau-vp').forEach((b) => b.addEventListener('click', () => {
+      st.xvp = Number(b.dataset.xvp);
+      renderXau();
+    }));
+
+    UX.$('#goi-y-loi').addEventListener('click', () => {
+      const next = [1, 2, 3, 4, 5, 6, 7].find((n) => !st.found.has(n));
+      if (!next) return;
+      st.xvp = LOI_INFO[next].vp;
+      renderXau();
+      const doc = UX.$('#xau-frame').contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll('.goi-y').forEach((el) => el.classList.remove('goi-y'));
+      const el = doc.querySelector(`[data-loi="${next}"]`);
+      if (el) {
+        el.classList.add('goi-y');
+        el.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+    });
+
+    UX.$('#lam-lai-loi').addEventListener('click', () => {
+      st.found.clear();
+      const doc = UX.$('#xau-frame').contentDocument;
+      if (doc) doc.querySelectorAll('.da-tim,.goi-y').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+      renderFoundList();
+    });
+
+    UX.$('#btn-cham').addEventListener('click', runGrade);
+    UX.$('#btn-dan-mau').addEventListener('click', () => {
+      UX.$('#code-in').value = docs.loi;
+      runGrade();
+    });
+    UX.$('#btn-dan-xau').addEventListener('click', () => {
+      UX.$('#code-in').value = docs.xau;
+      runGrade();
+    });
+
+    UX.$$('.ov-vp').forEach((b) => b.addEventListener('click', () => {
+      st.ov = Number(b.dataset.ov);
+      renderOverlay();
+    }));
+    UX.$('#c-op').addEventListener('input', (e) => {
+      st.op = Number(e.target.value);
+      renderOverlay();
+    });
+
+    UX.khiDoiTieng(() => {
+      applyKeo();
+      renderFoundList();
+      renderGrade();
+      renderOverlay();
+    });
+
+    addEventListener('resize', () => {
+      if (!UX.$('#p-keo').hidden) applyKeo();
+      if (!UX.$('#p-loi').hidden) renderXau();
+      if (!UX.$('#p-cham').hidden) renderOverlay();
+    });
+
+    applyKeo();
+    renderFoundList();
+  });
+})();
+</script>
+</body></html>

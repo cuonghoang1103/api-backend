@@ -1,0 +1,41 @@
+{
+  "khoa": "tu-tay-lam-giao-dien",
+  "ngayKiem": "2026-12-26",
+  "sau": "ttg-0-9-bat-dau-hoc-xong",
+  "caiDat": "ttg-0-1-dung-cu",
+  "congCu": [
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 70
+    },
+    {
+      "id": "chrome",
+      "muc": "ngay",
+      "soBai": 60
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "ttg-12-2-nhat-ky",
+      "soBai": 3
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "ttg-10-5-kiem-anh-chup",
+      "phienBan": "22",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được gì: mở CodePen, tạo một Pen trống, gõ HTML và CSS rồi xem ngay. Nhớ chép mã về máy sau mỗi buổi.",
+      "en": "Cannot install anything yet: open CodePen, start an empty Pen, type HTML and CSS and see it right away. Copy your code back to your computer after each session.",
+      "link": "https://codepen.io/pen/"
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+<span class="eyebrow">Mục 0 · Bài 0.3</span>
+<h2>Lập sổ mẫu của mình</h2>
+<p class="lead">Xong bài này, bạn sẽ có tệp sổ mẫu HTML mở thẳng bằng trình duyệt: tự dựng khung rồi gõ mẫu mới kèm mã vai trò, thẻ lọc và lời ghi vì sao nó ổn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-3-so-mau/mau.html" target="_blank" rel="noopener">trang sổ mẫu hoàn chỉnh</a>, bấm nút Lưu thay đổi và thu cửa sổ về cỡ điện thoại. Ghi ba câu đoán ra giấy để cuối bài so lại:</p>
+<ol>
+  <li>Khe giữa hai thẻ rộng hay hẹp hơn đệm trong thẻ, và chênh nhau mấy điểm ảnh?</li>
+  <li>Vỏ thẻ và sân mẫu có bo góc bằng nhau không; mỗi góc cỡ mấy điểm ảnh?</li>
+  <li>Nút lọc cao khoảng bao nhiêu điểm ảnh, và mỗi vạch tuần dài gấp mấy lần chiều cao?</li>
+</ol>
+
+<h3>Mổ sổ mẫu thành ba lớp</h3>
+<p>Hãy nghĩ sổ mẫu như cuốn sổ vải của thợ may: dán miếng vải thật rồi ghi bên cạnh khi nào nên dùng, thay vì gom ảnh đẹp mà quên lý do. Trang sổ gồm ba lớp:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lưới và sân mẫu</span><span class="lz-t">Mẫu sống kèm lý do</span><span class="lz-d">Tách mảnh giao diện chạy thật khỏi khung giải thích trong một tệp HTML.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tên và thẻ lọc</span><span class="lz-t">Tìm lại sau vài tháng</span><span class="lz-d">Gắn mã theo vai trò, hàng thẻ ở đáy và nút lọc ở trên.</span></div>
+  <div class="lz-layer"><span class="lz-k">Thanh nhịp tuần</span><span class="lz-t">Gom mẫu đều tay</span><span class="lz-d">Hiện tiến độ ba mẫu mỗi tuần ngay đầu trang.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-3-so-mau/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành <code>so-mau.html</code>. Tệp có sẵn bảng màu sáng tối, bốn mẫu chạy thật, đoạn lọc thẻ và dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: dựng lưới thẻ, sân mẫu sống và khung "vì sao"</h3>
+<p>Ở tệp bắt đầu, bốn mẫu dính thành một cột phẳng. Xong bước này, từng mẫu ngồi trong thẻ riêng, mảnh giao diện nằm giữa sân nền trầm, còn lời giải thích nằm ở khung nền ấm ngay dưới.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-3-so-mau/buoc-1.webp" width="1120" height="1210" loading="lazy" alt="Bốn mẫu tách thành từng thẻ có viền mảnh, bên trong có sân nền trầm căn giữa mẫu sống và khung ghi chú ấm"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Mẫu nút bấm thấp hơn hẳn ô nhập có dòng lỗi, nên <code>min-height</code> giống mực nước tối thiểu trong bể: không bao giờ thấp hơn, nhưng đổ thêm thì vẫn dâng lên. Bạn tự điền các thuộc tính cho lưới <code>.danh-sach</code>, vỏ thẻ <code>.muc</code>, sân <code>.san-mau</code> và khung <code>.ly-do</code>:</p>
+<pre><code>.danh-sach {
+  display: ___;
+  grid-template-columns: ___;
+  gap: ___;
+}
+.muc {
+  display: ___;
+  flex-direction: ___;
+  gap: ___;
+  padding: ___;
+  background: ___;
+  border: ___;
+  border-radius: ___;
+}
+.san-mau {
+  display: ___;
+  place-items: ___;
+  min-height: ___;
+  padding: ___;
+  background: ___;
+  border: ___;
+  border-radius: ___;
+}
+.ly-do {
+  margin: ___;
+  padding: ___;
+  background: ___;
+  border-radius: ___;
+  font-size: ___;
+  line-height: ___;
+}
+.ly-do strong {
+  display: ___;
+  margin-bottom: ___;
+  font-size: ___;
+  color: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.2, 1.3, 2.2 và 2.5:</strong> dùng <code>repeat(auto-fit, minmax(min(100%, 380px), 1fr))</code> để tự chia cột trên máy tính và điện thoại (Bài 2.5, <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>). Đặt <code>place-items: center</code> căn giữa sân, <code>1px solid var(--ke)</code> cho viền, <code>line-height: 1.55</code> cho chữ Việt thoáng (Bài 1.3), cùng các màu <code>--mat</code>, <code>--gieng</code>, <code>--ghi-chu</code>, <code>--phu</code>. Khe <code>gap</code> tách các thẻ (Bài 1.2). Góc sân bo gọn hơn góc vỏ cho ăn khớp (Bài 2.2).</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn mẫu tách thành hai cột thẻ có viền trên máy tính, sân nút bấm cao thoáng chứ không thấp dẹt, và ghi chú nằm gọn trong khung nền ấm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu đặt cố định <code>height</code> thay vì <code>min-height</code> thì điều gì sẽ xảy ra với mẫu cao hơn, như ô nhập kèm dòng lỗi?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng lưới tự chia cột cho danh sách, xếp thẻ theo cột dọc có viền, đặt chiều cao sàn cho sân mẫu và giữ khung ghi chú thoáng mắt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>display: grid</code>, <code>gap: 24px</code> ở <code>.danh-sach</code>; <code>display: flex</code>, <code>flex-direction: column</code>, <code>gap: 16px</code>, <code>padding: 20px</code>, <code>border-radius: 14px</code> ở <code>.muc</code>; <code>min-height: 112px</code>, <code>padding: 16px</code>, <code>border-radius: 8px</code> ở <code>.san-mau</code>; <code>margin: 0</code>, <code>padding: 12px 14px</code>, <code>border-radius: 6px</code>, <code>font-size: 14px</code> ở <code>.ly-do</code>; <code>display: block</code>, <code>margin-bottom: 4px</code>, <code>font-size: 13px</code> ở <code>.ly-do strong</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>.danh-sach {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px;
+}
+.muc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: var(--mat);
+  border: 1px solid var(--ke);
+  border-radius: 14px;
+}
+.san-mau {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding: 16px;
+  background: var(--gieng);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+}
+.ly-do {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--ghi-chu);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ly-do strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--phu);
+}</code></pre>
+<p>Mức sàn 112px giữ sân nút khỏi co dẹt, còn sân ô nhập cao hơn vẫn tự giãn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá <code>min-height</code> ở <code>.san-mau</code>. Sân nút bấm tụt từ 112 xuống khoảng 78px, thấp hẳn so với sân ô nhập bên cạnh. Xong bạn trả lại <code>112px</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lưu ảnh rồi ghi mỗi chữ "đẹp".</strong> Vài tuần sau bạn sẽ quên mình thích chi tiết nào. Hãy tự gõ mẫu sống và viết hai câu cụ thể cho Bài 11.1.</p></div>
+
+<h3>Bước 2: đặt tên theo vai trò, gắn thẻ thẳng đáy và nút lọc đủ chạm</h3>
+<p>Tên như <code>mau-dep-01</code> khiến bạn khó tìm lại sau này, nên hãy đặt theo vai trò như <code>nut-chinh-an-nhe</code>. Xong bước này, mã tên nằm trên nền xanh nhạt, nút lọc thành viên thuốc dễ bấm và thẻ gắn thẳng hàng ở đáy mỗi thẻ.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-3-so-mau/buoc-2.webp" width="1120" height="1240" loading="lazy" alt="Mã tên mẫu mang nền xanh nhạt, hàng nút lọc dạng viên thuốc dễ bấm và thẻ gắn thẳng hàng ở đáy"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Nút lọc cần rộng như nút thang máy để ngón tay bấm nhanh trên điện thoại mà không phải nhắm. Bạn tự điền các thuộc tính cho mã <code>.ma-mau</code>, hàng thẻ <code>.the-nhom</code>, từng <code>.the</code> và nút <code>.nut-loc</code>:</p>
+<pre><code>.ma-mau {
+  display: ___;
+  width: ___;
+  font-family: ___;
+  font-size: ___;
+  color: ___;
+  background: ___;
+  padding: ___;
+  border-radius: ___;
+}
+.the-nhom {
+  display: ___;
+  flex-wrap: ___;
+  gap: ___;
+  margin-top: ___;
+}
+.the {
+  font-size: ___;
+  color: ___;
+  border: ___;
+  border-radius: ___;
+  padding: ___;
+}
+.nut-loc {
+  min-height: ___;
+  padding: ___;
+  border: ___;
+  border-radius: ___;
+  background: ___;
+  color: ___;
+  font: ___;
+  font-size: ___;
+  cursor: ___;
+}
+.nut-loc:hover {
+  border-color: ___;
+}
+.nut-loc[aria-pressed="true"] {
+  background: ___;
+  border-color: ___;
+  color: ___;
+  font-weight: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.1 và 10.3:</strong> dùng <code>display: inline-block</code>, <code>width: fit-content</code> và <code>var(--mono)</code> cho mã tên ôm chữ (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Mô hình hộp</a>). Bo góc <code>6px</code> cho mã và <code>999px</code> cho viên thuốc (Bài 2.1). <code>margin-top: auto</code> đẩy hàng thẻ xuống đáy (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>). Trạng thái <code>[aria-pressed="true"]</code> tô bằng <code>--nhan</code>, <code>--mat</code> và báo trình đọc màn hình (Bài 10.3); các màu khác dùng <code>--nhan-nen</code>, <code>--chu</code>, <code>--phu</code>, <code>--ke</code>.</p></div>
+<p><strong>Đúng rồi khi:</strong> hàng nút lọc thành viên thuốc cao dễ bấm với nút đầu tô xanh đậm, mã tên có nền xanh nhạt và hàng thẻ thẳng tắp ở đáy.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đầu ngón cái trên điện thoại rộng cỡ nào, và nút lọc cần cao bao nhiêu để bấm nhanh không trượt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ mã và thẻ gọn nhỏ, cho hàng thẻ xuống dòng rồi ghim đáy, còn nút lọc đủ cao để bấm thoải mái kèm màu đổi khi chọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>font-size: 13px</code>, <code>padding: 2px 8px</code> ở <code>.ma-mau</code>; <code>display: flex</code>, <code>flex-wrap: wrap</code>, <code>gap: 8px</code> ở <code>.the-nhom</code>; <code>font-size: 13px</code>, <code>padding: 3px 10px</code> ở <code>.the</code>; <code>min-height: 44px</code>, <code>padding: 0 14px</code>, <code>font: inherit</code>, <code>font-size: 14px</code>, <code>cursor: pointer</code> ở <code>.nut-loc</code> và <code>font-weight: 600</code> khi đang chọn.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>.ma-mau {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--nhan);
+  background: var(--nhan-nen);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.the-nhom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.the {
+  font-size: 13px;
+  color: var(--phu);
+  border: 1px solid var(--ke);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.nut-loc {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ke);
+  border-radius: 999px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.nut-loc:hover {
+  border-color: var(--nhan);
+}
+.nut-loc[aria-pressed="true"] {
+  background: var(--nhan);
+  border-color: var(--nhan);
+  color: var(--mat);
+  font-weight: 600;
+}</code></pre>
+<p>Nút lọc cao 44px giúp ngón cái bấm thoải mái, vượt xa mức sàn 24px của chuẩn AA.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>min-height</code> của <code>.nut-loc</code> xuống <code>24px</code> rồi bấm trên điện thoại: nút co còn gần một nửa chiều cao nên dễ trượt tay. Xong bạn trả lại <code>44px</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gắn quá nhiều thẻ lặt vặt.</strong> Các thẻ như <code>dep</code> hay <code>xanh</code> làm bộ lọc loãng. Kinh nghiệm dễ dùng là giữ năm tới bảy thẻ theo vấn đề như <code>trang-thai</code>, <code>khoang-cach</code> và <code>tuong-phan</code>.</p></div>
+
+<h3>Bước 3: thêm thanh nhịp mỗi tuần ba mẫu</h3>
+<p>Mỗi tuần thêm ba mẫu giống lịch tập thể dục ba buổi: đủ nhẹ để giữ cả học kỳ mà vẫn gom gần năm mươi mẫu. Hiện dòng tuần 12 nằm trần và ba vạch đang tàng hình, xong bước này thanh nhịp tuần hiện gọn trên hàng nút lọc.</p>
+<p><img src="/tai-lieu/ttg/ttg-0-3-so-mau/buoc-3.webp" width="1120" height="1290" loading="lazy" alt="Thanh nhịp tuần gọn trên hàng nút lọc với hai vạch xanh đã điền và một vạch trống"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Ba ô <code>.o-mau</code> cần dáng thanh ngang mảnh để vừa mở sổ ra bạn đếm ngay được tiến độ tuần. Bạn tự điền các thuộc tính cho thanh <code>.nhip-tuan</code>, cụm <code>.ba-o</code>, từng <code>.o-mau</code> và ô <code>.da-co</code>:</p>
+<pre><code>.nhip-tuan {
+  display: ___;
+  flex-wrap: ___;
+  align-items: ___;
+  justify-content: ___;
+  gap: ___;
+  padding: ___;
+  background: ___;
+  border: ___;
+  border-radius: ___;
+  margin-bottom: ___;
+}
+.ba-o {
+  display: ___;
+  gap: ___;
+}
+.o-mau {
+  width: ___;
+  height: ___;
+  border-radius: ___;
+  background: ___;
+  border: ___;
+}
+.o-mau.da-co {
+  background: ___;
+  border-color: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.2:</strong> dùng <code>display: flex</code>, <code>flex-wrap: wrap</code>, <code>align-items: center</code> và <code>justify-content: space-between</code> để dạt hai đầu (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox</a>). Lề dưới <code>20px</code> và <code>gap: 12px 16px</code> tách thanh khỏi nút lọc và giữ hai cụm thoáng khi xuống dòng (Bài 1.2). Thanh bo <code>12px</code>, vạch bo <code>999px</code>, màu lấy từ <code>--mat</code>, <code>--gieng</code>, <code>--ke</code>, <code>--nhan</code>.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh nhịp tuần nằm trong dải trắng có viền mảnh ngay phía trên hàng nút lọc, bên phải có hai vạch xanh và một vạch trống.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ba ô tiến độ nên mang dáng thanh ngang hay chấm nhỏ để vừa mở sổ ra là đếm ngay được?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Biến thanh tuần thành dải trắng có viền, xếp ba ô thành hàng ngang dạng thanh mảnh rồi tô màu nhấn cho ô đã có.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>padding: 14px 18px</code> ở <code>.nhip-tuan</code>; <code>display: flex</code>, <code>gap: 8px</code> ở <code>.ba-o</code>; <code>width: 44px</code>, <code>height: 10px</code> ở <code>.o-mau</code>; <code>background: var(--nhan)</code>, <code>border-color: var(--nhan)</code> ở <code>.o-mau.da-co</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>.nhip-tuan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  background: var(--mat);
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.ba-o {
+  display: flex;
+  gap: 8px;
+}
+.o-mau {
+  width: 44px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--gieng);
+  border: 1px solid var(--ke);
+}
+.o-mau.da-co {
+  background: var(--nhan);
+  border-color: var(--nhan);
+}</code></pre>
+<p>Ba vạch 44×10px cho thấy ngay tiến độ tuần mà không lấn át thẻ bên dưới.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>width</code> của <code>.o-mau</code> xuống <code>12px</code>. Ba vạch co thành ba chấm nhỏ 12×10px nên khó đếm nhanh. Xong bạn trả lại <code>44px</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng: kéo thử, tìm lỗi và tự chấm</span><span class="lc-sub">Kéo sáu thông số thật để thấy sổ mẫu và CSS đổi ngay</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-0-3-so-mau.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Đối chiếu ba câu đoán lúc đầu:</p>
+<ol>
+  <li>Khe giữa thẻ là <code>24px</code>, rộng hơn đệm trong <code>20px</code> đúng 4px.</li>
+  <li>Vỏ thẻ bo <code>14px</code>, còn sân mẫu hạ xuống <code>8px</code>.</li>
+  <li>Nút lọc cao <code>44px</code>; vạch tuần <code>44 × 10px</code>, dài gấp 4,4 lần chiều cao.</li>
+</ol>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Lưới và thẻ</td><td>Khe <code>24px</code>, đệm <code>20px</code>, bo <code>14px</code></td><td>Khe ngoài rộng hơn đệm trong giúp từng mẫu tách khối.</td></tr>
+    <tr><td>Sân mẫu</td><td>Cao sàn <code>112px</code>, bo <code>8px</code></td><td>Mức sàn giữ sân nút khỏi bị dẹt, còn góc trong gọn hơn vỏ thẻ.</td></tr>
+    <tr><td>Ghi chú</td><td>Cỡ <code>14px</code>, dòng <code>1,55</code></td><td>Cỡ chữ này tách nhịp khỏi tiêu đề và giữ chữ Việt nhiều dấu thoáng mắt.</td></tr>
+    <tr><td>Nút lọc và vạch tuần</td><td>Cao <code>44px</code>; vạch <code>44 × 10px</code></td><td>Nút cao 44px dễ bấm hơn hẳn mức sàn 24px, còn ba vạch giúp nhìn ngay tiến độ.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Nền sáng: chữ chính trên nền thẻ đạt độ tương phản 16,63 lần, đạt chuẩn AA.
+Nền sáng: chữ ghi chú trên nền ghi chú đạt 15,12 lần, nhãn phụ đạt 6,47 lần.
+Nền sáng: chữ mã mẫu trên nền xanh nhạt đạt 6,59 lần, chữ nút đang chọn đạt 7,64 lần.
+Nền tối: chữ chính trên nền thẻ đạt 13,92 lần, chữ mã mẫu đạt 7,15 lần.
+Lưới mẫu trên màn hình máy tính chia 2 cột, mỗi thẻ rộng 488 điểm ảnh; trên màn hình 390 điểm ảnh tự co về 1 cột rộng 350 điểm ảnh.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-0-3-so-mau/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, tìm đủ 7 lỗi trong 5 phút rồi mới mở đáp án:</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary>
+<ol>
+  <li><strong>Lỗi 1 (thanh tuần):</strong> Bóng đen dày lạc tông và vạch 12px quá bé.</li>
+  <li><strong>Lỗi 2 (nút lọc):</strong> Nút cao 26px khó bấm, chữ trắng trên nền nhạt bị mờ.</li>
+  <li><strong>Lỗi 3 (vỏ thẻ):</strong> Đệm 6px và khe 8px làm chữ sát viền, thẻ dính nhau.</li>
+  <li><strong>Lỗi 4 (mã mẫu):</strong> Tên <code>mau-dep-01</code> mơ hồ nên khó tìm lại theo vai trò.</li>
+  <li><strong>Lỗi 5 (sân mẫu):</strong> Thiếu cao sàn làm sân nút dẹt, góc 20px lạc kiểu thẻ.</li>
+  <li><strong>Lỗi 6 (ghi chú):</strong> Câu sáo rỗng, chữ xám trượt AA và dòng quá sát.</li>
+  <li><strong>Lỗi 7 (thẻ gắn):</strong> Màu vàng hồng chọi mắt, không xuống dòng và lệch đáy.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán HTML và CSS từ <code>so-mau.html</code> vào mục 3 của <a href="/tai-lieu/ttg/ttg-0-3-so-mau.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để đo bảy tiêu chí và chồng hình. Đạt hết rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-0-3-so-mau/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30 đến 45 phút, tự tay gõ, không dùng AI)</strong></p>
+  <p>Từ <code>so-mau.html</code>, bạn tự gõ thêm ít nhất một mẫu mới (kèm mã vai trò, <code>data-the</code>, số đếm nút lọc và lý do cụ thể) cùng ít nhất hai thay đổi về màu, phông hay tỉ lệ. Giữ đúng các tên lớp dưới đây để máy chấm:</p>
+  <ul>
+    <li>Khung <code>.danh-sach</code> dùng lưới hay Flexbox với khe 16–32px. Mỗi thẻ <code>.muc</code> có viền, đệm 16–28px và bo góc 8–20px.</li>
+    <li>Sân <code>.san-mau</code> cao 96–180px, đệm từ 12px và bo góc gọn hơn vỏ thẻ.</li>
+    <li>Ghi chú <code>.ly-do</code> dài từ 40 ký tự, đệm ngang từ 10px, cao dòng 1,45–1,75 và đạt tương phản AA.</li>
+    <li>Sổ có ít nhất ba mã <code>.ma-mau</code> viết thường gạch nối, dùng phông đều nét có nền, bo góc và đệm ngang từ 6px.</li>
+    <li>Hàng <code>.the-nhom</code> chứa <code>.the</code> phải xuống dòng, khe từ 6px và ghim đáy. Nút <code>.nut-loc</code> trong <code>.bo-loc</code> cao từ 44px và đổi màu khi chọn.</li>
+    <li>Thanh <code>.nhip-tuan</code> dùng Flexbox có viền, đệm từ 10px, dạt hai đầu và cách <code>.bo-loc</code> từ 12px. Trong <code>.ba-o</code>, ba ô <code>.o-mau</code> tối thiểu 28×6px và tô riêng ô <code>.da-co</code>.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> qua đủ bảy tiêu chí, sạch ở 390px và 1280px trên hai nền sáng tối, kèm ba dòng <strong>nhật ký thiết kế</strong>:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> mẫu tự gõ thêm và hai quyết định đã đổi.</li>
+    <li><strong>Vì sao:</strong> lý do thay đổi đó hợp cách bạn dùng sổ.</li>
+    <li><strong>Bỏ gì:</strong> một thứ bạn thử rồi bỏ vì rối.</li>
+  </ol>
+  <p><em>Ví dụ:</em> "Mình đổi màu nhấn sang xanh chàm (<code>#1d4ed8</code>), giảm bo góc thẻ xuống 10px và tự gõ thêm ô tìm kiếm <code>o-tim-kiem-nhanh</code>. Góc vuông nhẹ hợp mắt mình hơn khi xem nhiều mẫu. Mình thử lưới chấm mờ trong sân mẫu nhưng bỏ vì làm rối chữ."</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Không có designer, bạn giữ chi tiết giao diện gọn bằng cách nào?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Trước mình lưu ảnh chụp nên lúc code vẫn đoán số. Giờ mình giữ sổ mẫu HTML, mỗi tuần tự gõ ba mảnh thật kèm lý do vì sao nó ổn. Khi dựng màn hình mới, mình lọc theo thẻ vấn đề để mở lại mẫu sống cùng mã và ghi chú."</p>
+<p><strong>Bản tiếng Anh:</strong> "I keep a single-file HTML swatch book, retype three UI pieces a week with why they work, and filter by problem tag on new screens."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">swatch book</span><span class="v">sổ mẫu: tệp lưu mảnh giao diện tự gõ kèm lý do vì sao ổn.</span></div>
+  <div class="kv"><span class="k">live specimen</span><span class="v">mẫu sống: đoạn HTML và CSS chạy thật để bấm thử.</span></div>
+  <div class="kv"><span class="k">role-based slug</span><span class="v">mã theo vai trò: tên ngắn gọi đúng việc của mẫu.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">vùng chạm: diện tích bấm của nút; chuẩn AA đòi tối thiểu 24×24px, bài chọn 44px cho dễ bấm.</span></div>
+  <div class="kv"><span class="k">cadence</span><span class="v">nhịp duy trì: lịch thêm đều ba mẫu mỗi tuần.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Sổ mẫu hơn kho ảnh ở chỗ mẫu là mã sống tự gõ và ghi rõ vì sao.</li>
+  <li>Một tệp HTML kèm tên theo vai trò và thẻ ngắn giúp tìm lại trong vài giây.</li>
+  <li>Nhịp ba mẫu mỗi tuần giúp bạn gom thư viện bền mà không bỏ quên.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về CSS Grid và hàm minmax()</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI WCAG 2.2 (w3.org)</span><span class="lc-sub">Tiêu chuẩn vùng chạm tối thiểu trong WCAG 2.2 (2.5.8)</span></span>
+</a>

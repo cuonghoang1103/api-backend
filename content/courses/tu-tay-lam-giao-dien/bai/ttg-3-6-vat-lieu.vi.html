@@ -1,0 +1,449 @@
+<span class="eyebrow">Chương 3 · Bài 3.6</span>
+<h2>Làm giấy, kim loại và neon</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một bàn thử CSS thuần gồm phiếu mời giấy bông, thẻ nhôm phay và biển hiệu neon, kèm giá vẽ lại, bản dự phòng <code>@supports</code> và chế độ nhẹ cho máy yếu.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/mau.html" target="_blank" rel="noopener">bản mẫu hoàn chỉnh</a> trong thẻ mới và ngắm cả ba thẻ chừng hai phút ở nền sáng lẫn nền tối. Ghi nhanh câu trả lời ra giấy để cuối bài mình so:</p>
+<ol>
+  <li>Bóng dưới tờ giấy loang rộng gấp khoảng mấy lần bóng dưới thẻ nhôm, và góc bo giấy vào khoảng bao nhiêu pixel?</li>
+  <li>Dải sáng chéo trên thẻ nhôm chiếm khoảng bao nhiêu phần trăm chiều dài đường chuyển màu, và vệt sáng dốc khoảng bao nhiêu độ so với phương ngang?</li>
+  <li>Hạt trên tờ giấy đang ở độ rõ mấy phần trăm, và lõi chữ neon đạt độ tương phản khoảng mấy lần trên hộp đen?</li>
+</ol>
+<p>Đừng vội mở DevTools, hãy đoán bằng mắt trước nhé.</p>
+
+<h3>Ba câu hỏi và bốn lớp của mẫu</h3>
+<p>Trước khi viết CSS chất liệu, mình luôn hỏi ba câu: ánh sáng tới từ đâu, mặt vật liệu nhám hay bóng, và mép cắt đón sáng ra sao. Theo ba câu đó, mẫu chia thành bốn lớp:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Giấy bông</span><span class="lz-d">Mặt nhám dùng góc cắt gọn, mép sáng mảnh, hạt mịn và bóng tản rộng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Nhôm phay</span><span class="lz-d">Kim loại gom sáng thành dải chéo hẹp, thêm vân phay ngang và mép vát sắc.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Biển neon</span><span class="lz-d">Ống tự phát sáng trên hộp đen mờ, giữ lõi gần trắng rồi toả quầng nhiều tầng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Dự phòng và bản nhẹ</span><span class="lz-d">Nâng cấp nằm trong <code>@supports</code>, chuyển động rẻ và có nút hạ hiệu ứng.</span></div>
+</div>
+<p>Bạn lưu <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy rồi mở bằng trình duyệt. Trong đó đã có khung HTML, lưới <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a>, bộ <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">biến màu sáng tối</a> và nút Chế độ nhẹ. Bạn gõ CSS sau dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: dựng mép cắt và bóng tản mềm cho giấy</h3>
+<p>Ở tệp bắt đầu, cả ba thẻ đều phẳng lì. Xong bước này, thẻ đầu tiên sẽ nổi lên như tấm bưu thiếp dày trên bàn gỗ: sát mép có đường tối chạm bàn, còn xa hơn là vệt bóng loang mềm.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-1.webp" width="1120" height="480" loading="lazy" alt="Thẻ đầu tiên có nền giấy kem ấm, góc gọn và bóng tản mềm"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn dùng <code>border-radius</code> làm dịu nhẹ bốn góc. Với <code>box-shadow</code>, bạn chồng một đường sáng <code>inset</code> trên mép, một bóng tiếp xúc sát đáy và một bóng tản rộng.</p>
+<pre><code>.paper {
+  --card-muted: var(--paper-muted);
+  --card-rule: var(--paper-rule);
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: ___;
+  box-shadow:
+    inset 0 ___ 0 var(--paper-top),
+    0 ___ 2px var(--paper-contact),
+    0 ___ ___ var(--paper-shadow);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thẻ đầu tiên nổi khỏi bàn bằng bóng mềm không viền cứng, góc chỉ hơi lượn và mép trên sáng mảnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi thiệp đặt gần bàn dưới đèn dịu, mép sáng trên dày hay mảnh, và bóng tản có loang rộng hơn độ dịch dọc không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng góc bo rất nhỏ như bìa cắt, giữ đường sáng trên và bóng tiếp xúc thật mảnh, còn bóng cuối loang rộng hơn hẳn độ dịch.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>border-radius: 6px</code> cùng ba bóng <code>inset 0 1px 0 var(--paper-top)</code>, <code>0 1px 2px var(--paper-contact)</code>, <code>0 12px 28px var(--paper-shadow)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>.paper {
+  --card-muted: var(--paper-muted);
+  --card-rule: var(--paper-rule);
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 var(--paper-top),
+    0 1px 2px var(--paper-contact),
+    0 12px 28px var(--paper-shadow);
+}</code></pre>
+<p>Tách bóng tiếp xúc khỏi bóng tản (Bài 3.1) giúp giấy nổi tự nhiên và chỉ vẽ một lần.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>12px 28px</code> sang <code>12px 2px</code>. Dưới đáy thẻ lộ ra một dải mờ nhạt, mép sắc, cao chừng một dòng chữ nhỏ thay vì bóng tản êm. Xem xong trả lại.</p>
+
+<h3>Bước 2: phủ hạt giấy mịn bằng <code>@supports</code></h3>
+<p>Nền kem phẳng nhìn gần vẫn hơi trơn. Xong bước này, mặt giấy sẽ có độ nhám nhẹ như đặt một tấm phim vân sợi chồng lên tờ bìa: phép hoà trộn <code>mix-blend-mode: multiply</code> làm hai lớp nhân tối với nhau, chỗ sáng giữ nguyên nền kem còn sợi tối cộng thêm hạt mờ rất nhẹ.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-2.webp" width="1120" height="480" loading="lazy" alt="Thẻ giấy có thêm lớp hạt sợi mảnh phủ nhẹ trên nền kem ấm"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn lặp ảnh hạt bằng <code>background-size</code>, hạ <code>opacity</code> thật nhẹ để chữ vẫn sạch, rồi đặt <code>pointer-events</code> để lớp phủ không chặn chuột.</p>
+<pre><code>.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--paper-grain);
+  background-size: ___;
+  opacity: ___;
+  pointer-events: ___;
+}
+
+@supports (mix-blend-mode: multiply) {
+  .paper::after {
+    mix-blend-mode: multiply;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước:</strong> <code>inset</code> (học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Bài 12.1, Nền tảng Web</a>) viết gọn bốn cạnh của phần tử định vị tuyệt đối. Còn <code>@supports</code> chỉ chạy phần CSS bên trong khi trình duyệt hiểu tính năng đó.</p></div>
+<p><strong>Đúng rồi khi:</strong> phóng gần vùng trống trên thẻ giấy thấy vân hạt sợi mịn thay vì mảng kem trơn lì, chữ vẫn sắc và nền tối không bị xám đục.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu lớp hạt đè kín thẻ mà không cho chuột đi qua, người đọc có bôi đen được chữ bên dưới không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lặp ô hạt đúng bằng kích thước ảnh SVG trong tệp bắt đầu, giữ lớp phủ đủ nhẹ để chữ vẫn sạch, và nghĩ xem lớp hạt hay dòng chữ bên dưới nên nhận cú bấm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>background-size: 160px 160px</code>, <code>opacity: 0.09</code> và <code>pointer-events: none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--paper-grain);
+  background-size: 160px 160px;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+@supports (mix-blend-mode: multiply) {
+  .paper::after {
+    mix-blend-mode: multiply;
+  }
+}</code></pre>
+<p>Ô nhiễu lặp chỉ dựng một lần nên nhẹ hơn bộ lọc SVG sống, còn trình duyệt cũ vẫn dùng lớp <code>opacity</code> an toàn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>opacity</code> lên <code>0.45</code>. Phiếu lập tức bám bụi xám như bản photo bẩn. Xem xong trả lại <code>0.09</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gắn <code>filter: url(#noise)</code> thẳng lên cả thẻ chứa chữ.</strong> Bộ lọc sống làm rỗ chữ và nặng khi cuộn; hãy tách hạt sang ảnh nền lặp có <code>pointer-events: none</code>.</p></div>
+
+<h3>Bước 3: tạo dải sáng hẹp và mép vát cho kim loại</h3>
+<p>Nghiêng chiếc thước nhôm dưới đèn trần: thân thước trầm màu, chỉ có một dải sáng hẹp chạy chéo và một đường chỉ sáng mảnh dọc cạnh trên. Xong bước này, thẻ giữa sẽ thành tấm nhôm phay sắc cạnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-3.webp" width="1120" height="480" loading="lazy" alt="Thẻ giữa hiện bề mặt nhôm phay với dải sáng chéo hẹp và mép vát"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Lớp phay ngang <code>repeating-linear-gradient</code> (Bài 3.2) đã có sẵn. Bạn chọn góc chiếu cho <code>linear-gradient</code> cùng đèn trên trái, đặt ba mốc sát nhau quanh đỉnh sáng, và chọn khoảng dịch dọc gọn hơn giấy cho <code>box-shadow</code>.</p>
+<pre><code>.metal {
+  --card-muted: var(--metal-muted);
+  --card-rule: var(--metal-rule);
+  color: var(--metal-ink);
+  border: 1px solid var(--metal-edge);
+  border-radius: 10px;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--metal-hair) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      ___,
+      var(--metal-dark) 0%,
+      var(--metal-mid) ___,
+      var(--metal-shine) ___,
+      var(--metal-mid) ___,
+      var(--metal-dark) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 var(--metal-top),
+    inset 0 -1px 0 var(--metal-bottom),
+    0 ___ 16px var(--metal-shadow);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thẻ giữa hiện vệt sáng chéo hẹp trên nền vân ngang, mép trên lóe sáng, mép dưới sẫm lại và bóng gọn hơn giấy.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên chiếc thước nhôm dưới đèn trần, vùng chói rộng hay hẹp? Ba mốc màu nào quyết định bề rộng đó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ánh sáng từ trên trái nghiêng hơi quá góc vuông. Đặt đỉnh sáng gần giữa thẻ, kẹp hai mốc trung gian sát đều hai bên, và cho bóng dịch xuống ngắn hơn Bước 1.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>125deg</code>, ba mốc <code>38%</code>, <code>47%</code>, <code>56%</code> và độ dịch bóng <code>8px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>.metal {
+  --card-muted: var(--metal-muted);
+  --card-rule: var(--metal-rule);
+  color: var(--metal-ink);
+  border: 1px solid var(--metal-edge);
+  border-radius: 10px;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--metal-hair) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      125deg,
+      var(--metal-dark) 0%,
+      var(--metal-mid) 38%,
+      var(--metal-shine) 47%,
+      var(--metal-mid) 56%,
+      var(--metal-dark) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 var(--metal-top),
+    inset 0 -1px 0 var(--metal-bottom),
+    0 8px 16px var(--metal-shadow);
+}</code></pre>
+<p>Ba mốc sát nhau tạo độ phản quang gắt của nhôm, và chuyển màu tĩnh vẽ rất nhẹ khi không gắn hoạt ảnh trực tiếp.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>38%</code> và <code>56%</code> thành <code>5%</code> và <code>95%</code>. Dải sáng loãng khắp thẻ khiến nhôm biến thành nhựa xám. Xem xong trả lại.</p>
+
+<h3>Bước 4: dựng lõi sáng và quầng nhiều lớp cho neon</h3>
+<p>Nhìn biển neon ngoài phố lúc tối, tâm ống thuỷ tinh luôn chói gần trắng, còn sắc cam đỏ rực ở quầng ôm sát ống rồi tan trên hộp đen. Khi đặt khung sáng vào trong hộp bo góc, hãy nghĩ như hai cái bát lồng nhau: bát trong phải cong gắt hơn bát ngoài đúng bằng khoảng hở giữa chúng. Xong bước này, thẻ phải sẽ có khung sáng đều góc và chữ phát sáng sắc nét.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-4.webp" width="1120" height="480" loading="lazy" alt="Thẻ phải thành hộp đen mờ có khung ống sáng đều góc và tiêu đề neon"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn tính <code>border-radius</code> cho <code>.neon-tube</code> từ góc bo, viền và đệm của <code>.neon</code>. Lớp <code>inset</code> trong khung ống đã có sẵn, bạn điền tiếp hai độ loang ngoài trong <code>box-shadow</code>, rồi chọn biến lõi sáng cho <code>color</code> và độ loang giữa trong <code>text-shadow</code> của <code>.neon-sign</code>.</p>
+<pre><code>.neon {
+  --card-muted: var(--neon-muted);
+  --card-rule: var(--neon-rule);
+  background-color: var(--neon-box);
+  color: var(--neon-ink);
+  border: 1px solid var(--neon-frame);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 24px var(--neon-spill),
+    0 12px 26px var(--neon-shadow);
+}
+
+.neon-tube {
+  border: 2px solid var(--neon-core);
+  border-radius: ___;
+  padding: 12px;
+  box-shadow:
+    inset 0 0 10px var(--neon-glow),
+    0 0 ___ var(--neon-glow),
+    0 0 ___ var(--neon-deep);
+}
+
+.neon-sign {
+  color: ___;
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 4px var(--neon-core),
+    0 0 ___ var(--neon-glow),
+    0 0 34px var(--neon-deep);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> khe đen giữa hộp và khung sáng đều quanh bốn góc, lòng chữ sáng gần trắng nổi giữa quầng cam đỏ và ký tự tách sạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi khung nằm lùi vào trong hộp có cả viền lẫn đệm, bán kính góc trong quan hệ thế nào với góc ngoài, độ dày viền và khoảng đệm để khe góc không bị phình?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trừ cả độ dày viền lẫn khoảng đệm khỏi bán kính ngoài để hai góc đồng tâm. Trên khung ống, bóng ngoài đầu ôm sát kính còn bóng cuối loang rộng; chữ dùng biến lõi sáng nhất và quầng giữa nằm giữa lõi với quầng rộng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Khung dùng <code>border-radius: 5px</code> với hai bóng ngoài <code>12px</code> và <code>32px</code>; chữ dùng <code>color: var(--neon-core)</code> và quầng giữa <code>14px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>.neon {
+  --card-muted: var(--neon-muted);
+  --card-rule: var(--neon-rule);
+  background-color: var(--neon-box);
+  color: var(--neon-ink);
+  border: 1px solid var(--neon-frame);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 24px var(--neon-spill),
+    0 12px 26px var(--neon-shadow);
+}
+
+.neon-tube {
+  border: 2px solid var(--neon-core);
+  border-radius: 5px;
+  padding: 12px;
+  box-shadow:
+    inset 0 0 10px var(--neon-glow),
+    0 0 12px var(--neon-glow),
+    0 0 32px var(--neon-deep);
+}
+
+.neon-sign {
+  color: var(--neon-core);
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 0 4px var(--neon-core),
+    0 0 14px var(--neon-glow),
+    0 0 34px var(--neon-deep);
+}</code></pre>
+<p>Góc ngoài 16px trừ viền 1px và đệm 10px còn 5px nên bốn góc đồng tâm, còn lõi gần trắng giữ tương phản cao trên hộp đen.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>color</code> của <code>.neon-sign</code> sang <code>var(--neon-glow)</code> rồi xoá lớp <code>4px</code>. Chữ bệt ngay vào quầng cam và mất vẻ ống sáng. Xem xong trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: làm hoạt ảnh nhấp nháy trực tiếp trên <code>box-shadow</code> hoặc <code>text-shadow</code>.</strong> Vẽ lại ba tầng bóng rộng ở mọi khung hình khiến máy yếu giật, thấy rõ khi bật Paint flashing. Hãy giữ bóng tĩnh và chỉ động <code>opacity</code> hoặc <code>transform</code>.</p></div>
+
+<h3>Bước 5: nâng cấp <code>@supports</code> và chế độ nhẹ</h3>
+<p>Như công tắc hạ đèn sân khấu khi nguồn điện yếu, ta tắt bớt đèn phụ nhưng giữ đèn chính. Xong bước này, trình duyệt hiểu OKLCH (Bài 1.4) trên màn hình dải rộng P3 nhận quầng neon tươi hơn ngoài sRGB, còn nút Chế độ nhẹ sẽ hạ tải thật sự.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-6-vat-lieu/buoc-5.webp" width="1120" height="480" loading="lazy" alt="Ba thẻ chất liệu khi đã bật nút Chế độ nhẹ: giấy ẩn hạt, kim loại bỏ vân phay và neon rút gọn thành một viền sáng mảnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Phần rê chuột và khối <code>prefers-reduced-motion</code> mình cho sẵn, bạn chỉ cần chép. Bạn tự điền màu OKLCH dải rộng cho <code>--neon-glow</code> trong <code>@supports</code>. Sau đó ẩn <code>.paper::after</code> bằng <code>display</code> trong <code>.bench.lite</code>, rồi thu gọn <code>box-shadow</code> khung ống và <code>text-shadow</code> chữ về một viền mảnh.</p>
+<pre><code>.swatch {
+  transition: transform 180ms ease;
+}
+
+.swatch:hover {
+  transform: translateY(-3px);
+}
+
+@supports (color: oklch(0 0 0)) {
+  .neon {
+    --neon-glow: ___;
+  }
+}
+
+.bench.lite .paper::after {
+  display: ___;
+}
+
+.bench.lite .metal {
+  background-image: linear-gradient(
+    125deg,
+    var(--metal-dark) 0%,
+    var(--metal-mid) 50%,
+    var(--metal-dark) 100%
+  );
+}
+
+.bench.lite .neon-tube {
+  box-shadow: 0 0 ___ var(--neon-glow);
+}
+
+.bench.lite .neon-sign {
+  text-shadow: 0 0 ___ var(--neon-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch {
+    transition: none;
+  }
+
+  .swatch:hover {
+    transform: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.2 và 5.6:</strong> <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a> đo lý do <code>transform</code> tránh vẽ lại bóng, còn <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a> dạy tôn trọng <code>prefers-reduced-motion</code>.</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm nút Chế độ nhẹ thì hạt giấy biến mất và quầng neon co thành một viền sáng mảnh mà ba thẻ vẫn khác nhau; rê chuột vào thẻ thấy nhấc êm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao mình khai báo mã hex ở <code>:root</code> rồi mới gán màu OKLCH bên trong <code>@supports</code> thay vì viết thẳng OKLCH từ đầu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ cùng độ sáng và sắc cam đỏ với mã hex nhưng đẩy độ rực vượt ngoài sRGB trong khối nâng cấp. Khi bật bản nhẹ, loại hẳn lớp hạt khỏi luồng vẽ và co hai bóng neon về một độ loang mảnh như nhau.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>oklch(0.68 0.25 34)</code>, <code>none</code>, <code>6px</code> và <code>6px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>.swatch {
+  transition: transform 180ms ease;
+}
+
+.swatch:hover {
+  transform: translateY(-3px);
+}
+
+@supports (color: oklch(0 0 0)) {
+  .neon {
+    --neon-glow: oklch(0.68 0.25 34);
+  }
+}
+
+.bench.lite .paper::after {
+  display: none;
+}
+
+.bench.lite .metal {
+  background-image: linear-gradient(
+    125deg,
+    var(--metal-dark) 0%,
+    var(--metal-mid) 50%,
+    var(--metal-dark) 100%
+  );
+}
+
+.bench.lite .neon-tube {
+  box-shadow: 0 0 6px var(--neon-glow);
+}
+
+.bench.lite .neon-sign {
+  text-shadow: 0 0 6px var(--neon-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch {
+    transition: none;
+  }
+
+  .swatch:hover {
+    transform: none;
+  }
+}</code></pre>
+<p>Mã hex chạy mọi trình duyệt, trình duyệt mới nâng sang OKLCH qua <code>@supports</code>, còn <code>.bench.lite</code> hạ tải hạt và bóng.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transition</code> thành <code>all 180ms ease</code> rồi thêm <code>box-shadow: 0 20px 44px var(--paper-shadow)</code> vào <code>.paper:hover</code>. Bật Paint flashing rồi rê vào và rê ra thẻ giấy: thẻ chớp xanh suốt nhịp chuyển cảnh. Xem xong trả lại <code>transform</code>, xoá luật <code>.paper:hover</code> rồi rê lại để thấy hết chớp xanh.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng 3.6 để kéo thử thông số</span>
+    <span class="lc-sub">Kéo hạt giấy, dải sáng nhôm, quầng neon và xem đúng các dòng CSS đang đổi</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-3-6-vat-lieu.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ mình so ba câu đoán đầu bài nhé. Bóng giấy loang 28px so với 16px của nhôm (gần gấp đôi) và góc giấy là 6px. Dải sáng nhôm rộng 18 phần trăm đường chuyển màu (từ 38 tới 56 phần trăm); hướng chuyển màu là 125 độ nên vệt sáng vuông góc với hướng đó, dốc khoảng 55 độ so với phương ngang. Hạt giấy ở 9 phần trăm (<code>0.09</code>), còn lõi neon đạt 17,15 lần tương phản trên hộp đen.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Giấy</td><td>Bo <code>6px</code>, hạt <code>0.09</code>, bóng <code>28px</code></td><td>Góc gọn, hạt nhẹ hơn bộ lọc sống và bóng hai tầng mềm.</td></tr>
+    <tr><td>Nhôm phay</td><td><code>125deg</code>, <code>38–47–56%</code>, <code>inset 1px</code></td><td>Dải sáng 18 phần trăm đường chuyển màu cùng mép vát đọc ra kim loại.</td></tr>
+    <tr><td>Biển neon</td><td>Lõi <code>#fff5ef</code>, góc <code>16 / 1 / 10 / 5px</code></td><td>Lõi đạt 17,15 lần tương phản, góc đồng tâm tránh khe phình 14,56px.</td></tr>
+    <tr><td>Dự phòng</td><td><code>.bench.lite</code>, <code>@supports</code></td><td>Hạ tải máy yếu và giữ sRGB an toàn cho trình duyệt cũ.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Chữ chính trên giấy nền sáng: 15,26 lần, đạt AAA
+Chữ phụ trên giấy nền sáng: 6,79 lần, đạt AA
+Chữ chính trên giấy nền tối: 12,10 lần, đạt AAA
+Chữ chính trên nhôm phay nền sáng (vùng tối nhất): 9,53 lần, đạt AAA
+Chữ phụ trên nhôm phay nền sáng (vùng tối nhất): 5,14 lần, đạt AA
+Chữ chính trên kim loại nền tối (vùng dải sáng): 6,64 lần, đạt AA
+Chữ phụ trên kim loại nền tối (vùng dải sáng): 5,35 lần, đạt AA
+Lõi chữ neon trên hộp đen mờ: 17,15 lần, đạt AAA
+Chữ mô tả trên hộp đen mờ: 15,10 lần, đạt AAA
+Độ sáng tương đối của lõi neon: 0,93
+Góc neon đồng tâm (ngoài 16, viền 1, đệm 10, trong 5): khe ở góc chéo là 10,00 px, bằng khe ở cạnh
+Nếu để góc trong bằng góc ngoài (16): khe ở góc chéo tính từ mép trong của viền phình thành 14,56 px</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc mục 2 trang mô phỏng) và tìm 7 lỗi trong 5 phút trước khi xem đáp án.</p>
+<details><summary>Mở sau khi đã tìm: đáp án 7 lỗi</summary>
+<ol>
+  <li>Giấy dùng bóng đen loang 6px và bo 22px, mất dáng bìa cắt.</li>
+  <li>Hạt trên chữ giấy rõ 0,45 và thiếu <code>pointer-events: none</code>.</li>
+  <li>Kim loại trải sáng 0 tới 100 phần trăm và thiếu mép vát.</li>
+  <li>Mô tả trên kim loại dưới AA và dùng lề âm sát mép.</li>
+  <li>Khung neon bo 18px bằng vỏ ngoài qua đệm 12px nên góc phình to.</li>
+  <li>Tiêu đề neon dùng cam đậm thiếu lõi trắng và chỉ một bóng nhoè.</li>
+  <li>Nút Chế độ nhẹ cao 24px, xoá focus và bấm không hạ hiệu ứng.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và so từng điểm ảnh</h3>
+<p>Mở mục 3 của <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán HTML thân bài và CSS của bạn để máy đo 8 tiêu chí, kéo thanh chồng hình rồi sau cùng mới mở <a href="/tai-lieu/ttg/ttg-3-6-vat-lieu/loi-giai.html" target="_blank" rel="noopener">lời giải hoàn chỉnh</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Bài làm chính (30–45 phút, tự tay làm không dùng AI)</strong></p>
+<p>Đổi bộ ba thẻ sang sự kiện hư cấu của bạn với ít nhất ba quyết định khác mẫu mà vẫn qua máy chấm. Giữ các lớp <code>.bench</code>, <code>.paper</code>, <code>.metal</code>, <code>.neon</code>, <code>.neon-tube</code>, <code>.neon-sign</code>, <code>.desc</code> và <code>.bench.lite</code>. Máy chấm cho bạn biết tiêu chí nào chưa đạt.</p>
+<details><summary>Khoảng đạt và ví dụ đổi</summary>
+<p><strong>Khoảng đạt của máy chấm:</strong> Thẻ giấy cần bo 2–12px, có viền <code>inset</code> và bóng ngoài 14–44px, còn lớp hạt giữ độ rõ 0,03–0,20 kèm <code>pointer-events: none</code> và <code>mix-blend-mode</code> trong <code>@supports</code>. Thẻ kim loại cần từ bốn mốc màu với dải sáng tối đa 32 phần trăm, hai viền <code>inset</code> và bóng ngoài. Biển neon cần lõi sáng từ 0,75, ít nhất hai bóng chữ (loang từ 16px) và hai bóng khung có <code>inset</code>, với góc trong lệch tối đa 2px so với góc ngoài trừ viền và đệm (ngoài từ 8px, đệm từ 6px). Mô tả ba thẻ đạt từ 4,5 lần, rê chuột chỉ động <code>transform</code> kèm <code>prefers-reduced-motion</code>, có OKLCH trong <code>@supports</code> và <code>.bench.lite</code> ẩn hạt, rút gọn quầng.</p>
+<p><strong>Ví dụ đổi chắc chắn đạt:</strong> Bạn thu gọn góc giấy xuống <code>4px</code> để thẻ sắc cạnh hơn. Thẻ kim loại đổi sang đồng thau phay góc 135 độ với màu <code>#b59d6d</code>, <code>#d4be8e</code>, <code>#f5e8c4</code> cùng chữ <code>--metal-ink: #20180c</code> và <code>--metal-muted: #2f2614</code> (đổi thêm khối nền tối nếu giữ đồng thau ở hai nền). Biển neon chuyển sang xanh ngọc bằng <code>--neon-core: #f0fffe</code>, <code>--neon-glow: #18d8c4</code>, <code>oklch(0.80 0.18 182)</code>, <code>--neon-deep: rgba(12, 168, 152, 0.55)</code> và <code>--neon-spill: rgba(24, 216, 196, 0.18)</code>, đặt góc ngoài 18px, viền 1px, đệm 10px và góc trong 7px.</p>
+</details>
+<p><strong>Đạt khi:</strong> đẹp ở 390px và 1280px trên hai nền, đạt 8 trên 8 tiêu chí và có <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> nêu ba thay đổi bạn tự quyết.</li>
+  <li><strong>Vì sao:</strong> giải thích theo ánh sáng, tương phản hoặc chất liệu.</li>
+  <li><strong>Bỏ gì:</strong> ghi một hiệu ứng bạn thử rồi gỡ.</li>
+</ol>
+<p><em>Ví dụ:</em> 1. Mình đổi nhôm sang đồng thau, neon sang xanh ngọc và góc giấy 4px. 2. Đồng thau hợp giấy ấm, còn lõi gần trắng giữ rõ chữ trên hộp đen. 3. Mình thử nhấp nháy <code>text-shadow</code> rồi bỏ vì vẽ lại liên tục.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Dựng giấy, kim loại hay neon bằng CSS thuần thì bạn theo nguyên tắc nào và xử lý máy yếu ra sao?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mình hỏi ba câu trước: sáng từ đâu, nhám hay bóng, mép ra sao. Giấy dùng hạt lặp nhẹ và bóng hai tầng; kim loại dùng dải sáng hẹp và mép vát; neon giữ lõi gần trắng trên nền tối. Vì bóng rộng tốn vẽ lại, mình giữ chúng tĩnh, chỉ động <code>transform</code>, bọc nâng cấp trong <code>@supports</code>, gắn chế độ nhẹ và kiểm Paint flashing khi rê chuột."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I ask where light hits, matte or specular, and how the edge reacts. Paper uses subtle grain and soft shadows, metal needs a narrow highlight band and bevel, and neon needs a near-white core on dark backing. I keep blurs static, animate only <code>transform</code>, guard upgrades with <code>@supports</code>, and ship a lightweight mode."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">specular highlight</span><span class="v">vệt phản quang sắc: dải sáng hẹp đặc trưng của kim loại.</span></div>
+  <div class="kv"><span class="k">diffuse shadow</span><span class="v">bóng tản mềm: lớp bóng loang rộng do ánh sáng khuếch tán.</span></div>
+  <div class="kv"><span class="k">bevel</span><span class="v">mép vát: viền trong sáng trên tối dưới tạo cạnh cắt dày.</span></div>
+  <div class="kv"><span class="k">@supports</span><span class="v">truy vấn tính năng: chỉ bật CSS nâng cao khi trình duyệt hỗ trợ.</span></div>
+  <div class="kv"><span class="k">repaint cost</span><span class="v">giá vẽ lại: công sức tô lại bóng, bộ lọc hay lớp hoà trộn.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Hỏi ba câu trước khi gõ CSS: sáng từ đâu, nhám hay bóng, và mép cắt ra sao.</li>
+  <li>Giấy cần hạt nhẹ và bóng mềm; kim loại cần dải sáng hẹp và mép vát; neon cần lõi gần trắng trên hộp đen.</li>
+  <li>Chỉ động <code>transform</code>, giữ sRGB dự phòng trước <code>@supports</code> và gắn chế độ nhẹ cho máy yếu.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@supports" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: @supports</span><span class="lc-sub">developer.mozilla.org · Kiểm tra hỗ trợ tính năng CSS trước khi nâng cấp</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: mix-blend-mode</span><span class="lc-sub">developer.mozilla.org · Cách lớp phủ hoà trộn màu với bề mặt dưới</span></span>
+</a>

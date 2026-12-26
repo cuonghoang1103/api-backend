@@ -1,0 +1,664 @@
+<span class="eyebrow">Chương 4 · Bài 4.4</span>
+<h2>Phản hồi nhỏ khi chạm</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng xong một thẻ đọc sách có nút lún tức thì, công tắc trượt êm, dấu tích tự vẽ nét và nút thích nảy nhẹ. Bạn cũng biết tránh dính rê chuột trên điện thoại và giải thích rõ từng lựa chọn khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Hãy mở <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/mau.html" target="_blank" rel="noopener">bản mẫu</a>, bấm thử từng điều khiển rồi nhấn <strong>Chạy lại</strong>. Đừng mở DevTools vội; bạn ghi nhanh ba dự đoán để cuối bài so:</p>
+<ol>
+  <li>Khi nhấn giữ nút <strong>Lưu vào kệ đọc</strong>, nút hạ xuống mấy điểm ảnh, và lúc tim phình to nhất thì lớn hơn cỡ gốc bao nhiêu phần trăm?</li>
+  <li>Hãy xếp ba chuyển động sau từ ngắn tới dài: dấu tích vẽ xong, công tắc trượt hết rãnh và vòng gợn quanh tim tan hết.</li>
+  <li>Rê chuột chậm lên dòng <strong>Đọc hết phần mở đầu</strong> xem chỗ nào con trỏ thành bàn tay. Bạn đoán mỗi vùng bấm cao tối thiểu bao nhiêu điểm ảnh?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Cảm giác bấm sướng tay đến từ năm lớp nhỏ xếp chồng lên nhau:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Nút lún</span><span class="lz-d">Báo ngay cú bấm đã ăn mà không đẩy các nút xung quanh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Công tắc</span><span class="lz-d">Cục tròn trượt dọc rãnh, giãn nhẹ khi giữ và đổi màu nền.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Dấu tích</span><span class="lz-d">Ô vuông nhún nhẹ còn dấu tích kéo thành nét liền.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Tim và gợn</span><span class="lz-d">Tim nảy kèm vòng mờ dần, nút lưu loang gợn tại điểm chạm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Cảm ứng</span><span class="lz-d">Nới vùng chạm, chặn dính rê chuột và dừng động khi cần.</span></div>
+</div>
+<p>Giờ bạn lưu <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Bên trong có màu sáng tối, khung thẻ, hình SVG và dải minh hoạ; bạn gõ vào <code>/* Your code starts here */</code> và <code>/* Your script starts here */</code>. Cần ôn cú pháp thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">bài chuyển cảnh và hoạt hình</a>.</p>
+
+<h3>Bước 1: Phản hồi lún nhanh dưới ngưỡng tức thì</h3>
+<p>Nút phản hồi trễ một nhịp khiến tay thấy như bị kẹt. Kinh nghiệm tương tác lấy mốc dưới 100 ms làm ngưỡng tức thì, giống một phím cơ: ngón tay đè xuống là phím nhún ngay, thả ra thì bật êm trở lại.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-1.webp" width="920" height="690" loading="lazy" alt="Thẻ đọc sách đã có nút Lưu vào kệ đọc kèm dải năm khung hình nút lún xuống và mũi tên chỉ hướng"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.btn-save</code>, điền hai thời lượng <code>transition</code>. Trên <code>.btn-save:active</code>, điền <code>translateY</code> và <code>scale</code> để nút lún nhẹ, rồi rút ngắn <code>transition-duration</code> lúc nhấn.</p>
+<pre><code>.btn-save {
+  transition: transform ___ cubic-bezier(0.2, 0.8, 0.2, 1), background-color ___ ease;
+}
+
+.btn-save:active {
+  transform: translateY(___) scale(___);
+  background-color: var(--accent-press);
+  transition-duration: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> giữ nút <strong>Lưu vào kệ đọc</strong> thấy nút lún và tối màu ngay mà các nút cạnh không rung, thả ra thì bật về êm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi ngón tay chạm nút, nút nên đáp liền hay đợi một nhịp? Pha thả ra có cần gấp bằng pha nhấn xuống không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Pha nhấn nằm dưới ngưỡng tức thì, pha thả và đổi màu dịu hơn chút. Độ lún dịch dọc rất khẽ và co sát cỡ gốc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>180ms</code>, <code>140ms</code> trên <code>.btn-save</code>; điền <code>1px</code>, <code>0.97</code> và <code>80ms</code> trên <code>.btn-save:active</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>  .btn-save {
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 140ms ease;
+  }
+
+  .btn-save:active {
+    transform: translateY(1px) scale(0.97); /* subtle physical press without shifting layout */
+    background-color: var(--accent-press);
+    transition-duration: 80ms; /* stays under 100 ms so the press feels instant */
+  }</code></pre>
+<p>Nhấn 80 ms ăn ngay dưới ngưỡng 100 ms, còn thả 180 ms giúp nút bật về êm ái.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transition-duration</code> lúc <code>:active</code> lên <code>1500ms</code> rồi bấm nhanh. Khi bạn nhấc tay thì nút mới lún khoảng một phần tư, thấy rất lì. Xem xong trả lại số cũ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết <code>transition: all</code> hoặc đổi <code>padding</code> khi nhấn.</strong> Đổi <code>padding</code> làm hàng nút giật theo; hãy luôn dùng <code>transform</code> (xem thêm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">bài thuộc tính rẻ và đắt</a>).</p></div>
+
+<h3>Bước 2: Công tắc gạt mượt và giãn nhẹ khi giữ</h3>
+<p>Công tắc tốt giống chốt gỗ trên khung cửa sổ: ngón cái đẩy là chốt trượt liền dọc rãnh chứ không nhảy bụp. Khi còn giữ tay, cục tròn giãn nhẹ một chút trước khi bật sang đầu kia.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-2.webp" width="920" height="690" loading="lazy" alt="Công tắc nhắc đọc chuyển sang màu xanh đậm, cục tròn nằm gọn bên phải và dải chuyển động hiện năm vòng tròn trượt ngang"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Xem cỡ, viền và đệm của <code>.sw-track</code> cùng <code>.sw-knob</code> trong tệp bắt đầu. Điền thời lượng trượt trên <code>.sw-knob</code>, đổi <code>background-color</code> và <code>translateX</code> khi <code>:checked</code>, rồi nới <code>width</code> và chỉnh <code>translateX</code> khi giữ <code>:active</code>.</p>
+<pre><code>.sw-track {
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.sw-knob {
+  transition: transform ___ cubic-bezier(0.34, 1.35, 0.64, 1), width 120ms ease;
+}
+
+.sw-input:checked + .sw-track {
+  background-color: ___;
+}
+
+.sw-input:checked + .sw-track .sw-knob {
+  transform: translateX(___);
+}
+
+.sw-wrap:active .sw-knob {
+  width: ___;
+}
+
+.sw-wrap:active .sw-input:checked + .sw-track .sw-knob {
+  transform: translateX(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> công tắc đang bật đổi rãnh sang xanh đậm, cục tròn nằm bên phải với khe hở hai đầu đều nhau; giữ tay thấy cục tròn giãn mà khe phải không mất.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với <code>box-sizing: border-box</code>, sau khi trừ viền và đệm hai đầu của rãnh thì lòng rãnh còn bao nhiêu điểm ảnh, và cục tròn đi thêm bao nhiêu để chạm đúng mép đệm phải?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trừ cả viền lẫn đệm ở hai bên khỏi bề rộng rãnh để ra lòng rãnh thật, rồi trừ tiếp bề rộng cục tròn lúc nghỉ và lúc giãn. Giữ nhịp trượt đủ êm mà không phải chờ, còn nền rãnh bật dùng biến màu nhấn có sẵn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>220ms</code>, <code>var(--accent)</code>, <code>18px</code>, <code>26px</code> và <code>14px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>  .sw-track {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .sw-knob {
+    transition: transform 220ms cubic-bezier(0.34, 1.35, 0.64, 1), width 120ms ease;
+  }
+
+  .sw-input:checked + .sw-track {
+    background-color: var(--accent);
+  }
+
+  .sw-input:checked + .sw-track .sw-knob {
+    transform: translateX(18px); /* 48px track - 2px border - 6px padding - 22px knob */
+  }
+
+  .sw-wrap:active .sw-knob {
+    width: 26px; /* expands 4px under finger pressure */
+  }
+
+  .sw-wrap:active .sw-input:checked + .sw-track .sw-knob {
+    transform: translateX(14px); /* keeps right edge pinned inside the 3px padding */
+  }</code></pre>
+<p>Rãnh 48 px trừ 2 px viền và 6 px đệm còn lòng rãnh 40 px, nên cục 22 px trượt đúng 18 px và khi giãn thành 26 px thì lùi về 14 px.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá luật cuối rồi giữ công tắc lúc đang bật. Cục tròn giãn ra chạm mép ngoài của rãnh, mất hẳn khe hở bên phải. Xem xong khôi phục lại.</p>
+
+<h3>Bước 3: Dấu tích SVG tự vẽ thành nét liền</h3>
+<p>Vẽ dấu tích chạy từ đuôi ngắn sang đuôi dài giống một nét bút mực kéo trên giấy. Trong SVG, ta đặt <code>stroke-dasharray</code> và <code>stroke-dashoffset</code> lớn hơn chiều dài thật để nét giấu khuất, rồi kéo độ lệch về đáy khi chọn.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-3.webp" width="920" height="690" loading="lazy" alt="Mục kiểm đầu tiên hiện nền xanh và dấu tích trắng rõ nét, kèm năm khung hình dấu tích vẽ dần ở dải chuyển động"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đường <code>.ck-tick</code> dài khoảng 16,3 đơn vị. Bạn điền <code>stroke-dasharray</code>, <code>stroke-dashoffset</code> lúc tắt, thời lượng <code>transition</code> và độ lệch lúc bật <code>:checked</code>.</p>
+<pre><code>@keyframes box-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ck-box {
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.ck-tick {
+  stroke-dasharray: ___;
+  stroke-dashoffset: ___;
+  transition: stroke-dashoffset ___ cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ck-input:checked + .ck-box {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  animation: box-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ck-input:checked + .ck-box .ck-tick {
+  stroke-dashoffset: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 6.2 và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">bài chuyển cảnh và hoạt hình</a>:</strong> <code>&lt;path d="M … L …"&gt;</code> cùng <code>viewBox</code> dựng đường dấu tích; <code>@keyframes</code> khai báo các mốc biến đổi để ô nhún nhẹ khi chọn.</p></div>
+<p><strong>Đúng rồi khi:</strong> dòng kiểm đầu hiện nền xanh và dấu tích trắng thay vì ô trống ở Bước 2; bấm dòng hai thấy nét vẽ liền từ trái sang phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu một nét dài hơn dấu tích bị đẩy lùi ra ngoài đường vẽ, mắt có thấy nét nào không? Muốn nét hiện trọn trở lại thì độ lệch đi về đâu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn một số nguyên ngay trên chiều dài đường gấp khúc cho cả độ dài nét và độ lệch đầu, rồi kéo độ lệch về mức đáy khi bật. Giữ thời lượng vẽ gọn để mắt thấy rõ nét kéo mà không bị rề rà.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>18</code>, <code>18</code>, <code>180ms</code> và <code>0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>  @keyframes box-pop {
+    0% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .ck-box {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ck-tick {
+    stroke-dasharray: 18; /* slightly longer than exact path length 16.29 */
+    stroke-dashoffset: 18;
+    transition: stroke-dashoffset 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ck-input:checked + .ck-box {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    animation: box-pop 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ck-input:checked + .ck-box .ck-tick {
+    stroke-dashoffset: 0;
+  }</code></pre>
+<p>Đường nét dài 16,29 nên số 18 giấu sạch nét khi tắt, và nét vẽ xong sớm hơn thời lượng một chút.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>stroke-dasharray</code> thành <code>5</code>. Dấu tích đứt thành hai đoạn rời. Xem xong trả lại số bạn đã điền.</p>
+
+<h3>Bước 4: Nút thích nảy tim và vòng gợn lan ra</h3>
+<p>Bấm thích mang cảm xúc nên có thể nảy rõ hơn công tắc, giống giọt nước rơi xuống mặt tách trà: tâm điểm bật vượt lên rồi đứng yên, còn một vòng gợn mảnh lan rộng rồi tan hẳn.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-4.webp" width="920" height="690" loading="lazy" alt="Cả bốn ô trên dải chuyển động đã hiện đủ vệt hình, trong đó ô Nút thích có năm hình tim nảy kèm vòng gợn mở rộng"></p>
+<p><strong>Bạn thử trước</strong> chừng 9 phút. Trong <code>@keyframes heart-pop</code>, điền hai tỉ lệ <code>scale</code> ở mốc 35% và 65%. Dưới <code>.is-liked</code>, điền thời lượng <code>animation</code> cho tim và vòng, rồi mở mục kịch bản cho sẵn bên dưới để chép vào <code>/* Your script starts here */</code>.</p>
+<pre><code>@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(___);
+  }
+  65% {
+    transform: scale(___);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ring-burst {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple-out {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.btn-like {
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.btn-like:active {
+  transform: scale(0.96);
+  transition-duration: 80ms;
+}
+
+.btn-like.is-liked {
+  border-color: var(--like);
+  background-color: var(--like-tint);
+  color: var(--like);
+}
+
+.btn-like.is-liked .heart-ico {
+  fill: var(--like);
+  stroke: var(--like);
+  animation: heart-pop ___ cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-like.is-liked .like-ring {
+  animation: ring-burst ___ cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  animation: ripple-out 420ms ease-out forwards;
+}</code></pre>
+<details><summary>Đoạn kịch bản cho sẵn, mở để chép</summary>
+<pre class="cho-san"><code>const likeBtn = document.getElementById('like-btn');
+const likeCount = document.getElementById('like-count');
+const saveBtn = document.getElementById('save-btn');
+const saveLabel = saveBtn ? saveBtn.querySelector('.save-label') : null;
+const rippleTimers = new Set();
+
+const clearRipples = () => {
+  rippleTimers.forEach((id) => clearTimeout(id));
+  rippleTimers.clear();
+  document.querySelectorAll('.ripple').forEach((el) => el.remove());
+};
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearRipples();
+});
+window.addEventListener('pagehide', clearRipples);
+
+if (likeBtn && likeCount) {
+  likeBtn.addEventListener('click', () => {
+    const next = likeBtn.getAttribute('aria-pressed') !== 'true';
+    likeBtn.setAttribute('aria-pressed', String(next));
+    likeBtn.classList.toggle('is-liked', next);
+    likeCount.textContent = String(next ? 129 : 128);
+  });
+}
+
+if (saveBtn) {
+  saveBtn.addEventListener('pointerdown', (e) => {
+    const rect = saveBtn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.4;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const dot = document.createElement('span');
+    dot.className = 'ripple';
+    dot.style.width = size + 'px';
+    dot.style.height = size + 'px';
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+    saveBtn.appendChild(dot);
+    const tid = setTimeout(() => { dot.remove(); rippleTimers.delete(tid); }, 500);
+    rippleTimers.add(tid);
+    dot.addEventListener('animationend', () => { clearTimeout(tid); rippleTimers.delete(tid); dot.remove(); }, { once: true });
+  });
+
+  saveBtn.addEventListener('click', () => {
+    const saved = saveBtn.getAttribute('aria-pressed') !== 'true';
+    saveBtn.setAttribute('aria-pressed', String(saved));
+    if (saveLabel) saveLabel.textContent = saved ? 'Đã lưu vào kệ' : 'Lưu vào kệ đọc';
+  });
+}</code></pre>
+</details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3 và <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">bài DOM và sự kiện</a>:</strong> <code>translate(-50%, -50%)</code> căn tâm gợn vào điểm chạm. <code>currentColor</code> mượn màu chữ, còn <code>pointer-events: none</code> cho cú bấm xuyên qua gợn. <code>aria-pressed</code> báo trạng thái cho trình đọc màn hình. Kịch bản dùng <code>pointerdown</code>, <code>getBoundingClientRect</code>, <code>setTimeout</code> và <code>visibilitychange</code> là phần cho sẵn, bạn sẽ học kỹ ở bài DOM và sự kiện.</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm nút tim thấy tim tô đỏ, nảy kèm vòng tan hết và số lên 129; bấm nút lưu thấy chữ đổi và gợn nở tại điểm chạm rồi tự biến mất.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để nhịp nảy trông đàn hồi thay vì cứng đơ, tim nên dừng thẳng ở cỡ gốc sau khi phình to hay nhún nhỏ lại một chút trước khi đứng yên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đỉnh tim phóng vừa đủ vui mắt mà vẫn giữ khe rõ với số đếm bên cạnh, rồi thu nhẹ xuống dưới cỡ gốc một chút trước khi về 1. Chọn hai thời lượng đủ thoáng để mắt đọc rõ cả nhịp nảy lẫn quầng sáng tan hết.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>1.28</code>, <code>0.92</code>, <code>320ms</code> và <code>380ms</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>  @keyframes heart-pop {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.28);
+    }
+    65% {
+      transform: scale(0.92);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ring-burst {
+    0% {
+      transform: scale(0.4);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ripple-out {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0.32;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+  }
+
+  .btn-like {
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 140ms ease;
+  }
+
+  .btn-like:active {
+    transform: scale(0.96);
+    transition-duration: 80ms;
+  }
+
+  .btn-like.is-liked {
+    border-color: var(--like);
+    background-color: var(--like-tint);
+    color: var(--like);
+  }
+
+  .btn-like.is-liked .heart-ico {
+    fill: var(--like);
+    stroke: var(--like);
+    animation: heart-pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-like.is-liked .like-ring {
+    animation: ring-burst 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    pointer-events: none;
+    animation: ripple-out 420ms ease-out forwards;
+  }</code></pre>
+<pre><code>  const likeBtn = document.getElementById('like-btn');
+  const likeCount = document.getElementById('like-count');
+  const saveBtn = document.getElementById('save-btn');
+  const saveLabel = saveBtn ? saveBtn.querySelector('.save-label') : null;
+  const rippleTimers = new Set();
+
+  const clearRipples = () => {
+    rippleTimers.forEach((id) => clearTimeout(id));
+    rippleTimers.clear();
+    document.querySelectorAll('.ripple').forEach((el) => el.remove());
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearRipples();
+  });
+  window.addEventListener('pagehide', clearRipples);
+
+  if (likeBtn && likeCount) {
+    likeBtn.addEventListener('click', () => {
+      const next = likeBtn.getAttribute('aria-pressed') !== 'true';
+      likeBtn.setAttribute('aria-pressed', String(next));
+      likeBtn.classList.toggle('is-liked', next);
+      likeCount.textContent = String(next ? 129 : 128);
+    });
+  }
+
+  if (saveBtn) {
+    saveBtn.addEventListener('pointerdown', (e) => {
+      const rect = saveBtn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.4;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const dot = document.createElement('span');
+      dot.className = 'ripple';
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+      saveBtn.appendChild(dot);
+      const tid = setTimeout(() => { dot.remove(); rippleTimers.delete(tid); }, 500);
+      rippleTimers.add(tid);
+      dot.addEventListener('animationend', () => { clearTimeout(tid); rippleTimers.delete(tid); dot.remove(); }, { once: true });
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const saved = saveBtn.getAttribute('aria-pressed') !== 'true';
+      saveBtn.setAttribute('aria-pressed', String(saved));
+      if (saveLabel) saveLabel.textContent = saved ? 'Đã lưu vào kệ' : 'Lưu vào kệ đọc';
+    });
+  }</code></pre>
+<p>Mọi bộ hẹn giờ và thẻ gợn đều tự dọn khi chạy xong, khi ẩn tab hoặc khi rời trang.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tăng khung <code>35%</code> của <code>heart-pop</code> lên <code>1.9</code>. Tim phình gần gấp đôi, khe tới số 129 hẹp đi hơn một nửa. Xem xong trả lại số bạn đã điền.</p>
+
+<h3>Bước 5: Cảm ứng không có rê chuột</h3>
+<p>Con trỏ chuột giống đầu bút lướt trên trang giấy trước khi chạm xuống, còn ngón tay trên điện thoại đáp thẳng vào mặt kính. Vì thế màn hình cảm ứng cần vùng chạm rộng vừa ngón tay và không được để màu rê dính lại sau khi nhấc tay.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/buoc-5.webp" width="920" height="720" loading="lazy" alt="Bản hoàn chỉnh với các hàng kiểm và nút bấm cao thoáng cho ngón tay, giống đúng bản mẫu"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Tăng <code>min-height</code> cho năm vùng bấm để vừa đầu ngón tay. Sau đó điền điều kiện cho truy vấn <code>@media</code> để các luật <code>:hover</code> chỉ chạy trên thiết bị có rê chuột.</p>
+<pre><code>.btn-save,
+.btn-like,
+.btn-ghost,
+.sw-wrap,
+.ck-item {
+  min-height: ___;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: ___) and (pointer: fine) {
+  .btn-save:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .btn-like:hover {
+    border-color: var(--like);
+    color: var(--like);
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--surface-soft);
+    color: var(--ink);
+  }
+
+  .sw-wrap:hover .sw-track {
+    border-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-save,
+  .btn-like,
+  .sw-track,
+  .sw-knob,
+  .ck-box,
+  .ck-tick {
+    transition-duration: 0.01ms;
+  }
+
+  .btn-like.is-liked .heart-ico,
+  .btn-like.is-liked .like-ring,
+  .ck-input:checked + .ck-box {
+    animation: none;
+  }
+
+  .ripple {
+    display: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.7 và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">bài điều tiết theo máy</a>:</strong> <code>touch-action: manipulation</code> bỏ trễ phóng to khi chạm nhanh hai lần. <code>-webkit-tap-highlight-color: transparent</code> ẩn vệt phủ chạm mặc định trên điện thoại. Khối <code>prefers-reduced-motion: reduce</code> tắt hoạt hình khi người dùng chọn giảm chuyển động nhưng vẫn đổi màu ngay.</p></div>
+<p><strong>Đúng rồi khi:</strong> hàng kiểm và nút cao thoáng hơn Bước 4. Rê chuột làm nút lưu tối nhẹ và viền tim đỏ, còn chạm tim hai lần trong giả lập cảm ứng thì viền về màu xám.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao <code>:hover</code> trần hay dính lại trên điện thoại sau khi nhấc tay? Trình duyệt di động dựa vào điều kiện phần cứng nào để biết thiết bị có thật sự rê chuột được không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng chiều cao tối thiểu theo chuẩn đầu ngón tay cho năm vùng bấm. Truy vấn media kiểm tra xem con trỏ chính của thiết bị có thật sự rê chuột được không.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>44px</code> và <code>hover</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>  .btn-save,
+  .btn-like,
+  .btn-ghost,
+  .sw-wrap,
+  .ck-item {
+    min-height: 44px;
+    touch-action: manipulation; /* removes double-tap zoom delay */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-save:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-like:hover {
+      border-color: var(--like);
+      color: var(--like);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .sw-wrap:hover .sw-track {
+      border-color: var(--accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-save,
+    .btn-like,
+    .sw-track,
+    .sw-knob,
+    .ck-box,
+    .ck-tick {
+      transition-duration: 0.01ms;
+    }
+
+    .btn-like.is-liked .heart-ico,
+    .btn-like.is-liked .like-ring,
+    .ck-input:checked + .ck-box {
+      animation: none;
+    }
+
+    .ripple {
+      display: none;
+    }
+  }</code></pre>
+<p>Gộp <code>hover: hover</code> và <code>pointer: fine</code> giúp điện thoại không bao giờ dính màu rê sau khi thả tay.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> gỡ tạm lớp vỏ <code>@media</code> quanh các luật <code>:hover</code> (cả dòng mở lẫn dấu <code>}</code> đóng khối), rồi chạm nút thích hai lần trong giả lập điện thoại. Viền đỏ dính lại sau khi thả tay. Xem xong bọc lại như cũ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: xoá vòng <code>:focus-visible</code> bằng <code>outline: none</code>.</strong> Người dùng phím Tab sẽ mất dấu vị trí; giữ <code>:focus-visible</code> như tệp bắt đầu (xem thêm <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y" target="_blank" rel="noopener">bài vùng bấm và focus</a>).</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng kéo thử thông số và tự chấm</a></span>
+    <span class="lc-sub">Kéo sáu thanh thời lượng, thử dính rê cảm ứng, tìm bảy lỗi và chạy máy chấm.</span>
+  </span>
+</div>
+<p>Đối chiếu ba câu đoán đầu bài với số đo thật:</p>
+<ol>
+  <li><strong>Đoán 1:</strong> nút lưu hạ 1 px, còn đỉnh tim lớn hơn 28 % so với cỡ gốc.</li>
+  <li><strong>Đoán 2:</strong> từ ngắn tới dài là dấu tích 180 ms, công tắc 220 ms và vòng gợn 380 ms.</li>
+  <li><strong>Đoán 3:</strong> mỗi vùng chạm cao tối thiểu 44 px.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nút lưu</td><td><code>80ms</code> nhấn, <code>180ms</code> thả, <code>scale(0.97)</code></td><td>Nhấn dưới 100 ms để thấy tức thì, thả chậm hơn cho êm.</td></tr>
+    <tr><td>Công tắc</td><td><code>220ms</code>, <code>18px</code> (giữ <code>14px</code>)</td><td>Lòng rãnh 40 px trừ cục 22 px ra 18 px, đủ trượt êm không chờ.</td></tr>
+    <tr><td>Dấu tích SVG</td><td><code>180ms</code>, <code>dasharray: 18</code></td><td>Nét thật dài 16,29 nên 18 giấu sạch nét lúc tắt.</td></tr>
+    <tr><td>Tim và vòng</td><td><code>320ms</code> (<code>1,28</code>), vòng <code>380ms</code></td><td>Vừa vui mắt không đè số 129, vòng tan sau tim 60 ms.</td></tr>
+    <tr><td>Vùng chạm</td><td><code>44px</code></td><td>Vừa đầu ngón tay trên điện thoại, giảm bấm nhầm.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Nút lưu khi nhấn lún: 80 ms (dưới ngưỡng 100 ms), tỉ lệ co 0,97, thả ra trong 180 ms.
+Công tắc gạt: rãnh 48 px (viền 1 px và đệm 3 px mỗi bên, lòng rãnh 40 px), cục tròn trượt đúng 18 px khi thả và 14 px khi đang giữ (giãn lên 26 px), chạy trong 220 ms.
+Dấu tích SVG: chiều dài thật của đường nét là 16,29 đơn vị, đặt stroke-dasharray 18 và vẽ trọn trong 180 ms.
+Nút thích: tim phóng tối đa 1,28 lần trong 320 ms, vòng gợn lan hết trong 380 ms.
+Vùng bấm tối thiểu: 44 px cho mọi mục tương tác chính.
+Tương phản chữ trên nút lưu: nền sáng 7,92 lần, nền tối 7,54 lần; chữ nút thích trên nền đã thích đạt 4,99 lần ở nền sáng và 5,25 lần ở nền tối (đều vượt chuẩn AA).</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và dành 5 phút tìm bảy lỗi, hoặc bấm khoanh ở mục 2 trên trang mô phỏng.</p>
+<details>
+  <summary>Mở khi đã tự tìm: đáp án 7 lỗi</summary>
+  <ol>
+    <li>Nút lưu dùng <code>650ms linear</code> và tăng <code>padding</code> nên bấm lì, giật hàng nút.</li>
+    <li>Công tắc đặt <code>transition: none</code> khiến cục tròn nhảy bụp sát mép rãnh.</li>
+    <li>Mục kiểm đầu chỉ cao 24 px, quá chật cho ngón tay.</li>
+    <li>Mục kiểm hai đặt <code>stroke-dasharray: 4</code> làm dấu tích vỡ thành đoạn rời.</li>
+    <li>Nút thích phóng tim 1,85 lần suốt 1,1 giây, lấn gần sát số đếm.</li>
+    <li>Nút chép liên kết dùng <code>:hover</code> trần dính màu và xoá <code>outline</code>.</li>
+    <li>Nhãn trên góc tự nhấp nháy mãi và bỏ qua <code>prefers-reduced-motion</code>.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và so với lời giải</h3>
+<p>Dán mã vào mục 3 của <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để chấm tự động và soi khung chồng hình. Sửa xong các mục trượt rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-4-4-phan-hoi-nho/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (35 phút, không dùng AI): đổi tính cách cho bộ phản hồi</strong></p>
+  <p>Hãy biến thẻ thành chủ đề bạn thích và đổi ít nhất ba quyết định mà vẫn đạt 7 trên 7 tiêu chí:</p>
+  <ul>
+    <li><strong>Cần giữ:</strong> Giữ các <code>id</code> (<code>like-btn</code>, <code>like-count</code>, <code>save-btn</code>), <code>.save-label</code>, tên lớp từ tệp bắt đầu và gợn <code>.ripple</code> ở nút lưu. Hiệu ứng bạn gỡ phải là thứ máy chấm không đo.</li>
+    <li><strong>Khoảng đạt chuẩn:</strong> Nút lưu lún trong 30 đến 100 ms. Công tắc trượt trong 120 đến 300 ms, và cục tròn đi từ 14 đến 18 px. Dấu tích giữ <code>stroke-dasharray</code> từ 17 đến 30 và vẽ trong 100 đến 300 ms. Tim phóng từ 1,12 đến 1,45 lần trong 180 đến 450 ms, còn vòng gợn tan trong 150 đến 650 ms. Mọi vùng bấm cao từ 44 px trở lên.</li>
+    <li><strong>Phần tự do:</strong> Bạn tự chọn màu sáng tối đạt AA, đường cong <code>cubic-bezier</code>, chữ mẫu và tốc độ thả nút.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> đạt 7 trên 7 ở máy chấm, ổn ở nền sáng tối lẫn 390 px, kèm ba dòng <strong>nhật ký thiết kế</strong>:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba thông số hoặc màu bạn đã đổi.</li>
+    <li><strong>Vì sao:</strong> cảm giác bấm bạn muốn hướng tới.</li>
+    <li><strong>Bỏ gì:</strong> một hiệu ứng bạn thử rồi gỡ đi.</li>
+  </ol>
+  <p>Ví dụ:</p>
+  <ol>
+    <li>Mình đổi sang thẻ pha cà phê màu nâu rang, hạ lún nút lưu xuống 60 ms và tăng công tắc lên 260 ms.</li>
+    <li>Theo mắt mình, 60 ms dứt khoát như đồng hồ bấm giờ, còn 260 ms hợp nhịp pha chế chậm.</li>
+    <li>Mình thử xoay dấu tích một vòng nhưng thấy rối mắt khi tích nhanh ba dòng nên bỏ.</li>
+  </ol>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn chọn thời lượng và xử lý cảm ứng thế nào cho các phản hồi chạm nhỏ trên web?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Trong bài mình dựng, mình đặt pha nhấn 80 ms bằng <code>transform</code> để tay thấy ăn ngay dưới 100 ms mà không giật bố cục, còn công tắc và dấu tích ở khoảng 180 tới 220 ms. Mình giữ đỉnh nảy tim ở 1,28 lần để không lấn số đếm. Trên cảm ứng, mình đặt vùng bấm từ 44 px, bọc <code>:hover</code> trong <code>@media (hover: hover)</code> và đổi màu ngay khi bật <code>prefers-reduced-motion</code>."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "In my card, press-down takes 80 ms on <code>transform</code> so taps feel instant without layout shifts, while switches and ticks take 180 to 220 ms. I cap the heart bounce at 1.28x to stay clear of the counter. On touch, I keep 44 px targets, guard hover with <code>@media (hover: hover)</code>, and honour <code>prefers-reduced-motion</code>."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">micro-interaction</span><span class="v">phản hồi nhỏ: chuyển động ngắn đi kèm một hành động đơn.</span></div>
+  <div class="kv"><span class="k">perceived immediacy</span><span class="v">cảm giác tức thì: mốc kinh nghiệm dưới 100 ms khi chạm.</span></div>
+  <div class="kv"><span class="k">stroke-dasharray / dashoffset</span><span class="v">nét đứt và độ lệch SVG: cặp thuộc tính giúp nét tự vẽ.</span></div>
+  <div class="kv"><span class="k">sticky hover</span><span class="v">dính rê chuột: kiểu :hover giữ lại trên cảm ứng sau khi thả tay.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">giảm chuyển động: tín hiệu hệ điều hành báo cần tắt hoạt hình.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giữ pha nhấn dưới 100 ms bằng <code>transform</code> để tay thấy ăn ngay và không xô bố cục.</li>
+  <li>Chọn nhịp riêng cho công tắc, dấu tích và nút thích, luôn dọn sạch thẻ gợn sau khi chạy.</li>
+  <li>Trên cảm ứng: vùng chạm từ 44 px, bọc <code>:hover</code> trong <code>@media (hover: hover)</code> và giữ nhánh <code>prefers-reduced-motion</code>.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): @media hover</span><span class="lc-sub">Phân biệt thiết bị có rê chuột và màn hình cảm ứng</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org): Target Size</span><span class="lc-sub">Hướng dẫn vùng chạm 44 px cho thiết bị di động</span></span>
+</a>

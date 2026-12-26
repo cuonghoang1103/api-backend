@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ khoá học — Tìm 7 lỗi</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4f4f2;
+  color: #1f2421;
+  font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.page-sub {
+  margin: 0 0 28px;
+  color: #5a635e;
+  font-size: 15px;
+}
+
+.bad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Error 5: heavy, muddy single-layer drop shadow */
+.bad-card {
+  display: block;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.30);
+  color: inherit;
+  text-decoration: none;
+  outline: none; /* Error 7: removes focus indicator with no replacement */
+}
+
+.bad-card-tight {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Error 1: mismatched fixed cover height and stretched SVG aspect ratio */
+.bad-cover-1 {
+  height: 224px;
+  overflow: hidden;
+  background: #1d352e;
+}
+
+.bad-cover-1 svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Error 2: inner border-radius equals outer border-radius (20px inside 20px + 12px padding) */
+.bad-cover-2 {
+  height: 144px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1f2e3d;
+}
+
+.bad-cover-2 svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Error 3: cramped 6px padding lets text almost touch the card edge */
+.bad-body-1 {
+  padding: 6px 6px 8px;
+}
+
+.bad-body-2 {
+  padding: 14px 6px 8px;
+}
+
+.bad-title-1 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+
+/* Error 7: weak typographic hierarchy (title almost same size/weight as description) + no hover/focus state */
+.bad-title-2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #363c38;
+}
+
+.bad-desc {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555e58;
+}
+
+/* Error 6: failing contrast on muted meta text (#adb3af on #fff = 2.13:1) + clashing second accent */
+.bad-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #adb3af;
+}
+
+.bad-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f3e8ff;
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+/* Error 4: progress block is not pinned to bottom, leaving mismatched rows and awkward dead space */
+.bad-progress {
+  padding-top: 10px;
+  border-top: 1px solid #ecebe5;
+}
+
+.bad-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.bad-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.bad-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+.bad-fill.p67 { width: 67%; }
+.bad-fill.p33 { width: 33%; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 class="page-title">Thẻ khoá học — tìm 7 lỗi sai</h1>
+  <p class="page-sub">So hai thẻ này với bản mẫu. Bảy lỗi quen thuộc của người mới đang nằm rải ở tỉ lệ ảnh, bo góc, khoảng đệm, tương phản và trạng thái.</p>
+
+  <section class="bad-grid" aria-label="Thẻ khoá học có bảy lỗi">
+    <a class="bad-card bad-card-tight" href="#xau-1" data-loi="5">
+      <div class="bad-cover-1" data-loi="1">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
+          <rect width="640" height="360" fill="#1d352e"/>
+          <rect x="64" y="56" width="236" height="248" rx="14" fill="#f4f1e8"/>
+          <text x="96" y="198" fill="#1d352e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">Aa</text>
+          <rect x="336" y="132" width="196" height="18" rx="5" fill="#f4f1e8" fill-opacity="0.88"/>
+          <rect x="336" y="166" width="224" height="12" rx="4" fill="#f4f1e8" fill-opacity="0.34"/>
+          <circle cx="480" cy="245" r="36" fill="#7ad9b7" fill-opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="bad-body-1" data-loi="3">
+        <h2 class="bad-title-1">Chữ viết và khoảng trống</h2>
+        <p class="bad-desc">Thiết lập cỡ chữ dễ đọc và nhịp đệm 4/8.</p>
+        <div class="bad-meta" data-loi="6">
+          <span class="bad-pill">Chương 1</span>
+          <span>6 bài học · 3g 20p</span>
+        </div>
+        <div class="bad-progress" data-loi="4">
+          <div class="bad-progress-head">
+            <span>4 / 6 bài</span>
+            <span>67%</span>
+          </div>
+          <div class="bad-track"><div class="bad-fill p67"></div></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="bad-card" href="#xau-2" data-loi="5">
+      <div class="bad-cover-2" data-loi="2">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="640" height="360" fill="#1f2e3d"/>
+          <rect x="84" y="48" width="272" height="264" rx="40" fill="none" stroke="#f4f1e8" stroke-width="3"/>
+          <rect x="116" y="80" width="208" height="128" rx="16" fill="#f4f1e8" fill-opacity="0.12" stroke="#e7b964" stroke-width="3"/>
+          <rect x="400" y="96" width="164" height="64" rx="12" fill="#f4f1e8" fill-opacity="0.1"/>
+          <rect x="400" y="184" width="164" height="80" rx="12" fill="#f4f1e8" fill-opacity="0.1"/>
+        </svg>
+      </div>
+      <div class="bad-body-2">
+        <h2 class="bad-title-2" data-loi="7">Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài</h2>
+        <p class="bad-desc" data-loi="4">Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết từng dòng mã cho đến khi mọi chi tiết đứng vững trên cả màn hình điện thoại hẹp lẫn máy tính để bàn rộng mà không làm xô lệch hàng lưới hay vỡ bố cục.</p>
+        <div class="bad-meta" data-loi="6">
+          <span class="bad-pill">Chương 2</span>
+          <span>6 bài học · 5g 10p</span>
+        </div>
+        <div class="bad-progress">
+          <div class="bad-progress-head">
+            <span>2 / 6 bài</span>
+            <span>33%</span>
+          </div>
+          <div class="bad-track"><div class="bad-fill p33"></div></div>
+        </div>
+      </div>
+    </a>
+  </section>
+</main>
+</body>
+</html>

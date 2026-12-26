@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x780">
+<title>Bước 2 — Vỏ thẻ bo góc, bóng nhẹ và trạng thái</title>
+<style>
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --border: #e3e1d8;
+  --border-subtle: #eeece4;
+  --border-hover: #c9c6ba;
+  --ink: #1a1f1c;
+  --ink-muted: #555e58;
+  --ink-subtle: #646e68;
+  --accent: #0d634d;
+  --accent-soft: #e6f2ec;
+  --track: #e9e8e0;
+  --cover-ring: rgba(26, 31, 28, 0.08);
+  --ring: inset 0 0 0 1px var(--border);
+  --ring-hover: inset 0 0 0 1px var(--border-hover);
+  --shadow: 0 1px 2px rgba(26, 31, 28, 0.05), 0 6px 16px -4px rgba(26, 31, 28, 0.06);
+  --shadow-hover: 0 2px 4px rgba(26, 31, 28, 0.06), 0 12px 24px -6px rgba(26, 31, 28, 0.10);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131718;
+    --surface: #1b2123;
+    --border: #2c3538;
+    --border-subtle: #252d30;
+    --border-hover: #3f4b4f;
+    --ink: #eef1ef;
+    --ink-muted: #a6b0aa;
+    --ink-subtle: #8f9a94;
+    --accent: #7ad9b7;
+    --accent-soft: #1a352d;
+    --track: #2b3437;
+    --cover-ring: rgba(255, 255, 255, 0.08);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 20px -6px rgba(0, 0, 0, 0.36);
+    --shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.34), 0 14px 28px -6px rgba(0, 0, 0, 0.48);
+    color-scheme: dark;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1088px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 24px 16px 48px;
+  }
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.5vw, 30px);
+  line-height: 1.25;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.page-sub {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+/* Step 1: Box sizing and responsive three-column grid */
+* {
+  box-sizing: border-box;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+
+/* Step 2: Card shell, concentric outer radius, and states */
+.course-card {
+  display: flex;
+  min-width: 0;
+}
+
+.card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--ring), var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ring-hover), var(--shadow-hover);
+}
+
+.card-link:active {
+  transform: translateY(0);
+}
+
+.card-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link {
+    transition: none;
+  }
+  .card-link:hover {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <h1 class="page-title">Thẻ khoá học dựng bằng tay</h1>
+    <p class="page-sub">Ba khoá học có độ dài tên và mô tả khác nhau, xếp cùng một hàng để bạn quan sát bố cục.</p>
+  </header>
+
+  <section class="course-grid" aria-label="Danh sách khoá học">
+    <article class="course-card">
+      <a class="card-link" href="#khoa-chu-viet">
+        <div class="card-cover">
+          <svg viewBox="0 -30 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect y="-30" width="640" height="420" fill="#1d352e"/>
+            <g stroke="#7ad9b7" stroke-opacity="0.14" stroke-width="1">
+              <line x1="0" y1="72" x2="640" y2="72"/>
+              <line x1="0" y1="144" x2="640" y2="144"/>
+              <line x1="0" y1="216" x2="640" y2="216"/>
+              <line x1="0" y1="288" x2="640" y2="288"/>
+              <line x1="128" y1="-30" x2="128" y2="390"/>
+              <line x1="256" y1="-30" x2="256" y2="390"/>
+              <line x1="384" y1="-30" x2="384" y2="390"/>
+              <line x1="512" y1="-30" x2="512" y2="390"/>
+            </g>
+            <rect x="64" y="56" width="236" height="248" rx="14" fill="#f4f1e8"/>
+            <text x="96" y="198" fill="#1d352e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">Aa</text>
+            <rect x="96" y="232" width="136" height="10" rx="5" fill="#1d352e" fill-opacity="0.22"/>
+            <rect x="96" y="254" width="96" height="10" rx="5" fill="#1d352e" fill-opacity="0.14"/>
+            <rect x="336" y="88" width="240" height="28" rx="6" fill="#7ad9b7" fill-opacity="0.22"/>
+            <rect x="336" y="132" width="196" height="18" rx="5" fill="#f4f1e8" fill-opacity="0.88"/>
+            <rect x="336" y="166" width="224" height="12" rx="4" fill="#f4f1e8" fill-opacity="0.34"/>
+            <rect x="336" y="190" width="176" height="12" rx="4" fill="#f4f1e8" fill-opacity="0.24"/>
+            <line x1="336" y1="242" x2="512" y2="242" stroke="#7ad9b7" stroke-width="2"/>
+            <line x1="336" y1="234" x2="336" y2="250" stroke="#7ad9b7" stroke-width="2"/>
+            <line x1="424" y1="234" x2="424" y2="250" stroke="#7ad9b7" stroke-width="2"/>
+            <line x1="512" y1="234" x2="512" y2="250" stroke="#7ad9b7" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Chữ viết và khoảng trống</h2>
+          <p class="card-desc">Thiết lập thang cỡ chữ dễ đọc, chiều cao dòng thoáng cho dấu tiếng Việt và nhịp đệm 4/8 nhất quán.</p>
+          <div class="card-meta">
+            <span class="meta-pill">Chương 1</span>
+            <span>6 bài học</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>3g 20p</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-head">
+              <span class="progress-label">4 / 6 bài</span>
+              <span class="progress-value">67%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ khoá học 67%">
+              <div class="progress-fill" data-progress="67"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="course-card">
+      <a class="card-link" href="#khoa-thanh-phan">
+        <div class="card-cover">
+          <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="640" height="360" fill="#1f2e3d"/>
+            <g stroke="#e7b964" stroke-opacity="0.14" stroke-width="1">
+              <line x1="0" y1="90" x2="640" y2="90"/>
+              <line x1="0" y1="180" x2="640" y2="180"/>
+              <line x1="0" y1="270" x2="640" y2="270"/>
+              <line x1="160" y1="0" x2="160" y2="360"/>
+              <line x1="320" y1="0" x2="320" y2="360"/>
+              <line x1="480" y1="0" x2="480" y2="360"/>
+            </g>
+            <rect x="84" y="48" width="272" height="264" rx="28" fill="none" stroke="#f4f1e8" stroke-width="3"/>
+            <rect x="108" y="72" width="224" height="132" rx="14" fill="#f4f1e8" fill-opacity="0.12" stroke="#e7b964" stroke-width="2.5"/>
+            <rect x="108" y="228" width="164" height="14" rx="6" fill="#f4f1e8" fill-opacity="0.86"/>
+            <rect x="108" y="256" width="224" height="10" rx="5" fill="#f4f1e8" fill-opacity="0.28"/>
+            <rect x="392" y="96" width="164" height="64" rx="12" fill="#f4f1e8" fill-opacity="0.09" stroke="#f4f1e8" stroke-opacity="0.22"/>
+            <rect x="412" y="116" width="96" height="10" rx="5" fill="#e7b964"/>
+            <rect x="412" y="136" width="124" height="8" rx="4" fill="#f4f1e8" fill-opacity="0.45"/>
+            <rect x="392" y="184" width="164" height="80" rx="12" fill="#f4f1e8" fill-opacity="0.09" stroke="#f4f1e8" stroke-opacity="0.22"/>
+            <rect x="412" y="208" width="124" height="10" rx="5" fill="#f4f1e8" fill-opacity="0.25"/>
+            <rect x="412" y="208" width="82" height="10" rx="5" fill="#e7b964"/>
+            <rect x="412" y="234" width="76" height="8" rx="4" fill="#f4f1e8" fill-opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Tự tay dựng từng thành phần giao diện thực tế từ tệp trống không cần thư viện ngoài</h2>
+          <p class="card-desc">Mổ xẻ nút bấm, thẻ khoá học, thanh điều hướng và ô nhập liệu thành từng lớp đo được, rồi tự tay viết mã để mọi chi tiết đứng vững trên cả điện thoại lẫn màn hình rộng.</p>
+          <div class="card-meta">
+            <span class="meta-pill">Chương 2</span>
+            <span>6 bài học</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>5g 10p</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-head">
+              <span class="progress-label">2 / 6 bài</span>
+              <span class="progress-value">33%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ khoá học 33%">
+              <div class="progress-fill" data-progress="33"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+
+    <article class="course-card">
+      <a class="card-link" href="#khoa-be-mat">
+        <div class="card-cover">
+          <svg viewBox="0 -60 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect y="-60" width="640" height="480" fill="#332924"/>
+            <circle cx="148" cy="76" r="140" fill="#e29a7c" fill-opacity="0.12"/>
+            <rect x="116" y="132" width="260" height="164" rx="18" fill="#1d1714" fill-opacity="0.45"/>
+            <rect x="136" y="108" width="260" height="164" rx="18" fill="#473a34" stroke="#f4f1e8" stroke-opacity="0.18" stroke-width="2"/>
+            <rect x="164" y="76" width="260" height="164" rx="18" fill="#f4f1e8"/>
+            <rect x="192" y="108" width="128" height="16" rx="6" fill="#332924"/>
+            <rect x="192" y="138" width="196" height="10" rx="5" fill="#332924" fill-opacity="0.28"/>
+            <rect x="192" y="158" width="152" height="10" rx="5" fill="#332924" fill-opacity="0.18"/>
+            <rect x="192" y="196" width="84" height="22" rx="6" fill="#e29a7c" fill-opacity="0.35"/>
+            <circle cx="516" cy="140" r="46" fill="#e29a7c" fill-opacity="0.22" stroke="#e29a7c" stroke-width="2"/>
+            <circle cx="516" cy="140" r="18" fill="#f4f1e8"/>
+            <line x1="480" y1="176" x2="432" y2="224" stroke="#e29a7c" stroke-dasharray="6 6" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Ánh sáng, bóng đổ và bề mặt</h2>
+          <p class="card-desc">Bóng nhiều lớp mềm mại và đường viền mảnh sắc nét.</p>
+          <div class="card-meta">
+            <span class="meta-pill">Chương 3</span>
+            <span>6 bài học</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span>4g 00p</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-head">
+              <span class="progress-label">Hoàn thành</span>
+              <span class="progress-value">100%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ khoá học 100%">
+              <div class="progress-fill" data-progress="100"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+  </section>
+</main>
+</body>
+</html>

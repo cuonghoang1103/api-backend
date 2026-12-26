@@ -1,0 +1,363 @@
+<span class="eyebrow">Chương 4 · Bài 4.5</span>
+<h2>Chuỗi chuyển động: nhiều thứ cùng cử động</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một bộ sưu tập gốm mở mượt sang trang chi tiết: nhịp lệch chặn trần, ảnh trượt bằng FLIP tự viết và tự tắt khi giảm chuyển động.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/mau.html" target="_blank" rel="noopener">trang mẫu của bài này</a>, bấm "Chạy lại" rồi mở và đóng vài món ở cả hai hàng. Đoán bằng mắt ba điều sau rồi ghi ra giấy, cuối bài mình mới so:</p>
+<ol>
+  <li>Khi bấm "Chạy lại", mỗi thẻ nhích lên bao nhiêu điểm ảnh và sáu thẻ đứng yên sau bao lâu?</li>
+  <li>Khi mở một món, từ cú bấm tới lúc nút cuối cùng trong khung chi tiết đứng yên mất bao lâu?</li>
+  <li>Khi bấm "Quay lại danh sách", ảnh trượt về ô cũ nhanh hơn hay chậm hơn lúc mở ra?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp chuyển động</h3>
+<p>Nhiều thứ cùng cử động mà mắt không bị rối là nhờ chia đúng bốn lớp việc:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Lưới thẻ có nhịp</span><span class="lz-d">Các thẻ nối đuôi nhau sát nhịp và có mức trần cho hàng cuối.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Dọn sân khấu trước</span><span class="lz-d">Các thẻ khác lùi mờ thật gọn trước khi chi tiết đáp xuống.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Ảnh chính dẫn mắt</span><span class="lz-d">Hình món gốm trượt từ ô thẻ cũ sang khung lớn để mắt không lạc.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Chữ vào sau và an toàn</span><span class="lz-d">Chữ chi tiết hiện từ trên xuống, còn chuyển động biết tự tắt.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/bat-dau.html" target="_blank" rel="noopener">tệp bat-dau.html</a> về máy rồi mở bằng trình duyệt. Trong đó có sẵn sáu thẻ gốm, khung chi tiết và dải phim. Cần ôn <code>transition</code> thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">Bài 12.2 Nền tảng web</a>.</p>
+
+<h3>Bước 1: cho sáu thẻ bước vào lần lượt có nhịp</h3>
+<p>Sáu thẻ bật hiện cùng lúc trông cứng và đột ngột. Xong bước này, các thẻ nối đuôi nhau nhích lên, giống sáu người bước qua một khung cửa cách nhau nửa bước chân. Nhịp lệch nhỏ đó tiếng Anh gọi là stagger.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-1.webp" width="1120" height="880" loading="lazy" alt="Sáu thẻ gốm và dải phim có năm bóng mờ nhích dần lên theo sóng chéo kèm mũi tên hướng lên"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút trong thẻ <code>style</code>. Giữ sẵn đường cong hãm êm từ Bài 4.2, bạn chọn <code>transition-duration</code> cho từng thẻ. Dùng biến <code>--i</code> tính <code>transition-delay</code> để các thẻ nối tiếp nhau, còn <code>transform</code> đặt điểm xuất phát thấp hơn một chút.</p>
+<pre><code>.card {
+  transition-property: transform, opacity;
+  transition-duration: ___;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: ___;
+}
+
+.grid.is-entering .card {
+  opacity: 0;
+  transform: ___;
+  transition: none;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.2:</strong> đặt <code>transform, opacity</code> trong <code>transition-property</code> để trình duyệt vẽ nhẹ, xem thêm ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">Bài 5.2</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> lưu tệp, tải lại trang rồi bấm "Chạy lại", sáu thẻ lần lượt nhích lên và dải phim vẽ năm bóng mờ có mũi tên hướng lên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu mỗi thẻ đợi thẻ trước đi hết mới chạy thì cả lưới sẽ nhanh hay chậm? Quãng nhích lên nên dài cỡ một dòng chữ hay cả chiều cao thẻ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn <code>transition-duration</code> dưới một phần ba giây. Nhân <code>var(--i)</code> trong <code>calc()</code> cho <code>transition-delay</code>, còn <code>transform</code> chỉ dịch nhẹ theo trục dọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>280ms</code>, <code>calc(var(--i) * 50ms)</code>, và <code>translateY(16px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: staggered card entrance */
+  .card {
+    transition-property: transform, opacity; /* compositor-only properties */
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* brisk start, soft landing */
+    transition-delay: calc(var(--i) * 50ms);
+  }
+
+  .grid.is-entering .card {
+    opacity: 0;
+    transform: translateY(16px); /* short rise keeps the motion calm */
+    transition: none;
+  }</code></pre><p>Quãng đi ngắn và hãm êm giúp cả sóng vào gọn mắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi bước lệch thành <code>250ms</code> và độ dịch thành <code>96px</code> rồi tải lại và bấm "Chạy lại". Thẻ cuối chờ hơn một giây mới hiện, trông như trang bị treo. Xem xong trả lại.</p>
+
+<h3>Bước 2: chặn trần độ trễ để tổng thời gian không kéo dài</h3>
+<p>Lệch nhịp đều tay sẽ làm danh sách dài bị kéo đuôi rất lâu. Xong bước này, bạn khoá một mức trần để cả lưới dừng gọn như tiếng vỗ tay kết màn ở rạp nhỏ: mấy hàng đầu mở nhịp trước, các hàng sau nhập vào cùng một mốc trần.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-2.webp" width="1120" height="880" loading="lazy" alt="Dải phim sáu thẻ có vạch đứt chặn trần bên phải cho thấy các thẻ cuối khép lại cùng một mốc"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút dưới Bước 1. Tách <code>--stagger</code> và <code>--delay-cap</code> thành hai biến, rồi dùng hàm <code>min(a, b)</code> (trả về số nhỏ hơn) cho <code>transition-delay</code> để khoá trần.</p>
+<pre><code>.grid .card {
+  --stagger: ___;
+  --delay-cap: ___;
+  transition-delay: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> lưu tệp, tải lại trang rồi bấm "Chạy lại", các thẻ hàng dưới khép về gần như một nhịp, và dải phim hiện vạch chặn trần bên phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để bốn thẻ đầu giữ nhịp đuổi nhau còn các thẻ sau không chậm thêm nữa, mức trần nên bằng mấy lần bước lệch?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ bước lệch ở Bước 1 cho <code>--stagger</code>, chọn <code>--delay-cap</code> giữ tổng vào lưới dưới nửa giây, rồi bọc phép nhân trong hàm chọn giá trị nhỏ hơn ở <code>transition-delay</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>50ms</code>, <code>150ms</code>, và <code>min(calc(var(--i) * var(--stagger)), var(--delay-cap))</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: cap stagger delay so long lists stay brisk */
+  .grid .card {
+    --stagger: 50ms;
+    --delay-cap: 150ms; /* total entrance stays at 430ms even if more cards are added */
+    transition-delay: min(calc(var(--i) * var(--stagger)), var(--delay-cap));
+  }</code></pre><p>Bộ chọn <code>.grid .card</code> chỉ ghi đè độ trễ, giữ tổng thời gian ở mức 430 ms khi thêm thẻ có chỉ số <code>--i</code>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--delay-cap</code> thành <code>0ms</code> rồi tải lại và bấm "Chạy lại". Sáu thẻ bật lên đồng loạt, mất nhịp của Bước 1. Xem xong trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nhân đều độ trễ mà quên chặn trần.</strong> Với danh sách hai mươi thẻ lệch 50 ms không chặn trần, thẻ cuối đứng yên sau hơn một giây. Cách sửa là bọc độ trễ trong <code>min()</code> để tổng luôn dưới nửa giây.</p></div>
+
+<h3>Bước 3: dọn thẻ cũ trước, đưa chữ chi tiết vào sau</h3>
+<p>Lúc này bấm mở một món, năm thẻ kia vẫn nằm lì phía sau còn chữ chi tiết bật đồng loạt. Xong bước này, thẻ cũ lùi mờ nhanh trước rồi bốn khối chữ nối tiếp vào, như dọn sạch đĩa cũ trên bàn trước khi bày từng món mới.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-3.webp" width="1120" height="880" loading="lazy" alt="Dải phim hai phần: bên trái thẻ cũ thu nhỏ mờ dần với mũi tên đi ra, bên phải các dòng chữ chi tiết nhích lên lần lượt"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút dưới Bước 2. Trên <code>.card.is-other</code>, đặt <code>opacity</code> ẩn thẻ không chọn và chọn <code>transition-duration</code> thật gọn. Trên <code>.detail-step</code> (có sẵn <code>--step</code>), đặt <code>transition-duration</code> và <code>transition-delay</code> để chữ chờ một nhịp ngắn rồi hiện lần lượt.</p>
+<pre><code>.card.is-other {
+  opacity: ___;
+  transform: scale(0.96);
+  transition-property: opacity, transform;
+  transition-duration: ___;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  transition-delay: 0ms;
+}
+
+.detail-step {
+  transition-property: transform, opacity;
+  transition-duration: ___;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: ___;
+}
+
+.detail.is-preparing .detail-step {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tải lại rồi bấm một món, năm thẻ kia mờ lùi rất nhanh, rồi bốn khối chữ chi tiết lần lượt hiện từ trên xuống.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vật rời màn hình nên đi nhanh hơn hay chậm hơn vật đang đi vào? Chữ chi tiết có nên chờ một nhịp ngắn trước khi xuất hiện không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ẩn hẳn <code>.card.is-other</code> với thời lượng rời thật nhanh, ngắn hơn lúc vào lưới. Cho <code>.detail-step</code> vào nhanh hơn thẻ lưới một chút, và cộng mốc chờ ngắn trước phần nhân <code>var(--step)</code> ở <code>transition-delay</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>0</code>, <code>150ms</code>, <code>240ms</code>, và <code>calc(90ms + var(--step) * 50ms)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: clear siblings fast, then cascade detail copy */
+  .card.is-other {
+    opacity: 0;
+    transform: scale(0.96);
+    transition-property: opacity, transform;
+    transition-duration: 150ms; /* exits leave fast before detail lands */
+    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+    transition-delay: 0ms;
+  }
+
+  .detail-step {
+    transition-property: transform, opacity;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(90ms + var(--step) * 50ms); /* follows the hero, finishes at 480ms */
+  }
+
+  .detail.is-preparing .detail-step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: none;
+  }</code></pre><p>Thẻ cũ rời nhanh dọn thoáng sân khấu, còn bốn khối chữ vào sau giúp mắt đọc xuôi.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi thời lượng rời của <code>.card.is-other</code> thành <code>600ms</code> rồi mở thẻ. Thẻ cũ còn lơ lửng sau khung chi tiết lúc chữ mới đã hiện xong. Xem xong trả lại.</p>
+
+<h3>Bước 4: nối ảnh từ thẻ sang chi tiết bằng kỹ thuật FLIP tự viết</h3>
+<p>Hình món gốm vẫn nhảy bụp sang khung lớn làm mắt hẫng. Xong bước này, ảnh trượt mượt từ ô cũ vào khung chi tiết bằng kỹ thuật FLIP (First, Last, Invert, Play). Giống màn ảo thuật chiếc cốc trên bàn: nhớ chỗ cũ, đặt sang chỗ mới, kéo ngược ảnh về chỗ cũ ngay trước khi ai kịp nhìn, rồi buông tay cho trượt tới đích.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-4.webp" width="1120" height="880" loading="lazy" alt="Dải phim có năm bóng mờ của khung ảnh phóng lớn dần theo đường chéo từ ô nhỏ sang khung lớn với mũi tên cong"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút trong thẻ <code>script</code>. Chọn thời lượng đóng và mở theo <code>direction</code>, rồi đặt <code>transformOrigin</code> khớp hai cạnh tính <code>dx</code>, <code>dy</code>. Sau đó, bạn gỡ dịch chuyển trên <code>transform</code> để ảnh trượt tới đích.</p>
+<pre><code>window.runFlip = function runFlip(firstRect, el, direction) {
+  if (window.shouldSkipMotion && window.shouldSkipMotion()) return;
+  const duration = direction === 'close' ? ___ : ___;
+  const lastRect = el.getBoundingClientRect();
+  const dx = firstRect.left - lastRect.left;
+  const dy = firstRect.top - lastRect.top;
+  const sx = firstRect.width / lastRect.width;
+  const sy = firstRect.height / lastRect.height;
+
+  el.style.transformOrigin = '___';
+  el.style.transition = 'none';
+  el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+
+  void el.offsetWidth;
+
+  el.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+  el.style.transform = '___';
+
+  el.addEventListener('transitionend', () => {
+    el.style.transition = '';
+    el.style.transform = '';
+    el.style.transformOrigin = '';
+  }, { once: true });
+};</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.1 và Nền tảng web:</strong> vì trình duyệt thường gộp hai lần gán <code>transform</code> vào một khung, dòng <code>void el.offsetWidth;</code> ép tính lại bố cục ngay lúc đó (gọi là forced reflow; <code>void</code> bỏ qua số trả về), học ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh" target="_blank" rel="noopener">Bài 5.1</a>. Còn <code>getBoundingClientRect()</code> và <code>transitionend</code> học ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">Bài 4.5 Nền tảng web</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> tải lại rồi bấm món góc dưới bên phải, ảnh trượt chéo vào khung chi tiết; bấm quay lại, ảnh thu gọn về đúng ô đó.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chiều đóng nên nhanh hơn hay chậm hơn chiều mở một chút? Vì <code>dx</code> và <code>dy</code> trừ theo cạnh trái và trên, tâm co giãn phải đặt ở góc nào để <code>scale</code> không làm lệch?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cho chiều đóng gọn hơn chiều mở vài chục mili-giây và cả hai nằm trong khoảng một phần ba giây. Đặt <code>transformOrigin</code> ở góc trùng hai cạnh đang trừ nhau, rồi trả <code>transform</code> về trạng thái không dịch chuyển.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống theo thứ tự là <code>300</code>, <code>340</code>, <code>top left</code>, và <code>none</code> (không gõ thêm dấu nháy vì trong mã đã có sẵn).</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: hand-written FLIP animation */
+  window.runFlip = function runFlip(firstRect, el, direction) {
+    if (window.shouldSkipMotion && window.shouldSkipMotion()) return;
+    const duration = direction === 'close' ? 300 : 340;
+    const lastRect = el.getBoundingClientRect();
+    const dx = firstRect.left - lastRect.left;
+    const dy = firstRect.top - lastRect.top;
+    const sx = firstRect.width / lastRect.width;
+    const sy = firstRect.height / lastRect.height;
+
+    el.style.transformOrigin = 'top left'; /* matches top-left delta coordinates */
+    el.style.transition = 'none';
+    el.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+
+    void el.offsetWidth; /* force reflow before starting the play transition */
+
+    el.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    el.style.transform = 'none';
+
+    el.addEventListener('transitionend', () => {
+      el.style.transition = '';
+      el.style.transform = '';
+      el.style.transformOrigin = '';
+    }, { once: true });
+  };</code></pre><p>Mắt thấy khung ảnh tự đổi vị trí và kích thước, nhưng trình duyệt chỉ chạy đúng một thuộc tính <code>transform</code> nhẹ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transformOrigin</code> thành <code>'center center'</code> rồi bấm thẻ hàng dưới. Ở cửa sổ rộng 1120 px, khung ảnh lệch khoảng 87 px ngang và 54 px dọc khỏi ô cũ vì phép thu nhỏ kéo lệch góc trên trái. Xem xong trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên ép chốt khung hình giữa bước kéo ngược và bước chạy.</strong> Công thức đúng nhưng ảnh vẫn nhảy bụp vì trình duyệt gộp hai lần gán <code>transform</code>. Thêm <code>void el.offsetWidth;</code> sẽ sửa dứt điểm.</p></div>
+
+<h3>Bước 5: tôn trọng chế độ giảm chuyển động</h3>
+<p>Người dễ say sóng có thể khó chịu khi vật trượt ngang màn hình, nên chuỗi chuyển động cần đứng yên khi máy bật giảm chuyển động, giống lối đi thoai thoải cạnh cầu thang dẫn tới cùng cánh cửa mà không phải leo bậc.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/buoc-5.webp" width="1120" height="880" loading="lazy" alt="Dải phim hai nửa: bên trái năm khung trượt phóng lớn có mũi tên cong, bên phải bốn khung đứng yên mờ rõ dần"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút ở cuối CSS và JS. Trong CSS, bạn nén <code>transition-duration</code> gần không và tắt dịch chuyển ở <code>transform</code> (kèm <code>.grid .card</code> để thắng Bước 2). Trong JS, bạn đọc thuộc tính khớp trên <code>motionQuery</code>.</p>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  .grid .card,
+  .card,
+  .card.is-other,
+  .detail-step {
+    transition-duration: ___;
+    transition-delay: 0ms;
+  }
+  .grid.is-entering .card,
+  .card.is-other,
+  .detail.is-preparing .detail-step {
+    transform: ___;
+  }
+}</code></pre>
+<pre><code>const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+window.shouldSkipMotion = function shouldSkipMotion() {
+  return motionQuery.___ || document.hidden;
+};
+function resetMotionStyles() {
+  document.querySelectorAll('.card-art, .detail-art').forEach((node) => {
+    node.style.transition = '';
+    node.style.transform = '';
+    node.style.transformOrigin = '';
+  });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetMotionStyles();
+});
+window.addEventListener('pagehide', resetMotionStyles);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.7, 5.6 và 7.7:</strong> <code>@media (prefers-reduced-motion: reduce)</code> và <code>window.matchMedia()</code> đọc chế độ giảm chuyển động trong CSS và JS (Bài 4.7, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Bài 5.6</a>). Còn <code>visibilitychange</code>, <code>pagehide</code> và <code>document.hidden</code> dọn kiểu trượt khi bạn rời tab (Bài 7.7).</p></div>
+<p><strong>Đúng rồi khi:</strong> tải lại, mở bảng Rendering của DevTools, bật Emulate <code>prefers-reduced-motion</code> rồi bấm mở thẻ, trang đổi cảnh ngay không trượt; tắt đi thì mượt lại.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao mình nén <code>transition-duration</code> xuống số dương rất nhỏ thay vì bằng không hẳn, và <code>transitionend</code> sẽ ra sao nếu đặt bằng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nén thời lượng xuống số dương cực nhỏ gần bằng không, và tắt dịch chuyển ở <code>transform</code>. Trong JS, đọc thuộc tính đúng sai trên <code>motionQuery</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống theo thứ tự là <code>0.01ms</code>, <code>none</code>, và <code>matches</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>  /* Step 5: respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .grid .card,
+    .card,
+    .card.is-other,
+    .detail-step {
+      transition-duration: 0.01ms;
+      transition-delay: 0ms;
+    }
+    .grid.is-entering .card,
+    .card.is-other,
+    .detail.is-preparing .detail-step {
+      transform: none;
+    }
+  }</code></pre><pre><code>  /* Step 5: skip FLIP under reduced motion and clean up on hide */
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  window.shouldSkipMotion = function shouldSkipMotion() {
+    return motionQuery.matches || document.hidden;
+  };
+  function resetMotionStyles() {
+    document.querySelectorAll('.card-art, .detail-art').forEach((node) => {
+      node.style.transition = '';
+      node.style.transform = '';
+      node.style.transformOrigin = '';
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetMotionStyles();
+  });
+  window.addEventListener('pagehide', resetMotionStyles);</code></pre><p>Mức <code>0.01ms</code> giữ <code>transitionend</code> vẫn nổ, còn <code>.grid .card</code> đảm bảo độ trễ về 0 ms trên mọi thẻ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá dòng <code>transition-duration: 0.01ms;</code> trong <code>@media</code>, bật giả lập giảm chuyển động rồi bấm "Chạy lại". Các thẻ vẫn mất 280 ms để mờ hiện lên thay vì đổi cảnh ngay. Xem xong trả lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng Chuỗi chuyển động</span>
+    <span class="lc-sub">Kéo thử nhịp lệch, mức trần, FLIP và xem thanh thời gian đổi ngay</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ bạn mở tờ giấy đoán ra so nhé. Mỗi thẻ nhích <code>16 px</code> và sáu thẻ xong trong <code>430 ms</code> nhờ trần <code>150 ms</code>. Khi mở món gốm, dòng cuối đứng yên ở <code>480 ms</code>. Chiều quay lại trượt trong <code>300 ms</code>, nhanh hơn chiều mở <code>40 ms</code> vì theo kinh nghiệm, vật rời đi nên gọn hơn lúc vào.</p>
+<table>
+  <thead>
+    <tr><th>Phần trong chuỗi</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Thẻ vào lưới</td><td><code>16 px</code>, <code>280 ms</code></td><td>Quãng đi ngắn giữ mắt bình tĩnh và thấy rõ hãm êm.</td></tr>
+    <tr><td>Lệch nhịp và trần</td><td><code>50 ms</code>, trần <code>150 ms</code></td><td>Tạo sóng mượt và giữ tổng vào lưới ở <code>430 ms</code>.</td></tr>
+    <tr><td>Thẻ khác rời đi</td><td><code>150 ms</code> (ease-in)</td><td>Dọn gọn sân khấu trước để hai lớp khỏi đè nhau.</td></tr>
+    <tr><td>Ảnh trượt FLIP</td><td>mở <code>340 ms</code>, đóng <code>300 ms</code></td><td>Mắt bám kịp lúc mở, còn chiều đóng gọn hơn <code>40 ms</code>.</td></tr>
+    <tr><td>Bốn khối chữ chi tiết</td><td>trễ <code>90 ms</code> + <code>50 ms</code>, <code>240 ms</code></td><td>Vào sau ảnh chính và khép trọn chuỗi ở <code>480 ms</code>.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Vào lưới sáu thẻ có chặn trần 150 ms: xong sau 430 ms (không chặn trần là 530 ms, bản xấu kéo tới 1,8 giây).
+Mở rộng lên mười hai thẻ: bản có chặn trần vẫn xong sau 430 ms, bản không chặn kéo tới 830 ms.
+Từ danh sách sang chi tiết: thẻ còn lại rời sau 150 ms, ảnh trượt trong 340 ms, dòng chữ cuối đứng yên ở mốc 480 ms.
+Quay lại danh sách: ảnh trượt về trong 300 ms, nhanh hơn chiều mở 40 ms.
+Độ tương phản trên nền thẻ sáng: chữ chính đạt 16,99 lần, màu nhấn đất nung đạt 6,72 lần (đều đạt chuẩn AA).</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, dành năm phút bấm thử để tìm bảy lỗi trước khi mở đáp án.</p>
+<details>
+  <summary>Mở khi đã tìm thử: bảy lỗi trong bản xấu</summary>
+  <ol>
+    <li><strong>Lỗi 1:</strong> trễ <code>220 ms</code> không trần nên sáu thẻ kéo dài tới gần hai giây.</li>
+    <li><strong>Lỗi 2:</strong> thẻ trượt <code>72 px</code> bằng <code>linear</code> suốt <code>700 ms</code>, nặng và máy móc.</li>
+    <li><strong>Lỗi 3:</strong> thẻ cũ đợi <code>200 ms</code> rồi mờ suốt <code>700 ms</code>, đè sau trang chi tiết.</li>
+    <li><strong>Lỗi 4:</strong> bỏ qua FLIP mà còn co giãn <code>width</code> và <code>height</code> đắt đỏ.</li>
+    <li><strong>Lỗi 5:</strong> bốn khối chữ chi tiết hiện đồng loạt lúc <code>0 ms</code>, tranh chỗ ảnh chính.</li>
+    <li><strong>Lỗi 6:</strong> chiều đóng kéo dài <code>900 ms</code> chạy đều, chậm hơn hẳn chiều mở.</li>
+    <li><strong>Lỗi 7:</strong> nút đầu trang nhấp nhô vô tận và thiếu <code>prefers-reduced-motion</code>.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình lên mẫu</h3>
+<p>Vào <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán trọn tệp HTML vào mục Tự chấm và chồng hình lên mẫu. Khi đạt đủ bảy tiêu chí, mở <a href="/tai-lieu/ttg/ttg-4-5-chuoi-chuyen-dong/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (35 phút, không dùng AI)</strong></p>
+  <p>Đổi sang chủ đề riêng (sáu cuốn sách, cà phê hay dự án) và chỉnh ít nhất ba quyết định chuyển động mà vẫn qua máy chấm:</p>
+  <ol>
+    <li>Giữ nguyên khung máy chấm đọc: <code>.stage</code>, sáu <code>.card</code>, <code>.detail</code>, <code>.detail-art</code>, bốn <code>.detail-step</code>, <code>#btn-back</code>, <code>window.runFlip</code> và <code>window.shouldSkipMotion</code>.</li>
+    <li>Ở lưới thẻ, bạn chọn thời lượng vào <code>180–420 ms</code>, bước lệch <code>25–90 ms</code> và mức trần <code>60–220 ms</code> (không quá bốn lần bước lệch để thẻ 5, 6 trễ bằng nhau), giữ tổng tối đa <code>500 ms</code>.</li>
+    <li>Ở trang chi tiết, bạn cho thẻ khác rời đi trong <code>80–220 ms</code> và ảnh trượt trong <code>180–450 ms</code>. Dòng chữ đầu chờ <code>50–160 ms</code>, mỗi dòng sau cách <code>25–90 ms</code>, và mọi thứ xong trong <code>560 ms</code>. Mỗi dòng chữ chạy trong <code>150–360 ms</code>, và thẻ khác rời đi ngay (trễ không quá <code>40 ms</code>).</li>
+  </ol>
+  <p><strong>Đạt khi:</strong> đẹp ở 390 px và 1280 px trên hai nền sáng tối, qua đủ bảy tiêu chí và có <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba quyết định bạn đổi theo gu.</li>
+    <li><strong>Vì sao:</strong> cảm giác mắt thấy kèm số đo.</li>
+    <li><strong>Bỏ gì:</strong> một hiệu ứng bạn cắt đi cho gọn.</li>
+  </ol>
+  <p><em>Ví dụ:</em> 1) Chọn thẻ vào 240 ms, lệch 40 ms và trần 120 ms cho kệ sách. 2) Mắt mình thấy tổng 360 ms hợp nhịp lật sách hơn. 3) Bỏ xoay bìa lúc bay vì khó đọc tên sách.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Khi mở từ danh sách sang chi tiết, bạn phối hợp nhiều phần tử ra sao để mượt mà không bắt người dùng chờ?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mình chia ba nhịp: thẻ không chọn lùi trong 150 ms, ảnh trượt bằng FLIP chỉ dùng transform trong 340 ms, còn chữ vào nối tiếp để cả chuỗi xong dưới nửa giây. Đánh đổi là chặn trần ở 150 ms nên các thẻ cuối lên cùng nhau, và tắt trượt khi bật prefers-reduced-motion. Trên bản mẫu sáu thẻ, lưới vào xong ở 430 ms thay vì 530 ms."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I clear unselected cards in 150 ms, bridge the image with transform-only FLIP in 340 ms, and stagger copy under 500 ms. Capping stagger at 150 ms brings my six-card grid from 530 ms down to 430 ms, with travel disabled under prefers-reduced-motion."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">choreography</span><span class="v">chuỗi chuyển động: sắp thứ tự và nhịp để nhiều phần tử cử động ăn ý.</span></div>
+  <div class="kv"><span class="k">stagger</span><span class="v">lệch nhịp: cho các phần tử bắt đầu nối tiếp nhau thay vì đồng loạt.</span></div>
+  <div class="kv"><span class="k">delay cap</span><span class="v">trần độ trễ: giới hạn trên để danh sách dài không kéo chậm phần cuối.</span></div>
+  <div class="kv"><span class="k">FLIP</span><span class="v">đo đầu cuối rồi kéo ngược bằng transform để nối mượt hai bố cục.</span></div>
+  <div class="kv"><span class="k">forced reflow</span><span class="v">đọc thuộc tính như offsetWidth để trình duyệt chốt khung trước khi chạy.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lệch nhịp khoảng 40–60 ms giúp lưới có hồn, nhưng luôn chặn trần bằng <code>min()</code> để tổng dưới nửa giây.</li>
+  <li>Khi mở chi tiết, bạn dọn thẻ cũ trước, nối ảnh bằng FLIP tâm <code>top left</code> rồi mới đưa chữ vào.</li>
+  <li>Luôn tôn trọng <code>prefers-reduced-motion</code> ở cả CSS lẫn JS và dọn kiểu khi rời tab.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Element.getBoundingClientRect()</span><span class="lc-sub">developer.mozilla.org · Đo vị trí và kích thước thật của phần tử</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.7: Chuyển động có nghĩa (thời lượng, đường cong, thứ tự)</span><span class="lc-sub">cuongthai.com · Nguyên tắc chọn nhịp và góc nhìn hiệu năng</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

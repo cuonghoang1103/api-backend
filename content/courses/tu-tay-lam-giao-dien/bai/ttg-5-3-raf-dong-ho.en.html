@@ -1,0 +1,390 @@
+<span class="eyebrow">Chapter 5 · Lesson 5.3</span>
+<h2>requestAnimationFrame and one shared clock</h2>
+<p class="lead">After this lesson, you can replace <code>setInterval</code> with <code>requestAnimationFrame</code> and step motion by clamped elapsed time so a 120 Hz display matches a 60 Hz laptop. You can also batch DOM reads before writes, share one clock, pause hidden or off-screen work, and pick CSS or Web Animations API when they fit better.</p>
+
+<h3>1. A broken ticker on a new laptop</h3>
+<p>You build a banner with <code>setInterval(step, 16)</code> and add <code>x += 4</code> each tick. On your 60 Hz laptop it moves around 250 px/s and hitches only a couple of times per second, so you barely notice and merge it. Minutes later a designer opens it on a 120 Hz MacBook Pro: it still moves near 250 px/s, yet almost half the frames stand still.</p>
+<p>Switch to <code>requestAnimationFrame</code> while keeping that per-frame step, and speed on 120 Hz jumps to 480 px/s, double the 60 Hz rate. Meanwhile, three other widgets run separate loops and burn CPU even off-screen.</p>
+
+<h3>2. Why setInterval fights the screen</h3>
+<p>As in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Lesson 5.1</a>, screens refresh on a fixed vertical beat called <strong>VSync</strong>: 16.67 ms at 60 Hz, shortened to 8.33 ms at 120 Hz, and stretched to 33.33 ms on a 30 Hz low-power phone.</p>
+<p>VSync is like a ferry leaving on a strict timetable. Calling <code>setInterval</code> ignores VSync and only accepts whole milliseconds, like a courier who never checks the timetable, so no integer fits 16.67 ms (1000 / 60). Setting <code>16 ms</code> wastes work on 2.5 double-updated frames/s as two deliveries pile onto one ferry. Setting <code>17 ms</code> skips roughly 1.2 frames/s (the ferry leaves without new cargo) and causes visible stutter.</p>
+<p>By contrast, <code>requestAnimationFrame(fn)</code> runs right before each repaint, like the dock attendant calling before departure, delivering 60 clean updates/s on a 60 Hz display with zero wasted runs and zero stale frames.</p>
+<pre><code class="language-js">// Broken: blind integer timer fights VSync
+const id = setInterval(moveBanner, 16);
+
+// Fixed: synced to display refresh
+let rafId = 0;
+function loop(now) {
+  moveBanner(now);
+  rafId = requestAnimationFrame(loop);
+}
+rafId = requestAnimationFrame(loop);</code></pre>
+<p>Pair this loop with compositor-friendly properties like <code>transform</code> and <code>opacity</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>) instead of <code>left</code>. Because inline <code>el.style.transform</code> overrides CSS media rules, check <code>prefers-reduced-motion</code> in JS and skip starting the loop when reduced motion is active.</p>
+<pre><code class="language-css">.ticker-bad {
+  position: relative;
+  left: 0; /* triggers layout every frame */
+}
+.ticker-good {
+  transform: translate3d(0, 0, 0); /* compositor-friendly */
+}</code></pre>
+
+<h3>3. Step by elapsed time, never by frame count</h3>
+<p>Keeping <code>x += 4</code> inside <code>requestAnimationFrame</code> breaks speed across displays. On a 60 Hz screen it runs at 240 px/s. On 120 Hz speed doubles to 480 px/s, and a 144 Hz display pushes it to 576 px/s. By contrast, a 30 Hz low-power phone drops by half to 120 px/s.</p>
+<p>Like a car speedometer measuring kilometers per hour instead of meters per blink, define <strong>speed per second</strong> (<code>240 px/s</code>) and multiply by <strong>delta time (<code>dt</code>)</strong>, the elapsed seconds since the last frame. Distance per second then stays locked no matter the refresh rate.</p>
+<p>Also apply <strong>dt clamping</strong> at <code>50 ms</code> (<code>0.05 s</code>), like capping the largest single step after a pause. Without clamping, a tab switch or 500 ms stall at 240 px/s jumps 120 px. With that cap in place, the next frame advances at most 12 px, roughly three frames at 60 Hz.</p>
+<pre><code class="language-js">const el = document.querySelector('.ticker-good');
+const SPEED = 240, MAX_DT = 0.05;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x = 0, last = 0, rafId = 0;
+function tick(now) {
+  const dt = last ? Math.min((now - last) / 1000, MAX_DT) : 0;
+  last = now;
+  x = (x + SPEED * dt) % 400;
+  el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+  rafId = requestAnimationFrame(tick);
+}
+if (el &amp;&amp; !reduced) rafId = requestAnimationFrame(tick);</code></pre>
+<p><strong>Now break it on purpose:</strong> Temporarily remove <code>Math.min(..., MAX_DT)</code> in <code>tick</code> so the line becomes <code>const dt = last ? (now - last) / 1000 : 0;</code>. Run the page, switch tabs for about 1 second, and switch back. Because browsers pause <code>requestAnimationFrame</code> in hidden tabs, the first frame back adds roughly 240 px at once and teleports the ticker across more than half of its 400 px track. Put <code>MAX_DT</code> back once you see the jump.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: unclamped <code>dt</code> or stale <code>last</code> after a pause.</strong> Switch tabs for 5 seconds and return to see items teleport or springs hit <code>NaN</code>. Clamp <code>dt</code> to <code>0.05 s</code> and reset <code>last = 0</code> on every pause and resume.</p></div>
+
+<h3>4. Read everything first, then write everything</h3>
+<p>From <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>, writing styles marks layout dirty, and reading geometry like <code>offsetWidth</code>, <code>scrollTop</code>, or <code>getBoundingClientRect()</code> immediately after forces synchronous layout. Repeating that write-then-read cycle in one frame is <strong>layout thrashing</strong>.</p>
+<p>It is like moving 40 chairs and calling a surveyor after each one, just as interleaving reads and writes across 40 bars forces 40 layouts per frame. Measuring once up front and then moving all chairs triggers just 1 layout. Even if each widget reads before writing, widget B right after widget A still interleaves writes and reads in one frame. Split each tick into four phases so all reads finish before any write starts.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Gate</span><span class="lz-d">Skip if hidden or idle.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Time</span><span class="lz-d">Compute <code>dt</code>, clamp to <code>0.05 s</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Read pass</span><span class="lz-d">Run every DOM measurement first.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Write pass</span><span class="lz-d">Batch all <code>transform</code> and <code>opacity</code> writes.</span></div>
+</div>
+<pre><code class="language-js">const bars = [...document.querySelectorAll('.bar')];
+const phases = bars.map((_, i) =&gt; i * 0.4);
+let widths = [];
+const barTask = {
+  read() {
+    widths = bars.map((b) =&gt; b.parentElement.clientWidth); // 1. Read all
+  },
+  write(dt) {                                              // 2. Write all
+    bars.forEach((b, i) =&gt; {
+      phases[i] += dt * 2;
+      const ratio = widths[i] &gt; 0 ? 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(phases[i])) : 0;
+      b.style.transform = `scaleX(${ratio.toFixed(3)})`;
+    });
+  },
+};
+// Register on the shared clock in section 5: clock.subscribe(barTask);</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Trap: cross-component thrashing.</strong> Ten independent <code>requestAnimationFrame</code> loops look clean alone, yet together interleave reads and writes ten times per frame. Spot purple Layout blocks with a red triangle ("Forced reflow") in DevTools Performance (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Lesson 5.4</a>). Route every widget's <code>read</code> and <code>write</code> through one shared clock.</p></div>
+
+<h3>5. One shared clock for every effect (real case study)</h3>
+<p>On cuongthai.com (Dec 25, 2026), a robot, gift box, fifteen stars, and reindeer sleigh ran on separate cadences totaling <strong>82 frames/s</strong>. Moving them onto <strong>one shared clock</strong> at <strong>12, 24, or 36 times/s</strong> cut usage in the heaviest 5-second main-thread window from <strong>6.6–7.4%</strong> down to <strong>4.1–4.3%</strong>.</p>
+<p>A <strong>shared clock</strong> works like one conductor leading an orchestra instead of four musicians running separate metronomes. In roughly 30 lines of JS, it keeps one <code>requestAnimationFrame</code>, optional lower fps per subscriber, separate <code>read</code> and <code>write</code> passes, and auto-stop when no effects remain.</p>
+<pre><code class="language-js">export function createClock() {
+  const subs = new Set();
+  let rafId = 0, last = 0;
+  function frame(now) {
+    rafId = 0;
+    if (document.hidden || !subs.size) { last = 0; return; }
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+    last = now;
+    const due = [];
+    for (const s of subs) {
+      s.acc += dt;
+      s.elapsed += dt;
+      if (!s.interval || s.acc + 1e-9 &gt;= s.interval) {
+        s.dt = s.elapsed; s.elapsed = 0;
+        if (s.interval) s.acc = s.acc &gt;= s.interval ? s.acc % s.interval : 0;
+        due.push(s);
+      }
+    }
+    for (const s of due) s.read?.(s.dt, now);
+    for (const s of due) s.write?.(s.dt, now);
+    if (subs.size &amp;&amp; !rafId) rafId = requestAnimationFrame(frame);
+  }
+  const start = () =&gt; { if (!rafId &amp;&amp; !document.hidden &amp;&amp; subs.size) rafId = requestAnimationFrame(frame); };
+  const stop = () =&gt; { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } last = 0; };
+  document.addEventListener('visibilitychange', () =&gt; (document.hidden ? stop() : start()));
+  return {
+    subscribe({ fps = 0, read, write }) {
+      const s = { interval: fps &gt; 0 ? 1 / fps : 0, acc: 0, elapsed: 0, dt: 0, read, write };
+      subs.add(s); start();
+      return () =&gt; { subs.delete(s); if (!subs.size) stop(); };
+    },
+  };
+}</code></pre>
+<p>In a four-effect benchmark (30, 15, 20, and 12 Hz), separate timers wake the browser 77 times/s. One shared clock at 60 Hz drops that to 60 <code>requestAnimationFrame</code> (rAF) wakeups/s: 44 frames run work while 16 idle frames exit right away. Note that <code>requestAnimationFrame</code> still wakes on every refresh while subscribed: 60 times at 60 Hz, 120 times at 120 Hz.</p>
+
+<h3>6. Pause when hidden or off-screen</h3>
+<p>The <code>visibilitychange</code> event only reports when a tab hides or returns, so your listener must pause and reset <code>last = 0</code> (browsers themselves pause <code>requestAnimationFrame</code> and throttle <code>setInterval</code> in hidden tabs). For elements scrolled off-screen on a visible tab, browsers do <em>not</em> pause JS loops.</p>
+<p>Wrap widgets in an <code>IntersectionObserver</code> (reporting viewport entry or exit) with <code>rootMargin: '80px'</code> to wake 80 px before the edge. It acts like a hallway sensor light switching on a few steps before you arrive and shutting off when you leave, keeping off-screen CPU at 0%. In React, return that cleanup from <code>useEffect</code> (<a href="/courses/react/learn?lessonSlug=rx-4-1-use-effect">React 4.1</a>).</p>
+<pre><code class="language-js">export function runWhileVisible(el, clock, task) {
+  let off = null;
+  const io = new IntersectionObserver((entries) =&gt; {
+    const e = entries[entries.length - 1];
+    if (!e) return;
+    if (e.isIntersecting &amp;&amp; !off) off = clock.subscribe(task);
+    else if (!e.isIntersecting &amp;&amp; off) { off(); off = null; }
+  }, { rootMargin: '80px' });
+  io.observe(el);
+  return () =&gt; { io.disconnect(); off?.(); };
+}</code></pre>
+<div class="pitfall co-tieu-de"><p><strong>Trap: leaked loops on unmount or in Strict Mode.</strong> Returning to a page makes motion run at double speed because two loops mutate the same state. Always call <code>cancelAnimationFrame(rafId)</code> or the clock's unsubscribe function in cleanup.</p></div>
+
+<h3>7. When to let CSS or Web Animations API take over</h3>
+<p>The fastest JS loop is one you never write. For <code>transform</code> and <code>opacity</code>, CSS transitions and keyframes (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">WF 12.2</a>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-4-hoat-anh">Tailwind 5.4</a>) and the <strong>Web Animations API (WAAPI)</strong> (<code>el.animate()</code>) run on the compositor thread and stay smooth even while JS is busy.</p>
+<table>
+  <thead><tr><th>Tool</th><th>Best for</th><th>Off main thread?</th><th>Pick it when</th></tr></thead>
+  <tbody>
+    <tr><td>CSS <code>transition</code> / <code>@keyframes</code></td><td>Hover, drawers, fades, loaders</td><td>Yes (<code>transform</code>, <code>opacity</code>)</td><td>Start and end states are fixed in CSS</td></tr>
+    <tr><td>Web Animations API (<code>el.animate</code>)</td><td>Dynamic offsets, reverse, FLIP (measure start/end positions, then animate the delta with <code>transform</code>)</td><td>Yes (<code>transform</code>, <code>opacity</code>)</td><td>JS computes endpoints once, browser animates</td></tr>
+    <tr><td><code>requestAnimationFrame</code> + clock</td><td>Pointer springs, canvas, synced widgets</td><td>No (main thread)</td><td>Every frame needs live input, physics, or drawing</td></tr>
+    <tr><td><code>setInterval</code> / <code>setTimeout</code></td><td>1 s countdown, polling, debounce</td><td>No (coarse timer)</td><td>Task tracks wall-clock seconds, not frames</td></tr>
+  </tbody>
+</table>
+<p>See <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Lesson 5.7</a> for durations and easing. Read <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a> and <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a> for <code>prefers-reduced-motion</code> and device throttling.</p>
+
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-3-raf-dong-ho.html?lang=en">Interactive lab: Shared Clock &amp; Frame Sync Simulator</a></span>
+    <span class="lc-sub">Compare broken loops against one shared clock with live numbers:</span>
+    <ul>
+      <li>In <strong>Broken</strong> mode at 120 Hz, watch <code>setInterval(16)</code> leave nearly half of VSync slots stale. Turn on fix 1 (<code>requestAnimationFrame</code>) to see speed jump to 480 px/s until you switch fix 2 to <code>dt</code>.</li>
+      <li>Pick <strong>Unclamped dt</strong> and click <strong>400 ms stall</strong> to see roughly a 100 px jump. Switch to <strong>Clamped dt (50 ms)</strong> to cap it at 12 px.</li>
+      <li>Toggle <strong>Hide / off-screen</strong> and compare <strong>Fixed</strong> against <strong>Broken</strong> to see Fixed drop to 0 rAF wakeups/s while Broken keeps ticking.</li>
+      <li>Select 120 Hz, turn on all four fixes, and finish the 4-part grader.</li>
+    </ul>
+  </span>
+</div>
+
+<div class="callout ok">
+  <p><strong>🧪 Practice (30 min): fix a broken multi-widget page</strong></p>
+  <p>When you finish this practice, you have a <code>raf-lab.html</code> page whose sliding banner, progress bar, and 30 meter bars run smoothly on one shared clock, drop to 0 ticks/s off-screen, and never jump after a tab switch.</p>
+  <ol>
+    <li>Create a 1,800 px tall <code>raf-lab.html</code> with all three elements at the top. Build the broken version with <code>setInterval</code>, per-frame steps, and interleaved <code>offsetWidth</code> reads with <code>style.width</code> writes, then record 3 seconds in DevTools Performance to see Forced reflow and log <code>setInterval</code> ticks in the Console to confirm they keep rising at the bottom.</li>
+    <li>Replace the separate timers with one <code>createClock()</code> using clamped <code>dt</code> and switch writes to compositor properties. Fill in the starter code below with the reduced-motion check.</li>
+    <li>Split the 30 meter bars into a read pass followed by a write pass on the same clock.</li>
+    <li>Wrap the stage with <code>runWhileVisible</code> using <code>IntersectionObserver</code>, then run the Console snippet below at the top and bottom of the page.</li>
+  </ol>
+  <pre><code class="language-js">const SPEED = ___;
+const MAX_DT = ___;
+const reduced = window.matchMedia('___').matches;
+
+const stage = document.querySelector('#stage');
+const ticker = document.querySelector('.ticker');
+const progress = document.querySelector('.progress');
+const bars = [...document.querySelectorAll('.bar')];
+const phases = bars.map((_, i) =&gt; i * 0.4);
+let widths = [];
+let x = 0, p = 0;
+
+const labTask = {
+  read() {
+    widths = bars.map((b) =&gt; b.parentElement.___);
+  },
+  write(dt) {
+    x = (x + SPEED * dt) % 400;
+    p = (p + dt * 0.2) % 1;
+    ticker.style.transform = `___(${x.toFixed(2)}px, 0, 0)`;
+    progress.style.transform = `___(${p.toFixed(3)})`;
+    bars.forEach((b, i) =&gt; {
+      phases[i] += dt * 2;
+      const ratio = widths[i] &gt; 0 ? 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(phases[i])) : 0;
+      b.style.transform = `___(${ratio.toFixed(3)})`;
+    });
+  },
+};
+
+const clock = createClock();
+if (!reduced) runWhileVisible(stage, clock, labTask);</code></pre>
+  <p>Console self-check snippet:</p>
+  <pre><code class="language-js">(() =&gt; {
+  const origReq = window.requestAnimationFrame.bind(window);
+  const origCancel = window.cancelAnimationFrame.bind(window);
+  let ticks = 0;
+  const pending = new Set();
+  window.requestAnimationFrame = (fn) =&gt; {
+    ticks += 1;
+    const id = origReq((t) =&gt; { pending.delete(id); fn(t); });
+    pending.add(id);
+    return id;
+  };
+  window.cancelAnimationFrame = (id) =&gt; {
+    pending.delete(id);
+    return origCancel(id);
+  };
+  setTimeout(() =&gt; {
+    window.requestAnimationFrame = origReq;
+    window.cancelAnimationFrame = origCancel;
+    console.log('ticks/s:', ticks, '| active rAF loops:', pending.size);
+  }, 1000);
+})();</code></pre>
+  <p><strong>Done when:</strong> Performance shows 0 Forced reflow warnings and running the Console snippet at the top prints <code>active rAF loops: 1</code>. Scrolling past the stage drops <code>ticks/s</code> to <code>0</code>, and a 5-second tab switch causes no jump.</p>
+</div>
+
+<details><summary>Hint 1: a question back</summary><p>When a display refreshes twice as fast, which quantity must stay constant per second rather than per frame? If a tab stays hidden and returns, how large can the gap between frames grow without a ceiling? Why does each bar reading and writing right away force repeated layouts?</p></details>
+
+<details><summary>Hint 2: a direction</summary><p>Define constants for speed in pixels per second and maximum step seconds, then reuse that cap in <code>createClock()</code>. Check reduced motion via <code>window.matchMedia</code>. Batch parent width reads in <code>read()</code>, update only horizontal translation and scale on <code>transform</code> in <code>write(dt)</code>, and wrap the stage in an <code>IntersectionObserver</code> with a margin.</p></details>
+
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>SPEED = 240</code>, <code>MAX_DT = 0.05</code>, and <code>'(prefers-reduced-motion: reduce)'</code>. In <code>read()</code>, read <code>clientWidth</code>; in <code>write(dt)</code>, use <code>translate3d</code> for the banner and <code>scaleX</code> (with <code>transform-origin: left center</code>) for the progress and meter bars. Copy <code>createClock()</code> and <code>runWhileVisible()</code> from sections 5–6 without <code>export</code>, clamp <code>dt</code> with <code>Math.min((now - last) / 1000, MAX_DT)</code>, reset <code>last = 0</code> on stop, listen to <code>visibilitychange</code>, pass <code>{ rootMargin: '80px' }</code>, and call <code>off()</code> when <code>!e.isIntersecting</code>.</p></details>
+
+<details><summary>Open after you have tried: a worked example</summary>
+<p>Save as <code>raf-lab.html</code> and open it in a browser to verify.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Shared clock lab&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; min-height: 1800px; }
+    .track { width: 440px; height: 28px; overflow: hidden; background: #eee; margin-bottom: 12px; }
+    .ticker { width: 40px; height: 28px; background: #0f766e; will-change: transform; }
+    .progress { height: 12px; background: #2563eb; transform-origin: left center; margin-bottom: 12px; }
+    .bars { display: grid; gap: 4px; max-width: 440px; }
+    .bar-row { height: 8px; background: #e5e7eb; }
+    .bar { height: 100%; background: #d97706; transform-origin: left center; }
+    .spacer { height: 1400px; padding-top: 24px; color: #555; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;section id="stage"&gt;
+    &lt;div class="track"&gt;&lt;div class="ticker"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="progress"&gt;&lt;/div&gt;
+    &lt;div class="bars" id="bars"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+  &lt;div class="spacer"&gt;Scroll down here until the stage leaves the screen, then check the Console.&lt;/div&gt;
+  &lt;script&gt;
+    const SPEED = 240;
+    const MAX_DT = 0.05;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const barsWrap = document.querySelector('#bars');
+    for (let i = 0; i &lt; 30; i += 1) {
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      row.appendChild(bar);
+      barsWrap.appendChild(row);
+    }
+
+    function createClock() {
+      const subs = new Set();
+      let rafId = 0, last = 0;
+      function frame(now) {
+        rafId = 0;
+        if (document.hidden || !subs.size) { last = 0; return; }
+        const dt = last ? Math.min((now - last) / 1000, MAX_DT) : 0;
+        last = now;
+        for (const s of subs) s.read?.(dt, now);
+        for (const s of subs) s.write?.(dt, now);
+        if (subs.size &amp;&amp; !rafId) rafId = requestAnimationFrame(frame);
+      }
+      const start = () =&gt; { if (!rafId &amp;&amp; !document.hidden &amp;&amp; subs.size) rafId = requestAnimationFrame(frame); };
+      const stop = () =&gt; { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } last = 0; };
+      document.addEventListener('visibilitychange', () =&gt; (document.hidden ? stop() : start()));
+      return {
+        subscribe(task) {
+          subs.add(task);
+          start();
+          return () =&gt; { subs.delete(task); if (!subs.size) stop(); };
+        },
+      };
+    }
+
+    function runWhileVisible(el, clock, task) {
+      let off = null;
+      const io = new IntersectionObserver((entries) =&gt; {
+        const e = entries[entries.length - 1];
+        if (!e) return;
+        if (e.isIntersecting &amp;&amp; !off) off = clock.subscribe(task);
+        else if (!e.isIntersecting &amp;&amp; off) { off(); off = null; }
+      }, { rootMargin: '80px' });
+      io.observe(el);
+      return () =&gt; { io.disconnect(); off?.(); };
+    }
+
+    const stage = document.querySelector('#stage');
+    const ticker = document.querySelector('.ticker');
+    const progress = document.querySelector('.progress');
+    const bars = [...document.querySelectorAll('.bar')];
+    const phases = bars.map((_, i) =&gt; i * 0.4);
+    let widths = [];
+    let x = 0, p = 0;
+
+    const labTask = {
+      read() {
+        widths = bars.map((b) =&gt; b.parentElement.clientWidth);
+      },
+      write(dt) {
+        x = (x + SPEED * dt) % 400;
+        p = (p + dt * 0.2) % 1;
+        ticker.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+        progress.style.transform = `scaleX(${p.toFixed(3)})`;
+        bars.forEach((b, i) =&gt; {
+          phases[i] += dt * 2;
+          const ratio = widths[i] &gt; 0 ? 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(phases[i])) : 0;
+          b.style.transform = `scaleX(${ratio.toFixed(3)})`;
+        });
+      },
+    };
+
+    const clock = createClock();
+    if (!reduced) runWhileVisible(stage, clock, labTask);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</details>
+
+<details><summary>Numbers for the curious</summary>
+<p>Node measurements backing the numbers in this lesson:</p>
+<div class="out">Display: 60 Hz (16.67 ms/frame), steady state (600 s avg, skipping 1st s)
+setInterval(16 ms):    62.50 runs/s | 1-hit: 57.50 | 2-hit (wasted): 2.50 | 0-hit (stale): 0.00
+setInterval(17 ms):    58.82 runs/s | 1-hit: 58.82 | 2-hit (wasted): 0.00 | 0-hit (stale): 1.18
+requestAnimationFrame: 60.00 runs/s | 1-hit: 60.00 | 2-hit (wasted): 0.00 | 0-hit (stale): 0.00</div>
+<div class="out">Refresh | Frame-based (+4 px) | Time-based (240*dt) | Speed ratio (frame-based)
+--------+---------------------+---------------------+--------------------------
+30 Hz   | 120.0 px/s          | 240.0 px/s          | 0.50x
+60 Hz   | 240.0 px/s          | 240.0 px/s          | 1.00x
+120 Hz  | 480.0 px/s          | 240.0 px/s          | 2.00x
+144 Hz  | 576.0 px/s          | 240.0 px/s          | 2.40x
+After 500 ms stall: unclamped dt jumps +120.0 px | clamped (50 ms) caps at +12.0 px</div>
+<div class="out">4 separate timers (30 + 15 + 20 + 12 Hz): 77 timer wakeups/s
+1 shared clock at 60 Hz (same 4 effects): 60 rAF wakeups/s (44 with work, 16 idle)
+40 bars/frame, interleaved read and write: 40 layouts/frame
+40 bars/frame, read all then write all:    1 layout/frame</div>
+</details>
+
+<h3>8. Questions you get at work</h3>
+<ul>
+  <li><strong>Reviewer: "Looks fine on my screen, why add <code>dt</code>?"</strong><br>Answer: "Devices run at 30, 60, 90, or 120 Hz. Per-frame steps run twice as fast on 120 Hz and half as fast on 30 Hz compared to 60 Hz. Using clamped <code>dt</code> takes three lines and keeps speed identical everywhere."</li>
+  <li><strong>Designer: "Can five homepage widgets run separate loops?"</strong><br>Answer: "Each keeps its own draw code, but all five should share one clock so reads precede writes and off-screen widgets pause through <code>IntersectionObserver</code>."</li>
+  <li><strong>Interviewer: "Why not use <code>requestAnimationFrame</code> everywhere?"</strong><br>Answer: "It runs on the main thread, so busy JS drops frames. CSS and WAAPI run <code>transform</code> and <code>opacity</code> on the compositor. Use <code>requestAnimationFrame</code> for canvas, pointer physics, or custom sync."</li>
+</ul>
+<p><strong>Workplace phrase:</strong> "Let's move these timers onto one <code>requestAnimationFrame</code> clock with clamped delta time and <code>IntersectionObserver</code> so speed stays consistent on 120 Hz displays without layout thrashing."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">requestAnimationFrame</span><span class="v">Runs a callback right before the next repaint, synced to display refresh.</span></div>
+  <div class="kv"><span class="k">VSync</span><span class="v">The screen's fixed refresh beat (16.67 ms at 60 Hz and 8.33 ms at 120 Hz).</span></div>
+  <div class="kv"><span class="k">delta time (dt)</span><span class="v">Elapsed seconds between frames so speed is independent of refresh rate.</span></div>
+  <div class="kv"><span class="k">dt clamping</span><span class="v">Capping <code>dt</code> (usually 50 ms) so stalls or tab switches never teleport items.</span></div>
+  <div class="kv"><span class="k">layout thrashing</span><span class="v">Interleaving style writes and geometry reads in one frame, forcing layouts.</span></div>
+  <div class="kv"><span class="k">shared clock</span><span class="v">One central <code>requestAnimationFrame</code> loop with batched read and write passes.</span></div>
+  <div class="kv"><span class="k">IntersectionObserver</span><span class="v">Reports viewport entry or exit so off-screen animations can pause.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Skip <code>setInterval</code> for frames because whole ms fight 16.67 ms (60 Hz) and 8.33 ms (120 Hz) VSync beats.</li>
+  <li>Step motion by elapsed <code>dt</code> clamped to <code>0.05 s</code> for equal speed on 30, 60, and 120 Hz screens.</li>
+  <li>Run all DOM reads before all style writes each frame to avoid layout thrashing.</li>
+  <li>Share one clock: on cuongthai.com, moving 82 frames/s onto a 12, 24, or 36 Hz cadence cut peak 5-second main-thread use from 6.6–7.4% to 4.1–4.3%.</li>
+  <li>Listen to <code>visibilitychange</code> to pause and reset on hidden tabs, use <code>IntersectionObserver</code> to pause off-screen widgets, and prefer CSS or WAAPI when <code>transform</code> and <code>opacity</code> suffice.</li>
+</ul>
+
+<h3>Sources</h3>
+<ul>
+  <li>MDN Web Docs (<code>developer.mozilla.org</code>): requestAnimationFrame, Page Visibility API, Intersection Observer API, Web Animations API.</li>
+  <li>web.dev (<code>web.dev</code>): Rendering performance, Avoid large complex layouts and layout thrashing.</li>
+  <li>WHATWG HTML Living Standard (<code>html.spec.whatwg.org</code>) and W3C Web Animations (<code>w3.org</code>).</li>
+</ul>

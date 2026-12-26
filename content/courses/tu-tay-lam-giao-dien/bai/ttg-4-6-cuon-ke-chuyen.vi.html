@@ -1,0 +1,545 @@
+<span class="eyebrow">Chương 4 · Bài 4.6</span>
+<h2>Cuộn trang kể chuyện</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một trang kể chuyện kiến trúc tự gõ bằng HTML, CSS và JavaScript thuần. Từng đoạn hiện dần khi tới gần, sơ đồ Nhà Hiên Trưa ghim gọn bên cạnh, và tay cuộn điều khiển đường nắng.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/mau.html" target="_blank" rel="noopener">trang mẫu Nhà Hiên Trưa</a> trong một thẻ riêng. Cuộn chậm từ đầu tới cuối, thu hẹp về cỡ điện thoại, rồi bấm Chạy thử và cuộn tay giữa chừng.</p>
+<p>Ghi nhanh ba phỏng đoán bằng mắt, cuối bài mình so lại:</p>
+<ol>
+  <li>Ở màn hình rộng, khung hình ghim cách mép trên khoảng bao nhiêu điểm ảnh?</li>
+  <li>Thẻ chưa vào tầm nhìn mờ còn bao nhiêu phần trăm, và lúc hiện nó trượt bao nhiêu điểm ảnh trong bao nhiêu mili giây?</li>
+  <li>Khi cuộn chậm xuống, thẻ truyện phải lộ khoảng bao nhiêu phần diện tích vào màn hình thì bắt đầu hiện?</li>
+</ol>
+<p>Đừng mở DevTools vội, giữ các số đó tới mục So với mẫu.</p>
+
+<h3>Mổ trang mẫu thành năm lớp</h3>
+<p>Trang mẫu chia thành năm lớp việc gọn gàng:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Rãnh cuộn</span><span class="lz-t">hai cột và khung ghim</span><span class="lz-d">Khung hình đi cạnh cột chữ rồi dừng ở cuối chương.</span></div>
+  <div class="lz-layer"><span class="lz-k">Hai dáng thẻ</span><span class="lz-t">dáng chờ và dáng hiện</span><span class="lz-d">Thẻ nghỉ dịu bên dưới rồi bước lên rõ nét cùng thanh tiến độ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Cảm biến nhìn</span><span class="lz-t">báo khi thẻ tới gần</span><span class="lz-d">Trình duyệt báo lúc thẻ bước vào vùng đọc để bật hiện đúng nhịp.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tay quay tiến độ</span><span class="lz-t">đổi cuộn thành tỉ lệ</span><span class="lz-d">Vị trí cuộn trong rãnh đổi thành số từ không tới một đẩy mặt trời đi.</span></div>
+  <div class="lz-layer"><span class="lz-k">Phép lịch sự</span><span class="lz-t">nhường cuộn và dọn dẹp</span><span class="lz-d">Trang tôn trọng giảm chuyển động, dừng khi ẩn thẻ và dọn khi rời đi.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy: tệp có sẵn HTML, hình SVG, màu sáng tối và bốn mốc giờ để bạn gõ mã dưới hai dòng đánh dấu.</p>
+
+<h3>Bước 1: ghim khung hình cạnh dòng chữ khi cuộn</h3>
+<p>Ở tệp bắt đầu, khung hình trôi mất ngay khi bạn cuộn qua đoạn đầu. Xong bước này, nó bám bên trái như chiếc kẹp đánh dấu trượt dọc lề sổ và dừng ở cuối chương. CSS gọi đây là ghim dính (sticky), bạn xem thêm ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Bài 12.1</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-1.webp" width="1120" height="700" loading="lazy" alt="Đã cuộn xuống tới thẻ 12:30 nhưng khung hình Nhà Hiên Trưa vẫn ghim gọn gần mép trên bên trái"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt <code>overflow</code> trên <code>.story-track</code> để cha không cắt hỏng ghim dính. Trên <code>.stage-card</code>, điền <code>position</code> và <code>top</code> cho thoáng, thêm <code>align-self</code> để lưới không kéo cao khung hình, rồi thu gọn <code>top</code> dưới 820 điểm ảnh.</p>
+<pre><code>/* Step 1: Two-column scroll track and sticky stage */
+.story-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  overflow: ___;
+}
+
+.stage-card {
+  position: ___;
+  top: ___;
+  align-self: ___;
+}
+
+@media (max-width: 820px) {
+  .story-track {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stage-card {
+    top: ___;
+    z-index: 2;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4</a>:</strong> <code>minmax(0, 1.15fr)</code> cho cột co nhỏ mà không tràn ngang.</p></div>
+<p><strong>Đúng rồi khi:</strong> khung hình đứng bên trái và bám gần mép trên tới tận thẻ 16:30.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao trong lưới hai cột, một khung ngắn nằm cạnh cột dài có thể bị kéo cao bằng cả cột rồi không trượt nữa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ phần tử cha không cắt tràn. Chọn kiểu định vị bám cuộn, đặt khoảng hở thoáng theo nhịp lưới rồi giảm bớt ở điện thoại, và neo khung lên mép đầu ô lưới.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>overflow: visible</code>, <code>position: sticky</code>, <code>top: 24px</code>, <code>align-self: start</code>, và <code>top: 12px</code> ở màn hình nhỏ.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Two-column scroll track and sticky stage */
+.story-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  overflow: visible; /* never clip ancestors of a sticky element */
+}
+
+.stage-card {
+  position: sticky;
+  top: 24px; /* breathing room below viewport top */
+  align-self: start; /* prevents stretching to full track height */
+}
+
+@media (max-width: 820px) {
+  .story-track {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stage-card {
+    top: 12px;
+    z-index: 2;
+  }
+}</code></pre><p><code>align-self: start</code> giữ chiều cao thật để sân khấu còn chỗ trượt, còn <code>overflow: visible</code> tránh cắt hỏng <code>sticky</code>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>overflow</code> trên <code>.story-track</code> thành <code>hidden</code> rồi cuộn xuống. Khung hình trôi mất khỏi màn hình và để trống cả cột trái. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: dựng trạng thái ẩn và hiện của thẻ truyện</h3>
+<p>Lúc này cả bốn thẻ đang sáng như nhau. Xong bước này, mỗi thẻ giống đèn sân khấu chờ tới lượt thoại: chưa tới lượt thì hạ sáng và lùi nhẹ xuống, tới lượt thì bước êm về đúng chỗ bằng độ mờ và biến đổi vị trí (xem thêm <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-2.webp" width="1120" height="1620" loading="lazy" alt="Bốn thẻ truyện đã mờ xuống dáng chờ, thanh tiến độ ở đỉnh khung hình thu về không"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.beat</code>, hạ <code>opacity</code> xuống dáng chờ và dịch xuống bằng <code>translateY</code>. Điền cùng thời lượng cho <code>opacity</code> và <code>transform</code> trong <code>transition</code> theo đường cong Bài 4.2, rồi trả <code>opacity</code> về rõ trọn vẹn trên <code>.beat.is-visible</code>.</p>
+<pre><code>/* Step 2: Reveal states and scroll progress bar */
+.beat {
+  opacity: ___;
+  transform: translateY(___);
+  transition: opacity ___ cubic-bezier(0.22, 1, 0.36, 1),
+    transform ___ cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.beat.is-visible {
+  opacity: ___;
+  transform: translateY(0);
+}
+
+.beat.is-active {
+  border-color: var(--accent);
+}
+
+.progress-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Bài 12.4</a>:</strong> <code>var(--p, 0)</code> đọc biến tiến độ từ Bước 4 và lấy không làm dự phòng.</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn thẻ bên phải mờ dịu xuống và lùi thấp hơn, còn thanh màu đất nung trên đỉnh sân khấu thu về sát mép trái.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu thẻ chờ có độ rõ bằng không mà script lỗi thì người đọc còn thấy chữ không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ thẻ chờ mờ nhẹ đủ đọc, dịch xuống một quãng nhỏ với nhịp gọn dưới nửa giây, rồi trả độ rõ tối đa khi hiện.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>0.22</code>, <code>20px</code>, hai chỗ thời lượng <code>420ms</code>, và độ rõ khi hiện <code>1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Reveal states and scroll progress bar */
+.beat {
+  opacity: 0.22;
+  transform: translateY(20px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.beat.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.beat.is-active {
+  border-color: var(--accent);
+}
+
+.progress-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0)); /* compositor-only width scaling */
+}</code></pre><p>Dáng chờ mờ nhẹ giúp chữ vẫn đọc được nếu script lỗi, còn <code>scaleX</code> chạy êm trên tầng ghép hình.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>opacity</code> dáng chờ trên <code>.beat</code> thành <code>0</code> rồi tải lại. Cả bốn thẻ biến mất hẳn, để trống trơn cột phải trên nền trang: nếu script lỗi, người đọc không thấy chữ nào. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: bật hiện dần khi đoạn truyện tới gần</h3>
+<p>Các thẻ đang mờ vì chưa có mã gắn lớp hiện. Mình dùng bộ quan sát giao cắt (<code>IntersectionObserver</code>), giống cảm biến cửa tự động: vừa gọi <code>observe</code> là nó báo một lượt trạng thái mọi thẻ, rồi chỉ báo lại lúc thẻ vượt vạch. Tuỳ chọn <code>threshold</code> là phần diện tích thẻ phải lộ (0 tới 1), còn <code>rootMargin</code> âm ở đáy nâng vạch lên khỏi mép dưới.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-3.webp" width="1120" height="1620" loading="lazy" alt="Các thẻ truyện trong khung nhìn đã hiện rõ đậm nét sau khi bộ quan sát giao cắt gắn lớp hiện"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút, dán dưới <code>/* Your script starts here */</code>. Kiểm tra cờ báo phần tử đã chạm vùng nhìn, thêm lớp hiện vào <code>classList</code>, gọi phương thức ngừng theo dõi trên <code>observer</code>, và đặt ngưỡng <code>threshold</code> đủ sớm.</p>
+<pre><code>/* Step 3: Reveal story beats as they approach the viewport */
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.___) continue;
+      entry.target.classList.add('___');
+      observer.___(entry.target);
+    }
+  },
+  { threshold: ___, rootMargin: '0px 0px -10% 0px' }
+);
+
+for (const beat of beats) {
+  observer.observe(beat);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tải lại trang là thẻ trong tầm mắt sáng rõ ngay, còn thẻ nằm ngoài khung khi thu thấp cửa sổ sẽ hiện dần khi cuộn tới.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thuộc tính đúng sai nào trên <code>entry</code> báo phần tử đã giao khung nhìn để bỏ qua thẻ chưa vào lúc quét đầu? Phương thức nào đối ngược với <code>observe</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bỏ qua mục chưa vào khung nhìn, gắn đúng lớp hiện của Bước 2 rồi huỷ theo dõi thẻ đó. Chọn ngưỡng nhỏ để thẻ sáng ngay khi mốc giờ và tiêu đề vừa vào vùng đọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>isIntersecting</code>, <code>is-visible</code>, <code>unobserve</code>, và <code>0.25</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Reveal story beats as they approach the viewport */
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target); // reveal once, never flicker on scroll back
+    }
+  },
+  { threshold: 0.25, rootMargin: '0px 0px -10% 0px' }
+);
+
+for (const beat of beats) {
+  observer.observe(beat);
+}</code></pre><p>Kiểm tra <code>isIntersecting</code> lọc bỏ các thẻ chưa vào ở lượt báo đầu, lề đáy âm nâng vạch lên tầm đọc, còn <code>unobserve</code> tránh nhấp nháy khi kéo ngược.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>threshold</code> thành <code>1</code> rồi thu thấp cửa sổ. Thẻ chỉ sáng khi đã lộ trọn phía trên vạch 90%; nếu vùng đọc thấp hơn thẻ thì thẻ không bao giờ sáng. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: nối tiến độ cuộn với đường đi mặt trời</h3>
+<p>Ta biến cú cuộn thành tay quay máy chiếu phim: kéo xuống thì mặt trời đi tới, dừng tay là hình đứng yên, kéo ngược thì lùi về sáng. Khi cuộn xuống, <code>rect.top</code> giảm xuống số âm nên đảo dấu chia cho quãng cuộn sẽ ra tỉ lệ <code>p</code> từ 0 tới 1.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-4.webp" width="1120" height="1620" loading="lazy" alt="Mặt trời đất nung sáng rõ tại mốc 07:30 cùng vệt nắng xiên qua kính vào nền gạch phòng khách và viền nhấn trên thẻ đầu"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút, dán tiếp dưới Bước 3. Trong <code>renderProgress</code>, kẹp <code>raw</code> vào đoạn từ 0 tới 1 rồi ghi biến của Bước 2 lên <code>track</code>. Trong <code>updateFromScroll</code>, tính <code>distance</code> từ chiều cao rãnh trừ chiều cao cửa sổ, rồi truyền phần đã cuộn chia cho <code>distance</code>. Viết thân <code>onScroll</code> để dừng chạy thử và gom bằng <code>requestAnimationFrame</code>, rồi gắn bộ nghe <code>scroll</code> lên <code>window</code>.</p>
+<pre><code>/* Step 4: Map scroll progress (0..1) to the architectural scene */
+let scrollRaf = 0;
+let previewRaf = 0;
+
+function stopPreview() {
+  if (previewRaf) {
+    cancelAnimationFrame(previewRaf);
+    previewRaf = 0;
+    replayBtn.textContent = 'Chạy thử';
+  }
+}
+
+function renderProgress(raw) {
+  const p = ___;
+  ___;
+  sunArc.style.strokeDashoffset = (ARC_LEN * (1 - p)).toFixed(1);
+
+  const deg = 152 - p * 124;
+  const rad = (deg * Math.PI) / 180;
+  const sx = 260 + 166 * Math.cos(rad);
+  const sy = 206 - 166 * Math.sin(rad);
+  sunOrb.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')');
+  sunOrb.style.opacity = '1';
+
+  sunBeam.setAttribute('points', beamPoints(p));
+  sunBeam.style.opacity = '1';
+
+  const idx = Math.min(SCENES.length - 1, Math.floor(p * SCENES.length));
+  const scene = SCENES[idx];
+  stageTime.textContent = scene.time;
+  stageAngle.textContent = scene.angle;
+  stageCaption.textContent = scene.caption;
+
+  dots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
+  beats.forEach((beat, i) => beat.classList.toggle('is-active', i === idx));
+}
+
+function updateFromScroll() {
+  scrollRaf = 0;
+  const rect = track.getBoundingClientRect();
+  const distance = ___;
+  renderProgress(___);
+}
+
+function onScroll() {
+  ___
+}
+
+___;
+updateFromScroll();</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a> và Bài 6.2:</strong> <code>requestAnimationFrame</code> gom nhiều sự kiện cuộn về một lần cập nhật mỗi khung hình. Cặp <code>stroke-dasharray</code> và <code>strokeDashoffset</code> vẽ dần cung mặt trời theo <code>p</code>. Công thức đặt mặt trời (<code>Math.cos</code>, <code>Math.sin</code>) và vệt nắng (<code>beamPoints(p)</code>) được cho sẵn.</p></div>
+<p><strong>Đúng rồi khi:</strong> mặt trời sáng rõ ở 07:30, vệt nắng đổ qua kính vào nền gạch, thẻ đầu nổi viền nhấn, và cuộn trang đẩy mặt trời dọc cung.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Làm sao chặn một số luôn nằm giữa 0 và 1? Khi chạm đáy rãnh, phần chiều cao nào chiếm sẵn màn hình, và cần kiểm tra biến cờ nào trước khi đặt <code>requestAnimationFrame</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Kẹp <code>raw</code> trong đoạn không tới một rồi ghi biến Bước 2 lên <code>track</code>. Lấy chiều cao rãnh trừ chiều cao cửa sổ làm quãng cuộn, và đảo dấu <code>rect.top</code>. Trong <code>onScroll</code>, dừng chạy thử rồi chỉ đặt khung vẽ mới khi chưa có khung chờ, rồi gắn bộ nghe cuộn lên <code>window</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Sáu chỗ trống: <code>Math.min(1, Math.max(0, raw))</code>, <code>track.style.setProperty('--p', p.toFixed(4))</code>, <code>Math.max(1, rect.height - window.innerHeight)</code>, <code>-rect.top / distance</code>, <code>stopPreview(); if (!scrollRaf) { scrollRaf = requestAnimationFrame(updateFromScroll); }</code>, và <code>window.addEventListener('scroll', onScroll)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Map scroll progress (0..1) to the architectural scene */
+let scrollRaf = 0;
+let previewRaf = 0;
+
+function stopPreview() {
+  if (previewRaf) {
+    cancelAnimationFrame(previewRaf);
+    previewRaf = 0;
+    replayBtn.textContent = 'Chạy thử';
+  }
+}
+
+function renderProgress(raw) {
+  const p = Math.min(1, Math.max(0, raw));
+  track.style.setProperty('--p', p.toFixed(4));
+  sunArc.style.strokeDashoffset = (ARC_LEN * (1 - p)).toFixed(1);
+
+  const deg = 152 - p * 124;
+  const rad = (deg * Math.PI) / 180;
+  const sx = 260 + 166 * Math.cos(rad);
+  const sy = 206 - 166 * Math.sin(rad);
+  sunOrb.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')');
+  sunOrb.style.opacity = '1';
+
+  sunBeam.setAttribute('points', beamPoints(p));
+  sunBeam.style.opacity = '1';
+
+  const idx = Math.min(SCENES.length - 1, Math.floor(p * SCENES.length));
+  const scene = SCENES[idx];
+  stageTime.textContent = scene.time;
+  stageAngle.textContent = scene.angle;
+  stageCaption.textContent = scene.caption;
+
+  dots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
+  beats.forEach((beat, i) => beat.classList.toggle('is-active', i === idx));
+}
+
+function updateFromScroll() {
+  scrollRaf = 0;
+  const rect = track.getBoundingClientRect();
+  const distance = Math.max(1, rect.height - window.innerHeight);
+  renderProgress(-rect.top / distance);
+}
+
+function onScroll() {
+  stopPreview(); // user scroll always wins immediately
+  if (!scrollRaf) {
+    scrollRaf = requestAnimationFrame(updateFromScroll);
+  }
+}
+
+window.addEventListener('scroll', onScroll);
+updateFromScroll();</code></pre><p>Gọi <code>stopPreview()</code> giúp tay cuộn luôn thắng tức thì, còn <code>requestAnimationFrame</code> giữ cập nhật gọn trong mỗi khung hình.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bỏ phép trừ chiều cao cửa sổ để <code>distance</code> chỉ còn <code>rect.height</code>. Khi cuộn chạm đáy bài, mặt trời dừng giữa chừng và không tới mốc 16:30. Xem xong thì trả lại.</p>
+
+<h3>Bước 5: tôn trọng giảm chuyển động và bật nút Chạy thử</h3>
+<p>Hãy coi chuyển động của trang như chiếc máy hát trong phòng làm việc chung: ai gắn biển yên tĩnh thì máy tắt phần lướt êm và chỉ lật từng cảnh đứng yên (xem thêm Bài 4.7 và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-5.webp" width="1120" height="1620" loading="lazy" alt="Bản hoàn chỉnh của Nhà Hiên Trưa ở chế độ thường với nút Chạy thử bật màu nhấn sẵn sàng bấm, vệt nắng đổ vào phòng và đầy đủ lớp bảo vệ chuyển động"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút, dán CSS cuối <code>&lt;style&gt;</code> và JS cuối <code>&lt;script&gt;</code>. Viết truy vấn giảm chuyển động để tắt <code>transition</code> trên <code>.beat</code>. Trong nhánh <code>reducedMotion.matches</code>, tăng <code>reducedStep</code> quay vòng rồi gọi <code>renderProgress</code> và thoát sớm. Ở ba hàm mượn trước bên dưới, dừng khung vẽ khi ẩn thẻ, gỡ các bộ nghe cùng <code>observer</code> trong <code>cleanup</code>, và bỏ qua dọn dẹp nếu trang vào bfcache.</p>
+<pre><code>/* Step 5: Respect prefers-reduced-motion */
+@media (___: reduce) {
+  .beat {
+    opacity: 1;
+    transform: none;
+    transition: ___;
+  }
+
+  .progress-fill,
+  .arc-live {
+    transition: none;
+  }
+}</code></pre>
+<pre><code>/* Step 5: Preview button, reduced motion, tab pause and cleanup */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedStep = 0;
+
+function onReplayClick() {
+  if (reducedMotion.matches) {
+    ___
+  }
+  if (previewRaf) {
+    stopPreview();
+    return;
+  }
+  replayBtn.textContent = 'Dừng chạy';
+  const startTime = performance.now();
+  const duration = 4200;
+
+  function tick(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    renderProgress(p);
+    if (p &lt; 1) {
+      previewRaf = requestAnimationFrame(tick);
+    } else {
+      previewRaf = 0;
+      replayBtn.textContent = 'Chạy lại';
+    }
+  }
+
+  previewRaf = requestAnimationFrame(tick);
+}
+
+function onVisibilityChange() {
+  ___
+}
+
+function cleanup() {
+  ___
+}
+
+function onPageHide(event) {
+  ___
+}
+
+replayBtn.disabled = false;
+replayBtn.addEventListener('click', onReplayClick);
+document.addEventListener('visibilitychange', onVisibilityChange);
+window.addEventListener('pagehide', onPageHide);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 6.5, Bài 7.7 và <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Bài 15.4</a>:</strong> <code>visibilitychange</code> cùng <code>document.hidden</code> tạm dừng khung vẽ lúc ẩn thẻ; <code>pagehide</code> chỉ dọn khi <code>event.persisted</code> sai để nút Back qua bfcache không hỏng. Hai sự kiện này đã gắn sẵn ở cuối mã.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút Chạy thử bật màu nhấn; bấm vào thì mặt trời đi hết ngày và nhường khi cuộn; bật giảm chuyển động trong DevTools thì thẻ rõ sẵn và nút nhảy từng cảnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Truy vấn CSS nào kiểm tra yêu cầu giảm chuyển động? Với bốn cảnh (0 tới 3), chia <code>reducedStep</code> cho mấy để ra 0 tới 1, và cần gỡ những bộ nghe nào khi đóng trang?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng truy vấn giảm chuyển động chuẩn và tắt chuyển cảnh thẻ. Trong nhánh giảm chuyển động, chia lấy dư theo số cảnh rồi quy về tỉ lệ trước khi thoát. Dừng chạy thử và khung vẽ đang chờ ở <code>onVisibilityChange</code> lẫn <code>cleanup</code>, gỡ đủ bộ nghe cùng <code>observer</code>, và thoát sớm ở <code>onPageHide</code> nếu còn trong bfcache.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS: <code>prefers-reduced-motion</code> và <code>none</code>. Giảm chuyển động: <code>reducedStep = (reducedStep + 1) % SCENES.length; renderProgress(reducedStep / (SCENES.length - 1)); return;</code>. <code>onVisibilityChange</code>: <code>if (document.hidden) { stopPreview(); if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0; } }</code>. <code>cleanup</code> dừng <code>stopPreview()</code>, huỷ <code>scrollRaf</code>, gỡ <code>scroll</code>, <code>visibilitychange</code>, <code>click</code>, <code>pagehide</code> bằng <code>removeEventListener</code> và gọi <code>observer.disconnect()</code>. <code>onPageHide</code>: <code>if (event.persisted) return; cleanup();</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .beat {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .progress-fill,
+  .arc-live {
+    transition: none;
+  }
+}</code></pre><pre><code>/* Step 5: Preview button, reduced motion, tab pause and cleanup */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedStep = 0;
+
+function onReplayClick() {
+  if (reducedMotion.matches) {
+    reducedStep = (reducedStep + 1) % SCENES.length;
+    renderProgress(reducedStep / (SCENES.length - 1));
+    return;
+  }
+  if (previewRaf) {
+    stopPreview();
+    return;
+  }
+  replayBtn.textContent = 'Dừng chạy';
+  const startTime = performance.now();
+  const duration = 4200;
+
+  function tick(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    renderProgress(p);
+    if (p &lt; 1) {
+      previewRaf = requestAnimationFrame(tick);
+    } else {
+      previewRaf = 0;
+      replayBtn.textContent = 'Chạy lại';
+    }
+  }
+
+  previewRaf = requestAnimationFrame(tick);
+}
+
+function onVisibilityChange() {
+  if (document.hidden) {
+    stopPreview();
+    if (scrollRaf) {
+      cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+    }
+  }
+}
+
+function cleanup() {
+  stopPreview();
+  if (scrollRaf) {
+    cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
+  }
+  window.removeEventListener('scroll', onScroll);
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+  replayBtn.removeEventListener('click', onReplayClick);
+  window.removeEventListener('pagehide', onPageHide);
+  observer.disconnect();
+}
+
+function onPageHide(event) {
+  if (event.persisted) return; // keep listeners alive if stored in bfcache
+  cleanup();
+}
+
+replayBtn.disabled = false;
+replayBtn.addEventListener('click', onReplayClick);
+document.addEventListener('visibilitychange', onVisibilityChange);
+window.addEventListener('pagehide', onPageHide);</code></pre><p>Dừng khung vẽ lúc ẩn thẻ và chỉ dọn ở <code>pagehide</code> khi trang không vào bfcache giúp tiết kiệm pin mà không hỏng nút Back.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá khối truy vấn giảm chuyển động rồi bật mô phỏng giảm chuyển động trong DevTools Rendering. Các thẻ dưới lại mờ xuống và trượt lên dù máy đã xin dừng hiệu ứng. Xem xong thì trả lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen.html?lang=vi" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Mở trang mô phỏng bài 4.6</span><span class="lc-sub">Kéo thử thông số cuộn, tìm bảy lỗi và tự chấm tệp của bạn</span></span>
+    <span class="lc-cta">Mở mô phỏng</span>
+  </a>
+</div>
+<p>Giờ mở giấy đoán ra so. Khoảng hở ghim là <code>24 px</code> (điện thoại <code>12 px</code>), thẻ nghỉ ở độ mờ <code>22%</code> rồi trượt lên <code>20 px</code> trong <code>420 ms</code>, và thẻ bắt đầu hiện khi lộ <code>25%</code> diện tích phía trên vạch đáy nâng <code>10%</code>.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Khoảng hở ghim</td><td>24 px (12 px điện thoại)</td><td>Thoáng khỏi mép cửa sổ ở máy tính và gọn chỗ trên điện thoại.</td></tr>
+    <tr><td>Trượt hiện dần</td><td>20 px trong 420 ms</td><td>Theo kinh nghiệm, nhịp dưới nửa giây báo rõ hướng đi mà không bắt mắt chờ.</td></tr>
+    <tr><td>Độ mờ dáng chờ</td><td>0,22</td><td>Tách thẻ đang đọc nhưng vẫn thấy chữ nếu script lỗi.</td></tr>
+    <tr><td>Ngưỡng quan sát</td><td>0,25 (lề đáy âm 10%)</td><td>Kích hoạt sớm trong vùng đọc thay vì sát mép dưới.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Chữ chính trên nền thẻ sáng: tương phản 16,17 lần, chữ phụ: 7,02 lần, màu nhấn: 5,66 lần (đều đạt chuẩn AA).
+Chữ phụ ở nền tối: tương phản 6,91 lần; còn bản xấu chỉ đạt 2,54 lần trên nền trắng.
+Thời lượng hiện dần của bản mẫu: 420 mili giây; bản xấu kéo dài 1400 mili giây (gấp 3,3 lần).
+Chiều dài cung đường mặt trời (bán kính 166 px, góc quét 124 độ): 359,3 px.
+Vệt nắng dưới mái hiên 1,2 mét: lúc 07:30 vào sâu 3,50 mét, lúc 10:00 thu còn 0,75 mét, lúc 12:30 dừng ngoài thềm cách cửa kính 0,85 mét.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: cắt tràn phần tử cha làm hỏng <code>sticky</code>.</strong> Bạn viết đúng <code>position: sticky</code> nhưng khung hình vẫn trôi vì thẻ bao ngoài đặt <code>overflow: hidden</code>. Hãy giữ <code>overflow: visible</code> (hoặc <code>clip</code>) trên các thẻ cha.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: cướp quyền cuộn bằng <code>wheel</code> và <code>preventDefault()</code>.</strong> Bàn di chuột mất đà trượt tự nhiên và trang nhảy cứng. Đừng chặn <code>wheel</code> hay <code>touchmove</code>; cờ <code>{ passive: true }</code> chỉ dùng khi nghe hai sự kiện đó (cùng <code>touchstart</code>), còn <code>scroll</code> vốn không chặn được.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm bảy lỗi trong năm phút, hoặc bấm trực tiếp ở phần 2 trang mô phỏng.</p>
+<details>
+  <summary>Đáp án 7 lỗi trên phiên bản xấu</summary>
+  <ol>
+    <li><strong>Lỗi 1:</strong> đặt <code>overflow: hidden</code> trên <code>.story-track</code> làm hỏng ghim dính.</li>
+    <li><strong>Lỗi 2:</strong> đệm thẻ chỉ 8 px sát chữ còn khe sang thẻ sau nhảy lên 38 px.</li>
+    <li><strong>Lỗi 3:</strong> hiện dần 1400 ms và trượt 80 px bắt người đọc chờ.</li>
+    <li><strong>Lỗi 4:</strong> chữ phụ <code>#9ca3af</code> trên nền trắng chỉ đạt tương phản 2,54 lần.</li>
+    <li><strong>Lỗi 5:</strong> chặn <code>wheel</code> bằng <code>preventDefault()</code> tạo bước nhảy cứng 180 px.</li>
+    <li><strong>Lỗi 6:</strong> bóng đổ quá dày và tối làm khung sân khấu như dán nổi giả.</li>
+    <li><strong>Lỗi 7:</strong> tự chạy lặp vô hạn khi mở trang, nút nhỏ dưới 44 px và thiếu <code>prefers-reduced-motion</code>.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán tệp của bạn vào phần 3 <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng bài 4.6</a> để chấm và chồng hình, rồi mở <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (35 phút, tự gõ không dùng AI)</strong></p>
+  <p>Giữ các tên máy chấm đọc (<code>#story-track</code>, <code>#stage-card</code>, <code>.beat</code>, <code>#sun-orb</code>, <code>.progress-fill</code>, <code>.is-visible</code>, <code>--p</code>) và đổi ít nhất ba quyết định:</p>
+  <ul>
+    <li>Chọn <code>top</code> trong khoảng <code>16–48 px</code> (máy nhận <code>12–64 px</code>) và thời lượng <code>240–560 ms</code> (máy nhận <code>200–600 ms</code>).</li>
+    <li>Đổi bảng màu sáng tối miễn chữ trong <code>.beat</code> đạt tương phản từ <code>4,5</code> lần, đệm thẻ từ <code>16 px</code> và nút bấm cao từ <code>44 px</code>.</li>
+    <li>Đổi sang câu chuyện bốn chặng của riêng bạn mà vẫn giữ cuộn tự nhiên.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> qua 7/7 tiêu chí máy chấm, không tràn ngang ở 390 px và 1280 px trên cả hai nền, và xong nhật ký ba dòng.</p>
+</div>
+<p>Ghi một <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã chọn đổi những gì?</li>
+  <li>Vì sao bạn chọn vậy cho mắt đọc của mình?</li>
+  <li>Bạn đã thử điều gì rồi bỏ đi?</li>
+</ol>
+<p>Ví dụ thật: <em>(1) Mình rút hiện dần còn 300 ms, tăng khoảng hở ghim lên 32 px và đổi màu nhấn xanh rêu. (2) Theo mắt mình, nhịp 300 ms hợp đọc nhanh và màu xanh rêu đạt tương phản hơn 7 lần. (3) Mình thử phóng scale từ 0,94 lên 1 nhưng mép chữ rung nên bỏ.</em></p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Làm sao dựng trang cuộn kể chuyện vừa mượt vừa dễ chịu?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Ba chỗ hay hỏng là gãy ghim, đọc cuộn quá dày và cướp con lăn. Mình ghim khung bằng <code>position: sticky</code> với <code>align-self: start</code> trong rãnh không cắt tràn, bật hiện thẻ một lần bằng <code>IntersectionObserver</code>, và gom sự kiện <code>scroll</code> trong <code>requestAnimationFrame</code> để mỗi khung hình cập nhật biến tiến độ, đường cung, mặt trời và vệt nắng. Mình không chặn <code>wheel</code> hay <code>touchmove</code>, thêm <code>prefers-reduced-motion</code>, dọn ở <code>pagehide</code> khi không vào bfcache, và kiểm lại bằng DevTools ở 390 px với 1280 px trên cả hai nền."</p>
+<details>
+  <summary>Bản tiếng Anh ngắn</summary>
+  <p>"I pin the stage with sticky CSS, reveal cards once via IntersectionObserver, and update progress, arc, sun, and beam inside requestAnimationFrame. I never block wheel or touchmove, honor prefers-reduced-motion, clean up on non-persisted pagehide, and verify 390 px and 1280 px in DevTools."</p>
+</details>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">sticky positioning</span><span class="v">ghim dính: giữ khối bám khung nhìn trong phạm vi cha.</span></div>
+  <div class="kv"><span class="k">IntersectionObserver</span><span class="v">bộ quan sát giao cắt: báo trạng thái đầu rồi báo lại lúc chạm vùng nhìn.</span></div>
+  <div class="kv"><span class="k">scroll progress</span><span class="v">tiến độ cuộn: tỉ lệ từ 0 tới 1 dọc rãnh cuộn.</span></div>
+  <div class="kv"><span class="k">passive listener</span><span class="v">bộ nghe thụ động: cờ cho wheel và touchstart/touchmove hứa không chặn cuộn.</span></div>
+  <div class="kv"><span class="k">scroll hijacking</span><span class="v">cướp quyền cuộn: chặn chuột để ép nhịp cuộn nhân tạo.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">giảm chuyển động: tín hiệu hệ điều hành xin bớt hoạt hình.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Ghim sân khấu bằng <code>position: sticky</code>, <code>align-self: start</code> và giữ cha không cắt tràn.</li>
+  <li>Dùng <code>IntersectionObserver</code> hiện thẻ một lần bằng <code>opacity</code> và <code>transform</code>.</li>
+  <li>Đổi cuộn về tỉ lệ 0 tới 1 trong <code>requestAnimationFrame</code> để đẩy mặt trời và vệt nắng.</li>
+  <li>Không cướp quyền cuộn, tôn trọng <code>prefers-reduced-motion</code>, dừng khi ẩn thẻ và dọn ở <code>pagehide</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — Intersection Observer API</span><span class="lc-sub">developer.mozilla.org · Tài liệu chuẩn về threshold, rootMargin và unobserve</span></span>
+</a>
+<a class="link-card" href="https://web.dev/articles/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">web.dev — prefers-reduced-motion</span><span class="lc-sub">web.dev · Hướng dẫn giảm chuyển động trong CSS và JavaScript</span></span>
+</a>

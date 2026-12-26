@@ -1,0 +1,548 @@
+<span class="eyebrow">Chương 4 · Bài 4.1</span>
+<h2>Mười hai nguyên tắc hoạt hình trên một nút bấm</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng bảng thử gồm cùng một nút mang ba tính cách, một nút phụ biết tiết chế và một bản tôn trọng người tắt chuyển động.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/mau.html" target="_blank" rel="noopener">bản mẫu của bài</a> trong thẻ mới và khoan mở DevTools. Hãy bấm từng nút bên trái, bấm Chạy lại cả ba rồi ghi nhanh ba dự đoán để cuối bài so lại:</p>
+<ol>
+  <li>Nút Giai Điệu kết thúc chậm hơn nút Kho Vận Bắc khoảng mấy lần: gấp rưỡi, hơn hai lần hay gấp năm lần?</li>
+  <li>Ở dải phim Giai Điệu, tổng quãng đường dọc từ điểm thấp nhất ở khung hai lên điểm cao nhất ở khung ba tầm bao nhiêu: dưới 5 px, khoảng 9 px hay hơn 20 px?</li>
+  <li>Giữa nút Lưu nháp (góc dưới trái) và nút Xác nhận đơn (Kho Vận Bắc), nút nào kết thúc nhanh hơn và nhanh hơn chừng bao nhiêu ms?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Hai hoạ sĩ Disney từng đúc kết mười hai nguyên tắc giúp hình vẽ có sức nặng thật. Vì người dùng bấm nút để xong việc, ta bỏ xoay nghiêng hay phóng đại và chỉ mượn lấy đà (cú chùng nhẹ trước khi bật), vọt quá (bật lố nhẹ qua vạch nghỉ rồi mới dừng), dẹt giãn, theo sau và nhịp độ.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Thân nút có độ đàn hồi</span><span class="lz-d">Thân nút lún xuống, bè ngang rồi bật lên nhẹ trước khi đứng yên.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Mũi tên theo sau và vòng sáng</span><span class="lz-d">Mũi tên chạy trễ một nhịp sau thân nút, kèm vòng sáng mảnh loang ra.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Ba tính cách trên một nút</span><span class="lz-d">Chỉ đổi thời lượng và biên độ là đủ khớp ba ngữ cảnh sản phẩm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Tiết chế và giảm chuyển động</span><span class="lz-d">Nút lặp lại bỏ nảy, viền phím luôn rõ và bản giảm động đổi sang màu.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về mở trong trình duyệt. Tệp đã có sẵn khung HTML, bảng màu sáng tối, dáng nút, dải phim tĩnh và script gắn lớp <code>is-playing</code> khi bấm. Bạn sẽ gõ tiếp dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Dẹt và giãn trên thân nút</h3>
+<p>Nút đứng trơ làm cú bấm thấy khô cứng. Xong bước này, nút sẽ nhấc nhẹ khi rê, rồi khi bấm thì lún xuống, bè ngang rồi bật lên. Giống quả bóng cao su chạm mặt bàn: lúc nén xuống nó bè ngang để giữ gần nguyên thể tích (trên màn hình là diện tích), còn khi bật lên thì giãn dọc, gọi là dẹt và giãn.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-1.webp" width="1120" height="730" loading="lazy" alt="Cả năm dải phim có thân nút lún dẹt ở khung hai và bật cao ở khung ba, mũi tên đứng yên"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Trên <code>.btn</code>, đặt <code>--dur</code> và dùng <code>transform-origin</code> ghim đáy nút xuống mặt phẳng. Trong <code>btn-press</code>, dùng <code>scale</code> làm nút bè ngang lúc lún, rồi điền số âm cho <code>translateY</code> ở mốc bật (trong CSS, số âm đẩy lên trên).</p>
+<pre><code>.btn {
+  --dur: ___;
+  transform-origin: ___;
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px var(--shadow);
+}
+
+.btn.is-playing,
+.strip .btn {
+  animation: btn-press var(--dur) ease-out both;
+}
+
+@keyframes btn-press {
+  0% { transform: translateY(0) scale(1, 1); }
+  24% { transform: translateY(4px) scale(___); }
+  52% { transform: translateY(___) scale(0.95, 1.07); }
+  78% { transform: translateY(1px) scale(1.01, 0.99); }
+  100% { transform: translateY(0) scale(1, 1); }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.2 và 5.2:</strong> <code>@keyframes</code> đặt tư thế theo mốc phần trăm còn <code>both</code> giữ dáng đầu cuối (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">Web Foundations 12.2</a>). <code>ease-out</code> giúp nhịp êm về đích (Bài 4.2), và chỉ động <code>transform</code> tránh tính lại bố cục (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">Bài 5.2</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> khung hai trên mọi dải phim hạ thấp và bè ngang sát vạch đứt, còn khung ba bật rõ lên trên vạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn ấn cục tẩy xuống bàn, cạnh nào giữ yên trên bàn và bề ngang nở ra hay co lại?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhịp vui tay nằm gần nửa giây với điểm tựa ở cạnh tiếp xúc mặt bàn. Ở khung lún, hệ số ngang lớn hơn 1 còn dọc nhỏ hơn 1 sao cho tích gần 1; khung bật dùng số âm nhỏ để nhấc nút lên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--dur: 440ms</code>, <code>transform-origin: center bottom</code>, <code>scale(1.08, 0.88)</code> và <code>translateY(-5px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  .btn {
+    --dur: 440ms;
+    transform-origin: center bottom; /* plant feet on the surface before squashing */
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px var(--shadow);
+  }
+
+  .btn.is-playing,
+  .strip .btn {
+    animation: btn-press var(--dur) ease-out both;
+  }
+
+  @keyframes btn-press {
+    0% { transform: translateY(0) scale(1, 1); }
+    24% { transform: translateY(4px) scale(1.08, 0.88); } /* squash wider and flatter, ~0.95 area */
+    52% { transform: translateY(-5px) scale(0.95, 1.07); } /* stretch and overshoot past rest */
+    78% { transform: translateY(1px) scale(1.01, 0.99); } /* gentle settle */
+    100% { transform: translateY(0) scale(1, 1); }
+  }</code></pre><p>Ghim đáy giúp nút ép xuống mặt phẳng thật hơn, còn 1,08 nhân 0,88 bằng 0,95 giữ gần nguyên thể tích (trên màn hình là diện tích).</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>scale(1.08, 0.88)</code> thành <code>scale(0.88, 0.88)</code> rồi bấm thử. Diện tích hụt gần một phần tư khiến nút trông như tụt ra xa con trỏ. Xong trả lại giá trị cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đẩy nút bằng <code>margin-top</code>.</strong> Đổi <code>margin-top</code> làm dòng chữ dưới giật theo và buộc tính lại bố cục; hãy luôn dùng <code>transform: translateY(...)</code>.</p></div>
+
+<h3>Bước 2: Chuyển động theo sau trên mũi tên và vòng sáng phụ</h3>
+<p>Ngoài đời, phần nhẹ luôn dừng chậm hơn phần nặng một nhịp. Xong bước này, mũi tên trong nút sẽ rụt lại lúc lún rồi vươn tới sau thân nút, kèm vòng sáng mảnh loang ra rồi tắt. Giống xe buýt thắng gấp: thân xe dừng trước còn dây treo tay nắm vẫn đung đưa thêm một nhịp, gọi là theo sau (follow-through).</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-2.webp" width="1120" height="730" loading="lazy" alt="Các nút trong dải phim có mũi tên nhích sang phải và vòng sáng mảnh loang ra ở khung ba"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt <code>--lag</code> trên <code>.btn-icon</code> để mũi tên chạy trễ một nhịp ngắn. Trong <code>icon-follow</code>, dùng <code>translateX</code> âm lúc lấy đà và dương lúc vươn tới. Ở cuối <code>ring-echo</code>, phóng vòng sáng bằng <code>scale</code> và làm mờ hẳn bằng <code>opacity</code>.</p>
+<pre><code>.btn-icon {
+  --lag: ___;
+}
+
+.btn.is-playing .btn-icon,
+.strip .btn-icon {
+  animation: icon-follow var(--dur) ease-out var(--lag) both;
+}
+
+.btn.is-playing .btn-ring,
+.strip .btn-ring {
+  animation: ring-echo var(--dur) ease-out both;
+}
+
+@keyframes icon-follow {
+  0% { transform: translateX(0); }
+  24% { transform: translateX(___); }
+  58% { transform: translateX(___); }
+  82% { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes ring-echo {
+  0% { transform: scale(1); opacity: 0; }
+  24% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(___); opacity: ___; }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> khung ba có vòng mảnh tách khỏi mép nút, còn mũi tên nhích sang phải chừng 2 px so với khung một.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu thân nút đã đứng yên rồi mũi tên mới chạy, mắt bạn đọc đó là quán tính hay là máy bị lag?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn độ trễ đủ ngắn để mũi tên chạy chồng lên lúc thân nút đang hạ xuống. Mũi tên kéo ngược lại một chút rồi vươn ra trước xa hơn. Vòng sáng quanh hình chữ nhật cần giãn dọc mạnh hơn ngang để mép trên dưới cũng hở rõ, không chỉ hai đầu, rồi mờ dần vào nền.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--lag: 45ms</code>, <code>translateX(-3px)</code>, <code>translateX(5px)</code>, <code>scale(1.16, 1.42)</code> và <code>opacity: 0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  .btn-icon {
+    --lag: 45ms; /* ~10% behind the main button body */
+  }
+
+  .btn.is-playing .btn-icon,
+  .strip .btn-icon {
+    animation: icon-follow var(--dur) ease-out var(--lag) both;
+  }
+
+  .btn.is-playing .btn-ring,
+  .strip .btn-ring {
+    animation: ring-echo var(--dur) ease-out both;
+  }
+
+  @keyframes icon-follow {
+    0% { transform: translateX(0); }
+    24% { transform: translateX(-3px); } /* brief pullback during wind-up */
+    58% { transform: translateX(5px); } /* peaks slightly after the body */
+    82% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes ring-echo {
+    0% { transform: scale(1); opacity: 0; }
+    24% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.16, 1.42); opacity: 0; }
+  }</code></pre><p>Mốc 58% cộng trễ 45 ms giữ mũi tên tiến tới khi thân nút đang hạ xuống, tạo quán tính mượt mắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>--lag</code> lên <code>280ms</code> rồi bấm thử. Mũi tên chỉ bắt đầu khi thân nút đang bật về, vươn xa nhất khi thân đã đứng yên, rồi bị giật về chỗ cũ. Xong trả lại <code>45ms</code>.</p>
+
+<h3>Bước 3: Cùng một nút, ba tính cách chuyển động</h3>
+<p>Hiện cả ba hàng đầu đều nảy y hệt nhau. Xong bước này, chỉ đổi thời lượng và biên độ để Tiệm trà Mộc Lan êm ái còn Kho Vận Bắc dứt khoát. Giống cùng lời chào nhưng bạn thân vẫy tay rộn ràng, chủ tiệm trà gật đầu thong thả còn nhân viên kho gật nhanh một cái rồi làm tiếp.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-3.webp" width="1120" height="730" loading="lazy" alt="Ba hàng đầu đã khác hẳn nhau: hàng một êm nhẹ, hàng hai nảy rõ, hàng ba gọn nhanh không vòng sáng"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Giữ nguyên hàng Giai Điệu. Ở <code>.mood-calm</code>, chỉnh <code>--dur</code> và đặt <code>translateY</code> bật lên nhẹ. Ở <code>.mood-crisp</code>, rút <code>--dur</code>, tắt <code>animation</code> của vòng sáng và đưa <code>translateY</code> mốc giữa về vạch nghỉ.</p>
+<pre><code>.mood-calm .btn {
+  --dur: ___;
+}
+
+.mood-calm .btn.is-playing,
+.mood-calm .strip .btn {
+  animation-name: btn-calm;
+}
+
+.mood-calm .btn.is-playing .btn-icon,
+.mood-calm .strip .btn-icon {
+  --lag: 30ms;
+  animation-name: icon-calm;
+}
+
+.mood-crisp .btn {
+  --dur: ___;
+}
+
+.mood-crisp .btn.is-playing,
+.mood-crisp .strip .btn {
+  animation-name: btn-crisp;
+}
+
+.mood-crisp .btn.is-playing .btn-icon,
+.mood-crisp .strip .btn-icon {
+  --lag: 20ms;
+  animation-name: icon-crisp;
+}
+
+.mood-crisp .btn.is-playing .btn-ring,
+.mood-crisp .strip .btn-ring {
+  opacity: 0;
+  animation: ___;
+}
+
+@keyframes btn-calm {
+  0% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(2px) scale(0.985); }
+  62% { transform: translateY(___) scale(1.015); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes icon-calm {
+  0% { transform: translateX(0); }
+  55% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes btn-crisp {
+  0% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(2px) scale(0.97); }
+  55% { transform: translateY(___) scale(1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes icon-crisp {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(2px); }
+  60% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hàng một nhích khẽ quanh vạch đứt, hàng hai nảy rõ nhất, còn hàng ba mất vòng sáng và nằm phẳng ngay từ khung ba.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu nhân viên kho bấm Xác nhận hai trăm lần mỗi ca, bạn muốn nút nảy lên hay dừng lại tức thì?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt nhịp điềm tĩnh dịu hơn vui tay và giữ độ nhấc thật nhẹ. Nhịp sắc gọn ngắn hơn hẳn, bỏ vòng sáng và không cho nút vượt vạch nghỉ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--dur: 360ms</code>, <code>--dur: 180ms</code>, <code>animation: none</code>, <code>translateY(-2px)</code> và <code>translateY(0)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  .mood-calm .btn {
+    --dur: 360ms; /* calm rhythm, no rubbery squash */
+  }
+
+  .mood-calm .btn.is-playing,
+  .mood-calm .strip .btn {
+    animation-name: btn-calm;
+  }
+
+  .mood-calm .btn.is-playing .btn-icon,
+  .mood-calm .strip .btn-icon {
+    --lag: 30ms;
+    animation-name: icon-calm;
+  }
+
+  .mood-crisp .btn {
+    --dur: 180ms; /* fast utilitarian feedback, zero overshoot */
+  }
+
+  .mood-crisp .btn.is-playing,
+  .mood-crisp .strip .btn {
+    animation-name: btn-crisp;
+  }
+
+  .mood-crisp .btn.is-playing .btn-icon,
+  .mood-crisp .strip .btn-icon {
+    --lag: 20ms;
+    animation-name: icon-crisp;
+  }
+
+  .mood-crisp .btn.is-playing .btn-ring,
+  .mood-crisp .strip .btn-ring {
+    opacity: 0;
+    animation: none;
+  }
+
+  @keyframes btn-calm {
+    0% { transform: translateY(0) scale(1); }
+    28% { transform: translateY(2px) scale(0.985); }
+    62% { transform: translateY(-2px) scale(1.015); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes icon-calm {
+    0% { transform: translateX(0); }
+    55% { transform: translateX(3px); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes btn-crisp {
+    0% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(2px) scale(0.97); }
+    55% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes icon-crisp {
+    0% { transform: translateX(0); }
+    30% { transform: translateX(2px); }
+    60% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }</code></pre><p>Chỉ đổi thời lượng và biên độ đã tách bạch ba thương hiệu mà không cần đổi hình dáng nút.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>--dur</code> của <code>.mood-crisp .btn</code> lên <code>900ms</code> rồi bấm liên tiếp. Nút kéo lê gần một giây làm công cụ như bị treo. Xong trả lại <code>180ms</code>.</p>
+
+<h3>Bước 4: Dừng lại trước khi quá tay trên nút lặp lại</h3>
+<p>Ô Lưu nháp ở góc dưới trái hiện vẫn nảy mạnh như nút chính. Gia vị làm món chính ngon hơn, nhưng rắc vào ly nước lọc thì hỏng bữa ăn. Xong bước này, Lưu nháp bỏ hẳn nảy và vòng sáng, chỉ còn cú ấn cực gọn.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-4.webp" width="1120" height="730" loading="lazy" alt="Ô Lưu nháp ở góc dưới trái hết bật nảy và mất vòng sáng, chỉ còn cú ấn khẽ ở khung hai"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trên <code>.btn-quiet</code>, đặt <code>--dur</code> thật gọn và tắt <code>animation</code>. Ẩn vòng sáng bằng <code>display</code> và dùng <code>transform</code> cho cú ấn nhỏ.</p>
+<pre><code>.btn-quiet {
+  --dur: ___;
+  transition: transform var(--dur) ease-out, background-color var(--dur) ease-out;
+}
+
+.btn-quiet:hover {
+  transform: none;
+  background-color: var(--quiet-hover);
+  box-shadow: none;
+}
+
+.btn-quiet.is-playing,
+.strip .btn-quiet,
+.btn-quiet.is-playing .btn-icon,
+.strip .btn-quiet .btn-icon {
+  animation: ___;
+}
+
+.btn-quiet .btn-ring {
+  display: ___;
+}
+
+.btn-quiet:active,
+.btn-quiet.is-playing,
+.strip .f2 .btn-quiet {
+  transform: ___;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> <code>:focus-visible</code> chỉ hiện viền chọn khi bạn nhấn Tab bằng bàn phím.</p></div>
+<p><strong>Đúng rồi khi:</strong> dải phim Lưu nháp mất vòng sáng, khung hai chỉ hạ xuống một đường tóc, khung ba nằm phẳng trên vạch nghỉ, và bấm phím Tab thấy viền dày quanh từng nút.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với nút bấm năm chục lần mỗi giờ, người dùng cần nó ăn mừng hay chỉ cần biết cú bấm đã ăn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn thời lượng thật gọn để cú bấm ăn ngay mà không cản tay khi bấm lặp lại. Tắt hoạt hình, ẩn hẳn vòng sáng và giữ cú ấn ở mức tối thiểu kèm co nhẹ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--dur: 110ms</code>, <code>animation: none</code>, <code>display: none</code> và <code>transform: translateY(1px) scale(0.985)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  .btn-quiet {
+    --dur: 110ms; /* fast micro-press for frequent utility actions */
+    transition: transform var(--dur) ease-out, background-color var(--dur) ease-out;
+  }
+
+  .btn-quiet:hover {
+    transform: none;
+    background-color: var(--quiet-hover);
+    box-shadow: none;
+  }
+
+  .btn-quiet.is-playing,
+  .strip .btn-quiet,
+  .btn-quiet.is-playing .btn-icon,
+  .strip .btn-quiet .btn-icon {
+    animation: none;
+  }
+
+  .btn-quiet .btn-ring {
+    display: none;
+  }
+
+  .btn-quiet:active,
+  .btn-quiet.is-playing,
+  .strip .f2 .btn-quiet {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }</code></pre><p>Hạ nút phụ giúp nút chính nổi bật tự nhiên, còn <code>:focus-visible</code> chỉ hiện viền khi dùng bàn phím.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>outline</code> trên <code>.btn:focus-visible</code> thành <code>none</code> rồi nhấn Tab dọc trang. Bạn sẽ mất dấu hoàn toàn nút đang chọn. Thử xong trả lại 3 px.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: cho mọi nút cùng nảy.</strong> Nút phụ bật nảy làm mất điểm neo và mỏi mắt; hãy chỉ giữ nhịp rõ cho hành động chính (học kỹ ở Bài 4.7).</p></div>
+
+<h3>Bước 5: Tôn trọng người muốn giảm chuyển động</h3>
+<p>Ô Khi tắt hiệu ứng động vẫn đang nảy mạnh. Người dễ chóng mặt thường bật Reduce Motion trong cài đặt hệ điều hành. Xong bước này, cả ô xem thử lẫn toàn trang khi bật giảm chuyển động sẽ đứng yên và đổi sắc nhẹ. Giống đèn qua đường tắt tiếng bíp vẫn đổi màu, tắt chuyển động chỉ đổi sang phản hồi màu chứ không xoá phản hồi.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/buoc-5.webp" width="1120" height="730" loading="lazy" alt="Ba hàng trên vẫn giữ nhịp riêng, còn ô Khi tắt hiệu ứng động ở góc dưới phải nằm phẳng trên vạch đứt và đậm màu hơn ở khung hai và ba"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong <code>.is-reduced</code>, tắt <code>animation</code>, bỏ <code>transform</code> lúc rê và đổi <code>background-color</code> khi bấm. Kế đó điền điều kiện <code>prefers-reduced-motion</code> rồi viết lại ba luật trên cho toàn trang (riêng <code>.btn-quiet</code> giữ nền <code>var(--quiet-hover)</code> để chữ tối luôn rõ).</p>
+<pre><code>.is-reduced .btn.is-playing,
+.is-reduced .strip .btn,
+.is-reduced .btn.is-playing .btn-icon,
+.is-reduced .strip .btn-icon,
+.is-reduced .btn.is-playing .btn-ring,
+.is-reduced .strip .btn-ring {
+  animation: ___;
+}
+
+.is-reduced .btn:hover {
+  transform: ___;
+  box-shadow: none;
+}
+
+.is-reduced .btn.is-playing,
+.is-reduced .strip .f2 .btn,
+.is-reduced .strip .f3 .btn {
+  background-color: ___;
+}
+
+@media (prefers-reduced-motion: ___) {
+  /* Repeat the three rules above for .row and .btn, keeping .btn-quiet on var(--quiet-hover) */
+  ___
+
+  .btn {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bốn nút trong ô Khi tắt hiệu ứng động nằm thẳng và khung hai, ba sẫm màu. Mở DevTools → Rendering, bật "Emulate CSS media feature prefers-reduced-motion: reduce": ba hàng trên cũng đứng yên và Lưu nháp vẫn rõ chữ khi bấm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu tắt cả dịch chuyển lẫn đổi màu, người dùng làm sao biết nút đã nhận cú bấm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tắt hết hoạt hình lẫn dịch chuyển rê chuột ở ô xem thử, rồi đổi sang màu nhấn đậm hơn lúc bấm. Đặt từ khoá yêu cầu giảm chuyển động vào truy vấn phương tiện, lặp lại ba luật đó cho toàn bộ <code>.row</code> và <code>.btn</code>, riêng nút phụ giữ nền rê chuột nhạt của nó.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>animation: none</code>, <code>transform: none</code>, <code>background-color: var(--accent-active)</code>, điều kiện <code>prefers-reduced-motion: reduce</code>, và trong <code>@media</code> lặp lại ba luật trên kèm <code>.btn-quiet:active, .btn-quiet.is-playing, .strip .f2 .btn-quiet { transform: none; background-color: var(--quiet-hover); }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>  .is-reduced .btn.is-playing,
+  .is-reduced .strip .btn,
+  .is-reduced .btn.is-playing .btn-icon,
+  .is-reduced .strip .btn-icon,
+  .is-reduced .btn.is-playing .btn-ring,
+  .is-reduced .strip .btn-ring {
+    animation: none;
+  }
+
+  .is-reduced .btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .is-reduced .btn.is-playing,
+  .is-reduced .strip .f2 .btn,
+  .is-reduced .strip .f3 .btn {
+    background-color: var(--accent-active);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row .btn.is-playing,
+    .row .strip .btn,
+    .row .btn.is-playing .btn-icon,
+    .row .strip .btn-icon,
+    .row .btn.is-playing .btn-ring,
+    .row .strip .btn-ring {
+      animation: none;
+    }
+
+    .btn:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn {
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn.is-playing {
+      background-color: var(--accent-active);
+    }
+
+    .btn-quiet:active,
+    .btn-quiet.is-playing,
+    .strip .f2 .btn-quiet {
+      transform: none;
+      background-color: var(--quiet-hover);
+    }
+  }</code></pre><p>Đổi màu trong 120 ms vẫn chắc tay mà không xê dịch một điểm ảnh nào, còn nút phụ giữ nền nhạt để chữ tối luôn rõ; xem thêm ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Bài 5.6</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>background-color: var(--accent-active)</code> ở <code>.is-reduced</code> rồi bấm nút Lưu bài. Nút trơ ra như bị chết, nhắc ta rằng tắt chuyển động vẫn cần phản hồi. Xong trả lại dòng màu.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac.html?lang=vi" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Mở trang mô phỏng 4.1</span><span class="lc-sub">Kéo thử thông số, tìm 7 lỗi và tự chấm tệp của bạn</span></span>
+    <span class="lc-cta">Mở mô phỏng</span>
+  </a>
+</div>
+<p>Giờ mình so lại ba dự đoán ở đầu bài:</p>
+<ol>
+  <li>Giai Điệu chạy 440 ms còn Kho Vận Bắc 180 ms, chậm hơn khoảng 2,4 lần.</li>
+  <li>Giai Điệu lún 4 px rồi bật lên âm 5 px, tổng quãng đường dọc bằng 9 px.</li>
+  <li>Lưu nháp (110 ms) kết thúc nhanh hơn Kho Vận Bắc (180 ms) đúng 70 ms.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo chuẩn</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Đáy &amp; dẹt giãn</td><td><code>center bottom</code>, <code>(1.08, 0.88)</code></td><td>Ghim cạnh đáy và giữ 0,95 diện tích.</td></tr>
+    <tr><td>Vui tay &amp; mũi tên</td><td><code>440ms</code>, <code>+4px</code> lên <code>-5px</code>, trễ <code>45ms</code></td><td>Gọn dưới nửa giây, mũi tên chồng 10 % nhịp.</td></tr>
+    <tr><td>Điềm tĩnh</td><td><code>360ms</code>, <code>+2px</code> lên <code>-2px</code></td><td>Bỏ dẹt cao su, giảm nửa biên độ.</td></tr>
+    <tr><td>Sắc gọn</td><td><code>180ms</code>, <code>+2px</code> về <code>0</code>, tắt vòng sáng</td><td>Phản hồi tức thì cho công cụ bấm liên tục.</td></tr>
+    <tr><td>Phụ &amp; giảm động</td><td><code>110ms</code> nhấn <code>1px</code>; đổi màu <code>120ms</code></td><td>Tiết chế nút lặp lại và giữ phản hồi màu.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Diện tích nút lúc dẹt ở bản chuẩn: 0,95 lần diện tích gốc (chỉ giảm 5,0 %), gần như giữ nguyên thể tích (trên màn hình là diện tích).
+Diện tích nút lúc co ở bản xấu: 0,71 lần diện tích gốc (hụt mất 29,4 %), nên nút trông như tụt nhỏ ra xa.
+Độ trễ mũi tên theo sau: 45 ms, chiếm 10,2 % tổng nhịp 440 ms; ở bản xấu là 280 ms (63,6 %).
+Thời lượng bốn nhóm nút trong bản chuẩn: lặp lại 110 ms, sắc gọn 180 ms, điềm tĩnh 360 ms, vui tay 440 ms.
+Nút xác nhận ở bản xấu kéo dài tới 900 ms, chậm gấp 5 lần bản sắc gọn.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm đủ 7 lỗi chuyển động trong 5 phút bằng cách bấm, rê chuột và nhấn Tab trước khi xem đáp án.</p>
+<details><summary>Đáp án 7 lỗi trên phiên bản xấu</summary><ol>
+  <li>Nút Giai Điệu co đều 0,84 quanh tâm làm hụt 29 % diện tích.</li>
+  <li>Mũi tên trễ 280 ms nên chỉ bắt đầu khi thân nút đang bật về và vươn xa nhất lúc thân đã đứng yên.</li>
+  <li>Nút Tiệm trà nghiêng 6 độ và nhảy 13 px, lệch tính cách thư thả.</li>
+  <li>Nút Kho Vận Bắc kéo dài 900 ms khiến công cụ trở nên ì ạch.</li>
+  <li>Nút Đặt hộp trà động <code>margin-top</code> làm dòng chữ dưới giật theo.</li>
+  <li>Nút phụ Lưu nháp vẫn nảy mạnh và bung vòng sáng tranh nút chính.</li>
+  <li>Bản xấu đặt <code>outline: none</code> và thiếu <code>prefers-reduced-motion</code>.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục 3 trên <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 4.1</a>, dán tệp của bạn để máy chấm 7 tiêu chí rồi kéo thanh chồng hình so với mẫu. Sửa xong hãy mở <a href="/tai-lieu/ttg/ttg-4-1-muoi-hai-nguyen-tac/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài luyện chính (30–45 phút, không dùng AI)</strong></p>
+  <p>Đổi tệp vừa đạt thành ba thương hiệu riêng với ít nhất ba thay đổi, vẫn giữ các lớp <code>.btn</code>, <code>.btn-icon</code>, <code>.btn-ring</code>, <code>.mood-calm</code>, <code>.mood-playful</code>, <code>.mood-crisp</code> và <code>.btn-quiet</code>.</p>
+  <ul>
+    <li>Tự do đổi bảng màu sáng tối đủ tương phản, tên thương hiệu và nhãn nút.</li>
+    <li>Giữ thời lượng trong ngưỡng: sắc gọn 120–220 ms (tắt vòng sáng), điềm tĩnh 280–420 ms, vui tay 360–540 ms.</li>
+    <li>Giữ dẹt ngang vui tay (<code>scaleX</code> &gt; 1,01, <code>scaleY</code> &lt; 0,98), vọt quá &lt; -1 px, mũi tên trễ 20–90 ms, nút phụ 60–150 ms với cú ấn 0,5–3 px.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> tệp qua đủ 7 tiêu chí, không tràn ngang ở 390 px, rõ hai nền và có nhật ký ba dòng.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Bạn đã đổi những gì?</li>
+  <li>Vì sao lựa chọn đó hợp ba ngữ cảnh mới?</li>
+  <li>Bạn đã thử rồi bỏ điều gì vì quá tay?</li>
+</ol>
+<p>Ví dụ ba dòng của người làm thật:</p>
+<ol>
+  <li>Mình đổi sang xanh chàm, chỉnh vui tay xuống 390 ms (dẹt 1,05 và 0,92), nút công cụ xuống 140 ms.</li>
+  <li>Theo mắt mình nhịp 390 ms hợp ứng dụng ghi chú học tập hơn vì gọn mà vẫn bật nhẹ.</li>
+  <li>Mình từng thử nghiêng 3 độ lúc bật nhưng bỏ vì dải phim trông hơi trẻ con.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn làm sao để nút bấm có hồn mà không rườm rà?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Nút đứng trơ khó biết đã bấm ăn, còn nút nào cũng nảy thì mỏi mắt. Mình chỉ mượn vài nguyên tắc hợp giao diện như ghim đáy dẹt giữ diện tích và mũi tên trễ 45 ms, rồi chỉnh theo ngữ cảnh: công cụ dưới 200 ms bỏ vọt quá, nút phụ nhấn 1 px. Đánh đổi là giữ vài bộ keyframes riêng, nhưng giao diện sạch hẳn; keyframes chỉ động transform và opacity, còn đổi màu và bóng dùng transition ngắn, kèm prefers-reduced-motion."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I use a bottom-anchored squash and a 45 ms arrow follow-through, then tune timing to context: under 200 ms without overshoot for tools, 1 px press for utility buttons; keyframes animate only transform and opacity while color and shadow use short transitions, plus prefers-reduced-motion."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">anticipation</span><span class="v">lấy đà: cú lún nhẹ báo trước hướng di chuyển sắp tới.</span></div>
+  <div class="kv"><span class="k">squash and stretch</span><span class="v">dẹt và giãn: co giãn ngang dọc ngược chiều để giữ thể tích (diện tích).</span></div>
+  <div class="kv"><span class="k">overshoot</span><span class="v">vọt quá: vượt đích một đoạn nhỏ trước khi đứng yên.</span></div>
+  <div class="kv"><span class="k">follow-through</span><span class="v">theo sau: chi tiết nhẹ chạy trễ một nhịp tạo quán tính.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">giảm chuyển động: thay dịch chuyển bằng phản hồi màu tĩnh.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lấy đà, dẹt giãn giữ diện tích, vọt quá và mũi tên theo sau tạo sức nặng tự nhiên cho nút.</li>
+  <li>Chỉ đổi thời lượng và biên độ đã tạo được ba tính cách khác hẳn nhau trên một nút.</li>
+  <li>Tiết chế trên nút lặp lại và luôn giữ phản hồi màu trong <code>prefers-reduced-motion</code>.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Using CSS animations</span><span class="lc-sub">Tài liệu về @keyframes trên developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: prefers-reduced-motion</span><span class="lc-sub">Tài liệu giảm chuyển động trên developer.mozilla.org</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Bài 5.7: Chuyển động có nghĩa</span><span class="lc-sub">Thời lượng, đường cong và thứ tự chuyển động</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

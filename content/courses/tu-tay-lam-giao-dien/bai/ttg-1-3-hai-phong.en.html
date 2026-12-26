@@ -1,0 +1,298 @@
+<span class="eyebrow">Chapter 1 · Lesson 1.3</span>
+<h2>Choosing and pairing two typefaces, with Vietnamese marks</h2>
+<p class="lead">By the end of this lesson, you will have an editorial reading page with a side utility card on your own machine, styled by hand for both light and dark themes. You will also know how to read a typeface's character, pair two fonts by contrast, test Vietnamese diacritics, and recognize when one typeface is enough.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before typing any code, open the <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/mau.html" target="_blank" rel="noopener">model page for this lesson</a> in a separate tab and leave DevTools closed. Look closely with your eyes for about two minutes, then write down your answers to three questions:</p>
+<ol>
+<li>How many font families appear on the page, and which letter strokes help you tell them apart?</li>
+<li>Which typeface does the pale schedule card on the right use, and why does its title still stand out from the rows below?</li>
+<li>Inspect Vietnamese words with two stacked marks such as <code>Ở phố cũ</code>, <code>bền vững</code>, and <code>độ ẩm</code>: do upper marks touch the line above, and why does the article column stop short of the card?</li>
+</ol>
+<p>Jot your guesses down on paper or in a scratch file. At the end of the lesson, we will compare every answer.</p>
+
+<h3>Breaking the model into four type layers</h3>
+<p>The calm polish of the model page comes from four clear layers of typography:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1 · Reading base</span><span class="lz-t">the main reading voice</span><span class="lz-d">Set the primary reading voice with full Vietnamese marks and airy spacing between lines so long paragraphs stay comfortable.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2 · Display anchor</span><span class="lz-t">a voice for headings</span><span class="lz-d">Give the main headline and section headings a distinct voice so the page structure jumps out immediately.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3 · Reading rhythm</span><span class="lz-t">lead, measure, and quote</span><span class="lz-d">Shape the text width, the tone of the intro lead, and a dedicated style for the pull quote.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 4 · Utility card</span><span class="lz-t">scannable reference</span><span class="lz-d">Organize the byline and side schedule card cleanly so readers can scan facts at a glance.</span></div>
+</div>
+<p>Now open the <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it locally. It already includes the full HTML, two SVG drawings, light and dark color tokens, and the two-column CSS Grid layout (review Grid anytime in the <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid</a> lesson). All typography rules are blank after the starter comment inside <code>style</code>, so the page starts in cramped default browser serif. This page uses its own fonts, so <a href="/tai-lieu/ttg/phong.zip" download>download the font pack</a>, unzip it, and keep the <code>phong</code> folder right next to your lesson folder. Without it, the text falls back to system fonts.</p>
+
+<h3>Step 1: Pick a Vietnamese-safe body typeface and open up line spacing</h3>
+<p>A comfortable body typeface for long reading needs even strokes, open letters like c and e (aperture), tall lowercase letters (x-height), and full Vietnamese glyphs. Vietnamese letters with two stacked marks are like someone wearing a tall hat through a doorway: if the ceiling (line-height) sits too low, the top of the hat scrapes the floor above. After this step, the page switches to a clean sans-serif with full Vietnamese marks and roomy line spacing.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-1.webp" width="1120" height="980" loading="lazy" alt="Article page after step 1 using a clean sans-serif with clear Vietnamese diacritics and generous line spacing"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>body</code>, fill in <code>font-family</code> for the main font plus system fallbacks, <code>font-size</code> for comfortable prose reading, and <code>line-height</code> so stacked Vietnamese marks clear the line above.</p>
+<pre><code>body {
+  font-family: ___;
+  font-size: ___;
+  line-height: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the prose switches to a clean sans-serif, accented words like <code>ắng lặng</code> and <code>bền vững</code> match plain letters in weight, and the gap between lines visibly opens up.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does Vietnamese body copy usually need a taller line-height than English copy at the same font size?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Put the Vietnamese-native sans-serif from the bundled stylesheet first in <code>font-family</code> followed by system fallbacks. Step the size slightly above the browser default and keep line-height roomy so stacked marks clear the line above.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>body</code>, set font family <code>'Be Vietnam Pro', system-ui, -apple-system, sans-serif</code>, font size <code>17px</code>, and line height <code>1.7</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+}</code></pre><p>At 17px with a 1.7 ratio, double-stacked Vietnamese marks still keep about 4.6px of clear ink gap from the line above.</p></details>
+<p><strong>Now break it on purpose:</strong> swap <code>'Be Vietnam Pro'</code> for <code>'Poppins'</code> and reload. Because our bundled <code>Poppins</code> lacks Vietnamese glyphs, letters such as <code>ắ, ế, ổ, ự</code> fall back to a mismatched font while <code>á, à, ê, ô</code> stay in Poppins. Next, drop <code>font-size</code> to <code>13px</code> and switch body copy to <code>'Newsreader'</code>. Letters <code>c</code> and <code>e</code> look shorter and more closed than in <code>Be Vietnam Pro</code> at the same size because both x-height and aperture shrink. Restore both afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: choosing a font from English previews without testing Vietnamese marks.</strong> Always paste a hard string like <code>Ở phố cũ: Ắc quy, Ếch, Ổi, Ửng, bền vững, độ ẩm</code> and check every accent with your own eyes.</p></div>
+
+<h3>Step 2: Pair a second typeface by contrast for the headings</h3>
+<p>Pairing two fonts works like wearing a textured overshirt over a plain tee: contrasting textures look intentional, whereas two almost-identical shirts look like a mistake. After this step, the main title and section heading switch to a contrasting editorial serif with crisp thick-and-thin strokes.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-2.webp" width="1120" height="960" loading="lazy" alt="Article page after step 2 with contrasting editorial serif headings against the sans-serif body"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On <code>.article-title</code> and <code>.section-heading</code>, fill in a serif <code>font-family</code> that contrasts with the body, a refined <code>font-weight</code>, and a tighter <code>line-height</code>. On <code>.section-heading</code>, also set a fixed <code>font-size</code> one clear step smaller than the main title.</p>
+<pre><code>.article-title {
+  font-family: ___;
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: ___;
+  line-height: ___;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: ___;
+  font-size: ___;
+  font-weight: ___;
+  line-height: ___;
+  letter-spacing: -0.01em;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>clamp(30px, 4.5vw, 44px)</code> scales the headline smoothly with viewport width (<code>vw</code>) while staying between its two limits. <code>text-wrap: balance</code> splits headline lines evenly instead of packing the first line. Negative <code>letter-spacing</code> in <code>em</code> units pulls large display letters slightly tighter (see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Lesson 5.1 of UX/UI for Developers</a>).</p></div>
+<p><strong>You got it when:</strong> the main headline switches to a refined serif whose two lines pull neatly into a balanced block instead of sitting loose as in Step 1, and the section heading echoes that voice one clear step smaller.</p>
+<details><summary>Hint 1: a question back</summary><p>At large display sizes, why do the default bold weight of <code>h1</code> and the wide line-height of body text often make a serif heading look heavy and loose?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pair the bundled editorial serif with system serif fallbacks. Pick a medium weight instead of full bold, and keep line-height tidy above one so marks stay apart. Reuse that same family and weight on the section heading at a mid size with slightly looser line-height.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.article-title</code>, set font family <code>'Newsreader', Georgia, serif</code>, weight <code>500</code>, and line height <code>1.2</code>. On <code>.section-heading</code>, use font family <code>'Newsreader', Georgia, serif</code>, font size <code>24px</code>, weight <code>500</code>, and line height <code>1.3</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.article-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}</code></pre><p>Weight 500 keeps <code>Newsreader</code> crisp at 44px without feeling heavy, while gentle negative tracking knits large letters together.</p></details>
+<p><strong>Now break it on purpose:</strong> on <code>.article-title</code>, switch the font to <code>'Nunito'</code> with <code>line-height: 1.0</code>. The rounded sans-serif looks too close to the body font to feel intentional, and the cramped line-height pushes Vietnamese marks into the line above. Undo both once you see it.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: pairing two lookalike fonts or adding a third voice.</strong> Two sans-serifs rarely contrast cleanly, and pulling in a third family like <code>Fraunces</code> on subheadings splits the page's voice.</p></div>
+
+<h3>Step 3: Use a true italic for the pull quote and soften the lead</h3>
+<p>A true italic is like a lettering artist drawing a separate slanted script by hand, unlike upright letters shoved sideways. After this step, the pull quote reuses the heading typeface's true italic cut, the lead softens, and the text column locks to a comfortable width.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-3.webp" width="1120" height="1080" loading="lazy" alt="Article page after step 3 with capped reading width, muted intro lead, and true italic serif pull quote"></p>
+<p><strong>Try it first</strong> for about 6 minutes. The line widths on the lead and body are already capped for you. On <code>.pull-quote</code>, reuse the display <code>font-family</code>, turn on italic <code>font-style</code>, and set <code>font-size</code> and <code>line-height</code>. On <code>.article-lead</code>, set <code>font-size</code>, <code>line-height</code>, and muted <code>color</code> so it bridges smoothly into the body.</p>
+<pre><code>.article-lead {
+  font-size: ___;
+  line-height: ___;
+  color: ___;
+  max-width: 42ch;
+}
+
+.article-body {
+  max-width: 48ch;
+}
+
+.pull-quote {
+  font-family: ___;
+  font-style: ___;
+  font-size: ___;
+  line-height: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-1-chu">Lesson 5.1 of UX/UI for Developers</a>:</strong> the <code>ch</code> unit measures the width of the zero character in the current font, so <code>max-width: 48ch</code> keeps the body column comfortable to read and <code>42ch</code> keeps the lead slightly narrower.</p></div>
+<p><strong>You got it when:</strong> the quote flows in true italic serif matching the headings, the lead softens and sits slightly narrower than the body, and body lines pull neatly back from the card.</p>
+<details><summary>Hint 1: a question back</summary><p>Why should the pull quote reuse the heading typeface's true italic cut instead of pulling in a third font or forcing an upright-only font to slant?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Place the lead size between body and subheading, keep line-height slightly tighter than prose, and apply the muted color token. For the quote, reuse the Step 2 serif in italic just above lead size with a calm line-height.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.article-lead</code>, set font size <code>19px</code>, line height <code>1.6</code>, and color <code>var(--muted)</code>. On <code>.pull-quote</code>, set font family <code>'Newsreader', Georgia, serif</code>, font style <code>italic</code>, font size <code>21px</code>, and line height <code>1.55</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.article-lead {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 42ch;
+}
+
+.article-body {
+  max-width: 48ch;
+}
+
+.pull-quote {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.55;
+}</code></pre><p>At 17px, 48ch measures about 552px wide for roughly 58 to 67 characters per line, while the 42ch lead measures around 539px so it stays slightly narrower than the body.</p></details>
+<p><strong>Now break it on purpose:</strong> switch <code>.pull-quote</code> to <code>'Fraunces'</code> while keeping <code>font-style: italic</code>. Because our bundled <code>Fraunces</code> only ships upright glyphs, the browser mechanically slants the upright letters sideways while pulling in a third competing font. Restore it afterward.</p>
+
+<h3>Step 4: Know when one typeface is enough for metadata and utility cards</h3>
+<p>A compact card listing start times and route stops works like a train departure board: readers want facts in two seconds, not literary flair. After this step, the byline and utility card keep only the body sans-serif inherited from <code>body</code>, building hierarchy through size, weight, and muted color (linking back to Lessons 1.1 and 1.2).</p>
+<p><img src="/tai-lieu/ttg/ttg-1-3-hai-phong/buoc-4.webp" width="1120" height="1080" loading="lazy" alt="Completed editorial page after step 4 with quiet byline and single-typeface utility card"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Do not add a new <code>font-family</code> here. Set smaller <code>font-size</code>, tidy <code>line-height</code>, and muted <code>color</code> on <code>.byline</code> and <code>.utility-footnote</code>; set <code>font-size</code>, <code>font-weight</code>, and <code>line-height</code> on <code>.utility-title</code>. Give <code>.utility-note, .utility-row</code> compact sizing plus muted color on <code>.utility-note</code>, and boost <code>font-weight</code> slightly on <code>.utility-row dd</code>.</p>
+<pre><code>.byline {
+  font-size: ___;
+  line-height: ___;
+  color: ___;
+}
+
+.utility-title {
+  font-size: ___;
+  font-weight: ___;
+  line-height: ___;
+}
+
+.utility-note,
+.utility-row {
+  font-size: ___;
+  line-height: ___;
+}
+
+.utility-note {
+  color: ___;
+}
+
+.utility-row dd {
+  font-weight: ___;
+}
+
+.utility-footnote {
+  font-size: ___;
+  line-height: ___;
+  color: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the byline shrinks and turns muted, the card title pulls onto a single crisp bold line, and the card intro, rows, and footnote step down into a compact scannable block.</p>
+<details><summary>Hint 1: a question back</summary><p>When every line inside a narrow card shares one font family, which levers still separate its title, values, and footnote cleanly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Drop the byline, card intro, and rows below body size with tighter line-height, and drop the footnote one notch further. Give the card title a slight lift, firm semibold weight, and compact line-height. Apply the muted color token to supporting lines and raise weight slightly on the <code>dd</code> values.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.byline</code>, set font size <code>14px</code>, line height <code>1.5</code>, and color <code>var(--muted)</code>. On <code>.utility-title</code>, set font size <code>18px</code>, weight <code>600</code>, and line height <code>1.35</code>. On <code>.utility-note, .utility-row</code>, set font size <code>14px</code> and line height <code>1.55</code>, add color <code>var(--muted)</code> on <code>.utility-note</code>, and set weight <code>500</code> on <code>.utility-row dd</code>. On <code>.utility-footnote</code>, set font size <code>13px</code>, line height <code>1.55</code>, and color <code>var(--muted)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.byline {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.utility-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.utility-note,
+.utility-row {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.utility-note {
+  color: var(--muted);
+}
+
+.utility-row dd {
+  font-weight: 500;
+}
+
+.utility-footnote {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}</code></pre><p>For short reference boxes, tables, and dense app UI, a single well-drawn sans-serif is usually cleaner and faster to scan.</p></details>
+<p><strong>Now break it on purpose:</strong> add <code>font-family: 'Newsreader', Georgia, serif</code>, <code>font-style: italic</code>, and <code>font-size: 26px</code> to <code>.utility-title</code>. Inside a sidebar under 300px wide, the card title competes with the article headings. Remove those lines once you see it.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-1-3-hai-phong.html?lang=en" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Open the interactive lab for Lesson 1.3</span><span class="lc-sub">Tune font pairs, line-height, measure, and Vietnamese diacritics live</span></span>
+  </a>
+</div>
+<p>Now check your three opening guesses. The page uses exactly two families: <code>Newsreader</code> serif and <code>Be Vietnam Pro</code> sans. The schedule card sticks solely to <code>Be Vietnam Pro</code> and builds hierarchy via size, weight, and muted ink. Double-stacked Vietnamese accents stay clear because both fonts include full Vietnamese glyphs and airy line-height, while the prose stops at 48ch for comfortable reading.</p>
+<table>
+<thead><tr><th>Part</th><th>Model setting</th><th>Why this choice</th></tr></thead>
+<tbody>
+<tr><td>Body copy (<code>body</code>)</td><td>Be Vietnam Pro, 17px, line-height 1.7</td><td>Open apertures and clear ink gap for stacked marks</td></tr>
+<tr><td>Main heading (<code>.article-title</code>)</td><td>Newsreader, 30–44px, weight 500, line-height 1.2, -0.02em</td><td>Clear contrast with the body while keeping accents apart</td></tr>
+<tr><td>Section heading (<code>.section-heading</code>)</td><td>Newsreader, 24px, weight 500, line-height 1.3</td><td>Same display voice one clear step smaller</td></tr>
+<tr><td>Lead &amp; measure</td><td>Lead 19px (42ch), body max-width 48ch</td><td>Lead stays slightly narrower than body, keeping full lines around 58–67 characters</td></tr>
+<tr><td>Pull quote (<code>.pull-quote</code>)</td><td>Newsreader italic, 21px, line-height 1.55</td><td>Reuses the true italic cut instead of adding a third font</td></tr>
+<tr><td>Utility card (<code>.utility-card</code>)</td><td>Be Vietnam Pro only (18 / 14 / 13px)</td><td>Short facts scan faster with one clean typeface</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Double-stacked Vietnamese diacritic letters in the sample text: 169 characters.
+Desktop size ratios: main heading over body is 2.59x (44px over 17px), section heading is 1.41x, pull quote is 1.24x, and utility card title is 1.06x.
+Body line box: 28.9px (ratio 1.7), adding 11.9px over the font size; because stacked marks rise above the em box, the tightest ink gap between Ẳ and a lower dot above is about 4.6px.
+Main heading line box at desktop max: 52.8px (ratio 1.2), adding 8.8px over the font size; for Ở below a descender like g, only about 1.4px of ink gap remains, while Ẳ can touch.
+Model light theme contrast: primary ink on page background is 15.58:1, and muted text on the utility card is 6.05:1 (both clear AA).
+Model dark theme contrast: primary ink on page background is 15.00:1, and muted text on the utility card is 6.90:1 (both clear AA).
+Ugly version schedule list contrast: only 2.48:1 (well below the 4.5:1 AA floor).</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/xau.html" target="_blank" rel="noopener">broken version</a> (or click directly inside Section 2 of the lab) and spot all 7 bugs in 5 minutes before opening the answers.</p>
+<details><summary>Answers: the 7 bugs in the ugly version</summary>
+<ol>
+<li>The lead uses <code>Poppins</code> without Vietnamese glyphs, so letters like <code>ắ, ế, ổ, ự, ệ, ơ, ư</code> fall back to another font while <code>á, à, ê, ô, đ</code> remain in Poppins.</li>
+<li>The main title pairs lookalike sans <code>Nunito</code> with tight 1.02 line-height and positive tracking.</li>
+<li>The opening paragraph crams line-height to 1.22 with no max-width, crowding accents across lines wider than the model.</li>
+<li>The section heading pulls in a third typeface, <code>Fraunces</code> at 800, splitting the page voice.</li>
+<li>The pull quote turns into stretched uppercase smaller than body text, slowing down reading.</li>
+<li>The utility card title uses oversized 27px italic <code>Newsreader</code>, stealing focus from the article.</li>
+<li>The schedule shrinks to 11px low-contrast grey (2.48:1, covered in Lesson 1.5).</li>
+</ol>
+</details>
+
+<h3>Grade yourself and overlay on the model</h3>
+<p>Open Section 3 of the lab, paste your full HTML file, and click <strong>Grade my code</strong> to measure all 8 criteria live. Drag the overlay opacity slider to lay your page directly over the model. Only at the very end, open the <a href="/tai-lieu/ttg/ttg-1-3-hai-phong/loi-giai.html" target="_blank" rel="noopener">model solution</a> to compare notes.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, typed by hand without AI)</strong></p>
+<p>Keep the classes <code>.article-title</code>, <code>.section-heading</code>, <code>.article-lead</code>, <code>.article-body</code>, <code>.pull-quote</code>, <code>.byline</code>, <code>.utility-title</code>, and <code>.utility-row</code>, then customize at least three choices while still scoring 8/8:</p>
+<ul>
+<li>Rewrite the copy around a topic you enjoy with plenty of stacked Vietnamese marks, and adjust light/dark colors while keeping clear contrast.</li>
+<li>Tune body size within 17–19px (line-height 1.55–1.85), keep <code>.article-body</code> width within 420–650px (<code>48ch</code> stays inside that band across all three sizes), and keep the lead no wider than the body.</li>
+<li>Try <code>Nunito</code> for body text or <code>Fraunces</code> for headings and quote (bundled upright only, so the browser gently slants the quote), keeping heading-to-body ratio 1.8–3.0x, heading line-height 1.12–1.35, and negative heading tracking.</li>
+</ul>
+<p><strong>Done when:</strong> your page looks balanced at 390px and 1280px in both themes, passes 8/8 in the grader, and you have written your three-line design journal.</p>
+</div>
+<p>Write your <strong>design journal</strong> in three lines:</p>
+<ol>
+<li>What did I change from the model?</li>
+<li>Why does that choice fit my content better?</li>
+<li>What alternative did I try and drop?</li>
+</ol>
+<p>Real example: <em>1. I bumped Be Vietnam Pro to 18px with 1.65 line-height, kept the 48ch measure, and switched headings and the pull quote to Fraunces 40px for an essay on Da Lat coffee shops. 2. Fraunces feels warmer for a chilly morning mood, and 18px reads comfortably on desktop. 3. I tried Nunito on subheadings first, saw two sans-serifs clash quietly, and dropped it.</em></p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> “How do you choose and pair typefaces for a Vietnamese web interface?”</p>
+<p><strong>Sample spoken answer (30 seconds):</strong> “I always test candidate fonts on Vietnamese words with stacked diacritics first so fallback fonts never break inside a word, and I open body line-height to around 1.6 or 1.7. In my experience, dashboards and compact utility cards work best with a single open sans-serif like Be Vietnam Pro. I only add a second, contrasting typeface for headings on editorial pages: it costs a few extra font files, but readers get a much clearer hierarchy.”</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Stroke contrast</span><span class="v">The difference between thick and thin strokes inside a letter.</span></div>
+  <div class="kv"><span class="k">Aperture</span><span class="v">The opening of letters like c and e that keeps small text legible.</span></div>
+  <div class="kv"><span class="k">x-height</span><span class="v">The height of lowercase letters relative to capitals, shaping perceived size.</span></div>
+  <div class="kv"><span class="k">Measure</span><span class="v">Characters per line, usually kept around 55 to 68 for comfortable reading.</span></div>
+  <div class="kv"><span class="k">True italic</span><span class="v">A separately drawn slanted cut rather than upright letters pushed sideways.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Read a typeface by its stroke contrast, aperture, and x-height before looking at trends.</li>
+  <li>Pair two fonts across contrasting categories, avoiding lookalike pairs and third voices.</li>
+  <li>Test stacked Vietnamese diacritics, keep body line-height airy, and stick to one font for utility cards.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-family" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference on font-family and per-character font fallback</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/line-height" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference on line-height and unitless multipliers</span></span>
+</a>

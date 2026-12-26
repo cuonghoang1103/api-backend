@@ -1,0 +1,477 @@
+<span class="eyebrow">Chương 6 · Bài 6.4</span>
+<h2>Vẽ một con robot từ hình tròn và chữ nhật</h2>
+<p class="lead">Học xong bài này, bạn tự gõ một tệp HTML vẽ Kibi từ hình tròn, chữ nhật và ánh sáng hai sắc độ, sẵn sàng giải thích mọi lựa chọn khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Đừng mở mã vội. Mở <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/mau.html">mẫu Kibi cỡ thật</a>, ngắm một phút rồi ghi ba câu đoán để cuối bài so. Nếu chưa quen toạ độ SVG thì xem Bài 6.1, tâm xoay xem Bài 6.3.</p>
+
+<ol>
+  <li>Đầu Kibi rộng hơn thân mấy lần, và cảm giác đổi ra sao nếu đảo ngược?</li>
+  <li>Kính mặt nằm lùi vào trong đầu, vậy góc bo của kính có nên bằng góc đầu không?</li>
+  <li>Đèn chiếu từ góc nào, và nụ cười mảnh có cần đường <code>path</code> không?</li>
+</ol>
+
+<h3>Mổ mẫu thành năm lớp</h3>
+<p>SVG không có <code>z-index</code>, mà hoạt động giống dán giấy chồng lên nhau: tờ dán trước nằm dưới, tờ dán sau che tờ trước. Ta chia Kibi thành năm lớp để các khớp giấu gọn sau vỏ. Bạn tải <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/bat-dau.html">tệp bắt đầu</a> đã có sẵn khung HTML, CSS thẻ và bộ màu sáng tối, hoặc chép hai khối ở Bước 1.</p>
+
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Sàn</span><span class="lz-t">bóng và chân</span><span class="lz-d">Giữ Kibi đứng vững trước khi đặt thân lên.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Tay</span><span class="lz-t">vai và tay</span><span class="lz-d">Nằm sau thân để khớp vai lồng gọn vào mép.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Thân</span><span class="lz-t">thân, ngực, cổ</span><span class="lz-d">Trụ giữa nối đầu với chân và đặt tấm ngực.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Đầu</span><span class="lz-t">tai, ăng ten, vỏ</span><span class="lz-d">Vẽ tai và ăng ten trước để vỏ đầu che kín mép ghép.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5 · Mặt</span><span class="lz-t">kính, miệng, mắt</span><span class="lz-d">Vẽ sau cùng để giữ làm điểm nhìn chính.</span></div>
+</div>
+
+<h3>Bước 1: mở giấy kẻ ô và phác bóng dáng</h3>
+<p>Như nhìn người quen ngược nắng, ta nhận ra họ qua bóng dáng (silhouette) trước khi thấy mặt. Hình dung <code>viewBox</code> như giấy kẻ ô giữ nguyên toạ độ khi co giãn, <code>rx</code> giống góc bánh xà phòng dùng lâu thì càng tròn, còn <code>&lt;g&gt;</code> giống cái kẹp gom nhiều hình thành một bộ. Xong bước này bạn sẽ thấy bóng dáng phẳng của Kibi đứng cân.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-1.webp" width="440" height="380" loading="lazy" alt="Bóng dáng phẳng của robot Kibi gồm đầu rộng hơn thân, hai tai, cổ, chân và bóng sàn"></p>
+<p>Khung HTML và CSS thẻ ở dưới; bạn dán khối biến màu kế tiếp vào trong <code>&lt;style&gt;</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Token thiết kế và chế độ sáng/tối</a>).</p>
+<pre class="cho-san"><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Kibi — Robot SVG&lt;/title&gt;
+  &lt;style&gt;
+    /* Dán bộ biến màu sáng tối ở khối dưới vào đây */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; display: grid; place-items: center;
+      padding: 24px 16px; background: var(--bg); color: var(--ink);
+      font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%; max-width: 760px; display: grid;
+      grid-template-columns: minmax(260px, 320px) 1fr; gap: 32px;
+      align-items: center; padding: 28px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 20px;
+    }
+    .stage { display: grid; place-items: center; padding: 16px; background: var(--stage); border-radius: 12px; }
+    .robot { display: block; width: 100%; max-width: 288px; height: auto; }
+    h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 32px); line-height: 1.2; font-weight: 680; letter-spacing: -0.02em; }
+    .desc { margin: 0 0 20px; color: var(--muted); max-width: 36ch; }
+    .trait { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; max-width: 36ch; }
+    @media (max-width: 680px) {
+      .card { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+      .robot { max-width: 248px; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="card"&gt;
+    &lt;div class="stage"&gt;
+      &lt;!-- Đặt thẻ &lt;svg&gt; từ Bước 1 vào đây --&gt;
+    &lt;/div&gt;
+    &lt;!-- Bước 4 thêm &lt;section class="info"&gt; ngay đây --&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre class="cho-san"><code class="language-css">:root {
+  --bg: #f6f5f0; --surface: #ffffff; --stage: #efeee7; --line: #dfddd4;
+  --ink: #1b2420; --muted: #56615b;
+  --shell-lit: #3e7365; --shell-shade: #2a5247;
+  --metal-lit: #667872; --metal-shade: #485752;
+  --visor: #15201d; --visor-hi: #2b423c;
+  --eye: #7ef2cb; --mouth: #58d4ac; --catchlight: #ffffff;
+  --signal-lit: #eb9834; --signal-shade: #c27419;
+  --panel: #1f332e; --ground-shadow: rgba(21, 32, 29, 0.14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121617; --surface: #192022; --stage: #13191b; --line: #2d383b;
+    --ink: #eaf0ed; --muted: #a1aea8;
+    --shell-lit: #529482; --shell-shade: #346457;
+    --metal-lit: #768a83; --metal-shade: #51625c;
+    --visor: #0e1614; --visor-hi: #233832;
+    --eye: #86f7d1; --mouth: #62dbb4; --catchlight: #ffffff;
+    --signal-lit: #f4ad52; --signal-shade: #c97f26;
+    --panel: #1a2c27; --ground-shadow: rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+.ground-shadow { fill: var(--ground-shadow); }
+.shell-lit { fill: var(--shell-lit); } .shell-shade { fill: var(--shell-shade); }
+.metal-lit { fill: var(--metal-lit); } .metal-shade { fill: var(--metal-shade); }
+.visor { fill: var(--visor); } .visor-hi { fill: var(--visor-hi); }
+.eye { fill: var(--eye); } .mouth { fill: var(--mouth); }
+.catchlight { fill: var(--catchlight); }
+.signal-lit { fill: var(--signal-lit); } .signal-shade { fill: var(--signal-shade); }
+.panel { fill: var(--panel); }</code></pre>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt <code>&lt;svg&gt;</code> vào <code>.stage</code>, điền <code>viewBox</code> khớp <code>width</code>, <code>height</code>, <code>cx</code> của bóng sàn, <code>x</code> và <code>width</code> của thân và đầu. Chân, cổ và tai đã có sẵn để bạn canh cân đầu và thân.</p>
+<pre><code class="language-html">&lt;svg class="robot" viewBox="___" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+  &lt;ellipse id="ground-shadow" cx="___" cy="292" rx="64" ry="8" class="ground-shadow"/&gt;
+  &lt;g id="legs"&gt;
+    &lt;rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/&gt;
+    &lt;rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/&gt;
+    &lt;rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/&gt;
+    &lt;rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/&gt;
+  &lt;/g&gt;
+  &lt;rect x="___" y="174" width="___" height="80" rx="24" class="shell-shade"/&gt;
+  &lt;rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/&gt;
+  &lt;g id="ears"&gt;
+    &lt;rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/&gt;
+    &lt;rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/&gt;
+  &lt;/g&gt;
+  &lt;rect x="___" y="60" width="___" height="104" rx="30" class="shell-shade"/&gt;
+&lt;/svg&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> nhìn xa thấy đầu rộng hơn thân, hai tai kín vỏ đầu và chân chạm bóng sàn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Lưới bắt đầu từ gốc <code>(0, 0)</code> theo cỡ thẻ <code>&lt;svg&gt;</code>; vậy trục giữa ở đâu, và mép trái <code>x</code> phải cách trục giữa bao xa so với chiều rộng để hình đứng giữa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt <code>viewBox</code> từ <code>0 0</code> tới rộng, cao khung và lấy nửa chiều rộng làm <code>cx</code> bóng sàn. Chọn đầu rộng hơn thân chừng một phần ba, rồi lấy trục giữa trừ nửa chiều rộng tìm <code>x</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>viewBox="0 0 320 320"</code>, bóng sàn <code>cx="160"</code>, thân <code>x="108" width="104"</code> và đầu <code>x="88" width="144"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code class="language-html">&lt;svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+
+  &lt;ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/&gt;
+
+  &lt;g id="legs"&gt;
+    &lt;rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/&gt;
+    &lt;rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/&gt;
+    &lt;rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/&gt;
+    &lt;rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/&gt;
+  &lt;/g&gt;
+
+  &lt;rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/&gt;
+
+  &lt;rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/&gt;
+
+  &lt;g id="ears"&gt;
+    &lt;rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/&gt;
+    &lt;rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/&gt;
+  &lt;/g&gt;
+
+  &lt;rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/&gt;
+
+&lt;/svg&gt;</code></pre><p>Theo kinh nghiệm, đầu rộng hơn thân tạo thiện cảm trước khi có mặt, còn hai tai lồng vào vỏ 2 đơn vị để kín mép.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi đầu thành <code>x="108" width="104"</code> và thân thành <code>x="88" width="144"</code> thì đầu nhỏ hơn thân làm Kibi nặng hẳn, còn hai tai lơ lửng cách đầu. Tiếp theo, thử đổi <code>viewBox</code> thành <code>0 0 640 640</code>: Kibi co lại còn một nửa và dạt lên góc trên bên trái. Xem xong bạn trả lại như cũ.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: vẽ chi tiết trước khi chốt dáng.</strong> Vẽ mắt trước khi cân đầu với thân buộc bạn sửa hàng chục toạ độ sau đó. Thu nhỏ cỡ con tem để kiểm bóng dáng trước.</p>
+</div>
+
+<h3>Bước 2: kính mặt, đôi mắt và nụ cười</h3>
+<p>Kính lùi 16 đơn vị trong đầu; xong bước này viền xanh bốn góc sẽ dày đều như hai làn đường ở khúc cua (Bài 2.2). Theo kinh nghiệm, mắt to đặt giữa kính trông có hồn hơn. Mỗi mắt thêm một đốm trắng, gọi là catchlight, giống ô cửa sổ phản chiếu trong mắt người. Bên dưới là một nét cười mảnh, vẽ bằng cách lấy một hình tròn màu kính che một hình tròn sáng, giống lấy đồng xu che gần hết một đồng xu khác, chỉ chừa vành trăng (Bài 6.2).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-2.webp" width="440" height="380" loading="lazy" alt="Robot Kibi có kính mặt đồng tâm, hai mắt tròn sáng kèm đốm trắng và nụ cười mảnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt nhóm <code>#face</code> cuối SVG để mặt nằm trên đầu. Bạn cần điền <code>rx</code> cho kính, <code>r</code> và <code>cy</code> cho miệng, rồi <code>cx</code> cho hai mắt và hai đốm sáng (đốm sáng lệch lên trái so với tâm mắt).</p>
+<pre><code class="language-html">&lt;g id="face"&gt;
+  &lt;rect id="visor" x="104" y="76" width="112" height="72" rx="___" class="visor"/&gt;
+  &lt;rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/&gt;
+  &lt;g id="mouth"&gt;
+    &lt;circle cx="160" cy="127" r="___" class="mouth"/&gt;
+    &lt;circle cx="160" cy="___" r="13" class="visor"/&gt;
+  &lt;/g&gt;
+  &lt;g id="eyes"&gt;
+    &lt;circle cx="___" cy="110" r="12" class="eye"/&gt;
+    &lt;!-- Đốm sáng lệch lên trái so với tâm mắt --&gt;
+    &lt;circle cx="___" cy="106" r="4" class="catchlight"/&gt;
+    &lt;circle cx="___" cy="110" r="12" class="eye"/&gt;
+    &lt;circle cx="___" cy="106" r="4" class="catchlight"/&gt;
+  &lt;/g&gt;
+&lt;/g&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> viền xanh đều bốn góc, mắt sáng và nét cười nằm cân dưới mắt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đầu bo 30 và kính lùi 16 thì góc kính bằng bao nhiêu? Hình che nửa trên miệng phải đặt cao hơn hay thấp hơn 127?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trừ độ lùi khỏi góc đầu cho kính. Chọn bán kính miệng nhỏ hơn vòng che, rồi đẩy <code>cy</code> vòng che cao hơn tâm miệng để lộ nét cười. Đặt hai mắt đối xứng quanh trục giữa cách nhau một đường kính mắt, còn <code>cx</code> mỗi đốm sáng lùi sang trái đúng bằng độ lệch chiều dọc so với tâm mắt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Kính dùng <code>rx="14"</code>, miệng dùng <code>cy="127" r="10"</code> che ở <code>cy="120"</code>, hai mắt ở <code>cx="136"</code> và <code>cx="184"</code>, còn hai đốm sáng ở <code>cx="132"</code> và <code>cx="180"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code class="language-html">&lt;g id="face"&gt;
+  &lt;rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/&gt;
+  &lt;rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/&gt;
+  &lt;g id="mouth"&gt;
+    &lt;circle cx="160" cy="127" r="10" class="mouth"/&gt;
+    &lt;circle cx="160" cy="120" r="13" class="visor"/&gt;
+  &lt;/g&gt;
+  &lt;g id="eyes"&gt;
+    &lt;circle cx="136" cy="110" r="12" class="eye"/&gt;
+    &lt;circle cx="132" cy="106" r="4" class="catchlight"/&gt;
+    &lt;circle cx="184" cy="110" r="12" class="eye"/&gt;
+    &lt;circle cx="180" cy="106" r="4" class="catchlight"/&gt;
+  &lt;/g&gt;
+&lt;/g&gt;</code></pre><p>Góc kính bằng góc đầu trừ độ lùi nên khe ở bốn góc đều nhau, còn vòng che miệng nhỏ nên nằm gọn dưới hai mắt mà không chạm vào.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi bo kính lên 30 bằng đầu thì khe ở góc chéo phình hơn 22. Nếu đổi về 0 cho kính vuông góc thì khe ở góc lại bị bóp hẹp. Thử đổi <code>cy</code> vòng che miệng từ 120 thành 127 xem: nụ cười biến mất. Kế đó, xoá hai đốm trắng trong <code>#eyes</code> để thấy mắt đờ đi ngay. Xem xong bạn trả lại như cũ.</p>
+
+<h3>Bước 3: ánh sáng hai sắc độ và ăng ten</h3>
+<p>Ta tạo khối bằng hai sắc độ từ một đèn và <code>clip-path</code>. Hình dung <code>&lt;clipPath&gt;</code> như bìa khoét khuôn: tô mảng tối kín khuôn rồi dịch bản sáng về phía đèn để phần thừa bị cắt gọn, và gắn thêm ăng ten cam ấm (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Màu và tương phản</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-3.webp" width="440" height="380" loading="lazy" alt="Robot Kibi nổi khối bằng ánh sáng hai sắc độ trên đầu và thân kèm ăng ten cam ấm"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Thẻ <code>&lt;defs&gt;</code> giống ngăn kéo đựng khuôn: chưa hiện cho tới khi được gọi tên. Đặt <code>&lt;defs&gt;</code> chứa ba khuôn cắt sau <code>&lt;desc&gt;</code>, bọc <code>&lt;rect&gt;</code> thân tối ở Bước 1 vào <code>&lt;g id="torso"&gt;</code> kèm bản sáng, thay đầu phẳng bằng nhóm <code>#head</code> gắn khuôn cắt, và chèn <code>#antenna</code> trước <code>#head</code> để giấu chân. Điền <code>clip-path</code>, <code>class</code>, <code>x</code>, <code>y</code>, <code>cx</code> và <code>cy</code>.</p>
+<pre><code class="language-html">&lt;defs&gt;
+  &lt;clipPath id="clip-head"&gt;
+    &lt;rect x="88" y="60" width="144" height="104" rx="30"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-torso"&gt;
+    &lt;rect x="108" y="174" width="104" height="80" rx="24"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-bulb"&gt;
+    &lt;circle cx="160" cy="32" r="9"/&gt;
+  &lt;/clipPath&gt;
+&lt;/defs&gt;
+
+&lt;g id="torso" clip-path="___"&gt;
+  &lt;!-- Giữ nguyên thẻ &lt;rect&gt; thân tối bạn đã viết ở Bước 1 ở đây --&gt;
+  &lt;rect x="___" y="___" width="104" height="80" rx="24" class="shell-lit"/&gt;
+&lt;/g&gt;
+
+&lt;g id="antenna"&gt;
+  &lt;rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/&gt;
+  &lt;rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/&gt;
+  &lt;g clip-path="url(#clip-bulb)"&gt;
+    &lt;circle cx="160" cy="32" r="9" class="signal-shade"/&gt;
+    &lt;circle cx="___" cy="___" r="9" class="signal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;circle cx="___" cy="___" r="2.5" class="catchlight"/&gt;
+&lt;/g&gt;
+
+&lt;g id="head" clip-path="___"&gt;
+  &lt;rect x="88" y="60" width="144" height="104" rx="30" class="___"/&gt;
+  &lt;rect x="___" y="___" width="144" height="104" rx="30" class="shell-lit"/&gt;
+&lt;/g&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> cạnh phải và đáy của đầu, thân và bóng ăng ten có dải tối cong mềm, đối diện vị trí đốm trắng trong mắt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đốm trắng trên mắt nằm ở góc nào? Muốn đầu và thân cùng hướng sáng đó thì mảng sáng dịch theo chiều âm hay dương của <code>x</code>, <code>y</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gắn <code>clip-path</code> thân và đầu bằng <code>url(#tên-khuôn)</code> trỏ tới khuôn trong <code>&lt;defs&gt;</code>, còn nền đầu dùng lớp tối như thân. Đèn ở trên trái nên bạn giảm <code>x</code>, <code>y</code> của mảng sáng trên thân và đầu, đồng thời giảm <code>cx</code>, <code>cy</code> cho cả mảng sáng lẫn đốm trắng trên bóng ăng ten để lộ dải tối dưới phải.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Thân gắn <code>url(#clip-torso)</code>, sáng ở <code>x="96" y="166"</code>; bóng ăng ten đặt cả mảng sáng lẫn đốm trắng ở <code>cx="157" cy="29"</code>; đầu gắn <code>url(#clip-head)</code>, nền <code>shell-shade</code>, sáng ở <code>x="76" y="50"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code class="language-html">&lt;defs&gt;
+  &lt;clipPath id="clip-head"&gt;
+    &lt;rect x="88" y="60" width="144" height="104" rx="30"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-torso"&gt;
+    &lt;rect x="108" y="174" width="104" height="80" rx="24"/&gt;
+  &lt;/clipPath&gt;
+  &lt;clipPath id="clip-bulb"&gt;
+    &lt;circle cx="160" cy="32" r="9"/&gt;
+  &lt;/clipPath&gt;
+
+  &lt;!-- Bước 4 thêm hai khuôn cắt tay vào đây --&gt;
+&lt;/defs&gt;
+
+&lt;g id="torso" clip-path="url(#clip-torso)"&gt;
+  &lt;rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/&gt;
+  &lt;rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/&gt;
+&lt;/g&gt;
+
+&lt;g id="antenna"&gt;
+  &lt;rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/&gt;
+  &lt;rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/&gt;
+  &lt;g clip-path="url(#clip-bulb)"&gt;
+    &lt;circle cx="160" cy="32" r="9" class="signal-shade"/&gt;
+    &lt;circle cx="157" cy="29" r="9" class="signal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;circle cx="157" cy="29" r="2.5" class="catchlight"/&gt;
+&lt;/g&gt;
+
+&lt;g id="head" clip-path="url(#clip-head)"&gt;
+  &lt;rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/&gt;
+  &lt;rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/&gt;
+&lt;/g&gt;</code></pre><p>Dùng chung bán kính bo cho khuôn và hình sáng tạo dải bóng cong mượt từ một đèn, không cần gradient.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thử xoá <code>clip-path</code> của <code>#head</code> thì mảng sáng thò ra ngoài đầu ở phía trên bên trái. Thử đổi mảng sáng đầu sang <code>x="100" y="70"</code> thì đầu và thân bị hai đèn ngược chiều chiếu, vỡ hẳn khối. Thử đưa <code>#antenna</code> vào trong <code>&lt;defs&gt;</code> thì cả ăng ten biến mất, còn kéo <code>#face</code> lên trước <code>#head</code> thì cả mặt biến mất dưới vỏ đầu. Xem xong bạn trả lại hết.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: ngược hướng sáng giữa các khối.</strong> Dịch mảng sáng ngược chiều nhau làm đầu và thân như bị hai đèn khác chiếu. Luôn giữ một hướng đèn duy nhất cho cả nhân vật.</p>
+</div>
+
+<h3>Bước 4: gắn tay xoay quanh vai, tấm ngực và thẻ hoàn chỉnh</h3>
+<p>Hai tay buông giống nhau rất cứng nên ta đưa nhẹ tay phải ra như sắp vẫy chào. Hình dung <code>transform="rotate(góc cx cy)"</code> như cắm đinh ghim đúng tâm vai rồi mới xoay để tay không rời thân. Ở Bài 6.6, ta sẽ học thêm cách vẽ tay mềm bằng đường cong. Cuối cùng ta thêm tấm ngực và phần chữ cho thẻ nền tối (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Dark mode làm cho đúng</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-4.webp" width="840" height="440" loading="lazy" alt="Thẻ hoàn chỉnh gồm robot Kibi đưa nhẹ tay phải ra như sắp vẫy chào, tấm ngực gọn bên trái và phần giới thiệu bên phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Thêm hai khuôn cắt tay vào <code>&lt;defs&gt;</code> và đặt <code>#arms</code> trước <code>#torso</code> để giấu khớp vai. Dựa vào tay trái làm mẫu để chọn góc xoay, rồi dựng đối xứng <code>#arm-right</code> quanh tâm vai phải. Tiếp theo, dựng <code>#chest-panel</code> sau <code>#torso</code> bằng các lớp màu cũ, rồi đặt <code>&lt;section class="info"&gt;</code> ngoài <code>.stage</code> trong <code>&lt;main class="card"&gt;</code>. Hai tay cần <code>transform="rotate(góc cx cy)"</code>; khung và thanh ngực cần <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>rx</code>; đèn cần <code>cx</code>, <code>cy</code>, <code>r</code>.</p>
+<pre><code class="language-html">&lt;!-- 1. Thêm hai khuôn cắt này vào trong &lt;defs&gt; --&gt;
+&lt;clipPath id="clip-arm-left"&gt;
+  &lt;rect x="86" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+&lt;clipPath id="clip-arm-right"&gt;
+  &lt;rect x="___" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+
+&lt;!-- 2. Đặt #arms ngay trước #torso --&gt;
+&lt;g id="arms"&gt;
+  &lt;g id="arm-left" transform="rotate(___ 108 198)"&gt;
+    &lt;circle cx="108" cy="198" r="9" class="metal-lit"/&gt;
+    &lt;g clip-path="url(#clip-arm-left)"&gt;
+      &lt;rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/&gt;
+      &lt;rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/&gt;
+    &lt;/g&gt;
+    &lt;circle cx="96" cy="242" r="8" class="metal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;g id="arm-right" transform="rotate(___ ___ ___)"&gt;
+    &lt;!-- Dựng đối xứng tay trái: khớp vai (metal-shade), cánh tay hai sắc độ gắn #clip-arm-right và bàn tay (metal-shade) --&gt;
+    ___
+  &lt;/g&gt;
+&lt;/g&gt;
+
+&lt;!-- 3. Đặt #chest-panel ngay sau #torso --&gt;
+&lt;g id="chest-panel"&gt;
+  &lt;!-- Dựng khung ngực (panel), đèn tròn (eye kèm catchlight) bên trái và hai thanh ngang (signal-lit, mouth) bên phải --&gt;
+  ___
+&lt;/g&gt;
+
+&lt;!-- 4. Đặt ngoài &lt;div class="stage"&gt;, trong &lt;main class="card"&gt; --&gt;
+&lt;section class="info"&gt;
+  &lt;h1&gt;Kibi&lt;/h1&gt;
+  &lt;p class="desc"&gt;___&lt;/p&gt;
+  &lt;p class="trait"&gt;___&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai vai ngang bằng bám thân, tay phải đưa nhẹ ra ngoài tự nhiên và thẻ gọn trên nền tối lẫn điện thoại.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Tay phải đối xứng tay trái qua trục giữa thì tâm vai phải có <code>cx</code>, <code>cy</code> ở đâu? Chiều xoay nào đưa bàn tay ra xa thân, và tấm ngực nên dùng lại những lớp màu nào đã có?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trừ mép trái và bề rộng tay trái khỏi bề rộng khung để tìm <code>x</code> cho khuôn và tay phải, rồi lấy đối xứng tâm vai trái qua trục giữa làm tâm xoay; mảng sáng vẫn dịch lên trái. Tay trái xoay góc dương nhỏ, tay phải xoay góc âm để đưa nhẹ ra ngoài. Trong <code>#chest-panel</code>, đặt khung <code>panel</code> giữa thân, đèn <code>eye</code> kèm <code>catchlight</code> bên trái, hai thanh <code>signal-lit</code> và <code>mouth</code> bên phải. Viết câu mô tả cho <code>.desc</code> và tính cách cho <code>.trait</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Khuôn cắt tay phải dùng <code>x="214"</code>. Tay trái dùng <code>rotate(10 108 198)</code>. Tay phải dùng <code>rotate(-38 212 198)</code>, gồm vai <code>cx="212" cy="198" r="9"</code>, cánh tay tối <code>x="214" y="188"</code> và sáng <code>x="213" y="182"</code> trong <code>url(#clip-arm-right)</code>, cùng bàn tay <code>cx="224" cy="242" r="8"</code>. Tấm ngực gồm khung <code>x="126" y="196" width="68" height="34" rx="10"</code> (<code>panel</code>), đèn <code>cx="144" cy="213" r="7"</code> kèm đốm <code>cx="142" cy="211" r="2"</code>, thanh trên <code>x="160" y="206" width="22" height="5" rx="2.5"</code> (<code>signal-lit</code>) và thanh dưới <code>x="160" y="215" width="14" height="5" rx="2.5"</code> (<code>mouth</code>). Hai thẻ <code>.desc</code> và <code>.trait</code> ghi lời giới thiệu ngắn và câu tính cách của Kibi.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code class="language-html">&lt;!-- Đặt trong &lt;defs&gt; --&gt;
+&lt;clipPath id="clip-arm-left"&gt;
+  &lt;rect x="86" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+&lt;clipPath id="clip-arm-right"&gt;
+  &lt;rect x="214" y="188" width="20" height="52" rx="10"/&gt;
+&lt;/clipPath&gt;
+
+&lt;!-- Đặt trước #torso --&gt;
+&lt;g id="arms"&gt;
+  &lt;g id="arm-left" transform="rotate(10 108 198)"&gt;
+    &lt;circle cx="108" cy="198" r="9" class="metal-lit"/&gt;
+    &lt;g clip-path="url(#clip-arm-left)"&gt;
+      &lt;rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/&gt;
+      &lt;rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/&gt;
+    &lt;/g&gt;
+    &lt;circle cx="96" cy="242" r="8" class="metal-lit"/&gt;
+  &lt;/g&gt;
+  &lt;g id="arm-right" transform="rotate(-38 212 198)"&gt;
+    &lt;circle cx="212" cy="198" r="9" class="metal-shade"/&gt;
+    &lt;g clip-path="url(#clip-arm-right)"&gt;
+      &lt;rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/&gt;
+      &lt;rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/&gt;
+    &lt;/g&gt;
+    &lt;circle cx="224" cy="242" r="8" class="metal-shade"/&gt;
+  &lt;/g&gt;
+&lt;/g&gt;
+
+&lt;!-- Đặt sau #torso --&gt;
+&lt;g id="chest-panel"&gt;
+  &lt;rect x="126" y="196" width="68" height="34" rx="10" class="panel"/&gt;
+  &lt;circle cx="144" cy="213" r="7" class="eye"/&gt;
+  &lt;circle cx="142" cy="211" r="2" class="catchlight"/&gt;
+  &lt;rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/&gt;
+  &lt;rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Đặt ngoài .stage, trong &lt;main class="card"&gt; --&gt;
+&lt;section class="info"&gt;
+  &lt;h1&gt;Kibi&lt;/h1&gt;
+  &lt;p class="desc"&gt;Một con robot đồng hành dựng từ hình chữ nhật bo góc và hình tròn.&lt;/p&gt;
+  &lt;p class="trait"&gt;Tính cách: chậm mà chắc, hay gật đầu và đưa nhẹ tay phải ra như sắp vẫy chào mỗi khi bạn mở bài mới.&lt;/p&gt;
+&lt;/section&gt;</code></pre><p>Ghim tâm quay ngay <code>y="198"</code> giữ hai vai cân, còn tấm ngực dùng lại màu cũ để mặt luôn là điểm nhấn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá hai số tâm vai khỏi <code>rotate</code> tay phải thì cánh tay quay quanh góc trên trái khung và bay khỏi vai. Kế đó, thử kéo hình tròn bàn tay ra khỏi thẻ <code>&lt;g id="arm-right"&gt;</code>: cánh tay vẫn xoay ra ngoài còn bàn tay rơi lại phía dưới, tách khỏi cổ tay vì không còn nằm chung nhóm. Thấy rồi bạn trả lại như cũ.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mô phỏng 6.4: kéo thử, tìm bảy lỗi và tự chấm</span>
+    <span class="lc-sub">Mở <a href="/tai-lieu/ttg/ttg-6-4-ve-robot.html?lang=vi">trang mô phỏng</a> kéo thử thông số và so với mẫu.</span>
+  </span>
+</div>
+
+<p>Giờ bạn mở sổ so lại ba câu đoán:</p>
+<ul>
+  <li><strong>Đầu và thân:</strong> đầu rộng gấp 1,38 lần thân; đảo ngược làm dáng nặng nề.</li>
+  <li><strong>Bo góc kính:</strong> lấy góc đầu trừ độ lùi ra 14 để khe góc đều, không phình hay bóp.</li>
+  <li><strong>Ánh sáng và nụ cười:</strong> Đèn chiếu từ góc trên bên trái và tạo ra hai sắc độ. Nụ cười không cần <code>path</code>, chỉ cần hai hình tròn chồng lên nhau.</li>
+</ul>
+
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo (320×320)</th><th>Vì sao số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Đầu <code>#head</code></td><td><code>144×104</code>, <code>rx="30"</code></td><td>Theo mắt mình, rộng 1,38 lần thân trông thân thiện hơn.</td></tr>
+    <tr><td>Thân <code>#torso</code></td><td><code>104×80</code>, <code>rx="24"</code></td><td>Gọn hơn đầu để mặt dẫn mắt.</td></tr>
+    <tr><td>Kính <code>#visor</code></td><td><code>112×72</code>, lùi <code>16</code>, <code>rx="14"</code></td><td>Bo ngoài trừ độ lùi để khe góc đều.</td></tr>
+    <tr><td>Mắt <code>#eyes</code></td><td><code>r="12"</code>, tâm ở <code>x</code> bằng 136 và 184, <code>cy="110"</code></td><td>Khe giữa bằng đường kính một mắt.</td></tr>
+    <tr><td>Tay <code>#arms</code></td><td><code>20×52</code>, xoay <code>10°</code> và <code>-38°</code></td><td>Ghim tâm quay ngay vai ở <code>y="198"</code>.</td></tr>
+    <tr><td>Bóng sàn</td><td><code>cx="160"</code>, <code>cy="292"</code>, <code>rx="64" ry="8"</code></td><td>Sát đế chân để đứng chắc.</td></tr>
+  </tbody>
+</table>
+
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Tỉ lệ rộng đầu trên thân ở bản mẫu: 144 chia 104 bằng 1,38 lần (bản xấu đảo ngược còn 0,78 lần).
+Khe góc chéo quanh kính ở bản mẫu (lùi 16, bo đầu 30): bo kính 14 cho khe đều 16,00; nếu giữ bằng đầu (30) khe phình ra 22,63; nếu để vuông (0) khe bị bóp còn 10,20.
+Khe góc chéo ở bản xấu (lùi 12, đầu và kính đều bo 28): khe phình từ 12 lên 16,97.
+Đôi mắt bản mẫu: bán kính 12, cách tâm 48, khoảng hở giữa hai mắt 24, tâm dọc ở 110.
+Hai tay và dung lượng SVG: tay trái xoay 10 độ, tay phải xoay -38 độ; đoạn SVG lồng trực tiếp nặng 4 698 byte.
+Tương phản nền sáng: vỏ so với nền khung hình 4,70 lần, mắt trên kính 12,30 lần, mảng sáng trên bóng vỏ 1,60 lần.
+Tương phản nền tối: vỏ so với nền khung hình 5,00 lần, mắt trên kính 14,20 lần, mảng sáng trên bóng vỏ 1,90 lần.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/xau.html">bản xấu</a> hoặc phần 2 <a href="/tai-lieu/ttg/ttg-6-4-ve-robot.html?lang=vi">trang mô phỏng</a>, đặt 5 phút tìm bảy lỗi trước khi mở đáp án.</p>
+
+<details>
+  <summary>Đáp án bảy lỗi trên bản xấu</summary>
+  <ol>
+    <li><strong>Lỗi 1 (<code>data-loi="1"</code>):</strong> thân lớn hơn đầu làm đảo tỉ lệ, trông nặng nề.</li>
+    <li><strong>Lỗi 2 (<code>data-loi="2"</code>):</strong> kính dùng cùng góc bo với đầu dù lùi vào trong, làm khe góc phình gần 17.</li>
+    <li><strong>Lỗi 3 (<code>data-loi="3"</code>):</strong> mắt quá nhỏ, đặt cao sát nhau và thiếu đốm sáng.</li>
+    <li><strong>Lỗi 4 (<code>data-loi="4"</code>):</strong> đầu đổ bóng trên trái còn thân đổ bóng dưới phải, ngược đèn nhau.</li>
+    <li><strong>Lỗi 5 (<code>data-loi="5"</code>):</strong> hai tay trôi rời thân, thiếu khớp vai và lệch cao.</li>
+    <li><strong>Lỗi 6 (<code>data-loi="6"</code>):</strong> năm màu chọi nhau trên nền xám nhạt làm thanh vàng chìm hẳn.</li>
+    <li><strong>Lỗi 7 (<code>data-loi="7"</code>):</strong> bóng <code>drop-shadow</code> mờ đục kèm vệt bóng đen rời chân.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm bằng trang mô phỏng</h3>
+<p>Dán mã vào phần tự chấm của <a href="/tai-lieu/ttg/ttg-6-4-ve-robot.html?lang=vi">trang mô phỏng</a> để đo bảy tiêu chí và chồng hình (Bài 2.6), đạt rồi mới mở <a href="/tai-lieu/ttg/ttg-6-4-ve-robot/loi-giai.html">lời giải mẫu</a> so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30–45 phút): đổi Kibi thành nhân vật của bạn</strong></p>
+  <p>Tự gõ không dùng AI. Từ bản qua máy chấm, bạn đổi ba quyết định: dáng người, bảng màu hai nền và câu tính cách khớp mắt, tay. Tô mọi hình thành một màu đen, thu nhỏ lại, nếu bạn mình vẫn đoán ra đó là nhân vật gì thì dáng đã đạt.</p>
+  <p><strong>Giữ để qua chấm:</strong> giữ <code>#head</code>, <code>#torso</code>, <code>#visor</code>, <code>#eyes</code>, <code>#arms</code>, <code>#arm-left</code>, <code>#arm-right</code>. Đầu, thân và kính dùng <code>&lt;rect&gt;</code>, đầu rộng gấp 1,15–1,65 lần thân, bo kính lệch không quá 4 so với bo đầu trừ độ lùi. Trong <code>#eyes</code>, giữ hai <code>&lt;circle&gt;</code> bán kính 8–15 gọn trong kính, cách tâm 36–64, mỗi mắt kèm đốm sáng không quá nửa bán kính. Đầu và thân giữ hai sắc độ cắt bằng <code>clipPath</code> cùng một hướng đèn; hai vai bám thân và ngang nhau. Giữ bóng sàn <code>&lt;ellipse&gt;</code>, <code>&lt;title&gt;</code>, nền tối và không dùng <code>filter</code>. Màu, tai, ăng ten, tấm ngực và góc tay tuỳ bạn.</p>
+  <p><strong>Đạt khi:</strong> qua bảy tiêu chí, bóng đen ra dáng riêng và điện thoại không tràn ngang.</p>
+</div>
+
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đổi gì ở dáng, màu và tính cách?</li>
+  <li>Vì sao bạn chọn hướng đó?</li>
+  <li>Bạn bỏ gì, và vì sao?</li>
+</ol>
+<p>Ví dụ:</p>
+<ol>
+  <li>Mình đổi vỏ sang đất nung, làm đầu dẹt với tai tròn và hạ tay trái như đang lắng nghe.</li>
+  <li>Nhân vật nằm ở trang ghi chú đọc sách nên cần cảm giác trầm ấm hơn xanh ngọc.</li>
+  <li>Mình thử gắn đôi cánh nhưng tô đen bóng dáng thấy rối nên bỏ đi.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Vì sao bạn tự viết SVG thay vì xuất PNG hay dùng AI?"</p>
+<p>Gói câu trả lời trong 30 giây, và nói thật nếu có dùng AI kiểm màu.</p>
+<p><strong>Tiếng Việt:</strong> "Mình vẽ SVG để nét mọi cỡ, đổi theo nền tối qua biến CSS và dễ gắn chuyển động. Mình chọn đầu rộng hơn thân 1,38 lần vì theo mắt mình thân thiện hơn, bo kính trừ độ lùi để khe góc đều, còn <code>clipPath</code> tạo hai sắc độ từ một đèn. Đánh đổi là không có chất liệu tranh vẽ, nhưng đoạn SVG dưới năm kilobyte và tương phản vỏ nền sáng đạt 4,70 lần."</p>
+<p><strong>Tiếng Anh:</strong> "I hand-coded this SVG mascot so it scales crisply, follows dark mode via CSS tokens, and animates easily. I made the head 1.38 times wider than the torso because to my eye that feels friendlier, matched concentric corners, and used clipPath for two-tone light. It trades away painterly texture, yet the SVG stays under five kilobytes with 4.70:1 light-mode contrast."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">silhouette</span><span class="v">Bóng dáng tổng thể kiểm trước chi tiết.</span></div>
+  <div class="kv"><span class="k">viewBox</span><span class="v">Giấy kẻ ô giữ nguyên toạ độ khi co giãn.</span></div>
+  <div class="kv"><span class="k">concentric radius</span><span class="v">Bo trong bằng bo ngoài trừ độ lùi.</span></div>
+  <div class="kv"><span class="k">clipPath</span><span class="v">Khuôn cắt bỏ phần thừa tạo dải bóng.</span></div>
+  <div class="kv"><span class="k">pivot point</span><span class="v">Tâm xoay ở khớp giữ tay bám vai.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chốt bóng dáng khối lớn trước khi thêm mặt và chi tiết.</li>
+  <li>Bo trong bằng bo ngoài trừ độ lùi để khe góc đều.</li>
+  <li>Giữ một đèn hai sắc độ với <code>&lt;clipPath&gt;</code> và biến màu hai nền.</li>
+</ul>
+
+<h3>Nguồn tham khảo</h3>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): SVG Basic Shapes</span><span class="lc-sub">Tài liệu chữ nhật, tròn và elip</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Clipping_and_masking" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): SVG Clipping and Masking</span><span class="lc-sub">Dùng clipPath cắt mảng bóng</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations 12.4: Token thiết kế và chế độ sáng/tối</span><span class="lc-sub">Biến CSS cho hai nền sáng tối</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

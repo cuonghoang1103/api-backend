@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lịch sinh hoạt tháng 11</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #1b1d1c;
+  --muted: #575d59;
+  --line: #e2dfd6;
+  --accent: #1d5b47;
+  --accent-hover: #164737;
+  --accent-soft: #e4f0eb;
+  --btn-ink: #ffffff;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121413;
+    --surface: #1b1f1d;
+    --ink: #ecefe9;
+    --muted: #a2aba6;
+    --line: #2e3532;
+    --accent: #68c4a3;
+    --accent-hover: #7fd0b3;
+    --accent-soft: #17332a;
+    --btn-ink: #0e211a;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--s8) var(--s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s7);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--s6) var(--s4);
+    gap: var(--s6);
+  }
+}
+
+.hero-title {
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-left: -2px;
+}
+
+.hero-lead {
+  margin-top: var(--s3);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.hero-actions {
+  margin-top: var(--s5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s4);
+}
+
+.hero-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 12px 18px 12px 24px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--btn-ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 44px;
+  transition: background-color 140ms ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn:focus-visible,
+.session-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.btn-icon {
+  flex-shrink: 0;
+  transform: translateY(1px);
+}
+
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-bottom: var(--s5);
+}
+
+.block-title {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.block-sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.sessions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s6);
+}
+
+@media (max-width: 820px) {
+  .sessions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.session {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s5);
+  gap: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.session-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.session-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.session-meta {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-title {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.session-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.session-foot {
+  margin-top: auto;
+  padding-top: var(--s4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.session-tag {
+  padding: var(--s1) var(--s3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-link {
+  padding: var(--s2) 0;
+  margin: -8px 0;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.session-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prep-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.prep-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s5);
+}
+
+.prep-item + .prep-item {
+  border-top: 1px solid var(--line);
+}
+
+.prep-title {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.prep-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 66ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1 class="hero-title">Lịch sinh hoạt tháng 11</h1>
+    <p class="hero-lead">Ba buổi đi chụp và bình ảnh trực tiếp vào sáng thứ Bảy. Bạn chỉ cần mang điện thoại hoặc máy ảnh sẵn có và chọn trước năm tấm hình từ tuần vừa rồi.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#chuan-bi">
+        <span>Đăng ký giữ chỗ</span>
+        <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <p class="hero-note">Còn 6 chỗ cho đợt này · 4 trên 6 nhóm đã gửi ảnh chọn lọc (67 %).</p>
+    </div>
+  </header>
+
+  <section class="block" aria-labelledby="sec-sessions">
+    <div class="block-head">
+      <h2 id="sec-sessions" class="block-title">Ba buổi trong tháng</h2>
+      <p class="block-sub">Mỗi buổi kéo dài hai tiếng, nửa đầu đi thực địa quanh khu phố cũ, nửa sau ngồi xem lại ảnh của nhau.</p>
+    </div>
+    <div class="sessions">
+      <article class="session">
+        <div class="session-body">
+          <div class="session-head">
+            <p class="session-meta">Thứ Bảy, 14/11 · 07:30 · Ga Long Biên</p>
+            <h3 class="session-title">Ánh sáng sớm trên cầu sắt</h3>
+          </div>
+          <p class="session-desc">Tập quan sát bóng nắng xiên qua nhịp thép và cách chờ người đi bộ bước vào đúng góc khung hình.</p>
+        </div>
+        <div class="session-foot">
+          <span class="session-tag">Buổi 1 · 120 phút</span>
+          <a class="session-link" href="#chuan-bi">Xem chuẩn bị</a>
+        </div>
+      </article>
+
+      <article class="session">
+        <div class="session-body">
+          <div class="session-head">
+            <p class="session-meta">Thứ Bảy, 21/11 · 08:00 · Chợ Đồng Xuân</p>
+            <h3 class="session-title">Chụp chân dung người bán hàng giữa khu chợ đông mà không làm phiền</h3>
+          </div>
+          <p class="session-desc">Thực hành cách mở lời xin phép, chọn góc đứng gọn gàng tránh chắn lối đi và giữ nét tự nhiên của nhân vật trong ánh sáng trong nhà.</p>
+        </div>
+        <div class="session-foot">
+          <span class="session-tag">Buổi 2 · 120 phút</span>
+          <a class="session-link" href="#chuan-bi">Xem chuẩn bị</a>
+        </div>
+      </article>
+
+      <article class="session">
+        <div class="session-body">
+          <div class="session-head">
+            <p class="session-meta">Thứ Bảy, 28/11 · 09:00 · Phòng sinh hoạt B204</p>
+            <h3 class="session-title">Chọn năm tấm kể một câu chuyện</h3>
+          </div>
+          <p class="session-desc">Cùng xếp lại bộ ảnh cả tháng, bỏ bớt tấm thừa và nghe góp ý trực tiếp từ mọi người.</p>
+        </div>
+        <div class="session-foot">
+          <span class="session-tag">Buổi 3 · 90 phút</span>
+          <a class="session-link" href="#chuan-bi">Xem chuẩn bị</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="chuan-bi" aria-labelledby="sec-prep">
+    <div class="block-head">
+      <h2 id="sec-prep" class="block-title">Chuẩn bị trước khi tới</h2>
+      <p class="block-sub">Hai việc nhỏ làm ở nhà để sáng thứ Bảy cả nhóm xuất phát đúng giờ.</p>
+    </div>
+    <div class="prep-list">
+      <div class="prep-item">
+        <h3 class="prep-title">Pin đầy và thẻ nhớ còn trống</h3>
+        <p class="prep-desc">Kiểm tra lại dung lượng máy từ tối thứ Sáu để buổi sáng không phải xoá ảnh cũ ngay giữa đường.</p>
+      </div>
+      <div class="prep-item">
+        <h3 class="prep-title">Năm tấm ảnh chọn sẵn trong một thư mục</h3>
+        <p class="prep-desc">Đặt tên theo thứ tự muốn trình bày để tới buổi bình ảnh mở lên xem được ngay, không mất thời gian tìm lại.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

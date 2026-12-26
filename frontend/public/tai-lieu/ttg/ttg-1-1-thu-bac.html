@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1 — Thứ bậc: mắt nhìn đâu trước</title>
+<meta name="tieu-de-en" content="1.1 — Hierarchy: where the eye lands first">
+<meta name="tieu-de-vi" content="1.1 — Thứ bậc: mắt nhìn đâu trước">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.muc-nhay{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.muc-nhay a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);text-decoration:none;font-size:var(--c1);font-weight:500}
+.muc-nhay a:hover{border-color:var(--nhan);color:var(--nhan)}
+
+.luoi-keo{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);align-items:start}
+.luoi-keo>*,.bang-keo,.hang-keo,.ma-hop,.o-ma>*{min-width:0}
+@media (max-width:860px){.luoi-keo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.khung-xem,.xau-san{padding:10px}.to-thu,.xau-san .xs-sheet{padding:16px}.to-thu .t-row{grid-template-columns:84px minmax(0,1fr)}}
+
+.khung-xem{background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);overflow:hidden}
+.to-thu{--m-surface:#ffffff;--m-ink:#171a18;--m-ink-soft:#3d4440;--m-ink-muted:#5c6560;--m-line:#e2e0d8;--m-accent:#0f6650;--m-accent-ink:#ffffff;--m-accent-soft:#e6f2ee;--m-accent-text:#0d5845;background:var(--m-surface);color:var(--m-ink);border:1px solid var(--m-line);border-radius:14px;padding:24px;overflow-wrap:break-word;transition:filter .18s ease}
+@media (prefers-color-scheme:dark){.to-thu{--m-surface:#181d1c;--m-ink:#eef1ef;--m-ink-soft:#c4ccc8;--m-ink-muted:#9aa5a0;--m-line:#2c3432;--m-accent:#4ec29e;--m-accent-ink:#0c1f1a;--m-accent-soft:#1a332b;--m-accent-text:#7ed9bc}}
+.to-thu .t-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--m-line)}
+.to-thu .t-org{font-size:14px;font-weight:600;color:var(--m-ink-soft)}
+.to-thu .t-seat{font-size:13px;font-weight:500;color:var(--m-accent-text);background:var(--m-accent-soft);padding:4px 10px;border-radius:999px}
+.to-thu .t-hero{display:grid;gap:14px;border-bottom:1px solid var(--m-line)}
+.to-thu .t-meta{margin:0;font-size:14px}
+.to-thu .t-title{margin:0;line-height:1.24;letter-spacing:-0.02em;color:var(--m-ink)}
+.to-thu .t-lead{margin:0;font-size:17px;font-weight:400;line-height:1.6;color:var(--m-ink-soft);max-width:52ch}
+.to-thu .t-dl{margin:0;padding:0;display:grid;gap:14px}
+.to-thu .t-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.to-thu .t-dt{margin:0;font-size:14px}
+.to-thu .t-dd{margin:0;font-size:15px;font-weight:500;line-height:1.5;color:var(--m-ink)}
+.to-thu .t-act-group{display:grid;gap:14px}
+.to-thu .t-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.to-thu .t-btn-1{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 22px;border-radius:8px;border:1px solid var(--m-accent);background:var(--m-accent);color:var(--m-accent-ink);font-weight:600;font-size:16px}
+.to-thu .t-btn-2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:8px;border:1px solid var(--m-line);background:transparent;color:var(--m-ink-soft);font-weight:500;font-size:16px}
+.to-thu .t-btn-2.tranh{background:var(--m-accent);border-color:var(--m-accent);color:var(--m-accent-ink);font-weight:600}
+.to-thu .t-note{margin:0;font-size:13px;line-height:1.5}
+
+.bang-keo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+.hang-keo{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.hang-keo label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--c1);color:var(--phu)}
+.hang-keo .lech{font-size:13px;color:var(--vang);font-weight:600}
+.hang-keo .khop{font-size:13px;color:var(--nhan);font-weight:600}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0}
+.ma-hop{position:relative}
+.ma-dau{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:0 0 var(--s2)}
+.ma-dau strong{font-size:var(--c1)}
+.ma-hop pre{margin:0;font-size:13px;line-height:1.5;max-height:240px}
+
+.xau-dau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);margin:0 0 var(--s4)}
+.dem-loi{font-size:var(--c3);font-weight:650;font-variant-numeric:tabular-nums}
+.xau-san{background:#f4f2ec;color:#171a18;border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);margin:0 0 var(--s4)}
+.xau-san .xs-sheet{max-width:760px;margin:0 auto;background:#ffffff;border:1px solid #d4d3cb;border-radius:14px;padding:24px 26px}
+.xau-san .xs-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #d4d3cb}
+.xau-san .xs-org{font-size:16px;font-weight:700;color:#171a18}
+.xau-san .xs-seat{font-size:14px;font-weight:700;color:#ffffff;background:#c63d28;padding:6px 12px;border-radius:6px}
+.xau-san .xs-hero{display:grid;gap:4px}
+.xau-san .xs-meta{margin:0;font-size:16px;font-weight:600;color:#171a18}
+.xau-san .xs-title{margin:0;font-size:20px;font-weight:500;line-height:1.3;color:#171a18}
+.xau-san .xs-lead{margin:0;font-size:17px;font-weight:600;line-height:1.45;color:#171a18}
+.xau-san .xs-dl{margin:10px 0 0;padding:12px 14px;background:#f0efe9;border:1px solid #c9c8be;border-radius:14px;display:grid;gap:6px}
+.xau-san .xs-row{display:grid;gap:2px}
+.xau-san .xs-dt{margin:0;font-size:15px;font-weight:700;color:#171a18}
+.xau-san .xs-dd{margin:0;font-size:15px;font-weight:400;color:#171a18}
+.xau-san .xs-act{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px}
+.xau-san .xs-b1{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:8px;background:#0f6650;color:#ffffff;font-weight:600;border:0}
+.xau-san .xs-b2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:8px;background:#1c5ea8;color:#ffffff;font-weight:600;border:0;text-decoration:none}
+.xau-san .xs-note{margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.45;color:#171a18}
+
+.xau-san [data-loi]{cursor:pointer;position:relative;border-radius:6px}
+.xau-san [data-loi]:hover{outline:2px dashed #a33b1f;outline-offset:3px}
+.xau-san [data-loi].da-tim{outline:2px solid #0f6650;outline-offset:3px}
+.xau-san [data-loi].goi-y{outline:3px dashed #a33b1f;outline-offset:4px}
+
+.ds-loi{display:grid;gap:var(--s2);margin:var(--s3) 0 0;padding:0;list-style:none}
+.ds-loi li{background:var(--nhan-nen);border-radius:8px;padding:var(--s3) var(--s4);font-size:var(--c1)}
+.ds-loi strong{display:block;margin-bottom:2px}
+
+.o-ma{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:0 0 var(--s3)}
+.o-ma label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+.o-ma textarea{width:100%;min-height:190px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--ma);color:var(--chu);font-family:var(--mono);font-size:13px;line-height:1.45;resize:vertical}
+
+.ds-cham{display:grid;gap:var(--s2);margin:var(--s4) 0}
+.dong-cham{display:grid;gap:4px;padding:var(--s3) var(--s4);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+.dong-cham.truot{background:var(--canh-nen)}
+.dong-cham .tieu{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline;font-weight:600}
+.dong-cham .nhan-kq{font-size:13px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--mat)}
+
+.chong-bo{position:relative;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--nen);height:680px}
+.chong-bo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+#khung-cham{pointer-events:none}
+.an-frame{position:fixed;left:-9999px;top:0;width:960px;height:820px;border:0;visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-1-1-thu-bac"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1><span data-en>1.1 — Hierarchy: where the eye lands first</span><span data-vi>1.1 — Thứ bậc: mắt nhìn đâu trước</span></h1>
+  <p class="phu"><span data-en>Pull the four levers, squint with real blur, spot seven flaws on the broken page, then paste your own HTML and CSS to grade it against the model.</span><span data-vi>Kéo thử bốn đòn bẩy, làm mờ để thử nheo mắt, tìm bảy lỗi trên bản xấu, rồi dán mã HTML và CSS của bạn để tự chấm và chồng hình với mẫu.</span></p>
+
+  <nav class="muc-nhay" aria-label="Sections">
+    <a href="#keo-thu"><span data-en>1. Pull the levers</span><span data-vi>1. Kéo thử bốn đòn bẩy</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot seven flaws</span><span data-vi>2. Tìm bảy lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Grade and overlay</span><span data-vi>3. Tự chấm và chồng hình</span></a>
+  </nav>
+
+  <section class="san" id="keo-thu">
+    <h2><span data-en>1. Pull the levers and test with blur</span><span data-vi>1. Kéo thử bốn đòn bẩy và thử nheo mắt</span></h2>
+    <p class="phu"><span data-en>Move any slider below and watch how the landing spot shifts. Turn on 5 px blur to check whether only the headline and one button still stand out.</span><span data-vi>Kéo bất kỳ thanh nào bên dưới và nhìn điểm rơi của mắt đổi theo. Bật làm mờ 5 px để kiểm xem có phải chỉ còn tiêu đề và một nút chính nổi lên hay không.</span></p>
+
+    <div class="luoi-keo">
+      <div>
+        <div class="khung-xem">
+          <div class="to-thu" id="to-thu">
+            <div class="t-bar">
+              <span class="t-org">Câu lạc bộ Đọc Sách Bách Khoa</span>
+              <span class="t-seat">Còn 6 trên 24 chỗ</span>
+            </div>
+            <div class="t-hero" id="p-hero">
+              <p class="t-meta" id="p-meta">Thứ Bảy, 14 tháng 11 · 09:00 – 11:30 · Phòng 304, Thư viện Tạ Quang Bửu</p>
+              <h3 class="t-title" id="p-title">Đọc hết một cuốn sách kỹ thuật mà không bỏ giữa chừng</h3>
+              <p class="t-lead">Hai tiếng rưỡi cùng nhau mở thẳng cuốn sách bạn đang kẹt, tách phần cốt lõi khỏi phần tra cứu và chốt lịch đọc bốn tuần tới.</p>
+            </div>
+            <dl class="t-dl" id="p-dl">
+              <div class="t-row">
+                <dt class="t-dt" id="p-dt1">Người dẫn</dt>
+                <dd class="t-dd">Trần Minh Quân (K65, nhóm dịch tài liệu hệ thống)</dd>
+              </div>
+              <div class="t-row">
+                <dt class="t-dt" id="p-dt2">Lệ phí</dt>
+                <dd class="t-dd">Miễn phí</dd>
+              </div>
+              <div class="t-row">
+                <dt class="t-dt" id="p-dt3">Chỗ ngồi</dt>
+                <dd class="t-dd">Đã đăng ký 18 trên 24 người (75%), còn 6 chỗ</dd>
+              </div>
+            </dl>
+            <div class="t-act-group" id="p-act">
+              <div class="t-act">
+                <span class="t-btn-1">Giữ một chỗ</span>
+                <span class="t-btn-2" id="p-btn2">Xem sách gợi ý</span>
+              </div>
+              <p class="t-note" id="p-note">Nếu bận đột xuất, bạn nhắn trước 24 giờ để nhường chỗ cho người trong danh sách chờ.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ket" id="lech-mau" aria-live="polite" style="margin-top:12px"></div>
+      </div>
+
+      <div class="bang-keo">
+        <div class="hang-keo">
+          <label for="r-size"><span><span data-en>Title size</span><span data-vi>Cỡ chữ tiêu đề</span></span><span class="so" id="v-size"></span></label>
+          <input id="r-size" type="range" min="18" max="48" step="1" value="36">
+        </div>
+
+        <div class="hang-keo">
+          <label for="r-weight"><span><span data-en>Title weight</span><span data-vi>Độ đậm tiêu đề</span></span><span class="so" id="v-weight"></span></label>
+          <input id="r-weight" type="range" min="400" max="800" step="100" value="700">
+        </div>
+
+        <div class="hang-keo">
+          <label for="r-tone"><span><span data-en>Secondary text contrast</span><span data-vi>Độ đậm nhạt chữ phụ</span></span><span class="so" id="v-tone"></span></label>
+          <input id="r-tone" type="range" min="0" max="4" step="1" value="2">
+        </div>
+
+        <div class="hang-keo">
+          <label for="r-space"><span><span data-en>Space around the anchor</span><span data-vi>Chỗ trống quanh điểm neo</span></span><span class="so" id="v-space"></span></label>
+          <input id="r-space" type="range" min="4" max="48" step="2" value="28">
+        </div>
+
+        <div class="hang-keo">
+          <label for="r-blur"><span><span data-en>Blur (squint test)</span><span data-vi>Mức làm mờ (thử nheo mắt)</span></span><span class="so" id="v-blur"></span></label>
+          <input id="r-blur" type="range" min="0" max="8" step="0.5" value="0">
+        </div>
+
+        <div class="nhom-nut">
+          <button type="button" id="b-nheo" aria-pressed="false"><span data-en>Squint 5 px</span><span data-vi>Nheo mắt 5 px</span></button>
+          <button type="button" id="b-nut-phu" aria-pressed="false"><span data-en>Secondary button: quiet</span><span data-vi>Nút phụ: đang lùi</span></button>
+          <button type="button" id="b-ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+        </div>
+
+        <div class="ma-hop">
+          <div class="ma-dau">
+            <strong><span data-en>Live CSS from your sliders</span><span data-vi>Các dòng CSS đang thay đổi</span></strong>
+            <button type="button" id="b-chep"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+          </div>
+          <pre><code id="ma-css"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="san" id="tim-loi">
+    <h2><span data-en>2. Spot the seven flaws on the ugly version</span><span data-vi>2. Tìm bảy lỗi trên phiên bản xấu</span></h2>
+    <p class="phu"><span data-en>Click (or press Enter on) any part of the page below that breaks visual hierarchy. You can also open the standalone file directly.</span><span data-vi>Bấm (hoặc dùng Tab rồi Enter) vào bất kỳ phần nào bên dưới mà bạn thấy đang phá thứ bậc. Bạn cũng có thể mở thẳng tệp phiên bản xấu riêng.</span></p>
+
+    <div class="xau-dau">
+      <div class="dem-loi" id="dem-loi" aria-live="polite"></div>
+      <div class="nhom-nut">
+        <button type="button" id="b-goi-y"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+        <button type="button" id="b-lam-lai"><span data-en>Reset hunt</span><span data-vi>Tìm lại</span></button>
+        <a href="ttg-1-1-thu-bac/xau.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--nhan)"><span data-en>Open xau.html</span><span data-vi>Mở tệp xau.html</span></a>
+      </div>
+    </div>
+
+    <div class="xau-san" data-xau id="vung-xau">
+      <div class="xs-sheet">
+        <div class="xs-bar">
+          <span class="xs-org">Câu lạc bộ Đọc Sách Bách Khoa</span>
+          <span class="xs-seat" data-loi="1" tabindex="0" role="button">Còn 6 trên 24 chỗ</span>
+        </div>
+        <div class="xs-hero">
+          <p class="xs-meta" data-loi="2" tabindex="0" role="button">Thứ Bảy, 14 tháng 11 · 09:00 – 11:30 · Phòng 304, Thư viện Tạ Quang Bửu</p>
+          <h3 class="xs-title" data-loi="3" tabindex="0" role="button">Đọc hết một cuốn sách kỹ thuật mà không bỏ giữa chừng</h3>
+          <p class="xs-lead" data-loi="4" tabindex="0" role="button">Hai tiếng rưỡi cùng nhau mở thẳng cuốn sách bạn đang kẹt, tách phần cốt lõi khỏi phần tra cứu và chốt lịch đọc bốn tuần tới.</p>
+        </div>
+        <dl class="xs-dl" data-loi="5" tabindex="0" role="button">
+          <div class="xs-row">
+            <dt class="xs-dt">Người dẫn</dt>
+            <dd class="xs-dd">Trần Minh Quân (K65, nhóm dịch tài liệu hệ thống)</dd>
+          </div>
+          <div class="xs-row">
+            <dt class="xs-dt">Chuẩn bị</dt>
+            <dd class="xs-dd">Mang cuốn sách bạn từng dừng ở chương hai và một cây bút chì</dd>
+          </div>
+          <div class="xs-row">
+            <dt class="xs-dt">Lệ phí</dt>
+            <dd class="xs-dd">Miễn phí</dd>
+          </div>
+          <div class="xs-row">
+            <dt class="xs-dt">Chỗ ngồi</dt>
+            <dd class="xs-dd">Đã đăng ký 18 trên 24 người (75%), còn 6 chỗ</dd>
+          </div>
+        </dl>
+        <div class="xs-act">
+          <span class="xs-b1">Giữ một chỗ</span>
+          <span class="xs-b2" data-loi="6" tabindex="0" role="button">Xem sách gợi ý</span>
+        </div>
+        <p class="xs-note" data-loi="7" tabindex="0" role="button">Nếu bận đột xuất, bạn nhắn trước 24 giờ để nhường chỗ cho người trong danh sách chờ.</p>
+      </div>
+    </div>
+
+    <div class="ket luu-y" id="phan-hoi-loi" aria-live="polite" hidden></div>
+    <ul class="ds-loi" id="ds-loi"></ul>
+  </section>
+
+  <section class="san" id="tu-cham">
+    <h2><span data-en>3. Grade your code and overlay it on the model</span><span data-vi>3. Tự chấm mã của bạn và chồng hình với mẫu</span></h2>
+    <p class="phu"><span data-en>Paste your HTML and CSS below. The page renders inside a sandboxed iframe (scripts disabled), measures real computed sizes, contrast, and spacing, then grades eight criteria.</span><span data-vi>Dán mã HTML và CSS của bạn vào hai ô bên dưới. Trang sẽ dựng trong khung cách ly không chạy script, đo thật cỡ chữ, độ tương phản và khoảng cách rồi chấm tám tiêu chí của bài.</span></p>
+
+    <div class="o-ma">
+      <label for="o-html"><span><span data-en>Your HTML (body markup or full page)</span><span data-vi>Mã HTML của bạn (phần thân hoặc cả tệp)</span></span><textarea id="o-html" spellcheck="false"></textarea></label>
+      <label for="o-css"><span><span data-en>Your CSS</span><span data-vi>Mã CSS của bạn</span></span><textarea id="o-css" spellcheck="false"></textarea></label>
+    </div>
+
+    <div class="nhom-nut">
+      <button type="button" class="chinh" id="b-cham"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="b-dan-mau"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="b-dan-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <div class="ket" id="tong-diem" aria-live="polite" hidden></div>
+    <div class="ds-cham" id="ds-cham"></div>
+
+    <h3><span data-en>Overlay comparison: your page over the model</span><span data-vi>Chồng hình: bản của bạn đặt lên trên mẫu</span></h3>
+    <div class="dieu-khien">
+      <label for="r-mo"><span><span data-en>Your layer opacity</span><span data-vi>Độ rõ lớp của bạn</span>: <span class="so" id="v-mo">50%</span></span><input id="r-mo" type="range" min="0" max="100" step="5" value="50"></label>
+      <button type="button" id="b-chong-nheo" aria-pressed="false"><span data-en>Blur both (5 px)</span><span data-vi>Làm mờ cả hai (5 px)</span></button>
+    </div>
+    <div class="chong-bo" id="chong-bo">
+      <iframe id="khung-mau" sandbox="allow-same-origin" title="Model page"></iframe>
+      <iframe id="khung-cham" sandbox="allow-same-origin" title="Your page overlay" style="opacity:.5"></iframe>
+    </div>
+    <iframe id="khung-do" class="an-frame" sandbox="allow-same-origin" title="Measurement frame"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = UX;
+
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  const TONES = [
+    { hexLight: '#171a18', hexDark: '#eef1ef', crLight: 17.54, crDark: 14.99, en: 'Full ink',  vi: 'Đậm ngang chữ chính' },
+    { hexLight: '#3d4440', hexDark: '#c4ccc8', crLight: 10.00, crDark: 10.41, en: 'Soft ink',  vi: 'Hơi dịu' },
+    { hexLight: '#5c6560', hexDark: '#9aa5a0', crLight: 6.03,  crDark: 6.71,  en: 'Muted AA',  vi: 'Nhạt chuẩn mẫu' },
+    { hexLight: '#77807b', hexDark: '#78827d', crLight: 4.07,  crDark: 4.29,  en: 'Below AA',  vi: 'Hơi mờ, dưới AA' },
+    { hexLight: '#a3aba6', hexDark: '#515a56', crLight: 2.35,  crDark: 2.39,  en: 'Too pale',  vi: 'Quá nhạt, khó đọc' }
+  ];
+
+  const MODEL = { size: 36, weight: 700, tone: 2, space: 28, blur: 0, comp: false };
+  let compBtn = false;
+
+  const isDark = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  const renderPlay = () => {
+    const size = Number($('#r-size').value);
+    const weight = Number($('#r-weight').value);
+    const toneIdx = Number($('#r-tone').value);
+    const space = Number($('#r-space').value);
+    const blur = Number($('#r-blur').value);
+    const dark = isDark();
+    const tone = TONES[toneIdx];
+    const toneHex = dark ? tone.hexDark : tone.hexLight;
+    const toneCR = dark ? tone.crDark : tone.crLight;
+    const modelCR = dark ? TONES[MODEL.tone].crDark : TONES[MODEL.tone].crLight;
+
+    $('#v-size').textContent = size + ' px';
+    $('#v-weight').textContent = String(weight);
+    $('#v-tone').textContent = `${t(tone.en, tone.vi)} (${fmt(toneCR, 2)}:1)`;
+    $('#v-space').textContent = space + ' px';
+    $('#v-blur').textContent = fmt(blur, blur % 1 ? 1 : 0) + ' px';
+
+    $('#p-title').style.fontSize = size + 'px';
+    $('#p-title').style.fontWeight = String(weight);
+    $('#p-hero').style.paddingBottom = space + 'px';
+    $('#p-dl').style.marginTop = Math.max(8, space - 4) + 'px';
+    $('#p-act').style.marginTop = Math.max(10, space + 4) + 'px';
+    ['#p-meta', '#p-dt1', '#p-dt2', '#p-dt3', '#p-note'].forEach((s) => { $(s).style.color = toneHex; });
+    $('#to-thu').style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+    $('#p-btn2').classList.toggle('tranh', compBtn);
+    $('#b-nheo').setAttribute('aria-pressed', String(blur >= 4.5));
+    $('#b-nut-phu').setAttribute('aria-pressed', String(compBtn));
+    $('#b-nut-phu').textContent = compBtn
+      ? t('Secondary button: competing', 'Nút phụ: đang tô đậm tranh mắt')
+      : t('Secondary button: quiet', 'Nút phụ: đang lùi');
+
+    const surfaceNote = dark ? 'on dark surface' : 'on white';
+    const cssLines = [
+      `.event-title {`,
+      `  font-size: ${size}px;`,
+      `  font-weight: ${weight};`,
+      `}`,
+      `.event-meta, .detail-label, .event-note {`,
+      `  color: ${toneHex}; /* contrast ${fmt(toneCR, 2)}:1 ${surfaceNote} */`,
+      `}`,
+      `.hero-block {`,
+      `  padding-bottom: ${space}px;`,
+      `}`,
+      `.detail-list {`,
+      `  margin-top: ${Math.max(8, space - 4)}px;`,
+      `}`,
+      `.action-group {`,
+      `  margin-top: ${Math.max(10, space + 4)}px;`,
+      `}`,
+      compBtn
+        ? `.btn-secondary {\n  background: var(--accent);\n  color: var(--accent-ink);\n}`
+        : `.btn-secondary {\n  background: transparent;\n  border-color: var(--line);\n  color: var(--ink-soft);\n}`
+    ];
+    if (blur > 0) cssLines.push(`.sheet {\n  filter: blur(${blur}px);\n}`);
+    $('#ma-css').textContent = cssLines.join('\n');
+
+    const diffs = [];
+    if (size !== MODEL.size) {
+      const d = size - MODEL.size;
+      diffs.push(t(`Title size ${d > 0 ? '+' : ''}${d} px`, `Cỡ tiêu đề ${d > 0 ? '+' : ''}${d} px`));
+    }
+    if (weight !== MODEL.weight) {
+      const d = weight - MODEL.weight;
+      diffs.push(t(`Weight ${d > 0 ? '+' : ''}${d}`, `Độ đậm ${d > 0 ? '+' : ''}${d}`));
+    }
+    if (toneIdx !== MODEL.tone) {
+      const d = toneCR - modelCR;
+      diffs.push(t(`Secondary contrast ${d > 0 ? '+' : ''}${fmt(d, 2)}:1`, `Tương phản chữ phụ ${d > 0 ? '+' : ''}${fmt(d, 2)}:1`));
+    }
+    if (space !== MODEL.space) {
+      const d = space - MODEL.space;
+      diffs.push(t(`Space ${d > 0 ? '+' : ''}${d} px`, `Chỗ trống ${d > 0 ? '+' : ''}${d} px`));
+    }
+    if (compBtn) {
+      diffs.push(t('Secondary button competes with primary', 'Nút phụ đang tranh điểm neo với nút chính'));
+    }
+
+    const box = $('#lech-mau');
+    if (!diffs.length) {
+      box.className = 'ket';
+      box.textContent = t(
+        `Matches the model values (title 36 px / 700, muted ${fmt(modelCR, 2)}:1, space 28 px, quiet secondary button).`,
+        `Đang khớp đúng số đo mẫu (tiêu đề 36 px / 700, chữ phụ ${fmt(modelCR, 2)}:1, chỗ trống 28 px, nút phụ lùi).`
+      );
+    } else {
+      box.className = 'ket luu-y';
+      box.textContent = t('Off model: ', 'Đang lệch mẫu: ') + diffs.join(' · ');
+    }
+  };
+
+  if (window.matchMedia) {
+    const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mqDark.addEventListener) mqDark.addEventListener('change', renderPlay);
+  }
+
+  ['#r-size', '#r-weight', '#r-tone', '#r-space', '#r-blur'].forEach((s) => $(s).addEventListener('input', renderPlay));
+  $('#b-nheo').addEventListener('click', () => {
+    $('#r-blur').value = Number($('#r-blur').value) >= 4.5 ? '0' : '5';
+    renderPlay();
+  });
+  $('#b-nut-phu').addEventListener('click', () => {
+    compBtn = !compBtn;
+    renderPlay();
+  });
+  $('#b-ve-mau').addEventListener('click', () => {
+    $('#r-size').value = String(MODEL.size);
+    $('#r-weight').value = String(MODEL.weight);
+    $('#r-tone').value = String(MODEL.tone);
+    $('#r-space').value = String(MODEL.space);
+    $('#r-blur').value = String(MODEL.blur);
+    compBtn = false;
+    renderPlay();
+  });
+  $('#b-chep').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#ma-css').textContent);
+      $('#b-chep').textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { $('#b-chep').textContent = t('Copy CSS', 'Chép CSS'); }, 1400);
+    } catch {}
+  });
+
+  /* Section 2: Spot 7 flaws */
+  const FLAWS = {
+    1: {
+      en: ['1. Loud seat badge steals the top corner', 'A solid red-orange badge at 5.12:1 against white pulls the eye up to the header before you even read the event title.', 'Soften it to a quiet tinted pill (accent-soft background, 13 px) so it disappears under a squint.'],
+      vi: ['1. Nhãn số chỗ tô đỏ rực cướp mắt ngay góc trên', 'Khối đỏ cam đậm (tương phản 5,12 lần với nền trắng) kéo mắt lên góc trên cùng trước cả khi bạn kịp đọc tên buổi học.', 'Hạ nó thành nền xanh rất nhạt cỡ 13 px để khi nheo mắt nó lùi hẳn về sau.']
+    },
+    2: {
+      en: ['2. Metadata shouts as loud as the main copy', 'The date, time, and room sit at 16 px semi-bold full ink, fighting the headline right below it.', 'Drop metadata to 14 px regular in muted ink so the eye skips straight to the title first.'],
+      vi: ['2. Dòng ngày giờ địa điểm to và đậm ngang chữ chính', 'Thông tin phụ đang để 16 px in đậm 600 và màu đen nguyên bản, tranh chỗ với ngay dòng tiêu đề bên dưới.', 'Hạ dòng này xuống 14 px, nét thường 400 và màu chữ phụ để mắt bước qua nó tới tiêu đề.']
+    },
+    3: {
+      en: ['3. Headline is too small and thin to anchor the page', 'At 20 px medium weight (only 1.18x the lead paragraph), the title blends into the body when you squint.', 'Raise the headline to 30–36 px bold (700) with tighter line height so it becomes the clear landing spot.'],
+      vi: ['3. Tiêu đề quá nhỏ và mảnh nên không làm được điểm neo', 'Cỡ 20 px nét 500 chỉ hơn đoạn mở 1,18 lần, nheo mắt lại là tiêu đề hoà tan vào đoạn văn ngay dưới.', 'Nâng tiêu đề lên 30 tới 36 px, độ đậm 700 và giãn dòng chặt để thành điểm neo số một.']
+    },
+    4: {
+      en: ['4. Lead paragraph is bold and glued to the title', 'Making the two-sentence summary 600 weight in full black right under a small title creates a dark heavy wall.', 'Keep the lead regular weight (400), softer ink, and leave clear vertical breathing room below the title.'],
+      vi: ['4. Đoạn mở đầu in đậm và dính sát rạt tiêu đề', 'Đoạn hai câu lại in đậm 600 màu đen gắt ngay sát tiêu đề nhỏ tạo thành một mảng đen nặng, không phân được tầng.', 'Trả đoạn mở về nét thường 400, màu chữ dịu hơn và mở khoảng trống dưới tiêu đề.']
+    },
+    5: {
+      en: ['5. Detail list is trapped in a cramped box with bold labels', 'Wrapping facts in a bordered gray box glued 10 px below the lead with bold labels makes labels shout louder than values.', 'Remove the nested box, add generous top margin, mute the labels to 14 px, and align rows in two clean columns.'],
+      vi: ['5. Khối chi tiết bị nhốt trong hộp xám chật và nhãn đậm hơn giá trị', 'Hộp xám có viền dính sát đoạn mở với nhãn in đậm 700 khiến chữ "Người dẫn", "Lệ phí" còn nổi hơn nội dung trả lời.', 'Bỏ hộp lồng hộp, mở khoảng cách phía trên, hạ nhãn xuống màu phụ 14 px và xếp thành hai cột thẳng hàng.']
+    },
+    6: {
+      en: ['6. Second button wears a competing solid color', 'Putting a solid blue button next to a solid green button creates two loud action anchors that make the eye hesitate.', 'Turn the secondary link into a quiet transparent outline button so only one primary action stands out.'],
+      vi: ['6. Nút phụ cũng tô màu đậm rực, tranh điểm neo với nút chính', 'Đặt nút xanh dương đậm ngay cạnh nút xanh lục đậm tạo hai khối màu cùng gào lên, mắt phải dừng lại để phân vân.', 'Đổi nút phụ thành nền trong suốt viền mảnh để cả trang chỉ còn đúng một nút hành động chính.']
+    },
+    7: {
+      en: ['7. Footnote is too big, too dark, and glued to the buttons', 'Cancellation fine print at 15 px semi-bold full ink pulls attention away from the action row.', 'Shrink the footnote to 13 px regular in muted ink with comfortable space below the buttons.'],
+      vi: ['7. Dòng chú thích cuối quá to, quá đậm và dính sát hàng nút', 'Lưu ý huỷ chỗ lại để 15 px đậm 600 màu đen khiến dòng phụ cuối trang kéo mắt khỏi hàng nút bấm.', 'Thu nhỏ chú thích xuống 13 px nét thường, dùng màu chữ phụ và tách khỏi hàng nút một khoảng rõ.']
+    }
+  };
+
+  const found = new Set();
+
+  const renderHunt = (lastId = null) => {
+    $('#dem-loi').textContent = t(`Found ${found.size} / 7 flaws`, `Đã tìm thấy ${found.size} / 7 lỗi`);
+    $$('[data-loi]', $('#vung-xau')).forEach((el) => {
+      el.classList.toggle('da-tim', found.has(Number(el.dataset.loi)));
+    });
+    const fb = $('#phan-hoi-loi');
+    if (lastId && FLAWS[lastId]) {
+      const f = FLAWS[lastId][UX.lang === 'vi' ? 'vi' : 'en'];
+      fb.hidden = false;
+      fb.className = 'ket';
+      fb.innerHTML = `<strong>${f[0]}</strong><br>${f[1]} <em>${t('Fix: ', 'Cách sửa: ')}</em>${f[2]}`;
+    } else if (!found.size) {
+      fb.hidden = true;
+    }
+    const ul = $('#ds-loi');
+    ul.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const f = FLAWS[id][UX.lang === 'vi' ? 'vi' : 'en'];
+      return `<li><strong>${f[0]}</strong>${f[1]} <em>${t('Fix: ', 'Cách sửa: ')}</em>${f[2]}</li>`;
+    }).join('');
+  };
+
+  const pickFlaw = (el) => {
+    if (!el) return;
+    const id = Number(el.dataset.loi);
+    el.classList.remove('goi-y');
+    found.add(id);
+    renderHunt(id);
+  };
+
+  $('#vung-xau').addEventListener('click', (e) => {
+    const hit = e.target.closest('[data-loi]');
+    if (hit) pickFlaw(hit);
+  });
+  $('#vung-xau').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const hit = e.target.closest('[data-loi]');
+      if (hit) { e.preventDefault(); pickFlaw(hit); }
+    }
+  });
+  $('#b-goi-y').addEventListener('click', () => {
+    $$('[data-loi]', $('#vung-xau')).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = $(`[data-loi="${i}"]`, $('#vung-xau'));
+        if (el) { el.classList.add('goi-y'); el.focus({ preventScroll: false }); }
+        return;
+      }
+    }
+  });
+  $('#b-lam-lai').addEventListener('click', () => {
+    found.clear();
+    $$('[data-loi]', $('#vung-xau')).forEach((el) => el.classList.remove('goi-y', 'da-tim'));
+    renderHunt();
+  });
+
+  /* Section 3: Self-grader & Overlay */
+  const FALLBACK_BODY = `<main class="sheet">
+  <header class="site-bar">
+    <span class="site-name">Câu lạc bộ Đọc Sách Bách Khoa</span>
+    <span class="seat-count">Còn 6 trên 24 chỗ</span>
+  </header>
+  <div class="layout">
+    <div class="content">
+      <div class="hero-block">
+        <p class="event-meta">Thứ Bảy, 14 tháng 11 · 09:00 – 11:30 · Phòng 304, Thư viện Tạ Quang Bửu</p>
+        <h1 class="event-title">Đọc hết một cuốn sách kỹ thuật mà không bỏ giữa chừng</h1>
+        <p class="event-lead">Hai tiếng rưỡi cùng nhau mở thẳng cuốn sách bạn đang kẹt, tách phần cốt lõi khỏi phần tra cứu và chốt lịch đọc bốn tuần tới.</p>
+      </div>
+      <dl class="detail-list">
+        <div class="detail-row"><dt class="detail-label">Người dẫn</dt><dd class="detail-value">Trần Minh Quân (K65, nhóm dịch tài liệu hệ thống)</dd></div>
+        <div class="detail-row"><dt class="detail-label">Chuẩn bị</dt><dd class="detail-value">Mang cuốn sách bạn từng dừng ở chương hai và một cây bút chì</dd></div>
+        <div class="detail-row"><dt class="detail-label">Lệ phí</dt><dd class="detail-value">Miễn phí</dd></div>
+        <div class="detail-row"><dt class="detail-label">Chỗ ngồi</dt><dd class="detail-value">Đã đăng ký 18 trên 24 người (75%), còn 6 chỗ</dd></div>
+      </dl>
+      <div class="action-group">
+        <div class="actions">
+          <button type="button" class="btn-primary">Giữ một chỗ</button>
+          <a href="#danh-sach" class="btn-secondary">Xem sách gợi ý</a>
+        </div>
+        <p class="event-note">Nếu bận đột xuất, bạn nhắn trước 24 giờ để nhường chỗ cho người trong danh sách chờ.</p>
+      </div>
+    </div>
+    <svg class="art" viewBox="0 0 232 280" fill="none" aria-hidden="true">
+      <rect x="28" y="24" width="176" height="232" rx="10" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="56" y1="24" x2="56" y2="256" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="78" y="64" width="96" height="10" rx="3" fill="currentColor"/>
+      <rect x="78" y="84" width="68" height="8" rx="3" fill="currentColor" opacity="0.55"/>
+      <line x1="78" y1="126" x2="174" y2="126" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="78" y1="146" x2="162" y2="146" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="78" y1="166" x2="148" y2="166" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M158 24v46l12-9 12 9V24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <circle cx="116" cy="212" r="18" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M116 202v10l7 5" stroke="var(--ink-muted)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</main>`;
+
+  const FALLBACK_GOOD_CSS = `:root{--bg:#f4f2ec;--surface:#ffffff;--ink:#171a18;--ink-soft:#3d4440;--ink-muted:#5c6560;--line:#e2e0d8;--accent:#0f6650;--accent-hover:#0b4f3e;--accent-ink:#ffffff;--accent-soft:#e6f2ee;--accent-text:#0d5845;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111514;--surface:#181d1c;--ink:#eef1ef;--ink-soft:#c4ccc8;--ink-muted:#9aa5a0;--line:#2c3432;--accent:#4ec29e;--accent-hover:#67d1b0;--accent-ink:#0c1f1a;--accent-soft:#1a332b;--accent-text:#7ed9bc;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;padding:32px 20px;background:var(--bg);color:var(--ink);font:400 16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.sheet{max-width:960px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px 36px 36px}
+.site-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.site-name{font-size:14px;font-weight:600;color:var(--ink-soft)}
+.seat-count{font-size:13px;font-weight:500;color:var(--accent-text);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:40px;align-items:start}.content{min-width:0}
+.hero-block{display:grid;gap:14px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.event-meta{margin:0;font-size:14px;color:var(--ink-muted)}
+.event-title{margin:0;font-size:clamp(30px,4vw,36px);font-weight:700;line-height:1.24;letter-spacing:-0.02em;color:var(--ink)}
+.event-lead{margin:0;font-size:17px;font-weight:400;line-height:1.6;color:var(--ink-soft);max-width:52ch}
+.detail-list{margin:24px 0 0;padding:0;display:grid;gap:14px}
+.detail-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.detail-label{margin:0;font-size:14px;color:var(--ink-muted)}
+.detail-value{margin:0;font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)}
+.action-group{margin-top:32px;display:grid;gap:14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;font:inherit;text-decoration:none;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid transparent}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;padding:12px 22px}
+.btn-secondary{background:transparent;border-color:var(--line);color:var(--ink-soft);font-weight:500;padding:12px 18px}
+.event-note{margin:0;font-size:13px;line-height:1.5;color:var(--ink-muted)}
+.art{width:100%;height:auto;display:block;color:var(--line)}
+@media (max-width:780px){.sheet{padding:24px 20px 28px}.layout{grid-template-columns:1fr;gap:28px}.art{max-width:190px;margin:0 auto}}`;
+
+  const FALLBACK_BAD_CSS = `:root{--bg:#f4f2ec;--surface:#ffffff;--ink:#171a18;--line:#d4d3cb;--accent:#0f6650;--accent-ink:#ffffff;--accent-soft:#e6f2ee;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;padding:32px 20px;background:var(--bg);color:var(--ink);font:400 16px/1.5 ui-sans-serif,system-ui,sans-serif}
+.sheet{max-width:960px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 32px}
+.site-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.site-name{font-size:16px;font-weight:700;color:var(--ink)}
+.seat-count{font-size:14px;font-weight:700;color:#ffffff;background:#c63d28;padding:6px 12px;border-radius:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:32px;align-items:start}.content{min-width:0}
+.hero-block{display:grid;gap:4px}
+.event-meta{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
+.event-title{margin:0;font-size:20px;font-weight:500;line-height:1.3;color:var(--ink)}
+.event-lead{margin:0;font-size:17px;font-weight:600;line-height:1.45;color:var(--ink)}
+.detail-list{margin:10px 0 0;padding:12px 14px;background:#f0efe9;border:1px solid #c9c8be;border-radius:14px;display:grid;gap:6px}
+.detail-row{display:grid;gap:2px}
+.detail-label{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
+.detail-value{margin:0;font-size:15px;font-weight:400;color:var(--ink)}
+.action-group{margin-top:12px;display:grid;gap:6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;font:inherit;text-decoration:none;min-height:44px;padding:10px 20px;border-radius:8px;border:1px solid transparent;font-weight:600}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-secondary{background:#1c5ea8;color:#ffffff}
+.event-note{margin:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink)}
+.art{width:100%;height:auto;display:block;color:var(--line)}`;
+
+  const fetchSample = async (name, fallbackCss) => {
+    for (const url of [`ttg-1-1-thu-bac/${name}`, `tep/${name}`]) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          const text = await res.text();
+          const css = (text.match(/<style[^>]*>([\s\S]*?)<\/style>/i) || [])[1] || '';
+          const body = (text.match(/<body[^>]*>([\s\S]*?)<\/body>/i) || [])[1] || text;
+          return { html: body.trim(), css: css.trim(), full: text };
+        }
+      } catch {}
+    }
+    return {
+      html: FALLBACK_BODY,
+      css: fallbackCss,
+      full: `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${fallbackCss}</style></head><body>${FALLBACK_BODY}</body></html>`
+    };
+  };
+
+  const stripScripts = (s) => s.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+
+  const buildDoc = (rawHtml, rawCss) => {
+    const cleanHtml = stripScripts(rawHtml || '');
+    const cleanCss = (rawCss || '').replace(/<\/style/gi, '');
+    if (/<html[\s>]/i.test(cleanHtml)) {
+      if (/<\/head>/i.test(cleanHtml)) {
+        return cleanHtml.replace(/<\/head>/i, `<style>${cleanCss}</style></head>`);
+      }
+      return cleanHtml + `<style>${cleanCss}</style>`;
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${cleanCss}</style></head><body>${cleanHtml}</body></html>`;
+  };
+
+  const colorCtx = (() => {
+    const c = document.createElement('canvas');
+    c.width = 1;
+    c.height = 1;
+    return c.getContext('2d', { willReadFrequently: true });
+  })();
+
+  const parseRGBA = (str) => {
+    if (!str || str === 'transparent') return [255, 255, 255, 0];
+    const m = str.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)/i);
+    if (m) return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+    if (!colorCtx) return [255, 255, 255, 0];
+    colorCtx.clearRect(0, 0, 1, 1);
+    colorCtx.fillStyle = 'rgba(0,0,0,0)';
+    colorCtx.fillStyle = str;
+    colorCtx.fillRect(0, 0, 1, 1);
+    const d = colorCtx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  };
+
+  const blendRGB = (fg, bg) => {
+    const a = fg[3];
+    return [
+      fg[0] * a + bg[0] * (1 - a),
+      fg[1] * a + bg[1] * (1 - a),
+      fg[2] * a + bg[2] * (1 - a),
+      1
+    ];
+  };
+
+  const lumRGB = ([r, g, b]) => {
+    const [R, G, B] = [r, g, b].map((v) => {
+      const c = v / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+  };
+
+  const contrastRGB = (c1, c2) => {
+    const [l1, l2] = [lumRGB(c1), lumRGB(c2)].sort((a, b) => b - a);
+    return (l1 + 0.05) / (l2 + 0.05);
+  };
+
+  const effectiveBg = (el, win) => {
+    const layers = [];
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const bg = parseRGBA(win.getComputedStyle(cur).backgroundColor);
+      if (bg[3] > 0.004) layers.push(bg);
+      if (bg[3] >= 0.995) break;
+      cur = cur.parentElement;
+    }
+    let base = isDark() ? [24, 29, 28, 1] : [255, 255, 255, 1];
+    for (let i = layers.length - 1; i >= 0; i--) {
+      base = blendRGB(layers[i], base);
+    }
+    return base;
+  };
+
+  let lastResults = null;
+
+  const renderGradeResults = () => {
+    if (!lastResults) return;
+    const passed = lastResults.filter((r) => r.ok).length;
+    const box = $('#tong-diem');
+    box.hidden = false;
+    box.className = passed === lastResults.length ? 'ket' : 'ket hong';
+    box.textContent = t(
+      `Passed ${passed} of ${lastResults.length} criteria.`,
+      `Đạt ${passed} trên ${lastResults.length} tiêu chí.`
+    );
+    $('#ds-cham').innerHTML = lastResults.map((r) => `
+      <div class="dong-cham ${r.ok ? '' : 'truot'}">
+        <div class="tieu">
+          <span>${t(r.titleEn, r.titleVi)}</span>
+          <span class="nhan-kq">${r.ok ? t('Pass', 'Đạt') : t('Needs work', 'Chưa đạt')}</span>
+        </div>
+        <div>${t(r.detailEn, r.detailVi)}</div>
+      </div>
+    `).join('');
+  };
+
+  const gradeIframe = (doc, win) => {
+    const q = (s) => doc.querySelector(s);
+    const sheet = q('.sheet') || doc.body;
+    const sheetBg = effectiveBg(sheet, win);
+    const title = q('.event-title');
+    const lead = q('.event-lead');
+    const meta = q('.event-meta');
+    const label = q('.detail-label');
+    const val = q('.detail-value');
+    const note = q('.event-note');
+    const list = q('.detail-list');
+    const btn1 = q('.btn-primary');
+    const btn2 = q('.btn-secondary');
+    const org = q('.site-name');
+    const seat = q('.seat-count');
+
+    if (!title || !lead || !meta || !label || !val || !note || !list || !btn1 || !btn2 || !org || !seat) {
+      lastResults = [{
+        ok: false,
+        titleEn: 'Required elements missing',
+        titleVi: 'Thiếu thẻ HTML cần thiết của bài',
+        detailEn: 'Keep the starter classes (.sheet, .site-name, .seat-count, .event-meta, .event-title, .event-lead, .detail-list, .detail-row, .detail-label, .detail-value, .btn-primary, .btn-secondary, .event-note).',
+        detailVi: 'Giữ đủ các lớp từ tệp bắt đầu (.sheet, .site-name, .seat-count, .event-meta, .event-title, .event-lead, .detail-list, .detail-row, .detail-label, .detail-value, .btn-primary, .btn-secondary, .event-note).'
+      }];
+      renderGradeResults();
+      return;
+    }
+
+    const cs = (el) => win.getComputedStyle(el);
+    const rect = (el) => el.getBoundingClientRect();
+
+    const titleSize = parseFloat(cs(title).fontSize);
+    const titleLHPx = parseFloat(cs(title).lineHeight);
+    const titleLH = Number.isNaN(titleLHPx) ? 1.2 : titleLHPx / titleSize;
+    const leadSize = parseFloat(cs(lead).fontSize);
+    const metaSize = parseFloat(cs(meta).fontSize);
+    const labelSize = parseFloat(cs(label).fontSize);
+    const valSize = parseFloat(cs(val).fontSize);
+    const noteSize = parseFloat(cs(note).fontSize);
+    const orgSize = parseFloat(cs(org).fontSize);
+    const seatSize = parseFloat(cs(seat).fontSize);
+    const titleWeight = parseInt(cs(title).fontWeight, 10) || 400;
+    const leadWeight = parseInt(cs(lead).fontWeight, 10) || 400;
+    const labelWeight = parseInt(cs(label).fontWeight, 10) || 400;
+    const valWeight = parseInt(cs(val).fontWeight, 10) || 400;
+    const seatWeight = parseInt(cs(seat).fontWeight, 10) || 400;
+
+    const textOn = (el, bg) => contrastRGB(blendRGB(parseRGBA(cs(el).color), bg), bg);
+    const titleCR = textOn(title, sheetBg);
+    const metaCR = textOn(meta, sheetBg);
+    const labelCR = textOn(label, sheetBg);
+    const noteCR = textOn(note, sheetBg);
+
+    const gapTitleLead = rect(lead).top - rect(title).bottom;
+    const gapLeadList = rect(list).top - rect(lead).bottom;
+    const gapListBtn = rect(btn1).top - rect(list).bottom;
+
+    const b1H = rect(btn1).height;
+    const b2H = rect(btn2).height;
+    const b1Bg = effectiveBg(btn1, win);
+    const b2Bg = effectiveBg(btn2, win);
+    const b1FillCR = contrastRGB(b1Bg, sheetBg);
+    const b1TextCR = textOn(btn1, b1Bg);
+    const b2FillCR = contrastRGB(b2Bg, sheetBg);
+
+    const seatBg = effectiveBg(seat, win);
+    const seatFillCR = contrastRGB(seatBg, sheetBg);
+    const lRect = rect(label);
+    const vRect = rect(val);
+    const rowAligned = Math.abs(lRect.top - vRect.top) < 12 && vRect.left > lRect.right - 2;
+
+    const ratio = titleSize / leadSize;
+
+    lastResults = [
+      {
+        ok: metaSize <= 15 && metaSize < leadSize && labelSize <= 15 && labelSize < leadSize && metaCR >= 4.5 && metaCR <= titleCR - 3 && labelCR >= 4.5 && labelCR <= titleCR - 3,
+        titleEn: '1. Secondary text stepped back (Step 1)',
+        titleVi: '1. Chữ phụ hạ bằng cỡ và màu (Bước 1)',
+        detailEn: `Measured: .event-meta ${fmt(metaSize, 0)} px (${fmt(metaCR, 2)}:1), .detail-label ${fmt(labelSize, 0)} px (${fmt(labelCR, 2)}:1) vs title ${fmt(titleCR, 2)}:1. Need: at most 15 px (below lead), contrast at least 4.5:1 and at least 3.0 lower than the title's contrast ratio. Fix in .event-meta and .detail-label.`,
+        detailVi: `Đo được: .event-meta ${fmt(metaSize, 0)} px (${fmt(metaCR, 2)}:1), .detail-label ${fmt(labelSize, 0)} px (${fmt(labelCR, 2)}:1) so với tiêu đề ${fmt(titleCR, 2)}:1. Cần: cỡ tối đa 15 px (nhỏ hơn đoạn mở), tương phản từ 4,5:1 và thấp hơn tỉ lệ tương phản của tiêu đề ít nhất 3. Sửa ở .event-meta và .detail-label.`
+      },
+      {
+        ok: noteSize >= 12 && noteSize <= 14 && noteSize < leadSize && noteCR >= 4.5 && noteCR <= titleCR - 3,
+        titleEn: '2. Footnote sits on the quietest tier (Step 1)',
+        titleVi: '2. Chú thích cuối lùi xuống tầng nhẹ nhất (Bước 1)',
+        detailEn: `Measured: .event-note ${fmt(noteSize, 0)} px, contrast ${fmt(noteCR, 2)}:1. Need: 12–14 px, contrast 4.5:1 or higher while staying at least 3.0 below the title's contrast ratio. Fix in .event-note.`,
+        detailVi: `Đo được: .event-note ${fmt(noteSize, 0)} px, tương phản ${fmt(noteCR, 2)}:1. Cần: 12–14 px, tương phản từ 4,5:1 trở lên nhưng thấp hơn tỉ lệ tương phản của tiêu đề ít nhất 3. Sửa ở .event-note.`
+      },
+      {
+        ok: titleSize >= 29 && titleSize <= 48 && ratio >= 1.65 && titleLH >= 1.05 && titleLH <= 1.35,
+        titleEn: '3. Headline size and tight line-height anchor the page (Step 2)',
+        titleVi: '3. Cỡ chữ và chiều cao dòng tiêu đề tạo điểm neo (Bước 2)',
+        detailEn: `Measured: .event-title ${fmt(titleSize, 1)} px over .event-lead ${fmt(leadSize, 1)} px (ratio ${fmt(ratio, 2)}x), line-height ${fmt(titleLH, 2)}. Need: title 29–48 px, ratio at least 1.65x, line-height 1.05–1.35. Fix font-size and line-height on .event-title.`,
+        detailVi: `Đo được: .event-title ${fmt(titleSize, 1)} px trên .event-lead ${fmt(leadSize, 1)} px (tỉ lệ ${fmt(ratio, 2)} lần), line-height ${fmt(titleLH, 2)}. Cần: tiêu đề 29–48 px, tỉ lệ từ 1,65 lần, line-height 1,05–1,35. Sửa font-size và line-height của .event-title.`
+      },
+      {
+        ok: titleWeight >= 650 && leadWeight <= 500 && (titleWeight - leadWeight) >= 200,
+        titleEn: '4. Weight separates headline from lead (Step 2)',
+        titleVi: '4. Độ đậm tách tiêu đề khỏi đoạn mở (Bước 2)',
+        detailEn: `Measured: title weight ${titleWeight}, lead weight ${leadWeight}. Need: title at least 650, lead at most 500, gap at least 200. Fix font-weight on .event-title and .event-lead.`,
+        detailVi: `Đo được: tiêu đề đậm ${titleWeight}, đoạn mở đậm ${leadWeight}. Cần: tiêu đề từ 650 trở lên, đoạn mở tối đa 500, chênh ít nhất 200. Sửa font-weight ở .event-title và .event-lead.`
+      },
+      {
+        ok: gapTitleLead >= 10 && gapLeadList >= 24 && gapListBtn >= 24,
+        titleEn: '5. Open space frames the anchor and groups (Step 3)',
+        titleVi: '5. Chỗ trống mở quanh điểm neo và tách các khối (Bước 3)',
+        detailEn: `Measured: title to lead ${fmt(gapTitleLead, 0)} px, lead to details ${fmt(gapLeadList, 0)} px, details to button ${fmt(gapListBtn, 0)} px. Need: at least 10 px, 24 px, and 24 px. Fix gap and margins in .hero-block, .detail-list, .action-group.`,
+        detailVi: `Đo được: tiêu đề tới đoạn mở ${fmt(gapTitleLead, 0)} px, đoạn mở tới danh sách ${fmt(gapLeadList, 0)} px, danh sách tới nút ${fmt(gapListBtn, 0)} px. Cần: ít nhất 10 px, 24 px và 24 px. Sửa gap và margin ở .hero-block, .detail-list, .action-group.`
+      },
+      {
+        ok: b1H >= 44 && b2H >= 44 && b1FillCR >= 3 && b1TextCR >= 4.5 && b2FillCR <= 1.6,
+        titleEn: '6. One action anchor: solid primary, quiet secondary (Step 4)',
+        titleVi: '6. Một điểm neo hành động: nút chính nổi, nút phụ lùi (Bước 4)',
+        detailEn: `Measured: primary height ${fmt(b1H, 0)} px (fill ${fmt(b1FillCR, 2)}:1, text ${fmt(b1TextCR, 2)}:1), secondary height ${fmt(b2H, 0)} px (fill ${fmt(b2FillCR, 2)}:1). Need: both at least 44 px tall, primary fill at least 3.0:1 with 4.5:1 text, secondary fill at most 1.6:1. Fix .btn-primary and .btn-secondary.`,
+        detailVi: `Đo được: nút chính cao ${fmt(b1H, 0)} px (nền ${fmt(b1FillCR, 2)}:1, chữ ${fmt(b1TextCR, 2)}:1), nút phụ cao ${fmt(b2H, 0)} px (nền ${fmt(b2FillCR, 2)}:1). Cần: cả hai cao từ 44 px, nền nút chính từ 3,0:1 với chữ từ 4,5:1, nền nút phụ tối đa 1,6:1. Sửa ở .btn-primary và .btn-secondary.`
+      },
+      {
+        ok: orgSize <= 15 && seatSize <= 14 && seatWeight <= 600 && seatFillCR < 2.5,
+        titleEn: '7. Quiet top bar stays out of the headline\'s way (Step 5)',
+        titleVi: '7. Thanh trên cùng lùi nhẹ, không tranh mắt tiêu đề (Bước 5)',
+        detailEn: `Measured: .site-name ${fmt(orgSize, 0)} px, .seat-count ${fmt(seatSize, 0)} px / weight ${seatWeight} (fill vs sheet ${fmt(seatFillCR, 2)}:1). Need: org at most 15 px, badge at most 14 px, weight at most 600, fill under 2.5:1. Fix .site-name and .seat-count.`,
+        detailVi: `Đo được: .site-name ${fmt(orgSize, 0)} px, .seat-count ${fmt(seatSize, 0)} px / đậm ${seatWeight} (nền so với thẻ ${fmt(seatFillCR, 2)}:1). Cần: tên nhóm tối đa 15 px, nhãn tối đa 14 px, nét tối đa 600 và nền dưới 2,5:1. Sửa ở .site-name và .seat-count.`
+      },
+      {
+        ok: rowAligned && valSize >= labelSize && valSize < leadSize && valWeight >= 500 && valWeight > labelWeight,
+        titleEn: '8. Aligned detail columns with clearer values (Step 5)',
+        titleVi: '8. Hàng chi tiết thẳng hai cột và giá trị rõ hơn nhãn (Bước 5)',
+        detailEn: `Measured: two columns aligned: ${rowAligned ? 'yes' : 'no'}, .detail-value ${fmt(valSize, 0)} px / weight ${valWeight} vs label ${fmt(labelSize, 0)} px / ${labelWeight} and lead ${fmt(leadSize, 0)} px. Need: two columns aligned, value between label and lead size, weight at least 500 and heavier than label. Fix .detail-row and .detail-value.`,
+        detailVi: `Đo được: hai cột thẳng hàng: ${rowAligned ? 'có' : 'chưa'}, .detail-value ${fmt(valSize, 0)} px / đậm ${valWeight} so với nhãn ${fmt(labelSize, 0)} px / ${labelWeight} và đoạn mở ${fmt(leadSize, 0)} px. Cần: hai cột thẳng hàng, giá trị cỡ từ nhãn tới dưới đoạn mở, nét từ 500 trở lên và đậm hơn nhãn. Sửa ở .detail-row và .detail-value.`
+      }
+    ];
+    renderGradeResults();
+  };
+
+  const runGrade = () => {
+    const docStr = buildDoc($('#o-html').value, $('#o-css').value);
+    const frameMeasure = $('#khung-do');
+    const frameOverlay = $('#khung-cham');
+    frameMeasure.onload = () => {
+      try {
+        gradeIframe(frameMeasure.contentDocument, frameMeasure.contentWindow);
+      } catch (err) {
+        $('#tong-diem').hidden = false;
+        $('#tong-diem').className = 'ket hong';
+        $('#tong-diem').textContent = String(err);
+      }
+    };
+    frameMeasure.srcdoc = docStr;
+    frameOverlay.srcdoc = docStr;
+  };
+
+  $('#b-cham').addEventListener('click', runGrade);
+  $('#b-dan-mau').addEventListener('click', async () => {
+    const s = await fetchSample('loi-giai.html', FALLBACK_GOOD_CSS);
+    $('#o-html').value = s.html;
+    $('#o-css').value = s.css;
+    runGrade();
+  });
+  $('#b-dan-xau').addEventListener('click', async () => {
+    const s = await fetchSample('xau.html', FALLBACK_BAD_CSS);
+    $('#o-html').value = s.html;
+    $('#o-css').value = s.css;
+    runGrade();
+  });
+
+  $('#r-mo').addEventListener('input', () => {
+    const v = Number($('#r-mo').value);
+    $('#v-mo').textContent = v + '%';
+    $('#khung-cham').style.opacity = String(v / 100);
+  });
+
+  let overlayBlur = false;
+  $('#b-chong-nheo').addEventListener('click', () => {
+    overlayBlur = !overlayBlur;
+    $('#b-chong-nheo').setAttribute('aria-pressed', String(overlayBlur));
+    $('#chong-bo').style.filter = overlayBlur ? 'blur(5px)' : 'none';
+  });
+
+  const initModelOverlay = async () => {
+    const m = await fetchSample('mau.html', FALLBACK_GOOD_CSS);
+    $('#khung-mau').srcdoc = m.full;
+  };
+
+  khiDoiTieng(() => {
+    renderPlay();
+    renderHunt();
+    renderGradeResults();
+  });
+
+  addEventListener('DOMContentLoaded', () => {
+    renderPlay();
+    renderHunt();
+    initModelOverlay();
+  });
+})();
+</script>
+</body>
+</html>

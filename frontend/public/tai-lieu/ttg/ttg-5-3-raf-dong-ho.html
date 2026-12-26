@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng Đồng hồ chung và Đồng bộ khung hình</title>
+<meta name="tieu-de-en" content="Shared Clock &amp; Frame Sync Simulator — 5.3">
+<meta name="tieu-de-vi" content="Mô phỏng Đồng hồ chung &amp; Đồng bộ khung hình — 5.3">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.an{display:none}
+.kq-box{margin-top:var(--s3)}
+.dau{margin-bottom:var(--s4)}
+.thanh{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:start;margin:0 0 var(--s4)}
+.nhom{display:grid;gap:var(--s1);align-content:start}
+.nhan-nhom{font-size:var(--c1);color:var(--phu);font-weight:500}
+.hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.hang-nut button{padding:0 var(--s3);font-size:var(--c1);white-space:nowrap}
+.duong-chay{padding:var(--s3) 0;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);margin:0 0 var(--s4)}
+.lan{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:var(--s3);align-items:center;padding:var(--s2) 0}
+.lan+.lan{border-top:1px solid var(--ke)}
+.lan-ten{font-size:var(--c1);color:var(--phu)}
+.ray{position:relative;height:28px;border-bottom:1px solid var(--ke);overflow:hidden}
+.khoi{position:absolute;top:2px;left:0;width:44px;height:22px;border-radius:6px;background:var(--nhan);will-change:transform}
+.khoi.hong{background:var(--canh)}
+.khoi.chuan{background:var(--phu);height:16px;top:5px}
+.lan-val{text-align:right;font-size:var(--c1)}
+.bieu-do{margin:0 0 var(--s4)}
+.bieu-do-dau{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s2);font-size:var(--c1);color:var(--phu)}
+.chu-giai{display:flex;gap:var(--s4);flex-wrap:wrap;font-size:var(--c1)}
+.cham{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--nhan)}
+.cham.kep{background:var(--vang)}
+.cham.hut{background:var(--canh)}
+canvas{display:block;width:100%;height:84px;border-top:1px solid var(--ke);border-bottom:1px solid var(--ke);background:var(--mat)}
+.chi-so{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--ke);margin:0 0 var(--s4)}
+.o-so{display:grid;gap:var(--s1);align-content:start}
+.o-ten{font-size:var(--c1);color:var(--phu)}
+.o-gia{font-size:var(--c4);line-height:1.2}
+.o-gia.canh{color:var(--canh)}
+.o-gia.tot{color:var(--nhan)}
+.o-phu{font-size:var(--c1);color:var(--phu)}
+.cong-tac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);align-items:start;margin:0 0 var(--s4)}
+.cong-tac .nhom button,.cong-tac .nhom select{width:100%;text-align:left;padding:var(--s2) var(--s3);line-height:1.3;font-size:var(--c1)}
+.cong-tac .nhom select.dat{border-color:var(--nhan);background:var(--nhan-nen);color:var(--chu);font-weight:600}
+.cong-tac .nhom select option{background:var(--mat);color:var(--chu);font-weight:400}
+.cau-hoi{padding:var(--s3) 0;border-top:1px solid var(--ke)}
+.cau-hoi:first-of-type{border-top:0;padding-top:0}
+.cau-hoi fieldset{border:0;margin:0;padding:0}
+.cau-hoi legend{font-weight:600;margin-bottom:var(--s2);padding:0}
+.lua-chon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.lua-chon label{display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;cursor:pointer;font-size:var(--c1)}
+.lua-chon input{margin:0;accent-color:var(--nhan);flex:0 0 auto}
+.lua-chon label:has(input:checked){border-color:var(--nhan);background:var(--nhan-nen)}
+.lua-chon label:has(input:focus-visible){outline:3px solid var(--nhan);outline-offset:2px}
+.phan-hoi{font-size:var(--c1);margin-top:var(--s2);color:var(--phu)}
+.phan-hoi.dung{color:var(--nhan);font-weight:600}
+.phan-hoi.sai{color:var(--canh);font-weight:600}
+.nut-cham{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center;margin-top:var(--s4)}
+@media (max-width:960px){
+  .thanh{grid-template-columns:1fr;gap:var(--s3)}
+  .chi-so{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cong-tac{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .lan{grid-template-columns:1fr;gap:var(--s1)}
+  .lan-val{text-align:left}
+  .chi-so,.cong-tac,.lua-chon{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Shared Clock &amp; Frame Sync Simulator</span><span data-vi>Mô phỏng Đồng hồ chung và Đồng bộ khung hình</span></h1>
+<p class="phu"><span data-en>Compare a broken setInterval loop against one shared requestAnimationFrame clock across 30, 60, and 120 Hz screens. Motion starts only when you press Start.</span><span data-vi>So trực tiếp vòng lặp setInterval hỏng với một đồng hồ requestAnimationFrame chung trên màn 30, 60 và 120 Hz. Chuyển động chỉ chạy khi bạn bấm Bắt đầu.</span></p>
+
+<section class="san" aria-labelledby="td-mp">
+  <h2 id="td-mp" class="sr-only"><span data-en>Interactive frame clock stage</span><span data-vi>Sân khấu mô phỏng đồng hồ khung hình</span></h2>
+
+  <div class="thanh">
+    <div class="nhom">
+      <span class="nhan-nhom"><span data-en>Preset</span><span data-vi>Chế độ</span></span>
+      <div class="hang-nut">
+        <button id="btn-hong" type="button" aria-pressed="true"><span data-en>Broken</span><span data-vi>Bản hỏng</span></button>
+        <button id="btn-sua" type="button" aria-pressed="false"><span data-en>Fixed</span><span data-vi>Bản sửa</span></button>
+      </div>
+    </div>
+
+    <div class="nhom">
+      <span class="nhan-nhom"><span data-en>Display</span><span data-vi>Màn hình</span></span>
+      <div class="hang-nut">
+        <button class="nut-hz" data-hz="30" type="button" aria-pressed="false">30 Hz</button>
+        <button class="nut-hz" data-hz="60" type="button" aria-pressed="true">60 Hz</button>
+        <button class="nut-hz" data-hz="120" type="button" aria-pressed="false">120 Hz</button>
+      </div>
+    </div>
+
+    <div class="nhom">
+      <span class="nhan-nhom"><span data-en>Playback &amp; test</span><span data-vi>Chạy và thử</span></span>
+      <div class="hang-nut">
+        <button id="btn-chay" type="button" class="chinh" aria-pressed="false"><span data-en>Start</span><span data-vi>Chạy</span></button>
+        <button id="btn-buoc" type="button"><span data-en>Step 1</span><span data-vi>+1 khung</span></button>
+        <button id="btn-khung" type="button"><span data-en>400 ms stall</span><span data-vi>Khựng 400 ms</span></button>
+        <button id="btn-an" type="button" aria-pressed="false"><span data-en>Hide / off-screen</span><span data-vi>Ẩn / khuất</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="duong-chay">
+    <div class="lan">
+      <span class="lan-ten"><span data-en>Active loop</span><span data-vi>Vòng đang thử</span></span>
+      <div class="ray" id="ray-a"><div class="khoi hong" id="khoi-a"></div></div>
+      <span class="lan-val so" id="val-a">0 px</span>
+    </div>
+    <div class="lan">
+      <span class="lan-ten"><span data-en>Reference (240 px/s)</span><span data-vi>Vạch chuẩn (240 px/s)</span></span>
+      <div class="ray" id="ray-ref"><div class="khoi chuan" id="khoi-ref"></div></div>
+      <span class="lan-val so" id="val-ref">0 px</span>
+    </div>
+  </div>
+
+  <div class="bieu-do">
+    <div class="bieu-do-dau">
+      <span id="tieude-vsync"></span>
+      <span class="chu-giai">
+        <span><span class="cham"></span><span data-en>1 aligned hit</span><span data-vi>1 nhịp khớp</span></span>
+        <span><span class="cham kep"></span><span data-en>2+ wasted hits</span><span data-vi>2+ nhịp trùng thừa</span></span>
+        <span><span class="cham hut"></span><span data-en>0 hits (stale frame)</span><span data-vi>0 nhịp (khựng khung)</span></span>
+      </span>
+    </div>
+    <canvas id="cv-vsync" width="960" height="84" role="img" aria-label="VSync timeline"></canvas>
+  </div>
+
+  <div class="chi-so">
+    <div class="o-so">
+      <span class="o-ten"><span data-en>Effective speed</span><span data-vi>Tốc độ thực tế</span></span>
+      <span class="o-gia so" id="m-tocdo">0 px/s</span>
+      <span class="o-phu" id="m-tocdo-phu"></span>
+    </div>
+    <div class="o-so">
+      <span class="o-ten"><span data-en>VSync mismatch</span><span data-vi>Khung lệch VSync</span></span>
+      <span class="o-gia so" id="m-lech">0%</span>
+      <span class="o-phu" id="m-lech-phu"></span>
+    </div>
+    <div class="o-so">
+      <span class="o-ten"><span data-en>Work frames / second</span><span data-vi>Khung có việc / giây</span></span>
+      <span class="o-gia so" id="m-nhip">0 /s</span>
+      <span class="o-phu" id="m-nhip-phu"></span>
+    </div>
+    <div class="o-so">
+      <span class="o-ten"><span data-en>Layouts / frame (40 bars)</span><span data-vi>Dàn trang / khung (40 thanh)</span></span>
+      <span class="o-gia so" id="m-dan">0</span>
+      <span class="o-phu" id="m-dan-phu"></span>
+    </div>
+  </div>
+
+  <div class="cong-tac">
+    <div class="nhom">
+      <span class="nhan-nhom"><span data-en>1. Frame clock</span><span data-vi>1. Đồng hồ khung</span></span>
+      <button id="fix-raf" type="button" aria-pressed="false"></button>
+    </div>
+    <div class="nhom">
+      <label class="nhan-nhom" for="fix-dt"><span data-en>2. Step math</span><span data-vi>2. Công thức bước</span></label>
+      <select id="fix-dt">
+        <option value="frame"></option>
+        <option value="dt-unclamped"></option>
+        <option value="dt-clamped"></option>
+      </select>
+    </div>
+    <div class="nhom">
+      <span class="nhan-nhom"><span data-en>3. Shared clock &amp; batch</span><span data-vi>3. Đồng hồ chung và gom</span></span>
+      <button id="fix-chung" type="button" aria-pressed="false"></button>
+    </div>
+    <div class="nhom">
+      <span class="nhan-nhom"><span data-en>4. Visibility guard</span><span data-vi>4. Dừng khi ẩn / khuất</span></span>
+      <button id="fix-an" type="button" aria-pressed="false"></button>
+    </div>
+  </div>
+
+  <div class="ket hong" id="tom-tat" aria-live="polite"></div>
+</section>
+
+<section class="san" aria-labelledby="td-tt">
+  <h2 id="td-tt"><span data-en>Quick check (4 tasks)</span><span data-vi>Thử thách tự chấm (4 câu)</span></h2>
+  <p class="phu"><span data-en>Fix the live simulator above and answer three real-world debugging questions, then press Check answers.</span><span data-vi>Chỉnh cấu hình mô phỏng ở trên cho đạt chuẩn và trả lời ba tình huống thực tế, rồi bấm Chấm bài.</span></p>
+
+  <div class="cau-hoi">
+    <p><strong><span data-en>1. Live simulator check:</span><span data-vi>1. Kiểm tra cấu hình mô phỏng:</span></strong> <span data-en>Configure the controls above so a 120 Hz screen runs at 240 px/s (0% speed drift), 0% VSync mismatch, 1 layout per frame, and 0 rAF wakeups/s when hidden or off-screen.</span><span data-vi>Chỉnh các nút ở trên sao cho màn 120 Hz chạy đúng 240 px/s (lệch 0%), 0% khung lệch VSync, 1 lần dàn trang/khung, và về 0 lần thức rAF/giây khi ẩn tab hoặc khuất màn hình.</span></p>
+    <div class="phan-hoi" id="fb-1"></div>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>2. A ticker adds 4 px on every requestAnimationFrame callback. Compared to a 60 Hz laptop, how fast does it move on a 120 Hz screen?</span><span data-vi>2. Một thanh chữ cộng thêm 4 px ở mỗi lần gọi requestAnimationFrame. So với laptop 60 Hz, nó chạy nhanh cỡ nào trên màn 120 Hz?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q2" value="a"><span><span data-en>Half as fast (120 px/s)</span><span data-vi>Chậm đi một nửa (120 px/s)</span></span></label>
+        <label><input type="radio" name="q2" value="b"><span><span data-en>Exact same speed (240 px/s)</span><span data-vi>Đúng cùng tốc độ (240 px/s)</span></span></label>
+        <label><input type="radio" name="q2" value="c"><span><span data-en>Double speed (480 px/s)</span><span data-vi>Nhanh gấp đôi (480 px/s)</span></span></label>
+        <label><input type="radio" name="q2" value="d"><span><span data-en>Stops moving completely</span><span data-vi>Đứng yên hoàn toàn</span></span></label>
+      </div>
+    </fieldset>
+    <div class="phan-hoi" id="fb-2"></div>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>3. Users switch tabs for 8 seconds, switch back, and animated cards teleport past the edge. What fixes this?</span><span data-vi>3. Người dùng chuyển sang tab khác 8 giây rồi quay lại thì các thẻ nhảy vọt ra ngoài mép. Cách nào sửa đúng?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q3" value="a"><span><span data-en>Switch back to setInterval(16)</span><span data-vi>Đổi ngược về setInterval(16)</span></span></label>
+        <label><input type="radio" name="q3" value="b"><span><span data-en>Clamp dt to 0.05 s and reset lastTime on resume</span><span data-vi>Chặn trần dt ở 0,05 s và đặt lại lastTime khi chạy lại</span></span></label>
+        <label><input type="radio" name="q3" value="c"><span><span data-en>Animate left instead of transform</span><span data-vi>Đổi sang động thuộc tính left thay cho transform</span></span></label>
+        <label><input type="radio" name="q3" value="d"><span><span data-en>Run one rAF loop per card</span><span data-vi>Tách mỗi thẻ ra một vòng rAF riêng</span></span></label>
+      </div>
+    </fieldset>
+    <div class="phan-hoi" id="fb-3"></div>
+  </div>
+
+  <div class="cau-hoi">
+    <fieldset>
+      <legend><span data-en>4. You only need a button to lift 2 px on hover using transform. Which tool belongs here?</span><span data-vi>4. Bạn chỉ cần một nút nhích lên 2 px khi di chuột bằng transform. Nên dùng công cụ nào?</span></legend>
+      <div class="lua-chon">
+        <label><input type="radio" name="q4" value="a"><span><span data-en>CSS transition on transform</span><span data-vi>CSS transition trên transform</span></span></label>
+        <label><input type="radio" name="q4" value="b"><span><span data-en>A custom requestAnimationFrame loop</span><span data-vi>Tự viết vòng requestAnimationFrame</span></span></label>
+        <label><input type="radio" name="q4" value="c"><span><span data-en>setInterval every 16 ms</span><span data-vi>setInterval mỗi 16 ms</span></span></label>
+        <label><input type="radio" name="q4" value="d"><span><span data-en>Reading offsetTop on mousemove</span><span data-vi>Đọc offsetTop trong sự kiện mousemove</span></span></label>
+      </div>
+    </fieldset>
+    <div class="phan-hoi" id="fb-4"></div>
+  </div>
+
+  <div class="nut-cham">
+    <button id="btn-cham" type="button" class="chinh"><span data-en>Check answers</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-lam-lai" type="button"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+  </div>
+  <div class="ket kq-box an" id="kq-cham" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+(() => {
+  const TARGET_SPEED = 240; // px/s
+  const FRAME_STEP = 4; // px per tick in broken mode
+  const MAX_DT = 0.05; // 50 ms clamp
+  const SLOTS = 48;
+
+  const state = {
+    hz: 60,
+    useRaf: false,
+    stepMode: 'frame', // 'frame' | 'dt-unclamped' | 'dt-clamped'
+    useShared: false,
+    useVisGuard: false,
+    hidden: false,
+    running: false,
+    xActive: 0,
+    xRef: 0,
+    simTimeMs: 0,
+    lastRafMs: 0,
+    vsyncAccMs: 0,
+    intervalAccMs: 0,
+    dtElapsedMs: 0,
+    pendingStallMs: 0,
+    lastJumpPx: 0,
+    lastJumpMode: 'frame',
+    slots: [], // each item: { hits: number }
+    rafId: 0,
+  };
+
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  function loc() { return UX.lang === 'vi' ? 'vi-VN' : 'en-US'; }
+  function fmt(n, digits = 0) {
+    return n.toLocaleString(loc(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
+  function trackWidth() {
+    const r = $('#ray-a');
+    return Math.max(200, (r ? r.clientWidth : 400) - 44);
+  }
+
+  function calcMetrics() {
+    const vsyncMs = 1000 / state.hz;
+    const paused = state.hidden && state.useVisGuard;
+
+    // Steady-state VSync slot distribution (16 s exact period for 16 ms, skipping 1st s)
+    let mismatchPct = 0;
+    let runsPerSec = 0;
+    if (!paused) {
+      if (state.useRaf) {
+        runsPerSec = state.hz;
+        mismatchPct = 0;
+      } else {
+        const secs = 16;
+        const totalSlots = state.hz * secs;
+        const hits = Array(totalSlots).fill(0);
+        for (let t = 16; t < (secs + 1) * 1000; t += 16) {
+          if (t >= 1000) {
+            const idx = Math.floor((t - 1000) / vsyncMs);
+            if (idx < totalSlots) hits[idx] += 1;
+          }
+        }
+        runsPerSec = hits.reduce((a, b) => a + b, 0) / secs;
+        const mismatch = hits.filter((h) => h !== 1).length;
+        mismatchPct = totalSlots ? (mismatch / totalSlots) * 100 : 0;
+      }
+    }
+
+    // Effective speed in px/s
+    let speed = 0;
+    if (!paused) {
+      if (state.stepMode !== 'frame') {
+        speed = TARGET_SPEED;
+      } else {
+        speed = FRAME_STEP * runsPerSec;
+      }
+    }
+
+    // Active work frames/s vs rAF wakeups/s for 4 effects (30, 15, 20, 12 Hz)
+    let workFrames = 0;
+    let rafWakeups = 0;
+    if (!paused) {
+      if (state.useShared) {
+        rafWakeups = state.hz;
+        const step = 1000 / state.hz;
+        const subs = [1000 / 30, 1000 / 15, 1000 / 20, 1000 / 12].map((iv) => ({ iv, acc: 0 }));
+        let combined = 0;
+        for (let f = 0; f < state.hz; f += 1) {
+          let any = false;
+          for (const s of subs) {
+            s.acc += step;
+            if (s.acc + 1e-9 >= s.iv) {
+              s.acc = s.acc >= s.iv ? s.acc % s.iv : 0;
+              any = true;
+            }
+          }
+          if (any) combined += 1;
+        }
+        workFrames = combined;
+      } else {
+        workFrames = 77;
+        rafWakeups = 77;
+      }
+    }
+
+    const layouts = paused ? 0 : (state.useShared ? 1 : 40);
+    return { vsyncMs, paused, speed, ratio: speed / TARGET_SPEED, mismatchPct, workFrames, rafWakeups, layouts };
+  }
+
+  function seedTimeline() {
+    state.slots = [];
+    const vsyncMs = 1000 / state.hz;
+    const paused = state.hidden && state.useVisGuard;
+    for (let i = 0; i < SLOTS; i += 1) {
+      if (paused) {
+        state.slots.push({ hits: -1 });
+      } else if (state.useRaf) {
+        state.slots.push({ hits: 1 });
+      } else {
+        const t0 = i * vsyncMs;
+        const t1 = (i + 1) * vsyncMs;
+        const k0 = Math.floor(t0 / 16);
+        const k1 = Math.floor(t1 / 16);
+        state.slots.push({ hits: Math.max(0, k1 - k0) });
+      }
+    }
+  }
+
+  function advanceOneVsync(extraStallMs = 0) {
+    const w = trackWidth();
+    const vsyncMs = 1000 / state.hz;
+    const stepMs = vsyncMs + extraStallMs;
+    const paused = state.hidden && state.useVisGuard;
+
+    // Reference always runs at true 240 px/s while playback advances
+    const refDt = Math.min(stepMs / 1000, MAX_DT);
+    state.xRef = (state.xRef + TARGET_SPEED * refDt) % w;
+
+    if (paused) {
+      state.dtElapsedMs = 0;
+      state.slots.push({ hits: -1 });
+      if (state.slots.length > SLOTS) state.slots.shift();
+      return;
+    }
+
+    let hits = 1;
+    if (state.useRaf) {
+      hits = 1;
+    } else if (extraStallMs > 0) {
+      // After a long stall, setInterval fires once rather than replaying missed intervals
+      hits = 1;
+      state.intervalAccMs = 0;
+    } else {
+      state.intervalAccMs += stepMs;
+      hits = Math.floor(state.intervalAccMs / 16);
+      state.intervalAccMs -= hits * 16;
+    }
+
+    state.dtElapsedMs += stepMs;
+    let dx = 0;
+    if (state.stepMode === 'frame') {
+      dx = hits * FRAME_STEP;
+      state.dtElapsedMs = 0;
+    } else if (hits > 0) {
+      const elapsedSec = state.dtElapsedMs / 1000;
+      state.dtElapsedMs = 0;
+      dx = state.stepMode === 'dt-clamped'
+        ? TARGET_SPEED * Math.min(elapsedSec, MAX_DT)
+        : TARGET_SPEED * elapsedSec;
+    }
+
+    if (extraStallMs > 0) {
+      state.lastJumpPx = dx;
+      state.lastJumpMode = state.stepMode;
+    }
+    state.xActive = (state.xActive + dx) % w;
+
+    state.slots.push({ hits });
+    if (state.slots.length > SLOTS) state.slots.shift();
+  }
+
+  function drawCanvas() {
+    const cv = $('#cv-vsync');
+    if (!cv) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = cv.getBoundingClientRect();
+    const cw = Math.max(300, Math.round(rect.width));
+    const ch = 84;
+    if (cv.width !== cw * dpr || cv.height !== ch * dpr) {
+      cv.width = cw * dpr;
+      cv.height = ch * dpr;
+    }
+    const ctx = cv.getContext('2d');
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    const cs = getComputedStyle(document.documentElement);
+    const cMat = cs.getPropertyValue('--mat').trim() || '#fff';
+    const cKe = cs.getPropertyValue('--ke').trim() || '#dcdcd3';
+    const cNhan = cs.getPropertyValue('--nhan').trim() || '#0f6e56';
+    const cVang = cs.getPropertyValue('--vang').trim() || '#8a5a00';
+    const cCanh = cs.getPropertyValue('--canh').trim() || '#a33b1f';
+    const cPhu = cs.getPropertyValue('--phu').trim() || '#59625d';
+
+    ctx.fillStyle = cMat;
+    ctx.fillRect(0, 0, cw, ch);
+
+    const padX = 8;
+    const usableW = cw - padX * 2;
+    const slotW = usableW / SLOTS;
+
+    // Baseline
+    ctx.strokeStyle = cKe;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, ch - 18);
+    ctx.lineTo(cw - padX, ch - 18);
+    ctx.stroke();
+
+    for (let i = 0; i < state.slots.length; i += 1) {
+      const s = state.slots[i];
+      const x = padX + i * slotW;
+      const barW = Math.max(3, slotW - 3);
+
+      // Subtle VSync tick line
+      ctx.strokeStyle = cKe;
+      ctx.beginPath();
+      ctx.moveTo(x, ch - 18);
+      ctx.lineTo(x, ch - 12);
+      ctx.stroke();
+
+      if (s.hits === -1) {
+        // Paused off-screen: flat muted dot
+        ctx.fillStyle = cPhu;
+        ctx.fillRect(x + 1, ch - 23, barW, 3);
+      } else if (s.hits === 0) {
+        // Stale frame (0 hits)
+        ctx.fillStyle = cCanh;
+        ctx.fillRect(x + 1, ch - 34, barW, 14);
+      } else if (s.hits === 1) {
+        // Clean single aligned hit
+        ctx.fillStyle = cNhan;
+        const h = state.useShared ? 28 : 42;
+        ctx.fillRect(x + 1, ch - 18 - h, barW, h);
+      } else {
+        // Wasted 2+ hits inside one VSync slot
+        ctx.fillStyle = cVang;
+        const h = Math.min(58, 28 + s.hits * 14);
+        ctx.fillRect(x + 1, ch - 18 - h, barW, h);
+      }
+    }
+
+    ctx.fillStyle = cPhu;
+    ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillText(UX.t('Older frames', 'Khung cũ'), padX, ch - 2);
+    const rightTxt = UX.t('Newest VSync', 'VSync mới nhất');
+    ctx.fillText(rightTxt, cw - padX - ctx.measureText(rightTxt).width, ch - 2);
+    ctx.restore();
+  }
+
+  function renderUI() {
+    const m = calcMetrics();
+    const isBrokenAll = !state.useRaf && state.stepMode === 'frame' && !state.useShared && !state.useVisGuard;
+    const isFixedAll = state.useRaf && state.stepMode === 'dt-clamped' && state.useShared && state.useVisGuard;
+
+    $('#btn-hong').setAttribute('aria-pressed', String(isBrokenAll));
+    $('#btn-sua').setAttribute('aria-pressed', String(isFixedAll));
+    $$('.nut-hz').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hz) === state.hz)));
+
+    const btnChay = $('#btn-chay');
+    btnChay.setAttribute('aria-pressed', String(state.running));
+    btnChay.textContent = state.running ? UX.t('Pause', 'Dừng') : UX.t('Start', 'Chạy');
+
+    const btnAn = $('#btn-an');
+    btnAn.setAttribute('aria-pressed', String(state.hidden));
+    btnAn.textContent = state.hidden
+      ? UX.t('Show on-screen', 'Hiện lại')
+      : UX.t('Hide / off-screen', 'Ẩn / khuất');
+
+    // Individual toggle labels
+    const fRaf = $('#fix-raf');
+    fRaf.setAttribute('aria-pressed', String(state.useRaf));
+    fRaf.textContent = state.useRaf ? 'requestAnimationFrame' : 'setInterval (16 ms)';
+
+    const fDt = $('#fix-dt');
+    fDt.options[0].textContent = UX.t('Per frame (+4 px)', 'Theo khung (+4 px)');
+    fDt.options[1].textContent = UX.t('Unclamped dt (no cap)', 'Theo dt (không chặn trần)');
+    fDt.options[2].textContent = UX.t('Clamped dt (cap 50 ms)', 'Theo dt (chặn 50 ms)');
+    fDt.value = state.stepMode;
+    fDt.classList.toggle('dat', state.stepMode === 'dt-clamped');
+
+    const fChung = $('#fix-chung');
+    fChung.setAttribute('aria-pressed', String(state.useShared));
+    fChung.textContent = state.useShared
+      ? UX.t('1 shared clock + read→write', '1 đồng hồ chung + đọc→ghi')
+      : UX.t('4 loops + interleaved', '4 vòng rời + đọc/ghi xen kẽ');
+
+    const fAn = $('#fix-an');
+    fAn.setAttribute('aria-pressed', String(state.useVisGuard));
+    fAn.textContent = state.useVisGuard
+      ? UX.t('Pause hidden / off-screen', 'Dừng khi ẩn / khuất')
+      : UX.t('Always running', 'Chạy kể cả khi khuất');
+
+    // Positions
+    const khoiA = $('#khoi-a');
+    khoiA.classList.toggle('hong', !isFixedAll);
+    khoiA.style.transform = `translate3d(${state.xActive.toFixed(1)}px, 0, 0)`;
+    $('#khoi-ref').style.transform = `translate3d(${state.xRef.toFixed(1)}px, 0, 0)`;
+    $('#val-a').textContent = `${fmt(Math.round(state.xActive))} px`;
+    $('#val-ref').textContent = `${fmt(Math.round(state.xRef))} px`;
+
+    // VSync header
+    $('#tieude-vsync').textContent = UX.t(
+      `Last 48 display slots (${fmt(state.hz)} Hz = ${fmt(m.vsyncMs, 2)} ms/frame)`,
+      `48 nhịp màn hình gần nhất (${fmt(state.hz)} Hz = ${fmt(m.vsyncMs, 2)} ms/khung)`
+    );
+
+    // Metrics
+    const elTocDo = $('#m-tocdo');
+    elTocDo.textContent = `${fmt(m.speed, 0)} px/s`;
+    const speedOk = m.paused || Math.abs(m.speed - TARGET_SPEED) <= 4;
+    elTocDo.className = 'o-gia so ' + (speedOk ? 'tot' : 'canh');
+    $('#m-tocdo-phu').textContent = m.paused
+      ? UX.t('Paused cleanly (0 CPU)', 'Đang dừng gọn (0% CPU)')
+      : UX.t(`${fmt(m.ratio, 2)}x of 240 px/s target`, `${fmt(m.ratio, 2)} lần mức chuẩn 240 px/s`);
+
+    const elLech = $('#m-lech');
+    elLech.textContent = `${fmt(m.mismatchPct, 1)}%`;
+    elLech.className = 'o-gia so ' + (m.mismatchPct === 0 ? 'tot' : 'canh');
+    $('#m-lech-phu').textContent = m.paused
+      ? UX.t('Paused, 0 callbacks running', 'Đang dừng, không có lần gọi nào')
+      : (m.mismatchPct === 0
+          ? UX.t('1 callback per VSync slot', 'Đúng 1 lần gọi mỗi nhịp VSync')
+          : UX.t('Double-hit or skipped VSyncs', 'Bị gọi đúp hoặc hụt khung VSync'));
+
+    const elNhip = $('#m-nhip');
+    elNhip.textContent = `${fmt(m.workFrames)} /s`;
+    elNhip.className = 'o-gia so ' + (m.paused ? 'tot' : (state.useShared ? 'tot' : 'canh'));
+    $('#m-nhip-phu').textContent = m.paused
+      ? UX.t('0 rAF wakeups (unsubscribed)', '0 lần thức rAF (đã huỷ đăng ký)')
+      : (state.useShared
+          ? UX.t(
+              `rAF wakes ${fmt(m.rafWakeups)}/s (${fmt(m.workFrames)} with work)`,
+              `rAF thức ${fmt(m.rafWakeups)} lần/s (${fmt(m.workFrames)} khung có việc)`
+            )
+          : UX.t('4 separate timers (30+15+20+12 Hz)', '4 bộ đếm rời (30+15+20+12 Hz)'));
+
+    const elDan = $('#m-dan');
+    elDan.textContent = fmt(m.layouts);
+    elDan.className = 'o-gia so ' + (m.layouts <= 1 ? 'tot' : 'canh');
+    $('#m-dan-phu').textContent = m.paused
+      ? UX.t('No DOM writes while hidden', 'Không ghi DOM khi đang ẩn')
+      : (m.layouts <= 1
+          ? UX.t('Read all first, write all once', 'Đọc hết trước, ghi một lượt')
+          : UX.t('Forced reflow on every bar', 'Ép dàn trang ở từng thanh'));
+
+    // Summary readout banner
+    const box = $('#tom-tat');
+    const issues = [];
+    if (!state.useRaf) issues.push(UX.t('setInterval drifts against VSync', 'setInterval lệch pha với VSync'));
+    if (state.stepMode === 'frame' && !m.paused) issues.push(UX.t(`per-frame stepping runs at ${fmt(m.ratio, 2)}x speed on ${state.hz} Hz`, `cộng theo khung chạy ${fmt(m.ratio, 2)} lần tốc độ trên màn ${state.hz} Hz`));
+    if (state.stepMode === 'dt-unclamped' && !m.paused) issues.push(UX.t('unclamped dt teleports after stalls', 'dt không chặn trần gây nhảy vọt khi khựng'));
+    if (!state.useShared && !m.paused) issues.push(UX.t('4 separate loops + 40 forced layouts/frame', '4 vòng lặp rời và 40 lần dàn trang/khung'));
+    if (state.hidden && !state.useVisGuard) issues.push(UX.t('still burning wakeups while hidden/off-screen', 'vẫn đốt nhịp khi tab ẩn hoặc khuất màn hình'));
+
+    let stallNote = '';
+    if (state.lastJumpPx > 0) {
+      if (state.lastJumpMode === 'dt-clamped') {
+        stallNote = UX.t(
+          ` Last 400 ms stall was clamped to +${fmt(state.lastJumpPx, 1)} px.`,
+          ` Cú khựng 400 ms vừa rồi được chặn gọn ở +${fmt(state.lastJumpPx, 1)} px.`
+        );
+      } else if (state.lastJumpMode === 'dt-unclamped') {
+        stallNote = UX.t(
+          ` Last 400 ms stall caused a +${fmt(state.lastJumpPx, 1)} px jump (unclamped dt).`,
+          ` Cú khựng 400 ms vừa rồi gây cú nhảy vọt +${fmt(state.lastJumpPx, 1)} px (dt không chặn trần).`
+        );
+      } else {
+        stallNote = UX.t(
+          ` Last 400 ms stall froze motion, then stepped +${fmt(state.lastJumpPx, 1)} px (per-frame mode does not catch up).`,
+          ` Cú khựng 400 ms vừa rồi làm hình đứng yên rồi nhích +${fmt(state.lastJumpPx, 1)} px (cộng theo khung không nhảy bù).`
+        );
+      }
+    }
+
+    if (issues.length === 0) {
+      box.className = 'ket';
+      box.textContent = UX.t(
+        `Clean loop: synced to ${state.hz} Hz, steady speed, single batched layout, and paused when hidden.${stallNote}`,
+        `Vòng lặp chuẩn: khớp màn ${state.hz} Hz, tốc độ ổn định, gom đọc trước ghi và tự dừng khi khuất.${stallNote}`
+      );
+    } else {
+      box.className = 'ket hong';
+      box.textContent = UX.t('Active issues: ', 'Lỗi đang bật: ') + issues.join('; ') + '.' + stallNote;
+    }
+
+    drawCanvas();
+  }
+
+  function loop(now) {
+    if (!state.running) { state.rafId = 0; state.lastRafMs = 0; return; }
+    const realDtMs = state.lastRafMs ? Math.min(now - state.lastRafMs, 100) : 0;
+    state.lastRafMs = now;
+
+    const vsyncMs = 1000 / state.hz;
+    state.vsyncAccMs += realDtMs;
+
+    if (state.pendingStallMs > 0) {
+      const s = state.pendingStallMs;
+      state.pendingStallMs = 0;
+      advanceOneVsync(s);
+    } else {
+      let guard = 0;
+      while (state.vsyncAccMs >= vsyncMs && guard < 6) {
+        state.vsyncAccMs -= vsyncMs;
+        advanceOneVsync(0);
+        guard += 1;
+      }
+    }
+
+    renderUI();
+    state.rafId = requestAnimationFrame(loop);
+  }
+
+  function setRunning(next) {
+    state.running = next;
+    if (next && !state.rafId) {
+      state.lastRafMs = 0;
+      state.rafId = requestAnimationFrame(loop);
+    } else if (!next && state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+      state.lastRafMs = 0;
+    }
+    renderUI();
+  }
+
+  function applyPreset(fixed) {
+    state.useRaf = fixed;
+    state.stepMode = fixed ? 'dt-clamped' : 'frame';
+    state.useShared = fixed;
+    state.useVisGuard = fixed;
+    state.lastJumpPx = 0;
+    state.dtElapsedMs = 0;
+    state.intervalAccMs = 0;
+    state.xActive = 0;
+    state.xRef = 0;
+    seedTimeline();
+    renderUI();
+  }
+
+  // Event bindings
+  $('#btn-hong').addEventListener('click', () => applyPreset(false));
+  $('#btn-sua').addEventListener('click', () => applyPreset(true));
+
+  $$('.nut-hz').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.hz = Number(btn.dataset.hz);
+      state.vsyncAccMs = 0;
+      state.dtElapsedMs = 0;
+      state.intervalAccMs = 0;
+      state.lastJumpPx = 0;
+      seedTimeline();
+      renderUI();
+    });
+  });
+
+  $('#btn-chay').addEventListener('click', () => setRunning(!state.running));
+  $('#btn-buoc').addEventListener('click', () => {
+    advanceOneVsync(0);
+    renderUI();
+  });
+  $('#btn-khung').addEventListener('click', () => {
+    if (state.running) {
+      state.pendingStallMs = 400;
+    } else {
+      advanceOneVsync(400);
+      renderUI();
+    }
+  });
+  $('#btn-an').addEventListener('click', () => {
+    state.hidden = !state.hidden;
+    state.lastJumpPx = 0;
+    state.dtElapsedMs = 0;
+    seedTimeline();
+    renderUI();
+  });
+
+  $('#fix-raf').addEventListener('click', () => {
+    state.useRaf = !state.useRaf;
+    state.lastJumpPx = 0;
+    state.dtElapsedMs = 0;
+    state.intervalAccMs = 0;
+    seedTimeline();
+    renderUI();
+  });
+  $('#fix-dt').addEventListener('change', (e) => {
+    state.stepMode = e.target.value;
+    state.lastJumpPx = 0;
+    state.dtElapsedMs = 0;
+    renderUI();
+  });
+  $('#fix-chung').addEventListener('click', () => { state.useShared = !state.useShared; seedTimeline(); renderUI(); });
+  $('#fix-an').addEventListener('click', () => { state.useVisGuard = !state.useVisGuard; state.lastJumpPx = 0; seedTimeline(); renderUI(); });
+
+  // Pause our own real rAF when user switches browser tabs (eating our own dogfood!)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+      state.lastRafMs = 0;
+    } else if (!document.hidden && state.running && !state.rafId) {
+      state.rafId = requestAnimationFrame(loop);
+    }
+  });
+
+  window.addEventListener('resize', drawCanvas);
+  const darkMq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  if (darkMq && darkMq.addEventListener) darkMq.addEventListener('change', drawCanvas);
+
+  // Auto-graded 4-task challenge
+  function setFb(id, ok, en, vi) {
+    const el = $(id);
+    el.className = 'phan-hoi ' + (ok ? 'dung' : 'sai');
+    el.textContent = (ok ? UX.t('Pass: ', 'Đạt: ') : UX.t('Not yet: ', 'Chưa đạt: ')) + UX.t(en, vi);
+  }
+
+  function grade() {
+    let score = 0;
+
+    // Task 1: live simulator configuration passes at 120 Hz & off-screen
+    const t1 = state.hz === 120 && state.useRaf && state.stepMode === 'dt-clamped' && state.useShared && state.useVisGuard;
+    if (t1) {
+      score += 1;
+      setFb('#fb-1', true,
+        'All four fixes are active on 120 Hz: 240 px/s, 0% VSync mismatch, 1 layout/frame, and 0 rAF wakeups/s off-screen.',
+        'Cả bốn cách sửa đều bật ở 120 Hz: đúng 240 px/s, 0% lệch VSync, 1 lần dàn trang/khung và 0 lần thức rAF/giây khi khuất.');
+    } else {
+      const missing = [];
+      if (state.hz !== 120) missing.push(UX.t('120 Hz display', 'màn 120 Hz'));
+      if (!state.useRaf) missing.push('requestAnimationFrame');
+      if (state.stepMode !== 'dt-clamped') missing.push(UX.t('clamped dt (50 ms)', 'dt chặn trần (50 ms)'));
+      if (!state.useShared) missing.push(UX.t('shared clock + read→write', 'đồng hồ chung + đọc→ghi'));
+      if (!state.useVisGuard) missing.push(UX.t('visibility guard', 'dừng khi ẩn/khuất'));
+      setFb('#fb-1', false,
+        'Still missing: ' + missing.join(', ') + '.',
+        'Còn thiếu: ' + missing.join(', ') + '.');
+    }
+
+    // Task 2: 120 Hz double speed
+    const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+    if (q2 === 'c') {
+      score += 1;
+      setFb('#fb-2', true, '4 px × 120 frames/s = 480 px/s, exactly 2x faster than 60 Hz.', '4 px × 120 khung/giây = 480 px/s, nhanh đúng gấp đôi màn 60 Hz.');
+    } else {
+      setFb('#fb-2', false, 'Count frames per second: 4 px × 120 = 480 px/s vs 240 px/s on 60 Hz.', 'Nhân số khung mỗi giây: 4 px × 120 = 480 px/s so với 240 px/s ở 60 Hz.');
+    }
+
+    // Task 3: clamp dt + reset lastTime
+    const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+    if (q3 === 'b') {
+      score += 1;
+      setFb('#fb-3', true, 'Clamping dt to 50 ms and resetting lastTime prevents post-pause teleports.', 'Chặn trần dt ở 50 ms và đặt lại lastTime giúp khối không nhảy vọt khi quay lại tab.');
+    } else {
+      setFb('#fb-3', false, 'An 8-second gap gives dt = 8 s unless you clamp dt and reset lastTime on resume.', 'Khoảng nghỉ 8 giây tạo dt = 8 s nếu bạn không chặn trần và đặt lại lastTime.');
+    }
+
+    // Task 4: CSS transition for simple hover transform
+    const q4 = document.querySelector('input[name="q4"]:checked')?.value;
+    if (q4 === 'a') {
+      score += 1;
+      setFb('#fb-4', true, 'CSS transition on transform runs on the compositor with zero JS loop.', 'CSS transition trên transform chạy ở luồng hợp thành mà không cần vòng JS.');
+    } else {
+      setFb('#fb-4', false, 'A static hover shift on transform belongs in CSS so it stays off the main thread.', 'Dịch nhẹ cố định khi hover nên giao cho CSS để chạy ngoài luồng chính.');
+    }
+
+    const res = $('#kq-cham');
+    res.className = (score === 4 ? 'ket kq-box' : 'ket luu-y kq-box');
+    res.textContent = UX.t(
+      `Score: ${fmt(score)} / 4. ${score === 4 ? 'Everything passes.' : 'Review the feedback above and try again.'}`,
+      `Kết quả: ${fmt(score)} / 4. ${score === 4 ? 'Bạn đã vượt qua đủ 4 kiểm tra.' : 'Xem gợi ý từng câu ở trên rồi thử lại.'}`
+    );
+  }
+
+  $('#btn-cham').addEventListener('click', grade);
+  $('#btn-lam-lai').addEventListener('click', () => {
+    $$('input[type="radio"]').forEach((r) => { r.checked = false; });
+    ['#fb-1', '#fb-2', '#fb-3', '#fb-4'].forEach((id) => { $(id).textContent = ''; $(id).className = 'phan-hoi'; });
+    const res = $('#kq-cham');
+    res.className = 'ket kq-box an';
+    res.textContent = '';
+  });
+
+  UX.khiDoiTieng(() => {
+    renderUI();
+    if (!$('#kq-cham').classList.contains('an')) grade();
+  });
+
+  // Initial state: paused by default (respects prefers-reduced-motion)
+  seedTimeline();
+  renderUI();
+})();
+</script>
+</body></html>

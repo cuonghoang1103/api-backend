@@ -1,0 +1,336 @@
+<span class="eyebrow">Chapter 1 · Lesson 1.5</span>
+<h2>Contrast in light and dark</h2>
+<p class="lead">By the end of this lesson, you will have a side-by-side light and dark reading guide tuned by hand, measure contrast in JavaScript, and keep text readable on both dark surfaces and bright covers.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/mau.html" target="_blank" rel="noopener">the model page</a> and study both cards for two minutes without opening DevTools. Write down three visual guesses on paper so we can check them at the end:</p>
+<ol>
+  <li>On the dark card to the right, is the surface pure black, and does the schedule box stand out because of a shadow or something else?</li>
+  <li>If you copied the light card's muted gray date straight onto the dark card, what do you think would happen?</li>
+  <li>Why does the white title over the sunlit wall stay easy to read while the upper sky stays bright?</li>
+</ol>
+
+<h3>Break the model into contrast layers</h3>
+<p>The model separates into four focused contrast layers, each handling one specific job for the eye:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Contrast ruler and light card</span><span class="lz-d">A small JavaScript helper measures each color pair, while the light card handles daytime surfaces, primary ink, and its button.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Dark card surfaces and button</span><span class="lz-d">This layer handles the dark card surface, nested schedule box, main ink, and button styling for nighttime reading.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Secondary text on both themes</span><span class="lz-d">Dates and small labels stay in a supporting role while remaining comfortable to read on both cards.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Text over cover art</span><span class="lz-d">This layer separates the white cover headline from the bright illustration behind it.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save a local copy. It already holds the HTML markup, Vietnamese sample copy, both SVG covers, and the layout; colors below <code>/* Your code starts here */</code> are intentionally broken. For CSS variables, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Design tokens and theming</a>; full-site theme switching comes in Lesson 10.4.</p>
+
+<h3>Step 1: write your contrast ruler and fix the light card</h3>
+<p>Writing with white chalk on a dark blackboard is nothing like writing on a pale wall: the more times brighter one surface is than the other, the cleaner the letters pop, while equal brightness at 1:1 makes text vanish. That gap is called the contrast ratio, calculated by dividing the brighter surface by the darker one with a small offset so pure black never divides by zero. After this step, your <code>contrastRatio</code> helper runs in Console and the light card shifts from murky gray to crisp warm paper.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-1.webp" width="1040" height="800" loading="lazy" alt="Light card now has warm paper surface, crisp dark text, and deep green button while the dark card is still harsh black"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Below the marker comment, set warm paper <code>background</code>, deep <code>color</code>, and hairline <code>border-color</code> on <code>.card-light</code>. Next, set a subtly darker <code>background</code> on <code>.note-box</code>, plus <code>background</code> and <code>color</code> on <code>.card-light .btn</code>. Right before <code>&lt;/body&gt;</code>, open a <code>&lt;script&gt;</code> tag, copy the ready-made <code>luminance</code> helper from the Borrowed box, and fill in the small offset in <code>contrastRatio</code>.</p>
+<pre><code>.card-light {
+  background: ___;
+  color: ___;
+  border-color: ___;
+}
+
+.card-light .note-box {
+  background: ___;
+}
+
+.card-light .btn {
+  background: ___;
+  color: ___;
+}
+
+.card-light .btn:hover {
+  background: #0b5642;
+}
+
+.card-light .btn:focus-visible {
+  outline: 3px solid #0f6b52;
+  outline-offset: 2px;
+}</code></pre>
+<pre><code>function contrastRatio(hexA, hexB) {
+  const l1 = luminance(hexA);
+  const l2 = luminance(hexB);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return +((hi + ___) / (lo + ___)).toFixed(2);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now (copy as-is, learn later):</strong> <code>:hover</code> deepens the button fill under a pointer, while <code>:focus-visible</code> with <code>outline</code> and <code>outline-offset</code> draws a keyboard focus ring (taught in Lesson 2.1). The <code>parseInt</code>, <code>.map</code>, and <code>** 2.4</code> expressions inside <code>luminance</code> below plus <code>toFixed</code> above convert hex colors to brightness and round the result; copy them as-is into <code>&lt;script&gt;</code> and learn them later.</p><pre class="cho-san"><code>function luminance(hex) {
+  const rgb = [1, 3, 5].map((i) =&gt; parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lin = rgb.map((c) =&gt; (c &lt;= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}</code></pre></div>
+<p><strong>You got it when:</strong> the light paragraph reads crisply on warm paper, the button turns deep green with bright text, and <code>contrastRatio</code> for your text and surface returns 7:1 or higher in Console.</p>
+<details><summary>Hint 1: a question back</summary><p>If pure black has zero brightness, what happens to <code>hi / lo</code> when you do not add a small offset to both the top and bottom of the fraction?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pair warm off-white paper with deep charcoal ink, a subtle border, a slightly darker note box, and a deep green button with white ink. In <code>contrastRatio</code>, add the same small constant to both <code>hi</code> and <code>lo</code> so you never divide by zero.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.card-light</code>, set <code>background</code> to <code>#fdfcf9</code>, <code>color</code> to <code>#1b211e</code>, and <code>border-color</code> to <code>#d6d4ca</code>. Set <code>.note-box</code> <code>background</code> to <code>#f2f0e8</code>, give <code>.btn</code> <code>background</code> <code>#0f6b52</code> with <code>color</code> <code>#ffffff</code>, and fill <code>0.05</code> into both blanks in <code>contrastRatio</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.card-light {
+  background: #fdfcf9;
+  color: #1b211e;
+  border-color: #d6d4ca;
+}
+
+.card-light .note-box {
+  background: #f2f0e8;
+}
+
+.card-light .btn {
+  background: #0f6b52;
+  color: #ffffff;
+}
+
+.card-light .btn:hover {
+  background: #0b5642;
+}
+
+.card-light .btn:focus-visible {
+  outline: 3px solid #0f6b52;
+  outline-offset: 2px;
+}</code></pre><pre><code>function luminance(hex) {
+  const rgb = [1, 3, 5].map((i) =&gt; parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lin = rgb.map((c) =&gt; (c &lt;= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+function contrastRatio(hexA, hexB) {
+  const l1 = luminance(hexA);
+  const l2 = luminance(hexB);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return +((hi + 0.05) / (lo + 0.05)).toFixed(2);
+}</code></pre><p>Charcoal on warm paper hits 15.96:1 and the light button hits 6.47:1, crisp yet calmer than stark black and white.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily change <code>.card-light</code> text <code>color</code> to <code>#7a827e</code> and measure it in Console. Contrast drops from 15.96:1 down to 3.85:1, and the paragraph turns foggy gray. Restore <code>#1b211e</code>.</p>
+
+<h3>Step 2: layer dark surfaces instead of inverting colors</h3>
+<p>Layered dark surfaces work like a stack of books under a desk lamp: the higher a book sits, the closer it gets to the light and the brighter it looks. In dark mode, black drop shadows disappear into the dark backdrop, so you step charcoal surfaces lighter to lift panels instead of inverting to pure black. After this step, the dark card separates cleanly and the schedule box lifts gently above it.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-2.webp" width="1040" height="800" loading="lazy" alt="Dark card on the right now uses layered charcoal surfaces, soft off-white ink, and a bright mint button with dark text"></p>
+<p><strong>Try it first</strong> for about 10 minutes. On <code>.card-dark</code>, set a charcoal <code>background</code> lighter than the outer stage, soft off-white <code>color</code>, and a quiet <code>border-color</code>. On <code>.note-box</code>, step <code>background</code> one notch lighter than the card and adjust <code>box-shadow</code> to remove the starter black shadow. Copy the ready-made dark button rules from the Borrowed box below.</p>
+<pre><code>.card-dark {
+  background: ___;
+  color: ___;
+  border-color: ___;
+}
+
+.card-dark .note-box {
+  background: ___;
+  box-shadow: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now (copy as-is, learn later):</strong> the dark button colors along with its <code>:hover</code> and <code>:focus-visible</code> states below (taught in Lesson 2.1) are given ready-made so you can focus on layering dark surfaces.</p><pre class="cho-san"><code>.card-dark .btn {
+  background: #68cfa9;
+  color: #0d1f18;
+}
+
+.card-dark .btn:hover {
+  background: #7fdab8;
+}
+
+.card-dark .btn:focus-visible {
+  outline: 3px solid #68cfa9;
+  outline-offset: 2px;
+}</code></pre></div>
+<p><strong>You got it when:</strong> the dark card separates from its dark backdrop with a lighter charcoal surface and hairline edge, the schedule box lifts above the card, and the off-white body text feels calm.</p>
+<details><summary>Hint 1: a question back</summary><p>On an already dark surface, does a black shadow separate a nested box, and which way should <code>.note-box</code> brightness move so it feels higher than the card?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Lift <code>.card-dark</code> <code>background</code> one notch above the outer stage, then lift <code>.note-box</code> <code>background</code> one notch lighter than the card. Pair soft off-white <code>color</code> with a muted sage <code>border-color</code>, and turn off the drop shadow on <code>box-shadow</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.card-dark</code>, set <code>background</code> to <code>#1b211f</code>, <code>color</code> to <code>#e6ece8</code>, and <code>border-color</code> to <code>#323c38</code>. On <code>.card-dark .note-box</code>, set <code>background</code> to <code>#252d2a</code> and <code>box-shadow</code> to <code>none</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.card-dark {
+  background: #1b211f;
+  color: #e6ece8;
+  border-color: #323c38;
+}
+
+.card-dark .note-box {
+  background: #252d2a;
+  box-shadow: none;
+}
+
+.card-dark .btn {
+  background: #68cfa9;
+  color: #0d1f18;
+}
+
+.card-dark .btn:hover {
+  background: #7fdab8;
+}
+
+.card-dark .btn:focus-visible {
+  outline: 3px solid #68cfa9;
+  outline-offset: 2px;
+}</code></pre><p>Off-white on charcoal measures 13.65:1 and the dark button hits 9.04:1. See <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">Dark mode done right</a> for broader product patterns.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily change <code>.card-dark .note-box</code> <code>background</code> to <code>#1b211f</code> so it matches the card. Because the box has no border and its shadow is turned off, the schedule box vanishes completely and leaves its two text lines floating on the card. Restore <code>#252d2a</code> when done.</p>
+
+<h3>Step 3: find the readable floor for secondary text</h3>
+<p>Secondary text is like a soft narrator: quiet enough not to compete with the main voice, yet clear enough that nobody leans in to hear. Normal text must hit at least 4.5:1 for WCAG AA, and in my experience aiming between 5.5:1 and 7:1 holds up far better on dimmed displays. After this step, dates and note labels stay calm yet legible on both themes.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-3.webp" width="1040" height="800" loading="lazy" alt="Secondary timestamps and note labels are now legible on both light and dark cards"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Set a muted <code>color</code> on <code>.card-light .meta, .card-light .note-label</code> that clears AA safely, then give <code>.card-dark .meta, .card-dark .note-label</code> its own brighter muted <code>color</code>. Measure both with <code>contrastRatio</code> against the card and the note box.</p>
+<pre><code>.card-light .meta,
+.card-light .note-label {
+  color: ___;
+}
+
+.card-dark .meta,
+.card-dark .note-label {
+  color: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> you can read the update date and note label effortlessly on both cards while both stay lighter in emphasis than body copy.</p>
+<details><summary>Hint 1: a question back</summary><p>Why can a single mid-gray value not stay comfortably dark on paper and comfortably bright on charcoal at the same time?</p></details>
+<details><summary>Hint 2: a direction</summary><p>On warm paper, darken secondary text to medium-dark slate green so it clears AA even inside the recessed note box. On dark charcoal, switch to a much brighter sage gray.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>color: #565f5a</code> on the light card and <code>color: #9ca8a2</code> on the dark card.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.card-light .meta,
+.card-light .note-label {
+  color: #565f5a;
+}
+
+.card-dark .meta,
+.card-dark .note-label {
+  color: #9ca8a2;
+}</code></pre><p>Light muted text scores 6.44:1 on the card and 5.79:1 in the note box; dark muted text scores 6.65:1 on the card and 5.74:1 in the note box.</p></details>
+<p><strong>Now break it on purpose:</strong> paste <code>#565f5a</code> into <code>.card-dark .meta, .card-dark .note-label</code>. Contrast on charcoal plunges to 2.48:1 and the date fades away. Restore <code>#9ca8a2</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: sharing one mid-gray across both themes.</strong> Picking <code>#888888</code> feels convenient, yet on white it measures only 3.54:1 and fails AA right away. Always keep separate secondary tokens per theme and check nested boxes too.</p></div>
+
+<h3>Step 4: protect text over images with a bottom scrim</h3>
+<p>A bottom-weighted dark fade (called a scrim) works like the tinted shade strip on a car windshield: dark right where your eyes need relief, and completely clear across the rest of the sky. After this step, both cover titles read cleanly while the upper sky and sun stay bright.</p>
+<p><img src="/tai-lieu/ttg/ttg-1-5-tuong-phan/buoc-4.webp" width="1040" height="800" loading="lazy" alt="Completed cards with a bottom dark scrim making white cover headlines readable while keeping the sky bright"></p>
+<p><strong>Try it first</strong> for about 8 minutes. The overlay and gradient frame are already wired up; fill in the three opacity values in <code>background</code> on <code>.cover::after</code> so the bottom is dark, the middle backs the street line, and the top clears before the sky.</p>
+<pre><code>.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 23, 21, ___) 0%,
+    rgba(18, 23, 21, ___) 45%,
+    rgba(18, 23, 21, ___) 68%
+  );
+  pointer-events: none;
+}
+
+.cover-text {
+  z-index: 1;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now (copy as-is, learn later):</strong> <code>linear-gradient</code> with <code>to top</code> blends colors upward across percentage stops, while <code>rgba</code> sets charcoal with opacity from 0 (clear) to 1 (solid). The overlay rules <code>::after</code>, <code>content: ""</code>, <code>position: absolute</code>, <code>inset: 0</code>, <code>pointer-events: none</code>, and <code>z-index: 1</code> place the scrim under the text (taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Position and the stacking context</a>).</p></div>
+<p><strong>You got it when:</strong> both white headlines pop cleanly along the bottom of the cover while the morning sun and sky keep their original brightness.</p>
+<details><summary>Hint 1: a question back</summary><p>If you kept high opacity all the way to the top of the image, what would happen to the sky, and what opacity value makes the top stop disappear?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use a strong opacity at the bottom behind the white title, ease slightly at the middle stop while still backing the street kicker, and set the top stop to completely transparent so the sky stays bright.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Inside <code>background</code> on <code>.cover::after</code>, fill in the three opacity values as <code>0.84</code> at the bottom, <code>0.66</code> at the middle stop, and <code>0</code> at the top stop.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 23, 21, 0.84) 0%,
+    rgba(18, 23, 21, 0.66) 45%,
+    rgba(18, 23, 21, 0) 68%
+  );
+  pointer-events: none;
+}
+
+.cover-text {
+  z-index: 1;
+}</code></pre><p>An 84% bottom scrim lifts white contrast at the bottom edge from 1.25:1 to 11.90:1; at the 45% stop, the street kicker still clears 5.47:1 even on 390px phone screens, while fading to 0 by 68% leaves the sun untouched.</p></details>
+<p><strong>Now break it on purpose:</strong> lower both dark stops from <code>0.84</code> and <code>0.66</code> down to <code>0.35</code> and <code>0.28</code>. The bright cream wall shows back through behind the letters and bottom-edge contrast drops to 2.71:1, failing AA. Restore <code>0.84</code> and <code>0.66</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: forgetting <code>z-index: 1</code> on the text so the scrim covers the headline too.</strong> White text turns muddy gray even when the scrim is strong. Always confirm the text sits above <code>::after</code> before tuning opacity.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan.html?lang=en" target="_blank" rel="noopener">
+    <span class="lc-body">
+      <span class="lc-title">Open the Lesson 1.5 interactive lab: sliders, bug hunt, and grader</span>
+      <span class="lc-sub">Drag six live contrast dials, watch exact WCAG ratios update, and see how far you drift from the model</span>
+    </span>
+    <span class="lc-cta">Open lab</span>
+  </a>
+</div>
+<p>Check your three opening guesses now. First, the dark card avoids pure black with <code>#1b211f</code> and lifts the schedule box by stepping lighter to <code>#252d2a</code> instead of using shadows. Second, reusing light muted <code>#565f5a</code> on dark crashes contrast to 2.48:1. Third, the cover title stays crisp because the scrim only darkens the bottom edge behind the letters.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Measured value</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Light card</td><td><code>#1b211e</code> on <code>#fdfcf9</code> (15.96:1)</td><td>Crisp for long reading while warmer than stark black on white.</td></tr>
+    <tr><td>Dark card</td><td><code>#e6ece8</code> on <code>#1b211f</code> (13.65:1), note <code>#252d2a</code></td><td>Avoids 21:1 glare and signals depth by stepping surface lightness.</td></tr>
+    <tr><td>Secondary text</td><td>Light <code>#565f5a</code> (6.44:1), dark <code>#9ca8a2</code> (6.65:1)</td><td>Recedes behind body copy while staying comfortably above 4.5:1 everywhere.</td></tr>
+    <tr><td>Cover scrim</td><td>Bottom <code>0.84</code> (0%), mid <code>0.66</code> (45%), clear <code>0</code> (68%)</td><td>Lifts bottom edge from 1.25:1 to 11.90:1, keeps kicker at 5.47:1, and leaves sky bright.</td></tr>
+    <tr><td>Theme buttons</td><td>Light <code>#0f6b52</code> (6.47:1), dark <code>#68cfa9</code> (9.04:1)</td><td>Flips lightness and ink polarity so buttons stand out on both cards.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Primary ink on light card (#1b211e on #fdfcf9): 15.96:1, clears AAA
+Secondary text on light card (#565f5a on #fdfcf9): 6.44:1, clears AA
+Secondary label on light note box (#565f5a on #f2f0e8): 5.79:1, clears AA
+Primary ink on dark card (#e6ece8 on #1b211f): 13.65:1, clears AAA
+Secondary text on dark card (#9ca8a2 on #1b211f): 6.65:1, clears AA
+Secondary label on dark note box (#9ca8a2 on #252d2a): 5.74:1, clears AA
+White cover title with no scrim (#ffffff on #efe5cf): 1.25:1, below AA
+White cover title at bottom edge with 84% scrim (#ffffff on scrim): 11.90:1, clears AAA
+Street kicker at 45% stop with 66% scrim (#e3ebe6 on scrim): 5.47:1, clears AA
+White cover title at bottom edge if scrim drops to 35% (#ffffff on weak scrim): 2.71:1, below AA
+Light accent button (#ffffff on #0f6b52): 6.47:1, clears AA
+Dark accent button (#0d1f18 on #68cfa9): 9.04:1, clears AAA
+Dark button with white text left on (#ffffff on #68cfa9): 1.89:1, below AA</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/xau.html" target="_blank" rel="noopener">the ugly version</a> (or click directly inside Spot 7 bugs in the lab) and hunt down all seven contrast flaws in five minutes.</p>
+<details><summary>Open after 5 minutes: all 7 contrast flaws</summary>
+<ol>
+  <li>Bug 1: light body copy uses <code>#7c8480</code> at only 3.74:1, failing AA.</li>
+  <li>Bug 2: light metadata fades to <code>#adb4b0</code>, dropping to 2.06:1.</li>
+  <li>Bug 3: the light cover drops its scrim, leaving white headlines at 1.25:1.</li>
+  <li>Bug 4: the dark card inverts to <code>#000000</code> and <code>#ffffff</code>, creating 21:1 glare and losing the card border.</li>
+  <li>Bug 5: the dark note box uses <code>#0c0c0c</code> with an invisible black shadow instead of stepping lighter.</li>
+  <li>Bug 6: dark metadata reuses light gray <code>#565f5a</code>, falling to 3.18:1 on black.</li>
+  <li>Bug 7: the dark button brightens to <code>#68cfa9</code> but leaves white text on top at 1.89:1.</li>
+</ol>
+</details>
+
+<h3>Grade your build and overlay</h3>
+<p>Open section <strong>3. Grade &amp; overlay</strong> in the lab, paste your complete HTML file, and click Grade my code. Slide your page over the model and fix any red checks before comparing with <a href="/tai-lieu/ttg/ttg-1-5-tuong-phan/loi-giai.html" target="_blank" rel="noopener">the reference solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, by hand without AI)</strong></p>
+<p>Keep the classes <code>.card-light</code>, <code>.card-dark</code>, <code>.cover</code>, <code>.cover-text</code>, <code>.excerpt</code>, <code>.note-box</code>, <code>.note-label</code>, <code>.meta</code>, and <code>.btn</code> plus your contrast <code>&lt;script&gt;</code> so the grader can check your build, then reshape at least three color choices into your own palette. In the grader thresholds below, L is relative luminance, running from 0 for black to 1 for white:</p>
+<ul>
+  <li><strong>Light card:</strong> the surface has L of at least 0.80, the note box has L of at least 0.78 and sits at least 0.02 below the card, and the border has L between 0.55 and 0.90.</li>
+  <li><strong>Dark card:</strong> the surface has L between 0.006 and 0.08 with ink L at most 0.92, while the border is at least 0.01 lighter and the note box is at least 0.004 lighter with no shadow.</li>
+  <li><strong>Text:</strong> primary text reaches at least 7:1 on both cards, while secondary text clears 4.5:1 on both card and note box and stays at least 1.5 below primary.</li>
+  <li><strong>Cover art:</strong> both covers use a bottom-up scrim with <code>content</code> and at least 65% bottom opacity, keeping both text lines at 4.5:1 or higher with a positive <code>z-index</code>.</li>
+  <li><strong>Buttons:</strong> both buttons are at least 40px tall with 4.5:1 text, 3:1 contrast against the card, a <code>:focus-visible</code> ring, and a lighter fill on the dark card than on the light card.</li>
+</ul>
+<p><strong>Done when:</strong> your palette passes 8/8 in the self-grader, never overflows at 390px or 1280px, and you write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What you chose to change.</li>
+  <li>Why you chose those numbers, backed by your own script ratios.</li>
+  <li>What option you threw away after looking at it.</li>
+</ol>
+<p>Example journal: (1) I switched to warm paper <code>#fcfaf5</code> with a terracotta <code>#9e3a1e</code> button on light, and dark <code>#1e1a1b</code>, note <code>#2a2426</code>, and peach <code>#eaa082</code> with <code>#211410</code> ink on dark. (2) To my eye terracotta fits old bookshops better, and my script measured 6.82:1 on light and 8.40:1 on dark. (3) I threw away keeping white text on the peach button because it measured only 2.13:1 and strained my eyes.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you handle contrast in dark mode?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "Pure black and white glare and flatten shadows. I lift dark charcoal layers in lightness, soften ink to off-white, and use lighter dark buttons with dark text. The trade-off is maintaining two color sets, which I verify with a WCAG script so every pair clears AA."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Relative luminance</span><span class="v">Perceived color brightness, running from 0 for black to 1 for white.</span></div>
+  <div class="kv"><span class="k">Contrast ratio</span><span class="v">Brightness ratio between two colors, running from 1:1 to 21:1.</span></div>
+  <div class="kv"><span class="k">WCAG AA / AAA</span><span class="v">Readability tiers for normal text: at least 4.5:1 for AA and 7:1 for AAA.</span></div>
+  <div class="kv"><span class="k">Halation</span><span class="v">The glowing halo that makes stark white text feel harsh on pure black.</span></div>
+  <div class="kv"><span class="k">Scrim</span><span class="v">A dark translucent fade behind text over images so the sky stays bright.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A contrast ratio helper lets you check real color pairs instead of guessing.</li>
+  <li>Dark mode lifts panels with lighter charcoal layers and soft off-white ink.</li>
+  <li>Secondary text needs separate colors above 4.5:1, and cover text needs a bottom scrim.</li>
+</ul>
+
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1: Contrast (Minimum)</span><span class="lc-sub">w3.org · Luminance formula and 4.5:1 AA floor</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast" target="_blank" rel="noopener">
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Color contrast</span><span class="lc-sub">developer.mozilla.org · Practical guide to text contrast</span></span>
+</a>

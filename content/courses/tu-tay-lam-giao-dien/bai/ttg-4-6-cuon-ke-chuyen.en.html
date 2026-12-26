@@ -1,0 +1,541 @@
+<span class="eyebrow">Chapter 4 · Lesson 4.6</span>
+<h2>Telling a story with scroll</h2>
+<p class="lead">By the end of this lesson, you will have a complete architectural scrollytelling page written in plain HTML, CSS, and JavaScript. Story cards reveal calmly on approach, the Midday Eaves House diagram pins cleanly beside the text, and native scrolling drives the sunlight.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/mau.html" target="_blank" rel="noopener">the model page (Midday Eaves House)</a> in a separate tab. Scroll slowly from top to bottom, resize to phone width, then click the preview button and scroll manually mid-animation.</p>
+<p>Jot down three estimates by eye for later:</p>
+<ol>
+  <li>On a wide screen, how many pixels stay between the pinned diagram card and the top of the window?</li>
+  <li>What opacity percentage does a resting card sit at, and how many pixels and milliseconds does its reveal take?</li>
+  <li>As you scroll slowly downward, roughly what fraction of a story card needs to appear on screen before it starts revealing?</li>
+</ol>
+<p>Skip DevTools for now and keep your notes until Compare with the model.</p>
+
+<h3>Breaking the model into five layers</h3>
+<p>A scroll-driven story breaks cleanly into five small jobs:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Scroll track</span><span class="lz-t">two columns and a pinned stage</span><span class="lz-d">The diagram travels beside the text and stops at the chapter end.</span></div>
+  <div class="lz-layer"><span class="lz-k">Card states</span><span class="lz-t">resting look, revealed look, and rail</span><span class="lz-d">Each card waits softly below its spot then settles while a top bar tracks progress.</span></div>
+  <div class="lz-layer"><span class="lz-k">Approach sensor</span><span class="lz-t">triggering reveals right on time</span><span class="lz-d">The browser notifies you when each card enters the reading zone.</span></div>
+  <div class="lz-layer"><span class="lz-k">Progress crank</span><span class="lz-t">turning scroll position into one ratio</span><span class="lz-d">Track scroll distance becomes a zero-to-one number driving the sun and beam.</span></div>
+  <div class="lz-layer"><span class="lz-k">Scroll manners</span><span class="lz-t">respecting the reader and cleaning up</span><span class="lz-d">Motion honors reduced-motion settings, pauses in hidden tabs, and cleans up on exit.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save a local copy. It already contains the HTML, house SVG, light and dark tokens, and four-scene data; add your code under the two starter markers.</p>
+
+<h3>Step 1: pin the stage beside the text while scrolling</h3>
+<p>In the starter file, the diagram scrolls out of sight as soon as you reach chapter two. After this step, it pins on the left like a bookmark clip sliding down a notebook margin and stops at the chapter end. CSS calls this sticky positioning (review <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Lesson 12.1</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-1.webp" width="1120" height="700" loading="lazy" alt="Scrolled down to the 12:30 story card while the Midday Eaves House diagram stays pinned near the top of the left column"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.story-track</code>, set <code>overflow</code> so the parent never clips sticky behavior. On <code>.stage-card</code>, set <code>position</code> and a clean <code>top</code> offset, add <code>align-self</code> so the grid does not stretch the card, and tighten <code>top</code> below 820 pixels.</p>
+<pre><code>/* Step 1: Two-column scroll track and sticky stage */
+.story-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  overflow: ___;
+}
+
+.stage-card {
+  position: ___;
+  top: ___;
+  align-self: ___;
+}
+
+@media (max-width: 820px) {
+  .story-track {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stage-card {
+    top: ___;
+    z-index: 2;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Lesson 3.4</a>:</strong> <code>minmax(0, 1.15fr)</code> lets the column shrink cleanly without horizontal overflow.</p></div>
+<p><strong>You got it when:</strong> the diagram sits on the left on desktop and stays pinned near the top down to the 16:30 card.</p>
+<details><summary>Hint 1: a question back</summary><p>In a two-column grid, why can a short card beside four tall paragraphs stretch to the full track height and stop gliding?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the parent track unclipped. Choose the scroll-pinning position mode, pick a clean grid-rhythm top offset that tightens on mobile, and align the card to the start of its grid cell.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>overflow: visible</code>, <code>position: sticky</code>, <code>top: 24px</code>, <code>align-self: start</code>, and <code>top: 12px</code> for narrow screens.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Two-column scroll track and sticky stage */
+.story-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+  overflow: visible; /* never clip ancestors of a sticky element */
+}
+
+.stage-card {
+  position: sticky;
+  top: 24px; /* breathing room below viewport top */
+  align-self: start; /* prevents stretching to full track height */
+}
+
+@media (max-width: 820px) {
+  .story-track {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stage-card {
+    top: 12px;
+    z-index: 2;
+  }
+}</code></pre><p><code>align-self: start</code> preserves the stage's natural height so it has room to glide, and <code>overflow: visible</code> keeps sticky intact.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>overflow</code> on <code>.story-track</code> to <code>hidden</code> and scroll down. The stage scrolls off screen and leaves a blank left column. Restore your previous value afterward.</p>
+
+<h3>Step 2: style the resting and revealed card states</h3>
+<p>Right now every card sits at full contrast. After this step, each card acts like a stage spotlight waiting for its cue: resting cards sit dimmed just below their mark, then settle smoothly into place with cheap compositor properties (review <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Lesson 12.2</a> and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-2.webp" width="1120" height="1620" loading="lazy" alt="Story cards dimmed and nudged down in their resting state while the top progress bar collapses to zero"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.beat</code>, lower <code>opacity</code> and shift the card down with <code>translateY</code>. Give both <code>opacity</code> and <code>transform</code> the same brisk duration in <code>transition</code> using the ease-out curve from Lesson 4.2, then restore full <code>opacity</code> on <code>.beat.is-visible</code>.</p>
+<pre><code>/* Step 2: Reveal states and scroll progress bar */
+.beat {
+  opacity: ___;
+  transform: translateY(___);
+  transition: opacity ___ cubic-bezier(0.22, 1, 0.36, 1),
+    transform ___ cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.beat.is-visible {
+  opacity: ___;
+  transform: translateY(0);
+}
+
+.beat.is-active {
+  border-color: var(--accent);
+}
+
+.progress-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Lesson 12.4</a>:</strong> <code>var(--p, 0)</code> reads the progress variable from Step 4 and falls back to zero.</p></div>
+<p><strong>You got it when:</strong> all four story cards dim and drop slightly lower, and the top terracotta progress bar collapses to the left edge.</p>
+<details><summary>Hint 1: a question back</summary><p>If resting cards started completely invisible and scripts failed, could readers still see the story?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep resting cards softly visible, nudge them down a modest step with a brisk pace under half a second, and return to full opacity when visible.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>0.22</code>, <code>20px</code>, <code>420ms</code> for both durations, and <code>1</code> for visible opacity.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Reveal states and scroll progress bar */
+.beat {
+  opacity: 0.22;
+  transform: translateY(20px);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.beat.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.beat.is-active {
+  border-color: var(--accent);
+}
+
+.progress-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0)); /* compositor-only width scaling */
+}</code></pre><p>Soft resting opacity keeps content legible if scripts fail, and <code>scaleX</code> keeps the progress rail smooth on the compositor.</p></details>
+<p><strong>Now break it on purpose:</strong> change the resting <code>opacity</code> on <code>.beat</code> to <code>0</code> and reload. All four cards vanish completely, leaving the right column blank against the page background: if scripts fail, readers see no text at all. Restore your previous value afterward.</p>
+
+<h3>Step 3: reveal each beat as it approaches the viewport</h3>
+<p>All four cards wait in the dim state because nothing applies the revealed class yet. We use <code>IntersectionObserver</code>, like an automatic doorway sensor: the moment you call <code>observe</code>, it reports an initial pass for every card (including off-screen ones), then notifies you again only when a card crosses the threshold. The <code>threshold</code> option is the visible area fraction (0 to 1), and a negative bottom <code>rootMargin</code> lifts the bottom trigger line up into view.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-3.webp" width="1120" height="1620" loading="lazy" alt="Story cards inside the viewport now revealed at full contrast after IntersectionObserver applies the visible class"></p>
+<p><strong>Try it first</strong> for about 7 minutes, pasting below <code>/* Your script starts here */</code>. Check the entry flag that signals viewport overlap, add the reveal class to <code>classList</code>, stop watching the card on <code>observer</code>, and pick a modest <code>threshold</code>.</p>
+<pre><code>/* Step 3: Reveal story beats as they approach the viewport */
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.___) continue;
+      entry.target.classList.add('___');
+      observer.___(entry.target);
+    }
+  },
+  { threshold: ___, rootMargin: '0px 0px -10% 0px' }
+);
+
+for (const beat of beats) {
+  observer.observe(beat);
+}</code></pre>
+<p><strong>You got it when:</strong> reloading wakes cards already in view at full contrast while lower cards stay dim in a shorter window until you scroll down.</p>
+<details><summary>Hint 1: a question back</summary><p>Which boolean property on an observer entry reports overlap with the viewport so we skip off-screen cards on the initial pass? And which method is the opposite of <code>observe</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Skip entries that are not intersecting, apply the exact class you styled in Step 2, then detach that card from the observer. Choose a threshold low enough that a card reveals once its timestamp and heading enter the reading zone, well before half the card appears.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>isIntersecting</code>, <code>is-visible</code>, <code>unobserve</code>, and <code>0.25</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Reveal story beats as they approach the viewport */
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target); // reveal once, never flicker on scroll back
+    }
+  },
+  { threshold: 0.25, rootMargin: '0px 0px -10% 0px' }
+);
+
+for (const beat of beats) {
+  observer.observe(beat);
+}</code></pre><p>Checking <code>isIntersecting</code> skips non-visible cards on the initial pass, the negative bottom margin lifts the trigger into comfortable reading range, and <code>unobserve</code> prevents flicker when scrolling back up.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>threshold</code> to <code>1</code> and shrink your window height. A card only reveals once its full height fits above the 90% line; if that zone is shorter than the card, it never turns bright. Restore your previous value afterward.</p>
+
+<h3>Step 4: connect scroll progress to the sun path</h3>
+<p>Now we turn scrolling into a film projector's hand crank: pulling down advances the sun, pausing freezes it, and scrolling back rewinds toward morning. As you scroll down, <code>rect.top</code> moves past the window top into negative values, so flipping its sign and dividing by scrollable distance yields progress <code>p</code> from 0 to 1.</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-4.webp" width="1120" height="1620" loading="lazy" alt="Active terracotta sun glowing at 07:30 with a golden morning sunbeam entering through the glass onto the house floor and the first beat highlighted"></p>
+<p><strong>Try it first</strong> for about 10 minutes, appending below Step 3. Inside <code>renderProgress</code>, clamp <code>raw</code> between 0 and 1, then write the CSS variable from Step 2 onto <code>track</code>. Inside <code>updateFromScroll</code>, compute <code>distance</code> by subtracting viewport height from track height, then pass the distance scrolled past the top divided by <code>distance</code> into <code>renderProgress</code>. Write the body of <code>onScroll</code> to cancel the preview and batch updates with <code>requestAnimationFrame</code>, then attach <code>onScroll</code> to the <code>window</code> scroll event.</p>
+<pre><code>/* Step 4: Map scroll progress (0..1) to the architectural scene */
+let scrollRaf = 0;
+let previewRaf = 0;
+
+function stopPreview() {
+  if (previewRaf) {
+    cancelAnimationFrame(previewRaf);
+    previewRaf = 0;
+    replayBtn.textContent = 'Chạy thử';
+  }
+}
+
+function renderProgress(raw) {
+  const p = ___;
+  ___;
+  sunArc.style.strokeDashoffset = (ARC_LEN * (1 - p)).toFixed(1);
+
+  const deg = 152 - p * 124;
+  const rad = (deg * Math.PI) / 180;
+  const sx = 260 + 166 * Math.cos(rad);
+  const sy = 206 - 166 * Math.sin(rad);
+  sunOrb.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')');
+  sunOrb.style.opacity = '1';
+
+  sunBeam.setAttribute('points', beamPoints(p));
+  sunBeam.style.opacity = '1';
+
+  const idx = Math.min(SCENES.length - 1, Math.floor(p * SCENES.length));
+  const scene = SCENES[idx];
+  stageTime.textContent = scene.time;
+  stageAngle.textContent = scene.angle;
+  stageCaption.textContent = scene.caption;
+
+  dots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
+  beats.forEach((beat, i) => beat.classList.toggle('is-active', i === idx));
+}
+
+function updateFromScroll() {
+  scrollRaf = 0;
+  const rect = track.getBoundingClientRect();
+  const distance = ___;
+  renderProgress(___);
+}
+
+function onScroll() {
+  ___
+}
+
+___;
+updateFromScroll();</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a> and Lesson 6.2:</strong> <code>requestAnimationFrame</code> batches scroll events into one update per frame. Pairing <code>stroke-dasharray</code> with <code>strokeDashoffset</code> draws the sun arc forward with <code>p</code>. The formulas placing the sun (<code>Math.cos</code>, <code>Math.sin</code>) and the sunbeam (<code>beamPoints(p)</code>) are provided ready-made.</p></div>
+<p><strong>You got it when:</strong> the terracotta sun lights up at 07:30, a sunbeam enters through the glass onto the floor, the first card picks up the accent border, and scrolling moves the sun along the arc.</p>
+<details><summary>Hint 1: a question back</summary><p>How do you keep a number strictly between 0 and 1? When you reach the bottom of the track, what vertical height is already filling the screen, and which flag should <code>onScroll</code> check so you never queue overlapping frames?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Clamp <code>raw</code> between zero and one, then write it into Step 2's CSS variable on <code>track</code>. Scrollable distance is track height minus the viewport height already on screen, and traveled distance comes from negating <code>rect.top</code>. Inside <code>onScroll</code>, stop any running preview first, schedule a new frame only when none is queued, and bind the scroll listener on <code>window</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The six blanks are <code>Math.min(1, Math.max(0, raw))</code>, <code>track.style.setProperty('--p', p.toFixed(4))</code>, <code>Math.max(1, rect.height - window.innerHeight)</code>, <code>-rect.top / distance</code>, the <code>onScroll</code> body <code>stopPreview(); if (!scrollRaf) { scrollRaf = requestAnimationFrame(updateFromScroll); }</code>, and <code>window.addEventListener('scroll', onScroll)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Map scroll progress (0..1) to the architectural scene */
+let scrollRaf = 0;
+let previewRaf = 0;
+
+function stopPreview() {
+  if (previewRaf) {
+    cancelAnimationFrame(previewRaf);
+    previewRaf = 0;
+    replayBtn.textContent = 'Chạy thử';
+  }
+}
+
+function renderProgress(raw) {
+  const p = Math.min(1, Math.max(0, raw));
+  track.style.setProperty('--p', p.toFixed(4));
+  sunArc.style.strokeDashoffset = (ARC_LEN * (1 - p)).toFixed(1);
+
+  const deg = 152 - p * 124;
+  const rad = (deg * Math.PI) / 180;
+  const sx = 260 + 166 * Math.cos(rad);
+  const sy = 206 - 166 * Math.sin(rad);
+  sunOrb.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ')');
+  sunOrb.style.opacity = '1';
+
+  sunBeam.setAttribute('points', beamPoints(p));
+  sunBeam.style.opacity = '1';
+
+  const idx = Math.min(SCENES.length - 1, Math.floor(p * SCENES.length));
+  const scene = SCENES[idx];
+  stageTime.textContent = scene.time;
+  stageAngle.textContent = scene.angle;
+  stageCaption.textContent = scene.caption;
+
+  dots.forEach((dot, i) => dot.classList.toggle('is-active', i === idx));
+  beats.forEach((beat, i) => beat.classList.toggle('is-active', i === idx));
+}
+
+function updateFromScroll() {
+  scrollRaf = 0;
+  const rect = track.getBoundingClientRect();
+  const distance = Math.max(1, rect.height - window.innerHeight);
+  renderProgress(-rect.top / distance);
+}
+
+function onScroll() {
+  stopPreview(); // user scroll always wins immediately
+  if (!scrollRaf) {
+    scrollRaf = requestAnimationFrame(updateFromScroll);
+  }
+}
+
+window.addEventListener('scroll', onScroll);
+updateFromScroll();</code></pre><p>Calling <code>stopPreview()</code> lets manual scrolling win immediately, and <code>requestAnimationFrame</code> keeps updates to one per frame.</p></details>
+<p><strong>Now break it on purpose:</strong> remove the viewport-height subtraction so <code>distance</code> is just <code>rect.height</code>. Scrolling to the bottom leaves the sun stalled partway through the day, never reaching 16:30. Restore the subtraction.</p>
+
+<h3>Step 5: honor reduced motion and enable the preview button</h3>
+<p>Treat page motion like a desk radio in a shared study: hang a quiet sign and it drops smooth sweeps to step cleanly scene by scene (see Lesson 4.7 and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/buoc-5.webp" width="1120" height="1620" loading="lazy" alt="Completed scrollytelling page in normal motion mode with the preview button enabled in terracotta accent, visible sunbeam on the floor, and reduced-motion guards"></p>
+<p><strong>Try it first</strong> for about 10 minutes, adding CSS at the end of <code>&lt;style&gt;</code> and JS at the end of <code>&lt;script&gt;</code>. Write the reduced-motion query so <code>.beat</code> drops its <code>transition</code>. In the <code>reducedMotion.matches</code> branch, cycle <code>reducedStep</code>, call <code>renderProgress</code>, and return early. In the three borrowed hooks below, stop pending frames when the tab hides, remove all listeners and detach <code>observer</code> in <code>cleanup</code>, and skip cleanup if the page enters bfcache.</p>
+<pre><code>/* Step 5: Respect prefers-reduced-motion */
+@media (___: reduce) {
+  .beat {
+    opacity: 1;
+    transform: none;
+    transition: ___;
+  }
+
+  .progress-fill,
+  .arc-live {
+    transition: none;
+  }
+}</code></pre>
+<pre><code>/* Step 5: Preview button, reduced motion, tab pause and cleanup */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedStep = 0;
+
+function onReplayClick() {
+  if (reducedMotion.matches) {
+    ___
+  }
+  if (previewRaf) {
+    stopPreview();
+    return;
+  }
+  replayBtn.textContent = 'Dừng chạy';
+  const startTime = performance.now();
+  const duration = 4200;
+
+  function tick(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    renderProgress(p);
+    if (p &lt; 1) {
+      previewRaf = requestAnimationFrame(tick);
+    } else {
+      previewRaf = 0;
+      replayBtn.textContent = 'Chạy lại';
+    }
+  }
+
+  previewRaf = requestAnimationFrame(tick);
+}
+
+function onVisibilityChange() {
+  ___
+}
+
+function cleanup() {
+  ___
+}
+
+function onPageHide(event) {
+  ___
+}
+
+replayBtn.disabled = false;
+replayBtn.addEventListener('click', onReplayClick);
+document.addEventListener('visibilitychange', onVisibilityChange);
+window.addEventListener('pagehide', onPageHide);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 6.5, Lesson 7.7, and <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Lesson 15.4</a>:</strong> <code>visibilitychange</code> with <code>document.hidden</code> pauses frames when the tab is hidden, and <code>pagehide</code> runs cleanup only when <code>event.persisted</code> is false so Back navigation via bfcache stays intact. Both event listeners are already wired at the bottom.</p></div>
+<p><strong>You got it when:</strong> the preview button wakes up in terracotta accent; clicking it sweeps through the day and yields on scroll, while reduced motion in DevTools shows all cards immediately and steps per click.</p>
+<details><summary>Hint 1: a question back</summary><p>Which CSS media feature checks whether the user asked for reduced motion? With four scenes indexed 0 to 3, what do you divide <code>reducedStep</code> by to get a 0-to-1 ratio, and which four listeners need removing on exit?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the standard reduced-motion media feature and remove card transitions. In the reduced-motion branch, wrap the counter with modulo by the scene count and convert the index to a ratio before returning. In <code>onVisibilityChange</code> and <code>cleanup</code>, stop the preview and cancel any pending frame, then remove all registered listeners and detach <code>observer</code>; in <code>onPageHide</code>, return early if the page is persisted before calling <code>cleanup</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The two CSS blanks are <code>prefers-reduced-motion</code> and <code>none</code>. The reduced-motion branch is <code>reducedStep = (reducedStep + 1) % SCENES.length; renderProgress(reducedStep / (SCENES.length - 1)); return;</code>. Inside <code>onVisibilityChange</code>: <code>if (document.hidden) { stopPreview(); if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0; } }</code>. Inside <code>cleanup</code>, call <code>stopPreview()</code>, cancel <code>scrollRaf</code>, remove <code>scroll</code>, <code>visibilitychange</code>, <code>click</code>, and <code>pagehide</code> with <code>removeEventListener</code>, and call <code>observer.disconnect()</code>. Inside <code>onPageHide</code>: <code>if (event.persisted) return; cleanup();</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .beat {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .progress-fill,
+  .arc-live {
+    transition: none;
+  }
+}</code></pre><pre><code>/* Step 5: Preview button, reduced motion, tab pause and cleanup */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedStep = 0;
+
+function onReplayClick() {
+  if (reducedMotion.matches) {
+    reducedStep = (reducedStep + 1) % SCENES.length;
+    renderProgress(reducedStep / (SCENES.length - 1));
+    return;
+  }
+  if (previewRaf) {
+    stopPreview();
+    return;
+  }
+  replayBtn.textContent = 'Dừng chạy';
+  const startTime = performance.now();
+  const duration = 4200;
+
+  function tick(now) {
+    const p = Math.min(1, (now - startTime) / duration);
+    renderProgress(p);
+    if (p &lt; 1) {
+      previewRaf = requestAnimationFrame(tick);
+    } else {
+      previewRaf = 0;
+      replayBtn.textContent = 'Chạy lại';
+    }
+  }
+
+  previewRaf = requestAnimationFrame(tick);
+}
+
+function onVisibilityChange() {
+  if (document.hidden) {
+    stopPreview();
+    if (scrollRaf) {
+      cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+    }
+  }
+}
+
+function cleanup() {
+  stopPreview();
+  if (scrollRaf) {
+    cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
+  }
+  window.removeEventListener('scroll', onScroll);
+  document.removeEventListener('visibilitychange', onVisibilityChange);
+  replayBtn.removeEventListener('click', onReplayClick);
+  window.removeEventListener('pagehide', onPageHide);
+  observer.disconnect();
+}
+
+function onPageHide(event) {
+  if (event.persisted) return; // keep listeners alive if stored in bfcache
+  cleanup();
+}
+
+replayBtn.disabled = false;
+replayBtn.addEventListener('click', onReplayClick);
+document.addEventListener('visibilitychange', onVisibilityChange);
+window.addEventListener('pagehide', onPageHide);</code></pre><p>Pausing frames on <code>visibilitychange</code> and cleaning up on non-persisted <code>pagehide</code> keeps background tabs quiet without breaking Back navigation.</p></details>
+<p><strong>Now break it on purpose:</strong> remove the reduced-motion media block and turn on reduced-motion emulation in DevTools Rendering. Lower cards dim back down and still slide in despite the OS preference. Put the query back afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen.html?lang=en" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Open the Lesson 4.6 interactive lab</span><span class="lc-sub">Scrub scroll parameters live, hunt seven bugs, and grade your file</span></span>
+    <span class="lc-cta">Open lab</span>
+  </a>
+</div>
+<p>Now check your guesses. The desktop sticky offset is <code>24 px</code> (<code>12 px</code> on phones), resting cards sit at <code>22%</code> opacity and glide <code>20 px</code> over <code>420 ms</code>, and each card starts revealing once <code>25%</code> of its area crosses the raised <code>10%</code> bottom line.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model value</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sticky offset</td><td>24 px (12 px mobile)</td><td>Breathing room on desktop while saving space on phones.</td></tr>
+    <tr><td>Card reveal</td><td>20 px over 420 ms</td><td>From experience, a short glide under half a second cues the eye without making readers wait.</td></tr>
+    <tr><td>Resting opacity</td><td>0.22</td><td>Separates active cards while keeping text readable if scripts fail.</td></tr>
+    <tr><td>Observer threshold</td><td>0.25 (bottom margin -10%)</td><td>Triggers comfortably inside view instead of right at the lower edge.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Main text on light card: 16.17:1 contrast, body text: 7.02:1, accent: 5.66:1 (all meet WCAG AA).
+Body text on dark card: 6.91:1 contrast; the ugly version drops to 2.54:1 on white.
+Model reveal duration: 420 ms; the ugly version drags for 1400 ms (3.3 times slower).
+Sun-path arc length (radius 166 px, sweep 124 degrees): 359.3 px.
+Sunbeam depth under the 1.2 m overhang: 3.50 m indoors at 07:30, narrowing to 0.75 m at 10:00, and stopping 0.85 m outside the glass at 12:30.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: clipping an ancestor breaks <code>position: sticky</code>.</strong> <code>sticky</code> looks fine in DevTools, yet the stage scrolls away because a parent wrapper sets <code>overflow: hidden</code>. Keep <code>overflow: visible</code> (or <code>clip</code>) on ancestors.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: hijacking the wheel with <code>preventDefault()</code>.</strong> Trackpad momentum disappears and scrolling turns into stiff jumps. Never block <code>wheel</code> or <code>touchmove</code>; pass <code>{ passive: true }</code> when listening to <code>wheel</code>, <code>touchstart</code>, or <code>touchmove</code>, while <code>scroll</code> itself cannot be canceled.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/xau.html" target="_blank" rel="noopener">the ugly version of the page</a> and spend five minutes spotting all seven mistakes, or click them directly in Section 2 of the lab.</p>
+<details>
+  <summary>Answers: the 7 bugs in the ugly version</summary>
+  <ol>
+    <li><strong>Bug 1:</strong> setting <code>overflow: hidden</code> on <code>.story-track</code> breaks sticky positioning.</li>
+    <li><strong>Bug 2:</strong> 8 px card padding cramps text while the next gap jumps to 38 px.</li>
+    <li><strong>Bug 3:</strong> revealing over 1400 ms across 80 px makes readers wait.</li>
+    <li><strong>Bug 4:</strong> pale <code>#9ca3af</code> text on white hits only 2.54:1 contrast.</li>
+    <li><strong>Bug 5:</strong> blocking <code>wheel</code> with <code>preventDefault()</code> creates stiff 180 px jumps.</li>
+    <li><strong>Bug 6:</strong> a thick, heavy drop shadow makes the stage look artificially pasted on.</li>
+    <li><strong>Bug 7:</strong> infinite auto-looping on load, button under 44 px, and no <code>prefers-reduced-motion</code>.</li>
+  </ol>
+</details>
+
+<h3>Self-grade and visual overlay</h3>
+<p>Paste your file into Section 3 of <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen.html?lang=en" target="_blank" rel="noopener">the Lesson 4.6 interactive lab</a> to grade it and use the opacity slider in the lab to overlay it on the model, then open <a href="/tai-lieu/ttg/ttg-4-6-cuon-ke-chuyen/loi-giai.html" target="_blank" rel="noopener">the reference solution</a> last.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (35 minutes, handwritten with no AI)</strong></p>
+  <p>Keep the hooks the grader reads (<code>#story-track</code>, <code>#stage-card</code>, <code>.beat</code>, <code>#sun-orb</code>, <code>.progress-fill</code>, <code>.is-visible</code>, <code>--p</code>) and customize at least three decisions:</p>
+  <ul>
+    <li>Pick sticky <code>top</code> from <code>16–48 px</code> (grader accepts <code>12–64 px</code>) and reveal duration from <code>240–560 ms</code> (grader accepts <code>200–600 ms</code>).</li>
+    <li>Change light and dark colors while keeping <code>.beat</code> body contrast at least <code>4.5:1</code>, padding at least <code>16 px</code>, and the stage button at least <code>44 px</code> tall.</li>
+    <li>Rewrite the four chapters around your own topic while keeping native scroll intact.</li>
+  </ul>
+  <p><strong>Done when:</strong> your file passes 7/7 grader checks, shows zero horizontal overflow at 390 px and 1280 px in light and dark mode, and you finish the three-line journal.</p>
+</div>
+<p>Record a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>Which decisions did you change?</li>
+  <li>Why did those choices feel right to your eye?</li>
+  <li>What did you try and cut?</li>
+</ol>
+<p>Example journal: <em>(1) I tightened reveals to 300 ms, raised sticky top to 32 px, and switched to deep moss green accents. (2) To my eye, 300 ms matches a brisk reading pace, and the moss green accent clears 7:1 contrast on white. (3) I tried scaling cards from 0.94 on reveal, but the text edges wobbled so I dropped it.</em></p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you build a scroll-driven story section that feels smooth without frustrating readers?"</p>
+<p><strong>Sample 30-second answer:</strong> "Three things usually break scroll stories: clipped sticky wrappers, heavy scroll handlers, and scroll hijacking. I pin the visual with CSS sticky and align-self start in an unclipped track, trigger one-time reveals with IntersectionObserver, and batch scroll reads in requestAnimationFrame so each frame updates the progress variable, sun arc, orb position, and sunbeam. I never block wheel or touchmove, honor prefers-reduced-motion, pause on hidden tabs, clean up on non-persisted pagehide, and verify light and dark layouts at 390 px and 1280 px in DevTools."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">sticky positioning</span><span class="v">pins a block inside the viewport within its parent track.</span></div>
+  <div class="kv"><span class="k">IntersectionObserver</span><span class="v">browser API reporting initial state on setup, then firing when targets cross view.</span></div>
+  <div class="kv"><span class="k">scroll progress</span><span class="v">a normalized 0-to-1 ratio along a scrollable track.</span></div>
+  <div class="kv"><span class="k">passive listener</span><span class="v">flag for wheel, touchstart, and touchmove promising never to block scroll.</span></div>
+  <div class="kv"><span class="k">scroll hijacking</span><span class="v">blocking wheel input to force artificial scroll speed or steps.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">OS preference asking websites to minimize animation.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Pin the stage with <code>position: sticky</code>, <code>align-self: start</code>, and an unclipped parent.</li>
+  <li>Use <code>IntersectionObserver</code> for one-time reveals with <code>opacity</code> and <code>transform</code>.</li>
+  <li>Map scroll position to 0–1 inside <code>requestAnimationFrame</code> to drive the sun and sunbeam.</li>
+  <li>Never hijack scroll, honor <code>prefers-reduced-motion</code>, pause when hidden, and clean up on <code>pagehide</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — Intersection Observer API</span><span class="lc-sub">developer.mozilla.org · Official docs for threshold, rootMargin, and unobserve</span></span>
+</a>
+<a class="link-card" href="https://web.dev/articles/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">web.dev — prefers-reduced-motion</span><span class="lc-sub">web.dev · Honoring reduced-motion settings in CSS and JavaScript</span></span>
+</a>

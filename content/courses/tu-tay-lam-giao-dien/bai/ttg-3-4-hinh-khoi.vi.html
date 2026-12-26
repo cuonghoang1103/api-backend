@@ -1,0 +1,300 @@
+<span class="eyebrow">Chương 3 · Bài 3.4</span>
+<h2>Hình khối với clip-path và mask</h2>
+<p class="lead">Cuối bài này, bạn sẽ tự tay gõ ra thẻ triển lãm gốm vát bốn góc và bản in giấy dó mép xé có khung tranh mở mượt cùng bóng đổ bám đường cắt.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc mã, bạn hãy mở <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/mau.html" target="_blank" rel="noopener">bản mẫu trên trình duyệt</a>, kéo cửa sổ hẹp lại rồi bấm nút xem trọn bản in. Ghi nhanh ba dự đoán bằng mắt ra giấy để cuối bài mình so lại.</p>
+<ol>
+  <li>Bốn góc vát trên thẻ triển lãm cắt sâu vào mỗi cạnh cỡ bao nhiêu điểm ảnh?</li>
+  <li>Khi bản in bên phải đang thu gọn, khung bầu dục chiếm khoảng bao nhiêu phần trăm chiều ngang và chiều dọc bức tranh?</li>
+  <li>Mỗi chiếc răng ở mép xé đáy bản in rộng và cao cỡ bao nhiêu điểm ảnh?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp giấy</h3>
+<p>Bản mẫu hoạt động như mấy lớp bìa cắt ghép thật chứ không phải thẻ vuông gắn hiệu ứng.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Vỏ thẻ vé</span><span class="lz-t">Cắt góc vát đa giác</span><span class="lz-d">Chặt bốn góc vuông thành bốn cạnh chéo đều nhau.</span></div>
+  <div class="lz-layer"><span class="lz-k">Cửa sổ tranh</span><span class="lz-t">Khung cong đổi dạng</span><span class="lz-d">Khoét ô bầu dục ở giữa tranh rồi mở mượt khi bấm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Mặt nạ mép</span><span class="lz-t">Mép mờ và mép rách</span><span class="lz-d">Làm tan dải lịch trình bên phải và xé răng cưa cạnh đáy.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp bọc bóng</span><span class="lz-t">Bóng bám đường cắt</span><span class="lz-d">Bọc ngoài từng tờ giấy để bóng men theo góc vát và răng xé.</span></div>
+</div>
+<p>Giờ mở <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> lưu vào thư mục bài, tải <a href="/tai-lieu/ttg/phong.zip">gói phông chữ</a> và đặt thư mục <code>phong</code> cạnh thư mục bài. Tệp đã sẵn HTML, hình SVG, biến màu và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Grid</a>; bạn gõ năm bước dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: cắt bốn góc vát bằng đa giác</h3>
+<p>Thẻ vé trong tệp bắt đầu đang vuông bốn góc. Ta dùng đường cắt hình học, tiếng Anh gọi là <code>clip-path</code>, giống như đặt thước lên giấy và kéo dao nối tám điểm theo chiều kim đồng hồ để phần bên trong ở lại còn phần ngoài biến mất.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-1.webp" width="1120" height="620" loading="lazy" alt="Thẻ triển lãm bên trái đã vát đều bốn góc, bản in bên phải vẫn là khung chữ nhật"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn đặt biến <code>--cut</code> giữ độ sâu vết cắt và đặt <code>border-radius</code> làm dự phòng khi trình duyệt cũ chưa hỗ trợ. Trong khối <code>@supports</code>, bạn dùng <code>clip-path</code> kèm <code>polygon()</code> và phép trừ <code>calc()</code> để bốn góc luôn giữ độ chéo đều ở mọi bề rộng.</p>
+<pre><code>.pass {
+  --cut: ___;
+  border-radius: ___;
+}
+
+@supports (clip-path: polygon(0 0)) {
+  .pass {
+    border-radius: 0;
+    clip-path: polygon(
+      var(--cut) 0,
+      ___ 0,
+      100% var(--cut),
+      100% ___,
+      calc(100% - var(--cut)) 100%,
+      var(--cut) 100%,
+      0 ___,
+      0 var(--cut)
+    );
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bốn góc thẻ vé vát chéo sắc nét, và kéo hẹp cửa sổ về cỡ điện thoại thì góc vát không bị bẹt đi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chặt vát bốn góc hình chữ nhật thì cần mấy đỉnh, và vì sao dùng phần trăm làm góc vát méo theo bề rộng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn một độ sâu rõ mắt theo thang khoảng cách quen thuộc và bo nhẹ ở lớp dự phòng. Với các đỉnh bên phải và cạnh đáy, hãy đo ngược từ mép ngoài vào.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bạn đặt <code>--cut: 16px</code> và lớp dự phòng <code>border-radius: 10px</code>. Ba đỉnh còn trống trong đa giác đều dùng <code>calc(100% - var(--cut))</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.pass {
+  --cut: 16px;
+  border-radius: 10px;
+}
+
+@supports (clip-path: polygon(0 0)) {
+  .pass {
+    border-radius: 0;
+    clip-path: polygon(
+      var(--cut) 0,
+      calc(100% - var(--cut)) 0,
+      100% var(--cut),
+      100% calc(100% - var(--cut)),
+      calc(100% - var(--cut)) 100%,
+      var(--cut) 100%,
+      0 calc(100% - var(--cut)),
+      0 var(--cut)
+    );
+  }
+}</code></pre><p>Toạ độ pixel cố định giữ góc vát đều trên mọi màn hình, còn trình duyệt cũ vẫn nhận được thẻ bo góc gọn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--cut</code> thành <code>48px</code>. Bốn vết vát ăn sâu thành bốn cạnh chéo dài gấp ba lần, còn hai góc dưới xén sát vào chữ ở cuống vé; xem xong nhớ trả lại.</p>
+
+<h3>Bước 2: cắt khung tranh cong và cho hình đổi dạng</h3>
+<p>Bản in bên phải đang để lộ cả dấu triện đỏ ở góc dưới. Xong bước này, tranh nằm gọn sau khe ngắm bầu dục như khẩu độ ống kính, và khi bạn bấm nút thì vòng ngắm nở mượt ra tới sát bốn góc.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-2.webp" width="1120" height="620" loading="lazy" alt="Khung tranh bình men tro bên phải đã cắt thành hình bầu dục nằm giữa thẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn đặt <code>border-radius</code> tròn làm dự phòng cho <code>.print-frame</code>. Trong khối <code>@supports</code>, bạn cắt khung bằng <code>ellipse()</code> ở tâm, điền thời lượng cho <code>transition</code> (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài chuyển cảnh</a> nếu cần), rồi viết trạng thái mở cho lớp <code>.is-open</code>.</p>
+<pre><code>.print-frame {
+  border-radius: ___;
+}
+
+@supports (clip-path: ellipse(50% 50%)) {
+  .print-frame {
+    border-radius: 0;
+    clip-path: ellipse(___ at 50% 50%);
+    transition: clip-path ___ cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .print-card.is-open .print-frame {
+    clip-path: ellipse(___ at 50% 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-frame {
+    transition: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.2 và 4.7:</strong> <code>cubic-bezier(0.22, 1, 0.36, 1)</code> là đường cong tốc độ chạy nhanh lúc đầu rồi hãm dần, còn <code>prefers-reduced-motion: reduce</code> tắt chuyển cảnh cho người dễ chóng mặt.</p></div>
+<p><strong>Đúng rồi khi:</strong> bình men tro nằm trong ô bầu dục giấu dấu triện đỏ, và bấm nút xem trọn bản in thì khung nở mượt ra hết bốn góc rồi thu gọn khi bấm lại.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khoảng cách từ tâm ra góc hình chữ nhật có dài hơn nửa cạnh không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ độ bo tròn cho lớp dự phòng, rồi so khoảng cách từ tâm ra cạnh với từ tâm ra góc cho hai trạng thái bầu dục và chọn một thời lượng ngắn gọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở lớp dự phòng bạn viết <code>999px</code>. Lúc đóng, bầu dục là <code>44% 46%</code>, còn lúc mở là <code>72% 72%</code>. Thời lượng chuyển cảnh bạn đặt là <code>320ms</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.print-frame {
+  border-radius: 999px;
+}
+
+@supports (clip-path: ellipse(50% 50%)) {
+  .print-frame {
+    border-radius: 0;
+    clip-path: ellipse(44% 46% at 50% 50%);
+    transition: clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .print-card.is-open .print-frame {
+    clip-path: ellipse(72% 72% at 50% 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-frame {
+    transition: none;
+  }
+}</code></pre><p>Hai trạng thái cùng dùng hàm bầu dục nên trình duyệt đổi dạng mượt. Góc hộp cách tâm xa hơn cạnh, nên bán kính mở phải vượt 70,71 % mới lộ trọn bốn góc.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi trạng thái mở thành <code>polygon(0 0, 100% 0, 100% 100%, 0 100%)</code> rồi bấm nút. Khung tranh giật phắt trong một khung hình thay vì mở dần; thử xong nhớ trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: trộn hai hàm hình học hoặc lệch số đỉnh khi đổi dạng.</strong> Trình duyệt chỉ chuyển mượt khi hai trạng thái dùng chung một hàm và cùng số đỉnh. Động <code>clip-path</code> tốn công vẽ lại, nên giữ ngắn và chỉ chạy khi bấm; xem thêm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">bài thuộc tính rẻ và đắt</a>.</p></div>
+
+<h3>Bước 3: làm mờ mép dải lịch trình bằng mask</h3>
+<p>Nhãn thứ ba trên dải lịch trình đang bị chặt ngang chữ ở mép phải. Ta dùng tấm mặt nạ độ trong suốt gọi là <code>mask-image</code>, giống mảnh kính mờ đặt lên tranh: chỗ mặt nạ đặc thì chữ rõ nguyên, chỗ trong suốt thì chữ tan vào màu giấy ở cả nền sáng lẫn nền tối.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-3.webp" width="1120" height="620" loading="lazy" alt="Dải lịch trình trên thẻ triển lãm đã mờ dần ở mép phải thay vì bị cắt cụt ngang chữ"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong khối <code>@supports</code> cho <code>mask-image</code>, bạn gắn dải chuyển màu từ trái sang phải lên lớp bọc <code>.program-fade</code> với ba điểm dừng để giữ sắc nét phần lớn dải rồi tan về trong suốt ở mép phải. Đặt mặt nạ lên lớp bọc giúp vùng mờ đứng yên khi người đọc cuộn ngang.</p>
+<pre><code>@supports (mask-image: linear-gradient(#000, transparent)) {
+  .program-fade {
+    mask-image: linear-gradient(to right, ___, ___, ___);
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nhãn thứ ba tan mượt vào nền giấy ở cả hai chế độ sáng tối, và cuộn ngang thì phần chữ khuất trôi êm ra khỏi vùng mờ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao mặt nạ phải giữ đặc suốt phần lớn chiều ngang trước khi tan ở mép phải?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mặt nạ CSS đọc độ đục chứ không đọc tên màu. Nghĩ xem phần chữ nào cần đọc rõ hoàn toàn trước khi mép mờ bắt đầu ở biên phải.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba điểm dừng là <code>#000 0%</code>, <code>#000 78%</code> và <code>transparent 100%</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>@supports (mask-image: linear-gradient(#000, transparent)) {
+  .program-fade {
+    mask-image: linear-gradient(to right, #000 0%, #000 78%, transparent 100%);
+  }
+}</code></pre><p>Hơn ba phần tư dải giữ nguyên tương phản, khúc cuối mờ dần báo hiệu còn nội dung cuộn tiếp; trình duyệt hiện đại đều hiểu <code>mask-image</code> chuẩn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi hai mốc <code>#000</code> thành trắng đặc <code>#fff</code>. Chữ không hề biến mất vì mặt nạ CSS mặc định đọc độ đục alpha chứ không đọc đen trắng như phần mềm ảnh; trả lại xong hãy đi tiếp.</p>
+
+<h3>Bước 4: tạo mép giấy xé răng cưa bằng mask hai lớp</h3>
+<p>Cạnh đáy bản in vẫn thẳng băng. Ta dùng <code>conic-gradient()</code> tô màu theo góc quanh một tâm, giống như mở một chiếc quạt giấy từ mép đáy: phần nằm trong góc quạt thì giữ đặc thành chiếc răng tam giác, phần ngoài góc thì để trong suốt.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-4.webp" width="1120" height="620" loading="lazy" alt="Cạnh đáy bản in giấy dó bên phải đã có hàng răng xé đều nhau nằm thoáng dưới nút bấm"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Mặt nạ lần này có hai lớp, một tấm đặc che thân thẻ và một hàng răng ở đáy; chỗ nào có một trong hai lớp đặc thì giấy còn lại. Bạn điền góc quạt, kích thước một ô răng, phần lớp thân phải chừa ra (nhớ cho gối lên răng một điểm ảnh) và <code>padding-bottom</code> cho nút bấm thoáng.</p>
+<pre><code>@supports (mask-image: conic-gradient(#000, transparent)) {
+  .print-card {
+    padding-bottom: ___;
+    mask-image:
+      linear-gradient(#000 0 0),
+      conic-gradient(from -45deg at bottom, ___, transparent 0);
+    mask-size: 100% calc(100% - ___), ___;
+    mask-position: top left, bottom left;
+    mask-repeat: no-repeat, repeat-x;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước:</strong> <code>linear-gradient(#000 0 0)</code> vẽ tấm đặc cho thân thẻ. Cụm <code>from -45deg at bottom</code> đặt tâm quạt ở giữa đáy rồi xoay lệch trái, còn <code>transparent 0</code> cắt gắt sang trong suốt. Hai dòng <code>mask-position</code> và <code>mask-repeat</code> đã ghim lớp thân trên trái và lặp hàng răng ngang ở đáy.</p></div>
+<p><strong>Đúng rồi khi:</strong> cạnh đáy bản in hiện hàng răng tam giác đều từ trái sang phải không hở vạch mảnh, và nút bấm nằm thoáng phía trên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một chiếc răng rộng gấp đôi chiều cao thì góc ở mũi là bao nhiêu, và lớp thân cần trừ bớt bao nhiêu để gối vào hàng răng đúng một điểm ảnh?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tính đệm đáy sao cho trừ hàng răng vẫn rộng hơn lề hai bên một chút. Nghĩ tới góc mũi tam giác cân, tỉ lệ rộng cao của mỗi răng và phần lớp thân cần trừ đi để gối lên hàng răng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bạn đặt <code>padding-bottom: 32px</code> và góc quạt là <code>#000 90deg</code>. Ở dòng kích thước bạn điền <code>7px</code> với <code>16px 8px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>@supports (mask-image: conic-gradient(#000, transparent)) {
+  .print-card {
+    padding-bottom: 32px;
+    mask-image:
+      linear-gradient(#000 0 0),
+      conic-gradient(from -45deg at bottom, #000 90deg, transparent 0);
+    mask-size: 100% calc(100% - 7px), 16px 8px;
+    mask-position: top left, bottom left;
+    mask-repeat: no-repeat, repeat-x;
+  }
+}</code></pre><p>Khoảng gối một điểm ảnh ngăn khe nứt khi phóng màn hình, còn đệm đáy rộng giữ nút bấm cách rãnh răng thoải mái.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>calc(100% - 7px)</code> thành <code>100%</code>. Hàng răng biến mất ngay vì lớp thân phủ kín xuống tận mép dưới, che hết phần khoét của lớp răng; xem xong nhớ trả lại.</p>
+
+<h3>Bước 5: đổ bóng đi theo hình đã cắt</h3>
+<p>Hai tờ giấy đã có dáng cắt và dáng xé nhưng đang nằm bệt xuống bàn. Ta đặt <code>filter: drop-shadow()</code> lên lớp bọc ngoài <code>.pass-wrap</code> và <code>.print-wrap</code>, như rọi đèn từ trên xuống sau khi cắt giấy để bóng bám sát từng góc vát lẫn mũi răng.</p>
+<p><img src="/tai-lieu/ttg/ttg-3-4-hinh-khoi/buoc-5.webp" width="1120" height="620" loading="lazy" alt="Cả thẻ triển lãm vát góc và bản in mép răng cưa đều đã có bóng đổ dịu bám sát đường cắt"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Trong khối <code>@supports</code> cho <code>filter: drop-shadow(...)</code>, bạn chọn cả hai lớp bọc ngoài rồi ghép hai lớp bóng nối tiếp: bóng tiếp xúc dùng biến <code>--shadow-tight</code> và bóng tán mềm dùng <code>--shadow-soft</code> (theo nguyên tắc hai lớp ở Bài 3.1).</p>
+<pre><code>@supports (filter: drop-shadow(0 1px 1px #000)) {
+  .pass-wrap,
+  ___ {
+    filter:
+      drop-shadow(___ var(--shadow-tight))
+      drop-shadow(___ var(--shadow-soft));
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> vệt bóng mảnh tiếp xúc và quầng bóng dịu ôm sát bốn cạnh vát thẻ vé lẫn từng mũi răng xé ở cả hai nền sáng tối.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao bộ lọc bóng phải đặt trên lớp bọc ngoài chứ không đặt chung thẻ với đường cắt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi đúng lớp bọc của cả hai tờ giấy. Tách bóng thành hai lớp: một lớp sát mép neo tờ giấy, một lớp sâu và nhòe rộng hơn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bộ chọn thứ hai là <code>.print-wrap</code>, hai lớp bóng là <code>0 2px 3px</code> và <code>0 12px 20px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>@supports (filter: drop-shadow(0 1px 1px #000)) {
+  .pass-wrap,
+  .print-wrap {
+    filter:
+      drop-shadow(0 2px 3px var(--shadow-tight))
+      drop-shadow(0 12px 20px var(--shadow-soft));
+  }
+}</code></pre><p>Bộ lọc đọc kênh alpha tổng hợp của phần tử con nên bóng theo sát góc vát lẫn hàng răng ở cả nền sáng lẫn nền tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> gỡ <code>filter</code> khỏi <code>.pass-wrap</code> rồi đặt <code>box-shadow: 0 12px 24px rgba(31, 28, 24, 0.25)</code> lên <code>.pass</code>. Bóng biến mất hoàn toàn vì bị đa giác cắt cụt; xem xong nhớ trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng <code>filter: drop-shadow()</code> cho danh sách dài hoặc cho nó động mỗi khung hình.</strong> Bộ lọc làm nhòe kênh alpha ngoài màn hình nên nặng công vẽ lại hơn <code>box-shadow</code>. Hãy giữ nó tĩnh cho vài khối có hình cắt, còn danh sách thẻ thường thì dùng <code>box-shadow</code> hoặc viền mảnh.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng: kéo thử, tìm lỗi và tự chấm</span><span class="lc-sub">Kéo sáu thông số cắt hình và so mã trực tiếp.</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-3-4-hinh-khoi.html?lang=vi">Mở mô phỏng</a>
+</div>
+<p>Giờ mở ba dự đoán đầu bài ra so nhé. Góc vát cắt sâu 16 px trên mỗi cạnh, khung bầu dục đóng chiếm 44 % ngang và 46 % dọc, còn mỗi răng xé rộng 16 px và cao 8 px.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Góc vát (<code>.pass</code>)</td><td><code>--cut: 16px</code>, 8 đỉnh</td><td>Cố định theo pixel giữ đúng góc 45 độ ở mọi bề rộng.</td></tr>
+    <tr><td>Khung cong (<code>.print-frame</code>)</td><td>Đóng <code>44% 46%</code>, mở <code>72% 72%</code>, 320 ms</td><td>Vượt mốc 70,71 % ở góc và giữ cùng hàm để đổi dạng mượt.</td></tr>
+    <tr><td>Mép mờ (<code>.program-fade</code>)</td><td>Rõ tới 78 %, tan ở 100 %</td><td>Giữ chữ rõ và gợi ý cuộn ngang trên cả hai nền.</td></tr>
+    <tr><td>Mép xé (<code>.print-card</code>)</td><td>16 × 8 px, gối 1 px, đệm 32 px</td><td>Chống đường nứt ở màn hình lẻ và giữ nút thoáng 24 px.</td></tr>
+    <tr><td>Bóng cắt (<code>.pass-wrap</code>, <code>.print-wrap</code>)</td><td>Lớp sát mép lệch 2 px và nhòe 3 px, lớp tán lệch 12 px và nhòe 20 px.</td><td>Ôm sát hình cắt mà giữ tĩnh để nhẹ công vẽ lại.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Cạnh vát góc 45 độ khi cắt 16 px: dài 22,63 px, tạo tám đỉnh đều ở mọi bề rộng.
+Bán kính bầu dục tối thiểu để mở hết bốn góc hộp vuông: 70,71 %, bản mẫu dùng 72 % nên góc mở trọn.
+Khoảng hở từ đáy nút tới rãnh răng xé 8 px (chu kỳ 16 px): 24 px, không chạm chữ.
+Tương phản chữ chính trên giấy sáng: 15,86 lần, chữ phụ: 7,20 lần, màu nhấn: 6,66 lần.
+Tương phản chữ chính trên giấy tối: 13,58 lần, chữ phụ: 7,13 lần, màu nhấn: 6,35 lần.
+Bản xấu để chữ mô tả chỉ đạt 2,20 lần trên nền giấy sáng, thấp hơn ngưỡng đọc rõ 4,5 lần.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, đặt đồng hồ 5 phút tìm đủ 7 lỗi rồi mới mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi trong bản xấu</summary>
+<ol>
+  <li>Cắt đa giác bằng phần trăm lên <code>.pass-art</code> làm góc vát méo và xén hai góc trên của tranh thành hai mảng chéo lệch.</li>
+  <li>Chữ mô tả trong <code>.pass-body</code> chỉ đạt tương phản 2,20 lần và đệm quá hẹp.</li>
+  <li>Dải lịch trình <code>.program-fade</code> cắt cứng ngang chữ, thiếu mặt nạ mờ và không cuộn được.</li>
+  <li>Đặt <code>box-shadow</code> lên <code>.pass</code> và <code>.pass-stub</code> đang bị cắt khiến bóng mất sạch.</li>
+  <li>Khung <code>.print-frame</code> quá chật và đổi từ <code>ellipse()</code> sang <code>polygon()</code> làm hình giật cục.</li>
+  <li>Răng xé sâu với đệm đáy chỉ 6 px làm mặt nạ gặm mất cạnh dưới nút bấm.</li>
+  <li>Bóng <code>drop-shadow()</code> trên <code>.print-wrap</code> quá đậm làm giấy trông như nhựa nổi nặng nề.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán mã tự gõ vào mục Tự chấm ở <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi.html?lang=vi#tu-cham">trang mô phỏng</a> để đo 7 tiêu chí và chồng hình với mẫu. Sau cùng hãy mở <a href="/tai-lieu/ttg/ttg-3-4-hinh-khoi/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI)</strong></p>
+<p>Đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt trọn 7 tiêu chí, giữ lại tám lớp <code>.pass-wrap</code>, <code>.pass</code>, <code>.pass-desc</code>, <code>.program-fade</code>, <code>.program-list</code>, <code>.print-wrap</code>, <code>.print-card</code> và <code>.print-frame</code>.</p>
+<ul>
+  <li>Góc vát trên <code>.pass</code>: đổi độ sâu tuỳ thích, miễn còn từ 6 đỉnh dùng <code>px</code> hoặc <code>calc()</code> và không dùng phần trăm lẻ.</li>
+  <li>Khung cong trên <code>.print-frame</code>: đổi sang <code>circle()</code> hoặc vòm <code>inset()</code> có <code>round</code>, giữ cùng hàm ở <code>.is-open</code> và thời lượng 120–600 ms.</li>
+  <li>Mép đáy trên <code>.print-card</code>: đổi sang mép tem tròn bằng <code>radial-gradient()</code> lặp ngang và giữ <code>padding-bottom</code> từ 24 px.</li>
+  <li>Màu và bóng: tự chọn màu giấy miễn chữ mô tả đạt tương phản 4,5 lần và độ đục bóng không quá 0,50.</li>
+</ul>
+<p><strong>Đạt khi:</strong> bản của bạn có chủ đề riêng, đẹp ở cả hai nền, không tràn ở 390 px và đạt đủ 7 tiêu chí.</p>
+</div>
+<p>Xong việc, bạn ghi <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Bạn đã chọn đổi chi tiết nào?</li>
+  <li>Vì sao bạn thấy hợp theo mắt mình?</li>
+  <li>Bạn đã thử phương án nào rồi bỏ?</li>
+</ol>
+<p>Ví dụ: 1. Mình đổi răng nhọn sang mép tem tròn <code>radial-gradient()</code> rộng 18 px và thu góc vát về 12 px cho vé phim. 2. Mép tem hợp giấy ngà hơn, còn góc 12 px giữ thoáng ở 390 px. 3. Mình bỏ khung mở hình thoi vì che dấu triện, đổi sang vòm <code>inset()</code>.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn phải bọc thêm thẻ để dùng <code>filter: drop-shadow()</code> thay vì đặt <code>box-shadow</code> trực tiếp trên thẻ đã cắt, và đánh đổi là gì?"</p>
+<p><strong>Trả lời mẫu trong 30 giây:</strong> "Cả <code>clip-path</code> và <code>mask-image</code> đều cắt mất <code>box-shadow</code> của chính phần tử đó. Mình đặt <code>filter: drop-shadow()</code> lên lớp bọc ngoài kèm <code>@supports</code> để bóng bám góc vát và hàng răng, giữ tĩnh cho hai khối chính. Nếu sau này có danh sách dài, mình sẽ cân nhắc <code>box-shadow</code> hoặc viền mảnh; mình chưa đo chi phí vẽ."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Both <code>clip-path</code> and <code>mask-image</code> clip an element's <code>box-shadow</code>, so I place a static <code>filter: drop-shadow()</code> on an outer wrapper behind <code>@supports</code>. For a long list later, I would consider <code>box-shadow</code> or a thin border; I have not measured paint cost yet."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">clip-path</span><span class="v">Đường cắt hình học giấu phần ngoài biên mà không đổi bố cục.</span></div>
+  <div class="kv"><span class="k">polygon()</span><span class="v">Hàm cắt đa giác nối các cặp toạ độ x y quanh phần tử.</span></div>
+  <div class="kv"><span class="k">ellipse()</span><span class="v">Hàm cắt khung bầu dục theo hai bán kính và tâm.</span></div>
+  <div class="kv"><span class="k">mask-image</span><span class="v">Mặt nạ dùng độ đục alpha để làm mờ hoặc khoét mép.</span></div>
+  <div class="kv"><span class="k">drop-shadow()</span><span class="v">Bộ lọc đổ bóng bám theo đường viền hiển thị thật của phần tử con.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Dùng <code>clip-path: polygon()</code> kèm <code>calc()</code> để giữ góc vát đều, và giữ cùng hàm hình học khi đổi dạng.</li>
+  <li>Dùng <code>mask-image</code> cho mép mờ hoặc mép xé lặp ngang, nhớ mặt nạ CSS đọc độ đục alpha.</li>
+  <li>Đặt <code>filter: drop-shadow()</code> tĩnh trên lớp bọc ngoài kèm dự phòng ngoài <code>@supports</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: clip-path (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về cắt đa giác, đường cong và đổi dạng.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: mask-image (developer.mozilla.org)</span><span class="lc-sub">Hướng dẫn ghép lớp mặt nạ, định cỡ và lặp mép cắt.</span></span>
+</a>

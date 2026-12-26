@@ -22,6 +22,7 @@ import ch8Extra from './fer202/ch8.mjs';
 import ch9Extra from './fer202/ch9.mjs';
 import ch10Extra from './fer202/ch10.mjs';
 import ch11Extra from './fer202/ch11.mjs';
+import noiSpring from './fer202/noiSpring.mjs';
 import ch12Extra from './fer202/ch12.mjs';
 import advExtra from './fer202/chAdv.mjs';
 import onThiPe from './fer202/onThiPe.mjs';
@@ -2604,6 +2605,8 @@ axios.interceptors.request.<span class="tok-function">use</span>(config =&gt; {
         },
         ...ch11Extra,
         ...(labThem.ch11 ?? []),
+        /* 11.6 — cầu nối sang API Spring Boot thật + quiz: ./fer202/noiSpring.mjs */
+        ...noiSpring,
         ...(mocBai.ch11 ?? []),
         {
           title: 'Chapter 11 Quiz|||Quiz chương 11',

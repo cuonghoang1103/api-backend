@@ -10,6 +10,7 @@
 // 📑 Bài học theo từng slide, 🧪 bài thực hành chương và quiz viết lại/mới nằm trong ./pro192/*.mjs
 // (SINH bởi flm-nguon/PRO192/gen/gen.mjs — sửa nguồn ở đó rồi chạy lại, đừng sửa tay các module).
 import sec0 from './pro192/sec0.mjs';
+import khoiDong, { themChiDuong } from './pro192/khoi-dong.mjs';
 import ch1 from './pro192/ch1.mjs';
 import ch2 from './pro192/ch2.mjs';
 import ch3 from './pro192/ch3.mjs';
@@ -136,7 +137,10 @@ export default {
       description: 'Đọc trước tiên: môn học là gì, học ra sao, điều kiện qua môn, lộ trình và công cụ.',
       lessons: [
         /* 🧭 Bài nền tảng bổ sung — ./pro192/sec0.mjs */
-        ...sec0.extrasStart,
+        /* + nhánh JDK 21 + VS Code (ngay sau bài cài) và "Java từ số 0" (cuối nhóm) — ./pro192/khoi-dong.mjs */
+        ...sec0.extrasStart.flatMap((b) => (b.slug === 'pro192-cai-moi-truong' ? [themChiDuong(b), khoiDong.nhanhSpring] : [b])),
+        khoiDong.tuSo0,
+        khoiDong.tuSo0Quiz,
         /* 📑 Học theo từng slide (pro2 1–1) — ./pro192/sec0.mjs */
         ...sec0.slides,
         {
@@ -466,7 +470,7 @@ export default {
 </div>
 `,
         },
-        {
+        themChiDuong({
           title: '1.2 — Java syntax essentials (from C to Java)|||1.2 — Cú pháp Java cốt lõi (từ C sang Java)',
           slug: 'pro192-1-2-cu-phap-java',
           type: 'VIDEO',
@@ -563,7 +567,7 @@ export default {
 </a>
 </div>
 `,
-        },
+        }),
         /* 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt — ./pro192/ch1.mjs */
         ch1.practice,
         /* 🏗️ LAB CT Library (chuẩn LAB211) — ./pro192/ch1.mjs */

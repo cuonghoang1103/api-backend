@@ -1545,7 +1545,7 @@ CHẶN  chạy chương trình khác (ERR_ACCESS_DENIED)</div>
 </ul>
 
 <h3>Layer 4: an app that cannot do harm</h3>
-<p>A real accident, on the project behind this site. An agent was taking screenshots of the app on a development machine. The machine's <code>.env</code> held a <strong>real</strong> key of the email provider. The screens really sent a PDF report to an address on a real school's domain, and dozens of messages to invented addresses bounced back.</p>
+<p>A real accident, on a web project. An agent was taking screenshots of the app on a development machine. The machine's <code>.env</code> held a <strong>real</strong> key of the email provider. The screens really sent a report to an outside address, and dozens of messages to invented addresses bounced back.</p>
 <p>No command in that run was dangerous. It was only "open the app and press the button". Rules, hooks and sandbox would all have let it through. The fault was in the app: <strong>on a development machine, sending for real was the default.</strong></p>
 <p>The fix reverses the default. Everywhere except production, mail is written to a file. The same idea for the lab, <code>src/gui-thu.mjs</code>:</p>
 <pre><code class="language-javascript">import { mkdirSync, writeFileSync } from 'node:fs';
@@ -1806,7 +1806,7 @@ CHẶN  chạy chương trình khác (ERR_ACCESS_DENIED)</div>
 </ul>
 
 <h3>Lớp 4: ứng dụng không gây hại được</h3>
-<p>Một sự cố thật, ở chính dự án đứng sau web này. Một agent đang chụp ảnh màn hình ứng dụng trên máy lập trình. Tệp <code>.env</code> của máy đó giữ khóa <strong>thật</strong> của nhà cung cấp email. Các màn hình được mở đã gửi đi thật một báo cáo PDF tới một địa chỉ ở tên miền thật của một trường, và hàng chục thư gửi tới địa chỉ bịa bị trả về.</p>
+<p>Một sự cố thật, ở một dự án web. Một agent đang chụp ảnh màn hình ứng dụng trên máy lập trình. Tệp <code>.env</code> của máy đó giữ khóa <strong>thật</strong> của nhà cung cấp email. Các màn hình được mở đã gửi đi thật một báo cáo tới một địa chỉ bên ngoài, và hàng chục thư gửi tới địa chỉ bịa bị trả về.</p>
 <p>Không lệnh nào trong lượt chạy đó là nguy hiểm. Nó chỉ là "mở ứng dụng và bấm nút". Luật, hook và hộp cát đều sẽ cho qua. Lỗi nằm ở ứng dụng: <strong>trên máy lập trình, gửi thật lại là mặc định.</strong></p>
 <p>Cách sửa là đảo ngược mặc định. Ở mọi nơi ngoài production, thư được ghi ra tệp. Cùng ý tưởng đó cho bản lab, <code>src/gui-thu.mjs</code>:</p>
 <pre><code class="language-javascript">import { mkdirSync, writeFileSync } from 'node:fs';

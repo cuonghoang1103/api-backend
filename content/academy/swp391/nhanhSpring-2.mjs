@@ -175,6 +175,7 @@ ${bash(`
 npm create vite@latest frontend -- --template react
 cd frontend
 npm install`)}
+<p class="ghi-chu">${t('This create command was not run for this lesson, so your file list may differ a little. The front end below was run with Vite 8.3.4 from files we wrote by hand.', 'Bài này chưa chạy lệnh tạo dự án ở trên, nên danh sách tệp của bạn có thể khác đôi chút. Phần giao diện bên dưới đã chạy bằng Vite 8.3.4 từ các tệp tự viết tay.')}</p>
 <p>${t('The template installs the newest React. The sample of this lesson ran on React 18.3.1, the version used in FER202. If your team wants the same: <code>npm install react@18.3.1 react-dom@18.3.1</code>.', 'Mẫu này cài React mới nhất. Dự án mẫu của bài chạy trên React 18.3.1, phiên bản dùng ở FER202. Nếu nhóm muốn giống: <code>npm install react@18.3.1 react-dom@18.3.1</code>.')}</p>
 <p><code>frontend/vite.config.js</code>:</p>
 ${js(MA['frontend/vite.config.js'])}

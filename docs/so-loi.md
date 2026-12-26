@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 26/12/2026 — Web khoá học — đề PE PostgreSQL có hàm mẫu chép ra là lỗi cú pháp (DOLLAR2612)
+- **Triệu chứng:** bài `postgresql-pe2-chua-tron-de`, mục "BẪY Q9: AFTER": chép khối SQL vào psql thì báo `syntax error at or near "$"`.
+- **Nguyên nhân:** thân hàm mất một dấu `$` mỗi đầu (`AS $ … $;` thay vì `AS $$ … $$;`). Nhiều khả năng do `String.replace` của JavaScript: trong chuỗi thay thế, `$$` nghĩa là một dấu `$`.
+- **Cách sửa (commit cùng mục này):** trả lại `$$`, chạy lại trên PostgreSQL 18.4, kết quả khớp phần đã ghi trong bài. Quét 70 khối có hàm của cả khoá, không còn khối nào thiếu.
+- **Ảnh hưởng:** một khối trong một bài.
+- **Bài học:** ghép mã SQL bằng `replace` thì truyền hàm `() => chuoi` thay vì truyền chuỗi; và chạy lại khối mã SAU khi ghép vào bài, không chỉ trước đó.
+
 ### 26/12/2026 — Web khoá học — bài "Bộ công cụ" có video mà trang ghi thiếu (THIEUGIAY2612)
 - **Triệu chứng:** Java Core ghi 68/69 video, PostgreSQL 86/87…; video vẫn mở được.
 - **Nguyên nhân:** bộ đo thời lượng chỉ đọc `content/course-videos/*.mjs`. Video Bộ công cụ khai ở `content/bo-cong-cu/video.json` nên không bao giờ được đo, bài mang 0 giây. Phép kiểm "chưa đo" cũng dùng đúng danh sách thiếu đó nên luôn báo đủ.

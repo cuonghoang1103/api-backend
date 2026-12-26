@@ -178,7 +178,7 @@ const BAY = {
    "out": "ERROR:  column reference \"qty\" is ambiguous at character 99"
   },
   "BẪY Q9: AFTER": {
-   "sql": "BEGIN;\nCREATE FUNCTION trim_after() RETURNS trigger LANGUAGE plpgsql AS $ BEGIN NEW.body := nullif(btrim(NEW.body), ''); RETURN NEW; END; $;\nCREATE TRIGGER trim_after AFTER INSERT ON review FOR EACH ROW EXECUTE FUNCTION trim_after();\nINSERT INTO review (product_id, customer_id, rating, body) VALUES (41, 7, 3, '   ');\nSELECT body IS NULL AS no_body, length(body) FROM review WHERE customer_id = 7 AND product_id = 41;\nROLLBACK;",
+   "sql": "BEGIN;\nCREATE FUNCTION trim_after() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.body := nullif(btrim(NEW.body), ''); RETURN NEW; END; $$;\nCREATE TRIGGER trim_after AFTER INSERT ON review FOR EACH ROW EXECUTE FUNCTION trim_after();\nINSERT INTO review (product_id, customer_id, rating, body) VALUES (41, 7, 3, '   ');\nSELECT body IS NULL AS no_body, length(body) FROM review WHERE customer_id = 7 AND product_id = 41;\nROLLBACK;",
    "out": " no_body | length \n---------+--------\n f       |      3\n(1 row)"
   },
   "BẪY Q9: kiểm": {

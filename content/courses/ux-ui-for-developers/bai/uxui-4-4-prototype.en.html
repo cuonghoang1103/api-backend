@@ -69,7 +69,7 @@ const detail = [{ path: 'RoomCard_copy/Cover', w: 360, h: 210, radius: 0 }, { pa
 
 <h3>4. Timing, easing, and translating motion to real CSS</h3>
 <p>Keep UI transitions at 150 to 300 ms. Toggles need 150 ms. Drawers fit 200 to 250 ms. Modals and overlays work best at 200 to 300 ms. Going past 400 ms feels laggy. On a standard 60 Hz screen, 220 ms takes just over 13 frames, while 650 ms stretches to 39 frames.</p>
-<p>An easing curve works like a bus arriving at and leaving a stop. Use <strong>ease-out</strong> on entry to brake gently, <strong>ease-in</strong> on exit to accelerate out, and skip <code>linear</code> for panels because constant speed ends abruptly. See <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Handmade Interfaces 5.7</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">12.2</a>.</p>
+<p>An easing curve works like a bus arriving at and leaving a stop. Use <strong>ease-out</strong> on entry to brake gently, <strong>ease-in</strong> on exit to accelerate out, and skip <code>linear</code> for panels because constant speed ends abruptly. For the syntax, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>. The Handmade Interfaces course, still being written, goes deeper into motion.</p>
 
 <p>In CSS, animate <code>transform</code> and <code>opacity</code> instead of layout, and honor reduced motion (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>):</p>
 <pre><code class="language-css">/* Before: slow 650 ms linear, animates layout */

@@ -70,7 +70,7 @@ const detail = [{ path: 'RoomCard_copy/Cover', w: 360, h: 210, radius: 0 }, { pa
 
 <h3>4. Thời lượng, đường cong và chuyển hoạt ảnh sang CSS thật</h3>
 <p>Chuyển cảnh UI hợp khoảng 150 đến 300 ms: nút gạt 150 ms, ngăn kéo 200 đến 250 ms, hộp thoại và lớp phủ 200 đến 300 ms, quá 400 ms gây ì. Trên màn 60 Hz phổ thông, 220 ms chạy hơn 13 khung, còn 650 ms mất 39 khung.</p>
-<p>Đường cong gia tốc (easing curve) như xe buýt vào rồi rời bến: dùng <strong>ease-out</strong> lúc vào để hãm êm, <strong>ease-in</strong> lúc ra để tăng tốc thoát, tránh <code>linear</code> cho bảng trượt vì đều tốc sẽ dừng khựng. Xem thêm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Tự tay làm giao diện 5.7</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">12.2</a>.</p>
+<p>Đường cong gia tốc (easing curve) như xe buýt vào rồi rời bến: dùng <strong>ease-out</strong> lúc vào để hãm êm, <strong>ease-in</strong> lúc ra để tăng tốc thoát, tránh <code>linear</code> cho bảng trượt vì đều tốc sẽ dừng khựng. Cú pháp xem ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>. Khoá Tự tay làm giao diện, hiện đang soạn, đi sâu hơn về chuyển động.</p>
 
 <p>Sang CSS thật, chỉ tạo chuyển động trên <code>transform</code> và <code>opacity</code> thay vì thuộc tính dàn trang, và tôn trọng tuỳ chọn giảm chuyển động (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>):</p>
 <pre><code class="language-css">/* Trước: chậm 650 ms linear, động thuộc tính dàn trang */

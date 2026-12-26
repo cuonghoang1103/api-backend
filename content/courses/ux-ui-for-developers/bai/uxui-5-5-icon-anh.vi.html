@@ -51,14 +51,14 @@
 <li><strong>150–250 ms:</strong> menu thả xuống, tooltip, thanh tab và mục đóng mở.</li>
 <li><strong>200–300 ms:</strong> modal và drawer mở vào. Đóng nhanh hơn 20–30% (ví dụ mở 220 ms, đóng 160 ms). Quá 350–400 ms sẽ thấy chậm.</li>
 </ul>
-<p>Ngăn trượt mở ra giống xe phanh êm vào chỗ đỗ: lao nhanh rồi hãm dần để mắt thấy ngay điểm dừng. Lúc đóng giống xe rời bến, nhích nhẹ rồi vọt nhanh khỏi tầm mắt. Dùng đường cong giảm tốc Material <code>cubic-bezier(0, 0, 0.2, 1)</code> lúc mở và tăng tốc <code>cubic-bezier(0.4, 0, 1, 1)</code> lúc đóng. Viết rõ <code>cubic-bezier(...)</code> vì <code>ease-out</code> (0, 0, 0.58, 1) và <code>ease-in</code> (0.42, 0, 1, 1) thoai thoải hơn: trong 25% thời gian đầu, đường cong giảm tốc đi 58% quãng đường, còn <code>ease-out</code> chỉ đi 38%. Giữ <code>linear</code> cho vòng xoay. Với chuyển động vị trí hay kích thước, chỉ dùng <code>transform</code> và <code>opacity</code> (đổi màu ngắn khi hover vẫn được, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">15.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Tự tay làm giao diện 5.7</a>).</p>
+<p>Ngăn trượt mở ra giống xe phanh êm vào chỗ đỗ: lao nhanh rồi hãm dần để mắt thấy ngay điểm dừng. Lúc đóng giống xe rời bến, nhích nhẹ rồi vọt nhanh khỏi tầm mắt. Dùng đường cong giảm tốc Material <code>cubic-bezier(0, 0, 0.2, 1)</code> lúc mở và tăng tốc <code>cubic-bezier(0.4, 0, 1, 1)</code> lúc đóng. Viết rõ <code>cubic-bezier(...)</code> vì <code>ease-out</code> (0, 0, 0.58, 1) và <code>ease-in</code> (0.42, 0, 1, 1) thoai thoải hơn: trong 25% thời gian đầu, đường cong giảm tốc đi 58% quãng đường, còn <code>ease-out</code> chỉ đi 38%. Giữ <code>linear</code> cho vòng xoay. Với chuyển động vị trí hay kích thước, chỉ dùng <code>transform</code> và <code>opacity</code> (đổi màu ngắn khi hover vẫn được, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">15.1</a>).</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Thao tác</span><span class="lz-d">Bấm chuột, chạm hoặc nhấn phím.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Vào nhanh</span><span class="lz-d"><code>cubic-bezier(0, 0, 0.2, 1)</code> đi 58% quãng đường trong 25% thời gian đầu.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Chỉ GPU</span><span class="lz-d">Phản hồi nhỏ chạy 100–150 ms, ngăn lớn chạy 150–300 ms, và chỉ chuyển động <code>transform</code>/<code>opacity</code>.</span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Giảm động</span><span class="lz-d">Bỏ trượt hay phóng, giữ đổi ngay hoặc mờ dần 100 ms.</span></div>
 </div>
-<p><strong>Tôn trọng <code>prefers-reduced-motion</code>:</strong> media feature CSS này đọc cài đặt giảm chuyển động của hệ điều hành. Trượt và phóng to có thể làm người rối loạn tiền đình chóng mặt (WCAG 2.2 SC 2.3.3), nên đổi dịch chuyển không gian sang mờ dần 100 ms để trạng thái vẫn rõ (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Tự tay làm giao diện 5.6</a>).</p>
+<p><strong>Tôn trọng <code>prefers-reduced-motion</code>:</strong> media feature CSS này đọc cài đặt giảm chuyển động của hệ điều hành. Trượt và phóng to có thể làm người rối loạn tiền đình chóng mặt (WCAG 2.2 SC 2.3.3), nên đổi dịch chuyển không gian sang mờ dần 100 ms để trạng thái vẫn rõ (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>).</p>
 <pre><code class="language-css">/* Trước: chậm, động cả layout, bỏ qua cài đặt */
 .drawer-bad { transition: all 0.7s linear; }
 
@@ -238,7 +238,4 @@ Bỏ dịch chuyển không gian như trượt, phóng to hay cuộn lệch lớ
 <span class="lc-ico">🔗</span>
 <span class="lc-body"><span class="lc-title">Web Foundations 12.2: Chuyển cảnh và hoạt hình</span><span class="lc-sub">Vì sao transform và opacity chạy mượt trên lớp ghép</span></span>
 </a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">
-<span class="lc-ico">🔗</span>
-<span class="lc-body"><span class="lc-title">Tự tay làm giao diện 5.7: Chuyển động có nghĩa (chuyên sâu)</span><span class="lc-sub">Thứ tự xuất hiện, đường cong lò xo và bảng token chuyển động</span></span>
-</a>
+<p>Khoá Tự tay làm giao diện, hiện đang soạn, sẽ đi sâu vào thứ tự xuất hiện, đường cong lò xo và bảng token chuyển động.</p>

@@ -51,14 +51,14 @@
 <li><strong>150–250 ms:</strong> dropdowns, tooltips, tab indicators and accordions.</li>
 <li><strong>200–300 ms:</strong> modals and drawers entering. Exit 20–30% faster (e.g. 220 ms in, 160 ms out). Above 350–400 ms feels sluggish.</li>
 </ul>
-<p>An opening drawer feels like a car braking into a bay: fast in, then slowing so your eye sees its stop. Closing feels like pulling away, starting gently and speeding out of sight. Use Material decelerate <code>cubic-bezier(0, 0, 0.2, 1)</code> in and accelerate <code>cubic-bezier(0.4, 0, 1, 1)</code> out. Write <code>cubic-bezier(...)</code> explicitly because <code>ease-out</code> (<code>0, 0, 0.58, 1</code>) and <code>ease-in</code> (<code>0.42, 0, 1, 1</code>) are gentler: in the first 25% of time, decelerate covers 58% of travel versus 38% for <code>ease-out</code>. Keep <code>linear</code> for spinners, and animate only <code>transform</code> and <code>opacity</code> for position/size motion (short hover colour is fine, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">15.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Handmade Interfaces 5.7</a>).</p>
+<p>An opening drawer feels like a car braking into a bay: fast in, then slowing so your eye sees its stop. Closing feels like pulling away, starting gently and speeding out of sight. Use Material decelerate <code>cubic-bezier(0, 0, 0.2, 1)</code> in and accelerate <code>cubic-bezier(0.4, 0, 1, 1)</code> out. Write <code>cubic-bezier(...)</code> explicitly because <code>ease-out</code> (<code>0, 0, 0.58, 1</code>) and <code>ease-in</code> (<code>0.42, 0, 1, 1</code>) are gentler: in the first 25% of time, decelerate covers 58% of travel versus 38% for <code>ease-out</code>. Keep <code>linear</code> for spinners, and animate only <code>transform</code> and <code>opacity</code> for position/size motion (short hover colour is fine, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">15.1</a>).</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Action</span><span class="lz-d">Click, tap or keypress.</span></div>
 <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Fast start</span><span class="lz-d"><code>cubic-bezier(0, 0, 0.2, 1)</code> covers 58% of travel in the first 25% of time.</span></div>
 <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">GPU only</span><span class="lz-d">Run small feedback in 100–150 ms and panels in 150–300 ms, animating only <code>transform</code>/<code>opacity</code>.</span></div>
 <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Reduce mode</span><span class="lz-d">Drop slide/zoom, keep instant swap or 100 ms fade.</span></div>
 </div>
-<p><strong>Respect <code>prefers-reduced-motion</code>:</strong> this CSS media feature reads the OS reduced-motion setting. Sliding and zooming can cause dizziness for users with vestibular disorders (WCAG 2.2 SC 2.3.3), so swap spatial travel for a 100 ms fade so state stays clear (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Handmade Interfaces 5.6</a>).</p>
+<p><strong>Respect <code>prefers-reduced-motion</code>:</strong> this CSS media feature reads the OS reduced-motion setting. Sliding and zooming can cause dizziness for users with vestibular disorders (WCAG 2.2 SC 2.3.3), so swap spatial travel for a 100 ms fade so state stays clear (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind 9.5</a>).</p>
 <pre><code class="language-css">/* Before: slow, animates layout, ignores setting */
 .drawer-bad { transition: all 0.7s linear; }
 
@@ -238,7 +238,4 @@ Drop spatial travel (slides, zooms, parallax) rather than feedback. Keep focus r
 <span class="lc-ico">🔗</span>
 <span class="lc-body"><span class="lc-title">Web Foundations 12.2: Transitions and animations</span><span class="lc-sub">Why transform and opacity animate cleanly on the compositor</span></span>
 </a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">
-<span class="lc-ico">🔗</span>
-<span class="lc-body"><span class="lc-title">Handmade Interfaces 5.7: Meaningful motion in depth</span><span class="lc-sub">Choreography, spring curves and motion tokens</span></span>
-</a>
+<p>The Handmade Interfaces course, still being written, will cover choreography, spring curves and motion tokens in depth.</p>

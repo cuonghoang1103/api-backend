@@ -16,6 +16,7 @@
  * (javac/java 21, Maven 3.9.11 + JUnit 5.12.2 + JaCoCo 0.8.13).
  */
 import { walk, walkHead, books, bi } from './_slides.mjs';
+import { JUNIT_CANH_NHAU } from './boSung.mjs';
 
 const D = 'swt6';
 
@@ -2459,6 +2460,7 @@ Luôn đọc số test đã chạy, đừng chỉ nhìn màu.</div>
 <li><strong>JUnit 6</strong> — phát hành tháng 9/2025 (Java 17+, một số phiên bản chung cho Platform, Jupiter và Vintage); code viết cho JUnit 5 Jupiter chạy được trên nó với vài thay đổi nhỏ.</li>
 </ul>
 <em>Ngoài giáo trình vì CTFL chỉ coi unit test framework và công cụ coverage là các loại công cụ.</em></div>`),
+    JUNIT_CANH_NHAU,
     books([
       ['junit', 'Ch.2 "Exploring core JUnit": §2.1 core annotations, §2.4 assertions PDF 27, §2.8 parameterized tests PDF 38 · Ch.4 "Migrating from JUnit 4 to JUnit 5": Table 4.1 PDF 69, dependencies §4.2 PDF 70, Tables 4.2–4.4 §4.3 PDF 72 · Ch.10 "Running JUnit tests from Maven 3" PDF 193 · §6.1 measuring coverage and §6.5 mutation testing (Ch.6 from PDF 103)', 'Chương 2 "Exploring core JUnit": §2.1 annotation cốt lõi, §2.4 assertion PDF 27, §2.8 test tham số hoá PDF 38 · Chương 4 "Migrating from JUnit 4 to JUnit 5": Bảng 4.1 PDF 69, thư viện §4.2 PDF 70, Bảng 4.2–4.4 §4.3 PDF 72 · Chương 10 "Running JUnit tests from Maven 3" PDF 193 · §6.1 đo coverage và §6.5 mutation testing (Chương 6 từ PDF 103)'],
       ['fst', '§6.1.5 "Tool support for test execution and logging" (unit test frameworks, test harnesses, coverage) — p.177', '§6.1.5 "Tool support for test execution and logging" (unit test framework, test harness, coverage) — trang 177'],

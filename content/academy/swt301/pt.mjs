@@ -6,6 +6,7 @@
  * answer was worked out against the CTFL 2018 syllabus.
  */
 import { bi } from './_slides.mjs';
+import { FE_CHI_TIET } from './boSung.mjs';
 
 const q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 
@@ -396,6 +397,7 @@ ${EXAM}`,
 <h3>22 đề FE thật trong Phòng thi</h3>
 ${grid(FE_LIST)}
 ${EXAM_VI}`),
+    FE_CHI_TIET,
   ].join('\n'),
 };
 

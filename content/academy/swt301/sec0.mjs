@@ -9,6 +9,7 @@
  * First lesson slug 'swt301-gioi-thieu' is kept so the section is updated in place.
  */
 import { walk, walkHead, bi, BOOKS } from './_slides.mjs';
+import { CACH_HOC } from './boSung.mjs';
 
 const EXP = '/exp-hub/swt301-cai-dat-testing?ref=%2Fcourses%2Fsoftware-testing%2Flearn&reflabel=SWT301';
 const EXPHUB = '/exp-hub?ref=%2Fcourses%2Fsoftware-testing%2Flearn&reflabel=SWT301';
@@ -199,7 +200,7 @@ const L02 = {
 <table>
 <thead><tr><th>Component</th><th>Weight</th><th>What it is</th><th>Prepare with</th></tr></thead>
 <tbody>
-<tr><td>Lab (×4)</td><td>25%</td><td>unit-test framework, static analysis, test design, test plan (CLO2–9)</td><td>Lab 1, Lab 2, Lab 3 sections</td></tr>
+<tr><td>Lab (×4)</td><td>25%</td><td>unit-test framework, static analysis, test design, test plan (CLO2–9)</td><td>Lab 1, Lab 2, Lab 3, Lab 4 sections</td></tr>
 <tr><td>Presentation</td><td>10%</td><td>individual/team presentation (CLO10), ~10 min each</td><td>any chapter topic + a demo</td></tr>
 <tr><td>Progress Test (×3)</td><td>15%</td><td>three mid-course MCQ tests, ~30 min (CLO1–7)</td><td>Progress Test 1–3 + chapter quizzes</td></tr>
 <tr><td>Final — Practical Exam (PE)</td><td>25%</td><td>90 min, <strong>no IDE</strong>, three questions in Excel templates: Q1 code review (3 pts), Q2 unit test design for 100% statement &amp; decision coverage (3 pts), Q3 black-box EP/BVA analysis + 10 test cases + procedures (4 pts); must be ≥ 4.0</td><td>PE section (past papers solved), Ch.3–5, Labs</td></tr>
@@ -233,7 +234,7 @@ const L02 = {
 <table>
 <thead><tr><th>Thành phần</th><th>Trọng số</th><th>Nội dung</th><th>Chuẩn bị bằng</th></tr></thead>
 <tbody>
-<tr><td>Lab (×4)</td><td>25%</td><td>unit test framework, phân tích tĩnh, thiết kế test, test plan (CLO2–9)</td><td>các phần Lab 1, Lab 2, Lab 3</td></tr>
+<tr><td>Lab (×4)</td><td>25%</td><td>unit test framework, phân tích tĩnh, thiết kế test, test plan (CLO2–9)</td><td>các phần Lab 1, Lab 2, Lab 3, Lab 4</td></tr>
 <tr><td>Presentation</td><td>10%</td><td>thuyết trình cá nhân/nhóm (CLO10), ~10 phút mỗi người</td><td>một chủ đề trong các chương + demo</td></tr>
 <tr><td>Progress Test (×3)</td><td>15%</td><td>ba bài trắc nghiệm giữa kỳ, ~30 phút (CLO1–7)</td><td>Progress Test 1–3 + quiz từng chương</td></tr>
 <tr><td>Final — Practical Exam (PE)</td><td>25%</td><td>90 phút, <strong>không dùng IDE</strong>, ba câu làm trên template Excel: Q1 review code (3 điểm), Q2 thiết kế unit test đạt 100% statement &amp; decision coverage (3 điểm), Q3 phân tích EP/BVA + 10 test case + các bước (4 điểm); phải ≥ 4.0</td><td>phần PE (đề cũ có lời giải), Ch.3–5, các Lab</td></tr>
@@ -1068,10 +1069,22 @@ const PLAN = [
   ['6', 'Chapters 5–6 · Lab 2', 'Quiz 5–6 · Progress Test 2 · Lab 2'],
   ['7', 'Chapter 7', 'Quiz 7'],
   ['8', 'Chapter 8 · Lab 3', 'Quiz 8 · Lab 3'],
-  ['9', 'Chapter 9 · Practice project', 'Quiz 9 · Progress Test 3 · Presentation'],
+  ['9', 'Chapter 9 · Lab 4 · Practice project', 'Quiz 9 · Lab 4 · Progress Test 3 · Presentation'],
   ['10', 'PE section · Final Exam lessons', '3 timed PE papers + 3 timed FE papers in the Exam room'],
 ];
-const planRows = PLAN.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const PLAN_VI = [
+  ['1', 'Mục 0 · Chương 1', 'Quiz 1'],
+  ['2', 'Chương 2', 'Quiz 2 · Progress Test 1'],
+  ['3', 'Chương 3 · Lab 1', 'Quiz 3 · nộp Lab 1'],
+  ['4', 'Chương 4 (EP, BVA)', 'luyện dạng câu 3 của PE'],
+  ['5', 'Chương 4 (bảng quyết định, chuyển trạng thái, use case)', 'Quiz 4'],
+  ['6', 'Chương 5–6 · Lab 2', 'Quiz 5–6 · Progress Test 2 · Lab 2'],
+  ['7', 'Chương 7', 'Quiz 7'],
+  ['8', 'Chương 8 · Lab 3', 'Quiz 8 · Lab 3'],
+  ['9', 'Chương 9 · Lab 4 · Dự án thực hành', 'Quiz 9 · Lab 4 · Progress Test 3 · thuyết trình'],
+  ['10', 'Phần PE · các bài Thi cuối kỳ', '3 đề PE và 3 đề FE bấm giờ trong Phòng thi'],
+];
+const hangKeHoach = (ds) => ds.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 const L07 = {
   title: '0.7 — How to study each lesson & a 10-week plan|||0.7 — Cách học từng bài & kế hoạch 10 tuần',
   slug: 'swt301-how-to-study',
@@ -1092,7 +1105,7 @@ const L07 = {
 <h3>A 10-week plan (60 sessions)</h3>
 <table>
 <thead><tr><th>Week</th><th>Study</th><th>Check</th></tr></thead>
-<tbody>${planRows}</tbody>
+<tbody>${hangKeHoach(PLAN)}</tbody>
 </table>
 <div class="callout"><strong>Use the Exam room.</strong> The site's Exam room already holds <strong>22 real FE papers</strong> (SWT301-FE1 … FE24), <strong>22 real PE papers</strong> with AI-marked write-in answers, and <strong>2 Progress Test 3 papers</strong>. Start doing FE papers from week 7 — one every few days, timed.</div>
 <p class="di-toi"><a href="/exam?course=SWT301">📝 Open the Exam room (SWT301) →</a></p>`,
@@ -1110,10 +1123,11 @@ const L07 = {
 <h3>Kế hoạch 10 tuần (60 buổi)</h3>
 <table>
 <thead><tr><th>Tuần</th><th>Học</th><th>Kiểm tra</th></tr></thead>
-<tbody>${planRows}</tbody>
+<tbody>${hangKeHoach(PLAN_VI)}</tbody>
 </table>
 <div class="callout"><strong>Dùng Phòng thi.</strong> Phòng thi của web đã có <strong>22 đề FE thật</strong> (SWT301-FE1 … FE24), <strong>22 đề PE thật</strong> chấm bài viết bằng AI, và <strong>2 đề Progress Test 3</strong>. Bắt đầu làm đề FE từ tuần 7 — vài ngày một đề, bấm giờ.</div>
 <p class="di-toi"><a href="/exam?course=SWT301">📝 Mở Phòng thi (SWT301) →</a></p>`),
+    CACH_HOC,
   ].join('\n'),
 };
 

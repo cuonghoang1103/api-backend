@@ -9,6 +9,7 @@
  * Ảnh bìa: scripts/covers/api-gateway.png (course-cover-offline.mjs, logo simple-icons kong).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './api-gateway/_da-soan.mjs';
 
 export default {
   category: { slug: 'backend', name: 'Backend', icon: 'Server', sortOrder: 1 },
@@ -27,7 +28,7 @@ export default {
     requirements: 'REST API với Node.js hoặc Spring Boot, Docker cơ bản, HTTP và JWT. Nên học trước khoá API Design, Nginx, Authentication và Docker.',
     documentsNote: 'Tài liệu chính: docs.konghq.com (Kong Gateway OSS) • docs.aws.amazon.com/apigateway • cloud.google.com/apigee/docs • microservices.io (API Gateway / BFF pattern) • "Building Microservices" (Sam Newman, 2nd ed.) • "System Design Interview" (Alex Xu) — chương rate limiter.',
   },
-  sections: khung('api-gateway', [
+  sections: daSoan(khung('api-gateway', [
     ['Section 0 — Why a gateway exists', 'Mục 0 — Vì sao cần API Gateway', 'Cổng vào duy nhất của hệ thống: nó giải bài toán gì và khi nào là thừa.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What an API gateway is, in everyday words', 'Bắt đầu tại đây (1/2) — API Gateway là gì bằng lời đời thường', 'Lễ tân toà nhà · Một cửa thay vì mười cửa · Gateway trong cuongthai.com (nginx đang đóng vai gì)'],
       ['bat-dau-khi-nao-can', 'Start here (2/2) — When you need a gateway and when you do not', 'Bắt đầu tại đây (2/2) — Khi nào cần gateway và khi nào không', 'Monolith một service · Nhiều service · Nhiều loại client (web, mobile, đối tác)'],
@@ -85,5 +86,5 @@ export default {
       ['capstone', 'Capstone — A production-grade gateway for the booking app', 'Dự án cuối — Gateway chuẩn production cho ứng dụng đặt lịch', 'Kong + JWT + rate limit Redis + cache + dashboard + canary · Đạt khi'],
       ['quiz', 'Final quiz', 'Bài kiểm tra cuối khoá', '15 câu tổng hợp'],
     ]],
-  ]),
+  ])),
 };

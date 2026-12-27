@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 28/12/2026 — Web khoá học — khoá API Gateway thiếu nhãn "đang soạn" (NHANAPIGW2812)
+- **Triệu chứng:** ghép xong ba chương đầu thì khoá hiện như đã soạn đủ, trong khi chương 3 tới 9 mới có đề cương. Bộ kiểm trước khi đẩy mã báo đỏ.
+- **Nguyên nhân:** nhãn tự tắt khi quá 20% bài đã soạn. Khoá vượt mốc này mà chưa có tên trong `_dang-soan.json`; lúc ghép chỉ chạy kiểm của từng bài, không chạy `khoaDaSoan.khai.test.ts`.
+- **Cách sửa (commit cùng mục này):** thêm `api-gateway` vào `_dang-soan.json`, soạn xong thì xoá.
+- **Ảnh hưởng:** từ bản sáng 28/12 tới lần đưa lên kế tiếp, người học không thấy nhãn đang soạn ở khoá này. Nội dung không sai.
+- **Bài học:** ghép chương vào khoá khung xong phải chạy kiểm nhãn trước khi commit, đừng đợi bước đẩy mã.
+
 ### 27/12/2026 — Bộ kiểm trước khi đẩy — 59 test đỏ oan khi deploy từ worktree phụ (KIEMENV2712)
 - Triệu chứng: web đã chạy bản mới nhưng `deploy-nha.sh` không đẩy GitHub, `npm test` báo 59 lỗi, các bước khác xanh.
 - Nguyên nhân: worktree phụ không có `.env` nên thiếu `JWT_SECRET`, mọi test có ký phiên đăng nhập đều hỏng. Đoán đầu tiên là Redis tắt, bật lên vẫn đúng 59 lỗi.

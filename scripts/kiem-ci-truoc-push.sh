@@ -124,6 +124,8 @@ for p in "$ROOT"/node_modules/@prisma/*; do
     else ln -s "$p" "$WT/node_modules/@prisma/$(basename "$p")"; fi
 done
 [ -f "$ROOT/.env" ] && ln -s "$ROOT/.env" "$WT/.env"
+# 27/12/2026: chạy từ một worktree phụ (không có .env) ⇒ 59 test ký JWT đỏ oan. Dùng đúng khoá giả của ci-lint.yml, chỉ cho lượt kiểm này.
+if [ ! -f "$ROOT/.env" ] && [ -z "${JWT_SECRET:-}" ]; then export JWT_SECRET=ci-unit-test-secret-not-for-production-0123456789; canh "  – không có .env ở $ROOT ⇒ dùng JWT_SECRET giả như CI"; fi
 
 if ! (cd "$WT" && ./node_modules/.bin/prisma generate) >"$NHAT_KY" 2>&1; then
     canh "  ✗ prisma generate trong worktree hỏng"

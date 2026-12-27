@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 27/12/2026 — Bộ kiểm trước khi đẩy — 59 test đỏ oan khi deploy từ worktree phụ (KIEMENV2712)
+- Triệu chứng: web đã chạy bản mới nhưng `deploy-nha.sh` không đẩy GitHub, `npm test` báo 59 lỗi, các bước khác xanh.
+- Nguyên nhân: worktree phụ không có `.env` nên thiếu `JWT_SECRET`, mọi test có ký phiên đăng nhập đều hỏng. Đoán đầu tiên là Redis tắt, bật lên vẫn đúng 59 lỗi.
+- Cách sửa (commit cùng mục này): `kiem-ci-truoc-push.sh` không thấy `.env` thì dùng khoá giả y như `ci-lint.yml`, có ghi một dòng báo.
+- Ảnh hưởng: chỉ chậm bước đẩy mã, web không bị gì.
+- Bài học: số lỗi không đổi sau khi sửa nghĩa là sửa sai chỗ; đọc câu lỗi thật trước khi đoán môi trường.
+
 ### 27/12/2026 — Web (trang học) — dòng nhắc video dùng chung bị rơi dấu chấm xuống dòng riêng (NHACVIDEO2712)
 - **Triệu chứng:** tên bài dài thì câu sau bắt đầu bằng dấu chấm ở đầu một dòng mới.
 - **Nguyên nhân:** tên bài là nút bấm nằm giữa câu. Trình duyệt vẽ nút thành một khối, không ngắt theo chữ như đường dẫn thường.

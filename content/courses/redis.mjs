@@ -12,6 +12,8 @@
  *   node scripts/course-depth-audit.mjs   ./content/courses/redis.mjs
  * Seed: node scripts/course-seed.mjs --file ./content/courses/redis.mjs --apply
  */
+import { ganGiang } from './_chung/gan-giang.mjs';
+import { GIANG } from './redis/giang/_index.mjs';
 import s00 from './redis/s00-intro.mjs';
 import s01 from './redis/s01-mo-hinh.mjs';
 import s02 from './redis/s02-khoa-ttl.mjs';
@@ -48,7 +50,7 @@ export default {
     requirements: 'Biết mở terminal và gõ lệnh cơ bản. KHÔNG cần biết Redis trước — Mục 0 dựng lại từ đầu. Biết một ngôn ngữ lập trình ở mức đọc hiểu được (ví dụ dùng JavaScript/Node và redis-cli). Có Docker để chạy Redis trong hai mươi giây (khoá Docker của CuongThai bao phần đó), hoặc cài trực tiếp.',
     documentsNote: 'Tài liệu tham chiếu chính: redis.io/docs (tài liệu chính thức, phần Reference cho từng câu lệnh) • redis.io/docs/latest/commands (tra cứu 240+ câu lệnh kèm độ phức tạp) • antirez.com (blog của tác giả, giải thích các quyết định thiết kế) • github.com/redis/redis (mã nguồn, đọc được hơn bạn nghĩ). Phần thực hành đi kèm: track "Redis" trên Code Lab.',
   },
-  sections: themLab([
+  sections: ganGiang(themLab([
     s00,
     s01,
     s02,
@@ -62,5 +64,5 @@ export default {
     s10,
     s11,
     s12,
-  ]),
+  ]), { tt: 'rds', slug: 'rd', giang: GIANG, khac: { 'rds-00-8': 'rd-0-0-start-here-1', 'rds-00-9': 'rd-0-0-start-here-2' } }),
 };

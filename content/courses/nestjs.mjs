@@ -11,6 +11,8 @@
  * Jest dạy trên dự án Nest 11 CommonJS (dạng hay gặp ở công ty) — xem _KE-HOACH.md §4.
  * Khi soạn một chương: thay phần tử trong `sections` bằng tệp chương thật nestjs/sNN-*.mjs, GIỮ NGUYÊN slug bài và title chương.
  */
+import { ganGiang } from './_chung/gan-giang.mjs';
+import { GIANG } from './nestjs/giang/_index.mjs';
 import { khung } from './_chung/khung.mjs';
 import { ghep } from './nestjs/_chung.mjs';
 import s00 from './nestjs/s00-bat-dau.mjs';
@@ -48,7 +50,7 @@ export default veKhoa({
     requirements: 'Đã viết được API Express cơ bản bằng JavaScript/TypeScript (khoá Node.js chương 1–8 hoặc tương đương); biết class, interface, generic TypeScript cơ bản; biết SQL nhập môn. Biết Spring Boot là lợi thế (có bảng so sánh) nhưng không bắt buộc.',
     documentsNote: 'Tài liệu chính: docs.nestjs.com (Overview, Fundamentals, Techniques, Security, Recipes) • NestJS v12.0.0 release notes (github.com/nestjs/nest/releases) • Nest courses (courses.nestjs.com) • class-validator/class-transformer README • Prisma Docs — NestJS guide • TypeORM docs • @nestjs/swagger, @nestjs/bullmq, @nestjs/websockets docs • Socket.IO docs • BullMQ docs • OWASP API Security Top 10 (2023) • Spring Framework Reference — The IoC Container (để so sánh).',
   },
-  sections: khung('nst', [
+  sections: ganGiang(khung('nst', [
     ['Section 0 — Why NestJS', 'Mục 0 — Vì sao học NestJS', 'NestJS là gì, khác Express và Spring Boot chỗ nào, học xong làm được gì; dựng môi trường Nest 12 chạy thật và chọn đề tài dự án.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What NestJS is, where it came from, and what this course gives you', 'Bắt đầu tại đây (1/2) — NestJS là gì, từ đâu ra, và khoá này cho bạn điều gì', 'Nest là gì: khung có cấu trúc chạy trên Express/Fastify · Lịch sử: Kamil Myśliwiec, 2017, cảm hứng Angular, tới Nest 12 (08/2026) · Khác Express, Fastify, Hono, Spring Boot · Nền cần trước · Học xong làm gì, tin tuyển dụng · Công ty lớn dùng thật (nestjs.com) · Học kèm khoá nào'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — Express without structure, and how to learn this course', 'Bắt đầu tại đây (2/2) — Express không khuôn khổ lớn lên thành gì, và cách học khoá này', 'Tình huống minh hoạ: đồ án Express một tệp 2.000 dòng · Sự cố thật: GitHub 04/03/2012 (mass assignment) · CVE-2025-54782 (devtools của Nest, 2025) · Cấu trúc không tự làm an toàn — vì sao vẫn phải hiểu bên dưới · Lộ trình tối thiểu/đầy đủ, nhịp học'],
@@ -169,5 +171,5 @@ export default veKhoa({
       ['phong-van', 'NestJS interview questions (with model answers)', 'Câu hỏi phỏng vấn NestJS (kèm gợi ý trả lời)', 'DI là gì, Nest khác Express · Vòng đời request · Guard vs middleware vs interceptor · Request scope · Test e2e · Câu so với Spring'],
       ['tong-ket', 'Final quiz and checklist', 'Kiểm tra tổng kết và checklist', '20 câu trộn cả khoá · Checklist trước khi đẩy một API Nest lên production'],
     ]],
-  ]).map((sec, i) => (DA_SOAN[i] ? ghep(sec, DA_SOAN[i]) : sec)),
+  ]).map((sec, i) => (DA_SOAN[i] ? ghep(sec, DA_SOAN[i]) : sec)), { tt: 'nst', slug: 'nst', giang: GIANG }),
 });

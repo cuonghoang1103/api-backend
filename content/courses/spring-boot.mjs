@@ -9,6 +9,8 @@
  * Ch.2 lõi Spring cũ nay là Ch.3, …) ⇒ seeder tạo section mới theo slug bài đầu mới; section khung cũ (sb-1-1-record-var,
  * sb-2-1-ioc-container, …) cần gỡ khi deploy — ghi trong báo cáo agent sb.
  */
+import { ganGiang } from './_chung/gan-giang.mjs';
+import { GIANG } from './spring-boot/giang/_index.mjs';
 import { khung } from './_chung/khung.mjs';
 import s00 from './spring-boot/s00-bat-dau.mjs';
 import s01 from './spring-boot/s01-java-hien-dai-1.mjs';
@@ -267,6 +269,6 @@ export default {
     requirements: 'Biết lập trình hướng đối tượng cơ bản (class, kế thừa, interface) ở bất kỳ ngôn ngữ nào — học xong PRO192 là đủ; Chương 1–2 dựng lại Java hiện đại từ đó. Biết SQL cơ bản. Máy chạy được Docker (cho PostgreSQL) và biết Git cơ bản. Không cần PRJ301 hay khoá Node.js — nếu đã học thì phần REST/auth/test ở đây sẽ quen và có so sánh trực tiếp.',
     documentsNote: 'Tài liệu chính: docs.spring.io/spring-boot/reference • docs.spring.io/spring-framework/reference • docs.spring.io/spring-security/reference • docs.spring.io/spring-data/jpa/reference • documentation.red-gate.com/flyway • java.testcontainers.org • docs.oracle.com/en/java/javase/21.',
   },
-  sections,
+  sections: ganGiang(sections, { tt: 'sb', slug: 'sb', giang: GIANG }),
   duAn,
 };

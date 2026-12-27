@@ -13,6 +13,8 @@
  * Ảnh bìa: CHƯA sinh — điều phối chạy scripts/course-cover.mjs --slug mongodb --icon mongodb --color 47A248
  *   --title "MongoDB" --subtitle "Schema → Sharding" (đường thumbnailUrl dưới đây đặt sẵn theo quy ước).
  */
+import { ganGiang } from './_chung/gan-giang.mjs';
+import { GIANG } from './mongodb/giang/_index.mjs';
 import { khung } from './_chung/khung.mjs';
 // Bài đã soạn chi tiết: mỗi tệp chương xuất { lessons: [...] }; bài nào có ở đây thì THAY bài khung cùng slug
 // (giữ nguyên thứ tự + tiêu đề chương của khung — seeder neo bằng chúng). Bài chưa soạn vẫn hiện "Đang soạn".
@@ -175,6 +177,6 @@ export default {
     requirements: 'Biết dùng terminal và Docker cơ bản; đọc được JavaScript (mongosh là vỏ JavaScript). SQL cơ bản giúp so sánh nhưng không bắt buộc. Chương 8 cần Node.js (Express) hoặc Java (Spring Boot) cơ bản.',
     documentsNote: 'Tài liệu chính: mongodb.com/docs/manual • "MongoDB: The Definitive Guide" 3rd ed. (O’Reilly) • MongoDB University (learn.mongodb.com) • mongoosejs.com/docs • docs.spring.io/spring-data/mongodb • jepsen.io/analyses (MongoDB 3.4, 4.2.6) • "Designing Data-Intensive Applications" (Kleppmann). Tài nguyên tra cứu: Từ điển lệnh database CLI (/tu-dien-lenh/nhom/database) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: ganDuAn(thay(KHUNG, [S00, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11])),
+  sections: ganGiang(ganDuAn(thay(KHUNG, [S00, S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11])), { tt: 'mgo', slug: 'mgo', giang: GIANG }),
   duAn,
 };

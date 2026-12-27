@@ -33,6 +33,7 @@ export function hoiNhanhCho(nc: NguCanhHoi, chu: ChuGiaSu = CHU_GIA_SU.vi): { nh
   const ten = chu.tenSlide(sl.so, sl.tong, sl.bo, sl.ten);
   return [
     { nhan: chu.chipSlide.giang, cau: cauHoiSlide(sl), opts: { nguCanh: nc, cauDaCoNguCanh: true, cacheKey: khoaCacheSlide(sl) } },
+    { nhan: chu.chipSlide.tu, cau: chu.cauTu(ten), opts: { nguCanh: nc, cauDaCoNguCanh: true } },
     { nhan: chu.chipSlide.viDu, cau: chu.cauViDu(ten), opts: { nguCanh: nc, cauDaCoNguCanh: true } },
     { nhan: chu.chipSlide.tomTat, cau: chu.cauTomTat(ten), opts: { nguCanh: nc, cauDaCoNguCanh: true } },
     { nhan: chu.chipSlide.do, cau: chu.cauDo(ten), opts: { nguCanh: nc, cauDaCoNguCanh: true } },

@@ -78,10 +78,11 @@ const vi = {
   guiCauHoi: 'Gửi câu hỏi',
   tenSlide: (so: number, tong: number | undefined, bo: string, ten?: string) =>
     `slide ${so}${tong ? `/${tong}` : ''} của bộ ${bo}${ten ? ` (“${ten}”)` : ''}`,
-  chipSlide: { giang: 'Giảng kỹ slide này', viDu: 'Ví dụ đời thường', tomTat: 'Tóm tắt slide này', do: 'Đố mình 3 câu' },
+  chipSlide: { giang: 'Giảng kỹ slide này', viDu: 'Ví dụ đời thường', tomTat: 'Tóm tắt slide này', do: 'Đố mình 3 câu', tu: 'Từ tiếng Anh trên slide' },
   cauViDu: (ten: string) => `Cho mình một ví dụ đời thường để hiểu ${ten}.`,
   cauTomTat: (ten: string) => `Tóm tắt ${ten} thành 3 ý chính, kèm thuật ngữ cần nhớ.`,
   cauDo: (ten: string) => `Đố mình 3 câu về ${ten} (đáp án để ở cuối, sau dòng "Đáp án").`,
+  cauTu: (ten: string) => `Mình chưa hiểu các từ tiếng Anh trên ${ten}. Lập bảng: từ hoặc cụm từ | nghĩa trong ngữ cảnh này | một câu ví dụ tiếng Anh ngắn kèm dịch. Sau đó nói lại cả slide bằng tiếng Việt thật dễ hiểu.`,
 
   // Tin nhắn
   doanVideo: 'Đoạn video',
@@ -184,10 +185,11 @@ const en: ChuGiaSu = {
   oCauHoi: 'Question for the tutor',
   guiCauHoi: 'Send question',
   tenSlide: (so, tong, bo, ten) => `slide ${so}${tong ? `/${tong}` : ''} of deck ${bo}${ten ? ` (“${ten}”)` : ''}`,
-  chipSlide: { giang: 'Explain this slide', viDu: 'Everyday example', tomTat: 'Summarise this slide', do: 'Quiz me (3 questions)' },
+  chipSlide: { giang: 'Explain this slide', viDu: 'Everyday example', tomTat: 'Summarise this slide', do: 'Quiz me (3 questions)', tu: 'Words on this slide' },
   cauViDu: (ten) => `Give me an everyday example to understand ${ten}.`,
   cauTomTat: (ten) => `Summarise ${ten} in 3 key points, with the terms to remember.`,
   cauDo: (ten) => `Quiz me with 3 questions about ${ten} (answers at the end, after a line "Answers").`,
+  cauTu: (ten) => `I do not understand the words on ${ten}. Make a table: word or phrase | meaning here, in simple English | a short example sentence. Then explain the whole slide in very simple English.`,
 
   doanVideo: 'Video segment',
   boNguCanh: 'Remove this context',

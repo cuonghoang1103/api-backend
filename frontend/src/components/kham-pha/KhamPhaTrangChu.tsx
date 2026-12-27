@@ -6,10 +6,9 @@
  * ════════════════════════════════════════════════════════════════════
  *
  * Làm lại 21/12/2026 theo tinh thần nền tảng video thật (YouTube / Netflix):
- *   • Có video đã ra mắt ⇒ băng quảng bá lớn (billboard) cho video nổi bật, rồi các HÀNG CUỘN NGANG: "Tiếp tục xem",
+ *   • 27/12/2026: menu trái (trang chủ, thư viện, chủ đề) trên màn rộng; khung nổi bật; video sắp ra hiện bằng lưới bìa vẽ sẵn.
+ *   • Có video đã ra mắt ⇒ khung nổi bật cho video đó, rồi các HÀNG CUỘN NGANG: "Tiếp tục xem",
  *     "Mới ra mắt", và theo danh mục (khi đã đủ nhiều video).
- *   • Video chưa ra mắt KHÔNG còn chiếm lưới bìa với nhãn "SẮP RA MẮT" phủ lên mọi thẻ — gom vào MỘT khối "Sắp ra mắt"
- *     gọn (danh sách chữ + nút giữ chỗ). Chưa có video nào ⇒ phần giới thiệu ngắn + khối đó, không khoe số "0".
  *   • Icon danh mục: Phosphor duotone màu riêng (`IconDanhMuc`), thay emoji.
  *
  * Trạng thái lọc sống trên URL (`?dm=`, `?q=`, `?tab=`) để chia sẻ được và nút Back đúng; đổi bằng `history.replaceState`
@@ -22,15 +21,12 @@ import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { Bell } from '@phosphor-icons/react/dist/csr/Bell';
-import { BellRinging } from '@phosphor-icons/react/dist/csr/BellRinging';
 import { BookmarkSimple } from '@phosphor-icons/react/dist/csr/BookmarkSimple';
 import { CaretLeft } from '@phosphor-icons/react/dist/csr/CaretLeft';
 import { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
 import { ClockCounterClockwise } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
-import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { House } from '@phosphor-icons/react/dist/csr/House';
 import { Heart } from '@phosphor-icons/react/dist/csr/Heart';
-import { Lightning } from '@phosphor-icons/react/dist/csr/Lightning';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
 import { Play } from '@phosphor-icons/react/dist/csr/Play';
 import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
@@ -39,12 +35,13 @@ import { X } from '@phosphor-icons/react/dist/csr/X';
 import { Binoculars } from '@phosphor-icons/react/dist/csr/Binoculars';
 import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
 import {
-  anhBiaCua, daRaMat, diemTim, dongHo, duongVideo, khamPhaApi, ngayViet,
+  anhBiaCua, daRaMat, diemTim, dongHo, duongVideo, khamPhaApi,
   type DanhSachKP, type DanhMucKP, type TomTatVideoKP,
 } from '@/lib/khamPha';
 import { useKhamPhaStore, dangXemDo, useDaGan } from '@/store/khamPhaStore';
-import TheVideo, { BiaChu } from './TheVideo';
-import IconDanhMuc, { iconDanhMuc } from './IconDanhMuc';
+import TheVideo, { BiaChu, TheSapRa } from './TheVideo';
+import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
+import IconDanhMuc from './IconDanhMuc';
 import s from './khamPha.module.css';
 
 export type TabThuVien = '' | 'lich-su' | 'da-thich' | 'xem-sau';
@@ -104,51 +101,24 @@ function HangNgang({ tieuDe, icon, phu, hanhDong, children }: {
   );
 }
 
-/* ─── Khối "Sắp ra mắt": danh sách chữ gọn + nút giữ chỗ ─── */
-function KhoiSapRa({ ds, bangDm, tieuDe = 'Sắp ra mắt', gioiHan = 9, id }: {
+/* ─── Khối "Sắp ra mắt": lưới bìa + chuông giữ chỗ ─── */
+function KhoiSapRa({ ds, bangDm, tieuDe = 'Sắp ra mắt', gioiHan = 12, id }: {
   ds: TomTatVideoKP[]; bangDm: Map<string, DanhMucKP>; tieuDe?: string; gioiHan?: number; id?: string;
 }) {
-  const daGan = useDaGan();
-  const xemSau = useKhamPhaStore((st) => st.xemSau);
-  const batXemSau = useKhamPhaStore((st) => st.batXemSau);
   const [moHet, datMoHet] = useState(false);
   if (!ds.length) return null;
   const hien = moHet ? ds : ds.slice(0, gioiHan);
   return (
     <section className={s.muc} id={id}>
       <div className={s.mucDau}>
-        <h2 className={s.mucTen}><Sparkle size={19} weight="duotone" className={s.mucIcon} />{tieuDe}</h2>
-        <span className={s.mucPhu}>{ds.length} video đang sản xuất · bấm chuông để giữ chỗ</span>
+        <h2 className={s.mucTen}><Sparkle size={20} weight="duotone" className={s.mucIcon} />{tieuDe}</h2>
+        <span className={s.mucPhu}>Bấm chuông để giữ chỗ</span>
       </div>
-      <ul className={s.sapRa}>
-        {hien.map((v) => {
-          const giu = daGan && !!xemSau[v.slug];
-          const { mau } = iconDanhMuc(v.danhMuc);
-          return (
-            <li key={v.slug} className={s.sapRaMuc}>
-              <Link href={duongVideo(v.slug)} className={s.sapRaLink} prefetch={false}>
-                <span className={s.sapRaIcon} style={{ ['--m' as string]: mau }}><IconDanhMuc ma={v.danhMuc} size={22} /></span>
-                <span className={s.sapRaChu}>
-                  <b>{v.tieuDe}</b>
-                  <span>{bangDm.get(v.danhMuc)?.ten} · ~{Math.round(v.thoiLuong / 60)} phút · {v.soChuong} chương</span>
-                </span>
-              </Link>
-              <button
-                type="button"
-                className={`${s.sapRaChuong} ${giu ? s.sapRaChuongBat : ''}`}
-                aria-pressed={giu}
-                aria-label={giu ? `Bỏ giữ chỗ: ${v.tieuDe}` : `Giữ chỗ: ${v.tieuDe}`}
-                title={giu ? 'Đã giữ chỗ — bấm để bỏ' : 'Giữ chỗ: video này vào "Xem sau" khi ra mắt'}
-                onClick={() => { const bat = batXemSau(v.slug); toast.success(bat ? 'Đã giữ chỗ — video nằm trong "Xem sau"' : 'Đã bỏ giữ chỗ'); }}
-              >
-                {giu ? <BellRinging size={18} weight="fill" /> : <Bell size={18} />}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      <div className={s.luoi}>
+        {hien.map((v) => <TheSapRa key={v.slug} v={v} dm={bangDm.get(v.danhMuc)} />)}
+      </div>
       {ds.length > gioiHan && (
-        <button type="button" className={`${s.nut} ${s.nutXemHet}`} onClick={() => datMoHet((x) => !x)}>
+        <button type="button" className={`${s.nut} ${s.nutXemHet}`} aria-expanded={moHet} onClick={() => datMoHet((x) => !x)}>
           {moHet ? 'Thu gọn' : `Xem cả ${ds.length} chủ đề`} <CaretDown size={14} weight="bold" style={{ transform: moHet ? 'rotate(180deg)' : undefined }} />
         </button>
       )}
@@ -156,28 +126,30 @@ function KhoiSapRa({ ds, bangDm, tieuDe = 'Sắp ra mắt', gioiHan = 9, id }: {
   );
 }
 
-/* ─── Băng quảng bá (billboard) cho video nổi bật đã ra mắt ─── */
-function BangQuangBa({ v, dm }: { v: TomTatVideoKP; dm?: DanhMucKP | null }) {
+/* ─── Khung nổi bật: bìa lớn bên trái, chữ bên phải, ánh sáng loang lấy từ chính tấm bìa ─── */
+function KhungNoiBat({ v, dm }: { v: TomTatVideoKP; dm?: DanhMucKP | null }) {
   const daGan = useDaGan();
-  const xemSau = useKhamPhaStore((st) => !!st.xemSau[v.slug]);
+  const xemSau = useKhamPhaStore((st) => !!st.xemSau[v.slug]) && daGan;
   const batXemSau = useKhamPhaStore((st) => st.batXemSau);
   const anh = anhBiaCua(v);
+  const ra = daRaMat(v);
   return (
-    <section className={s.bb} aria-label="Video nổi bật">
-      <div className={s.bbNen} aria-hidden>
-        {anh
-          // eslint-disable-next-line @next/next/no-img-element -- ảnh CDN R2 / i.ytimg.com.
-          ? <AnhBiaNho src={anh} className={s.biaAnh} ngay rong="(min-width: 1024px) 600px, 92vw" />
-          : <BiaChu v={v} dm={dm} lon />}
-      </div>
-      <div className={s.bbChu}>
-        <span className={s.bbNhan}><IconDanhMuc ma={v.danhMuc} size={15} weight="fill" mau="#fff" /> {dm?.ten ?? 'Khám phá'}{v.ngayRa ? ` · Ra mắt ${ngayViet(v.ngayRa)}` : ''}</span>
-        <h1 className={s.bbTieuDe}>{v.tieuDe}</h1>
-        <p className={s.bbMoTa}>{v.moTa}</p>
-        <div className={s.bbNut}>
-          <Link href={duongVideo(v.slug)} className={`${s.heroNut} ${s.heroNutChinh}`}><Play size={18} weight="fill" /> Xem ngay · {dongHo(v.thoiLuong)}</Link>
-          <button type="button" className={`${s.heroNut} ${s.heroNutPhu}`} onClick={() => { const bat = batXemSau(v.slug); toast.success(bat ? 'Đã thêm vào Xem sau' : 'Đã bỏ khỏi Xem sau'); }}>
-            <BookmarkSimple size={17} weight={daGan && xemSau ? 'fill' : 'regular'} /> {daGan && xemSau ? 'Đã lưu' : 'Xem sau'}
+    <section className={s.nb} aria-label="Video nổi bật">
+      {/* Bản 640 px là đủ cho lớp loang: ảnh tĩnh, làm mờ một lần, không chuyển động nên không tốn máy. */}
+      {anh && <div className={s.nbLoang} style={{ backgroundImage: `url("${anh.replace('-1280.webp', '-640.webp')}")` }} aria-hidden />}
+      <Link href={duongVideo(v.slug)} className={s.nbBia} aria-label={`${ra ? 'Xem' : 'Mở'}: ${v.tieuDe}`}>
+        {anh ? <AnhBiaNho src={anh} className={s.biaAnh} ngay rong="(min-width: 1400px) 760px, (min-width: 900px) 56vw, 94vw" /> : <BiaChu v={v} dm={dm} lon />}
+        {ra && <span className={s.nbPhat} aria-hidden><Play size={30} weight="fill" /></span>}
+        <span className={`${s.huyHieu} ${s.huyHieuGio}`}>{ra ? dongHo(v.thoiLuong) : `~${Math.round(v.thoiLuong / 60)} phút`}</span>
+      </Link>
+      <div className={s.nbChu}>
+        <span className={s.nbNhan}><IconDanhMuc ma={v.danhMuc} size={16} weight="fill" mau="currentColor" /> {ra ? (v.danhMuc === 'phim' ? 'Phim mới của CuongMini' : 'Mới ra mắt') : 'Sắp ra mắt'}</span>
+        <h1 className={s.nbTen}>{v.tieuDe}</h1>
+        <p className={s.nbMoTa}>{v.moTa}</p>
+        <div className={s.nbNut}>
+          <Link href={duongVideo(v.slug)} className={`${s.heroNut} ${s.nbNutChinh}`}>{ra ? <><Play size={18} weight="fill" /> Xem ngay</> : 'Xem dàn ý'}</Link>
+          <button type="button" className={`${s.heroNut} ${s.nbNutPhu}`} aria-pressed={xemSau} onClick={() => { const bat = batXemSau(v.slug); toast.success(bat ? 'Đã thêm vào Xem sau' : 'Đã bỏ khỏi Xem sau'); }}>
+            <BookmarkSimple size={17} weight={xemSau ? 'fill' : 'regular'} /> {xemSau ? 'Đã lưu' : 'Xem sau'}
           </button>
         </div>
       </div>
@@ -290,7 +262,8 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
       .slice(0, 12);
   }, [daGan, tienDo, video]);
 
-  const tieuDiem = daRa.find((v) => v.noiBat) ?? daRa[0];
+  /* Có video đã ra thì lấy cái mới nhất đáng xem; chưa có thì giới thiệu chủ đề nổi bật sắp ra. */
+  const tieuDiem = daRa.find((v) => v.noiBat) ?? daRa[0] ?? video.find((v) => v.noiBat) ?? video[0];
   const hangDanhMuc = useMemo(() => {
     if (soDaRa < NGUONG_HANG_DANH_MUC) return [];
     return (duLieu?.danhMuc ?? [])
@@ -320,18 +293,45 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
             {co.map((v, i) => <TheVideo key={v.slug} v={v} dm={bangDm.get(v.danhMuc)} tienDo={tdOf(v.slug)} uuTien={i < 4} />)}
           </div>
         )}
-        <KhoiSapRa ds={chua} bangDm={bangDm} tieuDe={tieuDeSapRa} gioiHan={co.length ? 6 : 12} />
+        <KhoiSapRa ds={chua} bangDm={bangDm} tieuDe={tieuDeSapRa} />
       </>
     );
   };
   const IconTab = TAB.find((t) => t.ma === tab)?.Icon ?? Heart;
 
+  const veNha = () => { datDm(''); datQ(''); datTab(''); };
+  const oNha = !dm && !tab && !q.trim();
   return (
-    <div className={s.goc}>
+    <div className={`${s.goc} ${s.gocRay}`}>
+      {/* ── Menu trái (màn rộng) ── */}
+      <aside className={s.ray}>
+        <Link href="/kham-pha" className={s.nhan} onClick={veNha}>
+          <CuongMiniRobot size={44} tinh />
+          <span className={s.nhanChu}><b>Khám phá</b><span>cùng CuongMini</span></span>
+        </Link>
+        <nav aria-label="Khám phá">
+          <button type="button" className={`${s.rayMuc} ${oNha ? s.rayBat : ''}`} aria-current={oNha ? 'page' : undefined} onClick={veNha}><House size={20} weight={oNha ? 'fill' : 'regular'} /> Trang chủ</button>
+          {TAB.map(({ ma, nhan, Icon }) => (
+            <button key={ma} type="button" className={`${s.rayMuc} ${tab === ma ? s.rayBat : ''}`} aria-pressed={tab === ma} onClick={() => chonTab(ma)}>
+              <Icon size={20} weight={tab === ma ? 'fill' : 'regular'} /> {nhan}{soThuVien(ma) > 0 && <span className={s.raySo}>{soThuVien(ma)}</span>}
+            </button>
+          ))}
+        </nav>
+        <nav className={s.rayNhom} aria-label="Chủ đề">
+          <h2>Chủ đề</h2>
+          {(duLieu?.danhMuc ?? []).map((d) => (
+            <button key={d.ma} type="button" className={`${s.rayMuc} ${dm === d.ma ? s.rayBat : ''}`} aria-pressed={dm === d.ma} onClick={() => chonDm(dm === d.ma ? '' : d.ma)}>
+              <IconDanhMuc ma={d.ma} size={20} weight={dm === d.ma ? 'fill' : 'duotone'} /> {d.ten}
+            </button>
+          ))}
+        </nav>
+      </aside>
+
+      <div className={s.than}>
       {/* ── Thanh đầu ── */}
       <div className={s.dau}>
-        <Link href="/kham-pha" className={s.nhan} onClick={() => { datDm(''); datQ(''); datTab(''); }}>
-          <span className={s.nhanHuy}><Compass size={22} weight="duotone" /></span>
+        <Link href="/kham-pha" className={`${s.nhan} ${s.chiHep}`} onClick={veNha}>
+          <CuongMiniRobot size={40} tinh />
           <span className={s.nhanChu}><b>Khám phá</b><span>cùng CuongMini</span></span>
         </Link>
         <form className={s.timKhung} role="search" onSubmit={(e) => { e.preventDefault(); oTim.current?.blur(); }}>
@@ -350,7 +350,7 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
             ? <button type="button" className={s.timXoa} onClick={() => { datQ(''); oTim.current?.focus(); }} aria-label="Xoá tìm kiếm"><X size={16} /></button>
             : <kbd className={s.timPhim} aria-hidden>/</kbd>}
         </form>
-        <div className={s.thuVien}>
+        <div className={`${s.thuVien} ${s.chiHep}`}>
           {TAB.map(({ ma, nhan, Icon }) => (
             <button key={ma} type="button" className={`${s.nut} ${tab === ma ? s.nutBat : ''}`} onClick={() => chonTab(ma)} aria-pressed={tab === ma} title={nhan}>
               <Icon size={17} weight={tab === ma ? 'fill' : 'regular'} /> <span className={s.nhanNut}>{nhan}</span>
@@ -361,7 +361,7 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
       </div>
 
       {/* ── Chip danh mục ── */}
-      <nav className={s.chipHang} aria-label="Danh mục">
+      <nav className={`${s.chipHang} ${s.chiHep}`} aria-label="Danh mục">
         <button type="button" className={`${s.chip} ${!dm && !tab ? s.chipBat : ''}`} onClick={() => { chonDm(''); }}>Tất cả</button>
         {(duLieu?.danhMuc ?? []).map((d) => (
           <button key={d.ma} type="button" className={`${s.chip} ${dm === d.ma ? s.chipBat : ''}`} onClick={() => chonDm(dm === d.ma ? '' : d.ma)} aria-pressed={dm === d.ma}>
@@ -386,30 +386,7 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
 
       {duLieu && trangChuTron && (
         <>
-          {tieuDiem ? (
-            <BangQuangBa v={tieuDiem} dm={bangDm.get(tieuDiem.danhMuc)} />
-          ) : (
-            /* Chưa có video nào ra mắt: giới thiệu ngắn, không khoe số 0. */
-            <section className={s.gioiThieu} aria-label="Giới thiệu">
-              <div className={s.gioiThieuChu}>
-                <span className={s.gioiThieuNhan}><Lightning size={14} weight="fill" /> Video khám phá 10–15 phút</span>
-                <h1 className={s.gioiThieuTieuDe}>Khám phá thế giới công nghệ & khoa học, kể bằng hình</h1>
-                <p className={s.gioiThieuMoTa}>
-                  Máy tính chạy thế nào, Internet đi qua đáy đại dương ra sao, chip được làm từ cát bằng cách nào… Mỗi video là một câu chuyện
-                  đúng kiến thức, kèm chương để tua và khoá học để đi sâu hơn.
-                </p>
-                <div className={s.gioiThieuSo}>
-                  <span><b>{video.length}</b> chủ đề</span>
-                  <span><b>{duLieu.danhMuc.length}</b> danh mục</span>
-                </div>
-              </div>
-              <div className={s.gioiThieuLuoi} aria-hidden>
-                {duLieu.danhMuc.slice(0, 9).map((d) => (
-                  <span key={d.ma} style={{ ['--m' as string]: iconDanhMuc(d.ma).mau }}><IconDanhMuc ma={d.ma} size={26} /></span>
-                ))}
-              </div>
-            </section>
-          )}
+          {tieuDiem && <KhungNoiBat v={tieuDiem} dm={bangDm.get(tieuDiem.danhMuc)} />}
 
           {tiepTuc.length > 0 && (
             <HangNgang
@@ -421,7 +398,8 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
             </HangNgang>
           )}
 
-          {soDaRa > 0 && (
+          {/* Một video thì đã nằm ở khung nổi bật, khỏi lặp lại. */}
+          {soDaRa > 1 && (
             <HangNgang tieuDe="Mới ra mắt" icon={<Play size={18} weight="fill" className={s.mucIcon} />} phu={`${soDaRa} video`}>
               {daRa.slice(0, 16).map((v, i) => <TheVideo key={v.slug} v={v} dm={bangDm.get(v.danhMuc)} tienDo={tdOf(v.slug)} uuTien={i < 4} />)}
             </HangNgang>
@@ -438,7 +416,7 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
             </HangNgang>
           ))}
 
-          <KhoiSapRa ds={sapRaXep} bangDm={bangDm} id="sap-ra" gioiHan={soDaRa ? 6 : 12} />
+          <KhoiSapRa ds={sapRaXep.filter((v) => v.slug !== tieuDiem?.slug)} bangDm={bangDm} id="sap-ra" />
         </>
       )}
 
@@ -508,6 +486,7 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
           )}
         </section>
       )}
+      </div>
     </div>
   );
 }

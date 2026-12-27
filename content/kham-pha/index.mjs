@@ -39,6 +39,7 @@ import nhom1 from './video/may-tinh-internet-lap-trinh.mjs';
 import nhom2 from './video/ai-toan-bao-mat.mjs';
 import nhom3 from './video/khoa-hoc-vu-tru-dai-duong.mjs';
 import nhom4 from './video/lich-su-doi-song.mjs';
+import nhom5 from './video/phim-cuongmini.mjs';
 import daRa from './da-ra.mjs';
 
 export const PHIEN_BAN = 1;
@@ -52,9 +53,10 @@ const tron = (v) => {
   return { ...v, ...o, trangThai: o.videoUrl || o.youtubeId ? 'co-video' : v.trangThai };
 };
 
-export const video = [...nhom1, ...nhom2, ...nhom3, ...nhom4].map(tron);
+const TAT_CA = [...nhom1, ...nhom2, ...nhom3, ...nhom4, ...nhom5];
+export const video = TAT_CA.map(tron);
 
 /** Slug trong `da-ra.mjs` mà không có chủ đề nào — bộ kiểm báo đỏ (gõ nhầm slug ⇒ video thật không bao giờ hiện). */
-export const daRaMoCoi = Object.keys(daRa).filter((k) => ![...nhom1, ...nhom2, ...nhom3, ...nhom4].some((v) => v.slug === k));
+export const daRaMoCoi = Object.keys(daRa).filter((k) => !TAT_CA.some((v) => v.slug === k));
 
 export default { phienBan: PHIEN_BAN, danhMuc, video };

@@ -7,6 +7,8 @@
  * `thuTu`— thứ tự chip.
  */
 export default [
+  { ma: 'phim', ten: 'Phim CuongMini', bieuTuong: '🎬', mau: ['#5b3df5', '#0891b2'], thuTu: 0,
+    moTa: 'Phim hoạt hình ngắn: CuongMini và những người bạn đi tìm câu trả lời cho những câu hỏi to đùng.' },
   { ma: 'may-tinh', ten: 'Máy tính & phần cứng', bieuTuong: '🖥️', mau: ['#2563eb', '#7c3aed'], thuTu: 1,
     moTa: 'Bên trong chiếc máy bạn đang dùng: transistor, CPU, bộ nhớ, ổ cứng.' },
   { ma: 'internet', ten: 'Internet & mạng', bieuTuong: '🌐', mau: ['#0891b2', '#2563eb'], thuTu: 2,

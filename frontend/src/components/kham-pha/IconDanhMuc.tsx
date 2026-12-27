@@ -17,11 +17,13 @@ import { Planet } from '@phosphor-icons/react/dist/csr/Planet';
 import { ShieldCheck } from '@phosphor-icons/react/dist/csr/ShieldCheck';
 import { Waves } from '@phosphor-icons/react/dist/csr/Waves';
 import { ClockCounterClockwise } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
+import { FilmSlate } from '@phosphor-icons/react/dist/csr/FilmSlate';
 import { DeviceMobile } from '@phosphor-icons/react/dist/csr/DeviceMobile';
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
 import type { IconWeight } from '@phosphor-icons/react/dist/lib/types';
 
 export const ICON_DANH_MUC: Record<string, { Icon: PhosphorIcon; mau: string }> = {
+  phim: { Icon: FilmSlate, mau: '#a855f7' },
   'may-tinh': { Icon: Cpu, mau: '#3b82f6' },
   internet: { Icon: GlobeHemisphereWest, mau: '#06b6d4' },
   ai: { Icon: Brain, mau: '#8b5cf6' },

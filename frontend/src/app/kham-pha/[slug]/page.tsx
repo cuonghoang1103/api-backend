@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 import { OG_SITE } from '@/lib/og/pickImage';
 import type { ChiTietKP } from '@/lib/khamPha';
+import { biaVe } from '@/lib/khamPhaBia';
 import KhamPhaXem from '@/components/kham-pha/KhamPhaXem';
 
 /**
@@ -34,8 +35,8 @@ const layChiTiet = cache(async (slug: string): Promise<ChiTietKP | null | 'loi'>
 });
 
 /** Ảnh bìa (bản chép của `anhBiaCua` ở lib/khamPha — không import tệp đó từ trang máy chủ vì nó kéo theo axios client). */
-const anhBiaCua = (v: { anhBia?: string; youtubeId?: string }) =>
-  v.anhBia ?? (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : undefined);
+const anhBiaCua = (v: { slug: string; anhBia?: string; youtubeId?: string }) =>
+  v.anhBia ?? (biaVe(v.slug) ? `${SITE_URL}/images/kham-pha/${v.slug}-chia-se.jpg` : v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : undefined);
 
 /** "PT13M30S" cho JSON-LD. */
 const isoThoiLuong = (g: number) => `PT${Math.floor(g / 60)}M${g % 60}S`;

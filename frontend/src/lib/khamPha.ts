@@ -8,6 +8,8 @@
  * chỉ chạy được trong trình duyệt. Trang máy chủ tự `fetch` bằng `getServerApiBaseUrl()`.
  */
 import api from '@/lib/api';
+import { anhTuyetDoi } from '@/lib/anhTuyetDoi';
+import { biaVe } from '@/lib/khamPhaBia';
 
 export type TrangThaiKP = 'sap-ra' | 'co-video';
 
@@ -124,9 +126,11 @@ export function chuongTai(chuong: ChuongKP[], g: number): number {
   return i;
 }
 
-/** Ảnh bìa: ảnh đã khai trên R2, không có thì ảnh của chính video YouTube (i.ytimg.com — đã có trong CSP img-src). */
-export function anhBiaCua(v: Pick<TomTatVideoKP, 'anhBia' | 'youtubeId'>): string | undefined {
+/** Ảnh bìa: ảnh đã khai trên R2, rồi bìa vẽ sẵn trong web, rồi ảnh của chính video YouTube (i.ytimg.com — đã có trong CSP img-src). */
+export function anhBiaCua(v: Pick<TomTatVideoKP, 'anhBia' | 'youtubeId'> & { slug?: string }): string | undefined {
   if (v.anhBia) return v.anhBia;
+  const ve = v.slug ? biaVe(v.slug) : undefined;
+  if (ve) return anhTuyetDoi(ve);
   return v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : undefined;
 }
 

@@ -13,7 +13,7 @@ import KhamPhaTrangChu, { type TabThuVien } from '@/components/kham-pha/KhamPhaT
 export const dynamic = 'force-dynamic';
 
 const SITE_URL = 'https://cuongthai.com';
-const MO_TA = 'Video khám phá 10–15 phút do CuongThai tự làm: máy tính hoạt động thế nào, Internet đi qua đáy đại dương, chip làm từ cát, AI, toán học, vũ trụ, đại dương, lịch sử công nghệ — kể bằng hình, đúng kiến thức, kèm khoá học để học sâu hơn.';
+const MO_TA = 'Phim hoạt hình CuongMini và video khám phá do CuongThai tự làm: máy tính hoạt động thế nào, Internet đi qua đáy đại dương, chip làm từ cát, AI, toán học, vũ trụ, đại dương, lịch sử công nghệ — kể bằng hình, đúng kiến thức, kèm khoá học để học sâu hơn.';
 
 export const metadata: Metadata = {
   title: 'Khám phá cùng CuongMini — video khám phá công nghệ & khoa học',

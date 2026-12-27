@@ -19,4 +19,10 @@
  *     chuong: [{ t: 0, ten: 'Mở đầu: …' }, …],
  *   },
  */
-export default {};
+export default {
+  "phim-1-ai-can-dut-internet": {
+    "videoUrl": "https://media.cuongthai.com/videos/kham-pha/phim-1-ai-can-dut-internet-3962c3dd3f.mp4",
+    "thoiLuong": 229,
+    "ngayRa": "2026-12-27"
+  }
+};

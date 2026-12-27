@@ -25,7 +25,6 @@ import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
 import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
 import { BookmarkSimple } from '@phosphor-icons/react/dist/csr/BookmarkSimple';
-import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
 import { Copy } from '@phosphor-icons/react/dist/csr/Copy';
 import { Flask } from '@phosphor-icons/react/dist/csr/Flask';
 import { Heart } from '@phosphor-icons/react/dist/csr/Heart';
@@ -36,13 +35,13 @@ import { Wrench } from '@phosphor-icons/react/dist/csr/Wrench';
 import { X } from '@phosphor-icons/react/dist/csr/X';
 import { YoutubeLogo } from '@phosphor-icons/react/dist/csr/YoutubeLogo';
 import IconDanhMuc, { iconDanhMuc } from './IconDanhMuc';
-import GauCT from '@/components/linh-vat/GauCT';
 import {
-  chuongTai, dongHo, khamPhaApi, nhanThoiLuong, ngayViet, DUONG_KHAM_PHA, type ChiTietKP, type LienKetKP,
+  anhBiaCua, chuongTai, dongHo, khamPhaApi, nhanThoiLuong, ngayViet, DUONG_KHAM_PHA, type ChiTietKP, type LienKetKP,
 } from '@/lib/khamPha';
 import { useKhamPhaStore, dangXemDo, useDaGan } from '@/store/khamPhaStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
+import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import TheVideo from './TheVideo';
 import s from './khamPha.module.css';
 import { CuongMiniRobot } from '@/components/cuongmini/CuongMiniRobot';
@@ -195,12 +194,13 @@ export default function KhamPhaXem({ duLieuDau = null, slug: slugProp }: { duLie
 
   const [a, b] = dm?.mau ?? ['#0f766e', '#1e1b4b'];
   const tongChuong = v.chuong.length;
+  const bia = anhBiaCua(v);
 
   return (
     <div className={s.goc}>
       <div className={s.dau}>
         <Link href={DUONG_KHAM_PHA} className={s.nhan}>
-          <span className={s.nhanHuy}><Compass size={22} weight="duotone" /></span>
+          <CuongMiniRobot size={40} tinh />
           <span className={s.nhanChu}><b>Khám phá</b><span>cùng CuongMini</span></span>
         </Link>
       </div>
@@ -223,7 +223,7 @@ export default function KhamPhaXem({ duLieuDau = null, slug: slugProp }: { duLie
                 key={v.videoUrl}
                 ref={vRef}
                 src={v.videoUrl}
-                poster={v.anhBia}
+                poster={anhBiaCua(v)}
                 controls
                 playsInline
                 preload="metadata"
@@ -241,30 +241,23 @@ export default function KhamPhaXem({ duLieuDau = null, slug: slugProp }: { duLie
               </video>
             ) : (
               <div className={s.sanKhau}>
-                <div className={s.sanKhauNen} style={{ background: `radial-gradient(90% 120% at 85% 20%, ${a}d9 0%, transparent 60%), linear-gradient(135deg, ${a} 0%, ${b} 100%)` }} aria-hidden>
-                  <span className={s.heroSao} />
-                  <span className={s.biaLuoi} />
-                </div>
-                <div className={s.sanKhauChu}>
-                  <span className={s.sanKhauNhan}>Sắp ra mắt</span>
-                  <p className={s.sanKhauTieuDe}><IconDanhMuc ma={v.danhMuc} size={26} weight="fill" mau="#fff" /> {dm?.ten ?? 'Khám phá'}</p>
-                  <p className={s.sanKhauMoTa}>
-                    Video đang được sản xuất (~{Math.round(v.thoiLuong / 60)} phút, {tongChuong} chương). Trong lúc chờ, xem dàn ý bên dưới,
-                    học khoá liên quan hoặc hỏi CuongMini trước.
-                  </p>
-                  <div className={s.sanKhauNut}>
-                    <button type="button" className={`${s.heroNut} ${s.heroNutChinh}`} onClick={() => { const bat = batXemSau(v.slug); toast.success(bat ? 'Đã thêm vào Xem sau — CuongMini giữ chỗ cho bạn' : 'Đã bỏ khỏi Xem sau'); }}>
-                      {daGan && xemSau ? <Check size={16} weight="bold" /> : <BookmarkSimple size={16} />} {daGan && xemSau ? 'Đã giữ chỗ' : 'Giữ chỗ xem sau'}
-                    </button>
-                    <button type="button" className={`${s.heroNut} ${s.heroNutPhu}`} onClick={() => hoi('Tóm tắt trước giúp mình những ý chính video này sẽ nói, kèm ví dụ dễ hiểu.')}>
-                      <CuongMiniRobot size={22} tinh /> Hỏi CuongMini trước
-                    </button>
-                  </div>
-                </div>
-                <GauCT className={s.sanKhauGau} skin="phiHanhGia" dang="docSach" bieuCam="suyNghi" kichThuoc={170} nhan="Gấu CT đang chuẩn bị video" />
+                {bia ? <AnhBiaNho src={bia} className={s.biaAnh} ngay rong="(min-width: 1100px) 66vw, 96vw" /> : <div className={s.sanKhauNen} style={{ background: `linear-gradient(135deg, ${a} 0%, ${b} 100%)` }} aria-hidden />}
+                <span className={s.sanKhauNhan}>Sắp ra mắt</span>
               </div>
             )}
           </div>
+
+          {!coVideo && !coYoutube && (
+            <div className={s.choRa}>
+              <p>Video đang được làm, dự kiến khoảng {Math.round(v.thoiLuong / 60)} phút. Trong lúc chờ, bạn xem trước dàn ý bên dưới nhé.</p>
+              <div className={s.nhomNut}>
+                <button type="button" className={`${s.nut} ${s.nutChinh}`} aria-pressed={daGan && xemSau} onClick={() => { const bat = batXemSau(v.slug); toast.success(bat ? 'Đã giữ chỗ, video nằm trong "Xem sau"' : 'Đã bỏ giữ chỗ'); }}>
+                  {daGan && xemSau ? <Check size={16} weight="bold" /> : <BookmarkSimple size={16} />} {daGan && xemSau ? 'Đã giữ chỗ' : 'Giữ chỗ'}
+                </button>
+                <button type="button" className={s.nut} onClick={() => hoi('Tóm tắt trước giúp mình những ý chính video này sẽ nói, kèm ví dụ dễ hiểu.')}>Hỏi trước nội dung</button>
+              </div>
+            </div>
+          )}
 
           {/* ── Dải chương ── */}
           {tongChuong > 1 && (

@@ -43,7 +43,8 @@ test('dữ liệu thật: ≥ 30 chủ đề, mọi danh mục đều có video,
   assert.deepEqual(hong, []);
   for (const v of kho.video) {
     // Dàn ý (sap-ra) nhắm 9–16 phút; video đã ra mắt mang thời lượng THẬT (máy chủ chỉ chặn ngoài 1–60 phút).
-    if (v.trangThai === 'sap-ra') assert.ok(v.thoiLuong >= 540 && v.thoiLuong <= 960, `${v.slug}: video khám phá nên dài 9–16 phút`);
+    if (v.danhMuc === 'phim') assert.ok(v.thoiLuong >= 120 && v.thoiLuong <= 480, `${v.slug}: phim ngắn nên dài 2–8 phút`);
+    else if (v.trangThai === 'sap-ra') assert.ok(v.thoiLuong >= 540 && v.thoiLuong <= 960, `${v.slug}: video khám phá nên dài 9–16 phút`);
     assert.ok(v.chuong.length >= 5, `${v.slug}: dàn ý cần ≥ 5 chương`);
     assert.ok(v.diemNhan.length >= 3, `${v.slug}: cần ≥ 3 điểm nhấn`);
     assert.ok(v.cauHoi.length >= 2, `${v.slug}: cần ≥ 2 câu hỏi gợi ý cho CuongMini`);

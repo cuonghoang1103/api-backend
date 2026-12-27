@@ -7,6 +7,7 @@
  *   • có ảnh (`anhBia` trên R2, hoặc ảnh của chính video YouTube) ⇒ `<img>` 16:9, rê chuột phóng nhẹ.
  *   • chưa có ảnh ⇒ bìa CHỮ: nền tối nhuốm màu danh mục, icon danh mục lớn chìm ở góc, tiêu đề in đậm — kiểu thẻ tựa
  *     phim tài liệu, không còn gradient tím-xanh + emoji 3D (user chê "kiểu AI").
+ * 27/12/2026: mọi chủ đề đã có bìa vẽ sẵn (`lib/khamPhaBia.ts`), nên video sắp ra cũng thành thẻ bìa (`TheSapRa`, kèm chuông giữ chỗ).
  * Rê chuột (máy có chuột) lên video mp4 đã ra mắt ⇒ sau 0,6 s phát xem trước không tiếng từ ~15% thời lượng.
  *
  * ⚠️ Không bao giờ dựng URL ảnh bìa đoán trước (vd. `/hoc/kham-pha/bia/<slug>.webp`) rồi GET thử: CDN cache cả 404,
@@ -15,10 +16,13 @@
 import { AnhBiaNho } from '@/components/common/AnhBiaNho';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { toast } from 'sonner';
+import { Bell } from '@phosphor-icons/react/dist/csr/Bell';
+import { BellRinging } from '@phosphor-icons/react/dist/csr/BellRinging';
 import { Play } from '@phosphor-icons/react/dist/csr/Play';
 import { YoutubeLogo } from '@phosphor-icons/react/dist/csr/YoutubeLogo';
 import { anhBiaCua, daRaMat, dongHo, duongVideo, ngayViet, type DanhMucKP, type TomTatVideoKP } from '@/lib/khamPha';
-import { tiLeDaXem, type TienDoKP } from '@/store/khamPhaStore';
+import { tiLeDaXem, useDaGan, useKhamPhaStore, type TienDoKP } from '@/store/khamPhaStore';
 import IconDanhMuc, { iconDanhMuc } from './IconDanhMuc';
 import s from './khamPha.module.css';
 
@@ -90,7 +94,7 @@ export function BiaVideo({ v, dm, tienDo, uuTien = false, xemTruoc = true }: {
       {raMat && v.youtubeId && !v.videoUrl && <span className={`${s.huyHieu} ${s.huyHieuYt}`}><YoutubeLogo size={13} weight="fill" /> YouTube</span>}
       {raMat
         ? <span className={`${s.huyHieu} ${s.huyHieuGio}`}>{dongHo(v.thoiLuong)}</span>
-        : <span className={`${s.huyHieu} ${s.huyHieuGio} ${s.huyHieuSapRa}`}>Sắp ra mắt</span>}
+        : <span className={`${s.huyHieu} ${s.huyHieuGio} ${s.huyHieuSapRa}`}>~{Math.round(v.thoiLuong / 60)} phút</span>}
       {tiLe > 0.01 && (
         <span className={s.thanhTienDo} aria-label={`Đã xem ${Math.round(tiLe * 100)}%`}><i style={{ width: `${tiLe * 100}%` }} /></span>
       )}
@@ -101,8 +105,8 @@ export function BiaVideo({ v, dm, tienDo, uuTien = false, xemTruoc = true }: {
 export function dongPhu(v: TomTatVideoKP, dm?: DanhMucKP | null): string {
   const trangThai = daRaMat(v)
     ? (v.ngayRa ? `Ra mắt ${ngayViet(v.ngayRa)}` : 'Đã ra mắt')
-    : `Dự kiến ~${Math.round(v.thoiLuong / 60)} phút`;
-  return [dm?.ten, `${v.soChuong} chương`, trangThai].filter(Boolean).join(' · ');
+    : 'Sắp ra mắt';
+  return [dm?.ten, daRaMat(v) ? `${v.soChuong} chương` : null, trangThai].filter(Boolean).join(' · ');
 }
 
 export default function TheVideo({ v, dm, tienDo, gon = false, uuTien = false, className }: {
@@ -134,5 +138,27 @@ export default function TheVideo({ v, dm, tienDo, gon = false, uuTien = false, c
         </div>
       )}
     </Link>
+  );
+}
+
+/** Thẻ bìa của video chưa ra mắt + chuông giữ chỗ. Chuông nằm NGOÀI thẻ liên kết (nút trong `<a>` là HTML sai, bấm chuông lại mở trang). */
+export function TheSapRa({ v, dm, uuTien }: { v: TomTatVideoKP; dm?: DanhMucKP | null; uuTien?: boolean }) {
+  const daGan = useDaGan();
+  const giu = useKhamPhaStore((st) => !!st.xemSau[v.slug]) && daGan;
+  const batXemSau = useKhamPhaStore((st) => st.batXemSau);
+  return (
+    <div className={s.theSapRa}>
+      <TheVideo v={v} dm={dm} uuTien={uuTien} />
+      <button
+        type="button"
+        className={`${s.chuong} ${giu ? s.chuongGiu : ''}`}
+        aria-pressed={giu}
+        aria-label={giu ? `Bỏ giữ chỗ: ${v.tieuDe}` : `Giữ chỗ: ${v.tieuDe}`}
+        title={giu ? 'Đã giữ chỗ, bấm để bỏ' : 'Giữ chỗ: video vào "Xem sau" khi ra mắt'}
+        onClick={() => { const bat = batXemSau(v.slug); toast.success(bat ? 'Đã giữ chỗ, video nằm trong "Xem sau"' : 'Đã bỏ giữ chỗ'); }}
+      >
+        {giu ? <BellRinging size={18} weight="fill" /> : <Bell size={18} />}
+      </button>
+    </div>
   );
 }

@@ -18,7 +18,7 @@ const id = new Set(cc.congCu.map((c) => c.id)); const idVideo = new Set(nv.nhom.
 /** Khoá Courses KHÔNG thêm bài, kèm lý do. Khoá mới phải vào một trong hai: có tệp khoa/<slug>.json, hoặc có tên ở đây. */
 const KHONG_CAN = {
   'huong-dan-ct-work': 'dùng ngay trên web', 'inside-cuongthai': 'đọc mã của web, khung', 'interview-prep': 'luyện trả lời', 'nang-cap-ban-than': 'kỹ năng cá nhân',
-  'phong-van-big-tech': 'luyện trả lời', 'privacy-data-law': 'đọc luật', 'solo-product': 'khung, chưa có công cụ cụ thể', 'thuc-tap-cung-claude': 'làm trên dự án có sẵn',
+  'phong-van-big-tech': 'luyện trả lời', 'privacy-data-law': 'đọc luật', 'solo-product': 'khung, chưa có công cụ cụ thể', 'desktop-apps': 'khung, chưa có công cụ cụ thể', 'native-mobile': 'khung, chưa có công cụ cụ thể', 'thuc-tap-cung-claude': 'làm trên dự án có sẵn',
   'tieng-anh-ky-thuat-di-lam': 'tiếng Anh',
 };
 /** Tên miền chính chủ được phép làm link tải. Thêm công cụ mới thì thêm tên miền của CHÍNH hãng, không phải trang tổng hợp. */

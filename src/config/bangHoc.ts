@@ -101,6 +101,8 @@ export const NHANH: readonly Nhanh[] = [
       { slug: 'tu-tay-lam-giao-dien', vaiTro: 'mo-rong' },
       { slug: 'seo-analytics', vaiTro: 'de-sau' },
       { slug: 'react-native', vaiTro: 'de-sau', ghiChu: 'Khi tới MMA301.' },
+      { slug: 'desktop-apps', vaiTro: 'de-sau', ghiChu: 'Đang soạn. App cài trên Windows, macOS, Linux.' },
+      { slug: 'native-mobile', vaiTro: 'de-sau', ghiChu: 'Đang soạn. Kotlin cho Android, Swift cho iPhone.' },
     ],
   },
   {

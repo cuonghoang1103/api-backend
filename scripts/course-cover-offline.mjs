@@ -133,6 +133,9 @@ const KHOA = [
   ['forward-deployed-engineer', 'field-engineer', '34D399', 'Forward Deployed', 'Discovery · Scope · Data · Agents · Evals'],
   // 26/12/2026 — khoá Tự tay làm giao diện đẹp; logo tự vẽ (scripts/icons/bezier-pen.svg: đường cong hai tay kéo), không dùng logo hãng.
   ['tu-tay-lam-giao-dien', 'bezier-pen', 'FB923C', 'Handmade Interfaces', 'CSS · SVG · Canvas · Motion · Your own style'],
+  // 28/12/2026 — hai khoá khung làm app; logo tự vẽ (desktop-window.svg, two-phones.svg), không dùng logo hãng.
+  ['desktop-apps', 'desktop-window', '60A5FA', 'Desktop Apps', 'Windows · macOS · Linux · Packaging'],
+  ['native-mobile', 'two-phones', '4ADE80', 'Native Mobile Apps', 'Kotlin · Compose · Swift · SwiftUI'],
 ];
 
 const esc = (s) => String(s)

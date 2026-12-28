@@ -162,5 +162,7 @@ export default {
     'lnx-20-4-script-powershell': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-04-script-powershell-0c6214f9.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-20-5-cmd-git-bash': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-05-cmd-git-bash-b16e4c89.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-20-6-du-an-tren-windows': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-06-du-an-tren-windows-878e12fe.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-15-6-tu-nut-nguon-toi-dau-nhac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-07-tu-nut-nguon-toi-dau-nhac-1fc47d36.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-15-7-may-that-may-ao-container': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/15-macos-windows/15-08-may-that-may-ao-container-7d069144.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -77,6 +77,7 @@ import s from './hocV2.module.css';
 
 const LuuVaoSoTay = dynamic(() => import('@/app/courses/[slug]/learn/LuuVaoSoTay'), { ssr: false });
 const SoTayTuKiem = dynamic(() => import('@/app/courses/[slug]/learn/SoTayTuKiem'), { ssr: false });
+const LenhTrongBai = dynamic(() => import('@/components/tu-dien-lenh/LenhTrongBai'), { ssr: false });
 
 export type BoDieuKhienVideoV2 = {
   layGiay: () => number | null;
@@ -793,6 +794,13 @@ export function NoiDungBaiV2({
             }}
           />
         </section>
+      )}
+
+      {/* Ô tra lệnh: chỉ có lề khi thật sự có ô (khoá không dạy lệnh ⇒ chỉ còn một div rỗng). */}
+      {currentLesson.slug && (
+        <div className="[&>section]:mb-0 [&>section]:mt-12">
+          <LenhTrongBai key={currentLesson.slug} khoa={slug} bai={currentLesson.slug} />
+        </div>
       )}
 
       {/* 8. Notebook, self-check & AI tutor */}

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web khoá học — ô "Lệnh trong bài này" đã đưa lên web nhưng không ai thấy (TRALENHV2-2912)
+- **Triệu chứng:** sau khi phát hành, mở bài 20.3 trên trang thật không thấy ô tra lệnh, dù API trả đủ lệnh và không có lỗi nào trong console.
+- **Nguyên nhân:** trang học có hai giao diện. Ô chỉ được gắn ở `LearnPageClient.tsx` (bản cũ, dự phòng), còn người học đang dùng `NoiDungBaiV2.tsx`. Lần trước chỉ thử riêng ô đó, không thử trên trang học thật.
+- **Cách sửa (commit cùng mục này):** gắn ô vào `NoiDungBaiV2.tsx`, ngay trước phần ghi chú; thêm bài kiểm bắt buộc cả hai giao diện đều có ô.
+- **Ảnh hưởng:** người học chưa dùng được ô này trong bài; Từ điển lệnh ở `/tu-dien-lenh` vẫn chạy bình thường.
+- **Bài học:** thêm gì vào trang học phải gắn cả hai giao diện, và thử trên đúng trang người học mở, không chỉ thử riêng thành phần.
+
 ### 28/12/2026 — Web khoá học — bài học không mở được từ điển lệnh, 33 bài Linux chưa nối lệnh nào (TRALENH2812)
 - **Triệu chứng:** web có Từ điển lệnh 793 mục nhưng trong bài học không có đường mở. Khoá Linux có 33 bài (trọn các bài học của Chương 19 và 20) không nối với lệnh nào.
 - **Nguyên nhân:** tệp liên kết chỉ có chiều lệnh → bài (tối đa 5 bài mỗi lệnh) và không được sinh lại khi thêm chương. Script sinh tệp còn bỏ qua khoá nạp hỏng mà không báo, nên cả một khoá có thể mất liên kết trong im lặng.

@@ -126,3 +126,9 @@ test('ô "Lệnh trong bài này": bài → lệnh có thật; bài Chương 19,
   assert.deepEqual(lenhCuaBai('__proto__', 'constructor'), { khoaCoLenh: false, lenh: [] });
   assert.deepEqual(lenhCuaBai('linux-bash', 'constructor'), { khoaCoLenh: true, lenh: [] });
 });
+
+test('ô "Lệnh trong bài này" có mặt ở CẢ HAI giao diện trang học (v2 đang chạy thật, v1 dự phòng)', () => {
+  for (const p of ['frontend/src/components/courses/hoc/v2/NoiDungBaiV2.tsx', 'frontend/src/app/courses/[slug]/learn/LearnPageClient.tsx']) {
+    assert.match(readFileSync(p, 'utf8'), /<LenhTrongBai key=\{currentLesson\.slug\} khoa=\{slug\} bai=\{currentLesson\.slug\} \/>/, p);
+  }
+});

@@ -3801,6 +3801,68 @@
     "reflection",
     "http2"
    ]
+  },
+  {
+   "slug": "tailscale",
+   "ten": "tailscale",
+   "nhom": "mang",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Nối các máy của bạn thành một mạng riêng, ssh được dù khác nhà, không phải mở cổng router.",
+   "moTa": "Mỗi máy cài ứng dụng và đăng nhập cùng tài khoản sẽ có một địa chỉ riêng `100.x.y.z`. `tailscale status` cho biết máy nào đang nối. Phải cài từ trang chính thức; máy công ty hay trường thì hỏi trước.",
+   "lienTuong": "Kéo một sợi dây riêng giữa các máy của mình, đi luồn qua Internet.",
+   "cuPhap": [
+    "tailscale status",
+    "tailscale ip -4",
+    "tailscale ping <máy>"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Máy nào đang nối",
+     "lenh": "tailscale status",
+     "giai": "Máy tắt sẽ ghi `offline`."
+    },
+    {
+     "tieuDe": "Địa chỉ của máy này",
+     "lenh": "tailscale ip -4",
+     "giai": "Dùng địa chỉ này trong `~/.ssh/config`."
+    },
+    {
+     "tieuDe": "Đi thẳng hay qua trạm",
+     "lenh": "tailscale ping may-nha",
+     "giai": "Thấy `via DERP` là đang đi vòng qua trạm trung gian, sẽ chậm hơn."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Ai vào được tài khoản Tailscale là vào được mạng của bạn: bật xác thực hai lớp."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "ssh",
+    "ssh-tunnel",
+    "ping",
+    "ip-addr"
+   ],
+   "muonLam": [
+    "ssh về máy nhà từ bên ngoài",
+    "nối máy ở nhà và ở trường",
+    "truy cập máy nhà không mở cổng router"
+   ],
+   "tuKhoa": [
+    "vpn",
+    "wireguard",
+    "mạng riêng"
+   ]
   }
  ]
 }

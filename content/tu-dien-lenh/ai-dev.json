@@ -3500,6 +3500,67 @@
     "rustfmt",
     "Cargo.toml"
    ]
+  },
+  {
+   "slug": "shellcheck",
+   "ten": "shellcheck",
+   "nhom": "ai-dev",
+   "hdh": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc script shell và chỉ ra lỗi hay gặp, mỗi lỗi có mã và trang giải thích.",
+   "moTa": "Bắt được thiếu dấu nháy, biến dùng sai, lệnh không chạy như bạn nghĩ, mà **không chạy** script. Không cài được thì dán script vào trang shellcheck.net, nhớ bỏ mật khẩu ra trước.",
+   "lienTuong": "Người soát chính tả cho script.",
+   "cuPhap": [
+    "shellcheck <script>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-s bash",
+     "giai": "Chỉ rõ loại shell khi script không có shebang."
+    },
+    {
+     "co": "-S warning",
+     "giai": "Chỉ hiện từ mức cảnh báo trở lên."
+    },
+    {
+     "co": "-x",
+     "giai": "Đọc cả tệp được `source`."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Soát một script",
+     "lenh": "shellcheck khammay",
+     "giai": "Không in gì là không còn góp ý nào."
+    },
+    {
+     "tieuDe": "Bỏ qua có lý do",
+     "lenh": "# shellcheck disable=SC2016",
+     "giai": "Đặt ngay trên dòng đó, và viết lý do bên cạnh."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "PowerShell có `Invoke-ScriptAnalyzer` trong mô-đun PSScriptAnalyzer.",
+   "lienQuan": [
+    "set",
+    "trap",
+    "grep"
+   ],
+   "muonLam": [
+    "kiểm tra lỗi script bash",
+    "tìm lỗi thiếu dấu nháy trong script"
+   ],
+   "tuKhoa": [
+    "lint",
+    "bash",
+    "script"
+   ]
   }
  ]
 }

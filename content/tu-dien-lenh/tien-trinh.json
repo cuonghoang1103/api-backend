@@ -3615,6 +3615,137 @@
     "page fault",
     "sysstat"
    ]
+  },
+  {
+   "slug": "trap",
+   "ten": "trap",
+   "nhom": "tien-trinh",
+   "hdh": [
+    "macos",
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Dặn shell làm một việc khi script kết thúc hoặc khi bị ngắt, thường là dọn tệp tạm.",
+   "moTa": "Lệnh có sẵn trong bash và zsh. Đặt ngay **sau** khi tạo tệp tạm, để dù script lỗi giữa chừng hay bị Ctrl+C thì vẫn dọn.",
+   "lienTuong": "Dặn trước: \"dù về lúc nào cũng nhớ tắt bếp\".",
+   "cuPhap": [
+    "trap '<lệnh>' EXIT",
+    "trap '<lệnh>' INT TERM"
+   ],
+   "tuyChon": [
+    {
+     "co": "EXIT",
+     "giai": "Chạy khi script kết thúc, vì bất cứ lý do gì trừ `kill -9`."
+    },
+    {
+     "co": "INT",
+     "giai": "Khi bấm Ctrl+C."
+    },
+    {
+     "co": "-",
+     "giai": "`trap - EXIT` là huỷ lời dặn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Luôn dọn thư mục tạm",
+     "lenh": "t=$(mktemp -d); trap 'rm -rf \"$t\"' EXIT",
+     "giai": "Nháy đơn để `$t` được đọc lúc dọn, không phải lúc dặn."
+    },
+    {
+     "tieuDe": "Báo khi bị ngắt",
+     "lenh": "trap 'echo \"bi ngat\"; exit 130' INT",
+     "giai": "130 là mã quen dùng cho Ctrl+C."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Dọn nhầm chỗ",
+     "nguyenNhan": "Biến còn rỗng khi `rm -rf` chạy.",
+     "sua": "Dùng `set -u` và kiểm biến có giá trị trước."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Trong lời dặn có `rm -rf` thì phải chắc biến trỏ đúng thư mục bạn vừa tạo."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "PowerShell dùng `try { … } finally { … }`.",
+   "lienQuan": [
+    "mktemp",
+    "kill",
+    "shellcheck"
+   ],
+   "muonLam": [
+    "tự xoá file tạm khi script kết thúc",
+    "bắt ctrl c trong script bash"
+   ],
+   "tuKhoa": [
+    "dọn dẹp",
+    "cleanup",
+    "signal",
+    "bash"
+   ]
+  },
+  {
+   "slug": "proc-pressure",
+   "ten": "/proc/pressure (PSI)",
+   "nhom": "tien-trinh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Ba tệp cho biết bao nhiêu phần trăm thời gian chương trình phải đứng chờ CPU, RAM hay ổ đĩa.",
+   "moTa": "Linux ghi sẵn trong `/proc/pressure/cpu`, `memory` và `io`. Dòng `some` là có ít nhất một chương trình phải chờ, `full` là mọi chương trình đều chờ. `avg10`, `avg60`, `avg300` là trung bình 10, 60, 300 giây. Trả lời thẳng câu \"có thiếu thật không\" thay vì đoán từ phần trăm sử dụng.",
+   "lienTuong": "Không đếm số khách trong quán, mà đo khách phải đứng xếp hàng bao lâu.",
+   "cuPhap": [
+    "cat /proc/pressure/memory",
+    "cat /proc/pressure/io",
+    "cat /proc/pressure/cpu"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Có thiếu RAM không",
+     "lenh": "cat /proc/pressure/memory",
+     "giai": "`some avg10=0.56` nghĩa là trong 10 giây qua chỉ 0,56% thời gian có kẻ phải chờ: ổn.",
+     "ketQua": "some avg10=0.56 avg60=0.16 avg300=0.03 total=926363\nfull avg10=0.44 avg60=0.13 avg300=0.02 total=891493"
+    },
+    {
+     "tieuDe": "Theo dõi trong lúc máy chậm",
+     "lenh": "watch -n 2 cat /proc/pressure/io",
+     "giai": "Nhìn `avg10` tăng hay giảm khi bạn làm lại việc gây chậm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No such file or directory",
+     "nguyenNhan": "Nhân cũ hơn 4.20 hoặc bản phân phối tắt tính năng này.",
+     "sua": "Dùng `vmstat 1` và nhìn cột `wa`, `si`, `so`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS và Windows không có số đo tương đương trực tiếp.",
+   "lienQuan": [
+    "vmstat",
+    "free",
+    "iostat",
+    "memory-pressure"
+   ],
+   "muonLam": [
+    "linux có thiếu ram thật không",
+    "biết ổ đĩa có nghẽn không",
+    "đo thời gian chờ cpu trên linux"
+   ],
+   "tuKhoa": [
+    "psi",
+    "pressure",
+    "nghẽn",
+    "stall"
+   ]
   }
  ]
 }

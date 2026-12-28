@@ -5827,6 +5827,68 @@
     "force push",
     "rewrite history"
    ]
+  },
+  {
+   "slug": "git-ls-files",
+   "ten": "git ls-files",
+   "nhom": "git",
+   "hdh": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê đúng những tên tệp mà Git đang giữ, tức là thứ người khác sẽ nhận được.",
+   "moTa": "Khác `ls` ở chỗ nó đọc danh sách của Git chứ không đọc ổ đĩa. Rất hợp để bắt lỗi chữ hoa chữ thường: trên Mac và Windows ổ đĩa coi `Db.js` và `db.js` là một, còn Git và Linux thì không.",
+   "lienTuong": "Xem danh sách hàng trên vận đơn, không phải nhìn vào kho.",
+   "cuPhap": [
+    "git ls-files [<thư mục>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-m",
+     "giai": "Chỉ tệp đã sửa."
+    },
+    {
+     "co": "-o --exclude-standard",
+     "giai": "Tệp chưa được Git theo dõi, bỏ qua thứ trong `.gitignore`."
+    },
+    {
+     "co": "-s",
+     "giai": "Kèm quyền chạy: `100755` là chạy được."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tên thật trong một thư mục",
+     "lenh": "git ls-files src",
+     "giai": "So với các dòng `import`."
+    },
+    {
+     "tieuDe": "Tệp trùng tên chỉ khác hoa thường",
+     "lenh": "git ls-files | sort -f | uniq -di",
+     "giai": "Có dòng nào là sẽ rắc rối trên Mac và Windows."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "git-mv",
+    "git-status",
+    "ls"
+   ],
+   "muonLam": [
+    "chạy trên mac được mà linux báo không tìm thấy file",
+    "xem git đang theo dõi file nào",
+    "lỗi chữ hoa chữ thường trong git"
+   ],
+   "tuKhoa": [
+    "hoa thường",
+    "case sensitive",
+    "module not found"
+   ]
   }
  ]
 }

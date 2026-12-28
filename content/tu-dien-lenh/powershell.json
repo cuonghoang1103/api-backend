@@ -6830,6 +6830,1109 @@
     "dọn rác",
     "empty trash"
    ]
+  },
+  {
+   "slug": "format-table",
+   "ten": "Format-Table",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In kết quả PowerShell thành bảng, chọn đúng cột cần xem; `Format-List` thì in mỗi thuộc tính một dòng.",
+   "moTa": "Lệnh PowerShell trả về đối tượng, còn `Format-Table` chỉ lo phần **hiển thị**. Bạn chọn cột, đổi tên cột, làm tròn số ngay lúc in. Khi có nhiều thuộc tính hoặc dòng quá dài thì dùng anh em của nó là `Format-List`.",
+   "lienTuong": "Như chọn cột trong Excel trước khi in ra giấy: dữ liệu vẫn còn nguyên, chỉ tờ giấy là gọn.",
+   "cuPhap": [
+    "<lệnh> | Format-Table <cột>, <cột>",
+    "<lệnh> | Format-List <thuộc tính>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-AutoSize",
+     "giai": "Co cột vừa nội dung."
+    },
+    {
+     "co": "-Wrap",
+     "giai": "Xuống dòng thay vì cắt bằng dấu `...`."
+    },
+    {
+     "co": "@{n='Tên';e={biểu thức}}",
+     "giai": "Tự đặt một cột mới, tính từ dữ liệu có sẵn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chọn hai cột",
+     "lenh": "Get-Process | Format-Table Id, Name",
+     "giai": "Chỉ in số tiến trình và tên."
+    },
+    {
+     "tieuDe": "Cột tự tính, đổi ra GB",
+     "lenh": "Get-Volume | Format-Table DriveLetter, @{n='ConLaiGB';e={[int]($_.SizeRemaining/1GB)}}",
+     "giai": "`n` là tên cột, `e` là cách tính. `[int]` làm tròn."
+    },
+    {
+     "tieuDe": "Xem đủ mọi thuộc tính",
+     "lenh": "Get-Service sshd | Format-List *",
+     "giai": "Dấu `*` in hết, hữu ích khi chưa biết đối tượng có gì."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Xuất ra CSV toàn chữ lạ như `Microsoft.PowerShell.Commands.Internal.Format`",
+     "nguyenNhan": "`Format-Table` đã biến dữ liệu thành lệnh vẽ, không còn là dữ liệu.",
+     "sua": "Bỏ `Format-Table`, dùng `Select-Object` trước `Export-Csv`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Luôn để `Format-Table` ở **cuối** ống dẫn."
+   ],
+   "khacBiet": "Trên Linux và macOS, việc tương tự là `column -t` hoặc chọn cột bằng `awk`.",
+   "lienQuan": [
+    "select-object",
+    "export-csv",
+    "sort-object",
+    "column"
+   ],
+   "muonLam": [
+    "in kết quả powershell thành bảng",
+    "chọn cột hiển thị trong powershell",
+    "xem hết thuộc tính của đối tượng"
+   ],
+   "tuKhoa": [
+    "format-list",
+    "ft",
+    "fl",
+    "bảng"
+   ]
+  },
+  {
+   "slug": "get-itemproperty",
+   "ten": "Get-ItemProperty",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc giá trị trong registry (hoặc thuộc tính của tệp) mà không mở Registry Editor.",
+   "moTa": "Registry được PowerShell coi như ổ đĩa: `HKLM:` cho cả máy, `HKCU:` cho riêng bạn. Lệnh này **chỉ đọc**. Nó hay được dùng để xem phiên bản Windows hay danh sách phần mềm đã cài.",
+   "lienTuong": "Đọc nhãn trong tủ hồ sơ của Windows mà không rút tờ nào ra.",
+   "cuPhap": [
+    "Get-ItemProperty '<đường dẫn registry>' [-Name <tên giá trị>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Name <tên>",
+     "giai": "Chỉ lấy một giá trị."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bản Windows",
+     "lenh": "Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion' | Format-List DisplayVersion, CurrentBuild",
+     "giai": "Chú ý: `ProductName` ở đây vẫn ghi Windows 10 trên Windows 11."
+    },
+    {
+     "tieuDe": "Phần mềm đã cài",
+     "lenh": "Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' | Where-Object DisplayName | Format-Table DisplayName, DisplayVersion",
+     "giai": "Nhanh và an toàn hơn lớp `Win32_Product`, vốn khiến Windows kiểm lại từng bộ cài."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Specified cast is not valid",
+     "nguyenNhan": "Một mục trong nhánh `Uninstall` có giá trị ghi sai kiểu, làm cả lệnh dừng.",
+     "sua": "Đọc từng mục: `Get-ChildItem <nhánh> | ForEach-Object { $_.GetValue(\"DisplayName\") }`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lệnh đọc thì vô hại. Lệnh sửa (`Set-ItemProperty`) trong registry có thể làm hỏng Windows: sao lưu nhánh đó bằng `reg export` trước."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "reg",
+    "get-childitem",
+    "get-computerinfo",
+    "winget"
+   ],
+   "muonLam": [
+    "đọc registry bằng powershell",
+    "liệt kê phần mềm đã cài trên windows"
+   ],
+   "tuKhoa": [
+    "registry",
+    "hklm",
+    "hkcu",
+    "phần mềm đã cài"
+   ]
+  },
+  {
+   "slug": "group-object",
+   "ten": "Group-Object",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Gom các dòng giống nhau thành nhóm và đếm mỗi nhóm có bao nhiêu.",
+   "moTa": "Nhận danh sách đối tượng, gom theo một thuộc tính hay một biểu thức, trả về `Count` và `Name`. Rất hợp để hỏi nhật ký: \"nguồn nào ghi nhiều nhất, lý do nào lặp lại nhiều nhất?\"",
+   "lienTuong": "Như chia bài theo chất rồi đếm mỗi chất mấy lá.",
+   "cuPhap": [
+    "<lệnh> | Group-Object <thuộc tính>",
+    "<lệnh> | Group-Object { <biểu thức> }"
+   ],
+   "tuyChon": [
+    {
+     "co": "-NoElement",
+     "giai": "Chỉ giữ số đếm và tên, bỏ danh sách phần tử cho nhẹ."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đếm dịch vụ theo trạng thái",
+     "lenh": "Get-Service | Group-Object Status",
+     "giai": "Cho biết bao nhiêu đang chạy, bao nhiêu đang dừng."
+    },
+    {
+     "tieuDe": "Nguồn nào ghi nhiều lỗi nhất",
+     "lenh": "Get-WinEvent -FilterHashtable @{LogName='System';Level=2} -MaxEvents 200 | Group-Object ProviderName -NoElement | Sort-Object Count -Descending",
+     "giai": "Đếm 200 lỗi gần nhất theo nguồn, nhiều nhất lên đầu."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Trên Linux và macOS: `sort | uniq -c | sort -rn`.",
+   "lienQuan": [
+    "sort-object",
+    "measure-object",
+    "get-winevent",
+    "uniq"
+   ],
+   "muonLam": [
+    "đếm số dòng giống nhau trong powershell",
+    "thống kê log windows theo nguồn",
+    "group by trong powershell"
+   ],
+   "tuKhoa": [
+    "group",
+    "đếm",
+    "gom nhóm"
+   ]
+  },
+  {
+   "slug": "import-csv",
+   "ten": "Import-Csv",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đọc tệp CSV thành danh sách đối tượng, mỗi cột là một thuộc tính.",
+   "moTa": "Dòng đầu của tệp thành tên cột. Sau đó lọc, sắp xếp, tính toán như mọi đối tượng khác. Lưu ý mọi giá trị đọc vào là **chữ**, muốn so theo số thì phải đổi kiểu.",
+   "lienTuong": "Đổ bảng Excel vào khay có ngăn dán nhãn.",
+   "cuPhap": [
+    "Import-Csv <tệp> [-Delimiter \";\"] [-Encoding UTF8]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Delimiter",
+     "giai": "Ký tự ngăn cột, khi tệp dùng `;` hay tab."
+    },
+    {
+     "co": "-Encoding UTF8",
+     "giai": "Cần khi tiếng Việt bị vỡ chữ trong Windows PowerShell 5.1."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Lọc theo cột",
+     "lenh": "Import-Csv ds.csv | Where-Object lop -eq 'A1'",
+     "giai": "`lop` là tên cột ở dòng đầu tệp."
+    },
+    {
+     "tieuDe": "So theo số",
+     "lenh": "Import-Csv ds.csv | Where-Object { [int]$_.diem -ge 8 }",
+     "giai": "Không có `[int]` thì `\"10\"` nhỏ hơn `\"8\"` vì so theo chữ."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "export-csv",
+    "where-object",
+    "format-table"
+   ],
+   "muonLam": [
+    "đọc file csv bằng powershell",
+    "lọc file csv trên windows"
+   ],
+   "tuKhoa": [
+    "csv",
+    "excel"
+   ]
+  },
+  {
+   "slug": "test-connection",
+   "ten": "Test-Connection",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "`ping` của PowerShell: gửi vài gói thử tới một máy và trả về đối tượng để tính toán tiếp.",
+   "moTa": "Dùng để hỏi \"tới được máy đó không, mất bao lâu\". Khác `ping`, kết quả là đối tượng nên lấy được trung bình hay ghi ra CSV. Muốn thử một **cổng** thì dùng `Test-NetConnection`.",
+   "lienTuong": "Gọi \"a lô\" ba lần rồi ghi lại mỗi lần bao lâu có người đáp.",
+   "cuPhap": [
+    "Test-Connection <máy> [-Count <số>] [-Quiet]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Count <số>",
+     "giai": "Số gói gửi đi, mặc định 4."
+    },
+    {
+     "co": "-Quiet",
+     "giai": "Chỉ trả về `True` hoặc `False`, tiện cho kịch bản."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Thử ra Internet",
+     "lenh": "Test-Connection 1.1.1.1 -Count 2",
+     "giai": "Địa chỉ bằng số nên không phụ thuộc DNS."
+    },
+    {
+     "tieuDe": "Độ trễ trung bình tới router",
+     "lenh": "Test-Connection 192.168.1.1 -Count 3 | Measure-Object ResponseTime -Average",
+     "giai": "Trong Windows PowerShell 5.1 cột tên là `ResponseTime`; từ PowerShell 7 đổi thành `Latency`."
+    },
+    {
+     "tieuDe": "Dùng trong kịch bản",
+     "lenh": "if (Test-Connection 1.1.1.1 -Count 1 -Quiet) { \"co mang\" }",
+     "giai": "Không in bảng, chỉ đúng hay sai."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cột `ResponseTime` trống",
+     "nguyenNhan": "Đang chạy PowerShell 7, tên cột đã đổi.",
+     "sua": "Dùng `Latency`, hoặc xem tên bằng `Get-Member`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Trên Linux và macOS dùng `ping -c 3 <máy>`.",
+   "lienQuan": [
+    "ping",
+    "test-netconnection",
+    "resolve-dnsname",
+    "get-netroute"
+   ],
+   "muonLam": [
+    "ping bằng powershell",
+    "kiểm tra có mạng không trên windows",
+    "đo độ trễ tới router"
+   ],
+   "tuKhoa": [
+    "ping",
+    "icmp",
+    "mạng",
+    "latency"
+   ]
+  },
+  {
+   "slug": "get-history",
+   "ten": "Get-History",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Xem các lệnh đã gõ trong cửa sổ PowerShell này.",
+   "moTa": "Chỉ nhớ phiên hiện tại. Lịch sử qua nhiều phiên do PSReadLine giữ trong một tệp chữ, tìm nhanh bằng Ctrl+R.",
+   "lienTuong": "Cuộn giấy tính tiền của cửa sổ đang mở.",
+   "cuPhap": [
+    "Get-History",
+    "Invoke-History <số>"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Tìm lệnh cũ trong phiên",
+     "lenh": "Get-History | Where-Object CommandLine -like \"*winget*\"",
+     "giai": "Chạy lại bằng `Invoke-History <số>`."
+    },
+    {
+     "tieuDe": "Tệp lịch sử lâu dài",
+     "lenh": "(Get-PSReadLineOption).HistorySavePath",
+     "giai": "Mật khẩu lỡ gõ ở dòng lệnh cũng có thể nằm trong tệp này."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "bash và zsh: `history`.",
+   "lienQuan": [
+    "history",
+    "get-command"
+   ],
+   "muonLam": [
+    "xem lại lệnh đã gõ trong powershell",
+    "tìm lệnh cũ trên windows"
+   ],
+   "tuKhoa": [
+    "lịch sử",
+    "history",
+    "psreadline"
+   ]
+  },
+  {
+   "slug": "invoke-item",
+   "ten": "Invoke-Item",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở tệp hay thư mục bằng ứng dụng mặc định, như bấm đúp chuột.",
+   "moTa": "Tên ngắn là `ii`. `ii .` mở thư mục hiện tại trong File Explorer. Trỏ vào tệp `.exe` thì sẽ **chạy** nó.",
+   "lienTuong": "Bấm đúp mà không cần chuột.",
+   "cuPhap": [
+    "Invoke-Item <đường dẫn>",
+    "ii ."
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở thư mục hiện tại",
+     "lenh": "ii .",
+     "giai": "Giống `explorer .`."
+    },
+    {
+     "tieuDe": "Mở báo cáo",
+     "lenh": "ii .\\bao-cao.html",
+     "giai": "Mở bằng trình duyệt mặc định."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng mở kiểu này với tệp lạ vừa tải về: tệp chương trình sẽ chạy ngay."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: `open`. Linux: `xdg-open`.",
+   "lienQuan": [
+    "open",
+    "xdg-open",
+    "explorer"
+   ],
+   "muonLam": [
+    "mở file từ powershell",
+    "mở thư mục hiện tại trong powershell"
+   ],
+   "tuKhoa": [
+    "ii",
+    "mở",
+    "open"
+   ]
+  },
+  {
+   "slug": "get-physicaldisk",
+   "ten": "Get-PhysicalDisk",
+   "nhom": "powershell",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Liệt kê ổ đĩa thật trong máy Windows: SSD hay đĩa quay, cắm kiểu gì, ổ tự báo khoẻ không.",
+   "moTa": "`Get-Volume` nói về phân vùng C, D; còn `Get-PhysicalDisk` nói về **ổ đĩa thật**. Cột `MediaType` trả lời câu \"SSD hay HDD\", `HealthStatus` là lời ổ tự khai. Báo xấu thì tin ngay, báo tốt thì vẫn phải sao lưu.",
+   "lienTuong": "Hỏi về cái tủ, không phải các ngăn kéo bên trong.",
+   "cuPhap": [
+    "Get-PhysicalDisk",
+    "Get-PhysicalDisk | Format-Table MediaType, BusType, HealthStatus, Size"
+   ],
+   "tuyChon": [
+    {
+     "co": "MediaType",
+     "giai": "SSD, HDD hoặc Unspecified (thường gặp với ổ USB)."
+    },
+    {
+     "co": "BusType",
+     "giai": "NVMe, SATA, USB…"
+    },
+    {
+     "co": "HealthStatus",
+     "giai": "Healthy, Warning, Unhealthy."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "SSD hay HDD",
+     "lenh": "Get-PhysicalDisk | Format-Table MediaType, BusType, HealthStatus",
+     "giai": "Chạy được không cần quyền quản trị.",
+     "ketQua": "MediaType BusType HealthStatus\n--------- ------- ------------\nSSD       NVMe    Healthy"
+    },
+    {
+     "tieuDe": "Dung lượng theo GB",
+     "lenh": "Get-PhysicalDisk | Format-Table FriendlyName, @{n='GB';e={[int]($_.Size/1GB)}}",
+     "giai": "Con số nhỏ hơn trên nhãn khoảng 7% vì Windows đếm theo bội 1024."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "MediaType ghi Unspecified",
+     "nguyenNhan": "Ổ cắm qua USB hoặc bộ điều khiển RAID không cho Windows hỏi.",
+     "sua": "Tra tên model trên trang của hãng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`Healthy` không có nghĩa là ổ sẽ không hỏng. Luôn có bản sao dữ liệu."
+    }
+   ],
+   "meo": [
+    "Số sê-ri nằm ở cột `SerialNumber`: đừng gửi nó lên diễn đàn."
+   ],
+   "khacBiet": "macOS: `diskutil info disk0`. Linux: `lsblk -d -o NAME,ROTA`.",
+   "lienQuan": [
+    "get-volume",
+    "get-storagereliabilitycounter",
+    "diskutil",
+    "lsblk"
+   ],
+   "muonLam": [
+    "xem ổ ssd hay hdd trên windows",
+    "kiểm tra sức khoẻ ổ cứng windows bằng lệnh",
+    "máy này dùng ổ gì"
+   ],
+   "tuKhoa": [
+    "ổ cứng",
+    "ssd",
+    "hdd",
+    "nvme",
+    "smart"
+   ]
+  },
+  {
+   "slug": "get-tpm",
+   "ten": "Get-Tpm",
+   "nhom": "powershell",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Hỏi con chip bảo mật TPM có mặt và sẵn sàng chưa; Windows 11 bắt buộc có TPM 2.0.",
+   "moTa": "TPM giữ khoá mã hoá cho BitLocker và Windows Hello. `Get-Tpm` cho biết có chip không và đã bật trong BIOS chưa. Cần cửa sổ quản trị.",
+   "lienTuong": "Hỏi xem nhà có két sắt không, và két đã lắp khoá chưa.",
+   "cuPhap": [
+    "Get-Tpm"
+   ],
+   "tuyChon": [
+    {
+     "co": "TpmPresent",
+     "giai": "Có chip hay không."
+    },
+    {
+     "co": "TpmReady",
+     "giai": "Đã sẵn sàng dùng hay chưa."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Hai dòng cần xem",
+     "lenh": "Get-Tpm | Format-List TpmPresent, TpmReady",
+     "giai": "Cả hai `True` là ổn."
+    },
+    {
+     "tieuDe": "Kiểm luôn Secure Boot",
+     "lenh": "Confirm-SecureBootUEFI",
+     "giai": "Trả về `True` khi Secure Boot đang bật. Máy khởi động kiểu BIOS cũ sẽ báo lỗi."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "TpmPresent : False trên máy còn mới",
+     "nguyenNhan": "TPM bị tắt trong BIOS/UEFI.",
+     "sua": "Vào cài đặt UEFI bật Intel PTT hoặc AMD fTPM. Có BitLocker thì lưu khoá khôi phục trước."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Đừng chạy `Clear-Tpm` khi ổ đang mã hoá BitLocker mà chưa có khoá khôi phục: có thể không mở được dữ liệu."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "get-ciminstance",
+    "get-computerinfo",
+    "dsregcmd"
+   ],
+   "muonLam": [
+    "máy có tpm không",
+    "kiểm tra máy lên được windows 11 không",
+    "xem secure boot đã bật chưa"
+   ],
+   "tuKhoa": [
+    "tpm",
+    "secure boot",
+    "windows 11",
+    "bitlocker"
+   ]
+  },
+  {
+   "slug": "get-counter",
+   "ten": "Get-Counter",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Đọc bộ đếm hiệu năng của Windows theo thời gian: CPU, RAM, ổ đĩa, mạng.",
+   "moTa": "Cùng nguồn số liệu với Performance Monitor. Lấy mẫu một lần hoặc đều đặn. Nhược điểm: **tên bộ đếm đổi theo ngôn ngữ** của Windows, nên kịch bản dùng cho nhiều máy thì nên hỏi các lớp `Win32_PerfFormattedData_*` bằng `Get-CimInstance`.",
+   "lienTuong": "Đồng hồ trên bảng điều khiển ô tô, đọc bằng chữ.",
+   "cuPhap": [
+    "Get-Counter [-Counter <đường dẫn>] [-SampleInterval <giây>] [-MaxSamples <số>]",
+    "Get-Counter -ListSet <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-ListSet *",
+     "giai": "Liệt kê các nhóm bộ đếm có trên máy."
+    },
+    {
+     "co": "-Continuous",
+     "giai": "Lấy mẫu mãi tới khi bấm Ctrl+C."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mẫu mặc định",
+     "lenh": "Get-Counter",
+     "giai": "In vài con số chính: CPU, RAM, ổ đĩa, mạng."
+    },
+    {
+     "tieuDe": "CPU mỗi 2 giây, 5 lần",
+     "lenh": "Get-Counter '\\Processor(_Total)\\% Processor Time' -SampleInterval 2 -MaxSamples 5",
+     "giai": "Tên này đúng trên Windows tiếng Anh."
+    },
+    {
+     "tieuDe": "Tìm tên bộ đếm",
+     "lenh": "(Get-Counter -ListSet Process).Paths",
+     "giai": "Liệt kê đường dẫn để chép lại cho đúng."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "The specified object was not found on the computer",
+     "nguyenNhan": "Sai tên, hoặc Windows không phải tiếng Anh.",
+     "sua": "Tra tên bằng `Get-Counter -ListSet *`, hoặc dùng `Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Linux: `vmstat`, `sar`. macOS: `iostat`, `top -l`.",
+   "lienQuan": [
+    "get-ciminstance",
+    "get-process",
+    "vmstat",
+    "sar"
+   ],
+   "muonLam": [
+    "theo dõi cpu bằng powershell",
+    "ghi lại hiệu năng windows theo thời gian"
+   ],
+   "tuKhoa": [
+    "performance counter",
+    "perfmon",
+    "cpu",
+    "bộ đếm"
+   ]
+  },
+  {
+   "slug": "compare-object",
+   "ten": "Compare-Object",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "So hai danh sách và chỉ ra cái nào chỉ có ở bên trái, cái nào chỉ có ở bên phải.",
+   "moTa": "Mỗi dòng khác nhau có một mũi tên: `<=` là chỉ có ở danh sách đầu, `=>` là chỉ có ở danh sách sau. Không in gì nghĩa là giống nhau. Hợp để so ảnh chụp trước và sau, hay so mã băm của bản sao.",
+   "lienTuong": "Đặt hai danh sách đi chợ cạnh nhau rồi khoanh món lệch.",
+   "cuPhap": [
+    "Compare-Object <danh sách 1> <danh sách 2> [-Property <thuộc tính>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-Property <tên>",
+     "giai": "Chỉ so theo thuộc tính này."
+    },
+    {
+     "co": "-IncludeEqual",
+     "giai": "In cả những dòng giống nhau (`==`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "So bản sao với bản gốc",
+     "lenh": "Compare-Object (Get-ChildItem goc | Get-FileHash).Hash (Get-ChildItem sao | Get-FileHash).Hash",
+     "giai": "Không ra dòng nào là mọi tệp giống hệt."
+    },
+    {
+     "tieuDe": "Dịch vụ nào đổi trạng thái",
+     "lenh": "$truoc = Get-Service; <# làm gì đó #> Compare-Object $truoc (Get-Service) -Property Name, Status",
+     "giai": "Chụp trước, chụp sau, rồi so."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Cannot bind argument to parameter because it is null",
+     "nguyenNhan": "Một trong hai danh sách rỗng.",
+     "sua": "Bọc bằng `@( … )` để danh sách rỗng vẫn là danh sách."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Linux và macOS: `diff` cho tệp, `comm` cho hai danh sách đã sắp xếp.",
+   "lienQuan": [
+    "get-filehash",
+    "diff",
+    "comm",
+    "get-service"
+   ],
+   "muonLam": [
+    "so sánh hai danh sách trong powershell",
+    "kiểm tra bản sao lưu trên windows",
+    "so trước và sau khi cài phần mềm"
+   ],
+   "tuKhoa": [
+    "compare",
+    "so sánh",
+    "diff"
+   ]
+  },
+  {
+   "slug": "get-storagereliabilitycounter",
+   "ten": "Get-StorageReliabilityCounter",
+   "nhom": "powershell",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc sổ sức khoẻ của ổ: độ mòn SSD, nhiệt độ, số giờ chạy, lỗi đọc không sửa được.",
+   "moTa": "Nhận ổ từ `Get-PhysicalDisk` và trả về các con số ổ tự ghi. `Wear` là phần trăm tuổi thọ ghi đã dùng. Ổ nào không trả lời thì ô đó **để trống**, không phải bằng 0. Cần cửa sổ quản trị.",
+   "lienTuong": "Sổ khám sức khoẻ của ổ đĩa, do chính nó tự ghi.",
+   "cuPhap": [
+    "Get-PhysicalDisk | Get-StorageReliabilityCounter"
+   ],
+   "tuyChon": [
+    {
+     "co": "Wear",
+     "giai": "0 là gần như mới, 100 là hết tuổi thọ hãng dự tính."
+    },
+    {
+     "co": "PowerOnHours",
+     "giai": "Tổng số giờ đã bật."
+    },
+    {
+     "co": "ReadErrorsUncorrected",
+     "giai": "Lỗi đọc không cứu được: khác 0 là sao lưu ngay."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Bốn con số nên xem",
+     "lenh": "Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-Table Wear, Temperature, PowerOnHours, ReadErrorsUncorrected",
+     "giai": "Mở PowerShell bằng quyền quản trị trước."
+    },
+    {
+     "tieuDe": "Xem hết",
+     "lenh": "Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-List *",
+     "giai": "Chỗ nào trống là ổ không cung cấp."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Access denied / không ra gì",
+     "nguyenNhan": "Cửa sổ thường không được đọc các bộ đếm này.",
+     "sua": "Mở Terminal bằng Run as administrator."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Linux: `sudo smartctl -a /dev/nvme0n1`. macOS chỉ có `SMART Status` trong `diskutil info`.",
+   "lienQuan": [
+    "get-physicaldisk",
+    "smartctl",
+    "chkdsk"
+   ],
+   "muonLam": [
+    "xem độ mòn ssd trên windows",
+    "ổ cứng chạy bao nhiêu giờ rồi",
+    "xem nhiệt độ ổ cứng bằng powershell"
+   ],
+   "tuKhoa": [
+    "wear",
+    "smart",
+    "độ mòn",
+    "nhiệt độ ổ"
+   ]
+  },
+  {
+   "slug": "get-scheduledtask",
+   "ten": "Get-ScheduledTask",
+   "nhom": "powershell",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "dich-vu",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê việc hẹn giờ của Windows; đi kèm `Disable-ScheduledTask` và `Enable-ScheduledTask` để tắt và bật lại.",
+   "moTa": "Windows chạy hàng trăm việc nền theo giờ hoặc theo sự kiện. Khi máy cứ tới một lúc nào đó lại chậm hay làm việc lạ, đây là nơi phải xem. Đọc thì không cần quyền; tắt bật việc của hệ thống cần cửa sổ quản trị.",
+   "lienTuong": "Bảng phân công trực nhật: ai làm việc gì, lúc nào.",
+   "cuPhap": [
+    "Get-ScheduledTask [-TaskPath <thư mục>] [-TaskName <tên>]",
+    "Get-ScheduledTaskInfo -TaskPath <thư mục> -TaskName <tên>",
+    "Disable-ScheduledTask -TaskPath <thư mục> -TaskName <tên>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-TaskPath",
+     "giai": "Thư mục của việc, có `\\` ở đầu và cuối."
+    },
+    {
+     "co": "State",
+     "giai": "Ready, Running hoặc Disabled."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Việc không phải của Microsoft",
+     "lenh": "Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\\Microsoft\\*' } | Format-Table State, TaskName",
+     "giai": "Danh sách ngắn hơn nhiều, là chỗ phần mềm cài thêm hay nằm."
+    },
+    {
+     "tieuDe": "Chạy lần cuối lúc nào",
+     "lenh": "Get-ScheduledTask -TaskName \"Ten viec\" | Get-ScheduledTaskInfo | Format-List LastRunTime, LastTaskResult",
+     "giai": "`LastTaskResult` bằng 0 là chạy xong không lỗi."
+    },
+    {
+     "tieuDe": "Việc này chạy lệnh gì",
+     "lenh": "(Get-ScheduledTask -TaskName \"Ten viec\").Actions",
+     "giai": "Xem `Execute` và `Arguments` trước khi quyết định."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Tắt (`Disable`) chứ đừng xoá (`Unregister`), và ghi lại tên để bật lại. Đừng tắt hàng loạt việc trong `\\Microsoft\\Windows\\`."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Linux: `systemctl list-timers` và `crontab -l`. macOS: `launchctl list`.",
+   "lienQuan": [
+    "schtasks",
+    "systemctl-list-timers",
+    "crontab",
+    "launchctl"
+   ],
+   "muonLam": [
+    "xem việc hẹn giờ trên windows",
+    "cái gì tự chạy trên windows",
+    "tắt tác vụ nền windows"
+   ],
+   "tuKhoa": [
+    "task scheduler",
+    "tác vụ",
+    "hẹn giờ",
+    "tự chạy"
+   ]
+  },
+  {
+   "slug": "get-netroute",
+   "ten": "Get-NetRoute",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem bảng đường đi của Windows, nhất là cổng ra (gateway) đang dùng.",
+   "moTa": "Mỗi dòng nói \"muốn tới dải địa chỉ này thì đi qua máy nào\". Dòng `0.0.0.0/0` là đường mặc định, cột `NextHop` của nó là router. Bật VPN thường thêm hoặc đổi các dòng này.",
+   "lienTuong": "Bảng chỉ đường ở ngã tư: hướng nào đi lối nào, còn lại đi ra cổng chính.",
+   "cuPhap": [
+    "Get-NetRoute [-DestinationPrefix <dải>] [-AddressFamily IPv4]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-DestinationPrefix 0.0.0.0/0",
+     "giai": "Chỉ lấy đường mặc định."
+    },
+    {
+     "co": "-AddressFamily IPv4",
+     "giai": "Bỏ các dòng IPv6 cho gọn."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Router là ai",
+     "lenh": "(Get-NetRoute -DestinationPrefix 0.0.0.0/0 | Sort-Object RouteMetric | Select-Object -First 1).NextHop",
+     "giai": "Nhiều đường mặc định thì đường có `RouteMetric` nhỏ được ưu tiên.",
+     "ketQua": "192.168.1.1"
+    },
+    {
+     "tieuDe": "Toàn bộ đường IPv4",
+     "lenh": "Get-NetRoute -AddressFamily IPv4 | Format-Table DestinationPrefix, NextHop, InterfaceAlias",
+     "giai": "So trước và sau khi bật VPN để biết VPN đổi gì."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Linux: `ip route`. macOS: `route -n get default`. Trong cmd: `route print`.",
+   "lienQuan": [
+    "route-print",
+    "ip-route",
+    "get-netadapter",
+    "test-connection"
+   ],
+   "muonLam": [
+    "xem gateway trên windows",
+    "xem địa chỉ router bằng powershell",
+    "kiểm tra vpn đổi đường đi"
+   ],
+   "tuKhoa": [
+    "route",
+    "gateway",
+    "cổng ra",
+    "router"
+   ]
+  },
+  {
+   "slug": "get-appxpackage",
+   "ten": "Get-AppxPackage",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê ứng dụng kiểu Microsoft Store đã cài cho tài khoản của bạn.",
+   "moTa": "Ứng dụng Store không nằm trong danh sách \"Uninstall\" cổ điển, nên muốn biết phiên bản của Calculator hay Photos thì hỏi ở đây.",
+   "lienTuong": "Danh bạ riêng của những cư dân dọn vào qua cửa Store.",
+   "cuPhap": [
+    "Get-AppxPackage [*tên*]"
+   ],
+   "tuyChon": [
+    {
+     "co": "*tên*",
+     "giai": "Lọc theo một phần của tên, dùng dấu sao hai đầu."
+    },
+    {
+     "co": "-AllUsers",
+     "giai": "Xem của mọi tài khoản, cần quyền quản trị."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Phiên bản một ứng dụng",
+     "lenh": "Get-AppxPackage *WindowsCalculator* | Format-List Name, Version, Status",
+     "giai": "`Status` phải là `Ok`."
+    },
+    {
+     "tieuDe": "Ứng dụng nào cài mới nhất",
+     "lenh": "Get-AppxPackage | Sort-Object Name | Format-Table Name, Version",
+     "giai": "Danh sách dài, nên lọc."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`Remove-AppxPackage` gỡ thật và không hỏi lại. Đừng chạy theo các bài \"gỡ sạch ứng dụng rác\" trên mạng: chúng có thể gỡ luôn Store."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "winget",
+    "get-itemproperty",
+    "get-command"
+   ],
+   "muonLam": [
+    "liệt kê ứng dụng store trên windows",
+    "xem phiên bản app microsoft store"
+   ],
+   "tuKhoa": [
+    "store",
+    "appx",
+    "msix",
+    "ứng dụng"
+   ]
+  },
+  {
+   "slug": "get-authenticodesignature",
+   "ten": "Get-AuthenticodeSignature",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem một tệp chương trình của Windows do ai ký, chữ ký còn nguyên không.",
+   "moTa": "Trả lời hai câu: tệp này do hãng nào phát hành, và từ lúc ký tới giờ có bị sửa không. Nó **không** nói chương trình tốt hay xấu. Chỉ đọc, không cần quyền quản trị.",
+   "lienTuong": "Xem con dấu niêm phong trên gói hàng: biết ai gửi và gói đã bị bóc chưa, không biết hàng có ngon không.",
+   "cuPhap": [
+    "Get-AuthenticodeSignature <tệp>"
+   ],
+   "tuyChon": [
+    {
+     "co": "Status",
+     "giai": "`Valid`: chữ ký đúng. `NotSigned`: không ký. `HashMismatch`: tệp đã bị sửa sau khi ký."
+    },
+    {
+     "co": "SignerCertificate",
+     "giai": "Chứng thư của người ký, xem `Subject` để biết tên."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Một tệp",
+     "lenh": "Get-AuthenticodeSignature C:\\Windows\\System32\\notepad.exe | Format-List Status, SignerCertificate",
+     "giai": "`Status` phải là `Valid`."
+    },
+    {
+     "tieuDe": "Chương trình đang chạy mà không ký",
+     "lenh": "Get-Process | Where-Object Path | Select-Object -ExpandProperty Path -Unique | Get-AuthenticodeSignature | Where-Object Status -ne Valid | Format-Table Status, Path",
+     "giai": "Danh sách để xem kỹ hơn, không phải danh sách mã độc."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Phần mềm quen mà ghi `NotSigned`",
+     "nguyenNhan": "Nhiều dự án mã nguồn mở nhỏ không mua chứng thư.",
+     "sua": "So mã băm với trang chính thức bằng `Get-FileHash`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`Valid` không có nghĩa là an toàn: chứng thư có thể bị đánh cắp."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: `spctl -a -vv` và `codesign -dv`. Linux: trình quản lý gói tự kiểm chữ ký, `rpm -V` để so tệp.",
+   "lienQuan": [
+    "get-filehash",
+    "get-mpcomputerstatus",
+    "spctl",
+    "codesign"
+   ],
+   "muonLam": [
+    "file exe này của ai",
+    "kiểm tra chữ ký số trên windows",
+    "chương trình nào không có chữ ký"
+   ],
+   "tuKhoa": [
+    "chữ ký số",
+    "signature",
+    "exe",
+    "mã độc"
+   ]
+  },
+  {
+   "slug": "get-mpcomputerstatus",
+   "ten": "Get-MpComputerStatus",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Hỏi Microsoft Defender có đang bảo vệ máy không, bộ nhận diện mới hay cũ.",
+   "moTa": "Ba dòng đáng xem: `AMRunningMode`, `RealTimeProtectionEnabled` và ngày cập nhật bộ nhận diện. Khi có phần mềm diệt virus khác, Defender tự lùi lại, đó là chuyện bình thường. Không có cái nào chạy mới đáng lo.",
+   "lienTuong": "Gọi phòng bảo vệ xem có ai trực không.",
+   "cuPhap": [
+    "Get-MpComputerStatus",
+    "Get-MpComputerStatus | Select-Object AMRunningMode, RealTimeProtectionEnabled"
+   ],
+   "tuyChon": [
+    {
+     "co": "AMRunningMode",
+     "giai": "`Normal` đang trực, `Passive Mode` nhường phần mềm khác, `Not running` không chạy."
+    },
+    {
+     "co": "RealTimeProtectionEnabled",
+     "giai": "Có quét tệp ngay khi mở không."
+    },
+    {
+     "co": "AntivirusSignatureLastUpdated",
+     "giai": "Lần cuối cập nhật bộ nhận diện."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Có đang bảo vệ không",
+     "lenh": "Get-MpComputerStatus | Format-List AMRunningMode, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated",
+     "giai": "Chỉ đọc."
+    },
+    {
+     "tieuDe": "Phần mềm diệt virus nào đang đứng tên",
+     "lenh": "Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | Select-Object displayName",
+     "giai": "Có trên Windows 10 và 11, không có trên Windows Server."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "`Not running` mà không có phần mềm khác thay",
+     "nguyenNhan": "Defender bị tắt, có thể bằng một chính sách mà chủ máy không biết.",
+     "sua": "Hỏi chủ máy hoặc IT, rồi mở Windows Security bật lại và quét toàn máy."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS có XProtect chạy ngầm. Linux thường dựa vào kho gói chính thức và SELinux/AppArmor.",
+   "lienQuan": [
+    "get-service",
+    "get-authenticodesignature",
+    "get-itemproperty"
+   ],
+   "muonLam": [
+    "windows có diệt virus không",
+    "kiểm tra defender bật chưa bằng lệnh",
+    "bộ nhận diện virus cập nhật lúc nào"
+   ],
+   "tuKhoa": [
+    "defender",
+    "antivirus",
+    "diệt virus",
+    "bảo vệ"
+   ]
   }
  ]
 }

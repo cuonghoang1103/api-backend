@@ -4329,6 +4329,380 @@
     "en0",
     "wifi"
    ]
+  },
+  {
+   "slug": "memory-pressure",
+   "ten": "memory_pressure",
+   "nhom": "macos",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Cho biết RAM của máy Mac còn dùng được bao nhiêu phần trăm.",
+   "moTa": "Dòng cuối là con số đáng đọc nhất. RAM trông đầy là bình thường vì macOS dùng chỗ trống làm bộ nhớ đệm; chỉ lo khi phần trăm còn lại rất thấp và swap tăng liên tục.",
+   "lienTuong": "Không đếm bàn có người ngồi, mà hỏi \"còn nhận thêm được mấy khách\".",
+   "cuPhap": [
+    "memory_pressure",
+    "memory_pressure | tail -1"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Chỉ lấy câu trả lời",
+     "lenh": "memory_pressure | tail -1",
+     "giai": "Dưới 10% là thiếu thật.",
+     "ketQua": "System-wide memory free percentage: 64%"
+    },
+    {
+     "tieuDe": "Xem kèm swap",
+     "lenh": "memory_pressure | tail -1; sysctl vm.swapusage",
+     "giai": "Chạy hai lần cách nhau một phút, `used` tăng liên tục là đang thiếu."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng dùng cờ `-l` hay `-S`: chúng cố tình **tạo ra** áp lực bộ nhớ để thử nghiệm."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Linux: `free -h` và `/proc/pressure/memory`. Windows: `Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory`.",
+   "lienQuan": [
+    "vm-stat",
+    "free",
+    "proc-pressure",
+    "sysctl"
+   ],
+   "muonLam": [
+    "xem ram còn trống trên mac",
+    "mac có thiếu ram không"
+   ],
+   "tuKhoa": [
+    "ram",
+    "bộ nhớ",
+    "swap",
+    "macbook chậm"
+   ]
+  },
+  {
+   "slug": "profiles",
+   "ten": "profiles",
+   "nhom": "macos",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem máy Mac có bị tổ chức nào quản lý từ xa (MDM) hay cài hồ sơ cấu hình không.",
+   "moTa": "Máy công ty thường được ghi danh vào MDM: họ có thể cài phần mềm, khoá hoặc xoá máy từ xa. Trước khi mua Mac cũ, cần thấy dòng `MDM enrollment: No`.",
+   "lienTuong": "Xem máy có đang đeo thẻ nhân viên của ai không.",
+   "cuPhap": [
+    "profiles status -type enrollment",
+    "profiles list"
+   ],
+   "tuyChon": [
+    {
+     "co": "status -type enrollment",
+     "giai": "Tình trạng ghi danh MDM."
+    },
+    {
+     "co": "list",
+     "giai": "Hồ sơ cấu hình đã cài cho tài khoản này."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Có bị quản lý không",
+     "lenh": "profiles status -type enrollment",
+     "giai": "Không cần `sudo`.",
+     "ketQua": "Enrolled via DEP: No\nMDM enrollment: No"
+    },
+    {
+     "tieuDe": "Hồ sơ của tài khoản này",
+     "lenh": "profiles list",
+     "giai": "Hồ sơ lạ là thứ phải hỏi: phần mềm quảng cáo đôi khi cài hồ sơ để đổi trang tìm kiếm."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Máy của cơ quan thì đừng tự gỡ hồ sơ. Hỏi bộ phận IT."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Windows: `dsregcmd /status`.",
+   "lienQuan": [
+    "dsregcmd",
+    "system-profiler",
+    "sw-vers"
+   ],
+   "muonLam": [
+    "macbook có bị công ty quản lý không",
+    "kiểm tra mdm trên mac",
+    "mua macbook cũ kiểm tra gì"
+   ],
+   "tuKhoa": [
+    "mdm",
+    "dep",
+    "máy cũ",
+    "quản lý"
+   ]
+  },
+  {
+   "slug": "networkquality",
+   "ten": "networkQuality",
+   "nhom": "macos",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Đo tốc độ mạng có sẵn trên macOS: tải xuống, tải lên và độ trễ khi mạng đang bận.",
+   "moTa": "Khác các trang đo tốc độ, nó báo thêm \"responsiveness\": mạng có còn phản hồi nhanh khi đang tải nặng không. Đây là thứ quyết định gọi video có giật hay không. Lệnh tải dữ liệu thật, đừng chạy khi dùng mạng tính tiền theo dung lượng.",
+   "lienTuong": "Không chỉ đo đường rộng mấy làn, mà đo cả lúc kẹt xe thì chờ bao lâu.",
+   "cuPhap": [
+    "networkQuality [-v] [-s]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-v",
+     "giai": "In chi tiết hơn."
+    },
+    {
+     "co": "-s",
+     "giai": "Đo tải xuống và tải lên lần lượt, không cùng lúc."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Đo nhanh",
+     "lenh": "networkQuality",
+     "giai": "Mất chừng nửa phút."
+    },
+    {
+     "tieuDe": "Đo lần lượt, chi tiết",
+     "lenh": "networkQuality -s -v",
+     "giai": "Dùng khi muốn so với con số nhà mạng quảng cáo."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Dùng nhiều dữ liệu, cẩn thận khi phát Wi-Fi từ điện thoại."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "speedtest-cli",
+    "ping",
+    "iperf3"
+   ],
+   "muonLam": [
+    "đo tốc độ mạng trên mac không cần cài",
+    "mạng nhanh mà gọi video vẫn giật"
+   ],
+   "tuKhoa": [
+    "speedtest",
+    "tốc độ mạng",
+    "độ trễ"
+   ]
+  },
+  {
+   "slug": "route-get",
+   "ten": "route -n get",
+   "nhom": "macos",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "mang-ip",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Hỏi máy Mac: muốn tới địa chỉ này thì đi qua cổng nào, card nào.",
+   "moTa": "`route -n get default` cho biết router (dòng `gateway`) và card mạng đang dùng (dòng `interface`). `-n` để in số, không tra tên.",
+   "lienTuong": "Hỏi bác bảo vệ: muốn ra đường lớn thì đi cổng nào.",
+   "cuPhap": [
+    "route -n get default",
+    "route -n get <địa chỉ>"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Router là ai",
+     "lenh": "route -n get default | grep gateway",
+     "giai": "Dùng địa chỉ này để thử `ping`.",
+     "ketQua": "    gateway: 192.168.1.1"
+    },
+    {
+     "tieuDe": "Đi ra bằng card nào",
+     "lenh": "route -n get 1.1.1.1 | grep interface",
+     "giai": "Thấy `utun` là đang đi qua VPN."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Linux: `ip route`. Windows: `Get-NetRoute`.",
+   "lienQuan": [
+    "ip-route",
+    "get-netroute",
+    "ping",
+    "networksetup"
+   ],
+   "muonLam": [
+    "xem địa chỉ router trên mac",
+    "xem gateway trên macos",
+    "mac đang đi qua vpn không"
+   ],
+   "tuKhoa": [
+    "gateway",
+    "router",
+    "cổng ra"
+   ]
+  },
+  {
+   "slug": "pkgutil",
+   "ten": "pkgutil",
+   "nhom": "macos",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Hỏi macOS những gói `.pkg` nào đã cài và một tệp thuộc gói nào.",
+   "moTa": "Phần mềm cài bằng tệp `.pkg` để lại \"biên lai\". `pkgutil` đọc biên lai đó: gói nào, phiên bản mấy, đã đặt những tệp nào. Ứng dụng kéo thả vào Applications thì không có biên lai.",
+   "lienTuong": "Tra hoá đơn để biết món đồ này mua ở lần nào.",
+   "cuPhap": [
+    "pkgutil --pkgs",
+    "pkgutil --file-info <tệp>",
+    "pkgutil --files <mã gói>"
+   ],
+   "tuyChon": [
+    {
+     "co": "--pkgs",
+     "giai": "Liệt kê mã của mọi gói đã cài."
+    },
+    {
+     "co": "--file-info <tệp>",
+     "giai": "Tệp này do gói nào đặt vào."
+    },
+    {
+     "co": "--check-signature <tệp.pkg>",
+     "giai": "Xem bộ cài do ai ký, trước khi mở."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Gói không phải của Apple",
+     "lenh": "pkgutil --pkgs | grep -v com.apple",
+     "giai": "Danh sách phần mềm từng cài bằng `.pkg`."
+    },
+    {
+     "tieuDe": "Kiểm bộ cài vừa tải",
+     "lenh": "pkgutil --check-signature ~/Downloads/bo-cai.pkg",
+     "giai": "Phải thấy tên nhà phát triển bạn chờ đợi."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`--forget` chỉ xoá biên lai, không gỡ phần mềm."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Linux: `rpm -qf` hoặc `dpkg -S`.",
+   "lienQuan": [
+    "spctl",
+    "mdls",
+    "rpm",
+    "dpkg"
+   ],
+   "muonLam": [
+    "file này do phần mềm nào cài trên mac",
+    "kiểm tra bộ cài pkg",
+    "xem các gói pkg đã cài"
+   ],
+   "tuKhoa": [
+    "pkg",
+    "biên lai",
+    "receipt"
+   ]
+  },
+  {
+   "slug": "otool",
+   "ten": "otool",
+   "nhom": "macos",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Nhìn vào bên trong tệp chương trình của macOS; `otool -L` liệt kê thư viện nó cần.",
+   "moTa": "Đi kèm Command Line Tools của Apple. Cách dùng hay gặp nhất là `-L`, tương đương `ldd` bên Linux nhưng chỉ đọc tệp, không chạy gì.",
+   "lienTuong": "Chụp X-quang chương trình thay vì mổ.",
+   "cuPhap": [
+    "otool -L <tệp>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-L",
+     "giai": "Thư viện mà tệp liên kết tới."
+    },
+    {
+     "co": "-h",
+     "giai": "Phần đầu tệp: loại và kiến trúc."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Thư viện của một lệnh",
+     "lenh": "otool -L /bin/ls",
+     "giai": "Dòng đầu là tên tệp, các dòng sau là thư viện."
+    },
+    {
+     "tieuDe": "Kiến trúc của ứng dụng",
+     "lenh": "lipo -archs /Applications/Safari.app/Contents/MacOS/Safari",
+     "giai": "Cho biết bản Intel, Apple Silicon hay cả hai."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No developer tools were found",
+     "nguyenNhan": "Chưa có Command Line Tools.",
+     "sua": "`xcode-select --install`"
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Linux: `ldd`.",
+   "lienQuan": [
+    "ldd",
+    "codesign",
+    "file"
+   ],
+   "muonLam": [
+    "app mac cần thư viện nào",
+    "lỗi library not loaded trên mac"
+   ],
+   "tuKhoa": [
+    "dylib",
+    "library not loaded",
+    "xcode"
+   ]
   }
  ]
 }

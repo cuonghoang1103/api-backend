@@ -5257,6 +5257,151 @@
     "login shell",
     "/etc/shells"
    ]
+  },
+  {
+   "slug": "smartctl",
+   "ten": "smartctl",
+   "nhom": "he-thong-goi",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "linux",
+    "macos",
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đọc sổ sức khoẻ SMART của ổ đĩa: lỗi, giờ chạy, độ mòn, nhiệt độ.",
+   "moTa": "Nằm trong gói `smartmontools`, thường phải cài thêm, và cần quyền quản trị. `-H` cho kết luận ngắn, `-a` in hết. Quan trọng nhất không phải con số mà là nó **có tăng không** giữa hai lần xem.",
+   "lienTuong": "Đọc hồ sơ bệnh án của ổ, chứ không chỉ hỏi \"khoẻ không\".",
+   "cuPhap": [
+    "sudo smartctl -H <ổ>",
+    "sudo smartctl -a <ổ>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-H",
+     "giai": "Chỉ in kết luận PASSED hay FAILED."
+    },
+    {
+     "co": "-a",
+     "giai": "In mọi thông tin SMART."
+    },
+    {
+     "co": "--scan",
+     "giai": "Liệt kê ổ mà nó thấy."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Kết luận nhanh",
+     "lenh": "sudo smartctl -H /dev/nvme0n1",
+     "giai": "PASSED chưa phải bảo đảm; FAILED thì sao lưu ngay."
+    },
+    {
+     "tieuDe": "Đọc chi tiết",
+     "lenh": "sudo smartctl -a /dev/sda",
+     "giai": "Xem `Reallocated_Sector_Ct`, `Current_Pending_Sector` với đĩa quay; `Percentage Used` với NVMe."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Permission denied",
+     "nguyenNhan": "Tài khoản thường không được đọc thẳng ổ đĩa.",
+     "sua": "Thêm `sudo`, hoặc nhờ người quản trị."
+    },
+    {
+     "loi": "Unknown USB bridge",
+     "nguyenNhan": "Hộp ổ cứng USB không chuyển lệnh SMART.",
+     "sua": "Thử thêm `-d sat`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Nghi ổ sắp hỏng thì sao lưu **trước**, đừng chạy bài kiểm tra dài (`-t long`) vì nó bắt ổ đọc toàn bộ bề mặt."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS có sẵn dòng `SMART Status` trong `diskutil info disk0`. Windows: `Get-StorageReliabilityCounter`.",
+   "lienQuan": [
+    "get-storagereliabilitycounter",
+    "diskutil",
+    "lsblk",
+    "dmesg"
+   ],
+   "muonLam": [
+    "kiểm tra ổ cứng sắp hỏng trên linux",
+    "xem sức khoẻ ổ cứng",
+    "xem độ mòn ssd linux"
+   ],
+   "tuKhoa": [
+    "smart",
+    "smartmontools",
+    "ổ cứng",
+    "ssd"
+   ]
+  },
+  {
+   "slug": "ldd",
+   "ten": "ldd",
+   "nhom": "he-thong-goi",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Liệt kê thư viện mà một chương trình Linux cần, và chỉ ra cái nào đang thiếu.",
+   "moTa": "Khi chương trình báo `error while loading shared libraries`, `ldd` cho biết đủ danh sách, dòng có `not found` là thủ phạm. Tìm gói chứa nó bằng `dnf provides` hoặc `apt-file search`.",
+   "lienTuong": "Đọc danh sách nguyên liệu trước khi nấu rồi khoanh món trong bếp không có.",
+   "cuPhap": [
+    "ldd <chương trình>"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Chỉ xem thứ đang thiếu",
+     "lenh": "ldd ./ung-dung | grep 'not found'",
+     "giai": "Không in gì là đủ."
+    },
+    {
+     "tieuDe": "Chương trình có sẵn",
+     "lenh": "ldd /usr/bin/ls",
+     "giai": "Xem một danh sách bình thường trông ra sao."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "not a dynamic executable",
+     "nguyenNhan": "Tệp là script, là bản liên kết tĩnh, hoặc của kiến trúc khác.",
+     "sua": "Hỏi `file <tệp>` xem nó là gì."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng chạy `ldd` lên tệp lạ không tin được: tuỳ hệ, nó có thể khởi động chính tệp đó. Dùng `objdump -p <tệp> | grep NEEDED` thay thế."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: `otool -L`. Windows không có lệnh tương đương; xem sự kiện SideBySide trong Event Viewer.",
+   "lienQuan": [
+    "otool",
+    "file",
+    "dnf",
+    "rpm"
+   ],
+   "muonLam": [
+    "chương trình linux báo thiếu thư viện",
+    "xem file cần thư viện nào",
+    "lỗi error while loading shared libraries"
+   ],
+   "tuKhoa": [
+    "thư viện",
+    "shared library",
+    ".so",
+    "thiếu"
+   ]
   }
  ]
 }

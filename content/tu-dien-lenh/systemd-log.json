@@ -2465,6 +2465,76 @@
     "daemon",
     "sysvinit"
    ]
+  },
+  {
+   "slug": "coredumpctl",
+   "ten": "coredumpctl",
+   "nhom": "systemd-log",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Liệt kê và mở lại \"xác\" của chương trình vừa văng trên Linux dùng systemd.",
+   "moTa": "Khi chương trình chết vì lỗi bộ nhớ, systemd giữ lại bản chụp bộ nhớ của nó. `coredumpctl list` cho biết ai văng, lúc nào, vì tín hiệu gì; `info` in chuỗi hàm đang chạy.",
+   "lienTuong": "Hộp đen của chuyến bay vừa rơi.",
+   "cuPhap": [
+    "coredumpctl list",
+    "coredumpctl info [<tên hoặc PID>]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-r",
+     "giai": "Mới nhất lên đầu."
+    },
+    {
+     "co": "-1",
+     "giai": "Chỉ lấy lần gần nhất."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chương trình nào từng văng",
+     "lenh": "coredumpctl list",
+     "giai": "Danh sách trống nghĩa là chưa có lần nào được ghi lại."
+    },
+    {
+     "tieuDe": "Chi tiết lần gần nhất",
+     "lenh": "coredumpctl info -1",
+     "giai": "Đọc dòng `Signal` và phần `Stack trace`."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "No coredumps found",
+     "nguyenNhan": "Chưa có chương trình nào văng, hoặc bản phân phối không dùng systemd-coredump.",
+     "sua": "Xem `journalctl -p err` quanh giờ xảy ra; Ubuntu mặc định dùng Apport, tệp ở `/var/crash`."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Bản chụp bộ nhớ có thể chứa mật khẩu và dữ liệu đang mở. Đừng gửi cho người lạ."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: tệp `.ips` trong `~/Library/Logs/DiagnosticReports`. Windows: sự kiện 1000 nguồn Application Error.",
+   "lienQuan": [
+    "journalctl",
+    "dmesg",
+    "strace",
+    "log-show"
+   ],
+   "muonLam": [
+    "chương trình linux tự tắt vì sao",
+    "xem lỗi segmentation fault",
+    "xem ứng dụng nào vừa văng"
+   ],
+   "tuKhoa": [
+    "core dump",
+    "segfault",
+    "crash",
+    "văng"
+   ]
   }
  ]
 }

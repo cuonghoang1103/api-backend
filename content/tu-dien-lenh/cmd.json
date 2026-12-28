@@ -5152,6 +5152,308 @@
     "owner",
     "icacls"
    ]
+  },
+  {
+   "slug": "notepad",
+   "ten": "notepad",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở tệp chữ bằng Notepad từ dòng lệnh.",
+   "moTa": "Có sẵn trên mọi máy Windows, hợp để sửa nhanh một tệp cấu hình khi chưa có VS Code. Tệp chưa có thì Notepad hỏi có tạo không. Đừng dùng để viết mã lâu dài.",
+   "lienTuong": "Tờ giấy nháp luôn có sẵn trong ngăn bàn.",
+   "cuPhap": [
+    "notepad <tệp>"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở hoặc tạo tệp",
+     "lenh": "notepad ghi-chu.txt",
+     "giai": "Mở ở thư mục hiện tại."
+    },
+    {
+     "tieuDe": "Sửa hồ sơ PowerShell",
+     "lenh": "notepad $PROFILE",
+     "giai": "Gõ trong PowerShell; tệp chưa có thì phải tạo thư mục trước."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Lưu tệp cần quyền quản trị thì báo từ chối",
+     "nguyenNhan": "Notepad đang chạy bằng quyền thường.",
+     "sua": "Mở Terminal bằng quyền quản trị rồi gọi notepad từ đó."
+    }
+   ],
+   "canhBao": [],
+   "meo": [
+    "Lưu tên `run.sh` thành `run.sh.txt` là lỗi hay gặp: bật hiện đuôi tệp trong File Explorer."
+   ],
+   "khacBiet": "macOS: `open -e`. Linux: `nano`.",
+   "lienQuan": [
+    "nano",
+    "code",
+    "open"
+   ],
+   "muonLam": [
+    "sửa file text trong cmd",
+    "mở notepad bằng lệnh"
+   ],
+   "tuKhoa": [
+    "soạn thảo",
+    "txt"
+   ]
+  },
+  {
+   "slug": "explorer",
+   "ten": "explorer",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở thư mục đang đứng bằng File Explorer từ dòng lệnh.",
+   "moTa": "`explorer .` mở đúng thư mục hiện tại, khỏi bấm lần theo từng cấp. Trong WSL dùng `explorer.exe .` để mở thư mục Linux bằng cửa sổ Windows.",
+   "lienTuong": "Từ phòng máy mở cửa ra phòng khách, vẫn ở đúng tầng đó.",
+   "cuPhap": [
+    "explorer .",
+    "explorer <thư mục>",
+    "explorer /select,<tệp>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/select,<tệp>",
+     "giai": "Mở thư mục và tô sẵn tệp đó."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Mở thư mục hiện tại",
+     "lenh": "explorer .",
+     "giai": "Dấu chấm là \"ở đây\"."
+    },
+    {
+     "tieuDe": "Mở và tô sẵn một tệp",
+     "lenh": "explorer /select,C:\\hoc\\bao-cao.docx",
+     "giai": "Tiện khi chỉ cho người khác thấy tệp nằm đâu."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS: `open .`. Linux: `xdg-open .`.",
+   "lienQuan": [
+    "open",
+    "xdg-open",
+    "cmd-start",
+    "wsl"
+   ],
+   "muonLam": [
+    "mở thư mục từ cmd",
+    "mở file explorer bằng lệnh",
+    "mở thư mục wsl trong windows"
+   ],
+   "tuKhoa": [
+    "file explorer",
+    "thư mục"
+   ]
+  },
+  {
+   "slug": "reg",
+   "ten": "reg",
+   "nhom": "cmd",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Đọc, sao lưu và sửa registry từ dòng lệnh.",
+   "moTa": "`reg query` để đọc, `reg export` để sao lưu một nhánh ra tệp `.reg`. Các lệnh `reg add` và `reg delete` sửa thẳng cấu hình của Windows, sai một chữ có thể làm hỏng ứng dụng hoặc cả hệ thống.",
+   "lienTuong": "Tủ hồ sơ của Windows: xem thì cứ xem, còn sửa thì phải photo trước.",
+   "cuPhap": [
+    "reg query <nhánh> [/v <tên>]",
+    "reg export <nhánh> <tệp.reg>"
+   ],
+   "tuyChon": [
+    {
+     "co": "/v <tên>",
+     "giai": "Chỉ hỏi một giá trị."
+    },
+    {
+     "co": "/s",
+     "giai": "Hỏi cả các nhánh con."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Ứng dụng tự chạy của bạn",
+     "lenh": "reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+     "giai": "Chỉ đọc."
+    },
+    {
+     "tieuDe": "Sao lưu trước khi sửa",
+     "lenh": "reg export HKCU\\Software\\TenUngDung sao-luu.reg",
+     "giai": "Bấm đúp tệp này để khôi phục."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`reg delete` không hỏi lại lần hai khi có `/f` và không có thùng rác. Luôn `reg export` trước."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: `defaults`. Linux: tệp cấu hình trong `/etc` và `~/.config`.",
+   "lienQuan": [
+    "get-itemproperty",
+    "defaults",
+    "setx"
+   ],
+   "muonLam": [
+    "đọc registry bằng cmd",
+    "sao lưu registry trước khi sửa"
+   ],
+   "tuKhoa": [
+    "registry",
+    "regedit"
+   ]
+  },
+  {
+   "slug": "chcp",
+   "ten": "chcp",
+   "nhom": "cmd",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem hoặc đổi bảng mã chữ của cửa sổ dòng lệnh; `chcp 65001` là UTF-8.",
+   "moTa": "Khi chương trình in tiếng Việt ra dấu hỏi hay ký tự lạ, thường do cửa sổ đang dùng bảng mã cũ. Lệnh chỉ có tác dụng trong cửa sổ hiện tại.",
+   "lienTuong": "Đổi cặp kính để đọc đúng thứ chữ đang viết.",
+   "cuPhap": [
+    "chcp",
+    "chcp 65001"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Đang dùng bảng mã nào",
+     "lenh": "chcp",
+     "giai": "437 là bảng mã Mỹ cũ, 65001 là UTF-8."
+    },
+    {
+     "tieuDe": "Đổi sang UTF-8",
+     "lenh": "chcp 65001",
+     "giai": "Đóng cửa sổ là hết hiệu lực."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Đổi rồi mà chữ vẫn vỡ",
+     "nguyenNhan": "Tệp được lưu bằng bảng mã khác, hoặc phông chữ thiếu dấu.",
+     "sua": "Kiểm bảng mã của tệp trong VS Code; dùng Windows Terminal."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "cmd-type",
+    "iconv",
+    "powershell-env"
+   ],
+   "muonLam": [
+    "sửa lỗi tiếng việt trong cmd",
+    "cmd hiện dấu hỏi thay vì tiếng việt"
+   ],
+   "tuKhoa": [
+    "utf-8",
+    "codepage",
+    "tiếng việt",
+    "font"
+   ]
+  },
+  {
+   "slug": "dsregcmd",
+   "ten": "dsregcmd",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Cho biết máy Windows có đang gắn với tài khoản công ty hay trường không.",
+   "moTa": "`dsregcmd /status` in trạng thái gắn kết với Microsoft Entra ID (tên cũ Azure AD) và miền nội bộ. Rất đáng chạy trước khi mua máy cũ: `YES` nghĩa là một tổ chức có thể đang quản lý máy.",
+   "lienTuong": "Hỏi xem chiếc xe còn đứng tên công ty nào không.",
+   "cuPhap": [
+    "dsregcmd /status"
+   ],
+   "tuyChon": [
+    {
+     "co": "AzureAdJoined",
+     "giai": "Máy đã gắn hẳn với tổ chức qua đám mây."
+    },
+    {
+     "co": "DomainJoined",
+     "giai": "Máy thuộc miền nội bộ của công ty."
+    },
+    {
+     "co": "WorkplaceJoined",
+     "giai": "Chỉ mới thêm tài khoản cơ quan vào máy cá nhân."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Trong PowerShell",
+     "lenh": "dsregcmd /status | Select-String 'AzureAdJoined|DomainJoined'",
+     "giai": "Hai dòng `NO` là máy cá nhân bình thường.",
+     "ketQua": "AzureAdJoined : NO\nDomainJoined : NO"
+    },
+    {
+     "tieuDe": "Trong cmd",
+     "lenh": "dsregcmd /status | findstr Joined",
+     "giai": "Cùng thông tin, dùng `findstr`."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Kết quả đầy đủ có mã máy và tên tổ chức. Lọc trước khi gửi cho người khác. Đừng tự tách máy cơ quan ra khỏi hệ thống của họ."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: `profiles status -type enrollment`.",
+   "lienQuan": [
+    "profiles",
+    "get-tpm",
+    "systeminfo",
+    "cmd-whoami"
+   ],
+   "muonLam": [
+    "máy có bị công ty quản lý không",
+    "kiểm tra laptop cũ trước khi mua",
+    "xem máy có join domain không"
+   ],
+   "tuKhoa": [
+    "azure ad",
+    "entra",
+    "domain",
+    "mdm",
+    "máy cũ"
+   ]
   }
  ]
 }

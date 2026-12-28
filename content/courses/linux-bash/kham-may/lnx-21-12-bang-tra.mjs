@@ -107,8 +107,9 @@ export default {
 <pre><code class="language-bash"><span class="tok-comment"># Put this into ~/.zshrc or ~/.bashrc</span>
 tra() {
   local cot=5; [ "$(uname -s)" = Darwin ] &amp;&amp; cot=4      # column 3 Windows, 4 macOS, 5 Linux
-  grep -i -- "$1" ~/tra.tsv | awk -F'&#92;t' -v c="$cot" '{ printf "%s&#92;n    %s&#92;n", $2, $c }'
+  grep -iF -- "$1" ~/tra.tsv | awk -F'&#92;t' -v c="$cot" '{ printf "%s&#92;n    %s&#92;n", $2, $c } END { if (!NR) print "nothing found" }'
 }</code></pre>
+<p><code>-F</code> takes your words literally, so a search with <code>[</code> or <code>.</code> in it does not turn into a pattern. The search also looks inside the commands: <code>tra lsof</code> works too.</p>
 <p>On a Mac (the sample file is the Vietnamese one; an English one exists too):</p>
 <pre><code class="language-bash">tra ram
 tra 'cổng 3000'</code></pre>
@@ -336,8 +337,9 @@ da xem 36 lenh</div>
 <pre><code class="language-bash"><span class="tok-comment"># Đặt vào ~/.zshrc hoặc ~/.bashrc</span>
 tra() {
   local cot=5; [ "$(uname -s)" = Darwin ] &amp;&amp; cot=4      # cột 3 Windows, 4 macOS, 5 Linux
-  grep -i -- "$1" ~/tra.tsv | awk -F'&#92;t' -v c="$cot" '{ printf "%s&#92;n    %s&#92;n", $2, $c }'
+  grep -iF -- "$1" ~/tra.tsv | awk -F'&#92;t' -v c="$cot" '{ printf "%s&#92;n    %s&#92;n", $2, $c } END { if (!NR) print "không thấy" }'
 }</code></pre>
+<p><code>-F</code> tìm đúng từng chữ bạn gõ, nên có <code>[</code> hay <code>.</code> cũng không bị hiểu thành mẫu tìm. Hàm tìm cả trong lệnh: gõ <code>tra lsof</code> cũng ra.</p>
 <p>Trên Mac:</p>
 <pre><code class="language-bash">tra ram
 tra 'cổng 3000'</code></pre>

@@ -29,6 +29,11 @@ export default {
 </div>
 <p>The front door knows <strong>that</strong> it failed. The application knows <strong>why</strong>. To connect the two you need something they share: a <strong>request ID</strong>. The front door creates it, hands it to the application, and returns it to the customer.</p>
 <h3>Step 1: repeat the fault and get the ID</h3>
+<p>To type along, copy the sample site from "Going further" into <code>web-mau.mjs</code> in a new folder, start both parts and send twenty orders first. Your IDs and times will differ from ours.</p>
+<pre><code class="language-bash">node web-mau.mjs app &amp; echo $! &gt; app.pid      # keep the process number for later
+node web-mau.mjs door &amp;
+for i in 1 2 7 1 2 1 2 7 1 2 1 2 1 2 7 1 2 1 2 1; do curl -s localhost:18080/api/order/$i; done</code></pre>
+<p>Now the customer's order:</p>
 <pre><code class="language-bash">curl -si localhost:18080/api/order/7</code></pre>
 <div class="out">HTTP/1.1 500 Internal Server Error
 x-request-id: c1a3624a
@@ -71,13 +76,14 @@ grep -c "$(tail -1 access.log | grep -o 'rid=[0-9a-f]*' | cut -d= -f2)" app.log<
 0</div>
 <p>Look at the <strong>0</strong> in the last line: the application's log has nothing about this call, and <strong>never will</strong>. The request never arrived. Someone who does not know this can spend the whole morning searching the application's log.</p>
 <p>And here is a 504, a report page that takes three seconds while the front door waits only one:</p>
-<pre><code class="language-bash">curl -si localhost:18080/api/report | head -1
+<pre><code class="language-bash">node web-mau.mjs app &amp; echo $! &gt; app.pid; sleep 1      # start the app again first
+curl -si localhost:18080/api/report | head -1
 tail -1 access.log</code></pre>
 <div class="out">HTTP/1.1 504 Gateway Timeout
 127.0.0.1 - - [2026-12-28 23:22:39] "GET /api/report HTTP/1.1" 504 rid=ab5cb3aa ust=- rt=1.003</div>
 <p><code>rt=1.003</code> is almost exactly the waiting limit. Many 504 lines with the same round <code>rt</code> are the sign of a <strong>timeout</strong>, not of random trouble.</p>
 <h3>Step 4: follow the ID into the application's notebook</h3>
-<pre><code class="language-bash">rid=$(tail -1 access.log | grep -o 'rid=[0-9a-f]*' | cut -d= -f2)      # the code the customer sent you
+<pre><code class="language-bash">rid=$(grep '" 500 ' access.log | tail -1 | grep -o 'rid=[0-9a-f]*' | cut -d= -f2)      # the code the customer sent you
 grep "$rid" app.log | jq -r '.time, .msg, (.stack | split("&#92;n")[1:3][])'</code></pre>
 <div class="out">2026-12-28T16:22:38.762Z
 Cannot read properties of undefined (reading 'valueOf')
@@ -280,6 +286,11 @@ kill %1 %2                                   # stop them when you are done</code
 </div>
 <p>Cửa trước biết <strong>có</strong> lỗi. Ứng dụng biết <strong>vì sao</strong>. Muốn nối hai cuốn sổ lại phải có một thứ chung: một <strong>mã yêu cầu</strong>. Cửa trước đẻ ra mã, chuyền vào ứng dụng, và trả luôn cho khách.</p>
 <h3>Bước 1: tự làm lại lỗi, lấy mã</h3>
+<p>Muốn gõ theo, chép trang mẫu ở mục Nâng cao vào tệp <code>web-mau.mjs</code> trong một thư mục mới, bật cả hai phần và gửi trước hai mươi đơn. Mã và giờ của bạn sẽ khác trong bài.</p>
+<pre><code class="language-bash">node web-mau.mjs app &amp; echo $! &gt; app.pid      # giữ số tiến trình để lát nữa dùng
+node web-mau.mjs door &amp;
+for i in 1 2 7 1 2 1 2 7 1 2 1 2 1 2 7 1 2 1 2 1; do curl -s localhost:18080/api/order/$i; done</code></pre>
+<p>Giờ tới đơn của khách:</p>
 <pre><code class="language-bash">curl -si localhost:18080/api/order/7</code></pre>
 <div class="out">HTTP/1.1 500 Internal Server Error
 x-request-id: c1a3624a
@@ -322,13 +333,14 @@ grep -c "$(tail -1 access.log | grep -o 'rid=[0-9a-f]*' | cut -d= -f2)" app.log<
 0</div>
 <p>Đọc con số <strong>0</strong> ở dòng cuối: log ứng dụng không có gì về lần gọi này, và <strong>không bao giờ có</strong>. Yêu cầu chưa hề tới nơi. Người không biết điều này có thể ngồi lục log ứng dụng cả buổi sáng.</p>
 <p>Còn đây là ca 504, một trang báo cáo mất ba giây trong khi cửa trước chỉ chờ một giây:</p>
-<pre><code class="language-bash">curl -si localhost:18080/api/report | head -1
+<pre><code class="language-bash">node web-mau.mjs app &amp; echo $! &gt; app.pid; sleep 1      # bật lại ứng dụng trước đã
+curl -si localhost:18080/api/report | head -1
 tail -1 access.log</code></pre>
 <div class="out">HTTP/1.1 504 Gateway Timeout
 127.0.0.1 - - [2026-12-28 23:22:39] "GET /api/report HTTP/1.1" 504 rid=ab5cb3aa ust=- rt=1.003</div>
 <p><code>rt=1.003</code> gần như đúng bằng giới hạn chờ. Nhiều dòng 504 cùng một con số <code>rt</code> tròn trịa là dấu hiệu của <strong>hết giờ</strong>, không phải của sự cố ngẫu nhiên.</p>
 <h3>Bước 4: theo mã vào sổ của ứng dụng</h3>
-<pre><code class="language-bash">rid=$(tail -1 access.log | grep -o 'rid=[0-9a-f]*' | cut -d= -f2)      # mã khách gửi cho bạn
+<pre><code class="language-bash">rid=$(grep '" 500 ' access.log | tail -1 | grep -o 'rid=[0-9a-f]*' | cut -d= -f2)      # mã khách gửi cho bạn
 grep "$rid" app.log | jq -r '.time, .msg, (.stack | split("&#92;n")[1:3][])'</code></pre>
 <div class="out">2026-12-28T16:22:38.762Z
 Cannot read properties of undefined (reading 'valueOf')

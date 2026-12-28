@@ -127,8 +127,8 @@ ${slide('lx-00', 8, 'What learning Linux gives YOU: four places to use it right 
   <div class="kv"><span class="k">💻 Mac and Windows too</span><span class="v">macOS is a Unix cousin with zsh; Windows has WSL 2 (a real Linux kernel) and Git Bash. You learn once and use it on all three — Chapter 15 covers the differences in depth.</span></div>
 </div>
 
-<h3>Where this course takes you: 17 parts</h3>
-<p>Section 0 (you are here) → Chapters 1–3: moving around, files, text and pipes → Chapters 4–5: permissions, processes and signals → Chapters 6–8: the shell as a language, production scripts, the environment → Chapters 9–12: networking and SSH, disks and logs, systemd and cron, diagnosing a real server → Chapters 13–16, added in 2026: advanced Bash, Linux in depth (kernel, performance, storage, security), your Linux skills on macOS and Windows, and a capstone where you build, automate and run a real server. Lesson 0.1 shows the full map.</p>
+<h3>Where this course takes you: 21 parts</h3>
+<p>Section 0 (you are here) → Chapters 1–3: moving around, files, text and pipes → Chapters 4–5: permissions, processes and signals → Chapters 6–8: the shell as a language, production scripts, the environment → Chapters 9–12: networking and SSH, disks and logs, systemd and cron, diagnosing a real server → Chapters 13–16, added in 2026: advanced Bash, Linux in depth (kernel, performance, storage, security), your Linux skills on macOS and Windows, and a capstone where you build, automate and run a real server → Chapters 17–20: a glossary and command appendix, checking the commands an AI wants to run, working inside a real project from the terminal, and mastering Windows with PowerShell. Lesson 0.1 shows the full map.</p>
 
 <div class="pitfall co-tieu-de"><strong>Two ideas that trip beginners up.</strong> First: "My Mac is basically Linux." It is Unix — a close cousin — but its kernel, its core tools and its default shell differ, and scripts copied between them break in small, confusing ways (lesson 0.3 shows real errors). Second: "I will learn Linux by reading about it." You will not. Every lesson here has commands and a 🧪 practice block; the understanding comes from typing them, getting an error, and reading it. That is why lesson 0.3 gives you a machine you are allowed to break.</div>
 
@@ -310,8 +310,8 @@ ${slide('lx-00', 8, 'Học Linux giúp gì cho BẠN — bốn chỗ dùng ngay'
   <div class="kv"><span class="k">💻 Cả Mac và Windows</span><span class="v">macOS là anh em họ của Unix, dùng zsh; Windows có WSL 2 (nhân Linux thật) và Git Bash. Học một lần, dùng được cả ba nơi — Chương 15 đi sâu vào những chỗ khác nhau.</span></div>
 </div>
 
-<h3>Khoá này đưa bạn tới đâu: 17 phần</h3>
-<p>Mục 0 (bạn đang ở đây) → Chương 1–3: đi lại trong máy, file, văn bản và ống dẫn → Chương 4–5: quyền, tiến trình và tín hiệu → Chương 6–8: shell như một ngôn ngữ, script cho production, môi trường → Chương 9–12: mạng và SSH, đĩa và log, systemd và cron, chẩn đoán một máy chủ thật → Chương 13–16, bổ sung năm 2026: Bash nâng cao, Linux chuyên sâu (nhân, hiệu năng, lưu trữ, bảo mật), dùng kỹ năng Linux trên macOS và Windows, và một dự án cuối khoá nơi bạn tự dựng, tự động hoá và vận hành một máy chủ thật. Bài 0.1 có bản đồ đầy đủ.</p>
+<h3>Khoá này đưa bạn tới đâu: 21 phần</h3>
+<p>Mục 0 (bạn đang ở đây) → Chương 1–3: đi lại trong máy, file, văn bản và ống dẫn → Chương 4–5: quyền, tiến trình và tín hiệu → Chương 6–8: shell như một ngôn ngữ, script cho production, môi trường → Chương 9–12: mạng và SSH, đĩa và log, systemd và cron, chẩn đoán một máy chủ thật → Chương 13–16, bổ sung năm 2026: Bash nâng cao, Linux chuyên sâu (nhân, hiệu năng, lưu trữ, bảo mật), dùng kỹ năng Linux trên macOS và Windows, và một dự án cuối khoá nơi bạn tự dựng, tự động hoá và vận hành một máy chủ thật → Chương 17–20: phụ lục tra cứu, kiểm soát lệnh mà AI muốn chạy, làm việc trong dự án thật bằng terminal, và làm chủ Windows bằng PowerShell. Bài 0.1 có bản đồ đầy đủ.</p>
 
 <div class="pitfall co-tieu-de"><strong>Hai ý nghĩ làm người mới vấp.</strong> Thứ nhất: “Mac của mình cũng gần như Linux rồi.” Nó là Unix — một người anh em họ gần — nhưng kernel, bộ lệnh lõi và shell mặc định đều khác, và script chép qua lại giữa hai bên hỏng theo những kiểu nhỏ, khó hiểu (bài 0.3 cho bạn xem lỗi thật). Thứ hai: “Mình sẽ học Linux bằng cách đọc.” Sẽ không được đâu. Mọi bài ở đây đều có lệnh và một khối 🧪 thực hành; hiểu biết đến từ việc gõ chúng, gặp lỗi, và đọc cái lỗi đó. Vì thế bài 0.3 đưa bạn một cái máy mà bạn được phép phá.</div>
 
@@ -848,7 +848,7 @@ ${gallery('lx-00', [
       slug: 'lnx-0-1-gioi-thieu-lo-trinh',
       type: 'LESSON',
       isFreePreview: true,
-      description: 'Vì sao một giao diện chữ từ 1971 vẫn thắng mọi GUI ở những việc nhất định, khoá này lấp khoảng trống nào, và bản đồ toàn khoá — 13 phần gốc cộng 4 chương bổ sung năm 2026, nay 17 phần — từ lệnh cd đầu tiên tới vận hành một máy chủ thật.',
+      description: 'Vì sao một giao diện chữ từ 1971 vẫn thắng mọi GUI ở những việc nhất định, khoá này lấp khoảng trống nào, và bản đồ toàn khoá — 13 phần gốc cộng 8 chương bổ sung năm 2026, nay 21 phần — từ lệnh cd đầu tiên tới vận hành một máy chủ thật.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Section 0 · Lesson 0.1</span>
@@ -925,6 +925,7 @@ ${slide('lx-00', 18, 'After the course you can read these lines before pressing 
 <h3>The 13-chapter roadmap</h3>
 ${slide('lx-00', 17, 'A 17-part road map: five stages from cd to running a server')}
 <div class="callout ok"><strong>Update (September 2026): the course now has 17 parts.</strong> The thirteen parts below — Section 0 and Chapters 1–12 — are unchanged. Four chapters were added after them, for everyone who wants to go from "can run a server" to "understands it in depth": <strong>Chapter 13, Advanced Bash</strong> (arrays and associative arrays, process substitution, <code>coproc</code>, speed), <strong>Chapter 14, Linux in depth</strong> (the kernel, performance, storage, security), <strong>Chapter 15, your Linux skills on macOS and Windows</strong> (zsh, BSD tools, Homebrew, launchd, WSL and PowerShell), and <strong>Chapter 16, the capstone</strong>: build, automate and run a real server, ending with the final exam of the course. They are listed as Part 5 after the map below.</div>
+<div class="callout ok"><strong>Update (December 2026): 21 parts.</strong> The slide above shows the first 17. Since then the course has gained Chapter 17 (appendix), <strong>Chapter 18</strong> (reading and controlling commands an AI proposes), <strong>Chapter 19</strong> (working inside a real project from the terminal) and <strong>Chapter 20</strong> (Windows and PowerShell from the basics up). If Windows is your daily machine, you can open <a href="/courses/linux-bash/learn?lessonSlug=lnx-20-1-vi-sao-windows-nhieu-cua-so">lesson 20.1</a> right after Chapter 3.</div>
 <div class="lz-map">
   <div class="lz-stage">Part 1 — Moving around (Ch 1–3)</div>
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">The shell &amp; the filesystem</div><div class="lz-nsub">What a shell really is, absolute vs relative paths, the directory tree and what each top-level folder is for</div></div></div>
@@ -990,7 +991,7 @@ ${slide('lx-00', 17, 'A 17-part road map: five stages from cd to running a serve
 <li>A loop plus a glob renames five or 4,000 files with the same line; preview with <code>echo</code> first, count before and after.</li>
 <li>Quote variables (<code>"$f"</code>) or a space in a file name splits it into two arguments.</li>
 <li>bash and zsh treat a glob with no match differently: bash passes the pattern on, zsh stops with "no matches found".</li>
-<li>The course has 17 parts: Section 0, Chapters 1–12 (moving around → running a server) and Chapters 13–16 (advanced Bash, Linux in depth, macOS/Windows, capstone).</li>
+<li>The course has 21 parts: Section 0, Chapters 1–12 (moving around → running a server), Chapters 13–16 (advanced Bash, Linux in depth, macOS/Windows, capstone) and Chapters 17–20 (appendix, AI commands, a real project, Windows).</li>
 </ul>
 
 <a class="link-card" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener">
@@ -1085,6 +1086,7 @@ ${slide('lx-00', 18, 'Học xong, bạn đọc được những dòng này trư�
 <h3>Lộ trình 13 chương</h3>
 ${slide('lx-00', 17, 'Lộ trình 17 phần: năm chặng từ cd tới vận hành máy chủ')}
 <div class="callout ok"><strong>Cập nhật (tháng 9/2026): khoá nay có 17 phần.</strong> Mười ba phần dưới đây — Mục 0 và Chương 1–12 — giữ nguyên. Bốn chương được bổ sung sau chúng, cho những ai muốn đi từ “chạy được một máy chủ” tới “hiểu nó thật sâu”: <strong>Chương 13, Bash nâng cao</strong> (mảng và mảng kết hợp, process substitution, <code>coproc</code>, tốc độ), <strong>Chương 14, Linux chuyên sâu</strong> (nhân, hiệu năng, lưu trữ, bảo mật), <strong>Chương 15, dùng kỹ năng Linux trên macOS và Windows</strong> (zsh, bộ lệnh BSD, Homebrew, launchd, WSL và PowerShell), và <strong>Chương 16, dự án cuối khoá</strong>: tự dựng, tự động hoá và vận hành một máy chủ thật, kết thúc bằng bài kiểm tra cuối khoá. Chúng được liệt kê thành Phần 5 ở cuối bản đồ bên dưới.</div>
+<div class="callout ok"><strong>Cập nhật (tháng 12/2026): 21 phần.</strong> Slide ở trên vẽ 17 phần đầu. Từ đó khoá có thêm Chương 17 (phụ lục), <strong>Chương 18</strong> (đọc và kiểm soát lệnh do AI đề xuất), <strong>Chương 19</strong> (làm việc trong dự án thật bằng terminal) và <strong>Chương 20</strong> (Windows và PowerShell từ cơ bản). Nếu bạn dùng Windows hằng ngày, có thể mở <a href="/courses/linux-bash/learn?lessonSlug=lnx-20-1-vi-sao-windows-nhieu-cua-so">bài 20.1</a> ngay sau Chương 3.</div>
 <div class="lz-map">
   <div class="lz-stage">Phần 1 — Đi lại trong máy (Ch 1–3)</div>
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">Shell &amp; hệ thống file</div><div class="lz-nsub">Shell thật ra là gì, đường dẫn tuyệt đối vs tương đối, cây thư mục và mỗi thư mục gốc dùng để làm gì</div></div></div>
@@ -1150,7 +1152,7 @@ ${slide('lx-00', 17, 'Lộ trình 17 phần: năm chặng từ cd tới vận h�
 <li>Một vòng lặp cộng một glob đổi tên 5 hay 4.000 file bằng cùng một dòng; xem trước bằng <code>echo</code>, đếm trước và sau.</li>
 <li>Bọc biến trong nháy (<code>"$f"</code>), không thì dấu cách trong tên file tách nó thành hai tham số.</li>
 <li>bash và zsh xử lý glob không khớp khác nhau: bash truyền nguyên mẫu đi, zsh dừng với “no matches found”.</li>
-<li>Khoá có 17 phần: Mục 0, Chương 1–12 (đi lại trong máy → vận hành máy chủ) và Chương 13–16 (Bash nâng cao, Linux chuyên sâu, macOS/Windows, dự án cuối khoá).</li>
+<li>Khoá có 21 phần: Mục 0, Chương 1–12 (đi lại trong máy → vận hành máy chủ), Chương 13–16 (Bash nâng cao, Linux chuyên sâu, macOS/Windows, dự án cuối khoá) và Chương 17–20 (phụ lục, lệnh của AI, dự án thật, Windows).</li>
 </ul>
 
 <a class="link-card" href="https://www.gnu.org/software/bash/manual/bash.html" target="_blank" rel="noopener">

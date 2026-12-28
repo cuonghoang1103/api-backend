@@ -89,7 +89,7 @@ export default {
     "timeLimitSeconds": 720,
     "questions": [
       {
-        "question": "In PowerShell you type bash hoping to open Git Bash, and get a message about Linux distributions. What happened?|||Trong PowerShell bạn gõ bash để mở Git Bash, nhưng lại nhận thông báo về bản phân phối Linux. Chuyện gì đã xảy ra?",
+        "question": "In PowerShell you type bash hoping to open Git Bash. Inside, uname -s prints Linux, not MINGW64_NT…. What happened?|||Trong PowerShell bạn gõ bash để mở Git Bash. Vào trong, uname -s in Linux chứ không phải MINGW64_NT…. Chuyện gì đã xảy ra?",
         "options": [
           "Git Bash is broken and must be repaired|||Git Bash bị hỏng và cần sửa lại",
           "bash in PATH is the door to WSL; Git Bash is opened from Start or a Terminal tab|||bash trong PATH là cửa vào WSL; Git Bash mở từ Start hoặc một thẻ Terminal",
@@ -97,7 +97,7 @@ export default {
           "You must type bash.sh on Windows|||Trên Windows phải gõ bash.sh"
         ],
         "correctIndex": 1,
-        "explanation": "EN: By default Git adds only git to PATH. The bash that Windows finds belongs to WSL. Get-Command bash shows its path.|||VI: Mặc định Git chỉ thêm git vào PATH. Lệnh bash mà Windows tìm thấy là của WSL. Get-Command bash cho thấy đường dẫn.",
+        "explanation": "EN: By default Git adds only git to PATH. The bash that Windows finds belongs to WSL. Get-Command bash shows its path. With no distribution installed, the same command prints a message instead of opening a shell.|||VI: Mặc định Git chỉ thêm git vào PATH. Lệnh bash mà Windows tìm thấy là của WSL. Get-Command bash cho thấy đường dẫn. Máy chưa cài bản Linux nào thì cùng lệnh đó chỉ in một thông báo, không mở shell.",
         "points": 1
       },
       {

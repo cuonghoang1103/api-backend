@@ -150,6 +150,65 @@ UTF-8</div>
 <tr><td>Software that exists only for Windows (WPF, SQL Server Management Studio)</td><td>Windows</td><td>there is no other choice</td></tr>
 </tbody></table>
 <p>One rule decides speed, explained in <a href="/courses/linux-bash/learn?lessonSlug=lnx-15-3-windows-wsl2">Lesson 15.3</a>: <strong>source code lives on the same side as the tools that run it.</strong> With Linux tools, keep it in <code>~</code> of Ubuntu. With Windows tools, keep it in <code>C:&#92;Users&#92;an</code>. The bridge <code>/mnt/c</code> works but is slow, and a Node project with tens of thousands of small files feels it at once.</p>
+<p>How slow? Do not take anyone's word for it, this lesson included. Measure. The script below makes 3000 small files, does six common jobs three times each, and cleans up after itself:</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+<span class="tok-comment"># does each job 3 times and prints all 3 numbers (seconds). Usage: bash do-toc-do.sh FOLDER</span>
+set -euo pipefail
+export LC_ALL=C; TIMEFORMAT=%R
+goc=$(mktemp -d "$1/do-toc-do.XXXXXX")
+trap 'rm -rf -- "$goc"' EXIT
+declare -A so
+do_gio() { local ten=$1 t; shift; t=$( { time "$@" &lt; /dev/null &gt; /dev/null 2&gt;&amp;1; } 2&gt;&amp;1 ); so[$ten]+="  $t"; }
+
+<span class="tok-comment"># 3000 small files in 60 folders, packed into one .tar</span>
+mau=$(mktemp -d "$HOME/mau.XXXXXX"); trap 'rm -rf -- "$goc" "$mau"' EXIT
+for d in {1..60}; do mkdir "$mau/d$d"; for f in {1..50}; do
+  printf 'export const so = %s;&#92;n%0900d&#92;n' "$f" "$d" &gt; "$mau/d$d/f$f.js"; done; done
+tar -cf "$mau.tar" -C "$mau" . ; mv "$mau.tar" "$mau/kho.tar"
+
+for lan in 1 2 3; do
+  mkdir "$goc/x"
+  do_gio 'bung 3000 tep (tar)' tar -xf "$mau/kho.tar" -C "$goc/x"
+  git -C "$goc/x" init -q
+  do_gio 'git add .'           git -C "$goc/x" add .
+  do_gio 'git status'          git -C "$goc/x" status
+  do_gio 'grep -r'             grep -r 'so = 49;' "$goc/x" --include='*.js'
+  do_gio 'xoa het (rm -rf)'     rm -rf "$goc/x"
+  do_gio 'ghi 1 tep 512 MB'    dd if=/dev/zero of="$goc/to" bs=1M count=512 conv=fsync
+  rm "$goc/to"
+done
+echo "$(df --output=fstype "$goc" | tail -1)  $1"
+for ten in 'bung 3000 tep (tar)' 'git add .' 'git status' 'grep -r' 'xoa het (rm -rf)' 'ghi 1 tep 512 MB'; do
+  printf '%-22s%s&#92;n' "$ten" "&#36;{so[$ten]}"; done</code></pre>
+<p>Run in Ubuntu on WSL2, once with <code>~</code> and once with <code>/mnt/c/Users/an/hoc-windows</code>:</p>
+<div class="out">ext4  /home/an
+bung 3000 tep (tar)     0.098  0.096  0.090
+git add .               0.496  0.463  0.472
+git status              0.010  0.011  0.011
+grep -r                 0.022  0.021  0.022
+xoa het (rm -rf)        0.089  0.087  0.089
+ghi 1 tep 512 MB        0.579  0.354  0.619
+
+9p  /mnt/c/Users/an/hoc-windows
+bung 3000 tep (tar)     8.234  7.888  8.181
+git add .               40.262  41.211  40.792
+git status              1.215  1.201  1.182
+grep -r                 7.810  7.304  7.156
+xoa het (rm -rf)        7.902  7.518  7.771
+ghi 1 tep 512 MB        4.294  4.260  4.209</div>
+<p>Read the middle number of each row, next to the same job done by the <strong>Windows</strong> <code>git</code> and <code>tar</code> on that same C drive:</p>
+<table><thead><tr><th>Job with 3000 small files</th><th>Ubuntu, code in <code>~</code></th><th>Ubuntu, code in <code>/mnt/c</code></th><th>Windows tools, code on <code>C:&#92;</code></th></tr></thead><tbody>
+<tr><td>Unpack a <code>.tar</code></td><td>0.1 s</td><td>8.2 s</td><td>1.4 s</td></tr>
+<tr><td><code>git add .</code></td><td>0.5 s</td><td>41 s</td><td>5.1 s</td></tr>
+<tr><td><code>git status</code></td><td>0.01 s</td><td>1.2 s</td><td>0.05 s</td></tr>
+<tr><td><code>grep -r</code> over the project</td><td>0.02 s</td><td>7.3 s</td><td>not measured</td></tr>
+<tr><td>Write one 512 MB file</td><td>0.6 s</td><td>4.3 s</td><td>not measured</td></tr>
+</tbody></table>
+<ul>
+  <li><strong>Many small files</strong> suffer most: about 85 times slower when unpacking or running <code>git add</code>, over 300 times for <code>grep -r</code>. Every open, look and close is a trip across the bridge. One large file is only about 7 times slower.</li>
+  <li>The disk is not the main culprit. On the same C drive, Windows tools are about 6 to 23 times faster than going through <code>/mnt/c</code>.</li>
+  <li>This was one laptop, with the data still in memory, and the share taken by antivirus software was not separated. Your numbers will differ; compare the two columns with each other, not with my machine. <code>npm install</code> was not measured, because that Ubuntu had no Node.</li>
+</ul>
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">🧭</span><div class="lz-nbody"><div class="lz-ntitle">One side per project</div><div class="lz-nsub">Do not run <code>npm install</code> on Windows and then use the same folder from Ubuntu: some packages contain parts compiled for one system.</div></div></div>
   <div class="lz-node"><span class="lz-badge">🧰</span><div class="lz-nbody"><div class="lz-ntitle">Open it properly</div><div class="lz-nsub">For a project in WSL2, type <code>code .</code> from Ubuntu. VS Code connects to the Linux side by itself.</div></div></div>
@@ -390,6 +449,65 @@ UTF-8</div>
 <tr><td>Phần mềm chỉ có trên Windows (WPF, SQL Server Management Studio)</td><td>Windows</td><td>không có lựa chọn khác</td></tr>
 </tbody></table>
 <p>Một luật quyết định tốc độ, giải thích ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-15-3-windows-wsl2">Bài 15.3</a>: <strong>mã nguồn nằm cùng phía với công cụ chạy nó.</strong> Công cụ Linux thì mã để trong <code>~</code> của Ubuntu. Công cụ Windows thì mã để ở <code>C:&#92;Users&#92;an</code>. Bắc cầu qua <code>/mnt/c</code> chạy được nhưng chậm, và một dự án Node có hàng chục nghìn tệp nhỏ sẽ cảm thấy ngay.</p>
+<p>Chậm bao nhiêu thì đừng tin lời ai, kể cả bài này. Hãy đo. Script sau tạo 3000 tệp nhỏ, làm sáu việc hay gặp, mỗi việc ba lần, rồi tự dọn:</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+<span class="tok-comment"># do-toc-do.sh: mỗi việc làm 3 lần, in cả 3 số (giây). Dùng: bash do-toc-do.sh THƯ_MỤC</span>
+set -euo pipefail
+export LC_ALL=C; TIMEFORMAT=%R
+goc=$(mktemp -d "$1/do-toc-do.XXXXXX")
+trap 'rm -rf -- "$goc"' EXIT
+declare -A so
+do_gio() { local ten=$1 t; shift; t=$( { time "$@" &lt; /dev/null &gt; /dev/null 2&gt;&amp;1; } 2&gt;&amp;1 ); so[$ten]+="  $t"; }
+
+<span class="tok-comment"># 3000 tệp nhỏ trong 60 thư mục, gói sẵn thành một tệp .tar</span>
+mau=$(mktemp -d "$HOME/mau.XXXXXX"); trap 'rm -rf -- "$goc" "$mau"' EXIT
+for d in {1..60}; do mkdir "$mau/d$d"; for f in {1..50}; do
+  printf 'export const so = %s;&#92;n%0900d&#92;n' "$f" "$d" &gt; "$mau/d$d/f$f.js"; done; done
+tar -cf "$mau.tar" -C "$mau" . ; mv "$mau.tar" "$mau/kho.tar"
+
+for lan in 1 2 3; do
+  mkdir "$goc/x"
+  do_gio 'bung 3000 tep (tar)' tar -xf "$mau/kho.tar" -C "$goc/x"
+  git -C "$goc/x" init -q
+  do_gio 'git add .'           git -C "$goc/x" add .
+  do_gio 'git status'          git -C "$goc/x" status
+  do_gio 'grep -r'             grep -r 'so = 49;' "$goc/x" --include='*.js'
+  do_gio 'xoa het (rm -rf)'     rm -rf "$goc/x"
+  do_gio 'ghi 1 tep 512 MB'    dd if=/dev/zero of="$goc/to" bs=1M count=512 conv=fsync
+  rm "$goc/to"
+done
+echo "$(df --output=fstype "$goc" | tail -1)  $1"
+for ten in 'bung 3000 tep (tar)' 'git add .' 'git status' 'grep -r' 'xoa het (rm -rf)' 'ghi 1 tep 512 MB'; do
+  printf '%-22s%s&#92;n' "$ten" "&#36;{so[$ten]}"; done</code></pre>
+<p>Chạy trong Ubuntu của WSL2, một lần với <code>~</code>, một lần với <code>/mnt/c/Users/an/hoc-windows</code>:</p>
+<div class="out">ext4  /home/an
+bung 3000 tep (tar)     0.098  0.096  0.090
+git add .               0.496  0.463  0.472
+git status              0.010  0.011  0.011
+grep -r                 0.022  0.021  0.022
+xoa het (rm -rf)        0.089  0.087  0.089
+ghi 1 tep 512 MB        0.579  0.354  0.619
+
+9p  /mnt/c/Users/an/hoc-windows
+bung 3000 tep (tar)     8.234  7.888  8.181
+git add .               40.262  41.211  40.792
+git status              1.215  1.201  1.182
+grep -r                 7.810  7.304  7.156
+xoa het (rm -rf)        7.902  7.518  7.771
+ghi 1 tep 512 MB        4.294  4.260  4.209</div>
+<p>Đọc bảng bằng số ở giữa của mỗi hàng, đặt cạnh cùng việc đó làm bằng <code>git</code> và <code>tar</code> <strong>của Windows</strong> trên chính ổ C ấy:</p>
+<table><thead><tr><th>Việc với 3000 tệp nhỏ</th><th>Ubuntu, mã trong <code>~</code></th><th>Ubuntu, mã ở <code>/mnt/c</code></th><th>Công cụ Windows, mã ở <code>C:&#92;</code></th></tr></thead><tbody>
+<tr><td>Bung tệp <code>.tar</code></td><td>0,1 giây</td><td>8,2 giây</td><td>1,4 giây</td></tr>
+<tr><td><code>git add .</code></td><td>0,5 giây</td><td>41 giây</td><td>5,1 giây</td></tr>
+<tr><td><code>git status</code></td><td>0,01 giây</td><td>1,2 giây</td><td>0,05 giây</td></tr>
+<tr><td><code>grep -r</code> cả dự án</td><td>0,02 giây</td><td>7,3 giây</td><td>không đo</td></tr>
+<tr><td>Ghi một tệp 512 MB</td><td>0,6 giây</td><td>4,3 giây</td><td>không đo</td></tr>
+</tbody></table>
+<ul>
+  <li>Tệp <strong>nhỏ và nhiều</strong> bị nặng nhất: khoảng 85 lần khi bung tệp hay <code>git add</code>, hơn 300 lần khi <code>grep -r</code>. Mỗi lần mở, hỏi, đóng một tệp là một chuyến qua cầu. Tệp lớn chỉ chậm khoảng 7 lần.</li>
+  <li>Ổ đĩa không phải thủ phạm chính. Cùng ổ C đó, công cụ Windows nhanh hơn khoảng 6 đến 23 lần so với đi qua <code>/mnt/c</code>.</li>
+  <li>Phép đo này làm trên một laptop, dữ liệu còn nằm trong bộ nhớ đệm, và không tách riêng phần của phần mềm diệt virus. Máy bạn sẽ ra số khác; hãy so hai cột với nhau, đừng so với máy của tôi. <code>npm install</code> chưa đo, vì Ubuntu đó chưa cài Node.</li>
+</ul>
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">🧭</span><div class="lz-nbody"><div class="lz-ntitle">Chọn một phía cho mỗi dự án</div><div class="lz-nsub">Không vừa <code>npm install</code> ở Windows vừa chạy trong Ubuntu trên cùng thư mục: các gói có phần biên dịch riêng cho từng hệ điều hành.</div></div></div>
   <div class="lz-node"><span class="lz-badge">🧰</span><div class="lz-nbody"><div class="lz-ntitle">Mở đúng cách</div><div class="lz-nsub">Dự án trong WSL2: gõ <code>code .</code> từ Ubuntu. VS Code tự nối vào phía Linux.</div></div></div>

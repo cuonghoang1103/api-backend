@@ -98,13 +98,17 @@ docker run --rm alpine cat /etc/os-release      # yet the "distribution" comes f
 <p><strong>WSL2</strong> (Windows Subsystem for Linux 2) is a light virtual machine that Windows starts by itself when you open it. Inside is a real Linux kernel built by Microsoft. Install Ubuntu and Debian together and both use <strong>the same kernel</strong> in the same virtual machine.</p>
 <ul>
   <li>Like real Linux: <code>apt</code>, bash and most command-line tools work properly.</li>
-  <li>Different: Windows decides when the virtual machine stops; the network goes through Windows; and files under <code>/mnt/c</code> are much slower than files under <code>~</code>.</li>
+  <li>Different: Windows decides when the virtual machine stops; the network goes through Windows; and files under <code>/mnt/c</code> are much slower than files under <code>~</code>: <code>git status</code> over 3000 files takes 1.2 seconds instead of 0.01, measured in <a href="/courses/linux-bash/learn?lessonSlug=lnx-20-6-du-an-tren-windows">Lesson 20.6</a>.</li>
   <li><strong>Git Bash is not Linux.</strong> It is bash and some tools compiled for Windows, with no Linux kernel anywhere.</li>
 </ul>
 <p>How to install it and the usual errors are in <a href="/courses/linux-bash/learn?lessonSlug=lnx-15-3-windows-wsl2">Lesson 15.3</a>. To see what a Windows machine has:</p>
-<pre><code class="language-powershell"><span class="tok-comment"># From Microsoft's documentation, not re-run here. Only looks.</span>
-wsl --list --verbose     # installed Linux distributions, and whether each uses WSL 1 or 2
-wsl --status             # overall configuration</code></pre>
+<pre><code class="language-powershell">wsl --list --verbose     # installed Linux distributions, running or stopped, WSL 1 or 2
+wsl --status             # the default one when you type plain &#96;wsl&#96;</code></pre>
+<div class="out">  NAME            STATE           VERSION
+* Ubuntu-26.04    Running         2
+Default Distribution: Ubuntu-26.04
+Default Version: 2</div>
+<p>This machine has one Ubuntu, running, on WSL 2. The <code>*</code> marks the default one.</p>
 <h3>Where am I? Commands that tell you</h3>
 <p>On Linux the quickest question is <code>systemd-detect-virt</code>. This is the answer on a <strong>real</strong> Fedora machine:</p>
 <pre><code class="language-bash">systemd-detect-virt; echo "ma thoat: $?"
@@ -131,7 +135,17 @@ Virtualization:                          VT-x
 <tr><td><code>docker</code>, <code>podman</code></td><td>a container</td><td>the host's</td></tr>
 <tr><td><code>wsl</code></td><td>WSL</td><td>the WSL virtual machine's</td></tr>
 </tbody></table>
-<p>One easily confused point: the manual of this command files <code>wsl</code> under containers "for practical purposes", because several Linux distributions share one kernel. WSL2 itself runs in a virtual machine. The two statements agree: a virtual machine outside, distributions sharing it inside.</p>
+<p>One easily confused point: the manual of this command files <code>wsl</code> under containers "for practical purposes", because several Linux distributions share one kernel. WSL2 itself runs in a virtual machine. The two statements agree: a virtual machine outside, distributions sharing it inside. You can hear both answers from one Ubuntu in WSL2 (<code>o-dau.sh</code> is the script at the end of this lesson):</p>
+<pre><code class="language-bash">uname -r                        # whose kernel is this?
+systemd-detect-virt             # the general answer
+systemd-detect-virt --vm        # ask only about virtual machines
+bash o-dau.sh</code></pre>
+<div class="out">6.18.58.1-microsoft-standard-WSL2
+wsl
+microsoft
+nhan: Linux 6.18.58.1-microsoft-standard-WSL2
+dang o: WSL</div>
+<p>The general question gives <code>wsl</code>; asking only about virtual machines gives <code>microsoft</code>, the Hyper-V outside.</p>
 <p>Container images are often too small to include <code>systemd-detect-virt</code>. Then read the files in <code>/proc</code>:</p>
 <pre><code class="language-bash">cat /proc/sys/kernel/osrelease
 cat /proc/self/cgroup</code></pre>
@@ -187,7 +201,7 @@ dang o: may that (macOS)</div>
 <pre><code class="language-bash">ssh may-linux "bash -s" &lt; o-dau.sh</code></pre>
 <div class="out">nhan: Linux 7.1.3-201.fc44.x86_64
 dang o: may that</div>
-<p>To be clear about what was tried: the script really ran on one Mac and one Fedora machine. The container, WSL and virtual machine branches were tested only with made-up inputs, not in the real environments.</p>
+<p>To be clear about what was tried: the script really ran on one Mac, one Fedora machine and one Ubuntu in WSL2. The container and virtual machine branches were tested only with made-up inputs, not in the real environments.</p>
 <h3>Which one, when</h3>
 <table><thead><tr><th>Your job</th><th>Use</th><th>Because</th></tr></thead><tbody>
 <tr><td>Learn Linux commands on Windows</td><td>WSL2</td><td>opens at once, and a broken one can be reinstalled</td></tr>
@@ -385,13 +399,17 @@ docker run --rm alpine cat /etc/os-release      # nhưng "bản phân phối" th
 <p><strong>WSL2</strong> (Windows Subsystem for Linux 2) là máy ảo nhẹ do Windows tự bật khi bạn mở. Bên trong là nhân Linux thật do Microsoft biên dịch. Bạn cài Ubuntu và Debian cùng lúc thì cả hai dùng <strong>chung một nhân</strong>, chung một máy ảo.</p>
 <ul>
   <li>Giống Linux thật: <code>apt</code>, bash, hầu hết công cụ dòng lệnh chạy đúng.</li>
-  <li>Khác: Windows quyết định khi nào máy ảo tắt; mạng đi qua Windows; và tệp trong <code>/mnt/c</code> đọc chậm hơn nhiều so với tệp trong <code>~</code>.</li>
+  <li>Khác: Windows quyết định khi nào máy ảo tắt; mạng đi qua Windows; và tệp trong <code>/mnt/c</code> chậm hơn nhiều so với tệp trong <code>~</code>: <code>git status</code> trên 3000 tệp mất 1,2 giây thay vì 0,01 giây, đo ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-20-6-du-an-tren-windows">Bài 20.6</a>.</li>
   <li><strong>Git Bash thì không phải Linux.</strong> Nó là bash và vài công cụ được biên dịch cho Windows, không có nhân Linux nào.</li>
 </ul>
 <p>Cách cài và các lỗi hay gặp đã có ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-15-3-windows-wsl2">Bài 15.3</a>. Muốn xem trên Windows đang có gì:</p>
-<pre><code class="language-powershell"><span class="tok-comment"># Theo tài liệu Microsoft, chưa chạy lại ở đây. Chỉ xem.</span>
-wsl --list --verbose     # các bản Linux đã cài và đang dùng WSL 1 hay 2
-wsl --status             # cấu hình chung</code></pre>
+<pre><code class="language-powershell">wsl --list --verbose     # các bản Linux đã cài, đang bật hay tắt, dùng WSL 1 hay 2
+wsl --status             # bản mặc định khi gõ &#96;wsl&#96; trống</code></pre>
+<div class="out">  NAME            STATE           VERSION
+* Ubuntu-26.04    Running         2
+Default Distribution: Ubuntu-26.04
+Default Version: 2</div>
+<p>Máy này có một bản Ubuntu, đang bật, dùng WSL 2. Dấu <code>*</code> là bản mặc định.</p>
 <h3>Mình đang ở đâu? Lệnh nhận biết</h3>
 <p>Trên Linux, câu hỏi nhanh nhất là <code>systemd-detect-virt</code>. Đây là kết quả trên một máy Fedora <strong>thật</strong>:</p>
 <pre><code class="language-bash">systemd-detect-virt; echo "ma thoat: $?"
@@ -418,7 +436,17 @@ Virtualization:                          VT-x
 <tr><td><code>docker</code>, <code>podman</code></td><td>container</td><td>của máy chủ</td></tr>
 <tr><td><code>wsl</code></td><td>WSL</td><td>của máy ảo WSL</td></tr>
 </tbody></table>
-<p>Để ý một chỗ dễ nhầm: tài liệu của lệnh này xếp <code>wsl</code> vào nhóm container "cho tiện dùng", vì nhiều bản Linux chung một nhân. Còn bản thân WSL2 chạy trong một máy ảo. Hai câu không mâu thuẫn: có máy ảo ở ngoài, các bản Linux chia nhau ở trong.</p>
+<p>Để ý một chỗ dễ nhầm: tài liệu của lệnh này xếp <code>wsl</code> vào nhóm container "cho tiện dùng", vì nhiều bản Linux chung một nhân. Còn bản thân WSL2 chạy trong một máy ảo. Hai câu không mâu thuẫn: có máy ảo ở ngoài, các bản Linux chia nhau ở trong. Bạn có thể nghe cả hai câu trả lời từ cùng một Ubuntu trong WSL2 (<code>o-dau.sh</code> là script ở cuối bài):</p>
+<pre><code class="language-bash">uname -r                        # nhân này của ai?
+systemd-detect-virt             # câu trả lời chung
+systemd-detect-virt --vm        # chỉ hỏi về máy ảo
+bash o-dau.sh</code></pre>
+<div class="out">6.18.58.1-microsoft-standard-WSL2
+wsl
+microsoft
+nhan: Linux 6.18.58.1-microsoft-standard-WSL2
+dang o: WSL</div>
+<p>Hỏi chung thì ra <code>wsl</code>, hỏi riêng về máy ảo thì ra <code>microsoft</code>, tức Hyper-V ở bên ngoài.</p>
 <p>Image container thường quá gọn, không có <code>systemd-detect-virt</code>. Khi đó đọc các tệp trong <code>/proc</code>:</p>
 <pre><code class="language-bash">cat /proc/sys/kernel/osrelease
 cat /proc/self/cgroup</code></pre>
@@ -474,7 +502,7 @@ dang o: may that (macOS)</div>
 <pre><code class="language-bash">ssh may-linux "bash -s" &lt; o-dau.sh</code></pre>
 <div class="out">nhan: Linux 7.1.3-201.fc44.x86_64
 dang o: may that</div>
-<p>Nói rõ phần đã thử: script chạy thật trên một máy Mac và một máy Fedora. Ba nhánh container, WSL và máy ảo mới được thử bằng dữ liệu giả lập, chưa chạy trong môi trường thật tương ứng.</p>
+<p>Nói rõ phần đã thử: script chạy thật trên một máy Mac, một máy Fedora và một Ubuntu trong WSL2. Hai nhánh container và máy ảo mới được thử bằng dữ liệu giả lập, chưa chạy trong môi trường thật tương ứng.</p>
 <h3>Chọn cái nào, khi nào</h3>
 <table><thead><tr><th>Việc của bạn</th><th>Nên dùng</th><th>Vì sao</th></tr></thead><tbody>
 <tr><td>Học lệnh Linux trên Windows</td><td>WSL2</td><td>mở là có, hỏng thì cài lại một bản</td></tr>

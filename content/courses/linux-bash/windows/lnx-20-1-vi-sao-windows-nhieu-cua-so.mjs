@@ -73,7 +73,7 @@ bash.exe       C:&#92;Users&#92;an&#92;AppData&#92;Local&#92;Microsoft&#92;Windo
 wsl.exe        C:&#92;WINDOWS&#92;system32&#92;wsl.exe
 wt.exe         C:&#92;Users&#92;an&#92;AppData&#92;Local&#92;Microsoft&#92;WindowsApps&#92;wt.exe
 notepad.exe    C:&#92;WINDOWS&#92;system32&#92;notepad.exe</div>
-<p>The command skips whatever is not installed, so your list may differ. <code>wt</code> is Windows Terminal. Look at the <code>bash</code> line: it is the door to <strong>WSL</strong>, not Git Bash. By default Git adds only the <code>git</code> command to PATH, not <code>bash</code>, precisely to avoid taking that name. For Git Bash, open it from Start or from a tab in Windows Terminal.</p>
+<p>The command skips whatever is not installed, so your list may differ. <code>wt</code> is Windows Terminal. Look at the <code>bash</code> line: it is the door to <strong>WSL</strong>, not Git Bash. With Ubuntu installed, typing <code>bash</code> in PowerShell takes you straight into Ubuntu. By default Git adds only the <code>git</code> command to PATH, not <code>bash</code>, precisely to avoid taking that name. For Git Bash, open it from Start or from a tab in Windows Terminal.</p>
 <h3>Mac and Linux have many too</h3>
 <p>Ask a Mac which shells it comes with:</p>
 <pre><code class="language-bash">grep -v '^#' /etc/shells</code></pre>
@@ -175,7 +175,7 @@ wt split-pane                 # split the window in two</code></pre>
 <tr><td>Open a file in Notepad</td><td><code>notepad ghi-chu.txt</code></td><td>any shell on Windows</td></tr>
 <tr><td>Leave the inner shell</td><td><code>exit</code></td><td>everywhere</td></tr>
 </tbody></table>
-<p>The first two rows were run for real while writing this lesson. The others open a window or need Ubuntu, so try them yourself.</p>
+<p>The first four rows were run for real while writing this lesson. The others open or close a window, so try them yourself.</p>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
 <p><strong>You need:</strong> a Windows 10 or 11 machine. No administrator rights. If you only have a Mac or Linux, do step 5 and study the three outputs in the experiment.</p>
@@ -307,7 +307,7 @@ bash.exe       C:&#92;Users&#92;an&#92;AppData&#92;Local&#92;Microsoft&#92;Windo
 wsl.exe        C:&#92;WINDOWS&#92;system32&#92;wsl.exe
 wt.exe         C:&#92;Users&#92;an&#92;AppData&#92;Local&#92;Microsoft&#92;WindowsApps&#92;wt.exe
 notepad.exe    C:&#92;WINDOWS&#92;system32&#92;notepad.exe</div>
-<p>Lệnh này bỏ qua những thứ chưa cài, nên máy bạn có thể ra danh sách khác. <code>wt</code> là Windows Terminal. Để ý dòng <code>bash</code>: đó là cửa vào <strong>WSL</strong>, không phải Git Bash. Khi cài, Git chỉ thêm lệnh <code>git</code> vào PATH chứ không thêm <code>bash</code>, chính là để khỏi giành tên này. Muốn Git Bash thì mở nó từ Start hoặc từ một thẻ của Windows Terminal.</p>
+<p>Lệnh này bỏ qua những thứ chưa cài, nên máy bạn có thể ra danh sách khác. <code>wt</code> là Windows Terminal. Để ý dòng <code>bash</code>: đó là cửa vào <strong>WSL</strong>, không phải Git Bash. Máy đã cài Ubuntu thì gõ <code>bash</code> trong PowerShell là vào thẳng Ubuntu. Khi cài, Git chỉ thêm lệnh <code>git</code> vào PATH chứ không thêm <code>bash</code>, chính là để khỏi giành tên này. Muốn Git Bash thì mở nó từ Start hoặc từ một thẻ của Windows Terminal.</p>
 <h3>Mac và Linux thật ra cũng có nhiều</h3>
 <p>Hỏi một máy Mac xem nó có sẵn những shell nào:</p>
 <pre><code class="language-bash">grep -v '^#' /etc/shells</code></pre>
@@ -409,7 +409,7 @@ wt split-pane                 # chia đôi cửa sổ</code></pre>
 <tr><td>Mở tệp bằng Notepad</td><td><code>notepad ghi-chu.txt</code></td><td>mọi shell trên Windows</td></tr>
 <tr><td>Thoát shell bên trong, về shell ngoài</td><td><code>exit</code></td><td>mọi nơi</td></tr>
 </tbody></table>
-<p>Hai dòng đầu đã chạy thật khi soạn bài. Các dòng còn lại mở cửa sổ hoặc cần Ubuntu, nên bạn tự thử.</p>
+<p>Bốn dòng đầu đã chạy thật khi soạn bài. Các dòng còn lại mở hoặc đóng cửa sổ, nên bạn tự thử.</p>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
 <p><strong>Bạn cần:</strong> một máy Windows 10 hoặc 11. Không cần quyền quản trị. Nếu chỉ có Mac hoặc Linux, làm bước 5 và đọc kỹ ba kết quả ở phần thí nghiệm.</p>

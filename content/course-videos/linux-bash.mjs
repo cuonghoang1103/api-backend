@@ -158,5 +158,7 @@ export default {
     'lnx-18-4-nam-cau-hoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/18-kiem-soat-lenh-ai/18-04-nam-cau-hoi-db88261e.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-20-1-vi-sao-windows-nhieu-cua-so': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-01-vi-sao-windows-nhieu-cua-so-8be30724.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-20-2-ban-do-windows': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-02-ban-do-windows-362dbb93.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-20-3-powershell-hang-ngay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-03-powershell-hang-ngay-2fd3cdcc.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-20-4-script-powershell': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-04-script-powershell-0c6214f9.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

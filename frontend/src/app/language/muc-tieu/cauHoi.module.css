@@ -1,0 +1,46 @@
+/* Câu hỏi "Bạn muốn học gì?". Giấy ấm như các bảng chọn khác của khu ngoại ngữ; màu nhấn theo tiếng, trùng bảng tên dưới tiệm. */
+.hoi { --muc: #211d18; --muc-2: #51443a; --the: #fffdf8; --vien: #cfc4b1; --mau: #1c4e92; color: var(--muc); font-size: 17px; line-height: 1.4; }
+.hoi[data-tieng='ja'] { --mau: #0e6b45; } .hoi[data-tieng='zh'] { --mau: #a3221a; }
+:global(html.theme-dark) .hoi { --muc: #f6efe3; --muc-2: #d3c9ba; --the: #302b25; --vien: #574e43; --mau: #93bdf5; }
+:global(html.theme-dark) .hoi[data-tieng='ja'] { --mau: #7fd0a6; } :global(html.theme-dark) .hoi[data-tieng='zh'] { --mau: #f5a092; }
+.hoi :is(h1, h2) { font-family: var(--phong-dia, 'Arial Narrow'), Arial, sans-serif; font-size: clamp(30px, 4.4vw, 42px); font-weight: 900; font-stretch: 90%; line-height: 1.08; letter-spacing: -0.015em; }
+.hoi p { margin-top: 6px; color: var(--muc-2); }
+.hoi ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.hoi a { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; height: 100%; min-height: 128px; padding: 14px 16px; border-radius: 5px; background: var(--the); box-shadow: 0 0 0 1.5px var(--vien) inset; }
+.hoi a:hover { box-shadow: 0 0 0 2.5px var(--mau) inset; }
+.hoi a[aria-current] { box-shadow: 0 0 0 2.5px var(--mau) inset; }
+.hoi a:focus-visible { outline: 3px solid var(--mau); outline-offset: 3px; }
+/* bóng đổ trong ảnh bị cắt ở mép phải và mép dưới (ảnh vẽ cho quầy gỗ): cho mờ dần thay vì để vệt thẳng */
+.hoi img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent), linear-gradient(#000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 88%, transparent), linear-gradient(#000 90%, transparent); mask-composite: intersect; }
+.hoi b { display: block; font-size: 21px; font-weight: 750; line-height: 1.2; color: var(--mau); }
+.hoi em { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 3px; background: var(--mau); color: var(--the); font-size: 14px; font-style: normal; font-weight: 700; }
+.hoi small { display: block; margin-top: 5px; font-size: 16px; line-height: 1.38; color: var(--muc-2); }
+
+.hop { width: min(860px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 8px; background: #f6ecd9; box-shadow: 0 30px 80px rgba(10, 6, 3, 0.55); }
+:global(html.theme-dark) .hop { background: #211d19; }
+.hop::backdrop { background: rgba(14, 10, 8, 0.62); }
+.trong { display: grid; padding: 26px 28px 14px; }
+.dong { justify-self: center; min-height: 48px; margin-top: 8px; padding: 0 22px; border-radius: 4px; color: #51443a; font-size: 17px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+:global(html.theme-dark) .dong { color: #d3c9ba; }
+.dong:focus-visible { outline: 3px solid currentColor; outline-offset: -2px; }
+
+/* đứng một mình ở /language/<tiếng> */
+.trangHoi { min-height: 100vh; padding: calc(var(--app-nav-h, 4rem) + 34px) 20px 60px; background: #f6ecd9; }
+:global(html.theme-dark) .trangHoi { background: #211d19; }
+.trangHoi > div { max-width: 860px; margin: 0 auto; }
+.ve { display: inline-flex; align-items: center; min-height: 48px; margin-top: 14px; color: #51443a; font-size: 17px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+:global(html.theme-dark) .ve { color: #d3c9ba; }
+
+@media (max-width: 640px) {
+  .trong { padding: 18px 14px 6px; }
+  .hoi { font-size: 16px; }
+  .hoi ul { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+  .hoi a { grid-template-columns: 66px minmax(0, 1fr); gap: 12px; min-height: 92px; padding: 9px 12px; }
+  .hoi b { font-size: 19.5px; }
+  .hoi small { margin-top: 2px; line-height: 1.32; }
+  .trangHoi { padding: calc(var(--app-nav-h, 4rem) + 18px) 14px 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hop[open] { animation: hien 0.18s ease-out; }
+  @keyframes hien { from { opacity: 0; transform: translateY(10px); } }
+}

@@ -122,7 +122,7 @@
 
 @media (max-width: 560px) {
   .trong { gap: 5px; padding: 8px 10px; }
-  .nut { flex: 1 1 auto; padding: 0 7px; font-size: 14.5px; }
+  .nut { flex: 1 1 40%; padding: 0 7px; font-size: 14.5px; } /* bốn nút: hai hàng đều nhau */
   .dan { display: none; }
   .phai { order: 9; }
   .the { margin-top: 12px; padding: 0 10px; }

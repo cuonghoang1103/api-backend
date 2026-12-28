@@ -1,10 +1,10 @@
 'use client';
 
-/** Mọi trang học viết thành chữ, ba cột theo ngôn ngữ. Có ở cuối con phố, và là thân của phong cách Cổ điển. */
+/** Mọi trang học viết thành chữ, ba cột theo ngôn ngữ, các khoá đứng đầu. Có ở cuối con phố, và là thân của phong cách Cổ điển. */
 import { useState } from 'react';
 import Link from 'next/link';
 import type { MaTieng } from '@/lib/tienDoBaKhoa';
-import { KHOA_CHINH } from '@/lib/khoaChinh';
+import { cacKhoa, ghiChon } from '@/lib/mucTieuNgonNgu';
 import type { ChuNN } from './chuNgoaiNgu';
 import { moiDoNghe } from './doNghe';
 import type { Tiem } from './useNgoaiNgu';
@@ -22,13 +22,14 @@ export function DanhSach({ tiem, c, nn }: { tiem: Tiem[]; c: ChuNN; nn: 'vi' | '
             <span className={s.rong}>{t.ten[nn]}</span>
             <button type="button" className={s.hep} aria-expanded={mo.includes(t.code)} onClick={() => setMo((x) => (x.includes(t.code) ? x.filter((y) => y !== t.code) : [...x, t.code]))}>{t.ten[nn]}</button>
           </h3>
-          <Link href={t.href} className={s.chinh}>
-            <b>{c.khoaChinh}: {t.toi}</b>
-            <span>{t.bai !== null && c.daHoc(t.bai)}{t.due > 0 && `, ${c.canOn(t.due)}`}</span>
-            {nn === 'vi' && <span>{KHOA_CHINH[t.code].mota}</span>}
-          </Link>
+          <p className={s.tien}>{t.bai !== null && c.daHoc(t.bai)}{t.due > 0 && `, ${c.canOn(t.due)}`}</p>
+          <ul className={s.khoa} aria-label={c.cacMucTieu}>
+            {cacKhoa(t.code).map((k) => (
+              <li key={k.ma}><Link href={k.href} onClick={() => ghiChon(k.ma)}><b>{k.hoi[nn]}</b>{t.dang?.ma === k.ma && <em>{c.dangHocKhoa}</em>}<span>{k.mo[nn]}</span></Link></li>
+            ))}
+          </ul>
           <ul>
-            {moiDoNghe(t.code as MaTieng).map((d) => {
+            {moiDoNghe(t.code as MaTieng).filter((d) => !cacKhoa(t.code).some((k) => k.href === d.href)).map((d) => {
               const n = d.dem ? t.counts?.[d.dem] : undefined;
               return (
                 <li key={d.href}>

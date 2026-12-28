@@ -13,6 +13,7 @@ import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
 import { isReady } from '@/components/sach-hoc/course';
 import { ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import { NenKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NenKhungCanh';
+import { NutDoiKhoa } from '@/components/language/loi-ra/NutDoiKhoa';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
 import { useKhungCanh } from '@/components/sach-hoc/vo/khung-canh/useKhungCanh';
@@ -90,6 +91,7 @@ export default function TuChu(p: TongQuanProps) {
       <div className={s.xa}>
         <div>
           <NutDoiNgonNgu lop={s.the} />
+          <NutDoiKhoa lop={s.the} gon />
           <button type="button" className={s.the} onClick={onMucLuc}>{cx.dsBai}</button>
           <button type="button" className={s.the} onClick={onHoi}>{cx.hoiMini}</button>
           <button type="button" className={s.the} onClick={onCongCu}>{cx.congCu}</button>

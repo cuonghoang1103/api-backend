@@ -3,24 +3,40 @@
 /** Dữ liệu chung của trang /language cho cả hai phong cách (con phố, Cổ điển): tiến độ thật, nên học tiếp gì, từ của ngày. */
 import { useEffect, useMemo, useState } from 'react';
 import { languageApi } from '@/lib/language-api';
+import { duongVao, khoaTiep, mocCuaTieng, type KhoaHoc } from '@/lib/mucTieuNgonNgu';
+import { useNhoKhoa } from '@/lib/useNhoKhoa';
 import { useTienDoBaKhoa } from '@/lib/useTienDoBaKhoa';
 import { BA_KHOA, type KhoaCuaTieng, type MaTieng } from '@/lib/tienDoBaKhoa';
 import { docVaGhiLanCuoi } from './linh-vat-sanh/lanCuoi';
 import type { LanguageCard, VocabWord } from '@/types/language';
 
-export type Tiem = KhoaCuaTieng & { bai: number | null; due: number; tu: number; counts: LanguageCard['counts'] | null };
+export type Tiem = KhoaCuaTieng & {
+  bai: number | null; due: number; tu: number; counts: LanguageCard['counts'] | null;
+  /** Khoá đang học gần nhất ở tiếng này; `href` trỏ sẵn tới đó. null = chưa có khoá nào. */
+  dang: KhoaHoc | null;
+  /** Người mới ở tiếng này: bấm vào thì hỏi "Bạn muốn học gì?". */
+  hoi: boolean;
+  /** Người cũ, chưa chọn mục tiêu và chưa bỏ qua: hiện dải câu hỏi nhỏ. */
+  dai: boolean;
+  /** Lần học gần nhất (ms); 0 = không rõ, -1 = chưa có. */
+  moc: number;
+};
 
 export function useNgoaiNgu() {
   const td = useTienDoBaKhoa();
+  const nho = useNhoKhoa();
+  /** Khách thì biết ngay từ bản trên máy; đã đăng nhập thì chờ cả thẻ từ vựng của máy chủ rồi mới coi là người mới. */
+  const biet = td.khoa !== null && (td.tieng !== null || !td.dangNhap);
   const tiem = useMemo<Tiem[]>(() => BA_KHOA.map((k) => {
-    const l = td.tieng?.find((t) => t.code === k.code);
-    return { ...k, bai: td.bai?.[k.code] ?? null, due: l?.progress?.due ?? 0, tu: l?.progress?.learned ?? 0, counts: l?.counts ?? null };
-  }), [td.tieng, td.bai]);
+    const l = td.tieng?.find((t) => t.code === k.code), due = l?.progress?.due ?? 0, tu = l?.progress?.learned ?? 0, td2 = td.khoa ?? {};
+    const dang = khoaTiep(k.code, nho, td2), daHoc = due > 0 || tu > 0, x = nho[k.code];
+    return { ...k, href: duongVao(k.code, nho, td2, daHoc), bai: td.bai?.[k.code] ?? null, due, tu, counts: l?.counts ?? null, dang, hoi: biet && !dang && !daHoc, dai: biet && (!!dang || daHoc) && !x?.chon && !x?.boQua, moc: mocCuaTieng(k.code, nho, td2) };
+  }), [td.tieng, td.bai, td.khoa, nho, biet]);
 
-  /** Khoá nên học tiếp: nhiều thẻ đến hạn nhất, rồi tới nhiều bài đã học nhất. Chưa học gì ⇒ null. */
+  /** Tiếng nên học tiếp: học gần đây nhất. Không rõ lúc nào thì nhiều thẻ đến hạn nhất, rồi nhiều bài nhất. Chưa học gì ⇒ null. */
   const tiep = useMemo<Tiem | null>(() => {
-    const co = tiem.filter((t) => t.due > 0 || t.tu > 0 || (t.bai ?? 0) > 0);
-    return co.length ? [...co].sort((a, b) => b.due - a.due || (b.bai ?? 0) - (a.bai ?? 0) || b.tu - a.tu)[0] : null;
+    const co = tiem.filter((t) => t.dang || t.due > 0 || t.tu > 0);
+    return co.length ? [...co].sort((a, b) => Math.max(b.moc, 0) - Math.max(a.moc, 0) || b.due - a.due || (b.bai ?? 0) - (a.bai ?? 0) || b.tu - a.tu)[0] : null;
   }, [tiem]);
 
   /** Biết đủ để hiện lời gợi ý (không chớp "chưa học gì" với người đang học dở). */

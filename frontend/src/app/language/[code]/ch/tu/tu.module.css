@@ -154,6 +154,7 @@
 :global(html.theme-dark) .tu { --go: linear-gradient(rgba(255, 236, 206, 0.52), rgba(255, 236, 206, 0.52)), url(./anh/go.webp) 50% 50%/420px; }
 
 /* Máy tính bảng: ngăn nhỏ quá thì bỏ pinyin trên nhãn, giữ chữ; ngăn kéo ra được cao hơn căn phòng. */
+@media (min-width: 761px) and (max-width: 1640px) { .xa { column-gap: 9px; } .xa .the { padding-inline: 12px; font-size: 15px; } } /* có thêm nút Đổi khoá, hai nhóm vẫn chung một hàng */
 @media (min-width: 761px) and (max-width: 1100px) {
   .pinNgan, .amNghia { font-family: Inter, sans-serif; }
 .pinNgan { display: none; }

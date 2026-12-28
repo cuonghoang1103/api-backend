@@ -1,8 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { KHOA_CHINH } from '@/lib/khoaChinh';
+import { VaoTieng } from '@/app/language/muc-tieu/VaoTieng';
+import type { MaTieng } from '@/lib/tienDoBaKhoa';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -167,20 +169,20 @@ function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
   );
 }
 
-export default function LanguageHomePage() {
+/** Ngôn ngữ có khoá ⇒ vào khoá đang học, chưa học gì thì hỏi (VaoTieng). Trang kỹ năng chỉ còn khi `?hub=1` (nút trong Công cụ của khoá). */
+export default function LanguagePage() {
+  const code = String(useParams().code);
+  const [hub, setHub] = useState<boolean | null>(null); // null = chưa đọc địa chỉ
+  useEffect(() => { setHub(!KHOA_CHINH[code] || new URLSearchParams(window.location.search).has('hub')); }, [code]);
+  if (hub === null) return <div className={s.root} aria-busy="true" />;
+  return hub ? <LanguageHub /> : <VaoTieng tieng={code as MaTieng} />;
+}
+
+function LanguageHub() {
   const tx = useChu(CHU_LOP);
   const nt = useTieng();
   const params = useParams();
   const code = String(params.code);
-  const router = useRouter();
-  // 09/11/2026: ngôn ngữ có khoá chính ⇒ vào thẳng lộ trình theo ngày. Trang kỹ năng này chỉ còn khi `?hub=1`
-  // (nút "trang kỹ năng kiểu cũ" trong 🧰 Công cụ của khoá). null = chưa biết (chưa đọc URL).
-  const [xemHub, setXemHub] = useState<boolean | null>(null);
-  useEffect(() => {
-    const coHub = new URLSearchParams(window.location.search).has('hub');
-    if (KHOA_CHINH[code] && !coHub) router.replace(KHOA_CHINH[code].href);
-    else setXemHub(true);
-  }, [code, router]);
   const { isAuthenticated } = useLangUser();
   const [lang, setLang] = useState<LanguageOverview | null>(null);
   const [due, setDue] = useState(0);
@@ -230,8 +232,6 @@ export default function LanguageHomePage() {
   );
   const learnSections = useMemo(() => visible.filter((sec) => !AI_SECTIONS.has(sec.key)), [visible]);
   const aiSections = useMemo(() => visible.filter((sec) => AI_SECTIONS.has(sec.key)), [visible]);
-
-  if (xemHub !== true) return <div className={s.root} aria-busy="true" />;
 
   if (!loading && !lang) {
     return (

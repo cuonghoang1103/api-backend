@@ -144,6 +144,8 @@
 :global(html.theme-dark) .do { background: linear-gradient(180deg, #a82a10, #96210b 18%, #96210b 80%, #701505); }
 
 
+@container (max-width: 1500px) { .nutTren .nhan { padding: 0 12px; } } /* có thêm nút Đổi khoá, hai nhóm vẫn chung một hàng */
+@container (max-width: 1240px) { .nutTren, .nutTren > div { gap: 7px; } .nutTren .nhan { padding: 0 10px; } }
 @container (max-width: 480px) {
   /* một hàng vuốt ngang như tủ chữ và trang bài, mép phải mờ dần cho biết còn nút */
   .nutTren { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; padding: 12px 44px 14px 10px; overflow-x: auto; scroll-padding-inline: 10px 46px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); }

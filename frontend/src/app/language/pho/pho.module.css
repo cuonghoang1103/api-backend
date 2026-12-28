@@ -55,6 +55,14 @@
 .to:hover { background: var(--tieng-dam, #a32309); }
 .vua { min-height: 54px; padding: 0 20px; background: #ffd23e; color: #221812; font-size: 17px; box-shadow: 0 2px 0 #b98e12, 0 8px 18px rgba(30, 10, 2, 0.2); }
 .vua:hover { background: #ffdc66; }
+.doi, .dai { display: inline-flex; align-items: center; min-height: 54px; border-radius: 3px; background: rgba(23, 17, 15, 0.86); color: #fbf3e4; font-size: 17px; line-height: 1.15; }
+.doi { justify-content: center; padding: 0 18px; font-weight: 700; white-space: nowrap; }
+.doi:hover { background: #17110f; }
+/* dải câu hỏi cho người đang học: bỏ qua được, không che gì */
+.dai { gap: 2px; padding-left: 18px; }
+.dai b { font-weight: 600; }
+.dai button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 54px; padding: 0 12px; color: #ffd23e; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+.dai svg { width: 18px; fill: none; stroke: #fbf3e4; stroke-width: 2.2; stroke-linecap: round; }
 .nho { padding: 0 14px; background: rgba(23, 17, 15, 0.86); color: #fbf3e4; font-size: 15px; }
 .nho:hover { background: #17110f; }
 
@@ -141,7 +149,7 @@
 .tiem + .tiem .bangTen { border-left: 1px solid rgba(255, 255, 255, 0.5); }
 .bangTen i { flex: none; min-width: 46px; padding-right: 4cqw; border-right: 1px solid rgba(255, 255, 255, 0.42); font: 400 34px/1.15 var(--phong-dia, 'Arial Narrow'), 'Hiragino Sans', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; text-align: center; }
 .bangTen > span { display: grid; min-width: 0; line-height: 1.12; }
-.bangTen small { font-size: 15.5px; font-weight: 450; color: rgba(255, 255, 255, 0.92); }
+.bangTen small { font-size: 15.5px; font-weight: 450; white-space: nowrap; color: rgba(255, 255, 255, 0.92); }
 .bangTen b { font-size: clamp(23px, 7.4cqw, 31px); font-weight: 650; letter-spacing: -0.012em; white-space: nowrap; }
 .bangTen svg { flex: none; width: 26px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 .tiem:is([data-re], :hover, :focus-within) .bangTen svg { transform: translateX(4px); }
@@ -150,6 +158,7 @@
 .dongHo path { stroke: #26332d; stroke-linecap: round; }
 .dongHo circle { fill: #be2e1c; }
 
+@container (max-width: 285px) { .bangTen svg { display: none; } [data-tiem='en'] .bien b { font-size: 8.6cqw; } [data-tiem='ja'] .bien b { font-size: 7.8cqw; } }
 /* Tiệm rất hẹp (điện thoại thấp): bớt chữ phụ trên biển, giấy báo rộng ra, bỏ mũi tên. */
 @container (max-width: 240px) {
   .bien small, .bangTen svg { display: none; }
@@ -251,6 +260,8 @@
 .danhSach > p { margin: 4px 0 24px; color: var(--muc-2); }
 .chan { margin-top: 40px; font-size: 14px; color: var(--muc-2); }
 
+/* Màn vừa: hàng nút bên trái đã đầy, lời mời đổi mục tiêu xuống góc trống dưới bốn nút phụ, phố không bị đẩy xuống. */
+@media (min-width: 1000px) and (max-width: 1365px) { .nutChinh > span > :is(.dai, .doi) { position: absolute; right: 20px; bottom: 16px; } }
 @media (max-width: 760px) {
   /* Điện thoại: phố, CuongMini và lời của nó phải nằm trọn trong màn hình đầu, trên thanh dưới. Nút Học tiếp đã có ở bảng tên ngay dưới tiệm nên không lặp lại;
      nút Ôn đứng cạnh tiêu đề; bốn nút phụ xuống dưới mặt đường. */
@@ -258,9 +269,16 @@
   .dau { display: contents; }
   .loi { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 12px; flex: none; padding: calc(var(--app-nav-h, 4rem) + 10px) 16px 10px; color: var(--chu-troi); }
   .loi p { grid-column: 1 / 3; grid-row: 2; margin-top: 3px; font-size: 16.5px; }
-  .nutChinh { margin: 0; }
+  .nutChinh { grid-column: 1 / 3; grid-row: 3; flex-wrap: nowrap; gap: 8px; margin: 8px 0 0; }
   .nutChinh .to { display: none; }
-  .nutChinh .vua { min-height: 44px; padding: 0 14px; font-size: 16px; }
+  .nutChinh :is(.vua, .doi, .dai) { min-height: 48px; font-size: 16px; }
+  .nutChinh .vua { padding: 0 12px; }
+  .doi, .dai { flex: 1 1 auto; }
+  .doi { padding: 0 10px; }
+  .dai { padding-left: 12px; }
+  .dai b { flex: 1; white-space: nowrap; }
+  .nutChinh:has(.vua) .dai { justify-content: space-between; padding-left: 4px; } .nutChinh:has(.vua) .dai b { display: none; } /* có nút ôn bên cạnh thì chỉ còn chữ "Đổi mục tiêu" */
+  .dai button { min-height: 48px; padding: 0 8px; }
   .san { order: 2; }
   .nutPhu { order: 3; gap: 5px; padding: 0 12px 12px; background: var(--duong); }
   .nho { flex: 1 1 auto; padding: 0 3px; font-size: 13.5px; }

@@ -10,6 +10,7 @@
  * Bài mẫu ẩn tới khi người học bấm xem (tự làm trước). Trạng thái chọn nằm trên URL (`?tab=&id=`) để chia sẻ link.
  * Màu: biến theme (`var(--…)`, `text-text-*`) — KHÔNG `dark:` (xem CLAUDE.md, theme-dark).
  */
+import { NutDoiKhoa } from '@/components/language/loi-ra/NutDoiKhoa';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -67,6 +68,7 @@ export default function KhoDe() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 text-text-primary">
       <NutDoiNgonNgu lop="mb-4 inline-flex min-h-[44px] items-center rounded border border-current px-3 text-sm font-semibold" />
+      <NutDoiKhoa lop="mb-4 ml-2 inline-flex min-h-[44px] items-center rounded border border-current px-3 text-sm font-semibold" />
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="text-2xl font-bold">{tx.tieuDe}</h1>
         <Link href="/language/en/ielts" className="text-sm underline text-text-secondary">{tx.veKhoa}</Link>

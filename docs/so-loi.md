@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Khu ngoại ngữ — muốn học giao tiếp mà không tìm ra khoá (DOIKHOA2912)
+- **Triệu chứng:** bấm tiệm Tiếng Anh là vào thẳng IELTS. Khoá "Tiếng Anh giao tiếp 30 ngày", "Từ số 0" và "1000 câu nền" có đủ bài nhưng người học không biết là có, vì chúng chỉ nằm trong bảng "Công cụ".
+- **Nguyên nhân:** sảnh gắn mỗi thứ tiếng với đúng một khoá, biển tiệm chỉ ghi "IELTS 0 → 8.0", và các trang khoá chỉ có nút đổi ngôn ngữ, không có nút đổi khoá. Số bài đã học cũng chỉ đếm khoá chính.
+- **Cách sửa (commit cùng mục này):** thêm một danh mục khoá dùng chung `mucTieuNgonNgu.ts`; người mới được hỏi "Bạn muốn học gì?", nút "Học tiếp" vào khoá học gần nhất, mọi khoá có nút "Đổi khoá" ghi bằng chữ. Người đang học không bị hỏi chặn đường, chỉ thấy một dải nhỏ tắt được.
+- **Ảnh hưởng:** người muốn học nói dễ tưởng web chỉ dạy IELTS. Tiến độ và đường dẫn cũ giữ nguyên.
+- **Bài học:** thêm khoá mới thì phải có lối vào ngay ở trang đầu, ghi bằng lời người học hay dùng. Nằm trong bảng công cụ thì coi như chưa có.
+
 ### 29/12/2026 — Web khoá học — ô "Lệnh trong bài này" đã đưa lên web nhưng không ai thấy (TRALENHV2-2912)
 - **Triệu chứng:** sau khi phát hành, mở bài 20.3 trên trang thật không thấy ô tra lệnh, dù API trả đủ lệnh và không có lỗi nào trong console.
 - **Nguyên nhân:** trang học có hai giao diện. Ô chỉ được gắn ở `LearnPageClient.tsx` (bản cũ, dự phòng), còn người học đang dùng `NoiDungBaiV2.tsx`. Lần trước chỉ thử riêng ô đó, không thử trên trang học thật.

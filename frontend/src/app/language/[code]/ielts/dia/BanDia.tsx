@@ -17,6 +17,7 @@ import { NenKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NenKhungCanh';
 import { keu, nen, useIm } from '@/lib/amThanhHoc';
 import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
 import { useKhungCanh } from '@/components/sach-hoc/vo/khung-canh/useKhungCanh';
+import { NutDoiKhoa } from '@/components/language/loi-ra/NutDoiKhoa';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import { ANH } from './anh';
 import { BiaDia } from './BiaDia';
@@ -122,6 +123,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
       <div className={s.nutTren}>
         <div>
           <NutDoiNgonNgu lop={s.nhan} />
+          <NutDoiKhoa lop={s.nhan} />
           <button type="button" className={s.nhan} onClick={onMucLuc}>{tx.danhSachBai}</button>
           <button type="button" className={s.nhan} onClick={onHoi}>{tx.hoi}</button>
           <button type="button" className={s.nhan} onClick={onCongCu}>{tx.congCu}</button>

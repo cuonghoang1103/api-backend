@@ -4,11 +4,18 @@
 :global(html.theme-dark) .cot section[data-tieng='en'] { --mau: #93bdf5; } :global(html.theme-dark) .cot section[data-tieng='ja'] { --mau: #7fd0a6; } :global(html.theme-dark) .cot section[data-tieng='zh'] { --mau: #f5a092; }
 .cot h3 { padding-bottom: 8px; border-bottom: 2px solid var(--mau); color: var(--mau); font: var(--ds-h3); font-size: 27px; }
 .cot ul { list-style: none; margin: 0; padding: 0; columns: 1; }
-.cot li a, .chinh { display: block; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--ds-ke); line-height: 1.45; }
+.cot li a { display: block; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--ds-ke); line-height: 1.45; }
 .cot b { display: block; font-size: 16.5px; font-weight: 650; color: var(--ds-muc); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
 .cot span { display: block; font-size: 15px; color: var(--ds-muc-2); }
 .cot a:hover b { text-decoration-color: currentColor; }
-.chinh b { color: var(--ds-nhan); }
+.tien { padding: 10px 0 2px; font-size: 16px; color: var(--ds-muc-2); }
+/* các khoá: to hơn hẳn các trang luyện bên dưới */
+.cot .khoa b { font-size: 18.5px; color: var(--ds-nhan); }
+.cot .khoa span { display: block; font-size: 16px; }
+.khoa em { padding: 1px 7px; border-radius: 3px; background: var(--mau); color: var(--ds-tren, #fffdf8); font-size: 14px; font-style: normal; font-weight: 700; }
+:global(html.theme-dark) .khoa em { color: #1a1714; }
+.cot .khoa a { min-height: 56px; }
+.khoa + ul { margin-top: 14px !important; }
 .cot a:focus-visible { outline: 3px solid var(--ds-muc); outline-offset: 2px; }
 .cot li b, .cot li span { display: inline; }
 .cot li b { margin-right: 9px; }
@@ -21,5 +28,6 @@
   .hep { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; color: inherit; text-align: left; }
   .hep::after { content: ''; width: 11px; height: 11px; margin-right: 6px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.2s; }
   .hep[aria-expanded='true']::after { transform: rotate(225deg) translate(-3px, -3px); }
-  .cot section[data-gap] ul { display: none; }
+  .cot section[data-gap] ul:not(.khoa), .cot section[data-gap] .khoa span { display: none; }
+  .cot section[data-gap] .khoa a { display: flex; align-items: center; min-height: 50px; padding: 4px 0; }
 }

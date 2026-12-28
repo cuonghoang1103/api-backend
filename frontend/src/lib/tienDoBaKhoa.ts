@@ -23,26 +23,8 @@ export const BA_KHOA: readonly KhoaCuaTieng[] = [
   { code: 'zh', khoa: 'trung', href: '/language/zh/ch', ten: { vi: 'Tiếng Trung', en: 'Chinese' }, toi: 'HSK 1 → 6', tap: [{ stage: 'ch1', kho: 'ch-v1' }] },
 ];
 
-export type HangTienDo = { stage: string; kind: string; muc: string; xong: boolean };
-
-/** Bài đã học ghi trên máy này. Bản hỏng hay trình duyệt chặn ⇒ rỗng. */
-export function baiTrenMay(kho: string): string[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(`${kho}:state`) || 'null');
-    return Array.isArray(v?.done) ? v.done.filter((x: unknown) => typeof x === 'string') : [];
-  } catch { return []; }
-}
-
-/** Số bài đã học của từng tiếng = hợp của bản trên máy và máy chủ, tính riêng từng tập. */
-export function demBai(may: (kho: string) => string[], hang: readonly HangTienDo[]): Record<MaTieng, number> {
-  const ra = { en: 0, ja: 0, zh: 0 };
-  for (const k of BA_KHOA) for (const t of k.tap) {
-    const bo = new Set(may(t.kho));
-    for (const h of hang) if (h.stage === t.stage && h.kind === 'bai' && h.xong) bo.add(h.muc);
-    ra[k.code] += bo.size;
-  }
-  return ra;
-}
+/** Một hàng của /ielts/tien-do. Đếm bài, đoán khoá đang học: mucTieuNgonNgu.ts. */
+export type HangTienDo = { stage: string; kind: string; muc: string; xong: boolean; updatedAt?: string };
 
 /** Tiếng của trang đang mở, đọc từ đường dẫn. */
 export const tiengCua = (duong: string): MaTieng | null => (/^\/language\/(en|ja|zh)(?:\/|$)/.exec(duong)?.[1] as MaTieng | undefined) ?? null;

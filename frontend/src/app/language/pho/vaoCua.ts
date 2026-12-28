@@ -19,7 +19,10 @@ export function mocVaoCua(quangDuong: number) {
   const bay = Math.round(Math.min(420, 220 + quangDuong * 0.35)); const vay = bay + 250;
   return { bay, moCua: [Math.max(0, bay - 240), 320] as const, vay, buoc: 340, chuyen: vay + 250, tien: [Math.round(bay * 0.3), Math.round(bay * 0.7) + 630] as const, het: vay + 380 };
 }
+type Bam = { defaultPrevented: boolean; button: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean };
+/** Bấm (hoặc Enter) để đi tới, không phải để mở tab mới. */
+export const bamThuong = (e: Bam) => !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 /** Bấm thường bằng chuột trái hoặc ngón tay mới diễn. Mở tab mới, bàn phím, giảm chuyển động: để trình duyệt đi thẳng. */
-export function nenDien(e: { defaultPrevented: boolean; button: number; detail: number; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean }, giamChuyenDong: boolean): boolean {
-  return !e.defaultPrevented && e.button === 0 && e.detail > 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !giamChuyenDong;
+export function nenDien(e: Bam & { detail: number }, giamChuyenDong: boolean): boolean {
+  return bamThuong(e) && e.detail > 0 && !giamChuyenDong;
 }

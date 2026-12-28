@@ -24,6 +24,7 @@ import { NhomHocList, NutHocTiep } from './NhomHocList';
 import { xepNhomHoc } from './nhomHoc';
 import { KanjiHost } from './KanjiSheet';
 import { DanhSachVideoBai, VideoBai, VideoTheoMuc, chiaNeo, neoId, veLessonVideo } from './VideoBai';
+import { NutDoiKhoa } from '@/components/language/loi-ra/NutDoiKhoa';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import { docTruyVan, ghiTruyVan, laAppDesktop } from './moiTruong';
 import dynamic from 'next/dynamic';
@@ -602,6 +603,7 @@ export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tra
         {!dungVoBai && !tranMan && <div className={s.bar}>
           <div className={s.barInner}>
             <NutDoiNgonNgu lop={`${s.iconBtn} ${s.doiNgonNgu}`} />
+            <NutDoiKhoa lop={`${s.iconBtn} ${s.doiNgonNgu} ${s.doiKhoa}`} gon={isJa} />
             <span className={s.barTitle}>{course.title}</span>
             {course.boTap && course.boTap.length > 1 && (
               <nav className={s.boTapBar} aria-label={cx.chonTap}>

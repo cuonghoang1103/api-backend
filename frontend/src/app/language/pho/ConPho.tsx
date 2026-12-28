@@ -22,6 +22,7 @@ import { NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { SpeakerButton } from '@/components/language/primitives';
 import { docMuc, ngheMuc } from '@/components/cuongmini/mucMay';
 import { useNutNoiStore } from '@/components/cuongmini/nutNoiStore';
+import { bienCua, type KhoaHoc } from '@/lib/mucTieuNgonNgu';
 import type { MaTieng } from '@/lib/tienDoBaKhoa';
 import { CHU, type ChuNN } from '../chuNgoaiNgu';
 import { DanhSach } from '../DanhSach';
@@ -32,11 +33,13 @@ import { napTruoc } from '../linh-vat-sanh/tiengCuongMini';
 import { useChoCuaTrang } from '../linh-vat-sanh/useChoCuaTrang';
 import { useCuongMiniSanh } from '../linh-vat-sanh/useCuongMiniSanh';
 import { doTrenQuay } from '../doNghe';
+import { HoiMucTieu } from '../muc-tieu/CauHoi';
+import { DaiHoi } from '../muc-tieu/DaiHoi';
 import { useNgoaiNgu, useTuCuaNgay, type Tiem } from '../useNgoaiNgu';
 import { ANH_DO } from './anh';
 import { ANH_TRONG, CuaMo } from './CuaMo';
 import { SanKhau, type TayNam } from './SanKhau';
-import { nenDien } from './vaoCua';
+import { bamThuong, nenDien } from './vaoCua';
 import { useLopHtml } from '@/hooks/useLopHtml';
 import s from './pho.module.css';
 
@@ -95,11 +98,24 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
 
   /** Vừa chạm là tải ngay trang học và ảnh trong tiệm; bấm xong thì diễn cảnh vào cửa, chạm lần nữa thì vào luôn. */
   const router = useRouter(); const daTai = useRef(new Set<string>()); const dangMo = useRef(false); useEffect(() => { dangMo.current = mo !== null; }, [mo]);
-  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; void i.decode().catch(() => undefined); } const q = san.current?.closest<HTMLElement>('[data-may-quay]'); if (q && docMuc() !== 'nhe') q.style.willChange = 'transform'; /* giữ cỡ vẽ hiện tại lúc phóng: không phải vẽ lại cả phố ở cỡ lớn */ if (CO_TIENG[t.code]) CAU_NOI.forEach((x) => { if (x.nhom === NHOM_VAO[t.code]) napTruoc(x.id); }); napTruoc(`cua-${t.code}`); }, [router]);
-  const vao = useCallback((e: MouseEvent<HTMLAnchorElement>, t: Tiem) => {
-    if (!nenDien(e.nativeEvent, window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return; const o = san.current?.querySelector<HTMLElement>(`[data-tiem="${t.code}"]`); if (o) setRongTiem(o.clientWidth);
-    roi(); const lanDau = !dangMo.current; if (tay.current?.vaoCua(t.code, () => router.push(t.href))) { e.preventDefault(); if (lanDau) noi(NHOM_VAO[t.code], false, `cua-${t.code}`); }
+  const taiTruoc = useCallback((t: Tiem) => { if (daTai.current.has(t.href)) return; daTai.current.add(t.href); if (!t.hoi) router.prefetch(t.href, { kind: PrefetchKind.FULL }); const a = ANH_TRONG[t.code]; if (a) { const i = new Image(); i.src = a; void i.decode().catch(() => undefined); } const q = san.current?.closest<HTMLElement>('[data-may-quay]'); if (q && docMuc() !== 'nhe') q.style.willChange = 'transform'; /* giữ cỡ vẽ hiện tại lúc phóng: không phải vẽ lại cả phố ở cỡ lớn */ if (CO_TIENG[t.code]) CAU_NOI.forEach((x) => { if (x.nhom === NHOM_VAO[t.code]) napTruoc(x.id); }); napTruoc(`cua-${t.code}`); }, [router]);
+  /** Diễn cảnh vào cửa rồi sang `den`. false = để trình duyệt (hoặc người gọi) tự chuyển trang. */
+  const vaoCua = useCallback((e: MouseEvent, code: MaTieng, den: string) => {
+    if (!nenDien(e.nativeEvent, window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return false;
+    const o = san.current?.querySelector<HTMLElement>(`[data-tiem="${code}"]`); if (o) setRongTiem(o.clientWidth);
+    roi(); const lanDau = !dangMo.current; if (!tay.current?.vaoCua(code, () => router.push(den))) return false;
+    e.preventDefault(); if (lanDau) noi(NHOM_VAO[code], false, `cua-${code}`); return true;
   }, [noi, roi, router]);
+  /** Người mới ở tiếng này: hỏi trước, chọn xong mới mở cửa. Người đang học: vào thẳng khoá đang học. */
+  const [hoiTieng, setHoiTieng] = useState<MaTieng | null>(null); const tiemHoi = tiem.find((t) => t.code === hoiTieng);
+  const vao = useCallback((e: MouseEvent<HTMLAnchorElement>, t: Tiem) => {
+    if (t.hoi && bamThuong(e.nativeEvent)) { e.preventDefault(); roi(); setHoiTieng(t.code); return; }
+    vaoCua(e, t.code, t.href);
+  }, [vaoCua, roi]);
+  const chonKhoa = useCallback((k: KhoaHoc, e: MouseEvent<HTMLAnchorElement>) => {
+    if (!bamThuong(e.nativeEvent)) return;
+    if (!vaoCua(e, k.tieng, k.href)) { e.preventDefault(); router.push(k.href); }
+  }, [vaoCua, router]);
 
   return (
     <div className={s.trang} data-vo-noi="" data-con-pho data-canh={kc.canh ?? undefined} data-buoi={kc.buoi} data-dem={kc.canh ? (dem ? 'co' : 'khong') : undefined}>
@@ -115,8 +131,9 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
             <p role="status">{!sanSang ? '\u00a0' : loi ? c.loi : tiep ? c.dangHoc(tiep.ten[nn], tiep.bai ?? 0, tiep.due) : c.chonTiem}</p>
             {sanSang && tiep && (
               <div className={s.nutChinh}>
-                <Link href={tiep.href} className={s.to} data-tieng={tiep.code} onPointerDown={() => taiTruoc(tiep)} onClick={(e) => vao(e, tiep)}>{c.tiep(tiep.ten[nn])}</Link>
+                <Link href={tiep.href} className={s.to} data-tieng={tiep.code} onPointerDown={() => taiTruoc(tiep)} onClick={(e) => vao(e, tiep)}>{c.tiep(tiep.ten[nn], tiep.dang?.ngan[nn])}</Link>
                 {tiep.due > 0 && <Link href={`/language/${tiep.code}/vocab?mode=review`} className={s.vua}>{c.on(tiep.due)}</Link>}
+                <DaiHoi t={tiep} c={c} lopDai={s.dai} lopNut={s.doi} onMo={() => setHoiTieng(tiep.code)} />
               </div>
             )}
           </div>
@@ -142,6 +159,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
         <SanKhau ref={tay} co={co} mat={cm.cau?.mat ?? 'thuong'} dangNoi={cm.dangNoi} ten={c.bamRobot} onBam={() => cm.noiRanh(dangO.current ?? 'en')} onBen={datBen} onDi={setDangDi} onMo={setMo} />
         </div>
       </div><i className={s.anhVao} data-anh-vao aria-hidden /></div>
+      {tiemHoi && <HoiMucTieu tieng={tiemHoi.code} nn={nn} dang={tiemHoi.dang?.ma} onChon={chonKhoa} onDong={() => setHoiTieng(null)} />}
 
       <section className={s.quay} data-tieng={quay} aria-labelledby="quay-ten">
         <div className={s.maiHien} aria-hidden />
@@ -202,7 +220,7 @@ function CuaTiem({ t, c, nn, laTiep, hieuUng, re, mo, onRe, onRoi, onCham, onVao
           {t.code === 'ja' && <DongHo />}
           {mo > 0 && <CuaMo code={t.code} rongTiem={mo} />}
           <span className={s.bien} data-tranh-mua>
-            <b>{t.ten[nn]}</b><small>{t.code === 'zh' && <i lang="zh" aria-hidden>百字柜</i>}{t.toi}</small>
+            <b>{t.ten[nn]}</b><small>{t.code === 'zh' && <i lang="zh" aria-hidden>百字柜</i>}{bienCua(t.code)[nn]}</small>
           </span>
           <span className={s.bang} data-viec="giay" data-tranh-mua>
             <span>{t.bai === null ? '\u00a0' : c.daHoc(t.bai)}</span>
@@ -210,7 +228,7 @@ function CuaTiem({ t, c, nn, laTiep, hieuUng, re, mo, onRe, onRoi, onCham, onVao
           </span>
         </span>
         <span className={s.bangTen} data-tieng={t.code} data-tranh-mua>
-          <i lang={t.code} aria-hidden>{DAU[t.code]}</i><span><small>{laTiep ? c.vaoTiep : c.vao}</small> <b>{t.ten[nn]}</b></span><svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" /></svg>
+          <i lang={t.code} aria-hidden>{DAU[t.code]}</i><span><small>{t.dang ? `${c.vaoTiep}: ${t.dang.ngan[nn]}` : laTiep ? c.vaoTiep : c.hocGi[t.code]}</small> <b>{t.ten[nn]}</b></span><svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" /></svg>
         </span>
       </Link>
     </li>

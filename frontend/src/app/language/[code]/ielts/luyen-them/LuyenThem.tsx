@@ -29,6 +29,7 @@ import type { StageBundle } from '@/app/tech-trends/ielts/data/bundleTypes';
 import { useDoc } from './useDoc';
 import { stopAudio } from '@/components/sach-hoc/audio';
 import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
+import { NutDoiKhoa } from '@/components/language/loi-ra/NutDoiKhoa';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import sang from './sang.module.css';
 import cs from '@/components/sach-hoc/course.module.css';
@@ -129,6 +130,7 @@ export default function LuyenThem() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center gap-4">
         <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
+        <NutDoiKhoa lop={`${cs.iconBtn} ${cs.doiNgonNgu} ${cs.doiKhoa}`} />
         <Link href="/language/en/ielts" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
           <ArrowLeft className="w-4 h-4" />{' '}{tx.veKhoa}</Link>
         </div>

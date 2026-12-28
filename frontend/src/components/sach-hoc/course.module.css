@@ -2404,6 +2404,8 @@
 /* Thanh trên của khoá (WEB 22/12/2026): nút không được co lại dưới chữ của nó — trước đây ở 561–1250px chữ của các nút đè lên
    nhau. Thiếu chỗ thì bỏ nhãn, còn biểu tượng (nút nào cũng có aria-label + title). Áp cho mọi khoá, cả hai giao diện. */
 .barInner > :not(.barTitle) { flex-shrink: 0; }
+@container thanhkhoa (max-width: 1540px) { .barInner > [aria-pressed] .btnLabel, .barInner:has(> [aria-pressed]) .barTitle { display: none; } } /* furigana, romaji, pinyin: chừa chỗ cho nút Đổi khoá */
+@container thanhkhoa (min-width: 881px) and (max-width: 1400px) { .barInner:has(> [aria-pressed]) { column-gap: 5px; } .barInner:has(> [aria-pressed]) :is(.chipVach, .barTitle) { display: none; } }
 @container thanhkhoa (max-width: 1279px) {
   .barInner .btnLabel { display: none; }
 }
@@ -2438,6 +2440,10 @@
 /* Nút "Phong cách học": luôn có chữ và viền để không ai phải đi tìm. */
 .iconBtn:is(.phongCachNut, .doiNgonNgu) { min-height: 36px; padding: 0 12px; border: 1px solid var(--lh-accent); color: var(--lh-accent); font-weight: 650; }
 @container thanhkhoa (max-width: 480px) { .iconBtn:is(.phongCachNut, .doiNgonNgu) { min-height: 44px; padding: 0 8px; gap: 5px; } }
+/* "Đổi khoá" (29/12/2026): cao 48px kể cả khi các nút khác bị ghim 44px. */
+.root .iconBtn.doiKhoa { height: auto; min-height: 48px; }
+.root .barInner > .iconBtn.doiKhoa { height: auto; margin-block: -6px; } /* lề âm: thanh không cao thêm, mục lục và trang bài giữ nguyên chỗ */
+@container thanhkhoa (max-width: 880px) { .root .barInner > .iconBtn.doiKhoa { margin-block: -2px; } }
 .iconBtn:is(.phongCachNut, .doiNgonNgu):hover { background: var(--lh-accent-soft); color: var(--lh-accent); }
 
 /* ═══════════ Màn chào mỗi ngày theo bộ màu của khoá (22/12/2026) ═══════════

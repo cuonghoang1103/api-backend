@@ -1,7 +1,7 @@
 'use client';
 
 /** Trang /language, phong cách Cổ điển: trang giấy ấm, chữ là chính. Đủ mọi thứ của Con phố, không ảnh. */
-import { useEffect, useMemo, useRef, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LocaleContext';
 import CuongMiniRobot from '@/components/cuongmini/CuongMiniRobot';
@@ -13,6 +13,8 @@ import { DanhSach } from './DanhSach';
 import type { TiengNoi } from './linh-vat-sanh/cauNoi';
 import { LoiCuongMini } from './linh-vat-sanh/LoiCuongMini';
 import { NguonGiong } from './linh-vat-sanh/NguonGiong';
+import { HoiMucTieu } from './muc-tieu/CauHoi';
+import { DaiHoi } from './muc-tieu/DaiHoi';
 import { useChoCuaTrang } from './linh-vat-sanh/useChoCuaTrang';
 import { useCuongMiniSanh } from './linh-vat-sanh/useCuongMiniSanh';
 import { useNgoaiNgu, useTuCuaNgay } from './useNgoaiNgu';
@@ -31,16 +33,19 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
   /** Rê sang cột của tiếng khác thì CuongMini đổi sang nói tiếng đó, như ở Con phố. */
   const re = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; const t = (e.target as Element).closest<HTMLElement>('section[data-tieng]')?.dataset.tieng as TiengNoi | undefined; window.clearTimeout(henRe.current); if (!t || t === dangO.current) return; henRe.current = window.setTimeout(() => { dangO.current = t; cm.sangTiem(t); henRe.current = window.setTimeout(() => cm.toiTiem(t), 650); }, 250); };
   const hoi = useNutNoiStore((x) => x.mo); const cho = useRef<HTMLDivElement>(null); useChoCuaTrang(cho);
+  const [hoiMucTieu, setHoiMucTieu] = useState(false);
   return (
     <div className={s.trang} data-vo-noi="" data-co-dien>
+      {hoiMucTieu && tiep && <HoiMucTieu tieng={tiep.code} nn={nn} dang={tiep.dang?.ma} onChon={() => undefined} onDong={() => setHoiMucTieu(false)} />}
       <div className={s.giay}>
         <header className={s.dau}>
           <div>
             <h1>{c.h1}</h1>
-            <p role="status">{!sanSang ? '\u00a0' : loi ? c.loi : tiep ? c.dangHoc(tiep.ten[nn], tiep.bai ?? 0, tiep.due) : c.chonTiem}</p>
+            <p role="status">{!sanSang ? '\u00a0' : loi ? c.loi : tiep ? c.dangHoc(tiep.ten[nn], tiep.bai ?? 0, tiep.due) : c.chonMuc}</p>
             <div className={s.nut}>
-              {sanSang && tiep && <Link href={tiep.href} className={s.chinh}>{c.tiep(tiep.ten[nn])}</Link>}
+              {sanSang && tiep && <Link href={tiep.href} className={s.chinh}>{c.tiep(tiep.ten[nn], tiep.dang?.ngan[nn])}</Link>}
               {sanSang && tiep && tiep.due > 0 && <Link href={`/language/${tiep.code}/vocab?mode=review`} className={s.phu}>{c.on(tiep.due)}</Link>}
+              {sanSang && tiep && <DaiHoi t={tiep} c={c} lopDai={s.dai} lopNut={s.phu} onMo={() => setHoiMucTieu(true)} />}
               <NutPhongCach khoa="sanh" vo="cu" lop={s.phu} />
             </div>
           </div>

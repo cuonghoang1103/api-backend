@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { BA_KHOA, baiTrenMay, demBai, tiengCua } from './tienDoBaKhoa';
+import { BA_KHOA, tiengCua } from './tienDoBaKhoa';
+import { hoatDong, tongBai } from './mucTieuNgonNgu';
 import { KHOA_CHINH } from './khoaChinh';
 
 const doc = (f: string) => readFileSync(`frontend/src/${f}`, 'utf8');
@@ -26,14 +27,13 @@ test('số bài đã học: gộp máy và máy chủ, không đếm trùng, kh�
     { stage: 'sach1', kind: 'bai', muc: 'b', xong: true }, { stage: 'sach1', kind: 'bai', muc: 'c', xong: true }, { stage: 'sach2', kind: 'bai', muc: 'a', xong: true },
     { stage: 'sach1', kind: 'baitap', muc: 'q', xong: true }, { stage: 'ch1', kind: 'bai', muc: 'z', xong: false }, { stage: 'nentang1', kind: 'bai', muc: 'k', xong: true },
   ];
-  assert.deepEqual(demBai((k) => may[k] ?? [], hang), { en: 4, ja: 1, zh: 0 });
+  const td = hoatDong((k) => JSON.stringify({ done: may[k.replace(':state', '')] ?? [] }), hang);
+  assert.equal(td.ielts?.bai, 4); assert.deepEqual(tongBai(td), { en: 5, ja: 1, zh: 0 }); // tính cả khoá Từ số 0
 });
 
-test('bản trên máy hỏng hay bị chặn ⇒ rỗng', () => {
-  const g = globalThis as { localStorage?: unknown };
-  g.localStorage = { getItem: () => '{hỏng' }; assert.deepEqual(baiTrenMay('ielts-v2'), []);
-  g.localStorage = { getItem: () => '{"done":["a",3]}' }; assert.deepEqual(baiTrenMay('ielts-v2'), ['a']);
-  g.localStorage = { getItem: () => { throw new Error('chặn'); } }; assert.deepEqual(baiTrenMay('ielts-v2'), []);
+test('bản trên máy hỏng ⇒ coi như chưa học', () => {
+  for (const x of ['{hỏng', '"a"', '{"done":3}', null]) assert.deepEqual(hoatDong(() => x, []), {});
+  assert.equal(hoatDong((k) => (k === 'ielts-v2:state' ? '{"done":["a",3]}' : null), []).ielts?.bai, 1);
 });
 
 test('tiếng của trang đang mở', () => {

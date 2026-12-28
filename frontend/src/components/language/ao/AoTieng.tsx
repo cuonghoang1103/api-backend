@@ -14,6 +14,7 @@ import { useTranslation } from '@/context/LocaleContext';
 import { doTrenQuay } from '@/app/language/doNghe';
 import { useVoGiaoDien } from '@/lib/useVoGiaoDien';
 import { BA_KHOA, type MaTieng } from '@/lib/tienDoBaKhoa';
+import { NutDoiKhoa } from '../loi-ra/NutDoiKhoa';
 import { NutDoiNgonNgu } from '../loi-ra/NutDoiNgonNgu';
 import { BaoDoiPhongCach, NutPhongCach } from '../vo/NutPhongCach';
 import s from './ao.module.css';
@@ -47,6 +48,7 @@ export function AoTieng({ code, the, phai, rong, tran, children }: {
       <div className={s.thanh}>
         <div className={s.trong}>
           <NutDoiNgonNgu lop={s.nut} />
+          <NutDoiKhoa lop={s.nut} tieng={k.code} />
           <Link href={k.href} className={s.nut}>{(vo === 'moi' ? VE[k.code] : VE_CU)[nn]}</Link>
           <span className={s.dan} />
           {phai && <span className={s.phai}>{phai}</span>}

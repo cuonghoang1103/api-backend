@@ -7,6 +7,7 @@
  */
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
+import { NutDoiKhoa } from '@/components/language/loi-ra/NutDoiKhoa';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import s from './cdt.module.css';
 import { useTranslation } from '@/context/LocaleContext';
@@ -32,6 +33,7 @@ export function MenuTren({ dang, children }: { dang: TrangMenu; children?: React
   return (
     <nav className={s.menu} aria-label="IELTS">
       <NutDoiNgonNgu lop={s.doiNn} />
+      <NutDoiKhoa lop={s.doiNn} />
       <Link href="/language/en/ielts" className={s.logo}>
         <span className={s.logoO} aria-hidden>CT</span>
         <span>CuongThai <b>IELTS</b></span>

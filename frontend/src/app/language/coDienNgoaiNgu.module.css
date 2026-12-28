@@ -16,6 +16,9 @@
 .chinh { background: var(--nhan); color: var(--tren-nhan); }
 .phu { box-shadow: 0 0 0 1.5px var(--ke) inset; color: var(--muc); }
 .phu:hover { background: var(--be); }
+.dai { gap: 4px !important; padding: 0 4px 0 18px !important; box-shadow: 0 0 0 1.5px var(--ke) inset; }
+.dai button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 8px; color: var(--nhan); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.dai svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .cuongMini { display: flex; align-items: center; gap: 12px; flex: 0 1 540px; min-width: 0; }
 .cuongMini > button { flex: none; border-radius: 26%; }
 @media (max-width: 760px) { .cuongMini { flex-basis: 100%; gap: 8px; } }

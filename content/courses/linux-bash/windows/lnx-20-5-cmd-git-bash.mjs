@@ -85,6 +85,7 @@ echo [%TEN%]</code></pre>
 [ an]
 [an]</div>
 <p><code>set TEN = an</code> creates a variable whose name is <code>TEN</code> <strong>plus a space</strong>, and whose value also starts with a space. The variable <code>TEN</code> you wanted is empty. The safe form is <code>set "TEN=an"</code>, with quotes around name and value together.</p>
+<p>One more difference: inside a <code>.bat</code> file an empty variable prints as nothing, as above. Typed straight into the window, <code>cmd</code> prints the text <code>%TEN%</code> back, percent signs included. Both mean the same thing: no such variable.</p>
 <h3>A few cmd commands to recognise</h3>
 <pre><code class="language-text">@echo off
 cd /d %~dp0log
@@ -201,7 +202,7 @@ stat -c '%A %n' b.sh</code></pre>
 <p>Answer all of them first. The answers are below the key terms.</p>
 <ol>
   <li>A <code>.bat</code> file has two lines: <code>npm install</code> and <code>echo Done</code>. "Done" never appears although the install works. Why?<br>A. <code>echo</code> is switched off for the whole file after an install<br>B. npm is a <code>.cmd</code> file and was run without <code>call</code><br>C. <code>npm install</code> closes the window by itself as soon as it finishes<br>D. The file must be run as administrator</li>
-  <li>In <code>cmd</code>, after <code>set PORT = 3000</code>, what does <code>echo %PORT%</code> show?<br>A. 3000<br>B. <code> 3000</code>, with a space in front<br>C. An error saying that spaces are not allowed around the equals sign<br>D. No value: the name got a space</li>
+  <li>In a <code>.bat</code> file, after <code>set PORT = 3000</code>, what does <code>echo %PORT%</code> show?<br>A. 3000<br>B. <code> 3000</code>, with a space in front<br>C. An error saying that spaces are not allowed around the equals sign<br>D. No value: the name got a space</li>
   <li>In Git Bash, <code>docker run -w /app …</code> fails with a path starting <code>C:/Program Files/Git/</code>. What fixes it?<br>A. Put <code>MSYS_NO_PATHCONV=1</code> in front of the command<br>B. Reinstall Git in a folder without spaces<br>C. Write the path with backslashes: <code>&#92;app</code><br>D. Create the folder <code>C:&#92;Program Files&#92;Git&#92;app</code></li>
   <li>Your script runs in Git Bash, but on Ubuntu a file name ends in <code>&#92;r</code>. What does this tell you about testing?<br>A. Ubuntu needs an extra package to read Windows files<br>B. The script should be saved with a <code>.bat</code> ending<br>C. Git Bash hides CRLF problems, so test in WSL2 or a container<br>D. The file was damaged by the network while being copied to the server</li>
   <li>Which job is still a good fit for Git Bash?<br>A. Installing a server package with <code>apt</code><br>B. Quick <code>git</code> and <code>grep</code> work on a Windows machine without WSL2<br>C. Testing a systemd service before deployment<br>D. Managing Windows services and the Event Log</li>
@@ -326,6 +327,7 @@ echo [%TEN%]</code></pre>
 [ an]
 [an]</div>
 <p><code>set TEN = an</code> tạo ra biến tên là <code>TEN</code> <strong>kèm dấu cách</strong>, với giá trị cũng có dấu cách ở đầu. Biến <code>TEN</code> bạn cần thì rỗng. Dạng an toàn là <code>set "TEN=an"</code>, nháy bọc cả tên lẫn giá trị.</p>
+<p>Thêm một khác biệt: trong tệp <code>.bat</code>, biến không có thì in ra trống như ở trên. Còn gõ thẳng trong cửa sổ, <code>cmd</code> in lại nguyên chữ <code>%TEN%</code>, kèm cả dấu phần trăm. Hai kiểu cùng một nghĩa: không có biến nào tên như vậy.</p>
 <h3>Vài lệnh cmd nên nhận ra</h3>
 <pre><code class="language-text">@echo off
 cd /d %~dp0log
@@ -442,7 +444,7 @@ stat -c '%A %n' b.sh</code></pre>
 <p>Tự trả lời hết rồi mới xem đáp án ở dưới phần thuật ngữ.</p>
 <ol>
   <li>Tệp <code>.bat</code> có hai dòng: <code>npm install</code> và <code>echo Xong</code>. Cài thành công mà không bao giờ thấy "Xong". Vì sao?<br>A. <code>echo</code> bị tắt cho cả tệp sau khi cài<br>B. npm là tệp <code>.cmd</code> và được chạy mà không có <code>call</code><br>C. <code>npm install</code> tự đóng cửa sổ ngay khi chạy xong, nên không kịp thấy<br>D. Phải chạy tệp bằng quyền quản trị</li>
-  <li>Trong <code>cmd</code>, sau <code>set PORT = 3000</code>, lệnh <code>echo %PORT%</code> cho thấy gì?<br>A. 3000<br>B. <code> 3000</code>, có dấu cách ở đầu<br>C. Lỗi báo rằng không được có dấu cách quanh dấu bằng<br>D. Không có giá trị: tên biến bị dính dấu cách</li>
+  <li>Trong một tệp <code>.bat</code>, sau <code>set PORT = 3000</code>, lệnh <code>echo %PORT%</code> cho thấy gì?<br>A. 3000<br>B. <code> 3000</code>, có dấu cách ở đầu<br>C. Lỗi báo rằng không được có dấu cách quanh dấu bằng<br>D. Không có giá trị: tên biến bị dính dấu cách</li>
   <li>Trong Git Bash, <code>docker run -w /app …</code> hỏng với đường dẫn bắt đầu bằng <code>C:/Program Files/Git/</code>. Sửa thế nào?<br>A. Đặt <code>MSYS_NO_PATHCONV=1</code> trước lệnh<br>B. Cài lại Git vào thư mục không có dấu cách<br>C. Viết đường dẫn bằng gạch chéo ngược: <code>&#92;app</code><br>D. Tạo thư mục <code>C:&#92;Program Files&#92;Git&#92;app</code></li>
   <li>Script chạy trong Git Bash, nhưng trên Ubuntu tên tệp lại có <code>&#92;r</code> ở cuối. Điều này nói gì về việc thử nghiệm?<br>A. Ubuntu cần thêm một gói để đọc tệp Windows<br>B. Nên lưu script với đuôi <code>.bat</code><br>C. Git Bash giấu lỗi CRLF, nên thử trong WSL2 hoặc container<br>D. Tệp bị hỏng do đường truyền trong lúc chép lên máy chủ</li>
   <li>Việc nào vẫn hợp với Git Bash?<br>A. Cài gói máy chủ bằng <code>apt</code><br>B. Gõ nhanh <code>git</code> và <code>grep</code> trên máy Windows chưa có WSL2<br>C. Thử một dịch vụ systemd trước khi deploy<br>D. Quản lý dịch vụ và Event Log của Windows</li>

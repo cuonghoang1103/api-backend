@@ -18,6 +18,8 @@ export type Tiem = KhoaCuaTieng & {
   hoi: boolean;
   /** Người cũ, chưa chọn mục tiêu và chưa bỏ qua: hiện dải câu hỏi nhỏ. */
   dai: boolean;
+  /** Đã học ở tiếng này: tiệm có nút "Đổi khoá" ngay ở sảnh. */
+  doi: boolean;
   /** Lần học gần nhất (ms); 0 = không rõ, -1 = chưa có. */
   moc: number;
 };
@@ -30,7 +32,7 @@ export function useNgoaiNgu() {
   const tiem = useMemo<Tiem[]>(() => BA_KHOA.map((k) => {
     const l = td.tieng?.find((t) => t.code === k.code), due = l?.progress?.due ?? 0, tu = l?.progress?.learned ?? 0, td2 = td.khoa ?? {};
     const dang = khoaTiep(k.code, nho, td2), daHoc = due > 0 || tu > 0, x = nho[k.code];
-    return { ...k, href: duongVao(k.code, nho, td2, daHoc), bai: td.bai?.[k.code] ?? null, due, tu, counts: l?.counts ?? null, dang, hoi: biet && !dang && !daHoc, dai: biet && (!!dang || daHoc) && !x?.chon && !x?.boQua, moc: mocCuaTieng(k.code, nho, td2) };
+    return { ...k, href: duongVao(k.code, nho, td2, daHoc), bai: td.bai?.[k.code] ?? null, due, tu, counts: l?.counts ?? null, dang, hoi: biet && !dang && !daHoc, dai: biet && (!!dang || daHoc) && !x?.chon && !x?.boQua, doi: biet && (!!dang || daHoc), moc: mocCuaTieng(k.code, nho, td2) };
   }), [td.tieng, td.bai, td.khoa, nho, biet]);
 
   /** Tiếng nên học tiếp: học gần đây nhất. Không rõ lúc nào thì nhiều thẻ đến hạn nhất, rồi nhiều bài nhất. Chưa học gì ⇒ null. */
@@ -38,6 +40,9 @@ export function useNgoaiNgu() {
     const co = tiem.filter((t) => t.dang || t.due > 0 || t.tu > 0);
     return co.length ? [...co].sort((a, b) => Math.max(b.moc, 0) - Math.max(a.moc, 0) || b.due - a.due || (b.bai ?? 0) - (a.bai ?? 0) || b.tu - a.tu)[0] : null;
   }, [tiem]);
+
+  /** Khoá đang học của từng tiếng, cho hộp "Bạn muốn học gì?" đổi tiếng tại chỗ. */
+  const dangHoc = useMemo<Partial<Record<MaTieng, string>>>(() => Object.fromEntries(tiem.map((t) => [t.code, t.dang?.ma])), [tiem]);
 
   /** Biết đủ để hiện lời gợi ý (không chớp "chưa học gì" với người đang học dở). */
   const sanSang = td.bai !== null && td.tieng !== null;
@@ -54,7 +59,7 @@ export function useNgoaiNgu() {
     return () => { con = false; };
   }, [td.dangNhap, maTiep]);
 
-  return { tiem, tiep, sanSang, sapMo, dangNhap: td.dangNhap, loi: td.loi, vangNgay, streak };
+  return { tiem, tiep, dangHoc, sanSang, sapMo, dangNhap: td.dangNhap, loi: td.loi, vangNgay, streak };
 }
 
 const ngayTrongNam = (d: Date) => Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 86_400_000);

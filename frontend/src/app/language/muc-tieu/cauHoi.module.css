@@ -20,6 +20,19 @@
 :global(html.theme-dark) .hop { background: #211d19; }
 .hop::backdrop { background: rgba(14, 10, 8, 0.62); }
 .trong { display: grid; padding: 26px 28px 14px; }
+/* hàng chọn thứ tiếng: ba thẻ ở mép trên, thẻ đang chọn liền với tờ giấy */
+.chonTieng { display: flex; background: #e2d4ba; }
+.chonTieng button { --mau: #1c4e92; flex: 1; min-width: 0; min-height: 56px; padding: 0 8px; border-top: 5px solid transparent; color: #51443a; font-size: 18px; font-weight: 650; white-space: nowrap; }
+.chonTieng button[data-tieng='ja'] { --mau: #0e6b45; } .chonTieng button[data-tieng='zh'] { --mau: #a3221a; }
+.chonTieng button + button { border-left: 1px solid #cfbf9f; }
+.chonTieng button:hover { background: #ecdfc7; }
+.chonTieng button[aria-pressed='true'] { background: #f6ecd9; border-top-color: var(--mau); color: var(--mau); font-weight: 750; }
+.chonTieng button:focus-visible { outline: 3px solid var(--mau); outline-offset: -5px; }
+:global(html.theme-dark) .chonTieng { background: #14110e; }
+:global(html.theme-dark) .chonTieng button { --mau: #93bdf5; color: #d3c9ba; border-left-color: #3b342c; }
+:global(html.theme-dark) .chonTieng button[data-tieng='ja'] { --mau: #7fd0a6; } :global(html.theme-dark) .chonTieng button[data-tieng='zh'] { --mau: #f5a092; }
+:global(html.theme-dark) .chonTieng button:hover { background: #1b1713; }
+:global(html.theme-dark) .chonTieng button[aria-pressed='true'] { background: #211d19; color: var(--mau); }
 .dong { justify-self: center; min-height: 48px; margin-top: 8px; padding: 0 22px; border-radius: 4px; color: #51443a; font-size: 17px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 :global(html.theme-dark) .dong { color: #d3c9ba; }
 .dong:focus-visible { outline: 3px solid currentColor; outline-offset: -2px; }
@@ -33,6 +46,8 @@
 
 @media (max-width: 640px) {
   .trong { padding: 18px 14px 6px; }
+  .chonTieng + .trong { padding-top: 12px; }
+  .chonTieng button { min-height: 50px; font-size: 16px; }
   .hoi { font-size: 16px; }
   .hoi ul { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
   .hoi a { grid-template-columns: 66px minmax(0, 1fr); gap: 12px; min-height: 92px; padding: 9px 12px; }

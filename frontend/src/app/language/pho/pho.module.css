@@ -154,14 +154,26 @@
 .bangTen svg { flex: none; width: 26px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
 .tiem:is([data-re], :hover, :focus-within) .bangTen svg { transform: translateX(4px); }
 .tiem:is([data-re], :hover, :focus-within) .bangTen { background: linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.13)), var(--tieng); }
+/* nút "Đổi khoá" nằm trên bảng tên của tiệm đã học, thay chỗ mũi tên; là anh em của thẻ link chứ không lồng trong nó */
+.bangTen[data-doi] { gap: 11px; padding: 0 79px 0 13px; }
+.bangTen[data-doi] i { min-width: 42px; padding-right: 11px; }
+.bangTen[data-doi] svg { display: none; }
+.bangTen[data-doi] small { overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.doiO { --cao: max(48px, var(--cao-ten) - 20px); position: absolute; right: 10px; bottom: calc((var(--cao-ten) - var(--cao)) / 2 + 1px); width: 66px; height: var(--cao); padding: 0 6px; border-radius: 3px; background: #fff8ea; color: var(--tieng-dam); font-size: 16px; font-weight: 750; line-height: 1.12; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.38); }
+.doiO:hover { background: #ffe9b8; }
 .dongHo { position: absolute; left: 50%; top: 19.3%; width: 14.6%; transform: translate(-50%, -50%); }
 .dongHo path { stroke: #26332d; stroke-linecap: round; }
 .dongHo circle { fill: #be2e1c; }
 
+/* chật thì chỉ còn tên khoá đang học */
+.bangTen[data-doi] small[data-ten-dai] span { display: none; }
+@container (max-width: 290px) { .bangTen[data-doi] small span { display: none; } }
+@container (max-width: 310px) { .bangTen[data-doi] { gap: 8px; padding: 0 78px 0 10px; } .bangTen[data-doi] i { min-width: 36px; padding-right: 8px; font-size: 27px; } .bangTen[data-doi] b { font-size: 22px; } .doiO { right: 8px; } }
 @container (max-width: 285px) { .bangTen svg { display: none; } [data-tiem='en'] .bien b { font-size: 8.6cqw; } [data-tiem='ja'] .bien b { font-size: 7.8cqw; } }
 /* Tiệm rất hẹp (điện thoại thấp): bớt chữ phụ trên biển, giấy báo rộng ra, bỏ mũi tên. */
 @container (max-width: 240px) {
   .bien small, .bangTen svg { display: none; }
+  .bangTen[data-doi] { padding: 0 72px 0 9px; } .bangTen[data-doi] i { display: none; } .bangTen[data-doi] b { font-size: 19px; } .doiO { right: 6px; width: 60px; }
   .bangTen i { min-width: 36px; font-size: 27px; }
   .bang { font-size: 13px; }
   [data-tiem='en'] .bien { justify-content: center; }
@@ -262,6 +274,8 @@
 
 /* Màn vừa: hàng nút bên trái đã đầy, lời mời đổi mục tiêu xuống góc trống dưới bốn nút phụ, phố không bị đẩy xuống. */
 @media (min-width: 1000px) and (max-width: 1365px) { .nutChinh > span > :is(.dai, .doi) { position: absolute; right: 20px; bottom: 16px; } }
+@media (min-width: 1366px) { .nutChinh:has(.vua) > span > :is(.dai, .doi) { position: absolute; right: 20px; bottom: 16px; } }
+@media (min-width: 761px) and (max-width: 999px) { .nutChinh:has(.vua) .dai b { display: none; } .nutChinh:has(.vua) .dai { padding-left: 6px; } }
 @media (max-width: 760px) {
   /* Điện thoại: phố, CuongMini và lời của nó phải nằm trọn trong màn hình đầu, trên thanh dưới. Nút Học tiếp đã có ở bảng tên ngay dưới tiệm nên không lặp lại;
      nút Ôn đứng cạnh tiêu đề; bốn nút phụ xuống dưới mặt đường. */

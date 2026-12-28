@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Khu ngoại ngữ — học hai thứ tiếng thì "Đổi mục tiêu" chỉ hỏi một tiếng (DOITIENG2912)
+- **Triệu chứng:** người học cả tiếng Anh lẫn tiếng Nhật, lần gần nhất học tiếng Nhật. Bấm "Đổi mục tiêu" ở sảnh chỉ thấy các khoá tiếng Nhật; muốn sang Giao tiếp tiếng Anh phải vào phòng IELTS trước rồi mới đổi khoá được.
+- **Nguyên nhân:** hộp "Bạn muốn học gì?" nhận cố định thứ tiếng đang học gần nhất, không có chỗ đổi. Các ca thử lần trước chỉ có người học một thứ tiếng.
+- **Cách sửa (commit cùng mục này):** hộp mở từ sảnh có hàng Tiếng Anh, Tiếng Nhật, Tiếng Trung ở trên cùng, đổi tại chỗ; tiệm nào đã học có nút "Đổi khoá" ngay trên bảng tên. Từ sảnh sang khoá của tiếng khác còn 2 tới 3 lần bấm.
+- **Ảnh hưởng:** người học nhiều thứ tiếng khó thấy lối sang khoá mình cần. Tiến độ không bị gì.
+- **Bài học:** thử với dữ liệu giống người dùng thật nhất: học nhiều tiếng, nhiều khoá, có thẻ cần ôn. Đếm số lần bấm tới đích và ghi thành ca thử.
+
 ### 29/12/2026 — Khu ngoại ngữ — muốn học giao tiếp mà không tìm ra khoá (DOIKHOA2912)
 - **Triệu chứng:** bấm tiệm Tiếng Anh là vào thẳng IELTS. Khoá "Tiếng Anh giao tiếp 30 ngày", "Từ số 0" và "1000 câu nền" có đủ bài nhưng người học không biết là có, vì chúng chỉ nằm trong bảng "Công cụ".
 - **Nguyên nhân:** sảnh gắn mỗi thứ tiếng với đúng một khoá, biển tiệm chỉ ghi "IELTS 0 → 8.0", và các trang khoá chỉ có nút đổi ngôn ngữ, không có nút đổi khoá. Số bài đã học cũng chỉ đếm khoá chính.

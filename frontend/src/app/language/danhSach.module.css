@@ -8,7 +8,10 @@
 .cot b { display: block; font-size: 16.5px; font-weight: 650; color: var(--ds-muc); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
 .cot span { display: block; font-size: 15px; color: var(--ds-muc-2); }
 .cot a:hover b { text-decoration-color: currentColor; }
-.tien { padding: 10px 0 2px; font-size: 16px; color: var(--ds-muc-2); }
+.tien { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; min-height: 48px; padding-top: 6px; font-size: 16px; color: var(--ds-muc-2); }
+.doiO { flex: none; min-height: 48px; padding: 0 16px; border-radius: 4px; box-shadow: 0 0 0 1.5px var(--mau) inset; color: var(--mau); font-size: 16px; font-weight: 700; white-space: nowrap; }
+.doiO:hover { box-shadow: 0 0 0 2.5px var(--mau) inset; }
+.doiO:focus-visible { outline: 3px solid var(--ds-muc); outline-offset: 2px; }
 /* các khoá: to hơn hẳn các trang luyện bên dưới */
 .cot .khoa b { font-size: 18.5px; color: var(--ds-nhan); }
 .cot .khoa span { display: block; font-size: 16px; }

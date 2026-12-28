@@ -50,7 +50,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   useLopHtml('vo-noi');
   const nn = useTranslation().locale === 'vi' ? 'vi' : 'en';
   const c: ChuNN = CHU[nn];
-  const { tiem, tiep, sanSang, sapMo, dangNhap, loi, vangNgay, streak } = useNgoaiNgu();
+  const { tiem, tiep, dangHoc, sanSang, sapMo, dangNhap, loi, vangNgay, streak } = useNgoaiNgu();
   const kc = useKhungCanh();
   const { theme, toggleTheme } = useTheme();
   const [toi, setToi] = useState(false); // theme chỉ biết ở trình duyệt ⇒ đọc sau khi gắn, tránh lệch hydration
@@ -63,14 +63,13 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   /* Điện thoại: phố cuộn ngang, đứng sẵn ở tiệm nên học tiếp. Chỉ cuộn dãy phố, không cuộn trang. */
   const day = useRef<HTMLUListElement>(null);
   const daCuon = useRef(false);
+  const cuonToi = useCallback((code: MaTieng) => { const d = day.current, o = d?.querySelector<HTMLElement>(`[data-tiem="${code}"]`); if (d && o && d.scrollWidth > d.clientWidth) d.scrollLeft = o.offsetLeft - (d.clientWidth - o.offsetWidth) / 2; }, []);
   const maTiep = sanSang ? tiep?.code : undefined; // chờ đủ dữ liệu, không thì cuộn nhầm tới tiệm khác
   useEffect(() => {
     const d = day.current;
     if (!d || !maTiep || daCuon.current) return;
-    daCuon.current = true;
-    const o = d.querySelector<HTMLElement>(`[data-tiem="${maTiep}"]`);
-    if (o && d.scrollWidth > d.clientWidth) d.scrollLeft = o.offsetLeft - (d.clientWidth - o.offsetWidth) / 2;
-  }, [maTiep]);
+    daCuon.current = true; cuonToi(maTiep);
+  }, [maTiep, cuonToi]);
 
   /* CuongMini */
   const chay = useSyncExternalStore(ngheMuc, docMuc, () => 'du' as const) !== 'nhe' && kc.hieuUng; // máy yếu thì bỏ mưa và các chi tiết chạy hoài ở ba tiệm
@@ -106,16 +105,17 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
     roi(); const lanDau = !dangMo.current; if (!tay.current?.vaoCua(code, () => router.push(den))) return false;
     e.preventDefault(); if (lanDau) noi(NHOM_VAO[code], false, `cua-${code}`); return true;
   }, [noi, roi, router]);
-  /** Người mới ở tiếng này: hỏi trước, chọn xong mới mở cửa. Người đang học: vào thẳng khoá đang học. */
-  const [hoiTieng, setHoiTieng] = useState<MaTieng | null>(null); const tiemHoi = tiem.find((t) => t.code === hoiTieng);
+  /** Người mới ở tiếng này: hỏi trước, chọn xong mới mở cửa. Người đang học: vào thẳng khoá đang học; "Đổi mục tiêu" và "Đổi khoá" mở cùng hộp đó, có thêm hàng chọn thứ tiếng. */
+  const [hop, setHop] = useState<{ dau: MaTieng; doiTieng: boolean } | null>(null); const moDoi = useCallback((dau: MaTieng) => { roi(); setHop({ dau, doiTieng: true }); }, [roi]);
   const vao = useCallback((e: MouseEvent<HTMLAnchorElement>, t: Tiem) => {
-    if (t.hoi && bamThuong(e.nativeEvent)) { e.preventDefault(); roi(); setHoiTieng(t.code); return; }
+    if (t.hoi && bamThuong(e.nativeEvent)) { e.preventDefault(); roi(); setHop({ dau: t.code, doiTieng: false }); return; }
     vaoCua(e, t.code, t.href);
   }, [vaoCua, roi]);
   const chonKhoa = useCallback((k: KhoaHoc, e: MouseEvent<HTMLAnchorElement>) => {
     if (!bamThuong(e.nativeEvent)) return;
+    cuonToi(k.tieng); // điện thoại: tiệm của tiếng vừa chọn có thể đang ở ngoài màn hình
     if (!vaoCua(e, k.tieng, k.href)) { e.preventDefault(); router.push(k.href); }
-  }, [vaoCua, router]);
+  }, [vaoCua, router, cuonToi]);
 
   return (
     <div className={s.trang} data-vo-noi="" data-con-pho data-canh={kc.canh ?? undefined} data-buoi={kc.buoi} data-dem={kc.canh ? (dem ? 'co' : 'khong') : undefined}>
@@ -133,7 +133,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
               <div className={s.nutChinh}>
                 <Link href={tiep.href} className={s.to} data-tieng={tiep.code} onPointerDown={() => taiTruoc(tiep)} onClick={(e) => vao(e, tiep)}>{c.tiep(tiep.ten[nn], tiep.dang?.ngan[nn])}</Link>
                 {tiep.due > 0 && <Link href={`/language/${tiep.code}/vocab?mode=review`} className={s.vua}>{c.on(tiep.due)}</Link>}
-                <DaiHoi t={tiep} c={c} lopDai={s.dai} lopNut={s.doi} onMo={() => setHoiTieng(tiep.code)} />
+                <DaiHoi t={tiep} c={c} lopDai={s.dai} lopNut={s.doi} onMo={() => moDoi(tiep.code)} />
               </div>
             )}
           </div>
@@ -148,7 +148,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
         <div ref={san} className={s.san}>
         <nav className={s.pho} aria-label={c.cacKhoa}>
           <ul ref={day}>
-            {tiem.map((t) => <CuaTiem key={t.code} t={t} c={c} nn={nn} laTiep={sanSang && t.code === tiep?.code} hieuUng={chay} re={re === t.code || mo === t.code} mo={mo === t.code ? rongTiem : 0} onRe={toiTiem} onRoi={roi} onCham={taiTruoc} onVao={vao} />)}
+            {tiem.map((t) => <CuaTiem key={t.code} t={t} c={c} nn={nn} laTiep={sanSang && t.code === tiep?.code} hieuUng={chay} re={re === t.code || mo === t.code} mo={mo === t.code ? rongTiem : 0} onRe={toiTiem} onRoi={roi} onCham={taiTruoc} onVao={vao} onDoi={moDoi} />)}
           </ul>
         </nav>
         <div className={s.duong}>
@@ -159,7 +159,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
         <SanKhau ref={tay} co={co} mat={cm.cau?.mat ?? 'thuong'} dangNoi={cm.dangNoi} ten={c.bamRobot} onBam={() => cm.noiRanh(dangO.current ?? 'en')} onBen={datBen} onDi={setDangDi} onMo={setMo} />
         </div>
       </div><i className={s.anhVao} data-anh-vao aria-hidden /></div>
-      {tiemHoi && <HoiMucTieu tieng={tiemHoi.code} nn={nn} dang={tiemHoi.dang?.ma} onChon={chonKhoa} onDong={() => setHoiTieng(null)} />}
+      {hop && <HoiMucTieu dau={hop.dau} dang={dangHoc} nn={nn} doiTieng={hop.doiTieng} onChon={chonKhoa} onDong={() => setHop(null)} />}
 
       <section className={s.quay} data-tieng={quay} aria-labelledby="quay-ten">
         <div className={s.maiHien} aria-hidden />
@@ -200,7 +200,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
         <section id="danh-sach" className={s.danhSach} aria-labelledby="ds-ten">
           <h2 id="ds-ten">{c.dsTen}</h2>
           <p>{c.dsMo}</p>
-          <DanhSach tiem={tiem} c={c} nn={nn} />
+          <DanhSach tiem={tiem} c={c} nn={nn} onDoi={moDoi} />
         </section>
         <footer className={s.chan}>{!dangNhap && sanSang && <p>{c.dangNhap}</p>}<p>{c.nguon}</p><NguonGiong lop="" /></footer>
       </div>
@@ -208,8 +208,8 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   );
 }
 
-type TinhTiem = { t: Tiem; c: ChuNN; nn: 'vi' | 'en'; laTiep: boolean; hieuUng: boolean; re: boolean; /** bề ngang tiệm (px) khi cửa đang mở; 0 là đóng */ mo: number; onRe: (code: MaTieng) => void; onRoi: () => void; onCham: (t: Tiem) => void; onVao: (e: MouseEvent<HTMLAnchorElement>, t: Tiem) => void };
-function CuaTiem({ t, c, nn, laTiep, hieuUng, re, mo, onRe, onRoi, onCham, onVao }: TinhTiem) {
+type TinhTiem = { t: Tiem; c: ChuNN; nn: 'vi' | 'en'; laTiep: boolean; hieuUng: boolean; re: boolean; /** bề ngang tiệm (px) khi cửa đang mở; 0 là đóng */ mo: number; onRe: (code: MaTieng) => void; onRoi: () => void; onCham: (t: Tiem) => void; onVao: (e: MouseEvent<HTMLAnchorElement>, t: Tiem) => void; onDoi: (code: MaTieng) => void };
+function CuaTiem({ t, c, nn, laTiep, hieuUng, re, mo, onRe, onRoi, onCham, onVao, onDoi }: TinhTiem) {
   const ruc = t.due > 0 || t.tu > 0 || (t.bai ?? 0) > 0;
   return (
     <li className={s.tiem} data-tiem={t.code} data-den={ruc ? 'ruc' : 'vua'} data-re={re || undefined}>
@@ -227,10 +227,11 @@ function CuaTiem({ t, c, nn, laTiep, hieuUng, re, mo, onRe, onRoi, onCham, onVao
             {t.due > 0 && <strong>{c.canOn(t.due)}</strong>}
           </span>
         </span>
-        <span className={s.bangTen} data-tieng={t.code} data-tranh-mua>
-          <i lang={t.code} aria-hidden>{DAU[t.code]}</i><span><small>{t.dang ? `${c.vaoTiep}: ${t.dang.ngan[nn]}` : laTiep ? c.vaoTiep : c.hocGi[t.code]}</small> <b>{t.ten[nn]}</b></span><svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" /></svg>
+        <span className={s.bangTen} data-tieng={t.code} data-doi={t.doi || undefined} data-tranh-mua>
+          <i lang={t.code} aria-hidden>{DAU[t.code]}</i><span><small data-ten-dai={(t.dang?.ngan[nn].length ?? 0) > 11 || undefined}>{t.dang ? <><span>{c.vaoTiep}: </span>{t.dang.ngan[nn]}</> : t.doi || laTiep ? c.vaoTiep : c.hocGi[t.code]}</small> <b>{t.ten[nn]}</b></span><svg viewBox="0 0 24 24" aria-hidden><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" /></svg>
         </span>
       </Link>
+      {t.doi && <button type="button" className={s.doiO} data-tieng={t.code} aria-label={`${c.doiKhoa} ${t.ten[nn]}`} onClick={() => onDoi(t.code)}>{c.doiKhoa}</button>}
     </li>
   );
 }

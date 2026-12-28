@@ -97,4 +97,19 @@ test('mọi khung của khoá đều có nút đổi khoá, ngay sau lối ra', 
     assert.match(doc(f), /<NutDoiNgonNgu lop=[^\n]*\/>\s*<NutDoiKhoa lop=/, f);
 });
 
+test('học Nhật gần nhất, chọn Giao tiếp ở tiếng Anh: "Học tiếp" sang ngay tiếng Anh, tiến độ Nhật và IELTS còn nguyên', () => {
+  khoGia(); const td = hoatDong(khongMay, [hang('sach1', '2026-12-20T00:00:00Z'), hang('dekiru1', '2026-12-28T00:00:00Z')]);
+  assert.ok(mocCuaTieng('ja', docNho(), td) > mocCuaTieng('en', docNho(), td));
+  ghiChon('giao-tiep', Date.parse('2026-12-29T00:00:00Z'));
+  assert.ok(mocCuaTieng('en', docNho(), td) > mocCuaTieng('ja', docNho(), td));
+  assert.equal(duongVao('en', docNho(), td, true), '/language/en/giao-tiep'); assert.equal(khoaTiep('ja', docNho(), td)?.ma, 'dekiru'); assert.equal(td.ielts?.bai, 1);
+});
+
+test('sảnh: hộp mở từ "Đổi mục tiêu" chọn được thứ tiếng; tiệm nào đã học cũng có nút "Đổi khoá" nằm ngoài thẻ link, cả kiểu Danh sách và Cổ điển', () => {
+  const hop = doc('app/language/muc-tieu/CauHoi.tsx'); assert.match(hop, /BA_KHOA\.map\(\(k\) => <button[^\n]*aria-pressed/);
+  const pho = doc('app/language/pho/ConPho.tsx'); assert.match(pho, /<\/Link>\s*\{t\.doi && <button/); assert.match(pho, /<DanhSach [^\n]*onDoi=/);
+  assert.match(doc('app/language/DanhSach.tsx'), /t\.doi && <button/);
+  const cd = doc('app/language/CoDienNgoaiNgu.tsx'); assert.match(cd, /<DanhSach [^\n]*onDoi=/); assert.match(cd, /<HoiMucTieu [^\n]*doiTieng/);
+});
+
 test('dữ liệu ba khoá chính không đổi', () => { for (const k of BA_KHOA) for (const t of k.tap) assert.ok(KHOA_HOC.some((x) => x.href === k.href && x.tap.some((y) => y.stage === t.stage && y.kho === t.kho)), t.stage); });

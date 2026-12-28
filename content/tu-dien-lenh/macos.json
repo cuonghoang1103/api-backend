@@ -4703,6 +4703,106 @@
     "library not loaded",
     "xcode"
    ]
+  },
+  {
+   "slug": "sample",
+   "ten": "sample",
+   "nhom": "macos",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Chụp nhanh nhiều lần xem một chương trình trên Mac đang ở hàm nào.",
+   "moTa": "Dùng khi một ứng dụng đơ hoặc ăn CPU mà không ai biết vì sao. Đọc dòng **sâu nhất** của cây: đó là chỗ nó đang chờ hoặc đang quay vòng. Chạy được với tiến trình của chính bạn, không cần `sudo`.",
+   "lienTuong": "Ghé nhìn qua cửa kính một nghìn lần rồi kể lại họ thường ngồi ở đâu.",
+   "cuPhap": [
+    "sample <PID> [giây] [-file <tệp>]"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Ứng dụng đang đơ, ba giây",
+     "lenh": "sample 1234 3 -file mau.txt",
+     "giai": "1234 là PID, lấy từ `pgrep` hay Activity Monitor."
+    },
+    {
+     "tieuDe": "Có cửa sổ",
+     "lenh": "open -a 'Activity Monitor'",
+     "giai": "Chọn tiến trình rồi Sample Process."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "Linux: `perf`, `strace -p`. Windows: Process Explorer.",
+   "lienQuan": [
+    "top",
+    "kill",
+    "lsof",
+    "log-show"
+   ],
+   "muonLam": [
+    "app mac bị đơ đang làm gì",
+    "tìm vì sao chương trình ăn cpu trên mac"
+   ],
+   "tuKhoa": [
+    "đơ",
+    "treo",
+    "stack"
+   ]
+  },
+  {
+   "slug": "wdutil",
+   "ten": "wdutil",
+   "nhom": "macos",
+   "hdh": [
+    "macos"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Bản dòng lệnh của Wireless Diagnostics: tình trạng Wi-Fi trên Mac.",
+   "moTa": "`sudo wdutil info` in sóng, nhiễu, kênh, chuẩn đang dùng. Cần quyền quản trị.",
+   "lienTuong": "Đo huyết áp cho Wi-Fi.",
+   "cuPhap": [
+    "sudo wdutil info",
+    "sudo wdutil diagnose"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Xem nhanh",
+     "lenh": "sudo wdutil info",
+     "giai": "Tìm dòng RSSI và Noise."
+    },
+    {
+     "tieuDe": "Có cửa sổ",
+     "lenh": "open -a 'Wireless Diagnostics'",
+     "giai": "Hoặc giữ Option rồi bấm biểu tượng Wi-Fi."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`diagnose` tạo tệp chứa thông tin mạng của bạn. Đọc và xoá bớt trước khi gửi."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Windows: `netsh wlan show interfaces`. Linux: `nmcli dev wifi`, `iw dev`.",
+   "lienQuan": [
+    "networkquality",
+    "netsh",
+    "nmcli",
+    "networksetup"
+   ],
+   "muonLam": [
+    "xem sóng wifi trên mac bằng lệnh",
+    "chẩn đoán wifi mac"
+   ],
+   "tuKhoa": [
+    "wifi",
+    "rssi",
+    "sóng"
+   ]
   }
  ]
 }

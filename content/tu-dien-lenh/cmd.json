@@ -5454,6 +5454,710 @@
     "mdm",
     "máy cũ"
    ]
+  },
+  {
+   "slug": "taskmgr",
+   "ten": "taskmgr",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở Task Manager: ai đang ăn CPU, RAM, ổ đĩa và cái gì tự chạy khi mở máy.",
+   "moTa": "Gõ trong Win + R, cmd hay PowerShell đều được, máy để tiếng nào cũng hiểu. Xem thẻ Performance trước để biết máy thiếu thứ gì, rồi mới sang Processes để biết ai lấy.",
+   "lienTuong": "Bảng theo dõi bệnh nhân treo cuối giường.",
+   "cuPhap": [
+    "taskmgr"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "taskmgr",
+     "giai": "Phím tắt: Ctrl + Shift + Esc."
+    },
+    {
+     "tieuDe": "Cùng thông tin bằng chữ",
+     "lenh": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name, Id, CPU",
+     "giai": "Cột CPU ở đây là tổng số giây đã dùng, không phải phần trăm."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Một chương trình đứng mãi ở 6% hay 12%",
+     "nguyenNhan": "Con số chia cho cả máy: 100 chia số luồng là trọn một luồng.",
+     "sua": "Nghi vòng lặp. Tìm đúng tiến trình rồi mới quyết định dừng."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "End task giống rút phích, việc chưa lưu mất luôn. Đừng dừng `System` hay phần mềm diệt virus đang quét."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: Activity Monitor. Linux: `top`, `htop`, System Monitor.",
+   "lienQuan": [
+    "resmon",
+    "perfmon",
+    "get-process",
+    "tasklist",
+    "taskkill"
+   ],
+   "muonLam": [
+    "mở task manager bằng lệnh",
+    "xem chương trình nào làm máy windows chậm",
+    "tắt ứng dụng khởi động cùng windows"
+   ],
+   "tuKhoa": [
+    "quản lý tác vụ",
+    "cpu",
+    "startup"
+   ]
+  },
+  {
+   "slug": "resmon",
+   "ten": "resmon",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở Resource Monitor: tệp nào đang làm ổ bận, chương trình nào đang giữ một tệp, cổng nào đang mở.",
+   "moTa": "Chi tiết hơn Task Manager một bậc vì có **đường dẫn tệp**. Hai chỗ đáng nhớ: thẻ Disk xếp theo Total, và thẻ CPU, ô Associated Handles để tìm ai đang giữ tệp.",
+   "lienTuong": "Task Manager nói ai ồn, Resource Monitor nói họ đang làm gì.",
+   "cuPhap": [
+    "resmon"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "resmon",
+     "giai": "Hoặc từ Task Manager, thẻ Performance."
+    },
+    {
+     "tieuDe": "Cổng nào đang nghe, bằng lệnh",
+     "lenh": "Get-NetTCPConnection -State Listen | Select-Object LocalPort, OwningProcess",
+     "giai": "Cùng thông tin với thẻ Network, Listening Ports."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS và Linux: `lsof` cho việc giữ tệp, `iotop` cho ổ đĩa.",
+   "lienQuan": [
+    "taskmgr",
+    "lsof",
+    "get-nettcpconnection"
+   ],
+   "muonLam": [
+    "ai đang giữ file này trên windows",
+    "ổ đĩa 100% do file nào",
+    "không xoá được file vì đang mở"
+   ],
+   "tuKhoa": [
+    "handle",
+    "disk",
+    "tệp đang mở"
+   ]
+  },
+  {
+   "slug": "perfmon",
+   "ten": "perfmon",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở Performance Monitor; `perfmon /rel` mở thẳng cuốn lịch sự cố của Windows.",
+   "moTa": "Bốn cách mở hữu ích: `/rel` là Reliability Monitor (máy hỏng từ hôm nào), `/res` là Resource View, `/report` chạy bản báo cáo chẩn đoán, `/sys` là cửa sổ đo chi tiết.",
+   "lienTuong": "Hồ sơ bệnh án: ngày nào ốm, hôm đó đã ăn gì.",
+   "cuPhap": [
+    "perfmon",
+    "perfmon /rel",
+    "perfmon /report"
+   ],
+   "tuyChon": [
+    {
+     "co": "/rel",
+     "giai": "Reliability Monitor."
+    },
+    {
+     "co": "/res",
+     "giai": "Resource View."
+    },
+    {
+     "co": "/report",
+     "giai": "Thu dữ liệu rồi mở báo cáo chẩn đoán."
+    },
+    {
+     "co": "/sys",
+     "giai": "Performance Monitor."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm ngày sự cố bắt đầu",
+     "lenh": "perfmon /rel",
+     "giai": "Tìm ngày điểm tụt lần đầu, xem hôm đó cài gì."
+    },
+    {
+     "tieuDe": "Báo cáo tổng quát",
+     "lenh": "perfmon /report",
+     "giai": "Cần quyền quản trị."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "taskmgr",
+    "resmon",
+    "eventvwr",
+    "get-winevent"
+   ],
+   "muonLam": [
+    "máy windows hỏng từ hôm nào",
+    "xem lịch sử lỗi windows theo ngày",
+    "mở reliability monitor"
+   ],
+   "tuKhoa": [
+    "độ ổn định",
+    "reliability",
+    "lịch sử"
+   ]
+  },
+  {
+   "slug": "eventvwr",
+   "ten": "eventvwr.msc",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "tien-ich",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở Event Viewer để đọc nhật ký Windows bằng cửa sổ.",
+   "moTa": "Vào Windows Logs, System hoặc Application, rồi lọc theo giờ và mức trước khi đọc. Máy khoẻ cũng đầy lỗi đỏ, nên hãy đếm theo nguồn. Thẻ XML của cửa sổ lọc cho sẵn chuỗi để dán vào `Get-WinEvent -FilterXml`.",
+   "lienTuong": "Sổ trực của cả toà nhà: ghi đủ mọi chuyện, kể cả chuyện vặt.",
+   "cuPhap": [
+    "eventvwr.msc"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "eventvwr.msc",
+     "giai": "Cũng có trong menu Win + X."
+    },
+    {
+     "tieuDe": "Lỗi hệ thống một ngày qua",
+     "lenh": "Get-WinEvent -FilterHashtable @{LogName=\"System\"; Level=1,2; StartTime=(Get-Date).AddDays(-1)} | Group-Object ProviderName | Sort-Object Count -Descending",
+     "giai": "Đếm theo nguồn để tách tiếng ồn."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS: Console và `log show`. Linux: `journalctl`.",
+   "lienQuan": [
+    "get-winevent",
+    "journalctl",
+    "log-show",
+    "perfmon"
+   ],
+   "muonLam": [
+    "xem log windows",
+    "mở nhật ký sự kiện windows",
+    "vì sao windows tự tắt"
+   ],
+   "tuKhoa": [
+    "event viewer",
+    "nhật ký",
+    "sự kiện"
+   ]
+  },
+  {
+   "slug": "services-msc",
+   "ten": "services.msc",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "dich-vu",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở bảng dịch vụ của Windows: cái nào đang chạy, cái nào đáng lẽ phải chạy mà dừng.",
+   "moTa": "Đọc cột Status **cùng với** Startup Type. Automatic mà đang dừng thì đáng xem; Manual hay Trigger Start mà dừng là bình thường.",
+   "lienTuong": "Bảng phân ca: ai vắng mặt đúng ca trực mới là chuyện.",
+   "cuPhap": [
+    "services.msc"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "services.msc",
+     "giai": "Win + R."
+    },
+    {
+     "tieuDe": "Tìm thứ đáng lẽ phải chạy",
+     "lenh": "Get-CimInstance Win32_Service | Where-Object { $_.StartMode -eq 'Auto' -and $_.State -ne 'Running' } | Select-Object Name, ExitCode",
+     "giai": "Có cả loại Trigger Start, nên không phải dòng nào cũng là lỗi."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Đừng tắt hàng loạt dịch vụ theo bài \"tăng tốc\". Ghi lại trạng thái cũ trước khi đổi bất cứ thứ gì."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Linux: `systemctl`. macOS: `launchctl`.",
+   "lienQuan": [
+    "get-service",
+    "restart-service",
+    "sc",
+    "systemctl-status",
+    "launchctl"
+   ],
+   "muonLam": [
+    "mở bảng dịch vụ windows",
+    "máy in offline do print spooler",
+    "dịch vụ windows tự dừng"
+   ],
+   "tuKhoa": [
+    "service",
+    "print spooler",
+    "dịch vụ"
+   ]
+  },
+  {
+   "slug": "devmgmt-msc",
+   "ten": "devmgmt.msc",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở Device Manager: thiết bị nào thiếu driver hay báo lỗi.",
+   "moTa": "Dấu chấm than vàng là có vấn đề. Bấm đúp vào thiết bị, đọc mã trong ngoặc: Code 28 chưa có driver, Code 22 bị tắt, Code 10 không khởi động được, Code 43 thiết bị tự báo hỏng.",
+   "lienTuong": "Danh sách nhân sự phần cứng, ai nghỉ ốm có dấu vàng.",
+   "cuPhap": [
+    "devmgmt.msc"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "devmgmt.msc",
+     "giai": "Cũng có trong menu Win + X."
+    },
+    {
+     "tieuDe": "Thiết bị đang có vấn đề, bằng lệnh",
+     "lenh": "Get-CimInstance Win32_PnPEntity | Where-Object ConfigManagerErrorCode -ne 0 | Select-Object Name, ConfigManagerErrorCode",
+     "giai": "Số ở cột cuối chính là mã Code."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Lấy driver từ Windows Update hoặc trang của hãng máy, đừng dùng \"driver updater\" của bên thứ ba."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Linux: `lspci -k`, `lsusb`. macOS: System Information.",
+   "lienQuan": [
+    "pnputil",
+    "msinfo32",
+    "lspci",
+    "lsusb",
+    "system-profiler"
+   ],
+   "muonLam": [
+    "thiếu driver trên windows",
+    "loa mất tiếng windows",
+    "thiết bị báo code 28"
+   ],
+   "tuKhoa": [
+    "driver",
+    "thiết bị",
+    "device manager"
+   ]
+  },
+  {
+   "slug": "diskmgmt-msc",
+   "ten": "diskmgmt.msc",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở Disk Management: hình vẽ các ổ và phân vùng.",
+   "moTa": "Dùng để **nhìn**: ổ mới chưa khởi tạo, phân vùng chưa có chữ cái, vùng Unallocated. Phân vùng EFI và Recovery có thể hiện \"100% free\" dù không hề trống.",
+   "lienTuong": "Bản vẽ mặt bằng của ổ đĩa.",
+   "cuPhap": [
+    "diskmgmt.msc"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "diskmgmt.msc",
+     "giai": "Cũng có trong menu Win + X."
+    },
+    {
+     "tieuDe": "Xem bằng lệnh, không có nút nào để bấm nhầm",
+     "lenh": "Get-Partition | Format-Table DiskNumber, PartitionNumber, DriveLetter, Size, Type",
+     "giai": "Chỉ đọc."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Format, Delete Volume và Initialize Disk làm mất dữ liệu. Đừng đụng tới phân vùng EFI và Recovery."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS: Disk Utility, `diskutil list`. Linux: `lsblk -f`.",
+   "lienQuan": [
+    "get-volume",
+    "get-physicaldisk",
+    "diskutil",
+    "lsblk",
+    "chkdsk"
+   ],
+   "muonLam": [
+    "cắm ổ cứng mới không thấy trên windows",
+    "đổi chữ cái ổ đĩa",
+    "xem phân vùng windows"
+   ],
+   "tuKhoa": [
+    "phân vùng",
+    "partition",
+    "ổ đĩa"
+   ]
+  },
+  {
+   "slug": "taskschd-msc",
+   "ten": "taskschd.msc",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "dich-vu",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Mở Task Scheduler: những việc Windows tự chạy theo giờ hoặc theo sự kiện.",
+   "moTa": "Máy chậm đúng một giờ cố định thì vào đây. Thẻ Triggers nói khi nào, thẻ Actions nói chạy tệp nào. Last Run Result `0x0` là lần trước chạy xong.",
+   "lienTuong": "Đồng hồ báo thức của máy, có cái bạn không hề đặt.",
+   "cuPhap": [
+    "taskschd.msc"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "taskschd.msc",
+     "giai": "Win + R."
+    },
+    {
+     "tieuDe": "Việc không phải của Microsoft",
+     "lenh": "Get-ScheduledTask | Where-Object TaskPath -notlike '\\Microsoft\\*' | Select-Object TaskName, State",
+     "giai": "Xem thêm `Actions` để biết tệp nào được chạy."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Muốn thử thì Disable, đừng Delete."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "Linux: `systemctl list-timers`, `crontab -l`. macOS: `launchctl`.",
+   "lienQuan": [
+    "get-scheduledtask",
+    "schtasks",
+    "crontab",
+    "launchctl"
+   ],
+   "muonLam": [
+    "máy chậm đúng một giờ mỗi ngày",
+    "xem việc hẹn giờ trên windows"
+   ],
+   "tuKhoa": [
+    "hẹn giờ",
+    "task scheduler",
+    "lịch"
+   ]
+  },
+  {
+   "slug": "msinfo32",
+   "ten": "msinfo32",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "cau-hinh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở System Information: cấu hình máy, bản BIOS, chế độ khởi động trong một cửa sổ.",
+   "moTa": "Trang đầu đủ cho hầu hết câu hỏi: tên máy của hãng, CPU, RAM, BIOS Mode, Secure Boot. Có thể xuất ra tệp chữ.",
+   "lienTuong": "Tờ khai lý lịch của máy.",
+   "cuPhap": [
+    "msinfo32",
+    "msinfo32 /report <tệp>"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "msinfo32",
+     "giai": "Win + R."
+    },
+    {
+     "tieuDe": "Lưu báo cáo",
+     "lenh": "msinfo32 /report may.txt",
+     "giai": "Mất một lúc. Tệp có thông tin riêng của máy, đọc trước khi gửi ai."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS: `system_profiler`. Linux: `lshw`, `inxi`.",
+   "lienQuan": [
+    "systeminfo",
+    "get-computerinfo",
+    "system-profiler",
+    "lshw"
+   ],
+   "muonLam": [
+    "xem cấu hình máy windows",
+    "xem máy chạy uefi hay legacy",
+    "xuất thông tin máy ra file"
+   ],
+   "tuKhoa": [
+    "cấu hình",
+    "bios",
+    "secure boot"
+   ]
+  },
+  {
+   "slug": "pnputil",
+   "ten": "pnputil",
+   "nhom": "cmd",
+   "nhomPhu": [
+    "may-tinh"
+   ],
+   "danhMuc": "he-dieu-hanh",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Hỏi và quản lý driver, thiết bị bằng dòng lệnh.",
+   "moTa": "Có sẵn trong Windows. Phần đọc rất an toàn: liệt kê thiết bị đang có vấn đề, liệt kê driver của bên thứ ba. Phần thêm và xoá driver cần quyền quản trị.",
+   "lienTuong": "Device Manager nhưng nói bằng chữ.",
+   "cuPhap": [
+    "pnputil /enum-devices /problem",
+    "pnputil /enum-drivers"
+   ],
+   "tuyChon": [
+    {
+     "co": "/enum-devices",
+     "giai": "Liệt kê thiết bị; thêm `/problem` để chỉ còn thiết bị lỗi, `/connected` cho thứ đang cắm."
+    },
+    {
+     "co": "/enum-drivers",
+     "giai": "Driver bên thứ ba đã cài."
+    },
+    {
+     "co": "/export-driver * <thư mục>",
+     "giai": "Chép driver ra thư mục, hay dùng trước khi cài lại máy."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chỉ thiết bị có vấn đề",
+     "lenh": "pnputil /enum-devices /problem",
+     "giai": "Không ra dòng nào là tốt."
+    },
+    {
+     "tieuDe": "Sao lưu driver",
+     "lenh": "pnputil /export-driver * D:\\driver",
+     "giai": "Thư mục phải có sẵn, cần quyền quản trị."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`/delete-driver` với `/uninstall` gỡ driver đang dùng: có thể mất mạng, mất màn hình."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "devmgmt-msc",
+    "dism",
+    "msinfo32"
+   ],
+   "muonLam": [
+    "liệt kê thiết bị lỗi bằng lệnh",
+    "sao lưu driver windows",
+    "xem driver đã cài"
+   ],
+   "tuKhoa": [
+    "driver",
+    "thiết bị"
+   ]
+  },
+  {
+   "slug": "handle",
+   "ten": "handle.exe",
+   "nhom": "cmd",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Công cụ Sysinternals: tìm chương trình đang giữ một tệp, bằng dòng lệnh.",
+   "moTa": "Windows không có lệnh sẵn cho việc này. `handle.exe` tải từ trang Sysinternals của Microsoft, chạy không cần cài. Miễn phí nhưng không được phát tán lại, nên hãy gửi link thay vì gửi tệp.",
+   "lienTuong": "Hỏi \"ai đang cầm chìa khoá phòng này\".",
+   "cuPhap": [
+    "handle.exe <một phần tên tệp>"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Ai giữ báo cáo",
+     "lenh": "handle.exe bao-cao.docx",
+     "giai": "Cửa sổ quản trị sẽ thấy đủ hơn."
+    },
+    {
+     "tieuDe": "Xem mọi thứ một tiến trình đang mở",
+     "lenh": "handle.exe -p 1234",
+     "giai": "1234 là PID."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "`-c` đóng tay nắm từ bên ngoài, có thể làm hỏng dữ liệu hoặc treo máy. Đóng chương trình đúng cách thay vì dùng nó."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "macOS và Linux: `lsof <tệp>`. Không muốn tải gì: `resmon`.",
+   "lienQuan": [
+    "resmon",
+    "lsof",
+    "autorunsc"
+   ],
+   "muonLam": [
+    "ai đang giữ file bằng lệnh trên windows",
+    "file đang được mở trong chương trình khác"
+   ],
+   "tuKhoa": [
+    "sysinternals",
+    "khoá tệp"
+   ]
+  },
+  {
+   "slug": "autorunsc",
+   "ten": "autorunsc.exe",
+   "nhom": "cmd",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "chuyen-gia",
+   "tomTat": "Bản dòng lệnh của Autoruns (Sysinternals): liệt kê mọi thứ tự chạy trên Windows.",
+   "moTa": "Tìm ở nhiều chỗ mà Task Manager không xem: registry, dịch vụ, việc hẹn giờ, phần mở rộng của Explorer. Xuất được CSV để tháng sau đem ra so.",
+   "lienTuong": "Điểm danh mọi cửa vào nhà, kể cả cửa sổ gác mái.",
+   "cuPhap": [
+    "autorunsc.exe -a * -m -c > tu-chay.csv"
+   ],
+   "tuyChon": [
+    {
+     "co": "-a *",
+     "giai": "Mọi loại chỗ tự chạy."
+    },
+    {
+     "co": "-m",
+     "giai": "Bỏ mục của Microsoft."
+    },
+    {
+     "co": "-c",
+     "giai": "Xuất CSV."
+    },
+    {
+     "co": "-s",
+     "giai": "Kiểm chữ ký."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Chụp lại lúc máy khoẻ",
+     "lenh": "autorunsc.exe -a * -m -c > tu-chay.csv",
+     "giai": "Giữ tệp này để so về sau."
+    },
+    {
+     "tieuDe": "Có cửa sổ",
+     "lenh": "autoruns.exe",
+     "giai": "Bật Hide Signed Microsoft Entries trước."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS: System Settings, Login Items; `launchctl list`. Linux: `systemctl list-unit-files --state=enabled`.",
+   "lienQuan": [
+    "handle",
+    "get-scheduledtask",
+    "launchctl",
+    "taskmgr"
+   ],
+   "muonLam": [
+    "cái gì tự chạy khi mở máy windows",
+    "tìm phần mềm lạ tự khởi động"
+   ],
+   "tuKhoa": [
+    "sysinternals",
+    "startup",
+    "tự khởi động"
+   ]
   }
  ]
 }

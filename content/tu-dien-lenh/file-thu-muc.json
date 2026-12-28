@@ -5807,6 +5807,103 @@
     "gitignore",
     "fast"
    ]
+  },
+  {
+   "slug": "filelight",
+   "ten": "filelight",
+   "nhom": "file-thu-muc",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Vẽ dung lượng thư mục thành các vòng tròn, nhìn là biết miếng nào to nhất.",
+   "moTa": "Ứng dụng của KDE. Bấm vào một miếng để đi sâu vào thư mục đó. GNOME có Disk Usage Analyzer làm cùng việc.",
+   "lienTuong": "Cắt chiếc bánh ổ đĩa ra xem ai ăn phần to.",
+   "cuPhap": [
+    "filelight [thư mục]"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Thư mục nhà",
+     "lenh": "filelight ~",
+     "giai": "Quét rồi mở cửa sổ."
+    },
+    {
+     "tieuDe": "Không có màn hình",
+     "lenh": "du -xh --max-depth=1 ~ | sort -h",
+     "giai": "Dòng cuối là lớn nhất."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "macOS: System Settings, Storage. Windows: Settings, Storage. Dòng lệnh: `ncdu`.",
+   "lienQuan": [
+    "du",
+    "ncdu",
+    "df"
+   ],
+   "muonLam": [
+    "thư mục nào chiếm nhiều dung lượng nhất trên linux",
+    "xem dung lượng bằng hình"
+   ],
+   "tuKhoa": [
+    "dung lượng",
+    "ổ đầy",
+    "kde"
+   ]
+  },
+  {
+   "slug": "gnome-disks",
+   "ten": "gnome-disks",
+   "nhom": "file-thu-muc",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở ứng dụng Disks của GNOME: phân vùng, sức khoẻ SMART, đo tốc độ ổ.",
+   "moTa": "Chọn ổ bên trái, nút menu, SMART Data & Self-Tests: dòng Overall Assessment nên ghi \"Disk is OK\". Nó cũng **sửa** được phân vùng, nên chỉ cần xem thì dùng `lsblk -f`.",
+   "lienTuong": "Vừa là máy đo vừa là con dao, cầm cho đúng đầu.",
+   "cuPhap": [
+    "gnome-disks"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "gnome-disks",
+     "giai": "Chạy trong phiên có màn hình."
+    },
+    {
+     "tieuDe": "Chỉ xem",
+     "lenh": "lsblk -f",
+     "giai": "Không có nút nào để bấm nhầm."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [
+    {
+     "muc": "nguy-hiem",
+     "noiDung": "Format và Delete Partition xoá dữ liệu."
+    }
+   ],
+   "meo": [],
+   "khacBiet": "KDE: Partition Manager và Info Center.",
+   "lienQuan": [
+    "lsblk",
+    "smartctl",
+    "filelight"
+   ],
+   "muonLam": [
+    "xem sức khoẻ ổ cứng trên ubuntu",
+    "mở ứng dụng disks linux"
+   ],
+   "tuKhoa": [
+    "smart",
+    "phân vùng",
+    "gnome"
+   ]
   }
  ]
 }

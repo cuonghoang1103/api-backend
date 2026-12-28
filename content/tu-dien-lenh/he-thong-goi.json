@@ -5402,6 +5402,52 @@
     ".so",
     "thiếu"
    ]
+  },
+  {
+   "slug": "kinfocenter",
+   "ten": "kinfocenter",
+   "nhom": "he-thong-goi",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở Info Center của KDE: cấu hình máy, thiết bị, SMART, bộ nhớ.",
+   "moTa": "Nơi KDE gom mọi thông tin phần cứng: CPU, ổ đĩa, PCI, USB, cảm biến, pin, bảo mật firmware.",
+   "lienTuong": "Msinfo32 của người dùng KDE.",
+   "cuPhap": [
+    "kinfocenter [mục]"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "kinfocenter",
+     "giai": "Chạy trong phiên có màn hình."
+    },
+    {
+     "tieuDe": "Cùng loại thông tin bằng chữ",
+     "lenh": "lscpu; lsblk; lsusb",
+     "giai": "Dùng được qua SSH."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "lscpu",
+    "lspci",
+    "lsusb",
+    "msinfo32"
+   ],
+   "muonLam": [
+    "xem cấu hình máy linux bằng cửa sổ kde"
+   ],
+   "tuKhoa": [
+    "kde",
+    "phần cứng",
+    "cấu hình"
+   ]
   }
  ]
 }

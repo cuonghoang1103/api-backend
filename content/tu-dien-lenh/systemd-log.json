@@ -2535,6 +2535,116 @@
     "crash",
     "văng"
    ]
+  },
+  {
+   "slug": "systemd-cgtop",
+   "ten": "systemd-cgtop",
+   "nhom": "systemd-log",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Như `top` nhưng gom theo dịch vụ, không theo từng tiến trình.",
+   "moTa": "Trên máy chủ, câu hỏi đúng là \"dịch vụ nào\" chứ không phải \"tiến trình nào\". `system.slice` là các dịch vụ, `user.slice` là thứ người dùng mở.",
+   "lienTuong": "Xem tiền điện theo từng căn hộ thay vì theo từng bóng đèn.",
+   "cuPhap": [
+    "systemd-cgtop [-m|-c|-i] [--depth=N]"
+   ],
+   "tuyChon": [
+    {
+     "co": "-m",
+     "giai": "Xếp theo bộ nhớ."
+    },
+    {
+     "co": "-c",
+     "giai": "Xếp theo CPU."
+    },
+    {
+     "co": "-i",
+     "giai": "Xếp theo đọc ghi ổ."
+    },
+    {
+     "co": "-b -n 1",
+     "giai": "In một lần rồi thoát, hợp cho script."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Dịch vụ nào ăn RAM",
+     "lenh": "systemd-cgtop -m",
+     "giai": "Bấm `q` để thoát."
+    },
+    {
+     "tieuDe": "In một lần",
+     "lenh": "systemd-cgtop -b -n 1 -m --depth=2",
+     "giai": "Phần CPU cần ít nhất hai lần đo mới có số."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "",
+   "lienQuan": [
+    "top",
+    "systemctl-status",
+    "proc-pressure",
+    "htop"
+   ],
+   "muonLam": [
+    "dịch vụ nào ăn ram trên server linux",
+    "xem cpu theo service"
+   ],
+   "tuKhoa": [
+    "cgroup",
+    "slice",
+    "dịch vụ"
+   ]
+  },
+  {
+   "slug": "gnome-logs",
+   "ten": "gnome-logs",
+   "nhom": "systemd-log",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở ứng dụng Logs của GNOME: đọc nhật ký systemd bằng cửa sổ, có ô tìm kiếm.",
+   "moTa": "Đọc cùng nguồn với `journalctl`, chia sẵn thành nhóm như phần cứng và ứng dụng. Không phải bản Ubuntu nào cũng cài sẵn.",
+   "lienTuong": "`journalctl` có mục lục.",
+   "cuPhap": [
+    "gnome-logs"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "gnome-logs",
+     "giai": "Chạy trong phiên có màn hình."
+    },
+    {
+     "tieuDe": "Cùng nguồn, bằng lệnh",
+     "lenh": "journalctl -b -p err",
+     "giai": "Lỗi từ lần bật máy này."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "KDE có KSystemLog, phải cài thêm.",
+   "lienQuan": [
+    "journalctl",
+    "eventvwr",
+    "log-show"
+   ],
+   "muonLam": [
+    "xem log linux bằng cửa sổ",
+    "đọc nhật ký hệ thống ubuntu"
+   ],
+   "tuKhoa": [
+    "nhật ký",
+    "journal",
+    "gnome"
+   ]
   }
  ]
 }

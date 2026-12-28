@@ -3746,6 +3746,103 @@
     "nghẽn",
     "stall"
    ]
+  },
+  {
+   "slug": "plasma-systemmonitor",
+   "ten": "plasma-systemmonitor",
+   "nhom": "tien-trinh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở System Monitor của KDE: ứng dụng nào dùng CPU, RAM, ổ, mạng.",
+   "moTa": "Có bốn trang: Overview, Applications, History, Processes. Bắt đầu từ Applications vì nó gom các tiến trình của cùng một ứng dụng vào một dòng.",
+   "lienTuong": "Task Manager của người dùng KDE.",
+   "cuPhap": [
+    "plasma-systemmonitor [--page-id <trang>]"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở thẳng trang tiến trình",
+     "lenh": "plasma-systemmonitor --page-id processes.page",
+     "giai": "Tên trang nằm trong `/usr/share/plasma-systemmonitor`."
+    },
+    {
+     "tieuDe": "Mở rồi trả lại terminal",
+     "lenh": "plasma-systemmonitor &",
+     "giai": "Terminal vẫn dùng được."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "no Qt platform plugin could be initialized",
+     "nguyenNhan": "Đang gọi qua SSH, phiên đó không có màn hình.",
+     "sua": "Dùng `htop` hoặc `systemd-cgtop`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "GNOME có `gnome-system-monitor`, trùng tên hiển thị nhưng là chương trình khác.",
+   "lienQuan": [
+    "gnome-system-monitor",
+    "htop",
+    "systemd-cgtop"
+   ],
+   "muonLam": [
+    "mở system monitor trên kde",
+    "task manager trên linux kde"
+   ],
+   "tuKhoa": [
+    "kde",
+    "plasma",
+    "fedora"
+   ]
+  },
+  {
+   "slug": "gnome-system-monitor",
+   "ten": "gnome-system-monitor",
+   "nhom": "tien-trinh",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "co-ban",
+   "tomTat": "Mở System Monitor của GNOME, thứ gần giống Task Manager trên Ubuntu.",
+   "moTa": "Ba thẻ: Processes, Resources, File Systems. Thử End Process trước; Force Stop cắt ngang và có thể mất dữ liệu.",
+   "lienTuong": "Task Manager của người dùng Ubuntu.",
+   "cuPhap": [
+    "gnome-system-monitor"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Mở",
+     "lenh": "gnome-system-monitor",
+     "giai": "Chạy trong phiên có màn hình."
+    },
+    {
+     "tieuDe": "Không có màn hình",
+     "lenh": "top",
+     "giai": "Bấm `M` xếp theo RAM, `P` xếp theo CPU."
+    }
+   ],
+   "loiHayGap": [],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "KDE: `plasma-systemmonitor`.",
+   "lienQuan": [
+    "plasma-systemmonitor",
+    "top",
+    "htop"
+   ],
+   "muonLam": [
+    "task manager trên ubuntu",
+    "mở system monitor trên gnome"
+   ],
+   "tuKhoa": [
+    "gnome",
+    "ubuntu"
+   ]
   }
  ]
 }

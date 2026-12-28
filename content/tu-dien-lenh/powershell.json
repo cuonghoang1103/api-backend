@@ -7933,6 +7933,57 @@
     "diệt virus",
     "bảo vệ"
    ]
+  },
+  {
+   "slug": "format-list",
+   "ten": "Format-List",
+   "nhom": "powershell",
+   "hdh": [
+    "windows"
+   ],
+   "muc": "co-ban",
+   "tomTat": "In kết quả PowerShell thành từng dòng \"tên : giá trị\", hợp khi bảng bị cắt cột.",
+   "moTa": "Tên ngắn là `fl`. Dùng ở **cuối** ống lệnh, chỉ để mắt người đọc: sau nó không lọc hay sắp xếp được nữa.",
+   "lienTuong": "Đổi tờ bảng ngang thành phiếu khai dọc.",
+   "cuPhap": [
+    "… | Format-List [thuộc tính]"
+   ],
+   "tuyChon": [],
+   "viDu": [
+    {
+     "tieuDe": "Vài thuộc tính",
+     "lenh": "Get-Service sshd | Format-List Name, Status, StartType",
+     "giai": "Một mục một khối."
+    },
+    {
+     "tieuDe": "Xem hết mọi thứ một đối tượng có",
+     "lenh": "Get-Process -Id $PID | Format-List *",
+     "giai": "Cách nhanh để biết có những thuộc tính nào."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "Export-Csv ra tệp toàn chữ lạ",
+     "nguyenNhan": "Đã `Format-List` trước khi xuất.",
+     "sua": "Dùng `Select-Object`, không dùng `Format-…`, trước `Export-Csv`."
+    }
+   ],
+   "canhBao": [],
+   "meo": [],
+   "khacBiet": "`Format-Table` in dạng bảng.",
+   "lienQuan": [
+    "get-process",
+    "get-service",
+    "get-ciminstance"
+   ],
+   "muonLam": [
+    "powershell bị cắt cột",
+    "xem hết thuộc tính trong powershell"
+   ],
+   "tuKhoa": [
+    "fl",
+    "định dạng"
+   ]
   }
  ]
 }

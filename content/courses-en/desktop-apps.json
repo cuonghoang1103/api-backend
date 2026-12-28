@@ -1,0 +1,21 @@
+{
+ "07d7a8b4041ffdf8": "Rebuild one small app and compare the tools with your own measurements.",
+ "1d0a8fd23f34b63d": "Web Foundations, TypeScript, React and the basics of Node.js and Git on this site. A Windows, macOS or Linux machine; the other two systems run in virtual machines or CI, and lesson 0.3 shows how. No prior C++, Rust or C# needed.",
+ "2e07154df2638e49": "How exam software works in schools, and the hard decisions when you build one yourself.",
+ "31b91116f920688a": "Use the React you already know, plus what only desktop apps need.",
+ "3431f8f0d56e52d5": "When JavaScript is not enough: calling the operating system, C libraries and devices.",
+ "36685e206414e2ff": "Turn a folder of code into something others can use with a double-click.",
+ "4af76fda281d6d33": "What people expect from every desktop app and a website does not have.",
+ "4edd320f932e6254": "Connect the app to a server without exposing keys.",
+ "6395dd26567d3566": "Catch bugs before they reach users' machines.",
+ "6a3d54f4a03bfcc2": "So that the operating system trusts the app, and fixes reach every machine.",
+ "72d69b28adbd9b64": "Understand how an installed app differs from a website, what ways there are to build one, then run your first app.",
+ "87d803fca6b3b00d": "The same job, and how the other two systems do it differently.",
+ "a6b1e01b7d735672": "Store data in the right place, survive a power cut, and be able to upgrade and sync.",
+ "ac68752e83f41bcc": "The most important part of Electron: the interface must not touch the machine freely.",
+ "ae97f2c0d94a5afc": "Why some apps need \"Run as administrator\", and how to do it properly.",
+ "bbbb8456f455e2ac": "Choose the right tool for a desktop app and explain why; build a multi-window app with a safe boundary between the interface and the machine; store data locally, upgrade its structure and sync after being offline; understand UAC, manifests, the registry, Windows services, launchd and systemd, and ask only for the permissions you need; call native code in Rust or C++; test on three operating systems; package, sign, notarize and roll out to a whole computer lab; update in stages and roll back; read crashes and logs and measure memory; maintain an app for years; build a complete exam application.",
+ "d6b34a1ecf9e12e1": "The course goes from \"what is a desktop app, and how is it different from a website\" to software that many people can install, that updates itself, and that you can repair when it breaks. The main tool is Electron with TypeScript and React; the same small app is also built with Tauri, .NET, WinUI and Swift so you know when to choose which. You study closely what web courses do not teach: administrator rights and UAC, background services, local files and databases, working offline, calling native code, MSI/DMG/AppImage installers, code signing, notarization, auto-update, and reading crash reports from users' machines. The running project is PhòngThi Desktop: exam software that saves answers automatically, survives power and network loss, and has a full-screen mode, an invigilator screen and an event log, with privacy and accessibility taken into account.",
+ "e820985877f105ef": "Put everything from the earlier chapters together into exam software that runs through a whole session.",
+ "ed3f33599188ea56": "The part that takes the most work in an app's life, and few places teach it."
+}

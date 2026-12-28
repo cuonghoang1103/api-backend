@@ -42,6 +42,9 @@ export interface ChiTietLenh {
   truoc: MucChiMuc | null; sau: MucChiMuc | null;
 }
 
+/** Các lệnh một bài học gõ tới; `khoaCoLenh` = khoá này có dạy lệnh hay không. */
+export interface LenhCuaBai { khoaCoLenh: boolean; lenh: MucChiMuc[] }
+
 /** Dấu nhắc terminal hợp với lệnh: PowerShell `PS>`, cmd `>`, còn lại `$`. */
 export function nhacCuaMuc(m: { nhom: string; nhomPhu?: string[]; hdh: HeDieuHanh[] }): string {
   if (thuocNhom(m, 'cmd')) return '>';
@@ -63,6 +66,7 @@ async function layJson<T>(duong: string, base = ''): Promise<T> {
 export const apiTuDien = {
   chiMuc: (base?: string) => layJson<ChiMucTuDien>('/chi-muc', base),
   lenh: (slug: string, base?: string) => layJson<ChiTietLenh>(`/lenh/${encodeURIComponent(slug)}`, base),
+  bai: (khoa: string, bai: string) => layJson<LenhCuaBai>(`/bai/${encodeURIComponent(khoa)}/${encodeURIComponent(bai)}`),
 };
 
 // ───────────────────────── tìm kiếm ─────────────────────────

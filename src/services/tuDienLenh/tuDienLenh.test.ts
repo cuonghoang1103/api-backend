@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { after, test } from 'node:test';
 import express from 'express';
 import { errorHandler } from '../../middleware/errorHandler.js';
-import { napTuDienLenh } from './tuDienLenh.js';
+import { lenhCuaBai, napTuDienLenh } from './tuDienLenh.js';
 import { chiMucCua, chuanHoa, kiemKho, lenhCuaNgay, thuocNhom, timLenh } from './tuDienLenhThuan.js';
 
 after(() => { setTimeout(() => process.exit(process.exitCode ?? 0), 200).unref(); });
@@ -110,4 +110,19 @@ test('tuyến công khai: 200 + cache; 404 lệnh/nhóm lạ; index.ts + deploy.
 test('hàm tìm ở frontend (lib/tuDienLenh.ts) là bản sao NGUYÊN VĂN của backend', () => {
   const cat = (p: string) => { const s = readFileSync(p, 'utf8'); const a = s.indexOf('const TU_DEM'); return s.slice(a, s.indexOf('\n}\n', s.indexOf('export function diemKhop', a)) + 2); };
   assert.equal(cat('frontend/src/lib/tuDienLenh.ts'), cat('src/services/tuDienLenh/tuDienLenhThuan.ts'));
+});
+
+test('ô "Lệnh trong bài này": bài → lệnh có thật; bài Chương 19, 20 khoá Linux đều nối được; khoá lạ ⇒ rỗng, không lỗi', () => {
+  const co = new Set(kho.lenh.map((l) => l.slug));
+  for (const [k, bai] of Object.entries(kho.theoBai ?? {})) for (const [b, ds2] of Object.entries(bai)) {
+    assert.ok(ds2.length > 0 && ds2.every((x) => co.has(x)), `${k}/${b}`);
+    assert.equal(new Set(ds2).size, ds2.length, `${k}/${b} trùng`);
+  }
+  for (const b of ['lnx-19-1-du-an-la', 'lnx-19-6-curl-jq', 'lnx-19-7-psql', 'lnx-20-3-powershell-hang-ngay']) {
+    const r = lenhCuaBai('linux-bash', b);
+    assert.ok(r.khoaCoLenh && r.lenh.length >= 3, `${b}: ${r.lenh.length} lệnh`);
+  }
+  assert.deepEqual(lenhCuaBai('khoa-khong-co', 'x'), { khoaCoLenh: false, lenh: [] });
+  assert.deepEqual(lenhCuaBai('__proto__', 'constructor'), { khoaCoLenh: false, lenh: [] });
+  assert.deepEqual(lenhCuaBai('linux-bash', 'constructor'), { khoaCoLenh: true, lenh: [] });
 });

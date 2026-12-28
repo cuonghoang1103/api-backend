@@ -6,6 +6,7 @@
  *   GET /tim?q=&nhom=&hdh=&muc=  — tìm có xếp hạng (cho app/desktop), tối đa 60 kết quả
  *   GET /nhom/:id       — lệnh của một nhóm
  *   GET /lenh/:slug     — chi tiết một lệnh + lệnh liên quan + bài học trên web nhắc tới nó
+ *   GET /bai/:khoa/:bai — các lệnh một bài học gõ tới (ô "Lệnh trong bài này" của trang học)
  *   GET /slugs          — mọi slug (sitemap)
  * Dịch vụ: `services/tuDienLenh/tuDienLenh.ts`.
  */
@@ -13,7 +14,7 @@ import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import type { ApiResponse } from '../types/index.js';
 import {
-  chiMucTuDien, chiTietLenh, dsSlugTuDien, nhomTuDien, timTuDien, tongQuanTuDien,
+  chiMucTuDien, chiTietLenh, dsSlugTuDien, lenhCuaBai, nhomTuDien, timTuDien, tongQuanTuDien,
 } from '../services/tuDienLenh/tuDienLenh.js';
 
 const router = Router();
@@ -32,5 +33,6 @@ router.get('/tim', tra((req) => timTuDien(req.query.q, req.query)));
 router.get('/slugs', tra(() => dsSlugTuDien()));
 router.get('/nhom/:id', tra((req) => nhomTuDien(req.params.id)));
 router.get('/lenh/:slug', tra((req) => chiTietLenh(req.params.slug)));
+router.get('/bai/:khoa/:bai', tra((req) => lenhCuaBai(req.params.khoa, req.params.bai)));
 
 export default router;

@@ -5,6 +5,7 @@
  *   <nhom>.json     — { "lenh": Lenh[] } của từng nhóm CHÍNH (Gemini soạn nháp → máy kiểm cờ với --help/man → Claude soát).
  *                     Lệnh có thể khai `nhomPhu` (cũng hiện ở nhóm khác) + `danhMuc` (danh mục con trong hub) — 08/12/2026.
  *   _lien-ket.json  — slug → bài học/khoá trên web nhắc lệnh đó (scripts/tu-dien-lenh/lien-ket-bai-hoc.mjs sinh)
+ *   _bai-hoc.json   — khoá → bài → mọi lệnh bài đó gõ (cùng script) — ô "Lệnh trong bài này" của trang học
  *
  * Thiếu/hỏng tệp ⇒ kho rỗng (tuyến vẫn trả 200, không làm sập backend). Tuyến: `routes/tuDienLenh.routes.ts`.
  */
@@ -32,7 +33,10 @@ export function napTuDienLenh(thuMuc = THU_MUC_TDL): KhoTuDien {
     let baiHoc: KhoTuDien['baiHoc'] = {};
     const lk = path.join(thuMuc, '_lien-ket.json');
     if (fs.existsSync(lk)) baiHoc = (JSON.parse(fs.readFileSync(lk, 'utf8')) as { baiHoc?: KhoTuDien['baiHoc'] }).baiHoc ?? {};
-    return { phienBan: nhomTep.phienBan ?? '', nhom, lenh, baiHoc };
+    let theoBai: KhoTuDien['theoBai'] = {};
+    const bh = path.join(thuMuc, '_bai-hoc.json');
+    if (fs.existsSync(bh)) theoBai = (JSON.parse(fs.readFileSync(bh, 'utf8')) as { khoa?: KhoTuDien['theoBai'] }).khoa ?? {};
+    return { phienBan: nhomTep.phienBan ?? '', nhom, lenh, baiHoc, theoBai };
   } catch (e) {
     logger.error('[tu-dien-lenh] không đọc được dữ liệu', { error: e instanceof Error ? e.message : String(e) });
     return { phienBan: '', nhom: [], lenh: [], baiHoc: {} };
@@ -108,6 +112,21 @@ export function chiTietLenh(slug: string) {
     baiHoc: c.kho.baiHoc[l.slug] ?? [],
     truoc: i > 0 ? cungNhom[i - 1] : null,
     sau: i >= 0 && i < cungNhom.length - 1 ? cungNhom[i + 1] : null,
+  };
+}
+
+/**
+ * Các lệnh một bài học gõ tới. `khoaCoLenh` = khoá này có dạy lệnh hay không — khoá không dính tới lệnh (ngoại ngữ, vẽ…)
+ * thì trang học không vẽ ô tra. Bài/khoá lạ ⇒ rỗng chứ không 404: trang học vẫn chạy bình thường.
+ */
+export function lenhCuaBai(khoa: string, bai: string) {
+  const c = lay();
+  const tb = c.kho.theoBai ?? {};
+  const k = Object.hasOwn(tb, khoa) ? tb[khoa] : undefined;
+  const ds = k && Object.hasOwn(k, bai) ? k[bai] : [];
+  return {
+    khoaCoLenh: !!k,
+    lenh: ds.map((s) => c.theoSlug.get(s)).filter((x): x is Lenh => !!x).map(chiMucCua),
   };
 }
 

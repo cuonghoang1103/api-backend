@@ -3,7 +3,7 @@
  * html.theme-dark — KHÔNG dùng dark:); riêng khối terminal LUÔN tối ở cả hai chủ đề (đó là hình ảnh của chính chủ đề
  * này) với bảng màu đủ tương phản ≥ 4.5:1 trên nền #161b22.
  */
-.trang {
+.trang, .nhung {
   --tdl-nhan: #0c7c70;
   --tdl-nhan-nen: rgba(12, 124, 112, 0.09);
   --tdl-do: #b42318;
@@ -23,6 +23,8 @@
   --term-bien: #d2a8ff;
   --term-toan: #ff9bae;
   --term-ghi: #8b949e;
+}
+.trang {
   color: var(--text-primary);
   max-width: 1240px;
   margin: 0 auto;
@@ -30,7 +32,7 @@
   font-size: 15px;
   line-height: 1.6;
 }
-:global(html.theme-dark) .trang {
+:global(html.theme-dark) .trang, :global(html.theme-dark) .nhung {
   --tdl-nhan: #4fd1c5;
   --tdl-nhan-nen: rgba(79, 209, 197, 0.1);
   --tdl-do: #ff8a80;
@@ -320,3 +322,35 @@
   .mucLucDm::-webkit-scrollbar { display: none; }
   .mucLucDm a { flex: 0 0 auto; white-space: nowrap; }
 }
+
+/* ── Ô "Lệnh trong bài này" nhúng trong trang học (28/12/2026) ── */
+.nhung { color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--tdl-vien); border-radius: 16px; padding: 18px; margin-bottom: 32px; font-size: 15px; line-height: 1.6; }
+.nhungDau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.nhungDau h3 { font-size: 17px; font-weight: 700; margin: 0; }
+.nhungDau p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+.nhungTim { width: 100%; min-height: 44px; padding: 8px 14px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--tdl-vien); border-radius: 10px; }
+.nhungTim:focus-visible, .nhungMuc:focus-visible, .nhungNut:focus-visible { outline: 2px solid var(--tdl-nhan); outline-offset: 2px; }
+.nhungDs { list-style: none; margin: 10px 0 0; padding: 0; }
+.nhungDs > li { border-top: 1px solid var(--tdl-vien); }
+.nhungDs > li:first-child { border-top: 0; }
+.nhungMuc { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 18px; gap: 2px 14px; align-items: center; width: 100%; min-height: 48px; padding: 8px 4px; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.nhungMuc strong { color: var(--tdl-nhan); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.nhungMuc > span { color: var(--text-secondary); font-size: 14px; }
+.nhungMuc svg { transition: transform 0.18s; }
+.nhungMuc[aria-expanded='true'] svg { transform: rotate(180deg); }
+.nhungMo { padding: 2px 4px 18px; min-width: 0; }
+.nhungMo h4 { font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
+.nhungMo dl { display: grid; grid-template-columns: minmax(90px, 200px) 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.nhungMo dt, .nhungMo dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nhungCanh { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--tdl-do-nen); color: var(--tdl-do); font-size: 14px; }
+.nhung > .nhungNut { margin-left: 4px; }
+.nhungNut { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--tdl-nhan); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .nhung { padding: 14px; }
+  .nhungMuc { grid-template-columns: 1fr 18px; }
+  .nhungMuc > span { grid-column: 1; grid-row: 2; }
+  .nhungMuc svg { grid-column: 2; grid-row: 1 / span 2; }
+  .nhungMo dl { grid-template-columns: 1fr; gap: 2px; }
+  .nhungMo dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .nhungMuc svg { transition: none; } }

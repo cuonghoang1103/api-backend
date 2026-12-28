@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 28/12/2026 — Web khoá học — bài học không mở được từ điển lệnh, 33 bài Linux chưa nối lệnh nào (TRALENH2812)
+- **Triệu chứng:** web có Từ điển lệnh 793 mục nhưng trong bài học không có đường mở. Khoá Linux có 33 bài (trọn các bài học của Chương 19 và 20) không nối với lệnh nào.
+- **Nguyên nhân:** tệp liên kết chỉ có chiều lệnh → bài (tối đa 5 bài mỗi lệnh) và không được sinh lại khi thêm chương. Script sinh tệp còn bỏ qua khoá nạp hỏng mà không báo, nên cả một khoá có thể mất liên kết trong im lặng.
+- **Cách sửa (commit cùng mục này):** sinh thêm `_bai-hoc.json` (bài → mọi lệnh bài gõ), tuyến `GET /tu-dien-lenh/bai/:khoa/:bai`, ô "Lệnh trong bài này" ở trang học. Script dừng và in tên khoá khi có khoá nạp hỏng; so khớp theo từ đầu tiên nên còn khoảng 30 giây, kết quả giống hệt cách cũ.
+- **Ảnh hưởng:** người học phải tự tìm sang trang từ điển; dữ liệu học không bị gì.
+- **Bài học:** thêm chương thì chạy lại `node scripts/tu-dien-lenh/lien-ket-bai-hoc.mjs`. Script sinh dữ liệu gặp nguồn hỏng phải dừng, đừng nuốt lỗi.
+
 ### 28/12/2026 — Web — bản đồ mã nguồn tải được từ ngoài, địa chỉ bài viết giả có dấu chấm trả 200 (LOMAP2812)
 - **Triệu chứng:** tệp `.js.map` của phần chạy trên trình duyệt trả 200 dù cấu hình ghi "ẩn". Vài địa chỉ bịa dưới `/blog/` và `/tech-trends/` có dấu chấm cũng trả 200 thay vì 404.
 - **Nguyên nhân:** `hideSourceMaps` đặt ở tham số thứ hai của `withSentryConfig`, còn @sentry/nextjs 7 đọc ở tham số thứ ba nên bỏ qua. Mẫu `[^/.]+` trong `matcher` của middleware không khớp địa chỉ có dấu chấm, nên bước kiểm "có thật không" không chạy.

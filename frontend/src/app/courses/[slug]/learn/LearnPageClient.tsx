@@ -57,6 +57,8 @@ import { quenDiemCay } from '@/components/chuDeMua/canh/quenDiemCay';
 // Tải lười, và tự tắt khi chưa đăng nhập — xem LuuVaoSoTay.tsx.
 const LuuVaoSoTay = dynamic(() => import('./LuuVaoSoTay'), { ssr: false });
 // Bảng học (03/12/2026): sổ tay 3 dòng + 3 câu tự kiểm của bài — cũng tải lười, khách không thấy.
+// Ô tra lệnh của bài — chỉ gọi API khi cuộn tới, khoá không dạy lệnh thì không vẽ gì.
+const LenhTrongBai = dynamic(() => import('@/components/tu-dien-lenh/LenhTrongBai'), { ssr: false });
 const SoTayTuKiem = dynamic(() => import('./SoTayTuKiem'), { ssr: false });
 
 function formatDuration(seconds: number): string {
@@ -1407,6 +1409,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   />
                 </div>
               )}
+
+              {currentLesson.slug && <LenhTrongBai key={currentLesson.slug} khoa={slug} bai={currentLesson.slug} />}
 
               <LuuVaoSoTay courseSlug={slug} lessonId={currentLesson.id} />
               <SoTayTuKiem lessonId={currentLesson.id} />

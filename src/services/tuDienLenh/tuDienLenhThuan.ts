@@ -72,6 +72,8 @@ export interface KhoTuDien {
   lenh: Lenh[];
   /** slug lệnh → bài học/khoá trên web nhắc tới lệnh đó (sinh bằng scripts/tu-dien-lenh/lien-ket-bai-hoc.mjs). */
   baiHoc: Record<string, BaiHocLienKet[]>;
+  /** Chiều ngược lại: slug khoá → slug bài → các slug lệnh bài đó gõ, dùng nhiều đứng trước (cùng script sinh). */
+  theoBai?: Record<string, Record<string, string[]>>;
 }
 
 export const HDH: HeDieuHanh[] = ['linux', 'macos', 'windows'];

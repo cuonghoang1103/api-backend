@@ -93,10 +93,25 @@ function mauCua(l) {
   const tok = ten.split(/\s+/).map((t) => t.replace(/[.*+?^${}()[\]\\]/g, '\\$&'));
   const motTu = tok.length === 1;
   const re = new RegExp(`^${tok.join('\\s+')}(?=$|\\s)`, /^[A-Z]/.test(ten) || l.nhom === 'cmd' ? 'i' : '');
-  return { re, motTu };
+  return { re, motTu, tuDau: ten.split(/\s+/)[0].toLowerCase() };
 }
 
 const vi = (s) => { const p = String(s ?? '').split('|||'); return (p[1] ?? p[0]).replace(/\s+/g, ' ').trim(); };
+
+// Gom các đoạn giống nhau rồi xếp theo từ đầu tiên: mỗi lệnh chỉ so với đoạn mở đầu bằng đúng từ đó (trước 28/12 so với
+// mọi đoạn của mọi bài, chạy vài phút). Gom ngay lúc đọc bài để không giữ hàng triệu đoạn trong bộ nhớ.
+const dsBai = []; // { k, b } theo số thứ tự bài
+const gom = new Map(); // đoạn → [[số thứ tự bài, lần gõ trong <pre>, lần gõ ngoài <pre>], …]
+function gomBai(k, b, html) {
+  const i = dsBai.push({ k, b }) - 1;
+  for (const { doan, pre } of doanLenh(html)) {
+    let o = gom.get(doan);
+    if (!o) gom.set(doan, (o = []));
+    let x = o[o.length - 1];
+    if (x?.[0] !== i) o.push((x = [i, 0, 0]));
+    x[pre ? 1 : 2]++;
+  }
+}
 
 async function napKhoa() {
   const tep = [];
@@ -105,19 +120,24 @@ async function napKhoa() {
     for (const f of fs.readdirSync(th)) if (f.endsWith('.mjs') && !f.startsWith('_')) tep.push(path.join(th, f));
   }
   const khoa = [];
+  const hong = [];
   for (const f of tep) {
     try {
       const m = (await import(pathToFileURL(f).href)).default;
       if (!m?.course?.slug || !Array.isArray(m.sections)) continue;
       if (m.course.status && m.course.status !== 'PUBLISHED') continue;
-      const bai = [];
+      const k = { slug: m.course.slug, ten: vi(m.course.title), bai: [] };
       for (const s of m.sections) for (const b of s.lessons ?? []) {
         if (!b?.slug || typeof b.content !== 'string' || !b.content) continue;
-        bai.push({ slug: b.slug, ten: vi(b.title), doan: doanLenh(b.content) });
+        const x = { slug: b.slug, ten: vi(b.title) };
+        k.bai.push(x);
+        gomBai(k, x, b.content);
       }
-      khoa.push({ slug: m.course.slug, ten: vi(m.course.title), bai });
-    } catch { /* tệp khoá hỏng/không chuẩn — bỏ qua */ }
+      khoa.push(k);
+    } catch (e) { hong.push(`${path.relative(GOC, f)}: ${e.message}`); }
   }
+  // Khoá nạp hỏng mà bỏ qua thì liên kết của cả khoá biến mất không ai hay (28/12/2026) ⇒ dừng, không ghi tệp.
+  if (hong.length) { console.error(`DỪNG: ${hong.length} khoá không nạp được\n${hong.join('\n')}`); process.exit(1); }
   return khoa;
 }
 
@@ -129,6 +149,16 @@ const lenh = nhom.flatMap((g) => {
 const khoa = await napKhoa();
 console.error(`${khoa.length} khoá, ${khoa.reduce((a, k) => a + k.bai.length, 0)} bài, ${lenh.length} lệnh`);
 
+const moiDoan = [...gom];
+const theoTuDau = new Map();
+for (const x of moiDoan) {
+  const t = x[0].split(/\s+/)[0].toLowerCase();
+  if (!theoTuDau.has(t)) theoTuDau.set(t, []);
+  theoTuDau.get(t).push(x);
+}
+
+// Chiều ngược lại: khoá → bài → MỌI lệnh bài đó gõ (không cắt 5 bài như `baiHoc`) — ô "Lệnh trong bài này" của trang học.
+const theoBai = {};
 const baiHoc = {};
 let coLink = 0;
 for (const l of lenh) {
@@ -137,17 +167,22 @@ for (const l of lenh) {
   const re = mau instanceof RegExp ? mau : mau.re;
   const motTu = mau instanceof RegExp ? false : mau.motTu;
   const nha = KHOA_NHA[l.nhom] ?? [];
-  const ung = [];
-  for (const k of khoa) for (const b of k.bai) {
-    let n = 0;
-    for (const { doan, pre } of b.doan) {
-      const m = doan.match(re);
-      if (!m) continue;
-      if (motTu && !pre && doan.length <= m[0].length + 1) continue; // `file` đứng một mình trong câu ⇒ không tính
-      n++;
+  const demBai = new Map(); // số thứ tự bài → số lần gõ
+  for (const [doan, o] of mau instanceof RegExp ? moiDoan : theoTuDau.get(mau.tuDau) ?? []) {
+    const m = doan.match(re);
+    if (!m) continue;
+    // `file` đứng một mình trong câu ⇒ chỉ tính khi nằm trong khối <pre>.
+    const tinhNgoai = !(motTu && doan.length <= m[0].length + 1);
+    for (const [i, soPre, soNgoai] of o) {
+      const n = soPre + (tinhNgoai ? soNgoai : 0);
+      if (n) demBai.set(i, (demBai.get(i) ?? 0) + n);
     }
-    if (n) ung.push({ k, b, n, d: n + (nha.includes(k.slug) ? 6 + (nha.length - nha.indexOf(k.slug)) * 2 : 0) });
   }
+  const ung = [...demBai].sort((a, b) => a[0] - b[0]).map(([i, n]) => {
+    const { k, b } = dsBai[i];
+    return { k, b, n, d: n + (nha.includes(k.slug) ? 6 + (nha.length - nha.indexOf(k.slug)) * 2 : 0) };
+  });
+  for (const u of ung) ((theoBai[u.k.slug] ??= {})[u.b.slug] ??= []).push([l.slug, u.n]);
   ung.sort((a, b) => b.d - a.d);
   const chon = []; const demKhoa = {};
   for (const u of ung) {
@@ -164,4 +199,18 @@ if (thu) {
 } else {
   fs.writeFileSync(path.join(TDL, '_lien-ket.json'), `${JSON.stringify({ sinhBoi: 'scripts/tu-dien-lenh/lien-ket-bai-hoc.mjs', baiHoc }, null, 0)}\n`);
   console.error('đã ghi content/tu-dien-lenh/_lien-ket.json');
+  // Lệnh ĐẶC TRƯNG của bài đứng trước: gõ nhiều trong bài này mà ít bài khác dùng (echo, cat có ở khắp nơi ⇒ xuống cuối).
+  // Bằng điểm thì theo tên để tệp không đổi giữa hai lần chạy.
+  const soBai = {};
+  for (const k of Object.values(theoBai)) for (const b of Object.values(k)) for (const [x] of b) soBai[x] = (soBai[x] ?? 0) + 1;
+  const diem = ([x, n]) => (1 + Math.log(n)) * Math.log(dsBai.length / soBai[x]);
+  const khoaXep = {};
+  for (const k of Object.keys(theoBai).sort()) {
+    khoaXep[k] = {};
+    for (const b of Object.keys(theoBai[k]).sort()) {
+      khoaXep[k][b] = theoBai[k][b].sort((x, y) => diem(y) - diem(x) || x[0].localeCompare(y[0])).slice(0, 60).map((x) => x[0]);
+    }
+  }
+  fs.writeFileSync(path.join(TDL, '_bai-hoc.json'), `${JSON.stringify({ sinhBoi: 'scripts/tu-dien-lenh/lien-ket-bai-hoc.mjs', khoa: khoaXep })}\n`);
+  console.error('đã ghi content/tu-dien-lenh/_bai-hoc.json');
 }

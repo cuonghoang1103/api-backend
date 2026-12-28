@@ -44,7 +44,7 @@ export default {
   <div class="lz-step"><span class="lz-k">Step 6</span><span class="lz-t">Log &amp; observe</span><span class="lz-d">Records status code, upstream latency and consumer in centralized logs and Prometheus metrics.</span></div>
 </div>
 
-<p><strong>What if you do NOT have a gateway in a multi-service team project?</strong> Imagine your SWP391 team splits the project into three services: a Node.js service for lab rooms, a Spring Boot service for bookings, and another worker for notifications. Without a gateway, your React web app and mobile app hardcode three hostnames and ports, every service has to maintain its own CORS headers, JWT verification library and rate limiter (in two different languages!), and changing one internal port breaks every frontend build. Moving those shared rules to one gateway removes the duplication.</p>
+<p><strong>What if you do NOT have a gateway in a multi-service team project?</strong> Imagine your project team splits the project into three services: a Node.js service for lab rooms, a Spring Boot service for bookings, and another worker for notifications. Without a gateway, your React web app and mobile app hardcode three hostnames and ports, every service has to maintain its own CORS headers, JWT verification library and rate limiter (in two different languages!), and changing one internal port breaks every frontend build. Moving those shared rules to one gateway removes the duplication.</p>
 <div class="callout warn"><p><strong>Equally important — when you do NOT need an API gateway:</strong> if your whole backend is a single Express or Spring Boot monolith serving one frontend, putting Kong in front of it adds a second network hop, another container to operate, and another place for config bugs — while plain Nginx (or your framework middleware) already does everything you need. <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-9-bat-dau-khi-nao-can">Start here (2/2)</a> lays out the exact checklist for deciding when a gateway pays off and when to skip it.</p></div>
 
 <h3>How API gateways were born — and who runs them in the real world</h3>
@@ -112,7 +112,7 @@ const PORT_LABS = 21401;
 const PORT_BOOKINGS = 21402;
 
 const API_KEYS = new Map([
-  ['key-student-01', { consumer: 'cuong-fptu', limit: 3 }],
+  ['key-student-01', { consumer: 'student-01', limit: 3 }],
 ]);
 const hits = { labs: 0, bookings: 0 };
 const counters = new Map(); <span class="tok-comment">// consumer -&gt; { count, resetAt }</span>
@@ -274,18 +274,18 @@ REQ 1 =&gt; HTTP 401
   body: {"error":"Invalid or missing API key"}
 
 === 2. Goi qua Gateway co API key (chia duong toi 2 service) ===
-[GW-LOG] gw-002 consumer=cuong-fptu /api/labs/rooms -&gt; labs-service/rooms 200 (2ms, rem=2)
+[GW-LOG] gw-002 consumer=student-01 /api/labs/rooms -&gt; labs-service/rooms 200 (2ms, rem=2)
 REQ 2 =&gt; HTTP 200 [service=labs-service, rem=2]
-  body: {"service":"labs-node","path":"/rooms","consumer":"cuong-fptu","requestId":"gw-002","rooms":["Lab-A101","Lab-IoT-202"]}
-[GW-LOG] gw-003 consumer=cuong-fptu /api/bookings/list -&gt; bookings-service/list 200 (1ms, rem=1)
+  body: {"service":"labs-node","path":"/rooms","consumer":"student-01","requestId":"gw-002","rooms":["Lab-A101","Lab-IoT-202"]}
+[GW-LOG] gw-003 consumer=student-01 /api/bookings/list -&gt; bookings-service/list 200 (1ms, rem=1)
 REQ 3 =&gt; HTTP 200 [service=bookings-service, rem=1]
-  body: {"service":"bookings-spring","path":"/list","consumer":"cuong-fptu","requestId":"gw-003","bookings":[{"id":"BK-01","room":"Lab-A101","slot":"09:00-11:00"}]}
-[GW-LOG] gw-004 consumer=cuong-fptu /api/labs/rooms -&gt; labs-service/rooms 200 (0ms, rem=0)
+  body: {"service":"bookings-spring","path":"/list","consumer":"student-01","requestId":"gw-003","bookings":[{"id":"BK-01","room":"Lab-A101","slot":"09:00-11:00"}]}
+[GW-LOG] gw-004 consumer=student-01 /api/labs/rooms -&gt; labs-service/rooms 200 (0ms, rem=0)
 REQ 4 =&gt; HTTP 200 [service=labs-service, rem=0]
-  body: {"service":"labs-node","path":"/rooms","consumer":"cuong-fptu","requestId":"gw-004","rooms":["Lab-A101","Lab-IoT-202"]}
+  body: {"service":"labs-node","path":"/rooms","consumer":"student-01","requestId":"gw-004","rooms":["Lab-A101","Lab-IoT-202"]}
 
 === 3. Vuot han muc (luot thu 4 trong cua so 60s) ===
-[GW-LOG] gw-005 consumer=cuong-fptu /api/bookings/list -&gt; 429 (limit=3)
+[GW-LOG] gw-005 consumer=student-01 /api/bookings/list -&gt; 429 (limit=3)
 REQ 5 =&gt; HTTP 429 [rem=0, Retry-After=60s]
   body: {"error":"Rate limit exceeded","retryAfterSec":60}
 
@@ -387,7 +387,7 @@ services:
         strip_path: true
 
 consumers:
-  - username: cuong-fptu
+  - username: student-01
     keyauth_credentials:
       - key: key-student-01
 
@@ -405,7 +405,7 @@ plugins:
       header_name: X-Request-Id
       echo_downstream: true</code></pre>
 
-<p>Start <code>node chay/api-gateway-0-8-bat-dau-tai-day/backends.mjs</code> in one terminal, then run <code>docker compose up</code> in a second terminal. Notice two important networking details: (1) inside the container, <code>KONG_ADMIN_LISTEN: "0.0.0.0:8001"</code> is required so Docker&#39;s port-forwarding can reach Kong (if Kong listened only on the container&#39;s <code>127.0.0.1</code>, the published port on the host would not connect), while the host publish rule <code>"127.0.0.1:8001:8001"</code> is what blocks outside machines from reaching the Admin API; (2) <code>extra_hosts: ["host.docker.internal:host-gateway"]</code> lets Linux resolve <code>host.docker.internal</code>, and on Linux you must run <code>backends.mjs</code> bound to an address reachable from the container rather than <code>127.0.0.1</code> (for example the Docker bridge IP such as <code>BIND_HOST=172.17.0.1</code>, or <code>BIND_HOST=0.0.0.0</code> protected by host firewall rules blocking ports 21401–21402 from outside). Once both are up, testing with <code>curl -i http://127.0.0.1:8000/api/labs/rooms</code> without a key returns <code>401 Unauthorized</code>; adding <code>-H "x-api-key: key-student-01"</code> returns <code>200 OK</code> along with <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>, <code>X-RateLimit-Limit-Minute</code> and <code>X-Request-Id</code> headers; and the fourth request within a minute returns <code>429 Too Many Requests</code> with a <code>Retry-After</code> header. <em>Header difference vs. the mini demo:</em> our Node demo put <code>cuong-fptu</code> in <code>X-Consumer-Id</code> for brevity, whereas real Kong sets <code>X-Consumer-ID</code> to the consumer&#39;s internal UUID and places the username (<code>cuong-fptu</code>) in <code>X-Consumer-Username</code> — so upstream services behind Kong should read <code>X-Consumer-Username</code> whenever they need the consumer&#39;s name. <em>Version note:</em> the official site <code>developer.konghq.com</code> documents newer licensed Kong Gateway releases (up to 3.17 as of 21/12/2026), so some features you read there — such as <code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code> and <code>mtls-auth</code> — belong to paid editions and are NOT in open-source <code>kong:3.9</code>. Whenever a chapter reaches one of those topics (for example canary in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-6-2-canary">Lesson 6.2</a>), we show the pure open-source approach (such as upstream target <code>weight</code>) and label paid plugins explicitly.</p>
+<p>Start <code>node chay/api-gateway-0-8-bat-dau-tai-day/backends.mjs</code> in one terminal, then run <code>docker compose up</code> in a second terminal. Notice two important networking details: (1) inside the container, <code>KONG_ADMIN_LISTEN: "0.0.0.0:8001"</code> is required so Docker&#39;s port-forwarding can reach Kong (if Kong listened only on the container&#39;s <code>127.0.0.1</code>, the published port on the host would not connect), while the host publish rule <code>"127.0.0.1:8001:8001"</code> is what blocks outside machines from reaching the Admin API; (2) <code>extra_hosts: ["host.docker.internal:host-gateway"]</code> lets Linux resolve <code>host.docker.internal</code>, and on Linux you must run <code>backends.mjs</code> bound to an address reachable from the container rather than <code>127.0.0.1</code> (for example the Docker bridge IP such as <code>BIND_HOST=172.17.0.1</code>, or <code>BIND_HOST=0.0.0.0</code> protected by host firewall rules blocking ports 21401–21402 from outside). Once both are up, testing with <code>curl -i http://127.0.0.1:8000/api/labs/rooms</code> without a key returns <code>401 Unauthorized</code>; adding <code>-H "x-api-key: key-student-01"</code> returns <code>200 OK</code> along with <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>, <code>X-RateLimit-Limit-Minute</code> and <code>X-Request-Id</code> headers; and the fourth request within a minute returns <code>429 Too Many Requests</code> with a <code>Retry-After</code> header. <em>Header difference vs. the mini demo:</em> our Node demo put <code>student-01</code> in <code>X-Consumer-Id</code> for brevity, whereas real Kong sets <code>X-Consumer-ID</code> to the consumer&#39;s internal UUID and places the username (<code>student-01</code>) in <code>X-Consumer-Username</code> — so upstream services behind Kong should read <code>X-Consumer-Username</code> whenever they need the consumer&#39;s name. <em>Version note:</em> the official site <code>developer.konghq.com</code> documents newer licensed Kong Gateway releases (up to 3.17 as of 21/12/2026), so some features you read there — such as <code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code> and <code>mtls-auth</code> — belong to paid editions and are NOT in open-source <code>kong:3.9</code>. Whenever a chapter reaches one of those topics (for example canary in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-6-2-canary">Lesson 6.2</a>), we show the pure open-source approach (such as upstream target <code>weight</code>) and label paid plugins explicitly.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — stuffing business logic into the API Gateway (or putting a gateway in front of a tiny monolith).</strong> Teams new to gateways often get excited and start coding SQL lookups, order calculations or complex JSON merges inside gateway scripts. That turns the gateway into a brittle, hard-to-test "distributed monolith" that every team is terrified to deploy. Keep the gateway strictly for <em>cross-cutting traffic policies</em> (routing, auth, quotas, cache, CORS, telemetry), and keep business rules inside your services.</p></div>
 
@@ -457,7 +457,7 @@ const gateway = http.createServer(async (req, res) =&gt; {
   const upstream = await fetch(&#96;http://127.0.0.1:&#36;{PORT_SVC}/bookings&#96;, {
     headers: {
       'x-gateway-secret': INTERNAL_SECRET,
-      'x-consumer-id': 'cuong-fptu', <span class="tok-comment">// overwrites any spoofed client header</span>
+      'x-consumer-id': 'student-01', <span class="tok-comment">// overwrites any spoofed client header</span>
     },
   });
   res.writeHead(upstream.status, { 'Content-Type': 'application/json' });
@@ -484,7 +484,7 @@ try {
   await Promise.all([close(gateway), close(bookingService)]);
 }</code></pre>
 <div class="out">1. Goi thang service (bo qua gateway) =&gt; HTTP 403 {"error":"Direct access denied: must come via gateway"}
-2. Gia mao X-Consumer-Id: admin qua gateway =&gt; HTTP 200 {"ok":true,"trustedConsumer":"cuong-fptu","spoofAttemptSeenByService":false}</div>
+2. Gia mao X-Consumer-Id: admin qua gateway =&gt; HTTP 200 {"ok":true,"trustedConsumer":"student-01","spoofAttemptSeenByService":false}</div>
 
 <p><strong>Attacker angle 2 — Exposed Admin API:</strong> Kong&#39;s default proxy listens on ports <code>8000</code> (HTTP) and <code>8443</code> (HTTPS), while its <strong>Admin API</strong> listens on <code>8001</code>/<code>8444</code> — bound strictly to <code>127.0.0.1</code> by default. If someone sets <code>KONG_ADMIN_LISTEN=0.0.0.0:8001</code> and publishes port <code>8001:8001</code> to all host interfaces (instead of restricting it to <code>127.0.0.1:8001:8001</code>) without protection, anyone on Earth can disable your auth plugins, mint API keys, or point routes at internal cloud metadata IPs — an <strong>SSRF</strong> attack (<em>Server-Side Request Forgery</em>: tricking the server into calling internal addresses on the attacker&#39;s behalf). We harden Admin API and network boundaries thoroughly in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-2-tan-cong">Lesson 8.2</a> and <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-3-bao-mat-admin">Lesson 8.3</a>.</p>
 
@@ -499,7 +499,7 @@ try {
   <li>Capture centralized access logs, Prometheus/Grafana latency dashboards, correlation IDs, API versioning and canary rollouts.</li>
   <li>Compare Kong, plain Nginx, AWS API Gateway, Apigee and Spring Cloud Gateway — and answer gateway &amp; rate-limiter questions cleanly in System Design interviews.</li>
 </ul>
-<p><strong>Roles that test these skills:</strong> <strong>Backend Developer</strong> (Node.js / Spring Boot), <strong>Platform Engineer</strong> and <strong>DevOps Engineer</strong> — closely matching OJT internships and junior roles at many product and outsourcing companies whose multi-service backends sit behind Kong, Nginx or AWS API Gateway.</p>
+<p><strong>Roles that test these skills:</strong> <strong>Backend Developer</strong> (Node.js / Spring Boot), <strong>Platform Engineer</strong> and <strong>DevOps Engineer</strong> — closely matching internships and junior roles at many product and outsourcing companies whose multi-service backends sit behind Kong, Nginx or AWS API Gateway.</p>
 
 <p><strong>Prerequisites and related courses on the platform:</strong></p>
 <table>
@@ -534,7 +534,7 @@ try {
   <li><strong>Variant 2 — Event Ticketing / Homestay Booking Gateway:</strong> Catalog, Reservation and Payment-stub services behind one gateway with JWT auth and canary rollout for search v2.</li>
   <li><strong>Variant 3 — Mobile + Web BFF Gateway for a Study Platform:</strong> Separate web and mobile routes, CORS on web only, response caching for public lessons and correlation ID tracing.</li>
   <li><strong>Variant 4 — Mini E-Commerce Gateway:</strong> Product, Cart and Order services with strict payload size limits, per-consumer quotas and zero direct port exposure.</li>
-  <li><strong>Variant 5 — Your own choice:</strong> Pick any 2–3 service backend you are building for SWP391, a side project or OJT prep and apply every chapter&#39;s milestone to it.</li>
+  <li><strong>Variant 5 — Your own choice:</strong> Pick any 2–3 service backend you are building for team project, a side project or internship prep and apply every chapter&#39;s milestone to it.</li>
 </ul>
 <div class="callout ok"><p><strong>Action today:</strong> write down and <strong>register your capstone project topic</strong> (name + your 2–3 backend services) before moving to the next lesson, so every lab from Chapter 1 to Chapter 9 plugs straight into one portfolio-ready repository.</p></div>
 
@@ -675,7 +675,7 @@ try {
   <div class="lz-step"><span class="lz-k">Bước 6</span><span class="lz-t">Ghi sổ &amp; đo lưu lượng</span><span class="lz-d">Ghi mã trạng thái, độ trễ upstream và tên consumer vào log tập trung và chỉ số Prometheus.</span></div>
 </div>
 
-<p><strong>Nếu KHÔNG có gateway trong đồ án nhóm nhiều service thì sao?</strong> Hình dung nhóm làm SWP391 tách backend thành ba service: service phòng lab bằng Node.js, service đặt lịch bằng Spring Boot và một worker gửi thông báo. Không có gateway, frontend React và app di động phải gắn cứng ba địa chỉ cổng khác nhau; cả Node.js lẫn Spring Boot đều phải tự viết lại đoạn kiểm JWT, đếm lượt gọi và bật CORS (sửa một quy định phải sửa ba kho mã bằng hai ngôn ngữ khác nhau); hễ một bạn đổi cổng chạy là app vỡ hàng loạt. Gom phần việc chung đó ra cửa giải quyết triệt để mớ bòng bong này.</p>
+<p><strong>Nếu KHÔNG có gateway trong đồ án nhóm nhiều service thì sao?</strong> Hình dung nhóm làm đồ án nhóm tách backend thành ba service: service phòng lab bằng Node.js, service đặt lịch bằng Spring Boot và một worker gửi thông báo. Không có gateway, frontend React và app di động phải gắn cứng ba địa chỉ cổng khác nhau; cả Node.js lẫn Spring Boot đều phải tự viết lại đoạn kiểm JWT, đếm lượt gọi và bật CORS (sửa một quy định phải sửa ba kho mã bằng hai ngôn ngữ khác nhau); hễ một bạn đổi cổng chạy là app vỡ hàng loạt. Gom phần việc chung đó ra cửa giải quyết triệt để mớ bòng bong này.</p>
 <div class="callout warn"><p><strong>Điều quan trọng không kém — khi nào hệ thống KHÔNG cần API Gateway:</strong> nếu toàn bộ backend của bạn chỉ là một ứng dụng nguyên khối (monolith — một tiến trình Express hoặc Spring Boot duy nhất) phục vụ một frontend, việc nhét thêm Kong ra trước chỉ tăng thêm một chặng mạng, thêm một container phải chăm sóc và thêm một chỗ dễ cấu hình sai — trong khi Nginx thuần (hoặc middleware ngay trong Express/Spring) đã dư sức lo hết. <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-9-bat-dau-khi-nao-can">Bài Bắt đầu tại đây (2/2)</a> sẽ đưa bảng kiểm chi tiết giúp bạn tự quyết định khi nào nên dùng và khi nào nên né.</p></div>
 
 <h3>API Gateway ra đời thế nào — và ai đang dùng ngoài đời thật</h3>
@@ -743,7 +743,7 @@ const PORT_LABS = 21401;
 const PORT_BOOKINGS = 21402;
 
 const API_KEYS = new Map([
-  ['key-student-01', { consumer: 'cuong-fptu', limit: 3 }],
+  ['key-student-01', { consumer: 'student-01', limit: 3 }],
 ]);
 const hits = { labs: 0, bookings: 0 };
 const counters = new Map(); <span class="tok-comment">// consumer -&gt; { count, resetAt }</span>
@@ -905,18 +905,18 @@ REQ 1 =&gt; HTTP 401
   body: {"error":"Invalid or missing API key"}
 
 === 2. Goi qua Gateway co API key (chia duong toi 2 service) ===
-[GW-LOG] gw-002 consumer=cuong-fptu /api/labs/rooms -&gt; labs-service/rooms 200 (2ms, rem=2)
+[GW-LOG] gw-002 consumer=student-01 /api/labs/rooms -&gt; labs-service/rooms 200 (2ms, rem=2)
 REQ 2 =&gt; HTTP 200 [service=labs-service, rem=2]
-  body: {"service":"labs-node","path":"/rooms","consumer":"cuong-fptu","requestId":"gw-002","rooms":["Lab-A101","Lab-IoT-202"]}
-[GW-LOG] gw-003 consumer=cuong-fptu /api/bookings/list -&gt; bookings-service/list 200 (1ms, rem=1)
+  body: {"service":"labs-node","path":"/rooms","consumer":"student-01","requestId":"gw-002","rooms":["Lab-A101","Lab-IoT-202"]}
+[GW-LOG] gw-003 consumer=student-01 /api/bookings/list -&gt; bookings-service/list 200 (1ms, rem=1)
 REQ 3 =&gt; HTTP 200 [service=bookings-service, rem=1]
-  body: {"service":"bookings-spring","path":"/list","consumer":"cuong-fptu","requestId":"gw-003","bookings":[{"id":"BK-01","room":"Lab-A101","slot":"09:00-11:00"}]}
-[GW-LOG] gw-004 consumer=cuong-fptu /api/labs/rooms -&gt; labs-service/rooms 200 (0ms, rem=0)
+  body: {"service":"bookings-spring","path":"/list","consumer":"student-01","requestId":"gw-003","bookings":[{"id":"BK-01","room":"Lab-A101","slot":"09:00-11:00"}]}
+[GW-LOG] gw-004 consumer=student-01 /api/labs/rooms -&gt; labs-service/rooms 200 (0ms, rem=0)
 REQ 4 =&gt; HTTP 200 [service=labs-service, rem=0]
-  body: {"service":"labs-node","path":"/rooms","consumer":"cuong-fptu","requestId":"gw-004","rooms":["Lab-A101","Lab-IoT-202"]}
+  body: {"service":"labs-node","path":"/rooms","consumer":"student-01","requestId":"gw-004","rooms":["Lab-A101","Lab-IoT-202"]}
 
 === 3. Vuot han muc (luot thu 4 trong cua so 60s) ===
-[GW-LOG] gw-005 consumer=cuong-fptu /api/bookings/list -&gt; 429 (limit=3)
+[GW-LOG] gw-005 consumer=student-01 /api/bookings/list -&gt; 429 (limit=3)
 REQ 5 =&gt; HTTP 429 [rem=0, Retry-After=60s]
   body: {"error":"Rate limit exceeded","retryAfterSec":60}
 
@@ -1018,7 +1018,7 @@ services:
         strip_path: true
 
 consumers:
-  - username: cuong-fptu
+  - username: student-01
     keyauth_credentials:
       - key: key-student-01
 
@@ -1036,7 +1036,7 @@ plugins:
       header_name: X-Request-Id
       echo_downstream: true</code></pre>
 
-<p>Mở một terminal chạy <code>node chay/api-gateway-0-8-bat-dau-tai-day/backends.mjs</code>, rồi mở terminal thứ hai chạy <code>docker compose up</code>. Cần chú ý hai điểm mạng rất dễ vấp: (1) bên trong container phải đặt <code>KONG_ADMIN_LISTEN: "0.0.0.0:8001"</code> để Docker chuyển cổng từ máy chủ vào được (nếu Kong chỉ nghe <code>127.0.0.1</code> trong container thì cổng publish ra máy chủ sẽ không gọi được), còn việc chặn máy ngoài chạm Admin API nằm ở dòng publish <code>"127.0.0.1:8001:8001"</code>; (2) dòng <code>extra_hosts: ["host.docker.internal:host-gateway"]</code> giúp máy Linux phân giải được <code>host.docker.internal</code>, và riêng trên Linux bạn phải cho <code>backends.mjs</code> nghe ở địa chỉ container với tới được chứ không phải <code>127.0.0.1</code> (ví dụ IP bridge Docker như <code>BIND_HOST=172.17.0.1</code>, hoặc <code>BIND_HOST=0.0.0.0</code> đi kèm tường lửa chặn cổng 21401–21402 từ bên ngoài). Khi cả hai đã chạy, gọi thử <code>curl -i http://127.0.0.1:8000/api/labs/rooms</code> không kèm khoá sẽ nhận <code>401 Unauthorized</code>; thêm <code>-H "x-api-key: key-student-01"</code> sẽ nhận <code>200 OK</code> kèm các header <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>, <code>X-RateLimit-Limit-Minute</code> và <code>X-Request-Id</code>; tới lượt thứ tư trong cùng phút sẽ nhận <code>429 Too Many Requests</code> kèm header <code>Retry-After</code>. <em>Khác biệt nhỏ về header so với demo Node:</em> trong demo mini ở trên ta đặt thẳng tên <code>cuong-fptu</code> vào <code>X-Consumer-Id</code> cho gọn, còn Kong thật đặt <code>X-Consumer-ID</code> là mã UUID nội bộ của consumer và đặt tên <code>cuong-fptu</code> vào <code>X-Consumer-Username</code> — vì vậy service phía sau Kong nên đọc <code>X-Consumer-Username</code> khi cần tên consumer. <em>Lưu ý phiên bản:</em> trang tài liệu chính thức <code>developer.konghq.com</code> hiện viết cho bản Kong Gateway có giấy phép mới hơn (danh sách phiên bản tới 3.17, ra 21/12/2026), nên một số plugin bạn thấy trên đó như <code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code> hay <code>mtls-auth</code> thuộc bản trả phí, KHÔNG có trong ảnh mã nguồn mở <code>kong:3.9</code>. Khi học tới các bài đó (ví dụ canary ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-6-2-canary">Bài 6.2</a>), khoá này dùng đúng cách làm thuần mã nguồn mở (như chỉnh trọng số <code>weight</code> của target trong upstream) và luôn ghi rõ phần nào thuộc bản trả phí.</p>
+<p>Mở một terminal chạy <code>node chay/api-gateway-0-8-bat-dau-tai-day/backends.mjs</code>, rồi mở terminal thứ hai chạy <code>docker compose up</code>. Cần chú ý hai điểm mạng rất dễ vấp: (1) bên trong container phải đặt <code>KONG_ADMIN_LISTEN: "0.0.0.0:8001"</code> để Docker chuyển cổng từ máy chủ vào được (nếu Kong chỉ nghe <code>127.0.0.1</code> trong container thì cổng publish ra máy chủ sẽ không gọi được), còn việc chặn máy ngoài chạm Admin API nằm ở dòng publish <code>"127.0.0.1:8001:8001"</code>; (2) dòng <code>extra_hosts: ["host.docker.internal:host-gateway"]</code> giúp máy Linux phân giải được <code>host.docker.internal</code>, và riêng trên Linux bạn phải cho <code>backends.mjs</code> nghe ở địa chỉ container với tới được chứ không phải <code>127.0.0.1</code> (ví dụ IP bridge Docker như <code>BIND_HOST=172.17.0.1</code>, hoặc <code>BIND_HOST=0.0.0.0</code> đi kèm tường lửa chặn cổng 21401–21402 từ bên ngoài). Khi cả hai đã chạy, gọi thử <code>curl -i http://127.0.0.1:8000/api/labs/rooms</code> không kèm khoá sẽ nhận <code>401 Unauthorized</code>; thêm <code>-H "x-api-key: key-student-01"</code> sẽ nhận <code>200 OK</code> kèm các header <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>, <code>X-RateLimit-Limit-Minute</code> và <code>X-Request-Id</code>; tới lượt thứ tư trong cùng phút sẽ nhận <code>429 Too Many Requests</code> kèm header <code>Retry-After</code>. <em>Khác biệt nhỏ về header so với demo Node:</em> trong demo mini ở trên ta đặt thẳng tên <code>student-01</code> vào <code>X-Consumer-Id</code> cho gọn, còn Kong thật đặt <code>X-Consumer-ID</code> là mã UUID nội bộ của consumer và đặt tên <code>student-01</code> vào <code>X-Consumer-Username</code> — vì vậy service phía sau Kong nên đọc <code>X-Consumer-Username</code> khi cần tên consumer. <em>Lưu ý phiên bản:</em> trang tài liệu chính thức <code>developer.konghq.com</code> hiện viết cho bản Kong Gateway có giấy phép mới hơn (danh sách phiên bản tới 3.17, ra 21/12/2026), nên một số plugin bạn thấy trên đó như <code>openid-connect</code>, <code>rate-limiting-advanced</code>, <code>proxy-cache-advanced</code>, <code>canary</code> hay <code>mtls-auth</code> thuộc bản trả phí, KHÔNG có trong ảnh mã nguồn mở <code>kong:3.9</code>. Khi học tới các bài đó (ví dụ canary ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-6-2-canary">Bài 6.2</a>), khoá này dùng đúng cách làm thuần mã nguồn mở (như chỉnh trọng số <code>weight</code> của target trong upstream) và luôn ghi rõ phần nào thuộc bản trả phí.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — nhét nghiệp vụ vào API Gateway (hoặc gắn gateway cho một monolith nhỏ chưa cần).</strong> Nhiều đội mới biết gateway hay hứng chí viết truy vấn CSDL, tính tiền hay trộn dữ liệu phức tạp ngay trong script của gateway. Làm vậy biến cổng vào thành một "monolith phân tán" khó test, ai sửa cũng sợ sập cả hệ thống. Gateway chỉ nên làm <em>chính sách tầng lưu lượng</em> (chia đường, xác thực, hạn mức, cache, CORS, đo đạc); mọi luật nghiệp vụ phải ở lại trong service.</p></div>
 
@@ -1088,7 +1088,7 @@ const gateway = http.createServer(async (req, res) =&gt; {
   const upstream = await fetch(&#96;http://127.0.0.1:&#36;{PORT_SVC}/bookings&#96;, {
     headers: {
       'x-gateway-secret': INTERNAL_SECRET,
-      'x-consumer-id': 'cuong-fptu', <span class="tok-comment">// ghi đè mọi giá trị giả mạo từ client</span>
+      'x-consumer-id': 'student-01', <span class="tok-comment">// ghi đè mọi giá trị giả mạo từ client</span>
     },
   });
   res.writeHead(upstream.status, { 'Content-Type': 'application/json' });
@@ -1115,7 +1115,7 @@ try {
   await Promise.all([close(gateway), close(bookingService)]);
 }</code></pre>
 <div class="out">1. Goi thang service (bo qua gateway) =&gt; HTTP 403 {"error":"Direct access denied: must come via gateway"}
-2. Gia mao X-Consumer-Id: admin qua gateway =&gt; HTTP 200 {"ok":true,"trustedConsumer":"cuong-fptu","spoofAttemptSeenByService":false}</div>
+2. Gia mao X-Consumer-Id: admin qua gateway =&gt; HTTP 200 {"ok":true,"trustedConsumer":"student-01","spoofAttemptSeenByService":false}</div>
 
 <p><strong>Góc kẻ xấu 2 — Lộ cổng Admin API (<code>8001</code>) ra Internet:</strong> cổng proxy mặc định của Kong là <code>8000</code> (HTTP) và <code>8443</code> (HTTPS), còn <strong>Admin API</strong> nghe ở <code>8001</code>/<code>8444</code> và mặc định CHỈ nghe trên <code>127.0.0.1</code>. Nếu ai đó đặt <code>KONG_ADMIN_LISTEN=0.0.0.0:8001</code> và mở cổng <code>8001:8001</code> ra mọi địa chỉ máy chủ (thay vì giới hạn <code>127.0.0.1:8001:8001</code>) mà không khoá, người ngoài có thể tắt plugin xác thực, tự cấp API key mới, hoặc tạo route trỏ vào IP nội bộ để đánh <strong>SSRF</strong> (lừa máy chủ gọi giúp vào các địa chỉ nội bộ mà từ bên ngoài không chạm tới được). Cách gia cố toàn diện nằm ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-2-tan-cong">Bài 8.2</a> và <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-8-3-bao-mat-admin">Bài 8.3</a>.</p>
 
@@ -1130,7 +1130,7 @@ try {
   <li>Ghi access log sạch (không lộ token), dựng dashboard độ trễ Prometheus/Grafana, gắn mã lần vết, đánh phiên bản API và triển khai canary an toàn.</li>
   <li>Chọn có căn cứ giữa Kong, Nginx thuần, AWS API Gateway, Apigee và Spring Cloud Gateway — và trả lời vững câu hỏi gateway, rate limiter trong phỏng vấn System Design.</li>
 </ul>
-<p><strong>Vị trí việc làm cần trực tiếp kỹ năng này:</strong> <strong>Backend Developer</strong> (Node.js / Spring Boot), <strong>Platform Engineer</strong> và <strong>DevOps Engineer</strong> — rất sát thực tế kỳ thực tập OJT tại nhiều công ty outsourcing/sản phẩm có hệ nhiều service dùng Kong, Nginx hoặc AWS API Gateway.</p>
+<p><strong>Vị trí việc làm cần trực tiếp kỹ năng này:</strong> <strong>Backend Developer</strong> (Node.js / Spring Boot), <strong>Platform Engineer</strong> và <strong>DevOps Engineer</strong> — rất sát thực tế kỳ thực tập tại nhiều công ty outsourcing/sản phẩm có hệ nhiều service dùng Kong, Nginx hoặc AWS API Gateway.</p>
 
 <p><strong>Kiến thức nền và bản đồ liên kết trên web:</strong></p>
 <table>
@@ -1165,7 +1165,7 @@ try {
   <li><strong>Biến thể 2 — Cổng đặt vé sự kiện / đặt phòng homestay:</strong> tách Catalog, Booking và Payment giả lập, kiểm JWT ở cổng và triển khai canary cho bản tìm kiếm v2.</li>
   <li><strong>Biến thể 3 — Cổng BFF cho nền tảng học trực tuyến (Web + Mobile):</strong> tách đường web/mobile, bật CORS riêng cho web, cache bài học công khai và gắn correlation ID.</li>
   <li><strong>Biến thể 4 — Cổng thương mại điện tử mini:</strong> ba service Product, Cart, Order có giới hạn kích thước request, hạn mức từng đối tác và khoá chặt mạng nội bộ.</li>
-  <li><strong>Biến thể 5 — Ô tự chọn của riêng bạn:</strong> lấy chính hệ thống 2–3 service bạn đang làm cho SWP391, dự án cá nhân hoặc chuẩn bị OJT để gắn từng mốc của khoá học vào.</li>
+  <li><strong>Biến thể 5 — Ô tự chọn của riêng bạn:</strong> lấy chính hệ thống 2–3 service bạn đang làm cho đồ án nhóm, dự án cá nhân hoặc chuẩn bị thực tập để gắn từng mốc của khoá học vào.</li>
 </ul>
 <div class="callout ok"><p><strong>Việc làm ngay hôm nay:</strong> hãy chọn và <strong>đăng ký đề tài dự án cuối khoá của bạn</strong> (ghi rõ tên đề tài và 2–3 service phía sau) trước khi sang bài kế tiếp, để tới Chương 9 bạn có một kho mã gateway chuẩn production bỏ thẳng vào CV.</p></div>
 
@@ -1181,7 +1181,7 @@ try {
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <ol>
-  <li><strong>[Intern / Fresher — OJT] "API Gateway khác gì Reverse Proxy và Load Balancer? Khi nào bạn sẽ KHÔNG dùng API Gateway?"</strong>
+  <li><strong>[Intern / Fresher — thực tập] "API Gateway khác gì Reverse Proxy và Load Balancer? Khi nào bạn sẽ KHÔNG dùng API Gateway?"</strong>
     <br /><em>Câu trả lời mẫu:</em> Reverse proxy chuyển tiếp HTTP và giấu máy chủ nội bộ; load balancer chia tải giữa nhiều bản sao giống nhau của cùng một service; còn API Gateway là reverse proxy cộng thêm việc của tầng API (chia đường sang nhiều service khác nhau, xác thực, giới hạn lượt gọi, cache, CORS, đo đạc). Em sẽ KHÔNG lắp gateway riêng nếu hệ thống chỉ là một monolith nhỏ gọn — lúc đó Nginx thuần cộng middleware trong app nhẹ, nhanh và ít chỗ hỏng hơn.
     <br /><em>Câu hỏi đào sâu "vì sao":</em> "Nếu một trang như cuongthai.com đang có một backend Express chạy sau Nginx, dấu hiệu cụ thể nào cho thấy đã tới lúc cần chuyển sang Kong?"
     <br /><em>Lỗi trả lời hay gặp:</em> Khẳng định "hệ thống hiện đại nào cũng bắt buộc có API Gateway" mà không cân nhắc chi phí vận hành và độ trễ cộng thêm.</li>
@@ -1320,7 +1320,7 @@ try {
 <div class="pitfall co-tieu-de"><p><strong>Trap — "Resume-Driven Development": putting Kong in front of a single CRUD monolith just to list it on a CV.</strong> In an internship or junior backend interview, the moment you put Kong on your diagram, the interviewer will ask: <em>"Why did you add Kong for one Node.js server?"</em> Saying "because big tech uses it" loses points. Saying "for a single monolith I stayed with plain Nginx, and I introduced Kong when we split into Node.js + Spring Boot services with per-consumer quotas" immediately signals real engineering maturity.</p></div>
 
 <h3>Five real-world systems you will build across this course</h3>
-<p>Instead of reading abstract definitions, every chapter of this course builds toward five concrete, interview-ready scenarios you will recognize immediately in OJT projects, SWP391 capstones and production teams:</p>
+<p>Instead of reading abstract definitions, every chapter of this course builds toward five concrete, interview-ready scenarios you will recognize immediately in internship projects, team capstones and production teams:</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Polyglot front door (Ch 1–2)</span><span class="lz-v"><strong>One Kong gateway in front of a Node.js service and a Spring Boot service, validating JWTs at the gateway.</strong> Clients call one domain; Kong verifies the JWT signature once (and checks expiration once you set <code>config.claims_to_verify: [exp]</code>, since the <code>jwt</code> plugin does not verify <code>exp</code> by default), strips spoofed custom identity headers such as <code>X-User-Id</code> using <code>request-transformer</code> or <code>pre-function</code>, and forwards clean identity to both stacks (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-1-4-lab-1">Lab 1.4</a> &amp; <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a>).</span></div>
@@ -1989,7 +1989,7 @@ curl -i -H "x-api-key: &#36;KEY_WRONG" http://127.0.0.1:8000/api/v1/quote</code>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "Resume-Driven Development" (làm theo CV): gắn Kong đứng trước một monolith CRUD nhỏ chỉ để ghi thêm dòng vào CV.</strong> Trong buổi phỏng vấn thực tập hay fresher, hễ bạn vẽ Kong lên sơ đồ, người hỏi sẽ hỏi ngay: <em>"Dự án của em chỉ có một server Node.js, em thêm Kong để làm gì?"</em> Trả lời "tại công ty lớn hay dùng" sẽ bị trừ điểm vì thiếu tư duy đánh đổi. Ngược lại, nói rõ "với 1 monolith em dùng Nginx thuần, em chỉ đưa Kong vào khi tách sang Node.js + Spring Boot và cần chia gói hạn mức" lại ghi điểm rất mạnh.</p></div>
 
 <h3>Năm bài toán thực chiến bạn sẽ tự tay dựng suốt khoá</h3>
-<p>Khoá học không dạy lý thuyết treo lơ lửng. Từ Chương 1 tới Chương 9, mọi bài lab đều xoay quanh năm bài toán có thật mà bạn rất dễ gặp trong đồ án SWP391, kỳ OJT ở công ty outsourcing hay vòng phỏng vấn System Design:</p>
+<p>Khoá học không dạy lý thuyết treo lơ lửng. Từ Chương 1 tới Chương 9, mọi bài lab đều xoay quanh năm bài toán có thật mà bạn rất dễ gặp trong đồ án nhóm, kỳ thực tập ở công ty outsourcing hay vòng phỏng vấn System Design:</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">1. Một cổng, hai ngôn ngữ (Ch 1–2)</span><span class="lz-v"><strong>Một gateway Kong đứng trước service Node.js và service Spring Boot, kiểm JWT ngay ở gateway.</strong> Client chỉ gọi một địa chỉ; Kong kiểm chữ ký JWT một lần ở cửa (và kiểm hạn token khi bạn bật <code>config.claims_to_verify: [exp]</code>, vì mặc định plugin <code>jwt</code> không tự kiểm <code>exp</code>), xoá các header danh tính tự đặt như <code>X-User-Id</code> bằng <code>request-transformer</code> hoặc <code>pre-function</code> rồi chuyển danh tính sạch xuống cả hai service (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-1-4-lab-1">Lab 1.4</a> &amp; <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a>).</span></div>
@@ -2668,7 +2668,7 @@ curl -i -H "x-api-key: &#36;KEY_WRONG" http://127.0.0.1:8000/api/v1/quote</code>
   </tbody>
 </table>
 
-<p><strong>What if you mix up their roles?</strong> Suppose your SWP391 team routes every internal call from <code>bookings-service</code> to <code>rooms-service</code> back out through the public API Gateway ("hairpin routing"). Now internal calls waste external rate-limit quotas, add extra network hops, and break whenever public auth rules change. Conversely, suppose a team tries to use a Service Mesh alone as its public API front door: a mesh has no built-in concept of API consumers, per-partner API keys, or commercial Free/Pro quota plans. Each layer exists because the other three solve a different problem.</p>
+<p><strong>What if you mix up their roles?</strong> Suppose your project team routes every internal call from <code>bookings-service</code> to <code>rooms-service</code> back out through the public API Gateway ("hairpin routing"). Now internal calls waste external rate-limit quotas, add extra network hops, and break whenever public auth rules change. Conversely, suppose a team tries to use a Service Mesh alone as its public API front door: a mesh has no built-in concept of API consumers, per-partner API keys, or commercial Free/Pro quota plans. Each layer exists because the other three solve a different problem.</p>
 
 <h3>How far can plain Nginx go — and where does an API Gateway take over?</h3>
 <p>A common question from students who just finished the <a href="/courses/nginx">Nginx course</a> is: <em>"Nginx already has <code>proxy_pass</code>, <code>upstream</code> load balancing, TLS, gzip, and <code>limit_req</code>. Why would anyone ever install Kong?"</em> The honest answer is: <strong>plain Nginx takes you much farther than most blog posts admit — right up until you start managing API consumers as first-class objects.</strong></p>
@@ -3063,7 +3063,7 @@ try {
 
 <div class="callout warn"><p><strong>Important clarification on Lines 7–8 — this demo does NOT run real mTLS:</strong> in the Node.js script above, <code>x-mesh-spiffe</code> is just a plain HTTP header that anyone could forge by hand (in fact, Line 8 literally types that header manually!). It only stands in as a placeholder to show the retry and authorization flow without generating X.509 certificates. In a <strong>real Service Mesh</strong> (Istio / Linkerd), two distinct mechanisms make this secure: (1) the proxy extracts the caller&#39;s SPIFFE identity from a short-lived cryptographic certificate during the <strong>mutual TLS (mTLS) handshake</strong> — it never trusts a client-sent HTTP header; and (2) mTLS alone only proves identity — actually blocking an unauthorized pod with <strong><code>403 Forbidden</code></strong> requires declaring an explicit <strong>authorization policy</strong> (such as an Istio <code>AuthorizationPolicy</code>) allowing only <code>bookings</code> to call <code>rooms</code>.</p></div>
 
-<p><strong>Demo 2 — Shared NAT IP limits and a misconfigured <code>X-Forwarded-For</code> proxy vs API Gateway:</strong> picture a realistic FPTU campus or corporate office where <code>partner-free</code> and paying customer <code>partner-pro</code> both egress through the exact same NAT IP <code>203.0.113.10</code>. Run <code>chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</code> to see two separate issues side by side: (1) why flat per-IP throttling punishes paying users behind shared NAT, and (2) what happens when a proxy is <strong>misconfigured</strong> to blindly trust <code>X-Forwarded-For</code> from every client (like setting <code>set_real_ip_from 0.0.0.0/0; real_ip_header X-Forwarded-For;</code> in Nginx):</p>
+<p><strong>Demo 2 — Shared NAT IP limits and a misconfigured <code>X-Forwarded-For</code> proxy vs API Gateway:</strong> picture a realistic university campus or corporate office where <code>partner-free</code> and paying customer <code>partner-pro</code> both egress through the exact same NAT IP <code>203.0.113.10</code>. Run <code>chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</code> to see two separate issues side by side: (1) why flat per-IP throttling punishes paying users behind shared NAT, and (2) what happens when a proxy is <strong>misconfigured</strong> to blindly trust <code>X-Forwarded-For</code> from every client (like setting <code>set_real_ip_from 0.0.0.0/0; real_ip_header X-Forwarded-For;</code> in Nginx):</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</span>
 <span class="tok-comment">// Run with Node 22+: node chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</span>
@@ -3450,7 +3450,7 @@ curl -i -H "apikey: &#36;KEY_PRO_99" http://127.0.0.1:8000/api/rooms/list</code>
   </tbody>
 </table>
 
-<p><strong>Nếu dùng nhầm vai thì sao?</strong> Giả sử nhóm đồ án SWP391 cho service <code>bookings</code> gọi sang <code>rooms</code> bằng cách đi vòng ngược ra ngoài rồi chui lại vào API Gateway công khai (gọi là <em>hairpin routing — đi vòng kẹp tóc</em>). Khi đó gọi nội bộ lại đốt mất hạn mức của khách ngoài, tốn thêm chặng mạng, và cứ sửa luật xác thực công khai là gãy luôn giao tiếp nội bộ. Ngược lại, nếu cố dùng Service Mesh thay cho API Gateway ở cửa ngoài: lưới dịch vụ không có sẵn khái niệm đối tượng consumer, cấp/thu hồi API key theo đối tác hay gói hạn mức Free/Pro. Mỗi tầng tồn tại vì ba tầng kia giải một bài toán khác.</p>
+<p><strong>Nếu dùng nhầm vai thì sao?</strong> Giả sử nhóm đồ án cho service <code>bookings</code> gọi sang <code>rooms</code> bằng cách đi vòng ngược ra ngoài rồi chui lại vào API Gateway công khai (gọi là <em>hairpin routing — đi vòng kẹp tóc</em>). Khi đó gọi nội bộ lại đốt mất hạn mức của khách ngoài, tốn thêm chặng mạng, và cứ sửa luật xác thực công khai là gãy luôn giao tiếp nội bộ. Ngược lại, nếu cố dùng Service Mesh thay cho API Gateway ở cửa ngoài: lưới dịch vụ không có sẵn khái niệm đối tượng consumer, cấp/thu hồi API key theo đối tác hay gói hạn mức Free/Pro. Mỗi tầng tồn tại vì ba tầng kia giải một bài toán khác.</p>
 
 <h3>Nginx làm được tới đâu — và ranh giới chuyển sang API Gateway</h3>
 <p>Nhiều bạn học xong khoá <a href="/courses/nginx">Nginx</a> sẽ thắc mắc rất đúng: <em>"Nginx đã có <code>proxy_pass</code>, có khối <code>upstream</code> cân bằng tải, có HTTPS, có nén gzip, lại có cả <code>limit_req</code> chặn lượt gọi — thế thì cần gì tới Kong?"</em> Câu trả lời thành thật là: <strong>Nginx thuần đi được xa hơn nhiều so với lời đồn — cho tới đúng ngày bạn phải quản lý khách dùng API (consumer) như một đối tượng có danh tính và gói cước riêng.</strong></p>
@@ -3555,7 +3555,7 @@ spec:
   <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Inbound Sidecar cạnh rooms-service (Data Plane — Mặt phẳng dữ liệu)</div><div class="lz-nsub">Soi chứng chỉ mTLS của bên gọi theo luật cho phép (Pod lạ gọi thẳng bị chặn <code>403</code>), ghi chỉ số, rồi mới giao request sạch cho <code>rooms-service</code>.</div></div></div>
 </div>
 
-<p><strong>Vì sao Service Mesh KHÔNG thay được API Gateway — và khi nào nên tránh xa nó:</strong> Istio và Linkerd rất mạnh ở giao tiếp Đông–Tây giữa các service trong nhà, nhưng chúng không sinh ra để quản lý đối tượng consumer bên ngoài, cấp/thu hồi API key theo đối tác, gói hạn mức Free–Pro hay gộp dữ liệu BFF. Ở các tập đoàn lớn, <strong>API Gateway đứng giữ cửa Bắc–Nam bên ngoài rồi bàn giao request vào Service Mesh bên trong</strong>. Quan trọng không kém: <strong>ĐỪNG bao giờ cài Istio hay Linkerd cho đồ án sinh viên SWP391 hay một VPS nhỏ có 2–5 service.</strong> Cứ mỗi Pod lại mọc thêm một container proxy ăn CPU và RAM, lỗi chứng chỉ/chính sách cực kỳ khó gỡ, và cả đội sẽ mất hàng tuần vật lộn với YAML thay vì làm tính năng. Góc nhìn kiến trúc sâu hơn về service mesh bạn sẽ học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-10-2-gateway-bff">Kiến trúc Phần mềm 10.2</a> và các mẫu chống sập dây chuyền ở <a href="/courses/distributed-systems">Hệ thống Phân tán</a>.</p>
+<p><strong>Vì sao Service Mesh KHÔNG thay được API Gateway — và khi nào nên tránh xa nó:</strong> Istio và Linkerd rất mạnh ở giao tiếp Đông–Tây giữa các service trong nhà, nhưng chúng không sinh ra để quản lý đối tượng consumer bên ngoài, cấp/thu hồi API key theo đối tác, gói hạn mức Free–Pro hay gộp dữ liệu BFF. Ở các tập đoàn lớn, <strong>API Gateway đứng giữ cửa Bắc–Nam bên ngoài rồi bàn giao request vào Service Mesh bên trong</strong>. Quan trọng không kém: <strong>ĐỪNG bao giờ cài Istio hay Linkerd cho đồ án sinh viên hay một VPS nhỏ có 2–5 service.</strong> Cứ mỗi Pod lại mọc thêm một container proxy ăn CPU và RAM, lỗi chứng chỉ/chính sách cực kỳ khó gỡ, và cả đội sẽ mất hàng tuần vật lộn với YAML thay vì làm tính năng. Góc nhìn kiến trúc sâu hơn về service mesh bạn sẽ học kỹ ở <a href="/courses/software-architecture/learn?lessonSlug=swarch-10-2-gateway-bff">Kiến trúc Phần mềm 10.2</a> và các mẫu chống sập dây chuyền ở <a href="/courses/distributed-systems">Hệ thống Phân tán</a>.</p>
 
 <h3>Chạy thử từng bước: nhìn cả bốn tầng chạy thật — và so proxy thuần với API Gateway</h3>
 <p>Lý thuyết chỉ thật sự dính vào đầu khi bạn nhìn gói HTTP chạy qua từng tầng trên <code>127.0.0.1</code>. Ta giữ ranh giới hai lớp thật rõ: trước hết là <strong>hai script Node.js 22+ chạy thật</strong> cho ra output đã kiểm chứng; sau đó là <strong>bản cấu hình Kong OSS <code>kong:3.9</code> tương đương</strong> (chưa chạy trên máy soạn — để bạn tự chạy bằng Docker trên máy mình).</p>
@@ -3845,7 +3845,7 @@ try {
 
 <div class="callout warn"><p><strong>Nói thẳng về dòng 7–8 — bản demo này KHÔNG có mTLS thật:</strong> trong đoạn Node.js trên, <code>x-mesh-spiffe</code> chỉ là một HTTP header thường ai cũng gõ giả được (chính dòng 8 tự đặt header đó bằng tay!). Nó chỉ đóng vai trò giữ chỗ để minh hoạ luồng retry và kiểm tra quyền mà chưa cần sinh chứng chỉ X.509. Trong một <strong>Service Mesh thật</strong> (Istio / Linkerd), bảo mật dựa trên đúng hai bước tách biệt: (1) proxy lấy danh tính SPIFFE từ <strong>chứng chỉ mật mã trong bắt tay mTLS</strong> do CA của mesh cấp — tuyệt đối không tin header HTTP do client gửi; và (2) bản thân mTLS mới chỉ xác thực <em>ai đang gọi</em>, còn để chặn Pod lạ bằng <strong><code>403 Forbidden</code></strong> bạn phải khai thêm <strong>luật phân quyền</strong> rõ ràng (như <code>AuthorizationPolicy</code> của Istio) chỉ cho phép <code>bookings</code> gọi <code>rooms</code>.</p></div>
 
-<p><strong>Demo 2 — Hạn chế của chặn theo IP sau NAT chung và proxy cấu hình sai tin <code>X-Forwarded-For</code> so với API Gateway:</strong> tưởng tượng tình huống cực quen ở khuôn viên FPTU hay văn phòng công ty: cả khách miễn phí <code>partner-free</code> lẫn khách trả phí <code>partner-pro</code> cùng đi ra Internet qua chung một địa chỉ IP NAT <code>203.0.113.10</code>. Chạy <code>chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</code> để thấy hai vấn đề tách biệt: (1) vì sao giới hạn phẳng theo IP làm vạ lây khách trả phí dùng chung IP NAT, và (2) chuyện gì xảy ra khi một proxy bị <strong>cấu hình sai</strong> để tin header <code>X-Forwarded-For</code> của mọi client (tương đương đặt <code>set_real_ip_from 0.0.0.0/0; real_ip_header X-Forwarded-For;</code> trong Nginx):</p>
+<p><strong>Demo 2 — Hạn chế của chặn theo IP sau NAT chung và proxy cấu hình sai tin <code>X-Forwarded-For</code> so với API Gateway:</strong> tưởng tượng tình huống cực quen ở khuôn viên trường hay văn phòng công ty: cả khách miễn phí <code>partner-free</code> lẫn khách trả phí <code>partner-pro</code> cùng đi ra Internet qua chung một địa chỉ IP NAT <code>203.0.113.10</code>. Chạy <code>chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</code> để thấy hai vấn đề tách biệt: (1) vì sao giới hạn phẳng theo IP làm vạ lây khách trả phí dùng chung IP NAT, và (2) chuyện gì xảy ra khi một proxy bị <strong>cấu hình sai</strong> để tin header <code>X-Forwarded-For</code> của mọi client (tương đương đặt <code>set_real_ip_from 0.0.0.0/0; real_ip_header X-Forwarded-For;</code> trong Nginx):</p>
 
 <pre><code class="language-javascript"><span class="tok-comment">// chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</span>
 <span class="tok-comment">// Chay voi Node 22+: node chay/api-gateway-0-1-so-sanh/02-nginx-limit-vs-gateway.mjs</span>
@@ -7039,7 +7039,7 @@ curl -i -X POST http://127.0.0.1:8001/routes -d "name=rogue" -d "paths[]=/rogue"
 <h3>🛠 Project Milestone 0 — Initialize the front door for your ongoing project</h3>
 <p>Now apply everything from Section 0 to the <strong>ongoing course project track</strong> you registered in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-8-bat-dau-tai-day">Lesson 0.8</a>. Every chapter from Chapter 1 to Chapter 8 will build directly on this repository until you assemble the full production gateway in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-9-2-capstone">Capstone 9.2</a>.</p>
 
-<p class="note-ct"><strong>Important note for LabFlow AI / your own project:</strong> for <strong>LabFlow Front Door</strong> (your LabFlow AI gateway with Node.js Lab Rooms + Spring Boot Bookings + Notifications), this milestone deliberately gives you the requirements, folder structure, acceptance checklist and hints — NOT a pre-written solution — so you own every architectural choice and can defend it in an OJT or backend interview.</p>
+<p class="note-ct"><strong>Important note for LabFlow AI / your own project:</strong> for <strong>LabFlow Front Door</strong> (your LabFlow AI gateway with Node.js Lab Rooms + Spring Boot Bookings + Notifications), this milestone deliberately gives you the requirements, folder structure, acceptance checklist and hints — NOT a pre-written solution — so you own every architectural choice and can defend it in an internship or backend interview.</p>
 
 <table>
   <thead>
@@ -7051,7 +7051,7 @@ curl -i -X POST http://127.0.0.1:8001/routes -d "name=rogue" -d "paths[]=/rogue"
     <tr><td><strong>Variant 2 — Event Ticketing / Homestay</strong></td><td>ADR justifying one front door for Catalog, Reservation and Payment-stub; DB-less Compose + locked Admin API + 2 initial route prefixes + smoke-test.</td></tr>
     <tr><td><strong>Variant 3 — Study Platform BFF (Web + Mobile)</strong></td><td>ADR explaining why separate Web/Mobile consumers justify gateway + future BFF; DB-less Compose + <code>/api/courses</code> &amp; <code>/api/progress</code> stubs + smoke-test.</td></tr>
     <tr><td><strong>Variant 4 — Mini E-Commerce Gateway</strong></td><td>ADR covering Product, Cart and Order services with no public backend ports; DB-less Compose + 2 route prefixes + direct-bypass check.</td></tr>
-    <tr><td><strong>Variant 5 — Self-chosen (SWP391 / personal)</strong></td><td>Same 4 deliverables mapped onto your own 2–3 backend services (note in <code>README.md</code> if any requirement needs adaptation).</td></tr>
+    <tr><td><strong>Variant 5 — Self-chosen (team / personal project)</strong></td><td>Same 4 deliverables mapped onto your own 2–3 backend services (note in <code>README.md</code> if any requirement needs adaptation).</td></tr>
   </tbody>
 </table>
 
@@ -7143,8 +7143,8 @@ curl -i -X POST http://127.0.0.1:8001/routes -d "name=rogue" -d "paths[]=/rogue"
 <div class="callout ok"><p>↪ Đã học ở các khoá nền: công bố cổng &amp; mạng máy chủ Docker (<a href="/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong">Docker 8.2</a>, <a href="/courses/docker/learn?lessonSlug=dk-8-4-toi-may-chu">Docker 8.4</a>), quy tắc <code>proxy_pass</code> của Nginx (<a href="/courses/nginx/learn?lessonSlug=nginx-3-1-proxy-pass">Nginx 3.1</a>) và chuẩn header rate limit (<a href="/courses/api-design/learn?lessonSlug=api-5-3-rate-limit">API Design 5.3</a>).</p></div>
 <p><strong>Tổng hợp toàn bộ Chương 0 của khoá này:</strong> bài lab gom trọn bốn bài dạy phía trước — hình ảnh quầy lễ tân &amp; 4 biến thể dự án (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-8-bat-dau-tai-day">0.8</a>), khi nào cần gateway và khi nào thừa với monolith (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-9-bat-dau-khi-nao-can">0.9</a>), phân biệt Reverse Proxy / Load Balancer / API Gateway / Service Mesh (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-1-so-sanh">0.1</a>), và chạy Kong 3.9 DB-less vs Postgres &amp; khoá Admin API (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-2-cai-dat">0.2</a>) — vào một bài thực hành liền mạch, không giảng lại lý thuyết nền.</p>
 
-<h3>Bối cảnh &amp; nhiệm vụ thực tế (ticket OJT đầu tiên)</h3>
-<p>Hãy đặt mình vào tuần đầu tiên đi thực tập OJT ở đội backend. Một thành viên trước đó vừa dựng vội bản mẫu cổng vào cho hệ thống hai service trong khuôn viên trường — <strong>Cổng mượn tủ &amp; thiết bị (Campus Locker &amp; Equipment Hub)</strong> gồm service kho thiết bị (Node.js) và service đặt tủ đồ (giả lập Spring Boot) — rồi nghỉ ôn thi. Cánh cổng ấy lúc này giống hệt một nhân viên lễ tân mới vào làm nhưng quên sạch năm nội quy cốt lõi: chỉ sai số phòng nên khách lạc, không hỏi thẻ ra vào, mở cửa xoay cho một người chạy qua 100 lượt/phút, tin sái cổ cái tên ai đó tự viết bằng bút lông lên thẻ giả, và để luôn tủ chìa khoá tổng mở toang ngay sảnh.</p>
+<h3>Bối cảnh &amp; nhiệm vụ thực tế (ticket thực tập đầu tiên)</h3>
+<p>Hãy đặt mình vào tuần đầu tiên đi thực tập ở đội backend. Một thành viên trước đó vừa dựng vội bản mẫu cổng vào cho hệ thống hai service trong khuôn viên trường — <strong>Cổng mượn tủ &amp; thiết bị (Campus Locker &amp; Equipment Hub)</strong> gồm service kho thiết bị (Node.js) và service đặt tủ đồ (giả lập Spring Boot) — rồi nghỉ ôn thi. Cánh cổng ấy lúc này giống hệt một nhân viên lễ tân mới vào làm nhưng quên sạch năm nội quy cốt lõi: chỉ sai số phòng nên khách lạc, không hỏi thẻ ra vào, mở cửa xoay cho một người chạy qua 100 lượt/phút, tin sái cổ cái tên ai đó tự viết bằng bút lông lên thẻ giả, và để luôn tủ chìa khoá tổng mở toang ngay sảnh.</p>
 <p>Anh lead giao cho bạn ticket <strong>GW-001</strong>: <em>"Không được đẩy cổng này lên staging cho tới khi bộ kiểm tự động 10 điểm xanh trọn vẹn, kèm tệp Docker Compose Kong 3.9 DB-less sẵn sàng đưa vào Git review và tài liệu giải thích vì sao hệ thống này thật sự cần API Gateway."</em></p>
 
 <div class="note-ct"><strong>Vì sao ticket này bám sát sự cố thật (từ cuongthai.com &amp; Meta):</strong> trên chính <code>cuongthai.com</code> (Cloudflare → nginx → Docker Compose trên một VPS 6 GB RAM), hai sự cố thật đã cho thấy giá trị của chốt kiểm tự động sau mỗi lần thay đổi: ngày 02/07/2026 một bản build dựng dở không gắn route <code>/api/v1/gifs</code> lên production gây lỗi <code>404</code> (từ đó sinh ra cửa kiểm smoke-test GET bắt buộc), và ngày 18/08/2026 dựng nhầm Dockerfile Alpine/musl cho engine Prisma bản glibc khiến API trả <code>502</code> suốt khoảng bảy phút. Ở quy mô toàn cầu, sự cố Meta ngày 04/10/2021 cũng cho thấy một thay đổi cấu hình mạng sai lọt qua công cụ kiểm tự động có thể kéo sập cả hệ thống. Mười phép kiểm hôm nay chính là lá chắn chặn đứng đúng những kiểu hỏng đó.</div>
@@ -8063,7 +8063,7 @@ curl -i -X POST http://127.0.0.1:8001/routes -d "name=rogue" -d "paths[]=/rogue"
 <h3>🛠 Mốc dự án 0 — Khởi tạo cổng vào cho đề tài xuyên suốt</h3>
 <p>Bây giờ hãy mang trọn bộ kiến thức Chương 0 lắp vào <strong>đề tài dự án xuyên suốt</strong> bạn đã đăng ký ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-0-8-bat-dau-tai-day">Bài 0.8</a>. Từ Chương 1 tới Chương 8, mỗi mốc sẽ lắp thêm một lớp năng lực vào đúng kho mã này cho tới <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-9-2-capstone">Dự án cuối 9.2</a>.</p>
 
-<p class="note-ct"><strong>Lưu ý riêng cho dự án LabFlow AI của bạn:</strong> với đề tài <strong>Cổng vào LabFlow</strong> (gateway đứng trước service phòng lab Node.js + service đặt lịch Spring Boot + service thông báo), Mốc 0 cố tình chỉ nêu yêu cầu, cấu trúc thư mục, tiêu chí đạt và gợi ý thiết kế — KHÔNG viết sẵn lời giải trọn gói — để từng quyết định kiến trúc thật sự là của bạn và bạn bảo vệ được trong buổi phỏng vấn OJT/backend.</p>
+<p class="note-ct"><strong>Lưu ý riêng cho dự án LabFlow AI của bạn:</strong> với đề tài <strong>Cổng vào LabFlow</strong> (gateway đứng trước service phòng lab Node.js + service đặt lịch Spring Boot + service thông báo), Mốc 0 cố tình chỉ nêu yêu cầu, cấu trúc thư mục, tiêu chí đạt và gợi ý thiết kế — KHÔNG viết sẵn lời giải trọn gói — để từng quyết định kiến trúc thật sự là của bạn và bạn bảo vệ được trong buổi phỏng vấn thực tập/backend.</p>
 
 <table>
   <thead>
@@ -8075,7 +8075,7 @@ curl -i -X POST http://127.0.0.1:8001/routes -d "name=rogue" -d "paths[]=/rogue"
     <tr><td><strong>Biến thể 2 — Đặt vé sự kiện / homestay</strong></td><td>ADR lý giải một cửa vào cho Catalog, Booking và Payment giả lập; Compose DB-less khoá Admin API + 2 tiền tố route đầu tiên + smoke-test.</td></tr>
     <tr><td><strong>Biến thể 3 — Cổng BFF nền tảng học trực tuyến</strong></td><td>ADR nêu lý do tách lưu lượng Web/Mobile cần gateway và BFF về sau; Compose DB-less + 2 route giả lập <code>/api/courses</code>, <code>/api/progress</code> + smoke-test.</td></tr>
     <tr><td><strong>Biến thể 4 — Cổng thương mại điện tử mini</strong></td><td>ADR cho 3 service Product, Cart, Order không mở cổng công khai; Compose DB-less + 2 tiền tố route + phép thử khoá cửa sau.</td></tr>
-    <tr><td><strong>Biến thể 5 — Đề tài tự chọn (SWP391 / cá nhân)</strong></td><td>Áp đúng 4 đầu ra tương đương lên 2–3 service backend của riêng bạn (nếu mục nào cần điều chỉnh thì ghi rõ trong <code>README.md</code>).</td></tr>
+    <tr><td><strong>Biến thể 5 — Đề tài tự chọn (đồ án / cá nhân)</strong></td><td>Áp đúng 4 đầu ra tương đương lên 2–3 service backend của riêng bạn (nếu mục nào cần điều chỉnh thì ghi rõ trong <code>README.md</code>).</td></tr>
   </tbody>
 </table>
 

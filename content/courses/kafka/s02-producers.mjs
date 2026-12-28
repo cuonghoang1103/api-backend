@@ -980,7 +980,7 @@ main()
 
 <p><strong>Real-world production proof (with official source):</strong> On July 19, 2022, Cloudflare published <em>"Using Apache Kafka to process 1 trillion inter-service messages"</em> (official Cloudflare blog), describing how they have operated Apache Kafka in production since 2014 across 14 clusters and roughly 330 nodes in multiple data centers. A key architectural rule on their "Messagebus" cluster is <strong>strictly one Protobuf message type per topic</strong>, paired with an internal wrapper client library — eliminating the exact Serializer/Deserializer mismatch and schema drift we simulated in Demo 1. (We will dive into Protobuf/Avro and Schema Registry in <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">Lesson 5.3</a>.)</p>
 
-<p><strong>Real operational lesson from cuongthai.com (10/10/2026):</strong> Running dev/test code on a laptop with production Cloudflare R2 keys left 98 test files on the production bucket and sent real automated report emails to fake addresses. The exact same mistake happens with Kafka producers when a developer accidentally puts production <code>bootstrap.servers</code> in a local <code>.env</code>: one local test loop can flood production topics and trigger real downstream emails or charges! Always isolate dev/staging/prod broker addresses, use environment-prefixed topics or separate clusters, and enforce ACLs.</p>
+<p><strong>A common real-world lesson:</strong> Running dev/test code on a laptop with production Cloudflare R2 keys left test files on the production bucket and sent real automated report emails to fake addresses. The exact same mistake happens with Kafka producers when a developer accidentally puts production <code>bootstrap.servers</code> in a local <code>.env</code>: one local test loop can flood production topics and trigger real downstream emails or charges! Always isolate dev/staging/prod broker addresses, use environment-prefixed topics or separate clusters, and enforce ACLs.</p>
 
 <div class="callout danger"><p><strong>Attacker &amp; failure angle (hypothetical scenarios — not attributed to any named company):</strong> How can an attacker or careless client abuse a Kafka producer?</p>
 <ol>
@@ -1900,7 +1900,7 @@ public class LabFlowJavaProducer {
 <p>Khi chạy đoạn mã này vào broker Kafka 4.4.0 trên máy bạn, đối tượng <code>RecordMetadata</code> sẽ trả về chính xác các trường <code>topic</code>, <code>partition</code>, <code>offset</code> được cấp phát và <code>timestamp</code>; bạn có thể kiểm tra ngay bằng <code>kafka-console-consumer.sh</code> hoặc Kafka UI ở Bài 0.2. (Trong ứng dụng Spring Boot, bạn sẽ bọc phần này gọn gàng bằng <code>KafkaTemplate</code> và <code>CompletableFuture</code> ở <a href="/courses/kafka/learn?lessonSlug=kafka-6-1-spring-kafka">Bài 6.1</a>; nếu muốn ôn lại cách ghép chuỗi <code>CompletableFuture</code>, đọc thêm <a href="/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-3-completablefuture">Java Core 9.3</a>.)</p>
 
 <h3>6. Producer đầu tiên bằng Node.js — mã <code>KafkaJS</code> thật và điểm khác biệt cốt lõi so với Java</h3>
-<p>Vì chuyên ngành hẹp của bạn là Node.js (Express + TypeScript), hãy nắm thật chắc một khác biệt kiến trúc tinh tế giữa <code>KafkaProducer</code> của Java và <code>KafkaJS</code> (<code>kafka.js.org</code>) của Node.js:</p>
+<p>Nếu bạn theo hướng Node.js (Express + TypeScript), hãy nắm thật chắc một khác biệt kiến trúc tinh tế giữa <code>KafkaProducer</code> của Java và <code>KafkaJS</code> (<code>kafka.js.org</code>) của Node.js:</p>
 <ul>
   <li><strong>Java <code>KafkaProducer</code></strong> sở hữu một <strong>luồng nền Sender + bộ đệm RecordAccumulator</strong> chạy độc lập. Ngay cả khi bạn gọi <code>send(mộtBảnGhi, callback)</code> 100 lần trong vòng lặp, Java vẫn tự động gom lô theo từng partition ở phía sau.</li>
   <li><strong>Node.js <code>KafkaJS</code></strong> viết bằng JavaScript thuần chạy trên Event Loop đơn luồng của Node — nó <strong>không</strong> có luồng nền tự động gom nhiều lời gọi <code>send()</code> rời rạc theo <code>linger.ms</code>. Nếu bạn viết <code>await producer.send({ topic, messages: [mộtTin] })</code> 30 lần trong vòng <code>for</code>, chương trình sẽ bắn ra đúng <strong>30 lượt mạng nối tiếp nhau</strong>! Muốn gom lô hiệu quả trong KafkaJS, bạn phải truyền <strong>một mảng nhiều tin</strong> vào cùng một lệnh <code>producer.send({ topic, messages: [...] })</code> (hoặc <code>producer.sendBatch(...)</code> khi gửi nhiều topic).</li>
@@ -2049,7 +2049,7 @@ main()
 
 <p><strong>Bằng chứng vận hành thực tế (có nguồn chính thống):</strong> Ngày 19/07/2022, Cloudflare công bố bài viết kỹ thuật <em>"Using Apache Kafka to process 1 trillion inter-service messages"</em> (blog chính thức của Cloudflare), chia sẻ quá trình vận hành Kafka trên production từ năm 2014 qua 14 cụm riêng và khoảng 330 node ở nhiều trung tâm dữ liệu. Một nguyên tắc sắt đá trên cụm "Messagebus" của họ là <strong>quy định chặt đúng MỘT kiểu thông điệp Protobuf cho mỗi topic</strong>, đi kèm một thư viện bọc client nội bộ — loại bỏ tận gốc lỗi lệch Serializer/Deserializer và trôi schema mà ta vừa mô phỏng ở Demo 1. (Ta sẽ học sâu Protobuf/Avro và Schema Registry ở <a href="/courses/kafka/learn?lessonSlug=kafka-5-3-schema">Bài 5.3</a>.)</p>
 
-<p><strong>Bài học thật từ cuongthai.com (10/10/2026):</strong> Chạy mã dev/test trên máy cá nhân nhưng lại gắn nhầm khoá Cloudflare R2 của production từng làm 98 tệp rác lọt vào bucket thật và gửi hàng loạt email báo cáo thật ra ngoài. Đúng sai lầm đó xảy ra với Kafka Producer khi lập trình viên vô tình dán <code>bootstrap.servers</code> của production vào tệp <code>.env</code> máy cá nhân: chỉ một vòng lặp test ở máy nhà đủ bơm ngập sự kiện giả vào topic thật, kéo theo consumer thật gửi email hoặc tính tiền thật! Luôn tách biệt địa chỉ cụm dev/staging/prod, đặt tiền tố môi trường hoặc dùng cụm riêng, và siết quyền ACL.</p>
+<p><strong>Bài học hay gặp ngoài đời:</strong> Chạy mã dev/test trên máy cá nhân nhưng lại gắn nhầm khoá Cloudflare R2 của production từng làm tệp rác lọt vào bucket thật và gửi hàng loạt email báo cáo thật ra ngoài. Đúng sai lầm đó xảy ra với Kafka Producer khi lập trình viên vô tình dán <code>bootstrap.servers</code> của production vào tệp <code>.env</code> máy cá nhân: chỉ một vòng lặp test ở một máy build riêng đủ bơm ngập sự kiện giả vào topic thật, kéo theo consumer thật gửi email hoặc tính tiền thật! Luôn tách biệt địa chỉ cụm dev/staging/prod, đặt tiền tố môi trường hoặc dùng cụm riêng, và siết quyền ACL.</p>
 
 <div class="callout danger"><p><strong>Góc kẻ xấu &amp; sự cố an ninh (kịch bản giả định — không gán cho công ty có tên):</strong> Kẻ xấu hoặc một client cẩu thả có thể lợi dụng Kafka Producer như thế nào?</p>
 <ol>
@@ -6572,7 +6572,7 @@ Tải thử nghiệm: 600 bản ghi × 512 B chia đều 3 partition (nhịp 1 b
 
 <h3>3. Batch-level compression — <code>none</code>, <code>lz4</code>, <code>snappy</code>, <code>zstd</code>, <code>gzip</code></h3>
 <p>Think of packing clothes for a trip using vacuum bags. If you put <strong>one single sock</strong> into its own vacuum bag, the plastic bag and valve take almost as much space as the sock — and you waste time sealing 400 tiny bags. Put <strong>50 similar shirts</strong> into one big vacuum bag and you squeeze out almost all the air in a single pass.</p>
-<p>Kafka compresses <strong>at the BATCH level, NEVER one individual record at a time</strong>. That single architectural choice creates a huge multiplier effect between batching and compression: when 50 JSON events sit in one batch, repeated field names (<code>"eventType"</code>, <code>"labflow.room.booking.updated"</code>, <code>"campus":"FPTU-HOLA"</code>, timestamps) collapse to a tiny shared dictionary! Even better, Kafka supports <strong>end-to-end compression</strong>:</p>
+<p>Kafka compresses <strong>at the BATCH level, NEVER one individual record at a time</strong>. That single architectural choice creates a huge multiplier effect between batching and compression: when 50 JSON events sit in one batch, repeated field names (<code>"eventType"</code>, <code>"labflow.room.booking.updated"</code>, <code>"campus":"UNIV-MAIN"</code>, timestamps) collapse to a tiny shared dictionary! Even better, Kafka supports <strong>end-to-end compression</strong>:</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Producer</span><span class="lz-t">Compresses the whole batch</span><span class="lz-d"><code>compression.type</code> (Kafka 4.x default: <code>none</code>) compresses the ready batch once before sending over TCP. Network bandwidth shrinks immediately.</span></div>
@@ -6619,7 +6619,7 @@ function buildEvents(count) {
         eventId: &#96;evt-2026-12-07-&#36;{String(i + 1).padStart(6, '0')}&#96;,
         eventType: 'labflow.room.booking.updated',
         schemaVersion: 2,
-        campus: 'FPTU-HOLA',
+        campus: 'UNIV-MAIN',
         roomId: rooms[i % rooms.length],
         studentCode: &#96;SE18&#36;{String(1000 + (i % 400))}&#96;,
         status: statuses[i % statuses.length],
@@ -7448,7 +7448,7 @@ Tải thử nghiệm: 600 bản ghi × 512 B chia đều 3 partition (nhịp 1 b
 
 <h3>3. Nén theo lô (Batch-level compression) — <code>none</code>, <code>lz4</code>, <code>snappy</code>, <code>zstd</code>, <code>gzip</code></h3>
 <p>Hãy liên tưởng tới việc <strong>hút chân không hành lý</strong>. Nếu bạn bỏ <strong>một chiếc tất lẻ</strong> vào một túi hút chân không riêng, riêng vỏ túi và van khí đã cồng kềnh gần bằng chiếc tất, lại mất công hút 400 cái túi tí hon. Nhưng khi bạn xếp <strong>50 chiếc áo cùng chất liệu</strong> vào chung một túi lớn rồi hút một lần, thể tích xẹp xuống chỉ còn một góc nhỏ.</p>
-<p>Kafka nén dữ liệu ở <strong>cấp độ CẢ LÔ (batch-level), KHÔNG BAO GIỜ nén rời từng bản ghi</strong>. Thiết kế này tạo ra hiệu ứng cộng hưởng cực mạnh giữa gom lô và nén: khi 50 sự kiện JSON nằm chung một lô, mọi tên trường lặp đi lặp lại (<code>"eventType"</code>, <code>"labflow.room.booking.updated"</code>, <code>"campus":"FPTU-HOLA"</code>, phần đầu mốc thời gian) được gom chung vào một bảng từ điển tí hon! Tuyệt vời hơn, Kafka hỗ trợ <strong>nén đầu-cuối (end-to-end compression)</strong>:</p>
+<p>Kafka nén dữ liệu ở <strong>cấp độ CẢ LÔ (batch-level), KHÔNG BAO GIỜ nén rời từng bản ghi</strong>. Thiết kế này tạo ra hiệu ứng cộng hưởng cực mạnh giữa gom lô và nén: khi 50 sự kiện JSON nằm chung một lô, mọi tên trường lặp đi lặp lại (<code>"eventType"</code>, <code>"labflow.room.booking.updated"</code>, <code>"campus":"UNIV-MAIN"</code>, phần đầu mốc thời gian) được gom chung vào một bảng từ điển tí hon! Tuyệt vời hơn, Kafka hỗ trợ <strong>nén đầu-cuối (end-to-end compression)</strong>:</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Producer</span><span class="lz-t">Nén trọn vẹn cả lô</span><span class="lz-d"><code>compression.type</code> (mặc định Kafka 4.x: <code>none</code>) nén lô đã sẵn sàng một lần duy nhất trước khi đẩy qua mạng TCP. Băng thông mạng lập tức giảm sâu.</span></div>
@@ -7495,7 +7495,7 @@ function buildEvents(count) {
         eventId: &#96;evt-2026-12-07-&#36;{String(i + 1).padStart(6, '0')}&#96;,
         eventType: 'labflow.room.booking.updated',
         schemaVersion: 2,
-        campus: 'FPTU-HOLA',
+        campus: 'UNIV-MAIN',
         roomId: rooms[i % rooms.length],
         studentCode: &#96;SE18&#36;{String(1000 + (i % 400))}&#96;,
         status: statuses[i % statuses.length],
@@ -8255,7 +8255,7 @@ function runCheck4() {
     roomCode: &#96;LAB-A30&#36;{(i % 4) + 1}&#96;,
     studentCode: &#96;SE180&#36;{String(100 + (i % 40))}&#96;,
     status: i % 2 === 0 ? 'BOOKING_CREATED' : 'BOOKING_CONFIRMED',
-    campus: 'FPTU-HOA-LAC',
+    campus: 'UNIV-CAMPUS1',
     ts: 1796600000000 + i * 250,
   }));
 
@@ -8535,7 +8535,7 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 
 <h3>6. Production traps, real incidents, and the attacker's perspective</h3>
 
-<div class="pitfall co-tieu-de"><p><strong>Trap — Calling <code>await producer.send()</code> inside a loop (or <code>send().get()</code> in Java) while tuning <code>linger.ms</code> and <code>zstd</code>, OR assuming <code>enable.idempotence=true</code> eliminates duplicates after a pod restart.</strong> Both traps routinely fool developers after Chapter 2. First, awaiting every single record one by one forces 1 record per network batch regardless of <code>batch.size</code> or <code>linger.ms</code> — destroying both throughput and compression ratio (as you will measure live in Stretch Challenge below: <code>84.8%</code> savings collapses to <code>1.9%</code>!). Second, Kafka's idempotent producer receives a brand-new <code>Producer ID (PID)</code> whenever the process restarts or a second API pod handles an HTTP retry; the broker cannot recognize that <code>PID 2002, seq 0</code> is a retry of <code>PID 2001, seq 0</code>. Producer idempotence stops <em>transport-level</em> duplicates inside one producer lifecycle; end-to-end deduplication still requires idempotent consumers and the Transactional Outbox pattern in <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Lesson 4.2</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Lesson 7.3</a> (and end-to-end delivery semantics will be studied in depth in <a href="/courses/distributed-systems/learn?lessonSlug=dist-9-1-giao-nhan">Distributed Systems 9.1</a>).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — Calling <code>await producer.send()</code> inside a loop (or <code>send().get()</code> in Java) while tuning <code>linger.ms</code> and <code>zstd</code>, OR assuming <code>enable.idempotence=true</code> eliminates duplicates after a pod restart.</strong> Both traps routinely fool developers after Chapter 2. First, awaiting every single record one by one forces 1 record per network batch regardless of <code>batch.size</code> or <code>linger.ms</code> — destroying both throughput and compression ratio (as you will measure live in Stretch Challenge below: <code>84.8%</code> savings collapses to <code>2.6%</code>!). Second, Kafka's idempotent producer receives a brand-new <code>Producer ID (PID)</code> whenever the process restarts or a second API pod handles an HTTP retry; the broker cannot recognize that <code>PID 2002, seq 0</code> is a retry of <code>PID 2001, seq 0</code>. Producer idempotence stops <em>transport-level</em> duplicates inside one producer lifecycle; end-to-end deduplication still requires idempotent consumers and the Transactional Outbox pattern in <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Lesson 4.2</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Lesson 7.3</a> (and end-to-end delivery semantics will be studied in depth in <a href="/courses/distributed-systems/learn?lessonSlug=dist-9-1-giao-nhan">Distributed Systems 9.1</a>).</p></div>
 
 <p><strong>Three "what if…?" scenarios to sharpen producer judgment:</strong></p>
 <ul>
@@ -8549,7 +8549,7 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <li><strong>Cloudflare (19/07/2022 &amp; 24/01/2023):</strong> On <a href="https://blog.cloudflare.com/using-apache-kafka-to-process-1-trillion-messages/" target="_blank" rel="noopener">their official engineering blog</a>, Cloudflare documented running Kafka in production since <code>2014</code> across <code>14</code> clusters (~<code>330</code> nodes across multiple data centers), moving over one trillion inter-service messages in eight years while enforcing a strict one-Protobuf-type-per-topic contract on their Messagebus cluster and wrapping client behavior in an internal library. Their follow-up post on <a href="https://blog.cloudflare.com/intelligent-automatic-restarts-for-unhealthy-kafka-consumers/" target="_blank" rel="noopener">24/01/2023</a> explained how traditional Kubernetes liveness checks only verified broker connectivity — leaving wedged/stalled consumers looking "healthy" — so Cloudflare moved to offset/lag-progress health checks (verifying whether committed offsets actually advance) so Kubernetes automatically restarts stuck consumers.</li>
   <li><strong>Google SRE Book — <em>Addressing Cascading Failures</em>:</strong> Documents how uncontrolled retry loops stacked across layers multiply traffic into an already overloaded backend and turn a short blip into a prolonged outage — the exact mechanism behind Check 3's <code>appRetryLoop</code> failure.</li>
   <li><strong>Confluent (2017) &amp; Apache Kafka KIPs:</strong> Kafka <code>0.11</code> (2017) introduced idempotent producers and transactions (<a href="https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/" target="_blank" rel="noopener">Confluent's official architecture post</a>); Kafka <code>3.0</code> (KIP-679) made <code>acks=all</code> + <code>enable.idempotence=true</code> the default; Kafka <code>4.0</code> (KIP-1030) raised default <code>linger.ms</code> from <code>0</code> to <code>5</code> ms so batching helps out of the box.</li>
-  <li><strong><code>cuongthai.com</code> staging-leak incident (10/10/2026):</strong> Running local dev/test scripts with production R2 keys left <code>98</code> test files on the production bucket and sent real report emails — a stark reminder never to point a local test producer at a production Kafka bootstrap address without isolated credentials and ACLs.</li>
+  <li>A common staging-leak incident<strong>:</strong> Running local dev/test scripts with production R2 keys left test files on the production bucket and sent real report emails — a stark reminder never to point a local test producer at a production Kafka bootstrap address without isolated credentials and ACLs.</li>
   <li><strong>Classic producer failures (hypothetical scenarios reproduced in Lab 2):</strong> Lost ACK duplicates, <code>acks=1</code> silent data loss on leader failover, hot-partition lag storms from sentinel keys, and broker CPU spikes from codec mismatch are presented here as <em>hypothetical scenarios</em> reproduced by simulation, not attributed to any named company.</li>
 </ul>
 
@@ -8624,7 +8624,7 @@ const BATCH_CONFIG = {
   topicCompressionType: 'producer',
 };</code></pre>
 
-<p>Real output of running <code>node chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; requires Node &gt;= 22.15 for <code>zstd</code>; exact compressed bytes like <code>3187B</code> may vary slightly by local <code>zlib</code>/<code>zstd</code> version):</p>
+<p>Real output of running <code>node chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; requires Node &gt;= 22.15 for <code>zstd</code>; exact compressed bytes like <code>3188B</code> may vary slightly by local <code>zlib</code>/<code>zstd</code> version):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Lab 2 (Lời giải): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
 
@@ -8635,7 +8635,7 @@ const BATCH_CONFIG = {
 [PASS] Kiểm tra 3 (Bài 2.3 — acks, Retry &amp; Timeout)
        cấu hình hợp lệ=true | mất sau ACK khi Leader sập=0/4 | vượt nghẽn 1500ms=OK (4 lượt) | nhân tải app retry=1x
 [PASS] Kiểm tra 4 (Bài 2.4 — Idempotence, Batch &amp; Nén)
-       trùng=0 | đảo thứ tự=0 | số lô=12 | thô=19200B -&gt; nén(zstd)=3187B (giảm 83.4%) | broker nén lại=0 lô
+       trùng=0 | đảo thứ tự=0 | số lô=12 | thô=19200B -&gt; nén(zstd)=3188B (giảm 83.4%) | broker nén lại=0 lô
 
 TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</div>
 
@@ -8827,7 +8827,7 @@ class LabFlowBookingProducer {
       throw new Error(&#96;SerializationException: key sai chuẩn "&#36;{bookingId}" (phải dạng BK-NNN)&#96;);
     }
     const partition = toyHash(bookingId) % PARTITIONS;
-    const valueJson = JSON.stringify({ bookingId, roomCode, studentCode, step, campus: 'FPTU-HOA-LAC', schemaVersion: 1 });
+    const valueJson = JSON.stringify({ bookingId, roomCode, studentCode, step, campus: 'UNIV-CAMPUS1', schemaVersion: 1 });
     const sz = Buffer.byteLength(valueJson, 'utf8');
     if (this.queueBytes[partition] + sz &gt; this.batchSize &amp;&amp; this.queues[partition].length &gt; 0) {
       this.flushPartition(partition);
@@ -8905,7 +8905,7 @@ function main() {
 }
 main();</code></pre>
 
-<p>Real output of running <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; requires Node &gt;= 22.15 for <code>zstd</code>; exact compressed bytes like <code>1543B</code> may vary slightly by local <code>zlib</code>/<code>zstd</code> version):</p>
+<p>Real output of running <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> on the authoring machine (<code>macOS arm64, Node v26.8.1</code>; requires Node &gt;= 22.15 for <code>zstd</code>; exact compressed bytes like <code>1537B</code> may vary slightly by local <code>zlib</code>/<code>zstd</code> version):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 2 — LabFlow Booking Producer (topic=labflow.bookings, 3P, batchSize=2048B, codec=zstd) ===
 
@@ -8915,13 +8915,13 @@ P1: records=16, LEO=16, mẫu booking=[BK-001, BK-002, BK-004, BK-010]
 P2: records=24, LEO=24, mẫu booking=[BK-003, BK-005, BK-006, BK-008]
 
 Kiểm chứng toàn vẹn: tổng ghi=60/60 | chặn key lỗi=1 | đơn tách partition=0/15 | sai thứ tự=0
-Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô gửi=7 | thô=10133B -&gt; qua mạng=1543B (giảm 84.8%)</div>
+Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô gửi=7 | thô=10133B -&gt; qua mạng=1537B (giảm 84.8%)</div>
 
 <p><em>Why do the same 60 logical events show <code>số lô gửi=7</code> &amp; <code>thô=10133B</code> at <code>BATCH_SIZE=2048</code>, versus <code>số lô gửi=61</code> &amp; <code>thô=8191B</code> at <code>BATCH_SIZE=256</code>?</em> Because the simulator counts <strong>every transmitted batch — including the 1 retried batch after the injected dropped ACK</strong> — into both batch count and byte totals (retrying a batch genuinely re-sends it over the wire!). At <code>BATCH_SIZE=2048</code>, <code>7</code> = <code>6</code> initial batches + <code>1</code> large retried P0 batch (~2 KB), so total uncompressed bytes sent is <code>10133 B</code>; at <code>BATCH_SIZE=256</code>, <code>61</code> = <code>60</code> single-record batches + <code>1</code> single-record retry (~134 B), so total uncompressed bytes sent is <code>8191 B</code>.</p>
 
 <p><strong>Three optional stretch challenges for strong learners:</strong></p>
 <ul>
-  <li><strong>Stretch 1 — Prove the compression-without-batching cliff:</strong> Run <code>03-moc-2-labflow-producer.mjs</code> with <code>BATCH_SIZE=256</code> (forcing 1 record per batch) vs default <code>2048</code> and inspect how <code>zstd</code> wire reduction collapses from <code>84.8%</code> down to <code>1.9%</code> across <code>61</code> transmitted batches (<code>60</code> initial 1-record batches + <code>1</code> retried batch, with <code>thô=8191B</code> vs <code>10133B</code> because the retried batch is only 1 record instead of a full ~2 KB batch).</li>
+  <li><strong>Stretch 1 — Prove the compression-without-batching cliff:</strong> Run <code>03-moc-2-labflow-producer.mjs</code> with <code>BATCH_SIZE=256</code> (forcing 1 record per batch) vs default <code>2048</code> and inspect how <code>zstd</code> wire reduction collapses from <code>84.8%</code> down to <code>2.6%</code> across <code>61</code> transmitted batches (<code>60</code> initial 1-record batches + <code>1</code> retried batch, with <code>thô=8191B</code> vs <code>10133B</code> because the retried batch is only 1 record instead of a full ~2 KB batch).</li>
   <li><strong>Stretch 2 — Add a second producer instance (restart simulation):</strong> Modify your Milestone 2 script so after <code>BK-001</code> succeeds with <code>producerId = 2001</code>, a restarted producer with <code>producerId = 2002</code> resends <code>BK-001</code> — proving why the broker accepts it as a duplicate and motivating your upcoming consumer deduplication table in <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Lesson 4.2</a>.</li>
   <li><strong>Stretch 3 — Live failover drill on your local 3-broker Docker Compose stack (from Lab 1.5):</strong> First, run <code>kafka-topics.sh --bootstrap-server kafka-1:29092 --describe --topic labflow.bookings</code> to inspect <code>kafka-2</code>'s Leader/Follower role on each partition (leadership is per-partition, so on a 3-partition topic <code>kafka-2</code> may currently lead one partition). Next, publish 20 keyed booking events with <code>acks=all</code> to <code>labflow.bookings</code> (<code>RF=3</code>, <code>min.insync.replicas=2</code>) while stopping 1 broker (<code>docker stop kafka-2</code>; any partition it currently leads elects a new Leader from the remaining ISR and the producer retries automatically), and confirm zero lost records while <code>ISR = 2 &gt;= 2</code> (KRaft quorum still holds with 2/3 nodes). <em>Do not</em> stop a second node on this 3-node combined <code>broker,controller</code> stack expecting an under-replicated ISR error — dropping 2 of 3 combined nodes breaks KRaft quorum so <code>ISR</code> cannot shrink and you will usually just hit a timeout. Instead, bring <code>kafka-2</code> back up (all 3 nodes healthy), create a strict test topic with <code>--replication-factor 3 --config min.insync.replicas=3</code>, and stop <strong>1</strong> broker (<code>docker stop kafka-2</code>): KRaft quorum stays alive (2/3), <code>ISR</code> shrinks cleanly to <code>2 &lt; 3</code>, and producer or broker logs will show <code>NOT_ENOUGH_REPLICAS</code> while the write is not ACKed; the final exception surfaced to application code depends on the client and may be a timeout (because <code>NotEnoughReplicasException</code> is retriable — a Java producer may surface <code>TimeoutException</code> in the callback once <code>delivery.timeout.ms</code> expires, while <code>KafkaJS</code> with <code>idempotent: true</code> defaults to nearly unbounded retries so <code>send()</code> can hang rather than throwing that exact error). If you want to see the error name immediately, send a test record into the strict topic with <code>kafka-console-producer.sh</code> using <code>--producer-property acks=all</code> and read the <code>WARN</code> lines.</li>
 </ul>
@@ -8931,10 +8931,10 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
   <ol>
     <li>Run the starter file unchanged (Node &gt;= 22.15): <code>node chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code>. Confirm it starts with <code>[MÔ PHỎNG — không phải Kafka thật]</code> and fails all 4 checks (<code>0/4</code>).</li>
     <li>Edit only the 4 <code>TODO</code> blocks in <code>01-khoi-dau-lab-2.mjs</code> (without peeking at <code>02-loi-giai-lab-2.mjs</code> first) until it prints <code>4/4 kiểm tra ĐẠT</code>. Deliberately try leaving <code>callbackBlockingMs: 15</code> with <code>sendMode: 'async-callback'</code> to watch Check 1 catch the blocked sender thread!</li>
-    <li>Run <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> four ways to compare real wire bytes (note: compressed byte totals may vary slightly by local <code>zlib</code>/<code>zstd</code> version, and raw/batch totals include the 1 retried batch): default (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1543 B</code> from <code>10133 B</code> raw across <code>7</code> batches, <code>84.8%</code> savings), <code>COMPRESSION=none</code> (<code>10133 B</code>, <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, <code>84.7%</code>), and <code>BATCH_SIZE=256</code> (<code>8037 B</code> from <code>8191 B</code> raw across <code>61 = 60 + 1 retry</code> batches, only <code>1.9%</code> savings).</li>
+    <li>Run <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> four ways to compare real wire bytes (note: compressed byte totals may vary slightly by local <code>zlib</code>/<code>zstd</code> version, and raw/batch totals include the 1 retried batch): default (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1537 B</code> from <code>10133 B</code> raw across <code>7</code> batches, <code>84.8%</code> savings), <code>COMPRESSION=none</code> (<code>10133 B</code>, <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, <code>84.7%</code>), and <code>BATCH_SIZE=256</code> (<code>7975 B</code> from <code>8191 B</code> raw across <code>61 = 60 + 1 retry</code> batches, only <code>2.6%</code> savings).</li>
     <li>Adapt <code>03-moc-2-labflow-producer.mjs</code> to your registered capstone theme, write <code>docs/milestone-2-producer-spec.md</code> and <code>docs/milestone-2-proof.txt</code>, commit them to your project Git repo, and create tag <code>milestone-2</code>.</li>
   </ol>
-  <p><strong>Done when:</strong> your modified <code>01-khoi-dau-lab-2.mjs</code> outputs <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, you observed the <code>84.8%</code> vs <code>1.9%</code> batching-compression cliff on <code>03-moc-2-labflow-producer.mjs</code>, and your capstone repo has tag <code>milestone-2</code> with both spec and proof files.</p>
+  <p><strong>Done when:</strong> your modified <code>01-khoi-dau-lab-2.mjs</code> outputs <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, you observed the <code>84.8%</code> vs <code>2.6%</code> batching-compression cliff on <code>03-moc-2-labflow-producer.mjs</code>, and your capstone repo has tag <code>milestone-2</code> with both spec and proof files.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -8954,7 +8954,7 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
   <li>A production-ready Kafka Producer must work harmoniously across all four Chapter 2 layers: client validation + async shutdown (2.1), byte-identical keys + hot-partition defense (2.2), <code>acks=all</code> + bounded timeout math (2.3), and idempotence + batching + matched compression (2.4).</li>
   <li>Never assume non-Java clients inherit Kafka 4.x Java defaults (<code>acks=all</code>, <code>enable.idempotence=true</code>, <code>linger.ms=5</code>, <code>murmur2</code>) — verify and configure them explicitly in both Java and Node.js.</li>
   <li>Keep <code>retries</code> high, govern failure time with <code>delivery.timeout.ms</code> (safely under HTTP edge timeouts like Cloudflare's ~100–125 s), and never wrap Kafka's retries inside an application retry loop.</li>
-  <li>Compression only shines when records actually batch: our real <code>node:zlib</code> run dropped wire size by <code>84.8%</code> with <code>BATCH_SIZE=2048</code>, versus just <code>1.9%</code> with 1-record batches (<code>BATCH_SIZE=256</code>).</li>
+  <li>Compression only shines when records actually batch: our real <code>node:zlib</code> run dropped wire size by <code>84.8%</code> with <code>BATCH_SIZE=2048</code>, versus just <code>2.6%</code> with 1-record batches (<code>BATCH_SIZE=256</code>).</li>
   <li><code>enable.idempotence=true</code> deduplicates retries inside one producer lifecycle, not across restarts or multiple pods — full end-to-end safety continues in <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Chapter 4</a> and <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Chapter 7</a>.</li>
   <li>Next up: test your Chapter 2 mastery in <a href="/courses/kafka/learn?lessonSlug=kafka-2-6-quiz">Quiz 2.6</a>, then step to the reading side of the log in <a href="/courses/kafka/learn?lessonSlug=kafka-3-1-consumer-co-ban">Chapter 3 — Consumers &amp; Consumer Groups</a>.</li>
 </ul>
@@ -9287,7 +9287,7 @@ function runCheck4() {
     roomCode: &#96;LAB-A30&#36;{(i % 4) + 1}&#96;,
     studentCode: &#96;SE180&#36;{String(100 + (i % 40))}&#96;,
     status: i % 2 === 0 ? 'BOOKING_CREATED' : 'BOOKING_CONFIRMED',
-    campus: 'FPTU-HOA-LAC',
+    campus: 'UNIV-CAMPUS1',
     ts: 1796600000000 + i * 250,
   }));
 
@@ -9567,7 +9567,7 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
 
 <h3>6. Bẫy thực chiến, sự cố thật và góc nhìn kẻ xấu</h3>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — Gọi <code>await producer.send()</code> từng tin trong vòng lặp (hoặc <code>send().get()</code> trong Java) dù đã cấu hình <code>linger.ms</code> và <code>zstd</code>, HOẶC tin rằng bật <code>enable.idempotence=true</code> là hết sạch bản ghi trùng sau khi khởi động lại app.</strong> Hai cái bẫy này rất hay gặp ngay sau khi học xong Chương 2. Thứ nhất, chờ đồng bộ từng bản ghi ép mỗi lô chỉ chứa đúng 1 bản ghi bất kể bạn chỉnh <code>batch.size</code> hay <code>linger.ms</code> bao nhiêu — vừa bóp nghẹt thông lượng vừa phá nát hiệu quả nén (như bạn sẽ tự đo ở Thử thách thêm bên dưới: mức giảm <code>84.8%</code> tụt thẳng còn <code>1.9%</code>!). Thứ hai, Producer idempotent được cấp một <code>Producer ID (PID)</code> hoàn toàn mới mỗi khi container khởi động lại hoặc khi một pod API khác nhận cú retry từ trình duyệt; Broker không thể biết <code>PID 2002, seq 0</code> là bản gửi lại của <code>PID 2001, seq 0</code>. Producer idempotent chỉ chặn trùng ở tầng truyền tải trong <em>một phiên sống</em>; chống trùng đầu-cuối vẫn cần Consumer idempotent và mẫu Transactional Outbox ở <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Bài 4.2</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Bài 7.3</a> (ngữ nghĩa giao nhận đầu-cuối cũng sẽ học kỹ ở <a href="/courses/distributed-systems/learn?lessonSlug=dist-9-1-giao-nhan">Distributed Systems 9.1</a>).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — Gọi <code>await producer.send()</code> từng tin trong vòng lặp (hoặc <code>send().get()</code> trong Java) dù đã cấu hình <code>linger.ms</code> và <code>zstd</code>, HOẶC tin rằng bật <code>enable.idempotence=true</code> là hết sạch bản ghi trùng sau khi khởi động lại app.</strong> Hai cái bẫy này rất hay gặp ngay sau khi học xong Chương 2. Thứ nhất, chờ đồng bộ từng bản ghi ép mỗi lô chỉ chứa đúng 1 bản ghi bất kể bạn chỉnh <code>batch.size</code> hay <code>linger.ms</code> bao nhiêu — vừa bóp nghẹt thông lượng vừa phá nát hiệu quả nén (như bạn sẽ tự đo ở Thử thách thêm bên dưới: mức giảm <code>84.8%</code> tụt thẳng còn <code>2.6%</code>!). Thứ hai, Producer idempotent được cấp một <code>Producer ID (PID)</code> hoàn toàn mới mỗi khi container khởi động lại hoặc khi một pod API khác nhận cú retry từ trình duyệt; Broker không thể biết <code>PID 2002, seq 0</code> là bản gửi lại của <code>PID 2001, seq 0</code>. Producer idempotent chỉ chặn trùng ở tầng truyền tải trong <em>một phiên sống</em>; chống trùng đầu-cuối vẫn cần Consumer idempotent và mẫu Transactional Outbox ở <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Bài 4.2</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Bài 7.3</a> (ngữ nghĩa giao nhận đầu-cuối cũng sẽ học kỹ ở <a href="/courses/distributed-systems/learn?lessonSlug=dist-9-1-giao-nhan">Distributed Systems 9.1</a>).</p></div>
 
 <p><strong>Ba câu hỏi "nếu… thì sao" để rèn phản xạ thiết kế Producer:</strong></p>
 <ul>
@@ -9581,7 +9581,7 @@ TỔNG KẾT LAB 2: 0/4 kiểm tra ĐẠT (0.0/8.0 điểm phần mã; cộng 2.
   <li><strong>Cloudflare (19/07/2022 &amp; 24/01/2023):</strong> Trên <a href="https://blog.cloudflare.com/using-apache-kafka-to-process-1-trillion-messages/" target="_blank" rel="noopener">blog kỹ thuật chính thức</a>, Cloudflare chia sẻ việc vận hành Apache Kafka trên production từ năm <code>2014</code> với <code>14</code> cụm (~<code>330</code> node trải nhiều trung tâm dữ liệu), xử lý hơn một nghìn tỉ tin nhắn liên dịch vụ trong tám năm, áp quy tắc chặt một kiểu Protobuf mỗi topic trên cụm Messagebus và bọc thư viện client nội bộ để chuẩn hoá hành vi gửi/nhận. Bài tiếp theo ngày <a href="https://blog.cloudflare.com/intelligent-automatic-restarts-for-unhealthy-kafka-consumers/" target="_blank" rel="noopener">24/01/2023</a> phân tích vấn đề các ứng dụng Kafka chạy trên Kubernetes dùng kiểm tra sống (liveness check) kiểu cũ chỉ kiểm kết nối tới broker khiến consumer bị kẹt vẫn báo "khoẻ" — Cloudflare đã đổi sang health check dựa trên tiến triển offset/lag (offset đã commit có tiến lên không) để Kubernetes tự động khởi động lại các consumer kẹt.</li>
   <li><strong>Sách Google SRE — <em>Addressing Cascading Failures</em>:</strong> Phân tích rõ cách các vòng lặp retry xếp chồng qua nhiều tầng nhân tải lên một backend đang quá tải và biến cú nghẽn ngắn thành sự cố sập dây chuyền — chính là nguyên nhân khiến <code>appRetryLoop</code> ở Kiểm tra 3 bị đánh trượt.</li>
   <li><strong>Confluent (2017) &amp; các mốc KIP Apache Kafka:</strong> Kafka <code>0.11</code> (2017) ra mắt Producer idempotent và transaction (<a href="https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/" target="_blank" rel="noopener">bài giải thích chính thức của Confluent</a>); Kafka <code>3.0</code> (KIP-679) đổi mặc định thành <code>acks=all</code> + <code>enable.idempotence=true</code>; Kafka <code>4.0</code> (KIP-1030) nâng mặc định <code>linger.ms</code> từ <code>0</code> lên <code>5</code> ms để gom lô có ích ngay từ cấu hình sẵn.</li>
-  <li><strong>Sự cố thật rò môi trường của <code>cuongthai.com</code> (10/10/2026):</strong> Chạy test/dev ở máy cá nhân bằng khoá R2 thật từng để lại <code>98</code> tệp rác trên bucket production và bắn email báo cáo thật ra ngoài — lời nhắc trực diện không bao giờ trỏ Producer dev vào địa chỉ cụm Kafka production khi chưa tách hẳn thông tin xác thực và ACL.</li>
+  <li><strong>Sự cố hay gặp ngoài đời:</strong> Chạy test/dev ở máy cá nhân bằng khoá R2 thật từng để lại tệp rác trên bucket production và bắn email báo cáo thật ra ngoài — lời nhắc trực diện không bao giờ trỏ Producer dev vào địa chỉ cụm Kafka production khi chưa tách hẳn thông tin xác thực và ACL.</li>
   <li><strong>Các sự cố Producer kinh điển (kịch bản giả định tái hiện trong Lab 2):</strong> Rớt ACK sinh trùng, <code>acks=1</code> mất bản ghi khi chuyển Leader, partition nóng do sentinel key và tốn CPU Broker do lệch codec nén được trình bày ở đây như các <em>kịch bản giả định</em> tái hiện bằng mô phỏng, không gán cho công ty có tên.</li>
 </ul>
 
@@ -9656,7 +9656,7 @@ const BATCH_CONFIG = {
   topicCompressionType: 'producer',
 };</code></pre>
 
-<p>Output chạy thật khi chạy <code>node chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; yêu cầu Node &gt;= 22.15 cho <code>zstd</code>; số byte nén như <code>3187B</code> có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
+<p>Output chạy thật khi chạy <code>node chay/kafka-2-5-lab/02-loi-giai-lab-2.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; yêu cầu Node &gt;= 22.15 cho <code>zstd</code>; số byte nén như <code>3188B</code> có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Lab 2 (Lời giải): Kiểm toán Producer sự kiện LabFlow Chương 2 (Ticket LF-201) ===
 
@@ -9667,7 +9667,7 @@ const BATCH_CONFIG = {
 [PASS] Kiểm tra 3 (Bài 2.3 — acks, Retry &amp; Timeout)
        cấu hình hợp lệ=true | mất sau ACK khi Leader sập=0/4 | vượt nghẽn 1500ms=OK (4 lượt) | nhân tải app retry=1x
 [PASS] Kiểm tra 4 (Bài 2.4 — Idempotence, Batch &amp; Nén)
-       trùng=0 | đảo thứ tự=0 | số lô=12 | thô=19200B -&gt; nén(zstd)=3187B (giảm 83.4%) | broker nén lại=0 lô
+       trùng=0 | đảo thứ tự=0 | số lô=12 | thô=19200B -&gt; nén(zstd)=3188B (giảm 83.4%) | broker nén lại=0 lô
 
 TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</div>
 
@@ -9859,7 +9859,7 @@ class LabFlowBookingProducer {
       throw new Error(&#96;SerializationException: key sai chuẩn "&#36;{bookingId}" (phải dạng BK-NNN)&#96;);
     }
     const partition = toyHash(bookingId) % PARTITIONS;
-    const valueJson = JSON.stringify({ bookingId, roomCode, studentCode, step, campus: 'FPTU-HOA-LAC', schemaVersion: 1 });
+    const valueJson = JSON.stringify({ bookingId, roomCode, studentCode, step, campus: 'UNIV-CAMPUS1', schemaVersion: 1 });
     const sz = Buffer.byteLength(valueJson, 'utf8');
     if (this.queueBytes[partition] + sz &gt; this.batchSize &amp;&amp; this.queues[partition].length &gt; 0) {
       this.flushPartition(partition);
@@ -9937,7 +9937,7 @@ function main() {
 }
 main();</code></pre>
 
-<p>Output chạy thật khi chạy <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; yêu cầu Node &gt;= 22.15 cho <code>zstd</code>; số byte nén như <code>1543B</code> có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
+<p>Output chạy thật khi chạy <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> trên máy soạn (<code>macOS arm64, Node v26.8.1</code>; yêu cầu Node &gt;= 22.15 cho <code>zstd</code>; số byte nén như <code>1537B</code> có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code> trên máy bạn):</p>
 <div class="out">[MÔ PHỎNG — không phải Kafka thật]
 === Mốc dự án 2 — LabFlow Booking Producer (topic=labflow.bookings, 3P, batchSize=2048B, codec=zstd) ===
 
@@ -9947,13 +9947,13 @@ P1: records=16, LEO=16, mẫu booking=[BK-001, BK-002, BK-004, BK-010]
 P2: records=24, LEO=24, mẫu booking=[BK-003, BK-005, BK-006, BK-008]
 
 Kiểm chứng toàn vẹn: tổng ghi=60/60 | chặn key lỗi=1 | đơn tách partition=0/15 | sai thứ tự=0
-Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô gửi=7 | thô=10133B -&gt; qua mạng=1543B (giảm 84.8%)</div>
+Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô gửi=7 | thô=10133B -&gt; qua mạng=1537B (giảm 84.8%)</div>
 
 <p><em>Vì sao cùng 60 sự kiện mà ở <code>BATCH_SIZE=2048</code> lại in <code>số lô gửi=7</code> &amp; <code>thô=10133B</code>, còn ở <code>BATCH_SIZE=256</code> lại in <code>số lô gửi=61</code> &amp; <code>thô=8191B</code>?</em> Vì bộ mô phỏng cộng <strong>mọi lô đã truyền lên mạng — kể cả 1 lô gửi lại do rớt ACK</strong> — vào cả số lô lẫn tổng byte (gửi lại thật sự tốn băng thông mạng!). Ở <code>BATCH_SIZE=2048</code>, <code>7</code> = <code>6</code> lô gốc + <code>1</code> lô lớn gửi lại trên P0 (~2 KB) nên tổng byte thô đã đẩy ra mạng là <code>10133 B</code>; còn ở <code>BATCH_SIZE=256</code>, <code>61</code> = <code>60</code> lô 1 bản ghi + <code>1</code> lần gửi lại đúng 1 bản ghi (~134 B) nên tổng byte thô là <code>8191 B</code>.</p>
 
 <p><strong>Ba thử thách mở rộng cho người muốn tiến xa hơn:</strong></p>
 <ul>
-  <li><strong>Thử thách 1 — Chứng minh vực thẳm "nén mà không gom lô":</strong> Chạy <code>03-moc-2-labflow-producer.mjs</code> với <code>BATCH_SIZE=256</code> (ép mỗi lô chỉ còn 1 bản ghi) so với mặc định <code>2048</code> để tận mắt thấy mức tiết kiệm của <code>zstd</code> rơi tự do từ <code>84.8%</code> xuống chỉ còn <code>1.9%</code> qua <code>61</code> lô gửi (<code>60</code> lô gốc + <code>1</code> lần gửi lại; <code>thô=8191B</code> so với <code>10133B</code> vì lô gửi lại ở 256 chỉ gồm 1 bản ghi thay vì cả lô lớn ~2 KB).</li>
+  <li><strong>Thử thách 1 — Chứng minh vực thẳm "nén mà không gom lô":</strong> Chạy <code>03-moc-2-labflow-producer.mjs</code> với <code>BATCH_SIZE=256</code> (ép mỗi lô chỉ còn 1 bản ghi) so với mặc định <code>2048</code> để tận mắt thấy mức tiết kiệm của <code>zstd</code> rơi tự do từ <code>84.8%</code> xuống chỉ còn <code>2.6%</code> qua <code>61</code> lô gửi (<code>60</code> lô gốc + <code>1</code> lần gửi lại; <code>thô=8191B</code> so với <code>10133B</code> vì lô gửi lại ở 256 chỉ gồm 1 bản ghi thay vì cả lô lớn ~2 KB).</li>
   <li><strong>Thử thách 2 — Mô phỏng khởi động lại Producer (cấp PID mới):</strong> Sửa bản Mốc 2 của bạn sao cho sau khi <code>BK-001</code> thành công dưới <code>producerId = 2001</code>, một Producer khởi động lại với <code>producerId = 2002</code> gửi lại <code>BK-001</code> — tận mắt thấy Broker chấp nhận ghi trùng và hiểu vì sao ta cần bảng chống trùng ở Consumer trong <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Bài 4.2</a>.</li>
   <li><strong>Thử thách 3 — Diễn tập tắt broker trực tiếp trên cụm 3 nút Docker Compose (từ Lab 1.5):</strong> Trước hết, chạy <code>kafka-topics.sh --bootstrap-server kafka-1:29092 --describe --topic labflow.bookings</code> để xem vai Leader/Follower của <code>kafka-2</code> trên từng partition (vai trò tính theo từng partition, nên với topic 3 partition thì <code>kafka-2</code> có thể đang làm Leader của một partition). Tiếp theo, bắn 20 sự kiện đặt phòng có key với <code>acks=all</code> vào <code>labflow.bookings</code> (<code>RF=3</code>, <code>min.insync.replicas=2</code>) trong lúc tắt 1 broker (<code>docker stop kafka-2</code>; partition nào <code>kafka-2</code> đang làm Leader sẽ bầu Leader mới từ ISR còn lại và Producer tự retry) và xác nhận mất <code>0</code> bản ghi khi <code>ISR = 2 &gt;= 2</code> (quorum KRaft vẫn còn 2/3 nút). <em>Đừng</em> tắt thêm broker thứ hai trên cụm 3 nút gộp <code>broker,controller</code> này để mong thấy lỗi thiếu ISR — mất 2/3 nút combined sẽ vỡ quorum KRaft khiến <code>ISR</code> không cập nhật được và bạn thường chỉ thấy timeout. Thay vào đó, hãy bật lại <code>kafka-2</code> cho đủ 3 broker sống, tạo một topic thử với <code>--replication-factor 3 --config min.insync.replicas=3</code>, rồi tắt <strong>1</strong> broker (<code>docker stop kafka-2</code>): quorum KRaft vẫn sống (2/3), <code>ISR</code> tụt sạch xuống <code>2 &lt; 3</code>, log của Producer hoặc Broker sẽ cho thấy <code>NOT_ENOUGH_REPLICAS</code> và lệnh ghi không được ACK; ngoại lệ cuối cùng ở ứng dụng tuỳ client, có thể là timeout (vì <code>NotEnoughReplicasException</code> thuộc loại thử lại được — Producer Java có thể trả <code>TimeoutException</code> trong callback khi hết <code>delivery.timeout.ms</code>, còn <code>KafkaJS</code> bật <code>idempotent: true</code> mặc định retry gần như vô hạn nên <code>send()</code> có thể treo thay vì ném đúng lỗi đó). Nếu muốn thấy tên lỗi ngay, hãy gửi thử bằng <code>kafka-console-producer.sh</code> với <code>--producer-property acks=all</code> vào topic thử và đọc các dòng <code>WARN</code>.</li>
 </ul>
@@ -9963,10 +9963,10 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
   <ol>
     <li>Chạy nguyên văn tệp khởi đầu (Node &gt;= 22.15): <code>node chay/kafka-2-5-lab/01-khoi-dau-lab-2.mjs</code>. Xác nhận dòng đầu là <code>[MÔ PHỎNG — không phải Kafka thật]</code> và cả 4 kiểm tra đều báo <code>FAIL</code> (<code>0/4</code>).</li>
     <li>Chỉ sửa 4 khối <code>TODO</code> trong <code>01-khoi-dau-lab-2.mjs</code> (tự làm trước, chưa xem <code>02-loi-giai-lab-2.mjs</code>) cho tới khi in ra <code>4/4 kiểm tra ĐẠT</code>. Thử cố tình để <code>callbackBlockingMs: 15</code> khi đã bật <code>sendMode: 'async-callback'</code> để thấy Kiểm tra 1 bắt gọn lỗi chặn luồng Sender!</li>
-    <li>Chạy <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> theo bốn cấu hình để so số byte qua mạng đo thật (lưu ý: số byte nén có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code>, và số lô/byte thô đã cộng cả 1 lô gửi lại khi rớt ACK): mặc định (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1543 B</code> từ <code>10133 B</code> thô qua <code>7</code> lô, giảm <code>84.8%</code>), <code>COMPRESSION=none</code> (<code>10133 B</code>, giảm <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, giảm <code>84.7%</code>), và <code>BATCH_SIZE=256</code> (<code>8037 B</code> từ <code>8191 B</code> thô qua <code>61 = 60 + 1 retry</code> lô, chỉ giảm <code>1.9%</code>).</li>
+    <li>Chạy <code>node chay/kafka-2-5-lab/03-moc-2-labflow-producer.mjs</code> theo bốn cấu hình để so số byte qua mạng đo thật (lưu ý: số byte nén có thể lệch nhẹ vài byte tuỳ phiên bản <code>zlib</code>/<code>zstd</code>, và số lô/byte thô đã cộng cả 1 lô gửi lại khi rớt ACK): mặc định (<code>COMPRESSION=zstd</code>, <code>BATCH_SIZE=2048</code> → <code>1537 B</code> từ <code>10133 B</code> thô qua <code>7</code> lô, giảm <code>84.8%</code>), <code>COMPRESSION=none</code> (<code>10133 B</code>, giảm <code>0%</code>), <code>COMPRESSION=gzip</code> (<code>1547 B</code>, giảm <code>84.7%</code>), và <code>BATCH_SIZE=256</code> (<code>7975 B</code> từ <code>8191 B</code> thô qua <code>61 = 60 + 1 retry</code> lô, chỉ giảm <code>2.6%</code>).</li>
     <li>Chuyển <code>03-moc-2-labflow-producer.mjs</code> sang đề tài dự án cuối khoá bạn đã đăng ký, viết <code>docs/milestone-2-producer-spec.md</code> cùng <code>docs/milestone-2-proof.txt</code>, commit vào kho Git dự án và gắn tag <code>milestone-2</code>.</li>
   </ol>
-  <p><strong>Đạt khi:</strong> tệp <code>01-khoi-dau-lab-2.mjs</code> bạn sửa in <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, bạn tự tay thấy mức chênh <code>84.8%</code> vs <code>1.9%</code> trên <code>03-moc-2-labflow-producer.mjs</code>, và kho Git dự án của bạn đã có tag <code>milestone-2</code> kèm đủ tệp đặc tả và bằng chứng.</p>
+  <p><strong>Đạt khi:</strong> tệp <code>01-khoi-dau-lab-2.mjs</code> bạn sửa in <code>TỔNG KẾT LAB 2: 4/4 kiểm tra ĐẠT (8.0/8.0 điểm phần mã; cộng 2.0 điểm Mốc 2 = 10.0)</code>, bạn tự tay thấy mức chênh <code>84.8%</code> vs <code>2.6%</code> trên <code>03-moc-2-labflow-producer.mjs</code>, và kho Git dự án của bạn đã có tag <code>milestone-2</code> kèm đủ tệp đặc tả và bằng chứng.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
@@ -9986,7 +9986,7 @@ Idempotence &amp; mạng: retry rớt ACK=1 | broker chặn trùng=1 | số lô 
   <li>Một Kafka Producer đạt chuẩn production phải khớp đồng bộ cả bốn tầng của Chương 2: kiểm dữ liệu tại client + tắt êm (2.1), mảng byte key đồng nhất + phòng hot partition (2.2), <code>acks=all</code> + toán timeout hợp lệ (2.3), và idempotence + gom lô + nén đầu-cuối (2.4).</li>
   <li>Không bao giờ mặc định client ngoài Java có sẵn cấu hình Kafka 4.x của Java (<code>acks=all</code>, <code>enable.idempotence=true</code>, <code>linger.ms=5</code>, <code>murmur2</code>) — luôn kiểm tra và khai báo tường minh ở cả Java lẫn Node.js.</li>
   <li>Giữ <code>retries</code> lớn, kiểm soát thời gian thất bại bằng <code>delivery.timeout.ms</code> (nằm gọn dưới ngưỡng cắt cổng biên như ~100–125 giây của Cloudflare), và tuyệt đối không chồng vòng lặp retry tầng ứng dụng lên trên Kafka.</li>
-  <li>Nén dữ liệu chỉ thực sự lợi khi có gom lô: phép đo thật bằng <code>node:zlib</code> giảm tới <code>84.8%</code> dung lượng mạng ở <code>BATCH_SIZE=2048</code>, nhưng tụt xuống chỉ còn <code>1.9%</code> khi ép lô 1 bản ghi (<code>BATCH_SIZE=256</code>).</li>
+  <li>Nén dữ liệu chỉ thực sự lợi khi có gom lô: phép đo thật bằng <code>node:zlib</code> giảm tới <code>84.8%</code> dung lượng mạng ở <code>BATCH_SIZE=2048</code>, nhưng tụt xuống chỉ còn <code>2.6%</code> khi ép lô 1 bản ghi (<code>BATCH_SIZE=256</code>).</li>
   <li><code>enable.idempotence=true</code> chỉ khử trùng trong một vòng đời Producer, không chặn trùng xuyên lần khởi động lại hay xuyên nhiều pod — bài toán chống trùng đầu-cuối sẽ tiếp nối ở <a href="/courses/kafka/learn?lessonSlug=kafka-4-2-idempotent-consumer">Chương 4</a> và <a href="/courses/kafka/learn?lessonSlug=kafka-7-3-outbox">Chương 7</a>.</li>
   <li>Bước tiếp theo: kiểm tra độ vững Chương 2 qua <a href="/courses/kafka/learn?lessonSlug=kafka-2-6-quiz">Bài kiểm tra 2.6</a>, rồi sang phía đọc sổ sự kiện ở <a href="/courses/kafka/learn?lessonSlug=kafka-3-1-consumer-co-ban">Chương 3 — Consumer và Consumer Group</a>.</li>
 </ul>

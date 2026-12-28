@@ -22,7 +22,7 @@ export default {
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc">API Design 6.1 (Authentication: session, JWT, API key, OAuth)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-1-2-ngau-nhien">Authentication 1.2 (Randomness and entropy bits)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-1-3-so-sanh-hang-thoi-gian">Authentication 1.3 (Constant-time secret comparison)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-1-5-bi-mat-ro-o-dau">Authentication 1.5 (Where secrets leak without an attacker)</a>, and <a href="/courses/deploy-vps/learn?lessonSlug=deploy-4-5-xoay-bi-mat">Deploy VPS 4.5 (Rotating a secret without kicking everyone out)</a>: what an API key is compared to sessions/JWT/OAuth, why keys need cryptographic randomness and constant-time comparison, and general secret-rotation concepts. We will not re-teach those foundations here — instead, this lesson focuses strictly on <strong>Kong&#39;s Consumer model, the <code>key-auth</code> plugin&#39;s security settings, multi-key rotation and rapid revocation at the gateway, forwarding <code>X-Consumer-*</code> headers safely to Node.js and Spring Boot, and defending against key-leak and header-spoofing attacks</strong>.</p></div>
 
 <h3>Who is calling? Separating the Consumer from the API key at the gateway</h3>
-<p>Return to our office-building analogy. Imagine ten partner companies visit your building every day. You do <strong>not</strong> print one generic keycard labeled <code>VISITOR</code> and hand copies of it to all ten companies — because if someone trashes a meeting room, the lobby log only says <em>"VISITOR entered"</em> and turning off that card locks out all nine innocent companies too. Instead, the reception desk keeps a <strong>registry of companies (Consumers)</strong>, and issues one or more <strong>individual access cards (API keys)</strong> linked to each company. When an employee taps their card at the lobby turnstile, the receptionist verifies the card once, keeps the card&#39;s serial number private, and intercoms the 4th-floor company: <em>"Guest from FPTU IoT Lab just cleared security."</em></p>
+<p>Return to our office-building analogy. Imagine ten partner companies visit your building every day. You do <strong>not</strong> print one generic keycard labeled <code>VISITOR</code> and hand copies of it to all ten companies — because if someone trashes a meeting room, the lobby log only says <em>"VISITOR entered"</em> and turning off that card locks out all nine innocent companies too. Instead, the reception desk keeps a <strong>registry of companies (Consumers)</strong>, and issues one or more <strong>individual access cards (API keys)</strong> linked to each company. When an employee taps their card at the lobby turnstile, the receptionist verifies the card once, keeps the card&#39;s serial number private, and intercoms the 4th-floor company: <em>"Guest from the IoT Lab just cleared security."</em></p>
 <p>Kong models this exact separation with two distinct objects:</p>
 <ul>
   <li><strong>Consumer (who is calling):</strong> a logical identity representing an <em>application, partner, IoT gateway, internal microservice, or API customer</em> — identified by <code>username</code> (human-readable, e.g., <code>iot-sensor-hub</code>), <code>custom_id</code> (maps to your own database <strong>tenant</strong> ID — where a <em>tenant</em> is a customer, partner, or organization that owns its own isolated slice of data, e.g., <code>tenant_lab_iot</code>), and internal Kong <code>id</code> (UUID).</li>
@@ -44,13 +44,13 @@ export default {
   </thead>
   <tbody>
     <tr><td>ESP32 / Raspberry Pi IoT hub pushing lab temperature readings to <code>/api/telemetry</code></td><td><strong>Yes</strong></td><td>Machine-to-machine client with no human login screen; secret lives on the device/gateway server, rotatable per lab room.</td></tr>
-    <tr><td>FPTU partner portal backend calling LabFlow&#39;s <code>/api/bookings</code> server-to-server</td><td><strong>Yes</strong></td><td>Server-side partner keeps the key in environment variables; gateway identifies <code>partner-fptu-portal</code> for audit and quota billing.</td></tr>
-    <tr><td>React web app or mobile app authenticating individual students (<code>cuong</code>, <code>minh</code>)</td><td><strong>No</strong></td><td>Any API key shipped in browser JavaScript or a mobile APK can be extracted in seconds via DevTools or decompilation, and it cannot distinguish one student from another. Use <strong>JWT</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a>) or <strong>OAuth2 / OIDC</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-3-oauth2-oidc">Lesson 2.3</a>).</td></tr>
+    <tr><td>Partner portal backend calling LabFlow&#39;s <code>/api/bookings</code> server-to-server</td><td><strong>Yes</strong></td><td>Server-side partner keeps the key in environment variables; gateway identifies <code>partner-univ-portal</code> for audit and quota billing.</td></tr>
+    <tr><td>React web app or mobile app authenticating individual students (<code>khanh</code>, <code>minh</code>)</td><td><strong>No</strong></td><td>Any API key shipped in browser JavaScript or a mobile APK can be extracted in seconds via DevTools or decompilation, and it cannot distinguish one student from another. Use <strong>JWT</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a>) or <strong>OAuth2 / OIDC</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-3-oauth2-oidc">Lesson 2.3</a>).</td></tr>
     <tr><td>Public read-only catalog (<code>GET /api/rooms</code>) with no usage tracking needed</td><td><strong>Optional / No</strong></td><td>Leave unauthenticated (still strip forged <code>X-Consumer-*</code> headers!) or use an anonymous fallback consumer if you need separate anonymous rate limits.</td></tr>
   </tbody>
 </table>
 
-<p><strong>What if?</strong> In your SWP391 capstone project, your team builds <code>rooms-service</code> in Node.js (Express) and <code>bookings-service</code> in Spring Boot (Java), and starts with a quick <code>if (req.headers[&#39;x-api-key&#39;] !== process.env.PARTNER_KEY)</code> middleware copy-pasted into both repos. Two weeks later, you onboard three different partner apps and need to revoke one partner&#39;s key. Suddenly you have to edit environment variables and restart <em>both</em> Node.js and Spring Boot, and if Spring Boot forgets to reload, the revoked partner still enters <code>/api/bookings</code>. Moving key verification to Kong&#39;s <code>key-auth</code> plugin turns authentication into a <strong>single choke point</strong>: both services drop their duplicate key-checking middleware and read <code>X-Consumer-Username</code> / <code>X-Consumer-Custom-ID</code> instead.</p>
+<p><strong>What if?</strong> In your team capstone project, your team builds <code>rooms-service</code> in Node.js (Express) and <code>bookings-service</code> in Spring Boot (Java), and starts with a quick <code>if (req.headers[&#39;x-api-key&#39;] !== process.env.PARTNER_KEY)</code> middleware copy-pasted into both repos. Two weeks later, you onboard three different partner apps and need to revoke one partner&#39;s key. Suddenly you have to edit environment variables and restart <em>both</em> Node.js and Spring Boot, and if Spring Boot forgets to reload, the revoked partner still enters <code>/api/bookings</code>. Moving key verification to Kong&#39;s <code>key-auth</code> plugin turns authentication into a <strong>single choke point</strong>: both services drop their duplicate key-checking middleware and read <code>X-Consumer-Username</code> / <code>X-Consumer-Custom-ID</code> instead.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Trap — embedding an API key in frontend code OR sharing one master key across multiple clients.</strong> Two mistakes hit junior projects constantly: (1) putting <code>NEXT_PUBLIC_API_KEY</code> or a React <code>VITE_API_KEY</code> in browser code — anyone pressing F12 → Network tab copies your key in three seconds (an API key in a browser is only a public project identifier, never a secret); (2) giving five partners or five IoT devices the <em>exact same</em> API key. The day one partner leaks it, you cannot tell who leaked it in logs, and revoking it breaks the other four partners immediately. Always follow <strong>one Consumer = one client/partner, one key per environment</strong>.</p></div>
 
@@ -75,7 +75,7 @@ export default {
 
 <p><strong>Design good API keys from day one:</strong> Generate at least 128–256 bits of cryptographic randomness (e.g., <code>crypto.randomBytes(24)</code> or <code>32</code>), and add a short non-secret prefix encoding your app and environment — for example <code>lf_live_…</code> for production and <code>lf_test_…</code> for staging/local dev. That prefix gives you two immediate wins: (1) developers instantly spot if a production key slipped into a local <code>.env</code> file; and (2) secret scanners in Git/CI match the pattern with near-zero false positives. Note that an environment prefix alone does <strong>not</strong> separate individual keys (for example, Key A and Key B for the same consumer both start with <code>lf_live_</code>), and Kong&#39;s default nginx-style access log does not include key prefixes, consumer names, or credential IDs — to tell individual keys apart in gateway logs without logging secrets, enable the <code>file-log</code> plugin (e.g., <code>config.path: /dev/stdout</code>, or another logging plugin such as <code>http-log</code>): its JSON log contains <code>consumer.username</code> and <code>authenticated_entity.id</code> (and downstream services receive the credential ID via the <code>X-Credential-Identifier</code> header).</p>
 
-<div class="note-ct"><p><strong>Real lesson from <code>cuongthai.com</code> (10/10/2026):</strong> Running local dev/test with a real production Cloudflare R2 key dumped 98 test files onto the production bucket (and an automated run sent real report emails outward). The same hazard hits API keys: if staging and production keys look identical or share a gateway, a single copy-paste runs tests against live data. Distinct prefixes (<code>lf_test_</code> vs <code>lf_live_</code>) plus isolated staging/production gateways make that mistake visually obvious and technically blocked.</p></div>
+<div class="note-ct"><p><strong>A common real-world lesson:</strong> Running local dev/test with a real production Cloudflare R2 key dumped test files onto the production bucket (and an automated run sent real report emails outward). The same hazard hits API keys: if staging and production keys look identical or share a gateway, a single copy-paste runs tests against live data. Distinct prefixes (<code>lf_test_</code> vs <code>lf_live_</code>) plus isolated staging/production gateways make that mistake visually obvious and technically blocked.</p></div>
 
 <p><strong>Zero-downtime rotation (the dual-key window):</strong> Never rotate an API key by deleting the old key first and emailing the new one — the moment you delete Key A, every partner request hits <code>401</code>. On <code>cuongthai.com</code>&#39;s own LLM gateway, a <code>401/403</code> triggers a circuit breaker that rests the endpoint for 10 minutes — showing how even a brief key-rotation mismatch cascades into minutes of downtime! Because one Kong Consumer can hold <strong>two active keys simultaneously</strong>, follow this five-step sequence:</p>
 
@@ -433,7 +433,7 @@ async function main() {
 
   try {
     upsertConsumer({ id: 'cns-001-iot', username: 'iot-sensor-hub', custom_id: 'tenant_lab_iot', tier: 'pro' });
-    upsertConsumer({ id: 'cns-002-fptu', username: 'partner-fptu-portal', custom_id: 'tenant_fptu_web', tier: 'free' });
+    upsertConsumer({ id: 'cns-002-univ', username: 'partner-univ-portal', custom_id: 'tenant_univ_web', tier: 'free' });
 
     const iotKeyA = await fetch(&#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/iot-sensor-hub/key-auth&#96;, {
       method: 'POST',
@@ -441,10 +441,10 @@ async function main() {
       body: JSON.stringify({ key: 'lf_live_iot_key_A_9f8e7d6c5b4a3210' }),
     }).then((r) =&gt; r.json());
 
-    const partnerKey = await fetch(&#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-fptu-portal/key-auth&#96;, {
+    const partnerKey = await fetch(&#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-univ-portal/key-auth&#96;, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ key: 'lf_live_fptu_key_1_1a2b3c4d5e6f7890' }),
+      body: JSON.stringify({ key: 'lf_live_univ_key_1_1a2b3c4d5e6f7890' }),
     }).then((r) =&gt; r.json());
 
     console.log('=== PHASE 1: WHO IS CALLING (CONSUMER IDENTITY + HIDE_CREDENTIALS) ===');
@@ -461,7 +461,7 @@ async function main() {
 
     const rPartner = await callProxy('/api/bookings', { 'x-api-key': partnerKey.rawKey });
     console.log(
-      &#96;4) GET /api/bookings (partner-fptu)  -&gt; HTTP &#36;{rPartner.status} user=&#36;{rPartner.body.consumer.username} customId=&#36;{rPartner.body.consumer.customId} upstreamSawApikey=&#36;{rPartner.body.upstreamSawApikey}&#96;,
+      &#96;4) GET /api/bookings (partner-univ)  -&gt; HTTP &#36;{rPartner.status} user=&#36;{rPartner.body.consumer.username} customId=&#36;{rPartner.body.consumer.customId} upstreamSawApikey=&#36;{rPartner.body.upstreamSawApikey}&#96;,
     );
 
     const rQueryBlocked = await callProxy(&#96;/api/bookings?apikey=&#36;{iotKeyA.rawKey}&#96;);
@@ -496,9 +496,9 @@ async function main() {
     );
 
     console.log('&#92;n=== PHASE 3: EMERGENCY LEAK REVOCATION (BLAST RADIUS ISOLATION) ===');
-    console.log('Incident: partner-fptu-portal leaked its key in a public GitHub repo.');
+    console.log('Incident: partner-univ-portal leaked its key in a public GitHub repo.');
     const delLeak = await fetch(
-      &#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-fptu-portal/key-auth/&#36;{partnerKey.credId}&#96;,
+      &#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-univ-portal/key-auth/&#36;{partnerKey.credId}&#96;,
       { method: 'DELETE' },
     );
     console.log(&#96;Revoked leaked partner key (&#36;{partnerKey.credId}): Admin API HTTP &#36;{delLeak.status}&#96;);
@@ -526,7 +526,7 @@ main().catch((err) =&gt; {
 1) GET /api/bookings (no key)        -&gt; HTTP 401 {"message":"No API key found in request"}
 2) GET /api/bookings (wrong key)     -&gt; HTTP 401 {"message":"Unauthorized"}
 3) GET /api/bookings (iot-sensor-hub)-&gt; HTTP 200 user=iot-sensor-hub customId=tenant_lab_iot upstreamSawApikey=false
-4) GET /api/bookings (partner-fptu)  -&gt; HTTP 200 user=partner-fptu-portal customId=tenant_fptu_web upstreamSawApikey=false
+4) GET /api/bookings (partner-univ)  -&gt; HTTP 200 user=partner-univ-portal customId=tenant_univ_web upstreamSawApikey=false
 5) GET /api/bookings?apikey=...      -&gt; HTTP 401 {"message":"No API key found in request"} (key_in_query=false)
 
 === PHASE 2: ZERO-DOWNTIME DUAL-KEY ROTATION FOR iot-sensor-hub ===
@@ -536,13 +536,13 @@ Revoked old Key A (cred_001): Admin API HTTP 204
 After revoking Key A:  Key A -&gt; HTTP 401 (Unauthorized) | Key B -&gt; HTTP 200 (iot-sensor-hub)
 
 === PHASE 3: EMERGENCY LEAK REVOCATION (BLAST RADIUS ISOLATION) ===
-Incident: partner-fptu-portal leaked its key in a public GitHub repo.
+Incident: partner-univ-portal leaked its key in a public GitHub repo.
 Revoked leaked partner key (cred_002): Admin API HTTP 204
 Attacker replaying leaked key -&gt; HTTP 401 {"message":"Unauthorized"}
 Unaffected iot-sensor-hub     -&gt; HTTP 200 user=iot-sensor-hub (zero collateral downtime)
 Active credentials remaining in gateway: [{"credId":"cred_003","consumer":"iot-sensor-hub","useCount":3}]</div>
 
-<p>Read those three phases carefully: (1) <code>bookings-spring</code> received <code>user=iot-sensor-hub</code> and <code>upstreamSawApikey=false</code> without validating any key itself; (2) during rotation, both Key A and Key B resolved to the exact same Consumer <code>cns-001-iot</code> until Key A was revoked; and (3) revoking <code>partner-fptu-portal</code>&#39;s leaked key shut the attacker out instantly while <code>iot-sensor-hub</code> experienced zero interruption.</p>
+<p>Read those three phases carefully: (1) <code>bookings-spring</code> received <code>user=iot-sensor-hub</code> and <code>upstreamSawApikey=false</code> without validating any key itself; (2) during rotation, both Key A and Key B resolved to the exact same Consumer <code>cns-001-iot</code> until Key A was revoked; and (3) revoking <code>partner-univ-portal</code>&#39;s leaked key shut the attacker out instantly while <code>iot-sensor-hub</code> experienced zero interruption.</p>
 
 <p><strong>Demo 2 — Reproducing 4 real API-key and header-spoofing attacks locally on <code>127.0.0.1</code> (vulnerable vs hardened gateway):</strong> Save and run <code>chay/api-gateway-2-1-key-auth/02-key-leak-and-spoofing-attacks.mjs</code>:</p>
 
@@ -632,7 +632,7 @@ const vulnGateway = http.createServer(async (req, res) =&gt; {
       res.end(JSON.stringify({ message: 'Unauthorized' }));
       return;
     }
-    headers['x-consumer-username'] = 'partner-fptu-portal';
+    headers['x-consumer-username'] = 'partner-univ-portal';
   }
 
   const upstream = await fetch(&#96;http://127.0.0.1:&#36;{PORT_BACKEND_OPEN}&#36;{url.pathname}&#96;, { headers });
@@ -673,7 +673,7 @@ const safeGateway = http.createServer(async (req, res) =&gt; {
       return;
     }
     delete headers['apikey'];
-    headers['x-consumer-username'] = 'partner-fptu-portal';
+    headers['x-consumer-username'] = 'partner-univ-portal';
   }
 
   headers['x-gateway-proof'] = INTERNAL_GW_PROOF;
@@ -740,8 +740,8 @@ Vuln gateway -&gt; HTTP 200 | log: [vuln-gw] GET /api/bookings?apikey=lf_live_pa
 Safe gateway -&gt; HTTP 401 | log: [safe-gw] GET /api/bookings (query redacted)
 
 === ATTACK 2: RAW API KEY LEAKED TO DOWNSTREAM SERVICE (hide_credentials) ===
-Vuln gateway -&gt; leakedApikeyHeaderToBackend=true | [backend] path=/api/bookings seenApikey=lf_live_partner_secret_88776655 x-consumer-username=partner-fptu-portal
-Safe gateway -&gt; leakedApikeyHeaderToBackend=false | [backend] path=/api/bookings seenApikey=&lt;none&gt; x-consumer-username=partner-fptu-portal
+Vuln gateway -&gt; leakedApikeyHeaderToBackend=true | [backend] path=/api/bookings seenApikey=lf_live_partner_secret_88776655 x-consumer-username=partner-univ-portal
+Safe gateway -&gt; leakedApikeyHeaderToBackend=false | [backend] path=/api/bookings seenApikey=&lt;none&gt; x-consumer-username=partner-univ-portal
 
 === ATTACK 3: SPOOFING X-Consumer-Username ON PUBLIC ROUTE (/api/rooms) ===
 Vuln gateway -&gt; trustedCaller=admin-internal isAdminView=true
@@ -806,11 +806,11 @@ consumers:
       - key: lf_test_iot_key_A_demo_only
       - key: lf_test_iot_key_B_demo_only
 
-  - username: partner-fptu-portal
-    custom_id: tenant_fptu_web
+  - username: partner-univ-portal
+    custom_id: tenant_univ_web
     tags: ["tier-free", "partner"]
     keyauth_credentials:
-      - key: lf_test_fptu_key_1_demo_only</code></pre>
+      - key: lf_test_univ_key_1_demo_only</code></pre>
 
 <pre><code class="language-bash"><span class="tok-comment"># Test commands against your local Kong 3.9 container (proxy :8000, Admin API :8001 on 127.0.0.1)</span>
 <span class="tok-comment"># (Not executed on the authoring machine — needs Docker + Kong 3.9)</span>
@@ -829,7 +829,7 @@ curl -i -H "apikey: &#36;LF_TEST_IOT_KEY_A_DEMO_ONLY" http://127.0.0.1:8000/api/
 <span class="tok-comment"># 4) Forged header on public route -&gt; expect HTTP 200, upstream sees NO X-Consumer-Username</span>
 curl -i -H "X-Consumer-Username: admin-internal" http://127.0.0.1:8000/api/rooms
 
-<span class="tok-comment"># 5) Revoking a leaked key in DB-less mode: delete partner-fptu-portal&#39;s key from kong.yml, then reload atomically</span>
+<span class="tok-comment"># 5) Revoking a leaked key in DB-less mode: delete partner-univ-portal&#39;s key from kong.yml, then reload atomically</span>
 curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 
 <span class="tok-comment"># 6) Bonus — In DB mode (PostgreSQL), issue Key B and revoke Key A via localhost Admin API:</span>
@@ -852,7 +852,7 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Step 1 — Identify</span><span class="lz-t">Trace leaked key to Consumer &amp; credential</span><span class="lz-d">Call Admin API <code>GET /key-auths/{key}/consumer</code> to get the Consumer, then <code>GET /consumers/{consumer}/key-auth/{key}</code> to get the credential (its <code>id</code> field). Both <code>GET</code> commands work in <strong>both</strong> DB mode and DB-less mode (an environment prefix like <code>lf_live_</code> alone cannot distinguish keys).</span></div>
   <div class="lz-step"><span class="lz-k">Step 2 — Revoke</span><span class="lz-t">Kill the credential in seconds</span><span class="lz-d">Delete that credential via Admin API (DB mode: propagates across nodes within <code>db_update_frequency</code>, default 5 s) or push the updated YAML via <code>POST /config</code> to <strong>every</strong> Kong node (DB-less) and confirm <code>401</code> on each node. Other consumers stay 100% online.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 3 — Audit</span><span class="lz-t">Query <code>file-log</code> plugin logs</span><span class="lz-d">Filter the <code>file-log</code> plugin JSON logs by <code>consumer.username</code> (<code>partner-fptu-portal</code>) and <code>authenticated_entity.id</code> (or upstream logs recording <code>X-Credential-Identifier</code>) from leak time to revocation time: which IPs, which endpoints, any write/delete calls?</span></div>
+  <div class="lz-step"><span class="lz-k">Step 3 — Audit</span><span class="lz-t">Query <code>file-log</code> plugin logs</span><span class="lz-d">Filter the <code>file-log</code> plugin JSON logs by <code>consumer.username</code> (<code>partner-univ-portal</code>) and <code>authenticated_entity.id</code> (or upstream logs recording <code>X-Credential-Identifier</code>) from leak time to revocation time: which IPs, which endpoints, any write/delete calls?</span></div>
   <div class="lz-step"><span class="lz-k">Step 4 — Re-issue</span><span class="lz-t">Generate fresh key for the victim</span><span class="lz-d">Issue a brand-new 256-bit key for that Consumer and deliver it through a secrets channel (not email plaintext).</span></div>
   <div class="lz-step"><span class="lz-k">Step 5 — Close leak</span><span class="lz-t">Fix root cause</span><span class="lz-d">Scrub the leaked secret from CI/Git/frontend, confirm <code>key_in_query: false</code> and <code>hide_credentials: true</code>, and add secret-scanning rules.</span></div>
   <div class="lz-step"><span class="lz-k">Step 6 — Remediate</span><span class="lz-t">Check data &amp; billing impact</span><span class="lz-d">Roll back unauthorized writes, notify affected users if sensitive data was read, and add ACL/IP restriction (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-4-acl-mtls">Lesson 2.4</a>) if appropriate.</span></div>
@@ -891,7 +891,7 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
   <ol>
-    <li>Run <code>node chay/api-gateway-2-1-key-auth/01-key-auth-consumer-lifecycle.mjs</code> and trace all 3 phases: verify <code>upstreamSawApikey=false</code> in Phase 1, watch both Key A and Key B return <code>HTTP 200</code> for <code>cns-001-iot</code> during the overlap window in Phase 2, and confirm <code>iot-sensor-hub</code> stays at <code>HTTP 200</code> after <code>partner-fptu-portal</code>&#39;s leaked key is revoked in Phase 3.</li>
+    <li>Run <code>node chay/api-gateway-2-1-key-auth/01-key-auth-consumer-lifecycle.mjs</code> and trace all 3 phases: verify <code>upstreamSawApikey=false</code> in Phase 1, watch both Key A and Key B return <code>HTTP 200</code> for <code>cns-001-iot</code> during the overlap window in Phase 2, and confirm <code>iot-sensor-hub</code> stays at <code>HTTP 200</code> after <code>partner-univ-portal</code>&#39;s leaked key is revoked in Phase 3.</li>
     <li>Open <code>chay/api-gateway-2-1-key-auth/01-key-auth-consumer-lifecycle.mjs</code> and add a third consumer <code>mobile-checkin-kiosk</code> (<code>id: &#39;cns-003-kiosk&#39;</code>, <code>custom_id: &#39;tenant_lab_kiosk&#39;</code>, <code>tier: &#39;free&#39;</code>) using <code>upsertConsumer</code>. Issue a key for it via <code>POST /consumers/mobile-checkin-kiosk/key-auth</code> (with no body so <code>generateApiKey</code> creates a random key), call <code>/api/bookings</code> with that key, verify <code>HTTP 200</code> with <code>customId=tenant_lab_kiosk</code>, and then revoke it via <code>DELETE</code> and confirm <code>HTTP 401</code>. Restore the file afterward.</li>
     <li>Run <code>node chay/api-gateway-2-1-key-auth/02-key-leak-and-spoofing-attacks.mjs</code> and compare every <code>Vuln gateway</code> vs <code>Safe gateway</code> line across all 4 attacks.</li>
     <li>In <code>chay/api-gateway-2-1-key-auth/02-key-leak-and-spoofing-attacks.mjs</code>, add a fifth check in <code>main()</code> where an attacker sends a forged <code>x-gateway-proof: gw_internal_edge_proof_v1</code> header from the <em>outside</em> through <code>safeGateway</code> along with <code>x-consumer-username: admin-internal</code> on <code>/api/rooms</code>. Confirm that <code>safeGateway</code> strips both client headers before attaching its own proof, so <code>trustedCaller</code> remains <code>anonymous</code> and <code>isAdminView</code> stays <code>false</code>.</li>
@@ -951,7 +951,7 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc">API Design 6.1 (Xác thực: session, JWT, API key, OAuth)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-1-2-ngau-nhien">Authentication 1.2 (Ngẫu nhiên, và bao nhiêu bit là đủ)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-1-3-so-sanh-hang-thoi-gian">Authentication 1.3 (So sánh hai bí mật bằng === là một con bug)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-1-5-bi-mat-ro-o-dau">Authentication 1.5 (Chỗ bí mật rò ra mà không ai tấn công cả)</a> và <a href="/courses/deploy-vps/learn?lessonSlug=deploy-4-5-xoay-bi-mat">Deploy VPS 4.5 (Xoay một bí mật mà không đá văng toàn bộ người dùng)</a>: khái niệm API key so với session/JWT/OAuth, lý do cần khoá ngẫu nhiên mạnh và so sánh hằng thời gian, cùng nguyên lý xoay bí mật chung. Bài này KHÔNG giảng lại phần nền đó — mà đi sâu hẳn vào <strong>mô hình Consumer ở Kong, các tuỳ chọn gia cố plugin <code>key-auth</code>, xoay hai khoá song song và thu hồi nhanh ở gateway, truyền header <code>X-Consumer-*</code> an toàn xuống Node.js và Spring Boot, cùng phòng chống lộ khoá và giả mạo header</strong>.</p></div>
 
 <h3>Ai đang gọi? Tách riêng Consumer với API key ngay tại quầy lễ tân</h3>
-<p>Quay lại hình ảnh toà nhà văn phòng nhiều công ty. Giả sử có 10 công ty đối tác ra vào toà nhà mỗi ngày. Bạn tuyệt đối <strong>không</strong> in một chiếc thẻ từ chung ghi chữ <code>KHACH</code> rồi phát bản sao cho cả 10 công ty — vì hôm nào có người phá phòng họp, sổ lễ tân chỉ ghi <em>"KHACH vừa vào"</em>, còn nếu khoá chiếc thẻ đó thì cả 9 công ty vô tội cũng bị nhốt ngoài cửa. Thay vào đó, quầy lễ tân giữ một <strong>danh bạ các công ty đối tác (Consumer — khách gọi API)</strong>, rồi cấp một hoặc nhiều <strong>thẻ từ riêng (API key)</strong> gắn với từng công ty. Khi nhân viên quẹt thẻ ở cửa xoay, lễ tân kiểm tra thẻ một lần duy nhất, giữ kín mã thẻ đó, rồi gọi bộ đàm lên tầng 4: <em>"Khách từ FPTU IoT Lab vừa qua cửa kiểm vé."</em></p>
+<p>Quay lại hình ảnh toà nhà văn phòng nhiều công ty. Giả sử có 10 công ty đối tác ra vào toà nhà mỗi ngày. Bạn tuyệt đối <strong>không</strong> in một chiếc thẻ từ chung ghi chữ <code>KHACH</code> rồi phát bản sao cho cả 10 công ty — vì hôm nào có người phá phòng họp, sổ lễ tân chỉ ghi <em>"KHACH vừa vào"</em>, còn nếu khoá chiếc thẻ đó thì cả 9 công ty vô tội cũng bị nhốt ngoài cửa. Thay vào đó, quầy lễ tân giữ một <strong>danh bạ các công ty đối tác (Consumer — khách gọi API)</strong>, rồi cấp một hoặc nhiều <strong>thẻ từ riêng (API key)</strong> gắn với từng công ty. Khi nhân viên quẹt thẻ ở cửa xoay, lễ tân kiểm tra thẻ một lần duy nhất, giữ kín mã thẻ đó, rồi gọi bộ đàm lên tầng 4: <em>"Khách từ IoT Lab vừa qua cửa kiểm vé."</em></p>
 <p>Kong thiết kế đúng sự tách biệt đó bằng hai thực thể độc lập:</p>
 <ul>
   <li><strong>Consumer (danh tính bên gọi):</strong> đại diện logic cho một <em>ứng dụng, đối tác, cụm thiết bị IoT, service nội bộ hoặc khách mua API</em> — gồm <code>username</code> (tên dễ đọc, vd <code>iot-sensor-hub</code>), <code>custom_id</code> (khớp mã <strong>tenant</strong> trong cơ sở dữ liệu riêng của bạn — trong đó <em>tenant</em> là khách hàng hoặc tổ chức sở hữu phần dữ liệu riêng biệt, vd <code>tenant_lab_iot</code>) và <code>id</code> (UUID nội bộ của Kong).</li>
@@ -973,13 +973,13 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
   </thead>
   <tbody>
     <tr><td>Cụm cảm biến ESP32 / Raspberry Pi đẩy nhiệt độ phòng lab lên <code>/api/telemetry</code></td><td><strong>Có</strong></td><td>Kết nối máy-tới-máy (machine-to-machine) không có màn hình đăng nhập; khoá nằm trên thiết bị/hub và xoay riêng từng phòng lab được.</td></tr>
-    <tr><td>Backend cổng đối tác FPTU gọi server-to-server sang <code>/api/bookings</code> của LabFlow</td><td><strong>Có</strong></td><td>Server đối tác giữ khoá trong biến môi trường; gateway nhận diện <code>partner-fptu-portal</code> để ghi sổ kiểm toán và áp hạn mức gói.</td></tr>
-    <tr><td>Web React hoặc app di động xác thực từng sinh viên (<code>cuong</code>, <code>minh</code>)</td><td><strong>Không</strong></td><td>Mọi API key nhúng trong JavaScript trình duyệt hay tệp APK đều bị rút ra trong vài giây qua DevTools/dịch ngược, và không phân biệt được sinh viên nào đang bấm. Dùng <strong>JWT</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a>) hoặc <strong>OAuth2 / OIDC</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-3-oauth2-oidc">Bài 2.3</a>).</td></tr>
+    <tr><td>Backend cổng đối tác gọi server-to-server sang <code>/api/bookings</code> của LabFlow</td><td><strong>Có</strong></td><td>Server đối tác giữ khoá trong biến môi trường; gateway nhận diện <code>partner-univ-portal</code> để ghi sổ kiểm toán và áp hạn mức gói.</td></tr>
+    <tr><td>Web React hoặc app di động xác thực từng sinh viên (<code>khanh</code>, <code>minh</code>)</td><td><strong>Không</strong></td><td>Mọi API key nhúng trong JavaScript trình duyệt hay tệp APK đều bị rút ra trong vài giây qua DevTools/dịch ngược, và không phân biệt được sinh viên nào đang bấm. Dùng <strong>JWT</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a>) hoặc <strong>OAuth2 / OIDC</strong> (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-3-oauth2-oidc">Bài 2.3</a>).</td></tr>
     <tr><td>Danh mục công khai chỉ đọc (<code>GET /api/rooms</code>) không cần theo dõi từng đối tác</td><td><strong>Tuỳ chọn / Không</strong></td><td>Để route công khai (nhưng vẫn bắt buộc xoá sạch header <code>X-Consumer-*</code> giả!) hoặc gắn consumer ẩn danh nếu cần giới hạn lượt riêng.</td></tr>
   </tbody>
 </table>
 
-<p><strong>Nếu… thì sao?</strong> Trong đồ án nhóm SWP391, đội bạn viết <code>rooms-service</code> bằng Node.js (Express) và <code>bookings-service</code> bằng Spring Boot (Java), rồi ban đầu copy nhanh đoạn <code>if (req.headers[&#39;x-api-key&#39;] !== process.env.PARTNER_KEY)</code> vào cả hai kho mã. Hai tuần sau, có ba ứng dụng đối tác cùng gọi và một đối tác làm lộ khoá. Lúc đó bạn phải sửa biến môi trường rồi khởi động lại <em>cả</em> Node.js lẫn Spring Boot; chỉ cần một bên quên nạp lại là khoá đã thu hồi vẫn chui lọt vào <code>/api/bookings</code>. Chuyển bước kiểm khoá lên plugin <code>key-auth</code> của Kong biến gateway thành <strong>một chốt chặn duy nhất</strong>: cả hai service xoá hết middleware kiểm API key trùng lặp và chỉ đọc <code>X-Consumer-Username</code> / <code>X-Consumer-Custom-ID</code>.</p>
+<p><strong>Nếu… thì sao?</strong> Trong đồ án nhóm, đội bạn viết <code>rooms-service</code> bằng Node.js (Express) và <code>bookings-service</code> bằng Spring Boot (Java), rồi ban đầu copy nhanh đoạn <code>if (req.headers[&#39;x-api-key&#39;] !== process.env.PARTNER_KEY)</code> vào cả hai kho mã. Hai tuần sau, có ba ứng dụng đối tác cùng gọi và một đối tác làm lộ khoá. Lúc đó bạn phải sửa biến môi trường rồi khởi động lại <em>cả</em> Node.js lẫn Spring Boot; chỉ cần một bên quên nạp lại là khoá đã thu hồi vẫn chui lọt vào <code>/api/bookings</code>. Chuyển bước kiểm khoá lên plugin <code>key-auth</code> của Kong biến gateway thành <strong>một chốt chặn duy nhất</strong>: cả hai service xoá hết middleware kiểm API key trùng lặp và chỉ đọc <code>X-Consumer-Username</code> / <code>X-Consumer-Custom-ID</code>.</p>
 
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — nhúng API key vào mã frontend HOẶC phát chung một khoá "chủ" cho nhiều khách.</strong> Hai lỗi này xuất hiện dày đặc ở đồ án sinh viên: (1) nhét <code>NEXT_PUBLIC_API_KEY</code> hay <code>VITE_API_KEY</code> vào mã chạy trên trình duyệt — ai bấm F12 mở tab Network cũng chép được trong ba giây (API key nằm trên trình duyệt chỉ là mã nhận dạng công khai, không bao giờ là bí mật); (2) đưa 5 đối tác hay 5 cụm IoT dùng <em>chung một</em> API key. Hôm một bên làm lộ, nhìn log không biết ai lộ, mà thu hồi thì làm sập luôn 4 bên còn lại. Luật bất di bất dịch: <strong>mỗi client/đối tác một Consumer riêng, mỗi môi trường một khoá riêng</strong>.</p></div>
 
@@ -1004,7 +1004,7 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 
 <p><strong>Thiết kế định dạng API key chuẩn ngay từ đầu:</strong> Sinh ít nhất 128–256 bit ngẫu nhiên mật mã (vd <code>crypto.randomBytes(24)</code> hoặc <code>32</code>), kèm một tiền tố (prefix) ngắn không bí mật thể hiện hệ thống và môi trường — ví dụ <code>lf_live_…</code> cho production và <code>lf_test_…</code> cho staging/máy dev. Tiền tố này đem lại hai lợi ích ngay lập tức: (1) lập trình viên nhìn phát biết ngay khoá production lỡ lọt vào tệp <code>.env</code> cục bộ; và (2) công cụ quét bí mật trong Git/CI nhận dạng mẫu cực chuẩn, ít báo giả. Lưu ý rằng riêng tiền tố môi trường <strong>không</strong> tách được từng khoá (ví dụ Khoá A và Khoá B của cùng một consumer đều có chung <code>lf_live_</code>), và access log mặc định kiểu nginx của Kong không ghi tiền tố khoá, tên Consumer hay mã credential — để phân biệt chính xác từng khoá trong log mà không in bí mật, hãy bật plugin <code>file-log</code> (vd <code>config.path: /dev/stdout</code>, hoặc plugin logging khác như <code>http-log</code>), log JSON của nó có <code>consumer.username</code> và <code>authenticated_entity.id</code> (còn service phía sau nhận mã credential qua header <code>X-Credential-Identifier</code>).</p>
 
-<div class="note-ct"><p><strong>Bài học thật từ chính <code>cuongthai.com</code> (10/10/2026):</strong> Chạy dev/test trên máy cá nhân nhưng cầm nhầm khoá Cloudflare R2 của production đã làm văng 98 tệp rác lên bucket thật (và một lượt chạy tự động bắn email báo cáo thật ra ngoài). Với API key cũng y hệt: nếu khoá staging và production nhìn giống hệt nhau hoặc dùng chung cổng, chỉ một cú copy-paste nhầm là test chạy thẳng vào dữ liệu thật. Tiền tố tách biệt (<code>lf_test_</code> so với <code>lf_live_</code>) cộng hai gateway staging/production cô lập giúp lỗi đó vừa dễ thấy bằng mắt vừa bị chặn bằng kỹ thuật.</p></div>
+<div class="note-ct"><p><strong>Bài học hay gặp ngoài đời:</strong> Chạy dev/test trên máy cá nhân nhưng cầm nhầm khoá Cloudflare R2 của production đã làm văng tệp rác lên bucket thật (và một lượt chạy tự động bắn email báo cáo thật ra ngoài). Với API key cũng y hệt: nếu khoá staging và production nhìn giống hệt nhau hoặc dùng chung cổng, chỉ một cú copy-paste nhầm là test chạy thẳng vào dữ liệu thật. Tiền tố tách biệt (<code>lf_test_</code> so với <code>lf_live_</code>) cộng hai gateway staging/production cô lập giúp lỗi đó vừa dễ thấy bằng mắt vừa bị chặn bằng kỹ thuật.</p></div>
 
 <p><strong>Xoay vòng khoá không gián đoạn (dual-key rotation window — cửa sổ hai khoá song song):</strong> Tuyệt đối không xoay API key bằng cách xoá khoá cũ trước rồi mới gửi khoá mới — ngay giây bạn xoá Khoá A, mọi request của đối tác sẽ dính <code>401</code>. Trên chính cổng LLM của <code>cuongthai.com</code>, gặp lỗi <code>401/403</code> làm cầu dao (circuit breaker) cho cổng đó nghỉ hẳn 10 phút — đủ thấy chỉ một khoảng lệch xoay khoá ngắn cũng có thể kéo theo cả chục phút mất dịch vụ! Vì một Consumer của Kong giữ được <strong>hai khoá cùng sống song song</strong>, hãy đi đủ 5 bước sau:</p>
 
@@ -1362,7 +1362,7 @@ async function main() {
 
   try {
     upsertConsumer({ id: 'cns-001-iot', username: 'iot-sensor-hub', custom_id: 'tenant_lab_iot', tier: 'pro' });
-    upsertConsumer({ id: 'cns-002-fptu', username: 'partner-fptu-portal', custom_id: 'tenant_fptu_web', tier: 'free' });
+    upsertConsumer({ id: 'cns-002-univ', username: 'partner-univ-portal', custom_id: 'tenant_univ_web', tier: 'free' });
 
     const iotKeyA = await fetch(&#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/iot-sensor-hub/key-auth&#96;, {
       method: 'POST',
@@ -1370,10 +1370,10 @@ async function main() {
       body: JSON.stringify({ key: 'lf_live_iot_key_A_9f8e7d6c5b4a3210' }),
     }).then((r) =&gt; r.json());
 
-    const partnerKey = await fetch(&#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-fptu-portal/key-auth&#96;, {
+    const partnerKey = await fetch(&#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-univ-portal/key-auth&#96;, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ key: 'lf_live_fptu_key_1_1a2b3c4d5e6f7890' }),
+      body: JSON.stringify({ key: 'lf_live_univ_key_1_1a2b3c4d5e6f7890' }),
     }).then((r) =&gt; r.json());
 
     console.log('=== PHASE 1: WHO IS CALLING (CONSUMER IDENTITY + HIDE_CREDENTIALS) ===');
@@ -1390,7 +1390,7 @@ async function main() {
 
     const rPartner = await callProxy('/api/bookings', { 'x-api-key': partnerKey.rawKey });
     console.log(
-      &#96;4) GET /api/bookings (partner-fptu)  -&gt; HTTP &#36;{rPartner.status} user=&#36;{rPartner.body.consumer.username} customId=&#36;{rPartner.body.consumer.customId} upstreamSawApikey=&#36;{rPartner.body.upstreamSawApikey}&#96;,
+      &#96;4) GET /api/bookings (partner-univ)  -&gt; HTTP &#36;{rPartner.status} user=&#36;{rPartner.body.consumer.username} customId=&#36;{rPartner.body.consumer.customId} upstreamSawApikey=&#36;{rPartner.body.upstreamSawApikey}&#96;,
     );
 
     const rQueryBlocked = await callProxy(&#96;/api/bookings?apikey=&#36;{iotKeyA.rawKey}&#96;);
@@ -1425,9 +1425,9 @@ async function main() {
     );
 
     console.log('&#92;n=== PHASE 3: EMERGENCY LEAK REVOCATION (BLAST RADIUS ISOLATION) ===');
-    console.log('Incident: partner-fptu-portal leaked its key in a public GitHub repo.');
+    console.log('Incident: partner-univ-portal leaked its key in a public GitHub repo.');
     const delLeak = await fetch(
-      &#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-fptu-portal/key-auth/&#36;{partnerKey.credId}&#96;,
+      &#96;http://127.0.0.1:&#36;{PORT_ADMIN}/consumers/partner-univ-portal/key-auth/&#36;{partnerKey.credId}&#96;,
       { method: 'DELETE' },
     );
     console.log(&#96;Revoked leaked partner key (&#36;{partnerKey.credId}): Admin API HTTP &#36;{delLeak.status}&#96;);
@@ -1455,7 +1455,7 @@ main().catch((err) =&gt; {
 1) GET /api/bookings (no key)        -&gt; HTTP 401 {"message":"No API key found in request"}
 2) GET /api/bookings (wrong key)     -&gt; HTTP 401 {"message":"Unauthorized"}
 3) GET /api/bookings (iot-sensor-hub)-&gt; HTTP 200 user=iot-sensor-hub customId=tenant_lab_iot upstreamSawApikey=false
-4) GET /api/bookings (partner-fptu)  -&gt; HTTP 200 user=partner-fptu-portal customId=tenant_fptu_web upstreamSawApikey=false
+4) GET /api/bookings (partner-univ)  -&gt; HTTP 200 user=partner-univ-portal customId=tenant_univ_web upstreamSawApikey=false
 5) GET /api/bookings?apikey=...      -&gt; HTTP 401 {"message":"No API key found in request"} (key_in_query=false)
 
 === PHASE 2: ZERO-DOWNTIME DUAL-KEY ROTATION FOR iot-sensor-hub ===
@@ -1465,13 +1465,13 @@ Revoked old Key A (cred_001): Admin API HTTP 204
 After revoking Key A:  Key A -&gt; HTTP 401 (Unauthorized) | Key B -&gt; HTTP 200 (iot-sensor-hub)
 
 === PHASE 3: EMERGENCY LEAK REVOCATION (BLAST RADIUS ISOLATION) ===
-Incident: partner-fptu-portal leaked its key in a public GitHub repo.
+Incident: partner-univ-portal leaked its key in a public GitHub repo.
 Revoked leaked partner key (cred_002): Admin API HTTP 204
 Attacker replaying leaked key -&gt; HTTP 401 {"message":"Unauthorized"}
 Unaffected iot-sensor-hub     -&gt; HTTP 200 user=iot-sensor-hub (zero collateral downtime)
 Active credentials remaining in gateway: [{"credId":"cred_003","consumer":"iot-sensor-hub","useCount":3}]</div>
 
-<p>Nhìn kỹ ba pha vừa chạy thật: (1) <code>bookings-spring</code> nhận được <code>user=iot-sensor-hub</code> và <code>upstreamSawApikey=false</code> mà không hề tự kiểm khoá; (2) trong cửa sổ xoay vòng, cả Khoá A lẫn Khoá B đều ra cùng một Consumer <code>cns-001-iot</code> cho tới khi Khoá A bị thu hồi; và (3) khi thu hồi khoá lộ của <code>partner-fptu-portal</code>, kẻ tấn công lập tức ăn <code>401</code> còn <code>iot-sensor-hub</code> vẫn chạy <code>200 OK</code> không hề bị vạ lây.</p>
+<p>Nhìn kỹ ba pha vừa chạy thật: (1) <code>bookings-spring</code> nhận được <code>user=iot-sensor-hub</code> và <code>upstreamSawApikey=false</code> mà không hề tự kiểm khoá; (2) trong cửa sổ xoay vòng, cả Khoá A lẫn Khoá B đều ra cùng một Consumer <code>cns-001-iot</code> cho tới khi Khoá A bị thu hồi; và (3) khi thu hồi khoá lộ của <code>partner-univ-portal</code>, kẻ tấn công lập tức ăn <code>401</code> còn <code>iot-sensor-hub</code> vẫn chạy <code>200 OK</code> không hề bị vạ lây.</p>
 
 <p><strong>Demo 2 — Tái hiện 4 đòn tấn công API key &amp; giả mạo header ngay trên <code>127.0.0.1</code> (gateway hở so với gateway đã gia cố):</strong> Lưu và chạy <code>chay/api-gateway-2-1-key-auth/02-key-leak-and-spoofing-attacks.mjs</code>:</p>
 
@@ -1561,7 +1561,7 @@ const vulnGateway = http.createServer(async (req, res) =&gt; {
       res.end(JSON.stringify({ message: 'Unauthorized' }));
       return;
     }
-    headers['x-consumer-username'] = 'partner-fptu-portal';
+    headers['x-consumer-username'] = 'partner-univ-portal';
   }
 
   const upstream = await fetch(&#96;http://127.0.0.1:&#36;{PORT_BACKEND_OPEN}&#36;{url.pathname}&#96;, { headers });
@@ -1602,7 +1602,7 @@ const safeGateway = http.createServer(async (req, res) =&gt; {
       return;
     }
     delete headers['apikey'];
-    headers['x-consumer-username'] = 'partner-fptu-portal';
+    headers['x-consumer-username'] = 'partner-univ-portal';
   }
 
   headers['x-gateway-proof'] = INTERNAL_GW_PROOF;
@@ -1669,8 +1669,8 @@ Vuln gateway -&gt; HTTP 200 | log: [vuln-gw] GET /api/bookings?apikey=lf_live_pa
 Safe gateway -&gt; HTTP 401 | log: [safe-gw] GET /api/bookings (query redacted)
 
 === ATTACK 2: RAW API KEY LEAKED TO DOWNSTREAM SERVICE (hide_credentials) ===
-Vuln gateway -&gt; leakedApikeyHeaderToBackend=true | [backend] path=/api/bookings seenApikey=lf_live_partner_secret_88776655 x-consumer-username=partner-fptu-portal
-Safe gateway -&gt; leakedApikeyHeaderToBackend=false | [backend] path=/api/bookings seenApikey=&lt;none&gt; x-consumer-username=partner-fptu-portal
+Vuln gateway -&gt; leakedApikeyHeaderToBackend=true | [backend] path=/api/bookings seenApikey=lf_live_partner_secret_88776655 x-consumer-username=partner-univ-portal
+Safe gateway -&gt; leakedApikeyHeaderToBackend=false | [backend] path=/api/bookings seenApikey=&lt;none&gt; x-consumer-username=partner-univ-portal
 
 === ATTACK 3: SPOOFING X-Consumer-Username ON PUBLIC ROUTE (/api/rooms) ===
 Vuln gateway -&gt; trustedCaller=admin-internal isAdminView=true
@@ -1735,11 +1735,11 @@ consumers:
       - key: lf_test_iot_key_A_demo_only
       - key: lf_test_iot_key_B_demo_only
 
-  - username: partner-fptu-portal
-    custom_id: tenant_fptu_web
+  - username: partner-univ-portal
+    custom_id: tenant_univ_web
     tags: ["tier-free", "partner"]
     keyauth_credentials:
-      - key: lf_test_fptu_key_1_demo_only</code></pre>
+      - key: lf_test_univ_key_1_demo_only</code></pre>
 
 <pre><code class="language-bash"><span class="tok-comment"># Chuỗi lệnh kiểm thử vào container Kong 3.9 cục bộ (proxy :8000, Admin API :8001 nghe 127.0.0.1)</span>
 <span class="tok-comment"># (Đoạn này chưa chạy trên máy soạn — cần Docker + Kong 3.9)</span>
@@ -1758,7 +1758,7 @@ curl -i -H "apikey: &#36;LF_TEST_IOT_KEY_A_DEMO_ONLY" http://127.0.0.1:8000/api/
 <span class="tok-comment"># 4) Gửi header giả lên route công khai -&gt; HTTP 200, backend KHÔNG thấy X-Consumer-Username</span>
 curl -i -H "X-Consumer-Username: admin-internal" http://127.0.0.1:8000/api/rooms
 
-<span class="tok-comment"># 5) Thu hồi khoá bị lộ ở chế độ DB-less: xoá dòng key của partner-fptu-portal trong kong.yml rồi nạp lại nguyên tử</span>
+<span class="tok-comment"># 5) Thu hồi khoá bị lộ ở chế độ DB-less: xoá dòng key của partner-univ-portal trong kong.yml rồi nạp lại nguyên tử</span>
 curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 
 <span class="tok-comment"># 6) Mở rộng — Ở chế độ DB (PostgreSQL), cấp Khoá B và thu hồi Khoá A qua Admin API cục bộ:</span>
@@ -1781,7 +1781,7 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Bước 1 — Khoanh tên</span><span class="lz-t">Tra chuỗi khoá lộ ra đúng Consumer &amp; credential</span><span class="lz-d">Gọi Admin API <code>GET /key-auths/{key}/consumer</code> để lấy Consumer, rồi <code>GET /consumers/{consumer}/key-auth/{key}</code> để lấy credential (trường <code>id</code>). Hai lệnh <code>GET</code> này dùng được ở <strong>cả hai chế độ</strong> DB và DB-less (riêng tiền tố môi trường như <code>lf_live_</code> không tách được từng khoá).</span></div>
   <div class="lz-step"><span class="lz-k">Bước 2 — Thu hồi</span><span class="lz-t">Cắt khoá trong vài giây</span><span class="lz-d">Xoá credential đó qua Admin API (chế độ DB nhiều node lan truyền theo <code>db_update_frequency</code>, mặc định 5 giây) hoặc nạp tệp khai báo mới qua <code>POST /config</code> vào <strong>từng</strong> node Kong (DB-less) rồi kiểm <code>401</code> trên từng node. Mọi Consumer khác vẫn sống 100%.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 3 — Kiểm toán</span><span class="lz-t">Đọc log của plugin <code>file-log</code></span><span class="lz-d">Lọc log của plugin <code>file-log</code> theo <code>consumer.username</code> (<code>partner-fptu-portal</code>) và <code>authenticated_entity.id</code> (hoặc log phía service ghi lại <code>X-Credential-Identifier</code>) từ lúc lộ tới lúc cắt: những IP nào gọi, gọi endpoint nào, có thao tác ghi/xoá không?</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 3 — Kiểm toán</span><span class="lz-t">Đọc log của plugin <code>file-log</code></span><span class="lz-d">Lọc log của plugin <code>file-log</code> theo <code>consumer.username</code> (<code>partner-univ-portal</code>) và <code>authenticated_entity.id</code> (hoặc log phía service ghi lại <code>X-Credential-Identifier</code>) từ lúc lộ tới lúc cắt: những IP nào gọi, gọi endpoint nào, có thao tác ghi/xoá không?</span></div>
   <div class="lz-step"><span class="lz-k">Bước 4 — Cấp mới</span><span class="lz-t">Tạo khoá mới cho bên bị ảnh hưởng</span><span class="lz-d">Sinh khoá ngẫu nhiên 256-bit mới cho đúng Consumer đó và giao qua kênh lưu bí mật (không gửi trần qua email).</span></div>
   <div class="lz-step"><span class="lz-k">Bước 5 — Bịt nguồn rò</span><span class="lz-t">Xử lý tận gốc chỗ lộ</span><span class="lz-d">Gỡ khoá khỏi CI/Git/frontend, kiểm lại <code>key_in_query: false</code> và <code>hide_credentials: true</code>, bật luật quét bí mật tự động.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 6 — Khắc phục</span><span class="lz-t">Soát dữ liệu &amp; chi phí phát sinh</span><span class="lz-d">Hoàn tác các bản ghi bị sửa trái phép, thông báo bên liên quan nếu có dữ liệu nhạy cảm bị đọc, và cân nhắc khoá thêm ACL/giới hạn IP (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-4-acl-mtls">Bài 2.4</a>).</span></div>
@@ -1820,7 +1820,7 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
   <ol>
-    <li>Chạy <code>node chay/api-gateway-2-1-key-auth/01-key-auth-consumer-lifecycle.mjs</code> và đọc kỹ cả 3 pha: xác nhận <code>upstreamSawApikey=false</code> ở Pha 1, thấy cả Khoá A lẫn Khoá B cùng trả <code>HTTP 200</code> với mã <code>cns-001-iot</code> trong cửa sổ xoay vòng ở Pha 2, và kiểm chứng <code>iot-sensor-hub</code> vẫn <code>HTTP 200</code> sau khi thu hồi khoá lộ của <code>partner-fptu-portal</code> ở Pha 3.</li>
+    <li>Chạy <code>node chay/api-gateway-2-1-key-auth/01-key-auth-consumer-lifecycle.mjs</code> và đọc kỹ cả 3 pha: xác nhận <code>upstreamSawApikey=false</code> ở Pha 1, thấy cả Khoá A lẫn Khoá B cùng trả <code>HTTP 200</code> với mã <code>cns-001-iot</code> trong cửa sổ xoay vòng ở Pha 2, và kiểm chứng <code>iot-sensor-hub</code> vẫn <code>HTTP 200</code> sau khi thu hồi khoá lộ của <code>partner-univ-portal</code> ở Pha 3.</li>
     <li>Mở <code>chay/api-gateway-2-1-key-auth/01-key-auth-consumer-lifecycle.mjs</code>, thêm Consumer thứ ba <code>mobile-checkin-kiosk</code> (<code>id: &#39;cns-003-kiosk&#39;</code>, <code>custom_id: &#39;tenant_lab_kiosk&#39;</code>, <code>tier: &#39;free&#39;</code>) bằng hàm <code>upsertConsumer</code>. Cấp khoá mới qua <code>POST /consumers/mobile-checkin-kiosk/key-auth</code> (gửi thân rỗng <code>{}</code> để <code>generateApiKey</code> tự sinh khoá ngẫu nhiên), gọi <code>/api/bookings</code> bằng khoá đó xác nhận nhận <code>HTTP 200</code> và <code>customId=tenant_lab_kiosk</code>, rồi thu hồi bằng <code>DELETE</code> và kiểm chứng trả ngay <code>HTTP 401</code>. Sau đó trả tệp về trạng thái ban đầu.</li>
     <li>Chạy <code>node chay/api-gateway-2-1-key-auth/02-key-leak-and-spoofing-attacks.mjs</code> và đối chiếu từng dòng <code>Vuln gateway</code> với <code>Safe gateway</code> ở cả 4 đòn tấn công.</li>
     <li>Trong <code>chay/api-gateway-2-1-key-auth/02-key-leak-and-spoofing-attacks.mjs</code>, thêm một phép thử thứ 5 trong hàm <code>main()</code>: kẻ tấn công gửi từ <em>bên ngoài</em> qua <code>safeGateway</code> tới <code>/api/rooms</code> kèm cả hai header giả <code>x-gateway-proof: gw_internal_edge_proof_v1</code> và <code>x-consumer-username: admin-internal</code>. Xác nhận <code>safeGateway</code> xoá sạch cả hai header giả trước khi tự gắn dấu nội bộ, nên kết quả vẫn là <code>trustedCaller=anonymous</code> và <code>isAdminView=false</code>.</li>
@@ -1884,7 +1884,7 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.2 · Authentication &amp; Authorization at the Gateway</span>
 <h2>Validating JWTs once at the gateway keeps signature, expiration, and claims checks out of every microservice</h2>
-<p class="lead">In <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-1-key-auth">Lesson 2.1</a> you used API keys and Consumers to identify <em>applications and machine clients</em> such as IoT hubs and B2B partner backends. But API keys cannot tell student <code>sv_cuong</code> apart from lecturer <code>gv_lan</code> logging into LabFlow from a browser or mobile app. For human end-users, services issue <strong>JWTs (JSON Web Tokens)</strong>. This lesson shows how to validate JWT signatures, expiration, and claims <strong>once at the API Gateway</strong>, navigate Kong 3.9 OSS&#39;s real <code>jwt</code> plugin settings and limits, rotate signing keys without logging users out, forward trusted user identity safely to Node.js and Spring Boot, and shut down header-spoofing and smuggling attacks.</p>
+<p class="lead">In <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-1-key-auth">Lesson 2.1</a> you used API keys and Consumers to identify <em>applications and machine clients</em> such as IoT hubs and B2B partner backends. But API keys cannot tell student <code>sv_khanh</code> apart from lecturer <code>gv_lan</code> logging into LabFlow from a browser or mobile app. For human end-users, services issue <strong>JWTs (JSON Web Tokens)</strong>. This lesson shows how to validate JWT signatures, expiration, and claims <strong>once at the API Gateway</strong>, navigate Kong 3.9 OSS&#39;s real <code>jwt</code> plugin settings and limits, rotate signing keys without logging users out, forward trusted user identity safely to Node.js and Spring Boot, and shut down header-spoofing and smuggling attacks.</p>
 
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/web-security/learn?lessonSlug=sec-4-3-jwt">Web Security 4.3 (The traps of JWT)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-4-7-lab-kiem-jwt">Authentication Lab 4 (LabFlow ID JWT verifier)</a>, and <a href="/courses/authentication/learn?lessonSlug=auth-4-4-khoa-va-jwks">Authentication 4.4 (Keys, kid, JWKS, and zero-downtime rotation)</a>: Base64URL anatomy (encoding is not encryption), cryptographic traps like <code>alg: &quot;none&quot;</code>, RS256→HS256 algorithm confusion, weak HMAC secrets, <code>kid</code> injection, and refresh-token/<code>jti</code> revocation mechanics. We will not re-teach those token internals here — instead, this lesson focuses strictly on <strong>centralizing JWT validation at the API Gateway, Kong 3.9 OSS&#39;s <code>jwt</code> plugin defaults and boundaries, gateway-side key rotation, propagating verified user claims to downstream Node.js and Spring Boot services, and defending against client header spoofing</strong>.</p></div>
 
@@ -1904,14 +1904,14 @@ curl -fsS -X POST http://127.0.0.1:8001/config -F config=@kong.yml
   </tbody>
 </table>
 
-<p><strong>What if?</strong> Imagine your SWP391 LabFlow team rotates the RS256 signing key at 10:00 AM. The Spring Boot developer updates <code>bookings-service</code>, but the Node.js developer forgets to restart <code>rooms-service</code> with the new public key. Students log in, receive tokens signed by the new key, open <code>/api/bookings</code> with <code>200 OK</code>, and immediately get kicked back to the login screen with <code>401</code> the moment the UI fetches <code>/api/rooms/manage</code>! Putting JWT verification at the API Gateway eliminates cross-service drift because every route shares one verification gate.</p>
+<p><strong>What if?</strong> Imagine your LabFlow project team rotates the RS256 signing key at 10:00 AM. The Spring Boot developer updates <code>bookings-service</code>, but the Node.js developer forgets to restart <code>rooms-service</code> with the new public key. Students log in, receive tokens signed by the new key, open <code>/api/bookings</code> with <code>200 OK</code>, and immediately get kicked back to the login screen with <code>401</code> the moment the UI fetches <code>/api/rooms/manage</code>! Putting JWT verification at the API Gateway eliminates cross-service drift because every route shares one verification gate.</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Step 1 — Extract</span><span class="lz-t">Read Bearer token &amp; scrub headers</span><span class="lz-d">Gateway strips any client-supplied <code>X-User-*</code> / <code>X-Auth-*</code> headers first, then extracts the JWT strictly from <code>Authorization: Bearer &lt;jwt&gt;</code> (never from <code>?jwt=</code> in URLs).</span></div>
   <div class="lz-step"><span class="lz-k">Step 2 — Verify signature</span><span class="lz-t">Pin algorithm + check key</span><span class="lz-d">Gateway matches the pinned algorithm (e.g., <code>RS256</code>) and verifies the signature using the issuer&#39;s cached public key. Tampered tokens fail immediately with <code>401</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Step 3 — Check claims</span><span class="lz-t">Enforce <code>exp</code>, <code>nbf</code>, <code>iss</code>, <code>aud</code></span><span class="lz-d">Only after the signature passes does the gateway check expiration (with small clock skew), not-before time, issuer, audience, and non-empty subject (<code>sub</code>).</span></div>
   <div class="lz-step"><span class="lz-k">Step 4 — Propagate</span><span class="lz-t">Inject trusted user identity</span><span class="lz-d">Gateway writes verified <code>X-User-Id</code>, <code>X-User-Role</code>, and <code>X-Jwt-Id</code> (and optionally strips raw <code>Authorization</code>) before proxying over the private network.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 5 — Authorize</span><span class="lz-t">Service enforces BOLA / business rules</span><span class="lz-d">Node.js or Spring Boot reads the trusted identity, checks whether <code>sv_cuong</code> actually owns booking <code>bk-101</code>, and returns <code>200</code> or <code>403 Forbidden</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 5 — Authorize</span><span class="lz-t">Service enforces BOLA / business rules</span><span class="lz-d">Node.js or Spring Boot reads the trusted identity, checks whether <code>sv_khanh</code> actually owns booking <code>bk-101</code>, and returns <code>200</code> or <code>403 Forbidden</code>.</span></div>
 </div>
 
 <h3>Signature, expiration, claims, and key rotation at the gateway — how Kong 3.9 OSS&#39;s <code>jwt</code> plugin really works</h3>
@@ -2056,7 +2056,7 @@ public ResponseEntity&lt;?&gt; getBooking(
 <p><strong>Now put on the attacker&#39;s hat — three ways to spoof <code>X-User-Role: admin</code> if the gateway is sloppy:</strong></p>
 <ol>
   <li><strong>Hole 1 — Public routes without the <code>jwt</code> plugin:</strong> On <code>GET /api/rooms</code>, no JWT is required, so the <code>jwt</code> plugin does not run. If the gateway does not explicitly strip <code>X-User-*</code> (and <code>Authorization</code>) on public routes, an unauthenticated attacker sends <code>-H &quot;X-User-Role: admin&quot;</code> and your backend treats them as an admin!</li>
-  <li><strong>Hole 2 — Duplicate-header smuggling (<code>add</code> instead of <code>strip-and-set</code>):</strong> Suppose student <code>sv_cuong</code> sends a completely valid student JWT <em>together with</em> a forged header <code>-H &quot;X-User-Role: admin&quot;</code>. If the gateway appends its verified value instead of wiping the client&#39;s copy first, two distinct wire shapes can reach your backend:
+  <li><strong>Hole 2 — Duplicate-header smuggling (<code>add</code> instead of <code>strip-and-set</code>):</strong> Suppose student <code>sv_khanh</code> sends a completely valid student JWT <em>together with</em> a forged header <code>-H &quot;X-User-Role: admin&quot;</code>. If the gateway appends its verified value instead of wiping the client&#39;s copy first, two distinct wire shapes can reach your backend:
     <ul>
       <li><em>Two separate header lines</em> (client&#39;s <code>X-User-Role: admin</code> line followed by gateway&#39;s <code>X-User-Role: student</code> line): Java Servlet / Spring Boot&#39;s <code>request.getHeader(&quot;X-User-Role&quot;)</code> returns ONLY the <strong>first</strong> header line — <code>&quot;admin&quot;</code>!</li>
       <li><em>One comma-joined header line</em> (<code>X-User-Role: admin, student</code>, e.g., when a proxy or Node.js merges duplicate headers): Java&#39;s <code>request.getHeader(&quot;X-User-Role&quot;)</code> returns the entire string <code>&quot;admin, student&quot;</code> (not <code>&quot;admin&quot;</code>). However, this single-line form is still exploitable whenever backend code manually splits on commas (<code>split(&quot;,&quot;)[0]</code>) or uses a comma-splitting binding such as Spring MVC&#39;s <code>@RequestHeader(&quot;X-User-Role&quot;) List&lt;String&gt;</code> and reads index <code>0</code>.</li>
@@ -2165,7 +2165,7 @@ const authService = http.createServer((req, res) =&gt; {
 let upstreamHitCount = 0;
 
 const BOOKINGS = {
-  'bk-101': { id: 'bk-101', room: 'Lab-IoT-B301', ownerId: 'sv_cuong', slot: '09:00-11:00' },
+  'bk-101': { id: 'bk-101', room: 'Lab-IoT-B301', ownerId: 'sv_khanh', slot: '09:00-11:00' },
   'bk-202': { id: 'bk-202', room: 'Lab-AI-C204', ownerId: 'sv_minh', slot: '13:30-15:30' },
 };
 
@@ -2436,14 +2436,14 @@ async function main() {
     await refreshJwks(true);
     const now = Math.floor(Date.now() / 1000);
 
-    const cuongTokenV1 = signRs256(
+    const khanhTokenV1 = signRs256(
       {
         iss: EXPECTED_ISS,
         aud: EXPECTED_AUD,
-        sub: 'sv_cuong',
+        sub: 'sv_khanh',
         role: 'student',
-        campus: 'fptu-hcm',
-        jti: 'jwt-cuong-001',
+        campus: 'univ-c01',
+        jti: 'jwt-khanh-001',
         iat: now,
         nbf: now,
         exp: now + 900,
@@ -2453,14 +2453,14 @@ async function main() {
 
     console.log('=== PHASE 1: CENTRALIZED JWT CHECK + X-USER-* HEADERS + 401 VS 403 ===');
     const rOwn = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-101&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
-    console.log(&#96;1.1 Student sv_cuong owns bk-101 -&gt; HTTP &#36;{rOwn.status} | &#36;{await rOwn.text()}&#96;);
+    console.log(&#96;1.1 Student sv_khanh owns bk-101 -&gt; HTTP &#36;{rOwn.status} | &#36;{await rOwn.text()}&#96;);
 
     const rOther = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-202&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
-    console.log(&#96;1.2 Student sv_cuong reads sv_minh's bk-202 (BOLA) -&gt; HTTP &#36;{rOther.status} | &#36;{await rOther.text()}&#96;);
+    console.log(&#96;1.2 Student sv_khanh reads sv_minh's bk-202 (BOLA) -&gt; HTTP &#36;{rOther.status} | &#36;{await rOther.text()}&#96;);
 
     const rPub = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/rooms&#96;);
     console.log(&#96;1.3 Public route /api/rooms -&gt; HTTP &#36;{rPub.status} | &#36;{await rPub.text()}&#96;);
@@ -2469,26 +2469,26 @@ async function main() {
     const hitsBeforeBad = upstreamHitCount;
 
     const expiredOld = signRs256(
-      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_cuong', role: 'student', iat: now - 1000, nbf: now - 1000, exp: now - 120 },
+      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_khanh', role: 'student', iat: now - 1000, nbf: now - 1000, exp: now - 120 },
       activeSigningKey,
     );
     const expiredWithinSkew = signRs256(
-      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_cuong', role: 'student', iat: now - 910, nbf: now - 910, exp: now - 10 },
+      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_khanh', role: 'student', iat: now - 910, nbf: now - 910, exp: now - 10 },
       activeSigningKey,
     );
     const futureNbf = signRs256(
-      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_cuong', role: 'student', iat: now, nbf: now + 120, exp: now + 900 },
+      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_khanh', role: 'student', iat: now, nbf: now + 120, exp: now + 900 },
       activeSigningKey,
     );
     const wrongAud = signRs256(
-      { iss: EXPECTED_ISS, aud: 'labflow-sandbox', sub: 'sv_cuong', role: 'student', iat: now, nbf: now, exp: now + 900 },
+      { iss: EXPECTED_ISS, aud: 'labflow-sandbox', sub: 'sv_khanh', role: 'student', iat: now, nbf: now, exp: now + 900 },
       activeSigningKey,
     );
-    const [h0, , s0] = cuongTokenV1.split('.');
+    const [h0, , s0] = khanhTokenV1.split('.');
     const tamperedPayload = b64urlJson({
       iss: EXPECTED_ISS,
       aud: EXPECTED_AUD,
-      sub: 'sv_cuong',
+      sub: 'sv_khanh',
       role: 'lecturer',
       exp: now + 900,
     });
@@ -2525,7 +2525,7 @@ async function main() {
         aud: EXPECTED_AUD,
         sub: 'gv_lan',
         role: 'lecturer',
-        campus: 'fptu-hcm',
+        campus: 'univ-c01',
         jti: 'jwt-lan-002',
         iat: now,
         nbf: now,
@@ -2535,7 +2535,7 @@ async function main() {
     );
 
     const rOldDuringOverlap = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-101&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
     const [rNewDuringOverlap1, rNewDuringOverlap2] = await Promise.all([
       fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-202&#96;, {
@@ -2545,7 +2545,7 @@ async function main() {
         headers: { Authorization: &#96;Bearer &#36;{lecturerTokenV2}&#96; },
       }),
     ]);
-    console.log(&#96;3.1 Overlap window | sv_cuong (key-01) -&gt; HTTP &#36;{rOldDuringOverlap.status}&#96;);
+    console.log(&#96;3.1 Overlap window | sv_khanh (key-01) -&gt; HTTP &#36;{rOldDuringOverlap.status}&#96;);
     console.log(&#96;3.2 Overlap window | gv_lan   (key-02) x2 concurrent -&gt; HTTP &#36;{rNewDuringOverlap1.status} &amp; &#36;{rNewDuringOverlap2.status} | &#36;{await rNewDuringOverlap1.text()}&#96;);
     console.log(&#96;    JWKS fetches so far: &#36;{jwksFetchCount} (single-flight auto-refreshed once on new kid)&#96;);
 
@@ -2553,12 +2553,12 @@ async function main() {
     await refreshJwks(true);
 
     const rOldRetired = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-101&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
     const rNewAfterRetire = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-202&#96;, {
       headers: { Authorization: &#96;Bearer &#36;{lecturerTokenV2}&#96; },
     });
-    console.log(&#96;3.3 After retiring key-01 | sv_cuong (key-01) -&gt; HTTP &#36;{rOldRetired.status} | &#36;{await rOldRetired.text()}&#96;);
+    console.log(&#96;3.3 After retiring key-01 | sv_khanh (key-01) -&gt; HTTP &#36;{rOldRetired.status} | &#36;{await rOldRetired.text()}&#96;);
     console.log(&#96;3.4 After retiring key-01 | gv_lan   (key-02) -&gt; HTTP &#36;{rNewAfterRetire.status}&#96;);
   } finally {
     await Promise.all([
@@ -2576,8 +2576,8 @@ main().catch((err) =&gt; {
 });</code></pre>
 
 <div class="out">=== PHASE 1: CENTRALIZED JWT CHECK + X-USER-* HEADERS + 401 VS 403 ===
-1.1 Student sv_cuong owns bk-101 -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_cuong","role":"student","jwtId":"jwt-cuong-001"},"booking":{"id":"bk-101","room":"Lab-IoT-B301","ownerId":"sv_cuong","slot":"09:00-11:00"}}
-1.2 Student sv_cuong reads sv_minh's bk-202 (BOLA) -&gt; HTTP 403 | {"error":"FORBIDDEN_BOLA","message":"User sv_cuong (student) cannot view booking owned by sv_minh"}
+1.1 Student sv_khanh owns bk-101 -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_khanh","role":"student","jwtId":"jwt-khanh-001"},"booking":{"id":"bk-101","room":"Lab-IoT-B301","ownerId":"sv_khanh","slot":"09:00-11:00"}}
+1.2 Student sv_khanh reads sv_minh's bk-202 (BOLA) -&gt; HTTP 403 | {"error":"FORBIDDEN_BOLA","message":"User sv_khanh (student) cannot view booking owned by sv_minh"}
 1.3 Public route /api/rooms -&gt; HTTP 200 | {"service":"rooms-node","path":"/","upstreamSawRawJwt":false,"user":{"id":null,"role":"guest","campus":null},"rooms":["Lab-IoT-B301","Lab-AI-C204"]}
 
 === PHASE 2: INVALID TOKENS BLOCKED AT GATEWAY (0 UPSTREAM HITS) ===
@@ -2587,16 +2587,16 @@ main().catch((err) =&gt; {
 2.4 Wrong aud (labflow-sandbox) -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Invalid aud: labflow-sandbox"}
 2.5 Tampered role-&gt;lecturer -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Invalid signature"}
 Upstream hits during 5 bad-token calls: 0 (expected 0)
-2.6 Expired 10s ago (within 30s clock skew) -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_cuong","role":"student"},"visibleCount":1}
+2.6 Expired 10s ago (within 30s clock skew) -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_khanh","role":"student"},"visibleCount":1}
 
 === PHASE 3: ZERO-DOWNTIME JWKS KEY ROTATION (lf-rs-2026-01 -&gt; lf-rs-2026-02) ===
-3.1 Overlap window | sv_cuong (key-01) -&gt; HTTP 200
+3.1 Overlap window | sv_khanh (key-01) -&gt; HTTP 200
 3.2 Overlap window | gv_lan   (key-02) x2 concurrent -&gt; HTTP 200 &amp; 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"gv_lan","role":"lecturer","jwtId":"jwt-lan-002"},"booking":{"id":"bk-202","room":"Lab-AI-C204","ownerId":"sv_minh","slot":"13:30-15:30"}}
     JWKS fetches so far: 2 (single-flight auto-refreshed once on new kid)
-3.3 After retiring key-01 | sv_cuong (key-01) -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Unknown signing key kid=lf-rs-2026-01"}
+3.3 After retiring key-01 | sv_khanh (key-01) -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Unknown signing key kid=lf-rs-2026-01"}
 3.4 After retiring key-01 | gv_lan   (key-02) -&gt; HTTP 200</div>
 
-<p>Read every phase carefully: in Phase 1, <code>upstreamSawRawJwt: false</code> confirms the backend never even touched the raw Bearer token yet still enforced <code>403 FORBIDDEN_BOLA</code> when <code>sv_cuong</code> requested <code>sv_minh</code>&#39;s booking; in Phase 2, all five bad tokens died at the door with <strong><code>0</code> upstream hits</strong>, while a token 10 seconds past <code>exp</code> (inside Demo 1&#39;s 30-second clock skew — remember Kong OSS&#39;s <code>jwt</code> plugin has no leeway and would return <code>401</code> immediately) still passed smoothly; in Phase 3, both <code>lf-rs-2026-01</code> and two concurrent <code>lf-rs-2026-02</code> requests succeeded during the overlap window while sharing a single JWKS refresh (<code>JWKS fetches so far: 2</code>) before retiring key 1 cleanly cut off old tokens with <code>401</code>. (Note: in production responses, return a generic <code>{"message":"Unauthorized"}</code> to external clients and write the detailed failure reason only to server-side security logs!)</p>
+<p>Read every phase carefully: in Phase 1, <code>upstreamSawRawJwt: false</code> confirms the backend never even touched the raw Bearer token yet still enforced <code>403 FORBIDDEN_BOLA</code> when <code>sv_khanh</code> requested <code>sv_minh</code>&#39;s booking; in Phase 2, all five bad tokens died at the door with <strong><code>0</code> upstream hits</strong>, while a token 10 seconds past <code>exp</code> (inside Demo 1&#39;s 30-second clock skew — remember Kong OSS&#39;s <code>jwt</code> plugin has no leeway and would return <code>401</code> immediately) still passed smoothly; in Phase 3, both <code>lf-rs-2026-01</code> and two concurrent <code>lf-rs-2026-02</code> requests succeeded during the overlap window while sharing a single JWKS refresh (<code>JWKS fetches so far: 2</code>) before retiring key 1 cleanly cut off old tokens with <code>401</code>. (Note: in production responses, return a generic <code>{"message":"Unauthorized"}</code> to external clients and write the detailed failure reason only to server-side security logs!)</p>
 
 <p><strong>Demo 2 — Five real gateway JWT misconfigurations and spoofing attacks side by side (<code>vulnGateway</code> vs <code>safeGateway</code>):</strong> Save and run <code>chay/api-gateway-2-2-jwt/02-jwt-gateway-traps-and-spoofing.mjs</code> (only targeting <code>127.0.0.1</code>!):</p>
 
@@ -2802,8 +2802,8 @@ async function main() {
 
   try {
     const now = Math.floor(Date.now() / 1000);
-    const validStudentJwt = signRs256({ sub: 'sv_cuong', role: 'student', iat: now, exp: now + 900 });
-    const expiredStudentJwt = signRs256({ sub: 'sv_cuong', role: 'student', iat: now - 7200, exp: now - 3600 });
+    const validStudentJwt = signRs256({ sub: 'sv_khanh', role: 'student', iat: now, exp: now + 900 });
+    const expiredStudentJwt = signRs256({ sub: 'sv_khanh', role: 'student', iat: now - 7200, exp: now - 3600 });
 
     console.log('=== TRAP 1: FORGETTING claims_to_verify: [exp] (EXPIRED JWT 1 HOUR AGO) ===');
     const t1Vuln = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW_VULN}/api/bookings&#96;, {
@@ -2871,7 +2871,7 @@ main().catch((err) =&gt; {
 });</code></pre>
 
 <div class="out">=== TRAP 1: FORGETTING claims_to_verify: [exp] (EXPIRED JWT 1 HOUR AGO) ===
-Vuln gateway -&gt; HTTP 200 | {"path":"/api/bookings","userId":"sv_cuong","rawRoleHeader":"student","effectiveRole":"student","isAdmin":false}
+Vuln gateway -&gt; HTTP 200 | {"path":"/api/bookings","userId":"sv_khanh","rawRoleHeader":"student","effectiveRole":"student","isAdmin":false}
 Safe gateway -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Token expired"}
 
 === TRAP 2: JWT IN URL QUERY STRING (?jwt=...) LEAKING TO ACCESS LOGS ===
@@ -3018,8 +3018,8 @@ curl -i -H "X-User-Role: admin" http://127.0.0.1:8000/api/rooms</code></pre>
 <h3>What interviewers will ask</h3>
 <ol>
   <li><strong>[Intern / Fresher] &quot;Why validate JWTs at the API Gateway instead of inside every microservice — and what security check does the microservice STILL have to do?&quot;</strong>
-    <br /><em>Sample answer:</em> Validating at the gateway gives one consistent source of truth across Node.js, Spring Boot, and other stacks — one place to enforce signature, <code>exp</code>/<code>nbf</code>, and key rotation, while rejecting invalid tokens with <code>401</code> before they consume backend CPU. However, the gateway only proves <em>authentication</em> (who called); each microservice still must enforce fine-grained <em>authorization</em> — especially BOLA (OWASP API1:2023), verifying that <code>sv_cuong</code> actually owns <code>/api/bookings/bk-101</code> and returning <code>403 Forbidden</code> otherwise.
-    <br /><em>Follow-up &quot;why&quot;:</em> &quot;Why shouldn&#39;t the API Gateway itself query the bookings database to check whether <code>sv_cuong</code> owns <code>bk-101</code>?&quot;
+    <br /><em>Sample answer:</em> Validating at the gateway gives one consistent source of truth across Node.js, Spring Boot, and other stacks — one place to enforce signature, <code>exp</code>/<code>nbf</code>, and key rotation, while rejecting invalid tokens with <code>401</code> before they consume backend CPU. However, the gateway only proves <em>authentication</em> (who called); each microservice still must enforce fine-grained <em>authorization</em> — especially BOLA (OWASP API1:2023), verifying that <code>sv_khanh</code> actually owns <code>/api/bookings/bk-101</code> and returning <code>403 Forbidden</code> otherwise.
+    <br /><em>Follow-up &quot;why&quot;:</em> &quot;Why shouldn&#39;t the API Gateway itself query the bookings database to check whether <code>sv_khanh</code> owns <code>bk-101</code>?&quot;
     <br /><em>Common mistake:</em> Claiming &quot;once Kong validates the JWT, the backend doesn&#39;t need any security checks&quot; — that opens the door wide to BOLA and BFLA.</li>
   <li><strong>[Fresher → 1–2 years] &quot;For gateway JWT validation, would you pick <code>HS256</code> or <code>RS256</code>/<code>ES256</code>, and how do you rotate keys with zero downtime?&quot;</strong>
     <br /><em>Sample answer:</em> Prefer asymmetric <code>RS256</code> or <code>ES256</code>: only the auth server keeps the private key to <em>sign</em> tokens, while the gateway only holds the <em>public</em> key to verify them — so a compromised gateway config cannot mint tokens. To rotate with zero downtime, publish Key 2 alongside Key 1 in JWKS (or Kong <code>jwt_secrets</code>), switch <code>auth-service</code> to sign new tokens with Key 2, wait at least <code>max_access_token_ttl + clock_skew</code> so all Key 1 tokens expire naturally, and only then remove Key 1.
@@ -3093,7 +3093,7 @@ curl -i -H "X-User-Role: admin" http://127.0.0.1:8000/api/rooms</code></pre>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2 · Xác thực &amp; phân quyền ở tầng gateway</span>
 <h2>Kiểm JWT một lần ở gateway để mọi service phía sau khỏi chép lại mã kiểm chữ ký, hạn và claim</h2>
-<p class="lead">Ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-1-key-auth">Bài 2.1</a> bạn đã dùng API key và Consumer để nhận diện <em>ứng dụng hoặc máy gọi</em> như cụm cảm biến IoT hay backend đối tác B2B. Nhưng API key không phân biệt được sinh viên <code>sv_cuong</code> với giảng viên <code>gv_lan</code> đang đăng nhập LabFlow trên trình duyệt hay điện thoại. Với người dùng cuối, hệ thống dùng <strong>JWT (JSON Web Token — thẻ định danh JSON có chữ ký)</strong>. Bài này hướng dẫn cách kiểm chữ ký, hạn dùng và các <strong>claim (trường tuyên bố thông tin)</strong> của JWT <strong>một lần duy nhất ở tầng API Gateway</strong>, nắm rõ tuỳ chọn lẫn giới hạn thật của plugin <code>jwt</code> trên Kong 3.9 OSS, xoay khoá ký không đá văng người dùng, chuyển danh tính an toàn xuống Node.js và Spring Boot, và bịt sạch các bẫy giả mạo hay nhồi trùng header.</p>
+<p class="lead">Ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-1-key-auth">Bài 2.1</a> bạn đã dùng API key và Consumer để nhận diện <em>ứng dụng hoặc máy gọi</em> như cụm cảm biến IoT hay backend đối tác B2B. Nhưng API key không phân biệt được sinh viên <code>sv_khanh</code> với giảng viên <code>gv_lan</code> đang đăng nhập LabFlow trên trình duyệt hay điện thoại. Với người dùng cuối, hệ thống dùng <strong>JWT (JSON Web Token — thẻ định danh JSON có chữ ký)</strong>. Bài này hướng dẫn cách kiểm chữ ký, hạn dùng và các <strong>claim (trường tuyên bố thông tin)</strong> của JWT <strong>một lần duy nhất ở tầng API Gateway</strong>, nắm rõ tuỳ chọn lẫn giới hạn thật của plugin <code>jwt</code> trên Kong 3.9 OSS, xoay khoá ký không đá văng người dùng, chuyển danh tính an toàn xuống Node.js và Spring Boot, và bịt sạch các bẫy giả mạo hay nhồi trùng header.</p>
 
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/web-security/learn?lessonSlug=sec-4-3-jwt">Web Security 4.3 (Những cái bẫy của JWT)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-4-7-lab-kiem-jwt">Authentication Lab 4 (Bộ xác minh JWT của LabFlow ID)</a> và <a href="/courses/authentication/learn?lessonSlug=auth-4-4-khoa-va-jwks">Authentication 4.4 (Khoá, kid, JWKS, và xoay vòng không ngừng dịch vụ)</a>: cấu trúc Base64URL (mã hoá ký tự chứ không phải mã hoá bí mật), các lỗi mật mã kinh điển như <code>alg: &quot;none&quot;</code>, nhầm lẫn thuật toán RS256→HS256, secret HMAC yếu, tiêm <code>kid</code> và cơ chế thu hồi bằng <code>jti</code> / refresh token. Bài này KHÔNG giảng lại phần ruột token đó — mà đi sâu hoàn toàn vào <strong>tập trung kiểm JWT ở tầng API Gateway, mặc định dễ chết và ranh giới của plugin <code>jwt</code> trên Kong 3.9 OSS, xoay khoá ở cổng, truyền danh tính người dùng xuống service Node.js &amp; Spring Boot và chống giả mạo header từ client</strong>.</p></div>
 
@@ -3113,14 +3113,14 @@ curl -i -H "X-User-Role: admin" http://127.0.0.1:8000/api/rooms</code></pre>
   </tbody>
 </table>
 
-<p><strong>Nếu… thì sao?</strong> Giả sử nhóm SWP391 làm LabFlow đổi khoá ký RS256 lúc 10 giờ sáng. Bạn làm Spring Boot cập nhật xong <code>bookings-service</code>, nhưng bạn làm Node.js quên khởi động lại <code>rooms-service</code> để nạp khoá công khai mới. Sinh viên đăng nhập lấy token mới, mở <code>/api/bookings</code> thấy <code>200 OK</code>, nhưng vừa bấm xem chi tiết phòng <code>/api/rooms/manage</code> liền bị đá văng ra màn hình đăng nhập với lỗi <code>401</code>! Đưa khâu kiểm JWT lên API Gateway xoá sổ kiểu lệch pha này vì mọi tuyến đều qua chung một cổng kiểm.</p>
+<p><strong>Nếu… thì sao?</strong> Giả sử nhóm đồ án làm LabFlow đổi khoá ký RS256 lúc 10 giờ sáng. Bạn làm Spring Boot cập nhật xong <code>bookings-service</code>, nhưng bạn làm Node.js quên khởi động lại <code>rooms-service</code> để nạp khoá công khai mới. Sinh viên đăng nhập lấy token mới, mở <code>/api/bookings</code> thấy <code>200 OK</code>, nhưng vừa bấm xem chi tiết phòng <code>/api/rooms/manage</code> liền bị đá văng ra màn hình đăng nhập với lỗi <code>401</code>! Đưa khâu kiểm JWT lên API Gateway xoá sổ kiểu lệch pha này vì mọi tuyến đều qua chung một cổng kiểm.</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">Bước 1 — Tách &amp; gột</span><span class="lz-t">Xoá header giả, lấy Bearer token</span><span class="lz-d">Gateway xoá sạch mọi header <code>X-User-*</code> / <code>X-Auth-*</code> do client gửi lên trước, rồi chỉ đọc JWT từ <code>Authorization: Bearer &lt;jwt&gt;</code> (tuyệt đối không lấy <code>?jwt=</code> trên URL).</span></div>
   <div class="lz-step"><span class="lz-k">Bước 2 — Kiểm chữ ký</span><span class="lz-t">Ghim thuật toán + đối chiếu khoá</span><span class="lz-d">Gateway đối chiếu đúng thuật toán ghim sẵn (vd <code>RS256</code>) và xác minh chữ ký bằng khoá công khai đang cache của nơi phát hành. Token bị sửa chết ngay với <code>401</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 3 — Kiểm claim</span><span class="lz-t">Ép <code>exp</code>, <code>nbf</code>, <code>iss</code>, <code>aud</code></span><span class="lz-d">Chỉ sau khi chữ ký hợp lệ, gateway mới kiểm giờ hết hạn (kèm độ lệch đồng hồ nhỏ), giờ bắt đầu hiệu lực, bên cấp, dịch vụ đích và mã chủ thể <code>sub</code> khác rỗng.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 4 — Chuyển tiếp</span><span class="lz-t">Bơm danh tính người dùng tin cậy</span><span class="lz-d">Gateway gắn <code>X-User-Id</code>, <code>X-User-Role</code>, <code>X-Jwt-Id</code> đã kiểm (và tuỳ chọn gỡ bỏ <code>Authorization</code> gốc) trước khi đẩy qua mạng nội bộ.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 5 — Phân quyền</span><span class="lz-t">Service kiểm BOLA / luật nghiệp vụ</span><span class="lz-d">Node.js hoặc Spring Boot đọc danh tính tin cậy, kiểm xem <code>sv_cuong</code> có thật sự là chủ đơn <code>bk-101</code> không, rồi trả <code>200</code> hoặc <code>403 Forbidden</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 5 — Phân quyền</span><span class="lz-t">Service kiểm BOLA / luật nghiệp vụ</span><span class="lz-d">Node.js hoặc Spring Boot đọc danh tính tin cậy, kiểm xem <code>sv_khanh</code> có thật sự là chủ đơn <code>bk-101</code> không, rồi trả <code>200</code> hoặc <code>403 Forbidden</code>.</span></div>
 </div>
 
 <h3>Chữ ký, hạn, claim và xoay khoá ở tầng gateway — sự thật về plugin <code>jwt</code> của Kong 3.9 OSS</h3>
@@ -3265,7 +3265,7 @@ public ResponseEntity&lt;?&gt; getBooking(
 <p><strong>Giờ thử đội mũ kẻ tấn công — ba cách giả mạo <code>X-User-Role: admin</code> nếu gateway làm ẩu:</strong></p>
 <ol>
   <li><strong>Lỗ hổng 1 — Route công khai không gắn plugin <code>jwt</code>:</strong> Trên <code>GET /api/rooms</code>, không yêu cầu JWT nên plugin <code>jwt</code> không chạy. Nếu gateway không chủ động xoá <code>X-User-*</code> (và <code>Authorization</code>) trên route công khai, kẻ tấn công không cần đăng nhập chỉ việc gửi <code>-H &quot;X-User-Role: admin&quot;</code> là backend tưởng admin thật!</li>
-  <li><strong>Lỗ hổng 2 — Nhồi trùng header (duplicate-header smuggling: dùng <code>add</code> thay vì <code>strip-and-set</code>):</strong> Giả sử sinh viên <code>sv_cuong</code> gửi một JWT sinh viên hoàn toàn hợp lệ <em>kèm theo</em> header giả <code>-H &quot;X-User-Role: admin&quot;</code>. Nếu gateway nối thêm giá trị mới thay vì xoá bản của client trước, có hai tình huống khác nhau ở phía backend:
+  <li><strong>Lỗ hổng 2 — Nhồi trùng header (duplicate-header smuggling: dùng <code>add</code> thay vì <code>strip-and-set</code>):</strong> Giả sử sinh viên <code>sv_khanh</code> gửi một JWT sinh viên hoàn toàn hợp lệ <em>kèm theo</em> header giả <code>-H &quot;X-User-Role: admin&quot;</code>. Nếu gateway nối thêm giá trị mới thay vì xoá bản của client trước, có hai tình huống khác nhau ở phía backend:
     <ul>
       <li><em>Hai dòng header riêng biệt</em> (dòng <code>X-User-Role: admin</code> của client đứng trước dòng <code>X-User-Role: student</code> của gateway): khi đó <code>request.getHeader(&quot;X-User-Role&quot;)</code> của Java Servlet / Spring Boot chỉ trả đúng <strong>dòng đầu tiên</strong> — <code>&quot;admin&quot;</code>!</li>
       <li><em>Một dòng nối bằng dấu phẩy</em> (<code>X-User-Role: admin, student</code>, vd khi gateway hoặc Node.js gộp các header trùng tên): lúc này <code>request.getHeader(&quot;X-User-Role&quot;)</code> của Java trả <strong>cả chuỗi</strong> <code>&quot;admin, student&quot;</code> chứ không phải <code>&quot;admin&quot;</code>. Trường hợp một dòng này chỉ gây leo thang quyền khi code backend tự tách theo dấu phẩy rồi lấy phần tử đầu (<code>split(&quot;,&quot;)[0]</code>) hoặc dùng cơ chế tự tách theo dấu phẩy như <code>@RequestHeader(&quot;X-User-Role&quot;) List&lt;String&gt;</code> trong Spring MVC rồi đọc phần tử <code>0</code>.</li>
@@ -3374,7 +3374,7 @@ const authService = http.createServer((req, res) =&gt; {
 let upstreamHitCount = 0;
 
 const BOOKINGS = {
-  'bk-101': { id: 'bk-101', room: 'Lab-IoT-B301', ownerId: 'sv_cuong', slot: '09:00-11:00' },
+  'bk-101': { id: 'bk-101', room: 'Lab-IoT-B301', ownerId: 'sv_khanh', slot: '09:00-11:00' },
   'bk-202': { id: 'bk-202', room: 'Lab-AI-C204', ownerId: 'sv_minh', slot: '13:30-15:30' },
 };
 
@@ -3645,14 +3645,14 @@ async function main() {
     await refreshJwks(true);
     const now = Math.floor(Date.now() / 1000);
 
-    const cuongTokenV1 = signRs256(
+    const khanhTokenV1 = signRs256(
       {
         iss: EXPECTED_ISS,
         aud: EXPECTED_AUD,
-        sub: 'sv_cuong',
+        sub: 'sv_khanh',
         role: 'student',
-        campus: 'fptu-hcm',
-        jti: 'jwt-cuong-001',
+        campus: 'univ-c01',
+        jti: 'jwt-khanh-001',
         iat: now,
         nbf: now,
         exp: now + 900,
@@ -3662,14 +3662,14 @@ async function main() {
 
     console.log('=== PHASE 1: CENTRALIZED JWT CHECK + X-USER-* HEADERS + 401 VS 403 ===');
     const rOwn = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-101&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
-    console.log(&#96;1.1 Student sv_cuong owns bk-101 -&gt; HTTP &#36;{rOwn.status} | &#36;{await rOwn.text()}&#96;);
+    console.log(&#96;1.1 Student sv_khanh owns bk-101 -&gt; HTTP &#36;{rOwn.status} | &#36;{await rOwn.text()}&#96;);
 
     const rOther = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-202&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
-    console.log(&#96;1.2 Student sv_cuong reads sv_minh's bk-202 (BOLA) -&gt; HTTP &#36;{rOther.status} | &#36;{await rOther.text()}&#96;);
+    console.log(&#96;1.2 Student sv_khanh reads sv_minh's bk-202 (BOLA) -&gt; HTTP &#36;{rOther.status} | &#36;{await rOther.text()}&#96;);
 
     const rPub = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/rooms&#96;);
     console.log(&#96;1.3 Public route /api/rooms -&gt; HTTP &#36;{rPub.status} | &#36;{await rPub.text()}&#96;);
@@ -3678,26 +3678,26 @@ async function main() {
     const hitsBeforeBad = upstreamHitCount;
 
     const expiredOld = signRs256(
-      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_cuong', role: 'student', iat: now - 1000, nbf: now - 1000, exp: now - 120 },
+      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_khanh', role: 'student', iat: now - 1000, nbf: now - 1000, exp: now - 120 },
       activeSigningKey,
     );
     const expiredWithinSkew = signRs256(
-      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_cuong', role: 'student', iat: now - 910, nbf: now - 910, exp: now - 10 },
+      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_khanh', role: 'student', iat: now - 910, nbf: now - 910, exp: now - 10 },
       activeSigningKey,
     );
     const futureNbf = signRs256(
-      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_cuong', role: 'student', iat: now, nbf: now + 120, exp: now + 900 },
+      { iss: EXPECTED_ISS, aud: EXPECTED_AUD, sub: 'sv_khanh', role: 'student', iat: now, nbf: now + 120, exp: now + 900 },
       activeSigningKey,
     );
     const wrongAud = signRs256(
-      { iss: EXPECTED_ISS, aud: 'labflow-sandbox', sub: 'sv_cuong', role: 'student', iat: now, nbf: now, exp: now + 900 },
+      { iss: EXPECTED_ISS, aud: 'labflow-sandbox', sub: 'sv_khanh', role: 'student', iat: now, nbf: now, exp: now + 900 },
       activeSigningKey,
     );
-    const [h0, , s0] = cuongTokenV1.split('.');
+    const [h0, , s0] = khanhTokenV1.split('.');
     const tamperedPayload = b64urlJson({
       iss: EXPECTED_ISS,
       aud: EXPECTED_AUD,
-      sub: 'sv_cuong',
+      sub: 'sv_khanh',
       role: 'lecturer',
       exp: now + 900,
     });
@@ -3734,7 +3734,7 @@ async function main() {
         aud: EXPECTED_AUD,
         sub: 'gv_lan',
         role: 'lecturer',
-        campus: 'fptu-hcm',
+        campus: 'univ-c01',
         jti: 'jwt-lan-002',
         iat: now,
         nbf: now,
@@ -3744,7 +3744,7 @@ async function main() {
     );
 
     const rOldDuringOverlap = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-101&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
     const [rNewDuringOverlap1, rNewDuringOverlap2] = await Promise.all([
       fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-202&#96;, {
@@ -3754,7 +3754,7 @@ async function main() {
         headers: { Authorization: &#96;Bearer &#36;{lecturerTokenV2}&#96; },
       }),
     ]);
-    console.log(&#96;3.1 Overlap window | sv_cuong (key-01) -&gt; HTTP &#36;{rOldDuringOverlap.status}&#96;);
+    console.log(&#96;3.1 Overlap window | sv_khanh (key-01) -&gt; HTTP &#36;{rOldDuringOverlap.status}&#96;);
     console.log(&#96;3.2 Overlap window | gv_lan   (key-02) x2 concurrent -&gt; HTTP &#36;{rNewDuringOverlap1.status} &amp; &#36;{rNewDuringOverlap2.status} | &#36;{await rNewDuringOverlap1.text()}&#96;);
     console.log(&#96;    JWKS fetches so far: &#36;{jwksFetchCount} (single-flight auto-refreshed once on new kid)&#96;);
 
@@ -3762,12 +3762,12 @@ async function main() {
     await refreshJwks(true);
 
     const rOldRetired = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-101&#96;, {
-      headers: { Authorization: &#96;Bearer &#36;{cuongTokenV1}&#96; },
+      headers: { Authorization: &#96;Bearer &#36;{khanhTokenV1}&#96; },
     });
     const rNewAfterRetire = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW}/api/bookings/bk-202&#96;, {
       headers: { Authorization: &#96;Bearer &#36;{lecturerTokenV2}&#96; },
     });
-    console.log(&#96;3.3 After retiring key-01 | sv_cuong (key-01) -&gt; HTTP &#36;{rOldRetired.status} | &#36;{await rOldRetired.text()}&#96;);
+    console.log(&#96;3.3 After retiring key-01 | sv_khanh (key-01) -&gt; HTTP &#36;{rOldRetired.status} | &#36;{await rOldRetired.text()}&#96;);
     console.log(&#96;3.4 After retiring key-01 | gv_lan   (key-02) -&gt; HTTP &#36;{rNewAfterRetire.status}&#96;);
   } finally {
     await Promise.all([
@@ -3785,8 +3785,8 @@ main().catch((err) =&gt; {
 });</code></pre>
 
 <div class="out">=== PHASE 1: CENTRALIZED JWT CHECK + X-USER-* HEADERS + 401 VS 403 ===
-1.1 Student sv_cuong owns bk-101 -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_cuong","role":"student","jwtId":"jwt-cuong-001"},"booking":{"id":"bk-101","room":"Lab-IoT-B301","ownerId":"sv_cuong","slot":"09:00-11:00"}}
-1.2 Student sv_cuong reads sv_minh's bk-202 (BOLA) -&gt; HTTP 403 | {"error":"FORBIDDEN_BOLA","message":"User sv_cuong (student) cannot view booking owned by sv_minh"}
+1.1 Student sv_khanh owns bk-101 -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_khanh","role":"student","jwtId":"jwt-khanh-001"},"booking":{"id":"bk-101","room":"Lab-IoT-B301","ownerId":"sv_khanh","slot":"09:00-11:00"}}
+1.2 Student sv_khanh reads sv_minh's bk-202 (BOLA) -&gt; HTTP 403 | {"error":"FORBIDDEN_BOLA","message":"User sv_khanh (student) cannot view booking owned by sv_minh"}
 1.3 Public route /api/rooms -&gt; HTTP 200 | {"service":"rooms-node","path":"/","upstreamSawRawJwt":false,"user":{"id":null,"role":"guest","campus":null},"rooms":["Lab-IoT-B301","Lab-AI-C204"]}
 
 === PHASE 2: INVALID TOKENS BLOCKED AT GATEWAY (0 UPSTREAM HITS) ===
@@ -3796,16 +3796,16 @@ main().catch((err) =&gt; {
 2.4 Wrong aud (labflow-sandbox) -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Invalid aud: labflow-sandbox"}
 2.5 Tampered role-&gt;lecturer -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Invalid signature"}
 Upstream hits during 5 bad-token calls: 0 (expected 0)
-2.6 Expired 10s ago (within 30s clock skew) -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_cuong","role":"student"},"visibleCount":1}
+2.6 Expired 10s ago (within 30s clock skew) -&gt; HTTP 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"sv_khanh","role":"student"},"visibleCount":1}
 
 === PHASE 3: ZERO-DOWNTIME JWKS KEY ROTATION (lf-rs-2026-01 -&gt; lf-rs-2026-02) ===
-3.1 Overlap window | sv_cuong (key-01) -&gt; HTTP 200
+3.1 Overlap window | sv_khanh (key-01) -&gt; HTTP 200
 3.2 Overlap window | gv_lan   (key-02) x2 concurrent -&gt; HTTP 200 &amp; 200 | {"service":"bookings-spring","upstreamSawRawJwt":false,"forwardedUser":{"id":"gv_lan","role":"lecturer","jwtId":"jwt-lan-002"},"booking":{"id":"bk-202","room":"Lab-AI-C204","ownerId":"sv_minh","slot":"13:30-15:30"}}
     JWKS fetches so far: 2 (single-flight auto-refreshed once on new kid)
-3.3 After retiring key-01 | sv_cuong (key-01) -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Unknown signing key kid=lf-rs-2026-01"}
+3.3 After retiring key-01 | sv_khanh (key-01) -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Unknown signing key kid=lf-rs-2026-01"}
 3.4 After retiring key-01 | gv_lan   (key-02) -&gt; HTTP 200</div>
 
-<p>Đọc kỹ cả ba pha: ở Pha 1, <code>upstreamSawRawJwt: false</code> chứng minh backend không hề chạm tới chuỗi Bearer gốc nhưng vẫn chặn chuẩn xác <code>403 FORBIDDEN_BOLA</code> khi <code>sv_cuong</code> gọi vào đơn của <code>sv_minh</code>; ở Pha 2, cả năm token xấu bị chặn sạch ngay tại cửa với <strong><code>0</code> lượt chạm upstream</strong>, còn token mới quá hạn 10 giây (nằm trong dung sai clock skew 30 giây của riêng Demo 1 — nhớ rằng plugin <code>jwt</code> trên Kong OSS không có leeway nên sẽ trả <code>401</code> ngay) vẫn đi qua êm; ở Pha 3, cả <code>lf-rs-2026-01</code> lẫn hai request đồng thời mang <code>lf-rs-2026-02</code> cùng trả <code>200</code> trong cửa sổ gối đầu mà chỉ tốn đúng một lượt làm mới JWKS dùng chung (<code>JWKS fetches so far: 2</code>), rồi sau khi gỡ khoá 1 thì token cũ lập tức nhận <code>401</code>. (Lưu ý ngoài production: chỉ trả câu chung chung <code>{"message":"Unauthorized"}</code> ra client và ghi lý do chi tiết vào log bảo mật nội bộ!)</p>
+<p>Đọc kỹ cả ba pha: ở Pha 1, <code>upstreamSawRawJwt: false</code> chứng minh backend không hề chạm tới chuỗi Bearer gốc nhưng vẫn chặn chuẩn xác <code>403 FORBIDDEN_BOLA</code> khi <code>sv_khanh</code> gọi vào đơn của <code>sv_minh</code>; ở Pha 2, cả năm token xấu bị chặn sạch ngay tại cửa với <strong><code>0</code> lượt chạm upstream</strong>, còn token mới quá hạn 10 giây (nằm trong dung sai clock skew 30 giây của riêng Demo 1 — nhớ rằng plugin <code>jwt</code> trên Kong OSS không có leeway nên sẽ trả <code>401</code> ngay) vẫn đi qua êm; ở Pha 3, cả <code>lf-rs-2026-01</code> lẫn hai request đồng thời mang <code>lf-rs-2026-02</code> cùng trả <code>200</code> trong cửa sổ gối đầu mà chỉ tốn đúng một lượt làm mới JWKS dùng chung (<code>JWKS fetches so far: 2</code>), rồi sau khi gỡ khoá 1 thì token cũ lập tức nhận <code>401</code>. (Lưu ý ngoài production: chỉ trả câu chung chung <code>{"message":"Unauthorized"}</code> ra client và ghi lý do chi tiết vào log bảo mật nội bộ!)</p>
 
 <p><strong>Demo 2 — Đối chiếu trực tiếp năm cấu hình sai và đòn giả mạo ở tầng gateway (<code>vulnGateway</code> so với <code>safeGateway</code>):</strong> Lưu và chạy <code>chay/api-gateway-2-2-jwt/02-jwt-gateway-traps-and-spoofing.mjs</code> (chỉ gọi <code>127.0.0.1</code>!):</p>
 
@@ -4011,8 +4011,8 @@ async function main() {
 
   try {
     const now = Math.floor(Date.now() / 1000);
-    const validStudentJwt = signRs256({ sub: 'sv_cuong', role: 'student', iat: now, exp: now + 900 });
-    const expiredStudentJwt = signRs256({ sub: 'sv_cuong', role: 'student', iat: now - 7200, exp: now - 3600 });
+    const validStudentJwt = signRs256({ sub: 'sv_khanh', role: 'student', iat: now, exp: now + 900 });
+    const expiredStudentJwt = signRs256({ sub: 'sv_khanh', role: 'student', iat: now - 7200, exp: now - 3600 });
 
     console.log('=== TRAP 1: FORGETTING claims_to_verify: [exp] (EXPIRED JWT 1 HOUR AGO) ===');
     const t1Vuln = await fetch(&#96;http://127.0.0.1:&#36;{PORT_GW_VULN}/api/bookings&#96;, {
@@ -4080,7 +4080,7 @@ main().catch((err) =&gt; {
 });</code></pre>
 
 <div class="out">=== TRAP 1: FORGETTING claims_to_verify: [exp] (EXPIRED JWT 1 HOUR AGO) ===
-Vuln gateway -&gt; HTTP 200 | {"path":"/api/bookings","userId":"sv_cuong","rawRoleHeader":"student","effectiveRole":"student","isAdmin":false}
+Vuln gateway -&gt; HTTP 200 | {"path":"/api/bookings","userId":"sv_khanh","rawRoleHeader":"student","effectiveRole":"student","isAdmin":false}
 Safe gateway -&gt; HTTP 401 | {"message":"Unauthorized","detail":"Token expired"}
 
 === TRAP 2: JWT IN URL QUERY STRING (?jwt=...) LEAKING TO ACCESS LOGS ===
@@ -4227,7 +4227,7 @@ curl -i -H "X-User-Role: admin" http://127.0.0.1:8000/api/rooms</code></pre>
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <ol>
   <li><strong>[Intern / Fresher] &quot;Vì sao nên kiểm JWT ở API Gateway thay vì viết ở từng microservice — và service phía sau VẪN phải tự làm phần bảo mật nào?&quot;</strong>
-    <br /><em>Câu trả lời mẫu:</em> Kiểm ở gateway giúp thống nhất một luật duy nhất cho cả Node.js, Spring Boot và các stack khác — một chỗ kiểm chữ ký, <code>exp</code>/<code>nbf</code> và xoay khoá, đồng thời chặn sạch token sai bằng <code>401</code> trước khi đốt CPU backend. Tuy nhiên gateway chỉ làm khâu <em>xác thực</em> (biết ai gọi); từng microservice vẫn phải tự làm <em>phân quyền chi tiết</em> — đặc biệt là chống BOLA (OWASP API1:2023), kiểm tra xem <code>sv_cuong</code> có đúng là chủ đơn <code>/api/bookings/bk-101</code> không rồi mới cho xem hoặc trả <code>403 Forbidden</code>.
+    <br /><em>Câu trả lời mẫu:</em> Kiểm ở gateway giúp thống nhất một luật duy nhất cho cả Node.js, Spring Boot và các stack khác — một chỗ kiểm chữ ký, <code>exp</code>/<code>nbf</code> và xoay khoá, đồng thời chặn sạch token sai bằng <code>401</code> trước khi đốt CPU backend. Tuy nhiên gateway chỉ làm khâu <em>xác thực</em> (biết ai gọi); từng microservice vẫn phải tự làm <em>phân quyền chi tiết</em> — đặc biệt là chống BOLA (OWASP API1:2023), kiểm tra xem <code>sv_khanh</code> có đúng là chủ đơn <code>/api/bookings/bk-101</code> không rồi mới cho xem hoặc trả <code>403 Forbidden</code>.
     <br /><em>Câu hỏi đào sâu &quot;vì sao&quot;:</em> &quot;Vì sao không để luôn API Gateway truy vấn bảng bookings trong CSDL để kiểm quyền sở hữu <code>bk-101</code>?&quot;
     <br /><em>Lỗi hay gặp:</em> Trả lời &quot;Kong kiểm JWT xong rồi thì backend khỏi cần kiểm quyền nữa&quot; — câu này mở toang lỗ hổng BOLA và BFLA.</li>
   <li><strong>[Fresher → 1–2 năm] &quot;Kiểm JWT ở gateway bạn chọn <code>HS256</code> hay <code>RS256</code>/<code>ES256</code>, và xoay vòng khoá thế nào để không đá văng người dùng?&quot;</strong>
@@ -4316,7 +4316,7 @@ curl -i -H "X-User-Role: admin" http://127.0.0.1:8000/api/rooms</code></pre>
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/authentication/learn?lessonSlug=auth-8-1-oauth-la-gi">Authentication 8.1 (What OAuth is for, and three things it is confused with)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-8-2-luong-code-pkce">8.2 (Authorization code + PKCE)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-8-3-state-nonce-redirect">8.3 (state, nonce, redirect_uri)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-8-4-id-token">8.4 (ID token vs access token)</a>, and <a href="/courses/authentication/learn?lessonSlug=auth-8-5-lam-client-that">8.5 (Building a real OIDC client)</a>: OAuth 2.1 delegates scoped access (authorization), OpenID Connect adds an identity layer (<code>id_token</code> + discovery), and every modern client uses Authorization Code + PKCE instead of the dead implicit flow. We will not re-teach those protocol fundamentals here — instead, this lesson focuses strictly on <strong>how an API Gateway participates in OAuth2/OIDC: token introspection, Phantom Token translation, acting as an OIDC client/BFF, Kong 3.9 OSS vs paid Enterprise reality, and gateway-side pitfalls</strong>.</p></div>
 
 <h3>Three roles an API Gateway can play in OAuth2 and OIDC — and which one to avoid</h3>
-<p>Return to our multi-company office building analogy. Until now, the university issued its own building badges (Lesson 2.2). Now imagine LabFlow integrates with an external national passport authority (an <strong>Identity Provider — IdP</strong> such as Keycloak, Auth0, Google, or FPTU SSO). Standing at the lobby reception desk (the <strong>API Gateway</strong>), you can give the receptionist one of <strong>three very different jobs</strong>:</p>
+<p>Return to our multi-company office building analogy. Until now, the university issued its own building badges (Lesson 2.2). Now imagine LabFlow integrates with an external national passport authority (an <strong>Identity Provider — IdP</strong> such as Keycloak, Auth0, Google, or university SSO). Standing at the lobby reception desk (the <strong>API Gateway</strong>), you can give the receptionist one of <strong>three very different jobs</strong>:</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Role 1 — OAuth2 Resource Gate (PEP — Policy Enforcement Point)</span><span class="lz-v">A <strong>PEP</strong> (Policy Enforcement Point) is the security checkpoint at the front door that enforces rules and decides whether to allow or block each request. Here, mobile apps, partner backends, or SPAs already hold a Bearer <code>access_token</code> from the IdP; the gateway validates it locally (JWT + JWKS) or calls the IdP&#39;s <strong>Introspection</strong> hotline (RFC 7662), verifies <code>iss</code>/<code>aud</code> and required <code>scope</code>, and forwards trusted identity to Node.js and Spring Boot.</span></div>
@@ -4326,12 +4326,12 @@ curl -i -H "X-User-Role: admin" http://127.0.0.1:8000/api/rooms</code></pre>
 
 <p>Keeping those three roles separate immediately clears up the biggest source of confusion for junior engineers. When a senior architect says "put OAuth2/OIDC on the gateway," they almost always mean <strong>Role 1</strong> (validating external IdP tokens + scopes via JWKS or Introspection) or <strong>Role 2</strong> (handling browser OIDC login + <code>HttpOnly</code> sessions at the edge) — almost never Role 3.</p>
 
-<p><strong>What if?</strong> Picture your SWP391 LabFlow project expanding to let lecturers sign in with Microsoft Entra ID (university email) while external partner portals call <code>/api/rooms</code> using OAuth2 client-credentials tokens. If you hardcode Entra ID login inside Express and copy it into Spring Boot, every new microservice inherits a separate OIDC integration, separate session store, and separate redirect URL. Moving OIDC login and token verification to the edge gateway gives both Node.js and Spring Boot a single, uniform identity contract.</p>
+<p><strong>What if?</strong> Picture your LabFlow project expanding to let lecturers sign in with Microsoft Entra ID (university email) while external partner portals call <code>/api/rooms</code> using OAuth2 client-credentials tokens. If you hardcode Entra ID login inside Express and copy it into Spring Boot, every new microservice inherits a separate OIDC integration, separate session store, and separate redirect URL. Moving OIDC login and token verification to the edge gateway gives both Node.js and Spring Boot a single, uniform identity contract.</p>
 
 <h3>Token Introspection (RFC 7662) and the Phantom Token pattern — instant revocation without leaking internal data</h3>
 <p>In <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a> we noted JWT&#39;s famous trade-off: a self-contained JWT is fast to verify offline, but <strong>anyone can Base64URL-decode its payload</strong> (exposing internal role names, tenant IDs, or email addresses to the outside world), and <strong>you cannot instantly revoke it</strong> before <code>exp</code> without adding server-side state. For high-security APIs (banking, healthcare, admin portals, or systems where "Log out all devices" must work within a second), IdPs issue an <strong>opaque access token</strong> (random unguessable string such as <code>lf_op_student_booking_9f8a7b6c5d4e</code>).</p>
 
-<p>Because an opaque token carries zero readable claims, the gateway cannot verify it offline. Instead, it uses <strong>OAuth 2.0 Token Introspection (RFC 7662)</strong>: the gateway sends a back-channel <code>POST /oauth/introspect</code> request to the IdP, authenticating itself with its own <code>client_id</code> and <code>client_secret</code> (HTTP Basic Auth), and passes <code>token=&lt;opaque_token&gt;&amp;token_type_hint=access_token</code>. Once the gateway authenticates itself validly (otherwise the IdP returns <code>401 invalid_client</code>), the IdP returns <strong>HTTP 200 OK</strong> even if the token is dead — containing <code>{ "active": true, "iss": "...", "aud": "labflow-api", "sub": "sv_cuong", "scope": "rooms:read bookings:write", "exp": ... }</code> for a valid token, or simply <code>{ "active": false }</code> if the token is unknown, expired, or revoked.</p>
+<p>Because an opaque token carries zero readable claims, the gateway cannot verify it offline. Instead, it uses <strong>OAuth 2.0 Token Introspection (RFC 7662)</strong>: the gateway sends a back-channel <code>POST /oauth/introspect</code> request to the IdP, authenticating itself with its own <code>client_id</code> and <code>client_secret</code> (HTTP Basic Auth), and passes <code>token=&lt;opaque_token&gt;&amp;token_type_hint=access_token</code>. Once the gateway authenticates itself validly (otherwise the IdP returns <code>401 invalid_client</code>), the IdP returns <strong>HTTP 200 OK</strong> even if the token is dead — containing <code>{ "active": true, "iss": "...", "aud": "labflow-api", "sub": "sv_khanh", "scope": "rooms:read bookings:write", "exp": ... }</code> for a valid token, or simply <code>{ "active": false }</code> if the token is unknown, expired, or revoked.</p>
 
 <p><strong>The catch — and the two patterns that make Introspection production-ready:</strong></p>
 <ol>
@@ -4464,9 +4464,9 @@ if (result.data.iss !== EXPECTED_ISS || !audList.includes(EXPECTED_AUD)) {
 
 <div class="out">=== PHASE 1: OPAQUE TOKEN INTROSPECTION + REDIS CACHE + PHANTOM TOKEN ===
 1.1 First GET /api/rooms -&gt; HTTP 200 | cache=MISS | idpCalls=1
-    upstream=rooms-service (Node.js) | sawOpaque=false | verifiedInternalJwt=true | sub=sv_cuong
+    upstream=rooms-service (Node.js) | sawOpaque=false | verifiedInternalJwt=true | sub=sv_khanh
 1.2 Second POST /api/bookings -&gt; HTTP 200 | cache=HIT | idpCalls=1
-    upstream=bookings-service (Spring Boot) | sawOpaque=false | x-user-id=sv_cuong | x-user-scope="rooms:read bookings:read bookings:write"
+    upstream=bookings-service (Spring Boot) | sawOpaque=false | x-user-id=sv_khanh | x-user-scope="rooms:read bookings:read bookings:write"
 1.3 Kiosk (rooms:read only) POST /api/bookings -&gt; HTTP 403 | error=insufficient_scope | required=bookings:write | upstreamHits=2
 1.4 Wrong-audience token (aud=billing-api) GET /api/rooms -&gt; HTTP 401 | error=invalid_audience_or_issuer | gotAud=billing-api | upstreamHits=2
 1.5 Redis keys count=3 | sampleKey=introspect:1346e6be9654a6a07ac... | rawTokenInKey=false
@@ -4529,9 +4529,9 @@ if (sess.accessExp &lt;= now) {
 
 <div class="out">=== PHASE 1: GATEWAY AS OIDC CLIENT (BFF + STATE COOKIE + HttpOnly SESSION + ROTATING REFRESH) ===
 1.1 Unauthenticated GET /app/bookings -&gt; HTTP 302 -&gt; IdP /authorize + Set-Cookie="lf_oidc_state=&lt;sha256&gt;; HttpOnly; Secure; SameSite=Lax"
-1.2 IdP authenticates sv_cuong -&gt; HTTP 302 -&gt; callback with one-time code + state
+1.2 IdP authenticates sv_khanh -&gt; HTTP 302 -&gt; callback with one-time code + state
 1.3 Gateway /oauth2/callback -&gt; HTTP 302 -&gt; Set-Cookie="lf_sid=sid_&lt;redacted&gt;; HttpOnly; Secure; SameSite=Lax; Path=/" (state cookie cleared)
-1.4 Browser sends ONLY cookie -&gt; HTTP 200 | xUserId=sv_cuong | upstreamToken=at_v1_... | browserSawAccessToken=false
+1.4 Browser sends ONLY cookie -&gt; HTTP 200 | xUserId=sv_khanh | upstreamToken=at_v1_... | browserSawAccessToken=false
 1.5 Two parallel calls after expiry -&gt; HTTP 200/200 | refreshed=true | newToken=at_v2_... | idpRefreshCount=1 | refreshTokenRotated=true
 
 === PHASE 2: 5 HOMEGROWN OAUTH2/OIDC GATEWAY TRAPS (VULN VS SAFE) ===
@@ -4541,7 +4541,7 @@ Trap 3 (IdP timeout fail-open) -&gt; Vuln GW: HTTP 200 (BYPASS as anonymous_bypa
 Trap 4 (Scope confusion)       -&gt; Vuln GW: HTTP 200 (BYPASS!) | Safe GW: HTTP 403 (insufficient_scope)
 Trap 5 (Audience mix-up)       -&gt; Vuln GW: HTTP 200 (BYPASS!) | Safe GW: HTTP 401 (invalid_audience_or_issuer)</div>
 
-<p>Look closely at Phase 1 step 1.5: when <code>sv_cuong</code>&#39;s <code>access_token</code> expires and the SPA fires <strong>two parallel API calls at the exact same millisecond</strong>, the gateway&#39;s per-session lock sends only <code>1</code> refresh request (<code>idpRefreshCount=1</code>), saves the rotated refresh token (<code>refreshTokenRotated=true</code>) so future refreshes don&#39;t break or trigger reuse revocation, and returns <code>200/200</code>! And look at Phase 2: in Trap 2, the attacker actually opened a real login flow on Safe GW, obtained a <em>valid</em> <code>code</code> + <code>state</code> stored in Redis, and lured the victim into opening the callback URL — yet Safe GW still blocked it with <code>400 state_cookie_mismatch_or_missing</code> because the victim&#39;s browser did not carry the attacker&#39;s <code>lf_oidc_state</code> cookie! Across all five traps, the vulnerable gateway suffered complete bypasses while the safe gateway returned <code>401</code>, <code>400</code>, <code>503</code>, <code>403</code>, and <code>401</code>.</p>
+<p>Look closely at Phase 1 step 1.5: when <code>sv_khanh</code>&#39;s <code>access_token</code> expires and the SPA fires <strong>two parallel API calls at the exact same millisecond</strong>, the gateway&#39;s per-session lock sends only <code>1</code> refresh request (<code>idpRefreshCount=1</code>), saves the rotated refresh token (<code>refreshTokenRotated=true</code>) so future refreshes don&#39;t break or trigger reuse revocation, and returns <code>200/200</code>! And look at Phase 2: in Trap 2, the attacker actually opened a real login flow on Safe GW, obtained a <em>valid</em> <code>code</code> + <code>state</code> stored in Redis, and lured the victim into opening the callback URL — yet Safe GW still blocked it with <code>400 state_cookie_mismatch_or_missing</code> because the victim&#39;s browser did not carry the attacker&#39;s <code>lf_oidc_state</code> cookie! Across all five traps, the vulnerable gateway suffered complete bypasses while the safe gateway returned <code>401</code>, <code>400</code>, <code>503</code>, <code>403</code>, and <code>401</code>.</p>
 
 <h4>Running this with Kong 3.9 OSS on your machine (Docker Compose + declarative <code>kong.yml</code>)</h4>
 <p><em>(The Docker/Kong configs and <code>curl</code> commands below are NOT executed on the authoring machine — Docker and Kong are not installed here; the equivalent gateway mechanisms ran live in Demo 1 and Demo 2 above.)</em></p>
@@ -4693,7 +4693,7 @@ curl -i http://127.0.0.1:8000/api/bookings &#92;
 <p><em>What if your company pays for Kong Enterprise or uses Spring Cloud Gateway?</em> On Kong Enterprise, the paid <code>openid-connect</code> plugin replaces <code>oauth2-proxy</code> + static <code>jwt_secrets</code> by accepting an <code>issuer</code> discovery URL, <code>client_id</code>, <code>client_secret</code>, and <code>auth_methods</code> (such as <code>authorization_code</code>, <code>introspection</code>, or <code>bearer</code>) directly inside Kong. On Java stacks, <strong>Spring Cloud Gateway</strong> provides <code>spring-boot-starter-oauth2-client</code> with its built-in <code>TokenRelay</code> gateway filter (or <code>spring-boot-starter-oauth2-resource-server</code> for JWKS/opaque introspection; Spring Boot 4 renames both to <code>spring-boot-starter-security-oauth2-…</code> and deprecates the old names) completely free and open-source — we compare Kong with Spring Cloud Gateway in <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-7-3-spring-node">Lesson 7.3</a>.</p>
 
 <h3>Don&#39;t roll your own OAuth2/OIDC — attacker&#39;s view and when to pick battle-tested tools</h3>
-<p>Every semester, a student team in SWP391 (or a startup backend dev) says: "OAuth2 is just three HTTP endpoints — <code>/authorize</code>, <code>/token</code>, and <code>/introspect</code> — let&#39;s write our own OAuth2 server in Express/Spring over the weekend so we don&#39;t have to learn Keycloak." <strong>Do not do this in production.</strong></p>
+<p>Every semester, a student team in team project (or a startup backend dev) says: "OAuth2 is just three HTTP endpoints — <code>/authorize</code>, <code>/token</code>, and <code>/introspect</code> — let&#39;s write our own OAuth2 server in Express/Spring over the weekend so we don&#39;t have to learn Keycloak." <strong>Do not do this in production.</strong></p>
 
 <p>OAuth 2.0 + OpenID Connect is one of the most attack-prone protocol stacks on the modern web. The official IETF <strong>OAuth 2.0 Security Best Current Practice (RFC 9700)</strong> and <strong>OWASP API Security Top 10 (2023)</strong> (<code>API2:2023 Broken Authentication</code> and <code>API5:2023 Broken Function Level Authorization</code>) catalog dozens of subtle failure modes that homegrown implementations almost always miss:</p>
 
@@ -4808,7 +4808,7 @@ curl -i http://127.0.0.1:8000/api/bookings &#92;
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/authentication/learn?lessonSlug=auth-8-1-oauth-la-gi">Authentication 8.1 (OAuth dùng để làm gì, và ba thứ nó bị lẫn với)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-8-2-luong-code-pkce">8.2 (Luồng authorization code kèm PKCE)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-8-3-state-nonce-redirect">8.3 (state, nonce và redirect_uri)</a>, <a href="/courses/authentication/learn?lessonSlug=auth-8-4-id-token">8.4 (ID token so với access token)</a> và <a href="/courses/authentication/learn?lessonSlug=auth-8-5-lam-client-that">8.5 (Làm client thật)</a>: OAuth 2.1 dùng để uỷ quyền truy cập có phạm vi (authorization), OpenID Connect (OIDC) thêm lớp danh tính bằng <code>id_token</code> và tài liệu discovery, còn mọi client hiện đại đều dùng luồng Authorization Code kèm PKCE thay cho luồng implicit đã bị bỏ. Bài này KHÔNG giảng lại lý thuyết giao thức gốc đó — mà tập trung 100% vào <strong>vai trò của API Gateway trong luồng OAuth2/OIDC: introspection, mẫu Phantom Token, gateway làm OIDC client/BFF, phần nào có sẵn hay thuộc bản trả phí ở Kong 3.9 OSS và các bẫy thực chiến ở tầng cổng</strong>.</p></div>
 
 <h3>Ba vai trò khác nhau của API Gateway trong OAuth2 và OIDC — và vai trò bạn nên tránh</h3>
-<p>Quay lại hình ảnh toà nhà văn phòng nhiều công ty quen thuộc. Ở Bài 2.2, tự trường đại học in thẻ ra vào cho từng người. Bây giờ giả sử LabFlow kết nối với cơ quan cấp hộ chiếu bên ngoài — một <strong>Identity Provider (IdP — nhà cung cấp danh tính)</strong> như Keycloak, Auth0, Google hoặc tài khoản FPTU SSO. Đứng ở quầy lễ tân tầng trệt (<strong>API Gateway</strong>), bạn có thể giao cho lễ tân một trong <strong>ba vai trò hoàn toàn khác nhau</strong>:</p>
+<p>Quay lại hình ảnh toà nhà văn phòng nhiều công ty quen thuộc. Ở Bài 2.2, tự trường đại học in thẻ ra vào cho từng người. Bây giờ giả sử LabFlow kết nối với cơ quan cấp hộ chiếu bên ngoài — một <strong>Identity Provider (IdP — nhà cung cấp danh tính)</strong> như Keycloak, Auth0, Google hoặc tài khoản SSO của trường. Đứng ở quầy lễ tân tầng trệt (<strong>API Gateway</strong>), bạn có thể giao cho lễ tân một trong <strong>ba vai trò hoàn toàn khác nhau</strong>:</p>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Vai 1 — Cổng bảo vệ tài nguyên (OAuth2 Resource Gate / PEP)</span><span class="lz-v"><strong>PEP</strong> (Policy Enforcement Point — điểm thực thi chính sách) là chốt kiểm tra ở ngay cửa ra vào, nơi đối chiếu quy tắc bảo mật để quyết định cho request đi tiếp hay chặn lại. Ở vai này, ứng dụng di động, backend đối tác hoặc SPA đã có sẵn <code>access_token</code> do IdP cấp; lễ tân kiểm vé tại chỗ (JWT + JWKS) hoặc gọi điện đường dây nóng hỏi thẳng cơ quan cấp hộ chiếu xem vé còn hiệu lực không (<strong>Token Introspection — RFC 7662</strong>), đối chiếu <code>iss</code>/<code>aud</code> và <code>scope (phạm vi quyền)</code>, rồi mới cho lên tầng Node.js và Spring Boot.</span></div>
@@ -4818,12 +4818,12 @@ curl -i http://127.0.0.1:8000/api/bookings &#92;
 
 <p>Tách bạch ba vai trò này xoá sạch sự mơ hồ lớn nhất khi sinh viên hay fresher nghe tới "gắn OAuth2/OIDC vào gateway". Khi kiến trúc sư trưởng bảo "đưa OAuth2/OIDC lên gateway", ý họ gần như luôn là <strong>Vai 1</strong> (kiểm token + scope từ IdP ngoài bằng JWKS hoặc Introspection) hoặc <strong>Vai 2</strong> (để cổng lo đăng nhập OIDC và giữ phiên bằng cookie <code>HttpOnly</code> cho trình duyệt) — hiếm khi là Vai 3.</p>
 
-<p><strong>Nếu… thì sao?</strong> Thử tưởng tượng đồ án SWP391 LabFlow mở rộng để giảng viên đăng nhập bằng tài khoản Microsoft Entra ID của trường, còn cổng đối tác gọi <code>/api/rooms</code> bằng token OAuth2 máy-với-máy. Nếu bạn viết code đăng nhập Entra ID trong Express rồi lại viết lại bản khác trong Spring Boot, mỗi service mới sinh ra lại kéo theo một bộ cấu hình OIDC riêng, kho phiên riêng và <code>redirect_uri</code> riêng. Đưa khâu kiểm token và đăng nhập OIDC lên tầng cổng giúp cả Node.js lẫn Spring Boot chỉ cần tuân theo một hợp đồng danh tính duy nhất.</p>
+<p><strong>Nếu… thì sao?</strong> Thử tưởng tượng đồ án nhóm LabFlow mở rộng để giảng viên đăng nhập bằng tài khoản Microsoft Entra ID của trường, còn cổng đối tác gọi <code>/api/rooms</code> bằng token OAuth2 máy-với-máy. Nếu bạn viết code đăng nhập Entra ID trong Express rồi lại viết lại bản khác trong Spring Boot, mỗi service mới sinh ra lại kéo theo một bộ cấu hình OIDC riêng, kho phiên riêng và <code>redirect_uri</code> riêng. Đưa khâu kiểm token và đăng nhập OIDC lên tầng cổng giúp cả Node.js lẫn Spring Boot chỉ cần tuân theo một hợp đồng danh tính duy nhất.</p>
 
 <h3>Token Introspection (RFC 7662) và mẫu Phantom Token — thu hồi tức thì mà không lộ dữ liệu nội bộ</h3>
 <p>Ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a>, ta đã thấy hai mặt của JWT tự chứa: kiểm ngoại tuyến cực nhanh, nhưng <strong>bất kỳ ai cầm chuỗi JWT cũng giải mã Base64URL đọc sạch payload</strong> (lộ tên vai trò nội bộ, mã phòng ban hay email ra ngoài Internet), và <strong>không thể thu hồi ngay lập tức</strong> trước hạn <code>exp</code> nếu không thêm kho trạng thái ở máy chủ. Với các API yêu cầu bảo mật chặt (ngân hàng, y tế, trang quản trị, hoặc hệ thống đòi bấm "Đăng xuất mọi thiết bị" phải có tác dụng ngay trong vài giây), IdP sẽ cấp <strong>opaque access token (token truy cập mờ)</strong> — chỉ là một chuỗi ngẫu nhiên vô nghĩa như <code>lf_op_student_booking_9f8a7b6c5d4e</code>.</p>
 
-<p>Vì token mờ không chứa bất kỳ trường thông tin nào bên trong, gateway không thể tự giải mã. Thay vào đó, gateway dùng chuẩn <strong>OAuth 2.0 Token Introspection (RFC 7662 — kiểm tra thông tin token)</strong>: cổng gửi một yêu cầu <code>POST /oauth/introspect</code> qua kênh sau (back-channel) tới IdP, tự xác thực bằng <code>client_id</code> và <code>client_secret</code> của chính gateway (HTTP Basic Auth), kèm thân biểu mẫu <code>token=&lt;opaque_token&gt;&amp;token_type_hint=access_token</code>. Khi gateway tự xác thực hợp lệ (còn nếu sai <code>client_id</code>/<code>client_secret</code> thì IdP trả <code>401 invalid_client</code>), IdP trả về mã <strong>HTTP 200 OK</strong> kể cả khi token đã chết — kèm JSON dạng <code>{ "active": true, "iss": "...", "aud": "labflow-api", "sub": "sv_cuong", "scope": "rooms:read bookings:write", "exp": ... }</code> nếu còn sống, hoặc chỉ vỏn vẹn <code>{ "active": false }</code> nếu token bị thu hồi, hết hạn hay bịa đặt.</p>
+<p>Vì token mờ không chứa bất kỳ trường thông tin nào bên trong, gateway không thể tự giải mã. Thay vào đó, gateway dùng chuẩn <strong>OAuth 2.0 Token Introspection (RFC 7662 — kiểm tra thông tin token)</strong>: cổng gửi một yêu cầu <code>POST /oauth/introspect</code> qua kênh sau (back-channel) tới IdP, tự xác thực bằng <code>client_id</code> và <code>client_secret</code> của chính gateway (HTTP Basic Auth), kèm thân biểu mẫu <code>token=&lt;opaque_token&gt;&amp;token_type_hint=access_token</code>. Khi gateway tự xác thực hợp lệ (còn nếu sai <code>client_id</code>/<code>client_secret</code> thì IdP trả <code>401 invalid_client</code>), IdP trả về mã <strong>HTTP 200 OK</strong> kể cả khi token đã chết — kèm JSON dạng <code>{ "active": true, "iss": "...", "aud": "labflow-api", "sub": "sv_khanh", "scope": "rooms:read bookings:write", "exp": ... }</code> nếu còn sống, hoặc chỉ vỏn vẹn <code>{ "active": false }</code> nếu token bị thu hồi, hết hạn hay bịa đặt.</p>
 
 <p><strong>Cái giá phải trả — và hai kỹ thuật biến Introspection thành kiến trúc chạy được ở production:</strong></p>
 <ol>
@@ -4956,9 +4956,9 @@ if (result.data.iss !== EXPECTED_ISS || !audList.includes(EXPECTED_AUD)) {
 
 <div class="out">=== PHASE 1: OPAQUE TOKEN INTROSPECTION + REDIS CACHE + PHANTOM TOKEN ===
 1.1 First GET /api/rooms -&gt; HTTP 200 | cache=MISS | idpCalls=1
-    upstream=rooms-service (Node.js) | sawOpaque=false | verifiedInternalJwt=true | sub=sv_cuong
+    upstream=rooms-service (Node.js) | sawOpaque=false | verifiedInternalJwt=true | sub=sv_khanh
 1.2 Second POST /api/bookings -&gt; HTTP 200 | cache=HIT | idpCalls=1
-    upstream=bookings-service (Spring Boot) | sawOpaque=false | x-user-id=sv_cuong | x-user-scope="rooms:read bookings:read bookings:write"
+    upstream=bookings-service (Spring Boot) | sawOpaque=false | x-user-id=sv_khanh | x-user-scope="rooms:read bookings:read bookings:write"
 1.3 Kiosk (rooms:read only) POST /api/bookings -&gt; HTTP 403 | error=insufficient_scope | required=bookings:write | upstreamHits=2
 1.4 Wrong-audience token (aud=billing-api) GET /api/rooms -&gt; HTTP 401 | error=invalid_audience_or_issuer | gotAud=billing-api | upstreamHits=2
 1.5 Redis keys count=3 | sampleKey=introspect:1346e6be9654a6a07ac... | rawTokenInKey=false
@@ -5021,9 +5021,9 @@ if (sess.accessExp &lt;= now) {
 
 <div class="out">=== PHASE 1: GATEWAY AS OIDC CLIENT (BFF + STATE COOKIE + HttpOnly SESSION + ROTATING REFRESH) ===
 1.1 Unauthenticated GET /app/bookings -&gt; HTTP 302 -&gt; IdP /authorize + Set-Cookie="lf_oidc_state=&lt;sha256&gt;; HttpOnly; Secure; SameSite=Lax"
-1.2 IdP authenticates sv_cuong -&gt; HTTP 302 -&gt; callback with one-time code + state
+1.2 IdP authenticates sv_khanh -&gt; HTTP 302 -&gt; callback with one-time code + state
 1.3 Gateway /oauth2/callback -&gt; HTTP 302 -&gt; Set-Cookie="lf_sid=sid_&lt;redacted&gt;; HttpOnly; Secure; SameSite=Lax; Path=/" (state cookie cleared)
-1.4 Browser sends ONLY cookie -&gt; HTTP 200 | xUserId=sv_cuong | upstreamToken=at_v1_... | browserSawAccessToken=false
+1.4 Browser sends ONLY cookie -&gt; HTTP 200 | xUserId=sv_khanh | upstreamToken=at_v1_... | browserSawAccessToken=false
 1.5 Two parallel calls after expiry -&gt; HTTP 200/200 | refreshed=true | newToken=at_v2_... | idpRefreshCount=1 | refreshTokenRotated=true
 
 === PHASE 2: 5 HOMEGROWN OAUTH2/OIDC GATEWAY TRAPS (VULN VS SAFE) ===
@@ -5033,7 +5033,7 @@ Trap 3 (IdP timeout fail-open) -&gt; Vuln GW: HTTP 200 (BYPASS as anonymous_bypa
 Trap 4 (Scope confusion)       -&gt; Vuln GW: HTTP 200 (BYPASS!) | Safe GW: HTTP 403 (insufficient_scope)
 Trap 5 (Audience mix-up)       -&gt; Vuln GW: HTTP 200 (BYPASS!) | Safe GW: HTTP 401 (invalid_audience_or_issuer)</div>
 
-<p>Nhìn kỹ Pha 1 bước 1.5: khi <code>access_token</code> của <code>sv_cuong</code> hết hạn và SPA bắn <strong>hai request API song song cùng một mili-giây</strong>, khoá theo phiên ở gateway gom lại chỉ gọi <code>/token</code> đúng <code>1</code> lần (<code>idpRefreshCount=1</code>), lưu lại <code>refresh_token</code> mới sau khi IdP xoay vòng (<code>refreshTokenRotated=true</code>) để lần gia hạn kế tiếp không bị hỏng hay bị coi là dùng lại token cũ, rồi trả về <code>200/200</code> mượt mà! Và nhìn xuống Pha 2: ở Bẫy 2, kẻ tấn công thực sự mở một luồng đăng nhập hợp lệ trên Safe GW, lấy được cặp <code>code</code> + <code>state</code> <em>có thật trong Redis</em> rồi dụ nạn nhân mở link callback — nhưng Safe GW vẫn chặn đứng bằng <code>400 state_cookie_mismatch_or_missing</code> vì trình duyệt nạn nhân không có cookie <code>lf_oidc_state</code> của kẻ tấn công! Qua đủ 5 bẫy, gateway tự chế ẩu đều bị vượt rào hoàn toàn, còn gateway an toàn chặn gọn bằng đúng năm mã <code>401</code>, <code>400</code>, <code>503</code>, <code>403</code> và <code>401</code>.</p>
+<p>Nhìn kỹ Pha 1 bước 1.5: khi <code>access_token</code> của <code>sv_khanh</code> hết hạn và SPA bắn <strong>hai request API song song cùng một mili-giây</strong>, khoá theo phiên ở gateway gom lại chỉ gọi <code>/token</code> đúng <code>1</code> lần (<code>idpRefreshCount=1</code>), lưu lại <code>refresh_token</code> mới sau khi IdP xoay vòng (<code>refreshTokenRotated=true</code>) để lần gia hạn kế tiếp không bị hỏng hay bị coi là dùng lại token cũ, rồi trả về <code>200/200</code> mượt mà! Và nhìn xuống Pha 2: ở Bẫy 2, kẻ tấn công thực sự mở một luồng đăng nhập hợp lệ trên Safe GW, lấy được cặp <code>code</code> + <code>state</code> <em>có thật trong Redis</em> rồi dụ nạn nhân mở link callback — nhưng Safe GW vẫn chặn đứng bằng <code>400 state_cookie_mismatch_or_missing</code> vì trình duyệt nạn nhân không có cookie <code>lf_oidc_state</code> của kẻ tấn công! Qua đủ 5 bẫy, gateway tự chế ẩu đều bị vượt rào hoàn toàn, còn gateway an toàn chặn gọn bằng đúng năm mã <code>401</code>, <code>400</code>, <code>503</code>, <code>403</code> và <code>401</code>.</p>
 
 <h4>Cách làm bằng Kong 3.9 OSS trên máy bạn (Docker Compose + tệp khai báo <code>kong.yml</code>)</h4>
 <p><em>(Đoạn cấu hình Kong và lệnh <code>curl</code> dưới đây chưa chạy trên máy soạn — cần Docker và ảnh <code>kong:3.9</code>; hành vi gateway tương đương đã chạy thật ở Demo 1 và Demo 2 phía trên.)</em></p>
@@ -5185,7 +5185,7 @@ curl -i http://127.0.0.1:8000/api/bookings &#92;
 <p><em>Nếu công ty mua bản Kong Enterprise hoặc dùng Spring Cloud Gateway thì sao?</em> Trên Kong Enterprise, plugin trả phí <code>openid-connect</code> thay cho cả <code>oauth2-proxy</code> lẫn <code>jwt_secrets</code> tĩnh bằng cách khai báo thẳng URL <code>issuer</code> discovery, <code>client_id</code>, <code>client_secret</code> và danh sách <code>auth_methods</code> (như <code>authorization_code</code>, <code>introspection</code>, <code>bearer</code>) ngay trong Kong. Còn với đội dùng Java, <strong>Spring Cloud Gateway</strong> cung cấp sẵn <code>spring-boot-starter-oauth2-client</code> kèm bộ lọc <code>TokenRelay</code> (hoặc <code>spring-boot-starter-oauth2-resource-server</code> cho JWKS và opaque introspection; Spring Boot 4 đổi tên cả hai thành <code>spring-boot-starter-security-oauth2-…</code>, tên cũ chỉ còn dùng tạm) hoàn toàn miễn phí và mã nguồn mở — ta sẽ so Kong với Spring Cloud Gateway ở <a href="/courses/api-gateway/learn?lessonSlug=api-gateway-7-3-spring-node">Bài 7.3</a>.</p>
 
 <h3>Không tự chế OAuth2/OIDC — góc kẻ xấu và cách chọn công cụ đã qua kiểm chiến</h3>
-<p>Học kỳ nào cũng có nhóm làm đồ án SWP391 (hoặc lập trình viên startup) bảo nhau: "OAuth2 trông có mỗi ba endpoint — <code>/authorize</code>, <code>/token</code>, <code>/introspect</code> — để cuối tuần tự code một máy chủ OAuth2 bằng Express/Spring cho nhanh, đỡ phải học Keycloak." <strong>Đừng bao giờ làm thế ở sản phẩm thật.</strong></p>
+<p>Học kỳ nào cũng có nhóm làm đồ án nhóm (hoặc lập trình viên startup) bảo nhau: "OAuth2 trông có mỗi ba endpoint — <code>/authorize</code>, <code>/token</code>, <code>/introspect</code> — để cuối tuần tự code một máy chủ OAuth2 bằng Express/Spring cho nhanh, đỡ phải học Keycloak." <strong>Đừng bao giờ làm thế ở sản phẩm thật.</strong></p>
 
 <p>OAuth 2.0 kết hợp OpenID Connect là một trong những bộ giao thức nhiều cạm bẫy nhất trên web hiện đại. Tài liệu chuẩn thực hành bảo mật mới nhất của IETF — <strong>RFC 9700 (OAuth 2.0 Security Best Current Practice)</strong> — cùng <strong>OWASP API Security Top 10 (2023)</strong> (<code>API2:2023 Broken Authentication</code> và <code>API5:2023 Broken Function Level Authorization</code>) đã ghi nhận hàng loạt lỗi tinh vi mà các bản tự chế gần như chắc chắn vướng phải:</p>
 
@@ -5320,7 +5320,7 @@ curl -i http://127.0.0.1:8000/api/bookings &#92;
   <div class="lz-step"><span class="lz-k">Step 4 — Forward</span><span class="lz-t">Attach X-Consumer-Groups</span><span class="lz-d">When allowed, Kong forwards the request upstream and sends <code>X-Consumer-Groups</code> (unless <code>hide_groups_header: true</code> is set).</span></div>
 </div>
 
-<p><strong>Where Gateway ACL stops and Backend RBAC/BOLA begins:</strong> Do not try to push every business rule into the gateway! The gateway does not query your PostgreSQL <code>bookings</code> table to check whether student <code>sv_cuong</code> owns booking <code>#9042</code>. Keep the boundary clean:</p>
+<p><strong>Where Gateway ACL stops and Backend RBAC/BOLA begins:</strong> Do not try to push every business rule into the gateway! The gateway does not query your PostgreSQL <code>bookings</code> table to check whether student <code>sv_khanh</code> owns booking <code>#9042</code>. Keep the boundary clean:</p>
 
 <table>
   <thead>
@@ -5399,7 +5399,7 @@ curl -i http://127.0.0.1:8000/api/bookings &#92;
 
 <p><strong>What if a certificate expires?</strong> Unlike an API key that lives until someone revokes it, every X.509 certificate has a hard expiration timestamp (<code>notAfter</code>). If your gateway&#39;s client certificate expires at 03:00 AM, <em>every</em> upstream call immediately fails TLS handshake and users see a wall of <code>502 Bad Gateway</code> errors. The safe operational pattern is <strong>zero-downtime rotation</strong>: because the upstream trusts the <em>Internal CA</em> (not one pinned leaf certificate), you mint a fresh gateway client certificate (<code>gw-v2</code>, same <code>CN=labflow-gateway</code>, signed by the same Internal CA) days before <code>gw-v1</code> expires, roll out the new certificate to Kong, and old + new connections both validate seamlessly without a single dropped request (you will verify this live in Demo 2 Phase 3!). When rotating the <em>Internal CA itself</em>, load a bundle containing <strong>both</strong> the old CA and the new CA onto upstreams first, switch leaf certs to the new CA, and remove the old CA last.</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Trap — forgetting <code>tls_verify: true</code> on a Kong Service, or reusing one Internal CA across dev and production.</strong> Two silent killers appear constantly in real teams: (1) On Kong, if you set <code>url: https://bookings-service:8443</code> with <code>client_certificate</code> but leave <code>tls_verify</code> disabled, Kong presents its own cert yet skips verifying the upstream&#39;s server cert — leaving the channel open to an internal MITM server. Always set <code>tls_verify: true</code> plus <code>ca_certificates</code>. (2) Never sign dev/staging gateway certs with the production Internal CA! Remember the <strong>10/10/2026</strong> incident on <code>cuongthai.com</code> where dev tests using production credentials wrote 98 test files into the live bucket: isolate dev, staging, and production with completely separate Internal CAs so a dev certificate is mathematically rejected by every production service.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — forgetting <code>tls_verify: true</code> on a Kong Service, or reusing one Internal CA across dev and production.</strong> Two silent killers appear constantly in real teams: (1) On Kong, if you set <code>url: https://bookings-service:8443</code> with <code>client_certificate</code> but leave <code>tls_verify</code> disabled, Kong presents its own cert yet skips verifying the upstream&#39;s server cert — leaving the channel open to an internal MITM server. Always set <code>tls_verify: true</code> plus <code>ca_certificates</code>. (2) Never sign dev/staging gateway certs with the production Internal CA! Remember the common incident where dev tests using production credentials wrote test files into the live bucket: isolate dev, staging, and production with completely separate Internal CAs so a dev certificate is mathematically rejected by every production service.</p></div>
 
 <h3>Keeping services off the public Internet — three-layer Defense in Depth for Node.js and Spring Boot</h3>
 <p>A common mistake when engineers learn mTLS is thinking: <em>"Great, now bookings-service has mTLS, so I can leave port 8443 published on the VPS!"</em> Never rely on a single layer. If a zero-day bug appears in your TLS library or someone accidentally deploys a config with <code>requestCert: false</code>, an exposed port becomes an instant breach. Conversely, relying <em>only</em> on network isolation (no mTLS) fails the moment any sibling container in the same Docker bridge or VPC is compromised.</p>
@@ -5795,12 +5795,12 @@ docker run --rm --network container:$(docker compose ps -q kong) curlimages/curl
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
 <ol>
-  <li>Run <code>node chay/api-gateway-2-4-acl-mtls/01-acl-and-ip-restriction-gateway.mjs</code> and inspect Phase 1 and Phase 2 output. Then add a 4th Consumer to <code>KEY_TO_CONSUMER</code> named <code>partner-fptu-portal</code> (key <code>lf_live_partner_01</code>, group <code>[&#39;partner-readonly&#39;]</code>) and add <code>&#39;partner-readonly&#39;</code> ONLY to the <code>rooms-read</code> route&#39;s <code>aclAllow</code>. Add two requests in <code>main()</code> verifying <code>GET /api/rooms</code> returns <code>200</code> while <code>POST /api/bookings</code> returns <code>403</code> with <code>blockedBy=acl</code>.</li>
+  <li>Run <code>node chay/api-gateway-2-4-acl-mtls/01-acl-and-ip-restriction-gateway.mjs</code> and inspect Phase 1 and Phase 2 output. Then add a 4th Consumer to <code>KEY_TO_CONSUMER</code> named <code>partner-univ-portal</code> (key <code>lf_live_partner_01</code>, group <code>[&#39;partner-readonly&#39;]</code>) and add <code>&#39;partner-readonly&#39;</code> ONLY to the <code>rooms-read</code> route&#39;s <code>aclAllow</code>. Add two requests in <code>main()</code> verifying <code>GET /api/rooms</code> returns <code>200</code> while <code>POST /api/bookings</code> returns <code>403</code> with <code>blockedBy=acl</code>.</li>
   <li>In <code>01-acl-and-ip-restriction-gateway.mjs</code>, add a second CIDR <code>&#39;10.30.0.0/24&#39;</code> to the <code>admin-lockdown</code> route&#39;s <code>ipAllow</code> and test a request from <code>10.30.0.9</code> (must return <code>200</code>) and <code>10.30.1.9</code> (must return <code>403</code> — outside <code>/24</code>!).</li>
   <li>Run <code>node chay/api-gateway-2-4-acl-mtls/02-mtls-upstream-and-bypass-defense.mjs</code> and observe all three phases. Then add a 5th test in Phase 2 where an attacker calls <code>bookings-service</code> over <strong>plain HTTP</strong> (<code>http://127.0.0.1:21444/bookings</code>) against the mTLS port and confirm the connection is rejected cleanly with <code>0</code> extra application handler hits.</li>
   <li><em>(Optional if Docker is installed on your laptop)</em> Run the <code>openssl</code> commands in this lesson to generate <code>./certs/</code> (making sure <code>bookings-srv.crt</code> has SAN <code>DNS:bookings-service</code> and <code>labflow-gw.crt</code> has <code>clientAuth</code>), save the minimal <code>./bookings-service/server.mjs</code> + <code>Dockerfile</code>, <code>docker-compose.yml</code>, and <code>kong.yml</code> (replacing each 3-line <code>BEGIN</code>/placeholder/<code>END</code> block with the full PEM file indented 6 spaces under <code>cert: |</code> / <code>key: |</code>), run <code>docker compose up -d --build</code>, and execute the four <code>curl</code> / <code>docker run --network container:...</code> checks above to observe real Kong 3.9 OSS enforcing <code>acl</code>, <code>ip-restriction</code>, upstream mTLS, and container-loopback Admin API.</li>
 </ol>
-<p><strong>Done when:</strong> Your modified <code>01-acl-and-ip-restriction-gateway.mjs</code> prints <code>HTTP 200</code> for <code>partner-fptu-portal</code> on <code>GET /api/rooms</code>, <code>HTTP 403</code> on <code>POST /api/bookings</code>, <code>HTTP 200</code> for <code>10.30.0.9</code>, and <code>HTTP 403</code> for <code>10.30.1.9</code>; and your modified <code>02-mtls-upstream-and-bypass-defense.mjs</code> prints <code>rotated=true</code> in Phase 3 plus <code>appHandlerHitsAdded=0</code> for plain HTTP against port <code>21444</code>.</p>
+<p><strong>Done when:</strong> Your modified <code>01-acl-and-ip-restriction-gateway.mjs</code> prints <code>HTTP 200</code> for <code>partner-univ-portal</code> on <code>GET /api/rooms</code>, <code>HTTP 403</code> on <code>POST /api/bookings</code>, <code>HTTP 200</code> for <code>10.30.0.9</code>, and <code>HTTP 403</code> for <code>10.30.1.9</code>; and your modified <code>02-mtls-upstream-and-bypass-defense.mjs</code> prints <code>rotated=true</code> in Phase 3 plus <code>appHandlerHitsAdded=0</code> for plain HTTP against port <code>21444</code>.</p>
 </div>
 
 <h3>🗂 Key terms</h3>
@@ -5865,7 +5865,7 @@ docker run --rm --network container:$(docker compose ps -q kong) curlimages/curl
   <div class="lz-step"><span class="lz-k">Bước 4 — Chuyển tiếp</span><span class="lz-t">Gửi kèm X-Consumer-Groups</span><span class="lz-d">Nếu khớp, Kong chuyển request xuống upstream (service phía sau) kèm header <code>X-Consumer-Groups</code> (trừ khi bật <code>hide_groups_header: true</code>).</span></div>
 </div>
 
-<p><strong>Ranh giới giữa ACL ở Gateway và RBAC/BOLA ở Backend:</strong> Đừng cố nhét mọi luật nghiệp vụ lên gateway! Gateway không nối vào bảng <code>bookings</code> trong PostgreSQL để biết sinh viên <code>sv_cuong</code> có phải chủ đơn đặt lịch <code>#9042</code> hay không. Hãy giữ ranh giới thật sạch:</p>
+<p><strong>Ranh giới giữa ACL ở Gateway và RBAC/BOLA ở Backend:</strong> Đừng cố nhét mọi luật nghiệp vụ lên gateway! Gateway không nối vào bảng <code>bookings</code> trong PostgreSQL để biết sinh viên <code>sv_khanh</code> có phải chủ đơn đặt lịch <code>#9042</code> hay không. Hãy giữ ranh giới thật sạch:</p>
 
 <table>
   <thead>
@@ -5885,7 +5885,7 @@ docker run --rm --network container:$(docker compose ps -q kong) curlimages/curl
   <li><strong><code>hide_groups_header</code>:</strong> Mặc định trường này là <code>false</code>, nên Kong gửi thêm header <code>X-Consumer-Groups</code> xuống upstream. Bật <code>true</code> nếu service phía sau không cần biết tên nhóm (hoặc khi upstream là dịch vụ bên ngoài không nên thấy cấu trúc nhóm nội bộ của bạn).</li>
 </ul>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — dùng <code>deny</code> thay vì <code>allow</code> trên route quản trị.</strong> Giả sử hôm nay LabFlow chỉ có hai nhóm: <code>student-app</code> và <code>internal-ops</code>. Một bạn bảo vệ <code>/api/admin/lockdown</code> bằng <code>deny: [student-app]</code>. Ba tháng sau, thành viên khác trong nhóm SWP391 thêm nhóm <code>lab-iot</code> cho các cảm biến phòng học — vì <code>lab-iot</code> không nằm trong danh sách <code>deny</code>, mọi hộp cảm biến bỗng nhiên gọi được lệnh khoá hệ thống quản trị! Với route nhạy cảm, luôn dùng danh sách trắng tường minh <code>allow: [internal-ops]</code> (mặc định từ chối mọi thứ không có tên).</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — dùng <code>deny</code> thay vì <code>allow</code> trên route quản trị.</strong> Giả sử hôm nay LabFlow chỉ có hai nhóm: <code>student-app</code> và <code>internal-ops</code>. Một bạn bảo vệ <code>/api/admin/lockdown</code> bằng <code>deny: [student-app]</code>. Ba tháng sau, thành viên khác trong nhóm đồ án thêm nhóm <code>lab-iot</code> cho các cảm biến phòng học — vì <code>lab-iot</code> không nằm trong danh sách <code>deny</code>, mọi hộp cảm biến bỗng nhiên gọi được lệnh khoá hệ thống quản trị! Với route nhạy cảm, luôn dùng danh sách trắng tường minh <code>allow: [internal-ops]</code> (mặc định từ chối mọi thứ không có tên).</p></div>
 
 <h3>Giới hạn IP (<code>ip-restriction</code>) và cái bẫy <code>X-Forwarded-For</code> sau CDN / Load Balancer</h3>
 <p>Giả sử khoá API của quản trị viên (<code>lf_live_ops_01</code>) vô tình bị lộ lên GitHub hoặc bị lấy trộm trên máy cá nhân. Nếu chỉ có <code>key-auth</code> và <code>acl</code>, kẻ trộm ngồi ở bất kỳ quán cà phê nào cũng gọi được <code>POST /api/admin/lockdown</code>. Gắn thêm plugin <strong><code>ip-restriction</code> (giới hạn địa chỉ IP)</strong> của <code>kong:3.9</code> OSS tạo ra lớp khoá thứ hai: kể cả cầm đúng khoá quản trị và thuộc đúng nhóm <code>internal-ops</code>, request vẫn bị chặn <code>403 Forbidden</code> nếu không đến từ IP hoặc dải <strong>CIDR (Classless Inter-Domain Routing — ký hiệu rút gọn một dải địa chỉ IP</strong>, ví dụ <code>10.20.0.0/16</code> đại diện toàn bộ 65.536 địa chỉ từ <code>10.20.0.0</code> đến <code>10.20.255.255</code>) nằm trong danh sách cho phép.</p>
@@ -5944,7 +5944,7 @@ docker run --rm --network container:$(docker compose ps -q kong) curlimages/curl
 
 <p><strong>Nếu chứng chỉ hết hạn thì sao?</strong> Khác với API key sống mãi tới khi bị thu hồi, mọi chứng chỉ X.509 đều có mốc hết hạn cứng (<code>notAfter</code>). Nếu chứng chỉ client của gateway hết hạn lúc 3 giờ sáng, <em>mọi</em> cuộc gọi xuống upstream lập tức rớt bắt tay TLS và người dùng thấy toàn lỗi <code>502 Bad Gateway</code>. Cách làm an toàn là <strong>xoay chứng chỉ không gián đoạn (zero-downtime rotation)</strong>: vì service phía sau tin vào <em>CA nội bộ</em> (chứ không ghim cứng một chứng chỉ lá duy nhất), bạn chỉ cần cấp chứng chỉ mới <code>gw-v2</code> (cùng <code>CN=labflow-gateway</code>, cùng CA nội bộ ký) vài ngày trước khi <code>gw-v1</code> hết hạn rồi nạp sang Kong — kết nối cũ và mới đều hợp lệ, không rớt một request nào (bạn sẽ chạy thật bước này ở Demo 2 Pha 3!). Khi cần xoay chính <em>CA nội bộ</em>, bạn nạp gói tin cậy gồm <strong>cả CA cũ lẫn CA mới</strong> lên các upstream trước, đổi chứng chỉ lá sang CA mới, rồi mới gỡ CA cũ sau cùng.</p>
 
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — quên bật <code>tls_verify: true</code> trên Service của Kong, hoặc dùng chung một CA nội bộ cho cả dev và production.</strong> Hai lỗi âm thầm gặp liên tục ở đội đi làm: (1) Trên Kong, nếu bạn chỉ khai báo <code>url: https://bookings-service:8443</code> và <code>client_certificate</code> mà quên <code>tls_verify: true</code> cùng <code>ca_certificates</code>, Kong sẽ nộp chứng chỉ của mình nhưng bỏ qua bước xác minh chứng chỉ của server phía sau — mở khe hở cho kẻ xấu dựng server giả trong mạng nội bộ. (2) Tuyệt đối không dùng CA nội bộ production để ký chứng chỉ cho môi trường dev/staging! Hãy nhớ sự cố <strong>10/10/2026</strong> trên <code>cuongthai.com</code> khi test/dev cầm khoá thật làm văng 98 tệp rác lên bucket production: hãy tách riêng CA nội bộ cho dev, staging và production để chứng chỉ dev bị mọi service production từ chối ngay về mặt toán học.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — quên bật <code>tls_verify: true</code> trên Service của Kong, hoặc dùng chung một CA nội bộ cho cả dev và production.</strong> Hai lỗi âm thầm gặp liên tục ở đội đi làm: (1) Trên Kong, nếu bạn chỉ khai báo <code>url: https://bookings-service:8443</code> và <code>client_certificate</code> mà quên <code>tls_verify: true</code> cùng <code>ca_certificates</code>, Kong sẽ nộp chứng chỉ của mình nhưng bỏ qua bước xác minh chứng chỉ của server phía sau — mở khe hở cho kẻ xấu dựng server giả trong mạng nội bộ. (2) Tuyệt đối không dùng CA nội bộ production để ký chứng chỉ cho môi trường dev/staging! Hãy nhớ sự cố hay gặp khi test/dev cầm khoá thật làm văng tệp rác lên bucket production: hãy tách riêng CA nội bộ cho dev, staging và production để chứng chỉ dev bị mọi service production từ chối ngay về mặt toán học.</p></div>
 
 <h3>Service không mở ra ngoài — phòng thủ ba lớp (Defense in Depth) cho Node.js và Spring Boot</h3>
 <p>Một sai lầm hay gặp sau khi học mTLS là nghĩ: <em>"Tuyệt, <code>bookings-service</code> có mTLS rồi, vậy cứ mở cổng 8443 ra ngoài VPS cũng chẳng sao!"</em> Đừng bao giờ đặt cược cả hệ thống vào một lớp khoá duy nhất. Nếu thư viện TLS lộ lỗi bảo mật hoặc ai đó vô tình đẩy nhầm cấu hình <code>requestCert: false</code>, một cổng mở ra Internet lập tức thành thảm hoạ. Ngược lại, chỉ giấu cổng trong mạng Docker mà <em>không</em> bật mTLS cũng sụp đổ ngay khi một container khác trong cùng mạng bị chiếm quyền.</p>
@@ -6340,12 +6340,12 @@ docker run --rm --network container:$(docker compose ps -q kong) curlimages/curl
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
 <ol>
-  <li>Chạy <code>node chay/api-gateway-2-4-acl-mtls/01-acl-and-ip-restriction-gateway.mjs</code> và đọc kỹ kết quả Pha 1 và Pha 2. Sau đó thêm Consumer thứ 4 vào <code>KEY_TO_CONSUMER</code> tên là <code>partner-fptu-portal</code> (khoá <code>lf_live_partner_01</code>, nhóm <code>[&#39;partner-readonly&#39;]</code>) và thêm <code>&#39;partner-readonly&#39;</code> CHỈ vào mảng <code>aclAllow</code> của route <code>rooms-read</code>. Thêm hai lệnh gọi trong <code>main()</code> kiểm chứng <code>GET /api/rooms</code> trả <code>200</code> còn <code>POST /api/bookings</code> trả <code>403</code> kèm <code>blockedBy=acl</code>.</li>
+  <li>Chạy <code>node chay/api-gateway-2-4-acl-mtls/01-acl-and-ip-restriction-gateway.mjs</code> và đọc kỹ kết quả Pha 1 và Pha 2. Sau đó thêm Consumer thứ 4 vào <code>KEY_TO_CONSUMER</code> tên là <code>partner-univ-portal</code> (khoá <code>lf_live_partner_01</code>, nhóm <code>[&#39;partner-readonly&#39;]</code>) và thêm <code>&#39;partner-readonly&#39;</code> CHỈ vào mảng <code>aclAllow</code> của route <code>rooms-read</code>. Thêm hai lệnh gọi trong <code>main()</code> kiểm chứng <code>GET /api/rooms</code> trả <code>200</code> còn <code>POST /api/bookings</code> trả <code>403</code> kèm <code>blockedBy=acl</code>.</li>
   <li>Trong <code>01-acl-and-ip-restriction-gateway.mjs</code>, thêm dải CIDR thứ hai <code>&#39;10.30.0.0/24&#39;</code> vào <code>ipAllow</code> của route <code>admin-lockdown</code> rồi thử hai request: một từ <code>10.30.0.9</code> (phải trả <code>200</code>) và một từ <code>10.30.1.9</code> (phải trả <code>403</code> — ngoài dải <code>/24</code>!).</li>
   <li>Chạy <code>node chay/api-gateway-2-4-acl-mtls/02-mtls-upstream-and-bypass-defense.mjs</code> và quan sát đủ cả ba pha. Sau đó thêm phép thử thứ 5 ở Pha 2: kẻ xấu gọi vào cổng mTLS <code>21444</code> bằng <strong>HTTP thường</strong> (<code>http://127.0.0.1:21444/bookings</code>) và xác nhận kết nối bị từ chối sạch sẽ với <code>appHandlerHitsAdded=0</code>.</li>
   <li><em>(Tuỳ chọn nếu máy bạn có Docker)</em> Chạy bộ lệnh <code>openssl</code> trong bài để sinh <code>./certs/</code> (đảm bảo <code>bookings-srv.crt</code> có SAN <code>DNS:bookings-service</code> và <code>labflow-gw.crt</code> có <code>clientAuth</code>), lưu <code>./bookings-service/server.mjs</code> + <code>Dockerfile</code> tối thiểu, <code>docker-compose.yml</code> và <code>kong.yml</code> (thay cả ba dòng <code>BEGIN</code>/chỗ giữ chỗ/<code>END</code> bằng toàn bộ nội dung từng tệp PEM, mỗi dòng thụt đúng 6 dấu cách dưới <code>cert: |</code> / <code>key: |</code>), chạy <code>docker compose up -d --build</code> rồi thử cả bốn lệnh <code>curl</code> / <code>docker run --network container:...</code> ở trên để thấy Kong 3.9 OSS thật chặn <code>acl</code>, <code>ip-restriction</code>, nối mTLS xuống upstream và giữ kín Admin API trong loopback container.</li>
 </ol>
-<p><strong>Đạt khi:</strong> Bản sửa <code>01-acl-and-ip-restriction-gateway.mjs</code> của bạn in <code>HTTP 200</code> cho <code>partner-fptu-portal</code> ở <code>GET /api/rooms</code>, <code>HTTP 403</code> ở <code>POST /api/bookings</code>, <code>HTTP 200</code> cho <code>10.30.0.9</code> và <code>HTTP 403</code> cho <code>10.30.1.9</code>; bản sửa <code>02-mtls-upstream-and-bypass-defense.mjs</code> in <code>rotated=true</code> ở Pha 3 kèm <code>appHandlerHitsAdded=0</code> khi gọi HTTP trần vào cổng <code>21444</code>.</p>
+<p><strong>Đạt khi:</strong> Bản sửa <code>01-acl-and-ip-restriction-gateway.mjs</code> của bạn in <code>HTTP 200</code> cho <code>partner-univ-portal</code> ở <code>GET /api/rooms</code>, <code>HTTP 403</code> ở <code>POST /api/bookings</code>, <code>HTTP 200</code> cho <code>10.30.0.9</code> và <code>HTTP 403</code> cho <code>10.30.1.9</code>; bản sửa <code>02-mtls-upstream-and-bypass-defense.mjs</code> in <code>rotated=true</code> ở Pha 3 kèm <code>appHandlerHitsAdded=0</code> khi gọi HTTP trần vào cổng <code>21444</code>.</p>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
@@ -6408,10 +6408,10 @@ docker run --rm --network container:$(docker compose ps -q kong) curlimages/curl
 <p><strong>Synthesizing Chapter 2 of this course:</strong> this lab pulls all four lessons of Chapter 2 into one end-to-end defense architecture — Consumer-scoped API keys, <code>hide_credentials</code>, blocking query-string leaks, and zero-downtime dual-key rotation (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-1-key-auth">Lesson 2.1</a>); gateway-level RS256 JWT validation, enforcing <code>exp</code>/<code>aud</code>, stripping spoofed <code>X-User-*</code> headers on both public and protected routes while keeping backend BOLA <code>403</code> intact, and JWKS rotation with unknown-<code>kid</code> cooldown (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Lesson 2.2</a>); RFC 7662 opaque Token Introspection with SHA-256 Redis caching, Phantom Token swapping, and fail-closed <code>503</code> timeouts (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-3-oauth2-oidc">Lesson 2.3</a>); and ACL group allowlists, right-to-left <code>X-Forwarded-For</code> IP restriction, plus Zero Trust TLS 1.3 mutual TLS (mTLS) with caller <code>CN</code> allowlisting (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-4-acl-mtls">Lesson 2.4</a>).</p>
 
 <h3>Context &amp; real-world ticket (GW-205)</h3>
-<p>Imagine your third week on an OJT backend team. Security just ran a pre-launch audit on a brand-new internal portal — <strong>Campus Clinic &amp; Pharmacy Hub</strong> — which puts one API Gateway in front of two services: <strong><code>pharmacy-node</code></strong> (a Node.js service serving lobby kiosks and student/doctor prescriptions) and <strong><code>clinic-spring</code></strong> (a Spring Boot medical-records and emergency-quarantine service). Picture a multi-floor hospital wing with one front reception desk: delivery kiosks show a company badge at the desk (API key, kept off the hallway sign-in sheet), students and doctors tap a signed smart card with an expiry date (JWT), external visitors hold an opaque guest pass that reception verifies by phone with the central ID office and swaps for a short-lived internal slip (OIDC Introspection + Phantom Token), the quarantine floor is restricted to the <code>clinic-admins</code> badge group entering only through the internal bridge elevator (ACL + IP restriction), and the records room behind the desk has a two-way badge lock that opens only for the reception desk itself — never for a neighbour from billing sneaking through the back stair (mTLS + <code>CN</code> allowlist).</p>
+<p>Imagine your third week on an internship backend team. Security just ran a pre-launch audit on a brand-new internal portal — <strong>Campus Clinic &amp; Pharmacy Hub</strong> — which puts one API Gateway in front of two services: <strong><code>pharmacy-node</code></strong> (a Node.js service serving lobby kiosks and student/doctor prescriptions) and <strong><code>clinic-spring</code></strong> (a Spring Boot medical-records and emergency-quarantine service). Picture a multi-floor hospital wing with one front reception desk: delivery kiosks show a company badge at the desk (API key, kept off the hallway sign-in sheet), students and doctors tap a signed smart card with an expiry date (JWT), external visitors hold an opaque guest pass that reception verifies by phone with the central ID office and swaps for a short-lived internal slip (OIDC Introspection + Phantom Token), the quarantine floor is restricted to the <code>clinic-admins</code> badge group entering only through the internal bridge elevator (ACL + IP restriction), and the records room behind the desk has a two-way badge lock that opens only for the reception desk itself — never for a neighbour from billing sneaking through the back stair (mTLS + <code>CN</code> allowlist).</p>
 <p>The draft gateway fails nine out of ten audit checks: API keys leak through <code>?apikey=</code> and downstream headers, expired and wrong-audience JWTs pass straight to Node.js, a student spoofing <code>X-User-Role: doctor</code> reads another student&#39;s prescription, rotating to a new JWKS key breaks logins, revoked opaque tokens return <code>200 OK</code> because the gateway only checked the IdP&#39;s HTTP status, an IdP timeout fails OPEN, a lobby kiosk activates emergency clinic quarantine, an external attacker bypasses the IP check with a forged left-hand <code>X-Forwarded-For</code> header, and anyone on the LAN can call <code>clinic-spring</code> directly without mTLS. Your team lead assigns you ticket <strong>GW-205</strong>: <em>"Close all nine Chapter 2 vulnerabilities until the 10-point grader passes, prove every defense with a live <code>curl</code> and mTLS backdoor audit, and ship the matching Kong OSS <code>kong:3.9</code> DB-less bundle."</em></p>
 
-<div class="note-ct"><strong>Real incidents behind checks in this lab:</strong> on <code>cuongthai.com</code> (Cloudflare → Nginx → Docker Compose on one 6 GB RAM VPS), running local dev/test with a production R2 key on 10/10/2026 dropped 98 test files into the live bucket and sent real automated emails — a textbook reason to isolate keys and credentials strictly by environment (with non-production sandboxes for storage and email). In the wider industry, the <strong>April 2022 GitHub OAuth token theft</strong> (via compromised third-party Heroku and Travis CI integrations, documented in GitHub&#39;s security advisory) proved why narrow scopes, short-lived tokens, and fast revocation matter, while <strong>Meta&#39;s 04/10/2021 outage</strong> (documented on Meta Engineering&#39;s blog) showed why strict access/network changes need automated negative and positive tests before rollout.</div>
+<div class="note-ct"><strong>Real incidents behind checks in this lab:</strong> a very common mishap is running local dev/test with a production R2 key dropped test files into the live bucket and sent real automated emails — a textbook reason to isolate keys and credentials strictly by environment (with non-production sandboxes for storage and email). In the wider industry, the <strong>April 2022 GitHub OAuth token theft</strong> (via compromised third-party Heroku and Travis CI integrations, documented in GitHub&#39;s security advisory) proved why narrow scopes, short-lived tokens, and fast revocation matter, while <strong>Meta&#39;s 04/10/2021 outage</strong> (documented on Meta Engineering&#39;s blog) showed why strict access/network changes need automated negative and positive tests before rollout.</div>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Layer 1 · Edge &amp; Identity Normalization</span><span class="lz-v">Client / <code>curl</code> hits Proxy (<code>127.0.0.1:21430</code> starter / <code>:21435</code> reference / <code>:8000</code> Kong). The Node.js gateway strips ALL incoming <code>X-User-*</code>, <code>X-Consumer-*</code>, <code>X-Credential-Identifier</code>, <code>x-api-key</code>, and <code>Authorization</code> headers by prefix before route logic runs; on Kong OSS, <code>request-transformer</code> does not support wildcards, so every header name must be listed explicitly in <code>remove.headers</code>.</span></div>
@@ -8699,7 +8699,7 @@ curl -i -X POST -H "x-api-key: &#36;CL_LIVE_ADMIN_01" http://127.0.0.1:8000/api/
     <tr><td><strong>Track 2 — Event Ticketing / Homestay</strong></td><td>RS256 <code>jwt</code> for buyers with public-route header stripping and backend <code>403 BOLA</code> on <code>GET /reservations/:id</code>, <code>acl</code> (<code>organizers</code>) + <code>ip-restriction</code> for organizer routes, and mTLS to Spring Boot Reservations.</td></tr>
     <tr><td><strong>Track 3 — Learning Platform BFF (Web + Mobile)</strong></td><td>Web OIDC Token Handler BFF (<code>HttpOnly; SameSite=Lax</code> cookie + Redis session) or <code>oauth2-proxy</code>, Mobile RS256 <code>jwt</code> at Kong (<code>claims_to_verify: ["exp"]</code>), <code>acl</code> for <code>instructors</code>, and mTLS to Spring Boot Progress.</td></tr>
     <tr><td><strong>Track 4 — Mini E-Commerce Gateway</strong></td><td>RS256 <code>jwt</code> for shoppers + BOLA <code>403</code> on <code>GET /orders/:id</code>, <code>key-auth</code> + <code>acl</code> (<code>warehouse-bots</code>) + <code>ip-restriction</code> for warehouse webhooks, and <code>internal: true</code> network + mTLS to Spring Boot Orders.</td></tr>
-    <tr><td><strong>Track 5 — Self-chosen (SWP391 / personal)</strong></td><td>Apply all four Chapter 2 layers (API key/Consumer, JWT or OIDC introspection, ACL + IP restriction, network isolation + mTLS) to your own services and document any deviations in <code>README.md</code>.</td></tr>
+    <tr><td><strong>Track 5 — Self-chosen (đồ án nhóm / personal)</strong></td><td>Apply all four Chapter 2 layers (API key/Consumer, JWT or OIDC introspection, ACL + IP restriction, network isolation + mTLS) to your own services and document any deviations in <code>README.md</code>.</td></tr>
   </tbody>
 </table>
 
@@ -8737,7 +8737,7 @@ curl -i -X POST -H "x-api-key: &#36;CL_LIVE_ADMIN_01" http://127.0.0.1:8000/api/
 <h3>How companies run this in production</h3>
 <ul>
   <li><strong>Every security plugin option is linted in Git before merge:</strong> platform teams run an automated policy checker on every PR targeting <code>kong.yml</code> or Terraform/Helm manifests — blocking <code>key_in_query: true</code>, empty <code>claims_to_verify</code>, <code>tls_verify: false</code>, wildcard <code>KONG_TRUSTED_IPS=0.0.0.0/0</code>, or accidental exposure of Kong&#39;s Admin API.</li>
-  <li><strong>Separate CAs, key prefixes, and IdP realms per environment:</strong> dev, staging, and production NEVER share an Internal CA, signing key, or API key prefix (preventing cross-environment leaks like the 10/10/2026 bucket incident on <code>cuongthai.com</code>).</li>
+  <li><strong>Separate CAs, key prefixes, and IdP realms per environment:</strong> dev, staging, and production NEVER share an Internal CA, signing key, or API key prefix (preventing cross-environment leaks like the bucket incident above<code></code>).</li>
   <li><strong>Zero-downtime rotation is scripted and rehearsed:</strong> API keys rotate with a two-key overlap window per consumer, JWT signing keys publish both old and new <code>kid</code>s in JWKS before switching, and internal mTLS leaf certs rotate automatically (for example via short-lived certificates issued by cert-manager or Vault PKI).</li>
   <li><strong>Negative smoke-tests run right after every deploy:</strong> just like checking that valid routes return <code>200</code>, production CI fires negative probes (no token, expired token, spoofed <code>X-User-Role</code>, wrong ACL group) to confirm no refactor accidentally detached an auth plugin.</li>
 </ul>
@@ -8822,11 +8822,11 @@ curl -i -X POST -H "x-api-key: &#36;CL_LIVE_ADMIN_01" http://127.0.0.1:8000/api/
 <div class="callout ok"><p>↪ Đã học ở các khoá nền: cơ chế xác thực &amp; lỗi BOLA (<a href="/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc">API Design 6.1</a>, <a href="/courses/api-design/learn?lessonSlug=api-6-2-phan-quyen">6.2</a>), cấu tạo JWT, JWKS &amp; các bẫy kinh điển (<a href="/courses/web-security/learn?lessonSlug=sec-4-3-jwt">Web Security 4.3</a>, <a href="/courses/authentication/learn?lessonSlug=auth-4-4-khoa-va-jwks">Authentication 4.4</a>, <a href="/courses/authentication/learn?lessonSlug=auth-4-7-lab-kiem-jwt">Lab 4</a>), nền tảng OAuth2/OIDC &amp; RBAC (<a href="/courses/authentication/learn?lessonSlug=auth-8-1-oauth-la-gi">Authentication 8.1</a>, <a href="/courses/authentication/learn?lessonSlug=auth-9-2-rbac">9.2</a>), chứng chỉ X.509 &amp; header <code>X-Forwarded-For</code> (<a href="/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi">Networking 6.3</a>, <a href="/courses/networking-for-developers/learn?lessonSlug=netdev-7-5-proxy-header">7.5</a>, <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-13-3-cdn-proxy">Log từ A đến Z 13.3</a>), và mạng cách ly Docker (<a href="/courses/docker/learn?lessonSlug=dk-8-1-mang-bridge">Docker 8.1</a>, <a href="/courses/docker/learn?lessonSlug=dk-8-2-cong-bo-cong">8.2</a>).</p></div>
 <p><strong>Tổng hợp trọn Chương 2 của khoá này:</strong> bài lab gộp cả bốn bài dạy Chương 2 vào một kiến trúc phòng thủ xuyên suốt — API key tách theo Consumer (đối tượng tiêu thụ API), <code>hide_credentials</code> (ẩn khoá trước khi chuyển tiếp), chặn rò qua query string và xoay vòng hai khoá không gián đoạn (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-1-key-auth">Bài 2.1</a>); kiểm JWT RS256 tập trung tại cổng, ép kiểm <code>exp</code>/<code>aud</code>, xoá sạch header giả <code>X-User-*</code> trên cả tuyến công khai lẫn tuyến bảo vệ để giữ nguyên chốt <code>403 BOLA</code> ở backend, và xoay khoá JWKS có cooldown chống DoS <code>kid</code> lạ (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-2-jwt">Bài 2.2</a>); Token Introspection theo chuẩn RFC 7662 (hỏi lại máy chủ danh tính với token mờ) kèm cache Redis băm SHA-256, đổi sang Phantom Token (JWT nội bộ ngắn hạn) và đóng cửa <code>503</code> khi IdP treo (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-3-oauth2-oidc">Bài 2.3</a>); cùng danh sách trắng nhóm ACL (danh sách kiểm soát truy cập), giới hạn IP đọc <code>X-Forwarded-For</code> từ phải sang trái và mTLS (TLS xác thực hai chiều) chuẩn Zero Trust có kiểm danh sách trắng <code>CN</code> xuống service (<a href="/courses/api-gateway/learn?lessonSlug=api-gateway-2-4-acl-mtls">Bài 2.4</a>).</p>
 
-<h3>Bối cảnh &amp; nhiệm vụ thực tế (ticket OJT GW-205)</h3>
-<p>Hãy đặt mình vào tuần thứ ba thực tập (OJT) ở một đội backend. Nhóm an ninh vừa quét kiểm thử trước ngày mở chạy cho một cổng dịch vụ nội bộ mới — <strong>Phòng khám &amp; Quầy thuốc khuôn viên (Campus Clinic &amp; Pharmacy Hub)</strong> — đặt một API Gateway duy nhất trước hai service: <strong><code>pharmacy-node</code></strong> (service Node.js phục vụ màn hình kiosk sảnh và đơn thuốc sinh viên/bác sĩ) và <strong><code>clinic-spring</code></strong> (service Spring Boot giữ hồ sơ khám bệnh và công tắc phong toả khẩn cấp). Hãy hình dung một khu phòng khám nhiều tầng có một quầy lễ tân chung: màn hình kiosk trình thẻ đối tác ở sảnh (API key — không viết lên sổ khách công khai), sinh viên và bác sĩ quẹt thẻ điện tử có dấu mộc và hạn dùng (JWT), khách bên ngoài cầm phiếu mờ không ghi thông tin nhạy cảm buộc lễ tân gọi điện xác nhận với tổng đài trung tâm rồi đổi sang phiếu nội bộ ngắn hạn (OIDC Introspection + Phantom Token), tầng phong toả khẩn cấp chỉ mở cho đúng nhóm thẻ <code>clinic-admins</code> đi từ thang máy cầu nối nội bộ (ACL + giới hạn IP), còn phòng hồ sơ phía sau có cửa khoá hai chiều chỉ mở cho đúng quầy lễ tân — tuyệt đối không mở cho nhân viên kế toán cùng toà nhà lẻn lối cầu thang sau (mTLS + danh sách trắng <code>CN</code>).</p>
+<h3>Bối cảnh &amp; nhiệm vụ thực tế (ticket thực tập GW-205)</h3>
+<p>Hãy đặt mình vào tuần thứ ba thực tập ở một đội backend. Nhóm an ninh vừa quét kiểm thử trước ngày mở chạy cho một cổng dịch vụ nội bộ mới — <strong>Phòng khám &amp; Quầy thuốc khuôn viên (Campus Clinic &amp; Pharmacy Hub)</strong> — đặt một API Gateway duy nhất trước hai service: <strong><code>pharmacy-node</code></strong> (service Node.js phục vụ màn hình kiosk sảnh và đơn thuốc sinh viên/bác sĩ) và <strong><code>clinic-spring</code></strong> (service Spring Boot giữ hồ sơ khám bệnh và công tắc phong toả khẩn cấp). Hãy hình dung một khu phòng khám nhiều tầng có một quầy lễ tân chung: màn hình kiosk trình thẻ đối tác ở sảnh (API key — không viết lên sổ khách công khai), sinh viên và bác sĩ quẹt thẻ điện tử có dấu mộc và hạn dùng (JWT), khách bên ngoài cầm phiếu mờ không ghi thông tin nhạy cảm buộc lễ tân gọi điện xác nhận với tổng đài trung tâm rồi đổi sang phiếu nội bộ ngắn hạn (OIDC Introspection + Phantom Token), tầng phong toả khẩn cấp chỉ mở cho đúng nhóm thẻ <code>clinic-admins</code> đi từ thang máy cầu nối nội bộ (ACL + giới hạn IP), còn phòng hồ sơ phía sau có cửa khoá hai chiều chỉ mở cho đúng quầy lễ tân — tuyệt đối không mở cho nhân viên kế toán cùng toà nhà lẻn lối cầu thang sau (mTLS + danh sách trắng <code>CN</code>).</p>
 <p>Bản gateway nháp hiện rớt tới chín trên mười tiêu chí kiểm định: API key lọt qua tham số URL <code>?apikey=</code> lẫn header gửi xuống backend, JWT hết hạn và sai <code>aud</code> vẫn đi thẳng vào Node.js, một sinh viên nhồi giả <code>X-User-Role: doctor</code> đọc trộm được đơn thuốc của bạn khác, xoay sang khoá JWKS mới là lỗi đăng nhập, token mờ đã thu hồi vẫn trả <code>200 OK</code> vì cổng chỉ kiểm mã HTTP từ IdP, khi IdP treo thì cổng mở toang (fail-open), kiosk ngoài sảnh bấm được lệnh phong toả phòng khám, kẻ tấn công ngoài mạng qua mặt lớp chặn IP chỉ bằng cách chèn <code>X-Forwarded-For</code> giả ở bên trái, và bất kỳ ai trong mạng LAN cũng gọi thẳng được <code>clinic-spring</code> bỏ qua gateway. Trưởng nhóm giao cho bạn ticket <strong>GW-205</strong>: <em>"Đóng kín toàn bộ chín lỗ hổng Chương 2 cho tới khi bộ chấm tự động đạt 10/10, chứng minh bằng loạt lệnh <code>curl</code> và mũi thử cửa sau mTLS thật, rồi bàn giao bộ cấu hình Kong OSS <code>kong:3.9</code> DB-less tương đương."</em></p>
 
-<div class="note-ct"><strong>Sự cố thật đứng sau các chốt kiểm trong bài lab này:</strong> trên <code>cuongthai.com</code> (Cloudflare → Nginx → Docker Compose trên một VPS 6 GB RAM), sự cố ngày 10/10/2026 khi chạy dev/test trên máy cá nhân với khoá R2 production làm văng 98 tệp rác lên bucket thật và gửi hàng loạt email báo cáo thật ra ngoài — minh chứng sống động vì sao phải tách khoá và thông tin xác thực rạch ròi theo từng môi trường (kèm hộp cát lưu trữ/email cho môi trường không phải production). Ở quy mô toàn cầu, vụ <strong>đánh cắp OAuth token của GitHub tháng 04/2022</strong> (qua hạ tầng tích hợp bên thứ ba Heroku và Travis CI, theo thông báo bảo mật chính thức của GitHub) khẳng định tầm quan trọng của <code>scope</code> tối thiểu, token sống ngắn và thu hồi nhanh; còn <strong>sự cố Meta ngày 04/10/2021</strong> (theo bài kỹ thuật chính thức trên blog Meta Engineering) nhắc nhở rằng mọi thay đổi siết mạng/chính sách đều cần bộ kiểm tự động cả chiều dương lẫn chiều âm trước khi đẩy lên.</div>
+<div class="note-ct"><strong>Sự cố thật đứng sau các chốt kiểm trong bài lab này:</strong> sự cố hay gặp khi chạy dev/test trên máy cá nhân với khoá R2 production làm văng tệp rác lên bucket thật và gửi hàng loạt email báo cáo thật ra ngoài — minh chứng sống động vì sao phải tách khoá và thông tin xác thực rạch ròi theo từng môi trường (kèm hộp cát lưu trữ/email cho môi trường không phải production). Ở quy mô toàn cầu, vụ <strong>đánh cắp OAuth token của GitHub tháng 04/2022</strong> (qua hạ tầng tích hợp bên thứ ba Heroku và Travis CI, theo thông báo bảo mật chính thức của GitHub) khẳng định tầm quan trọng của <code>scope</code> tối thiểu, token sống ngắn và thu hồi nhanh; còn <strong>sự cố Meta ngày 04/10/2021</strong> (theo bài kỹ thuật chính thức trên blog Meta Engineering) nhắc nhở rằng mọi thay đổi siết mạng/chính sách đều cần bộ kiểm tự động cả chiều dương lẫn chiều âm trước khi đẩy lên.</div>
 
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-k">Tầng 1 · Biên &amp; Chuẩn hoá danh tính</span><span class="lz-v">Client / <code>curl</code> gọi vào Proxy (<code>127.0.0.1:21430</code> bản starter / <code>:21435</code> lời giải / <code>:8000</code> Kong). Gateway Node.js xoá SẠCH mọi header <code>X-User-*</code>, <code>X-Consumer-*</code>, <code>X-Credential-Identifier</code>, <code>x-api-key</code> và <code>Authorization</code> từ client theo tiền tố trước khi xử lý tuyến; riêng trên Kong OSS, <code>request-transformer</code> không hỗ trợ ký tự đại diện (wildcard) nên phải liệt kê rõ từng tên header trong <code>remove.headers</code>.</span></div>
@@ -11114,7 +11114,7 @@ curl -i -X POST -H "x-api-key: &#36;CL_LIVE_ADMIN_01" http://127.0.0.1:8000/api/
     <tr><td><strong>Biến thể 2 — Đặt vé sự kiện / Homestay</strong></td><td><code>jwt</code> RS256 cho người mua kèm xoá header giả trên tuyến công khai và chốt <code>403 BOLA</code> trên <code>GET /reservations/:id</code>, <code>acl</code> (<code>organizers</code>) + <code>ip-restriction</code> cho ban tổ chức, và mTLS xuống Spring Boot Reservation.</td></tr>
     <tr><td><strong>Biến thể 3 — BFF Nền tảng học tập (Web + Mobile)</strong></td><td>Web dùng OIDC Token Handler BFF (cookie <code>HttpOnly; SameSite=Lax</code> + phiên Redis) hoặc <code>oauth2-proxy</code>, Mobile dùng <code>jwt</code> RS256 qua Kong (<code>claims_to_verify: ["exp"]</code>), <code>acl</code> tách <code>instructors</code> và mTLS xuống Spring Boot Progress.</td></tr>
     <tr><td><strong>Biến thể 4 — Cổng Thương mại điện tử mini</strong></td><td><code>jwt</code> RS256 cho người mua + BOLA <code>403</code> trên <code>GET /orders/:id</code>, <code>key-auth</code> + <code>acl</code> (<code>warehouse-bots</code>) + <code>ip-restriction</code> cho webhook kho vận, và mạng <code>internal: true</code> + mTLS xuống Spring Boot Orders.</td></tr>
-    <tr><td><strong>Biến thể 5 — Tự chọn (SWP391 / cá nhân)</strong></td><td>Áp đủ cả bốn lớp Chương 2 (API key/Consumer, JWT hoặc OIDC introspection, ACL + giới hạn IP, cách ly mạng + mTLS) lên service của bạn và ghi rõ mọi điều chỉnh trong <code>README.md</code>.</td></tr>
+    <tr><td><strong>Biến thể 5 — Tự chọn (đồ án / cá nhân)</strong></td><td>Áp đủ cả bốn lớp Chương 2 (API key/Consumer, JWT hoặc OIDC introspection, ACL + giới hạn IP, cách ly mạng + mTLS) lên service của bạn và ghi rõ mọi điều chỉnh trong <code>README.md</code>.</td></tr>
   </tbody>
 </table>
 
@@ -11152,7 +11152,7 @@ curl -i -X POST -H "x-api-key: &#36;CL_LIVE_ADMIN_01" http://127.0.0.1:8000/api/
 <h3>Ở công ty làm thế nào</h3>
 <ul>
   <li><strong>Mọi tuỳ chọn bảo mật của plugin đều bị soát tự động trong CI trước khi merge:</strong> đội nền tảng chạy script kiểm chính sách trên mọi PR chạm vào <code>kong.yml</code> hoặc Terraform/Helm — chặn ngay từ cửa nếu ai đó bật <code>key_in_query: true</code>, bỏ trống <code>claims_to_verify</code>, đặt <code>tls_verify: false</code>, ghi <code>KONG_TRUSTED_IPS=0.0.0.0/0</code> hoặc vô tình mở cổng Admin API ra ngoài.</li>
-  <li><strong>Tách riêng CA nội bộ, tiền tố khoá và IdP realm theo từng môi trường:</strong> dev, staging và production KHÔNG BAO GIỜ dùng chung CA nội bộ, khoá ký JWT hay tiền tố API key (tránh dẫm lại sự cố lộ khoá lệch môi trường như ngày 10/10/2026 trên <code>cuongthai.com</code>).</li>
+  <li><strong>Tách riêng CA nội bộ, tiền tố khoá và IdP realm theo từng môi trường:</strong> dev, staging và production KHÔNG BAO GIỜ dùng chung CA nội bộ, khoá ký JWT hay tiền tố API key (tránh dẫm lại sự cố lộ khoá lệch môi trường hay gặp).</li>
   <li><strong>Xoay khoá không gián đoạn được viết thành quy trình và diễn tập sẵn:</strong> API key xoay theo cửa sổ hai khoá song song cho từng consumer, khoá ký JWT công bố đồng thời <code>kid</code> cũ và mới trên JWKS trước khi chuyển, còn chứng chỉ mTLS nội bộ sống ngắn và tự gia hạn (ví dụ qua cert-manager hoặc Vault PKI).</li>
   <li><strong>Smoke-test chiều âm chạy ngay sau mỗi lần deploy:</strong> bên cạnh kiểm tuyến hợp lệ trả <code>200</code>, pipeline còn bắn mũi dò phủ định (không token, token hết hạn, giả <code>X-User-Role</code>, sai nhóm ACL) để đảm bảo không có lần sửa nào vô tình làm rơi plugin xác thực.</li>
 </ul>

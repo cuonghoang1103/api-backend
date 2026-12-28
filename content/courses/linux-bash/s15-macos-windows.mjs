@@ -12,6 +12,8 @@
  * LUẬT: backtick → &#96;; ${ → \${; gạch chéo ngược viết đôi; < > & trong code → &lt; &gt; &amp;. KHÔNG <svg>.
  */
 import { gallery, slide } from './_slides.mjs';
+import b6 from './du-an/lnx-15-6-tu-nut-nguon-toi-dau-nhac.mjs';
+import b7 from './du-an/lnx-15-7-may-that-may-ao-container.mjs';
 
 const REF = '?ref=%2Fcourses%2Flinux-bash%2Flearn&reflabel=Linux%20%26%20Bash';
 
@@ -2628,5 +2630,7 @@ ${slide('lx-15', 31, 'Bảng tra nhanh Chương 15 (2/2): Windows, WSL, CRLF, Po
         ],
       },
     },
+    b6,
+    b7,
   ],
 };

@@ -22,7 +22,7 @@ export default {
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-6-curl-jq">19.6</a>: test APIs and parse or build JSON safely using <code>curl</code> + <code>jq</code>.</li>
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-7-psql">19.7</a>: inspect and query PostgreSQL straight from the terminal with <code>psql</code>.</li>
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-8-lab">19.8</a>: Lab 19 — rescue a broken, unfamiliar project using only the terminal.</li>
-<li><strong>19.9 — Lab: one keyboard, many machines</strong> (coming later, after Chapter 9): apply the workflow across real remote machines.</li>
+<li><strong>19.9 — Lab: one keyboard, many machines</strong> (needs Chapter 9): apply the workflow across real remote machines.</li>
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-10-quiz">19.10</a>: Chapter 19 quiz to lock everything in.</li>
 </ul>
 
@@ -813,7 +813,7 @@ src/messages.js:5:  ITEM_NOT_FOUND: '[CART_ERR] Không tìm thấy sản phẩm 
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-6-curl-jq">19.6</a>: thử API và đọc/tạo JSON an toàn bằng <code>curl</code> đi cùng <code>jq</code>.</li>
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-7-psql">19.7</a>: làm việc với cơ sở dữ liệu PostgreSQL ngay trong terminal bằng <code>psql</code>.</li>
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-8-lab">19.8</a>: Lab 19 — nhận một dự án lạ đang hỏng năm chỗ và tự sửa chỉ bằng terminal.</li>
-<li><strong>19.9 — Lab: một bàn phím, nhiều máy</strong> (sẽ thêm sau, cần Chương 9): áp dụng cả vòng làm việc lên nhiều máy thật qua mạng.</li>
+<li><strong>19.9 — Lab: một bàn phím, nhiều máy</strong> (cần Chương 9): áp dụng cả vòng làm việc lên nhiều máy thật qua mạng.</li>
 <li><a href="/courses/linux-bash/learn?lessonSlug=lnx-19-10-quiz">19.10</a>: kiểm tra cuối Chương 19 để chốt kiến thức.</li>
 </ul>
 

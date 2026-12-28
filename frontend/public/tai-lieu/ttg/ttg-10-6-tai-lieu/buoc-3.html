@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1120x1190">
+<meta name="cat" content="1">
+<title>Nút bấm — Tài liệu thành phần</title>
+<style>
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #f1f0ea;
+  --ink: #1a1f1d;
+  --muted: #56605b;
+  --line: #e2e0d7;
+  --accent: #0f6b56;
+  --accent-hover: #0b5645;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4f2ec;
+  --do: #1b7a4e;
+  --do-ink: #145c3a;
+  --do-soft: #e6f4ec;
+  --dont: #b83724;
+  --dont-btn: #b83724;
+  --dont-ink: #962818;
+  --dont-soft: #fbeae6;
+  --warn-ink: #7d5200;
+  --warn-soft: #faf0d7;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131719;
+    --surface: #1b2124;
+    --surface-2: #232b2f;
+    --ink: #edf0ee;
+    --muted: #9ea8a3;
+    --line: #30393e;
+    --accent: #52c7a7;
+    --accent-hover: #6ad4b7;
+    --accent-ink: #0d1e18;
+    --accent-soft: #16332a;
+    --do: #52c790;
+    --do-ink: #7de0b0;
+    --do-soft: #163327;
+    --dont: #e87a68;
+    --dont-btn: #c23c28;
+    --dont-ink: #f5a395;
+    --dont-soft: #3b201c;
+    --warn-ink: #ebc16c;
+    --warn-soft: #382d16;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 3.6vw, 36px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+
+code, pre {
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+
+code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: var(--surface-2);
+  line-height: 1.55;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.doc-brand {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.doc-title {
+  font-size: 17px;
+  font-weight: 680;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.doc-links a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.doc-links a:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.doc-links a[aria-current="location"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.doc-head {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.ver-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.doc-lead {
+  margin-top: 10px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 16.5px;
+}
+
+.doc-sec {
+  margin-top: 36px;
+  scroll-margin-top: 24px;
+}
+
+.sec-intro {
+  color: var(--muted);
+  max-width: 62ch;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+.rule-head {
+  font-size: 15px;
+  font-weight: 680;
+  margin-bottom: 12px;
+}
+
+.rule-do .rule-head {
+  color: var(--do-ink);
+}
+
+.rule-dont .rule-head {
+  color: var(--dont-ink);
+}
+
+.rule-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  margin-bottom: 14px;
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.play {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.play-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.play-bar label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.play-bar select,
+.play-bar button,
+.copy-btn {
+  font: inherit;
+  color: var(--ink);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.play-bar button:hover,
+.copy-btn:hover {
+  border-color: var(--accent);
+}
+
+.play-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.play-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.copy-btn {
+  min-height: 34px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.dec-title {
+  font-size: 15.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.dec-why,
+.dec-trade {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.dec-trade {
+  color: var(--muted);
+}
+
+.dec-label {
+  font-weight: 620;
+  color: var(--ink);
+}
+
+.chg-ver {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.chg-date {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.chg-note {
+  font-size: 14.5px;
+}
+
+.chg-mig {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--dont-ink);
+}
+
+/* Lesson 2.1 button component (already built) */
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+
+.nut--nho {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13.5px;
+}
+
+.nut--vua {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+.nut--lon {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
+.nut--chinh {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.nut--chinh:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.nut--phu {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.nut--phu:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.nut--nguy {
+  background: var(--dont-btn);
+  color: #ffffff;
+}
+
+.nut--nguy:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.nut:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.nut:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.nut[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.nut[aria-busy="true"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: nut-quay 650ms linear infinite;
+}
+
+@keyframes nut-quay {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nut,
+  .nut[aria-busy="true"]::before {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Step 1: Two-column doc shell and sticky contents */
+.doc-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr); /* 200px sidebar leaves ~724px for reading */
+  gap: 48px;
+  align-items: start; /* required so the sticky sidebar does not stretch full height */
+}
+
+.doc-nav {
+  position: sticky;
+  top: 32px;
+}
+
+@media (max-width: 780px) {
+  .doc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 16px 56px;
+  }
+  .doc-nav {
+    position: static;
+  }
+}
+
+/* Step 2: Side-by-side Do and Don't rules */
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: 3px; /* 3px top accent distinguishes Do vs Don't at a glance */
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.rule-do {
+  border-top-color: var(--do);
+}
+
+.rule-dont {
+  border-top-color: var(--dont);
+}
+
+@media (max-width: 780px) {
+  .rule-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Step 3: Live playground stage */
+.play-stage {
+  min-height: 140px; /* breathing room for all three button sizes without layout jump */
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <aside class="doc-nav" aria-label="Mục lục trang tài liệu">
+    <p class="doc-brand">Sổ Mộc · Thành phần</p>
+    <p class="doc-title">Nút bấm <span class="ver-pill">v1.4</span></p>
+    <ul class="doc-links">
+      <li><a href="#khi-nao" aria-current="location">Dùng khi nào</a></li>
+      <li><a href="#vi-du">Ví dụ chạy được</a></li>
+      <li><a href="#ly-do">Lý do thiết kế</a></li>
+      <li><a href="#lich-su">Lịch sử thay đổi</a></li>
+    </ul>
+  </aside>
+
+  <main class="doc-main">
+    <header class="doc-head">
+      <div class="doc-meta">
+        <span>Thành phần cơ bản</span>
+        <span>·</span>
+        <span class="ver-pill">v1.4</span>
+        <span>·</span>
+        <span>Cập nhật 14/03/2026</span>
+      </div>
+      <h1>Nút bấm</h1>
+      <p class="doc-lead">Kích hoạt một hành động ngay tại trang hiện tại như lưu thay đổi, gửi biểu mẫu hoặc xác nhận xoá. Giữ chung một bộ quy ước giúp người dùng nhận ra thao tác chính chỉ trong một ánh nhìn.</p>
+    </header>
+
+    <section id="khi-nao" class="doc-sec">
+      <h2>Dùng khi nào và đừng dùng khi nào</h2>
+      <p class="sec-intro">Chọn đúng chỗ đặt nút quan trọng hơn việc làm nút thật nổi bật. Hai cột dưới đây vạch rõ ranh giới giữa việc nên giao cho nút bấm và việc nên giao cho thẻ khác.</p>
+      <div class="rule-grid">
+        <div class="rule-card rule-do">
+          <h3 class="rule-head">Nên dùng</h3>
+          <div class="rule-demo">
+            <button class="nut nut--chinh nut--nho" type="button">Lưu hồ sơ</button>
+            <button class="nut nut--phu nut--nho" type="button">Huỷ</button>
+          </div>
+          <ul class="rule-list">
+            <li>Thao tác thay đổi dữ liệu ngay tại chỗ như lưu, gửi đơn hoặc thêm mục.</li>
+            <li>Mỗi nhóm hành động chỉ giữ đúng một nút chính để mắt không phải phân vân.</li>
+            <li>Nhãn bắt đầu bằng động từ ngắn gọn nói rõ điều sắp xảy ra.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card rule-dont">
+          <h3 class="rule-head">Đừng dùng</h3>
+          <div class="rule-demo">
+            <button class="nut nut--chinh nut--nho" type="button">Gửi ngay</button>
+            <button class="nut nut--chinh nut--nho" type="button">Lưu nháp</button>
+          </div>
+          <ul class="rule-list">
+            <li>Mở sang trang khác hoặc nhảy mục trong trang; việc đó thuộc về thẻ liên kết.</li>
+            <li>Đặt hai nút chính cạnh nhau trong cùng một khung thao tác.</li>
+            <li>Viết nhãn chung chung như "Đồng ý" khi thao tác có thể làm mất dữ liệu.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="vi-du" class="doc-sec">
+      <h2>Ví dụ chạy được</h2>
+      <p class="sec-intro">Đổi từng tuỳ chọn bên dưới để thử nút bấm thật ngay trên sân thử và chép đúng đoạn HTML tương ứng vào trang của bạn.</p>
+      <div class="play">
+        <div class="play-stage">
+          <button id="nut-thu" class="nut nut--chinh nut--vua" type="button">Lưu thay đổi</button>
+          <span id="trang-thai-bam" class="play-note" aria-live="polite">Sẵn sàng thử bấm</span>
+        </div>
+        <div class="play-bar">
+          <label>
+            Kiểu
+            <select id="chon-kieu">
+              <option value="chinh">Chính</option>
+              <option value="phu">Phụ</option>
+              <option value="nguy">Nguy hiểm</option>
+            </select>
+          </label>
+          <label>
+            Cỡ
+            <select id="chon-co">
+              <option value="nho">Nhỏ</option>
+              <option value="vua" selected>Vừa</option>
+              <option value="lon">Lớn</option>
+            </select>
+          </label>
+          <label>
+            Trạng thái
+            <select id="chon-trang-thai">
+              <option value="thuong">Thường</option>
+              <option value="cho">Đang chờ</option>
+              <option value="khoa">Khoá</option>
+            </select>
+          </label>
+          <button id="nut-dat-lai" type="button">Về mặc định</button>
+        </div>
+        <div class="play-code">
+          <div class="play-code-head">
+            <span>HTML sinh ra</span>
+            <button id="nut-chep" class="copy-btn" type="button">Chép mã</button>
+          </div>
+          <pre><code id="ma-mau">Chưa nối kịch bản đồng bộ.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="ly-do" class="doc-sec">
+      <h2>Lý do của các quyết định</h2>
+      <p class="sec-intro">Mã cho biết thành phần đang chạy thế nào, còn mục này ghi lại vì sao nhóm chọn cách đó để người đến sau không vô tình sửa ngược lại.</p>
+      <div class="dec-list">
+        <article class="dec-item">
+          <h3 class="dec-title">Một nút chính cho mỗi khung</h3>
+          <div class="dec-body">
+            <p class="dec-why"><span class="dec-label">Lý do:</span> Khi hai nút đều tô đặc màu nhấn, mắt phải dừng lại đọc kỹ từng nhãn mới biết bấm nút nào trước.</p>
+            <p class="dec-trade"><span class="dec-label">Đánh đổi:</span> Thao tác quan trọng thứ hai buộc phải lùi về kiểu viền phụ, kém nổi bật hơn.</p>
+          </div>
+        </article>
+        <article class="dec-item">
+          <h3 class="dec-title">Tách đang chờ khỏi trạng thái khoá</h3>
+          <div class="dec-body">
+            <p class="dec-why"><span class="dec-label">Lý do:</span> Dùng <code>aria-busy</code> giữ tiêu điểm bàn phím tại chỗ để người dùng biết lệnh đang chạy chứ không phải nút bị hỏng.</p>
+            <p class="dec-trade"><span class="dec-label">Đánh đổi:</span> Mã gọi nút phải tự chặn bấm lặp trong sự kiện thay vì dựa hẳn vào thuộc tính khoá.</p>
+          </div>
+        </article>
+        <article class="dec-item">
+          <h3 class="dec-title">Biến thể nguy hiểm chỉ ở bước xác nhận</h3>
+          <div class="dec-body">
+            <p class="dec-why"><span class="dec-label">Lý do:</span> Tô đỏ nút xoá ngay ở thanh công cụ chính làm màu cảnh báo xuất hiện dày đặc và mất sức nặng khi thật sự cần chú ý.</p>
+            <p class="dec-trade"><span class="dec-label">Đánh đổi:</span> Người dùng cần thêm một bước xác nhận nữa trước khi xoá hẳn dữ liệu.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="lich-su" class="doc-sec">
+      <h2>Lịch sử thay đổi</h2>
+      <p class="sec-intro">Mọi chỉnh sửa ảnh hưởng tới cách gọi thành phần đều ghi phiên bản, ngày và mức tác động để các trang đang dùng biết có cần cập nhật hay không.</p>
+      <ol class="chg-list">
+        <li class="chg-row">
+          <div class="chg-meta">
+            <span class="chg-ver">v1.4</span>
+            <span class="tag tag-them">Thêm</span>
+            <span class="chg-date">14/03/2026</span>
+          </div>
+          <div class="chg-body">
+            <p class="chg-note">Bổ sung trạng thái đang chờ bằng <code>aria-busy="true"</code> kèm vòng quay tôn trọng chế độ giảm chuyển động.</p>
+          </div>
+        </li>
+        <li class="chg-row">
+          <div class="chg-meta">
+            <span class="chg-ver">v1.3</span>
+            <span class="tag tag-sua">Sửa</span>
+            <span class="chg-date">28/02/2026</span>
+          </div>
+          <div class="chg-body">
+            <p class="chg-note">Chỉnh sắc độ của biến thể nguy hiểm ở nền tối để nhãn trắng giữ độ đọc rõ ràng.</p>
+          </div>
+        </li>
+        <li class="chg-row">
+          <div class="chg-meta">
+            <span class="chg-ver">v1.2</span>
+            <span class="tag tag-pha">Phá vỡ</span>
+            <span class="chg-date">10/02/2026</span>
+          </div>
+          <div class="chg-body">
+            <p class="chg-note">Đổi tên lớp từ <code>.nut-do</code> sang <code>.nut--nguy</code> để đặt tên theo vai trò thay vì theo màu sắc.</p>
+            <p class="chg-mig">Cách nâng cấp: tìm và thay <code>nut-do</code> bằng <code>nut--nguy</code> trong mọi hộp thoại xác nhận.</p>
+          </div>
+        </li>
+        <li class="chg-row">
+          <div class="chg-meta">
+            <span class="chg-ver">v1.0</span>
+            <span class="tag tag-them">Thêm</span>
+            <span class="chg-date">18/01/2026</span>
+          </div>
+          <div class="chg-body">
+            <p class="chg-note">Phát hành bản đầu tiên với ba biến thể chính, phụ, nguy hiểm và ba cỡ nút cho toàn bộ biểu mẫu.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<script>
+/* Step 3: Live playground state synced with generated HTML */
+const kieuEl = document.getElementById('chon-kieu');
+const coEl = document.getElementById('chon-co');
+const ttEl = document.getElementById('chon-trang-thai');
+const nutThu = document.getElementById('nut-thu');
+const maMau = document.getElementById('ma-mau');
+const ghiChu = document.getElementById('trang-thai-bam');
+const nutChep = document.getElementById('nut-chep');
+const nutDatLai = document.getElementById('nut-dat-lai');
+
+const NHAN = { chinh: 'Lưu thay đổi', phu: 'Xem bản nháp', nguy: 'Xoá mục này' };
+let henChep = 0;
+
+function capNhatViDu() {
+  const kieu = kieuEl.value;
+  const co = coEl.value;
+  const tt = ttEl.value;
+  const lop = `nut nut--${kieu} nut--${co}`;
+  const dangCho = tt === 'cho';
+  const biKhoa = tt === 'khoa';
+  const nhan = dangCho ? 'Đang lưu' : NHAN[kieu];
+
+  nutThu.className = lop;
+  nutThu.disabled = biKhoa;
+  if (dangCho) {
+    nutThu.setAttribute('aria-busy', 'true');
+  } else {
+    nutThu.removeAttribute('aria-busy');
+  }
+  nutThu.textContent = nhan;
+
+  const thuocTinh = [
+    `class="${lop}"`,
+    'type="button"',
+    dangCho ? 'aria-busy="true"' : '',
+    biKhoa ? 'disabled' : ''
+  ].filter(Boolean).join(' ');
+  maMau.textContent = `<button ${thuocTinh}>${nhan}</button>`;
+  ghiChu.textContent = dangCho ? 'Đang chờ máy chủ, chặn bấm lặp' : biKhoa ? 'Nút đang khoá' : 'Sẵn sàng thử bấm';
+}
+
+[kieuEl, coEl, ttEl].forEach((el) => el.addEventListener('change', capNhatViDu));
+
+nutThu.addEventListener('click', () => {
+  if (nutThu.getAttribute('aria-busy') === 'true') return;
+  ghiChu.textContent = 'Đã nhận lệnh: ' + nutThu.textContent;
+});
+
+nutDatLai.addEventListener('click', () => {
+  kieuEl.value = 'chinh';
+  coEl.value = 'vua';
+  ttEl.value = 'thuong';
+  capNhatViDu();
+});
+
+nutChep.addEventListener('click', () => {
+  const text = maMau.textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  nutChep.textContent = 'Đã chép';
+  clearTimeout(henChep);
+  henChep = setTimeout(() => { nutChep.textContent = 'Chép mã'; }, 1400);
+});
+
+window.addEventListener('pagehide', () => clearTimeout(henChep));
+capNhatViDu();
+</script>
+</body>
+</html>

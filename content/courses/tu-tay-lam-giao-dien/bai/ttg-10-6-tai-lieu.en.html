@@ -1,0 +1,581 @@
+<span class="eyebrow">Chapter 10 · Lesson 10.6</span>
+<h2>Documentation others can reuse</h2>
+<p class="lead">A polished component gets rewritten from scratch the moment teammates cannot tell when to use it. By the end of this lesson you will build a reusable doc page for your Lesson 2.1 button, complete with a live synced playground, design rationale, and a versioned changelog.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/mau.html" target="_blank" rel="noopener">model documentation page</a> on desktop, scroll to the bottom, and toggle a few options. Jot down your visual estimates for these three questions; we will check them at the end:</p>
+<ol>
+  <li>Roughly how wide in pixels is the left table of contents column, and how many pixels below the top edge does it stop while scrolling?</li>
+  <li>How thick in pixels is the colored top bar on the Do and Don't cards, and how many pixels sit between the two cards?</li>
+  <li>How wide in pixels is the left column in the Decision log, and how wide is the left metadata column in the Changelog?</li>
+</ol>
+
+<h3>Splitting the doc page into five layers</h3>
+<p>Good component docs work like a workshop manual: flip straight to one part, check the rule, and get back to shipping.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Contents</span><span class="lz-t">Jump between sections fast</span><span class="lz-d">A left sidebar lets readers move to any section without scrolling back up.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Boundaries</span><span class="lz-t">Separate Do from Don't</span><span class="lz-d">Side-by-side cards pair short rules with mini button demos so misuse stands out.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Playground</span><span class="lz-t">Live button and live code</span><span class="lz-d">Teammates test real states in place and copy HTML generated from that state.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Rationale</span><span class="lz-t">Keep the why and trade-off</span><span class="lz-d">Explaining why a rule exists and what it costs stops future edits from undoing it.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5 · Changelog</span><span class="lz-t">Surface breaking changes</span><span class="lz-d">Aligned dates and clear impact tags flag which release needs code updates.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save a local copy. It includes the four-section HTML, light and dark colour tokens, and your Lesson 2.1 <code>.nut</code> button styles; your code starts under <code>/* Your code starts here */</code>. For a quick grid refresher, see <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid" target="_blank" rel="noopener">Web Foundations 3.4</a>.</p>
+
+<h3>Step 1: Two-column layout and sticky contents</h3>
+<p>In the starter file, the contents sit across the top and vanish when you scroll. After this step, the page splits into two columns while the sidebar stays pinned to the margin like a ribbon bookmark in a handbook, always ready under your thumb.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-1.webp" width="1120" height="620" loading="lazy" alt="Documentation page split into two columns with sticky contents on the left and header on the right"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.doc-shell</code>, fill in the left column width in <code>grid-template-columns</code>, the spacing in <code>gap</code>, and an <code>align-items</code> value that stops the sidebar from stretching full height. On <code>.doc-nav</code>, set <code>position</code> to stick during scroll and add an offset in <code>top</code>.</p>
+<pre><code class="language-css">.doc-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: ___;
+  align-items: ___;
+}
+
+.doc-nav {
+  position: ___;
+  top: ___;
+}
+
+@media (max-width: 780px) {
+  .doc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 16px 56px;
+  }
+  .doc-nav {
+    position: static;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Reminder from Web Foundations 3.4:</strong> <code>minmax(0, 1fr)</code> lets the right column shrink around wide code lines instead of overflowing horizontally.</p></div>
+<p><strong>You got it when:</strong> the contents move to the left of the heading and stay pinned near the top edge as you scroll down.</p>
+<details><summary>Hint 1: a question back</summary><p>If Grid stretches the sidebar to match the whole page height, is there any room left for it to stick?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Size the sidebar for short links and set the gap wider than paragraph spacing. Think about how to stop Grid from stretching the sidebar vertically, turn on viewport-pinned positioning during scroll, and leave a modest top margin.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>grid-template-columns: 200px minmax(0, 1fr)</code>, <code>gap: 48px</code>, <code>align-items: start</code>, <code>position: sticky</code>, and <code>top: 32px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code class="language-css">/* Step 1: Two-column doc shell and sticky contents */
+.doc-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr); /* 200px sidebar leaves ~724px for reading */
+  gap: 48px;
+  align-items: start; /* required so the sticky sidebar does not stretch full height */
+}
+
+.doc-nav {
+  position: sticky;
+  top: 32px;
+}
+
+@media (max-width: 780px) {
+  .doc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 16px 56px;
+  }
+  .doc-nav {
+    position: static;
+  }
+}</code></pre><p>Setting <code>align-items: start</code> stops Grid from stretching the sidebar so <code>position: sticky</code> can slide.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>align-items: start</code> to <code>stretch</code> and scroll down. The sidebar scrolls right off screen because its box stretches full height. Switch it back to <code>start</code>.</p>
+
+<h3>Step 2: Side-by-side Do and Don't rules</h3>
+<p>Placing Do next to Don't works like two road signs at an intersection: green marks the open lane, red marks the forbidden turn, so you grasp the boundary before reading a word.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-2.webp" width="1120" height="740" loading="lazy" alt="Two equal Do and Don't cards side by side with green and red top bars"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.rule-grid</code>, fill in the <code>gap</code> between cards. On <code>.rule-card</code>, set a thicker top accent in <code>border-top-width</code> and an outer corner curve in <code>border-radius</code>. Then point <code>border-top-color</code> on <code>.rule-do</code> and <code>.rule-dont</code> to the existing semantic colour tokens.</p>
+<pre><code class="language-css">.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: ___;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: ___;
+  border-radius: ___;
+  padding: 20px;
+}
+
+.rule-do {
+  border-top-color: ___;
+}
+
+.rule-dont {
+  border-top-color: ___;
+}
+
+@media (max-width: 780px) {
+  .rule-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the two cards sit side by side on clean white surfaces with a green bar atop the left card and a red bar atop the right.</p>
+<details><summary>Hint 1: a question back</summary><p>Why highlight only the top border instead of filling the whole card background with bright green and red?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the gap wide enough to separate the cards while keeping them paired. Make the top bar visibly heavier than the hairline border so it stands out when squinting, pick an outer corner curve softer than the inner demo strip, and point both colours to the semantic tokens at the top of the stylesheet.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>gap: 20px</code>, <code>border-top-width: 3px</code>, <code>border-radius: 12px</code>, <code>border-top-color: var(--do)</code>, and <code>border-top-color: var(--dont)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code class="language-css">/* Step 2: Side-by-side Do and Don't rules */
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: 3px; /* 3px top accent distinguishes Do vs Don't at a glance */
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.rule-do {
+  border-top-color: var(--do);
+}
+
+.rule-dont {
+  border-top-color: var(--dont);
+}
+
+@media (max-width: 780px) {
+  .rule-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre><p>A 3 px top bar keeps the background quiet for the mini button demos while splitting Do and Don't immediately.</p></details>
+<p><strong>Now break it on purpose:</strong> lower <code>border-top-width</code> to <code>1px</code> and set both top borders to <code>var(--line)</code>. Lean back and watch both cards blur into identical gray boxes. Restore the values afterward.</p>
+
+<h3>Step 3: A live playground synced with copyable HTML</h3>
+<p>Static screenshots rot the moment a class changes. A live playground runs real CSS and builds its snippet from one state, like a grocery scale where the screen and printed sticker read from the same sensor so they never disagree.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-3.webp" width="1120" height="1190" loading="lazy" alt="Interactive button playground showing a centered button above controls and live generated HTML"></p>
+<p><strong>Try it first</strong> for about 12 minutes. In CSS, give <code>.play-stage</code> a <code>min-height</code> so switching sizes never makes the page jump. Then add a <code>&lt;script&gt;</code> block before <code>&lt;/body&gt;</code> and complete the four blanks in <code>capNhatViDu</code>: build <code>lop</code>, assign <code>nutThu.className</code>, sync <code>nutThu.disabled</code>, and write the tag into <code>maMau.textContent</code>. Need a DOM refresher? See <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">Web Foundations 4.5</a>.</p>
+<pre><code class="language-css">.play-stage {
+  min-height: ___;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}</code></pre>
+<pre><code class="language-js">const kieuEl = document.getElementById('chon-kieu');
+const coEl = document.getElementById('chon-co');
+const ttEl = document.getElementById('chon-trang-thai');
+const nutThu = document.getElementById('nut-thu');
+const maMau = document.getElementById('ma-mau');
+const ghiChu = document.getElementById('trang-thai-bam');
+const nutChep = document.getElementById('nut-chep');
+const nutDatLai = document.getElementById('nut-dat-lai');
+
+const NHAN = { chinh: 'Lưu thay đổi', phu: 'Xem bản nháp', nguy: 'Xoá mục này' };
+let henChep = 0;
+
+function capNhatViDu() {
+  const kieu = kieuEl.value;
+  const co = coEl.value;
+  const tt = ttEl.value;
+  const lop = ___;
+  const dangCho = tt === 'cho';
+  const biKhoa = tt === 'khoa';
+  const nhan = dangCho ? 'Đang lưu' : NHAN[kieu];
+
+  nutThu.className = ___;
+  nutThu.disabled = ___;
+  if (dangCho) {
+    nutThu.setAttribute('aria-busy', 'true');
+  } else {
+    nutThu.removeAttribute('aria-busy');
+  }
+  nutThu.textContent = nhan;
+
+  const thuocTinh = [
+    `class="${lop}"`,
+    'type="button"',
+    dangCho ? 'aria-busy="true"' : '',
+    biKhoa ? 'disabled' : ''
+  ].filter(Boolean).join(' ');
+  maMau.textContent = ___;
+  ghiChu.textContent = dangCho ? 'Đang chờ máy chủ, chặn bấm lặp' : biKhoa ? 'Nút đang khoá' : 'Sẵn sàng thử bấm';
+}
+
+[kieuEl, coEl, ttEl].forEach((el) => el.addEventListener('change', capNhatViDu));
+
+nutThu.addEventListener('click', () => {
+  if (nutThu.getAttribute('aria-busy') === 'true') return;
+  ghiChu.textContent = 'Đã nhận lệnh: ' + nutThu.textContent;
+});
+
+nutDatLai.addEventListener('click', () => {
+  kieuEl.value = 'chinh';
+  coEl.value = 'vua';
+  ttEl.value = 'thuong';
+  capNhatViDu();
+});
+
+nutChep.addEventListener('click', () => {
+  const text = maMau.textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  nutChep.textContent = 'Đã chép';
+  clearTimeout(henChep);
+  henChep = setTimeout(() => { nutChep.textContent = 'Chép mã'; }, 1400);
+});
+
+window.addEventListener('pagehide', () => clearTimeout(henChep));
+capNhatViDu();</code></pre>
+<p><strong>You got it when:</strong> reloading prints <code>&lt;button class="nut nut--chinh nut--vua" type="button"&gt;Lưu thay đổi&lt;/button&gt;</code>, and choosing Danger or Loading updates both the button and code together.</p>
+<details><summary>Hint 1: a question back</summary><p>If you assemble class names in two places for the live button and code box, what happens after a rename?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give the stage enough height for the large button plus its status line with calm breathing room. Inside the sync function, combine the base class with both modifiers, assign the class list and disabled flag to the live button, and assemble the button markup from the filtered attributes list.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>min-height: 140px</code>; fill in <code>const lop = `nut nut--${kieu} nut--${co}`;</code>, <code>nutThu.className = lop;</code>, <code>nutThu.disabled = biKhoa;</code>, and <code>maMau.textContent = `&lt;button ${thuocTinh}&gt;${nhan}&lt;/button&gt;`;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code class="language-css">/* Step 3: Live playground stage */
+.play-stage {
+  min-height: 140px; /* breathing room for all three button sizes without layout jump */
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}</code></pre><pre><code class="language-js">/* Step 3: Live playground state synced with generated HTML */
+const kieuEl = document.getElementById('chon-kieu');
+const coEl = document.getElementById('chon-co');
+const ttEl = document.getElementById('chon-trang-thai');
+const nutThu = document.getElementById('nut-thu');
+const maMau = document.getElementById('ma-mau');
+const ghiChu = document.getElementById('trang-thai-bam');
+const nutChep = document.getElementById('nut-chep');
+const nutDatLai = document.getElementById('nut-dat-lai');
+
+const NHAN = { chinh: 'Lưu thay đổi', phu: 'Xem bản nháp', nguy: 'Xoá mục này' };
+let henChep = 0;
+
+function capNhatViDu() {
+  const kieu = kieuEl.value;
+  const co = coEl.value;
+  const tt = ttEl.value;
+  const lop = `nut nut--${kieu} nut--${co}`;
+  const dangCho = tt === 'cho';
+  const biKhoa = tt === 'khoa';
+  const nhan = dangCho ? 'Đang lưu' : NHAN[kieu];
+
+  nutThu.className = lop;
+  nutThu.disabled = biKhoa;
+  if (dangCho) {
+    nutThu.setAttribute('aria-busy', 'true');
+  } else {
+    nutThu.removeAttribute('aria-busy');
+  }
+  nutThu.textContent = nhan;
+
+  const thuocTinh = [
+    `class="${lop}"`,
+    'type="button"',
+    dangCho ? 'aria-busy="true"' : '',
+    biKhoa ? 'disabled' : ''
+  ].filter(Boolean).join(' ');
+  maMau.textContent = `&lt;button ${thuocTinh}&gt;${nhan}&lt;/button&gt;`;
+  ghiChu.textContent = dangCho ? 'Đang chờ máy chủ, chặn bấm lặp' : biKhoa ? 'Nút đang khoá' : 'Sẵn sàng thử bấm';
+}
+
+[kieuEl, coEl, ttEl].forEach((el) => el.addEventListener('change', capNhatViDu));
+
+nutThu.addEventListener('click', () => {
+  if (nutThu.getAttribute('aria-busy') === 'true') return;
+  ghiChu.textContent = 'Đã nhận lệnh: ' + nutThu.textContent;
+});
+
+nutDatLai.addEventListener('click', () => {
+  kieuEl.value = 'chinh';
+  coEl.value = 'vua';
+  ttEl.value = 'thuong';
+  capNhatViDu();
+});
+
+nutChep.addEventListener('click', () => {
+  const text = maMau.textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  nutChep.textContent = 'Đã chép';
+  clearTimeout(henChep);
+  henChep = setTimeout(() => { nutChep.textContent = 'Chép mã'; }, 1400);
+});
+
+window.addEventListener('pagehide', () => clearTimeout(henChep));
+capNhatViDu();</code></pre><p>Writing via <code>textContent</code> prints raw HTML safely, and <code>pagehide</code> clears the copy timer on exit.</p></details>
+<p><strong>Now break it on purpose:</strong> comment out the final <code>capNhatViDu();</code> line and reload. The button renders while the code box stays stuck on the placeholder until a dropdown changes. Restore the line afterward.</p>
+
+<h3>Step 4: Documenting the why and trade-off behind decisions</h3>
+<p>A decision log works like a senior mechanic's note inside a service manual: it explains why a softer bolt was chosen so nobody swaps in a harder one and cracks the casing. After this step, each decision sits in a clean two-column ruled row.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-4.webp" width="1120" height="1760" loading="lazy" alt="Design decision log formatted as three two-column rows separated by thin dividers"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.dec-item</code>, set the left title width in <code>grid-template-columns</code>, the horizontal spacing in <code>gap</code>, and the vertical <code>padding</code>. Inside <code>.dec-body</code>, add a small <code>gap</code> separating Why and Trade-off.</p>
+<pre><code class="language-css">.dec-list {
+  border-top: 1px solid var(--line);
+}
+
+.dec-item {
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: 12px ___;
+  padding: ___ 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dec-body {
+  display: grid;
+  gap: ___;
+}
+
+@media (max-width: 780px) {
+  .dec-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the three decisions form clean rows with thin dividers, titles aligned on the left and Why plus Trade-off stacked on the right.</p>
+<details><summary>Hint 1: a question back</summary><p>Why document the Trade-off right under the Why instead of listing only the upsides?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make the title column wide enough for short titles to wrap cleanly to one or two lines. Give the horizontal column gap slightly more breathing room than the vertical row padding, and keep the space between Why and Trade-off tight so they read as one unit.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>grid-template-columns: 210px minmax(0, 1fr)</code>, <code>gap: 12px 28px</code>, <code>padding: 20px 0</code>, and <code>gap: 8px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code class="language-css">/* Step 4: Design decision log */
+.dec-list {
+  border-top: 1px solid var(--line);
+}
+
+.dec-item {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr); /* scannable title column + rationale column */
+  gap: 12px 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dec-body {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .dec-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre><p>Thin dividers keep the page calm without nesting boxes, while naming trade-offs proves each rule was weighed.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>grid-template-columns</code> to <code>1fr</code> on desktop and drop <code>border-bottom</code>. All three decisions collapse into a dense wall of text. Restore both lines afterward.</p>
+
+<h3>Step 5: A scannable versioned changelog</h3>
+<p>A changelog works like the revision block on an architectural blueprint: a builder checks the version column first to see if a release added a window or moved a load-bearing wall. After this step, release dates align digit for digit and breaking changes jump right out.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-5.webp" width="1120" height="2340" loading="lazy" alt="Complete documentation page with a two-column versioned changelog and colour-coded release tags"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.chg-row</code>, set the metadata width in <code>grid-template-columns</code> and the vertical <code>padding</code>. On <code>.chg-meta</code>, enable equal-width digits (tabular figures) via <code>font-variant-numeric</code>. Finally, fill in the background and text tokens on <code>.tag-pha</code>.</p>
+<pre><code class="language-css">.chg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.chg-row {
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: 12px 24px;
+  padding: ___ 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.chg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-variant-numeric: ___;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.tag-them {
+  background: var(--do-soft);
+  color: var(--do-ink);
+}
+
+.tag-sua {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.tag-pha {
+  background: ___;
+  color: ___;
+}
+
+@media (max-width: 780px) {
+  .chg-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> all four releases align in two columns with straight dates, green Added pills, amber Fixed pills, and a red Breaking pill on <code>v1.2</code>.</p>
+<details><summary>Hint 1: a question back</summary><p>If a class rename wears the same quiet gray tag as routine fixes, what happens when teammates upgrade?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The metadata column sits narrower than the Step 4 title column with slightly tighter padding. Pick the equal-width digit keyword for dates, and pair the soft background and darker ink tokens from the danger colour family so breaking releases stand out.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>grid-template-columns: 156px minmax(0, 1fr)</code>, <code>padding: 18px 0</code>, <code>font-variant-numeric: tabular-nums</code>, <code>background: var(--dont-soft)</code>, and <code>color: var(--dont-ink)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code class="language-css">/* Step 5: Versioned changelog */
+.chg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.chg-row {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 12px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.chg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-variant-numeric: tabular-nums; /* aligns digits cleanly across rows */
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.tag-them {
+  background: var(--do-soft);
+  color: var(--do-ink);
+}
+
+.tag-sua {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.tag-pha {
+  background: var(--dont-soft);
+  color: var(--dont-ink);
+}
+
+@media (max-width: 780px) {
+  .chg-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre><p>Every breaking change needs an unmistakable colour cue and a one-line upgrade step to save teammates from silent breakage.</p></details>
+<p><strong>Now break it on purpose:</strong> switch <code>.tag-pha</code> to <code>var(--surface-2)</code> and <code>var(--muted)</code>. Skim the list and watch the breaking rename in <code>v1.2</code> vanish into the background. Restore the danger tokens afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-10-6-tai-lieu.html?lang=en" target="_blank" rel="noopener">Open the Lesson 10.6 interactive lab</a></span>
+    <span class="lc-sub">Drag layout numbers, spot 7 flaws in the ugly version, and auto-grade your code</span>
+  </span>
+</div>
+<p>Answers to your three opening guesses: the sidebar is 200 px wide and stops 32 px from the top. The Do and Don't top bar is 3 px thick, and the two cards sit 20 px apart. Finally, the Decision log left column is 210 px wide and the Changelog metadata column is 156 px wide.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model measurement</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.doc-shell</code> and <code>.doc-nav</code></td><td>200 px sidebar, 48 px gap, <code>top: 32px</code></td><td>Leaves 724 px for reading and keeps links pinned cleanly</td></tr>
+    <tr><td><code>.rule-card</code></td><td>3 px top bar, 12 px radius, 20 px gap</td><td>Splits Do and Don't even when squinting; outer radius exceeds 8 px inner demo</td></tr>
+    <tr><td><code>.play-stage</code></td><td><code>min-height: 140px</code></td><td>Fits the 48 px large button plus status line with no height jump</td></tr>
+    <tr><td><code>.dec-item</code></td><td>210 px left col, 28 px gap, 20 px padding</td><td>Lets readers scan titles down the left edge without nested boxes</td></tr>
+    <tr><td><code>.chg-row</code></td><td>156 px left col, 18 px padding, <code>tabular-nums</code></td><td>Lines up versions, impact tags, and dates digit for digit</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Main reading column width on desktop: 724 px (shell 1020 px minus 48 px horizontal padding, 200 px sidebar, and 48 px gap)
+Primary text on light background: 15.44:1, meets AAA
+Muted text on light background: 6.03:1, meets AA
+Primary button label on accent background in light mode: 6.45:1, meets AA
+Breaking tag label on soft red surface in light mode: 6.89:1, meets AA
+Primary and muted text on dark background: 15.72:1 and 7.37:1, both meet AA
+Lead text in the ugly version: 2.19:1, below the 4.50:1 AA threshold</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: code snippets disconnected from the live example.</strong> Typing a static <code>&lt;pre&gt;</code> block guarantees silent drift after the next class rename; update both the button DOM and the snippet from one function.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: omitting rationale and breaking-change alerts.</strong> Skipping Don't rules and upgrade steps forces teammates to guess; always pair Why with Trade-off and highlight breaking releases in red.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/xau.html" target="_blank" rel="noopener">ugly version</a> and hunt for seven realistic mistakes in five minutes before opening the answers:</p>
+<details><summary>Answers: the 7 mistakes in the ugly version</summary>
+<ol>
+  <li>The table of contents sits across the top and scrolls out of sight (<code>data-loi="1"</code>).</li>
+  <li>The lead paragraph is too faint at 2.19:1 contrast, failing AA readability (<code>data-loi="2"</code>).</li>
+  <li>Do and Don't stack in identical boxes with matching inner and outer radii that bulge at the corners (<code>data-loi="3"</code>).</li>
+  <li>The playground nests three borders inside a heavy 36 px shadow on a cramped stage (<code>data-loi="4"</code>).</li>
+  <li>The code box hardcodes the deprecated <code>.nut-do</code> class and ignores dropdown changes (<code>data-loi="5"</code>).</li>
+  <li>The design notes omit rationale and trade-offs inside one unsplit box (<code>data-loi="6"</code>).</li>
+  <li>The changelog drops column alignment, uses uneven digits, and hides the breaking release in gray (<code>data-loi="7"</code>).</li>
+</ol>
+</details>
+
+<h3>Grade your page and overlay on the model</h3>
+<p>Open Part 3 of the <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu.html?lang=en" target="_blank" rel="noopener">Lesson 10.6 lab</a>, paste your full HTML file, and click <strong>Grade my code</strong>. The isolated sandbox runs with a 3-second timeout, checks real layout metrics and live sync, and lets you overlay your page on the model before inspecting the <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/loi-giai.html" target="_blank" rel="noopener">full solution</a>. To organize docs across a library, see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien" target="_blank" rel="noopener">UX/UI for Developers 6.4</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (35 minutes, by hand without AI)</strong></p>
+<p>Keep the classes and IDs the grader checks (<code>.doc-shell</code>, <code>.doc-nav</code>, <code>.rule-grid</code>, <code>.rule-do</code>, <code>.rule-dont</code>, <code>.play-stage</code>, <code>#nut-thu</code>, <code>#chon-kieu</code>, <code>#chon-co</code>, <code>#chon-trang-thai</code>, <code>#ma-mau</code>, <code>.dec-item</code>, <code>.chg-row</code>, <code>.chg-meta</code>, <code>.tag-them</code>, <code>.tag-pha</code>, <code>.doc-lead</code>) and customize at least three choices:</p>
+<ol>
+  <li>Swap the accent and surface palette while keeping <code>.doc-lead</code> contrast at 4.5:1 or higher in light and dark modes.</li>
+  <li>Tune dimensions inside the grader's bounds: sidebar 170–240 px, shell gap 28–64 px, Do/Don't top bar 2–6 px, stage height 110–200 px, decision column 160–260 px, and changelog column 120–200 px.</li>
+  <li>Add a fourth design decision of your own plus a new <code>v1.5</code> changelog entry.</li>
+</ol>
+<p><strong>Done when:</strong> your file passes all 7 checks, all three playground controls stay synced, both 390 px and 1280 px views hold up in light and dark modes with zero overflow, and your three-line design journal is written.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong> (what you chose, why, what you cut). Here is a realistic example:</p>
+<ol>
+  <li>I switched the accent to deep cobalt blue, narrowed the sidebar to 184 px, and raised the Do/Don't top bar to 4 px.</li>
+  <li>To my eye, a slightly narrower sidebar keeps the generated HTML line unwrapped, and a 4 px bar reads faster on a dim screen.</li>
+  <li>I tried adding large check and cross icons in the card corners, then cut them because they cluttered the mini button demos.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you document a shared UI component so engineers actually read it and use it properly?"</p>
+<p><strong>Sample 30-second answer:</strong> "Static docs go stale fast and rarely warn when not to use a component. I give each component one page with four blocks: side-by-side Do and Don't rules, a live playground where one function updates both the real button and copyable HTML, a decision log recording the why and trade-off so teammates do not undo conventions, and a changelog flagging breaking releases in red with upgrade steps. It adds a few minutes per release, but running real CSS prevents drift, and I verify contrast and layout at both 390 and 1280 pixels."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Do / Don't pair</span><span class="v">Side-by-side rules and demos marking where a component fits and where it does not.</span></div>
+  <div class="kv"><span class="k">Live playground</span><span class="v">An interactive stage running real component CSS right inside the docs.</span></div>
+  <div class="kv"><span class="k">Design rationale</span><span class="v">Notes capturing why a choice was made and which trade-off was accepted.</span></div>
+  <div class="kv"><span class="k">Breaking change</span><span class="v">A release that breaks existing callers and requires an explicit upgrade step.</span></div>
+  <div class="kv"><span class="k">Tabular figures</span><span class="v">Equal-width digits via tabular-nums so release dates align vertically.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Give each reusable component one page leading with when to use it and when not to use it.</li>
+  <li>Drive the live preview and copyable HTML from one function so examples never drift from code.</li>
+  <li>Record rationale, trade-offs, and highlighted breaking changes so teammates can upgrade safely.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — font-variant-numeric (developer.mozilla.org)</span><span class="lc-sub">Official reference for tabular-nums and numeric alignment</span></span>
+</a>
+<a class="link-card" href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Keep a Changelog 1.1.0 (keepachangelog.com)</span><span class="lc-sub">Practical conventions for readable release histories</span></span>
+</a>

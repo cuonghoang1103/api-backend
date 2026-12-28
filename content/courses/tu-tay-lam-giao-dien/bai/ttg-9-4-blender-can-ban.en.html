@@ -1,0 +1,260 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.4</span>
+<h2>Blender basics: a small house</h2>
+<p class="lead">By the end of this lesson, you will have a miniature house built by hand in Blender from one default cube, owning the five core shortcuts to shape clean 3D geometry and explain every proportion, material, light, and lens decision clearly.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/mau.html" target="_blank" rel="noopener">finished house model</a>, compare the afternoon and evening views, and jot down three rough estimates by eye so we can check them at the end.</p>
+<ol>
+<li>Counting only the rectangular front wall below the roof triangle, roughly how many times wider is the wall than it is tall?</li>
+<li>Roughly how many centimetres does each gable end of the roof extend past the side wall underneath?</li>
+<li>Vertical wall corners stay nearly parallel instead of leaning inward. Roughly what focal length in millimetres does the camera use?</li>
+</ol>
+
+<h3>Split the house into five layers</h3>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1 · Walls</span><span class="lz-t">Base block on the floor</span><span class="lz-d">Scale a cube into house walls and lift its bottom flush with the ground.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2 · Roof</span><span class="lz-t">Gable peak and slabs</span><span class="lz-d">Split the top face to raise a triangle peak, then lay two roof slabs.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3 · Details</span><span class="lz-t">Door, chimney and trees</span><span class="lz-d">Add human-scaled shapes to establish size and ground the cottage on grass.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 4 · Surfaces</span><span class="lz-t">Materials and soft edges</span><span class="lz-d">Apply calm matte colours and round sharp corners so edges catch light gently.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 5 · Lighting</span><span class="lz-t">Sun, sky and camera</span><span class="lz-d">Pair warm sunlight with a cool blue sky fill, then lock steady framing.</span></div>
+</div>
+<p>Save a copy of the <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/bat-dau.html" target="_blank" rel="noopener">starter workbench file</a> beside Blender; it holds the axis diagram, five hand shortcuts, starter colour palette, and the <code>cham.py</code> grading script.</p>
+
+<h3>Step 1: shape the walls and set them on the ground</h3>
+<p>Blender places every new cube's origin right at its centre, leaving the bottom half below the floor. Like poking a toothpick through the middle of a foam block on a desk, you must lift that toothpick to rest the foam cleanly on top.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-1.webp" width="960" height="720" loading="lazy" alt="A grey rectangular block scaled into house walls and sitting flush on the ground grid in Blender"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Press <code>Shift + A</code> to add a <code>Cube</code>, change its <code>Size</code> from <code>2 m</code> to <code>1 m</code> in the panel at the bottom left, and name it <code>Walls</code>. Then use scale <code>S</code> with axes <code>X</code>, <code>Y</code>, and <code>Z</code> so the front reads wider than the depth. Press <code>Ctrl + A</code> and choose <code>Scale</code> (resetting axis multipliers to one so bevels stay even later), then use move <code>G</code> on the upward axis to seat the base on the floor.</p>
+<pre><code>S  X  ___   Enter   # front wall width (metres)
+S  Y  ___   Enter   # depth (metres)
+S  Z  ___   Enter   # wall height (metres)
+Ctrl + A  &gt;  Scale
+G  ___  ___ Enter   # lift along the vertical axis onto the floor</code></pre>
+<p><strong>You got it when:</strong> in front view, the bottom edge sits flush along the red <code>X</code> axis with nothing underground, and the <code>N</code> side panel shows Scale equal to 1 on all three axes.</p>
+<details><summary>Hint 1: a question back</summary><p>With the origin resting on the floor line, what fraction of the box sits underground, and which axis points straight up?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make the front wider than the depth for a sturdy shape and keep wall height shorter than both. Think about where the box centre sits relative to wall height and which axis points upward.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Type <code>S X 4</code>, <code>S Y 3</code>, <code>S Z 2.2</code>, run <code>Ctrl + A &gt; Scale</code>, then lift with <code>G Z 1.1</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code class="language-python">def step_1():
+    box('Walls', (4, 3, 2.2), (0, 0, 1.1))</code></pre><p>The helper <code>box</code> scales a 1 m cube to 4 × 3 × 2.2 m, applies scale at once, and sets Z = 1.1 m so the bottom lands at zero.</p></details>
+<p><strong>Now break it on purpose:</strong> press <code>G Z -1.1</code> to move the centre back to <code>0</code>; half of the walls sink immediately beneath the floor grid. Press <code>Ctrl + Z</code> to undo.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: skipping Apply Scale after pressing S.</strong> Nothing looks wrong yet, but in Step 4 your bevel stretches unevenly across long and short walls. Always press <code>Ctrl + A</code> and choose <code>Scale</code> after resizing.</p></div>
+
+<h3>Step 2: raise the gable peak and lay two roof slabs</h3>
+<p>A flat box still looks like a crate instead of a home. Picture folding cardboard down the middle to lift a tent peak, then setting a wide-brimmed hat on top to shelter the walls. Here you press <code>Tab</code> for Edit Mode and use a Loop Cut (<code>Ctrl + R</code>, a continuous ring of new edges) to split the roof before adding slabs.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-2.webp" width="960" height="720" loading="lazy" alt="House walls now topped with triangular gable ends and two pitched roof slabs plus a ridge beam overhanging the walls"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Select <code>Walls</code>, press <code>Tab</code> and <code>Ctrl + R</code> across the <code>Y</code> edges, and right-click to keep the cut centred. Press <code>2</code>, select only the middle edge on the top face, and lift it with <code>G</code> into a peak. Press <code>Tab</code> to exit, build two thin slabs named <code>Roof front</code> and <code>Roof back</code> wider than the walls on <code>X</code> for overhang, tilt them with <code>R</code> around the horizontal axis, and add <code>Roof ridge</code>.</p>
+<pre><code>Tab  &gt;  Ctrl + R    # split the top Y edges dead centre
+G  Z  ___   Enter   # raise the centre ridge edge (metres)
+Tab                 # return to Object Mode
+S  X  ___   Enter   # roof slab width (metres)
+R  ___  ___ Enter   # tilt the front roof slab around the horizontal axis (degrees)</code></pre>
+<p><strong>You got it when:</strong> both side walls end in crisp triangles, both roof slabs overhang the walls cleanly, and the ridge beam closes the peak seam.</p>
+<details><summary>Hint 1: a question back</summary><p>The horizontal run from the ridge to the front wall equals half the house depth; if you raise the peak by that same distance, how steep does the slope feel?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Matching the peak rise to half the house depth keeps the slope balanced. Widen the slabs past both gable walls for shelter overhang, and rotate around the axis running along the ridge.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Lift the peak with <code>G Z 1.5</code>, make each slab <code>4.7</code> m wide, and rotate <code>R X 45</code> on front and <code>R X -45</code> on back.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code class="language-python">def step_2():
+    walls = bpy.data.objects['Walls']
+    bm = bmesh.new()
+    bm.from_mesh(walls.data)
+    cut = [e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) &lt; 0.01 and abs(e.verts[0].co.y - e.verts[1].co.y) &gt; 1]
+    bmesh.ops.subdivide_edges(bm, edges=cut, cuts=1)
+    for v in bm.verts:
+        if abs(v.co.y) &lt; 0.01 and v.co.z &gt; 1:
+            v.co.z += 1.5
+    bm.to_mesh(walls.data)
+    bm.free()
+    slope = math.atan2(1.5, 1.5)
+    for name, side in (('Roof front', -1), ('Roof back', 1)):
+        half = math.hypot(1.5, 1.5) + 0.4
+        middle = half / 2
+        box(name, (4.7, half, 0.16), (0, side * (middle * math.cos(slope) - 0.02), 3.7 - middle * math.sin(slope) + 0.09), (-side * slope, 0, 0))
+    box('Roof ridge', (4.8, 0.3, 0.3), (0, 0, 3.75), (slope, 0, 0))</code></pre><p>Using <code>bmesh</code> splits the top edges and lifts the middle by 1.5 m for a 45-degree pitch, while 4.7 m wide slabs give clear gable overhang.</p></details>
+<p><strong>Now break it on purpose:</strong> scale both roof slabs on <code>X</code> down to <code>4</code> m to match the walls; the flush cut leaves the ridge beam sticking out awkwardly. Restore <code>4.7</code> m afterward.</p>
+
+<h3>Step 3: add the door, windows, chimney, and yard</h3>
+<p>Without familiar features, the eye cannot tell a cottage from a tiny birdhouse. Like placing a wooden chair outside a blank wall, human-scaled details like a doorway, chimney, and grounded trees instantly give the scene a clear ruler.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-3.webp" width="960" height="720" loading="lazy" alt="Grey house model now featuring a front door, doorstep, two windows with sills, a chimney, and a round lawn with two trees and a bush"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Add smaller boxes via <code>Shift + A</code> named <code>Door</code>, <code>Step</code>, <code>Window 1</code>, <code>Window 2</code>, <code>Sill 1</code>, <code>Sill 2</code>, and <code>Chimney</code>, nudging front details slightly forward on <code>Y</code>. Place the 0.2 m thick cylinder <code>Ground</code> with its top face at zero, then add two trees (<code>Trunk</code> and <code>Leaves</code>) plus a grounded round bush <code>Leaves 3</code>.</p>
+<pre><code>S  X  0.8   S  Y  0.12   S  Z  ___   # Door height (metres)
+G  Z  ___                             # lift door centre onto the floor
+S  X  0.45  S  Y  0.45   S  Z  ___   # Chimney height (metres)
+G  Z  ___                             # centre of 0.2 m Ground disc</code></pre>
+<p><strong>You got it when:</strong> clear wall space shows above the door, the chimney peeks only briefly past the ridge, and both trees plus the bush sit solidly on the grass.</p>
+<details><summary>Hint 1: a question back</summary><p>How does the front look if the door climbs right up to the eaves, and which side of zero holds the centre of a 0.2 m disc whose top sits at zero?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Leave breathing room above the doorway so the facade feels open, keep the chimney modest over the ridge, and sink the ground centre so its top meets the floor.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set the door to <code>1.5</code> m tall with <code>G Z 0.75</code>, chimney height <code>1.3</code> m centred at <code>3.5</code> m, and ground disc at <code>G Z -0.1</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code class="language-python">def step_3():
+    box('Door', (0.8, 0.12, 1.5), (-0.9, -1.52, 0.75))
+    box('Step', (1.2, 0.5, 0.12), (-0.9, -1.75, 0.06))
+    for i, x in enumerate((0.45, 1.35)):
+        box(f'Window {i + 1}', (0.62, 0.1, 0.72), (x, -1.52, 1.25))
+        box(f'Sill {i + 1}', (0.78, 0.2, 0.07), (x, -1.56, 0.86))
+    box('Chimney', (0.45, 0.45, 1.3), (1.2, 0.55, 3.5))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=4.2, depth=0.2, location=(0, 0, -0.1))
+    bpy.context.object.name = 'Ground'
+    for i, (x, y, h) in enumerate(((-2.9, -1.3, 2.1), (3.0, 0.9, 1.8), (2.75, -1.6, 0.9))):
+        if h &gt; 1:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.12, depth=h * 0.5, location=(x, y, h * 0.25))
+            bpy.context.object.name = f'Trunk {i + 1}'
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=h * 0.38, location=(x, y, h * 0.72 if h &gt; 1 else h * 0.3))
+        bpy.context.object.name = f'Leaves {i + 1}'</code></pre><p>Protruding facade parts slightly forward creates crisp micro-shadows, while setting <code>Leaves 3</code> below its radius keeps the bush firmly grounded.</p></details>
+<p><strong>Now break it on purpose:</strong> lift <code>Leaves 3</code> with <code>G Z 0.5</code>; the bush floats visibly above its own shadow and loses all weight. Undo afterward.</p>
+
+<h3>Step 4: assign matte materials and bevel the hard edges</h3>
+<p>After Step 3, the cottage still reads like grey clay with razor-sharp corners. Compare a glazed porcelain cup to a terracotta brick with lightly sanded edges: glossy surfaces throw plastic glares, while a matte finish with gently rounded corners catches light softly. Here you use Blender's standard <code>Principled BSDF</code> shader (one panel for colour, roughness, and glow) plus the <code>Bevel</code> modifier.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-4.webp" width="960" height="720" loading="lazy" alt="House shaded with calm cream walls, terracotta roof, teal door, warm glowing windows, soft sage grass and subtle bevelled edges"></p>
+<p><strong>Try it first</strong> for about 8 minutes. In <code>Material Properties</code>, assign each part group its colour from the starter palette and push <code>Roughness</code> toward matte. On <code>Window</code> alone, add gentle <code>Emission Strength</code> for a warm interior tint. Then open <code>Modifiers</code>, add <code>Bevel</code> with a small <code>Width</code> and rounded <code>Segments</code> on the house boxes, and set <code>Shade Smooth</code> on the trees.</p>
+<pre><code>Roughness:         ___      # 0 is mirror glossy, 1 is flat chalk
+Emission Strength: ___      # set on Window only
+Bevel Width:       ___ m    # a small chamfer for house boxes
+Bevel Segments:    ___      # subdivisions rounding each edge</code></pre>
+<p><strong>You got it when:</strong> in <code>Material Preview</code>, the roof and grass stay calm and matte, windows glow softly amber, and thin highlights catch along the bevelled edges.</p>
+<details><summary>Hint 1: a question back</summary><p>Do painted plaster and clay tiles sit nearer mirror or chalk on a 0 to 1 roughness scale, and should a corner bevel be finger-wide or hand-wide?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Push roughness toward a calm matte finish, keep window emission gentle enough for daylight warmth, and keep bevel width thin so corners catch light without turning mushy.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>Roughness: 0.75</code>, window <code>Emission Strength: 0.35</code>, and Bevel <code>Width: 0.03</code> m with <code>Segments: 3</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code class="language-python">def step_4():
+    for kind, code in COLOURS.items():
+        m = bpy.data.materials.new(kind)
+        m.use_nodes = True
+        shader = m.node_tree.nodes['Principled BSDF']
+        shader.inputs['Base Color'].default_value = linear(code)
+        shader.inputs['Roughness'].default_value = 0.75
+        if kind == 'Window':
+            shader.inputs['Emission Color'].default_value = linear(code)
+            shader.inputs['Emission Strength'].default_value = 0.35
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.name.split(' ')[0] == kind:
+                o.data.materials.append(m)
+                if kind not in ('Ground', 'Leaves', 'Trunk'):
+                    b = o.modifiers.new('Soft edge', 'BEVEL')
+                    b.width = 0.03
+                    b.segments = 3
+                else:
+                    for p in o.data.polygons:
+                        p.use_smooth = kind != 'Ground'</code></pre><p>The helper <code>linear</code> converts screen hex colours to linear space for accurate light mixing, and skipping Bevel on ground and foliage keeps geometry light.</p></details>
+<p><strong>Now break it on purpose:</strong> lower <code>Roughness</code> to <code>0.1</code>; bright white reflections flash across the house like cheap moulded plastic. Restore <code>0.75</code> afterward.</p>
+
+<h3>Step 5: place the sun, sky fill, and camera</h3>
+<p>The same geometry feels harsh or inviting purely from lighting and lens. Picture photographing a wooden model outdoors with a portrait lens: the sun serves as key light, the blue sky overhead lifts shadows with cool bounce (as in Lesson 9.3), and stepping back keeps vertical corners straight.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-5.webp" width="960" height="720" loading="lazy" alt="Completed miniature house lit by a warm afternoon sun from upper left, soft blue-tinted shadows on the grass and steady upright framing"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Add a <code>Sun</code> light (parallel directional sunlight) aimed from upper left with steady <code>Strength</code> and a slightly opened <code>Angle</code> for soft shadows. Open <code>World Properties</code>, tint the sky pale blue, and set <code>Strength</code> to lift shaded faces out of black. Select the <code>Camera</code>, place it high at the front-right corner, and tune <code>Focal Length</code> until vertical edges stand straight.</p>
+<pre><code>Sun Strength:   ___        # steady afternoon sunlight
+Sun Angle:      ___ deg    # wider sun angle softens shadows
+World Strength: ___        # cool sky bounce filling dark sides
+Focal Length:   ___ mm     # camera focal length</code></pre>
+<p><strong>You got it when:</strong> in <code>Rendered</code> view or <code>F12</code>, the front glows warm, the shaded right gable reads cool grey-blue instead of solid black, and vertical corners stay upright.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do outdoor shadows on grass look cool grey-blue instead of solid black, and does stepping back and zooming in reduce leaning wall corners?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the Sun moderate with a softly opened disc angle, keep the sky background dimmer than the sun for contrast, and choose a familiar portrait lens length.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set Sun <code>Strength: 3.2</code>, <code>Angle: 6 deg</code>, World <code>Strength: 0.55</code>, and Camera <code>Focal Length: 85 mm</code> tilted <code>66.5</code> degrees.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code class="language-python">def step_5():
+    sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
+    sun.data.energy = 3.2
+    sun.data.angle = math.radians(6)
+    sun.data.color = (1, 0.93, 0.82)
+    sun.rotation_euler = (math.radians(48), 0, math.radians(-38))
+    world = bpy.data.worlds.new('Sky')
+    world.use_nodes = True
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.62, 0.74, 0.95, 1)
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.55
+    bpy.context.scene.world = world
+    eye = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera'))
+    eye.data.lens = 85
+    eye.location = (13.5, -17.5, 10.5)
+    eye.rotation_euler = (math.radians(66.5), 0, math.radians(37.6))
+    for o in (sun, eye):
+        bpy.context.scene.collection.objects.link(o)
+    bpy.context.scene.camera = eye</code></pre><p>Warm sunlight against cool sky fill keeps shadows clean, while an 85 mm lens almost 24 m away flattens perspective distortion.</p></details>
+<p><strong>Now break it on purpose:</strong> drop World strength to <code>0</code> and switch the lens to <code>24 mm</code> up close; the shaded gable turns pitch black and walls tilt backward. Restore both numbers afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Lesson 9.4 Interactive Playground</span><span class="lc-sub">Drag seven live geometry, roughness, sun and lens controls</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-9-4-blender-can-ban.html?lang=en" target="_blank" rel="noopener">Open playground</a>
+</div>
+<p>Check your three opening guesses now: the front wall is 4 m over 2.2 m for a 1.82 horizontal ratio, each gable overhangs by 35 cm (4.7 m roof over 4.0 m walls), and the camera shoots through an 85 mm lens so verticals stay upright.</p>
+<table>
+<thead><tr><th>Part</th><th>Model measurement</th><th>Why that number</th></tr></thead>
+<tbody>
+<tr><td><code>Walls</code></td><td>4.0 × 3.0 × 2.2 m</td><td>Grounded horizontal stance with centre Z = 1.1 m</td></tr>
+<tr><td><code>Roof</code></td><td>Ridge +1.5 m, width 4.7 m</td><td>Clean 45-degree pitch with 0.35 m overhang per gable</td></tr>
+<tr><td>Door and chimney</td><td>Door 1.5 m, chimney +0.3 m</td><td>Door takes 68% of wall height; chimney stays modest</td></tr>
+<tr><td>Materials and bevel</td><td><code>Roughness</code> 0.75, <code>Bevel</code> 0.03 m</td><td>Cuts plastic glare and catches fine edge light</td></tr>
+<tr><td>Light and lens</td><td>Sun 3.2 (6 deg), sky 0.55, lens 85 mm</td><td>Soft tinted shadows and upright architectural edges</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Front wall width-to-height ratio: 1.82 (4.0 m over 2.2 m).
+Roof pitch angle from the horizontal: 45 degrees.
+Gable roof overhang on each side: 0.35 m (4.7 m roof over 4.0 m wall).
+Door height share of the front wall: 68.2% (1.5 m over 2.2 m).
+Chimney height above the roof slab peak: 0.30 m.
+Scene totals: 17 mesh parts, 10 distinct materials, and 11 beveled architectural parts.
+Camera sits 23.86 m from the house centre with an 85 mm lens tilted 66.5 degrees.</div></details>
+<div class="pitfall co-tieu-de"><p><strong>Trap: using a wide lens up close or zeroing out the sky.</strong> A close wide lens tilts vertical edges, and no sky fill turns shadows pitch black. Keep sky fill near 0.55 and lens length between 50 and 120 mm.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/xau.html" target="_blank" rel="noopener">ugly render</a>, hunt for seven real beginner mistakes in five minutes, then check each spot in the playground.</p>
+<details><summary>Answers for the 7 flaws in the ugly version</summary><ol>
+<li>Roof does not overhang the two gable ends: flush slabs leave the ridge beam jutting out awkwardly.</li>
+<li>Chimney shoots out of the top of the frame: an oversized chimney runs right off the upper edge.</li>
+<li>Door is almost as tall as the front wall: pushing the door to the eaves crowds the facade.</li>
+<li>Bush floats above its own shadow: lifting the bush on Z leaves an air gap over its shadow.</li>
+<li>Pitch-black shadows and harsh sunlight: strong sun without sky fill crushes shadows to black.</li>
+<li>Roof and grass colours are oversaturated: neon red and acid green clash like plastic toys.</li>
+<li>Wide-angle camera is tilted awkwardly: a close wide lens with crooked roll tilts walls and grass.</li>
+</ol></details>
+
+<h3>Grade your own house</h3>
+<p>Run <code>cham.py</code> in Blender's <code>Scripting</code> tab, and the <code>HOUSE</code> line is copied to your clipboard. Paste it into the <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban.html?lang=en" target="_blank" rel="noopener">interactive playground</a> to check all seven criteria and compare with the opacity overlay. Once you pass, inspect the <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/loi-giai.html" target="_blank" rel="noopener">full solution page</a> for <code>nha.py</code>. Keep your <code>.blend</code> file for Lesson 9.5 and Lesson 9.6.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, no AI): build your own version of the house</strong></p>
+<p>From your passing Blender file, customize at least three choices while still clearing all 7/7 checks in the grader.</p>
+<ul>
+<li><strong>Names to keep:</strong> <code>Walls</code>, at least two <code>Roof</code> parts, <code>Door</code>, at least one <code>Window</code>, and standalone bushes grounded at or below 0.15 m.</li>
+<li><strong>Accepted ranges:</strong> walls 2.5–6 m wide, 2–5 m deep, base −0.05 to 0.05 m; roof at least 0.3 m wider than walls; door 1.1–1.85 m tall; chimney 0.05–0.85 m over roof; at least 8 parts, 4 materials (Walls and Roof differ), 3 bevels; sun 1.5–6, lens 50–120 mm, tilt 45–80 degrees.</li>
+<li><strong>Free to customize:</strong> colours, roof pitch, door side, and window count. For example, 4.6 m walls with a 5.3 m roof, a 1.65 m door, a slate roof, and a 100 mm lens passes 7/7 cleanly.</li>
+</ul>
+<p><strong>Done when:</strong> your new <code>HOUSE</code> line passes 7/7, you save a clean <code>F12</code> render, and you complete the journal below.</p>
+</div>
+<p>Finish with a three-line <strong>design journal</strong>:</p>
+<ol>
+<li>What choices did you change from the model?</li>
+<li>Why did you choose that direction?</li>
+<li>What detail did you cut to keep the frame clean?</li>
+</ol>
+<p>One realistic example:</p>
+<ol>
+<li>I widened the walls to 4.6 m with a 5.3 m roof, moved the door to the right, and switched to warm sand walls under a slate roof.</li>
+<li>To my eye, a wider silhouette feels calmer like a coastal cabin, and the darker roof makes the amber windows stand out clearly.</li>
+<li>I removed the back tree so the cast shadow on the grass stays uncluttered.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How did you set up lighting and camera in Blender so this 3D house fits a quiet web interface?"</p>
+<p><strong>A 30-second spoken answer:</strong> "My first render used a wide lens up close and a harsh sun, tilting the walls and crushing shadows to black. I softened the sun to 3.2 at 6 degrees, added a 0.55 cool blue sky fill so shadows stay readable, and stepped back to an 85 mm lens. You trade away wide-angle drama, yet to my eye upright verticals, 0.75 roughness, and a 3 cm bevel sit quietly beside text, confirmed with side-by-side renders."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Origin</span><span class="v">The reference point Blender uses as centre when moving, rotating, or scaling.</span></div>
+  <div class="kv"><span class="k">Apply Scale</span><span class="v">Resetting axis scale multipliers to 1 so bevels apply evenly.</span></div>
+  <div class="kv"><span class="k">Loop Cut</span><span class="v">Inserting a continuous ring of edges around a mesh to shape peaks.</span></div>
+  <div class="kv"><span class="k">Principled BSDF</span><span class="v">Standard shader panel controlling base colour, roughness, and emission.</span></div>
+  <div class="kv"><span class="k">Bevel</span><span class="v">Modifier that rounds sharp 90-degree edges so corners catch soft light.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Five hand shortcuts (<code>G</code>, <code>R</code>, <code>S</code>, <code>Tab</code>, <code>Ctrl + R</code>) plus <code>Ctrl + A &gt; Scale</code> build the entire geometry cleanly.</li>
+<li>Matte roughness at 0.75 paired with a 0.03 m bevel removes the harsh plastic look right away.</li>
+<li>Warm soft-angle sun, dim blue sky fill, and an 85 mm lens keep shadows clean and walls upright.</li>
+</ul>
+
+<a class="link-card" href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/introduction.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Blender Manual — Transform (docs.blender.org)</span><span class="lc-sub">Official guide to moving, rotating, scaling, and applying transforms</span></span>
+</a>
+<a class="link-card" href="https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Blender Manual — Principled BSDF (docs.blender.org)</span><span class="lc-sub">Official reference for Base Color, Roughness, and Emission</span></span>
+</a>

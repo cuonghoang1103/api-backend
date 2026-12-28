@@ -22,8 +22,8 @@
   <div class="lz-layer"><span class="lz-k">Layer 5 · Face</span><span class="lz-t">visor, smile, eyes</span><span class="lz-d">Paints last on top as the main visual anchor.</span></div>
 </div>
 
-<h3>Step 1: set up the graph paper and block out the silhouette</h3>
-<p>Picture a friend in a bright doorway: you recognize their outer outline, or silhouette, before seeing their face, so we lock that shape in first. Think of <code>viewBox</code> like graph paper whose numbers never change as you scale, <code>rx</code> like the edge of a bar of soap that rounds off more as you use it, and <code>&lt;g&gt;</code> like a paperclip bundling shapes into one group. After this step, you will see Kibi's flat silhouette balanced on the grid.</p>
+<h3>Step 1: set up the coordinate frame and block out the silhouette</h3>
+<p>Picture a friend in a bright doorway: you recognize their outer outline, or silhouette, before seeing their face, so we lock that shape in first. Here we reuse <code>viewBox</code> and <code>rx</code> from Lesson 6.1, plus <code>&lt;g&gt;</code> from Lesson 6.3. After this step, you will see Kibi's flat silhouette standing balanced.</p>
 <p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-1.webp" width="440" height="380" loading="lazy" alt="Flat silhouette of robot Kibi with a wider head, slim torso, ears, neck, legs, and floor shadow"></p>
 <p>Save the HTML shell below, then paste the light-and-dark color tokens from the next block inside <code>&lt;style&gt;</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Design tokens and theming</a>).</p>
 <pre class="cho-san"><code class="language-html">&lt;!doctype html&gt;
@@ -66,6 +66,7 @@
   &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
+<div class="callout"><p><strong>Borrow for now, covered in Lesson 2.5:</strong> the card CSS uses <code>clamp</code>, <code>minmax</code>, <code>ch</code>, and <code>svh</code>. Copy these values as they are.</p></div>
 <pre class="cho-san"><code class="language-css">:root {
   --bg: #f6f5f0; --surface: #ffffff; --stage: #efeee7; --line: #dfddd4;
   --ink: #1b2420; --muted: #56615b;
@@ -146,14 +147,14 @@
   &lt;rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/&gt;
 
 &lt;/svg&gt;</code></pre><p>By experience, a head wider than the torso feels approachable before any face exists, and tucking the ears 2 units in seals the seam.</p></details>
-<p><strong>Now break it on purpose:</strong> swap the head to <code>x="108" width="104"</code> and the torso to <code>x="88" width="144"</code>: the narrower head makes Kibi feel heavy, and both ears float detached from the shell. Next, change <code>viewBox</code> to <code>0 0 640 640</code>: Kibi shrinks to half size and tucks into the top-left corner. Put both back afterward.</p>
+<p><strong>Now break it on purpose:</strong> swap the head to <code>x="108" width="104"</code> and the torso to <code>x="88" width="144"</code>: the narrower head makes Kibi feel heavy, and both ears float detached from the shell. Change the head's <code>rx="30"</code> to <code>0</code> and all four corners snap sharp, turning the head into a brick. Next, change <code>viewBox</code> to <code>0 0 640 640</code>: Kibi shrinks to half size and tucks into the top-left corner. Put everything back afterward.</p>
 
 <div class="pitfall co-tieu-de">
   <p><strong>Trap: detailing before the silhouette works.</strong> Drawing eyes before settling head and torso proportions forces dozens of coordinate fixes later. Shrink the preview to stamp size to check the outline first.</p>
 </div>
 
 <h3>Step 2: visor, eyes, and smile</h3>
-<p>The visor sits inset 16 units inside the head, so after this step the green rim stays even around all four bends like two parallel lanes on a curve (Lesson 2.2). By experience, large eyes placed near the middle of the visor feel warmer. Each eye gets a small white dot, called a catchlight, like a window reflected in a real eye. Below them sits a thin crescent smile, built by covering a bright circle with a visor-colored circle, like sliding one coin over most of another until only a crescent peeks out (Lesson 6.2).</p>
+<p>The visor sits inset 16 units inside the head, so after this step the green rim stays even around all four corners (Lesson 2.2). By experience, large eyes near the middle of the visor with a small white dot (catchlight) near each top-left edge feel warmer. Below them sits a thin smile built by covering a bright circle with a visor-colored circle, like sliding one coin over most of another.</p>
 <p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-2.webp" width="440" height="380" loading="lazy" alt="Robot Kibi with a concentric dark visor, bright mint eyes with catchlights, and a subtle crescent smile"></p>
 <p><strong>Try it first</strong> for about 8 minutes. Place <code>#face</code> at the end of your <code>&lt;svg&gt;</code> so the face paints over the head. You need to fill in <code>rx</code> for the visor, <code>r</code> and <code>cy</code> for the mouth, and <code>cx</code> for both eyes and their catchlights (shifted up and left from each eye's center).</p>
 <pre><code class="language-html">&lt;g id="face"&gt;
@@ -194,7 +195,7 @@
 <h3>Step 3: two-tone light and the antenna</h3>
 <p>To add depth without gradients, we shade each block with two flat tones from one light source and <code>clip-path</code>. Picture <code>&lt;clipPath&gt;</code> like a paper stencil laid over the drawing: paint the shaded shape first to fill the cutout, then place a matching lit copy shifted toward the lamp so anything outside disappears cleanly. Let's also top Kibi with an amber antenna as our single accent (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Colour and contrast</a>).</p>
 <p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-3.webp" width="440" height="380" loading="lazy" alt="Robot Kibi shaded with two flat tones from top-left light on head and torso, plus a warm amber antenna"></p>
-<p><strong>Try it first</strong> for about 8 minutes. Think of <code>&lt;defs&gt;</code> as a stencil drawer: nothing inside renders until referenced. Add <code>&lt;defs&gt;</code> with three stencils after <code>&lt;desc&gt;</code>, wrap Step 1's shaded torso <code>&lt;rect&gt;</code> inside <code>&lt;g id="torso"&gt;</code> with its lit copy, replace the flat head with the clipped <code>#head</code> group, and insert <code>#antenna</code> before <code>#head</code> to hide its base. Fill in <code>clip-path</code>, <code>class</code>, <code>x</code>, <code>y</code>, <code>cx</code>, and <code>cy</code>.</p>
+<p><strong>Try it first</strong> for about 8 minutes. Add <code>&lt;defs&gt;</code> with three stencils after <code>&lt;desc&gt;</code>, wrap Step 1's shaded torso <code>&lt;rect&gt;</code> inside <code>&lt;g id="torso"&gt;</code> with its lit copy, replace the flat head with the clipped <code>#head</code> group, and insert <code>#antenna</code> before <code>#head</code> to hide its base. Fill in <code>clip-path</code>, <code>class</code>, <code>x</code>, <code>y</code>, <code>cx</code>, and <code>cy</code>.</p>
 <pre><code class="language-html">&lt;defs&gt;
   &lt;clipPath id="clip-head"&gt;
     &lt;rect x="88" y="60" width="144" height="104" rx="30"/&gt;
@@ -226,6 +227,7 @@
   &lt;rect x="88" y="60" width="144" height="104" rx="30" class="___"/&gt;
   &lt;rect x="___" y="___" width="144" height="104" rx="30" class="shell-lit"/&gt;
 &lt;/g&gt;</code></pre>
+<div class="callout"><p><strong>Borrow for now, covered in Lesson 6.8:</strong> <code>&lt;defs&gt;</code> holds reusable definitions that stay hidden until referenced. Copy the <code>&lt;defs&gt;</code> block above as-is.</p></div>
 <p><strong>You got it when:</strong> a smooth dark shadow band hugs the right and bottom edges of the head, torso, and antenna bulb, opposite the white highlight in each eye.</p>
 <details><summary>Hint 1: a question back</summary><p>Which corner did you place the white eye catchlights in during Step 2? To match that lamp, should the lit shape shift negative or positive along <code>x</code> and <code>y</code>?</p></details>
 <details><summary>Hint 2: a direction</summary><p>Point each <code>clip-path</code> on the torso and head to its stencil in <code>&lt;defs&gt;</code> using <code>url(#stencil-id)</code>, and give the head base the same shaded class as the torso. Since the lamp sits top-left, lower <code>x</code> and <code>y</code> on the lit torso and head, and lower <code>cx</code> and <code>cy</code> on both the lit bulb and its catchlight to expose the shaded edge along the right and bottom.</p></details>

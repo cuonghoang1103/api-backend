@@ -1,0 +1,277 @@
+<span class="eyebrow">Chương 6 · Bài 6.8</span>
+<h2>Tệp gọn và hình ai cũng hiểu</h2>
+<p class="lead">Cuối bài này, bạn sẽ có một trang hồ sơ Kibi gọn nhẹ, tự đổi màu giữa hai nền sáng tối và rõ ràng với trình đọc màn hình. Bạn cũng tự tính toạ độ đối xứng rồi so cỡ SVG với bản xuất thô.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi xem mã, bạn mở <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/mau.html" target="_blank" rel="noopener">trang mẫu</a> và ghi nhanh ba phỏng đoán ra giấy để cuối bài mình so:</p>
+<ol>
+  <li>So với bản xuất thô từ phần mềm vẽ, bản hoàn chỉnh rút gọn được khoảng bao nhiêu phần trăm cỡ SVG thô?</li>
+  <li>Trên thẻ ban đêm bên phải, độ tương phản của vỏ Kibi ở tầm 3 lần hay 5 lần, còn ba biểu tượng đạt tầm mấy lần?</li>
+  <li>Toàn bộ trang hoàn chỉnh dùng khoảng 50, 70 hay hơn 100 thẻ hình SVG?</li>
+</ol>
+
+<h3>Mổ mẫu thành bốn lớp</h3>
+<p>Trước khi đưa Kibi của Bài 6.4 lên web thật, mình tách trang mẫu thành bốn lớp việc:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Nét gọn</span><span class="lz-t">Khung góc sạch số lẻ</span><span class="lz-d">Bốn dấu góc cùng kiểu nét nằm gọn trong một đường vẽ sạch toạ độ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Kho mẫu</span><span class="lz-t">Viết một lần, dán nhiều nơi</span><span class="lz-d">Mắt, tai và biểu tượng lặp lại được cất chung một chỗ để sửa đâu ăn đó.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Màu nền</span><span class="lz-t">Tự đổi giữa sáng và tối</span><span class="lz-d">Vỏ robot đọc biến màu theo nền, còn biểu tượng tự mượn màu chữ bên cạnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Trợ năng</span><span class="lz-t">Đọc hình chính, giấu hình phụ</span><span class="lz-d">Nhân vật chính có tên và mô tả riêng, còn biểu tượng đi kèm chữ được ẩn bớt.</span></div>
+</div>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã có bố cục hai thẻ, biến màu sáng tối, thân Kibi giữ đúng các <code>id</code> của Bài 6.4, cùng ba ký hiệu biểu tượng ở đầu <code>&lt;body&gt;</code>.</p>
+
+<h3>Bước 1: gọt số lẻ và gộp bốn góc khung vào một path</h3>
+<p>Tệp xuất từ phần mềm vẽ hay giữ bốn số lẻ và tách từng nét nhỏ thành nhiều thẻ. Dọn gọn giống như viết đường đi cho bạn: thay vì phát bốn tờ giấy nhớ rắc rối, bạn gom thành một tấm thẻ ghi số nguyên. Cách gom nét cùng kiểu vào một thuộc tính <code>d</code> gọi là <em>path merging</em>.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-1.webp" width="1040" height="480" loading="lazy" alt="Thẻ Kibi đã có đủ bốn dấu góc khung đối xứng quanh nhân vật, trong khi Kibi vẫn còn thiếu mắt phải, tai phải và sáu biểu tượng."></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Thay thẻ <code>&lt;path id="stage-frame"&gt;</code> trong <code>bat-dau.html</code> bằng một đường vẽ cho cả bốn góc. Lệnh <code>M</code> nhấc bút sang góc mới, còn <code>V</code> đi tới toạ độ dọc cố định. Hai lệnh chữ thường <code>v</code> và <code>h</code> đi thêm từ điểm đang đứng. Khung rộng 320, góc trên trái lùi 16 và cạnh dài 18.</p>
+<pre><code class="language-html">&lt;path id="stage-frame" class="frame" d="M16 34V16h18M___ 34V16h___M16 ___v18h18M___ ___v18h___"/&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> bốn dấu góc mảnh ôm cân đối bốn góc sân khấu sáng quanh Kibi, thay vì chỉ có một góc trên trái lẻ loi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khung vẽ rộng 320 và mép trái lùi 16, vậy mép phải đối xứng đứng ở đâu? Từ mép phải kéo nét ngang quay vào trong thì dấu phải dương hay âm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Với hai góc bên phải, bạn lấy bề rộng khung trừ khoảng lùi để ra toạ độ ngang, rồi đổi chiều dấu bước ngang để nét quay vào trong. Với hai góc dưới, bạn lấy vị trí cạnh dưới trừ ngược độ dài nét góc để tìm điểm đặt bút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Sáu chỗ trống là <code>304</code>, <code>-18</code>, <code>286</code>, <code>304</code>, <code>286</code> và <code>-18</code>. Chuỗi đầy đủ là <code>d="M16 34V16h18M304 34V16h-18M16 286v18h18M304 286v18h-18"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code class="language-html">&lt;path id="stage-frame" class="frame" d="M16 34V16h18M304 34V16h-18M16 286v18h18M304 286v18h-18"/&gt;</code></pre>
+<p>Một thẻ <code>&lt;path&gt;</code> số nguyên giờ vẽ đủ bốn góc mà cỡ gần như không đổi so với một góc đầy số lẻ ban đầu. Bạn có thể đo cỡ Kibi trong Console bằng <code>new Blob([document.querySelector('.robot').outerHTML]).size</code>.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>h-18</code> ở góc trên phải thành <code>h18</code>. Nét ngang lập tức chĩa ra ngoài mép phải, lệch hẳn so với ba góc kia. Xem xong thì trả lại <code>-18</code>.</p>
+
+<h3>Bước 2: gom chi tiết lặp vào defs và dán lại bằng use</h3>
+<p>Chép tay mắt, tai hay biểu tượng ở nhiều nơi vừa làm tệp phình ra vừa dễ sửa lệch một bên. Cách gọn hơn giống như khắc con dấu cao su: bạn khắc khuôn một lần trong <code>&lt;defs&gt;</code>, rồi đóng dấu ra nhiều chỗ bằng thẻ <code>&lt;use&gt;</code> (tái dùng ký hiệu, tiếng Anh là <em>SVG symbol reuse</em>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-2.webp" width="1040" height="480" loading="lazy" alt="Kibi ở cả hai thẻ đã có đủ hai mắt và hai tai đối xứng, ba biểu tượng bên thẻ sáng hiện nét rõ, còn vỏ và ba biểu tượng bên thẻ đêm vẫn chìm vào nền tối."></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt <code>#kibi-eye</code> và <code>#kibi-ear</code> vào <code>&lt;defs&gt;</code> của <code>&lt;svg class="sprite"&gt;</code>. Dùng <code>&lt;use&gt;</code> với <code>href</code> và <code>x</code> để dán hai tai vào <code>#ears</code> và hai mắt vào <code>#eyes</code>, rồi chép sang <code>.mini-ears</code> và <code>.mini-eyes</code> bên thẻ đêm. Cuối cùng điền <code>href</code> cho sáu <code>&lt;svg class="ico"&gt;</code> từ ba <code>&lt;symbol&gt;</code> ở đầu tệp. Trục giữa là 160.</p>
+<pre><code class="language-html">&lt;!-- Paste inside &lt;svg class="sprite"&gt;&lt;defs&gt; --&gt;
+&lt;g id="kibi-eye"&gt;
+  &lt;circle r="12" class="eye"/&gt;
+  &lt;circle cx="-4" cy="-4" r="4" class="catchlight"/&gt;
+&lt;/g&gt;
+&lt;rect id="kibi-ear" width="14" height="32" rx="7"/&gt;
+
+&lt;!-- Replace #ears (and copy the two &lt;use&gt; lines into .mini-ears) --&gt;
+&lt;g id="ears"&gt;
+  &lt;use href="#kibi-ear" x="76" y="96" class="metal-lit"/&gt;
+  &lt;use href="#kibi-ear" x="___" y="96" class="metal-shade"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Replace #eyes (and copy the two &lt;use&gt; lines into .mini-eyes) --&gt;
+&lt;g id="eyes"&gt;
+  &lt;use href="#kibi-eye" x="136" y="110"/&gt;
+  &lt;use href="#kibi-eye" x="___" y="110"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Fill the three empty &lt;svg class="ico"&gt; on both cards --&gt;
+&lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;use href="___"/&gt;&lt;/svg&gt;
+&lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;use href="___"/&gt;&lt;/svg&gt;
+&lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;use href="___"/&gt;&lt;/svg&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.4:</strong> thẻ <code>&lt;symbol&gt;</code> đi sẵn ở đầu tệp là khuôn hình có <code>viewBox</code> riêng và chỉ hiện khi <code>&lt;use&gt;</code> gọi.</p></div>
+<p><strong>Đúng rồi khi:</strong> cả hai con Kibi đủ hai mắt sáng và hai tai cân đối, ba biểu tượng thẻ sáng hiện nét rõ; ba biểu tượng thẻ đêm đã dán vào mã nhưng còn chìm vào nền tối và Bước 3 sẽ sửa.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mắt trái nằm cách trục giữa 160 bao nhiêu đơn vị? Còn tai trái là hình chữ nhật rộng 14 định vị từ mép trái, vậy mép trong của nó cách trục giữa bao xa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cộng khoảng cách từ mắt trái tới trục giữa sang phía phải để đặt mắt phải. Với tai phải, bạn soi đối xứng mép trong của tai trái qua trục giữa để lấy điểm bắt đầu. Còn ba biểu tượng thì đọc tên <code>&lt;symbol&gt;</code> ở đầu <code>bat-dau.html</code> rồi thêm dấu thăng phía trước.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Tai phải là <code>x="230"</code>, mắt phải là <code>x="184"</code>, còn ba biểu tượng là <code>href="#ico-wave"</code>, <code>href="#ico-lamp"</code> và <code>href="#ico-shield"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code class="language-html">&lt;!-- Paste inside &lt;svg class="sprite"&gt;&lt;defs&gt; --&gt;
+&lt;g id="kibi-eye"&gt;
+  &lt;circle r="12" class="eye"/&gt;
+  &lt;circle cx="-4" cy="-4" r="4" class="catchlight"/&gt;
+&lt;/g&gt;
+&lt;rect id="kibi-ear" width="14" height="32" rx="7"/&gt;
+
+&lt;!-- Replace #ears in the main robot --&gt;
+&lt;g id="ears"&gt;
+  &lt;use href="#kibi-ear" x="76" y="96" class="metal-lit"/&gt;
+  &lt;use href="#kibi-ear" x="230" y="96" class="metal-shade"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Replace #eyes in the main robot --&gt;
+&lt;g id="eyes"&gt;
+  &lt;use href="#kibi-eye" x="136" y="110"/&gt;
+  &lt;use href="#kibi-eye" x="184" y="110"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Replace .mini-ears and .mini-eyes inside .robot-badge --&gt;
+&lt;g class="mini-ears"&gt;
+  &lt;use href="#kibi-ear" x="76" y="96" class="metal-lit"/&gt;
+  &lt;use href="#kibi-ear" x="230" y="96" class="metal-shade"/&gt;
+&lt;/g&gt;
+
+&lt;g class="mini-eyes"&gt;
+  &lt;use href="#kibi-eye" x="136" y="110"/&gt;
+  &lt;use href="#kibi-eye" x="184" y="110"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Paste each line inside the existing &lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;/svg&gt; on both cards --&gt;
+&lt;use href="#ico-wave"/&gt;
+
+&lt;use href="#ico-lamp"/&gt;
+
+&lt;use href="#ico-shield"/&gt;</code></pre>
+<p>Tai gốc không gán màu tô nên mỗi <code>&lt;use&gt;</code> tự truyền màu riêng, còn mỗi <code>&lt;use&gt;</code> biểu tượng nằm trong thẻ <code>&lt;svg class="ico"&gt;</code> có sẵn ở hai thẻ.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>r="12"</code> trong <code>#kibi-eye</code> thành <code>r="6"</code>. Cả bốn mắt trên hai thẻ đều nhỏ đi một nửa cùng lúc. Thử xong thì trả về <code>12</code>.</p>
+
+<h3>Bước 3: nối màu SVG với biến CSS và currentColor cho hai nền</h3>
+<p>Nhìn sang thẻ đêm bên phải, vỏ Kibi đang hơi chìm còn ba biểu tượng gần như mất hút vì màu vẫn đóng cứng cho nền sáng. Cách sửa giống như nhúng bút thẳng vào lọ mực của dòng chữ bên cạnh: <code>currentColor</code> mượn luôn màu chữ đang dùng, còn biến CSS giúp vỏ robot tự đổi sắc độ theo nền (xem thêm <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Bài 12.4 về token thiết kế</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-3.webp" width="1040" height="480" loading="lazy" alt="Trên thẻ ban đêm bên phải, vỏ xanh ngọc của Kibi đã sáng rõ tách khỏi sân khấu tối và ba biểu tượng đã chuyển sang màu sáng khớp với chữ."></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Sau dòng <code>/* Your code starts here */</code> ở cuối <code>&lt;style&gt;</code>, dùng <code>fill</code> nối bốn lớp vỏ và kim loại với bộ biến đã có sẵn. Sau đó đặt <code>stroke</code> cho <code>.ico</code> để biểu tượng tự mượn màu chữ bên cạnh.</p>
+<pre><code class="language-css">.shell-lit { fill: ___; }
+.shell-shade { fill: ___; }
+.metal-lit { fill: ___; }
+.metal-shade { fill: ___; }
+.ico { stroke: ___; }</code></pre>
+<p><strong>Đúng rồi khi:</strong> bên thẻ đêm, đầu Kibi sáng tách rõ khỏi nền sân khấu tối và ba biểu tượng nhỏ đổi sang màu sáng khớp hẳn với dòng chữ bên cạnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ở đầu thẻ <code>&lt;style&gt;</code>, các biến màu cho vỏ sáng, vỏ tối và kim loại đang mang tên gì? Và CSS có từ khoá nào để nét vẽ lấy luôn thuộc tính <code>color</code> của thẻ bao ngoài?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>So tên từng lớp trong khối mã với danh sách biến trong <code>:root</code> và <code>[data-theme="dark"]</code> rồi gọi hàm đọc biến CSS. Với <code>.ico</code>, đừng viết mã màu cố định mà chọn từ khoá màu kế thừa màu chữ hiện tại.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm giá trị là <code>var(--shell-lit)</code>, <code>var(--shell-shade)</code>, <code>var(--metal-lit)</code>, <code>var(--metal-shade)</code> và <code>currentColor</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code class="language-css">.shell-lit { fill: var(--shell-lit); }
+.shell-shade { fill: var(--shell-shade); }
+.metal-lit { fill: var(--metal-lit); }
+.metal-shade { fill: var(--metal-shade); }
+.ico { stroke: currentColor; }</code></pre>
+<p>Biến CSS cùng khối <code>@media (prefers-color-scheme: dark)</code> giúp Kibi tự sáng lên ở nền tối, còn <code>currentColor</code> giữ mọi biểu tượng rõ nét ở cả hai nền.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>currentColor</code> trên <code>.ico</code> lại thành <code>#1b2420</code>. Bên thẻ sáng không đổi gì, nhưng bên thẻ đêm cả ba biểu tượng lập tức chìm mất. Xem xong thì trả lại <code>currentColor</code>.</p>
+
+<h3>Bước 4: đặt tên cho hình mang nghĩa và ẩn hình trang trí</h3>
+<p>Hãy hình dung một phòng bảo tàng: bức tranh chính cần bảng tên và mô tả ngắn, còn mũi tên chỉ lối cạnh biển chữ thì không gắn bảng riêng để tránh rối. Quy tắc <em>accessible SVG</em> cũng vậy: hình có nghĩa riêng thì đặt tên, biểu tượng cạnh chữ thì ẩn đi (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-2-5-tables-media-a11y">Bài 2.5 về khả năng tiếp cận</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-4.webp" width="1040" height="480" loading="lazy" alt="Hoàn thiện trang Kibi với dòng chú thích ngắn bên dưới sân khấu chính, khớp hoàn toàn với trang mẫu."></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bên trong <code>&lt;svg class="robot"&gt;</code>, dán <code>&lt;title&gt;</code> (tên ngắn) và <code>&lt;desc&gt;</code> (mô tả chi tiết) làm hai con đầu tiên, giữ nguyên hình Kibi bên dưới. Trên thẻ mở <code>&lt;svg class="robot"&gt;</code>, thêm <code>role</code> để gom bản vẽ thành một bức ảnh. Dùng <code>aria-labelledby</code> trỏ tới <code>id</code> của <code>&lt;title&gt;</code> để lấy tên, <code>aria-describedby</code> trỏ tới <code>id</code> của <code>&lt;desc&gt;</code> để lấy mô tả, rồi đặt <code>&lt;figcaption&gt;</code> ngay sau <code>&lt;/svg&gt;</code>. Với sáu <code>&lt;svg class="ico"&gt;</code> và <code>&lt;svg class="robot-badge"&gt;</code>, thêm <code>aria-hidden</code> để trình đọc bỏ qua hình phụ.</p>
+<pre><code class="language-html">&lt;!-- Paste title and desc as the first children of &lt;svg class="robot"&gt; --&gt;
+&lt;svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="___" aria-labelledby="___" aria-describedby="___"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+  &lt;!-- keep all of Kibi's shapes here --&gt;
+&lt;/svg&gt;
+&lt;figcaption class="stage-cap"&gt;Kibi ở tư thế đứng vững, tay phải khẽ giơ lên chào.&lt;/figcaption&gt;
+
+&lt;!-- Add to all six &lt;svg class="ico"&gt; and &lt;svg class="robot-badge"&gt; --&gt;
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="___" focusable="false"&gt;&lt;!-- keep your Step 2 &lt;use&gt; here --&gt;&lt;/svg&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> <code>focusable="false"</code> chặn trình duyệt cũ đưa tiêu điểm phím Tab vào SVG trang trí.</p></div>
+<p><strong>Đúng rồi khi:</strong> dòng chú thích hiện dưới chân Kibi, rê chuột thấy tên từ <code>&lt;title&gt;</code>, và khi bấm chuột phải vào Kibi, chọn Inspect rồi mở thẻ Accessibility cạnh thẻ Styles, Kibi có đủ Name lẫn Description còn các biểu tượng đều ẩn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vai trò ARIA nào chỉ định một bức hình hoàn chỉnh? Và mỗi thuộc tính <code>aria-labelledby</code>, <code>aria-describedby</code> cần trỏ tới <code>id</code> của thẻ nào bên trong SVG?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn vai trò bức ảnh chuẩn của ARIA cho robot chính, nối nhãn tên vào thẻ tiêu đề và nối nhãn mô tả vào thẻ mô tả bên trong SVG. Với biểu tượng cạnh chữ và huy hiệu đêm, bật cờ ẩn khỏi trình đọc màn hình.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>role="img"</code>, <code>aria-labelledby="robot-title"</code>, <code>aria-describedby="robot-desc"</code> và <code>aria-hidden="true"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code class="language-html">&lt;svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title" aria-describedby="robot-desc"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+
+  &lt;!-- keep all of Kibi's shapes here --&gt;
+
+&lt;/svg&gt;
+&lt;figcaption class="stage-cap"&gt;Kibi ở tư thế đứng vững, tay phải khẽ giơ lên chào.&lt;/figcaption&gt;
+
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;use href="#ico-wave"/&gt;&lt;/svg&gt;
+
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;use href="#ico-lamp"/&gt;&lt;/svg&gt;
+
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;use href="#ico-shield"/&gt;&lt;/svg&gt;
+
+&lt;svg class="robot-badge" viewBox="64 16 192 160" width="192" height="160" aria-hidden="true" focusable="false"&gt;
+
+  &lt;!-- keep the nighttime Kibi head shapes here --&gt;
+
+&lt;/svg&gt;</code></pre>
+<p>Tách riêng <code>aria-labelledby</code> cho tên và <code>aria-describedby</code> cho mô tả giúp trình đọc không lặp câu mô tả hai lần, còn <code>aria-hidden="true"</code> giữ danh sách chữ gọn sạch.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá cả <code>&lt;title&gt;</code> lẫn <code>aria-labelledby="robot-title"</code> khỏi <code>&lt;svg class="robot"&gt;</code> rồi xem lại thẻ Accessibility. Mục Name lập tức trống trơn, dù mô tả từ <code>&lt;desc&gt;</code> vẫn còn. Xem xong thì đặt lại như cũ.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng Bài 6.8</span>
+    <span class="lc-sub">Kéo thử số chữ số lẻ, độ sáng vỏ tối, bật tắt gộp path và use để xem cỡ byte đổi ngay</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ mình so ba phỏng đoán đầu bài với số đo giữa <code>xau.html</code> và trang mẫu:</p>
+<ol>
+  <li>Toàn bộ SVG giảm <strong>41,8% byte thô</strong> và 19,6% sau nén gzip (kiểu nén máy chủ dùng trước khi gửi tệp).</li>
+  <li>Vỏ Kibi nền tối đạt <strong>5,00 lần</strong>, còn biểu tượng <code>currentColor</code> đạt <strong>14,31 lần</strong>.</li>
+  <li>Cả trang dùng <strong>71 thẻ hình</strong>, ít hơn 15 thẻ so với bản xuất thô.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo thật</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Khung 4 góc</td><td>1 <code>path</code>, 97 byte</td><td>Bỏ 4 số lẻ, gộp 4 nét và chuyển <code>fill</code>, <code>stroke</code> lặp sang một lớp CSS giúp nhẹ hơn 88,5%.</td></tr>
+    <tr><td>Toàn bộ SVG</td><td>7.833 byte thô, còn 1.583 byte sau nén gzip</td><td>Gọn hơn 41,8% so với <code>xau.html</code> và bớt 15 thẻ mà nét vẫn y nguyên.</td></tr>
+    <tr><td>Vỏ nền tối</td><td><code>#529482</code> trên <code>#13191b</code> (5,00 lần)</td><td>Tách rõ khỏi nền đêm, thay cho mức 1,47 lần bị chìm.</td></tr>
+    <tr><td>Biểu tượng tối</td><td><code>currentColor</code> (14,31 lần)</td><td>Mượn màu chữ nên sửa dứt điểm lỗi tàng hình 1,04 lần.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Khung bốn góc trước khi gộp (4 thẻ path, 4 chữ số lẻ): 842 byte
+Khung bốn góc sau khi gọt số lẻ và gộp (1 thẻ path): 97 byte (giảm 88,5%)
+Toàn bộ SVG trong bản xấu: 13 468 byte thô, 1 970 byte sau gzip, 86 thẻ hình
+Toàn bộ SVG trong bản hoàn chỉnh: 7 833 byte thô (giảm 41,8%), 1 583 byte sau gzip (giảm 19,6%), 71 thẻ hình
+Vỏ Kibi sáng trên nền sáng: 4,70 lần, đạt ngưỡng hình khối 3 lần
+Vỏ Kibi bản xấu trên nền tối: 1,47 lần, chìm vào nền
+Vỏ Kibi đã nâng sáng trên nền tối: 5,00 lần, tách rõ khỏi nền
+Biểu tượng màu cứng trên thẻ tối: 1,04 lần, gần như tàng hình
+Biểu tượng dùng currentColor trên thẻ tối: 14,31 lần, đạt cả mức AAA
+Đối xứng trục giữa 160: hai mắt ở 136 và 184 (cách trục 24), hai tai ở 76 và 230 (mép trong cách trục 70)</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: ẩn nhầm hình mang nghĩa, hoặc quên ẩn biểu tượng cạnh chữ.</strong> Hãy che chữ xung quanh đi: nếu hình vẫn nói thêm điều mới thì đặt tên bằng <code>role="img"</code> và <code>&lt;title&gt;</code>, ngược lại thì ẩn bằng <code>aria-hidden="true"</code>.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gọt sạch số lẻ trên biểu tượng quá nhỏ hoặc gộp nét khác màu.</strong> Với biểu tượng 16px có đường cong gắt, hãy giữ 1 chữ số lẻ để nét không méo, và chỉ gộp các <code>path</code> cùng kiểu màu.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi</summary>
+<ol>
+  <li>Bốn góc khung bị tách thành bốn <code>path</code> đầy bốn chữ số lẻ và lệch khoảng lùi.</li>
+  <li>Hai mắt chép tay thay vì dùng <code>&lt;use&gt;</code> nên mắt phải bị nhỏ và lệch cao hơn.</li>
+  <li>Vỏ Kibi ban đêm tô cứng màu xanh tối nên chìm hẳn vào nền sân khấu.</li>
+  <li>Biểu tượng ở thẻ đêm tô cứng <code>#1b2420</code> thay vì <code>currentColor</code> nên gần như biến mất.</li>
+  <li>Hình Kibi chính thiếu <code>role="img"</code>, <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, <code>aria-labelledby</code>, <code>aria-describedby</code> và <code>&lt;figcaption&gt;</code>.</li>
+  <li>Ba biểu tượng ở thẻ sáng không ẩn khỏi trình đọc và nhảy cỡ lộn xộn từ 14px tới 26px.</li>
+  <li>Thẻ chính dùng đệm chật 12px và bóng đổ quá dày, khiến bố cục bí và nặng nề.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục <strong>Tự chấm</strong> trong <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để kiểm 7 tiêu chí và chồng hình, rồi đối chiếu với <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30–45 phút, tự làm không dùng AI)</strong></p>
+  <p>Hãy đổi theo gu riêng ít nhất ba quyết định mà vẫn qua đủ 7 tiêu chí. Giữ các <code>id</code> của Kibi từ Bài 6.4, <code>#stage-frame</code> và các lớp <code>.robot</code>, <code>.card</code>, <code>.night-card</code>, <code>.ico</code>:</p>
+  <ul>
+    <li><strong>Màu vỏ sáng tối:</strong> bạn có thể thử tông xanh đá bảng hoặc màu mình thích. Ban ngày bạn đặt vỏ sáng <code>--shell-lit</code> là <code>#355e8a</code>, vỏ tối <code>--shell-shade</code> là <code>#234163</code>; ban đêm đổi sang <code>#5d94cc</code> và <code>#3b6796</code>, khi đó vỏ đạt tương phản 5,56 lần. Nhớ sửa ở <code>:root</code>, <code>[data-theme="dark"]</code> và <code>@media (prefers-color-scheme: dark)</code>; máy chấm đòi vỏ đêm tương phản với nền tối từ 4 lần và sáng hơn vỏ ngày, biểu tượng từ 7 lần.</li>
+    <li><strong>Khung <code>#stage-frame</code>:</strong> chọn khoảng lùi 10 đến 24 và cạnh góc 12 đến 26 rồi tính lại số nguyên từ 320. Chọn trong hai khoảng đó thì khung vẫn đối xứng và rộng ít nhất 272, hơn mức 240 máy chấm đòi.</li>
+    <li><strong>Cỡ biểu tượng và lời mô tả:</strong> đổi <code>.ico</code> đều nhau từ 16px đến 22px (máy chấm cho 14px đến 24px) và viết lại <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, <code>&lt;figcaption&gt;</code> trong mức 6.200 byte cho robot và 9.500 byte tổng SVG.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> đạt 7 trên 7 tiêu chí, cả hai nền đều rõ nét và màn hình 390px không tràn ngang.</p>
+  <p>Xong việc, ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li>Bạn đã đổi ba chi tiết nào và chọn số đo nào?</li>
+    <li>Vì sao mắt bạn thấy hợp hơn bản mẫu?</li>
+    <li>Bạn đã thử phương án nào rồi bỏ, và vì sao?</li>
+  </ol>
+  <p><em>Ví dụ:</em> 1) Mình đổi vỏ sang xanh đá bảng (#355e8a/#234163 ngày, #5d94cc/#3b6796 đêm), lùi góc 22 và biểu tượng 20px. 2) Theo mắt mình, tông xanh này hợp trang cá nhân hơn. 3) Mình bỏ màu vàng nhạt vì chọi với đèn ăng-ten cam.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Khi nhúng SVG vào HTML, bạn làm sao để tệp gọn mà vẫn ổn ở nền tối và trình đọc màn hình?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Ở trang Kibi mình tự dựng, mình gộp bốn góc vào một <code>path</code> số nguyên, gom mắt, tai và biểu tượng vào <code>&lt;defs&gt;</code> rồi dán bằng <code>&lt;use&gt;</code>, nối vỏ với biến CSS và để biểu tượng dùng <code>currentColor</code>. Đánh đổi là phải giữ bảng màu ngoài SVG và phân vai rõ: hình chính gắn <code>role="img"</code> cùng <code>aria-labelledby</code> và <code>aria-describedby</code>, còn biểu tượng cạnh chữ gắn <code>aria-hidden="true"</code>. So bản xuất thô với bản hoàn chỉnh thấy SVG giảm 41,8% byte thô và tương phản biểu tượng đêm tăng từ 1,04 lên 14,31 lần."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "On a Kibi card I built, I merged the corners into one integer path, reused parts with <code>&lt;defs&gt;</code> and <code>&lt;use&gt;</code>, and switched to CSS variables plus <code>currentColor</code>. Naming Kibi with <code>role="img"</code> and hiding icons kept accessibility clean, cutting raw SVG bytes by 41.8 percent compared to the raw export."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">path merging</span><span class="v">Gộp nhiều nét cùng màu vào một thuộc tính <code>d</code> bằng nhiều lệnh <code>M</code>.</span></div>
+  <div class="kv"><span class="k">&lt;defs&gt; &amp; &lt;use&gt;</span><span class="v">Định nghĩa khuôn hình một lần rồi đóng dấu lại ở nhiều vị trí.</span></div>
+  <div class="kv"><span class="k">currentColor</span><span class="v">Từ khoá CSS giúp SVG mượn trực tiếp màu chữ xung quanh.</span></div>
+  <div class="kv"><span class="k">role="img"</span><span class="v">Vai trò ARIA gom hình SVG thành một bức ảnh để trình đọc đọc tên.</span></div>
+  <div class="kv"><span class="k">aria-hidden="true"</span><span class="v">Cờ ẩn biểu tượng trang trí khỏi trình đọc khi chữ bên cạnh đã đủ nghĩa.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Bớt số lẻ và gộp nét cùng kiểu giúp giảm mạnh dung lượng SVG.</li>
+  <li>Gom hình lặp vào <code>&lt;defs&gt;</code> hay <code>&lt;symbol&gt;</code> rồi dán bằng <code>&lt;use&gt;</code> để sửa một chỗ ăn hết.</li>
+  <li>Nối màu nhân vật với biến CSS, để biểu tượng dùng <code>currentColor</code>, đặt tên hình chính và ẩn hình phụ.</li>
+</ul>
+<p class="phu">Nguồn chính thức: <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use" target="_blank" rel="noopener">MDN Web Docs (developer.mozilla.org) — SVG &lt;use&gt;</a> và <a href="https://www.w3.org/TR/svg-aam-1.0/" target="_blank" rel="noopener">W3C (w3.org) — SVG Accessibility API Mappings</a>.</p>

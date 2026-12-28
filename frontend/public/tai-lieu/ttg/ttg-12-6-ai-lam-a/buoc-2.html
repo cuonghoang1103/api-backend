@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1120x1000">
+<meta name="cat" content="1">
+<title>Hồ sơ tự tay làm — Trần Minh Khôi</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-soft: #efece4;
+  --ink: #1b2024;
+  --muted: #555e65;
+  --line: #ddd8cc;
+  --accent: #1d5c4c;
+  --accent-soft: #e4f0ec;
+  --ai: #8a4f1d;
+  --ai-soft: #f8efe4;
+  --del-bg: #f9e8e6;
+  --del-ink: #8f2d22;
+  --add-bg: #e4f0ec;
+  --add-ink: #1d5c4c;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #13171a;
+    --surface: #1b2126;
+    --surface-soft: #222930;
+    --ink: #edf0f2;
+    --muted: #a3aeb7;
+    --line: #303942;
+    --accent: #6ec4aa;
+    --accent-soft: #18352e;
+    --ai: #e4a96b;
+    --ai-soft: #362719;
+    --del-bg: #3a2120;
+    --del-ink: #f1a69e;
+    --add-bg: #18352e;
+    --add-ink: #6ec4aa;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 var(--font-sans);
+}
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+.doc-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.doc-mark {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.doc-meta {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.doc-header h1 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.2;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.doc-lead {
+  margin: 0;
+  color: var(--muted);
+  max-width: 68ch;
+}
+.section {
+  margin-top: 26px;
+}
+.section h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 640;
+}
+.section-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ledger, .trail, .drill-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+blockquote {
+  margin: 0;
+}
+.split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.ledger-item {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ledger-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+.tag {
+  justify-self: start;
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag-hand {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tag-ai {
+  background: var(--ai-soft);
+  color: var(--ai);
+}
+.tier-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tier-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 640;
+}
+.tier-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.tier-dot.is-high {
+  background: var(--ai);
+}
+.tier-dot.is-mid {
+  background: var(--muted);
+}
+.tier-dot.is-self {
+  background: var(--accent);
+}
+.tier-quote {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.trail-title {
+  margin: 0 0 2px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.trail-why {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.trail-discard {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ai);
+}
+.drill-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.drill-step strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.drill-step p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.drill-case summary::-webkit-details-marker {
+  display: none;
+}
+.drill-case summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.drill-case[open] summary::after {
+  content: "−";
+}
+.drill-answer {
+  padding: 0 18px 14px;
+}
+.diff-del, .diff-add {
+  display: block;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.diff-del {
+  background: var(--del-bg);
+  color: var(--del-ink);
+}
+.diff-add {
+  background: var(--add-bg);
+  color: var(--add-ink);
+  margin-top: 4px;
+}
+.drill-say {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.honesty-col h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 640;
+}
+.honesty-col p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Step 1: authorship split bar and ledger */
+.split-bar {
+  display: flex;
+  gap: 4px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 0 0 16px;
+}
+.split-hand,
+.split-ai {
+  border-radius: 8px; /* 12px outer radius minus 4px padding */
+}
+.split-hand {
+  flex: 3; /* 3 of 4 items hand-built (75%) */
+  background: var(--accent);
+}
+.split-ai {
+  flex: 1; /* 1 of 4 items AI-assisted and rewritten (25%) */
+  background: var(--ai);
+}
+.ledger {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 124px minmax(0, 1.85fr);
+  gap: 10px 16px;
+  align-items: baseline;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+.ledger-row:first-child {
+  border-top: 0;
+}
+
+/* Step 2: three honest answer tiers with aligned footers */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tier-follow {
+  margin-top: auto; /* pins every follow-up check to one bottom baseline */
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="doc-header">
+    <svg class="doc-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="40" height="40" rx="10" stroke="currentColor" stroke-width="2"/>
+      <circle cx="15" cy="14" r="3" fill="currentColor"/>
+      <circle cx="15" cy="30" r="3" fill="currentColor"/>
+      <circle cx="29" cy="22" r="3" fill="currentColor"/>
+      <path d="M15 17v10M18 14h5a6 6 0 0 1 6 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <p class="doc-meta">Trần Minh Khôi · Dự án trang cá nhân khoi-giao-dien · Cập nhật 12/03</p>
+      <h1>Hồ sơ tự tay làm &amp; nhật ký dùng AI</h1>
+      <p class="doc-lead">Bản tóm tắt mang vào buổi phỏng vấn: tách rõ phần tự viết với phần hỏi AI, nối liền chuỗi commit và sẵn kịch bản sửa trực tiếp trong năm phút.</p>
+    </div>
+  </header>
+
+  <section class="section" id="sec-split">
+    <h2>1. Tách rõ phần tự tay và phần có AI</h2>
+    <p class="section-desc">Ghi đúng tỉ lệ thật của cả trang cá nhân thay vì trả lời chung chung "mình có dùng một chút".</p>
+    <div class="split-legend">
+      <span>Tự tay làm từ đầu: 3 trên 4 hạng mục (75 %)</span>
+      <span>Hỏi AI gợi ý rồi tự sửa lại: 1 trên 4 hạng mục (25 %)</span>
+    </div>
+    <div class="split-bar" role="img" aria-label="Tỉ lệ 75 phần trăm tự tay làm và 25 phần trăm hỏi AI gợi ý rồi tự sửa">
+      <div class="split-hand"></div>
+      <div class="split-ai"></div>
+    </div>
+    <ul class="ledger">
+      <li class="ledger-row">
+        <span class="ledger-item">Bố cục, lưới 390px và thang 4/8</span>
+        <span class="tag tag-hand">Tự tay</span>
+        <span class="ledger-note">Phác giấy trước, tự đo lại bằng DevTools và không dùng thư viện CSS ngoài.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-item">Bảng màu sáng tối và độ tương phản</span>
+        <span class="tag tag-hand">Tự tay</span>
+        <span class="ledger-note">Tự chọn màu gốc xanh thông, đo từng cặp chữ nền ở cả hai chế độ sáng tối.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-item">Nhân vật SVG góc trang và phản hồi nhẹ</span>
+        <span class="tag tag-hand">Tự tay</span>
+        <span class="ledger-note">Tự viết đường path gọn, tắt chuyển động khi người dùng bật giảm chuyển động.</span>
+      </li>
+      <li class="ledger-row">
+        <span class="ledger-item">Bản dịch tiếng Anh và script đo tải trang</span>
+        <span class="tag tag-ai">AI gợi ý, tự sửa</span>
+        <span class="ledger-note">Hỏi AI rà ngữ pháp tiếng Anh và phác khung script đo, rồi tự rút gọn một nửa và chạy kiểm lại.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="sec-tiers">
+    <h2>2. Ba mức câu trả lời thật khi bị hỏi</h2>
+    <p class="section-desc">Dù dự án của bạn ở mức nào, nói thẳng đúng mức đó luôn dễ bảo vệ hơn nói quá lên.</p>
+    <div class="tiers">
+      <article class="tier">
+        <div class="tier-head">
+          <span class="tier-dot is-high" aria-hidden="true"></span>
+          <h3>Mức 1 · Dùng nhiều AI</h3>
+        </div>
+        <blockquote class="tier-quote">“Phần khung đầu tiên mình nhờ AI phác nhanh để xem hướng, sau đó mình tự chỉnh lại khoảng cách, bảng màu và viết lại phần điện thoại cho đúng ý.”</blockquote>
+        <div class="tier-follow"><strong>Câu hỏi kế tiếp:</strong> chỉ ra hai chỗ bạn đã tự sửa lại bằng tay.</div>
+      </article>
+      <article class="tier">
+        <div class="tier-head">
+          <span class="tier-dot is-mid" aria-hidden="true"></span>
+          <h3>Mức 2 · Dùng ít AI</h3>
+        </div>
+        <blockquote class="tier-quote">“Giao diện và CSS mình tự gõ từ tệp trống theo bảng biến màu riêng. Mình chỉ hỏi AI rà ngữ pháp bản tiếng Anh và gợi ý khung script đo tốc độ, rồi tự đọc và rút gọn lại toàn bộ trước khi dùng.”</blockquote>
+        <div class="tier-follow"><strong>Câu hỏi kế tiếp:</strong> mở lịch sử commit và giải thích.</div>
+      </article>
+      <article class="tier">
+        <div class="tier-head">
+          <span class="tier-dot is-self" aria-hidden="true"></span>
+          <h3>Mức 3 · Tự tay hoàn toàn</h3>
+        </div>
+        <blockquote class="tier-quote">“Trang này mình tự dựng trọn từ phác giấy, bảng màu tới từng dòng CSS mà không mở công cụ AI, vì muốn luyện mắt và làm chủ hết mọi chi tiết.”</blockquote>
+        <div class="tier-follow"><strong>Câu hỏi kế tiếp:</strong> sửa trực tiếp một thông số trong năm phút.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="sec-trail">
+    <h2>3. Chuỗi commit và nhật ký quyết định</h2>
+    <p class="section-desc">Ba mốc ghi thật nối nhau qua tám ngày cho thấy dự án lớn dần, không phải chép một lượt.</p>
+    <ol class="trail">
+      <li class="trail-item">
+        <div class="trail-meta">
+          <code class="trail-hash">a4f1c09</code>
+          <time class="trail-date">04/03</time>
+        </div>
+        <div class="trail-body">
+          <p class="trail-title">Dựng khung 390px và thang khoảng cách 4/8</p>
+          <p class="trail-why">Làm bản điện thoại trước để ép nội dung ngắn gọn thay vì nhồi cột rồi mới cắt.</p>
+          <p class="trail-discard">Bản bỏ đi: chia hai cột ngay phần đầu trang khiến tiêu đề ngắt dòng xấu ở 390px.</p>
+        </div>
+      </li>
+      <li class="trail-item">
+        <div class="trail-meta">
+          <code class="trail-hash">b82e4d1</code>
+          <time class="trail-date">08/03</time>
+        </div>
+        <div class="trail-body">
+          <p class="trail-title">Chỉnh nền tối than xám và nâng độ sáng chữ phụ</p>
+          <p class="trail-why">Nền đen đặc làm mắt mỏi khi đọc lâu, đổi sang than xám giữ dịu mắt mà vẫn rõ chữ.</p>
+          <p class="trail-discard">Bản bỏ đi: bảng màu tím xanh do AI gợi ý thử vì trông giống trang mẫu đại trà.</p>
+        </div>
+      </li>
+      <li class="trail-item">
+        <div class="trail-meta">
+          <code class="trail-hash">d70b2e8</code>
+          <time class="trail-date">12/03</time>
+        </div>
+        <div class="trail-body">
+          <p class="trail-title">Gỡ bóng đổ dày và thêm vòng chọn bàn phím</p>
+          <p class="trail-why">Thay bóng đổ đậm bằng viền mảnh để trang sạch hơn, giữ vòng chọn nổi rõ khi bấm Tab.</p>
+          <p class="trail-discard">Bản bỏ đi: hiệu ứng phóng to thẻ khi rê chuột vì làm chữ nhảy nhẹ lúc cuộn.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="sec-drill">
+    <h2>4. Kịch bản sửa trực tiếp trong năm phút</h2>
+    <p class="section-desc">Khi người hỏi đề nghị chỉnh ngay trên máy, giữ nhịp ba bước dưới đây và nói thành tiếng điều bạn đang làm.</p>
+    <div class="drill-grid">
+      <ol class="drill-steps">
+        <li class="drill-step">
+          <span class="drill-num">1</span>
+          <div>
+            <strong>Nhắc lại yêu cầu bằng con số</strong>
+            <p>Nói rõ sẽ đổi thuộc tính nào và từ mức nào sang mức nào trước khi chạm phím.</p>
+          </div>
+        </li>
+        <li class="drill-step">
+          <span class="drill-num">2</span>
+          <div>
+            <strong>Sửa gọn một chỗ, vừa gõ vừa giải thích</strong>
+            <p>Chỉnh đúng một biến hoặc một luật CSS rồi tải lại ngay để người hỏi nhìn thấy kết quả.</p>
+          </div>
+        </li>
+        <li class="drill-step">
+          <span class="drill-num">3</span>
+          <div>
+            <strong>Kiểm nhanh ở 390px và nền tối</strong>
+            <p>Co cửa sổ và bật chế độ tối trước khi gật đầu, tránh sửa xong chỗ này lại hỏng chỗ kia.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="drill-cases">
+        <details class="drill-case" open>
+          <summary>Thử 1: thu gọn đệm thẻ dự án từ 24px xuống 16px</summary>
+          <div class="drill-answer">
+            <div class="diff-box">
+              <code class="diff-del">- .work-card { padding: 24px; }</code>
+              <code class="diff-add">+ .work-card { padding: 16px; }</code>
+            </div>
+            <p class="drill-say">Nói khi gõ: “Mình hạ đệm về 16px để vẫn khớp thang 8 và giữ khoảng cách đều với ảnh bên trong.”</p>
+          </div>
+        </details>
+        <details class="drill-case">
+          <summary>Thử 2: đổi màu nhấn sang nâu đất mà vẫn dễ đọc</summary>
+          <div class="drill-answer">
+            <div class="diff-box">
+              <code class="diff-del">- --brand: #1d5c4c;</code>
+              <code class="diff-add">+ --brand: #8c3f23;</code>
+            </div>
+            <p class="drill-say">Nói khi gõ: “Mọi nút và liên kết dùng chung một biến --brand, nên đổi một dòng là cả trang đổi đồng bộ.”</p>
+          </div>
+        </details>
+        <details class="drill-case">
+          <summary>Thử 3: gập lưới dự án hai cột thành một cột ở 390px</summary>
+          <div class="drill-answer">
+            <div class="diff-box">
+              <code class="diff-del">- .work-grid { grid-template-columns: 1fr 1fr; }</code>
+              <code class="diff-add">+ @media (max-width: 640px) { .work-grid { grid-template-columns: 1fr; } }</code>
+            </div>
+            <p class="drill-say">Nói khi gõ: “Ở 390px hai cột sẽ bóp dòng chữ quá hẹp, nên mình gập về một cột dưới 640px.”</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-honesty">
+    <div class="honesty-note">
+      <div class="honesty-grid">
+        <div class="honesty-col">
+          <h3>Vì sao nói dối luôn thiệt</h3>
+          <p>Chỉ cần người hỏi đề nghị đổi một khoảng cách, giải thích một biến màu, hoặc mở lịch sử commit, câu trả lời “tự làm hết” sẽ sụp trong ba phút. Mất niềm tin một lần thì cả phần bạn thật sự tự làm cũng bị nghi ngờ theo.</p>
+        </div>
+        <div class="honesty-col">
+          <h3>Vì sao nói thật luôn có lợi</h3>
+          <p>Tách rõ phần tự tay với phần hỏi AI rồi tự kiểm lại cho thấy bạn làm chủ mã mình nộp và biết điều khiển công cụ. Cộng thêm vài phút sửa trực tiếp bình tĩnh, người phỏng vấn tin năng lực thật của bạn hơn hẳn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

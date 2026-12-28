@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.6 — Hàng nghìn hạt mà vẫn mượt</title>
+<meta name="tieu-de-en" content="7.6 — Thousands of particles, still smooth">
+<meta name="tieu-de-vi" content="7.6 — Hàng nghìn hạt mà vẫn mượt">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .phan-dau { margin-bottom: var(--s4); }
+  .luoi-chinh {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .khung-ve {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  #sim-canvas {
+    display: block;
+    width: 100%;
+    height: 360px;
+    touch-action: none;
+  }
+  .thanh-do {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s3);
+    padding: var(--s3) var(--s4);
+    border-top: 1px solid var(--ke);
+    background: var(--mat);
+    font-size: var(--c1);
+  }
+  .o-so span { display: block; font-size: 12px; color: var(--phu); }
+  .o-so strong { font-variant-numeric: tabular-nums; font-size: 15px; }
+  .thanh-tai {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 6px;
+  }
+  .thanh-tai-dau {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--phu);
+  }
+  .ranh {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ma);
+    overflow: hidden;
+  }
+  .muc {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--nhan);
+    transition: width 140ms ease, background-color 140ms ease;
+  }
+  .muc.canh { background: var(--canh); }
+  .nut-hang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s3);
+  }
+  .luoi-keo {
+    display: grid;
+    gap: var(--s2) var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    margin-bottom: var(--s3);
+  }
+  .keo-muc {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+  }
+  .keo-muc .nhan-keo {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--phu);
+  }
+  .keo-muc .nhan-keo strong {
+    color: var(--chu);
+    font-variant-numeric: tabular-nums;
+  }
+  .lech-ds {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s3);
+    display: grid;
+    gap: 6px;
+    font-size: var(--c1);
+  }
+  .lech-ds li {
+    background: var(--vang-nen);
+    color: var(--chu);
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .lech-ds li.khop {
+    background: var(--nhan-nen);
+  }
+  .ma-hop {
+    position: relative;
+  }
+  .ma-hop pre {
+    margin-bottom: var(--s2);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .xau-hop {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+    margin-bottom: var(--s3);
+  }
+  .xau-hop iframe {
+    display: block;
+    width: 100%;
+    height: 610px;
+    border: 0;
+    background: #eef1f4;
+  }
+  .loi-ds {
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .loi-ds li {
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3);
+    background: var(--mat);
+    font-size: var(--c1);
+  }
+  .loi-ds li strong { display: block; margin-bottom: 2px; }
+  .loi-nut-du-phong {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s2) 0 var(--s3);
+  }
+  .o-dan {
+    width: 100%;
+    min-height: 190px;
+    font: 400 13px/1.5 var(--mono);
+    color: var(--chu);
+    background: var(--ma);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s3);
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+  .ket-cham {
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .ket-cham li {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  .ket-cham li.truot {
+    background: var(--canh-nen);
+  }
+  .ket-cham li strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .chong-hop {
+    position: relative;
+    height: 580px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  .chong-hop iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  #cham-frame {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 960px;
+    height: 640px;
+    border: 0;
+    opacity: 0.01;
+    z-index: -1;
+    pointer-events: none;
+  }
+  @media (max-width: 860px) {
+    .luoi-chinh { grid-template-columns: 1fr; }
+    .thanh-do { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xau-hop iframe { height: 690px; }
+  }
+  @media (max-width: 480px) {
+    #sim-canvas { height: 280px; }
+    .chong-hop { height: 500px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-7-6-nghin-hat">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <div class="phan-dau">
+    <h1>
+      <span data-en>7.6 — Thousands of particles, still smooth</span>
+      <span data-vi>7.6 — Hàng nghìn hạt mà vẫn mượt</span>
+    </h1>
+    <p class="phu">
+      <span data-en>Measure math versus drawing, toggle sprite stamping and the spatial grid, hunt 7 real flaws, and test your own file in a safe sandbox.</span>
+      <span data-vi>Kéo thử thông số để thấy chi phí tính và vẽ đổi ngay, tìm 7 lỗi trên bản chưa sửa, rồi tự chấm tệp bạn tự gõ trong hộp cát an toàn.</span>
+    </p>
+  </div>
+
+  <!-- Phần 1: Kéo thử -->
+  <section class="san" aria-labelledby="td-keo">
+    <h2 id="td-keo">
+      <span data-en>1. Try the knobs</span>
+      <span data-vi>1. Kéo thử thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Timings come from performance.now() on your own device. Switch off sprite stamping or the spatial grid to feel why both matter.</span>
+      <span data-vi>Mọi con số mili giây đều đo thật bằng performance.now() trên chính máy bạn. Thử tắt dán mẫu sẵn hoặc tắt lưới ô để thấy sự khác biệt ngay trước mắt.</span>
+    </p>
+
+    <div class="nut-hang">
+      <button id="sim-play" class="chinh" type="button" aria-pressed="false">
+        <span data-en>Run</span>
+        <span data-vi>Chạy</span>
+      </button>
+      <button id="sim-replay" type="button">
+        <span data-en>Replay</span>
+        <span data-vi>Chạy lại</span>
+      </button>
+      <button id="sim-model" type="button">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+      <button id="tog-sprite" type="button" aria-pressed="true">
+        <span data-en>Sprite stamp: on</span>
+        <span data-vi>Dán mẫu sẵn: bật</span>
+      </button>
+      <button id="tog-grid" type="button" aria-pressed="true">
+        <span data-en>Spatial grid: on</span>
+        <span data-vi>Chia ô lưới: bật</span>
+      </button>
+      <button id="tog-adapt" type="button" aria-pressed="true">
+        <span data-en>Auto-trim: on</span>
+        <span data-vi>Tự giảm hạt: bật</span>
+      </button>
+    </div>
+
+    <div class="luoi-chinh">
+      <div>
+        <div class="khung-ve">
+          <canvas id="sim-canvas" aria-label="Particle swarm simulation"></canvas>
+          <div class="thanh-do" aria-live="polite">
+            <div class="o-so">
+              <span><span data-en>Active</span><span data-vi>Hạt chạy</span></span>
+              <strong id="m-count">—</strong>
+            </div>
+            <div class="o-so">
+              <span><span data-en>Math</span><span data-vi>Tính</span></span>
+              <strong id="m-sim">—</strong>
+            </div>
+            <div class="o-so">
+              <span><span data-en>Draw</span><span data-vi>Vẽ</span></span>
+              <strong id="m-draw">—</strong>
+            </div>
+            <div class="o-so">
+              <span><span data-en>Pair checks</span><span data-vi>Phép kiểm cặp</span></span>
+              <strong id="m-checks">—</strong>
+            </div>
+            <div class="thanh-tai">
+              <div class="thanh-tai-dau">
+                <span><span data-en>Frame budget (16.7 ms)</span><span data-vi>Ngân sách khung (16,7 ms)</span></span>
+                <strong id="m-budget">—</strong>
+              </div>
+              <div class="ranh"><div class="muc" id="m-bar"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="luoi-keo">
+          <label class="keo-muc">
+            <span class="nhan-keo">
+              <span><span data-en>Particle count</span><span data-vi>Số hạt mục tiêu</span></span>
+              <strong id="v-count">2.000</strong>
+            </span>
+            <input id="r-count" type="range" min="200" max="3000" step="100" value="2000">
+          </label>
+
+          <label class="keo-muc">
+            <span class="nhan-keo">
+              <span><span data-en>Sprite size</span><span data-vi>Cỡ mẫu dán</span></span>
+              <strong id="v-sprite">18 px</strong>
+            </span>
+            <input id="r-sprite" type="range" min="10" max="32" step="2" value="18">
+          </label>
+
+          <label class="keo-muc">
+            <span class="nhan-keo">
+              <span><span data-en>Grid cell</span><span data-vi>Cỡ ô lưới</span></span>
+              <strong id="v-cell">24 px</strong>
+            </span>
+            <input id="r-cell" type="range" min="16" max="72" step="4" value="24">
+          </label>
+
+          <label class="keo-muc">
+            <span class="nhan-keo">
+              <span><span data-en>Link radius</span><span data-vi>Tầm nối hàng xóm</span></span>
+              <strong id="v-link">22 px</strong>
+            </span>
+            <input id="r-link" type="range" min="12" max="44" step="2" value="22">
+          </label>
+
+          <label class="keo-muc">
+            <span class="nhan-keo">
+              <span><span data-en>Trim threshold</span><span data-vi>Ngưỡng hạ tải</span></span>
+              <strong id="v-high">12 ms</strong>
+            </span>
+            <input id="r-high" type="range" min="6" max="16" step="1" value="12">
+          </label>
+        </div>
+
+        <ul class="lech-ds" id="lech-list"></ul>
+
+        <div class="ma-hop">
+          <pre><code id="live-code"></code></pre>
+          <button id="btn-copy" type="button">
+            <span data-en>Copy settings code</span>
+            <span data-vi>Chép đoạn mã này</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phần 2: Tìm 7 lỗi -->
+  <section class="san" aria-labelledby="td-loi">
+    <h2 id="td-loi">
+      <span data-en>2. Spot the 7 flaws</span>
+      <span data-vi>2. Tìm 7 lỗi trên bản chưa sửa</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any area inside the flawed version below that hurts speed, clarity, or accessibility.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy sai trên bản chưa sửa bên dưới: lỗi tốc độ, lỗi hiển thị, hoặc lỗi khả năng dùng.</span>
+    </p>
+
+    <div class="nut-hang">
+      <div class="ket" style="margin:0;padding:10px 14px;" id="loi-counter">0 / 7</div>
+      <button id="btn-goi-y" type="button">
+        <span data-en>Hint (highlight one zone)</span>
+        <span data-vi>Gợi ý (khoanh một vùng)</span>
+      </button>
+      <button id="btn-loi-reset" type="button">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+      <a href="ttg-7-6-nghin-hat/xau.html" target="_blank" rel="noopener" style="align-self:center;color:var(--nhan);font-size:14px;">
+        <span data-en>Open ugly version in new tab</span>
+        <span data-vi>Mở riêng bản xấu ở thẻ mới</span>
+      </a>
+    </div>
+
+    <div class="xau-hop" data-xau>
+      <iframe id="xau-frame" src="ttg-7-6-nghin-hat/xau.html" title="Flawed particle canvas"></iframe>
+    </div>
+
+    <div class="loi-nut-du-phong" id="loi-fallback" hidden></div>
+    <ul class="loi-ds" id="loi-found"></ul>
+  </section>
+
+  <!-- Phần 3: Tự chấm & chồng hình -->
+  <section class="san" aria-labelledby="td-cham">
+    <h2 id="td-cham">
+      <span data-en>3. Grade your file and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã và chồng hình với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file. It runs inside an isolated sandbox iframe without same-origin access, measures real Canvas calls and adaptive trimming, then posts the result back.</span>
+      <span data-vi>Dán trọn tệp HTML bạn tự gõ. Tệp chạy trong khung cát tách biệt (không cấp same-origin), đo thật lệnh vẽ Canvas và phản ứng tự giảm hạt, rồi gửi kết quả ra ngoài.</span>
+    </p>
+
+    <label for="code-input" class="phu" style="display:block;font-size:14px;margin-bottom:6px;">
+      <span data-en>Your standalone HTML file (HTML + CSS + JS)</span>
+      <span data-vi>Mã tệp HTML đứng riêng của bạn (HTML + CSS + JS)</span>
+    </label>
+    <textarea id="code-input" class="o-dan" spellcheck="false"></textarea>
+
+    <div class="nut-hang">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Run grader</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-load-sol" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-load-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+      <button id="btn-clear" type="button">
+        <span data-en>Clear</span>
+        <span data-vi>Xoá</span>
+      </button>
+    </div>
+
+    <div id="grade-summary" class="ket" hidden aria-live="polite"></div>
+    <ul id="grade-list" class="ket-cham"></ul>
+    <iframe id="cham-frame" sandbox="allow-scripts" title="Grader sandbox"></iframe>
+
+    <h3>
+      <span data-en>Visual overlay: your build on top of the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span>
+          <span data-en>Your build opacity</span>
+          <span data-vi>Độ rõ bản của bạn</span>
+          <strong id="v-opacity" class="so">50 %</strong>
+        </span>
+        <input id="r-opacity" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="chong-hop">
+      <iframe id="overlay-model" src="ttg-7-6-nghin-hat/mau.html" title="Model build"></iframe>
+      <iframe id="overlay-user" sandbox="allow-scripts" title="Your build preview" style="opacity:0.5;pointer-events:none;"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const fmtInt = (n) => Math.round(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+  const fmtDec = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+  /* ==================== SECTION 1: INTERACTIVE PLAYGROUND ==================== */
+  const MODEL = {
+    count: 2000,
+    sprite: 18,
+    cell: 24,
+    link: 22,
+    high: 12,
+    useSprite: true,
+    useGrid: true,
+    useAdapt: true,
+  };
+  const state = { ...MODEL };
+
+  const canvas = $('#sim-canvas');
+  const ctx = canvas.getContext('2d');
+  const rCount = $('#r-count');
+  const rSprite = $('#r-sprite');
+  const rCell = $('#r-cell');
+  const rLink = $('#r-link');
+  const rHigh = $('#r-high');
+  const btnPlay = $('#sim-play');
+  const btnReplay = $('#sim-replay');
+  const btnModel = $('#sim-model');
+  const togSprite = $('#tog-sprite');
+  const togGrid = $('#tog-grid');
+  const togAdapt = $('#tog-adapt');
+
+  let W = 620, H = 360, dpr = 1;
+  let activeCount = state.count;
+  let simMs = 0, drawMs = 0, lastChecks = 0;
+  let slowFrames = 0, fastFrames = 0;
+  let running = false, rafId = 0;
+  let particles = [];
+  let grid = [], gridCols = 0, gridRows = 0;
+  const linkCoords = [];
+  const pointer = { x: -999, y: -999, active: false };
+
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function getPalette() {
+    if (darkScheme.matches) {
+      return {
+        bg: '#0c1318',
+        core: '#72e0be',
+        halo: 'rgba(114, 224, 190, 0.36)',
+        warmCore: '#f4c95d',
+        warmHalo: 'rgba(244, 201, 93, 0.36)',
+        link: 'rgba(114, 224, 190, 0.24)',
+      };
+    }
+    return {
+      bg: '#f3efe4',
+      core: '#0f6e56',
+      halo: 'rgba(15, 110, 86, 0.28)',
+      warmCore: '#b45d1a',
+      warmHalo: 'rgba(180, 93, 26, 0.28)',
+      link: 'rgba(15, 110, 86, 0.24)',
+    };
+  }
+
+  let palette = getPalette();
+  let spriteCool = null;
+  let spriteWarm = null;
+
+  function buildSprite(size, coreColor, haloColor) {
+    const off = document.createElement('canvas');
+    off.width = size;
+    off.height = size;
+    const sctx = off.getContext('2d');
+    const half = size / 2;
+    const g = sctx.createRadialGradient(half, half, 0, half, half, half);
+    g.addColorStop(0, coreColor);
+    g.addColorStop(0.28, haloColor);
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, size, size);
+    return off;
+  }
+
+  function rebuildSprites() {
+    spriteCool = buildSprite(state.sprite, palette.core, palette.halo);
+    spriteWarm = buildSprite(state.sprite, palette.warmCore, palette.warmHalo);
+  }
+
+  function resizeSim() {
+    const rect = canvas.getBoundingClientRect();
+    W = Math.max(260, Math.round(rect.width));
+    H = Math.max(240, Math.round(rect.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initParticles() {
+    const rng = makeRng(76);
+    particles = new Array(3000);
+    for (let i = 0; i < 3000; i++) {
+      particles[i] = {
+        x: rng() * W,
+        y: rng() * H,
+        vx: (rng() - 0.35) * 0.9,
+        vy: (rng() - 0.5) * 0.6,
+        phase: rng() * Math.PI * 2,
+        warm: rng() < 0.24 ? 1 : 0,
+      };
+    }
+  }
+
+  function stepMotion(count) {
+    for (let i = 0; i < count; i++) {
+      const p = particles[i];
+      p.vx += Math.sin(p.y * 0.014 + p.phase) * 0.008;
+      p.vy += Math.cos(p.x * 0.012 + p.phase) * 0.006;
+      if (pointer.active) {
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > 1 && d2 < 6400) {
+          const d = Math.sqrt(d2);
+          const push = (1 - d / 80) * 0.45;
+          p.vx += (dx / d) * push;
+          p.vy += (dy / d) * push;
+        }
+      }
+      p.vx *= 0.985;
+      p.vy *= 0.985;
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x += W;
+      else if (p.x > W) p.x -= W;
+      if (p.y < 0) p.y += H;
+      else if (p.y > H) p.y -= H;
+    }
+  }
+
+  function stepNeighbors(count) {
+    const linkSq = state.link * state.link;
+    const sepDist = 12;
+    linkCoords.length = 0;
+    let checks = 0;
+
+    if (!state.useGrid) {
+      for (let i = 0; i < count; i++) {
+        const a = particles[i];
+        let links = 0;
+        for (let j = i + 1; j < count; j++) {
+          checks++;
+          const b = particles[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > linkSq || distSq === 0) continue;
+          const dist = Math.sqrt(distSq);
+          if (dist < sepDist) {
+            const push = (sepDist - dist) * 0.015;
+            const nx = dx / dist, ny = dy / dist;
+            a.vx -= nx * push; a.vy -= ny * push;
+            b.vx += nx * push; b.vy += ny * push;
+          }
+          if (links < 2) {
+            linkCoords.push(a.x, a.y, b.x, b.y);
+            links++;
+          }
+        }
+      }
+      lastChecks = checks;
+      return;
+    }
+
+    const cell = state.cell;
+    const cols = Math.ceil(W / cell);
+    const rows = Math.ceil(H / cell);
+    if (cols !== gridCols || rows !== gridRows) {
+      gridCols = cols;
+      gridRows = rows;
+      grid = Array.from({ length: cols * rows }, () => []);
+    }
+    for (let i = 0; i < grid.length; i++) grid[i].length = 0;
+    for (let i = 0; i < count; i++) {
+      const p = particles[i];
+      const c = Math.min(cols - 1, Math.max(0, Math.floor(p.x / cell)));
+      const r = Math.min(rows - 1, Math.max(0, Math.floor(p.y / cell)));
+      grid[r * cols + c].push(i);
+    }
+
+    for (let i = 0; i < count; i++) {
+      const a = particles[i];
+      const c = Math.min(cols - 1, Math.max(0, Math.floor(a.x / cell)));
+      const r = Math.min(rows - 1, Math.max(0, Math.floor(a.y / cell)));
+      let links = 0;
+      for (let dr = -1; dr <= 1; dr++) {
+        const nr = r + dr;
+        if (nr < 0 || nr >= rows) continue;
+        for (let dc = -1; dc <= 1; dc++) {
+          const nc = c + dc;
+          if (nc < 0 || nc >= cols) continue;
+          const bucket = grid[nr * cols + nc];
+          for (let k = 0; k < bucket.length; k++) {
+            const j = bucket[k];
+            if (j <= i) continue;
+            checks++;
+            const b = particles[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq > linkSq || distSq === 0) continue;
+            const dist = Math.sqrt(distSq);
+            if (dist < sepDist) {
+              const push = (sepDist - dist) * 0.015;
+              const nx = dx / dist, ny = dy / dist;
+              a.vx -= nx * push; a.vy -= ny * push;
+              b.vx += nx * push; b.vy += ny * push;
+            }
+            if (links < 2) {
+              linkCoords.push(a.x, a.y, b.x, b.y);
+              links++;
+            }
+          }
+        }
+      }
+    }
+    lastChecks = checks;
+  }
+
+  function renderFrame() {
+    const t0 = performance.now();
+    stepMotion(activeCount);
+    stepNeighbors(activeCount);
+    const t1 = performance.now();
+
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(0, 0, W, H);
+    if (linkCoords.length) {
+      ctx.strokeStyle = palette.link;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < linkCoords.length; i += 4) {
+        ctx.moveTo(linkCoords[i], linkCoords[i + 1]);
+        ctx.lineTo(linkCoords[i + 2], linkCoords[i + 3]);
+      }
+      ctx.stroke();
+    }
+
+    const half = state.sprite / 2;
+    if (state.useSprite) {
+      for (let i = 0; i < activeCount; i++) {
+        const p = particles[i];
+        ctx.drawImage(p.warm ? spriteWarm : spriteCool, p.x - half, p.y - half);
+      }
+    } else {
+      for (let i = 0; i < activeCount; i++) {
+        const p = particles[i];
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, half);
+        g.addColorStop(0, p.warm ? palette.warmCore : palette.core);
+        g.addColorStop(0.28, p.warm ? palette.warmHalo : palette.halo);
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(p.x - half, p.y - half, state.sprite, state.sprite);
+      }
+    }
+    const t2 = performance.now();
+
+    simMs = simMs ? simMs * 0.85 + (t1 - t0) * 0.15 : t1 - t0;
+    drawMs = drawMs ? drawMs * 0.85 + (t2 - t1) * 0.15 : t2 - t1;
+    const workMs = simMs + drawMs;
+
+    if (state.useAdapt && running) {
+      if (workMs > state.high) {
+        slowFrames++;
+        fastFrames = 0;
+        if (slowFrames >= 12) {
+          activeCount = Math.max(300, Math.round(activeCount * 0.85));
+          slowFrames = 0;
+        }
+      } else if (workMs < Math.max(4, state.high - 6)) {
+        fastFrames++;
+        slowFrames = 0;
+        if (fastFrames >= 45) {
+          activeCount = Math.min(state.count, Math.round(activeCount * 1.08));
+          fastFrames = 0;
+        }
+      } else {
+        slowFrames = 0;
+        fastFrames = 0;
+      }
+    }
+
+    updateMetrics(workMs);
+  }
+
+  function updateMetrics(workMs) {
+    $('#m-count').textContent = fmtInt(activeCount);
+    $('#m-sim').textContent = fmtDec(simMs) + ' ms';
+    $('#m-draw').textContent = fmtDec(drawMs) + ' ms';
+    $('#m-checks').textContent = fmtInt(lastChecks);
+    const pct = Math.min(100, (workMs / 16.7) * 100);
+    $('#m-budget').textContent = fmtDec(workMs) + ' ms (' + Math.round(pct) + ' %)';
+    const bar = $('#m-bar');
+    bar.style.width = Math.max(4, Math.round(pct)) + '%';
+    bar.classList.toggle('canh', workMs > state.high);
+  }
+
+  function updateSidebar() {
+    $('#v-count').textContent = fmtInt(state.count);
+    $('#v-sprite').textContent = state.sprite + ' px';
+    $('#v-cell').textContent = state.cell + ' px';
+    $('#v-link').textContent = state.link + ' px';
+    $('#v-high').textContent = state.high + ' ms';
+
+    togSprite.setAttribute('aria-pressed', String(state.useSprite));
+    togSprite.innerHTML = state.useSprite
+      ? '<span data-en>Sprite stamp: on</span><span data-vi>Dán mẫu sẵn: bật</span>'
+      : '<span data-en>Sprite stamp: off</span><span data-vi>Dán mẫu sẵn: tắt</span>';
+
+    togGrid.setAttribute('aria-pressed', String(state.useGrid));
+    togGrid.innerHTML = state.useGrid
+      ? '<span data-en>Spatial grid: on</span><span data-vi>Chia ô lưới: bật</span>'
+      : '<span data-en>Spatial grid: off</span><span data-vi>Chia ô lưới: tắt</span>';
+
+    togAdapt.setAttribute('aria-pressed', String(state.useAdapt));
+    togAdapt.innerHTML = state.useAdapt
+      ? '<span data-en>Auto-trim: on</span><span data-vi>Tự giảm hạt: bật</span>'
+      : '<span data-en>Auto-trim: off</span><span data-vi>Tự giảm hạt: tắt</span>';
+
+    const diffs = [];
+    const diffNum = (en, vi, cur, mod, unit) => {
+      if (cur === mod) return;
+      const d = cur - mod;
+      const sign = d > 0 ? '+' : '';
+      diffs.push(UX.t(
+        `${en}: ${fmtInt(cur)}${unit} (${sign}${fmtInt(d)}${unit} vs model ${fmtInt(mod)}${unit})`,
+        `${vi}: ${fmtInt(cur)}${unit} (${sign}${fmtInt(d)}${unit} so với mẫu ${fmtInt(mod)}${unit})`
+      ));
+    };
+    diffNum('Particle count', 'Số hạt mục tiêu', state.count, MODEL.count, '');
+    diffNum('Sprite size', 'Cỡ mẫu dán', state.sprite, MODEL.sprite, ' px');
+    diffNum('Grid cell', 'Cỡ ô lưới', state.cell, MODEL.cell, ' px');
+    diffNum('Link radius', 'Tầm nối', state.link, MODEL.link, ' px');
+    diffNum('Trim threshold', 'Ngưỡng hạ tải', state.high, MODEL.high, ' ms');
+    if (state.useSprite !== MODEL.useSprite) {
+      diffs.push(UX.t('Sprite stamp is off (model uses offscreen sprite)', 'Đang tắt dán mẫu sẵn (mẫu dùng canvas phụ vẽ sẵn)'));
+    }
+    if (state.useGrid !== MODEL.useGrid) {
+      diffs.push(UX.t('Spatial grid is off (model uses grid buckets)', 'Đang tắt chia ô (mẫu dùng lưới ô tìm hàng xóm)'));
+    }
+    if (state.useAdapt !== MODEL.useAdapt) {
+      diffs.push(UX.t('Auto-trim is off (model drops count when slow)', 'Đang tắt tự giảm hạt (mẫu tự giảm khi khung chậm)'));
+    }
+    if (state.useGrid && state.cell < state.link) {
+      diffs.push(UX.t(
+        `Warning: grid cell (${state.cell} px) is smaller than link radius (${state.link} px), so 3x3 cells miss distant neighbors`,
+        `Lưu ý: ô lưới (${state.cell} px) nhỏ hơn tầm nối (${state.link} px) nên vùng 3×3 sẽ bỏ sót hàng xóm`
+      ));
+    }
+
+    const ul = $('#lech-list');
+    if (!diffs.length) {
+      ul.innerHTML = `<li class="khop">${UX.t('Matches the model values exactly.', 'Đang khớp hoàn toàn với thông số mẫu.')}</li>`;
+    } else {
+      ul.innerHTML = diffs.map((x) => `<li>${x}</li>`).join('');
+    }
+
+    $('#live-code').textContent = [
+      `const MAX_COUNT = ${state.count};`,
+      `const SPRITE_SIZE = ${state.sprite};`,
+      `const CELL = ${state.cell};`,
+      `const LINK_DIST = ${state.link};`,
+      `const HIGH_MS = ${state.high};`,
+      `// draw: ${state.useSprite ? 'drawImage(sprite)' : 'createRadialGradient per particle'}`,
+      `// neighbors: ${state.useGrid ? '3x3 spatial grid' : 'O(n^2) all-pairs scan'}`,
+      `// budget: ${state.useAdapt ? 'adaptive count trim' : 'fixed count'}`,
+    ].join('\n');
+  }
+
+  function loopSim() {
+    if (!running) return;
+    renderFrame();
+    rafId = requestAnimationFrame(loopSim);
+  }
+
+  function startSim() {
+    if (running) return;
+    if (reducedMotion.matches) {
+      renderFrame();
+      return;
+    }
+    running = true;
+    btnPlay.setAttribute('aria-pressed', 'true');
+    btnPlay.innerHTML = '<span data-en>Pause</span><span data-vi>Tạm dừng</span>';
+    rafId = requestAnimationFrame(loopSim);
+  }
+
+  function stopSim() {
+    running = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    btnPlay.setAttribute('aria-pressed', 'false');
+    btnPlay.innerHTML = '<span data-en>Run</span><span data-vi>Chạy</span>';
+  }
+
+  function replaySim() {
+    stopSim();
+    activeCount = state.count;
+    simMs = 0;
+    drawMs = 0;
+    slowFrames = 0;
+    fastFrames = 0;
+    initParticles();
+    for (let k = 0; k < 24; k++) {
+      stepMotion(activeCount);
+      if (state.useGrid) stepNeighbors(activeCount);
+    }
+    renderFrame();
+  }
+
+  btnPlay.addEventListener('click', () => (running ? stopSim() : startSim()));
+  btnReplay.addEventListener('click', replaySim);
+  btnModel.addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    rCount.value = state.count;
+    rSprite.value = state.sprite;
+    rCell.value = state.cell;
+    rLink.value = state.link;
+    rHigh.value = state.high;
+    activeCount = state.count;
+    rebuildSprites();
+    updateSidebar();
+    renderFrame();
+  });
+
+  const bindRange = (el, key, onChange) => {
+    el.addEventListener('input', () => {
+      state[key] = Number(el.value);
+      if (onChange) onChange();
+      updateSidebar();
+      if (!running) renderFrame();
+    });
+  };
+  bindRange(rCount, 'count', () => { activeCount = state.count; });
+  bindRange(rSprite, 'sprite', rebuildSprites);
+  bindRange(rCell, 'cell');
+  bindRange(rLink, 'link');
+  bindRange(rHigh, 'high');
+
+  togSprite.addEventListener('click', () => {
+    state.useSprite = !state.useSprite;
+    simMs = 0; drawMs = 0;
+    updateSidebar();
+    if (!running) renderFrame();
+  });
+  togGrid.addEventListener('click', () => {
+    state.useGrid = !state.useGrid;
+    simMs = 0; drawMs = 0;
+    updateSidebar();
+    if (!running) renderFrame();
+  });
+  togAdapt.addEventListener('click', () => {
+    state.useAdapt = !state.useAdapt;
+    if (!state.useAdapt) activeCount = state.count;
+    updateSidebar();
+    if (!running) renderFrame();
+  });
+
+  $('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#live-code').textContent);
+      $('#btn-copy').textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        $('#btn-copy').innerHTML = '<span data-en>Copy settings code</span><span data-vi>Chép đoạn mã này</span>';
+      }, 1200);
+    } catch {}
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+    pointer.active = true;
+  });
+  canvas.addEventListener('pointerleave', () => { pointer.active = false; });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && running) stopSim();
+  });
+  darkScheme.addEventListener('change', () => {
+    palette = getPalette();
+    rebuildSprites();
+    renderFrame();
+  });
+  window.addEventListener('resize', () => {
+    resizeSim();
+    if (!running) renderFrame();
+  });
+  window.addEventListener('pagehide', stopSim);
+
+  /* ==================== SECTION 2: SPOT THE 7 FLAWS ==================== */
+  const FLAWS = {
+    1: {
+      en: ['Weak header hierarchy and tight side padding', 'Title and subtitle share nearly the same size and muted grey, crowded near the box edge with only about 12 px of side padding.', 'Give the title a clear 20–24 px weight, raise contrast above 4.5:1, and pad the outer container 20 px.'],
+      vi: ['Tiêu đề mờ nhạt và khoảng đệm ngang chật', 'Tiêu đề và mô tả gần như cùng cỡ chữ, đều xám nhạt, lại nằm sát mép hộp với khoảng đệm ngang chỉ khoảng 12 px.', 'Tăng cỡ và độ đậm tiêu đề, đảm bảo tương phản đạt AA và cho vỏ khung khoảng đệm 20 px.'],
+    },
+    2: {
+      en: ['Tiny 28 px buttons with focus outline removed', 'Buttons fall far short of the 44 px tap target and set outline: none, hiding where keyboard focus lands.', 'Set min-height: 44px and draw a clear :focus-visible outline.'],
+      vi: ['Nút bấm chỉ cao 28 px và xoá vòng tiêu điểm', 'Vùng bấm nhỏ hơn mức tối thiểu 44 px cho cảm ứng và dùng outline: none khiến người dùng bàn phím mù phương hướng.', 'Đặt min-height: 44px và thêm viền :focus-visible rõ ràng.'],
+    },
+    3: {
+      en: ['Blurry canvas (stretched on narrow screens) missing devicePixelRatio', 'A fixed 380x170 backing store stretched to 100% by 410 px ignores Retina screens, making particles blurry and visibly stretched on narrow screens.', 'Size canvas.width and canvas.height from getBoundingClientRect() multiplied by Math.min(devicePixelRatio, 2).'],
+      vi: ['Canvas bị mờ (méo rõ trên màn hình hẹp), thiếu devicePixelRatio', 'Khung vẽ cố định 380×170 bị CSS kéo giãn sang 410 px và bỏ qua devicePixelRatio khiến hạt bị mờ, và méo dẹt rõ trên màn hình hẹp.', 'Tính lại canvas.width và height từ getBoundingClientRect() nhân với Math.min(devicePixelRatio, 2).'],
+    },
+    4: {
+      en: ['Rebuilding radial gradients inside the 2,000-particle draw loop', 'Calling createRadialGradient and arc 2,000 times every frame burns most of the 16.7 ms budget on painting alone.', 'Paint one 18 px particle onto an offscreen canvas once and stamp it with ctx.drawImage().'],
+      vi: ['Tạo lại quầng màu trong vòng lặp vẽ 2.000 hạt', 'Gọi createRadialGradient và arc hai nghìn lần mỗi khung hình làm thời gian vẽ nuốt hết ngân sách 16,7 ms.', 'Vẽ sẵn một hạt 18 px lên canvas phụ đúng một lần rồi dán lại bằng ctx.drawImage().'],
+    },
+    5: {
+      en: ['Brute-force O(n²) neighbor scan with Math.hypot', 'Checking every unordered pair among 2,000 particles executes 1,999,000 distance calls per frame.', 'Place particles into 24 px grid cells and inspect only the 3x3 neighborhood using squared distance.'],
+      vi: ['Quét mọi cặp O(n²) bằng Math.hypot', 'So sánh tất cả các cặp trong 2.000 hạt tốn 1.999.000 phép tính khoảng cách mỗi khung hình.', 'Chia sân thành lưới ô 24 px và chỉ kiểm 9 ô quanh hạt bằng bình phương khoảng cách.'],
+    },
+    6: {
+      en: ['Hard-locked 2,000 count with no adaptive trim or tabular numerals', 'Even when frame work overflows 16.7 ms, the count never drops, and proportional digits jitter sideways.', 'Trim activeCount by 15% after 12 slow frames and set font-variant-numeric: tabular-nums.'],
+      vi: ['Khoá cứng 2.000 hạt và thiếu số đều cột', 'Dù khung hình đã quá 16,7 ms, mã vẫn cố vẽ đủ 2.000 hạt, lại không đặt tabular-nums nên con số rung ngang.', 'Tự giảm 15 % số hạt sau 12 khung chậm và bật font-variant-numeric: tabular-nums.'],
+    },
+    7: {
+      en: ['Nested heavy-shadow box, equal inner/outer radius, poor contrast', 'Each stat card stacks shadows inside a shadowed card, uses 16 px radius inside 16 px radius, and writes pale coral text on pink.', 'Drop inner cards and heavy shadows, keep inner radii smaller than outer, and keep alert text above 4.5:1 contrast.'],
+      vi: ['Thẻ lồng thẻ bóng dày, bo góc trong bằng ngoài, chữ thiếu tương phản', 'Khung số liệu lồng bóng đậm trong hộp có bóng, bo góc 16 px bên trong 16 px làm khe góc phình rộng, chữ hồng nhạt khó đọc.', 'Gỡ thẻ lồng và bóng dày, dùng kẻ mảnh chia vùng, và nâng độ tương phản chữ cảnh báo lên trên 4,5:1.'],
+    },
+  };
+
+  const found = new Set();
+  const xauFrame = $('#xau-frame');
+  let xauDoc = null;
+
+  function renderFlaws() {
+    $('#loi-counter').textContent = `${found.size} / 7`;
+    const list = $('#loi-found');
+    const items = [...found].sort((a, b) => a - b).map((id) => {
+      const f = UX.lang === 'vi' ? FLAWS[id].vi : FLAWS[id].en;
+      return `<li><strong>#${id} — ${f[0]}</strong><div>${f[1]}</div><div class="phu">${UX.t('Fix: ', 'Cách sửa: ')}${f[2]}</div></li>`;
+    });
+    list.innerHTML = items.join('');
+  }
+
+  function markFlaw(id) {
+    found.add(id);
+    if (xauDoc) {
+      const el = xauDoc.querySelector(`[data-loi="${id}"]`);
+      if (el) {
+        el.style.outline = '3px solid #0f6e56';
+        el.style.outlineOffset = '2px';
+      }
+    }
+    renderFlaws();
+  }
+
+  function bindXauFrame() {
+    try {
+      xauDoc = xauFrame.contentDocument;
+      if (!xauDoc) throw new Error('blocked');
+      const nodes = xauDoc.querySelectorAll('[data-loi]');
+      if (!nodes.length) throw new Error('empty');
+      nodes.forEach((el) => {
+        const id = Number(el.getAttribute('data-loi'));
+        el.style.cursor = 'pointer';
+        el.setAttribute('tabindex', '0');
+        const pick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          markFlaw(id);
+        };
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') pick(e);
+        });
+      });
+    } catch {
+      const fb = $('#loi-fallback');
+      fb.hidden = false;
+      fb.innerHTML = [1, 2, 3, 4, 5, 6, 7].map((id) =>
+        `<button type="button" data-pick="${id}">${UX.t('Inspect flaw', 'Kiểm lỗi')} #${id}</button>`
+      ).join('');
+      fb.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => markFlaw(Number(b.dataset.pick)));
+      });
+    }
+  }
+
+  xauFrame.addEventListener('load', bindXauFrame);
+
+  $('#btn-goi-y').addEventListener('click', () => {
+    const next = [1, 2, 3, 4, 5, 6, 7].find((id) => !found.has(id));
+    if (!next) return;
+    if (xauDoc) {
+      const el = xauDoc.querySelector(`[data-loi="${next}"]`);
+      if (el) {
+        el.style.outline = '3px dashed #a33b1f';
+        el.style.outlineOffset = '3px';
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  });
+
+  $('#btn-loi-reset').addEventListener('click', () => {
+    found.clear();
+    if (xauDoc) {
+      xauDoc.querySelectorAll('[data-loi]').forEach((el) => {
+        el.style.outline = '';
+        el.style.outlineOffset = '';
+      });
+    }
+    renderFlaws();
+  });
+
+  /* ==================== SECTION 3: SANDBOXED GRADER + OVERLAY ==================== */
+  const codeInput = $('#code-input');
+  const chamFrame = $('#cham-frame');
+  const overlayUser = $('#overlay-user');
+  const rOpacity = $('#r-opacity');
+  let gradeTimer = 0;
+
+  rOpacity.addEventListener('input', () => {
+    const v = Number(rOpacity.value);
+    overlayUser.style.opacity = String(v / 100);
+    $('#v-opacity').textContent = v + ' %';
+  });
+
+  function buildProbeBefore() {
+    return `<script>
+(function(){
+  var P = window.__ttgProbe = {
+    drawImage: 0,
+    radialGrad: 0,
+    lineTo: 0,
+    perfCalls: 0,
+    frames: 0,
+    stallMs: 0,
+    stallFrames: 0,
+    visListen: false,
+    reducedChecked: false,
+    initialPainted: false
+  };
+  var origPerf = performance.now.bind(performance);
+  P.rawNow = origPerf;
+  performance.now = function(){ P.perfCalls++; return origPerf(); };
+  var origAdd = Document.prototype.addEventListener;
+  Document.prototype.addEventListener = function(type){
+    if (type === 'visibilitychange') P.visListen = true;
+    return origAdd.apply(this, arguments);
+  };
+  var origMM = window.matchMedia.bind(window);
+  window.matchMedia = function(q){
+    if (String(q).indexOf('prefers-reduced-motion') !== -1) P.reducedChecked = true;
+    var res = origMM(q);
+    if (String(q).indexOf('prefers-reduced-motion') !== -1) {
+      return { matches: false, media: q, addEventListener: function(){}, removeEventListener: function(){} };
+    }
+    return res;
+  };
+  var proto = CanvasRenderingContext2D.prototype;
+  var origDI = proto.drawImage;
+  proto.drawImage = function(){ P.drawImage++; return origDI.apply(this, arguments); };
+  var origRG = proto.createRadialGradient;
+  proto.createRadialGradient = function(){ P.radialGrad++; return origRG.apply(this, arguments); };
+  var origLT = proto.lineTo;
+  proto.lineTo = function(){ P.lineTo++; return origLT.apply(this, arguments); };
+  var origFR = proto.fillRect;
+  proto.fillRect = function(x, y, w, h){
+    if (P.stallMs > 0 && w >= 200 && h >= 150) {
+      var until = origPerf() + P.stallMs;
+      while (origPerf() < until) {}
+      P.stallFrames++;
+    }
+    return origFR.apply(this, arguments);
+  };
+  var origCR = proto.clearRect;
+  proto.clearRect = function(x, y, w, h){
+    if (P.stallMs > 0 && w >= 200 && h >= 150) {
+      var until = origPerf() + P.stallMs;
+      while (origPerf() < until) {}
+      P.stallFrames++;
+    }
+    return origCR.apply(this, arguments);
+  };
+})();
+<` + `/script>`;
+  }
+
+  function buildProbeAfter(srcLen, rawSrc) {
+    const hasReducedCss = /prefers-reduced-motion/.test(rawSrc);
+    const hasFocusVisible = /:focus-visible/.test(rawSrc);
+    const killsOutline = /button\s*\{[^}]*outline\s*:\s*(none|0)/.test(rawSrc);
+    return `<script>
+(function(){
+  function parseRgba(str){
+    var m = String(str).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?/);
+    return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : Number(m[4])] : [255, 255, 255, 1];
+  }
+  function parseColor(str){
+    var c = parseRgba(str);
+    return [c[0], c[1], c[2]];
+  }
+  function effectiveBg(el){
+    var cur = el;
+    while (cur && cur.nodeType === 1) {
+      var c = parseRgba(getComputedStyle(cur).backgroundColor);
+      if (c[3] > 0.1) return [c[0], c[1], c[2]];
+      cur = cur.parentElement;
+    }
+    return [255, 255, 255];
+  }
+  function findMutedText(h1, statCount){
+    var direct = document.querySelector('.head p') || document.querySelector('.stat span') || document.querySelector('header p');
+    if (direct) return direct;
+    if (statCount && statCount.parentElement) {
+      var kids = statCount.parentElement.children;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i] !== statCount && kids[i].textContent.trim().length > 0) return kids[i];
+      }
+    }
+    if (h1 && h1.parentElement) {
+      var p = h1.parentElement.querySelector('p');
+      if (p) return p;
+    }
+    return document.querySelector('p');
+  }
+  function benchAllPairs(n, rawNow){
+    var xs = new Float64Array(n), ys = new Float64Array(n);
+    var s = 76 >>> 0;
+    for (var i = 0; i < n; i++) {
+      s = (s + 0x6d2b79f5) >>> 0;
+      xs[i] = ((s >>> 0) / 4294967296) * 916;
+      s = (s + 0x6d2b79f5) >>> 0;
+      ys[i] = ((s >>> 0) / 4294967296) * 420;
+    }
+    var runs = [];
+    var acc = 0;
+    for (var r = 0; r < 3; r++) {
+      var t0 = rawNow();
+      for (var i = 0; i < n; i++) {
+        var ax = xs[i], ay = ys[i];
+        for (var j = i + 1; j < n; j++) {
+          var dx = xs[j] - ax;
+          var dy = ys[j] - ay;
+          var d2 = dx * dx + dy * dy;
+          if (d2 <= 484 && d2 > 0) acc += Math.sqrt(d2);
+        }
+      }
+      runs.push(rawNow() - t0);
+    }
+    runs.sort(function(a, b){ return a - b; });
+    window.__ttgBenchAcc = acc;
+    return runs[1];
+  }
+  function lum(rgb){
+    var a = rgb.map(function(v){
+      var s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function contrast(c1, c2){
+    var l1 = lum(c1), l2 = lum(c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function parseCount(el){
+    if (!el) return 0;
+    var digits = String(el.textContent).replace(/[^\\d]/g, '');
+    return digits ? Number(digits) : 0;
+  }
+  function parseMs(el){
+    if (!el) return NaN;
+    var m = String(el.textContent).replace(',', '.').match(/\\d+(?:\\.\\d+)?/);
+    return m ? Number(m[0]) : NaN;
+  }
+  function canvasHasInk(c){
+    try {
+      var g = c.getContext('2d');
+      var d = g.getImageData(0, 0, Math.min(c.width, 160), Math.min(c.height, 120)).data;
+      var r0 = d[0], g0 = d[1], b0 = d[2];
+      for (var i = 4; i < d.length; i += 16) {
+        if (Math.abs(d[i] - r0) + Math.abs(d[i+1] - g0) + Math.abs(d[i+2] - b0) > 18) return true;
+      }
+      return false;
+    } catch (e) { return false; }
+  }
+
+  setTimeout(function(){
+    try {
+      var P = window.__ttgProbe;
+      var c = document.querySelector('#pond') || document.querySelector('canvas');
+      var rect = c ? c.getBoundingClientRect() : { width: 0, height: 0 };
+      P.initialPainted = c ? canvasHasInk(c) : false;
+
+      var h1 = document.querySelector('h1');
+      var statEl = document.querySelector('#stat-count');
+      var muted = findMutedText(h1, statEl);
+      var h1Contrast = h1 ? contrast(parseColor(getComputedStyle(h1).color), effectiveBg(h1)) : 0;
+      var mutedContrast = muted ? contrast(parseColor(getComputedStyle(muted).color), effectiveBg(muted)) : 0;
+      var btns = Array.prototype.slice.call(document.querySelectorAll('button'));
+      var minBtnH = btns.length ? Math.min.apply(null, btns.map(function(b){ return Math.round(b.getBoundingClientRect().height); })) : 0;
+      var overflowX = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+
+      var countStart = parseCount(statEl);
+      var simStart = parseMs(document.querySelector('#stat-sim'));
+      var drawStart = parseMs(document.querySelector('#stat-draw'));
+
+      /* Phase 1: run animated frames normally */
+      var startDI = P.drawImage, startRG = P.radialGrad, startLT = P.lineTo;
+      var toggle = document.querySelector('#btn-toggle') || btns[0];
+      if (toggle) toggle.click();
+
+      setTimeout(function(){
+        var phase1DI = P.drawImage - startDI;
+        var phase1RG = P.radialGrad - startRG;
+        var phase1LT = P.lineTo - startLT;
+        var simPhase1 = parseMs(document.querySelector('#stat-sim'));
+        var drawPhase1 = parseMs(document.querySelector('#stat-draw'));
+        var meter = document.querySelector('#meter-fill');
+        var meterW = meter ? meter.getBoundingClientRect().width : 0;
+        var benchN = Math.max(1000, Math.min(3000, countStart || 2000));
+        var naiveMs = benchAllPairs(benchN, P.rawNow);
+
+        /* Phase 2: inject 22ms stall into full-canvas clear/fill to trigger adaptive budget */
+        P.stallMs = 22;
+        setTimeout(function(){
+          P.stallMs = 0;
+          if (toggle) toggle.click();
+          var countAfter = parseCount(statEl);
+          var canvasWidth960 = c ? c.width : 0;
+          var ratioCanvas = (c && c.height) ? (c.width / c.height) : 0;
+          var ratioBox = rect.height ? (rect.width / rect.height) : 0;
+          var aspectErr = ratioBox ? Math.abs(ratioCanvas - ratioBox) / ratioBox : 1;
+
+          var sent = false;
+          function sendFinal(overflow390){
+            if (sent) return;
+            sent = true;
+            parent.postMessage({
+              type: 'ttg-grade-7-6',
+              canvasWidth: canvasWidth960,
+              boxWidth: Math.round(rect.width),
+              aspectErr: aspectErr,
+              perfCalls: P.perfCalls,
+              simMs: isNaN(simPhase1) ? simStart : simPhase1,
+              drawMs: isNaN(drawPhase1) ? drawStart : drawPhase1,
+              naiveMs: naiveMs,
+              benchN: benchN,
+              phase1DI: phase1DI,
+              phase1RG: phase1RG,
+              phase1LT: phase1LT,
+              countStart: countStart,
+              countAfter: countAfter,
+              meterW: Math.round(meterW),
+              initialPainted: P.initialPainted,
+              minBtnH: minBtnH,
+              visListen: P.visListen,
+              reducedSupport: P.reducedChecked || ${hasReducedCss},
+              overflowX: overflowX,
+              overflow390: overflow390,
+              h1Contrast: h1Contrast,
+              mutedContrast: mutedContrast,
+              focusOk: ${hasFocusVisible} || !${killsOutline},
+              stallFrames: P.stallFrames
+            }, '*');
+          }
+
+          window.addEventListener('message', function(ev){
+            if (ev.data && ev.data.type === 'ttg-grade-7-6-measure-390') {
+              requestAnimationFrame(function(){
+                var ov390 = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                sendFinal(ov390);
+              });
+            }
+          });
+          parent.postMessage({ type: 'ttg-grade-7-6-resize-390' }, '*');
+          setTimeout(function(){ sendFinal(overflowX); }, 350);
+        }, 950);
+      }, 360);
+    } catch (err) {
+      parent.postMessage({ type: 'ttg-grade-7-6', error: String(err) }, '*');
+    }
+  }, 120);
+})();
+<` + `/script>`;
+  }
+
+  function injectProbe(html) {
+    const before = buildProbeBefore();
+    const after = buildProbeAfter(html.length, html);
+    let out = html;
+    if (/<head[^>]*>/i.test(out)) {
+      out = out.replace(/<head[^>]*>/i, (m) => m + '\n' + before);
+    } else {
+      out = before + '\n' + out;
+    }
+    if (/<\/body>/i.test(out)) {
+      out = out.replace(/<\/body>/i, after + '\n</body>');
+    } else {
+      out = out + '\n' + after;
+    }
+    return out;
+  }
+
+  function renderGradeResults(d) {
+    const summary = $('#grade-summary');
+    const list = $('#grade-list');
+    summary.hidden = false;
+
+    if (d.error) {
+      summary.className = 'ket hong';
+      summary.textContent = UX.t('Error running your code: ', 'Lỗi khi chạy mã của bạn: ') + d.error;
+      list.innerHTML = '';
+      return;
+    }
+
+    const checks = [
+      {
+        ok: d.boxWidth >= 200 && d.canvasWidth >= d.boxWidth * 0.95 && d.aspectErr <= 0.06,
+        en: '1. Sharp HiDPI canvas with matching aspect ratio',
+        vi: '1. Canvas nét theo mật độ màn hình và đúng tỉ lệ',
+        msgEn: `Measured bitmap ${d.canvasWidth} px vs box ${d.boxWidth} px (aspect error ${(d.aspectErr * 100).toFixed(1)}%). Need bitmap >= box width and error <= 6%. Fix in resizeCanvas().`,
+        msgVi: `Đo được bitmap ${fmtInt(d.canvasWidth)} px trên khung ${fmtInt(d.boxWidth)} px (lệch tỉ lệ ${fmtDec(d.aspectErr * 100)} %). Cần bitmap >= bề rộng khung và lệch <= 6 %. Sửa ở resizeCanvas().`,
+      },
+      {
+        ok: d.perfCalls >= 4 && !isNaN(d.simMs) && !isNaN(d.drawMs),
+        en: '2. Measure math and drawing separately with performance.now()',
+        vi: '2. Đo riêng thời gian tính và vẽ bằng performance.now()',
+        msgEn: `Measured performance.now() calls: ${d.perfCalls}, math ${isNaN(d.simMs) ? 'missing' : d.simMs.toFixed(1) + ' ms'}, draw ${isNaN(d.drawMs) ? 'missing' : d.drawMs.toFixed(1) + ' ms'}. Need both readouts updated in #stat-sim and #stat-draw (Step 1).`,
+        msgVi: `Đo được ${fmtInt(d.perfCalls)} lần gọi performance.now(), Tính ${isNaN(d.simMs) ? 'thiếu' : fmtDec(d.simMs) + ' ms'}, Vẽ ${isNaN(d.drawMs) ? 'thiếu' : fmtDec(d.drawMs) + ' ms'}. Cần cập nhật đủ cả hai ở #stat-sim và #stat-draw (Bước 1).`,
+      },
+      {
+        ok: d.phase1DI >= 800 && d.phase1RG <= 8,
+        en: '3. Pre-render sprite once and stamp with drawImage()',
+        vi: '3. Vẽ sẵn mẫu hạt một lần rồi dán bằng drawImage()',
+        msgEn: `During animation: ${fmtInt(d.phase1DI)} drawImage calls and ${fmtInt(d.phase1RG)} createRadialGradient calls. Need >= 800 drawImage stamps and <= 8 gradients during frames (Step 2).`,
+        msgVi: `Trong lúc chạy: ${fmtInt(d.phase1DI)} lệnh drawImage và ${fmtInt(d.phase1RG)} lệnh createRadialGradient. Cần >= 800 lần dán và <= 8 lần tạo gradient trong vòng lặp (Bước 2).`,
+      },
+      {
+        ok: d.phase1LT >= 200 && !isNaN(d.simMs) && d.simMs < 14 && (d.naiveMs > 0 ? d.simMs < d.naiveMs * 0.55 : true),
+        en: '4. Spatial grid finds neighbors and draws threads fast',
+        vi: '4. Chia ô tìm hàng xóm và vẽ sợi nối nhanh',
+        msgEn: `Measured ${fmtInt(d.phase1LT)} thread segments, math ${isNaN(d.simMs) ? '—' : d.simMs.toFixed(1)} ms vs all-pairs baseline ${d.naiveMs ? d.naiveMs.toFixed(1) : '—'} ms on this machine (${fmtInt(d.benchN || 2000)} particles). Need >= 200 segments, math < 14 ms, and clearly below 55% of all-pairs scan (Step 3).`,
+        msgVi: `Đo được ${fmtInt(d.phase1LT)} đoạn sợi nối, phần tính ${isNaN(d.simMs) ? '—' : fmtDec(d.simMs)} ms so với mốc quét mọi cặp ${d.naiveMs ? fmtDec(d.naiveMs) : '—'} ms trên máy này (${fmtInt(d.benchN || 2000)} hạt). Cần >= 200 đoạn sợi, tính dưới 14 ms và thấp hơn 55 % mốc quét mọi cặp (Bước 3).`,
+      },
+      {
+        ok: d.countStart >= 1000 && d.countAfter > 0 && d.countAfter < d.countStart && d.meterW > 0,
+        en: '5. Automatically trim particle count under load',
+        vi: '5. Tự giảm số hạt khi khung hình bị chậm',
+        msgEn: `Start count ${fmtInt(d.countStart)}, count after synthetic load ${fmtInt(d.countAfter)}, budget bar ${d.meterW} px. Need count to drop below start and #meter-fill > 0 px (Step 4).`,
+        msgVi: `Ban đầu ${fmtInt(d.countStart)} hạt, sau pha giả lập tải nặng còn ${fmtInt(d.countAfter)} hạt, thanh tải rộng ${d.meterW} px. Cần số hạt giảm thấp hơn ban đầu và #meter-fill > 0 px (Bước 4).`,
+      },
+      {
+        ok: d.initialPainted && d.minBtnH >= 44 && d.visListen && d.reducedSupport,
+        en: '6. Opening frame painted, 44 px buttons, visibility pause, reduced motion',
+        vi: '6. Khung mở đầu có hình, nút >= 44 px, dừng khi ẩn tab và tôn trọng giảm chuyển động',
+        msgEn: `Opening frame painted: ${d.initialPainted}, min button height ${d.minBtnH} px (need >= 44 px), visibilitychange: ${d.visListen}, prefers-reduced-motion: ${d.reducedSupport}.`,
+        msgVi: `Khung đầu có hình: ${d.initialPainted ? 'có' : 'chưa'}, nút thấp nhất ${d.minBtnH} px (cần >= 44 px), lắng nghe visibilitychange: ${d.visListen ? 'có' : 'chưa'}, prefers-reduced-motion: ${d.reducedSupport ? 'có' : 'chưa'}.`,
+      },
+      {
+        ok: d.overflowX <= 1 && (d.overflow390 ?? 0) <= 1 && d.h1Contrast >= 4.5 && d.mutedContrast >= 4.5 && d.focusOk,
+        en: '7. AA text contrast, visible focus, no overflow at 960 px or 390 px',
+        vi: '7. Tương phản chữ đạt AA, có vòng tiêu điểm, không tràn ở 960 px và 390 px',
+        msgEn: `Title contrast ${d.h1Contrast.toFixed(2)}:1, muted text ${d.mutedContrast.toFixed(2)}:1 (both need >= 4.5:1), focus ring ok: ${d.focusOk}, overflow ${d.overflowX} px at 960 px and ${d.overflow390 ?? 0} px at 390 px.`,
+        msgVi: `Tương phản tiêu đề ${fmtDec(d.h1Contrast, 2)} lần, chữ phụ ${fmtDec(d.mutedContrast, 2)} lần (cả hai cần >= 4,5 lần), vòng tiêu điểm: ${d.focusOk ? 'đạt' : 'thiếu'}, tràn ngang ${d.overflowX} px ở 960 px và ${d.overflow390 ?? 0} px ở 390 px.`,
+      },
+    ];
+
+    const passCount = checks.filter((c) => c.ok).length;
+    summary.className = passCount === checks.length ? 'ket' : 'ket hong';
+    summary.textContent = UX.t(
+      `Passed ${passCount} of ${checks.length} criteria.`,
+      `Đạt ${passCount} trên ${checks.length} tiêu chí.`
+    );
+
+    list.innerHTML = checks.map((c) => `
+      <li class="${c.ok ? '' : 'truot'}">
+        <strong>${c.ok ? '✓ ' : '✗ '}${UX.lang === 'vi' ? c.vi : c.en}</strong>
+        <div>${UX.lang === 'vi' ? c.msgVi : c.msgEn}</div>
+      </li>
+    `).join('');
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== chamFrame.contentWindow) return;
+    if (!e.data) return;
+    if (e.data.type === 'ttg-grade-7-6-resize-390') {
+      chamFrame.style.width = '390px';
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          if (chamFrame.contentWindow) {
+            chamFrame.contentWindow.postMessage({ type: 'ttg-grade-7-6-measure-390' }, '*');
+          }
+        }, 40);
+      });
+      return;
+    }
+    if (e.data.type !== 'ttg-grade-7-6') return;
+    clearTimeout(gradeTimer);
+    chamFrame.style.width = '960px';
+    renderGradeResults(e.data);
+  });
+
+  function runGrader() {
+    const code = codeInput.value.trim();
+    if (!code) return;
+    clearTimeout(gradeTimer);
+    chamFrame.style.width = '960px';
+    const summary = $('#grade-summary');
+    summary.hidden = false;
+    summary.className = 'ket luu-y';
+    summary.textContent = UX.t('Running inside isolated sandbox (about 1.5 s)…', 'Đang chạy thử trong hộp cát tách biệt (chừng 1,5 giây)…');
+    $('#grade-list').innerHTML = '';
+
+    overlayUser.srcdoc = code;
+    chamFrame.srcdoc = injectProbe(code);
+
+    gradeTimer = setTimeout(() => {
+      chamFrame.style.width = '960px';
+      chamFrame.srcdoc = '';
+      summary.className = 'ket hong';
+      summary.textContent = UX.t(
+        'Timed out after 5.5 seconds. Check for an infinite loop or a syntax error preventing scripts from finishing.',
+        'Hết giờ sau 5,5 giây. Hãy kiểm tra xem có vòng lặp treo hay lỗi cú pháp làm mã không chạy xong không.'
+      );
+    }, 5500);
+  }
+
+  $('#btn-grade').addEventListener('click', runGrader);
+  $('#btn-clear').addEventListener('click', () => {
+    codeInput.value = '';
+    overlayUser.srcdoc = '';
+    chamFrame.srcdoc = '';
+    $('#grade-summary').hidden = true;
+    $('#grade-list').innerHTML = '';
+  });
+
+  async function loadSample(path) {
+    try {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(res.status);
+      codeInput.value = await res.text();
+      runGrader();
+    } catch {
+      const summary = $('#grade-summary');
+      summary.hidden = false;
+      summary.className = 'ket luu-y';
+      summary.textContent = UX.t(
+        `Could not fetch ${path} directly. Open it in a tab and copy-paste its source here.`,
+        `Không nạp tự động được ${path}. Hãy mở tệp đó rồi sao chép mã dán vào ô trên.`
+      );
+    }
+  }
+
+  $('#btn-load-sol').addEventListener('click', () => loadSample('ttg-7-6-nghin-hat/loi-giai.html'));
+  $('#btn-load-bad').addEventListener('click', () => loadSample('ttg-7-6-nghin-hat/xau.html'));
+
+  UX.khiDoiTieng(() => {
+    updateSidebar();
+    updateMetrics(simMs + drawMs);
+    renderFlaws();
+  });
+
+  resizeSim();
+  rebuildSprites();
+  updateSidebar();
+  replaySim();
+})();
+</script>
+</body>
+</html>

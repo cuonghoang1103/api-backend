@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.2 — Thị sai: Mô phỏng &amp; Tự chấm</title>
+<meta name="tieu-de-en" content="9.2 — Parallax: Interactive Lab &amp; Grader">
+<meta name="tieu-de-vi" content="9.2 — Thị sai: Mô phỏng &amp; Tự chấm">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  :root {
+    --sky-top: #dce8e4;
+    --sky-mid: #ebe8de;
+    --sky-low: #f4ead9;
+    --sun-halo: #f6e1bd;
+    --sun-core: #f8d294;
+    --cloud: #fbf8f1;
+    --far-1: #b9ccc6;
+    --far-2: #98b4ac;
+    --mid-1: #5c8376;
+    --mid-2: #41675b;
+    --cabin: #2d443d;
+    --cabin-roof: #21342f;
+    --window-glow: #f5cc7e;
+    --near-1: #1f3931;
+    --near-2: #142721;
+    --cap-ink: #182923;
+    --cap-sub: #394e47;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sky-top: #111b22;
+      --sky-mid: #17242d;
+      --sky-low: #21323c;
+      --sun-halo: #263945;
+      --sun-core: #e7e1cf;
+      --cloud: #20313b;
+      --far-1: #283f47;
+      --far-2: #1f343b;
+      --mid-1: #192d32;
+      --mid-2: #132327;
+      --cabin: #0e1a1d;
+      --cabin-roof: #0a1316;
+      --window-glow: #f4c66c;
+      --near-1: #0b1518;
+      --near-2: #070e10;
+      --cap-ink: #edf4f1;
+      --cap-sub: #b8c9c2;
+    }
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    text-decoration: none;
+    font-weight: 550;
+  }
+
+  .btn-link:hover { border-color: var(--nhan); }
+  .btn-link.chinh { background: var(--nhan); border-color: var(--nhan); color: var(--mat); font-weight: 600; }
+
+  .sim-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .sim-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .demo-stage {
+    position: relative;
+    height: clamp(280px, 44vw, 390px);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--ke);
+    background: var(--ma);
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .demo-layer {
+    display: block;
+    position: absolute;
+    inset: calc(var(--bleed, 40px) * -1);
+    width: calc(100% + var(--bleed, 40px) * 2);
+    height: calc(100% + var(--bleed, 40px) * 2);
+    pointer-events: none;
+    transform: translate3d(
+      calc(var(--px, 0) * var(--depth) * var(--amp-x, -24px)),
+      calc((var(--py, 0) * var(--amp-py, -12px) + var(--sy, 0) * var(--amp-sy, -28px)) * var(--depth)),
+      0
+    );
+  }
+
+  .demo-cap {
+    position: absolute;
+    left: clamp(16px, 3vw, 32px);
+    top: clamp(16px, 3vw, 28px);
+    z-index: 3;
+    max-width: 24ch;
+    pointer-events: none;
+    transform: translate3d(
+      calc(var(--px, 0) * var(--depth) * var(--amp-x, -24px)),
+      calc((var(--py, 0) * var(--amp-py, -12px) + var(--sy, 0) * var(--amp-sy, -28px)) * var(--depth)),
+      0
+    );
+  }
+
+  .demo-cap strong {
+    display: block;
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.15;
+    color: var(--cap-ink);
+  }
+
+  .demo-cap span {
+    display: block;
+    font-size: 14px;
+    color: var(--cap-sub);
+    margin-top: 4px;
+  }
+
+  .demo-stage[data-reduced="true"] .demo-layer,
+  .demo-stage[data-reduced="true"] .demo-cap {
+    transform: none;
+  }
+
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: var(--s3) var(--s4);
+    margin: var(--s4) 0;
+  }
+
+  .ctrl-grid label {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .ctrl-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    align-items: baseline;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s3);
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+
+  .diff-list {
+    margin: var(--s2) 0 0;
+    padding-left: 20px;
+    font-size: var(--c1);
+  }
+
+  /* Spot the 7 errors */
+  .xau-wrap {
+    margin: var(--s3) 0;
+  }
+
+  [data-xau] .xau-stage {
+    position: relative;
+    height: clamp(290px, 46vw, 390px);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #c9bfae;
+    background: #efe5d4;
+    cursor: pointer;
+  }
+
+  [data-xau] .xau-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  [data-xau] .xau-layer path,
+  [data-xau] .xau-layer circle,
+  [data-xau] .xau-layer rect,
+  [data-xau] .xau-layer polygon {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  [data-xau] .xau-sky  { left: 68px; top: 44px; z-index: 1; }
+  [data-xau] .xau-far  { left: 54px; top: 34px; z-index: 2; }
+  [data-xau] .xau-mid  { left: 32px; top: 22px; z-index: 3; }
+  [data-xau] .xau-near { left: 8px;  top: 5px;  z-index: 4; }
+
+  [data-xau] .xau-cap {
+    position: absolute;
+    left: 118px;
+    top: 58px;
+    z-index: 8;
+    background: #7d8e87;
+    color: #b7c4be;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #63736d;
+  }
+
+  [data-xau] .xau-cap strong { display: block; font-size: 24px; line-height: 1.1; }
+  [data-xau] .xau-cap span { display: block; font-size: 13px; }
+
+  [data-xau] .xau-bar {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #e9e4d9;
+    border: 1px solid #c6beb0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #5b5347;
+    cursor: pointer;
+  }
+
+  [data-xau] .hint-ring {
+    outline: 3px dashed var(--canh);
+    outline-offset: -3px;
+  }
+
+  [data-xau] .found-ring {
+    outline: 3px solid var(--nhan);
+    outline-offset: -3px;
+  }
+
+  .found-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .found-list li {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s2) var(--s3);
+    font-size: var(--c1);
+  }
+
+  /* Auto-grader & overlay */
+  textarea.code-box {
+    width: 100%;
+    min-height: 220px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    color: var(--chu);
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+
+  .grade-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grade-item {
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3);
+    font-size: var(--c1);
+    background: var(--nen);
+  }
+
+  .grade-item.pass { background: var(--nhan-nen); border-color: var(--nhan); }
+  .grade-item.fail { background: var(--canh-nen); border-color: var(--canh); }
+
+  .overlay-box {
+    position: relative;
+    height: 460px;
+    border: 1px solid var(--ke);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .overlay-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .hidden-runner {
+    position: fixed;
+    left: -2000px;
+    top: 0;
+    width: 960px;
+    height: 540px;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-9-2-thi-sai">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>9.2 — Parallax lab &amp; self-grader</span>
+    <span data-vi>9.2 — Thị sai: Kéo thử, tìm lỗi &amp; tự chấm</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust depth speeds, bleed margin, amplitude and easing live, spot seven real parallax mistakes, then grade your own HTML file inside a sandboxed runner.</span>
+    <span data-vi>Kéo thử tốc độ từng lớp, mép dư, biên độ và hệ số làm mượt ngay trên hình, tìm bảy lỗi thường gặp, rồi dán tệp của bạn để chấm tự động trong hộp cát.</span>
+  </p>
+
+  <nav class="nav-tabs" aria-label="Sections">
+    <a class="btn-link chinh" href="#sec-play"><span data-en>1. Play with values</span><span data-vi>1. Kéo thử</span></a>
+    <a class="btn-link" href="#sec-bugs"><span data-en>2. Spot 7 errors</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a class="btn-link" href="#sec-grade"><span data-en>3. Grade &amp; overlay</span><span data-vi>3. Tự chấm &amp; chồng hình</span></a>
+  </nav>
+
+  <!-- SECTION 1: PLAYGROUND -->
+  <section class="san" id="sec-play">
+    <h2>
+      <span data-en>1. Play with parallax parameters</span>
+      <span data-vi>1. Kéo thử các thông số thị sai</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Move your pointer inside the scene or drag the sliders below. Try dropping bleed to 0 px or making sky depth larger than near depth to see why each rule matters.</span>
+      <span data-vi>Di con trỏ vào khung cảnh hoặc kéo các thanh bên dưới. Thử hạ mép dư về 0 px hoặc đẩy độ sâu lớp trời lớn hơn lớp gần để thấy ngay chỗ hỏng.</span>
+    </p>
+
+    <div class="sim-grid">
+      <div>
+        <div class="demo-stage" id="demo-stage" aria-label="Interactive parallax preview">
+          <svg class="demo-layer" id="d-sky" style="z-index:1" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="1200" height="560" fill="var(--sky-low)"/>
+            <rect width="1200" height="330" fill="var(--sky-mid)"/>
+            <rect width="1200" height="170" fill="var(--sky-top)"/>
+            <circle cx="910" cy="148" r="74" fill="var(--sun-halo)"/>
+            <circle cx="910" cy="148" r="44" fill="var(--sun-core)"/>
+            <path d="M510 156c26 0 42-16 74-16 28 0 46 11 72 11 22 0 38-8 58-8 24 0 42 13 62 13v16H510z" fill="var(--cloud)" opacity="0.72"/>
+          </svg>
+          <svg class="demo-layer" id="d-far" style="z-index:2" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-40 360 C110 280, 230 236, 370 278 C490 314, 590 218, 740 242 C885 266, 1020 202, 1240 264 L1240 580 L-40 580 Z" fill="var(--far-1)"/>
+            <path d="M-40 398 C150 316, 300 286, 460 326 C610 364, 735 280, 890 302 C1025 322, 1125 278, 1240 318 L1240 580 L-40 580 Z" fill="var(--far-2)"/>
+          </svg>
+          <div class="demo-cap" id="d-cap">
+            <strong>Đồi Gió Lặng</strong>
+            <span>Sương sớm tan chậm qua ba lớp thông xanh.</span>
+          </div>
+          <svg class="demo-layer" id="d-mid" style="z-index:4" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-40 430 C160 368, 340 356, 520 396 C690 434, 835 332, 1020 358 C1110 370, 1180 392, 1240 408 L1240 580 L-40 580 Z" fill="var(--mid-1)"/>
+            <g transform="translate(886 312)">
+              <rect x="64" y="2" width="8" height="22" fill="var(--cabin-roof)"/>
+              <polygon points="0,34 44,4 88,34" fill="var(--cabin-roof)"/>
+              <rect x="10" y="34" width="68" height="44" fill="var(--cabin)"/>
+              <rect x="24" y="46" width="14" height="14" rx="1.5" fill="var(--window-glow)"/>
+            </g>
+            <path d="M-40 468 C190 414, 390 418, 610 456 C800 488, 975 404, 1240 440 L1240 580 L-40 580 Z" fill="var(--mid-2)"/>
+          </svg>
+          <svg class="demo-layer" id="d-near" style="z-index:5" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-40 502 C180 456, 360 472, 575 504 C790 536, 990 462, 1240 492 L1240 600 L-40 600 Z" fill="var(--near-1)"/>
+            <g fill="var(--near-1)">
+              <path d="M36 520 L74 344 L112 520 Z"/>
+              <path d="M88 530 L132 310 L176 530 Z"/>
+              <path d="M1018 526 L1056 356 L1094 526 Z"/>
+              <path d="M1080 520 L1128 296 L1176 520 Z"/>
+            </g>
+            <path d="M-40 530 C240 496, 470 522, 740 534 C950 544, 1090 504, 1240 518 L1240 600 L-40 600 Z" fill="var(--near-2)"/>
+          </svg>
+        </div>
+
+        <div class="ctrl-grid">
+          <label>
+            <span class="ctrl-top"><span><span data-en>Scroll (--sy)</span><span data-vi>Cuộn trang (--sy)</span></span><span class="so" id="v-sy">-0,21</span></span>
+            <input id="r-sy" type="range" min="-1" max="1" step="0.01" value="-0.21">
+          </label>
+          <label>
+            <span class="ctrl-top"><span><span data-en>Pointer X (--px)</span><span data-vi>Con trỏ ngang (--px)</span></span><span class="so" id="v-px">0,65</span></span>
+            <input id="r-px" type="range" min="-1" max="1" step="0.01" value="0.65">
+          </label>
+          <label>
+            <span class="ctrl-top"><span><span data-en>Horizontal max (px)</span><span data-vi>Biên độ ngang (px)</span></span><span class="so" id="v-ampx">24</span></span>
+            <input id="r-ampx" type="range" min="0" max="80" step="2" value="24">
+          </label>
+          <label>
+            <span class="ctrl-top"><span><span data-en>Scroll max (px)</span><span data-vi>Biên độ cuộn (px)</span></span><span class="so" id="v-ampsy">28</span></span>
+            <input id="r-ampsy" type="range" min="0" max="80" step="2" value="28">
+          </label>
+          <label>
+            <span class="ctrl-top"><span><span data-en>Near depth</span><span data-vi>Độ sâu lớp gần</span></span><span class="so" id="v-near">0,85</span></span>
+            <input id="r-near" type="range" min="0.10" max="1.20" step="0.05" value="0.85">
+          </label>
+          <label>
+            <span class="ctrl-top"><span><span data-en>Sky depth</span><span data-vi>Độ sâu lớp trời</span></span><span class="so" id="v-sky">0,08</span></span>
+            <input id="r-sky" type="range" min="0.00" max="0.90" step="0.02" value="0.08">
+          </label>
+          <label>
+            <span class="ctrl-top"><span><span data-en>Bleed (inset px)</span><span data-vi>Mép dư (px)</span></span><span class="so" id="v-bleed">40</span></span>
+            <input id="r-bleed" type="range" min="0" max="56" step="2" value="40">
+          </label>
+          <label>
+            <span class="ctrl-top"><span><span data-en>Easing (ease)</span><span data-vi>Độ mượt (ease)</span></span><span class="so" id="v-ease">0,08</span></span>
+            <input id="r-ease" type="range" min="0.02" max="1.00" step="0.02" value="0.08">
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-sweep" type="button" class="chinh"><span data-en>Play gentle sweep</span><span data-vi>Chạy nhịp lướt thử</span></button>
+          <button id="btn-reduce" type="button" aria-pressed="false"><span data-en>Simulate reduced motion</span><span data-vi>Giả lập giảm chuyển động</span></button>
+          <button id="btn-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+        </div>
+      </div>
+
+      <div>
+        <div class="ket" id="sim-status" role="status" aria-live="polite"></div>
+
+        <div class="code-head">
+          <strong><span data-en>Live CSS &amp; JS values</span><span data-vi>Mã CSS &amp; JS đang đổi</span></strong>
+          <button id="btn-copy" type="button"><span data-en>Copy code</span><span data-vi>Chép mã</span></button>
+        </div>
+        <pre><code id="live-code"></code></pre>
+
+        <div class="ket luu-y" id="diff-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SPOT THE 7 ERRORS -->
+  <section class="san" id="sec-bugs">
+    <h2>
+      <span data-en>2. Spot the 7 errors on the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any part of the scene or bottom bar below that looks wrong. You can also open the standalone file: </span>
+      <span data-vi>Bấm trực tiếp vào chỗ thấy sai trên khung cảnh hoặc thanh phía dưới. Bạn cũng có thể mở riêng tệp xấu: </span>
+      <a href="ttg-9-2-thi-sai/xau.html" target="_blank" rel="noopener">ttg-9-2-thi-sai/xau.html</a>
+    </p>
+
+    <div class="btn-row">
+      <button id="btn-hint" type="button"><span data-en>Hint (outline next error)</span><span data-vi>Gợi ý (khoanh vùng lỗi)</span></button>
+      <button id="btn-reset-bugs" type="button"><span data-en>Reset search</span><span data-vi>Tìm lại từ đầu</span></button>
+      <span class="so" id="bug-count" style="align-self:center">0 / 7</span>
+    </div>
+
+    <div class="ket" id="bug-feedback" role="status" aria-live="polite"></div>
+
+    <div class="xau-wrap" data-xau>
+      <div class="xau-stage" id="xau-stage" data-loi="1" tabindex="0" role="button" aria-label="Khung sân khấu bị hở mép">
+        <svg class="xau-layer xau-sky" data-loi="2" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+          <rect width="1200" height="560" fill="var(--sky-low)"/>
+          <rect width="1200" height="330" fill="var(--sky-mid)"/>
+          <rect width="1200" height="170" fill="var(--sky-top)"/>
+          <circle cx="910" cy="148" r="74" fill="var(--sun-halo)"/>
+          <circle cx="910" cy="148" r="44" fill="var(--sun-core)"/>
+          <path d="M510 156c26 0 42-16 74-16 28 0 46 11 72 11 22 0 38-8 58-8 24 0 42 13 62 13v16H510z" fill="var(--cloud)" opacity="0.72"/>
+        </svg>
+        <svg class="xau-layer xau-far" data-loi="3" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+          <path d="M-40 360 C110 280, 230 236, 370 278 C490 314, 590 218, 740 242 C885 266, 1020 202, 1240 264 L1240 580 L-40 580 Z" fill="var(--far-1)"/>
+          <path d="M-40 398 C150 316, 300 286, 460 326 C610 364, 735 280, 890 302 C1025 322, 1125 278, 1240 318 L1240 580 L-40 580 Z" fill="var(--far-2)"/>
+        </svg>
+        <svg class="xau-layer xau-mid" data-loi="4" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+          <path d="M-40 430 C160 368, 340 356, 520 396 C690 434, 835 332, 1020 358 C1110 370, 1180 392, 1240 408 L1240 580 L-40 580 Z" fill="var(--mid-1)"/>
+          <g transform="translate(886 312)">
+            <rect x="64" y="2" width="8" height="22" fill="var(--cabin-roof)"/>
+            <polygon points="0,34 44,4 88,34" fill="var(--cabin-roof)"/>
+            <rect x="10" y="34" width="68" height="44" fill="var(--cabin)"/>
+            <rect x="24" y="46" width="14" height="14" rx="1.5" fill="var(--window-glow)"/>
+          </g>
+          <path d="M-40 468 C190 414, 390 418, 610 456 C800 488, 975 404, 1240 440 L1240 580 L-40 580 Z" fill="var(--mid-2)"/>
+        </svg>
+        <div class="xau-cap" data-loi="5" tabindex="0" role="button" aria-label="Hộp tiêu đề nổi lệch">
+          <strong>Đồi Gió Lặng</strong>
+          <span>Sương sớm tan chậm qua ba lớp thông xanh.</span>
+        </div>
+        <svg class="xau-layer xau-near" data-loi="6" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+          <path d="M-40 502 C180 456, 360 472, 575 504 C790 536, 990 462, 1240 492 L1240 600 L-40 600 Z" fill="var(--near-1)"/>
+          <g fill="var(--near-1)">
+            <path d="M36 520 L74 344 L112 520 Z"/>
+            <path d="M88 530 L132 310 L176 530 Z"/>
+            <path d="M1018 526 L1056 356 L1094 526 Z"/>
+            <path d="M1080 520 L1128 296 L1176 520 Z"/>
+          </g>
+          <path d="M-40 530 C240 496, 470 522, 740 534 C950 544, 1090 504, 1240 518 L1240 600 L-40 600 Z" fill="var(--near-2)"/>
+        </svg>
+      </div>
+      <div class="xau-bar" data-loi="7" tabindex="0" role="button" aria-label="Thanh không cho giảm chuyển động">
+        Hiệu ứng chuyển động đang chạy hết cỡ ở mọi thiết bị và không có nút dừng.
+      </div>
+    </div>
+
+    <ul class="found-list" id="found-list"></ul>
+  </section>
+
+  <!-- SECTION 3: AUTO-GRADER & OVERLAY -->
+  <section class="san" id="sec-grade">
+    <h2>
+      <span data-en>3. Grade your code &amp; overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn &amp; chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. Your code runs inside a sandboxed iframe (allow-scripts only, 3.5 s timeout) that measures layout, bleed, depth order, scroll response, pointer easing and reduced-motion support.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn vào ô dưới đây. Mã chạy trong hộp cát (chỉ allow-scripts, giới hạn 3,5 giây) để đo thật khung xếp lớp, mép dư, thứ tự độ sâu, nhịp cuộn, làm mượt con trỏ và giảm chuyển động.</span>
+    </p>
+
+    <div class="btn-row">
+      <button id="btn-grade" type="button" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button id="btn-paste-good" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button id="btn-paste-bad" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+      <a class="btn-link" href="ttg-9-2-thi-sai/mau.html" target="_blank" rel="noopener"><span data-en>Open model</span><span data-vi>Mở trang mẫu</span></a>
+      <a class="btn-link" href="ttg-9-2-thi-sai/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution</span><span data-vi>Mở lời giải</span></a>
+    </div>
+
+    <textarea id="code-input" class="code-box" spellcheck="false" aria-label="HTML code to grade"></textarea>
+
+    <div class="ket" id="grade-summary" role="status" aria-live="polite"></div>
+    <ul class="grade-list" id="grade-list"></ul>
+
+    <h3>
+      <span data-en>Visual overlay: your page over the model</span>
+      <span data-vi>Chồng hình: bản của bạn đặt lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="min-width:220px">
+        <span class="ctrl-top"><span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span></span><span class="so" id="v-ov">50%</span></span>
+        <input id="r-ov" type="range" min="0" max="100" step="1" value="50">
+      </label>
+    </div>
+    <div class="overlay-box">
+      <iframe id="ov-model" src="ttg-9-2-thi-sai/mau.html" title="Model reference"></iframe>
+      <iframe id="ov-user" sandbox="allow-scripts" title="Your submission overlay" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+
+  <iframe id="grade-runner" class="hidden-runner" sandbox="allow-scripts" title="Sandboxed grader"></iframe>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+  const fmt = (n, d = 2) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => String(Math.round(n));
+
+  /* ---------- SECTION 1: PLAYGROUND ---------- */
+  const MODEL = { sy: -0.21, px: 0.65, ampx: 24, ampsy: 28, near: 0.85, sky: 0.08, bleed: 40, ease: 0.08 };
+  const sim = { ...MODEL, py: -0.35, curPx: MODEL.px, curPy: -0.35, curSy: MODEL.sy, reduced: false, raf: 0, sweepRaf: 0 };
+
+  const demoStage = $('#demo-stage');
+  const dSky = $('#d-sky'), dFar = $('#d-far'), dCap = $('#d-cap'), dMid = $('#d-mid'), dNear = $('#d-near');
+  const inp = {
+    sy: $('#r-sy'), px: $('#r-px'), ampx: $('#r-ampx'), ampsy: $('#r-ampsy'),
+    near: $('#r-near'), sky: $('#r-sky'), bleed: $('#r-bleed'), ease: $('#r-ease')
+  };
+
+  function paintDemo() {
+    demoStage.dataset.reduced = String(sim.reduced);
+    demoStage.style.setProperty('--bleed', sim.bleed + 'px');
+    demoStage.style.setProperty('--amp-x', (-sim.ampx) + 'px');
+    demoStage.style.setProperty('--amp-py', (-Math.round(sim.ampx * 0.5)) + 'px');
+    demoStage.style.setProperty('--amp-sy', (-sim.ampsy) + 'px');
+    demoStage.style.setProperty('--px', sim.curPx.toFixed(4));
+    demoStage.style.setProperty('--py', sim.curPy.toFixed(4));
+    demoStage.style.setProperty('--sy', sim.curSy.toFixed(4));
+
+    const farD = sim.sky + (sim.near - sim.sky) * 0.21;
+    const capD = sim.sky + (sim.near - sim.sky) * 0.36;
+    const midD = sim.sky + (sim.near - sim.sky) * 0.55;
+    dSky.style.setProperty('--depth', sim.sky.toFixed(2));
+    dFar.style.setProperty('--depth', farD.toFixed(2));
+    dCap.style.setProperty('--depth', capD.toFixed(2));
+    dMid.style.setProperty('--depth', midD.toFixed(2));
+    dNear.style.setProperty('--depth', sim.near.toFixed(2));
+  }
+
+  function tickDemo() {
+    sim.raf = 0;
+    if (sim.reduced || document.hidden) return;
+    sim.curPx += (sim.px - sim.curPx) * sim.ease;
+    sim.curPy += (sim.py - sim.curPy) * sim.ease;
+    sim.curSy += (sim.sy - sim.curSy) * sim.ease;
+    paintDemo();
+    const gap = Math.abs(sim.px - sim.curPx) + Math.abs(sim.py - sim.curPy) + Math.abs(sim.sy - sim.curSy);
+    if (gap > 0.001) sim.raf = requestAnimationFrame(tickDemo);
+  }
+
+  function wakeDemo() {
+    if (sim.reduced) { paintDemo(); return; }
+    if (!sim.raf && !document.hidden) sim.raf = requestAnimationFrame(tickDemo);
+  }
+
+  function renderSimUI() {
+    $('#v-sy').textContent = fmt(sim.sy, 2);
+    $('#v-px').textContent = fmt(sim.px, 2);
+    $('#v-ampx').textContent = fmtInt(sim.ampx) + ' px';
+    $('#v-ampsy').textContent = fmtInt(sim.ampsy) + ' px';
+    $('#v-near').textContent = fmt(sim.near, 2);
+    $('#v-sky').textContent = fmt(sim.sky, 2);
+    $('#v-bleed').textContent = fmtInt(sim.bleed) + ' px';
+    $('#v-ease').textContent = fmt(sim.ease, 2);
+
+    const ampPy = Math.round(sim.ampx * 0.5);
+    const maxDepth = Math.max(sim.near, sim.sky);
+    const worstY = (ampPy + sim.ampsy) * maxDepth;
+    const worstX = sim.ampx * maxDepth;
+    const margin = sim.bleed - Math.max(worstX, worstY);
+    const inverted = sim.sky >= sim.near;
+    const dizzy = worstX > 36 || worstY > 48;
+
+    const status = $('#sim-status');
+    status.className = 'ket';
+    const notes = [];
+    if (sim.reduced) {
+      notes.push(t('Reduced motion is on: all layer transforms are frozen at 0.', 'Đang bật giảm chuyển động: mọi lớp đứng yên ở 0.'));
+    } else {
+      if (inverted) {
+        status.className = 'ket hong';
+        notes.push(t('Inverted depth: sky moves at least as fast as the foreground pines.', 'Ngược chiều sâu: nền trời đi nhanh bằng hoặc hơn lớp thông gần.'));
+      }
+      if (margin < 0) {
+        status.className = 'ket hong';
+        notes.push(t(
+          `Edge leak: worst shift is ${fmt(Math.max(worstX, worstY), 1)} px while bleed is only ${sim.bleed} px (short by ${fmt(-margin, 1)} px).`,
+          `Hở mép khung: mức dịch tối đa là ${fmt(Math.max(worstX, worstY), 1)} px trong khi mép dư chỉ có ${sim.bleed} px (thiếu ${fmt(-margin, 1)} px).`
+        ));
+      } else {
+        notes.push(t(
+          `Bleed safe: worst shift ${fmt(Math.max(worstX, worstY), 1)} px fits inside ${sim.bleed} px bleed (${fmt(margin, 1)} px spare).`,
+          `Mép dư an toàn: mức dịch cực đại ${fmt(Math.max(worstX, worstY), 1)} px nằm gọn trong ${sim.bleed} px (còn dư ${fmt(margin, 1)} px).`
+        ));
+      }
+      if (dizzy) {
+        if (status.className === 'ket') status.className = 'ket luu-y';
+        notes.push(t('Amplitude feels heavy and can trigger motion discomfort on wide screens.', 'Biên độ hơi mạnh, dễ gây chóng mặt khi nhìn lâu trên màn rộng.'));
+      }
+      if (sim.ease >= 0.8) {
+        if (status.className === 'ket') status.className = 'ket luu-y';
+        notes.push(t('Easing is near 1: pointer movements snap abruptly.', 'Hệ số làm mượt gần bằng 1: di chuột sẽ giật khựng ngay lập tức.'));
+      }
+    }
+    status.textContent = notes.join(' ');
+
+    $('#live-code').textContent =
+`.layer {
+  inset: -${sim.bleed}px;
+  width: calc(100% + ${sim.bleed * 2}px);
+  height: calc(100% + ${sim.bleed * 2}px);
+  transform: translate3d(
+    calc(var(--px, 0) * var(--depth) * -${sim.ampx}px),
+    calc((var(--py, 0) * -${ampPy}px + var(--sy, 0) * -${sim.ampsy}px) * var(--depth)),
+    0
+  );
+}
+.layer-sky  { --depth: ${sim.sky.toFixed(2)}; }
+.layer-near { --depth: ${sim.near.toFixed(2)}; }
+/* JS */ const ease = ${sim.ease.toFixed(2)};`;
+
+    const diffs = [];
+    const check = (k, labelEn, labelVi, d = 2, unit = '') => {
+      const delta = sim[k] - MODEL[k];
+      if (Math.abs(delta) > 0.004) {
+        const sign = delta > 0 ? '+' : '';
+        diffs.push(`${t(labelEn, labelVi)}: ${fmt(sim[k], d)}${unit} (${sign}${fmt(delta, d)}${unit})`);
+      }
+    };
+    check('ampx', 'Horizontal max', 'Biên độ ngang', 0, ' px');
+    check('ampsy', 'Scroll max', 'Biên độ cuộn', 0, ' px');
+    check('near', 'Near depth', 'Độ sâu lớp gần', 2);
+    check('sky', 'Sky depth', 'Độ sâu lớp trời', 2);
+    check('bleed', 'Bleed', 'Mép dư', 0, ' px');
+    check('ease', 'Easing', 'Độ mượt', 2);
+
+    const diffBox = $('#diff-box');
+    if (!diffs.length) {
+      diffBox.className = 'ket';
+      diffBox.textContent = t('All design values match the model.', 'Mọi thông số thiết kế đang khớp đúng với mẫu.');
+    } else {
+      diffBox.className = 'ket luu-y';
+      diffBox.innerHTML = `<strong>${t('Values differing from the model:', 'Các số đang lệch khỏi mẫu:')}</strong><ul class="diff-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+  }
+
+  for (const [k, el] of Object.entries(inp)) {
+    el.addEventListener('input', () => {
+      sim[k] = Number(el.value);
+      if (k === 'px' || k === 'sy') wakeDemo();
+      else paintDemo();
+      renderSimUI();
+    });
+  }
+
+  demoStage.addEventListener('pointermove', (e) => {
+    const r = demoStage.getBoundingClientRect();
+    sim.px = Math.min(1, Math.max(-1, ((e.clientX - r.left) / r.width) * 2 - 1));
+    sim.py = Math.min(1, Math.max(-1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    inp.px.value = sim.px.toFixed(2);
+    wakeDemo();
+    renderSimUI();
+  });
+
+  $('#btn-reset').addEventListener('click', () => {
+    cancelAnimationFrame(sim.sweepRaf);
+    Object.assign(sim, MODEL, { py: -0.35, curPx: MODEL.px, curPy: -0.35, curSy: MODEL.sy, reduced: false });
+    for (const [k, el] of Object.entries(inp)) el.value = String(MODEL[k]);
+    $('#btn-reduce').setAttribute('aria-pressed', 'false');
+    paintDemo();
+    renderSimUI();
+  });
+
+  $('#btn-reduce').addEventListener('click', () => {
+    sim.reduced = !sim.reduced;
+    $('#btn-reduce').setAttribute('aria-pressed', String(sim.reduced));
+    cancelAnimationFrame(sim.raf);
+    cancelAnimationFrame(sim.sweepRaf);
+    sim.raf = sim.sweepRaf = 0;
+    paintDemo();
+    renderSimUI();
+  });
+
+  $('#btn-sweep').addEventListener('click', () => {
+    if (sim.reduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cancelAnimationFrame(sim.sweepRaf);
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / 1600);
+      sim.px = Math.sin(p * Math.PI * 1.5 - Math.PI * 0.5) * 0.8;
+      sim.py = -0.35 * p;
+      inp.px.value = sim.px.toFixed(2);
+      wakeDemo();
+      renderSimUI();
+      if (p < 1 && !document.hidden && !sim.reduced) sim.sweepRaf = requestAnimationFrame(step);
+      else { sim.sweepRaf = 0; sim.px = MODEL.px; sim.py = -0.35; inp.px.value = String(MODEL.px); wakeDemo(); renderSimUI(); }
+    };
+    sim.sweepRaf = requestAnimationFrame(step);
+  });
+
+  $('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#live-code').textContent);
+      $('#btn-copy').textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { $('#btn-copy').textContent = t('Copy code', 'Chép mã'); }, 1400);
+    } catch {}
+  });
+
+  /* ---------- SECTION 2: SPOT THE 7 ERRORS ---------- */
+  const BUGS = {
+    1: {
+      en: ['Missing bleed margin (inset: 0)', 'Layers stop right at the frame border, so any shift tears open pale empty gaps.', 'Extend each layer outward with negative inset (e.g. inset: -40px) larger than the max shift.'],
+      vi: ['Thiếu mép dư che cạnh (inset: 0)', 'Các lớp cắt khít viền khung nên vừa dịch chuyển là lộ ngay dải nền trống ở cạnh trái và trên.', 'Mở rộng mỗi lớp ra ngoài khung bằng inset âm (ví dụ -40px) lớn hơn mức dịch cực đại.']
+    },
+    2: {
+      en: ['Reversed sky depth (--depth: 0.92)', 'The sky and sun whip past faster than the foreground pines, flipping the illusion of distance inside out.', 'Keep the farthest sky layer slowest (around 0.08) and increase depth toward the foreground.'] ,
+      vi: ['Ngược độ sâu ở lớp trời (--depth: 0,92)', 'Bầu trời và mặt trời trôi nhanh hơn cả tán thông gần, làm đảo lộn cảm giác xa gần.', 'Giữ lớp trời chậm nhất (khoảng 0,08) và tăng dần độ sâu về phía tiền cảnh.']
+    },
+    3: {
+      en: ['Dizzying amplitude (110 px / 90 px)', 'Swinging distant mountains over a hundred pixels causes eye strain and breaks framing.', 'Cap horizontal shift around 24 px and scroll shift around 28 px so motion stays subtle.'] ,
+      vi: ['Biên độ quá mạnh gây chóng mặt (110 px / 90 px)', 'Kéo dãy núi lắc hơn một trăm điểm ảnh làm người xem chóng mặt và hỏng bố cục.', 'Giới hạn biên độ ngang quanh 24 px và theo cuộn quanh 28 px để chuyển động dịu mắt.']
+    },
+    4: {
+      en: ['Animating left and top instead of transform', 'Updating layout offsets on every event forces repeated layout work and drops frames on modest devices.', 'Move layers with GPU-only transform: translate3d(...) and mark will-change: transform.'] ,
+      vi: ['Đổi left và top thay vì transform', 'Dịch lớp bằng toạ độ bố cục bắt trình duyệt tính lại vị trí mỗi khung hình, dễ giật trên máy yếu.', 'Chuyển sang transform: translate3d(...) chạy trên GPU kèm will-change: transform.']
+    },
+    5: {
+      en: ['Detached low-contrast caption (--depth: 1.35)', 'The title sits in a heavy low-contrast grey box (1.91:1) and flies faster than the foreground trees.', 'Place readable text directly over the calm sky at mid-depth (0.36) behind the foreground pines.'] ,
+      vi: ['Hộp tiêu đề tương phản kém và trôi nhanh hơn tiền cảnh', 'Chữ xám trên nền xám chỉ đạt tương phản 1,91 lần và lao nhanh hơn cả rặng thông gần (--depth: 1,35).', 'Đặt chữ tương phản cao trực tiếp trên vùng trời thoáng ở độ sâu giữa (0,36), sau lớp thông gần.']
+    },
+    6: {
+      en: ['Slow foreground + raw snapping without easing', 'Foreground pines barely budge (--depth: 0.10) and snap instantly to every mouse jitter.', 'Give the near layer the highest depth (0.85) and smooth motion with requestAnimationFrame easing.'] ,
+      vi: ['Tiền cảnh đi chậm nhất và giật khựng không làm mượt', 'Hàng thông gần chỉ mang độ sâu 0,10 và nhảy tức thì theo từng cú rung chuột.', 'Cho lớp gần độ sâu cao nhất (0,85) và làm mượt qua vòng requestAnimationFrame.']
+    },
+    7: {
+      en: ['Ignores prefers-reduced-motion with no pause control', 'Users sensitive to motion have no way to freeze the scene, and system preferences are ignored.', 'Honor @media (prefers-reduced-motion: reduce), pause on hidden tabs, and provide a toggle button.'] ,
+      vi: ['Bỏ qua prefers-reduced-motion và thiếu nút dừng', 'Người dễ chóng mặt không có nút tắt hiệu ứng, và cài đặt giảm chuyển động của máy bị phớt lờ.', 'Tôn trọng @media (prefers-reduced-motion: reduce), dừng khi ẩn tab và thêm nút giảm chuyển động.']
+    }
+  };
+
+  const found = new Set();
+  let lastBug = null;
+
+  function renderBugs() {
+    $('#bug-count').textContent = `${found.size} / 7`;
+    const fb = $('#bug-feedback');
+    if (found.size === 7) {
+      fb.className = 'ket';
+      fb.textContent = t('You found all 7 errors. Review the list below before grading your own page.', 'Bạn đã tìm đủ cả 7 lỗi. Xem lại danh sách bên dưới rồi sang phần Tự chấm.');
+    } else if (lastBug) {
+      const [name, why, fix] = BUGS[lastBug][window.UX.lang];
+      fb.className = 'ket';
+      fb.innerHTML = `<strong>#${lastBug} — ${name}:</strong> ${why} <em>${fix}</em>`;
+    } else {
+      fb.className = 'ket luu-y';
+      fb.textContent = t('Click any part of the ugly scene or bottom bar to inspect it.', 'Bấm vào bất kỳ vùng nào trên khung cảnh xấu hoặc thanh phía dưới để kiểm tra.');
+    }
+
+    const list = $('#found-list');
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [name, why, fix] = BUGS[id][window.UX.lang];
+      return `<li><strong>#${id} — ${name}</strong><br>${why} ${fix}</li>`;
+    }).join('');
+  }
+
+  function handleBugPick(el) {
+    const id = Number(el.dataset.loi);
+    if (!BUGS[id]) return;
+    $$('[data-xau] .hint-ring').forEach((n) => n.classList.remove('hint-ring'));
+    el.classList.add('found-ring');
+    found.add(id);
+    lastBug = id;
+    renderBugs();
+  }
+
+  $$('[data-xau] [data-loi]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleBugPick(el);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        handleBugPick(el);
+      }
+    });
+  });
+
+  $('#btn-hint').addEventListener('click', () => {
+    $$('[data-xau] .hint-ring').forEach((n) => n.classList.remove('hint-ring'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = $(`[data-xau] [data-loi="${i}"]`);
+        if (el) el.classList.add('hint-ring');
+        $('#bug-feedback').className = 'ket luu-y';
+        $('#bug-feedback').textContent = t(
+          `Look inside the dashed red outline (error #${i}).`,
+          `Hãy nhìn vào vùng đang được khoanh nét đứt đỏ (lỗi #${i}).`
+        );
+        return;
+      }
+    }
+  });
+
+  $('#btn-reset-bugs').addEventListener('click', () => {
+    found.clear();
+    lastBug = null;
+    $$('[data-xau] [data-loi]').forEach((n) => n.classList.remove('found-ring', 'hint-ring'));
+    renderBugs();
+  });
+
+  /* ---------- SECTION 3: SANDBOXED AUTO-GRADER ---------- */
+  const runner = $('#grade-runner');
+  const ovUser = $('#ov-user');
+  const codeInput = $('#code-input');
+  let activeToken = '';
+  let gradeTimer = 0;
+  let lastReport = null;
+
+  $('#r-ov').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-ov').textContent = v + '%';
+    ovUser.style.opacity = String(v / 100);
+  });
+
+  function buildProbeScript(token) {
+    return `<script data-probe="1">
+(async () => {
+  const token = ${JSON.stringify(token)};
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const txOf = (el) => {
+    const m = getComputedStyle(el).transform;
+    if (!m || m === 'none') return { x: 0, y: 0, none: true };
+    const d = new DOMMatrix(m);
+    return { x: d.m41, y: d.m42, none: false };
+  };
+  const numDepth = (el) => {
+    if (!el) return NaN;
+    const raw = getComputedStyle(el).getPropertyValue('--depth').trim();
+    return raw === '' ? NaN : Number(raw);
+  };
+
+  try {
+    await sleep(160);
+    const stage = document.querySelector('#stage, .stage');
+    const layers = [...document.querySelectorAll('.layer')];
+    const sky = document.querySelector('.layer-sky');
+    const far = document.querySelector('.layer-far');
+    const mid = document.querySelector('.layer-mid');
+    const near = document.querySelector('.layer-near');
+    const cap = document.querySelector('.scene-caption');
+
+    const res = [];
+
+    /* 1. Stage clipping & absolute layers */
+    const stCs = stage ? getComputedStyle(stage) : null;
+    const absCount = layers.filter((l) => getComputedStyle(l).position === 'absolute').length;
+    const c1Ok = Boolean(stage && stCs.position !== 'static' && stCs.overflow === 'hidden' && absCount >= 4);
+    res.push({ id: 1, ok: c1Ok, m: { pos: stCs ? stCs.position : 'missing', ov: stCs ? stCs.overflow : 'missing', absCount } });
+
+    /* 2. Bleed margin on all four edges */
+    let minBleed = 0;
+    if (stage && near) {
+      const sr = stage.getBoundingClientRect();
+      const lr = near.getBoundingClientRect();
+      const t0 = txOf(near);
+      const bL = (sr.left - (lr.left - t0.x));
+      const bR = ((lr.right - t0.x) - sr.right);
+      const bT = (sr.top - (lr.top - t0.y));
+      const bB = ((lr.bottom - t0.y) - sr.bottom);
+      minBleed = Math.min(bL, bR, bT, bB);
+    }
+    res.push({ id: 2, ok: minBleed >= 20, m: { minBleed: Number(minBleed.toFixed(1)) } });
+
+    /* 3. Depth ordering & GPU transform */
+    const dSky = numDepth(sky), dFar = numDepth(far), dMid = numDepth(mid), dNear = numDepth(near);
+    const ordered = Number.isFinite(dSky) && Number.isFinite(dFar) && Number.isFinite(dMid) && Number.isFinite(dNear) &&
+      dSky < dFar && dFar < dMid && dMid < dNear && dSky <= 0.25 && dNear >= 0.45;
+    const nearCs = near ? getComputedStyle(near) : null;
+    const usesTransform = Boolean(near && (!txOf(near).none || (nearCs.willChange || '').includes('transform')));
+    const badLeftTop = Boolean(near && sky && Math.abs(parseFloat(getComputedStyle(sky).left) - parseFloat(nearCs.left)) > 5);
+    res.push({ id: 3, ok: ordered && usesTransform && !badLeftTop, m: { dSky, dFar, dMid, dNear, badLeftTop, usesTransform } });
+
+    /* 4. Caption inside depth stack */
+    let c4Ok = false;
+    const capCs = cap ? getComputedStyle(cap) : null;
+    const dCap = numDepth(cap);
+    const zSky = sky ? Number(getComputedStyle(sky).zIndex) || 0 : 0;
+    const zNear = near ? Number(getComputedStyle(near).zIndex) || 0 : 0;
+    const zCap = capCs ? Number(capCs.zIndex) || 0 : 0;
+    if (cap && stage && stage.contains(cap) && capCs.position === 'absolute' && zCap > zSky && zCap < zNear && Number.isFinite(dCap) && dCap < dNear) {
+      c4Ok = true;
+    }
+    res.push({ id: 4, ok: c4Ok, m: { pos: capCs ? capCs.position : 'missing', zCap, zSky, zNear, dCap } });
+
+    /* 5. Scroll parallax response */
+    let nearDy = 0, skyDy = 0;
+    if (stage && near && sky) {
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event('scroll'));
+      await sleep(220);
+      const y0N = txOf(near).y, y0S = txOf(sky).y;
+      window.scrollTo(0, 220);
+      window.dispatchEvent(new Event('scroll'));
+      await sleep(260);
+      const y1N = txOf(near).y, y1S = txOf(sky).y;
+      nearDy = Math.abs(y1N - y0N);
+      skyDy = Math.abs(y1S - y0S);
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event('scroll'));
+      await sleep(140);
+    }
+    res.push({ id: 5, ok: nearDy >= 3 && nearDy > skyDy * 2 && nearDy <= 45, m: { nearDy: Number(nearDy.toFixed(1)), skyDy: Number(skyDy.toFixed(1)) } });
+
+    /* 6. Pointer parallax gentle + eased */
+    let nearDx = 0, skyDx = 0, snapped = false;
+    if (stage && near && sky) {
+      const r = stage.getBoundingClientRect();
+      stage.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + r.width * 0.1, clientY: r.top + r.height * 0.5 }));
+      stage.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: r.left + r.width * 0.1, clientY: r.top + r.height * 0.5 }));
+      await sleep(320);
+      const xA = txOf(near).x, sA = txOf(sky).x;
+      stage.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: r.left + r.width * 0.9, clientY: r.top + r.height * 0.5 }));
+      stage.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: r.left + r.width * 0.9, clientY: r.top + r.height * 0.5 }));
+      const xNow = txOf(near).x;
+      await sleep(320);
+      const xB = txOf(near).x, sB = txOf(sky).x;
+      nearDx = Math.abs(xB - xA);
+      skyDx = Math.abs(sB - sA);
+      snapped = nearDx > 1 && Math.abs(xNow - xA) >= nearDx * 0.85;
+    }
+    res.push({ id: 6, ok: nearDx >= 6 && nearDx <= 72 && nearDx > skyDx * 2 && !snapped, m: { nearDx: Number(nearDx.toFixed(1)), skyDx: Number(skyDx.toFixed(1)), snapped } });
+
+    /* 7. Reduced motion + hidden-tab pause + cleanup */
+    let hasCssRm = false;
+    for (const sheet of [...document.styleSheets]) {
+      try {
+        for (const rule of [...sheet.cssRules]) {
+          if (rule.conditionText && /prefers-reduced-motion/i.test(rule.conditionText)) hasCssRm = true;
+        }
+      } catch {}
+    }
+    const userSrc = [...document.scripts].filter((s) => !s.dataset.probe).map((s) => s.textContent).join('\\n');
+    const hasJsRm = /prefers-reduced-motion/.test(userSrc);
+    const hasVis = /visibilitychange/.test(userSrc) && /document\\.hidden/.test(userSrc);
+    const hasClean = /cancelAnimationFrame/.test(userSrc) && /removeEventListener/.test(userSrc);
+    let toggleFreezes = true;
+    const tog = document.getElementById('toggle-motion');
+    if (tog && near) {
+      tog.click();
+      await sleep(60);
+      const tAfter = txOf(near);
+      toggleFreezes = tAfter.none || (Math.abs(tAfter.x) < 0.5 && Math.abs(tAfter.y) < 0.5);
+      tog.click();
+    }
+    res.push({ id: 7, ok: hasCssRm && hasJsRm && hasVis && hasClean && toggleFreezes, m: { hasCssRm, hasJsRm, hasVis, hasClean, toggleFreezes } });
+
+    parent.postMessage({ type: 'ttg-grade', token, results: res }, '*');
+  } catch (err) {
+    parent.postMessage({ type: 'ttg-grade', token, error: String(err) }, '*');
+  }
+})();
+</` + `script>`;
+  }
+
+  function injectProbe(html, token) {
+    const probe = buildProbeScript(token);
+    /* Browsers pause rAF in off-screen frames, so the grader uses a timer. */
+    const timer = '<script>window.requestAnimationFrame = (fn) => setTimeout(() => fn(performance.now()), 16); window.cancelAnimationFrame = clearTimeout;<\/script>';
+    const early = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (h) => h + timer) : timer + html;
+    return /<\/body>/i.test(early) ? early.replace(/<\/body>/i, () => probe + '\n</body>') : early + probe;
+  }
+
+  function formatCriterion(item) {
+    const m = item.m;
+    const vi = window.UX.lang === 'vi';
+    switch (item.id) {
+      case 1:
+        return vi
+          ? `<strong>Bước 1 — Khung cắt tràn và xếp chồng lớp:</strong> đo được <code>position: ${m.pos}</code>, <code>overflow: ${m.ov}</code>, ${m.absCount} lớp <code>absolute</code> (cần khác static, overflow hidden và ít nhất 4 lớp).`
+          : `<strong>Step 1 — Clipped stage &amp; stacked layers:</strong> measured <code>position: ${m.pos}</code>, <code>overflow: ${m.ov}</code>, ${m.absCount} <code>absolute</code> layers (need non-static, overflow hidden and at least 4 layers).`;
+      case 2:
+        return vi
+          ? `<strong>Bước 1 — Mép dư che cạnh:</strong> đo được mép dư nhỏ nhất là ${fmt(m.minBleed, 1)} px (cần từ 20 px trở lên bằng <code>inset</code> âm trên <code>.layer</code>).`
+          : `<strong>Step 1 — Bleed margin:</strong> smallest edge bleed measured ${fmt(m.minBleed, 1)} px (need at least 20 px via negative <code>inset</code> on <code>.layer</code>).`;
+      case 3:
+        return vi
+          ? `<strong>Bước 2 — Gần đi nhanh, xa đi chậm bằng transform:</strong> độ sâu đo được trời ${fmt(m.dSky, 2)}, núi ${fmt(m.dFar, 2)}, đồi ${fmt(m.dMid, 2)}, thông gần ${fmt(m.dNear, 2)} (cần tăng dần và dùng <code>translate3d</code>, không đẩy <code>left/top</code>).`
+          : `<strong>Step 2 — Depth order &amp; GPU transform:</strong> measured sky ${fmt(m.dSky, 2)}, far ${fmt(m.dFar, 2)}, mid ${fmt(m.dMid, 2)}, near ${fmt(m.dNear, 2)} (must strictly increase and animate <code>translate3d</code>, not <code>left/top</code>).`;
+      case 4:
+        return vi
+          ? `<strong>Bước 2 — Tiêu đề nằm trong chiều sâu:</strong> đo được <code>position: ${m.pos}</code>, <code>z-index: ${m.zCap}</code> (giữa ${m.zSky} và ${m.zNear}), <code>--depth: ${fmt(m.dCap, 2)}</code> (cần nhỏ hơn lớp gần).`
+          : `<strong>Step 2 — Caption inside the depth stack:</strong> measured <code>position: ${m.pos}</code>, <code>z-index: ${m.zCap}</code> (between ${m.zSky} and ${m.zNear}), <code>--depth: ${fmt(m.dCap, 2)}</code> (must stay below the near layer).`;
+      case 5:
+        return vi
+          ? `<strong>Bước 3 — Nhịp cuộn trang:</strong> khi cuộn 220 px, lớp gần dịch ${fmt(m.nearDy, 1)} px, lớp trời dịch ${fmt(m.skyDy, 1)} px (cần lớp gần dịch 3–45 px và lớn hơn gấp đôi lớp trời).`
+          : `<strong>Step 3 — Scroll response:</strong> scrolling 220 px shifted near by ${fmt(m.nearDy, 1)} px and sky by ${fmt(m.skyDy, 1)} px (need near between 3 and 45 px and over 2x sky).`;
+      case 6:
+        return vi
+          ? `<strong>Bước 4 — Theo con trỏ nhẹ tay và có làm mượt:</strong> quét con trỏ ngang làm lớp gần dịch ${fmt(m.nearDx, 1)} px, lớp trời ${fmt(m.skyDx, 1)} px, nhảy giật tức thì: ${m.snapped ? 'có' : 'không'} (cần 6–72 px, êm dần không giật).`
+          : `<strong>Step 4 — Gentle eased pointer motion:</strong> horizontal sweep moved near by ${fmt(m.nearDx, 1)} px, sky by ${fmt(m.skyDx, 1)} px, instant snap: ${m.snapped ? 'yes' : 'no'} (need 6–72 px, smoothly eased).`;
+      case 7:
+        return vi
+          ? `<strong>Bước 5 — Giảm chuyển động, dừng khi ẩn tab và dọn dẹp:</strong> CSS media query: ${m.hasCssRm ? 'có' : 'thiếu'}, JS kiểm reduced-motion: ${m.hasJsRm ? 'có' : 'thiếu'}, visibilitychange: ${m.hasVis ? 'có' : 'thiếu'}, dọn rAF và listener: ${m.hasClean ? 'có' : 'thiếu'}.`
+          : `<strong>Step 5 — Reduced motion, hidden-tab pause &amp; cleanup:</strong> CSS media query: ${m.hasCssRm ? 'yes' : 'missing'}, JS reduced-motion check: ${m.hasJsRm ? 'yes' : 'missing'}, visibilitychange: ${m.hasVis ? 'yes' : 'missing'}, rAF and listener cleanup: ${m.hasClean ? 'yes' : 'missing'}.`;
+    }
+  }
+
+  function renderGradeReport() {
+    const sum = $('#grade-summary');
+    const list = $('#grade-list');
+    if (!lastReport) {
+      sum.className = 'ket luu-y';
+      sum.textContent = t('Paste your HTML file and click "Grade my code", or try the sample buttons above.', 'Dán tệp HTML của bạn rồi bấm "Chấm bài", hoặc bấm hai nút dán mẫu ở trên để thử máy chấm.');
+      list.innerHTML = '';
+      return;
+    }
+    if (lastReport.timeout) {
+      sum.className = 'ket hong';
+      sum.textContent = t('Timed out after 3.5 seconds. Check your script for an infinite loop.', 'Quá 3,5 giây chưa phản hồi. Hãy kiểm tra xem mã JavaScript có vòng lặp treo không.');
+      list.innerHTML = '';
+      return;
+    }
+    if (lastReport.error) {
+      sum.className = 'ket hong';
+      sum.textContent = t('Runtime error while grading: ', 'Lỗi chạy mã khi chấm: ') + lastReport.error;
+      list.innerHTML = '';
+      return;
+    }
+    const passed = lastReport.results.filter((x) => x.ok).length;
+    const total = lastReport.results.length;
+    sum.className = passed === total ? 'ket' : (passed >= 4 ? 'ket luu-y' : 'ket hong');
+    sum.textContent = t(`Result: ${passed} / ${total} criteria passed.`, `Kết quả: đạt ${passed} / ${total} tiêu chí.`);
+    list.innerHTML = lastReport.results.map((item) =>
+      `<li class="grade-item ${item.ok ? 'pass' : 'fail'}">${item.ok ? '✓ ' : '✗ '}${formatCriterion(item)}</li>`
+    ).join('');
+  }
+
+  function runGrade() {
+    const html = codeInput.value.trim();
+    if (!html) {
+      lastReport = null;
+      renderGradeReport();
+      return;
+    }
+    clearTimeout(gradeTimer);
+    activeToken = 'tk-' + Math.random().toString(36).slice(2, 10);
+    $('#grade-summary').className = 'ket luu-y';
+    $('#grade-summary').textContent = t('Running your page in the sandbox and measuring…', 'Đang chạy trang của bạn trong hộp cát và đo…');
+    $('#grade-list').innerHTML = '';
+
+    ovUser.srcdoc = html;
+    runner.srcdoc = injectProbe(html, activeToken);
+
+    gradeTimer = setTimeout(() => {
+      activeToken = '';
+      runner.srcdoc = '';
+      lastReport = { timeout: true };
+      renderGradeReport();
+    }, 3500);
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== runner.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg-grade' || e.data.token !== activeToken) return;
+    clearTimeout(gradeTimer);
+    activeToken = '';
+    lastReport = e.data.error ? { error: e.data.error } : { results: e.data.results };
+    renderGradeReport();
+  });
+
+  async function loadSample(urls, fallbackNote) {
+    for (const url of urls) {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        codeInput.value = await r.text();
+        runGrade();
+        return;
+      } catch {}
+    }
+    $('#grade-summary').className = 'ket luu-y';
+    $('#grade-summary').textContent = fallbackNote;
+  }
+
+  $('#btn-grade').addEventListener('click', runGrade);
+  $('#btn-paste-good').addEventListener('click', () => loadSample(
+    ['ttg-9-2-thi-sai/loi-giai.html', 'tep/loi-giai.html'],
+    t('Open this page over a local server (or copy from ttg-9-2-thi-sai/loi-giai.html) to load samples automatically.', 'Hãy mở trang qua máy chủ cục bộ (hoặc chép từ ttg-9-2-thi-sai/loi-giai.html) để nạp tự động.')
+  ));
+  $('#btn-paste-bad').addEventListener('click', () => loadSample(
+    ['ttg-9-2-thi-sai/xau.html', 'tep/xau.html'],
+    t('Open this page over a local server (or copy from ttg-9-2-thi-sai/xau.html) to load samples automatically.', 'Hãy mở trang qua máy chủ cục bộ (hoặc chép từ ttg-9-2-thi-sai/xau.html) để nạp tự động.')
+  ));
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(sim.raf);
+      cancelAnimationFrame(sim.sweepRaf);
+      sim.raf = sim.sweepRaf = 0;
+    }
+  });
+
+  function renderAll() {
+    paintDemo();
+    renderSimUI();
+    renderBugs();
+    renderGradeReport();
+  }
+
+  khiDoiTieng(renderAll);
+  renderAll();
+})();
+</script>
+</body>
+</html>

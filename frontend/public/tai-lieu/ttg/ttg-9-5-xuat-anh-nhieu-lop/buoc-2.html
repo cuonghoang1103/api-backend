@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x620">
+<title>Bước 2 — Ghép ba lớp trong suốt khớp từng điểm ảnh</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #ffffff;
+    --stage-bg: #eef2e8;
+    --ink: #1e231f;
+    --muted: #555c54;
+    --line: #ddd8cc;
+    --accent: #b4573b;
+    --btn-bg: #2f6b66;
+    --btn-ink: #ffffff;
+    --night-card: #192026;
+    --night-ink: #edf0eb;
+    --night-muted: #a6b1ab;
+    --night-line: #2d3842;
+    --hover-shadow: 0 14px 30px rgba(30, 35, 31, 0.09);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #13171b;
+      --surface: #1b2128;
+      --stage-bg: #1c252b;
+      --ink: #eceee9;
+      --muted: #a7b1ac;
+      --line: #2b343e;
+      --accent: #e08264;
+      --btn-bg: #5fb0a8;
+      --btn-ink: #0f1716;
+      --night-card: #1b2229;
+      --night-ink: #edf0eb;
+      --night-muted: #a6b1ab;
+      --night-line: #2f3b46;
+      --hover-shadow: 0 16px 34px rgba(0, 0, 0, 0.36);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 24px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  .brand {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .desc {
+    margin: 0 0 24px;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 24px;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 180ms ease, border-color 180ms ease;
+  }
+
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+  }
+
+  .btn-primary:focus-visible,
+  .btn-ghost:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .foot-note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .scene-wrap {
+    margin: 0;
+  }
+
+  .night-peek {
+    margin: 14px 0 0;
+    padding: 8px 14px 8px 8px;
+    max-width: 580px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--night-card);
+    color: var(--night-ink);
+    border: 1px solid var(--night-line);
+    border-radius: 16px;
+  }
+
+  .night-peek img {
+    display: block;
+    width: 104px;
+    height: 78px;
+    border-radius: 8px;
+    background: #1d262b;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .night-peek figcaption {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .night-peek span {
+    color: var(--night-muted);
+  }
+
+  @media (max-width: 820px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 28px 18px 40px;
+    }
+  }
+
+  /* Step 1: lock the 4:3 stage and cap display width for 2x sharpness */
+  .scene {
+    max-width: 580px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--stage-bg);
+    border: 1px solid var(--line);
+  }
+
+  .layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Step 2: stack all three transparent layers on the exact same rectangle */
+  .scene {
+    position: relative;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .layer-ground {
+    z-index: 1;
+  }
+
+  .layer-trees {
+    z-index: 2;
+  }
+
+  .layer-house {
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <main class="hero">
+    <section class="copy">
+      <p class="brand">Xưởng gỗ Mộc An · Đà Lạt</p>
+      <h1>Nhà vườn bốn mươi mét vuông, dựng sẵn trong xưởng</h1>
+      <p class="desc">Khung gỗ thông sấy, mái ngói đất nung và hai ô cửa sổ hướng đông. Đặt xuống nền cỏ là có chỗ đọc sách và nghỉ cuối tuần.</p>
+      <div class="actions">
+        <a class="btn-primary" href="#mat-bang">Xem bản vẽ mặt bằng</a>
+        <a class="btn-ghost" href="#tham-xuong">Ghé xưởng xem mẫu</a>
+      </div>
+      <p class="foot-note">Bàn giao trong sáu tuần · Bảo hành kết cấu năm năm.</p>
+    </section>
+
+    <div class="scene-wrap">
+      <div class="scene" tabindex="0" aria-label="Mô hình nhà gỗ ba lớp trên nền cỏ">
+        <picture class="layer layer-ground">
+          <img src="../nha/lop-nen-sang.webp" width="1200" height="900" alt="" decoding="async">
+        </picture>
+        <picture class="layer layer-trees">
+          <img src="../nha/lop-cay-sang.webp" width="1200" height="900" alt="" decoding="async">
+        </picture>
+        <picture class="layer layer-house">
+          <img src="../nha/lop-nha-sang.webp" width="1200" height="900" alt="Căn nhà gỗ mái ngói đỏ có cửa xanh và hai ô cửa sổ vàng" decoding="async">
+        </picture>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

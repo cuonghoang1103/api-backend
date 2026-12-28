@@ -1,0 +1,520 @@
+<span class="eyebrow">Chương 6 · Bài 6.7</span>
+<h2>Đổi biểu cảm cho mượt</h2>
+<p class="lead">Học xong bài này, con robot Kibi từ Bài 6.4 trên máy bạn sẽ đổi mượt qua bốn nét mặt vui, buồn, ngạc nhiên và nghĩ. Dù bạn bấm đổi ý ngay giữa đường, miệng và mày vẫn trôi tiếp êm ái mà không giật.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/mau.html" target="_blank" rel="noopener">trang mẫu của bài</a> rồi bấm qua lại bốn nút, thử bấm nhanh khi mặt chưa kịp dừng. Hãy đoán theo đơn vị của khung <code>viewBox</code> 320 × 320 và ghi ra giấy, cuối bài mình sẽ so lại.</p>
+<ol>
+  <li>Lúc <strong>Ngạc nhiên</strong>, miệng chữ O cao tổng cộng khoảng mấy đơn vị, và lúc <strong>Nghĩ</strong> thì miệng nhích lệch khỏi tâm khoảng mấy đơn vị?</li>
+  <li>Đáy miệng lúc <strong>Vui</strong> cách mép dưới kính khoảng mấy đơn vị, và nét <strong>Buồn</strong> cong mạnh bằng hay nhẹ hơn nét <strong>Vui</strong>?</li>
+  <li>Một lượt chuyển kéo dài khoảng mấy phần nghìn giây (<code>ms</code>), và mới qua một phần ba thời gian thì miệng đã đi được gần nửa hay tầm hai phần ba quãng đường?</li>
+</ol>
+
+<h3>Mổ mẫu thành từng lớp</h3>
+<p>Gương mặt Kibi gồm bốn lớp ghép chồng lên nhau.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Khung Kibi có sẵn</span><span class="lz-d">Thân, đầu, kính và mắt giữ nguyên từ Bài 6.4.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Miệng và mày theo số</span><span class="lz-d">Một đường miệng và hai đường mày vẽ lại từ tám con số.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Bộ trộn theo khung hình</span><span class="lz-d">Mỗi khung hình tính một dáng trung gian giữa mặt hiện tại và đích.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Nút bấm và lưới chắn</span><span class="lz-d">Bốn nút cảm xúc, thanh tiến độ và nút Chạy lại dừng gọn khi ẩn tab.</span></div>
+</div>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> rồi lưu về máy. Tệp đã có sẵn hình Kibi, màu sáng tối, bốn nút bấm và các biến DOM cần dùng. Bạn gõ tiếp dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: vẽ miệng từ bốn con số</h3>
+<p>Bật tắt bốn thẻ miệng riêng sẽ làm nét mặt nhảy bụp rất cứng. Xong bước này, một đường vẽ duy nhất uốn được cả nụ cười lẫn miệng chữ O như sợi dây cao su khép vòng bị kéo bởi bốn con số: rộng, cong, mở và lệch ngang.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-1.webp" width="840" height="440" loading="lazy" alt="Kibi đã có nụ cười cong tròn trên mặt kính, phía trên mắt chưa có mày"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn cộng độ lệch ngang vào tâm <code>cx</code>, rồi dịch điểm kéo môi trên <code>yTop</code> và môi dưới <code>yBot</code> theo độ mở mà không làm lệch tâm dọc. Trong <code>renderMouth</code>, bạn gọi hàm vừa viết để ghi chuỗi đường dẫn vào thuộc tính <code>d</code> của thẻ miệng.</p>
+<pre><code>  const POSES = {
+    happy: {
+      mouthW: 18, mouthCurve: 14, mouthOpen: 0, mouthX: 0,
+      browLY: 89, browRY: 89, browTilt: 0, browArch: 5,
+    },
+  };
+
+  function mouthPath(p) {
+    const cx = 160 + ___;
+    const my = 133 - p.mouthCurve * 0.25;
+    const xL = cx - p.mouthW;
+    const xR = cx + p.mouthW;
+    const yTop = my + p.mouthCurve - ___;
+    const yBot = my + p.mouthCurve + ___;
+    return `M ${xL} ${my} C ${xL} ${yTop} ${xR} ${yTop} ${xR} ${my} C ${xR} ${yBot} ${xL} ${yBot} ${xL} ${my} Z`;
+  }
+
+  function renderMouth(p) {
+    mouthEl.setAttribute('d', ___);
+  }
+
+  renderMouth(POSES.happy);</code></pre>
+<div class="callout"><p><strong>Nhắc lại từ Bài 6.2:</strong> lệnh <code>C</code> vẽ đường cong Bézier bậc ba nhờ hai điểm kéo nằm giữa hai đầu mút.</p></div>
+<p><strong>Đúng rồi khi:</strong> vạch ngang cứng biến thành nụ cười cong mềm dưới đôi mắt, còn phía trên mắt vẫn trống.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu <code>mouthOpen</code> là khoảng cách giữa điểm kéo môi trên và điểm kéo môi dưới, mỗi điểm kéo cần dịch khỏi đường giữa bao nhiêu phần?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ở <code>cx</code>, xem trường nào trong <code>p</code> dịch chiếc miệng sang ngang. Ở <code>yTop</code> và <code>yBot</code>, hãy nghĩ xem mỗi điểm kéo gánh phần nào của <code>mouthOpen</code> để đường giữa không xê dịch. Ở <code>renderMouth</code>, gọi hàm dựng chuỗi vừa viết cho bộ số đang nhận.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>p.mouthX</code>, <code>p.mouthOpen * 0.5</code>, <code>p.mouthOpen * 0.5</code> và <code>mouthPath(p)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: Mouth path from four numbers */
+  const POSES = {
+    happy: {
+      mouthW: 18, mouthCurve: 14, mouthOpen: 0, mouthX: 0,
+      browLY: 89, browRY: 89, browTilt: 0, browArch: 5,
+    },
+  };
+
+  function mouthPath(p) {
+    /* Shift mouthY slightly opposite to mouthCurve so smile and frown stay optically centered */
+    const cx = 160 + p.mouthX;
+    const my = 133 - p.mouthCurve * 0.25;
+    const xL = cx - p.mouthW;
+    const xR = cx + p.mouthW;
+    const yTop = my + p.mouthCurve - p.mouthOpen * 0.5;
+    const yBot = my + p.mouthCurve + p.mouthOpen * 0.5;
+    return `M ${xL} ${my} C ${xL} ${yTop} ${xR} ${yTop} ${xR} ${my} C ${xR} ${yBot} ${xL} ${yBot} ${xL} ${my} Z`;
+  }
+
+  function renderMouth(p) {
+    mouthEl.setAttribute('d', mouthPath(p));
+  }
+
+  renderMouth(POSES.happy);</code></pre><p>Trừ <code>p.mouthCurve * 0.25</code> nhích khoé miệng ngược chiều cong để cả cười lẫn buồn đều cân mắt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>mouthOpen: 0</code> thành <code>14</code> rồi tải lại trang để thấy miệng mở rộng ra, xem xong trả về <code>0</code>.</p>
+
+<h3>Bước 2: vẽ đôi mày từ bốn con số</h3>
+<p>Thiếu đôi mày thì nụ cười trông hơi phẳng. Xong bước này, hai đường mày cong xuất hiện phía trên mắt như hai chiếc cần bập bênh soi gương qua sống mũi: một con số nghiêng làm hai đầu ngoài cùng chúc xuống hoặc cùng nhếch lên.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-2.webp" width="840" height="440" loading="lazy" alt="Kibi có nụ cười cong và hai đường mày cong cân đối phía trên đôi mắt"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong <code>browPath</code>, bạn tính hai đầu <code>y0</code> và <code>y1</code> từ độ nghiêng kết hợp dấu đối xứng <code>side</code>, rồi nâng điểm kéo giữa đường cong <code>Q</code> theo độ vồng <code>arch</code>. Với mày phải, hãy nghĩ xem tham số cuối cần gì để soi gương mày trái.</p>
+<pre><code>  function browPath(cx, y, tilt, arch, side) {
+    const x0 = cx - 12;
+    const x1 = cx + 12;
+    const y0 = y + ___;
+    const y1 = y - ___;
+    return `M ${x0} ${y0} Q ${cx} ${___} ${x1} ${y1}`;
+  }
+
+  function renderBrows(p) {
+    browLeftEl.setAttribute('d', browPath(136, p.browLY, p.browTilt, p.browArch, 1));
+    browRightEl.setAttribute('d', browPath(184, p.browRY, p.browTilt, p.browArch, ___));
+  }
+
+  function renderFace(p) {
+    renderMouth(p);
+    renderBrows(p);
+  }
+
+  renderFace(POSES.happy);</code></pre>
+<div class="callout"><p><strong>Nhắc lại từ Bài 6.2:</strong> lệnh <code>Q</code> vẽ đường cong Bézier bậc hai chỉ cần một điểm kéo ở giữa, vừa đủ uốn một vòm mày mềm.</p></div>
+<p><strong>Đúng rồi khi:</strong> hai đường mày xanh ngọc cong nhẹ hiện cân đối trên mắt, không chạm tròng mắt hay mép kính.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong hệ toạ độ SVG, muốn đẩy đỉnh mày lên cao hơn thì bạn phải cộng hay trừ vào <code>y</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ở hai đầu <code>y0</code> và <code>y1</code>, độ nghiêng <code>tilt</code> cần kết hợp với <code>side</code> để xoay đúng chiều từng bên. Nhớ chiều trục dọc SVG khi nâng đỉnh vồng lên trên, và đối chiếu tham số cuối của mày trái khi chọn cho mày phải.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>tilt * side</code>, <code>tilt * side</code>, <code>y - arch</code> và <code>-1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: Eyebrow paths from four numbers */
+  function browPath(cx, y, tilt, arch, side) {
+    /* side = 1 for left brow, -1 for right brow so positive tilt lifts both inner ends (sad) */
+    const x0 = cx - 12;
+    const x1 = cx + 12;
+    const y0 = y + tilt * side;
+    const y1 = y - tilt * side;
+    return `M ${x0} ${y0} Q ${cx} ${y - arch} ${x1} ${y1}`;
+  }
+
+  function renderBrows(p) {
+    browLeftEl.setAttribute('d', browPath(136, p.browLY, p.browTilt, p.browArch, 1));
+    browRightEl.setAttribute('d', browPath(184, p.browRY, p.browTilt, p.browArch, -1));
+  }
+
+  function renderFace(p) {
+    renderMouth(p);
+    renderBrows(p);
+  }
+
+  renderFace(POSES.happy);</code></pre><p>Tách cao độ hai mày trong một hàm giúp bạn vừa đối xứng khi buồn vừa nhướng lệch một bên lúc nghĩ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tham số cuối của mày phải thành <code>1</code> và thử <code>browTilt: 5</code> để thấy hai mày nghiêng lệch cùng chiều, xong trả về <code>-1</code> và <code>0</code>.</p>
+
+<h3>Bước 3: bốn nét mặt vui, buồn, ngạc nhiên, nghĩ</h3>
+<p>Giờ bạn thêm đủ bốn công thức cảm xúc và nối vào bốn nút bấm. Coi chúng như bốn món đồ uống pha từ đúng tám nguyên liệu giống tên nhau, chỉ khác tỉ lệ nên món nào cũng trộn sang nhau được.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-3.webp" width="840" height="440" loading="lazy" alt="Nút Vui được tô màu nhấn và dòng ghi chú đổi sang mô tả nét vui"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Số của ba nét mặt đã có sẵn, nên giờ bạn nối phần bấm nút. Trong <code>setMoodUI</code>, bạn so tên cảm xúc của từng nút với <code>mood</code> để bật <code>aria-pressed</code>, rồi lấy câu mô tả trong <code>NOTES</code> gán vào <code>noteEl.textContent</code>. Trong <code>goToMood</code>, bạn gọi <code>moveToPose</code> với bộ số tương ứng.</p>
+<pre><code>  POSES.sad = {
+    mouthW: 14, mouthCurve: -12, mouthOpen: 0, mouthX: 0,
+    browLY: 92, browRY: 92, browTilt: 4, browArch: 1,
+  };
+  POSES.surprised = {
+    mouthW: 8, mouthCurve: 0, mouthOpen: 18, mouthX: 0,
+    browLY: 85, browRY: 85, browTilt: 0, browArch: 7,
+  };
+  POSES.thinking = {
+    mouthW: 12, mouthCurve: -2, mouthOpen: 0, mouthX: 7,
+    browLY: 93, browRY: 86, browTilt: -2, browArch: 2,
+  };
+
+  let activeMood = 'happy';
+  let currentPose = Object.assign({}, POSES.happy);
+  let moveToPose = (pose) =&gt; {
+    currentPose = Object.assign({}, pose);
+    renderFace(currentPose);
+  };
+
+  function setMoodUI(mood) {
+    activeMood = mood;
+    buttons.forEach((btn) =&gt; {
+      btn.setAttribute('aria-pressed', String(___));
+    });
+    noteEl.textContent = ___;
+  }
+
+  function goToMood(mood) {
+    if (!POSES[mood]) return;
+    setMoodUI(mood);
+    ___;
+  }
+
+  buttons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; goToMood(btn.dataset.mood));
+  });
+
+  setMoodUI('happy');</code></pre>
+<div class="callout"><p><strong>Nhắc lại và mượn trước:</strong> <code>Object.assign({}, pose)</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects" target="_blank" rel="noopener">Web Foundations 4.4</a>) tạo bản sao để giữ nguyên <code>POSES</code>. Thuộc tính <code>aria-pressed</code> (Bài 10.3) báo nút đang bật cho trình đọc màn hình.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút Vui được tô màu nhấn, dòng ghi chú đổi theo cảm xúc, và bấm qua bốn nút thấy Kibi đổi rõ bốn nét mặt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong vòng <code>forEach</code>, làm sao từng nút tự biết mình có phải nút đang được chọn không, và vì sao <code>goToMood</code> không gọi thẳng <code>renderFace</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem dòng gắn sự kiện <code>click</code> ở cuối khối để thấy nơi mỗi nút lưu tên cảm xúc, rồi so với <code>mood</code>. Cả <code>NOTES</code> lẫn <code>POSES</code> đều tra theo tên cảm xúc, và <code>goToMood</code> gọi biến hàm trung gian đã khai báo phía trên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống là <code>btn.dataset.mood === mood</code>, <code>NOTES[mood]</code> và <code>moveToPose(POSES[mood])</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: Four expressions sharing the exact same eight keys */
+  POSES.sad = {
+    mouthW: 14, mouthCurve: -12, mouthOpen: 0, mouthX: 0,
+    browLY: 92, browRY: 92, browTilt: 4, browArch: 1,
+  };
+  POSES.surprised = {
+    mouthW: 8, mouthCurve: 0, mouthOpen: 18, mouthX: 0,
+    browLY: 85, browRY: 85, browTilt: 0, browArch: 7,
+  };
+  POSES.thinking = {
+    mouthW: 12, mouthCurve: -2, mouthOpen: 0, mouthX: 7,
+    browLY: 93, browRY: 86, browTilt: -2, browArch: 2,
+  };
+
+  let activeMood = 'happy';
+  let currentPose = Object.assign({}, POSES.happy);
+  let moveToPose = (pose) =&gt; {
+    currentPose = Object.assign({}, pose);
+    renderFace(currentPose);
+  };
+
+  function setMoodUI(mood) {
+    activeMood = mood;
+    buttons.forEach((btn) =&gt; {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mood === mood));
+    });
+    noteEl.textContent = NOTES[mood];
+  }
+
+  function goToMood(mood) {
+    if (!POSES[mood]) return;
+    setMoodUI(mood);
+    moveToPose(POSES[mood]);
+  }
+
+  buttons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; goToMood(btn.dataset.mood));
+  });
+
+  setMoodUI('happy');</code></pre><p>Biến hàm <code>moveToPose</code> giúp bước sau cắm bộ trộn mượt vào mà không cần sửa sự kiện bấm nút.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> trong <code>POSES.thinking</code>, đặt hai mày bằng <code>89</code> và <code>mouthX: 0</code> để thấy mặt mất nét suy tư, xong trả lại số cũ.</p>
+
+<h3>Bước 4: trộn hai nét mặt và đổi ý giữa chừng không giật</h3>
+<p>Nét mặt vẫn nhảy cái rụp trong một khung hình. Xong bước này, tám con số trôi mượt như khi bạn đi bộ ra quán cà phê: mới đi nửa đường mà đổi ý sang tiệm sách thì bạn rẽ thẳng từ chỗ đang đứng chứ không quay về điểm xuất phát.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-4.webp" width="840" height="440" loading="lazy" alt="Thanh tiến độ mảnh màu xanh hiện ra gọn gàng dưới bốn nút cảm xúc"></p>
+<p><strong>Bạn thử trước</strong> chừng 9 phút. Bạn đặt thời lượng cho <code>DURATION</code> và viết phép nội suy tuyến tính <code>lerp</code> (linear interpolation). Trong <code>animateToPose</code>, bạn huỷ mã vòng đang chạy rồi chép đúng dáng hiện tại làm <code>startPose</code>.</p>
+<pre><code>  const DURATION = ___;
+  let rafId = 0;
+  let targetPose = Object.assign({}, POSES.happy);
+
+  function lerp(a, b, t) {
+    return ___;
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function mixPose(from, to, t) {
+    const out = {};
+    for (const key of Object.keys(from)) {
+      out[key] = lerp(from[key], to[key], t);
+    }
+    return out;
+  }
+
+  function setMeter(progress) {
+    meterEl.hidden = false;
+    meterFill.style.transform = `scaleX(${progress.toFixed(3)})`;
+  }
+
+  function animateToPose(target) {
+    targetPose = Object.assign({}, target);
+    if (rafId) {
+      cancelAnimationFrame(___);
+      rafId = 0;
+    }
+    if (skipMotion()) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+      return;
+    }
+    const startPose = Object.assign({}, ___);
+    const startTime = performance.now();
+    setMeter(0);
+
+    function tick(now) {
+      const raw = Math.min(1, (now - startTime) / DURATION);
+      const eased = easeOutCubic(raw);
+      currentPose = mixPose(startPose, targetPose, eased);
+      renderFace(currentPose);
+      setMeter(eased);
+      if (raw &lt; 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  moveToPose = animateToPose;
+  setMeter(1);</code></pre>
+<div class="callout"><p><strong>Nhắc lại từ <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho" target="_blank" rel="noopener">Bài 5.3</a> và công thức cho sẵn:</strong> <code>requestAnimationFrame</code> đồng bộ hàm <code>tick</code> với nhịp màn hình, còn <code>cancelAnimationFrame</code> dừng vòng lặp cũ. Hàm <code>easeOutCubic</code> đổi tiến độ đều từ 0 tới 1 thành đường cong bậc ba dịu dần về cuối.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh tiến độ mảnh hiện dưới nút, bấm đổi nét mặt thấy trôi mượt và bấm đổi ý gấp không hề giật lùi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn đổi ý lúc lượt chuyển cũ mới đi được một đoạn, biến nào đang giữ đúng tám con số hiện trên màn hình?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thời lượng cần đủ nhanh để thấy phản hồi ngay nhưng vẫn kịp nhìn nét biến hình. Ở <code>lerp</code>, thử kiểm tại <code>t = 0</code> phải ra <code>a</code> và <code>t = 1</code> phải ra <code>b</code>. Nhớ huỷ vòng cũ và xuất phát từ dáng đang vẽ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>340</code>, <code>a + (b - a) * t</code>, <code>rafId</code> và <code>currentPose</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: Smooth blending with ease-out and mid-flight retargeting */
+  const DURATION = 340; /* Brisk enough to feel responsive, long enough for the eye to follow */
+  let rafId = 0;
+  let targetPose = Object.assign({}, POSES.happy);
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function mixPose(from, to, t) {
+    const out = {};
+    for (const key of Object.keys(from)) {
+      out[key] = lerp(from[key], to[key], t);
+    }
+    return out;
+  }
+
+  function setMeter(progress) {
+    meterEl.hidden = false;
+    meterFill.style.transform = `scaleX(${progress.toFixed(3)})`;
+  }
+
+  function animateToPose(target) {
+    targetPose = Object.assign({}, target);
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (skipMotion()) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+      return;
+    }
+    /* Copy currentPose where the face actually is right now so retargeting never jumps */
+    const startPose = Object.assign({}, currentPose);
+    const startTime = performance.now();
+    setMeter(0);
+
+    function tick(now) {
+      const raw = Math.min(1, (now - startTime) / DURATION);
+      const eased = easeOutCubic(raw);
+      currentPose = mixPose(startPose, targetPose, eased);
+      renderFace(currentPose);
+      setMeter(eased);
+      if (raw &lt; 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  moveToPose = animateToPose;
+  setMeter(1);</code></pre><p>Huỷ <code>rafId</code> cũ và chép <code>currentPose</code> giúp khung đầu của lượt mới nối tiếp mượt mà với bước nhảy bằng không.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>currentPose</code> ở <code>startPose</code> thành <code>POSES.happy</code>, bấm Ngạc nhiên rồi bấm ngay Buồn sẽ thấy mặt giật về nụ cười, xong trả lại <code>currentPose</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng hai khung lệnh SVG khác nhau cho hai cảm xúc.</strong> Vẽ cười bằng đường cong còn ngạc nhiên bằng thẻ <code>circle</code> sẽ khiến mặt nháy thô vì không trộn số được. Hãy giữ một khung lệnh <code>M C C Z</code> duy nhất.</p></div>
+
+<h3>Bước 5: giảm chuyển động, dừng khi ẩn tab và nút Chạy lại</h3>
+<p>Hoạt hình tử tế như chiếc quạt biết tự tắt khi ra khỏi phòng và có công tắc im lặng cho người dễ say màn hình (xem thêm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Bài 5.6</a>). Xong bước này, Kibi bỏ qua vòng lặp khi bật giảm chuyển động, dừng gọn lúc ẩn tab hoặc rời trang, và mở nút Chạy lại.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-5.webp" width="840" height="440" loading="lazy" alt="Nút Chạy lại hiện ra gọn gàng cạnh dòng ghi chú, hoàn thiện bản mẫu"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn nối <code>skipMotion</code> vào thuộc tính <code>matches</code> của <code>REDUCE</code>, rồi kiểm <code>hidden</code> của <code>document</code> để chốt nét khi ẩn tab. Cuối cùng, bạn lắng nghe sự kiện <code>pagehide</code> trên <code>window</code> để dọn vòng lặp lúc rời trang và bỏ ẩn cho nút Chạy lại.</p>
+<pre><code>  skipMotion = () =&gt; ___;
+
+  function stopAnimation(settle) {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (settle) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () =&gt; {
+    if (___) stopAnimation(true);
+  });
+
+  window.addEventListener(___, () =&gt; stopAnimation(false));
+
+  replayBtn.hidden = ___;
+  replayBtn.addEventListener('click', () =&gt; {
+    const fromKey = activeMood === 'happy' ? 'thinking' : 'happy';
+    currentPose = Object.assign({}, POSES[fromKey]);
+    renderFace(currentPose);
+    animateToPose(POSES[activeMood]);
+  });</code></pre>
+<p><strong>Đúng rồi khi:</strong> nút Chạy lại hiện cạnh dòng ghi chú, bấm vào thì Kibi lặp lại cú chuyển mượt, còn bật giảm chuyển động trong DevTools thì mặt đổi tức thì.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao khi người dùng chuyển tab, ta nên chốt mặt về đúng đích thay vì để Kibi đứng đóng băng lưng chừng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đọc <code>matches</code> từ <code>REDUCE</code> để trả về đúng sai, và kiểm <code>hidden</code> trên <code>document</code> khi tab đổi trạng thái. Nhớ đặt tên sự kiện <code>pagehide</code> trong dấu nháy chuỗi, rồi gán giá trị tắt ẩn cho nút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>REDUCE.matches</code>, <code>document.hidden</code>, <code>'pagehide'</code> và <code>false</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>  /* Step 5: Reduced motion, hidden-tab pause, cleanup, and Replay */
+  skipMotion = () =&gt; REDUCE.matches;
+
+  function stopAnimation(settle) {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (settle) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () =&gt; {
+    if (document.hidden) stopAnimation(true);
+  });
+
+  window.addEventListener('pagehide', () =&gt; stopAnimation(false));
+
+  replayBtn.hidden = false;
+  replayBtn.addEventListener('click', () =&gt; {
+    const fromKey = activeMood === 'happy' ? 'thinking' : 'happy';
+    currentPose = Object.assign({}, POSES[fromKey]);
+    renderFace(currentPose);
+    animateToPose(POSES[activeMood]);
+  });</code></pre><p>Chốt đích khi ẩn tab giữ mặt khớp lựa chọn lúc quay lại, còn <code>pagehide</code> dọn sạch vòng lặp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bật giả lập <code>prefers-reduced-motion: reduce</code> trong DevTools rồi tạm bỏ dòng <code>skipMotion</code>, mặt vẫn trượt chậm dù hệ thống xin dừng, xong khôi phục lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng 6.7: kéo thử tám con số</span>
+    <span class="lc-sub">Kéo thanh miệng và mày, bật lỗi nhảy giật, tìm 7 lỗi và tự chấm tệp của bạn.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ mình so ba câu đoán nhé. Miệng chữ O lúc Ngạc nhiên cao 17,5 đơn vị, còn miệng Nghĩ lệch phải 7 đơn vị. Đáy miệng Vui cách kính 6,0 đơn vị, và nét Buồn cong -12, nhẹ hơn nét Vui (14). Mỗi lượt chuyển dài 340 ms, và nhờ <code>easeOutCubic</code> nên ở 110 ms miệng đã đi được 69,0 % quãng đường.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo (<code>viewBox</code>)</th><th>Vì sao chọn số này</th></tr></thead>
+  <tbody>
+    <tr><td>Nét miệng và mày</td><td>4 và 3,5 đơn vị, bo tròn</td><td>Theo mắt mình, mày mảnh hơn nửa đơn vị giúp mặt thoáng.</td></tr>
+    <tr><td>Thời lượng chuyển</td><td>340 ms, <code>easeOutCubic</code></td><td>Đủ nhanh để thấy phản hồi ngay mà mắt vẫn kịp theo đường uốn.</td></tr>
+    <tr><td>Miệng vui và ngạc nhiên</td><td>Rộng 40 và 20 đơn vị</td><td>Tỉ lệ gấp đôi dễ phân biệt, còn đáy vẫn cách kính 6,0 đơn vị.</td></tr>
+    <tr><td>Mày lúc nghĩ</td><td>Trái 93, phải 86</td><td>Độ lệch 7 đơn vị tạo vẻ đăm chiêu mà không cần thêm biểu tượng.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Tỉ lệ hiển thị của khung viewBox 320: 0,9 lần ở máy tính (288 px) và 0,775 lần ở màn hình 390 px (248 px).
+Vui: miệng rộng 40,0 đơn vị viewBox, cao 14,5 đơn vị, cách đáy kính 6,0 đơn vị; mày cách mép trên kính 8,8 đơn vị và cách mắt 9,8 đơn vị.
+Buồn: miệng rộng 32,0 đơn vị viewBox, cao 13,0 đơn vị, cách đáy kính 10,0 đơn vị; mày cách mép trên kính 10,3 đơn vị và cách mắt 3,7 đơn vị.
+Ngạc nhiên: miệng rộng 20,0 đơn vị viewBox, cao 17,5 đơn vị, cách đáy kính 6,3 đơn vị; mày cách mép trên kính 3,8 đơn vị và cách mắt 14,0 đơn vị.
+Nghĩ: miệng rộng 28,0 đơn vị viewBox, cao 5,5 đơn vị, cách đáy kính 12,5 đơn vị; mày cách mép trên kính 6,3 đơn vị và cách mắt 3,9 đơn vị.
+Tại mốc 110 ms trong 340 ms (tiến độ đường cong 69,0 %): miệng đang rộng 26,2 đơn vị viewBox và khe giữa hai bờ môi mở 9,3 đơn vị.
+Đổi ý sang Buồn đúng lúc 110 ms: xuất phát từ dáng hiện tại có bước nhảy khe môi 0,0 đơn vị và bề rộng 0,0 đơn vị; lấy nhầm đích cũ Ngạc nhiên làm khe môi giật 4,2 đơn vị và bề rộng giật 6,2 đơn vị trong một khung hình.
+Tương phản nút đang chọn đạt 6,20 lần ở nền sáng và 9,81 lần ở nền tối; chữ ghi chú đạt 6,45 lần ở nền sáng và 7,19 lần ở nền tối.
+Bản xấu: nút chọn nền xanh chói chỉ đạt 1,17 lần và chữ ghi chú mờ chỉ đạt 1,90 lần.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lấy dáng đích cũ thay vì <code>currentPose</code> khi đổi ý giữa chừng.</strong> Bấm đổi ở 110 ms theo cách đó làm khe môi giật 4,2 đơn vị ngay trong một khung hình. Luôn chép <code>currentPose</code> vào <code>startPose</code> trước khi khởi động vòng mới.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/xau.html" target="_blank" rel="noopener">phiên bản xấu của Kibi</a> và dành 5 phút tìm bảy lỗi trước khi xem đáp án.</p>
+<details><summary>Đáp án 7 lỗi</summary>
+<ol>
+  <li>Miệng vẽ gấp khúc bằng lệnh <code>L</code> cứng và chạm sát đáy kính.</li>
+  <li>Đôi mày dày 7 đơn vị của <code>viewBox</code>, cắt vuông và hạ sát đè lên viền mắt.</li>
+  <li>Bốn nút ép sát cách nhau 2 px, cao 28 px nên rất khó bấm.</li>
+  <li>Nút chọn tô xanh chói với chữ trắng, tương phản tụt còn 1,17 lần.</li>
+  <li>Khung sân khấu đổ bóng đen nặng nề lạc lõng giữa mặt thẻ phẳng.</li>
+  <li>Ghi chú mờ chỉ đạt tương phản 1,90 lần và dính sát vạch kẻ.</li>
+  <li>Nút Chạy lại đỏ chói tranh mắt, còn mặt đổi giật cục không trộn.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và so lời giải</h3>
+<p>Bạn dán tệp vào mục Tự chấm trong <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để chạy bảy phép đo và chồng hình lên mẫu. Khi đạt 7/7, bạn mở <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30–45 phút, không dùng AI): tạo tính cách riêng cho Kibi</strong></p>
+  <p>Đổi ít nhất ba quyết định theo gu riêng nhưng vẫn đạt 7/7 trong máy chấm. Giữ nguyên các <code>id</code> của Kibi (<code>#head</code>, <code>#visor</code>, <code>#eyes</code>, <code>#mouth</code>, <code>#mouth-path</code>, <code>#brow-left</code>, <code>#brow-right</code>), bốn nút <code>[data-mood]</code>, <code>#mood-note</code> và <code>#replay</code>.</p>
+  <ul>
+    <li><strong>Miệng:</strong> bạn giữ <code>mouthW</code> từ 8 đến 20 đơn vị <code>viewBox</code>. Miệng Ngạc nhiên cần cao ít nhất 8 đơn vị.</li>
+    <li><strong>Mày:</strong> bạn đặt mày cao trong khoảng 84 đến 93. Nét mày giữ bo tròn, dày từ 2,5 đến 5 đơn vị. Lúc Nghĩ, hai mày cần lệch nhau ít nhất 4 đơn vị.</li>
+    <li><strong>Nhịp và nút:</strong> <code>DURATION</code> nằm trong khoảng 220 đến 420 ms. Mọi nút cần cao từ 44 px và đạt tương phản từ 4,5 lần.</li>
+    <li><strong>Chỗ tự do:</strong> bạn đổi màu nhấn sáng tối, chỉnh bốn nét mặt (đáy miệng không xuống quá <code>y = 147</code>) và viết lại bốn câu ghi chú.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> tệp qua 7/7 tiêu chí, đẹp ở 390 px và 1280 px trên cả hai nền, kèm nhật ký thiết kế ba dòng.</p>
+  <p><strong>Nhật ký thiết kế:</strong></p>
+  <ol>
+    <li>Bạn chọn đổi những gì?</li>
+    <li>Vì sao chọn các con số đó?</li>
+    <li>Bạn thử gì rồi bỏ?</li>
+  </ol>
+  <p><em>Ví dụ:</em></p>
+  <ol>
+    <li>Mình đổi màu nhấn sang xanh chàm, rút thời lượng còn 260 ms và mở cười 6 đơn vị.</li>
+    <li>Theo mắt mình, 260 ms hợp ứng dụng ghi chú gọn, còn màu chàm đạt tương phản 7,1 lần.</li>
+    <li>Mình từng kéo mày ngạc nhiên lên 80 nhưng đỉnh mày tràn ra ngoài mép kính nên hạ về 84.</li>
+  </ol>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Làm sao để nhân vật SVG đổi biểu cảm mượt khi người dùng bấm đổi ý liên tục?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Thay từng thẻ SVG riêng sẽ làm mặt giật khi bị ngắt. Mình gom miệng và mày vào một khung đường dẫn theo tám con số, trộn bằng <code>requestAnimationFrame</code> và <code>easeOutCubic</code> trong 340 ms. Khi đổi ý giữa chừng, mình huỷ khung cũ và xuất phát từ <code>currentPose</code> nên bỏ hẳn cú giật 4,2 đơn vị ở khe môi so với cách lấy đích cũ, kèm <code>prefers-reduced-motion</code> và dừng khi ẩn tab."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Swapping separate SVG shapes snaps when interrupted. I drive mouth and brows from one eight-number pose blended with <code>requestAnimationFrame</code> and cubic ease-out over 340 ms. Mid-flight clicks cancel the old frame and start from <code>currentPose</code>, removing a 4.2-unit lip-gap jump while honoring reduced motion and hidden-tab cleanup."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">linear interpolation (lerp)</span><span class="v">Nội suy tuyến tính, tính giá trị trung gian theo tỉ lệ từ 0 tới 1.</span></div>
+  <div class="kv"><span class="k">easing curve</span><span class="v">Đường cong tốc độ, giúp chuyển động dịu dần về đích.</span></div>
+  <div class="kv"><span class="k">mid-flight retargeting</span><span class="v">Đổi đích giữa chừng, nối từ dáng đang vẽ để không giật.</span></div>
+  <div class="kv"><span class="k">parametric path</span><span class="v">Đường dẫn SVG dựng từ vài con số thay vì hình tĩnh.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Truy vấn đọc tuỳ chọn giảm chuyển động của hệ điều hành.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Một khung đường dẫn theo tám con số vẽ đủ bốn nét mặt vui, buồn, ngạc nhiên và nghĩ.</li>
+  <li>Trộn mượt là nội suy từng số theo <code>easeOutCubic</code>, và đổi ý giữa chừng luôn bắt đầu từ <code>currentPose</code>.</li>
+  <li>Vòng lặp hoạt hình cần tôn trọng <code>prefers-reduced-motion</code>, chốt khi ẩn tab và dọn khi rời trang.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: SVG &lt;path&gt; (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về lệnh đường cong M, C, Q và Z trong SVG</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: requestAnimationFrame (developer.mozilla.org)</span><span class="lc-sub">Đồng bộ vòng lặp hoạt hình theo nhịp làm tươi màn hình</span></span>
+</a>

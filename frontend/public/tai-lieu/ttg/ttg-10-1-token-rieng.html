@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.1 — Token của riêng mình · Mô phỏng</title>
+<meta name="tieu-de-en" content="10.1 — Your own tokens · Interactive lab">
+<meta name="tieu-de-vi" content="10.1 — Token của riêng mình · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<link rel="stylesheet" href="phong/phong.css">
+<script src="chung.js"></script>
+<style>
+.lab-grid {
+  display: grid;
+  gap: var(--s5);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .lab-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.ctrl-grid {
+  display: grid;
+  gap: var(--s3) var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin-bottom: var(--s4);
+}
+.ctrl-grid label {
+  display: grid;
+  gap: var(--s1);
+  font-size: var(--c1);
+  color: var(--phu);
+}
+.ctrl-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+/* Live token preview stage */
+.preview-stage {
+  --p-bg-page: #f5f3ee;
+  --p-bg-surface: #ffffff;
+  --p-bg-subtle: #ece9e0;
+  --p-ink: #1c221f;
+  --p-muted: #555f5a;
+  --p-border: #dedad0;
+  --p-accent: #1b5e4b;
+  --p-accent-ink: #ffffff;
+  --p-accent-soft: #e3f0ea;
+  --p-font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --p-font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --p-s1: 4px;
+  --p-s2: 8px;
+  --p-s3: 12px;
+  --p-s4: 16px;
+  --p-s5: 24px;
+  --p-r-sm: 6px;
+  --p-r-md: 8px;
+  --p-r-lg: 16px;
+  --p-r-pill: 999px;
+  --p-shadow-sm: 0 1px 2px rgba(28, 34, 31, 0.06), 0 4px 12px rgba(28, 34, 31, 0.05);
+  --p-shadow-md: 0 2px 6px rgba(28, 34, 31, 0.08), 0 12px 24px rgba(28, 34, 31, 0.09);
+  --p-dur: 220ms;
+  background: var(--p-bg-page);
+  color: var(--p-ink);
+  font: 400 14px / 1.55 var(--p-font-body);
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  padding: var(--p-s5);
+  transition: background-color var(--p-dur) ease, color var(--p-dur) ease;
+}
+.pv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-s3);
+  margin-bottom: var(--p-s5);
+}
+.pv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-s2);
+  font-family: var(--p-font-display);
+  font-weight: 700;
+  font-size: 17px;
+}
+.pv-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--p-r-sm);
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 var(--p-s4);
+  border-radius: var(--p-r-md);
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+}
+.pv-h {
+  font-family: var(--p-font-display);
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0 0 var(--p-s2);
+  color: var(--p-ink);
+}
+.pv-lead {
+  margin: 0 0 var(--p-s4);
+  color: var(--p-muted);
+  font-size: 13px;
+}
+.pv-cards {
+  display: grid;
+  gap: var(--p-s5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.pv-card {
+  background: var(--p-bg-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-r-lg);
+  padding: var(--p-s2);
+  box-shadow: var(--p-shadow-sm);
+  transition: transform var(--p-dur) cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--p-dur) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--p-dur) ease;
+}
+.pv-card:hover,
+.pv-card.lifted {
+  transform: translateY(-2px);
+  box-shadow: var(--p-shadow-md);
+  border-color: var(--p-accent);
+}
+.pv-cover {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--p-r-md);
+  background: var(--p-bg-subtle);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.pv-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pv-body {
+  padding: var(--p-s4) var(--p-s2) var(--p-s2);
+  display: grid;
+  gap: var(--p-s2);
+}
+.pv-tag {
+  justify-self: start;
+  padding: var(--p-s1) var(--p-s3);
+  border-radius: var(--p-r-pill);
+  background: var(--p-accent-soft);
+  color: var(--p-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pv-title {
+  margin: 0;
+  font-family: var(--p-font-display);
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--p-ink);
+}
+.pv-desc {
+  margin: 0;
+  color: var(--p-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.diff-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--c1);
+}
+.diff-list li { margin-bottom: 4px; }
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+}
+.code-live {
+  max-height: 290px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: var(--s3);
+}
+
+/* Section 2: Ugly specimen inside [data-xau] */
+[data-xau] {
+  background: #f5f3ee;
+  color: #1c221f;
+  border: 1px solid #dedad0;
+  border-radius: 10px;
+  padding: 20px 16px;
+  font: 400 14px / 1.55 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  margin-bottom: var(--s4);
+}
+[data-xau] [data-loi] {
+  cursor: pointer;
+  position: relative;
+}
+[data-xau] .goi-y {
+  outline: 3px dashed #a33b1f;
+  outline-offset: 4px;
+}
+[data-xau] .da-tim {
+  outline: 3px solid #0f6e56;
+  outline-offset: 3px;
+}
+.xau-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 20px;
+}
+.xau-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1c221f;
+}
+.xau-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #1b5e4b;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.xau-switch {
+  display: inline-flex;
+  background: #dedad0;
+  border: 1px solid #9ea5a0;
+  border-radius: 0;
+  padding: 2px;
+}
+.xau-switch span {
+  font-size: 11px;
+  padding: 2px 7px;
+  color: #1c221f;
+}
+.xau-h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #1c221f;
+}
+.xau-lead {
+  margin: 0 0 16px;
+  color: #a8adaa;
+  max-width: 58ch;
+}
+.xau-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.xau-btn-p {
+  background: #1e78ff;
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+.xau-btn-g {
+  background: #fff;
+  color: #1c221f;
+  border: 1px solid #dedad0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-block;
+}
+.xau-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 6px;
+}
+.xau-card {
+  background: #fff;
+  border: 1px solid #dedad0;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 1px 2px rgba(28, 34, 31, 0.06), 0 4px 12px rgba(28, 34, 31, 0.05);
+}
+.xau-card-heavy {
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.36);
+}
+.xau-cover {
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #ece9e0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.xau-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.xau-body {
+  padding: 14px 8px 8px;
+  display: grid;
+  gap: 8px;
+}
+.xau-body-tight {
+  padding: 4px 0 2px;
+}
+.xau-tag {
+  justify-self: start;
+  background: #e3f0ea;
+  color: #1b5e4b;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.xau-tag-warn {
+  background: #fbe9e3;
+  color: #9e351c;
+}
+.xau-ct {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #1c221f;
+}
+.xau-cd {
+  margin: 0;
+  font-size: 12.5px;
+  color: #555f5a;
+}
+
+.loi-log {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.loi-item {
+  background: var(--nhan-nen);
+  border-radius: 8px;
+  padding: var(--s3) var(--s4);
+  font-size: var(--c1);
+}
+
+/* Section 3: Self-grader and overlay */
+textarea.code-in {
+  width: 100%;
+  min-height: 220px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  resize: vertical;
+  margin-bottom: var(--s3);
+}
+.grade-list {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s3) 0 var(--s4);
+}
+.grade-row {
+  border-radius: 8px;
+  padding: var(--s3) var(--s4);
+  font-size: var(--c1);
+  background: var(--nhan-nen);
+}
+.grade-row.fail {
+  background: var(--canh-nen);
+}
+.grade-row strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.overlay-wrap {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  overflow: hidden;
+  background: var(--mat);
+}
+.overlay-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.hidden-frame {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1120px;
+  height: 900px;
+  border: 0;
+  visibility: hidden;
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-10-1-token-rieng"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1><span data-en>10.1 — Your own tokens</span><span data-vi>10.1 — Token của riêng mình</span></h1>
+  <p class="phu">
+    <span data-en>Drag the token controls to reshape the whole page at once, spot the seven bugs in the hardcoded version, then paste your own file to grade it and overlay it against the model.</span>
+    <span data-vi>Kéo các thanh token để thấy cả trang đổi cùng lúc, tìm bảy lỗi trong bản viết cứng không dùng token, rồi dán tệp của bạn để tự chấm và chồng hình lên mẫu.</span>
+  </p>
+
+  <!-- PART 1: PLAYGROUND -->
+  <section class="san" aria-labelledby="h-lab">
+    <h2 id="h-lab"><span data-en>1. Pull the tokens live</span><span data-vi>1. Kéo thử từng token</span></h2>
+    <div class="btn-row">
+      <button type="button" id="preset-studio" aria-pressed="true"><span data-en>Studio (model)</span><span data-vi>Mộc (mẫu)</span></button>
+      <button type="button" id="preset-editorial" aria-pressed="false"><span data-en>Editorial</span><span data-vi>Tạp chí</span></button>
+      <button type="button" id="btn-lift"><span data-en>Test card hover</span><span data-vi>Thử rê thẻ</span></button>
+      <button type="button" id="btn-reset"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+    </div>
+
+    <div class="ctrl-grid">
+      <label>
+        <span class="ctrl-row"><span><span data-en>Accent hue</span><span data-vi>Sắc màu nhấn</span></span><span class="so" id="v-hue">163°</span></span>
+        <input type="range" id="in-hue" min="0" max="360" value="163">
+      </label>
+      <label>
+        <span class="ctrl-row"><span><span data-en>Base spacing unit</span><span data-vi>Bước khoảng cách</span></span><span class="so" id="v-space">4 px</span></span>
+        <input type="range" id="in-space" min="2" max="7" step="1" value="4">
+      </label>
+      <label>
+        <span class="ctrl-row"><span><span data-en>Outer corner radius</span><span data-vi>Bo góc ngoài thẻ</span></span><span class="so" id="v-rout">16 px</span></span>
+        <input type="range" id="in-rout" min="0" max="24" step="2" value="16">
+      </label>
+      <label>
+        <span class="ctrl-row"><span><span data-en>Inner cover radius</span><span data-vi>Bo góc ảnh bìa</span></span><span class="so" id="v-rin">8 px</span></span>
+        <input type="range" id="in-rin" min="0" max="24" step="2" value="8">
+      </label>
+      <label>
+        <span class="ctrl-row"><span><span data-en>Shadow strength</span><span data-vi>Độ đậm bóng</span></span><span class="so" id="v-sh">100%</span></span>
+        <input type="range" id="in-sh" min="0" max="200" step="10" value="100">
+      </label>
+      <label>
+        <span class="ctrl-row"><span><span data-en>Motion duration</span><span data-vi>Nhịp chuyển động</span></span><span class="so" id="v-dur">220 ms</span></span>
+        <input type="range" id="in-dur" min="0" max="600" step="20" value="220">
+      </label>
+      <label>
+        <span><span data-en>Heading font</span><span data-vi>Phông tiêu đề</span></span>
+        <select id="in-font">
+          <option value="sans">Be Vietnam Pro (Sans)</option>
+          <option value="serif">Newsreader (Serif)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="lab-grid">
+      <div>
+        <div class="preview-stage" id="pv-stage">
+          <div class="pv-bar">
+            <div class="pv-brand"><span class="pv-mark" aria-hidden="true">S</span><span>Sổ Mộc</span></div>
+            <span class="pv-btn"><span data-en>New note</span><span data-vi>Tạo ghi chép</span></span>
+          </div>
+          <h3 class="pv-h"><span data-en>Quiet evening reading space</span><span data-vi>Không gian đọc chậm cho buổi tối yên</span></h3>
+          <p class="pv-lead"><span data-en>Every colour, gap, corner, shadow, and motion below reads from one token block.</span><span data-vi>Mọi màu sắc, khoảng thở, bo góc, bóng và nhịp bên dưới đều đọc từ đúng một khối token.</span></p>
+          <div class="pv-cards">
+            <article class="pv-card" id="pv-card-1">
+              <div class="pv-cover" aria-hidden="true">
+                <svg viewBox="0 0 320 180" fill="none">
+                  <rect width="320" height="180" fill="var(--p-bg-subtle)"/>
+                  <polygon points="48,180 142,26 244,26 156,180" fill="var(--p-accent-soft)"/>
+                  <rect x="64" y="42" width="128" height="96" rx="4" fill="var(--p-bg-surface)" stroke="var(--p-border)" stroke-width="2"/>
+                  <line x1="84" y1="68" x2="156" y2="68" stroke="var(--p-muted)" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="84" y1="86" x2="168" y2="86" stroke="var(--p-border)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="228" cy="64" r="24" fill="var(--p-accent)"/>
+                </svg>
+              </div>
+              <div class="pv-body">
+                <span class="pv-tag">Thị giác</span>
+                <h4 class="pv-title">Ghi chép ánh sáng ban mai</h4>
+                <p class="pv-desc">4 trên 6 chương · 67%</p>
+              </div>
+            </article>
+            <article class="pv-card">
+              <div class="pv-cover" aria-hidden="true">
+                <svg viewBox="0 0 320 180" fill="none">
+                  <rect width="320" height="180" fill="var(--p-bg-subtle)"/>
+                  <rect x="54" y="34" width="102" height="112" rx="3" fill="var(--p-bg-surface)" stroke="var(--p-border)" stroke-width="2"/>
+                  <rect x="164" y="34" width="102" height="112" rx="3" fill="var(--p-bg-surface)" stroke="var(--p-border)" stroke-width="2"/>
+                  <path d="M222 34h18v44l-9-8-9 8V34Z" fill="var(--p-accent)"/>
+                </svg>
+              </div>
+              <div class="pv-body">
+                <span class="pv-tag">Chữ nghĩa</span>
+                <h4 class="pv-title">Nhịp thở của một trang viết ngắn</h4>
+                <p class="pv-desc">3 trên 4 phần · 75%</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-head">
+          <strong><span data-en>Live CSS tokens</span><span data-vi>Các dòng token CSS đang đổi</span></strong>
+          <button type="button" id="btn-copy"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+        </div>
+        <pre class="code-live"><code id="css-live"></code></pre>
+        <div class="ket" id="diff-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: SPOT 7 BUGS -->
+  <section class="san" aria-labelledby="h-xau">
+    <h2 id="h-xau"><span data-en>2. Spot the 7 bugs in the hardcoded page</span><span data-vi>2. Tìm 7 lỗi trong phiên bản viết cứng</span></h2>
+    <p class="phu">
+      <span data-en>Click anywhere on the broken page below that looks wrong. You can also open the full files:</span>
+      <span data-vi>Bấm trực tiếp vào chỗ bạn thấy sai trong trang bên dưới. Bạn cũng có thể mở riêng từng tệp:</span>
+      <a href="ttg-10-1-token-rieng/mau.html" target="_blank" rel="noopener"><span data-en>model</span><span data-vi>bản mẫu</span></a> ·
+      <a href="ttg-10-1-token-rieng/xau.html" target="_blank" rel="noopener"><span data-en>ugly version</span><span data-vi>bản xấu</span></a>.
+    </p>
+    <div class="btn-row">
+      <span class="ket" id="bug-count" style="margin:0">0/7</span>
+      <button type="button" id="btn-hint"><span data-en>Hint (highlight area)</span><span data-vi>Gợi ý (khoanh vùng)</span></button>
+      <button type="button" id="btn-bug-reset"><span data-en>Start over</span><span data-vi>Tìm lại từ đầu</span></button>
+    </div>
+
+    <div data-xau id="xau-board">
+      <div class="xau-top">
+        <div class="xau-brand"><span class="xau-mark" aria-hidden="true">S</span><span>Sổ Mộc</span></div>
+        <div class="xau-switch" data-loi="7" tabindex="0" role="button" aria-label="Bộ chọn phong cách bị lỗi">
+          <span>Mộc</span><span>Tạp chí</span>
+        </div>
+      </div>
+      <h3 class="xau-h1">Không gian đọc chậm cho buổi tối yên</h3>
+      <p class="xau-lead" data-loi="2" tabindex="0">Mọi ghi chép đọc sách và bản phác ý tưởng của tuần này nằm gọn trên cùng một mặt bàn, giữ nhịp chữ và khoảng thở ổn định từ đầu tới cuối.</p>
+      <div class="xau-actions">
+        <span class="xau-btn-p" data-loi="1" tabindex="0" role="button">Tạo ghi chép mới</span>
+        <span class="xau-btn-g">Xem bản nháp</span>
+      </div>
+      <div class="xau-notes" data-loi="3" tabindex="0">
+        <article class="xau-card">
+          <div class="xau-cover" data-loi="4" tabindex="0">
+            <svg viewBox="0 0 320 180" fill="none">
+              <rect width="320" height="180" fill="#ece9e0"/>
+              <polygon points="48,180 142,26 244,26 156,180" fill="#e3f0ea"/>
+              <rect x="64" y="42" width="128" height="96" rx="4" fill="#ffffff" stroke="#dedad0" stroke-width="2"/>
+              <circle cx="228" cy="64" r="24" fill="#1b5e4b"/>
+            </svg>
+          </div>
+          <div class="xau-body">
+            <span class="xau-tag">Thị giác</span>
+            <h4 class="xau-ct">Ghi chép ánh sáng ban mai</h4>
+            <p class="xau-cd">4 trên 6 chương · 67%</p>
+          </div>
+        </article>
+        <article class="xau-card">
+          <div class="xau-cover">
+            <svg viewBox="0 0 320 180" fill="none">
+              <rect width="320" height="180" fill="#ece9e0"/>
+              <rect x="54" y="34" width="102" height="112" rx="3" fill="#ffffff" stroke="#dedad0" stroke-width="2"/>
+              <rect x="164" y="34" width="102" height="112" rx="3" fill="#ffffff" stroke="#dedad0" stroke-width="2"/>
+              <path d="M222 34h18v44l-9-8-9 8V34Z" fill="#1b5e4b"/>
+            </svg>
+          </div>
+          <div class="xau-body xau-body-tight" data-loi="5" tabindex="0">
+            <span class="xau-tag">Chữ nghĩa</span>
+            <h4 class="xau-ct">Nhịp thở của một trang viết ngắn và cách giữ mắt không mỏi</h4>
+            <p class="xau-cd">3 trên 4 phần · 75%</p>
+          </div>
+        </article>
+        <article class="xau-card xau-card-heavy" data-loi="6" tabindex="0">
+          <div class="xau-cover">
+            <svg viewBox="0 0 320 180" fill="none">
+              <rect width="320" height="180" fill="#ece9e0"/>
+              <rect x="56" y="44" width="68" height="92" rx="4" fill="#fff" stroke="#dedad0" stroke-width="2"/>
+              <rect x="126" y="36" width="68" height="92" rx="4" fill="#fff" stroke="#dedad0" stroke-width="2"/>
+              <rect x="196" y="48" width="68" height="92" rx="4" fill="#fff" stroke="#dedad0" stroke-width="2"/>
+              <rect x="206" y="58" width="48" height="40" rx="2" fill="#9e351c"/>
+            </svg>
+          </div>
+          <div class="xau-body">
+            <span class="xau-tag xau-tag-warn">Cần soát</span>
+            <h4 class="xau-ct">Bảng màu buổi chiều</h4>
+            <p class="xau-cd">5 trên 8 mẫu · 63%</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div id="bug-feedback" aria-live="polite"></div>
+    <div class="loi-log" id="bug-log"></div>
+  </section>
+
+  <!-- PART 3: SELF GRADER + OVERLAY -->
+  <section class="san" aria-labelledby="h-cham">
+    <h2 id="h-cham"><span data-en>3. Grade your code and overlay against the model</span><span data-vi>3. Tự chấm mã của bạn và chồng hình so với mẫu</span></h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with CSS and the switcher script) below. Your code runs in an isolated sandboxed iframe with a 3.5-second timeout and is measured with real computed styles.</span>
+      <span data-vi>Dán toàn bộ tệp HTML (kèm CSS và đoạn script đổi phong cách) vào ô dưới đây. Mã chạy trong khung cách ly có giới hạn 3,5 giây và được đo bằng giá trị hiển thị thật của trình duyệt.</span>
+    </p>
+    <label for="code-in" class="phu"><span data-en>Your HTML file</span><span data-vi>Tệp HTML của bạn</span></label>
+    <textarea id="code-in" class="code-in" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+    <div class="btn-row">
+      <button type="button" class="chinh" id="btn-grade"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="btn-paste-good"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="btn-paste-bad"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <div id="grade-summary" aria-live="polite"></div>
+    <div class="grade-list" id="grade-list"></div>
+
+    <h3><span data-en>Visual overlay (yours on top of the model)</span><span data-vi>Chồng hình (bản của bạn nằm trên bản mẫu)</span></h3>
+    <div class="dieu-khien">
+      <label>
+        <span class="ctrl-row"><span><span data-en>Your build opacity</span><span data-vi>Độ rõ bản của bạn</span></span><span class="so" id="v-op">50%</span></span>
+        <input type="range" id="in-op" min="0" max="100" value="50">
+      </label>
+    </div>
+    <div class="overlay-wrap">
+      <iframe id="ov-model" title="Model preview" src="ttg-10-1-token-rieng/mau.html"></iframe>
+      <iframe id="ov-user" title="Your build preview" sandbox="allow-same-origin" style="opacity:0.5"></iframe>
+    </div>
+    <iframe id="grade-frame" class="hidden-frame" title="Grader sandbox" sandbox="allow-scripts"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---- PART 1: TOKEN PLAYGROUND ---- */
+  const MODEL = {
+    skin: 'studio',
+    hue: 163,
+    space: 4,
+    rout: 16,
+    rin: 8,
+    sh: 100,
+    dur: 220,
+    font: 'sans'
+  };
+
+  const EDITORIAL = {
+    skin: 'editorial',
+    hue: 13,
+    space: 4,
+    rout: 4,
+    rin: 2,
+    sh: 40,
+    dur: 140,
+    font: 'serif'
+  };
+
+  const state = { ...MODEL };
+
+  function hslToHex(h, s, l) {
+    s /= 100; l /= 100;
+    const k = (n) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return '#' + [f(0), f(8), f(4)].map((x) => Math.round(255 * x).toString(16).padStart(2, '0')).join('');
+  }
+
+  function renderPlayground() {
+    const stage = $('#pv-stage');
+    const isEd = state.skin === 'editorial';
+    const accent = state.hue === 163 && !isEd
+      ? '#1b5e4b'
+      : state.hue === 13 && isEd
+        ? '#98361c'
+        : hslToHex(state.hue, 55, 28);
+    const accentSoft = state.hue === 163 && !isEd
+      ? '#e3f0ea'
+      : state.hue === 13 && isEd
+        ? '#f6e6df'
+        : hslToHex(state.hue, 38, 92);
+    const bgPage = isEd ? '#f8f4eb' : '#f5f3ee';
+    const bgSurf = isEd ? '#fffdf9' : '#ffffff';
+    const bgSub = isEd ? '#efe8da' : '#ece9e0';
+    const ink = isEd ? '#221b17' : '#1c221f';
+    const muted = isEd ? '#63564c' : '#555f5a';
+    const border = isEd ? '#d8cdbc' : '#dedad0';
+    const fontDisp = state.font === 'serif'
+      ? "'Newsreader', ui-serif, Georgia, serif"
+      : "'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif";
+    const s = state.space;
+    const shScale = state.sh / 100;
+    const shSm = isEd && state.sh === 40
+      ? '0 1px 0 rgba(34, 27, 23, 0.08)'
+      : shScale === 0
+        ? 'none'
+        : `0 1px 2px rgba(28, 34, 31, ${(0.06 * shScale).toFixed(2)}), 0 4px 12px rgba(28, 34, 31, ${(0.05 * shScale).toFixed(2)})`;
+    const shMd = isEd && state.sh === 40
+      ? '0 4px 0 rgba(34, 27, 23, 0.14)'
+      : shScale === 0
+        ? 'none'
+        : `0 2px 6px rgba(28, 34, 31, ${(0.08 * shScale).toFixed(2)}), 0 12px 24px rgba(28, 34, 31, ${(0.09 * shScale).toFixed(2)})`;
+
+    stage.style.setProperty('--p-bg-page', bgPage);
+    stage.style.setProperty('--p-bg-surface', bgSurf);
+    stage.style.setProperty('--p-bg-subtle', bgSub);
+    stage.style.setProperty('--p-ink', ink);
+    stage.style.setProperty('--p-muted', muted);
+    stage.style.setProperty('--p-border', border);
+    stage.style.setProperty('--p-accent', accent);
+    stage.style.setProperty('--p-accent-soft', accentSoft);
+    stage.style.setProperty('--p-font-display', fontDisp);
+    stage.style.setProperty('--p-s1', s + 'px');
+    stage.style.setProperty('--p-s2', s * 2 + 'px');
+    stage.style.setProperty('--p-s3', s * 3 + 'px');
+    stage.style.setProperty('--p-s4', s * 4 + 'px');
+    stage.style.setProperty('--p-s5', s * 6 + 'px');
+    stage.style.setProperty('--p-r-lg', state.rout + 'px');
+    stage.style.setProperty('--p-r-md', state.rin + 'px');
+    stage.style.setProperty('--p-r-pill', isEd ? '2px' : '999px');
+    stage.style.setProperty('--p-shadow-sm', shSm);
+    stage.style.setProperty('--p-shadow-md', shMd);
+    stage.style.setProperty('--p-dur', state.dur + 'ms');
+
+    $('#v-hue').textContent = state.hue + '°';
+    $('#v-space').textContent = state.space + ' px';
+    $('#v-rout').textContent = state.rout + ' px';
+    $('#v-rin').textContent = state.rin + ' px';
+    $('#v-sh').textContent = state.sh + '%';
+    $('#v-dur').textContent = state.dur + ' ms';
+
+    $('#preset-studio').setAttribute('aria-pressed', String(state.skin === 'studio'));
+    $('#preset-editorial').setAttribute('aria-pressed', String(state.skin === 'editorial'));
+
+    const cssText = `:root {
+  --bg-page: ${bgPage};
+  --bg-surface: ${bgSurf};
+  --accent: ${accent};
+  --accent-soft: ${accentSoft};
+  --font-display: ${fontDisp};
+  --space-1: ${s}px;
+  --space-2: ${s * 2}px;
+  --space-4: ${s * 4}px;
+  --space-5: ${s * 6}px;
+  --radius-lg: ${state.rout}px;
+  --radius-md: ${state.rin}px;
+  --shadow-sm: ${shSm};
+  --dur-base: ${state.dur}ms;
+}`;
+    $('#css-live').textContent = cssText;
+
+    const pad = s * 2;
+    const idealIn = Math.max(0, state.rout - pad);
+    const diagGap = (pad + state.rin) * Math.SQRT2 - state.rin - state.rout * (Math.SQRT2 - 1);
+    const diffs = [];
+    if (state.hue !== MODEL.hue) {
+      const d = state.hue - MODEL.hue;
+      diffs.push(UX.t(`Accent hue: ${state.hue}° (${d > 0 ? '+' : ''}${d}° from model)`, `Sắc nhấn: ${state.hue}° (lệch ${d > 0 ? '+' : ''}${d}° so với mẫu)`));
+    }
+    if (state.space !== MODEL.space) {
+      const d = state.space - MODEL.space;
+      diffs.push(UX.t(`Base unit: ${state.space} px (${d > 0 ? '+' : ''}${d} px from model)`, `Bước khoảng cách: ${state.space} px (lệch ${d > 0 ? '+' : ''}${d} px so với mẫu)`));
+    }
+    if (state.rout !== MODEL.rout) {
+      const d = state.rout - MODEL.rout;
+      diffs.push(UX.t(`Outer radius: ${state.rout} px (${d > 0 ? '+' : ''}${d} px from model)`, `Bo góc ngoài: ${state.rout} px (lệch ${d > 0 ? '+' : ''}${d} px so với mẫu)`));
+    }
+    if (state.rin !== MODEL.rin) {
+      const d = state.rin - MODEL.rin;
+      diffs.push(UX.t(`Inner radius: ${state.rin} px (${d > 0 ? '+' : ''}${d} px from model; ideal concentric = ${idealIn} px, corner gap = ${fmt(diagGap, 1)} px)`, `Bo góc trong: ${state.rin} px (lệch ${d > 0 ? '+' : ''}${d} px so với mẫu; đồng tâm cần ${idealIn} px, khe góc hiện là ${fmt(diagGap, 1)} px)`));
+    }
+    if (state.sh !== MODEL.sh) {
+      const d = state.sh - MODEL.sh;
+      diffs.push(UX.t(`Shadow strength: ${state.sh}% (${d > 0 ? '+' : ''}${d}% from model)`, `Độ đậm bóng: ${state.sh}% (lệch ${d > 0 ? '+' : ''}${d}% so với mẫu)`));
+    }
+    if (state.dur !== MODEL.dur) {
+      const d = state.dur - MODEL.dur;
+      diffs.push(UX.t(`Motion duration: ${state.dur} ms (${d > 0 ? '+' : ''}${d} ms from model)`, `Nhịp chuyển động: ${state.dur} ms (lệch ${d > 0 ? '+' : ''}${d} ms so với mẫu)`));
+    }
+    if (state.font !== MODEL.font) {
+      diffs.push(UX.t('Heading font: Newsreader serif (model uses Be Vietnam Pro sans)', 'Phông tiêu đề: Newsreader có chân (mẫu dùng Be Vietnam Pro không chân)'));
+    }
+
+    const box = $('#diff-box');
+    if (!diffs.length) {
+      box.className = 'ket';
+      box.textContent = UX.t(
+        `Matches the Studio model. Straight side = ${pad} px, diagonal corner gap = ${fmt(diagGap, 1)} px.`,
+        `Đang khớp hoàn toàn với mẫu Mộc. Cạnh thẳng ${pad} px, khe chéo ở góc ${fmt(diagGap, 1)} px.`
+      );
+    } else {
+      box.className = 'ket luu-y';
+      box.innerHTML = `<strong>${UX.t('Differences from the Studio model:', 'Các thông số đang lệch mẫu Mộc:')}</strong><ul class="diff-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+  }
+
+  function syncInputs() {
+    $('#in-hue').value = state.hue;
+    $('#in-space').value = state.space;
+    $('#in-rout').value = state.rout;
+    $('#in-rin').value = state.rin;
+    $('#in-sh').value = state.sh;
+    $('#in-dur').value = state.dur;
+    $('#in-font').value = state.font;
+  }
+
+  $('#in-hue').addEventListener('input', (e) => { state.hue = Number(e.target.value); renderPlayground(); });
+  $('#in-space').addEventListener('input', (e) => { state.space = Number(e.target.value); renderPlayground(); });
+  $('#in-rout').addEventListener('input', (e) => { state.rout = Number(e.target.value); renderPlayground(); });
+  $('#in-rin').addEventListener('input', (e) => { state.rin = Number(e.target.value); renderPlayground(); });
+  $('#in-sh').addEventListener('input', (e) => { state.sh = Number(e.target.value); renderPlayground(); });
+  $('#in-dur').addEventListener('input', (e) => { state.dur = Number(e.target.value); renderPlayground(); });
+  $('#in-font').addEventListener('change', (e) => { state.font = e.target.value; renderPlayground(); });
+
+  $('#preset-studio').addEventListener('click', () => { Object.assign(state, MODEL); syncInputs(); renderPlayground(); });
+  $('#preset-editorial').addEventListener('click', () => { Object.assign(state, EDITORIAL); syncInputs(); renderPlayground(); });
+  $('#btn-reset').addEventListener('click', () => { Object.assign(state, MODEL); syncInputs(); renderPlayground(); });
+  $('#btn-lift').addEventListener('click', () => {
+    const c = $('#pv-card-1');
+    c.classList.toggle('lifted');
+  });
+  $('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#css-live').textContent);
+      $('#btn-copy').textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { $('#btn-copy').textContent = UX.t('Copy CSS', 'Chép CSS'); }, 1400);
+    } catch {}
+  });
+
+  /* ---- PART 2: SPOT 7 BUGS ---- */
+  const BUGS = {
+    1: {
+      en: ['Competing hardcoded accent colour', 'The primary button hardcodes bright blue while the brand mark and links use pine green, splitting focus.', 'Replace the hex code with var(--accent) so one accent governs the whole page.'],
+      vi: ['Màu nhấn bị viết cứng lệch hệ', 'Nút chính tự chọn màu xanh dương tươi trong khi logo và liên kết dùng xanh thông, làm giao diện chọi màu.', 'Đổi mã màu cứng sang var(--accent) để cả trang giữ chung một màu nhấn.']
+    },
+    2: {
+      en: ['Low-contrast lead paragraph', 'The intro paragraph hardcodes #a8adaa on #f5f3ee (2.05:1), well below the 4.5:1 AA floor.', 'Use var(--ink-muted) (#555f5a) so secondary copy stays calm yet hits 5.97:1.'] ,
+      vi: ['Đoạn dẫn quá nhạt, trượt tương phản', 'Chữ dẫn viết cứng #a8adaa trên nền #f5f3ee chỉ đạt 2,05 lần, thấp hơn hẳn ngưỡng 4,5 lần của mức AA.', 'Gán var(--ink-muted) để chữ phụ dịu hơn chữ chính nhưng vẫn đạt 5,97 lần.']
+    },
+    3: {
+      en: ['Outer grid gap narrower than inner padding', 'Cards sit only 6 px apart while their inside padding is larger, blurring separate cards into one strip.', 'Set .notes gap to var(--space-5) (24 px) so outer space stays wider than inner space.'] ,
+      vi: ['Khoảng ngoài giữa các thẻ nhỏ hơn khoảng trong', 'Ba thẻ dính sát nhau chỉ cách 6 px, hẹp hơn khoảng trống bên trong chính thẻ nên mắt khó tách ranh giới.', 'Dùng var(--space-5) (24 px) cho gap của lưới để khoảng ngoài rộng hơn khoảng trong.']
+    },
+    4: {
+      en: ['Inner corner radius equals outer corner radius', 'Both card and cover use 16 px corners with 8 px padding, so the white strip bulges to 11.3 px at the diagonal.', 'Set .card-cover border-radius to var(--radius-md) (8 px = 16 minus 8) so the band stays evenly 8 px.'] ,
+      vi: ['Bo góc trong bằng bo góc ngoài', 'Vỏ thẻ và ảnh bìa đều bo 16 px quanh lớp đệm 8 px, làm dải trắng phình ra 11,3 px ngay khúc cua chéo.', 'Đặt bo góc ảnh bìa bằng var(--radius-md) (8 px = 16 trừ 8) để viền trắng đều 8 px mọi phía.']
+    },
+    5: {
+      en: ['Cramped card text rubbing the border', 'The second card overrides padding to 4 px 0, leaving text pressed directly against the card edge.', 'Restore padding: var(--space-4) var(--space-2) var(--space-2) so every card shares one spacing ladder.'] ,
+      vi: ['Chữ trong thẻ 2 sát mép, lệch thang khoảng cách', 'Thẻ thứ hai ghi đè đệm ngang về 0, khiến tiêu đề và mô tả dán sát vào đường viền thẻ.', 'Trả lại padding theo biến --space-4 và --space-2 để cả ba thẻ dùng chung một nhịp thở.']
+    },
+    6: {
+      en: ['Heavy single-layer black shadow on card 3', 'A hardcoded 0 16px 30px rgba(0,0,0,0.36) smudge breaks depth consistency with the first two cards.', 'Apply var(--shadow-sm) across every card so the whole page shares one gentle light source.'] ,
+      vi: ['Bóng đổ đen đặc một lớp trên thẻ 3', 'Thẻ cuối tự gán bóng đen dày 36% độ mờ, tạo vết bẩn nặng nề và lệch hẳn hai thẻ cạnh bên.', 'Dùng chung var(--shadow-sm) nhiều lớp nhẹ cho mọi thẻ để giữ một nguồn sáng thống nhất.']
+    },
+    7: {
+      en: ['Cramped, non-working skin switcher', 'The switcher is only 26 px tall with sharp corners, stripped focus outline, and hardcoded cards ignore clicks.', 'Style the switcher with pill and surface tokens, keep 44 px tap height, and drive all colours from CSS variables.'] ,
+      vi: ['Nút đổi phong cách bị bóp nhỏ và vô hiệu', 'Khung chọn phong cách cao chỉ 26 px, góc vuông lạc điệu, mất viền chọn bàn phím và bấm không đổi được các thẻ viết cứng.', 'Dùng token bo góc và chiều cao tối thiểu 44 px, đồng thời để mọi thành phần đọc biến từ :root.']
+    }
+  };
+
+  const found = new Set();
+
+  function renderBugState() {
+    $('#bug-count').textContent = `${found.size}/7`;
+    const log = $('#bug-log');
+    log.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [title, why, fix] = BUGS[id][UX.lang];
+      return `<div class="loi-item"><strong>#${id} · ${title}</strong><div>${why} ${fix}</div></div>`;
+    }).join('');
+  }
+
+  function handleBugPick(el) {
+    const target = el.closest('[data-loi]');
+    if (!target) {
+      $('#bug-feedback').innerHTML = `<div class="ket luu-y">${UX.t('That spot is fine. Look closer at contrast, spacing, corners, shadows, or controls.', 'Chỗ này không có lỗi. Hãy nhìn kỹ lại màu nhấn, độ rõ chữ, khoảng cách, bo góc, bóng đổ và nút đổi phong cách.')}</div>`;
+      return;
+    }
+    const id = Number(target.dataset.loi);
+    target.classList.remove('goi-y');
+    target.classList.add('da-tim');
+    found.add(id);
+    const [title, why, fix] = BUGS[id][UX.lang];
+    $('#bug-feedback').innerHTML = `<div class="ket"><strong>${UX.t('Found bug', 'Tìm đúng lỗi')} #${id}: ${title}</strong> — ${why} ${fix}</div>`;
+    renderBugState();
+  }
+
+  $('#xau-board').addEventListener('click', (e) => handleBugPick(e.target));
+  $('#xau-board').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleBugPick(e.target);
+    }
+  });
+
+  $('#btn-hint').addEventListener('click', () => {
+    UX.$$('[data-xau] .goi-y').forEach((n) => n.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = $(`[data-xau] [data-loi="${i}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        break;
+      }
+    }
+  });
+
+  $('#btn-bug-reset').addEventListener('click', () => {
+    found.clear();
+    UX.$$('[data-xau] .da-tim, [data-xau] .goi-y').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    $('#bug-feedback').innerHTML = '';
+    renderBugState();
+  });
+
+  /* ---- PART 3: SANDBOXED SELF-GRADER + OVERLAY ---- */
+  let activeToken = '';
+  let activeTimer = null;
+
+  function buildProbeScript(token) {
+    return `<script>
+(function(){
+  try {
+    function parseRgb(str) {
+      var m = String(str || '').match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/i);
+      if (!m) return null;
+      return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+    }
+    function lum(rgb) {
+      var a = [rgb[0], rgb[1], rgb[2]].map(function(v){
+        var s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+    }
+    function cr(c1, c2) {
+      if (!c1 || !c2) return 0;
+      var l1 = lum(c1), l2 = lum(c2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    function cssTextAll() {
+      var out = '';
+      var styles = document.querySelectorAll('style');
+      for (var i = 0; i < styles.length; i++) out += styles[i].textContent + '\\n';
+      return out;
+    }
+    function resolveColor(val) {
+      var el = document.createElement('span');
+      el.style.color = val;
+      document.body.appendChild(el);
+      var c = getComputedStyle(el).color;
+      el.remove();
+      return c;
+    }
+
+    var rawCss = cssTextAll();
+    var rootStyle = getComputedStyle(document.documentElement);
+    var bodyStyle = getComputedStyle(document.body);
+    var card = document.querySelector('.card');
+    var cover = document.querySelector('.card-cover');
+    var cardBody = document.querySelector('.card-body');
+    var notes = document.querySelector('.notes');
+    var h1 = document.querySelector('h1');
+    var cardTitle = document.querySelector('.card-title');
+    var lead = document.querySelector('.lead-copy');
+    var btnPrimary = document.querySelector('.btn-primary');
+    var edBtn = document.querySelector('[data-set-skin="editorial"]');
+    var stBtn = document.querySelector('[data-set-skin="studio"]');
+
+    var roleVars = ['--bg-page','--bg-surface','--ink-primary','--ink-muted','--accent'];
+    var presentVars = roleVars.filter(function(v){ return rootStyle.getPropertyValue(v).trim().length > 0; });
+    var hasColorNamed = /--(green|blue|red|white|black|gray|grey|yellow|orange|purple)\\s*:/i.test(rawCss);
+
+    var bgPage = bodyStyle.backgroundColor;
+    var bgCard = card ? getComputedStyle(card).backgroundColor : '';
+    var inkPrimary = bodyStyle.color;
+    var inkMuted = lead ? getComputedStyle(lead).color : '';
+    var btnBg = btnPrimary ? getComputedStyle(btnPrimary).backgroundColor : '';
+    var btnFg = btnPrimary ? getComputedStyle(btnPrimary).color : '';
+    var accentVal = rootStyle.getPropertyValue('--accent').trim();
+    var accentResolved = accentVal ? resolveColor(accentVal) : '';
+
+    var crPrimary = cr(parseRgb(inkPrimary), parseRgb(bgCard || bgPage));
+    var crMuted = cr(parseRgb(inkMuted), parseRgb(bgPage));
+    var crBtn = cr(parseRgb(btnFg), parseRgb(btnBg));
+
+    var gapVal = notes ? parseFloat(getComputedStyle(notes).columnGap || getComputedStyle(notes).gap) || 0 : 0;
+    var cardPadL = card ? parseFloat(getComputedStyle(card).paddingLeft) || 0 : 0;
+    var bodyPadL = cardBody ? parseFloat(getComputedStyle(cardBody).paddingLeft) || 0 : 0;
+    var totalInnerPad = cardPadL + bodyPadL;
+
+    var fsH1 = h1 ? parseFloat(getComputedStyle(h1).fontSize) || 0 : 0;
+    var fsTitle = cardTitle ? parseFloat(getComputedStyle(cardTitle).fontSize) || 0 : 0;
+    var fsBody = parseFloat(bodyStyle.fontSize) || 0;
+
+    var rOuter = card ? parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0 : 0;
+    var padTop = card ? parseFloat(getComputedStyle(card).paddingTop) || 0 : 0;
+    var rInner = cover ? parseFloat(getComputedStyle(cover).borderTopLeftRadius) || 0 : 0;
+
+    var cards = document.querySelectorAll('.card');
+    var maxShadowAlpha = 0;
+    var anyNoShadow = cards.length === 0;
+    for (var i = 0; i < cards.length; i++) {
+      var sh = getComputedStyle(cards[i]).boxShadow;
+      if (!sh || sh === 'none') { anyNoShadow = true; }
+      else {
+        var alphas = sh.match(/rgba\\([^)]+,\\s*([\\d.]+)\\)/gi) || [];
+        for (var j = 0; j < alphas.length; j++) {
+          var am = alphas[j].match(/([\\d.]+)\\)$/);
+          if (am) maxShadowAlpha = Math.max(maxShadowAlpha, parseFloat(am[1]));
+        }
+        if (/rgb\\(/i.test(sh) && !alphas.length) maxShadowAlpha = 1;
+      }
+    }
+
+    var reducedOn = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var durFast = parseFloat(rootStyle.getPropertyValue('--dur-fast')) || 0;
+    var durBase = parseFloat(rootStyle.getPropertyValue('--dur-base')) || 0;
+    if (reducedOn && durFast === 0) {
+      var mFast = rawCss.match(/--dur-fast\s*:\s*(\d+)ms/i);
+      var mBase = rawCss.match(/--dur-base\s*:\s*(\d+)ms/i);
+      if (mFast) durFast = Number(mFast[1]);
+      if (mBase) durBase = Number(mBase[1]);
+    }
+    var cardTrans = card ? getComputedStyle(card).transitionDuration : '0s';
+    var hasTrans = reducedOn
+      ? /transition\s*:/i.test(rawCss)
+      : cardTrans.split(',').some(function(x){ return parseFloat(x) > 0; });
+    var hasFocus = /:focus-visible/.test(rawCss);
+    var hasReduced = /prefers-reduced-motion/.test(rawCss);
+
+    var beforeBg = bodyStyle.backgroundColor;
+    var beforeAccent = btnBg;
+    var beforeRadius = rOuter;
+    var beforeFont = h1 ? getComputedStyle(h1).fontFamily : '';
+
+    var skinAttr = '';
+    var afterBg = beforeBg, afterAccent = beforeAccent, afterRadius = beforeRadius, afterFont = beforeFont;
+    if (edBtn) {
+      edBtn.click();
+      skinAttr = document.documentElement.dataset.skin || '';
+      afterBg = getComputedStyle(document.body).backgroundColor;
+      afterAccent = btnPrimary ? getComputedStyle(btnPrimary).backgroundColor : '';
+      afterRadius = card ? parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0 : 0;
+      afterFont = h1 ? getComputedStyle(h1).fontFamily : '';
+      if (stBtn) stBtn.click();
+    }
+
+    var changedCount = 0;
+    if (afterBg !== beforeBg) changedCount++;
+    if (afterAccent !== beforeAccent) changedCount++;
+    if (afterRadius !== beforeRadius) changedCount++;
+    if (afterFont !== beforeFont) changedCount++;
+
+    parent.postMessage({
+      type: 'ttg-10-1-grade',
+      token: ${JSON.stringify(token)},
+      data: {
+        presentVars: presentVars,
+        hasColorNamed: hasColorNamed,
+        bgDiffers: bgPage !== bgCard && bgCard !== '',
+        crPrimary: crPrimary,
+        crMuted: crMuted,
+        crBtn: crBtn,
+        accentMatches: accentResolved !== '' && btnBg === accentResolved,
+        gapVal: gapVal,
+        totalInnerPad: totalInnerPad,
+        fsH1: fsH1,
+        fsTitle: fsTitle,
+        fsBody: fsBody,
+        rOuter: rOuter,
+        padTop: padTop,
+        rInner: rInner,
+        anyNoShadow: anyNoShadow,
+        maxShadowAlpha: maxShadowAlpha,
+        durFast: durFast,
+        durBase: durBase,
+        hasTrans: hasTrans,
+        hasFocus: hasFocus,
+        hasReduced: hasReduced,
+        skinAttr: skinAttr,
+        changedCount: changedCount
+      }
+    }, '*');
+  } catch (err) {
+    parent.postMessage({ type: 'ttg-10-1-grade', token: ${JSON.stringify(token)}, error: String(err) }, '*');
+  }
+})();
+<\/script>`;
+  }
+
+  /* The grading frame has its own origin and cannot load the shared fonts; the checks read computed styles, so drop the link */
+  function forGrading(html) {
+    return html.replace(/<link\b[^>]*phong\.css[^>]*>/gi, '');
+  }
+
+  /* The overlay shows a still copy: no scripts, but same origin, so the shared fonts load and both layers line up */
+  function forOverlay(html) {
+    return html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+      .replace(/(["'])\.\.\/phong\/phong\.css\1/g, '"phong/phong.css"');
+  }
+
+  function injectProbe(html, token) {
+    const probe = buildProbeScript(token);
+    if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, probe + '\n</body>');
+    return html + '\n' + probe;
+  }
+
+  function evaluateResults(d) {
+    const idealIn = Math.max(0, d.rOuter - d.padTop);
+    const items = [
+      {
+        ok: d.presentVars.length === 5 && d.bgDiffers && !d.hasColorNamed,
+        title: UX.t('1. Role-based colour tokens (Step 1)', '1. Bộ biến màu theo vai trò (Bước 1)'),
+        detail: UX.t(
+          `Found ${d.presentVars.length}/5 core role tokens; surface separates from page: ${d.bgDiffers ? 'yes' : 'no'}; colour-named variables found: ${d.hasColorNamed ? 'yes' : 'no'}. Need all 5 role tokens (--bg-page, --bg-surface, --ink-primary, --ink-muted, --accent), distinct page vs card surfaces, and no hue-named tokens.`,
+          `Tìm thấy ${d.presentVars.length}/5 biến vai trò chính; mặt thẻ tách khỏi nền trang: ${d.bgDiffers ? 'có' : 'chưa'}; biến đặt theo tên màu: ${d.hasColorNamed ? 'có' : 'không'}. Cần đủ 5 biến vai trò trong :root, nền thẻ khác nền trang và không đặt tên kiểu --green hay --blue.`
+        )
+      },
+      {
+        ok: d.crPrimary >= 7 && d.crMuted >= 4.5 && d.crBtn >= 4.5 && d.accentMatches,
+        title: UX.t('2. Contrast and unified accent (Step 1)', '2. Tương phản chữ và đồng nhất màu nhấn (Bước 1)'),
+        detail: UX.t(
+          `Measured primary ${fmt(d.crPrimary, 2)}:1, muted ${fmt(d.crMuted, 2)}:1, button ${fmt(d.crBtn, 2)}:1; button matches --accent: ${d.accentMatches ? 'yes' : 'no'}. Need primary >= 7:1, muted >= 4.5:1, button >= 4.5:1, and .btn-primary reading var(--accent).`,
+          `Đo được chữ chính ${fmt(d.crPrimary, 2)} lần, chữ phụ ${fmt(d.crMuted, 2)} lần, nút chính ${fmt(d.crBtn, 2)} lần; nút chính khớp --accent: ${d.accentMatches ? 'có' : 'không'}. Cần chữ chính tối thiểu 7,0 lần, chữ phụ và nút tối thiểu 4,5 lần, và .btn-primary dùng var(--accent).`
+        )
+      },
+      {
+        ok: d.gapVal >= 16 && d.gapVal <= 40 && d.totalInnerPad >= 12 && d.gapVal >= d.totalInnerPad,
+        title: UX.t('3. Shared spacing: outer wider than inner (Step 2)', '3. Thang khoảng cách: ngoài rộng hơn trong (Bước 2)'),
+        detail: UX.t(
+          `Measured .notes gap ${fmt(d.gapVal, 0)} px and total horizontal card padding ${fmt(d.totalInnerPad, 0)} px. Need gap 16–40 px, inner padding >= 12 px, and gap >= inner padding.`,
+          `Đo được khoảng cách giữa thẻ (.notes) là ${fmt(d.gapVal, 0)} px, tổng đệm ngang trong thẻ là ${fmt(d.totalInnerPad, 0)} px. Cần khoảng ngoài từ 16 tới 40 px, đệm trong từ 12 px trở lên, và khoảng ngoài lớn hơn hoặc bằng khoảng trong.`
+        )
+      },
+      {
+        ok: d.fsH1 >= 24 && d.fsH1 <= 44 && d.fsTitle >= 17 && d.fsTitle <= 24 && d.fsBody >= 14 && d.fsBody <= 17 && d.fsH1 > d.fsTitle && d.fsTitle > d.fsBody,
+        title: UX.t('4. Clear typography hierarchy (Step 2)', '4. Thang cỡ chữ rõ thứ bậc (Bước 2)'),
+        detail: UX.t(
+          `Measured h1 ${fmt(d.fsH1, 1)} px, card title ${fmt(d.fsTitle, 1)} px, body ${fmt(d.fsBody, 1)} px. Need h1 24–44 px > card title 17–24 px > body 14–17 px.`,
+          `Đo được tiêu đề chính ${fmt(d.fsH1, 1)} px, tiêu đề thẻ ${fmt(d.fsTitle, 1)} px, chữ thân ${fmt(d.fsBody, 1)} px. Cần tiêu đề chính 24–44 px lớn hơn tiêu đề thẻ 17–24 px và lớn hơn chữ thân 14–17 px.`
+        )
+      },
+      {
+        ok: d.rOuter >= 4 && d.rOuter <= 24 && Math.abs(d.rInner - idealIn) <= 2,
+        title: UX.t('5. Concentric inner and outer corners (Step 3)', '5. Bo góc đồng tâm trong và ngoài (Bước 3)'),
+        detail: UX.t(
+          `Measured card radius ${fmt(d.rOuter, 0)} px, card padding ${fmt(d.padTop, 0)} px, cover radius ${fmt(d.rInner, 0)} px. Need card radius 4–24 px and cover radius within 2 px of outer minus padding (${fmt(idealIn, 0)} px).`,
+          `Đo được bo góc vỏ thẻ ${fmt(d.rOuter, 0)} px, đệm thẻ ${fmt(d.padTop, 0)} px, bo góc bìa ${fmt(d.rInner, 0)} px. Cần bo ngoài 4–24 px và bo trong lệch không quá 2 px so với hiệu ngoài trừ đệm (${fmt(idealIn, 0)} px).`
+        )
+      },
+      {
+        ok: !d.anyNoShadow && d.maxShadowAlpha > 0 && d.maxShadowAlpha <= 0.22,
+        title: UX.t('6. Subtle layered card shadow (Step 3)', '6. Bóng đổ nhẹ có kiểm soát (Bước 3)'),
+        detail: UX.t(
+          `Cards have shadow: ${d.anyNoShadow ? 'missing on at least one card' : 'yes'}; darkest shadow alpha: ${fmt(d.maxShadowAlpha, 2)}. Need every card to use a soft shadow with alpha at most 0.22 in light mode.`,
+          `Mọi thẻ đều có bóng: ${d.anyNoShadow ? 'chưa đủ' : 'có'}; độ đậm tối đa của bóng: ${fmt(d.maxShadowAlpha, 2)}. Cần mọi thẻ có bóng nhẹ với độ mờ alpha không vượt quá 0,22 ở nền sáng.`
+        )
+      },
+      {
+        ok: d.durFast >= 60 && d.durFast <= 160 && d.durBase >= 120 && d.durBase <= 350 && d.hasTrans && d.hasFocus && d.hasReduced,
+        title: UX.t('7. Motion tokens, focus ring, and reduced motion (Step 4)', '7. Nhịp chuyển động, viền tiêu điểm và giảm chuyển động (Bước 4)'),
+        detail: UX.t(
+          `Measured --dur-fast ${fmt(d.durFast, 0)} ms, --dur-base ${fmt(d.durBase, 0)} ms, card transition: ${d.hasTrans ? 'yes' : 'no'}, :focus-visible: ${d.hasFocus ? 'yes' : 'no'}, reduced-motion guard: ${d.hasReduced ? 'yes' : 'no'}. Need fast 60–160 ms and base 120–350 ms.`,
+          `Đo được --dur-fast ${fmt(d.durFast, 0)} ms, --dur-base ${fmt(d.durBase, 0)} ms, thẻ có transition: ${d.hasTrans ? 'có' : 'không'}, có :focus-visible: ${d.hasFocus ? 'có' : 'không'}, có giảm chuyển động: ${d.hasReduced ? 'có' : 'không'}. Cần nhanh 60–160 ms và chuẩn 120–350 ms.`
+        )
+      },
+      {
+        ok: d.skinAttr === 'editorial' && d.changedCount >= 3,
+        title: UX.t('8. One-block style switch works live (Step 5)', '8. Đổi phong cách bằng một khối token chạy thật (Bước 5)'),
+        detail: UX.t(
+          `After clicking [data-set-skin="editorial"], data-skin became "${d.skinAttr || '(empty)'}" and ${d.changedCount}/4 visual traits (page background, accent, corner radius, heading font) changed. Need data-skin="editorial" and at least 3 traits changing.`,
+          `Sau khi bấm nút Tạp chí, thuộc tính data-skin thành "${d.skinAttr || '(trống)'}" và có ${d.changedCount}/4 đặc trưng (nền trang, màu nhấn, bo góc, phông tiêu đề) đổi thật. Cần data-skin="editorial" và tối thiểu 3 đặc trưng đổi.`
+        )
+      }
+    ];
+    return items;
+  }
+
+  let lastGradeData = null;
+
+  function renderGradeResults(items) {
+    const passed = items.filter((x) => x.ok).length;
+    const sum = $('#grade-summary');
+    sum.innerHTML = `<div class="ket ${passed === items.length ? '' : 'hong'}"><strong>${UX.t(`Score: ${passed}/${items.length} criteria passed`, `Kết quả: đạt ${passed}/${items.length} tiêu chí`)}</strong></div>`;
+    $('#grade-list').innerHTML = items.map((x) =>
+      `<div class="grade-row ${x.ok ? '' : 'fail'}"><strong>${x.ok ? '✓' : '✗'} ${x.title}</strong><div>${x.detail}</div></div>`
+    ).join('');
+  }
+
+  window.addEventListener('message', (e) => {
+    const frame = $('#grade-frame');
+    if (e.source !== frame.contentWindow) return;
+    const msg = e.data;
+    if (!msg || msg.type !== 'ttg-10-1-grade' || msg.token !== activeToken) return;
+    clearTimeout(activeTimer);
+    if (msg.error) {
+      $('#grade-summary').innerHTML = `<div class="ket hong">${UX.t('Error while measuring your code: ', 'Lỗi khi đo mã của bạn: ')}${msg.error}</div>`;
+      return;
+    }
+    lastGradeData = msg.data;
+    renderGradeResults(evaluateResults(msg.data));
+  });
+
+  function runGrader() {
+    const html = $('#code-in').value.trim();
+    if (!html) {
+      $('#grade-summary').innerHTML = `<div class="ket luu-y">${UX.t('Paste your HTML file first, or click "Paste model solution" to test the grader.', 'Hãy dán tệp HTML của bạn vào trước, hoặc bấm "Dán lời giải mẫu" để thử máy chấm.')}</div>`;
+      return;
+    }
+    activeToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+    clearTimeout(activeTimer);
+    $('#grade-summary').innerHTML = `<div class="ket luu-y">${UX.t('Measuring inside sandbox…', 'Đang đo trong khung cách ly…')}</div>`;
+    $('#grade-list').innerHTML = '';
+
+    const frame = $('#grade-frame');
+    frame.srcdoc = injectProbe(forGrading(html), activeToken);
+    $('#ov-user').srcdoc = forOverlay(html);
+
+    activeTimer = setTimeout(() => {
+      activeToken = '';
+      frame.srcdoc = '';
+      $('#grade-summary').innerHTML = `<div class="ket hong">${UX.t('Timed out after 3.5 s. Check your script for an infinite loop.', 'Quá thời hạn 3,5 giây. Hãy kiểm tra xem script của bạn có vòng lặp treo hay không.')}</div>`;
+    }, 3500);
+  }
+
+  $('#btn-grade').addEventListener('click', runGrader);
+
+  async function loadSample(relPath, fallbackFn) {
+    try {
+      const r = await fetch(relPath);
+      if (r.ok) {
+        const txt = await r.text();
+        if (txt.includes('<!doctype')) return txt;
+      }
+    } catch {}
+    return fallbackFn();
+  }
+
+  $('#btn-paste-good').addEventListener('click', async () => {
+    const txt = await loadSample('ttg-10-1-token-rieng/loi-giai.html', () => FALLBACK_GOOD);
+    $('#code-in').value = txt;
+    runGrader();
+  });
+
+  $('#btn-paste-bad').addEventListener('click', async () => {
+    const txt = await loadSample('ttg-10-1-token-rieng/xau.html', () => FALLBACK_BAD);
+    $('#code-in').value = txt;
+    runGrader();
+  });
+
+  $('#in-op').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-op').textContent = v + '%';
+    $('#ov-user').style.opacity = String(v / 100);
+  });
+
+  /* Minimal offline fallbacks if opened directly via file:// */
+  const FALLBACK_GOOD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>*,*::before,*::after{box-sizing:border-box}:root{color-scheme:light;--bg-page:#f5f3ee;--bg-surface:#ffffff;--bg-subtle:#ece9e0;--ink-primary:#1c221f;--ink-muted:#555f5a;--border-subtle:#dedad0;--accent:#1b5e4b;--accent-ink:#ffffff;--accent-soft:#e3f0ea;--danger:#9e351c;--danger-soft:#fbe9e3;--font-display:'Be Vietnam Pro',sans-serif;--font-body:'Be Vietnam Pro',sans-serif;--text-sm:13px;--text-base:15px;--text-lg:19px;--text-xl:clamp(26px,3.2vw,34px);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--radius-sm:6px;--radius-md:8px;--radius-lg:16px;--radius-pill:999px;--shadow-sm:0 1px 2px rgba(28,34,31,0.06),0 4px 12px rgba(28,34,31,0.05);--shadow-md:0 2px 6px rgba(28,34,31,0.08),0 12px 24px rgba(28,34,31,0.09);--dur-fast:120ms;--dur-base:220ms;--ease-out:cubic-bezier(0.22,1,0.36,1)}:root[data-skin="editorial"]{--font-display:'Newsreader',Georgia,serif;--bg-page:#f8f4eb;--bg-surface:#fffdf9;--accent:#98361c;--radius-lg:4px;--radius-md:2px}@media(prefers-reduced-motion:reduce){:root{--dur-fast:0ms;--dur-base:0ms}}body{margin:0;background:var(--bg-page);color:var(--ink-primary);font:400 var(--text-base)/1.6 var(--font-body)}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5)}.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:var(--space-2);box-shadow:var(--shadow-sm);transition:transform var(--dur-base) var(--ease-out)}.card-cover{border-radius:var(--radius-md);background:var(--bg-subtle);aspect-ratio:16/9}.card-body{padding:var(--space-4) var(--space-2) var(--space-2)}.card-title{font-family:var(--font-display);font-size:var(--text-lg)}h1{font-family:var(--font-display);font-size:var(--text-xl)}.lead-copy{color:var(--ink-muted)}.btn-primary{background:var(--accent);color:var(--accent-ink);border:0;min-height:44px;padding:0 var(--space-4);border-radius:var(--radius-md)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}</style></head><body><button data-set-skin="studio" aria-pressed="true">Mộc</button><button data-set-skin="editorial" aria-pressed="false">Tạp chí</button><h1>Không gian đọc chậm</h1><p class="lead-copy">Mọi ghi chép đọc sách nằm gọn trên cùng một mặt bàn.</p><button class="btn-primary">Tạo ghi chép mới</button><section class="notes"><article class="card"><div class="card-cover"></div><div class="card-body"><h2 class="card-title">Ghi chép ánh sáng ban mai</h2></div></article></section><script>const b=document.querySelectorAll('[data-set-skin]');b.forEach(x=>x.addEventListener('click',()=>{if(x.dataset.setSkin==='studio')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=x.dataset.setSkin;}));<\/script></body></html>`;
+
+  const FALLBACK_BAD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>:root{--green:#1b5e4b}body{margin:0;background:#f5f3ee;color:#1c221f;font:400 15px/1.6 sans-serif}h1{font-size:28px}.lead-copy{color:#a8adaa}.btn-primary{background:#1e78ff;color:#fff}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.card{background:#fff;border-radius:16px;padding:8px;box-shadow:0 16px 30px rgba(0,0,0,0.36)}.card-cover{border-radius:16px;height:120px}.card-body{padding:4px 0 2px}.card-title{font-size:19px}</style></head><body><button data-set-skin="editorial">Tạp chí</button><h1>Không gian đọc chậm</h1><p class="lead-copy">Đoạn dẫn bị nhạt màu.</p><button class="btn-primary">Tạo ghi chép mới</button><section class="notes"><article class="card"><div class="card-cover"></div><div class="card-body"><h2 class="card-title">Thẻ mẫu</h2></div></article></section></body></html>`;
+
+  UX.khiDoiTieng(() => {
+    renderPlayground();
+    renderBugState();
+    if (lastGradeData) renderGradeResults(evaluateResults(lastGradeData));
+  });
+
+  renderPlayground();
+  renderBugState();
+})();
+</script>
+</body>
+</html>

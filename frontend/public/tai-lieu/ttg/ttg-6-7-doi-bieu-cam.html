@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.7 — Đổi biểu cảm cho mượt</title>
+<meta name="tieu-de-en" content="6.7 — Changing expression smoothly · Simulator">
+<meta name="tieu-de-vi" content="6.7 — Đổi biểu cảm cho mượt · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  :root {
+    --kibi-stage: #efeee7;
+    --kibi-shell-lit: #3e7365;
+    --kibi-shell-shade: #2a5247;
+    --kibi-metal-lit: #667872;
+    --kibi-metal-shade: #485752;
+    --kibi-visor: #15201d;
+    --kibi-visor-hi: #2b423c;
+    --kibi-eye: #7ef2cb;
+    --kibi-mouth: #58d4ac;
+    --kibi-signal-lit: #eb9834;
+    --kibi-signal-shade: #c27419;
+    --kibi-panel: #1f332e;
+    --kibi-shadow: rgba(21, 32, 29, 0.14);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --kibi-stage: #13191b;
+      --kibi-shell-lit: #529482;
+      --kibi-shell-shade: #346457;
+      --kibi-metal-lit: #768a83;
+      --kibi-metal-shade: #51625c;
+      --kibi-visor: #0e1614;
+      --kibi-visor-hi: #233832;
+      --kibi-eye: #86f7d1;
+      --kibi-mouth: #62dbb4;
+      --kibi-signal-lit: #f4ad52;
+      --kibi-signal-shade: #c97f26;
+      --kibi-panel: #1a2c27;
+      --kibi-shadow: rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  .ground-shadow { fill: var(--kibi-shadow); }
+  .shell-lit { fill: var(--kibi-shell-lit); }
+  .shell-shade { fill: var(--kibi-shell-shade); }
+  .metal-lit { fill: var(--kibi-metal-lit); }
+  .metal-shade { fill: var(--kibi-metal-shade); }
+  .visor { fill: var(--kibi-visor); }
+  .visor-hi { fill: var(--kibi-visor-hi); }
+  .eye { fill: var(--kibi-eye); }
+  .mouth { fill: var(--kibi-mouth); }
+  .catchlight { fill: #ffffff; }
+  .signal-lit { fill: var(--kibi-signal-lit); }
+  .signal-shade { fill: var(--kibi-signal-shade); }
+  .panel { fill: var(--kibi-panel); }
+
+  .sim-brow {
+    fill: none;
+    stroke: var(--kibi-eye);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+
+  .sim-mouth {
+    fill: var(--kibi-visor);
+    stroke: var(--kibi-mouth);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hang-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .luoi-keo {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .luoi-keo > *,
+  .tim-luoi > *,
+  [data-xau] .x-card > * {
+    min-width: 0;
+  }
+
+  .san-kibi {
+    display: grid;
+    place-items: center;
+    padding: var(--s4);
+    background: var(--kibi-stage);
+    border-radius: var(--bo);
+  }
+
+  .san-kibi svg {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .thanh-tien-do {
+    width: 100%;
+    height: 4px;
+    margin-top: var(--s3);
+    background: var(--ke);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .thanh-tien-do-ruot {
+    width: 100%;
+    height: 100%;
+    background: var(--nhan);
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+
+  .luoi-thanh {
+    display: grid;
+    gap: var(--s2) var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    margin: 0 0 var(--s4);
+  }
+
+  .o-keo {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .o-keo-dau {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--chu);
+  }
+
+  .lech-tag {
+    color: var(--canh);
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .dau-ma {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    margin: var(--s3) 0 var(--s2);
+  }
+
+  .ma-xem {
+    max-height: 220px;
+    max-width: 100%;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .ma-xem code {
+    font-size: 1em;
+  }
+
+  .bang-lech {
+    margin: var(--s3) 0 0;
+    font-size: var(--c1);
+  }
+
+  /* Section 2: Ugly version isolated inside [data-xau] */
+  .tim-luoi {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  [data-xau] {
+    background: #f6f5f0;
+    color: #1b2420;
+    padding: 16px;
+    border-radius: var(--bo);
+    border: 1px solid var(--ke);
+  }
+
+  [data-xau] .x-card {
+    display: grid;
+    grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dfddd4;
+    border-radius: 20px;
+  }
+
+  [data-xau] .x-stage {
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: #efeee7;
+    border-radius: 12px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    cursor: pointer;
+  }
+
+  [data-xau] .x-stage svg {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+  }
+
+  [data-xau] .x-brow {
+    fill: none;
+    stroke: #7ef2cb;
+    stroke-width: 7;
+    stroke-linecap: butt;
+  }
+
+  [data-xau] .x-mouth {
+    fill: none;
+    stroke: #58d4ac;
+    stroke-width: 4;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+  }
+
+  [data-xau] .x-hit {
+    fill: transparent;
+    cursor: pointer;
+  }
+
+  [data-xau] h3 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: #1b2420;
+  }
+
+  [data-xau] .x-desc {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #56615b;
+  }
+
+  [data-xau] .x-moods {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0 0 10px;
+    padding: 2px;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 28px;
+    padding: 2px 3px;
+    border-radius: 4px;
+    border: 1px solid #dfddd4;
+    background: #ffffff;
+    color: #1b2420;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.1;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  [data-xau] .x-btn-active {
+    background: #c9ff4f;
+    border-color: #c9ff4f;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  [data-xau] .x-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #dfddd4;
+  }
+
+  [data-xau] .x-note {
+    margin: 0;
+    min-width: 0;
+    padding-top: 4px;
+    color: #b7beb9;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-replay {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 0;
+    background: #d93829;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    flex-shrink: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  [data-xau] [data-loi].da-tim {
+    outline: 3px solid #0f6e56;
+    outline-offset: 2px;
+  }
+
+  [data-xau] [data-loi].goi-y {
+    outline: 3px dashed #a33b1f;
+    outline-offset: 3px;
+  }
+
+  .ds-loi {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .ds-loi li {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nen);
+    font-size: var(--c1);
+  }
+
+  /* Section 3: Grader & overlay */
+  textarea.o-ma {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 13px/1.45 var(--mono);
+    resize: vertical;
+    margin: 0 0 var(--s3);
+  }
+
+  .bang-cham {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s4);
+  }
+
+  .dong-cham {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .dong-cham.truot {
+    background: var(--canh-nen);
+  }
+
+  .khung-chong {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .khung-chong iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  #khung-cham {
+    position: fixed;
+    width: 840px;
+    height: 460px;
+    left: 0;
+    top: 0;
+    opacity: 0.001;
+    pointer-events: none;
+    z-index: 9999;
+    border: 0;
+  }
+
+  .ghi-chu-nho {
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  @media (max-width: 760px) {
+    .luoi-keo,
+    .tim-luoi,
+    [data-xau] .x-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-6-7-doi-bieu-cam">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>6.7 — Changing expression smoothly</span>
+    <span data-vi>6.7 — Đổi biểu cảm cho mượt</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the eight mouth and eyebrow numbers, test switching mid-flight, hunt seven bugs on the ugly card, and grade your own HTML file.</span>
+    <span data-vi>Kéo thử tám con số của miệng và mày, thử đổi ý giữa chừng, tìm bảy lỗi trên bản xấu, rồi tự chấm tệp HTML bạn tự gõ.</span>
+  </p>
+
+  <!-- Section 1: Try the sliders -->
+  <section class="san" aria-labelledby="tieu-de-keo">
+    <h2 id="tieu-de-keo">
+      <span data-en>1. Drag the eight face numbers</span>
+      <span data-vi>1. Kéo thử tám con số của nét mặt</span>
+    </h2>
+
+    <div class="hang-nut" role="group" aria-label="Biểu cảm mẫu">
+      <button type="button" class="nut-mau" data-preset="happy" aria-pressed="true"><span data-en>Happy</span><span data-vi>Vui</span></button>
+      <button type="button" class="nut-mau" data-preset="sad" aria-pressed="false"><span data-en>Sad</span><span data-vi>Buồn</span></button>
+      <button type="button" class="nut-mau" data-preset="surprised" aria-pressed="false"><span data-en>Surprised</span><span data-vi>Ngạc nhiên</span></button>
+      <button type="button" class="nut-mau" data-preset="thinking" aria-pressed="false"><span data-en>Thinking</span><span data-vi>Nghĩ</span></button>
+      <button type="button" id="ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+      <button type="button" id="thu-doi-y"><span data-en>Test mid-flight switch</span><span data-vi>Thử đổi ý giữa chừng</span></button>
+      <button type="button" id="che-do-nhay" aria-pressed="false"><span data-en>Show naive jump bug</span><span data-vi>Bật lỗi nhảy giật</span></button>
+    </div>
+
+    <div class="hang-nut" role="group" aria-label="Thời gian chuyển">
+      <span class="ghi-chu-nho" style="align-self:center">
+        <span data-en>Duration:</span>
+        <span data-vi>Thời gian chuyển:</span>
+      </span>
+      <button type="button" class="nut-toc" data-dur="200" aria-pressed="false">200 ms</button>
+      <button type="button" class="nut-toc" data-dur="340" aria-pressed="true">340 ms</button>
+      <button type="button" class="nut-toc" data-dur="600" aria-pressed="false">600 ms</button>
+    </div>
+
+    <div class="luoi-keo">
+      <div>
+        <div class="san-kibi">
+          <svg viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Kibi">
+            <defs>
+              <clipPath id="s-clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="s-clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="s-clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="s-clip-arm-l"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="s-clip-arm-r"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            </g>
+            <g>
+              <g transform="rotate(10 108 198)">
+                <circle cx="108" cy="198" r="9" class="metal-lit"/>
+                <g clip-path="url(#s-clip-arm-l)">
+                  <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="96" cy="242" r="8" class="metal-lit"/>
+              </g>
+              <g transform="rotate(-38 212 198)">
+                <circle cx="212" cy="198" r="9" class="metal-shade"/>
+                <g clip-path="url(#s-clip-arm-r)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="metal-shade"/>
+              </g>
+            </g>
+            <g clip-path="url(#s-clip-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+              <circle cx="144" cy="213" r="7" class="eye"/>
+              <circle cx="142" cy="211" r="2" class="catchlight"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <g>
+              <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+              <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+            </g>
+            <g>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+              <g clip-path="url(#s-clip-bulb)">
+                <circle cx="160" cy="32" r="9" class="signal-shade"/>
+                <circle cx="157" cy="29" r="9" class="signal-lit"/>
+              </g>
+              <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+            </g>
+            <g clip-path="url(#s-clip-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+            </g>
+            <g>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+              <rect x="109" y="96" width="4" height="24" rx="2" class="visor-hi"/>
+              <g>
+                <circle cx="136" cy="110" r="12" class="eye"/>
+                <circle cx="132" cy="106" r="4" class="catchlight"/>
+                <circle cx="184" cy="110" r="12" class="eye"/>
+                <circle cx="180" cy="106" r="4" class="catchlight"/>
+              </g>
+              <path id="sim-brow-l" class="sim-brow" d=""/>
+              <path id="sim-brow-r" class="sim-brow" d=""/>
+              <path id="sim-mouth" class="sim-mouth" d=""/>
+            </g>
+          </svg>
+          <div class="thanh-tien-do" aria-hidden="true">
+            <div id="sim-meter" class="thanh-tien-do-ruot"></div>
+          </div>
+        </div>
+        <p id="sim-status" class="ket bang-lech" aria-live="polite"></p>
+      </div>
+
+      <div>
+        <div class="luoi-thanh" id="vung-keo">
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Mouth half-width</span><span data-vi>Nửa bề rộng miệng</span> (<code>mouthW</code>)</span><span class="so" id="val-mouthW">18</span></span>
+            <input type="range" id="in-mouthW" min="6" max="26" step="1" value="18">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Mouth curve</span><span data-vi>Độ cong miệng</span> (<code>mouthCurve</code>)</span><span class="so" id="val-mouthCurve">14</span></span>
+            <input type="range" id="in-mouthCurve" min="-18" max="20" step="1" value="14">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Mouth opening</span><span data-vi>Độ mở miệng</span> (<code>mouthOpen</code>)</span><span class="so" id="val-mouthOpen">0</span></span>
+            <input type="range" id="in-mouthOpen" min="0" max="24" step="1" value="0">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Mouth shift X</span><span data-vi>Lệch ngang miệng</span> (<code>mouthX</code>)</span><span class="so" id="val-mouthX">0</span></span>
+            <input type="range" id="in-mouthX" min="-12" max="12" step="1" value="0">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Left brow Y</span><span data-vi>Cao mày trái</span> (<code>browLY</code>)</span><span class="so" id="val-browLY">89</span></span>
+            <input type="range" id="in-browLY" min="80" max="96" step="1" value="89">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Right brow Y</span><span data-vi>Cao mày phải</span> (<code>browRY</code>)</span><span class="so" id="val-browRY">89</span></span>
+            <input type="range" id="in-browRY" min="80" max="96" step="1" value="89">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Brow tilt</span><span data-vi>Độ nghiêng mày</span> (<code>browTilt</code>)</span><span class="so" id="val-browTilt">0</span></span>
+            <input type="range" id="in-browTilt" min="-6" max="6" step="1" value="0">
+          </label>
+          <label class="o-keo">
+            <span class="o-keo-dau"><span><span data-en>Brow arch</span><span data-vi>Độ vồng mày</span> (<code>browArch</code>)</span><span class="so" id="val-browArch">5</span></span>
+            <input type="range" id="in-browArch" min="0" max="10" step="1" value="5">
+          </label>
+        </div>
+
+        <div class="dau-ma">
+          <strong class="ghi-chu-nho">
+            <span data-en>Live pose object and SVG paths</span>
+            <span data-vi>Bộ số đang chạy và đường dẫn SVG</span>
+          </strong>
+          <button type="button" id="chep-ma">
+            <span data-en>Copy code</span>
+            <span data-vi>Chép mã</span>
+          </button>
+        </div>
+        <pre class="ma-xem"><code id="ma-song"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Spot the 7 bugs -->
+  <section class="san" aria-labelledby="tieu-de-loi">
+    <h2 id="tieu-de-loi">
+      <span data-en>2. Find 7 bugs on the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on the parts of Kibi or the controls that look broken. Use Hint if you get stuck.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy sai trên mặt Kibi hoặc khu vực nút bấm. Bí quá thì bấm Gợi ý để khoanh vùng.</span>
+    </p>
+    <div class="hang-nut">
+      <span class="ket" id="dem-loi" style="margin:0;align-self:center"></span>
+      <button type="button" id="nut-goi-y"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <button type="button" id="lam-lai-loi"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    </div>
+
+    <div class="tim-luoi">
+      <div data-xau id="san-xau">
+        <div class="x-card">
+          <div class="x-stage" data-loi="5" tabindex="0" role="button" aria-label="Khung sân khấu bản xấu">
+            <svg viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Kibi bản xấu">
+              <defs>
+                <clipPath id="x-clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+                <clipPath id="x-clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+                <clipPath id="x-clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+                <clipPath id="x-clip-arm-l"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+                <clipPath id="x-clip-arm-r"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+              </defs>
+              <ellipse cx="160" cy="292" rx="64" ry="8" fill="rgba(21,32,29,0.14)"/>
+              <g>
+                <rect x="128" y="246" width="20" height="36" rx="10" fill="#667872"/>
+                <rect x="172" y="246" width="20" height="36" rx="10" fill="#485752"/>
+                <rect x="120" y="272" width="30" height="16" rx="8" fill="#667872"/>
+                <rect x="170" y="272" width="30" height="16" rx="8" fill="#485752"/>
+              </g>
+              <g>
+                <g transform="rotate(10 108 198)">
+                  <circle cx="108" cy="198" r="9" fill="#667872"/>
+                  <g clip-path="url(#x-clip-arm-l)">
+                    <rect x="86" y="188" width="20" height="52" rx="10" fill="#2a5247"/>
+                    <rect x="82" y="184" width="20" height="52" rx="10" fill="#3e7365"/>
+                  </g>
+                  <circle cx="96" cy="242" r="8" fill="#667872"/>
+                </g>
+                <g transform="rotate(-38 212 198)">
+                  <circle cx="212" cy="198" r="9" fill="#485752"/>
+                  <g clip-path="url(#x-clip-arm-r)">
+                    <rect x="214" y="188" width="20" height="52" rx="10" fill="#2a5247"/>
+                    <rect x="213" y="182" width="20" height="52" rx="10" fill="#3e7365"/>
+                  </g>
+                  <circle cx="224" cy="242" r="8" fill="#485752"/>
+                </g>
+              </g>
+              <g clip-path="url(#x-clip-torso)">
+                <rect x="108" y="174" width="104" height="80" rx="24" fill="#2a5247"/>
+                <rect x="96" y="166" width="104" height="80" rx="24" fill="#3e7365"/>
+              </g>
+              <g>
+                <rect x="126" y="196" width="68" height="34" rx="10" fill="#1f332e"/>
+                <circle cx="144" cy="213" r="7" fill="#7ef2cb"/>
+                <circle cx="142" cy="211" r="2" fill="#ffffff"/>
+                <rect x="160" y="206" width="22" height="5" rx="2.5" fill="#eb9834"/>
+                <rect x="160" y="215" width="14" height="5" rx="2.5" fill="#58d4ac"/>
+              </g>
+              <rect x="144" y="160" width="32" height="18" rx="6" fill="#485752"/>
+              <g>
+                <rect x="76" y="96" width="14" height="32" rx="7" fill="#667872"/>
+                <rect x="230" y="96" width="14" height="32" rx="7" fill="#485752"/>
+              </g>
+              <g>
+                <rect x="148" y="54" width="24" height="8" rx="4" fill="#667872"/>
+                <rect x="157" y="40" width="6" height="16" rx="3" fill="#485752"/>
+                <g clip-path="url(#x-clip-bulb)">
+                  <circle cx="160" cy="32" r="9" fill="#c27419"/>
+                  <circle cx="157" cy="29" r="9" fill="#eb9834"/>
+                </g>
+                <circle cx="157" cy="29" r="2.5" fill="#ffffff"/>
+              </g>
+              <g clip-path="url(#x-clip-head)">
+                <rect x="88" y="60" width="144" height="104" rx="30" fill="#2a5247"/>
+                <rect x="76" y="50" width="144" height="104" rx="30" fill="#3e7365"/>
+              </g>
+              <g>
+                <rect x="104" y="76" width="112" height="72" rx="14" fill="#15201d"/>
+                <rect x="109" y="96" width="4" height="24" rx="2" fill="#2b423c"/>
+                <g>
+                  <circle cx="136" cy="110" r="12" fill="#7ef2cb"/>
+                  <circle cx="132" cy="106" r="4" fill="#ffffff"/>
+                  <circle cx="184" cy="110" r="12" fill="#7ef2cb"/>
+                  <circle cx="180" cy="106" r="4" fill="#ffffff"/>
+                </g>
+                <g data-loi="2" tabindex="0" role="button" aria-label="Đôi mày bản xấu">
+                  <rect x="118" y="88" width="84" height="14" class="x-hit"/>
+                  <path class="x-brow" d="M 122 97 L 150 97"/>
+                  <path class="x-brow" d="M 170 97 L 198 97"/>
+                </g>
+                <g data-loi="1" tabindex="0" role="button" aria-label="Miệng bản xấu">
+                  <rect x="114" y="124" width="92" height="24" class="x-hit"/>
+                  <path class="x-mouth" d="M 118 128 L 160 147 L 202 128"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <h3>Kibi</h3>
+            <p class="x-desc">Bấm chọn từng cảm xúc, rồi thử đổi ý giữa chừng.</p>
+            <div class="x-moods" data-loi="3" tabindex="0" role="button" aria-label="Hàng nút chật bản xấu">
+              <span class="x-btn x-btn-active" data-loi="4" tabindex="0" role="button">Vui</span>
+              <span class="x-btn">Buồn</span>
+              <span class="x-btn">Ngạc nhiên</span>
+              <span class="x-btn">Nghĩ</span>
+            </div>
+            <div class="x-row">
+              <p class="x-note" data-loi="6" tabindex="0" role="button">Vui: miệng gấp khúc chạm sát đáy kính.</p>
+              <span class="x-replay" data-loi="7" tabindex="0" role="button">Chạy lại</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <ul class="ds-loi" id="ds-loi-tim"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Self-check with sandbox="allow-scripts" srcdoc -->
+  <section class="san" aria-labelledby="tieu-de-cham">
+    <h2 id="tieu-de-cham">
+      <span data-en>3. Self-check and overlay with the model</span>
+      <span data-vi>3. Tự chấm và chồng hình với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. The grader runs your page inside an isolated sandbox iframe, clicks all four moods, interrupts a transition mid-flight, and reports 7 live measurements.</span>
+      <span data-vi>Dán toàn bộ mã tệp HTML của bạn vào ô dưới. Máy chấm chạy trang của bạn trong khung cách ly, bấm thử bốn cảm xúc, ngắt giữa chừng lúc đang chuyển và trả về 7 kết quả đo thật.</span>
+    </p>
+
+    <div class="hang-nut">
+      <button type="button" id="chay-cham" class="chinh"><span data-en>Run self-check</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="dan-loi-giai"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="dan-ban-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <textarea id="o-dan" class="o-ma" aria-label="Mã HTML để tự chấm" spellcheck="false" placeholder="<!doctype html> ..."></textarea>
+
+    <p id="tom-tat-cham" class="ket" hidden aria-live="polite"></p>
+    <div id="ket-qua-cham" class="bang-cham"></div>
+
+    <h3>
+      <span data-en>Overlay your card on the model</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span>
+          <span data-en>Your card opacity</span>
+          <span data-vi>Độ rõ bản của bạn</span>:
+          <span class="so" id="val-mo">50 %</span>
+        </span>
+        <input type="range" id="keo-mo" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="khung-chong">
+      <iframe id="chong-mau" src="ttg-6-7-doi-bieu-cam/mau.html" title="Bản mẫu Kibi"></iframe>
+      <iframe id="chong-ban" sandbox="allow-scripts" title="Bản của bạn chồng lên mẫu" style="opacity:0.5"></iframe>
+    </div>
+    <iframe id="khung-cham" sandbox="allow-scripts" title="Khung chạy đo tự chấm"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-6-7-doi-bieu-cam';
+  const POSES = {
+    happy: { mouthW: 18, mouthCurve: 14, mouthOpen: 0, mouthX: 0, browLY: 89, browRY: 89, browTilt: 0, browArch: 5 },
+    sad: { mouthW: 14, mouthCurve: -12, mouthOpen: 0, mouthX: 0, browLY: 92, browRY: 92, browTilt: 4, browArch: 1 },
+    surprised: { mouthW: 8, mouthCurve: 0, mouthOpen: 18, mouthX: 0, browLY: 85, browRY: 85, browTilt: 0, browArch: 7 },
+    thinking: { mouthW: 12, mouthCurve: -2, mouthOpen: 0, mouthX: 7, browLY: 93, browRY: 86, browTilt: -2, browArch: 2 },
+  };
+  const KEYS = Object.keys(POSES.happy);
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => String(Math.round(n));
+
+  /* ---------- Section 1: Live slider simulator ---------- */
+  const simMouth = UX.$('#sim-mouth');
+  const simBrowL = UX.$('#sim-brow-l');
+  const simBrowR = UX.$('#sim-brow-r');
+  const simMeter = UX.$('#sim-meter');
+  const simStatus = UX.$('#sim-status');
+  const maSong = UX.$('#ma-song');
+  const inputs = Object.fromEntries(KEYS.map((k) => [k, UX.$('#in-' + k)]));
+  const vals = Object.fromEntries(KEYS.map((k) => [k, UX.$('#val-' + k)]));
+
+  let presetKey = 'happy';
+  let duration = 340;
+  let naiveJump = false;
+  let curPose = { ...POSES.happy };
+  let dstPose = { ...POSES.happy };
+  let rafId = 0;
+  let midTimer = 0;
+
+  const mouthPath = (p) => {
+    const cx = 160 + p.mouthX;
+    const my = 133 - p.mouthCurve * 0.25;
+    const xL = cx - p.mouthW;
+    const xR = cx + p.mouthW;
+    const yTop = my + p.mouthCurve - p.mouthOpen * 0.5;
+    const yBot = my + p.mouthCurve + p.mouthOpen * 0.5;
+    return `M ${xL.toFixed(1)} ${my.toFixed(1)} C ${xL.toFixed(1)} ${yTop.toFixed(1)} ${xR.toFixed(1)} ${yTop.toFixed(1)} ${xR.toFixed(1)} ${my.toFixed(1)} C ${xR.toFixed(1)} ${yBot.toFixed(1)} ${xL.toFixed(1)} ${yBot.toFixed(1)} ${xL.toFixed(1)} ${my.toFixed(1)} Z`;
+  };
+
+  const browPath = (cx, y, tilt, arch, side) => {
+    const x0 = cx - 12;
+    const x1 = cx + 12;
+    const y0 = y + tilt * side;
+    const y1 = y - tilt * side;
+    return `M ${x0} ${y0.toFixed(1)} Q ${cx} ${(y - arch).toFixed(1)} ${x1} ${y1.toFixed(1)}`;
+  };
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  function syncUI() {
+    const dMouth = mouthPath(curPose);
+    const dBrowL = browPath(136, curPose.browLY, curPose.browTilt, curPose.browArch, 1);
+    const dBrowR = browPath(184, curPose.browRY, curPose.browTilt, curPose.browArch, -1);
+    simMouth.setAttribute('d', dMouth);
+    simBrowL.setAttribute('d', dBrowL);
+    simBrowR.setAttribute('d', dBrowR);
+
+    const ref = POSES[presetKey];
+    const diffs = [];
+    for (const k of KEYS) {
+      const v = Math.round(curPose[k]);
+      inputs[k].value = String(v);
+      vals[k].textContent = fmtInt(v);
+      const delta = v - ref[k];
+      if (delta !== 0) {
+        const sign = delta > 0 ? '+' : '';
+        diffs.push(`${k} ${sign}${delta}`);
+      }
+    }
+
+    maSong.textContent =
+`const pose = {
+  mouthW: ${fmtInt(curPose.mouthW)}, mouthCurve: ${fmtInt(curPose.mouthCurve)}, mouthOpen: ${fmtInt(curPose.mouthOpen)}, mouthX: ${fmtInt(curPose.mouthX)},
+  browLY: ${fmtInt(curPose.browLY)}, browRY: ${fmtInt(curPose.browRY)}, browTilt: ${fmtInt(curPose.browTilt)}, browArch: ${fmtInt(curPose.browArch)},
+};
+/* #mouth-path d="${dMouth}" */
+/* #brow-left  d="${dBrowL}" */
+/* #brow-right d="${dBrowR}" */`;
+
+    if (!diffs.length) {
+      simStatus.className = 'ket bang-lech';
+      simStatus.textContent = UX.t(
+        `Matches the "${presetKey}" model preset (${duration} ms).`,
+        `Đang khớp đúng với mẫu "${presetKey}" (${duration} ms).`
+      );
+    } else {
+      simStatus.className = 'ket luu-y bang-lech';
+      simStatus.textContent = UX.t(
+        `Differs from "${presetKey}" model: ${diffs.join(', ')}.`,
+        `Đang lệch mẫu "${presetKey}": ${diffs.join(', ')}.`
+      );
+    }
+  }
+
+  function stopSim(settle) {
+    if (midTimer) { clearTimeout(midTimer); midTimer = 0; }
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (settle) {
+      curPose = { ...dstPose };
+      simMeter.style.transform = 'scaleX(1)';
+      syncUI();
+    }
+  }
+
+  function animateSim(target, forceStartFromTarget) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    const startPose = forceStartFromTarget ? { ...dstPose } : { ...curPose };
+    dstPose = { ...target };
+    if (REDUCE.matches) {
+      curPose = { ...dstPose };
+      simMeter.style.transform = 'scaleX(1)';
+      syncUI();
+      return;
+    }
+    const t0 = performance.now();
+    simMeter.style.transform = 'scaleX(0)';
+    function tick(now) {
+      const raw = Math.min(1, (now - t0) / duration);
+      const eased = easeOutCubic(raw);
+      const next = {};
+      for (const k of KEYS) next[k] = lerp(startPose[k], dstPose[k], eased);
+      curPose = next;
+      simMeter.style.transform = `scaleX(${eased.toFixed(3)})`;
+      syncUI();
+      if (raw < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  UX.$$('.nut-mau').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (midTimer) { clearTimeout(midTimer); midTimer = 0; }
+      presetKey = btn.dataset.preset;
+      UX.$$('.nut-mau').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      animateSim(POSES[presetKey], naiveJump && rafId !== 0);
+    });
+  });
+
+  UX.$$('.nut-toc').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      duration = Number(btn.dataset.dur);
+      UX.$$('.nut-toc').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      syncUI();
+    });
+  });
+
+  UX.$('#ve-mau').addEventListener('click', () => {
+    stopSim(false);
+    curPose = { ...POSES[presetKey] };
+    dstPose = { ...POSES[presetKey] };
+    simMeter.style.transform = 'scaleX(1)';
+    syncUI();
+  });
+
+  UX.$('#che-do-nhay').addEventListener('click', (e) => {
+    naiveJump = !naiveJump;
+    e.currentTarget.setAttribute('aria-pressed', String(naiveJump));
+  });
+
+  UX.$('#thu-doi-y').addEventListener('click', () => {
+    stopSim(false);
+    curPose = { ...POSES.happy };
+    dstPose = { ...POSES.happy };
+    presetKey = 'surprised';
+    UX.$$('.nut-mau').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === 'surprised')));
+    syncUI();
+    animateSim(POSES.surprised, false);
+    midTimer = setTimeout(() => {
+      midTimer = 0;
+      presetKey = 'sad';
+      UX.$$('.nut-mau').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === 'sad')));
+      animateSim(POSES.sad, naiveJump);
+    }, Math.round(duration * 0.35));
+  });
+
+  KEYS.forEach((k) => {
+    inputs[k].addEventListener('input', () => {
+      stopSim(false);
+      curPose[k] = Number(inputs[k].value);
+      dstPose[k] = curPose[k];
+      simMeter.style.transform = 'scaleX(1)';
+      syncUI();
+    });
+  });
+
+  UX.$('#chep-ma').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(maSong.textContent);
+      simStatus.className = 'ket bang-lech';
+      simStatus.textContent = UX.t('Copied live pose code to clipboard.', 'Đã chép đoạn mã bộ số vào bộ nhớ tạm.');
+    } catch {
+      simStatus.className = 'ket luu-y bang-lech';
+      simStatus.textContent = UX.t('Select the code box to copy manually.', 'Hãy bôi đen khung mã để chép thủ công.');
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSim(true); });
+  window.addEventListener('pagehide', () => stopSim(false));
+
+  /* ---------- Section 2: Spot the 7 bugs ---------- */
+  const BUGS = {
+    1: {
+      en: ['Jagged oversized mouth', 'Straight L segments look stiff and touch the bottom of the visor.', 'Use a closed cubic Bézier curve inside the visor with round stroke caps and joins.'],
+      vi: ['Miệng gấp khúc chạm mép kính', 'Đường gấp khúc bằng lệnh L trông cứng và rơi sát đáy kính mặt.', 'Dùng đường cong Bézier bậc ba khép vòng nằm gọn trong kính với đầu nét bo tròn.'],
+    },
+    2: {
+      en: ['Thick brows colliding with eyes', '7-unit butt-capped bars sit at y = 97 and crowd the top of the eyes.', 'Thin brows to 3.5 viewBox units with round caps and lift them so they stay clear of the eyes.'],
+      vi: ['Đôi mày quá dày đè sát mắt', 'Nét mày dày 7 đơn vị cắt vuông nằm sát y = 97, đè lên viền trên tròng mắt.', 'Giảm nét mày còn 3,5 đơn vị của viewBox, bo tròn đầu nét và nâng lên để mày không chạm tròng mắt.'],
+    },
+    3: {
+      en: ['Cramped buttons under 44 px', 'Four squeezed buttons at 28 px height with 2 px gap are hard to tap.', 'Use a 2x2 grid with 8 px gap and at least 44 px button height.'],
+      vi: ['Hàng nút chật cứng, vùng bấm quá nhỏ', 'Bốn nút ép sát cách nhau 2 px và cao chỉ 28 px khiến rất khó bấm.', 'Xếp lưới 2x2 cách nhau 8 px và giữ chiều cao nút từ 44 px trở lên.'],
+    },
+    4: {
+      en: ['Unreadable active button contrast', 'White text on neon lime #c9ff4f gives only 1.17:1 contrast.', 'Use deep emerald #0f6e56 with white text for 6.20:1 contrast.'],
+      vi: ['Nút đang chọn chói màu, chữ mất hút', 'Chữ trắng trên nền xanh chói #c9ff4f chỉ đạt tương phản 1,17 lần.', 'Đổi nền nút đang chọn sang xanh đậm #0f6e56 để tương phản đạt 6,20 lần.'],
+    },
+    5: {
+      en: ['Heavy black shadow inside a flat card', 'The inner stage casts a muddy 36 px black drop shadow that fights the flat card.', 'Remove the heavy black shadow and let the subtle background tone separate the stage.'],
+      vi: ['Bóng đen nặng nề trên khung sân khấu', 'Khung sân khấu đổ bóng đen dày 36 px lạc lõng giữa mặt thẻ phẳng.', 'Bỏ bóng đổ đen đặc, chỉ cần sắc nền dịu là đủ tách khung sân khấu.'],
+    },
+    6: {
+      en: ['Washed-out caption squeezed on divider', 'Pale #b7beb9 text reaches only 1.90:1 contrast and sits 4 px from the line.', 'Darken caption to #56615b (6.45:1) and give it 16 px breathing room.'],
+      vi: ['Chữ ghi chú mờ nhạt, dính sát đường kẻ', 'Màu #b7beb9 chỉ đạt tương phản 1,90 lần và cách vạch kẻ đúng 4 px.', 'Đậm màu chữ thành #56615b (6,45 lần) và tăng khoảng đệm trên lên 16 px.'],
+    },
+    7: {
+      en: ['Alarming red Replay button and abrupt snap', 'Bright red #d93829 fights the active mood, and clicking snaps with no blend.', 'Style Replay as a quiet secondary button and animate smoothly with requestAnimationFrame.'],
+      vi: ['Nút Chạy lại màu đỏ chọi và đổi nét giật cục', 'Nút đỏ #d93829 tranh mắt với nút cảm xúc, còn nét mặt nhảy cái rụp không trộn.', 'Để nút Chạy lại kiểu phụ nhẹ mắt và chuyển mượt từng khung hình.'],
+    },
+  };
+
+  const foundBugs = new Set();
+  const sanXau = UX.$('#san-xau');
+  const demLoi = UX.$('#dem-loi');
+  const dsLoi = UX.$('#ds-loi-tim');
+
+  function renderBugs() {
+    demLoi.textContent = UX.t(`Found ${foundBugs.size} / 7 bugs`, `Đã tìm thấy ${foundBugs.size} / 7 lỗi`);
+    dsLoi.innerHTML = '';
+    if (!foundBugs.size) {
+      const li = document.createElement('li');
+      li.textContent = UX.t('Click any suspect part on the ugly card to inspect it.', 'Bấm vào bất kỳ phần nào thấy cấn trên bản xấu để kiểm tra.');
+      dsLoi.appendChild(li);
+      return;
+    }
+    [...foundBugs].sort((a, b) => a - b).forEach((id) => {
+      const info = BUGS[id][UX.lang];
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>#${id} · ${info[0]}</strong><br>${info[1]}<br><em>${UX.t('Fix:', 'Cách sửa:')}</em> ${info[2]}`;
+      dsLoi.appendChild(li);
+    });
+  }
+
+  function pickBug(target) {
+    const el = target.closest('[data-loi]');
+    if (!el || !sanXau.contains(el)) return;
+    const id = Number(el.dataset.loi);
+    foundBugs.add(id);
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    renderBugs();
+  }
+
+  sanXau.addEventListener('click', (e) => pickBug(e.target));
+  sanXau.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      pickBug(e.target);
+    }
+  });
+
+  UX.$('#nut-goi-y').addEventListener('click', () => {
+    sanXau.querySelectorAll('.goi-y').forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!foundBugs.has(i)) {
+        const el = sanXau.querySelector(`[data-loi="${i}"]`);
+        if (el) el.classList.add('goi-y');
+        break;
+      }
+    }
+  });
+
+  UX.$('#lam-lai-loi').addEventListener('click', () => {
+    foundBugs.clear();
+    sanXau.querySelectorAll('[data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderBugs();
+  });
+
+  /* ---------- Section 3: Sandboxed srcdoc grader ---------- */
+  const oDan = UX.$('#o-dan');
+  const khungCham = UX.$('#khung-cham');
+  const chongBan = UX.$('#chong-ban');
+  const chongMau = UX.$('#chong-mau');
+  const tomTat = UX.$('#tom-tat-cham');
+  const ketQua = UX.$('#ket-qua-cham');
+  const keoMo = UX.$('#keo-mo');
+  const valMo = UX.$('#val-mo');
+
+  let activeToken = '';
+  let gradeTimer = 0;
+  let lastResults = null;
+
+  keoMo.addEventListener('input', () => {
+    const v = Number(keoMo.value);
+    valMo.textContent = v + ' %';
+    chongBan.style.opacity = String(v / 100);
+  });
+
+  async function loadSample(file) {
+    const paths = [`${SLUG}/${file}`, `tep/${file}`];
+    for (const p of paths) {
+      try {
+        const res = await fetch(p);
+        if (res.ok) return await res.text();
+      } catch {}
+    }
+    return null;
+  }
+
+  UX.$('#dan-loi-giai').addEventListener('click', async () => {
+    const txt = await loadSample('loi-giai.html');
+    if (txt) {
+      oDan.value = txt;
+      chongBan.srcdoc = txt;
+      runGrade();
+    } else {
+      tomTat.hidden = false;
+      tomTat.className = 'ket luu-y';
+      tomTat.textContent = UX.t(
+        'Could not fetch loi-giai.html on file://. Open the file and paste its contents manually.',
+        'Không nạp được loi-giai.html qua file://. Bạn mở tệp đó rồi dán mã vào ô nhé.'
+      );
+    }
+  });
+
+  UX.$('#dan-ban-xau').addEventListener('click', async () => {
+    const txt = await loadSample('xau.html');
+    if (txt) {
+      oDan.value = txt;
+      chongBan.srcdoc = txt;
+      runGrade();
+    } else {
+      tomTat.hidden = false;
+      tomTat.className = 'ket luu-y';
+      tomTat.textContent = UX.t(
+        'Could not fetch xau.html on file://. Open the file and paste its contents manually.',
+        'Không nạp được xau.html qua file://. Bạn mở tệp đó rồi dán mã vào ô nhé.'
+      );
+    }
+  });
+
+  /* Ensure overlay model iframe resolves locally too */
+  if (location.protocol === 'file:') {
+    loadSample('mau.html').then((txt) => {
+      if (txt) chongMau.srcdoc = txt;
+    });
+  }
+
+  function buildPreHookScript() {
+    return `<script>
+(function(){
+  const state = { reduce: false, rafCount: 0, cancelCount: 0, activeRafs: new Set() };
+  window.__ttg = state;
+  const origMM = window.matchMedia.bind(window);
+  window.matchMedia = function(q) {
+    const mql = origMM(q);
+    if (/prefers-reduced-motion/i.test(String(q))) {
+      return {
+        media: mql.media,
+        get matches() { return state.reduce !== null ? state.reduce : mql.matches; },
+        addEventListener: mql.addEventListener ? mql.addEventListener.bind(mql) : function(){},
+        removeEventListener: mql.removeEventListener ? mql.removeEventListener.bind(mql) : function(){},
+        addListener: mql.addListener ? mql.addListener.bind(mql) : function(){},
+        removeListener: mql.removeListener ? mql.removeListener.bind(mql) : function(){},
+      };
+    }
+    return mql;
+  };
+  const origRAF = window.requestAnimationFrame.bind(window);
+  const origCAF = window.cancelAnimationFrame.bind(window);
+  window.requestAnimationFrame = function(cb) {
+    state.rafCount++;
+    const id = origRAF(function(ts) {
+      state.activeRafs.delete(id);
+      cb(ts);
+    });
+    state.activeRafs.add(id);
+    return id;
+  };
+  window.cancelAnimationFrame = function(id) {
+    if (id) state.cancelCount++;
+    state.activeRafs.delete(id);
+    return origCAF(id);
+  };
+})();
+<\/script>`;
+  }
+
+  function buildProbeScript(token) {
+    return `<script>
+(function(){
+  const TOKEN = ${JSON.stringify(token)};
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+
+  function parseRgb(str) {
+    const m = String(str || '').match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/i);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+  }
+  function lum(rgb) {
+    const c = rgb.map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrastRatio(a, b) {
+    if (!a || !b) return 0;
+    const la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  function safeBBox(el) {
+    try { return el.getBBox(); } catch { return { x: 0, y: 0, width: 0, height: 0 }; }
+  }
+  function browGeometry(el, ex, halfStroke) {
+    if (!el || typeof el.getTotalLength !== 'function') return { minTop: 0, minEyeGap: -99, slope: 0, hasD: false };
+    const len = el.getTotalLength();
+    if (!len || !isFinite(len)) return { minTop: 0, minEyeGap: -99, slope: 0, hasD: false };
+    let minTop = Infinity;
+    let minEyeGap = Infinity;
+    for (let i = 0; i <= 12; i++) {
+      const pt = el.getPointAtLength((len * i) / 12);
+      minTop = Math.min(minTop, pt.y - halfStroke);
+      minEyeGap = Math.min(minEyeGap, Math.hypot(pt.x - ex, pt.y - 110) - 12 - halfStroke);
+    }
+    const p0 = el.getPointAtLength(0);
+    const p1 = el.getPointAtLength(len);
+    const slope = p1.x >= p0.x ? (p1.y - p0.y) : (p0.y - p1.y);
+    return { minTop, minEyeGap, slope, hasD: true };
+  }
+
+  async function measure() {
+    const ttg = window.__ttg || { reduce: false, rafCount: 0, cancelCount: 0, activeRafs: new Set() };
+    ttg.reduce = false;
+    const out = [];
+    const svg = document.querySelector('svg');
+    const reqIds = ['head', 'visor', 'eyes', 'mouth', 'mouth-path', 'brow-left', 'brow-right'];
+    const missing = reqIds.filter((id) => !document.getElementById(id));
+    const vb = svg ? (svg.getAttribute('viewBox') || '').trim() : '';
+    out.push({
+      id: 'kibi',
+      ok: Boolean(svg && vb === '0 0 320 320' && missing.length === 0),
+      val: missing.length ? 'missing: ' + missing.join(', ') : 'viewBox ' + vb,
+    });
+
+    const mouthEl = document.getElementById('mouth-path');
+    const blEl = document.getElementById('brow-left');
+    const brEl = document.getElementById('brow-right');
+    const mStyle = mouthEl ? getComputedStyle(mouthEl) : null;
+    const mouthCapOk = mStyle ? mStyle.strokeLinecap === 'round' : false;
+    const bStyle = blEl ? getComputedStyle(blEl) : null;
+    const bStroke = bStyle ? parseFloat(bStyle.strokeWidth) : 0;
+    const bCap = bStyle ? bStyle.strokeLinecap : '';
+
+    const moodNames = ['sad', 'surprised', 'thinking', 'happy'];
+    const btns = moodNames.map((m) => document.querySelector('[data-mood="' + m + '"]'));
+    const allBtns = btns.every(Boolean);
+    const minBtnH = allBtns ? Math.min(...btns.map((b) => b.getBoundingClientRect().height)) : 0;
+    const snaps = {};
+    let ariaOk = allBtns;
+    let thinkAsym = 0;
+
+    if (allBtns) {
+      for (let i = 0; i < moodNames.length; i++) {
+        btns[i].click();
+        await wait(470);
+        if (btns[i].getAttribute('aria-pressed') !== 'true') ariaOk = false;
+        const othersFalse = btns.every((b, idx) => idx === i || b.getAttribute('aria-pressed') !== 'true');
+        if (!othersFalse) ariaOk = false;
+        snaps[moodNames[i]] = {
+          m: mouthEl ? (mouthEl.getAttribute('d') || '') : '',
+          bl: blEl ? (blEl.getAttribute('d') || '') : '',
+          br: brEl ? (brEl.getAttribute('d') || '') : '',
+          mb: mouthEl ? safeBBox(mouthEl) : { x: 0, y: 0, width: 0, height: 0 },
+          blb: blEl ? safeBBox(blEl) : { y: 0, height: 0 },
+          brb: brEl ? safeBBox(brEl) : { y: 0, height: 0 },
+          blg: browGeometry(blEl, 136, bStroke * 0.5),
+          brg: browGeometry(brEl, 184, bStroke * 0.5),
+        };
+      }
+      const tl = snaps.thinking.blb.y + snaps.thinking.blb.height * 0.5;
+      const tr = snaps.thinking.brb.y + snaps.thinking.brb.height * 0.5;
+      thinkAsym = Math.abs(tl - tr);
+    } else {
+      snaps.happy = {
+        m: mouthEl ? (mouthEl.getAttribute('d') || '') : '',
+        bl: blEl ? (blEl.getAttribute('d') || '') : '',
+        br: brEl ? (brEl.getAttribute('d') || '') : '',
+        mb: mouthEl ? safeBBox(mouthEl) : { x: 0, y: 0, width: 0, height: 0 },
+        blb: blEl ? safeBBox(blEl) : { y: 0, height: 0 },
+        brb: brEl ? safeBBox(brEl) : { y: 0, height: 0 },
+        blg: browGeometry(blEl, 136, bStroke * 0.5),
+        brg: browGeometry(brEl, 184, bStroke * 0.5),
+      };
+    }
+
+    const snapList = Object.values(snaps);
+    const allMouthCurved = snapList.every((s) => /[CQ]/i.test(s.m));
+    const allMouthInside = snapList.every((s) =>
+      s.mb.width >= 14 && s.mb.width <= 44 && s.mb.x >= 108 && (s.mb.x + s.mb.width) <= 212 && s.mb.y >= 118 && (s.mb.y + s.mb.height) <= 147
+    );
+    const surpOpenH = snaps.surprised ? snaps.surprised.mb.height : 0;
+    const happyMb = snaps.happy.mb;
+    out.push({
+      id: 'mouth',
+      ok: Boolean(allMouthCurved && allMouthInside && mouthCapOk && surpOpenH >= 8),
+      val: {
+        w: happyMb.width,
+        y2: Math.max(...snapList.map((s) => s.mb.y + s.mb.height)),
+        surpH: surpOpenH,
+        curved: allMouthCurved,
+        cap: mStyle ? mStyle.strokeLinecap : '',
+      },
+    });
+
+    const allBrowsDrawn = snapList.every((s) => s.bl.length > 5 && s.br.length > 5 && s.blg.hasD && s.brg.hasD);
+    const minBrowTop = Math.min(...snapList.map((s) => Math.min(s.blg.minTop, s.brg.minTop)));
+    const minEyeGap = Math.min(...snapList.map((s) => Math.min(s.blg.minEyeGap, s.brg.minEyeGap)));
+    const tiltedSnaps = ['sad', 'thinking'].map((k) => snaps[k]).filter((s) => s && Math.abs(s.blg.slope) >= 1 && Math.abs(s.brg.slope) >= 1);
+    const mirroredOk = tiltedSnaps.length > 0 && tiltedSnaps.every((s) => s.blg.slope * s.brg.slope < 0);
+    const browsOk = Boolean(allBrowsDrawn && bStroke >= 2.5 && bStroke <= 5 && bCap === 'round' && minBrowTop >= 77 && minEyeGap >= 0.5 && mirroredOk);
+    out.push({
+      id: 'brows',
+      ok: browsOk,
+      val: { stroke: bStroke, cap: bCap, minTop: minBrowTop, eyeGap: minEyeGap, mirrored: mirroredOk },
+    });
+
+    const uniqMoods = new Set(Object.values(snaps).map((s) => s.m + '|' + s.bl + '|' + s.br)).size;
+    out.push({
+      id: 'moods',
+      ok: Boolean(allBtns && minBtnH >= 43.5 && ariaOk && uniqMoods === 4 && thinkAsym >= 4),
+      val: { count: uniqMoods, minH: minBtnH, asym: thinkAsym, aria: ariaOk },
+    });
+
+    let frames = 0;
+    let measuredDur = 0;
+    let stillMovingLate = false;
+    let midJump = 999;
+    let snappedToTarget = true;
+    let movedTowardOld = false;
+    let cancelledOld = false;
+
+    if (allBtns && mouthEl) {
+      /* Already settled on happy (index 3); click surprised (index 1) to measure frames and duration */
+      const seen = new Set();
+      let prevD = mouthEl.getAttribute('d') || '';
+      seen.add(prevD);
+      btns[1].click();
+      const tStart = performance.now();
+      let lastChange = tStart;
+      while (performance.now() - tStart < 600) {
+        await nextFrame();
+        const curD = mouthEl.getAttribute('d') || '';
+        const elapsed = performance.now() - tStart;
+        if (curD !== prevD) {
+          prevD = curD;
+          lastChange = performance.now();
+          if (elapsed > 480) stillMovingLate = true;
+        }
+        seen.add(curD);
+      }
+      frames = seen.size;
+      measuredDur = lastChange - tStart;
+
+      /* Mid-flight retarget test: happy -> surprised, interrupt at 80 ms -> sad */
+      btns[3].click();
+      await wait(470);
+      btns[1].click();
+      await wait(80);
+      const before = safeBBox(mouthEl);
+      const beforeD = mouthEl.getAttribute('d') || '';
+      const cancelsBefore = ttg.cancelCount;
+      btns[0].click();
+      await nextFrame();
+      const after = safeBBox(mouthEl);
+      const afterD = mouthEl.getAttribute('d') || '';
+      cancelledOld = ttg.cancelCount > cancelsBefore;
+
+      const dx = (after.x + after.width * 0.5) - (before.x + before.width * 0.5);
+      const dy = (after.y + after.height * 0.5) - (before.y + before.height * 0.5);
+      const dw = Math.abs(after.width - before.width);
+      const dh = Math.abs(after.height - before.height);
+      midJump = Math.max(Math.hypot(dx, dy), dw, dh);
+      snappedToTarget = afterD === (snaps.surprised ? snaps.surprised.m : '') || (afterD === (snaps.sad ? snaps.sad.m : '') && beforeD !== afterD);
+
+      const oldT = snaps.surprised ? snaps.surprised.mb : null;
+      const newT = snaps.sad ? snaps.sad.mb : null;
+      if (oldT && newT) {
+        if ((oldT.width - before.width) * (newT.width - before.width) < 0) {
+          if ((after.width - before.width) * Math.sign(oldT.width - before.width) > 0.6) movedTowardOld = true;
+        }
+        if ((oldT.height - before.height) * (newT.height - before.height) < 0) {
+          if ((after.height - before.height) * Math.sign(oldT.height - before.height) > 0.6) movedTowardOld = true;
+        }
+      }
+      await wait(470);
+    }
+
+    const durOk = measuredDur >= 180 && measuredDur <= 480 && !stillMovingLate;
+    out.push({
+      id: 'smooth',
+      ok: Boolean(frames >= 4 && durOk),
+      val: { frames, dur: measuredDur, late: stillMovingLate },
+    });
+
+    out.push({
+      id: 'retarget',
+      ok: Boolean(frames >= 4 && cancelledOld && !movedTowardOld && midJump <= 7 && !snappedToTarget),
+      val: { jump: midJump, cancelled: cancelledOld, towardOld: movedTowardOld, snapped: snappedToTarget },
+    });
+
+    const replayEl = document.getElementById('replay');
+    const noteEl = document.getElementById('mood-note');
+    const cardEl = document.querySelector('.card') || document.body;
+    const repRect = replayEl && !replayEl.hidden ? replayEl.getBoundingClientRect() : { height: 0 };
+    const noteFg = noteEl ? parseRgb(getComputedStyle(noteEl).color) : null;
+    const cardBg = parseRgb(getComputedStyle(cardEl).backgroundColor) || [255, 255, 255];
+    const ratio = contrastRatio(noteFg, cardBg);
+    const activeBtn = document.querySelector('[data-mood][aria-pressed="true"]');
+    const actRatio = activeBtn ? contrastRatio(parseRgb(getComputedStyle(activeBtn).color), parseRgb(getComputedStyle(activeBtn).backgroundColor)) : 0;
+
+    let replayWorks = false;
+    let visStopped = false;
+    let pagehideStopped = false;
+    let reduceWorks = false;
+
+    if (allBtns && mouthEl && replayEl && !replayEl.hidden) {
+      /* Functional Replay test */
+      const dBeforeRep = mouthEl.getAttribute('d') || '';
+      const rafBeforeRep = ttg.rafCount;
+      replayEl.click();
+      const dSyncRep = mouthEl.getAttribute('d') || '';
+      await nextFrame();
+      const dNextRep = mouthEl.getAttribute('d') || '';
+      replayWorks = (ttg.rafCount > rafBeforeRep) && (dSyncRep !== dBeforeRep || dNextRep !== dBeforeRep);
+      await wait(470);
+
+      /* Functional visibilitychange test */
+      btns[1].click();
+      await wait(40);
+      const cBeforeVis = ttg.cancelCount;
+      try {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+        document.dispatchEvent(new Event('visibilitychange'));
+        visStopped = (ttg.cancelCount > cBeforeVis) && (ttg.activeRafs.size === 0);
+      } catch {} finally {
+        try { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); } catch {}
+      }
+
+      /* Functional pagehide test */
+      btns[0].click();
+      await wait(40);
+      const cBeforeHide = ttg.cancelCount;
+      window.dispatchEvent(new Event('pagehide'));
+      pagehideStopped = (ttg.cancelCount > cBeforeHide) && (ttg.activeRafs.size === 0);
+
+      /* Functional prefers-reduced-motion test */
+      ttg.reduce = true;
+      btns[3].click();
+      await wait(40);
+      const dBeforeRed = mouthEl.getAttribute('d') || '';
+      const rafBeforeRed = ttg.rafCount;
+      btns[1].click();
+      await wait(60);
+      const dAfterRed = mouthEl.getAttribute('d') || '';
+      reduceWorks = (ttg.rafCount === rafBeforeRed) && (dAfterRed !== dBeforeRed);
+      ttg.reduce = false;
+    }
+
+    out.push({
+      id: 'a11y',
+      ok: Boolean(repRect.height >= 43.5 && ratio >= 4.5 && actRatio >= 4.5 && replayWorks && reduceWorks && visStopped && pagehideStopped),
+      val: { repH: repRect.height, noteC: ratio, btnC: actRatio, replay: replayWorks, reduce: reduceWorks, vis: visStopped, hide: pagehideStopped },
+    });
+
+    window.parent.postMessage({ type: 'ttg-6-7-grade', token: TOKEN, results: out }, '*');
+  }
+
+  window.addEventListener('load', () => { setTimeout(measure, 80); });
+})();
+<\/script>`;
+  }
+
+  function injectProbe(html, token) {
+    const preHook = buildPreHookScript();
+    const probe = buildProbeScript(token);
+    let out = html;
+    if (/<head[^>]*>/i.test(out)) {
+      out = out.replace(/<head[^>]*>/i, (m) => m + '\n' + preHook);
+    } else {
+      out = preHook + '\n' + out;
+    }
+    if (/<\/body>/i.test(out)) {
+      return out.replace(/<\/body>/i, probe + '\n</body>');
+    }
+    return out + '\n' + probe;
+  }
+
+  function renderGradeResults(results) {
+    lastResults = results;
+    if (!results) return;
+    const passCount = results.filter((r) => r.ok).length;
+    tomTat.hidden = false;
+    tomTat.className = passCount === results.length ? 'ket' : 'ket hong';
+    tomTat.textContent = UX.t(
+      `Passed ${passCount} / ${results.length} checks.`,
+      `Đạt ${passCount} / ${results.length} tiêu chí.`
+    );
+
+    const explain = {
+      kibi: (r) => UX.t(
+        `Kibi SVG and IDs — Measured: ${r.val}. Required: viewBox 0 0 320 320 with #head, #visor, #eyes, #mouth, #mouth-path, #brow-left, #brow-right. Fix in the SVG markup.`,
+        `Cấu trúc Kibi và đủ id — Đo được: ${r.val}. Cần: viewBox 0 0 320 320 cùng #head, #visor, #eyes, #mouth, #mouth-path, #brow-left, #brow-right. Sửa ở phần thẻ SVG.`
+      ),
+      mouth: (r) => UX.t(
+        `Curved mouth & surprised O (Step 1) — Measured: happy width ${fmt(r.val.w)} units, max bottom y = ${fmt(r.val.y2)}, surprised height ${fmt(r.val.surpH)} units, curve: ${r.val.curved ? 'yes' : 'no'}, cap: ${r.val.cap}. Required: width 14–44 viewBox units, bottom <= 147, surprised height >= 8, C/Q curve, round cap. Fix in mouthPath() and .mouth-line.`,
+        `Miệng cong và chữ O Ngạc nhiên (Bước 1) — Đo được: rộng lúc Vui ${fmt(r.val.w)} đơn vị viewBox, đáy lớn nhất y = ${fmt(r.val.y2)}, chiều cao lúc Ngạc nhiên ${fmt(r.val.surpH)} đơn vị, có đường cong: ${r.val.curved ? 'có' : 'không'}, đầu nét: ${r.val.cap}. Cần: rộng 14–44 đơn vị viewBox, đáy <= 147, chiều cao Ngạc nhiên >= 8, lệnh C/Q, bo tròn đầu nét. Sửa ở mouthPath() và .mouth-line.`
+      ),
+      brows: (r) => UX.t(
+        `Mirrored brows clear of visor & eyes (Step 2) — Measured: stroke ${fmt(r.val.stroke)} units, cap: ${r.val.cap}, top y = ${fmt(r.val.minTop)}, min eye gap ${fmt(r.val.eyeGap)} units, mirrored tilt: ${r.val.mirrored ? 'yes' : 'no'}. Required: stroke 2.5–5 viewBox units, round cap, top y >= 77, clear of eyes, opposite brow tilt across nose. Fix in browPath() and .brow.`,
+        `Đôi mày đối xứng gọn trên mắt (Bước 2) — Đo được: nét dày ${fmt(r.val.stroke)} đơn vị viewBox, đầu nét: ${r.val.cap}, đỉnh cao nhất y = ${fmt(r.val.minTop)}, khoảng cách tới mắt ${fmt(r.val.eyeGap)} đơn vị, nghiêng đối xứng: ${r.val.mirrored ? 'có' : 'chưa'}. Cần: dày 2,5–5 đơn vị viewBox, bo tròn, đỉnh y >= 77, không chạm mắt và nghiêng soi gương hai bên. Sửa ở browPath() và .brow.`
+      ),
+      moods: (r) => UX.t(
+        `Four distinct moods and 44 px buttons (Step 3) — Measured: ${r.val.count} distinct faces, min button height ${fmt(r.val.minH, 0)} px, thinking brow gap ${fmt(r.val.asym)} viewBox units. Required: 4 distinct faces, buttons >= 44 px, thinking brow asymmetry >= 4 units. Fix in POSES and button styles.`,
+        `Đủ bốn nét mặt và nút bấm 44 px (Bước 3) — Đo được: ${r.val.count} nét mặt khác nhau, nút thấp nhất ${fmt(r.val.minH, 0)} px, độ lệch hai mày lúc Nghĩ ${fmt(r.val.asym)} đơn vị viewBox. Cần: đủ 4 nét khác nhau, nút >= 44 px, hai mày lúc Nghĩ lệch >= 4 đơn vị. Sửa ở POSES và kiểu nút.`
+      ),
+      smooth: (r) => UX.t(
+        `Multi-frame smooth blend (Step 4) — Measured: ${r.val.frames} distinct frames over ~${fmt(r.val.dur, 0)} ms${r.val.late ? ' (still moving past 480 ms)' : ''}. Required: >= 4 frames with DURATION in 220–420 ms via requestAnimationFrame. Fix in DURATION and animateToPose().`,
+        `Chuyển mượt nhiều khung hình (Bước 4) — Đo được: ${r.val.frames} khung hình khác nhau trong khoảng ${fmt(r.val.dur, 0)} ms${r.val.late ? ' (vẫn đang chạy quá 480 ms)' : ''}. Cần: >= 4 khung hình với DURATION trong khoảng 220–420 ms bằng requestAnimationFrame. Sửa ở DURATION và animateToPose().`
+      ),
+      retarget: (r) => UX.t(
+        `No jump on mid-flight switch (Step 4) — Measured: ${fmt(r.val.jump)} viewBox units jump, cancelled old frame: ${r.val.cancelled ? 'yes' : 'no'}, moved toward old target: ${r.val.towardOld ? 'yes' : 'no'}. Required: cancelAnimationFrame called, no jump toward old target, <= 7 units single-frame delta. Fix by cancelling rafId and copying currentPose into startPose.`,
+        `Đổi ý giữa chừng không giật (Bước 4) — Đo được: bước nhảy ${fmt(r.val.jump)} đơn vị viewBox, huỷ khung cũ: ${r.val.cancelled ? 'có' : 'không'}, giật về đích cũ: ${r.val.towardOld ? 'có' : 'không'}. Cần: gọi cancelAnimationFrame, không tiến về đích cũ và nhảy <= 7 đơn vị. Sửa bằng cancelAnimationFrame(rafId) và chép currentPose vào startPose.`
+      ),
+      a11y: (r) => UX.t(
+        `Replay, contrast & motion guards (Step 5) — Measured: Replay ${fmt(r.val.repH, 0)} px (${r.val.replay ? 'works' : 'idle'}), caption ${fmt(r.val.noteC, 2)}:1, active button ${fmt(r.val.btnC, 2)}:1, reduced motion: ${r.val.reduce ? 'ok' : 'failed'}, visibilitychange: ${r.val.vis ? 'ok' : 'failed'}, pagehide: ${r.val.hide ? 'ok' : 'failed'}. Required: Replay >= 44 px and working, contrast >= 4.5:1, all three guards working.`,
+        `Chạy lại, tương phản và lưới chắn (Bước 5) — Đo được: nút Chạy lại ${fmt(r.val.repH, 0)} px (${r.val.replay ? 'chạy tốt' : 'không chạy'}), tương phản ghi chú ${fmt(r.val.noteC, 2)} lần, nút đang chọn ${fmt(r.val.btnC, 2)} lần, giảm chuyển động: ${r.val.reduce ? 'đạt' : 'chưa'}, visibilitychange: ${r.val.vis ? 'đạt' : 'chưa'}, pagehide: ${r.val.hide ? 'đạt' : 'chưa'}. Cần: Chạy lại >= 44 px và chạy thật, tương phản >= 4,5 lần và đủ cả ba lưới chắn.`
+      ),
+    };
+
+    ketQua.innerHTML = '';
+    results.forEach((r) => {
+      const div = document.createElement('div');
+      div.className = 'dong-cham' + (r.ok ? '' : ' truot');
+      const tag = r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt');
+      div.innerHTML = `<strong>${tag}</strong> · ${explain[r.id](r)}`;
+      ketQua.appendChild(div);
+    });
+  }
+
+  function runGrade() {
+    const html = oDan.value.trim();
+    if (!html) {
+      tomTat.hidden = false;
+      tomTat.className = 'ket luu-y';
+      tomTat.textContent = UX.t('Paste your HTML code before running the check.', 'Hãy dán mã HTML của bạn vào ô trước khi bấm chấm.');
+      return;
+    }
+    if (gradeTimer) clearTimeout(gradeTimer);
+    activeToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+    chongBan.srcdoc = html;
+    tomTat.hidden = false;
+    tomTat.className = 'ket luu-y';
+    tomTat.textContent = UX.t('Running 7 live checks (about 4 seconds)...', 'Đang chạy 7 phép đo trực tiếp (khoảng 4 giây)...');
+    ketQua.innerHTML = '';
+
+    khungCham.srcdoc = injectProbe(html, activeToken);
+    gradeTimer = setTimeout(() => {
+      activeToken = '';
+      khungCham.srcdoc = '';
+      tomTat.className = 'ket hong';
+      tomTat.textContent = UX.t(
+        'Timed out after 10 seconds. Check for an infinite loop or a script error in your HTML.',
+        'Hết giờ sau 10 giây. Hãy kiểm xem mã của bạn có vòng lặp treo hoặc lỗi cú pháp không.'
+      );
+    }, 10000);
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== khungCham.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg-6-7-grade' || e.data.token !== activeToken) return;
+    clearTimeout(gradeTimer);
+    gradeTimer = 0;
+    activeToken = '';
+    renderGradeResults(e.data.results);
+  });
+
+  UX.$('#chay-cham').addEventListener('click', runGrade);
+
+  UX.khiDoiTieng(() => {
+    syncUI();
+    renderBugs();
+    if (lastResults) renderGradeResults(lastResults);
+  });
+
+  syncUI();
+  renderBugs();
+})();
+</script>
+</body>
+</html>

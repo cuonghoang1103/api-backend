@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="1120x640"><meta name="cat" content="1">
+  <title>Tủ đọc Giao diện — Bước 4</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --ink: #191d1b;
+      --muted: #565e5a;
+      --line: #dfddd5;
+      --accent: #0d6b56;
+      --accent-soft: #e3f2ec;
+      --warn: #8a5a00;
+      --warn-soft: #fbf0d7;
+      --bad: #a33b1f;
+      --bad-soft: #fbe9e2;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121618;
+        --surface: #1a2023;
+        --ink: #e8ecea;
+        --muted: #a1aba6;
+        --line: #2d363a;
+        --accent: #6cd4b3;
+        --accent-soft: #16372e;
+        --warn: #eac06b;
+        --warn-soft: #3a2f16;
+        --bad: #f2a08a;
+        --bad-soft: #40241c;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--font);
+    }
+    .site-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .count-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+      font-weight: 600;
+    }
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 260px;
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.6vw, 32px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .catalog { grid-template-columns: minmax(0, 1fr); }
+    }
+    .catalog.only-featured .entry:not([data-featured="1"]) {
+      display: none;
+    }
+    .entry {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .entry-topic {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .entry h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 650;
+    }
+    .entry p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .entry-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    /* Base layout inside the corner meter before your styles */
+    .hud {
+      right: 16px;
+      bottom: 16px;
+      z-index: 30;
+      margin: 0;
+      width: min(320px, calc(100vw - 32px));
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .hud-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hud-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--line);
+      flex: 0 0 auto;
+    }
+    .hud-title {
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .hud-guard {
+      display: none;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hud-run {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .hud-bars {
+      position: relative;
+      display: flex;
+      gap: 3px;
+      height: 52px;
+      padding: 6px 6px 0;
+      margin: 10px 0;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .hud-ref {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18.5px; /* 42% of the 44px bar area */
+      border-top: 1px dashed var(--bad);
+      pointer-events: none;
+    }
+    .hud-bar {
+      flex: 1;
+      min-height: 3px;
+      border-radius: 2px 2px 0 0;
+      background: var(--accent);
+    }
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      opacity: 0.45;
+    }
+    .hud.is-ready .hud-stats {
+      opacity: 1;
+    }
+    .hud.is-ready .hud-dot {
+      background: var(--accent);
+    }
+    .hud.is-ready .hud-run {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+      font-weight: 600;
+    }
+    .hud-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hud-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 650;
+      margin-top: 2px;
+    }
+    .hud-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Step 1: pin the corner meter, keep the sticky bar solid, hover with transform only */
+    .site-bar {
+      backdrop-filter: none;
+    }
+    .entry {
+      transition: transform 180ms ease-out;
+    }
+    .entry:hover {
+      transform: translateY(-2px);
+    }
+    .hud {
+      position: fixed;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Step 2: frame bar strip and slow-frame threshold line */
+    .hud-bars {
+      align-items: flex-end;
+    }
+    .hud-bar.is-slow {
+      background: var(--bad);
+    }
+
+    /* Step 4: tab-hide guard badge and reduced-motion rule */
+    .hud-guard {
+      display: inline-flex;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .entry {
+        transition-duration: 0.01ms;
+      }
+      .entry:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-bar">
+    <div class="bar-inner">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="8" height="18" rx="2" fill="currentColor" opacity="0.2"></rect>
+          <rect x="2" y="3" width="8" height="18" rx="2" stroke="currentColor" stroke-width="1.6"></rect>
+          <rect x="14" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6"></rect>
+          <rect x="14" y="13" width="8" height="8" rx="2" fill="currentColor"></rect>
+        </svg>
+        <span>Tủ đọc Giao diện</span>
+      </div>
+      <div class="bar-actions">
+        <span class="count-note" id="catalog-count">Đang hiện 18 trên 18 bài đọc</span>
+        <button type="button" class="filter-btn" id="filter-btn" aria-pressed="false">Chỉ bài nổi bật</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>Sổ tay đọc tuần này</h1>
+      <p>Mười tám ghi chép ngắn về khoảng trắng, tương phản và cách giữ giao diện mượt khi cuộn trên nhiều dòng máy.</p>
+    </section>
+
+    <section class="catalog" id="catalog" aria-label="Danh sách bài đọc">
+      <article class="entry" data-featured="1">
+        <div class="entry-top"><span class="entry-topic"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="currentColor"></circle></svg>Nổi bật</span><span>6 phút</span></div>
+        <h2>Vì sao hai thẻ cạnh nhau hay lệch đáy khi tiêu đề dài</h2>
+        <p>Đặt chân thẻ về cùng một đường thẳng bằng khoảng trống tự giãn thay vì cố định chiều cao cứng.</p>
+        <div class="entry-meta"><span>Nguyễn Minh Khôi</span><span>Bố cục</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>4 phút</span></div>
+        <h2>Chừa lề trong và lề ngoài theo cùng một nhịp bước</h2>
+        <p>Khi khoảng trong nhỏ hơn khoảng ngoài, mắt tự gom đúng nhóm mà chẳng cần thêm đường viền.</p>
+        <div class="entry-meta"><span>Trần Thảo Vy</span><span>Khoảng trắng</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>7 phút</span></div>
+        <h2>Kiểm tra dấu tiếng Việt trước khi chốt cặp phông</h2>
+        <p>Thử ngay cụm chữ có hai tầng dấu để phát hiện dấu mũ dính vào dòng trên trước khi đưa lên trang.</p>
+        <div class="entry-meta"><span>Lê Quốc Bảo</span><span>Chữ</span></div>
+      </article>
+      <article class="entry" data-featured="1">
+        <div class="entry-top"><span class="entry-topic"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="currentColor"></circle></svg>Nổi bật</span><span>8 phút</span></div>
+        <h2>Nền tối dịu mắt không phải là đảo ngược màu đen trắng</h2>
+        <p>Hạ độ gắt của chữ trắng và nâng nhẹ bề mặt thẻ giúp đọc ban đêm lâu mà không loá mắt.</p>
+        <div class="entry-meta"><span>Phạm Gia Hân</span><span>Màu sắc</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>5 phút</span></div>
+        <h2>Sáu trạng thái của một cái nút thường hay bị bỏ sót</h2>
+        <p>Ngoài trạng thái bình thường và rê chuột, nút còn cần vòng chọn bàn phím và dáng lúc đang bận.</p>
+        <div class="entry-meta"><span>Đặng Hoàng Nam</span><span>Thành phần</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>6 phút</span></div>
+        <h2>Ô nhập báo lỗi bằng chữ rõ ràng thay vì chỉ tô đỏ viền</h2>
+        <p>Thêm câu chỉ cách sửa ngay dưới ô nhập giúp người đọc không phải đoán xem mình gõ sai chỗ nào.</p>
+        <div class="entry-meta"><span>Vũ Ngọc Lan</span><span>Biểu mẫu</span></div>
+      </article>
+      <article class="entry" data-featured="1">
+        <div class="entry-top"><span class="entry-topic"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="currentColor"></circle></svg>Nổi bật</span><span>7 phút</span></div>
+        <h2>Một nguồn sáng duy nhất cho mọi lớp bóng trên trang</h2>
+        <p>Kết hợp bóng tiếp xúc ngắn và bóng tán xạ mềm để thẻ nổi nhẹ mà không để lại viền xám bẩn.</p>
+        <div class="entry-meta"><span>Bùi Quang Huy</span><span>Chất liệu</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>5 phút</span></div>
+        <h2>Khi nào nên đổi bố cục thay vì thu nhỏ chữ ở màn hẹp</h2>
+        <p>Chuyển hàng ba cột thành một cột thoáng ở bề rộng điện thoại giữ nguyên cỡ chữ dễ đọc.</p>
+        <div class="entry-meta"><span>Nguyễn Minh Khôi</span><span>Đáp ứng</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>4 phút</span></div>
+        <h2>Bo góc trong nhỏ hơn bo góc ngoài để khe viền đều</h2>
+        <p>Trừ khoảng đệm khỏi bán kính vỏ giúp khúc cua quanh ảnh bìa không bị phình trắng ở góc.</p>
+        <div class="entry-meta"><span>Trần Thảo Vy</span><span>Chi tiết</span></div>
+      </article>
+      <article class="entry" data-featured="1">
+        <div class="entry-top"><span class="entry-topic"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="currentColor"></circle></svg>Nổi bật</span><span>9 phút</span></div>
+        <h2>Đo trước khi gỡ hiệu ứng để không xoá oan thứ vô tội</h2>
+        <p>Ghi ba lượt cuộn giống nhau rồi giấu từng nghi phạm một để biết đúng dòng mã nào gây khựng.</p>
+        <div class="entry-meta"><span>Lê Quốc Bảo</span><span>Độ mượt</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>6 phút</span></div>
+        <h2>Đường cong chậm dần khi dừng tạo cảm giác có trọng lượng</h2>
+        <p>Vật đi vào màn hình nên rời đi nhanh lúc đầu rồi hãm êm trước điểm dừng thay vì đều tăm tắp.</p>
+        <div class="entry-meta"><span>Phạm Gia Hân</span><span>Chuyển động</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>5 phút</span></div>
+        <h2>Hạ thứ phụ trước khi phóng to tiêu đề chính</h2>
+        <p>Giảm độ đậm của dòng ngày tháng và nhãn phụ giúp tiêu đề nổi lên ngay mà không cần cỡ chữ quá to.</p>
+        <div class="entry-meta"><span>Đặng Hoàng Nam</span><span>Thứ bậc</span></div>
+      </article>
+      <article class="entry" data-featured="1">
+        <div class="entry-top"><span class="entry-topic"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="currentColor"></circle></svg>Nổi bật</span><span>6 phút</span></div>
+        <h2>Gom mọi vòng lặp vẽ về một đồng hồ duy nhất</h2>
+        <p>Bám nhịp làm mới màn hình giúp chuyển động không vẽ thừa và không giật khi máy bận việc khác.</p>
+        <div class="entry-meta"><span>Vũ Ngọc Lan</span><span>Độ mượt</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>4 phút</span></div>
+        <h2>Đặt tên biến màu theo vai trò thay vì theo tên màu</h2>
+        <p>Dùng tên bề mặt và màu nhấn giúp đổi toàn bộ sắc thái trang mà không phải tìm sửa từng thẻ.</p>
+        <div class="entry-meta"><span>Bùi Quang Huy</span><span>Hệ thống</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>5 phút</span></div>
+        <h2>Viết lời báo trống cho biết việc tiếp theo cần làm</h2>
+        <p>Một câu ngắn gợi ý hành động hữu ích hơn nhiều so với dòng chữ khô khan báo không có dữ liệu.</p>
+        <div class="entry-meta"><span>Nguyễn Minh Khôi</span><span>Lời văn</span></div>
+      </article>
+      <article class="entry" data-featured="1">
+        <div class="entry-top"><span class="entry-topic"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="currentColor"></circle></svg>Nổi bật</span><span>8 phút</span></div>
+        <h2>Tôn trọng lựa chọn giảm chuyển động của người đọc</h2>
+        <p>Tắt các đoạn trượt và nảy khi hệ điều hành bật giảm chuyển động giúp người dễ chóng mặt yên tâm đọc.</p>
+        <div class="entry-meta"><span>Trần Thảo Vy</span><span>Trợ năng</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>5 phút</span></div>
+        <h2>Giữ vùng bấm tối thiểu để ngón tay không bấm nhầm</h2>
+        <p>Mở rộng phần đệm quanh nút nhỏ trên thanh công cụ giúp thao tác trên điện thoại thoải mái hẳn.</p>
+        <div class="entry-meta"><span>Lê Quốc Bảo</span><span>Cảm ứng</span></div>
+      </article>
+      <article class="entry" data-featured="0">
+        <div class="entry-top"><span class="entry-topic">Ghi chép</span><span>6 phút</span></div>
+        <h2>Ghi nhật ký ba dòng sau mỗi lần chỉnh giao diện</h2>
+        <p>Lưu lại điều vừa chọn, lý do và phương án đã bỏ giúp bạn tự tin trả lời khi có người hỏi ngược.</p>
+        <div class="entry-meta"><span>Phạm Gia Hân</span><span>Thực hành</span></div>
+      </article>
+    </section>
+  </main>
+
+  <aside class="hud" id="hud" aria-label="Bảng đo độ mượt">
+    <div class="hud-head">
+      <div class="hud-title-wrap">
+        <span class="hud-dot" id="hud-dot" aria-hidden="true"></span>
+        <span class="hud-title">Bảng đo độ mượt</span>
+        <span class="hud-guard">Tự dừng khi ẩn</span>
+      </div>
+      <button type="button" class="hud-run" id="hud-run">Chạy đo</button>
+    </div>
+    <div class="hud-bars" id="hud-bars" role="img" aria-label="Dải thời lượng từng khung hình"></div>
+    <div class="hud-stats">
+      <div><span class="hud-label">Trung vị</span><span class="hud-val" id="hud-p50">—</span></div>
+      <div><span class="hud-label">Khung chậm</span><span class="hud-val" id="hud-slow">—</span></div>
+      <div><span class="hud-label">Đỉnh</span><span class="hud-val" id="hud-max">—</span></div>
+      <div><span class="hud-label">Nhịp</span><span class="hud-val" id="hud-fps">—</span></div>
+    </div>
+    <p class="hud-note" id="hud-note">Chưa bật bộ đo.</p>
+  </aside>
+
+  <script>
+    const catalog = document.getElementById('catalog');
+    const filterBtn = document.getElementById('filter-btn');
+    const catalogCount = document.getElementById('catalog-count');
+    const hud = document.getElementById('hud');
+    const hudRun = document.getElementById('hud-run');
+    const hudBars = document.getElementById('hud-bars');
+    const hudP50 = document.getElementById('hud-p50');
+    const hudSlow = document.getElementById('hud-slow');
+    const hudMax = document.getElementById('hud-max');
+    const hudFps = document.getElementById('hud-fps');
+    const hudNote = document.getElementById('hud-note');
+
+    const totalEntries = catalog.children.length;
+    const featuredEntries = catalog.querySelectorAll('[data-featured="1"]').length;
+    let onlyFeatured = false;
+
+    filterBtn.addEventListener('click', () => {
+      onlyFeatured = !onlyFeatured;
+      catalog.classList.toggle('only-featured', onlyFeatured);
+      filterBtn.setAttribute('aria-pressed', String(onlyFeatured));
+      filterBtn.textContent = onlyFeatured ? 'Hiện cả 18 bài' : 'Chỉ bài nổi bật';
+      catalogCount.textContent = onlyFeatured
+        ? 'Đang hiện ' + featuredEntries + ' trên ' + totalEntries + ' bài nổi bật'
+        : 'Đang hiện ' + totalEntries + ' trên ' + totalEntries + ' bài đọc';
+    });
+
+    const fmt = (n, d = 1) => Number(n).toLocaleString('vi-VN', {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+
+    const READY_BARS = [
+      16.6, 16.8, 16.5, 16.7, 16.9, 16.6, 16.7, 16.8,
+      16.5, 16.7, 16.6, 16.9, 16.7, 16.6, 16.8, 16.5,
+      16.7, 16.8, 16.6, 16.7, 16.9, 16.6, 16.7, 16.8
+    ];
+    const DEFAULT_LIMIT = 25;
+
+    function drawBarStrip(deltas, makeBar) {
+      hudBars.innerHTML = '<span class="hud-ref" aria-hidden="true"></span>';
+      for (const ms of deltas.slice(-24)) {
+        const bar = document.createElement('span');
+        const pct = Math.min(100, Math.round((ms / 60) * 100));
+        makeBar(bar, ms, pct);
+        hudBars.append(bar);
+      }
+    }
+
+    let rafId = 0;
+    let measuring = false;
+
+    function watchWindow(ms, schedule, getDelta) {
+      return new Promise((resolve) => {
+        const deltas = [];
+        let prev = 0;
+        const t0 = performance.now();
+        const tick = (t) => {
+          if (!measuring) return resolve(deltas);
+          if (prev) deltas.push(getDelta(t, prev));
+          prev = t;
+          if (t - t0 < ms) {
+            rafId = schedule(tick);
+          } else {
+            rafId = 0;
+            resolve(deltas);
+          }
+        };
+        rafId = schedule(tick);
+      });
+    }
+
+    function baseStats(deltas, idle) {
+      const at = (s, q) => s[Math.min(s.length - 1, Math.floor(q * s.length))];
+      const si = idle.slice().sort((a, b) => a - b);
+      const ip50 = at(si, 0.5);
+      // Only raise the threshold on a steady 30 Hz screen (p90 / p10 < 1.3)
+      const is30 = at(si, 0.9) / Math.max(1, at(si, 0.1)) < 1.3 && ip50 > 25 && ip50 < 36;
+      const s = deltas.slice().sort((a, b) => a - b);
+      const p50 = at(s, 0.5);
+      const fps = Math.round(1000 / (deltas.reduce((a, b) => a + b, 0) / deltas.length));
+      return { ip50, is30, p50, maxMs: s[s.length - 1], fps };
+    }
+
+    function startMeasureUI() {
+      measuring = true;
+      hudRun.disabled = true;
+      hudNote.textContent = 'Đang dò nhịp màn hình trong 0,6 giây.';
+    }
+
+    async function probeIdle() {
+      startMeasureUI();
+      const idle = await recordFrames(600);
+      if (!measuring || idle.length < 4) return null;
+      hudNote.textContent = 'Cuộn trang đều trong 3 giây!';
+      return idle;
+    }
+
+    function showMeasureResult(deltas, r) {
+      renderBars(deltas, r.limit);
+      hudP50.textContent = fmt(r.p50) + ' ms';
+      hudSlow.textContent = fmt(r.slowPct) + '%';
+      hudMax.textContent = fmt(r.maxMs) + ' ms';
+      hudFps.textContent = r.fps + ' fps';
+      hudNote.textContent = 'Xong ' + deltas.length + ' khung · ngưỡng ' + fmt(r.limit) + ' ms.';
+      measuring = false;
+      hudRun.disabled = false;
+    }
+
+    function enableHud(onRun) {
+      hud.classList.add('is-ready');
+      hudNote.textContent = 'Sẵn sàng · bấm Chạy đo rồi cuộn 3 giây.';
+      hudRun.addEventListener('click', onRun);
+    }
+
+    /* Step 2: draw the last 24 frame times as scaled bars */
+    function renderBars(deltas, limit) {
+      drawBarStrip(deltas, (bar, ms, pct) => {
+        bar.className = ms > limit ? 'hud-bar is-slow' : 'hud-bar';
+        bar.style.height = pct + '%';
+      });
+    }
+    renderBars(READY_BARS, DEFAULT_LIMIT);
+
+    /* Step 3: slow-frame counter with 30 Hz idle check */
+    function recordFrames(ms) {
+      return watchWindow(ms, (tick) => requestAnimationFrame(tick), (t, prev) => t - prev);
+    }
+
+    function summarizeFrames(deltas, idle) {
+      const b = baseStats(deltas, idle);
+      const limit = b.is30 ? b.ip50 * 1.5 : 25;
+      const slowPct = (deltas.filter((x) => x > limit).length / deltas.length) * 100;
+      return { p50: b.p50, limit, slowPct, maxMs: b.maxMs, fps: b.fps };
+    }
+
+    async function runMeasure() {
+      if (measuring) return;
+      const idle = await probeIdle();
+      if (!idle) return;
+      const deltas = await recordFrames(3000);
+      if (measuring && deltas.length >= 8) {
+        showMeasureResult(deltas, summarizeFrames(deltas, idle));
+      }
+    }
+
+    enableHud(runMeasure);
+
+    /* Step 4: stop the measurement loop when the tab is hidden */
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        measuring = false;
+        hudNote.textContent = 'Đã tạm dừng vì tab đang ẩn.';
+        hudRun.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

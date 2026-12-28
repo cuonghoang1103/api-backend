@@ -1,292 +1,560 @@
 <span class="eyebrow">Chương 5 · Bài 5.1</span>
 <h2>Trình duyệt vẽ một khung hình thế nào, và ngân sách 16,7 ms</h2>
-<p class="lead">Học xong bài này, bạn đọc ra năm bước vẽ khung hình và tính ngân sách mili giây cho màn 30, 60 và 120 Hz. Bạn cũng giải thích vì sao một khung rớt khó chịu hơn 30 Hz đều, và biết khi nào trang cuộn êm lúc JavaScript bận.</p>
+<p class="lead">Học xong bài này, bạn sẽ có bàn thử đường ray hai làn tự tay gõ để đo độ mượt, cùng cách giải thích năm bước vẽ khung, ngân sách 60 Hz với 120 Hz và vì sao mắt nhận ra một khung rớt.</p>
 
-<h3>Cuốn phim lật bị kẹt giữa trang</h3>
-<p>Hình dung ngăn lọc trượt từ mép trái ra. Trên laptop khoẻ, nó lướt êm, nhưng sang điện thoại tầm trung hay lúc React cập nhật danh sách, nó khựng giữa đường rồi nhảy tới mép. Console không báo lỗi và vị trí cuối vẫn đúng, nhưng giao diện mang cảm giác nặng nề.</p>
-<p>Hãy nghĩ tới cuốn phim lật bằng giấy. Màn hình chớp từng ảnh tĩnh theo nhịp cố định gọi là <strong>VSync</strong> (đồng bộ dọc). Trình duyệt vẽ xong trước nhịp thì chuyển động mượt. Trễ nhịp thì màn hình lặp ảnh cũ rồi nhảy vọt ở nhịp sau: đó là <strong>khung rớt (jank / giật)</strong>.</p>
-
-<h3>Bên trong một khung hình: JS, style, layout, paint, composite</h3>
-<p>Bài <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a> nói cách HTML và CSS tạo lần vẽ đầu. Khi trang đã hiện, mỗi khung đi qua tối đa năm bước của <strong>đường ống vẽ khung hình (rendering pipeline)</strong> trước VSync. Giống khi đổi cảnh sân khấu, đo xếp đạo cụ (Layout) và sơn phông (Paint) luôn đắt hơn đẩy tấm phông vẽ sẵn trên ray (Composite). Thay đổi chạm vào bước càng sớm thì càng nhiều bước sau chạy lại.</p>
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">JavaScript</span><span class="lz-d">Sự kiện, timer, <code>requestAnimationFrame</code>, render React và sửa DOM chạy trên luồng chính.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Style (tính kiểu)</span><span class="lz-d">Khớp bộ chọn CSS và tính giá trị kiểu mới cho phần tử bị ảnh hưởng.</span></div>
-  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Layout (dàn trang)</span><span class="lz-d">Tính hình học hộp (rộng, cao, toạ độ x, y), còn gọi là reflow.</span></div>
-  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Paint (tô điểm ảnh)</span><span class="lz-d">Vẽ chữ, viền, màu nền và bóng thành từng ô điểm ảnh cho các lớp.</span></div>
-  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Composite (hợp thành)</span><span class="lz-d">Xếp chồng các lớp đã vẽ trên GPU kèm dịch chuyển và độ mờ thành ảnh cuối.</span></div>
-</div>
-<p>Bài <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">5.2</a> soi kỹ từng thuộc tính CSS, còn trước mắt bạn tra bảng này:</p>
-<table>
-  <thead>
-    <tr><th>Thay đổi</th><th>Bước chạy lại</th><th>Chi phí</th><th>Khi nào nên dùng</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>left</code>, <code>top</code>, <code>width</code>, <code>height</code>, chữ</td><td>Style, Layout, Paint, Composite</td><td>Đắt nhất</td><td>Đổi bố cục tĩnh, tránh dùng cho chuyển động từng khung</td></tr>
-    <tr><td><code>color</code>, <code>background-color</code>, <code>box-shadow</code></td><td>Style, Paint, Composite</td><td>Vừa</td><td>Hover hoặc focus ngắn trên phần tử nhỏ</td></tr>
-    <tr><td><code>transform</code>, <code>opacity</code></td><td>Chỉ Composite (hoạt ảnh CSS trên lớp riêng; đổi bằng JS thêm bước Style nhẹ)</td><td>Rẻ nhất</td><td>Chuyển động liên tục: ngăn trượt, thẻ, modal</td></tr>
-  </tbody>
-</table>
-<p>Trình duyệt chỉ chạy Composite nhờ tách phần tử lên <strong>lớp riêng (promoted layer)</strong> trên GPU. Giống vẽ chiếc xe lên tờ giấy kính trong đặt trên tranh nền, bạn trượt hay làm mờ tờ kính mà không cần tô lại nền. Trình duyệt tự tách lớp khi chạy hoạt ảnh <code>transform</code>/<code>opacity</code> hoặc có <code>will-change: transform</code>, nhờ vậy bỏ qua Layout và Paint.</p>
-<p>So ngăn trượt trước và sau khi sửa (cú pháp ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">WF 12.2</a>). Cả hai cùng trượt 220 ms, nhưng chi phí mỗi khung khác hẳn:</p>
-<pre><code class="language-css">/* Trước: chạy Layout + Paint + Composite ở mỗi khung */
-.drawer-bad {
-  position: fixed;
-  top: 0;
-  left: -320px;
-  width: 320px;
-  transition: left 220ms ease-out;
-}
-.drawer-bad.is-open {
-  left: 0;
-}
-
-/* Sau: chỉ chạy Composite ở mỗi khung */
-.drawer-good {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 320px;
-  transform: translateX(-100%);
-  transition: transform 220ms ease-out;
-}
-.drawer-good.is-open {
-  transform: translateX(0);
-}</code></pre>
-
-<h3>Ngân sách khung hình: 60, 120 và 30 Hz tính bằng mili giây</h3>
-<p>Lấy 1.000 ms chia cho tần số quét (Hz) ra <strong>ngân sách khung hình (frame budget)</strong>. Mỗi mốc VSync giống chuyến tàu rời ga đúng giờ: trễ một mili giây là phải chờ trọn chuyến sau. Việc nền trình duyệt (sự kiện, quản lý lớp, gửi GPU) không cố định, thường mất 4 đến 6 ms mỗi khung. Vì vậy web.dev ước lượng còn khoảng 10 ms cho code ở 60 Hz.</p>
-<p>Giả định việc nền 4 ms mỗi khung, mục <strong>Số đo cho người tò mò</strong> cuối bài cho thấy ranh giới rất gắt: tác vụ 12 ms êm ở 60 Hz, nhưng lên 120 Hz thì tác vụ 6 ms đã rớt khung. Hãy nhắm theo bảng sau:</p>
-<table>
-  <thead>
-    <tr><th>Màn hình</th><th>Ngân sách chuẩn</th><th>Mục tiêu cho code</th><th>Thiết bị thường gặp</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>30 Hz</td><td>33,33 ms</td><td>Dưới 25 ms</td><td>Máy bật tiết kiệm pin, trình duyệt hạ xuống 30 fps</td></tr>
-    <tr><td>60 Hz</td><td>16,67 ms</td><td>Dưới 10 đến 12 ms</td><td>Laptop thường, màn văn phòng, máy tầm trung</td></tr>
-    <tr><td>120 Hz</td><td>8,33 ms</td><td>Dưới 3 đến 4 ms</td><td>Điện thoại đời mới, laptop tần số cao</td></tr>
-    <tr><td>144 Hz</td><td>6,94 ms</td><td>Dưới 2 đến 2,5 ms</td><td>Laptop chơi game và màn hình rời</td></tr>
-  </tbody>
-</table>
-
-<h3>Khung rớt trông thế nào, và vì sao mắt nhận ra ngay</h3>
-<p>Giả sử một thẻ trượt 300 px/s trên màn 60 Hz. Ở nhịp đều, cứ 16,67 ms thẻ nhích 5,0 px. Nếu khung thứ tư dính JS 42 ms, màn hình chiếu lại khung cũ hai lần. Sau 50,0 ms đứng hình, thẻ nhảy 15,0 px (gấp ba) để bắt kịp.</p>
-<p>Mắt người dễ chịu với 30 Hz đều như phim 24 fps, nhưng bắt ra nhịp gãy ngay. Bốn lượt 12 khung ở mục <strong>Số đo cho người tò mò</strong> đo thời gian giữ khung trung vị <code>p50</code>, khung dài nhất <code>max</code>, bước nhảy và <code>p90/p10</code> (phân vị 90 chia 10, bằng <code>1,00x</code> khi đều). Lượt 30 Hz đều giữ <code>p90/p10</code> ở <code>1,00x</code>, <code>max</code> bằng <code>p50</code>, 0 khung rớt và thẻ bước đều 10,0 px. Lượt 60 Hz dính cú khựng 42 ms cũng có <code>p90/p10</code> là <code>1,00x</code> vì cú khựng lẻ nằm trên p90. Trung bình vẫn 51 fps, nhưng <code>max</code> vọt lên 50,0 ms kèm hai khung rớt. Hãy đọc <code>p90/p10</code> cùng <code>max</code> và số khung rớt để phân biệt 30 Hz đều với giật (bài <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">5.6</a>).</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: tin vào FPS trung bình.</strong> Giả sử cú khựng 150 ms rơi vào chuỗi 60 khung. FPS trung bình vẫn quanh 52 fps, nhưng ai cũng thấy giật. Hãy đo <code>max</code> và tỷ lệ khung vượt 1,5 lần ngân sách (25 ms ở 60 Hz), rồi dẹp cú khựng dài nhất trước.</p></div>
-
-<h3>Luồng chính và luồng hợp thành: vì sao cuộn vẫn êm khi JS bận, và khi nào thì không</h3>
-<p>Trình duyệt giữ cuộn mượt lúc JS bận như quán ăn có một đầu bếp (<strong>luồng chính</strong>) làm từng món và một người phục vụ (<strong>luồng hợp thành</strong>) đẩy khay bày sẵn không cần chờ bếp:</p>
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Luồng chính</span><span class="lz-t">JS, Style, Layout, Paint</span><span class="lz-d">Chạy event loop (<a href="/courses/web-foundations/learn?lessonSlug=wf-5-1-event-loop">WF 5.1</a>), render React (<a href="/courses/react/learn?lessonSlug=rx-8-1-do">React 8.1</a>) và dàn trang, mỗi lúc một việc.</span></div>
-  <div class="lz-layer"><span class="lz-k">Luồng hợp thành</span><span class="lz-t">Cuộn và ghép các lớp</span><span class="lz-d">Trượt mảng ảnh vẽ sẵn theo VSync độc lập với JS. Lo cuộn tự nhiên, phóng to và hoạt ảnh <code>transform</code>/<code>opacity</code>.</span></div>
-</div>
-<p>Nhờ vậy, đoạn JS 100 ms làm đơ nút bấm nhưng trang vẫn cuộn êm. Cuộn hoặc phần tử chạy theo cuộn hỏng trong bốn trường hợp:</p>
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/mau.html" target="_blank" rel="noopener">trang mẫu Đường ray hai làn</a>, bấm <strong>Chạy</strong> rồi bấm <strong>Làm bận máy</strong> vài lần. Ghi câu đoán cho ba câu sau ra giấy để cuối bài so lại.</p>
 <ol>
-  <li><strong>Listener <code>wheel</code>/<code>touch</code> không passive:</strong> Sự kiện <code>scroll</code> không huỷ được nên <code>passive</code> chỉ ảnh hưởng <code>wheel</code>, <code>touchstart</code> và <code>touchmove</code>. Chrome mặc định đặt chúng passive trên <code>window</code>, <code>document</code> và <code>body</code>, nhưng thiếu <code>{ passive: true }</code> trên khung cuộn con sẽ bắt người phục vụ chờ bếp xem JS có gọi <code>preventDefault()</code> không.</li>
-  <li><strong>JS theo cuộn sửa layout hoặc paint:</strong> Ghi <code>top</code>, <code>height</code> hay <code>box-shadow</code> trong sự kiện <code>scroll</code> không chặn cuộn tự nhiên, nhưng phần tử theo cuộn bị trễ, lệch nhịp so với nội dung và làm nghẽn vẽ lại trên luồng chính.</li>
-  <li><strong>Lớp mờ dính đè nội dung cuộn:</strong> <code>backdrop-filter: blur(16px)</code> làm mờ lại nền mỗi khung. Ở máy vẽ bằng phần mềm qua SwiftShader (không GPU), trang <code>cuongthai.com</code> có 12% đến 35% khung cuộn chậm (vượt 25 ms). Bài <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">5.5</a> đo riêng lớp mờ trên trang thử: bật lên thì khung chậm chiếm 26% đến 32%, gỡ đi còn 0% đến 0,3%.</li>
-  <li><strong>Dựng mảng DOM lớn giữa cú cuộn:</strong> Trong một ca đo CPU chậm 4 lần, trang gắn khoảng 600 phần tử lúc cuộn. Bước dàn trang tốn 150 đến 200 ms làm đứng hoạt ảnh lẫn thao tác bấm, còn cuộn nhanh sang vùng chưa tô dễ lộ mảng trắng.</li>
+  <li>Nếu trình duyệt tự tốn 4 ms việc nền, mã 12 ms có kịp nhịp 60 Hz không, còn mã 6 ms có kịp 120 Hz không?</li>
+  <li>Giữa 30 khung mỗi giây chạy đều và 60 khung mỗi giây bị khựng một nhịp rồi nhảy vọt, mắt bạn thấy kiểu nào dễ chịu hơn?</li>
+  <li>Khi một cú chặn 45 ms rơi vào 12 khung, FPS trung bình tụt dưới 30 hay vẫn trên 50?</li>
 </ol>
-<pre><code class="language-js">// Trước: bắt luồng hợp thành chờ JS ở mỗi lần lăn chuột trên khung con
-panel.addEventListener('wheel', (e) =&gt; trackWheelDirection(e.deltaY));
 
-// Sau: cam kết không gọi preventDefault(), giữ cuộn trên luồng hợp thành
-// (Muốn đọc panel.scrollTop cập nhật huy hiệu thì dùng sự kiện 'scroll'.)
-panel.addEventListener('wheel', (e) =&gt; trackWheelDirection(e.deltaY), { passive: true });</code></pre>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử trên laptop khoẻ.</strong> CPU nhanh và GPU phần cứng che mất listener không passive lẫn lớp mờ nặng. Hãy kiểm thêm với CPU chậm 4 lần và vẽ bằng phần mềm (bài <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">5.4</a>), và thêm <code>{ passive: true }</code> khi không gọi <code>preventDefault()</code>.</p></div>
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Màn hình đổi ảnh theo nhịp <strong>VSync</strong> cố định, và mỗi khung mới đi qua tối đa năm công đoạn như ê-kíp đổi cảnh sân khấu. Lần vẽ đầu đã có ở <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>.</p>
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">JavaScript</span><span class="lz-d">Chạy sự kiện, vòng đo và sửa DOM trên luồng chính.</span></div>
+  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Style</span><span class="lz-d">Khớp bộ chọn CSS để tính kiểu mới.</span></div>
+  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Layout</span><span class="lz-d">Đo lại vị trí và cỡ hộp trên trang.</span></div>
+  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Paint</span><span class="lz-d">Tô màu nền, chữ, viền và bóng thành điểm ảnh.</span></div>
+  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Composite</span><span class="lz-d">Ghép các lớp vẽ sẵn rồi trượt trên GPU.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy: trong đó đã có khung hai làn, màu sáng tối và cỡ ray; bạn gõ mã vào hai vị trí đánh dấu sẵn.</p>
 
-<h3>Tự thử: làm tràn ngân sách một khung hình</h3>
+<h3>Bước 1: cho hai con trượt chạy bằng hai thuộc tính khác nhau</h3>
+<p>Khiêng đồ đo lại sân khấu (Layout) rồi sơn lại phông (Paint) luôn chậm hơn đẩy tấm phông vẽ sẵn trên ray (Composite), việc mà <strong>luồng hợp thành</strong> phụ trách. Khi bạn đổi <code>left</code>, trình duyệt phải đo và tô lại mỗi khung. Khi bạn đổi <code>transform</code>, nó chỉ cần trượt lớp đã vẽ sẵn. Xong bước này, hai con trượt chạy qua lại khít mép phải trên màn từ 380 px trở lên.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/buoc-1.webp" width="860" height="440" loading="lazy" alt="Hai đường ray với con trượt A màu cam đất và con trượt B màu xanh ngọc dừng khít mép phải cuối ray"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Phần khung đã gắn <code>animation</code> lên hai con trượt (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>). Hãy tính quãng trượt cho <code>left</code> ở làn trên, rồi viết điểm đầu cuối bằng <code>transform</code> cho làn dưới.</p>
+<pre><code class="language-css">.puck-a {
+  animation: slide-left 2s linear infinite alternate;
+}
+
+.puck-b {
+  animation: slide-transform 2s linear infinite alternate;
+}
+
+@keyframes slide-left {
+  from { left: 0px; }
+  to { left: ___; }
+}
+
+@keyframes slide-transform {
+  from { transform: ___; }
+  to { transform: ___; }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mở trang là hai con trượt chạy sát mép phải. Trong DevTools, mở bảng <strong>Rendering</strong> rồi bật <strong>Paint flashing</strong>: chỉ con trượt A chớp xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn mép phải con trượt chạm khít mép ray thì nó được đi bao xa? Hàm biến đổi CSS nào chỉ dịch hộp theo chiều ngang?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mở DevTools kiểm bề rộng lòng ray sau viền và đệm rồi trừ cỡ con trượt để tìm quãng đường; với làn B, tra hàm dịch ngang của <code>transform</code> trên MDN.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>260px</code>, <code>translateX(0)</code> và <code>translateX(260px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code class="language-css">  /* Step 1: slide Lane A with left and Lane B with transform across the 260px track */
+  .puck-a {
+    animation: slide-left 2s linear infinite alternate;
+  }
+
+  .puck-b {
+    animation: slide-transform 2s linear infinite alternate;
+  }
+
+  /* Travel distance: 308px inner rail minus 48px puck = 260px */
+  @keyframes slide-left {
+    from { left: 0px; }
+    to { left: 260px; }
+  }
+
+  @keyframes slide-transform {
+    from { transform: translateX(0); }
+    to { transform: translateX(260px); }
+  }</code></pre>
+<p>Lòng ray 308 px (từ màn 380 px trở lên) trừ con trượt 48 px ra đúng 260 px để dừng khít mép phải.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>slide-transform</code> sang dùng <code>left</code> tới <code>260px</code>. Con trượt B chớp xanh trong Paint flashing vì mất lớp riêng. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: cho trang dừng sẵn, nối nút Chạy và dừng khi ẩn tab</h3>
+<p>Quên dừng khi ẩn tab giống như rời phòng mà quên tắt đồng hồ bấm giờ: quay lại trang vẫn tự chạy và dễ ghi nhầm khoảng trống đi vắng. Xong bước này, hai con trượt đứng chờ, bảng 24 ô hiện ra và trang tự dừng khi ẩn tab.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/buoc-2.webp" width="860" height="520" loading="lazy" alt="Bàn thử có hai con trượt đứng chờ ở vạch xuất phát cùng bảng Nhịp khung hình ở cột phải với 24 ô chờ ngắn"></p>
+<p>Dán khung bảng đo cho sẵn vào dòng <code>Step 2 meter panel goes here</code>.</p>
+<pre class="cho-san"><code class="language-html">      &lt;aside class="meter" aria-labelledby="meter-title"&gt;
+        &lt;h2 class="meter-title" id="meter-title"&gt;Nhịp khung hình&lt;/h2&gt;
+        &lt;div class="frame-strip" id="frame-strip" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;dl class="stat-list"&gt;
+          &lt;div class="stat-row"&gt;
+            &lt;dt&gt;Trạng thái&lt;/dt&gt;
+            &lt;dd id="stat-state"&gt;Đang dừng&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div class="stat-row"&gt;
+            &lt;dt&gt;Khung dài nhất&lt;/dt&gt;
+            &lt;dd id="stat-max"&gt;—&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div class="stat-row"&gt;
+            &lt;dt&gt;Khung chậm&lt;/dt&gt;
+            &lt;dd id="stat-slow"&gt;0 / 0&lt;/dd&gt;
+          &lt;/div&gt;
+        &lt;/dl&gt;
+      &lt;/aside&gt;</code></pre>
+<p><strong>Bạn thử trước</strong> 7 phút. Trong CSS, đặt <code>animation-play-state</code> giữ hai con trượt đứng yên lúc mở và chạy khi <code>.bench</code> có lớp <code>is-running</code>. Trong JS, bạn tạo 24 thẻ <code>span.bar</code>, hoàn thiện hàm <code>setRunning</code> cùng nút <strong>Chạy</strong>, rồi nghe sự kiện ẩn tab trên <code>document</code>.</p>
+<pre><code class="language-css">.puck-a,
+.puck-b {
+  animation-play-state: ___;
+}
+
+.bench.is-running .puck {
+  animation-play-state: ___;
+}</code></pre>
+<pre><code class="language-js">// Select #bench, #btn-run, #stat-state, #frame-strip; append 24 span.bar elements
+
+function setRunning(on) {
+  btnRun.setAttribute('aria-pressed', String(on));
+  // Toggle .is-running on bench, update btnRun and statState labels
+  ___
+}
+
+// Wire #btn-run click to toggle running state
+document.addEventListener('___', () =&gt; {
+  if (___) setRunning(false);
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> <code>aria-pressed</code> báo cho trình đọc màn hình biết nút đang bật hay tắt.</p></div>
+<p><strong>Đúng rồi khi:</strong> mở trang thấy hai con trượt đứng yên và 24 cột ngắn bên phải; bấm <strong>Chạy</strong> thì cả hai chạy, đổi tab rồi quay lại chúng tự dừng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thuộc tính <code>animation-play-state</code> nhận hai trạng thái nào để dừng và chạy tiếp? Khi chuyển tab, trình duyệt phát sự kiện gì trên <code>document</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tra <code>animation-play-state</code> trên MDN để chọn hai từ khoá bật tắt; dùng <code>classList</code> trên <code>bench</code> để đổi lớp trong <code>setRunning</code>, rồi tra Page Visibility API trên MDN tìm tên sự kiện và cờ boolean trên <code>document</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>paused</code>, <code>running</code>, <code>bench.classList.toggle('is-running', on)</code>, <code>visibilitychange</code> và <code>document.hidden</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code class="language-html">      &lt;!-- Step 2: frame rhythm meter panel --&gt;
+      &lt;aside class="meter" aria-labelledby="meter-title"&gt;
+        &lt;h2 class="meter-title" id="meter-title"&gt;Nhịp khung hình&lt;/h2&gt;
+        &lt;div class="frame-strip" id="frame-strip" aria-hidden="true"&gt;&lt;/div&gt;
+        &lt;dl class="stat-list"&gt;
+          &lt;div class="stat-row"&gt;
+            &lt;dt&gt;Trạng thái&lt;/dt&gt;
+            &lt;dd id="stat-state"&gt;Đang dừng&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div class="stat-row"&gt;
+            &lt;dt&gt;Khung dài nhất&lt;/dt&gt;
+            &lt;dd id="stat-max"&gt;—&lt;/dd&gt;
+          &lt;/div&gt;
+          &lt;div class="stat-row"&gt;
+            &lt;dt&gt;Khung chậm&lt;/dt&gt;
+            &lt;dd id="stat-slow"&gt;0 / 0&lt;/dd&gt;
+          &lt;/div&gt;
+        &lt;/dl&gt;
+      &lt;/aside&gt;</code></pre>
+<pre><code class="language-css">  /* Step 2: start paused on load and resume when .is-running is active */
+  .puck-a,
+  .puck-b {
+    animation-play-state: paused;
+  }
+
+  .bench.is-running .puck {
+    animation-play-state: running;
+  }</code></pre>
+<pre><code class="language-js">  /* Step 2: toggle play/pause, build 24 bar slots, and pause when tab hides */
+  const bench = document.getElementById('bench');
+  const btnRun = document.getElementById('btn-run');
+  const statState = document.getElementById('stat-state');
+  const frameStrip = document.getElementById('frame-strip');
+  const BAR_COUNT = 24;
+
+  for (let i = 0; i &lt; BAR_COUNT; i++) {
+    const bar = document.createElement('span');
+    bar.className = 'bar';
+    frameStrip.appendChild(bar);
+  }
+
+  function setRunning(on) {
+    bench.classList.toggle('is-running', on);
+    btnRun.setAttribute('aria-pressed', String(on));
+    btnRun.textContent = on ? 'Tạm dừng' : 'Chạy';
+    statState.textContent = on ? 'Đang chạy' : 'Đang dừng';
+  }
+
+  btnRun.addEventListener('click', () =&gt; {
+    setRunning(!bench.classList.contains('is-running'));
+  });
+
+  document.addEventListener('visibilitychange', () =&gt; {
+    if (document.hidden) setRunning(false);
+  });</code></pre>
+<p>Tự dừng khi <code>document.hidden</code> đúng giữ trang không tự chạy tiếp lúc quay lại và tránh ghi nhầm khoảng trống giả.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá tạm ba dòng <code>visibilitychange</code>, bấm <strong>Chạy</strong> rồi sang tab khác 5 giây. Khi quay lại, bạn thấy trang vẫn đang chạy thay vì tự dừng. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: thêm nút làm bận luồng chính để hai làn tách nhau ra</h3>
+<p>Trình duyệt giống quán ăn có một đầu bếp là <strong>luồng chính</strong> nấu từng món, còn luồng hợp thành ở Bước 1 giống người phục vụ cứ thế đẩy khay sẵn. Khi bếp kẹt vài chục mili giây, con trượt A phải chờ đo và tô lại, còn con trượt B vẫn trượt tiếp. Xong bước này, thanh nút có thêm <strong>Làm bận máy</strong> và <strong>Đặt lại</strong>.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/buoc-3.webp" width="860" height="520" loading="lazy" alt="Thanh điều khiển có đủ ba nút Chạy, Làm bận máy màu cam đất và Đặt lại"></p>
+<p><strong>Bạn thử trước</strong> 6 phút. Dán hai nút vào <code>Step 3 buttons go here</code> và đặt cùng một <code>id</code> ở cả HTML lẫn JS (máy chấm dùng <code>btn-busy</code>). Trong hàm bấm, lấy mốc <code>performance.now()</code> rồi lặp một khoảng đủ lỡ vài nhịp.</p>
+<pre><code class="language-html">&lt;button id="___" class="btn btn-warn" type="button"&gt;Làm bận máy&lt;/button&gt;
+&lt;button id="btn-reset" class="btn" type="button"&gt;Đặt lại&lt;/button&gt;</code></pre>
+<pre><code class="language-js">const btnBusy = document.getElementById('___');
+const btnReset = document.getElementById('btn-reset');
+const pucks = document.querySelectorAll('.puck');
+
+btnBusy.addEventListener('click', () =&gt; {
+  const start = ___;
+  while (___) {}
+});
+
+btnReset.addEventListener('click', () =&gt; {
+  setRunning(false);
+  pucks.forEach((puck) =&gt; {
+    puck.getAnimations().forEach((anim) =&gt; {
+      anim.currentTime = 0;
+    });
+  });
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Web Foundations 5.1:</strong> <code>getAnimations()</code> kéo <code>currentTime</code> về 0 mà không ép tính lại bố cục; cơ chế luồng chính ở <a href="/courses/web-foundations/learn?lessonSlug=wf-5-1-event-loop">Web Foundations 5.1</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> hiện đủ ba nút; bấm <strong>Chạy</strong> rồi <strong>Làm bận máy</strong> để xem con trượt A khựng lại còn con trượt B đều hơn (tuỳ máy), và bấm <strong>Đặt lại</strong> đưa cả hai về vạch đầu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nút làm bận trong HTML và dòng <code>getElementById</code> cần trùng tên nào để cú bấm gọi đúng hàm? Phép trừ nào từ <code>start</code> dừng vòng lặp đúng sau khoảng chặn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt cùng một <code>id</code> ngắn gọn ở cả hai đầu, gọi đồng hồ mili giây chính xác trên <code>performance</code>, rồi lặp chừng nào thời gian trôi qua còn nhỏ hơn khoảng chặn vài chục mili giây.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>btn-busy</code> ở cả hai đầu, rồi <code>performance.now()</code> và <code>performance.now() - start &lt; 45</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code class="language-html">        &lt;!-- Step 3: busy-loop and reset controls --&gt;
+        &lt;button id="btn-busy" class="btn btn-warn" type="button"&gt;Làm bận máy&lt;/button&gt;
+        &lt;button id="btn-reset" class="btn" type="button"&gt;Đặt lại&lt;/button&gt;</code></pre>
+<pre><code class="language-js">  /* Step 3: block the main thread for 45 ms on demand, and reset tracks */
+  const btnBusy = document.getElementById('btn-busy');
+  const btnReset = document.getElementById('btn-reset');
+  const pucks = document.querySelectorAll('.puck');
+
+  btnBusy.addEventListener('click', () =&gt; {
+    const start = performance.now();
+    while (performance.now() - start &lt; 45) {}
+  });
+
+  btnReset.addEventListener('click', () =&gt; {
+    setRunning(false);
+    pucks.forEach((puck) =&gt; {
+      puck.getAnimations().forEach((anim) =&gt; {
+        anim.currentTime = 0;
+      });
+    });
+  });</code></pre>
+<p>Khoá luồng chính 45 ms làm lỡ hai tới ba nhịp VSync ở 60 Hz nên hai luồng tách nhau rõ rệt.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>45</code> xuống <code>8</code> rồi bấm <strong>Làm bận máy</strong> ở 60 Hz. Vì 8 ms vẫn lọt trong một nhịp 60 Hz, hai con trượt gần như không còn khựng nữa. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: đo từng khung bằng <code>requestAnimationFrame</code> và tô màu khung trễ</h3>
+<p>Hãy nghĩ tới máy đếm nhịp tập đàn: bạn đo khoảng cách giữa hai tiếng gõ liền nhau để phát hiện tiếng tới trễ. Dải năm chấm dưới đường ray vẽ lại hai kiểu nhịp. Xong bước này, biểu đồ 24 cột có vạch đứt và tự tô cam đất khung trễ.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/buoc-4.webp" width="860" height="560" loading="lazy" alt="Bên dưới hai đường ray có dải năm chấm so Nhịp đều với Nhịp bị khựng, còn biểu đồ 24 cột có đường nét đứt cam đất"></p>
+<p>Dán dải năm chấm cho sẵn vào dòng <code>Step 4 cadence strip goes here</code>.</p>
+<pre class="cho-san"><code class="language-html">        &lt;div class="cadence-box" aria-label="So sánh nhịp đều và nhịp bị khựng"&gt;
+          &lt;div class="cadence-row"&gt;
+            &lt;span class="cadence-label"&gt;Nhịp đều&lt;/span&gt;
+            &lt;div class="cadence-dots" aria-hidden="true"&gt;
+              &lt;span class="dot p1"&gt;&lt;/span&gt;
+              &lt;span class="dot p2"&gt;&lt;/span&gt;
+              &lt;span class="dot p3"&gt;&lt;/span&gt;
+              &lt;span class="dot p4"&gt;&lt;/span&gt;
+              &lt;span class="dot p5"&gt;&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="cadence-row"&gt;
+            &lt;span class="cadence-label"&gt;Nhịp bị khựng&lt;/span&gt;
+            &lt;div class="cadence-dots" aria-hidden="true"&gt;
+              &lt;span class="dot dot-warn p1"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-hold p2"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-warn p2"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-warn p4"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-warn p5"&gt;&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;</code></pre>
+<p><strong>Bạn thử trước</strong> 8 phút. Trong CSS, điền biến màu cảnh báo cho vạch đứt <code>.frame-strip::before</code> và cột chậm <code>.bar.is-slow</code>. Trong JS, chọn ngưỡng <code>SLOW_MS</code> giữa một và hai nhịp 60 Hz, hoàn thiện <code>renderMeter</code> cùng hai nút, rồi tính <code>dt</code> và đếm khung vượt ngưỡng trong <code>tick</code>.</p>
+<pre><code class="language-css">.frame-strip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 42%;
+  border-top: 1px dashed ___;
+  pointer-events: none;
+}
+
+.bar.is-slow {
+  background: ___;
+}</code></pre>
+<pre><code class="language-js">const SLOW_MS = ___;
+// Select #stat-max, #stat-slow; init rafId, lastTime, maxGap, slowCount, totalCount, samples
+
+function renderMeter() {
+  // Set each .bar height by (ms / 60) * 100%, toggle .is-slow when ms &gt; SLOW_MS
+  // Write maxGap to #stat-max and "slowCount / totalCount" to #stat-slow
+}
+
+function tick(now) {
+  // Stop and clear rafId and lastTime when paused or tab is hidden
+  if (lastTime) {
+    const dt = ___;
+    if (___) slowCount += 1;
+    // Update totalCount, maxGap, keep last BAR_COUNT samples, call renderMeter()
+  }
+  lastTime = now;
+  rafId = requestAnimationFrame(tick);
+}
+
+// On #btn-run click: when running and !rafId, reset lastTime and start requestAnimationFrame(tick)
+// On #btn-reset click: cancelAnimationFrame(rafId), clear counters and samples, call renderMeter()</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.3:</strong> <code>requestAnimationFrame</code> hẹn hàm chạy ngay trước nhịp vẽ kế tiếp, học sâu ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> dải năm chấm hiện ra; bấm <strong>Chạy</strong> thấy cột xanh chạy theo nhịp máy, còn bấm <strong>Làm bận máy</strong> rồi <strong>Tạm dừng</strong> ngay sẽ thấy cột cam đất vọt cao.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Biến màu cảnh báo trong <code>:root</code> tên là gì? <code>dt</code> là khoảng cách giữa hai mốc thời gian nào bạn đang giữ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem biến màu cảnh báo trong <code>:root</code> để tô cả vạch đứt lẫn cột chậm, chọn con số tròn giữa một và hai nhịp 60 Hz cho ngưỡng, rồi nghĩ phép tính và điều kiện tách khung trễ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>var(--warn)</code> cho cả hai chỗ màu, rồi <code>25</code>, <code>now - lastTime</code> và <code>dt &gt; SLOW_MS</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code class="language-html">        &lt;!-- Step 4: 5-step cadence filmstrip comparing steady vs stalled motion --&gt;
+        &lt;div class="cadence-box" aria-label="So sánh nhịp đều và nhịp bị khựng"&gt;
+          &lt;div class="cadence-row"&gt;
+            &lt;span class="cadence-label"&gt;Nhịp đều&lt;/span&gt;
+            &lt;div class="cadence-dots" aria-hidden="true"&gt;
+              &lt;span class="dot p1"&gt;&lt;/span&gt;
+              &lt;span class="dot p2"&gt;&lt;/span&gt;
+              &lt;span class="dot p3"&gt;&lt;/span&gt;
+              &lt;span class="dot p4"&gt;&lt;/span&gt;
+              &lt;span class="dot p5"&gt;&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="cadence-row"&gt;
+            &lt;span class="cadence-label"&gt;Nhịp bị khựng&lt;/span&gt;
+            &lt;div class="cadence-dots" aria-hidden="true"&gt;
+              &lt;span class="dot dot-warn p1"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-hold p2"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-warn p2"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-warn p4"&gt;&lt;/span&gt;
+              &lt;span class="dot dot-warn p5"&gt;&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;</code></pre>
+<pre><code class="language-css">  /* Step 4: mark the 25 ms line (25 / 60 = 42%) and tint slow bars */
+  .frame-strip::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 42%;
+    border-top: 1px dashed var(--warn);
+    pointer-events: none;
+  }
+
+  .bar.is-slow {
+    background: var(--warn);
+  }</code></pre>
+<pre><code class="language-js">  /* Step 4: measure real frame gaps and flag any frame over 25 ms */
+  const statMax = document.getElementById('stat-max');
+  const statSlow = document.getElementById('stat-slow');
+  const SLOW_MS = 25;
+  let rafId = 0;
+  let lastTime = 0;
+  let maxGap = 0;
+  let slowCount = 0;
+  let totalCount = 0;
+  const samples = [];
+
+  function renderMeter() {
+    const bars = frameStrip.querySelectorAll('.bar');
+    bars.forEach((bar, index) =&gt; {
+      const ms = samples[index] ?? 0;
+      const pct = ms ? Math.min(100, Math.max(14, (ms / 60) * 100)) : 8;
+      bar.style.height = pct + '%';
+      bar.classList.toggle('is-slow', ms &gt; SLOW_MS);
+    });
+    statMax.textContent = maxGap ? maxGap.toFixed(1).replace('.', ',') + ' ms' : '—';
+    statSlow.textContent = slowCount + ' / ' + totalCount;
+  }
+
+  function tick(now) {
+    if (!bench.classList.contains('is-running') || document.hidden) {
+      rafId = 0;
+      lastTime = 0;
+      return;
+    }
+    if (lastTime) {
+      const dt = now - lastTime;
+      totalCount += 1;
+      if (dt &gt; SLOW_MS) slowCount += 1;
+      if (dt &gt; maxGap) maxGap = dt;
+      samples.push(dt);
+      if (samples.length &gt; BAR_COUNT) samples.shift();
+      renderMeter();
+    }
+    lastTime = now;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  btnRun.addEventListener('click', () =&gt; {
+    if (bench.classList.contains('is-running') &amp;&amp; !rafId) {
+      lastTime = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  btnReset.addEventListener('click', () =&gt; {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+    lastTime = 0;
+    maxGap = 0;
+    slowCount = 0;
+    totalCount = 0;
+    samples.length = 0;
+    renderMeter();
+  });</code></pre>
+<p>Thang cột cao tối đa 60 ms nên vạch đứt ở 42% nằm đúng mốc 25 ms để nhận ra khung rớt ngay lập tức.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>SLOW_MS</code> từ <code>25</code> lên <code>100</code> rồi bấm <strong>Làm bận máy</strong> ba lần. Bộ đếm báo <code>0</code> khung chậm dù con trượt A khựng rõ. Xem xong thì trả lại.</p>
+
+<h3>Bước 5: tôn trọng chế độ giảm chuyển động của hệ điều hành</h3>
+<p>Chế độ <code>prefers-reduced-motion</code> giống toa tàu yên tĩnh: khi bật giảm chuyển động trên máy, trang tắt trượt mà mọi nút vẫn chạy. Xong bước này, trang có dải trạng thái ở đáy và tự đứng yên khi giảm chuyển động.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/buoc-5.webp" width="860" height="620" loading="lazy" alt="Bàn thử hoàn chỉnh có thêm dải trạng thái chuyển động với chấm xanh và dòng chữ Chuyển động đang tắt sẵn ở chân bảng"></p>
+<p><strong>Bạn thử trước</strong> 6 phút. Dán dải ghi chú vào <code>Step 5 status note goes here</code> rồi đặt cùng một <code>id</code> cho thẻ <code>span</code> ở HTML lẫn JS. Trong CSS, viết <code>@media</code> tắt <code>animation</code> và bỏ dịch nút khi nhấn. Trong JS, truyền chuỗi truy vấn vào <code>window.matchMedia</code> rồi hoàn thiện hàm cập nhật chữ.</p>
+<pre><code class="language-html">&lt;p class="motion-note" id="motion-note"&gt;
+  &lt;span class="motion-dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span id="___"&gt;Chuyển động đang tắt sẵn. Bấm Chạy khi bạn muốn thử.&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+<pre><code class="language-css">@media (prefers-reduced-motion: ___) {
+  .puck,
+  .bench.is-running .puck {
+    animation: ___;
+  }
+  /* Also remove the active press shift on .btn:active */
+}</code></pre>
+<pre><code class="language-js">const reduceQuery = window.matchMedia('___');
+const motionText = document.getElementById('___');
+
+function syncMotionNote() {
+  // Update motionText based on reduceQuery.matches
+}
+
+// Run syncMotionNote() on load and listen for 'change' on reduceQuery</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.6:</strong> <code>window.matchMedia</code> kiểm truy vấn media CSS trong JS; chia nấc hiệu ứng ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> dải ghi chú hiện ở đáy, và khi bật giảm chuyển động trong bảng <strong>Show Rendering</strong> của DevTools thì chữ đổi còn hai con trượt đứng yên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thẻ <code>span</code> và dòng <code>getElementById</code> cần dùng chung tên <code>id</code> thế nào? Truy vấn <code>prefers-reduced-motion</code> nhận giá trị nào khi giảm chuyển động, và giá trị nào tắt <code>animation</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt cùng một <code>id</code> ở cả hai đầu, tra các giá trị của <code>prefers-reduced-motion</code> và cách tắt <code>animation</code> trên MDN, rồi truyền chuỗi truy vấn trong ngoặc đơn vào <code>matchMedia</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>motion-text</code> ở cả hai đầu, rồi <code>reduce</code>, <code>none</code> và <code>(prefers-reduced-motion: reduce)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code class="language-html">    &lt;!-- Step 5: calm status note for motion preference --&gt;
+    &lt;p class="motion-note" id="motion-note"&gt;
+      &lt;span class="motion-dot" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;span id="motion-text"&gt;Chuyển động đang tắt sẵn. Bấm Chạy khi bạn muốn thử.&lt;/span&gt;
+    &lt;/p&gt;</code></pre>
+<pre><code class="language-css">  /* Step 5: respect OS reduced-motion setting */
+  @media (prefers-reduced-motion: reduce) {
+    .puck,
+    .bench.is-running .puck {
+      animation: none;
+    }
+    .btn:active {
+      transform: none;
+    }
+  }</code></pre>
+<pre><code class="language-js">  /* Step 5: reflect the OS reduced-motion setting in the status note */
+  const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionText = document.getElementById('motion-text');
+
+  function syncMotionNote() {
+    motionText.textContent = reduceQuery.matches
+      ? 'Hệ thống đang bật giảm chuyển động, nên hai con trượt đứng yên.'
+      : 'Chuyển động đang tắt sẵn. Bấm Chạy khi bạn muốn thử.';
+  }
+
+  syncMotionNote();
+  reduceQuery.addEventListener('change', syncMotionNote);</code></pre>
+<p>Cả CSS và JS cùng nghe một cài đặt hệ thống để dừng trượt sạch sẽ.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá tạm khối <code>@media (prefers-reduced-motion: reduce)</code> rồi bật giảm chuyển động và bấm <strong>Chạy</strong>. Dòng ghi chú báo giảm chuyển động đang bật, nhưng hai con trượt vẫn chạy. Xem xong thì đặt lại.</p>
+
+<h3>So với mẫu</h3>
 <div class="link-card codelab">
   <span class="lc-ico">🎛️</span>
   <span class="lc-body">
-    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh.html?lang=vi" target="_blank" rel="noopener">Mô phỏng tương tác: Ngân sách khung hình và khung rớt</a></span>
-    <span class="lc-sub">So trạng thái Hỏng với Đã sửa, đổi tần số 30/60/120 Hz, tạo cú khựng 45 ms và giải thử thách 3 bước.</span>
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng: Kéo thử ngân sách khung, tìm lỗi và tự chấm</a></span>
+    <span class="lc-sub">Đổi 30, 60 và 120 Hz, kéo thời gian JS, tạo cú chặn và so từng thông số.</span>
   </span>
 </div>
-<p>Mở mô phỏng ở <strong>Đã sửa</strong>, bấm <strong>Chạy</strong>, đổi sang <code>left / width</code> với 10 ms JS xem khung vượt 16,7 ms kèm cột đỏ. Đưa JS về 4 ms, thử <code>background</code> ở <strong>120 Hz</strong> (8,3 ms) để thấy khung rớt tới khi về <code>transform</code>. Bấm <strong>Tạo cú khựng JS 45 ms</strong> ở <strong>Passive</strong> rồi <strong>Chặn cuộn</strong> xem Làn 2 lướt êm rồi đứng hình.</p>
-
-<div class="callout ok">
-<p><strong>🧪 Thực hành (25 phút): dựng bộ đo giật hai làn trên máy bạn</strong></p>
-<p>Xong phần này, bạn mở <code>frame-lab.html</code> trong Chrome để thấy hoạt ảnh luồng hợp thành lướt qua cú chặn JS còn hoạt ảnh layout khựng lại.</p>
-<ol>
-  <li>Dựng hai ray ngang bằng nhau chứa hai ô vuông: ô A trượt bằng thuộc tính đổi bố cục, ô B trượt cùng quãng đường và nhịp bằng thuộc tính luồng hợp thành.</li>
-  <li>Thêm nút <strong>Chặn 45 ms</strong> dùng <code>performance.now()</code> để khoá luồng chính đúng thời lượng đó khi bấm.</li>
-  <li>Mở tệp bằng Chrome, gọi <strong>Show Rendering</strong> qua DevTools Command Menu và bật <strong>Frame Rendering Stats</strong> cùng <strong>Paint flashing</strong> để xem vùng chớp xanh.</li>
-  <li>Dán bộ đếm 600 khung dưới đây vào Console và chạy hai lượt: một lượt để yên, một lượt bấm nút ba lần để đếm khung vượt 25 ms.</li>
-</ol>
-<pre><code class="language-css">.box-a {
-  position: ___;
-  animation: slide-a ___ linear infinite alternate;
-}
-
-@keyframes slide-a {
-  from { ___: ___; }
-  to { ___: ___; }
-}
-
-.box-b {
-  animation: slide-b ___ linear infinite alternate;
-}
-
-@keyframes slide-b {
-  from { ___: ___; }
-  to { ___: ___; }
-}</code></pre>
-<pre><code class="language-js">blockBtn.addEventListener('click', () =&gt; {
-  const t0 = performance.now();
-  while (___) {}
-});</code></pre>
-<pre><code class="language-js">let last = performance.now();
-let slow = 0;
-let n = 0;
-
-function f(t) {
-  if (t - last &gt; 25) slow++;
-  last = t;
-  if (++n &lt; 600) {
-    requestAnimationFrame(f);
-  } else {
-    console.log({ n, slow, pct: ((slow / n) * 100).toFixed(1) + '%' });
-  }
-}
-
-requestAnimationFrame(f);</code></pre>
-<p><strong>Đạt khi:</strong> Ô B không chớp xanh trong Paint flashing, và nút chặn làm ô A khựng còn ô B trượt đều. Console in gần <code>0%</code> khung chậm lúc để yên. Lượt bấm nút ghi nhận ít nhất 3 khung vượt <code>25 ms</code>.</p>
-</div>
-<details><summary>Nấc 1: hỏi ngược</summary><p>Hai thuộc tính nào trong bảng chi phí đẩy hộp đi ngang qua số bước vẽ khác nhau? Ô trượt theo bố cục cần kiểu định vị nào? Vòng lặp chặn kiểm tra thời gian trôi qua từ mốc đầu ra sao?</p></details>
-<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt hai ô vuông trên hai ray ngang bằng nhau, chung quãng đường và nhịp. Ô A cần chế độ định vị cho phép dịch khỏi vị trí gốc kèm thuộc tính đẩy mép ngang, còn ô B dùng phép dịch hình học trên luồng hợp thành. Nút chặn giữ vòng lặp rỗng chừng nào thời gian trôi qua còn dưới độ dài cú khựng.</p></details>
-<details><summary>Nấc 3: chỉ dòng</summary><p>Ray rộng <code>360px</code> và ô vuông <code>48px</code>. Điền <code>position: relative</code> cùng nhịp <code>2s</code> cho <code>.box-a</code>. Trong <code>@keyframes slide-a</code>, chạy <code>left</code> từ <code>0px</code> tới <code>300px</code>. Giữ nhịp <code>2s</code> cho <code>.box-b</code>. Trong <code>@keyframes slide-b</code>, chạy <code>transform</code> từ <code>translateX(0)</code> tới <code>translateX(300px)</code>. Điều kiện vòng lặp là <code>performance.now() - t0 &lt; 45</code>.</p></details>
-<details><summary>Mở khi đã thử: bài làm mẫu</summary>
-<pre><code class="language-html">&lt;!doctype html&gt;
-&lt;html lang="vi"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;title&gt;Bộ đo giật hai làn&lt;/title&gt;
-  &lt;style&gt;
-    body {
-      font-family: system-ui, sans-serif;
-      padding: 24px;
-    }
-    .track {
-      width: 360px;
-      padding: 6px;
-      margin: 12px 0;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f8fafc;
-    }
-    .box {
-      width: 48px;
-      height: 48px;
-      border-radius: 6px;
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-    }
-    .box-a {
-      position: relative;
-      background: #c2410c;
-      animation: slide-a 2s linear infinite alternate;
-    }
-    .box-b {
-      background: #0f766e;
-      animation: slide-b 2s linear infinite alternate;
-    }
-    @keyframes slide-a {
-      from { left: 0px; }
-      to { left: 300px; }
-    }
-    @keyframes slide-b {
-      from { transform: translateX(0); }
-      to { transform: translateX(300px); }
-    }
-    button {
-      margin-top: 12px;
-      padding: 8px 14px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;p&gt;Ô A (trượt bằng left)&lt;/p&gt;
-  &lt;div class="track"&gt;&lt;div class="box box-a"&gt;A&lt;/div&gt;&lt;/div&gt;
-  &lt;p&gt;Ô B (trượt bằng transform)&lt;/p&gt;
-  &lt;div class="track"&gt;&lt;div class="box box-b"&gt;B&lt;/div&gt;&lt;/div&gt;
-  &lt;button id="block-btn" type="button"&gt;Chặn 45 ms&lt;/button&gt;
-  &lt;script&gt;
-    const blockBtn = document.getElementById('block-btn');
-    blockBtn.addEventListener('click', () =&gt; {
-      const t0 = performance.now();
-      while (performance.now() - t0 &lt; 45) {}
-    });
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p>Ô A đổi <code>left</code> nên chạy Layout và Paint trên luồng chính rồi khựng khi bấm nút chặn. Ô B chỉ chạy <code>transform</code> trên luồng hợp thành nên lướt đều qua cú chặn.</p>
-</details>
-<p><strong>Thử làm sai xem sao:</strong> Thêm <code>position: relative</code> cho <code>.box-b</code> rồi đổi <code>@keyframes slide-b</code> sang <code>left: 0px</code> và <code>left: 300px</code>. Lưu, tải lại trang trên Chrome khi Paint flashing bật rồi bấm nút chặn. Ô B sẽ chớp xanh mọi khung và cả hai ô cùng khựng. Xem xong thì trả <code>slide-b</code> về <code>transform</code>.</p>
-
+<p>Câu một: ở 60 Hz, sau khi trừ 4 ms việc nền bạn còn 12,67 ms, nên đoạn mã 12 ms vẫn kịp. Ở 120 Hz bạn chỉ còn 4,33 ms, nên đoạn mã 6 ms bị rớt. Câu hai: mắt thấy 30 khung đều dễ chịu hơn 60 khung mà thỉnh thoảng khựng rồi nhảy xa gấp ba. Câu ba: cú chặn 45 ms trong 12 khung vẫn giữ trung bình 51 khung mỗi giây.</p>
+<table>
+  <thead>
+    <tr><th>Thành phần</th><th>Số đo chuẩn</th><th>Vì sao chọn số này</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Quãng đường trượt</td><td>260 px</td><td>Lòng ray 308 px trừ con trượt 48 px, dừng khít mép phải.</td></tr>
+    <tr><td>Ngân sách 60 Hz</td><td>16,67 ms</td><td>Trừ 4 tới 6 ms việc nền, mã nên giữ dưới 10 tới 12 ms.</td></tr>
+    <tr><td>Ngân sách 120 Hz</td><td>8,33 ms</td><td>Trừ 4 tới 6 ms việc nền, chỉ còn khoảng 2,3 tới 4,3 ms cho mã.</td></tr>
+    <tr><td>Cú chặn và ngưỡng</td><td>45 ms / 25 ms</td><td>45 ms lỡ hai tới ba nhịp VSync ở 60 Hz; 25 ms bắt khung chậm gấp rưỡi.</td></tr>
+  </tbody>
+</table>
 <details><summary>Số đo cho người tò mò</summary>
-<p>Ngân sách khung và số khung rớt theo thời lượng code (trừ 4 ms việc nền):</p>
-<div class="out">Tần số  | Ngân sách | Phần code (-4 ms) | 6 ms  | 12 ms | 20 ms | 42 ms
---------+-----------+-------------------+-------+-------+-------+------
-30 Hz   | 33,33 ms  | 29,33 ms          | 0 rớt | 0 rớt | 0 rớt | 1 rớt
-60 Hz   | 16,67 ms  | 12,67 ms          | 0 rớt | 0 rớt | 1 rớt | 2 rớt
-120 Hz  | 8,33 ms   | 4,33 ms           | 1 rớt | 1 rớt | 2 rớt | 5 rớt
-144 Hz  | 6,94 ms   | 2,94 ms           | 1 rớt | 2 rớt | 3 rớt | 6 rớt</div>
-<p>Bốn lượt 12 khung cho thẻ trượt 300 px/s:</p>
-<div class="out">Đều 60 Hz (8 ms)         | p50 16,7 ms | dài nhất 16,7 ms | p90/p10 1,00x | bước  5,0 lên  5,0 px |  0 rớt (60 fps)
-Đều 30 Hz (12 ms)        | p50 33,3 ms | dài nhất 33,3 ms | p90/p10 1,00x | bước 10,0 lên 10,0 px |  0 rớt (30 fps)
-60 Hz + một cú 42 ms     | p50 16,7 ms | dài nhất 50,0 ms | p90/p10 1,00x | bước  5,0 lên 15,0 px |  2 rớt (51 fps)
-60 Hz + giật mỗi 3 khung | p50 16,7 ms | dài nhất 33,3 ms | p90/p10 2,00x | bước  5,0 lên 10,0 px |  4 rớt (45 fps)</div>
+<div class="out">Ngân sách mỗi khung hình (trừ 4 ms việc nền của trình duyệt):
+Màn 30 Hz có ngân sách 33,33 ms, còn 29,33 ms cho mã; tác vụ 12 ms rớt 0 khung, cú chặn 45 ms rớt 1 khung.
+Màn 60 Hz có ngân sách 16,67 ms, còn 12,67 ms cho mã; tác vụ 12 ms rớt 0 khung, cú chặn 45 ms rớt 2 khung.
+Màn 120 Hz có ngân sách 8,33 ms, còn 4,33 ms cho mã; tác vụ 12 ms rớt 1 khung, cú chặn 45 ms rớt 5 khung.
+Màn 144 Hz có ngân sách 6,94 ms, còn 2,94 ms cho mã; tác vụ 12 ms rớt 2 khung, cú chặn 45 ms rớt 7 khung.
+
+Bốn lượt, mỗi lượt 12 khung, tốc độ 130 px mỗi giây:
+60 Hz đều (tải 8 ms): trung vị 16,7 ms, dài nhất 16,7 ms, bước trượt 2,17 px nhảy tối đa 2,17 px, rớt 0 khung (trung bình 60 khung/giây).
+30 Hz đều (tải 12 ms): trung vị 33,3 ms, dài nhất 33,3 ms, bước trượt 4,33 px nhảy tối đa 4,33 px, rớt 0 khung (trung bình 30 khung/giây).
+60 Hz kèm một cú chặn 45 ms: trung vị 16,7 ms, dài nhất 50,0 ms, bước trượt 2,17 px nhảy tối đa 6,50 px, rớt 2 khung (trung bình 51 khung/giây).
+60 Hz giật mỗi 3 khung (22 ms): trung vị 16,7 ms, dài nhất 33,3 ms, bước trượt 2,17 px nhảy tối đa 4,33 px, rớt 4 khung (trung bình 45 khung/giây).</div>
 </details>
 
-<h3>Hỏi đáp đi làm</h3>
-<p><strong>Designer hỏi: "Trên MacBook bạn rất êm, sao sang Android mình lại giật?"</strong><br>
-Trả lời tốt: "Mình đang animate <code>left</code> nên mỗi khung đều phải chạy Layout và Paint. Laptop vẽ xong dưới 16,7 ms còn điện thoại vượt 20 ms nên lỡ nhịp VSync. Đổi sang <code>transform: translateX()</code> sẽ đưa hoạt ảnh lên luồng hợp thành."</p>
-<p><strong>Người phỏng vấn hỏi: "Vì sao trang vẫn cuộn êm khi JS bận, và khi nào cuộn trục trặc?"</strong><br>
-Trả lời tốt: "Cuộn tự nhiên chạy trên luồng hợp thành với lớp ảnh vẽ sẵn. Nó trục trặc khi gắn listener <code>wheel</code>/<code>touchmove</code> không passive làm cuộn phải chờ JS, khi handler cuộn sửa layout, hoặc khi lớp mờ dính làm quá tải máy vẽ bằng phần mềm."</p>
-<p><strong>Câu tiếng Anh dùng trong PR review:</strong> <code>Animating left triggers Layout and Paint every frame, pushing us past the 16.7 ms budget on mid-range phones; switching to transform: translateX() keeps it on the compositor thread.</code></p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: tin vào FPS trung bình.</strong> Một cú khựng 45 ms trong một giây vẫn giữ trung bình trên 50 khung/giây, nhưng mắt thấy giật ngay. Hãy đo khung dài nhất và số khung vượt 25 ms.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử trên laptop khoẻ.</strong> Máy mạnh giấu chi phí của <code>left</code> hay <code>backdrop-filter</code>. Ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>, gỡ lớp mờ làm khung chậm giảm từ khoảng 30% xuống gần 0. Hãy kiểm thêm bằng giảm tốc CPU ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc mục 2 mô phỏng) tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details><summary>Mở sau 5 phút: đáp án 7 lỗi</summary>
+<ol>
+  <li>Thanh dính dùng <code>backdrop-filter: blur(20px)</code> làm mờ lại nền mỗi khi nội dung phía dưới đổi, ví dụ lúc cuộn.</li>
+  <li>Hai con trượt tự chạy lúc mở trang thay vì đứng chờ bấm Chạy.</li>
+  <li>Làn B cũng động <code>left</code> nên chạy lại Layout và Paint trên luồng chính.</li>
+  <li>Làn A động <code>box-shadow</code> trong <code>@keyframes</code> gây tô lại đắt đỏ.</li>
+  <li>Vòng vẽ cột đọc <code>offsetHeight</code> xen kẽ ghi <code>style.height</code> ép tính lại bố cục liên tiếp.</li>
+  <li>Vòng đo không dừng khi ẩn tab và đặt ngưỡng 100 ms bỏ lọt cú chặn 45 ms.</li>
+  <li>Thiếu luật <code>@media (prefers-reduced-motion: reduce)</code> cho người giảm chuyển động.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán tệp HTML vào mục 3 trang mô phỏng rồi bấm <strong>Chấm bài</strong>. Máy đo 8 tiêu chí, cho chồng hình lên mẫu, rồi bạn mở <a href="/tai-lieu/ttg/ttg-5-1-mot-khung-hinh/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Tự làm 30 tới 45 phút, không dùng AI: biến đường ray thành của bạn</strong></p>
+<p>Đổi ít nhất ba quyết định mà vẫn qua 8 tiêu chí. Giữ <code>.bench</code>, <code>.puck-a</code>, <code>.puck-b</code>, <code>#btn-run</code>, <code>#btn-busy</code>, <code>#btn-reset</code>, <code>#frame-strip</code>, <code>.bar</code>, <code>#stat-slow</code>, <code>aria-pressed</code>, nút cao ít nhất 44 px và không tràn ngang ở 390 px.</p>
+<ul>
+  <li>Đổi cặp màu hai làn đạt tương phản rõ ở nền sáng lẫn tối.</li>
+  <li>Chỉnh cú chặn 30 tới 100 ms, ngưỡng chậm 20 tới 35 ms, và số cột 12 tới 30 ô.</li>
+  <li>Đổi thời lượng trượt và dáng con trượt, giữ <code>left</code> ở làn A và <code>transform</code> (hoặc <code>translate</code>) ở làn B.</li>
+</ul>
+<p><strong>Đạt khi:</strong> qua 8 tiêu chí máy chấm, gọn ở 390 px, 720 px và 1280 px, và viết đủ <strong>nhật ký thiết kế</strong> ba dòng.</p>
+<ol>
+  <li><strong>Chọn gì:</strong> thuộc tính, thời lượng và màu bạn chọn.</li>
+  <li><strong>Vì sao:</strong> ngân sách khung và bước vẽ nào được giữ.</li>
+  <li><strong>Bỏ gì:</strong> hiệu ứng bạn bỏ sau khi đo.</li>
+</ol>
+<p><em>Ví dụ:</em> (1) Mình giữ làn B dùng <code>transform</code> chạy 1,8 s, 30 cột ngưỡng 22 ms và màu nhấn xanh chàm. (2) Làn B êm qua cú chặn 60 ms, ngưỡng 22 ms bắt sớm cú khựng. (3) Mình bỏ bóng động vì ép chạy Paint mỗi khung.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Ngăn trượt của bạn rất mượt trên MacBook, sao sang Android tầm trung lại giật?"</p>
+<p><strong>Trả lời (30 giây):</strong> "Mình đoán nguyên nhân là động <code>left</code> ép chạy Layout và Paint mỗi khung, và mình sẽ đo trên chính máy đó để xác nhận. Laptop kịp 16,7 ms ở 60 Hz, còn máy yếu dễ lỡ VSync. Mình kiểm khung dài nhất cùng khung vượt 25 ms, rồi đổi sang <code>transform: translateX()</code> lên luồng hợp thành, đánh đổi chút quản lý lớp lấy nhịp đều."</p>
+<p><strong>Câu tiếng Anh ngắn:</strong> "I would suspect animating <code>left</code> forces Layout and Paint every frame, and profile that phone to confirm. After checking the longest frame and frames over 25 ms, I would switch to <code>transform: translateX()</code> on the compositor, trading a little layer management for steady pacing."</p>
 
 <h3>🗂 Thuật ngữ (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">VSync</span><span class="v">nhịp làm mới màn hình báo GPU hiển thị khung tiếp theo (16,67 ms ở 60 Hz).</span></div>
-  <div class="kv"><span class="k">frame budget</span><span class="v">ngân sách khung hình: tổng thời gian cho phép mỗi khung trước VSync (1.000 ms / Hz).</span></div>
-  <div class="kv"><span class="k">jank (dropped frame)</span><span class="v">giật / khung rớt: lỡ mốc VSync khiến khung cũ lặp lại thêm một nhịp rồi nhảy cóc.</span></div>
-  <div class="kv"><span class="k">rendering pipeline</span><span class="v">đường ống vẽ khung hình gồm năm bước: JS, Style, Layout, Paint và Composite.</span></div>
-  <div class="kv"><span class="k">main thread</span><span class="v">luồng chính chạy JS, tính kiểu, dàn trang và ghi lệnh tô, mỗi lúc một việc.</span></div>
-  <div class="kv"><span class="k">compositor thread</span><span class="v">luồng hợp thành cuộn lớp ảnh vẽ sẵn và chạy transform/opacity độc lập với JS.</span></div>
-  <div class="kv"><span class="k">passive listener</span><span class="v">listener có <code>{ passive: true }</code> hứa không gọi <code>preventDefault()</code>.</span></div>
+  <div class="kv"><span class="k">VSync</span><span class="v">Nhịp đồng bộ dọc báo thời điểm màn hình hiện khung mới.</span></div>
+  <div class="kv"><span class="k">frame budget</span><span class="v">Ngân sách tối đa mỗi khung, bằng 1.000 ms chia tần số quét.</span></div>
+  <div class="kv"><span class="k">dropped frame (jank)</span><span class="v">Khung rớt khi trễ VSync, làm lặp ảnh cũ rồi nhảy vọt.</span></div>
+  <div class="kv"><span class="k">rendering pipeline</span><span class="v">Chuỗi năm bước JavaScript, Style, Layout, Paint và Composite.</span></div>
+  <div class="kv"><span class="k">compositor thread</span><span class="v">Luồng hợp thành trượt lớp vẽ sẵn trên GPU cho cuộn và <code>transform</code>.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
 <ul>
-  <li>Ngân sách khung: 33,33 ms ở 30 Hz, 16,67 ms ở 60 Hz, 8,33 ms ở 120 Hz. Chừa khoảng 4 đến 6 ms cho việc nền trình duyệt.</li>
-  <li>Dùng <code>transform</code> hay <code>opacity</code> để bỏ qua Layout và Paint nên rẻ hơn nhiều so với <code>left</code> hay <code>width</code>.</li>
-  <li>Mắt bắt ra nhịp gãy chứ không ghét 30 Hz đều. Hãy đo <code>max</code> và tỷ lệ khung vượt 1,5 lần ngân sách thay vì tin FPS trung bình. Ở 60 Hz mốc đó là 25 ms.</li>
-  <li>Cuộn vẫn mượt lúc JS bận nhờ luồng hợp thành, trừ khi gặp listener <code>wheel</code>/<code>touch</code> không passive, JS sửa layout theo cuộn hay lớp mờ dính.</li>
+  <li>Một khung đi qua tối đa năm bước tới Composite, với ngân sách 16,67 ms ở 60 Hz và 8,33 ms ở 120 Hz.</li>
+  <li>Dùng <code>transform</code> thay <code>left</code> để bỏ qua Layout và Paint (xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>).</li>
+  <li>Đo khung dài nhất cùng khung vượt 25 ms, dừng khi ẩn tab và tôn trọng <code>prefers-reduced-motion</code>.</li>
 </ul>
 
-<h3>Nguồn chính thức và bài tiếp theo</h3>
+<h3>Nguồn tham khảo</h3>
 <ul>
-  <li><strong>MDN</strong> (<code>developer.mozilla.org</code>): Rendering performance, CSS animation performance, tuỳ chọn passive của <code>addEventListener</code>.</li>
-  <li><strong>web.dev</strong> (<code>web.dev</code>): Rendering Performance, Stick to compositor-only properties.</li>
-  <li><strong>Chrome for Developers</strong> (<code>developer.chrome.com</code>): Inside look at modern web browser (Phần 3).</li>
-  <li><strong>W3C</strong> (<code>w3.org</code>): Đặc tả Performance Timeline và Long Animation Frames.</li>
+  <li><strong>MDN Web Docs</strong> (<code>developer.mozilla.org</code>): Rendering performance.</li>
+  <li><strong>web.dev</strong> (<code>web.dev</code>): Rendering Performance.</li>
+  <li><strong>Chrome for Developers</strong> (<code>developer.chrome.com</code>): Inside look at modern web browser.</li>
 </ul>
-<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Web Foundations 15.1: Từ HTML tới điểm ảnh</span><span class="lc-sub">DOM, CSSOM, lần vẽ đầu và đo thật layout thrashing</span></span>
-  <span class="lc-cta">Mở bài</span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Bài 5.2: Thuộc tính rẻ và đắt</span><span class="lc-sub">Vì sao transform và opacity vượt xa left, height, box-shadow và blur</span></span>
-  <span class="lc-cta">Mở bài</span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Bài 5.5: Ca thật: thanh menu mờ làm trang cuộn giật</span><span class="lc-sub">Một dòng backdrop-filter gây ra 26 đến 32% khung chậm trên trang đo riêng</span></span>
-  <span class="lc-cta">Mở bài</span>
-</a>

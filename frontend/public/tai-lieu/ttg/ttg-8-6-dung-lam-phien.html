@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.6 — Đừng làm phiền · Trang mô phỏng</title>
+<meta name="tieu-de-en" content="8.6 — Not being annoying · Interactive lab">
+<meta name="tieu-de-vi" content="8.6 — Đừng làm phiền · Trang mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .nav-muc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+  .nav-muc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--ke);
+    border-radius: 999px;
+    background: var(--mat);
+    color: var(--chu);
+    text-decoration: none;
+    font-size: var(--c1);
+    font-weight: 600;
+  }
+  .nav-muc a:hover {
+    border-color: var(--nhan);
+  }
+
+  /* Lab preview card */
+  .sim-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+  .sim-grid > *,
+  .xau-wrap > * {
+    min-width: 0;
+  }
+  .sim-grid pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .ctrl-grid {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    margin-bottom: var(--s4);
+  }
+  .ctrl-grid label {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+  }
+  .ctrl-head .so {
+    color: var(--chu);
+  }
+  .sim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+  }
+
+  /* Live miniature workspace */
+  .demo-desk {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s4);
+  }
+  .demo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s3);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .demo-comp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: var(--s3);
+    border-radius: 12px;
+    background: var(--nhan-nen);
+    border: 1px solid var(--ke);
+    transition: opacity 220ms ease;
+  }
+  .demo-comp.is-minimal {
+    padding: 8px 12px;
+    background: transparent;
+  }
+  .demo-comp.is-quiet {
+    display: none;
+  }
+  .demo-comp > div {
+    min-width: 0;
+  }
+  .demo-kibi {
+    flex: none;
+    height: auto;
+    aspect-ratio: 1;
+    display: block;
+  }
+  .demo-kibi .ground-shadow { fill: rgba(21, 32, 29, 0.14); }
+  .demo-kibi .shell-lit { fill: #3e7365; }
+  .demo-kibi .shell-shade { fill: #2a5247; }
+  .demo-kibi .metal-lit { fill: #667872; }
+  .demo-kibi .metal-shade { fill: #485752; }
+  .demo-kibi .visor { fill: #15201d; }
+  .demo-kibi .visor-hi { fill: #2b423c; }
+  .demo-kibi .eye { fill: #7ef2cb; }
+  .demo-kibi .mouth { fill: #58d4ac; }
+  .demo-kibi .catchlight { fill: #ffffff; }
+  .demo-kibi .signal-lit { fill: #eb9834; }
+  .demo-kibi .signal-shade { fill: #c27419; }
+  .demo-kibi .panel { fill: #1f332e; }
+  @media (prefers-color-scheme: dark) {
+    .demo-kibi .shell-lit { fill: #529482; }
+    .demo-kibi .shell-shade { fill: #346457; }
+    .demo-kibi .signal-lit { fill: #f4ad52; }
+  }
+  @keyframes sim-wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-14deg); }
+  }
+  #sim-wave {
+    transform-origin: 212px 198px;
+  }
+  .demo-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--chu);
+  }
+  .demo-comp.is-minimal .demo-title {
+    color: var(--phu);
+    font-weight: 500;
+  }
+  .demo-tip {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--phu);
+  }
+  .demo-note {
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--ke);
+    background: var(--mat);
+    color: var(--chu);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+  .demo-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: var(--s2);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: var(--ma);
+    color: var(--phu);
+  }
+  .pill.on {
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+
+  .code-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+  .diff-list {
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: var(--c1);
+  }
+  .diff-list li {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--vang-nen);
+    color: var(--chu);
+  }
+  .diff-list li.ok {
+    background: var(--nhan-nen);
+  }
+
+  /* Section 2: Spot 7 flaws */
+  .xau-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+  }
+  .xau-wrap {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+  }
+  .xau-stage {
+    background: #f1f0eb;
+    color: #222;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s4);
+  }
+  .xau-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid #d5d5d5;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  }
+  .xau-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .xau-head strong {
+    font-size: 17px;
+  }
+  @keyframes xau-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .xau-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #d92d20;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    animation: xau-blink 0.9s linear infinite;
+  }
+  .xau-comp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    background: #fff3c4;
+    border: 2px solid #f0b429;
+  }
+  .xau-kibi-box {
+    flex: none;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .xau-kibi {
+    width: 82px;
+    height: 82px;
+    display: block;
+  }
+  .xau-greet {
+    min-width: 0;
+  }
+  .xau-greet strong {
+    display: block;
+    color: #b45309;
+    font-size: 15px;
+  }
+  .xau-greet p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #5c4813;
+  }
+  .xau-excerpt {
+    padding: 6px 8px;
+    margin-bottom: 12px;
+    border-radius: 20px;
+    background: #f5f5f5;
+    border: 1px solid #d4d4d4;
+    color: #8a8a8a;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .xau-editor {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .xau-editor textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font: inherit;
+    font-size: 13px;
+    background: #fff;
+    color: #222;
+  }
+  .xau-toast {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #1f2937;
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .xau-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: #f8f8f8;
+    border: 1px dashed #ccc;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .xau-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .xau-save {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 0;
+    background: #0f6e56;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .xau-mute {
+    min-height: 22px;
+    height: 22px;
+    padding: 0 6px;
+    font-size: 11px;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    background: #fafafa;
+    color: #888;
+  }
+  [data-xau] [data-loi] {
+    cursor: pointer;
+    position: relative;
+  }
+  [data-xau] [data-loi].da-tim {
+    outline: 3px solid #0f6e56;
+    outline-offset: 2px;
+  }
+  [data-xau] [data-loi].goi-y {
+    outline: 3px dashed #a33b1f;
+    outline-offset: 3px;
+  }
+  .loi-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--s2);
+  }
+  .loi-item {
+    padding: var(--s3);
+    border-radius: 8px;
+    border: 1px solid var(--ke);
+    background: var(--nen);
+    font-size: var(--c1);
+    overflow-wrap: break-word;
+  }
+  .loi-item strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--chu);
+  }
+  .loi-item p {
+    margin: 0 0 4px;
+    color: var(--phu);
+  }
+
+  /* Section 3: Self-grader & Overlay */
+  .code-in {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--ma);
+    color: var(--chu);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+  .grade-list {
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--s2);
+  }
+  .grade-item {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+    overflow-wrap: break-word;
+  }
+  .grade-item.fail {
+    background: var(--canh-nen);
+  }
+  .grade-item strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .grade-hidden {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 1120px;
+    height: 760px;
+    border: 0;
+  }
+  .grade-hidden-390 {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 390px;
+    height: 760px;
+    border: 0;
+  }
+  .overlay-box {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--mat);
+    margin-top: var(--s3);
+  }
+  .overlay-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  @media (max-width: 820px) {
+    .sim-grid,
+    .xau-wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* Visitors who ask for less motion get still demos, including the bad one */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-8-6-dung-lam-phien">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>8.6 — Not being annoying</span>
+    <span data-vi>8.6 — Đừng làm phiền</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Pull the real numbers behind visit decay, quiet-while-typing, and one-switch silence. Spot seven flaws in the noisy version, then grade your own file.</span>
+    <span data-vi>Kéo thử những con số thật của việc giảm nhịp theo số lần gặp, im lặng khi đang gõ và tắt hết bằng một nút. Tìm bảy lỗi ở bản xấu, rồi tự chấm tệp bạn đã gõ.</span>
+  </p>
+
+  <nav class="nav-muc" aria-label="Mục mô phỏng">
+    <a href="#keo-thu"><span data-en>1. Try the numbers</span><span data-vi>1. Kéo thử</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot 7 flaws</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Self-check</span><span data-vi>3. Tự chấm</span></a>
+  </nav>
+
+  <!-- SECTION 1: TRY THE NUMBERS -->
+  <section class="san" id="keo-thu">
+    <h2>
+      <span data-en>1. Pull the numbers and watch Kibi calm down</span>
+      <span data-vi>1. Kéo thử thông số và xem Kibi dịu lại</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Every slider below changes the live companion desk on the left and prints the matching CSS and JavaScript on the right.</span>
+      <span data-vi>Mỗi thanh kéo bên dưới đổi ngay góc đọc bên trái và in đúng những dòng CSS cùng JavaScript tương ứng ở bên phải.</span>
+    </p>
+
+    <div class="ctrl-grid">
+      <label>
+        <span class="ctrl-head">
+          <span><span data-en>Simulated visit</span><span data-vi>Lần ghé đang xem</span></span>
+          <span class="so" id="val-visit">10</span>
+        </span>
+        <input id="in-visit" type="range" min="1" max="12" step="1" value="10">
+      </label>
+
+      <label>
+        <span class="ctrl-head">
+          <span><span data-en>First-visit wave beats</span><span data-vi>Số nhịp vẫy ở lần 1</span></span>
+          <span class="so" id="val-beats">2</span>
+        </span>
+        <input id="in-beats" type="range" min="0" max="8" step="1" value="2">
+      </label>
+
+      <label>
+        <span class="ctrl-head">
+          <span><span data-en>Short tier up to visit</span><span data-vi>Mức rút gọn tới lần</span></span>
+          <span class="so" id="val-thresh">4</span>
+        </span>
+        <input id="in-thresh" type="range" min="2" max="9" step="1" value="4">
+      </label>
+
+      <label>
+        <span class="ctrl-head">
+          <span><span data-en>Minimal Kibi width</span><span data-vi>Cỡ Kibi mức tối giản</span></span>
+          <span class="so" id="val-size">36 px</span>
+        </span>
+        <input id="in-size" type="range" min="24" max="72" step="2" value="36">
+      </label>
+
+      <label>
+        <span class="ctrl-head">
+          <span><span data-en>Opacity while typing</span><span data-vi>Độ rõ khi đang gõ</span></span>
+          <span class="so" id="val-op">0,35</span>
+        </span>
+        <input id="in-op" type="range" min="15" max="100" step="5" value="35">
+      </label>
+
+      <label>
+        <span class="ctrl-head">
+          <span><span data-en>Idle hold after typing</span><span data-vi>Chờ im sau khi gõ</span></span>
+          <span class="so" id="val-hold">1.800 ms</span>
+        </span>
+        <input id="in-hold" type="range" min="0" max="4000" step="100" value="1800">
+      </label>
+    </div>
+
+    <div class="sim-actions">
+      <button id="btn-busy" type="button" aria-pressed="false">
+        <span data-en>Simulate typing</span>
+        <span data-vi>Giả lập đang gõ</span>
+      </button>
+      <button id="btn-quiet" type="button" aria-pressed="false">
+        <span data-en>Master quiet switch</span>
+        <span data-vi>Bật nút tắt hết</span>
+      </button>
+      <button id="btn-replay" type="button">
+        <span data-en>Replay wave</span>
+        <span data-vi>Chạy lại nhịp vẫy</span>
+      </button>
+      <button id="btn-reset" type="button">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="sim-grid">
+      <div class="demo-desk">
+        <div class="demo-bar">
+          <strong id="sim-tier-label"></strong>
+          <span id="sim-visit-badge"></span>
+        </div>
+
+        <div class="demo-comp" id="sim-comp">
+          <svg class="demo-kibi" id="sim-kibi" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+            <defs>
+              <clipPath id="s-clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="s-clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="s-clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="s-clip-arm-l"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="s-clip-arm-r"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            </g>
+            <g transform="rotate(10 108 198)">
+              <circle cx="108" cy="198" r="9" class="metal-lit"/>
+              <g clip-path="url(#s-clip-arm-l)">
+                <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+              </g>
+              <circle cx="96" cy="242" r="8" class="metal-lit"/>
+            </g>
+            <g id="sim-wave">
+              <g transform="rotate(-38 212 198)">
+                <circle cx="212" cy="198" r="9" class="metal-shade"/>
+                <g clip-path="url(#s-clip-arm-r)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="metal-shade"/>
+              </g>
+            </g>
+            <g clip-path="url(#s-clip-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+              <circle cx="144" cy="213" r="7" class="eye"/>
+              <circle cx="142" cy="211" r="2" class="catchlight"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+            <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+            <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+            <g clip-path="url(#s-clip-bulb)">
+              <circle cx="160" cy="32" r="9" class="signal-shade"/>
+              <circle cx="157" cy="29" r="9" class="signal-lit"/>
+            </g>
+            <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+            <g clip-path="url(#s-clip-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+            </g>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+            <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="132" cy="106" r="4" class="catchlight"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+            <circle cx="180" cy="106" r="4" class="catchlight"/>
+          </svg>
+          <div>
+            <p class="demo-title" id="sim-title"></p>
+            <p class="demo-tip" id="sim-tip"></p>
+          </div>
+        </div>
+
+        <textarea class="demo-note" id="sim-note" aria-label="Ô gõ thử">Mẻ rang sáng thứ tư giữ nhiệt ổn ở phút thứ bảy, hậu vị ngọt dịu.</textarea>
+        <div class="demo-pills">
+          <span class="pill" id="sim-busy-pill"></span>
+          <span class="pill" id="sim-quiet-pill"></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-head">
+          <strong>
+            <span data-en>Live CSS &amp; JS values</span>
+            <span data-vi>Những dòng mã đang đổi</span>
+          </strong>
+          <button id="btn-copy" type="button">
+            <span data-en>Copy code</span>
+            <span data-vi>Chép mã</span>
+          </button>
+        </div>
+        <pre><code id="sim-code"></code></pre>
+        <ul class="diff-list" id="sim-diffs"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SPOT 7 FLAWS -->
+  <section class="san" id="tim-loi">
+    <h2>
+      <span data-en>2. Spot the 7 annoying flaws</span>
+      <span data-vi>2. Tìm 7 lỗi làm phiền ở bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any part of the noisy workspace below that annoys a returning reader on visit 10.</span>
+      <span data-vi>Bấm thẳng vào từng chỗ sai trong bản xấu bên dưới: đây là màn hình ở lần ghé thứ mười của một người đang muốn đọc và viết yên tĩnh.</span>
+    </p>
+
+    <div class="xau-bar">
+      <strong class="so" id="loi-count">0 / 7</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="btn-hint" type="button">
+          <span data-en>Hint (outline one)</span>
+          <span data-vi>Gợi ý (khoanh một chỗ)</span>
+        </button>
+        <button id="btn-xau-reset" type="button">
+          <span data-en>Start over</span>
+          <span data-vi>Tìm lại từ đầu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="xau-wrap">
+      <div class="xau-stage" id="xau-stage" data-xau>
+        <div class="xau-card">
+          <div class="xau-head">
+            <strong>Sổ đọc Mây Trắng (Lần ghé 10)</strong>
+            <span class="xau-badge" data-loi="6" tabindex="0" role="button">Mới! Xem mẹo ngay</span>
+          </div>
+
+          <div class="xau-comp">
+            <div class="xau-kibi-box" data-loi="1" tabindex="0" role="button">
+              <svg class="xau-kibi demo-kibi" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+                <defs>
+                  <clipPath id="m-clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+                  <clipPath id="m-clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+                  <clipPath id="m-clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+                  <clipPath id="m-clip-arm-l"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+                  <clipPath id="m-clip-arm-r"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+                </defs>
+                <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+                <g>
+                  <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+                  <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+                  <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+                  <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+                </g>
+                <g transform="rotate(10 108 198)">
+                  <circle cx="108" cy="198" r="9" class="metal-lit"/>
+                  <g clip-path="url(#m-clip-arm-l)">
+                    <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                    <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+                  </g>
+                  <circle cx="96" cy="242" r="8" class="metal-lit"/>
+                </g>
+                <g style="transform-origin:212px 198px;animation:sim-wave 0.55s ease-in-out infinite">
+                  <g transform="rotate(-38 212 198)">
+                    <circle cx="212" cy="198" r="9" class="metal-shade"/>
+                    <g clip-path="url(#m-clip-arm-r)">
+                      <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                      <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+                    </g>
+                    <circle cx="224" cy="242" r="8" class="metal-shade"/>
+                  </g>
+                </g>
+                <g clip-path="url(#m-clip-torso)">
+                  <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+                  <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+                </g>
+                <g>
+                  <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+                  <circle cx="144" cy="213" r="7" class="eye"/>
+                  <circle cx="142" cy="211" r="2" class="catchlight"/>
+                  <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+                  <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+                </g>
+                <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+                <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+                <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+                <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+                <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+                <g clip-path="url(#m-clip-bulb)">
+                  <circle cx="160" cy="32" r="9" class="signal-shade"/>
+                  <circle cx="157" cy="29" r="9" class="signal-lit"/>
+                </g>
+                <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+                <g clip-path="url(#m-clip-head)">
+                  <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+                  <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+                </g>
+                <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+                <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+                <circle cx="160" cy="127" r="10" class="mouth"/>
+                <circle cx="160" cy="120" r="13" class="visor"/>
+                <circle cx="136" cy="110" r="12" class="eye"/>
+                <circle cx="132" cy="106" r="4" class="catchlight"/>
+                <circle cx="184" cy="110" r="12" class="eye"/>
+                <circle cx="180" cy="106" r="4" class="catchlight"/>
+              </svg>
+            </div>
+            <div class="xau-greet" data-loi="2" tabindex="0" role="button">
+              <strong>Chào mừng bạn quay lại lần thứ 10!!</strong>
+              <p>Bạn hãy đọc đoạn bên dưới, cuộn xuống hết rồi gõ ghi chú vào ô và đừng quên bấm Lưu ghi chú nhé!</p>
+            </div>
+          </div>
+
+          <div class="xau-excerpt" data-loi="7" tabindex="0" role="button">
+            Buổi sáng ở xưởng rang Cầu Đất, mẻ hạt đầu tiên luôn cho mùi cỏ ướt trước khi chuyển sang mùi bánh mì nướng ở phút thứ bảy.
+          </div>
+
+          <div class="xau-editor">
+            <textarea readonly aria-label="Ô ghi chú mẫu xấu">Mẻ rang sáng thứ tư giữ nhiệt ổn ở phút thứ bảy, hậu vị ngọt dịu.</textarea>
+            <div class="xau-toast" data-loi="3" tabindex="0" role="button">Mẹo nhanh: bấm vào đây để xem 5 tính năng mới của sổ đọc!</div>
+          </div>
+
+          <div class="xau-toggles" data-loi="5" tabindex="0" role="button">
+            <span>☐ Tắt lời chào</span>
+            <span>☐ Tắt tay vẫy</span>
+            <span>☐ Tắt chấm đỏ</span>
+            <span>☐ Tắt tiếng bấm</span>
+          </div>
+
+          <div class="xau-foot">
+            <span class="xau-save">Lưu ghi chú</span>
+            <span class="xau-mute" data-loi="4" tabindex="0" role="button">tắt bớt</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div id="loi-msg" class="ket luu-y">
+          <span data-en>Click a flawed part on the left to inspect it.</span>
+          <span data-vi>Bấm vào một chỗ thấy sai ở hình bên trái để kiểm tra.</span>
+        </div>
+        <ul class="loi-list" id="loi-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SELF-CHECK + OVERLAY -->
+  <section class="san" id="tu-cham">
+    <h2>
+      <span data-en>3. Self-check and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with CSS and JavaScript). The grader runs it inside an isolated sandboxed iframe, tests every behaviour silently, and reports real measurements back.</span>
+      <span data-vi>Dán trọn tệp HTML của bạn (gồm cả CSS và JavaScript). Máy chấm chạy mã trong khung cô lập, kiểm tra từng hành vi mà không phát tiếng, rồi báo lại số đo thật.</span>
+    </p>
+
+    <textarea id="code-in" class="code-in" aria-label="Ô dán mã HTML của bạn" placeholder="<!doctype html>..."></textarea>
+
+    <div class="sim-actions">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-paste-good" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div id="grade-summary" class="ket" hidden></div>
+    <ul id="grade-list" class="grade-list"></ul>
+
+    <iframe id="grade-frame" class="grade-hidden" sandbox="allow-scripts" title="Khung chạy chấm mã"></iframe>
+    <iframe id="grade-frame-390" class="grade-hidden-390" sandbox="allow-scripts" title="Khung đo tràn ngang 390 px"></iframe>
+
+    <h3>
+      <span data-en>Overlay your page on the model</span>
+      <span data-vi>Chồng bản của bạn lên bản mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span>
+          <span data-en>Your page opacity</span>
+          <span data-vi>Độ rõ bản của bạn</span>
+          <span class="so" id="ov-val">50%</span>
+        </span>
+        <input id="ov-range" type="range" min="0" max="100" value="50">
+      </label>
+    </div>
+
+    <div class="overlay-box">
+      <iframe id="ov-mau" src="ttg-8-6-dung-lam-phien/mau.html" sandbox="allow-scripts" title="Bản mẫu"></iframe>
+      <iframe id="ov-user" sandbox="allow-scripts" title="Bản của bạn" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const MODEL = { visit: 10, beats: 2, thresh: 4, size: 36, op: 35, hold: 1800 };
+  const state = { ...MODEL, busy: false, quiet: false };
+  let simBusyTimer = 0;
+
+  const fmt = (n, dec = 0) => {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return new Intl.NumberFormat(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n);
+  };
+
+  const inVisit = UX.$('#in-visit');
+  const inBeats = UX.$('#in-beats');
+  const inThresh = UX.$('#in-thresh');
+  const inSize = UX.$('#in-size');
+  const inOp = UX.$('#in-op');
+  const inHold = UX.$('#in-hold');
+
+  const btnBusy = UX.$('#btn-busy');
+  const btnQuiet = UX.$('#btn-quiet');
+  const btnReplay = UX.$('#btn-replay');
+  const btnReset = UX.$('#btn-reset');
+  const btnCopy = UX.$('#btn-copy');
+
+  const simComp = UX.$('#sim-comp');
+  const simKibi = UX.$('#sim-kibi');
+  const simWave = UX.$('#sim-wave');
+  const simTitle = UX.$('#sim-title');
+  const simTip = UX.$('#sim-tip');
+  const simNote = UX.$('#sim-note');
+  const simTierLabel = UX.$('#sim-tier-label');
+  const simVisitBadge = UX.$('#sim-visit-badge');
+  const simBusyPill = UX.$('#sim-busy-pill');
+  const simQuietPill = UX.$('#sim-quiet-pill');
+  const simCode = UX.$('#sim-code');
+  const simDiffs = UX.$('#sim-diffs');
+
+  function getTier(v, thresh) {
+    if (v <= 1) return 'full';
+    if (v <= thresh) return 'short';
+    return 'minimal';
+  }
+
+  function replayWave() {
+    const tier = getTier(state.visit, state.thresh);
+    if (tier !== 'full' || state.busy || state.quiet || state.beats === 0) {
+      simWave.style.animation = 'none';
+      return;
+    }
+    simWave.style.animation = 'none';
+    void simWave.offsetWidth;
+    simWave.style.animation = 'sim-wave 0.9s ease-in-out ' + state.beats;
+  }
+
+  function renderSim() {
+    const tier = getTier(state.visit, state.thresh);
+    UX.$('#val-visit').textContent = fmt(state.visit);
+    UX.$('#val-beats').textContent = state.beats === 0
+      ? UX.t('0 (off)', '0 (tắt)')
+      : fmt(state.beats);
+    UX.$('#val-thresh').textContent = fmt(state.thresh);
+    UX.$('#val-size').textContent = fmt(state.size) + ' px';
+    UX.$('#val-op').textContent = fmt(state.op / 100, 2);
+    UX.$('#val-hold').textContent = fmt(state.hold) + ' ms';
+
+    btnBusy.setAttribute('aria-pressed', String(state.busy));
+    btnQuiet.setAttribute('aria-pressed', String(state.quiet));
+
+    simComp.classList.toggle('is-minimal', tier === 'minimal');
+    simComp.classList.toggle('is-quiet', state.quiet);
+    simComp.style.opacity = state.busy ? String(state.op / 100) : '1';
+    simKibi.style.width = (tier === 'minimal' ? state.size : 56) + 'px';
+
+    const copy = {
+      full: {
+        t: UX.t('Welcome to May Trang Reader', 'Chào bạn mới tới Sổ đọc Mây Trắng'),
+        tip: UX.t('Read the passage below and jot down your key takeaway.', 'Bạn cuộn đọc đoạn bên dưới rồi ghi lại ý chính ngay trong khung.')
+      },
+      short: {
+        t: UX.t('Welcome back to your reader', 'Mừng bạn quay lại sổ đọc'),
+        tip: ''
+      },
+      minimal: {
+        t: UX.t('Notes are ready.', 'Ghi chú đã sẵn sàng.'),
+        tip: ''
+      }
+    };
+    simTitle.textContent = copy[tier].t;
+    simTip.textContent = copy[tier].tip;
+    simTip.style.display = copy[tier].tip ? 'block' : 'none';
+
+    if (tier !== 'full' || state.busy || state.quiet || state.beats === 0) {
+      simWave.style.animation = 'none';
+    }
+
+    const tierNames = {
+      full: UX.t('Tier: full (first visit)', 'Bậc: đầy đủ (lần đầu)'),
+      short: UX.t('Tier: short (repeat visit)', 'Bậc: rút gọn (quay lại)'),
+      minimal: UX.t('Tier: minimal (quiet bar)', 'Bậc: tối giản (thanh tĩnh)')
+    };
+    simTierLabel.textContent = state.quiet
+      ? UX.t('Quiet mode active: companion hidden', 'Đang yên tĩnh: đã ẩn nhân vật')
+      : tierNames[tier];
+    simVisitBadge.textContent = UX.t('Visit ' + fmt(state.visit), 'Lần ghé ' + fmt(state.visit));
+
+    simBusyPill.textContent = state.busy
+      ? UX.t('Typing · Kibi stays quiet', 'Đang gõ · Kibi giữ yên')
+      : UX.t('Auto-quiet on typing or scroll', 'Tự im khi gõ hoặc cuộn');
+    simBusyPill.classList.toggle('on', state.busy);
+
+    simQuietPill.textContent = state.quiet
+      ? UX.t('Master switch: ON', 'Nút tắt hết: BẬT')
+      : UX.t('Master switch: OFF', 'Nút tắt hết: TẮT');
+    simQuietPill.classList.toggle('on', state.quiet);
+
+    simCode.textContent =
+`#workspace[data-tier="full"] #kibi-wave-pivot {
+  animation-duration: 0.9s;
+  animation-iteration-count: ${state.beats};
+}
+#workspace[data-tier="minimal"] .kibi-mini {
+  width: ${state.size}px;
+}
+#workspace[data-busy="true"] .companion {
+  opacity: ${(state.op / 100).toFixed(2)};
+}
+/* JS */
+if (count <= ${state.thresh}) return 'short';
+const BUSY_HOLD_MS = ${state.hold};`;
+
+    const diffs = [];
+    const check = (key, labelEn, labelVi, unit, scale = 1, dec = 0) => {
+      if (state[key] === MODEL[key]) return;
+      const d = (state[key] - MODEL[key]) / scale;
+      const sign = d > 0 ? '+' : '';
+      const cur = fmt(state[key] / scale, dec);
+      const ref = fmt(MODEL[key] / scale, dec);
+      const del = sign + fmt(d, dec);
+      diffs.push(UX.t(
+        `${labelEn}: ${cur}${unit} (model ${ref}${unit}, diff ${del}${unit})`,
+        `${labelVi}: ${cur}${unit} (mẫu ${ref}${unit}, lệch ${del}${unit})`
+      ));
+    };
+    check('beats', 'Wave beats', 'Số nhịp vẫy', '');
+    check('thresh', 'Short tier limit', 'Ngưỡng rút gọn', '');
+    check('size', 'Minimal Kibi width', 'Cỡ Kibi tối giản', ' px');
+    check('op', 'Typing opacity', 'Độ rõ khi gõ', '', 100, 2);
+    check('hold', 'Idle hold', 'Thời gian chờ im', ' ms');
+
+    simDiffs.innerHTML = '';
+    if (!diffs.length) {
+      const li = document.createElement('li');
+      li.className = 'ok';
+      li.textContent = UX.t('All parameters match the model.', 'Mọi thông số đang khớp đúng với bản mẫu.');
+      simDiffs.appendChild(li);
+    } else {
+      diffs.forEach((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        simDiffs.appendChild(li);
+      });
+    }
+  }
+
+  [
+    [inVisit, 'visit'],
+    [inBeats, 'beats'],
+    [inThresh, 'thresh'],
+    [inSize, 'size'],
+    [inOp, 'op'],
+    [inHold, 'hold']
+  ].forEach(([el, key]) => {
+    el.addEventListener('input', () => {
+      state[key] = Number(el.value);
+      renderSim();
+      if (key === 'visit' || key === 'beats') replayWave();
+    });
+  });
+
+  btnBusy.addEventListener('click', () => {
+    state.busy = !state.busy;
+    clearTimeout(simBusyTimer);
+    renderSim();
+  });
+
+  btnQuiet.addEventListener('click', () => {
+    state.quiet = !state.quiet;
+    renderSim();
+  });
+
+  btnReplay.addEventListener('click', () => {
+    if (state.visit !== 1) {
+      state.visit = 1;
+      inVisit.value = '1';
+    }
+    state.quiet = false;
+    state.busy = false;
+    renderSim();
+    replayWave();
+  });
+
+  btnReset.addEventListener('click', () => {
+    Object.assign(state, MODEL, { busy: false, quiet: false });
+    inVisit.value = String(MODEL.visit);
+    inBeats.value = String(MODEL.beats);
+    inThresh.value = String(MODEL.thresh);
+    inSize.value = String(MODEL.size);
+    inOp.value = String(MODEL.op);
+    inHold.value = String(MODEL.hold);
+    clearTimeout(simBusyTimer);
+    renderSim();
+  });
+
+  simNote.addEventListener('input', () => {
+    state.busy = true;
+    renderSim();
+    clearTimeout(simBusyTimer);
+    simBusyTimer = setTimeout(() => {
+      state.busy = false;
+      renderSim();
+    }, state.hold);
+  });
+
+  btnCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(simCode.textContent);
+      btnCopy.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        btnCopy.textContent = UX.t('Copy code', 'Chép mã');
+      }, 1200);
+    } catch {}
+  });
+
+  /* SECTION 2: SPOT 7 FLAWS */
+  const FLAWS = {
+    1: {
+      en: ['Infinite waving on visit 10', 'Continuous motion next to reading text drags peripheral vision nonstop.', 'Cap the welcome wave at 2 beats on visit 1 and set animation to none on later visits.'],
+      vi: ['Vẫy tay vô hạn ở lần ghé thứ 10', 'Chuyển động lặp mãi cạnh vùng đọc hút mắt liên tục và gây mỏi.', 'Chỉ cho vẫy 2 nhịp ở lần đầu, từ lần hai trở đi đặt animation: none.']
+    },
+    2: {
+      en: ['First-time onboarding text never decays', 'Repeating a long welcome tip on the tenth visit wastes space and feels robotic.', 'Shrink the greeting after visit 1 and drop the tip once the user knows the screen.'] ,
+      vi: ['Lời chào lần đầu giữ nguyên tới lần thứ 10', 'Nhắc lại hướng dẫn dài dòng ở lần thứ mười vừa tốn chỗ vừa tạo cảm giác máy móc.', 'Rút gọn lời chào theo số lần ghé và bỏ dòng mẹo từ lần thứ hai.']
+    },
+    3: {
+      en: ['Floating tip blocks the note box while typing', 'An alert sitting over the writing field interrupts thought right when the user wants focus.', 'Keep hints outside the writing box and dim the companion when the user types or scrolls.'] ,
+      vi: ['Thông báo nổi đè lên ô ghi chú', 'Hộp nhắc nằm ngay trên vùng viết cắt ngang mạch suy nghĩ lúc người dùng cần tập trung.', 'Đưa gợi ý ra ngoài vùng viết và hạ độ rõ nhân vật khi người dùng đang gõ hoặc cuộn.']
+    },
+    4: {
+      en: ['Tiny, buried mute control (22 px)', 'Hiding the off switch in a tiny grey button at the bottom makes turning noise off frustrating.', 'Place one clear switch near the top with at least a 44 px tap target.'] ,
+      vi: ['Nút tắt nhỏ xíu (22 px) giấu ở đáy thẻ', 'Bắt người dùng mò một nút xám tí hon để tắt phiền nhiễu làm mất thiện cảm ngay lập tức.', 'Đưa một nút tắt rõ ràng lên đầu trang với chiều cao tối thiểu 44 px.']
+    },
+    5: {
+      en: ['Four separate checkboxes instead of one master switch', 'Forcing users to untick greeting, wave, dot, and sound one by one creates chore work.', 'Replace scattered checkboxes with a single master quiet toggle that silences everything at once.'] ,
+      vi: ['Bốn ô tích rời rạc thay cho một nút tắt hết', 'Bắt người dùng tự đi tắt từng mục chào, vẫy, chấm đỏ và tiếng bấm là đẩy gánh nặng sang họ.', 'Gom tất cả vào một công tắc yên tĩnh duy nhất và nhớ lựa chọn đó.']
+    },
+    6: {
+      en: ['Harsh blinking red badge with no motion guard', 'A pulsing red pill shouts urgency over calm study notes and ignores reduced-motion settings.', 'Remove decorative blinking badges and stop all animations under prefers-reduced-motion.'] ,
+      vi: ['Nhãn đỏ nhấp nháy liên tục, không tôn trọng giảm chuyển động', 'Chấm đỏ chớp tắt tạo cảm giác báo động giả trong góc đọc yên tĩnh và bỏ qua cài đặt máy.', 'Bỏ nhãn nhấp nháy trang trí và tắt mọi hoạt hình khi máy bật prefers-reduced-motion.']
+    },
+    7: {
+      en: ['Cramped reading box and weak grey-on-grey contrast', 'Tight padding and muted grey text on a grey background make the actual passage the hardest part to read.', 'Give the reading box generous padding and raise text contrast to at least AA (4.5:1).'],
+      vi: ['Khung đọc chữ sát mép, chữ xám trên nền xám khó đọc', 'Đệm trong quá chật và chữ xám nhạt trên nền xám làm phần nội dung chính lại khó đọc nhất.', 'Tăng đệm trong cho thoáng và đẩy tương phản chữ lên tối thiểu đạt chuẩn AA (4,5:1).']
+    }
+  };
+
+  const found = new Set();
+  const xauStage = UX.$('#xau-stage');
+  const loiCount = UX.$('#loi-count');
+  const loiMsg = UX.$('#loi-msg');
+  const loiList = UX.$('#loi-list');
+
+  function renderFlaws() {
+    loiCount.textContent = `${found.size} / 7`;
+    loiList.innerHTML = '';
+    [...found].sort((a, b) => a - b).forEach((id) => {
+      const [title, why, fix] = FLAWS[id][UX.lang];
+      const li = document.createElement('li');
+      li.className = 'loi-item';
+      li.innerHTML = `<strong>#${id} · ${title}</strong><p>${why}</p><p><em>${UX.t('Fix: ', 'Cách sửa: ')}${fix}</em></p>`;
+      loiList.appendChild(li);
+    });
+    if (found.size === 7) {
+      loiMsg.className = 'ket';
+      loiMsg.textContent = UX.t('You found all 7 flaws.', 'Bạn đã tìm đủ cả 7 lỗi.');
+    }
+  }
+
+  function pickFlaw(el) {
+    const id = Number(el.dataset.loi);
+    if (!id || !FLAWS[id]) return;
+    UX.$$('[data-loi].goi-y', xauStage).forEach((n) => n.classList.remove('goi-y'));
+    el.classList.add('da-tim');
+    const isNew = !found.has(id);
+    found.add(id);
+    const [title, why, fix] = FLAWS[id][UX.lang];
+    loiMsg.className = 'ket';
+    loiMsg.textContent = (isNew ? UX.t('Found #', 'Đúng lỗi #') : UX.t('Already found #', 'Đã tìm lỗi #')) + `${id}: ${title} — ${fix}`;
+    renderFlaws();
+  }
+
+  xauStage.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-loi]');
+    if (target) pickFlaw(target);
+  });
+  xauStage.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target.closest('[data-loi]');
+    if (target) {
+      e.preventDefault();
+      pickFlaw(target);
+    }
+  });
+
+  UX.$('#btn-hint').addEventListener('click', () => {
+    UX.$$('[data-loi].goi-y', xauStage).forEach((n) => n.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = xauStage.querySelector(`[data-loi="${i}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        loiMsg.className = 'ket luu-y';
+        loiMsg.textContent = UX.t('Look inside the dashed outline on the left.', 'Hãy nhìn vào vùng đang được khoanh nét đứt ở bên trái.');
+        return;
+      }
+    }
+  });
+
+  UX.$('#btn-xau-reset').addEventListener('click', () => {
+    found.clear();
+    UX.$$('[data-loi]', xauStage).forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    loiMsg.className = 'ket luu-y';
+    loiMsg.textContent = UX.t('Click a flawed part on the left to inspect it.', 'Bấm vào một chỗ thấy sai ở hình bên trái để kiểm tra.');
+    renderFlaws();
+  });
+
+  /* SECTION 3: SELF-CHECK GRADER (sandbox="allow-scripts", postMessage + timeout) */
+  const codeIn = UX.$('#code-in');
+  const gradeFrame = UX.$('#grade-frame');
+  const gradeFrame390 = UX.$('#grade-frame-390');
+  const gradeSummary = UX.$('#grade-summary');
+  const gradeList = UX.$('#grade-list');
+  const ovUser = UX.$('#ov-user');
+  const ovRange = UX.$('#ov-range');
+  const ovVal = UX.$('#ov-val');
+
+  let activeToken = '';
+  let gradeTimeout = 0;
+  let pendingMain = null;
+  let pending390 = null;
+
+  function buildHeadShim() {
+    return `<style id="__ttg_no_trans">*,*::before,*::after{transition:none!important;transition-duration:0s!important;transition-delay:0s!important}</style><script>
+(function () {
+  var origSet = window.setTimeout.bind(window);
+  var origClear = window.clearTimeout.bind(window);
+  var T = window.__ttg = {
+    origSet: origSet,
+    chimeCalls: 0,
+    lsStore: {},
+    lsGetCount: 0,
+    lsSetCount: 0,
+    lsValues: [],
+    activeTimers: new Set(),
+    clearedActiveCount: 0
+  };
+  function FakeAudio() {}
+  FakeAudio.prototype.createOscillator = function () {
+    return {
+      type: 'sine',
+      frequency: { value: 0 },
+      connect: function () {},
+      start: function () { T.chimeCalls++; },
+      stop: function () {}
+    };
+  };
+  FakeAudio.prototype.createGain = function () {
+    return {
+      gain: {
+        setValueAtTime: function () {},
+        exponentialRampToValueAtTime: function () {}
+      },
+      connect: function () {}
+    };
+  };
+  FakeAudio.prototype.currentTime = 0;
+  FakeAudio.prototype.destination = {};
+  window.AudioContext = FakeAudio;
+  window.webkitAudioContext = FakeAudio;
+
+  var fakeLS = {
+    getItem: function (k) {
+      T.lsGetCount++;
+      return Object.prototype.hasOwnProperty.call(T.lsStore, k) ? T.lsStore[k] : null;
+    },
+    setItem: function (k, v) {
+      T.lsSetCount++;
+      T.lsValues.push(String(v));
+      T.lsStore[k] = String(v);
+    },
+    removeItem: function (k) { delete T.lsStore[k]; },
+    clear: function () { T.lsStore = {}; }
+  };
+  try {
+    Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return fakeLS; } });
+  } catch (e) {}
+
+  window.setTimeout = function (fn, delay) {
+    var id = origSet(function () {
+      T.activeTimers.delete(id);
+      if (typeof fn === 'function') fn();
+    }, delay);
+    T.activeTimers.add(id);
+    return id;
+  };
+  window.clearTimeout = function (id) {
+    if (T.activeTimers.has(id)) {
+      T.activeTimers.delete(id);
+      T.clearedActiveCount++;
+    }
+    return origClear(id);
+  };
+})();
+<\/script>`;
+  }
+
+  function buildProbeScript(token) {
+    return `<script>
+(function () {
+  var TOKEN = ${JSON.stringify(token)};
+  function runProbe() {
+    var out = {};
+    try {
+      var T = window.__ttg || { chimeCalls: 0, lsGetCount: 0, lsSetCount: 0, lsValues: [], activeTimers: new Set(), clearedActiveCount: 0 };
+      var ws = document.getElementById('workspace');
+      var comp = document.getElementById('companion') || document.querySelector('.companion');
+      var kibi = document.querySelector('.kibi-mini');
+      var pivot = document.getElementById('kibi-wave-pivot');
+      var tip = document.getElementById('greet-tip') || document.querySelector('.greet-tip');
+      var title = document.getElementById('greet-title') || document.querySelector('.greet-title');
+      var vBtns = Array.prototype.slice.call(document.querySelectorAll('.visit-btn'));
+      var v1 = vBtns.find(function (b) { return b.dataset && b.dataset.visit === '1'; });
+      var v4 = vBtns.find(function (b) { return b.dataset && b.dataset.visit === '4'; });
+      var v10 = vBtns.find(function (b) { return b.dataset && b.dataset.visit === '10'; });
+      var note = document.getElementById('note-input');
+      var reading = document.getElementById('reading-box');
+      var saveBtn = document.getElementById('save-btn');
+      var guard = document.getElementById('guard-pill');
+      var env = document.getElementById('env-pill');
+      var qbtn = document.getElementById('quiet-btn');
+
+      // Record whether page load read localStorage
+      var lsGetOnLoad = T.lsGetCount > 0;
+
+      // Reset quiet state if active
+      if (ws && ws.dataset && ws.dataset.quiet === 'true' && qbtn) qbtn.click();
+
+      // 1 & 2: Visit 1 checks (finite wave + compact horizontal companion)
+      if (v1) v1.click();
+      var compStyle1 = comp ? getComputedStyle(comp) : null;
+      var kibiW1 = kibi ? Math.round(kibi.getBoundingClientRect().width) : 0;
+      var pivotStyle1 = pivot ? getComputedStyle(pivot) : null;
+      var iter1 = pivotStyle1 ? pivotStyle1.animationIterationCount : '';
+      var tipDisp1 = tip ? getComputedStyle(tip).display : '';
+      var tier1 = ws && ws.dataset ? ws.dataset.tier : '';
+      var kibiRect1 = kibi ? kibi.getBoundingClientRect() : null;
+      var titleRect1 = title ? title.getBoundingClientRect() : null;
+      var sideBySide = Boolean(compStyle1 && (compStyle1.display === 'flex' || compStyle1.display === 'grid') && kibiRect1 && titleRect1 && titleRect1.left >= kibiRect1.right - 2);
+
+      // 3: Visit 4 and Visit 10 decay checks
+      if (v4) v4.click();
+      var tier4 = ws && ws.dataset ? ws.dataset.tier : '';
+      var tipDisp4 = tip ? getComputedStyle(tip).display : '';
+      var anim4 = pivot ? getComputedStyle(pivot).animationName : '';
+
+      if (v10) v10.click();
+      var tier10 = ws && ws.dataset ? ws.dataset.tier : '';
+      var kibiW10 = kibi ? Math.round(kibi.getBoundingClientRect().width) : 0;
+      var bg10 = comp ? getComputedStyle(comp).backgroundColor : '';
+      var tipDisp10 = tip ? getComputedStyle(tip).display : '';
+
+      // 4: Busy guard on typing (with debounce clearTimeout) and scrolling
+      if (note) note.dispatchEvent(new Event('blur'));
+      T.clearedActiveCount = 0;
+      if (note) {
+        note.dispatchEvent(new Event('focus'));
+        note.dispatchEvent(new Event('input'));
+      }
+      var busyAttr = ws && ws.dataset ? ws.dataset.busy : '';
+      var busyOp = comp ? Number(getComputedStyle(comp).opacity) : 1;
+      var guardDisp = guard ? getComputedStyle(guard).display : 'none';
+      var clearedOnInput = T.clearedActiveCount > 0;
+      if (note) note.dispatchEvent(new Event('blur'));
+
+      var scrollBusy = false;
+      if (reading) {
+        reading.dispatchEvent(new Event('scroll'));
+        scrollBusy = Boolean(ws && ws.dataset && ws.dataset.busy === 'true');
+      }
+      if (note) note.dispatchEvent(new Event('blur'));
+
+      // 5: Master quiet switch (height, aria-pressed, hide companion, mute save chime, localStorage write)
+      var qH = qbtn ? Math.round(qbtn.getBoundingClientRect().height) : 0;
+      var qPressed = '';
+      var qData = '';
+      var compDispQuiet = '';
+      var chimeBlocked = false;
+      var lsSetOnToggle = false;
+      if (qbtn) {
+        T.lsSetCount = 0;
+        T.lsValues = [];
+        qbtn.click();
+        qPressed = qbtn.getAttribute('aria-pressed') || '';
+        qData = ws && ws.dataset ? ws.dataset.quiet : '';
+        compDispQuiet = comp ? getComputedStyle(comp).display : '';
+        if (saveBtn) {
+          T.chimeCalls = 0;
+          saveBtn.click();
+          chimeBlocked = T.chimeCalls === 0;
+        }
+        qbtn.click();
+        lsSetOnToggle = T.lsSetCount >= 2 && new Set(T.lsValues).size >= 2;
+      }
+
+      // 6: Reduced motion CSS rule & env pill
+      var hasReduceRule = false;
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        var rules;
+        try { rules = document.styleSheets[i].cssRules; } catch (e) { continue; }
+        for (var j = 0; j < rules.length; j++) {
+          var r = rules[j];
+          if (r.conditionText && /prefers-reduced-motion\\s*:\\s*reduce/i.test(r.conditionText)) {
+            if (/animation/i.test(r.cssText)) hasReduceRule = true;
+          }
+        }
+      }
+      var envDisp = env ? getComputedStyle(env).display : 'none';
+      var envText = env ? env.textContent.trim() : '';
+
+      // 7: visibilitychange pause + animation-play-state + busy reset on hidden + pagehide timer cleanup + bfcache safety
+      if (v1) v1.click();
+      if (reading) reading.dispatchEvent(new Event('scroll'));
+      var pausedOnHidden = false;
+      var playStatePaused = false;
+      var busyClearedOnHidden = false;
+      try {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return true; } });
+        document.dispatchEvent(new Event('visibilitychange'));
+        pausedOnHidden = Boolean(ws && ws.dataset && ws.dataset.paused === 'true');
+        playStatePaused = Boolean(pivot && getComputedStyle(pivot).animationPlayState === 'paused');
+        busyClearedOnHidden = Boolean(ws && ws.dataset && ws.dataset.busy === 'false');
+        Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return false; } });
+        document.dispatchEvent(new Event('visibilitychange'));
+      } catch (e) {}
+
+      var pagehideCleaned = false;
+      var bfcacheSafe = false;
+      try {
+        if (reading) reading.dispatchEvent(new Event('scroll'));
+        var beforeHide = T.clearedActiveCount;
+        window.dispatchEvent(new Event('pagehide'));
+        pagehideCleaned = T.clearedActiveCount > beforeHide && Boolean(ws && ws.dataset && ws.dataset.busy === 'false');
+        window.dispatchEvent(new Event('pageshow'));
+        Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return true; } });
+        document.dispatchEvent(new Event('visibilitychange'));
+        bfcacheSafe = Boolean(ws && ws.dataset && ws.dataset.paused === 'true');
+        Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return false; } });
+        document.dispatchEvent(new Event('visibilitychange'));
+      } catch (e) {}
+
+      var overflow = document.documentElement.scrollWidth - window.innerWidth;
+
+      out = {
+        kibiW1: kibiW1, iter1: iter1, sideBySide: sideBySide,
+        tier1: tier1, tipDisp1: tipDisp1,
+        tier4: tier4, tipDisp4: tipDisp4, anim4: anim4,
+        tier10: tier10, kibiW10: kibiW10, bg10: bg10, tipDisp10: tipDisp10,
+        busyAttr: busyAttr, busyOp: busyOp, guardDisp: guardDisp, clearedOnInput: clearedOnInput, scrollBusy: scrollBusy,
+        qH: qH, qPressed: qPressed, qData: qData, compDispQuiet: compDispQuiet, chimeBlocked: chimeBlocked, lsGetOnLoad: lsGetOnLoad, lsSetOnToggle: lsSetOnToggle,
+        hasReduceRule: hasReduceRule, envDisp: envDisp, envText: envText,
+        pausedOnHidden: pausedOnHidden, playStatePaused: playStatePaused, busyClearedOnHidden: busyClearedOnHidden,
+        pagehideCleaned: pagehideCleaned, bfcacheSafe: bfcacheSafe, overflow: overflow
+      };
+    } catch (err) {
+      out = { error: String(err) };
+    }
+    window.parent.postMessage({ type: 'ttg-8-6-grade', token: TOKEN, data: out }, '*');
+  }
+  window.addEventListener('load', function () {
+    var setT = (window.__ttg && window.__ttg.origSet) ? window.__ttg.origSet : setTimeout;
+    setT(runProbe, 80);
+  });
+})();
+<\/script>`;
+  }
+
+  function buildProbe390Script(token) {
+    return `<script>
+(function () {
+  var TOKEN = ${JSON.stringify(token)};
+  window.addEventListener('load', function () {
+    var setT = (window.__ttg && window.__ttg.origSet) ? window.__ttg.origSet : setTimeout;
+    setT(function () {
+      var overflow390 = document.documentElement.scrollWidth - window.innerWidth;
+      window.parent.postMessage({ type: 'ttg-8-6-grade-390', token: TOKEN, overflow390: overflow390 }, '*');
+    }, 80);
+  });
+})();
+<\/script>`;
+  }
+
+  function injectBeforeEnd(html, snippet) {
+    const headShim = buildHeadShim();
+    let doc = /<head[^>]*>/i.test(html)
+      ? html.replace(/<head([^>]*)>/i, `<head$1>${headShim}`)
+      : headShim + html;
+    if (/<\/body>/i.test(doc)) return doc.replace(/<\/body>/i, snippet + '</body>');
+    return doc + snippet;
+  }
+
+  function evaluate(m) {
+    const numIter = Number(m.iter1);
+    const finiteWave = m.iter1 !== 'infinite' && numIter >= 1 && numIter <= 4;
+    const step1SizeOk = m.kibiW1 >= 44 && m.kibiW1 <= 68 && finiteWave;
+    const step1RowOk = m.sideBySide;
+    const transparent10 = m.bg10 === 'rgba(0, 0, 0, 0)' || m.bg10 === 'transparent';
+    const step2Ok = m.tier1 === 'full' && m.tipDisp1 !== 'none'
+      && m.tier4 === 'short' && m.tipDisp4 === 'none' && m.anim4 === 'none'
+      && m.tier10 === 'minimal' && m.tipDisp10 === 'none' && m.kibiW10 >= 24 && m.kibiW10 <= 42 && m.kibiW10 < m.kibiW1 && transparent10;
+    const step3Ok = m.busyAttr === 'true' && m.busyOp >= 0.15 && m.busyOp <= 0.55 && m.guardDisp !== 'none' && m.clearedOnInput && m.scrollBusy;
+    const step4Ok = m.qH >= 44 && m.qPressed === 'true' && m.qData === 'true' && m.compDispQuiet === 'none' && m.chimeBlocked && m.lsGetOnLoad && m.lsSetOnToggle;
+    const step5ReduceOk = m.hasReduceRule && m.envDisp !== 'none' && m.envText.length > 4;
+    const ov390 = typeof m.overflow390 === 'number' ? m.overflow390 : m.overflow;
+    const step5LifeOk = m.pausedOnHidden && m.playStatePaused && m.busyClearedOnHidden && m.pagehideCleaned && m.bfcacheSafe && m.overflow <= 1 && ov390 <= 1;
+
+    return [
+      {
+        ok: step1SizeOk,
+        name: UX.t('Step 1 · Compact Kibi and finite wave', 'Bước 1 · Kibi gọn và vẫy hữu hạn'),
+        got: UX.t(`width ${m.kibiW1} px, wave count "${m.iter1 || 'none'}"`, `rộng ${fmt(m.kibiW1)} px, số nhịp vẫy "${m.iter1 || 'không có'}"`),
+        need: UX.t('44–68 px wide, 1–4 wave beats (never infinite)', 'rộng 44–68 px, vẫy 1–4 nhịp (không infinite)'),
+        fix: UX.t('Check .kibi-mini width and #kibi-wave-pivot animation-iteration-count.', 'Kiểm lại width của .kibi-mini và animation-iteration-count của #kibi-wave-pivot.')
+      },
+      {
+        ok: step1RowOk,
+        name: UX.t('Step 1 · Companion sits in a horizontal row', 'Bước 1 · Thanh Kibi xếp ngang gọn'),
+        got: m.sideBySide ? UX.t('Kibi sits beside the text', 'Kibi nằm ngang cạnh chữ') : UX.t('stacked or misaligned', 'đang xếp chồng dọc hoặc lệch'),
+        need: UX.t('flex/grid row with text to the right of Kibi', 'xếp hàng ngang với chữ nằm bên phải Kibi'),
+        fix: UX.t('Set display: flex and align-items: center on .companion.', 'Đặt display: flex và align-items: center cho .companion.')
+      },
+      {
+        ok: step2Ok,
+        name: UX.t('Step 2 · Three-tier decay across visits 1, 4, 10', 'Bước 2 · Giảm dần qua ba bậc ở lần 1, 4, 10'),
+        got: UX.t(`tiers ${m.tier1 || '—'}/${m.tier4 || '—'}/${m.tier10 || '—'}, visit-10 width ${m.kibiW10} px`, `bậc ${m.tier1 || '—'}/${m.tier4 || '—'}/${m.tier10 || '—'}, Kibi lần 10 rộng ${fmt(m.kibiW10)} px`),
+        need: UX.t('full → short (tip hidden, no wave) → minimal (24–42 px, smaller than visit 1, transparent background)', 'full → short (ẩn mẹo, ngừng vẫy) → minimal (24–42 px, nhỏ hơn lần 1, nền trong suốt)'),
+        fix: UX.t('Check tierForVisit(), applyVisit(), and [data-tier="minimal"] rules.', 'Kiểm lại tierForVisit(), applyVisit() và các luật CSS của [data-tier="minimal"].')
+      },
+      {
+        ok: step3Ok,
+        name: UX.t('Step 3 · Quiet while typing or scrolling (debounced)', 'Bước 3 · Đang gõ hoặc cuộn thì im và biết đặt lại đồng hồ'),
+        got: UX.t(
+          `data-busy="${m.busyAttr || '—'}", opacity ${fmt(m.busyOp, 2)}, clearTimeout ${m.clearedOnInput ? 'yes' : 'no'}, scroll ${m.scrollBusy ? 'yes' : 'no'}, pill ${m.guardDisp}`,
+          `data-busy="${m.busyAttr || '—'}", độ rõ ${fmt(m.busyOp, 2)}, huỷ đồng hồ ${m.clearedOnInput ? 'có' : 'chưa'}, cuộn ${m.scrollBusy ? 'có' : 'chưa'}, nhãn ${m.guardDisp}`
+        ),
+        need: UX.t('data-busy="true", opacity 0.15–0.55, clearTimeout on repeat input, scroll listener, visible #guard-pill', 'data-busy="true", độ rõ 0,15–0,55, gọi clearTimeout khi gõ tiếp, bắt sự kiện cuộn, hiện #guard-pill'),
+        fix: UX.t('Wire focus/input/scroll to markBusy(), call clearTimeout(busyTimer) before setTimeout, and dim .companion under [data-busy="true"].', 'Gắn focus/input/scroll vào markBusy(), gọi clearTimeout(busyTimer) trước setTimeout và hạ opacity của .companion khi [data-busy="true"].')
+      },
+      {
+        ok: step4Ok,
+        name: UX.t('Step 4 · One master quiet switch (≥ 44 px, mutes chime, saves)', 'Bước 4 · Một nút tắt hết (≥ 44 px, chặn tiếng Lưu, nhớ lựa chọn)'),
+        got: UX.t(
+          `height ${m.qH} px, aria-pressed="${m.qPressed || '—'}", companion "${m.compDispQuiet || '—'}", chime muted ${m.chimeBlocked ? 'yes' : 'no'}, storage read/write ${m.lsGetOnLoad ? 'yes' : 'no'}/${m.lsSetOnToggle ? 'yes' : 'no'}`,
+          `cao ${fmt(m.qH)} px, aria-pressed="${m.qPressed || '—'}", thanh Kibi "${m.compDispQuiet || '—'}", chặn tiếng Lưu ${m.chimeBlocked ? 'có' : 'không'}, đọc/ghi lưu trữ ${m.lsGetOnLoad ? 'có' : 'chưa'}/${m.lsSetOnToggle ? 'có' : 'chưa'}`
+        ),
+        need: UX.t('height ≥ 44 px, toggles aria-pressed, hides .companion, skips chime when quiet, reads & writes localStorage', 'cao từ 44 px trở lên, đổi aria-pressed, ẩn .companion, chặn tiếng Lưu khi yên tĩnh, đọc và ghi localStorage'),
+        fix: UX.t('Style .quiet-btn with min-height: 44px, hide .companion when [data-quiet="true"], guard playSoftChime(), and call localStorage.getItem/setItem.', 'Đặt min-height: 44px cho .quiet-btn, ẩn .companion khi [data-quiet="true"], chặn playSoftChime() và dùng localStorage.getItem/setItem.')
+      },
+      {
+        ok: step5ReduceOk,
+        name: UX.t('Step 5 · Respects prefers-reduced-motion', 'Bước 5 · Tôn trọng prefers-reduced-motion'),
+        got: UX.t(`media rule ${m.hasReduceRule ? 'present' : 'missing'}, status pill "${m.envText || 'hidden'}"`, `luật media ${m.hasReduceRule ? 'đã có' : 'chưa có'}, nhãn "${m.envText || 'đang ẩn'}"`),
+        need: UX.t('@media (prefers-reduced-motion: reduce) stopping animation + visible #env-pill', 'luật @media (prefers-reduced-motion: reduce) tắt hoạt hình và hiện #env-pill'),
+        fix: UX.t('Add @media (prefers-reduced-motion: reduce) and call syncEnv() on load.', 'Thêm @media (prefers-reduced-motion: reduce) và gọi syncEnv() lúc mở trang.')
+      },
+      {
+        ok: step5LifeOk,
+        name: UX.t('Step 5 · Pauses hidden tab, cleans up pagehide, no 390 px overflow', 'Bước 5 · Dừng khi tab ẩn, dọn ở pagehide và không tràn ở 390 px'),
+        got: UX.t(
+          `hidden pause ${m.pausedOnHidden && m.playStatePaused && m.busyClearedOnHidden ? 'ok' : 'no'}, pagehide clean ${m.pagehideCleaned && m.bfcacheSafe ? 'ok' : 'no'}, overflow 1120/390: ${m.overflow}/${ov390} px`,
+          `ẩn tab dừng ${m.pausedOnHidden && m.playStatePaused && m.busyClearedOnHidden ? 'đạt' : 'chưa'}, dọn pagehide ${m.pagehideCleaned && m.bfcacheSafe ? 'đạt' : 'chưa'}, tràn ngang 1120/390: ${fmt(m.overflow)}/${fmt(ov390)} px`
+        ),
+        need: UX.t('animation-play-state: paused & clears busy on hidden tab, cancels timer on pagehide without detaching visibilitychange, overflow ≤ 1 px at 390 px and 1120 px', 'animation-play-state: paused và tắt data-busy khi tab ẩn, huỷ đồng hồ ở pagehide mà không gỡ visibilitychange, tràn ngang ≤ 1 px ở cả 390 và 1120 px'),
+        fix: UX.t('Add animation-play-state: paused, call cancelBusy() when hidden and on pagehide (keep listeners for bfcache), and check layout at 390 px.', 'Thêm animation-play-state: paused, gọi cancelBusy() khi tab ẩn và ở pagehide (không gỡ bộ nghe để giữ bfcache), rồi kiểm tra bố cục ở 390 px.')
+      }
+    ];
+  }
+
+  let lastMetrics = null;
+
+  function renderGrade(metrics) {
+    lastMetrics = metrics;
+    gradeSummary.hidden = false;
+    if (metrics.error) {
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t('Error running your code: ', 'Lỗi khi chạy mã của bạn: ') + metrics.error;
+      gradeList.innerHTML = '';
+      return;
+    }
+    const items = evaluate(metrics);
+    const passed = items.filter((x) => x.ok).length;
+    gradeSummary.className = passed === items.length ? 'ket' : 'ket hong';
+    gradeSummary.textContent = UX.t(
+      `Passed ${passed} of ${items.length} checks.`,
+      `Đạt ${passed} trên ${items.length} tiêu chí.`
+    );
+    gradeList.innerHTML = '';
+    items.forEach((c) => {
+      const li = document.createElement('li');
+      li.className = 'grade-item' + (c.ok ? '' : ' fail');
+      const status = c.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt');
+      li.innerHTML = `<strong>${status} · ${c.name}</strong>`
+        + `<div>${UX.t('Measured: ', 'Đo được: ')}${c.got}</div>`
+        + `<div>${UX.t('Target: ', 'Cần: ')}${c.need}</div>`
+        + (c.ok ? '' : `<div><em>${UX.t('Where to fix: ', 'Sửa ở đâu: ')}${c.fix}</em></div>`);
+      gradeList.appendChild(li);
+    });
+  }
+
+  function finishIfReady() {
+    if (!pendingMain || pending390 === null) return;
+    clearTimeout(gradeTimeout);
+    const combined = Object.assign({}, pendingMain, { overflow390: pending390 });
+    pendingMain = null;
+    pending390 = null;
+    renderGrade(combined);
+  }
+
+  window.addEventListener('message', (e) => {
+    if (!e.data || e.data.token !== activeToken) return;
+    if (e.source === gradeFrame.contentWindow && e.data.type === 'ttg-8-6-grade') {
+      pendingMain = e.data.data;
+      finishIfReady();
+    } else if (e.source === gradeFrame390.contentWindow && e.data.type === 'ttg-8-6-grade-390') {
+      pending390 = e.data.overflow390;
+      finishIfReady();
+    }
+  });
+
+  function runGrade() {
+    const html = codeIn.value.trim();
+    if (!html) {
+      gradeSummary.hidden = false;
+      gradeSummary.className = 'ket luu-y';
+      gradeSummary.textContent = UX.t('Paste your HTML file above before grading.', 'Hãy dán tệp HTML của bạn vào ô trên trước khi chấm.');
+      return;
+    }
+    activeToken = 'tok-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    pendingMain = null;
+    pending390 = null;
+    clearTimeout(gradeTimeout);
+    gradeSummary.hidden = false;
+    gradeSummary.className = 'ket luu-y';
+    gradeSummary.textContent = UX.t('Running checks in isolated sandbox…', 'Đang chạy kiểm tra trong khung cô lập…');
+    gradeList.innerHTML = '';
+
+    ovUser.srcdoc = html;
+    gradeFrame.srcdoc = injectBeforeEnd(html, buildProbeScript(activeToken));
+    gradeFrame390.srcdoc = injectBeforeEnd(html, buildProbe390Script(activeToken));
+
+    gradeTimeout = setTimeout(() => {
+      activeToken = '';
+      pendingMain = null;
+      pending390 = null;
+      gradeFrame.srcdoc = '';
+      gradeFrame390.srcdoc = '';
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t(
+        'Timed out after 3.5 seconds. Check for an infinite loop or a script error.',
+        'Hết giờ sau 3,5 giây. Kiểm tra xem mã có vòng lặp treo hay lỗi dừng thực thi không.'
+      );
+    }, 3500);
+  }
+
+  async function loadSample(file) {
+    for (const path of ['ttg-8-6-dung-lam-phien/' + file, 'tep/' + file]) {
+      try {
+        const res = await fetch(path);
+        if (res.ok) {
+          codeIn.value = await res.text();
+          runGrade();
+          return;
+        }
+      } catch {}
+    }
+    gradeSummary.hidden = false;
+    gradeSummary.className = 'ket luu-y';
+    gradeSummary.textContent = UX.t(
+      `Open ttg-8-6-dung-lam-phien/${file} in a browser tab and copy its source into the box above.`,
+      `Hãy mở tệp ttg-8-6-dung-lam-phien/${file} rồi sao chép toàn bộ mã dán vào ô trên.`
+    );
+  }
+
+  UX.$('#btn-grade').addEventListener('click', runGrade);
+  UX.$('#btn-paste-good').addEventListener('click', () => loadSample('loi-giai.html'));
+  UX.$('#btn-paste-bad').addEventListener('click', () => loadSample('xau.html'));
+
+  ovRange.addEventListener('input', () => {
+    ovVal.textContent = ovRange.value + '%';
+    ovUser.style.opacity = String(Number(ovRange.value) / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderSim();
+    renderFlaws();
+    if (lastMetrics) renderGrade(lastMetrics);
+  });
+
+  renderSim();
+  renderFlaws();
+})();
+</script>
+</body>
+</html>

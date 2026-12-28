@@ -1,0 +1,608 @@
+<span class="eyebrow">Chương 9 · Bài 9.2</span>
+<h2>Thị sai: gần đi nhanh, xa đi chậm</h2>
+<p class="lead">Cuối bài này, bạn sẽ có trên máy một trang sổ tay rừng thông bốn lớp có chiều sâu thật. Khi bạn cuộn hoặc đưa chuột ngang khung, hàng thông gần lướt nhanh, đồi giữa trôi chậm, còn mặt trời xa hầu như đứng yên.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/mau.html" target="_blank" rel="noopener">trang mẫu Đồi Gió Lặng</a> trước khi đọc tiếp. Đưa chuột chậm qua khung, cuộn xuống dưới rồi ghi ba câu đoán ra giấy để cuối bài so lại:</p>
+<ol>
+  <li>Khi đẩy chuột sát mép và cuộn nhẹ, bạn đoán mỗi lớp giấu sẵn mép dư rộng bao nhiêu ngoài khung để không hở nền: khoảng 10 px, 25 px hay 40 px?</li>
+  <li>So hàng thông sát đáy với mặt trời xa: lớp gần trông nhanh hơn lớp xa khoảng 2 lần, 5 lần hay 10 lần?</li>
+  <li>Quét chuột nhanh rồi dừng tay: cảnh đứng khựng ngay, lướt êm khoảng nửa giây, hay trôi hơn hai giây?</li>
+</ol>
+
+<h3>Mổ khung cảnh thành các lớp</h3>
+<p>Một bức tranh phẳng không tự tạo chiều sâu. Ta tách cảnh thành năm tầng độc lập từ xa tới gần:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp trời</span><span class="lz-t">nền xa nhất</span><span class="lz-d">Giữ nền trời, mặt trời hoặc mặt trăng và hai dải mây.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp núi xa</span><span class="lz-t">hậu cảnh</span><span class="lz-d">Hai dãy núi xanh khói tạo đường chân trời mềm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Khối tiêu đề</span><span class="lz-t">chữ trong cảnh</span><span class="lz-d">Đặt tên địa danh ở góc trời thoáng, rõ trên cả hai nền.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp đồi giữa</span><span class="lz-t">trung cảnh</span><span class="lz-d">Sườn đồi phủ thông cùng căn nhà gỗ có ô cửa sáng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp thông gần</span><span class="lz-t">tiền cảnh</span><span class="lz-d">Rặng thông sẫm ôm cạnh dưới, kèm thanh nút tắt mở chuyển động.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã có sẵn màu sáng tối, phông hệ thống, bốn hình SVG và ba ghi chú bên dưới; phần bạn tự gõ bắt đầu dưới <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Xếp bốn lớp vào khung có mép dư</h3>
+<p>Để các lớp trượt mà không hở viền trắng, ta chồng chúng trong một khung cắt gọn và kéo thừa bốn cạnh. Giống hộp đèn giấy cắt nhiều tầng kính, mỗi tờ tranh rộng hơn khung gỗ một dải lề ẩn nên trượt ngang không lộ vách sau. Xong bước này, bốn mảng rời nhập thành một bức phong cảnh gọn trong khung bo góc.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-1.webp" width="1040" height="680" loading="lazy" alt="Bốn lớp núi rừng đã chồng gọn vào một khung bo góc nhưng dòng tiêu đề vẫn bị lớp trời che khuất"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.stage</code>, đặt <code>position</code> làm gốc toạ độ và <code>overflow</code> cắt phần tranh thừa. Trên <code>.layer</code>, đặt <code>position</code> để chồng khít các lớp, rồi dùng <code>inset</code> âm kèm <code>width</code> và <code>height</code> bù hai cạnh đối diện (xem lại <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">bài 12.1 khoá Nền tảng web</a> nếu cần).</p>
+<pre><code>/* Step 1: Stack layers in a clipped stage with hidden bleed */
+.stage {
+  position: ___;
+  height: clamp(340px, 56vw, 460px);
+  border-radius: 16px;
+  overflow: ___;
+  border: 1px solid var(--line);
+}
+
+.layer {
+  position: ___;
+  inset: ___;
+  width: calc(100% + ___);
+  height: calc(100% + ___);
+  pointer-events: none;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>clamp(340px, 56vw, 460px)</code> giữ chiều cao trong hai ngưỡng, còn <code>pointer-events: none</code> cho chuột xuyên qua hình xuống khung cha.</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn mảng xếp dọc gom thành một khung phong cảnh chồng khít, còn tiêu đề tạm bị lớp trời che.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu lớp gần nhất dịch hơn ba mươi điểm ảnh về một phía, mỗi cạnh cần kéo thừa bao nhiêu và bề rộng phải cộng mấy lần dải lề đó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khung cha làm mốc toạ độ và cắt phần tràn. Lớp con bám theo khung cha rồi lùi âm đều bốn cạnh, nên rộng và cao cộng gấp đôi khoảng lùi đó.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>position: relative</code>, <code>overflow: hidden</code>, <code>position: absolute</code>, <code>inset: -40px</code> và <code>calc(100% + 80px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>    /* Step 1: Stack layers in a clipped stage with hidden bleed */
+    .stage {
+      position: relative;
+      height: clamp(340px, 56vw, 460px);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .layer {
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      pointer-events: none;
+    }</code></pre><p>Mép dư 40 px mỗi bên lớn hơn mức dịch cực đại 34 px nên viền khung không bao giờ rách.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá <code>overflow: hidden</code> trên <code>.stage</code> rồi tải lại. Bốn lớp sẽ tràn khỏi khung đúng 40 px về mọi phía. Xem xong đặt lại.</p>
+
+<h3>Bước 2: Gắn tốc độ xa gần và đưa chữ vào đúng tầng</h3>
+<p>Ngồi trên tàu nhìn qua cửa sổ, núi xa hầu như đứng yên còn cây ven đường vụt qua rất nhanh. Sự chênh tốc độ đó gọi là thị sai (tiếng Anh là parallax). Xong bước này, từng lớp mang hệ số <code>--depth</code> riêng, tiêu đề nổi rõ trên góc trời thoáng, và mọi lớp chạy chung một công thức dịch trên GPU.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-2.webp" width="1040" height="680" loading="lazy" alt="Tiêu đề Đồi Gió Lặng hiện rõ ở góc trên bên trái nền trời, nằm trước núi xa và sau hàng thông tiền cảnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn gán <code>--depth</code> tăng dần cho lớp trời, tiêu đề và thông gần. Ở khối chung, báo trước thuộc tính động ở <code>will-change</code> rồi viết hàm dịch ba chiều trong <code>transform</code> kèm biên độ ngang dấu âm để khi đầu nghiêng phải thì vật gần trôi trái.</p>
+<pre><code>/* Step 2: Depth speeds, layer order, and GPU-only transform */
+.layer-sky  { --depth: ___; z-index: 1; }
+.layer-far  { --depth: 0.24; z-index: 2; }
+.scene-caption {
+  --depth: ___;
+  position: absolute;
+  left: clamp(20px, 4vw, 44px);
+  top: clamp(22px, 4vw, 40px);
+  z-index: 3;
+  max-width: 28ch;
+}
+.layer-mid  { --depth: 0.50; z-index: 4; }
+.layer-near { --depth: ___; z-index: 5; }
+
+.layer,
+.scene-caption {
+  will-change: ___;
+  transform: ___(
+    calc(var(--px, 0) * var(--depth) * ___),
+    calc((var(--py, 0) * -12px + var(--sy, 0) * -28px) * var(--depth)),
+    0
+  );
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.3 và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>:</strong> đơn vị <code>ch</code> đo theo bề rộng số 0, còn <code>will-change: transform</code> nhắc trình duyệt tách sẵn lớp đồ hoạ.</p></div>
+<p><strong>Đúng rồi khi:</strong> tiêu đề "Đồi Gió Lặng" hiện rõ ở góc trên trái nền trời, còn cảnh vẫn đứng yên vì các biến bằng 0.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu núi xa hơn không phẩy hai và đồi giữa bằng một nửa, lớp trời nhỏ cỡ nào và lớp gần sát một bao nhiêu? Nghiêng đầu sang phải thì vật gần trôi về đâu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn số dưới một phần mười cho trời, giữa núi xa và đồi giữa cho tiêu đề, và gần một cho thông gần. Dùng hàm dịch ba chiều, báo tên thuộc tính ở <code>will-change</code> và giữ biên độ ngang âm vừa tay.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>0.08</code> cho trời, <code>0.36</code> cho tiêu đề, <code>0.85</code> cho thông gần; dùng <code>will-change: transform</code>, <code>translate3d</code> và <code>-24px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>    /* Step 2: Depth speeds, layer order, and GPU-only transform */
+    .layer-sky  { --depth: 0.08; z-index: 1; }
+    .layer-far  { --depth: 0.24; z-index: 2; }
+    .scene-caption {
+      --depth: 0.36;
+      position: absolute;
+      left: clamp(20px, 4vw, 44px);
+      top: clamp(22px, 4vw, 40px);
+      z-index: 3;
+      max-width: 28ch;
+    }
+    .layer-mid  { --depth: 0.50; z-index: 4; }
+    .layer-near { --depth: 0.85; z-index: 5; }
+
+    .layer,
+    .scene-caption {
+      will-change: transform;
+      transform: translate3d(
+        calc(var(--px, 0) * var(--depth) * -24px),
+        calc((var(--py, 0) * -12px + var(--sy, 0) * -28px) * var(--depth)),
+        0
+      );
+    }</code></pre><p>Đặt phép nhân trong CSS giúp JavaScript chỉ đổi ba biến trên một thẻ cha thay vì sửa từng lớp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>z-index</code> của <code>.scene-caption</code> thành <code>0</code> rồi tải lại. Tiêu đề chìm sau lớp trời và biến mất ngay. Xem xong trả về <code>3</code>.</p>
+
+<h3>Bước 3: Cho cảnh trượt theo nhịp cuộn trang</h3>
+<p>Giờ ta nối <code>--sy</code> với thanh cuộn. Hãy nghĩ tới cần gạt sân khấu có vạch 0 ở giữa và chốt ở -1 với 1: dù màn hình cao hay thấp, ta luôn đổi vị trí khung về đúng đoạn đó rồi mới đưa vào CSS. Xong bước này, vừa mở trang là thông gần hạ nhẹ khoảng 5 px và khi cuộn xuống thì lớp gần chạy lên nhanh hơn lớp xa.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-3.webp" width="1040" height="680" loading="lazy" alt="Khi đã nối nhịp cuộn, hàng thông tiền cảnh hạ nhẹ vài điểm ảnh so với dãy núi xa mở rộng góc nhìn căn nhà gỗ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Dán mã này dưới <code>// Your script starts here</code>. Trong <code>paint</code>, ghi biến CSS theo chiều cuộn; trong <code>readScroll</code>, đo khung bao trên màn hình rồi chia cạnh trên cho chiều cao. Ở sự kiện <code>scroll</code>, bật tuỳ chọn không chặn cuộn (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">bài 4.5 khoá Nền tảng web</a> nếu cần).</p>
+<pre><code>/* Step 3: Drive vertical parallax from scroll */
+const stage = document.getElementById('stage');
+const clamp = (v, min, max) =&gt; Math.min(max, Math.max(min, v));
+const state = { px: 0, py: 0, sy: 0, tx: 0, ty: 0, tsy: 0 };
+
+function paint() {
+  stage.style.setProperty('--px', state.px.toFixed(4));
+  stage.style.setProperty('--py', state.py.toFixed(4));
+  stage.style.setProperty('___', state.sy.toFixed(4));
+}
+
+let schedule = () =&gt; {
+  state.sy = state.tsy;
+  paint();
+};
+
+function readScroll() {
+  const r = stage.___();
+  state.tsy = clamp(___, -1, 1);
+  schedule();
+}
+
+window.addEventListener('scroll', readScroll, { ___: true });
+window.addEventListener('resize', readScroll, { passive: true });
+readScroll();</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.6:</strong> <code>{ passive: true }</code> báo trình duyệt rằng hàm cuộn không gọi <code>preventDefault()</code>, giúp cuộn không bị trễ.</p></div>
+<p><strong>Đúng rồi khi:</strong> cuộn xuống phần ghi chú và thấy hàng thông sát đáy chạy lên nhanh hơn đồi có căn nhà gỗ, còn mặt trời hầu như đứng yên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi cuộn xuống dưới, <code>r.top</code> giảm về số âm hay tăng lên? Vậy muốn tiến độ tăng về phía dương, tỉ số <code>r.top</code> chia <code>r.height</code> cần mang dấu gì?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tên biến đầu khớp biến cuộn ở Bước 2. Gọi hàm DOM đo khung bao trả về <code>top</code> và <code>height</code>, đổi dấu tỉ số đó, rồi bật cờ không chặn cuộn cho sự kiện.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>'--sy'</code>, <code>getBoundingClientRect</code>, <code>-r.top / r.height</code> và <code>passive</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>    /* Step 3: Drive vertical parallax from scroll */
+    const stage = document.getElementById('stage');
+    const clamp = (v, min, max) =&gt; Math.min(max, Math.max(min, v));
+    const state = { px: 0, py: 0, sy: 0, tx: 0, ty: 0, tsy: 0 };
+
+    function paint() {
+      stage.style.setProperty('--px', state.px.toFixed(4));
+      stage.style.setProperty('--py', state.py.toFixed(4));
+      stage.style.setProperty('--sy', state.sy.toFixed(4));
+    }
+
+    let schedule = () =&gt; {
+      state.sy = state.tsy;
+      paint();
+    };
+
+    function readScroll() {
+      const r = stage.getBoundingClientRect();
+      state.tsy = clamp(-r.top / r.height, -1, 1);
+      schedule();
+    }
+
+    window.addEventListener('scroll', readScroll, { passive: true });
+    window.addEventListener('resize', readScroll, { passive: true });
+    readScroll();</code></pre><p>Hàm <code>clamp</code> giữ tiến độ trong đoạn -1 tới 1 nên các lớp không vượt quá mép dư 40 px.</p></details>
+
+<h3>Bước 4: Đưa con trỏ vào và làm mượt nhịp đi</h3>
+<p>Gán thẳng toạ độ chuột vào CSS sẽ làm khu rừng giật theo từng cú rung tay. Ta dùng nội suy tuyến tính theo khung hình (gọi gọn là lerp): giống sợi dây thun mềm nối bức tranh với ngón tay, mỗi khung hình tranh tiến thêm một phần nhỏ quãng đường còn lại rồi chậm dần khi tới đích. Xong bước này, cảnh mở ở góc hơi nghiêng và lướt êm theo con trỏ.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-4.webp" width="1040" height="680" loading="lazy" alt="Khung cảnh mở ra ở góc nhìn hơi nghiêng, hàng thông tiền cảnh lệch sang trái rõ rệt so với căn nhà gỗ và mặt trời"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Nối mã này dưới Bước 3. Chọn hệ số nhỏ dưới 0,15 cho <code>ease</code>, tính hiệu đích trừ hiện tại trong <code>tick</code>, rồi hẹn khung tiếp bằng hàm đồng hồ của trình duyệt (xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>). Trong <code>onPointerMove</code>, đổi tỉ lệ ngang từ 0..1 sang -1..1 quanh tâm khung.</p>
+<pre><code>/* Step 4: Follow pointer with smooth easing */
+const ease = ___;
+let rafId = 0;
+
+function tick() {
+  rafId = 0;
+  state.px += (___) * ease;
+  state.py += (state.ty - state.py) * ease;
+  state.sy += (state.tsy - state.sy) * ease;
+  paint();
+  const gap = Math.abs(state.tx - state.px) + Math.abs(state.ty - state.py) + Math.abs(state.tsy - state.sy);
+  if (gap &gt; 0.001) rafId = ___(tick);
+}
+
+schedule = () =&gt; {
+  if (!rafId) rafId = requestAnimationFrame(tick);
+};
+
+function onPointerMove(e) {
+  const r = stage.getBoundingClientRect();
+  state.tx = clamp(___, -1, 1);
+  state.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+  schedule();
+}
+
+function onPointerLeave() {
+  state.tx = 0;
+  state.ty = 0;
+  schedule();
+}
+
+stage.addEventListener('pointermove', onPointerMove);
+stage.addEventListener('pointerleave', onPointerLeave);
+state.px = state.tx = 0.65;
+state.py = state.ty = -0.35;
+paint();</code></pre>
+<p><strong>Đúng rồi khi:</strong> tải lại thấy thông gần dịch trái khoảng 13 px so với Bước 3; rê chuột ngang khung rồi đưa ra ngoài thì các lớp trôi êm về tâm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để đổi số trong đoạn 0 tới 1 sang đoạn đối xứng -1 tới 1, bạn nhân lên mấy lần rồi trừ mấy? Và mỗi khung ta lấy đích trừ hiện tại hay ngược lại?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn hệ số làm mượt nhỏ dưới một phần mười, áp dụng cùng công thức nội suy và chuẩn hoá như trục dọc, rồi hẹn khung kế tiếp bằng hàm đồng hồ trình duyệt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>ease = 0.08</code>, điền <code>state.tx - state.px</code>, gọi <code>requestAnimationFrame(tick)</code> và tính <code>((e.clientX - r.left) / r.width) * 2 - 1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>    /* Step 4: Follow pointer with smooth easing */
+    const ease = 0.08;
+    let rafId = 0;
+
+    function tick() {
+      rafId = 0;
+      state.px += (state.tx - state.px) * ease;
+      state.py += (state.ty - state.py) * ease;
+      state.sy += (state.tsy - state.sy) * ease;
+      paint();
+      const gap = Math.abs(state.tx - state.px) + Math.abs(state.ty - state.py) + Math.abs(state.tsy - state.sy);
+      if (gap &gt; 0.001) rafId = requestAnimationFrame(tick);
+    }
+
+    schedule = () =&gt; {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    function onPointerMove(e) {
+      const r = stage.getBoundingClientRect();
+      state.tx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+      state.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+      schedule();
+    }
+
+    function onPointerLeave() {
+      state.tx = 0;
+      state.ty = 0;
+      schedule();
+    }
+
+    stage.addEventListener('pointermove', onPointerMove);
+    stage.addEventListener('pointerleave', onPointerLeave);
+    state.px = state.tx = 0.65;
+    state.py = state.ty = -0.35;
+    paint();</code></pre><p>Vòng lặp tự ngủ khi <code>gap &lt;= 0.001</code>, không tốn thêm CPU lúc cảnh đứng yên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>ease</code> thành <code>1</code> rồi di chuột nhanh qua khung. Cảnh giật bám cứng theo tay chuột. Xem xong trả lại <code>0.08</code>.</p>
+
+<h3>Bước 5: Nhẹ tay để không chóng mặt, dừng khi ẩn tab và dọn dẹp</h3>
+<p>Lớp nền trôi lệch nhịp cuộn dễ gây chóng mặt như đọc chữ trên xe khách. Hiệu ứng thị sai tử tế luôn mang ba dây an toàn: tự dừng theo cài đặt máy, có nút tắt dưới khung và ngắt vòng lặp khi ẩn tab hay rời trang.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-5.webp" width="1040" height="680" loading="lazy" alt="Thanh điều khiển xuất hiện dưới khung cảnh với nút Chạy lại nhịp thử, nút Giảm chuyển động và dòng trạng thái"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán đoạn HTML thanh nút thay cho <code>&lt;!-- Step 5 controls go here --&gt;</code> ngay dưới <code>&lt;/section&gt;</code>:</p>
+<pre class="cho-san"><code>&lt;div class="motion-bar"&gt;
+  &lt;button id="replay" type="button"&gt;Chạy lại nhịp thử&lt;/button&gt;
+  &lt;button id="toggle-motion" type="button" aria-pressed="false"&gt;Giảm chuyển động&lt;/button&gt;
+  &lt;span id="motion-note" class="motion-note" aria-live="polite"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<p>Sau đó bạn thêm CSS khoá <code>transform</code> trong truy vấn giảm chuyển động. Trong JavaScript, kiểm thuộc tính tab ẩn ở <code>schedule</code>, gọi hàm huỷ khung hình ở <code>stopLoops</code>, và gắn hai sự kiện đổi tab cùng rời trang để dọn sạch bộ nghe.</p>
+<pre><code>/* Step 5: Motion bar and reduced-motion freeze */
+.motion-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.motion-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+[data-reduced="true"] .layer,
+[data-reduced="true"] .scene-caption {
+  transform: none;
+}
+
+@media (___: reduce) {
+  .layer,
+  .scene-caption {
+    transform: none;
+  }
+}</code></pre>
+<pre><code>/* Step 5: Respect reduced motion, pause when hidden, replay and clean up */
+const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+const replayBtn = document.getElementById('replay');
+const toggleBtn = document.getElementById('toggle-motion');
+const note = document.getElementById('motion-note');
+let reduced = mq.matches;
+let replayId = 0;
+
+const baseSchedule = schedule;
+schedule = () =&gt; {
+  if (!reduced &amp;&amp; !___) baseSchedule();
+};
+
+function stopLoops() {
+  ___(rafId);
+  cancelAnimationFrame(replayId);
+  rafId = 0;
+  replayId = 0;
+}
+
+function applyReduced(on) {
+  reduced = on;
+  stage.dataset.reduced = String(on);
+  toggleBtn.setAttribute('aria-pressed', String(on));
+  toggleBtn.textContent = on ? 'Bật lại chuyển động' : 'Giảm chuyển động';
+  note.textContent = on ? 'Đang đứng yên để đỡ mỏi mắt.' : 'Di chuột hoặc cuộn nhẹ để ngắm khung cảnh.';
+  if (on) {
+    stopLoops();
+    state.px = state.py = state.sy = state.tx = state.ty = state.tsy = 0;
+    paint();
+  } else {
+    readScroll();
+    state.tx = 0.65;
+    state.ty = -0.35;
+    schedule();
+  }
+}
+
+function runReplay() {
+  if (reduced) return;
+  cancelAnimationFrame(replayId);
+  const t0 = performance.now();
+  const step = (now) =&gt; {
+    const p = clamp((now - t0) / 1600, 0, 1);
+    state.tx = Math.sin(p * Math.PI * 1.5 - Math.PI * 0.5) * 0.72;
+    state.ty = -0.35 * p;
+    schedule();
+    if (p &lt; 1 &amp;&amp; !document.hidden &amp;&amp; !reduced) {
+      replayId = requestAnimationFrame(step);
+    } else {
+      replayId = 0;
+      state.tx = 0.65;
+      state.ty = -0.35;
+      schedule();
+    }
+  };
+  replayId = requestAnimationFrame(step);
+}
+
+function onVis() {
+  if (document.hidden) stopLoops();
+  else schedule();
+}
+
+function onMq(e) {
+  applyReduced(e.matches);
+}
+
+function cleanup(event) {
+  stopLoops();
+  if (event.persisted) return; // the Back button may bring this page back as it was
+  window.removeEventListener('scroll', readScroll);
+  window.removeEventListener('resize', readScroll);
+  stage.removeEventListener('pointermove', onPointerMove);
+  stage.removeEventListener('pointerleave', onPointerLeave);
+  document.removeEventListener('visibilitychange', onVis);
+  mq.removeEventListener('change', onMq);
+}
+
+replayBtn.addEventListener('click', runReplay);
+toggleBtn.addEventListener('click', () =&gt; applyReduced(!reduced));
+document.addEventListener('___', onVis);
+mq.addEventListener('change', onMq);
+window.addEventListener('___', cleanup);
+applyReduced(mq.matches);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a> và Bài 7.7:</strong> <code>window.matchMedia</code> đọc cài đặt hệ điều hành từ JavaScript, còn gỡ bộ nghe khi rời trang giúp trả bộ nhớ.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh nút hiện dưới khung, bấm "Chạy lại nhịp thử" thấy cảnh quét êm rồi dừng, còn "Giảm chuyển động" khoá bốn lớp đứng im.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi người xem đổi tab, vòng lặp chạy ngầm có ích gì không? Thuộc tính nào trên <code>document</code> và sự kiện nào giúp ngắt ngay?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Truy vấn CSS trùng tính năng giảm chuyển động của hệ thống; trong script, dùng thuộc tính báo tab ẩn, huỷ khung đang chờ, rồi lắng nghe sự kiện khi tab đổi hiển thị hoặc trang sắp ẩn đi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>prefers-reduced-motion</code>, <code>document.hidden</code>, <code>cancelAnimationFrame</code>, <code>'visibilitychange'</code> và <code>'pagehide'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>    &lt;div class="motion-bar"&gt;
+      &lt;button id="replay" type="button"&gt;Chạy lại nhịp thử&lt;/button&gt;
+      &lt;button id="toggle-motion" type="button" aria-pressed="false"&gt;Giảm chuyển động&lt;/button&gt;
+      &lt;span id="motion-note" class="motion-note" aria-live="polite"&gt;&lt;/span&gt;
+    &lt;/div&gt;</code></pre><pre><code>    /* Step 5: Motion bar and reduced-motion freeze */
+    .motion-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 14px;
+    }
+
+    .motion-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    [data-reduced="true"] .layer,
+    [data-reduced="true"] .scene-caption {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .layer,
+      .scene-caption {
+        transform: none;
+      }
+    }</code></pre><pre><code>    /* Step 5: Respect reduced motion, pause when hidden, replay and clean up */
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const replayBtn = document.getElementById('replay');
+    const toggleBtn = document.getElementById('toggle-motion');
+    const note = document.getElementById('motion-note');
+    let reduced = mq.matches;
+    let replayId = 0;
+
+    const baseSchedule = schedule;
+    schedule = () =&gt; {
+      if (!reduced &amp;&amp; !document.hidden) baseSchedule();
+    };
+
+    function stopLoops() {
+      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(replayId);
+      rafId = 0;
+      replayId = 0;
+    }
+
+    function applyReduced(on) {
+      reduced = on;
+      stage.dataset.reduced = String(on);
+      toggleBtn.setAttribute('aria-pressed', String(on));
+      toggleBtn.textContent = on ? 'Bật lại chuyển động' : 'Giảm chuyển động';
+      note.textContent = on ? 'Đang đứng yên để đỡ mỏi mắt.' : 'Di chuột hoặc cuộn nhẹ để ngắm khung cảnh.';
+      if (on) {
+        stopLoops();
+        state.px = state.py = state.sy = state.tx = state.ty = state.tsy = 0;
+        paint();
+      } else {
+        readScroll();
+        state.tx = 0.65;
+        state.ty = -0.35;
+        schedule();
+      }
+    }
+
+    function runReplay() {
+      if (reduced) return;
+      cancelAnimationFrame(replayId);
+      const t0 = performance.now();
+      const step = (now) =&gt; {
+        const p = clamp((now - t0) / 1600, 0, 1);
+        state.tx = Math.sin(p * Math.PI * 1.5 - Math.PI * 0.5) * 0.72;
+        state.ty = -0.35 * p;
+        schedule();
+        if (p &lt; 1 &amp;&amp; !document.hidden &amp;&amp; !reduced) {
+          replayId = requestAnimationFrame(step);
+        } else {
+          replayId = 0;
+          state.tx = 0.65;
+          state.ty = -0.35;
+          schedule();
+        }
+      };
+      replayId = requestAnimationFrame(step);
+    }
+
+    function onVis() {
+      if (document.hidden) stopLoops();
+      else schedule();
+    }
+
+    function onMq(e) {
+      applyReduced(e.matches);
+    }
+
+    function cleanup(event) {
+      stopLoops();
+      if (event.persisted) return; // the Back button may bring this page back as it was
+      window.removeEventListener('scroll', readScroll);
+      window.removeEventListener('resize', readScroll);
+      stage.removeEventListener('pointermove', onPointerMove);
+      stage.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVis);
+      mq.removeEventListener('change', onMq);
+    }
+
+    replayBtn.addEventListener('click', runReplay);
+    toggleBtn.addEventListener('click', () =&gt; applyReduced(!reduced));
+    document.addEventListener('visibilitychange', onVis);
+    mq.addEventListener('change', onMq);
+    window.addEventListener('pagehide', cleanup);
+    applyReduced(mq.matches);</code></pre><p>CSS khoá khung đầu, còn script dừng vòng lặp để tiết kiệm pin.</p></details>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-9-2-thi-sai.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng &amp; tự chấm Bài 9.2</a></span>
+    <span class="lc-sub">Kéo thử biên độ, mép dư và độ sâu để xem khi nào khung hở cạnh.</span>
+  </span>
+</div>
+<p>So ba câu đoán đầu bài với số đo thật: mép dư 40 px (dư an toàn 6 px so với mức dịch cực đại 34 px); thông gần chạy nhanh gấp 10,63 lần nền trời; với <code>ease</code> bằng 0,08, cảnh đuổi kịp 95% trong khoảng 0,6 giây.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mép dư</td><td><code>inset: -40px</code></td><td>Vượt mức dịch cực đại 34 px nên không hở mép.</td></tr>
+    <tr><td>Thang <code>--depth</code></td><td>0,08 · 0,24 · 0,36 · 0,50 · 0,85</td><td>Tăng đều từ xa tới gần giúp năm tầng tách lớp rõ.</td></tr>
+    <tr><td>Biên độ dịch</td><td>-24 px (X), -12 px (Y chuột), -28 px (Y cuộn)</td><td>Theo kinh nghiệm, giữ dịch dưới 35 px êm mắt và đỡ say.</td></tr>
+    <tr><td>Độ mượt <code>ease</code></td><td>0,08 mỗi khung</td><td>Xoá rung chuột mà vẫn dừng gọn trong khoảng 0,6 giây.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Lớp trời và mặt trời: độ sâu 0,08, dịch ngang tối đa 1,9 px, dịch dọc theo cuộn 2,2 px, tổng dọc cực đại 3,2 px.
+Lớp núi xa: độ sâu 0,24, dịch ngang tối đa 5,8 px, dịch dọc theo cuộn 6,7 px, tổng dọc cực đại 9,6 px.
+Khối tiêu đề trong cảnh: độ sâu 0,36, dịch ngang tối đa 8,6 px, dịch dọc theo cuộn 10,1 px, tổng dọc cực đại 14,4 px.
+Lớp đồi giữa và căn nhà gỗ: độ sâu 0,50, dịch ngang tối đa 12,0 px, dịch dọc theo cuộn 14,0 px, tổng dọc cực đại 20,0 px.
+Lớp thông tiền cảnh: độ sâu 0,85, dịch ngang tối đa 20,4 px, dịch dọc theo cuộn 23,8 px, tổng dọc cực đại 34,0 px.
+Tỉ lệ tốc độ giữa lớp gần nhất và lớp xa nhất: 10,63 lần.
+Mép dư mỗi cạnh là 40 px, lớn hơn mức dịch dọc cực đại 34,0 px nên còn dư an toàn 6,0 px.
+Với hệ số làm mượt 0,08 ở 60 khung mỗi giây, cảnh đuổi kịp 95% quãng đường sau 36 khung (khoảng 0,60 giây).
+Tương phản tiêu đề nền sáng đạt 12,10 lần, chữ phụ đạt 7,27 lần; nền tối lần lượt là 15,63 và 9,17 lần (đều vượt chuẩn AA).
+Riêng hộp tiêu đề ở bản xấu chỉ đạt tương phản 1,91 lần, thấp hơn nhiều so với ngưỡng đọc rõ.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dịch bằng <code>top</code> và <code>left</code> thay cho <code>transform</code>.</strong> Cuộn nhanh trên máy yếu sẽ giật vì trình duyệt phải tính lại bố cục. Hãy giữ cố định <code>inset</code> và chỉ động <code>translate3d</code> (xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>; ghép ảnh Blender ở Bài 9.5).</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: kéo biên độ quá tay hoặc quên mép dư.</strong> Dịch 80 hay 100 px vừa làm chóng mặt vừa hở viền. Luôn giữ tổng biên độ nhân độ sâu lớn nhất nhỏ hơn <code>inset</code> âm.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc mục 2 trang mô phỏng) và tìm 7 lỗi trong 5 phút.</p>
+<details><summary>Mở sau khi tự tìm: đáp án 7 lỗi</summary>
+<ol>
+  <li><strong>Lỗi 1:</strong> <code>inset: 0</code> làm hở nền trống ở mép khi dịch.</li>
+  <li><strong>Lỗi 2:</strong> lớp trời mang độ sâu 0,92, chạy nhanh hơn thông gần.</li>
+  <li><strong>Lỗi 3:</strong> biên độ 110 px ngang và 90 px cuộn làm cảnh lắc chóng mặt.</li>
+  <li><strong>Lỗi 4:</strong> đổi <code>left</code> và <code>top</code> thay cho <code>transform</code> gây giật.</li>
+  <li><strong>Lỗi 5:</strong> hộp tiêu đề tương phản 1,91 lần và độ sâu 1,35 vượt tiền cảnh.</li>
+  <li><strong>Lỗi 6:</strong> thông gần độ sâu 0,10 và nhảy thẳng không làm mượt.</li>
+  <li><strong>Lỗi 7:</strong> bỏ qua <code>prefers-reduced-motion</code> và thiếu nút dừng.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán mã vào mục 3 <a href="/tai-lieu/ttg/ttg-9-2-thi-sai.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để chấm 7 tiêu chí trong hộp cát và chồng hình lên mẫu. Sửa xong rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI)</strong></p>
+<p>Đổi Đồi Gió Lặng thành cảnh riêng như vịnh hoàng hôn hay phố sau mưa với ít nhất ba quyết định mới: màu sáng tối, hình SVG cùng tiêu đề, và tốc độ cộng biên độ.</p>
+<p>Để đạt 7/7 trên máy chấm, giữ nguyên <code>#stage</code>, <code>.layer</code>, <code>.layer-sky</code>, <code>.layer-far</code>, <code>.layer-mid</code>, <code>.layer-near</code>, <code>.scene-caption</code>, <code>#replay</code>, <code>#toggle-motion</code>. Bạn tự chọn mép dư 24–56 px (lớn hơn dịch cực đại), bốn mức <code>--depth</code> tăng dần (trời 0,04–0,20, gần 0,65–0,95, tiêu đề nhỏ hơn gần), biên độ ngang 16–32 px, cuộn 20–36 px, <code>ease</code> 0,06–0,20 và giữ đủ giảm chuyển động. Màu sắc, chủ đề và chữ hoàn toàn tự do.</p>
+<p><strong>Đạt khi:</strong> đạt 7/7 trên máy chấm, gọn đẹp ở 390 px và 1280 px trên hai nền, có nhật ký ba dòng.</p>
+</div>
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> ba quyết định bạn đổi so với mẫu.</li>
+  <li><strong>Vì sao:</strong> cảm giác muốn tạo và cách giữ an toàn mép.</li>
+  <li><strong>Bỏ gì:</strong> một ý định đã thử nhưng bỏ đi.</li>
+</ol>
+<p>Ví dụ ba dòng:</p>
+<ol>
+  <li>Mình đổi sang vịnh hoàng hôn tông cam đất, hạ biên độ ngang còn 18 px và tăng <code>ease</code> lên 0,12.</li>
+  <li>Theo mắt mình, mặt nước phẳng hợp nhịp trôi khẽ; mép dư 32 px vẫn an toàn và chữ trên trời sẫm rõ nét.</li>
+  <li>Mình từng thêm đàn chim ở độ sâu 1,1 nhưng thấy che tiêu đề nên bỏ hẳn.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn làm thị sai thế nào để mượt trên máy yếu mà không chóng mặt?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Hai rủi ro chính là cuộn giật và mỏi mắt. Thay vì đổi <code>top</code> hay <code>left</code> từng lớp, script chỉ ghi ba biến CSS lên khung cha, còn mỗi lớp tự tính <code>translate3d</code> theo <code>--depth</code> trên GPU. Mình đánh đổi hiệu ứng mạnh để giữ dịch dưới 35 px với mép dư 40 px; theo mắt mình cảnh êm hơn hẳn, vòng lặp tự ngủ khi dừng, ngắt lúc ẩn tab và khoá cứng theo <code>prefers-reduced-motion</code>."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "To avoid jank and dizziness, my script updates three CSS variables on the stage while each layer runs GPU-only <code>translate3d</code> from its <code>--depth</code>. I cap travel under 35 px with a 40 px bleed, sleep the loop at rest, pause on hidden tabs, and freeze under <code>prefers-reduced-motion</code>."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">parallax</span><span class="v">thị sai: lớp gần đi nhanh hơn lớp xa tạo chiều sâu.</span></div>
+  <div class="kv"><span class="k">bleed</span><span class="v">mép dư: phần tranh giấu ngoài khung cắt để không hở viền.</span></div>
+  <div class="kv"><span class="k">depth factor</span><span class="v">hệ số độ sâu: số nhân tốc độ riêng cho từng lớp.</span></div>
+  <div class="kv"><span class="k">lerp</span><span class="v">nội suy tuyến tính: tiến phần nhỏ mỗi khung để làm mượt.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">tuỳ chọn hệ thống yêu cầu giảm bớt chuyển động.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chồng các lớp trong khung <code>overflow: hidden</code> với mép dư lớn hơn mức dịch cực đại.</li>
+  <li>Tăng dần <code>--depth</code> từ xa tới gần và chỉ động <code>translate3d</code>.</li>
+  <li>Chuẩn hoá cuộn, con trỏ về -1..1 và làm mượt bằng <code>requestAnimationFrame</code> tự ngủ.</li>
+  <li>Giữ biên độ nhẹ, tôn trọng <code>prefers-reduced-motion</code>, dừng khi ẩn tab và dọn bộ nghe.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/transform" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): CSS transform</span><span class="lc-sub">Tài liệu chính thức về translate3d và hệ toạ độ biến đổi.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): prefers-reduced-motion</span><span class="lc-sub">Cách đọc và tôn trọng tuỳ chọn giảm chuyển động.</span></span>
+</a>

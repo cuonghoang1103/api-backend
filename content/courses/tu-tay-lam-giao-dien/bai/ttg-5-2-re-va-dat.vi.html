@@ -1,504 +1,375 @@
 <span class="eyebrow">Chương 5 · Bài 5.2</span>
 <h2>Thuộc tính rẻ và đắt: vì sao nên động transform và opacity</h2>
-<p class="lead">Học xong bài này, bạn nhìn vào bất kỳ <code>transition</code> nào cũng biết nó chạm Layout, Paint hay chỉ Composite. Bạn cũng biết viết lại các hiệu ứng đắt (<code>left</code>, <code>height</code>, <code>box-shadow</code>, <code>backdrop-filter</code>) cho mượt, kiểm soát VRAM (bộ nhớ GPU) khi dùng <code>will-change</code> và dùng <code>contain</code>, <code>content-visibility</code> cho trang dài.</p>
+<p class="lead">Học xong bài này, bạn tự tay sửa một trang có thanh bên, thanh tiến trình, khung mở chữ và thẻ nổi bóng sang <code>transform</code> và <code>opacity</code> mà nhìn vẫn y như cũ, kèm <code>will-change</code> dùng đúng lúc rồi gỡ.</p>
 
-<h3>Giao diện trông mượt cho tới khi mở trên máy yếu</h3>
-<p>Hình dung một trang quản trị bạn vừa dựng. Thanh bên 280 px trượt từ <code>left: -280px</code> về <code>0</code>. Bộ lọc nở từ <code>height: 0</code> lên <code>240px</code>. Bên dưới là 60 thẻ làm đậm <code>box-shadow</code> khi hover, còn thanh dính đầu trang dùng <code>backdrop-filter: blur(16px)</code>. Trên laptop mạnh mọi thứ chạy êm, nhưng sang điện thoại tầm trung hay máy không có GPU là bạn bấm đâu cũng thấy sượng.</p>
-<p>Theo <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">WF 15.1</a>, mỗi khung có ngân sách 16,7 ms ở màn hình 60 Hz. Lên 120 Hz, mức này rút còn 8,3 ms. Mỗi thuộc tính chạy lại đường ống hiển thị từ một nấc khác nhau, giống sửa phòng treo tranh: Layout là dời vách tường, Paint là sơn lại tường, còn Composite chỉ là trượt tấm áp phích in sẵn trên ray.</p>
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-5-2-re-va-dat/mau.html" target="_blank" rel="noopener">trang mẫu Sổ tay Mùa Thu</a>, thử bấm các nút và rê chuột qua từng thẻ. Quan sát kỹ rồi ghi ba phỏng đoán ra giấy:</p>
+<ol>
+  <li>Thanh bên trượt hết khoảng bao nhiêu phần nghìn giây, và thẻ nhích lên mấy điểm ảnh khi rê chuột?</li>
+  <li>Nếu thanh dính dùng kính mờ 16 px rồi cuộn trên máy không có GPU, khung quá 25 ms giữ gần 0% hay vọt lên hàng chục phần trăm?</li>
+  <li>Nếu gắn lệnh tách lớp cố định lên 200 thẻ (320 × 420 px) ở màn 3x, bộ nhớ ảnh chưa nén tốn vài chục MB hay gần một nghìn MB?</li>
+</ol>
+<p>Chưa mở mã vội; bạn giữ ba phỏng đoán này để cuối bài mình so.</p>
 
+<h3>Mổ trang thành các lớp</h3>
+<p>Theo <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">bài 15.1 khoá Nền tảng web</a>, mỗi thuộc tính CSS bạn cho động buộc trình duyệt quay lại một chặng khác nhau:</p>
 <div class="lz-stack">
-<div class="lz-layer"><span class="lz-k">Layout + Paint + Composite</span><span class="lz-t">Đắt nhất</span><span class="lz-d"><code>left</code>, <code>top</code>, <code>width</code>, <code>height</code> và <code>margin</code> buộc trình duyệt tính lại hình học, tô điểm ảnh rồi ghép lớp.</span></div>
-<div class="lz-layer"><span class="lz-k">Paint + Composite</span><span class="lz-t">Trung bình tới nặng</span><span class="lz-d"><code>box-shadow</code>, <code>background-color</code> và <code>color</code> bỏ qua Layout nhưng tô lại mỗi khung. <code>filter</code> và <code>backdrop-filter</code> thường chạy lúc ghép lớp, nhưng phép làm mờ vẫn rất nặng (xem mục 4).</span></div>
-<div class="lz-layer"><span class="lz-k">Chỉ Composite</span><span class="lz-t">Rẻ nhất</span><span class="lz-d"><code>transform</code> và <code>opacity</code> chỉ dời hoặc đổi độ mờ tấm ảnh đã vẽ sẵn trên luồng hợp thành.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bố cục, tô rồi ghép</span><span class="lz-t">Đắt nhất</span><span class="lz-d">Đổi vị trí hay cỡ hộp buộc máy đo lại bố cục, tô lại hình rồi mới ghép.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tô lại rồi ghép</span><span class="lz-t">Vừa tới nặng</span><span class="lz-d">Đổi màu nền hay bóng đổ giữ nguyên bố cục, nhưng vẫn tô lại điểm ảnh mỗi khung.</span></div>
+  <div class="lz-layer"><span class="lz-k">Chỉ ghép lớp</span><span class="lz-t">Rẻ nhất</span><span class="lz-d">Dịch chuyển, co giãn hay đổi độ rõ của ảnh vẽ sẵn giúp bỏ hai bước nặng.</span></div>
 </div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-5-2-re-va-dat/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Tệp có sẵn HTML, sáu bài mẫu hư cấu (ba bài xong), bảng màu sáng tối và bảng soi ở đáy trang; bạn gõ mã dưới dòng <code>/* Your code starts here */</code>.</p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>:</strong> <code>contain: layout paint</code> khoanh vùng vẽ trong danh sách. <code>content-visibility: auto</code> và <code>contain-intrinsic-size</code> bỏ qua thẻ khuất màn hình.</p></div>
 
-<h3>1. Di chuyển phần tử: left, top so với transform</h3>
-<p>Định vị và cú pháp chuyển cảnh nằm ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">WF 12.1</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">12.2</a>. Động <code>left</code> hay <code>top</code> gọi Layout và Paint mỗi khung trên luồng chính, như vừa đẩy cửa vừa đục lại khung cửa. Ngược lại, <code>transform: translateX()</code> chạy trên luồng hợp thành với độ mịn dưới một điểm ảnh, như cánh cửa trượt trên ray có sẵn.</p>
-<pre><code class="language-css">/* Trước: Layout + Paint ở mọi khung */
-.drawer-bad {
-  position: fixed;
-  top: 0;
-  left: -280px;
-  width: 280px;
-  transition: left 240ms ease-out;
-}
-.drawer-bad.is-open {
-  left: 0;
+<h3>Bước 1: cho thanh bên trượt bằng transform thay vì left</h3>
+<p>Thanh bên hiện đổi <code>left</code> kèm <code>transition: all</code> nên trình duyệt phải tính lại bố cục ở mỗi nhịp. Đổi sang <code>transform</code> thì giống như đẩy một cánh cửa trượt: cửa chỉ dời chỗ, không phải xây lại tường. Nhờ vậy mỗi khung hình chỉ cần ghép lớp (xem cú pháp <code>transition</code> ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-5-2-re-va-dat/buoc-1.webp" width="1120" height="910" loading="lazy" alt="Trang Sổ tay Mùa Thu sau Bước 1 với bảng soi đầy đủ ở đáy trang và ô Thanh bên chuyển xanh đạt 1 trên 5"></p>
+<p><strong>Bạn thử trước</strong> khoảng 6 phút. Ghim <code>left</code> của <code>.drawer</code> ở mép trái. Dùng <code>transform</code> đẩy thanh bên khuất sang trái lúc đóng và về gốc khi có <code>.is-open</code>, rồi viết <code>transition</code> chỉ theo dõi thuộc tính đó.</p>
+<pre><code class="language-css">.drawer {
+  left: ___;
+  transform: ___;
+  transition: ___;
 }
 
-/* Sau: chỉ Composite */
-.drawer-good {
-  position: fixed;
-  top: 0;
+.drawer.is-open {
+  transform: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ô Thanh bên ở bảng soi chuyển sang xanh, và bản ghi Performance lúc bấm Mục lục không còn dải Layout.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi hộp đã ghim sát mép trái, cần dịch ngang bao nhiêu phần trăm bề rộng để nó khuất hẳn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghim cạnh trái cố định để bỏ tính lại bố cục, dùng phép dịch ngang cho hai trạng thái đóng mở và chỉ chuyển tiếp thuộc tính biến đổi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>left: 0</code>, <code>transform: translateX(-100%)</code>, <code>transition: transform 220ms ease-out</code> và <code>transform: translateX(0)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code class="language-css">.drawer {
   left: 0;
-  width: 280px;
   transform: translateX(-100%);
-  transition: transform 240ms ease-out;
+  transition: transform 220ms ease-out;
 }
-.drawer-good.is-open {
+
+.drawer.is-open {
   transform: translateX(0);
 }</code></pre>
-<p><strong>Quy tắc:</strong> bạn giữ thời lượng ngăn kéo và thông báo (toast) ở 150 đến 250 ms, dùng <code>translate()</code> và tránh <code>transition: all</code> vì nó dễ vô tình động cả thuộc tính bố cục. Xem thêm hoạt ảnh và quy tắc giảm chuyển động trong Tailwind ở <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-4-hoat-anh">Tailwind 5.4</a> và <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">9.5</a>.</p>
+<p>Phần trăm tự khớp mọi màn hình, còn bỏ <code>all</code> tránh động thừa thuộc tính khác.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi chữ <code>transform</code> trong dòng <code>transition</code> bạn vừa viết thành <code>all</code> rồi tải lại. Ô Thanh bên chuyển ngay sang cam vì <code>all</code> theo dõi thừa mọi thuộc tính. Xem xong trả lại <code>transform</code>.</p>
 
-<h3>2. Đổi kích thước: height so với scale và grid-template-rows</h3>
-<p>Động <code>width</code> hay <code>height</code> đẩy phần tử kế bên và gây reflow (tính lại bố cục) mỗi khung. Bạn chọn cách thay tuỳ nội dung:</p>
-<ul>
-  <li><strong>Thanh tiến trình và gạch chân tab:</strong> bạn dùng <code>transform: scaleX()</code> hoặc <code>scaleY()</code> kèm <code>transform-origin</code> (chỉ Composite), như kéo giãn dải cao su không chữ.</li>
-  <li><strong>Khung xổ chữ (accordion):</strong> phóng co làm méo chữ, nên bạn bọc đúng một thẻ con có <code>overflow: hidden</code> rồi chuyển <code>grid-template-rows</code> từ <code>0fr</code> sang <code>1fr</code>, như kéo rèm để lộ trang chữ in sẵn.</li>
-</ul>
-<pre><code class="language-css">/* Thanh tiến trình: chỉ Composite */
-.progress-fill {
+<h3>Bước 2: co giãn thanh tiến trình bằng scaleX thay vì width</h3>
+<p>Thanh tiến trình hiện đổi <code>width</code> nên trình duyệt phải tính lại hình học hộp ở mỗi khung. Vì thanh không chứa chữ, ta dùng <code>scaleX</code> (co giãn ngang) như kéo sợi dây thun ghim chặt một đầu ở mép trái để giữ ở chặng ghép lớp.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-2-re-va-dat/buoc-2.webp" width="1120" height="910" loading="lazy" alt="Trang Sổ tay Mùa Thu sau Bước 2 với bảng soi đầy đủ có hai ô Thanh bên và Tiến trình đều xanh đạt 2 trên 5"></p>
+<p><strong>Bạn thử trước</strong> khoảng 6 phút. Đặt <code>width</code> của <code>.progress-fill</code> phủ kín rãnh và neo <code>transform-origin</code> ở mép trái. Dùng <code>transform</code> thu thanh về tỉ lệ bài đã xong rồi giãn đầy khi có <code>.is-full</code>, kèm <code>transition</code> cho thuộc tính biến đổi.</p>
+<pre><code class="language-css">.progress-fill {
+  width: ___;
+  transform-origin: ___;
+  transform: ___;
+  transition: ___;
+}
+
+.progress-fill.is-full {
+  transform: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thanh co giãn từ mép trái khi bấm Đổi mốc và ô Tiến trình ở bảng soi chuyển xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu co thanh về một nửa mà không dời điểm neo, thanh sẽ co về giữa hay bám vào mép trái?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ bề rộng theo rãnh, nghĩ xem tỉ lệ bài xong ứng với hệ số co ngang nào, đầu nào đứng yên khi co giãn và chỉ chuyển tiếp thuộc tính biến đổi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>width: 100%</code>, <code>transform-origin: left center</code>, <code>transform: scaleX(0.5)</code>, <code>transition: transform 200ms ease-out</code> và <code>transform: scaleX(1)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code class="language-css">.progress-fill {
+  width: 100%;
   transform-origin: left center;
-  transform: scaleX(0.35);
+  transform: scaleX(0.5);
   transition: transform 200ms ease-out;
 }
 
-/* Khung xổ chữ: mở mượt không cần đoán max-height (.accordion chỉ có đúng một thẻ con) */
-.accordion {
+.progress-fill.is-full {
+  transform: scaleX(1);
+}</code></pre>
+<p>Bề rộng bố cục giữ nguyên nên trình duyệt chỉ kéo giãn tấm ảnh ở chặng ghép lớp.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>transform-origin</code> rồi bấm Đổi mốc. Thanh co vào giữa và phình đều ra hai bên vì tâm mặc định nằm giữa hộp. Xem xong trả lại mép trái.</p>
+
+<h3>Bước 3: mở khung chữ gọn gàng thay cho height cứng</h3>
+<p>Ô ghi chú đang bị cắt mất cả đoạn thứ hai vì chốt cứng chiều cao. Dùng <code>scaleY</code> lên chữ sẽ làm chữ bẹt đi, nên ta mở hàng lưới kèm <code>opacity</code> như kéo rèm lộ trang giấy in sẵn.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-2-re-va-dat/buoc-3.webp" width="1120" height="970" loading="lazy" alt="Trang Sổ tay Mùa Thu sau Bước 3 khi khung ghi chú hiện trọn bốn dòng chữ và ô Khung chữ chuyển xanh đạt 3 trên 5"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Trên <code>.accordion</code>, điền <code>grid-template-rows</code> cho lúc đóng và lúc mở cùng <code>transition</code> cho hàng lưới. Trên <code>.accordion-inner</code>, điền <code>opacity</code> cho hai trạng thái để chữ mờ êm.</p>
+<pre><code class="language-css">.accordion {
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 220ms ease-out;
+  height: auto;
+  grid-template-rows: ___;
+  transition: ___;
 }
+
 .accordion.is-open {
-  grid-template-rows: 1fr;
+  height: auto;
+  grid-template-rows: ___;
 }
+
 .accordion-inner {
+  min-height: 0;
   overflow: hidden;
+  opacity: ___;
   visibility: hidden;
-  transition: visibility 0s linear 220ms;
+  transition: opacity 200ms ease-out, visibility 0s linear 220ms;
 }
+
 .accordion.is-open .accordion-inner {
+  opacity: ___;
   visibility: visible;
   transition-delay: 0s;
 }</code></pre>
-<p>Đánh đổi là <code>grid-template-rows</code> vẫn chạy Layout vì phần dưới phải dời xuống. Hãy đặt đúng một thẻ con trực tiếp trong <code>.accordion</code> vì thẻ thứ hai không thu lại, và bật <code>inert</code> hoặc đặt <code>visibility: hidden</code> có chuyển tiếp khi đóng để phím <code>Tab</code> bỏ qua liên kết ẩn. Cách này gọn hơn <code>max-height: 999px</code> cho từng khung bấm mở, nhưng đừng chạy 50 khung cùng lúc hay khi cuộn.</p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở bài CSS Grid (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4 khoá Nền tảng web</a>):</strong> <code>min-height: 0</code> cho phép con co nhỏ hơn chữ. Dòng <code>visibility</code> trễ chờ chữ mờ xong mới khoá, còn <code>inert</code> chặn phím Tab khi đóng.</p></div>
+<p><strong>Đúng rồi khi:</strong> cả đoạn thứ hai và liên kết hiện đủ không bị cắt, bấm Thu gọn thấy chữ mờ êm và ô Khung chữ chuyển xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với đơn vị phân phần của lưới, giá trị nào ép hàng về không và giá trị nào mở vừa chữ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ở khung ngoài, chọn đơn vị phân phần cho hai trạng thái đóng mở và chuyển tiếp hàng lưới; ở lớp trong, nghĩ tới độ mờ lúc đóng và lúc mở.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>grid-template-rows: 0fr</code>, <code>transition: grid-template-rows 220ms ease-out</code>, <code>grid-template-rows: 1fr</code>, <code>opacity: 0</code> và <code>opacity: 1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code class="language-css">.accordion {
+  display: grid;
+  height: auto;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms ease-out;
+}
 
-<h3>3. Độ nổi thẻ: box-shadow so với opacity của lớp bóng</h3>
-<p>Động <code>box-shadow</code> bỏ qua Layout nhưng tô lại bóng mờ mỗi khung là thao tác Paint nặng, như phun sơn vẽ lại bóng 60 lần mỗi giây. Hãy vẽ sẵn bóng đích <strong>một lần</strong> lên <code>::after</code> ở <code>opacity: 0</code> như kẹp sẵn tờ bóng sau thẻ, rồi khi hover chỉ động <code>opacity</code> và <code>transform</code>.</p>
-<pre><code class="language-css">/* Trước: tô lại bóng mờ mỗi khung */
-.card-bad {
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
-  transition: box-shadow 200ms ease-out;
-}
-.card-bad:hover {
-  box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+.accordion.is-open {
+  height: auto;
+  grid-template-rows: 1fr;
 }
 
-/* Sau: bóng vẽ một lần, hover chỉ động opacity + transform */
-.card-good {
-  position: relative;
-  isolation: isolate;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
-  transition: transform 200ms ease-out;
-}
-.card-good::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+.accordion-inner {
+  min-height: 0;
+  overflow: hidden;
   opacity: 0;
-  z-index: -1;
-  pointer-events: none;
-  transition: opacity 200ms ease-out;
+  visibility: hidden;
+  transition: opacity 200ms ease-out, visibility 0s linear 220ms;
 }
-.card-good:hover {
-  transform: translateY(-2px);
-}
-.card-good:hover::after {
+
+.accordion.is-open .accordion-inner {
   opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }</code></pre>
+<p>Cách này vẫn tính lại bố cục mỗi khung cho khung này và mọi thứ bị nó đẩy bên dưới, nên chỉ dùng cho khung bấm mở chứ không dùng lúc cuộn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá cả <code>min-height: 0</code> lẫn <code>overflow: hidden</code> khỏi <code>.accordion-inner</code> rồi bấm Thu gọn. Chữ mờ đi nhưng khung vẫn giữ nguyên chiều cao cũ để lại khoảng trắng lớn. Xem xong trả lại cả hai dòng.</p>
 
-<h3>4. filter và backdrop-filter đắt ở đâu</h3>
-<p>Phép làm mờ (blur) lấy mẫu nhiều điểm ảnh quanh mỗi điểm ảnh đầu ra. Một <code>filter: blur()</code> tĩnh chỉ tính một lần như in sẵn ảnh mờ, còn <code>backdrop-filter: blur()</code> trên thanh dính đầu trang giống như giơ kính mờ trước đoàn tàu đang chạy nên phải làm mờ lại nền mới mỗi khung cuộn.</p>
-<p>Số đo thật trên <code>cuongthai.com</code> bằng Chromium cho thấy thanh dính dùng <code>backdrop-filter: blur(16px)</code> có gần 0% khung chậm trên laptop có GPU, kể cả khi ép CPU chậm bốn lần. Khi vẽ bằng phần mềm (SwiftShader), tỉ lệ khung quá 25 ms vọt lên <strong>12% tới 35%</strong>. Ở trang đo riêng, lớp mờ gây <strong>26% tới 32%</strong> khung chậm, và khi bỏ đi thì còn <strong>0% tới 0,3%</strong>. Xem thêm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">5.6</a>.</p>
-<p><strong>Quy tắc:</strong> không động bán kính blur. Theo kinh nghiệm, bạn giữ vùng mờ nhỏ và nhẹ, vẫn phải đo khi tắt GPU và chuẩn bị nền đặc dự phòng.</p>
-
-<h3>5. Lớp (layer) tốn bộ nhớ: dùng will-change đúng chỗ rồi gỡ</h3>
-<p>Mỗi lớp hợp thành lưu một ảnh RGBA chưa nén trong VRAM (bộ nhớ của GPU) với trần dung lượng <code>rộng × cao × dpr² × 4</code> byte, trong đó DPR là số điểm ảnh vật lý trên một px CSS theo mỗi chiều. Gắn <code>will-change</code> sớm giống như in sẵn ảnh cỡ lớn của từng thẻ rồi trải kín mặt bàn: vài tấm thì gọn, nhưng hàng trăm tấm sẽ làm kẹt hết chỗ.</p>
-<p>Nếu bạn gắn cố định <code>will-change: transform</code> lên 200 thẻ (320×420 px), bộ nhớ phình rất nhanh nếu mọi lớp đều vẽ hết. Ở màn hình DPR 2x, ước tính trần chạm 410 MB. Sang màn hình DPR 3x, con số vượt 922 MB nên máy yếu dễ giật hoặc bị đóng tab. Bảng tính chi tiết nằm ở mục <strong>Số đo cho người tò mò</strong> bên dưới.</p>
-<p>Trình duyệt vốn tự tách lớp lúc hiệu ứng chạy. Bạn chỉ thêm <code>will-change</code> khi đo thấy khựng khung đầu rồi trả về <code>auto</code> ở sự kiện <code>transitionend</code>.</p>
-<pre><code class="language-css">/* Gợi ý theo từng thẻ: .card-slot bọc một thẻ nên chỉ thẻ đang rê chuột tách lớp rồi tự trả về auto khi rời */
-.card-slot:hover .card-next {
-  will-change: transform;
-}</code></pre>
-
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: gắn cố định <code>will-change: transform</code> lên mọi thẻ hoặc <code>*</code>.</strong> Cách viết này tốn VRAM, làm mờ chữ khi phóng to và giật cuộn trên điện thoại. Mở DevTools Layers hoặc Layer Borders để soát, xoá <code>will-change</code> tĩnh và để hiệu ứng tự tách lớp lúc chạy.</p></div>
-
-<h3>6. Khoanh vùng công việc: contain và content-visibility</h3>
-<ul>
-  <li><strong><code>contain: layout paint</code> (hay <code>content</code>):</strong> giống như đặt hộp kính quanh thẻ để thay đổi bên trong không lan ra cả trang.</li>
-  <li><strong><code>content-visibility: auto</code>:</strong> giống đội hậu đài chỉ dựng cảnh gần sân khấu, bỏ qua Layout và Paint ngoài khung nhìn. Luôn ghép <code>contain-intrinsic-size</code> để giữ chỗ cho thanh cuộn.</li>
-</ul>
-<pre><code class="language-css">/* .feed-item bọc một thẻ 260 px; padding chừa chỗ cho bóng 0 12px 24px: 24 + 260 + 36 = 320 px */
-.feed-item {
-  padding: 24px 24px 36px;
-  contain: layout paint;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 260px;
-}</code></pre>
-<p>Bạn đặt các dòng này lên phần tử bọc ngoài, đừng đặt thẳng lên thẻ vì khoanh vùng Paint cắt mọi thứ tràn ra ngoài khung, kể cả bóng <code>::after</code> ở mục 3. Bóng <code>0 12px 24px</code> mờ 24 px ra trên và hai bên. Phía dưới, bóng dịch xuống 12 px rồi mờ thêm 24 px nên cần đủ 36 px. Vì <code>contain-intrinsic-size</code> chỉ tính chiều cao nội dung còn <code>padding</code> cộng thêm bên ngoài, bạn giữ <code>auto 260px</code> để tổng chiều cao đạt 320 px.</p>
-<p><strong>Thử làm sai xem sao:</strong> bạn đổi <code>padding</code> của <code>.feed-item</code> về <code>0</code> rồi rê chuột lên một thẻ. Bóng hover sẽ bị cắt phẳng ngay sát viền thẻ. Trả lại <code>padding</code> như cũ là bóng mềm hiện đủ ngay.</p>
-<p>Xét danh sách dọc gồm các thẻ cao 260 px cách nhau 16 px. Ở đầu trang, khung nhìn 900 px chỉ vừa 4 thẻ. Theo phép tính ở mục <strong>Số đo cho người tò mò</strong>, danh sách 20 thẻ có 80% thẻ dưới khung nhìn. Ở mốc 500 thẻ, tỉ lệ đó lên tới 99,2% (lượng việc bỏ qua thực tế ít hơn vì trình duyệt vẫn dựng vùng đệm quanh khung nhìn). Vài trăm thẻ thì CSS là đủ, còn vài nghìn dòng thì ảo hoá DOM (<a href="/courses/react/learn?lessonSlug=rx-13-3-danh-sach-dai">React 13.3</a>).</p>
-
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: <code>content-visibility: auto</code> thiếu <code>contain-intrinsic-size</code>.</strong> Khối ngoài màn hình co về 0 px làm thanh cuộn nhảy giật. Luôn ghép <code>contain-intrinsic-size: auto 260px</code> (chiều cao nội dung, padding cộng thêm ở ngoài) để trình duyệt giữ chỗ và nhớ chiều cao thật sau lần vẽ đầu.</p></div>
-
-<h3>7. Bảng tra: muốn hiệu ứng X thì động thuộc tính nào</h3>
-<table>
-<thead><tr><th>Hiệu ứng</th><th>Tránh động</th><th>Nên dùng</th><th>Bước và quy tắc</th></tr></thead>
-<tbody>
-<tr><td>Trượt ngăn kéo / thông báo</td><td><code>left</code>, <code>top</code>, <code>margin</code></td><td><code>transform: translate()</code></td><td>Chỉ Composite, 150 đến 250 ms.</td></tr>
-<tr><td>Làm đậm bóng khi hover thẻ</td><td><code>box-shadow</code></td><td><code>transform</code> + <code>::after</code> <code>opacity</code></td><td>Chỉ Composite, vẽ bóng một lần.</td></tr>
-<tr><td>Thanh tiến trình / phóng ảnh</td><td><code>width</code>, <code>height</code></td><td><code>transform: scaleX()</code> / <code>scale()</code></td><td>Chỉ Composite, đặt <code>transform-origin</code>.</td></tr>
-<tr><td>Khung xổ chữ (accordion)</td><td><code>height</code>, <code>max-height</code> lớn</td><td><code>grid-template-rows: 0fr</code> sang <code>1fr</code></td><td>Vẫn chạy Layout, từng khung bấm mở.</td></tr>
-<tr><td>Hiện/ẩn dần hộp thoại</td><td>Chỉ đổi <code>display</code></td><td><code>opacity</code> (0 sang 1)</td><td>Chỉ Composite, thêm <code>visibility: hidden</code> hoặc <code>inert</code> khi ẩn.</td></tr>
-<tr><td>Thanh kính mờ dính đầu trang</td><td><code>backdrop-filter</code> lớn</td><td>Nền đặc (hoặc mờ nhẹ + dự phòng)</td><td>Làm mờ lại mỗi khung cuộn (Bài 5.5).</td></tr>
-<tr><td>Danh sách dài (100+ thẻ)</td><td>Vẽ hết ngoài khung nhìn</td><td><code>content-visibility: auto</code> + <code>contain-intrinsic-size</code></td><td>Bỏ qua Layout và Paint ngoài màn hình.</td></tr>
-</tbody>
-</table>
-
-<div class="link-card codelab">
-  <span class="lc-ico">🕹️</span>
-  <span class="lc-body">
-    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-2-re-va-dat.html?lang=vi">Trang mô phỏng: Thuộc tính CSS rẻ và đắt</a></span>
-    <span class="lc-sub">Đo khung hình thật trên trình duyệt của bạn, tính VRAM và làm bài chấm 5 câu.</span>
-    <ul>
-      <li>Chạy <strong>Trượt</strong> (60 thẻ) bản <strong>Hỏng</strong> rồi <strong>Đã sửa</strong> để so thời gian khung trung bình và nặng nhất.</li>
-      <li>Xem <strong>Bóng đổ</strong> để thấy bước Paint biến mất ở bản Đã sửa.</li>
-      <li>Kéo <strong>Bộ tính VRAM</strong> lên 200 thẻ ở DPR 3x để thấy trần VRAM vượt 900 MB, rồi làm 5 câu thử thách.</li>
-    </ul>
-  </span>
-</div>
-
-<div class="callout ok">
-<p><strong>🧪 Thực hành (30 phút): sửa một trang bị khựng</strong></p>
-<p>Xong bài thực hành này, bạn có trang 120 thẻ cuộn êm, thanh bên trượt không chớp xanh, bóng hover không bị cắt và Console in <code>0</code>.</p>
-<ol>
-  <li>Bạn dựng trang có thanh bên cố định 280 px trượt bằng <code>left</code> và một accordion mở bằng <code>height</code>. Bạn thêm 120 thẻ cao 260 px dùng <code>transition: all</code> kèm hover <code>box-shadow</code>, rồi bật <strong>Paint flashing</strong> và <strong>Layer borders</strong> trong DevTools <strong>Rendering</strong> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>) để thấy chớp xanh liên tục.</li>
-  <li>Chuyển thanh bên sang <code>transform</code>, bỏ <code>transition: all</code> và tách bóng hover sang <code>::after</code> để chỉ động <code>opacity</code> cùng <code>transform</code>.</li>
-  <li>Sửa accordion dùng <code>grid-template-rows</code> bọc một thẻ con sao cho lúc đóng chữ không tràn và <code>Tab</code> bỏ qua liên kết ẩn.</li>
-  <li>Bọc mỗi thẻ trong <code>.feed-item</code> có <code>contain</code> và <code>content-visibility</code>, chừa đủ <code>padding</code> cho bóng và giữ chỗ chiều cao nội dung.</li>
-</ol>
-<p>Điền vào các chỗ trống <code>___</code> dưới đây:</p>
-<pre><code class="language-css">.drawer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 280px;
-  transform: ___;
+<h3>Bước 4: tách bóng rê chuột sang lớp ::after để bỏ vẽ lại mỗi khung</h3>
+<p>Động thẳng <code>box-shadow</code> giống như mỗi lần nhấc tấm ảnh lên lại ngồi vẽ bóng cho nó, trong khi có thể cắt sẵn một tờ bóng rồi chỉ việc cho hiện ra. Ta vẽ sẵn bóng đích một lần lên <code>::after</code> rồi ẩn bằng <code>opacity</code>, khi rê chuột chỉ nhấc thẻ bằng <code>transform</code> và mở rõ tờ bóng.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-2-re-va-dat/buoc-4.webp" width="1120" height="970" loading="lazy" alt="Trang Sổ tay Mùa Thu sau Bước 4 khi thẻ đầu đang rê chuột nhấc lên kèm bóng mềm và bốn ô bảng soi chuyển xanh"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Trên <code>.card</code>, đặt <code>transition</code> chỉ cho phép dịch chuyển. Trên <code>.card::after</code>, ẩn bóng bằng <code>opacity</code> và chuyển tiếp độ mờ đó; khi rê thì nhích thẻ lên và bật rõ bóng.</p>
+<pre><code class="language-css">.card {
+  isolation: isolate;
   transition: ___;
 }
-.drawer.is-open {
-  transform: ___;
-}
 
-.card {
-  position: relative;
-  isolation: ___;
-  height: 260px;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
-  transition: ___;
-}
 .card::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
+  box-shadow: var(--shadow-hover);
+  z-index: -1;
+  pointer-events: none;
   opacity: ___;
-  z-index: ___;
-  pointer-events: ___;
   transition: ___;
 }
+
 .card:hover {
+  box-shadow: var(--shadow-rest);
   transform: ___;
 }
+
 .card:hover::after {
   opacity: ___;
-}
-
-.accordion {
-  display: grid;
-  grid-template-rows: ___;
-  transition: ___;
-}
-.accordion.is-open {
-  grid-template-rows: ___;
-}
-.accordion-inner {
-  overflow: ___;
-  visibility: ___;
-  transition: ___;
-}
-.accordion.is-open .accordion-inner {
-  visibility: ___;
-  transition-delay: ___;
-}
-
-.feed-item {
-  padding: ___;
-  contain: ___;
-  content-visibility: ___;
-  contain-intrinsic-size: ___;
 }</code></pre>
-<p>Dán đoạn mã tự kiểm này vào Console:</p>
-<pre><code class="language-js">[...document.querySelectorAll('.card')].filter(
-  (e) =&gt; getComputedStyle(e).willChange !== 'auto'
-    || getComputedStyle(e).transitionProperty.includes('all')
-).length</code></pre>
-<p><strong>Đạt khi:</strong> đóng mở thanh bên và hover thẻ không chớp xanh liên tục, bóng hover không bị cắt, Console in <code>0</code>, cuộn 120 thẻ không nhảy thanh cuộn, <code>Tab</code> bỏ qua liên kết trong accordion đóng, và Performance không có khối Layout khi trượt hay hover.</p>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">bài 12.1 khoá Nền tảng web</a>:</strong> <code>isolation: isolate</code> giữ lớp <code>z-index: -1</code> nằm trên nền thẻ và dưới chữ. <code>inset: 0</code> phủ kín bốn mép thẻ, còn <code>pointer-events: none</code> cho cú bấm đi xuyên qua.</p></div>
+<p><strong>Đúng rồi khi:</strong> rê chuột thấy thẻ nhấc nhẹ kèm bóng mềm, và ô Thẻ nổi bóng chuyển xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bóng đã vẽ sẵn trên lớp giả, thuộc tính nào làm nó hiện êm mà không tô lại bóng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trên thẻ, chuyển tiếp phép biến đổi và nhích nhẹ theo trục dọc khi rê; trên lớp giả, nghĩ tới độ trong suốt ở hai trạng thái nghỉ và rê cùng dòng chuyển tiếp của nó.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transition: transform 200ms ease-out</code>, <code>opacity: 0</code>, <code>transition: opacity 200ms ease-out</code>, <code>transform: translateY(-3px)</code> và <code>opacity: 1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code class="language-css">.card {
+  isolation: isolate;
+  transition: transform 200ms ease-out;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-hover);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-rest);
+  transform: translateY(-3px);
+}
+
+.card:hover::after {
+  opacity: 1;
+}</code></pre>
+<p>Giữ <code>box-shadow: var(--shadow-rest)</code> trên <code>:hover</code> giúp máy không tô lại bóng, chỉ pha mờ lớp bóng vẽ sẵn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>opacity: 0</code> trên <code>.card::after</code> rồi tải lại trang. Bóng rê chuột hiện sẵn quanh mọi thẻ ngay cả lúc đứng yên và ô Thẻ nổi bóng chuyển về cam. Xem xong trả lại <code>opacity: 0</code>.</p>
+
+<h3>Bước 5: dùng will-change đúng lúc rồi gỡ, và tôn trọng prefers-reduced-motion</h3>
+<p>Tệp bắt đầu gắn sẵn <code>will-change: transform</code> lên mọi thẻ. Làm vậy giống như in sẵn hai trăm tấm áp phích rồi trải kín bàn khi chưa ai cần xem. Bộ nhớ đồ hoạ (VRAM) bị chiếm chỗ vô ích. Bạn gỡ lớp tĩnh trên thẻ, chỉ bật cho thanh bên ngay trước cú bấm rồi gỡ khi dừng, kèm luật giảm chuyển động (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-5-2-re-va-dat/buoc-5.webp" width="1120" height="970" loading="lazy" alt="Trang Sổ tay Mùa Thu sau Bước 5 khi bảng soi hiện đủ cả năm ô xanh đạt 5 trên 5"></p>
+<p><strong>Bạn thử trước</strong> khoảng 6 phút. Trả <code>will-change</code> của <code>.card</code> về mặc định và hạ <code>transition-duration</code> khi giảm chuyển động. Dưới <code>/* Step 5 JS starts here */</code>, điền giá trị <code>willChange</code> lúc chuẩn bị trượt và lúc dừng.</p>
+<pre><code class="language-css">.card {
+  will-change: ___;
+}
+
+@media (prefers-reduced-motion: ___) {
+  .drawer,
+  .drawer-backdrop,
+  .progress-fill,
+  .accordion,
+  .accordion-inner,
+  .card,
+  .card::after {
+    transition-duration: ___;
+  }
+}</code></pre>
+<pre><code class="language-js">const promoteDrawer = () =&gt; {
+  drawer.style.willChange = '___';
+};
+const releaseDrawer = () =&gt; {
+  drawer.style.willChange = '___';
+};
+toggleDrawerBtn.addEventListener('pointerenter', promoteDrawer);
+toggleDrawerBtn.addEventListener('focus', promoteDrawer);
+drawer.addEventListener('transitionend', releaseDrawer);
+drawer.addEventListener('transitioncancel', releaseDrawer);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">bài 4.5 khoá Nền tảng web</a>:</strong> <code>pointerenter</code> và <code>focus</code> bắn khi trỏ chuột hoặc phím Tab tới nút Mục lục để kịp tách lớp trước cú bấm. <code>transitionend</code> bắn khi trượt xong, còn <code>transitioncancel</code> bắn nếu bị ngắt giữa chừng.</p></div>
+<p><strong>Đúng rồi khi:</strong> bảng soi xanh đủ 5 trên 5 với 0 lớp tĩnh, và bật giảm chuyển động trong DevTools làm thanh bên đổi tức thì.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ khoá nào báo trình duyệt bỏ gợi ý tách lớp sớm để tự quản lý lại?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trả gợi ý tách lớp về mặc định cho thẻ nghỉ và lúc thanh bên dừng, chỉ gợi ý thuộc tính trượt trước cú bấm; trong truy vấn giảm động, chọn thời lượng rất nhỏ khác không để sự kiện kết thúc vẫn bắn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>will-change: auto</code>, <code>prefers-reduced-motion: reduce</code>, <code>transition-duration: 0.01ms</code>, <code>transform</code> và <code>auto</code> (không thêm dấu nháy).</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code class="language-css">.card {
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer-backdrop,
+  .progress-fill,
+  .accordion,
+  .accordion-inner,
+  .card,
+  .card::after {
+    transition-duration: 0.01ms;
+  }
+}</code></pre>
+<pre><code class="language-js">const promoteDrawer = () =&gt; {
+  drawer.style.willChange = 'transform';
+};
+const releaseDrawer = () =&gt; {
+  drawer.style.willChange = 'auto';
+};
+toggleDrawerBtn.addEventListener('pointerenter', promoteDrawer);
+toggleDrawerBtn.addEventListener('focus', promoteDrawer);
+drawer.addEventListener('transitionend', releaseDrawer);
+drawer.addEventListener('transitioncancel', releaseDrawer);</code></pre>
+<p>Dùng <code>0.01ms</code> thay vì <code>0s</code> để <code>transitionend</code> vẫn kích hoạt, giúp gỡ <code>willChange</code> vừa bật khi rê hay dừng phím trên nút và để mọi mã khác chờ <code>transitionend</code> vẫn chạy.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>will-change</code> trên <code>.card</code> về <code>transform</code> rồi tải lại. Bảng soi báo ngay 6 lớp tĩnh thay vì 0. Xem xong trả lại <code>auto</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🕹️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-2-re-va-dat.html?lang=vi">Mở trang mô phỏng: kéo thử thông số, đo khung hình và tính VRAM</a></span>
+    <span class="lc-sub">So bản mẫu với bản hỏng ngay trên máy bạn.</span>
+  </span>
 </div>
-<details><summary>Nấc 1: hỏi ngược</summary>
-<p>Phép dịch ngang nào giấu thanh bên theo bề rộng của nó mà không chạm Layout? Lớp bóng <code>::after</code> lỗi gì nếu thiếu ngữ cảnh xếp chồng riêng và không tắt bắt chuột? Thuộc tính nào cắt chữ tràn và chặn <code>Tab</code> khi accordion đóng? Phần bọc khoanh vùng Paint cần tính <code>padding</code> mỗi cạnh thế nào, và cỡ giữ chỗ có gộp phần <code>padding</code> không?</p>
-</details>
-<details><summary>Nấc 2: chỉ hướng</summary>
-<p>Thanh bên ghim mép trái, dịch ngang âm trọn bề rộng theo phần trăm rồi chỉ chuyển tiếp phép dịch khi mở. Tạo ngữ cảnh xếp chồng riêng cho thẻ, chỉ chuyển tiếp vị trí, đặt bóng sau thẻ, tắt bắt chuột và ẩn đi, rồi nâng nhẹ kèm hiện bóng lúc hover. Khi đóng, accordion thu hàng lưới về 0, thẻ con cắt phần tràn và hẹn trễ ẩn hiển thị (hoặc khoá tương tác bằng JS). Phần bọc khoanh vùng bố cục và vẽ, bật bỏ vẽ ngoài màn hình, đặt <code>padding</code> trên và hai bên bằng bán kính mờ, dưới bằng độ lệch dọc cộng bán kính mờ, và giữ chỗ đúng chiều cao nội dung thẻ kèm ghi nhớ kích thước thật.</p>
-</details>
-<details><summary>Nấc 3: chỉ dòng</summary>
-<p>Điền đúng các dòng sau vào chỗ trống (có thể bật tắt thêm <code>inert</code> bằng JS khi đóng mở accordion):</p>
-<pre><code class="language-css">.drawer { transform: translateX(-100%); transition: transform 220ms ease-out; }
-.drawer.is-open { transform: translateX(0); }
+<p>Đối chiếu ba phỏng đoán đầu bài với số đo thật:</p>
+<ol>
+  <li><strong>Tốc độ và độ nhấc:</strong> mẫu cho thanh bên trượt trong <strong>220 ms</strong> và nhấc thẻ lên <strong>3 px</strong> khi rê chuột. Theo kinh nghiệm, nhịp quanh 200 ms vừa kịp mắt nhìn mà không trễ tay.</li>
+  <li><strong>Kính mờ khi thiếu GPU:</strong> đo trên <code>cuongthai.com</code> bằng Chromium cho thấy thanh dính kính mờ gần 0% khung chậm khi có GPU, nhưng trên SwiftShader khung quá 25 ms vọt lên <strong>12% tới 35%</strong> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>). Kết quả tuỳ máy nên bạn hãy tự đo trên máy mình.</li>
+  <li><strong>Trần VRAM 200 thẻ:</strong> theo công thức <code>rộng × cao × dpr² × 4</code> byte mỗi lớp, 200 thẻ ở màn 3x chạm trần gần một nghìn MB.</li>
+</ol>
 
-.card { isolation: isolate; transition: transform 220ms ease-out; }
-.card::after { opacity: 0; z-index: -1; pointer-events: none; transition: opacity 220ms ease-out; }
-.card:hover { transform: translateY(-2px); }
-.card:hover::after { opacity: 1; }
-
-.accordion { grid-template-rows: 0fr; transition: grid-template-rows 220ms ease-out; }
-.accordion.is-open { grid-template-rows: 1fr; }
-.accordion-inner { overflow: hidden; visibility: hidden; transition: visibility 0s linear 220ms; }
-.accordion.is-open .accordion-inner { visibility: visible; transition-delay: 0s; }
-
-.feed-item {
-  padding: 24px 24px 36px;
-  contain: layout paint;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 260px;
-}</code></pre>
-</details>
-<details><summary>Mở khi đã thử: bài làm mẫu</summary>
-<p>Lưu thành tệp HTML rồi mở trên trình duyệt để bấm thử mọi nút, cuộn 120 thẻ và chạy lệnh Console:</p>
-<pre><code class="language-html">&lt;!doctype html&gt;
-&lt;html lang="vi"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;Trang 120 thẻ đã sửa mượt&lt;/title&gt;
-  &lt;style&gt;
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: #f5f5f4;
-      color: #1c1917;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      gap: 12px;
-      padding: 12px 24px;
-      background: #ffffff;
-      border-bottom: 1px solid #e7e5e4;
-    }
-    button {
-      padding: 8px 14px;
-      border: 1px solid #d6d3d1;
-      border-radius: 8px;
-      background: #ffffff;
-      cursor: pointer;
-    }
-    .drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 20;
-      width: 280px;
-      height: 100vh;
-      padding: 24px;
-      background: #ffffff;
-      border-right: 1px solid #e7e5e4;
-      transform: translateX(-100%);
-      transition: transform 220ms ease-out;
-    }
-    .drawer.is-open {
-      transform: translateX(0);
-    }
-    main {
-      max-width: 720px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .faq-box {
-      margin-bottom: 24px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1px solid #e7e5e4;
-    }
-    .accordion {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 220ms ease-out;
-    }
-    .accordion.is-open {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-      visibility: hidden;
-      transition: visibility 0s linear 220ms;
-    }
-    .accordion.is-open .accordion-inner {
-      visibility: visible;
-      transition-delay: 0s;
-    }
-    .feed-item {
-      padding: 24px 24px 36px;
-      contain: layout paint;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 260px;
-    }
-    .card {
-      position: relative;
-      isolation: isolate;
-      height: 260px;
-      padding: 20px;
-      border-radius: 12px;
-      background: #ffffff;
-      box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
-      transition: transform 220ms ease-out;
-    }
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: 0 12px 24px rgb(0 0 0 / 0.16);
-      opacity: 0;
-      z-index: -1;
-      pointer-events: none;
-      transition: opacity 220ms ease-out;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-    }
-    .card:hover::after {
-      opacity: 1;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header&gt;
-    &lt;button id="toggle-drawer" type="button" aria-expanded="false"&gt;Mở thanh bên&lt;/button&gt;
-  &lt;/header&gt;
-  &lt;aside id="drawer" class="drawer" aria-hidden="true" inert&gt;
-    &lt;h2&gt;Thanh điều hướng&lt;/h2&gt;
-    &lt;p&gt;Thanh này trượt bằng transform trên luồng hợp thành.&lt;/p&gt;
-    &lt;button id="close-drawer" type="button"&gt;Đóng thanh bên&lt;/button&gt;
-  &lt;/aside&gt;
-  &lt;main&gt;
-    &lt;section class="faq-box"&gt;
-      &lt;button id="toggle-faq" type="button" aria-expanded="false"&gt;Câu hỏi thường gặp&lt;/button&gt;
-      &lt;div id="faq" class="accordion"&gt;
-        &lt;div id="faq-inner" class="accordion-inner" inert&gt;
-          &lt;p&gt;Khung này mở bằng grid-template-rows và chặn phím Tab khi đóng. &lt;a href="#feed"&gt;Đi tới danh sách thẻ&lt;/a&gt;&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/section&gt;
-    &lt;section id="feed"&gt;&lt;/section&gt;
-  &lt;/main&gt;
-  &lt;script&gt;
-    const drawer = document.getElementById('drawer');
-    const toggleDrawer = document.getElementById('toggle-drawer');
-    const closeDrawer = document.getElementById('close-drawer');
-    function setDrawer(open) {
-      drawer.classList.toggle('is-open', open);
-      drawer.inert = !open;
-      drawer.setAttribute('aria-hidden', String(!open));
-      toggleDrawer.setAttribute('aria-expanded', String(open));
-    }
-    toggleDrawer.addEventListener('click', () =&gt; setDrawer(!drawer.classList.contains('is-open')));
-    closeDrawer.addEventListener('click', () =&gt; setDrawer(false));
-
-    const faq = document.getElementById('faq');
-    const faqInner = document.getElementById('faq-inner');
-    const toggleFaq = document.getElementById('toggle-faq');
-    toggleFaq.addEventListener('click', () =&gt; {
-      const open = faq.classList.toggle('is-open');
-      faqInner.inert = !open;
-      toggleFaq.setAttribute('aria-expanded', String(open));
-    });
-
-    const feed = document.getElementById('feed');
-    const frag = document.createDocumentFragment();
-    for (let i = 1; i &lt;= 120; i++) {
-      const wrap = document.createElement('div');
-      wrap.className = 'feed-item';
-      const card = document.createElement('article');
-      card.className = 'card';
-      card.innerHTML = `&lt;h3&gt;Thẻ số ${i}&lt;/h3&gt;&lt;p&gt;Rê chuột để xem lớp bóng ::after hiện mượt mà không bị cắt mép.&lt;/p&gt;`;
-      wrap.appendChild(card);
-      frag.appendChild(wrap);
-    }
-    feed.appendChild(frag);
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-</details>
+<table>
+  <thead>
+    <tr><th>Thành phần</th><th>Giá trị mẫu</th><th>Vì sao chọn</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Thanh bên</td><td><code>translateX(-100%)</code> sang <code>0</code>, <code>220ms</code></td><td>Chỉ ghép lớp, bỏ bố cục và tô lại.</td></tr>
+    <tr><td>Thanh tiến trình</td><td><code>scaleX(0.5)</code> sang <code>1</code>, gốc <code>left center</code></td><td>Không chữ nên co giãn ở chặng ghép lớp.</td></tr>
+    <tr><td>Khung mở chữ</td><td><code>grid-template-rows: 0fr</code> sang <code>1fr</code> + <code>opacity</code></td><td>Không cắt cụt và không làm dẹt chữ.</td></tr>
+    <tr><td>Thẻ nổi bóng</td><td><code>translateY(-3px)</code> + <code>::after</code> bóng <code>24px</code></td><td>Vẽ bóng một lần, rê chỉ đổi vị trí và độ mờ.</td></tr>
+    <tr><td>Lớp và giảm động</td><td><code>will-change: auto</code> + gỡ lúc dừng + <code>reduce</code></td><td>Giữ VRAM gọn và tôn trọng giảm động.</td></tr>
+  </tbody>
+</table>
 
 <details><summary>Số đo cho người tò mò</summary>
-<p>Ước tính trần VRAM cho lớp RGBA chưa nén (4 byte mỗi điểm ảnh vật lý):</p>
-<div class="out">Nút biểu tượng (48×48, DPR 2x, 1 lớp)            96×96 px |   36,0 KB
-Thẻ sản phẩm (320×420, DPR 2x, 1 lớp)          640×840 px |   2,05 MB
-Ngăn kéo di động (390×844, DPR 3x, 1 lớp)    1170×2532 px |  11,30 MB
-Lớp phủ màn hình (1440×900, DPR 2x, 1 lớp)   2880×1800 px |  19,78 MB
-200 thẻ gắn will-change cố định (DPR 2x)       640×840 px | 410,16 MB
-200 thẻ gắn will-change cố định (DPR 3x)      960×1260 px | 922,85 MB</div>
-<p>Ước tính lý thuyết số thẻ dưới khung nhìn 900 px ở đầu trang (thẻ 260 px, cách 16 px):</p>
-<div class="out"> 20 thẻ | tổng cao    5504 px | trong khung nhìn:  4 | dưới khung nhìn (ước tính):  16 (80,0%)
-100 thẻ | tổng cao   27584 px | trong khung nhìn:  4 | dưới khung nhìn (ước tính):  96 (96,0%)
-200 thẻ | tổng cao   55184 px | trong khung nhìn:  4 | dưới khung nhìn (ước tính): 196 (98,0%)
-500 thẻ | tổng cao  137984 px | trong khung nhìn:  4 | dưới khung nhìn (ước tính): 496 (99,2%)</div>
+<p>Số tính trực tiếp bằng kịch bản Node cho trần VRAM và tỉ lệ thẻ ngoài khung nhìn 900 px:</p>
+<div class="out">Một nút biểu tượng (48×48, DPR 2x): ảnh 96×96 px, trần khoảng 36,0 KB.
+Một thẻ nội dung (320×420, DPR 2x): ảnh 640×840 px, trần khoảng 2,05 MB.
+Một thanh bên di động (390×844, DPR 3x): ảnh 1170×2532 px, trần khoảng 11,30 MB.
+200 thẻ gắn will-change cố định (320×420, DPR 2x): ảnh 640×840 px, trần khoảng 410,16 MB.
+200 thẻ gắn will-change cố định (320×420, DPR 3x): ảnh 960×1260 px, trần khoảng 922,85 MB.
+Danh sách 20 thẻ (cao 260 px, cách 16 px): 4 thẻ trong màn, 16 thẻ nằm dưới khung nhìn (80,0%).
+Danh sách 100 thẻ (cao 260 px, cách 16 px): 4 thẻ trong màn, 96 thẻ nằm dưới khung nhìn (96,0%).
+Danh sách 500 thẻ (cao 260 px, cách 16 px): 4 thẻ trong màn, 496 thẻ nằm dưới khung nhìn (99,2%).</div>
 </details>
 
-<h3>Đi làm và phỏng vấn hay hỏi gì</h3>
-<p><strong>Reviewer: "Sao thêm <code>::after</code> thay vì viết <code>transition: box-shadow</code>?"</strong><br>
-Động <code>box-shadow</code> phải tô lại bóng mờ mỗi khung. Vẽ sẵn bóng đích lên <code>::after</code> rồi đổi <code>opacity</code> giúp hover ở bước Composite mà nhìn vẫn y hệt.</p>
-<p><strong>Phỏng vấn: "Sao không gắn <code>will-change: transform</code> lên mọi thẻ?"</strong><br>
-Mỗi lớp tốn <code>rộng × cao × dpr² × 4</code> byte VRAM. Với 200 lớp cố định cỡ thẻ sản phẩm, ước tính trần đạt 400 tới hơn 900 MB (tuỳ DPR 2x hay 3x) nên máy yếu dễ giật hoặc bị đóng tab. Ngoài ra, trình duyệt đã tự tách lớp lúc hiệu ứng chạy.</p>
-<p><strong>Câu tiếng Anh cho comment PR:</strong> <em>"I switched this transition from <code>left</code> and <code>box-shadow</code> to <code>transform</code> and a pre-painted <code>::after</code> opacity layer so it stays on the compositor thread and avoids per-frame Layout and Paint."</em></p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: gắn <code>will-change: transform</code> cố định lên mọi thẻ hay <code>*</code>.</strong> Bật Layer borders trong DevTools sẽ thấy viền lớp kín trang; hãy để <code>auto</code> lúc nghỉ, chỉ bật trước lúc trượt rồi gỡ khi kết thúc hay bị ngắt.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: thanh dính dùng <code>backdrop-filter: blur()</code> cỡ lớn.</strong> Mỗi khung cuộn phải làm mờ lại nền phía sau, nặng khi thiếu GPU; hãy ưu tiên nền đặc.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-2-re-va-dat/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, dành 5 phút bấm Chạy thử và soi DevTools để tìm đủ 7 lỗi.</p>
+<details><summary>Đáp án 7 lỗi ở phiên bản xấu</summary>
+<ol>
+  <li>Thanh đầu dính dùng <code>backdrop-filter: blur(16px)</code> làm mờ lại nền mỗi khung cuộn.</li>
+  <li>Thanh bên động <code>left</code> cùng <code>transition: all</code> chạy bố cục và tô lại mỗi khung.</li>
+  <li>Thanh tiến trình động <code>width</code> gây tính lại bố cục thay vì <code>scaleX</code>.</li>
+  <li>Khung ghi chú động <code>height: 52px</code> vừa chạy bố cục vừa cắt mất đoạn thứ hai.</li>
+  <li>Thẻ đầu động thẳng <code>box-shadow</code> và <code>margin-top</code> khi rê chuột.</li>
+  <li>Các thẻ đứng yên gắn sẵn <code>will-change: transform</code> làm tốn VRAM.</li>
+  <li>Dải đồng bộ ghi <code>width</code> rồi đọc <code>offsetWidth</code> xen kẽ trên 6 thanh, chạy bằng <code>setInterval</code> không dừng khi ẩn tab và thiếu <code>prefers-reduced-motion</code>.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-2-re-va-dat.html?lang=vi">mục Tự chấm ở trang mô phỏng</a>, dán tệp vừa sửa để chấm 8 tiêu chí và chồng hình lên mẫu. Xong mới mở <a href="/tai-lieu/ttg/ttg-5-2-re-va-dat/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30 đến 45 phút, tự tay làm không nhờ AI):</strong> Đổi Sổ tay Mùa Thu thành bàn theo dõi chủ đề của riêng bạn bằng cách sửa ít nhất ba quyết định thiết kế.</p>
+  <p><strong>Giữ cho máy chấm:</strong> Bạn giữ nguyên các lớp <code>.topbar</code>, <code>.drawer</code>, <code>.progress-fill</code>, <code>.accordion</code>, <code>.accordion-inner</code> và <code>.card</code>. Bạn giữ thời lượng trong khoảng 120 đến 320 ms. Giá trị <code>scaleX</code> lúc đầu nằm từ 0,10 đến 0,95, còn khi rê chuột thì thẻ vẫn phải nhấc lên (<code>translateY</code> mang số âm). <strong>Tự do đổi:</strong> Bạn tự chọn bảng màu, sáu thẻ, độ bo góc và nhịp độ nằm trong khoảng trên.</p>
+  <p><strong>Đạt khi:</strong> có chủ đề riêng, qua 8 trên 8 ở Tự chấm và không tràn ngang ở 390 px lẫn 1280 px.</p>
+</div>
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> ba quyết định đổi theo gu riêng và thuộc tính động bạn giữ.</li>
+  <li><strong>Vì sao:</strong> cảm giác mắt nhìn và chặng vẽ tránh được.</li>
+  <li><strong>Bỏ gì:</strong> hiệu ứng bạn cắt bỏ sau khi đo thử.</li>
+</ol>
+<p>Ví dụ: <em>(1) Mình làm bảng 8 bài Mạng máy tính với <code>scaleX(0.25)</code>, tông chàm và nhịp 180 ms. (2) Theo mắt mình, 180 ms gọn hơn 220 ms, còn <code>::after</code> <code>opacity</code> tránh tô lại bóng. (3) Mình bỏ kính mờ sau khi chạy thử thấy nặng hơn nền đặc.</em></p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Sao tách bóng rê chuột sang <code>::after</code> rồi đổi <code>opacity</code> thay vì động thẳng <code>box-shadow</code>, và sao không gắn sẵn <code>will-change</code> lên mọi thẻ?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Động <code>box-shadow</code> tô lại bóng mờ mỗi khung, còn vẽ sẵn trên <code>::after</code> rồi đổi <code>opacity</code> cùng <code>transform</code> giữ hover ở chặng ghép lớp mà nhìn y như cũ, chỉ thêm vài dòng CSS. Với <code>will-change</code>, 200 thẻ ở màn 3x chạm trần gần một nghìn MB VRAM, nên mình giữ <code>auto</code> lúc nghỉ, chỉ bật cho thanh bên trước lúc mở rồi gỡ ở <code>transitionend</code> và <code>transitioncancel</code>."</p>
+<p><strong>Bản tiếng Anh:</strong> <em>"Animating <code>box-shadow</code> repaints blur each frame; pre-painting on <code>::after</code> and fading <code>opacity</code> with <code>transform</code> stays on the compositor. Static <code>will-change</code> on 200 cards at 3x nears a gigabyte of VRAM, so I only promote the drawer before opening and reset to <code>auto</code> on <code>transitionend</code>/<code>transitioncancel</code>."</em></p>
 
 <h3>🗂 Thuật ngữ</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">compositor layer</span><span class="v">Tấm ảnh GPU được dời hoặc đổi mờ mà không vẽ lại nền sau.</span></div>
-  <div class="kv"><span class="k">layout (reflow)</span><span class="v">Tính lại hình học hộp khi đổi <code>left</code>, <code>width</code>, <code>height</code>.</span></div>
-  <div class="kv"><span class="k">paint</span><span class="v">Tô màu và bóng lên lớp (ví dụ <code>box-shadow</code>).</span></div>
-  <div class="kv"><span class="k">transform</span><span class="v">Dịch chuyển, phóng co hoặc xoay trên luồng hợp thành.</span></div>
-  <div class="kv"><span class="k">will-change</span><span class="v">Gợi ý tách lớp sớm, tốn VRAM nên nhớ trả về <code>auto</code>.</span></div>
-  <div class="kv"><span class="k">backdrop-filter</span><span class="v">Lọc điểm ảnh sau phần tử, phải làm mờ lại khi cuộn.</span></div>
-  <div class="kv"><span class="k">content-visibility</span><span class="v">Bỏ qua Layout và Paint ngoài màn hình, dùng kèm cỡ giữ chỗ.</span></div>
+  <div class="kv"><span class="k">compositor layer</span><span class="v">Lớp ảnh vẽ sẵn để GPU dịch chuyển hay đổi mờ không tô lại nền.</span></div>
+  <div class="kv"><span class="k">layout (reflow)</span><span class="v">Bước tính lại vị trí và cỡ hộp khi đổi <code>left</code>, <code>width</code> hay <code>height</code>.</span></div>
+  <div class="kv"><span class="k">paint</span><span class="v">Bước tô màu và bóng đổ thành điểm ảnh, lặp lại khi động <code>box-shadow</code>.</span></div>
+  <div class="kv"><span class="k">will-change</span><span class="v">Gợi ý tách lớp sớm tốn VRAM nên chỉ bật tạm rồi trả về <code>auto</code>.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Truy vấn CSS rút gọn chuyển động cho người bật giảm chuyển động.</span></div>
 </div>
 
-<h3>📌 Tóm tắt và nguồn</h3>
+<h3>📌 Tóm tắt</h3>
 <ul>
-  <li>Động <code>transform</code> và <code>opacity</code> để giữ ở bước Composite, bỏ qua Layout và Paint.</li>
-  <li>Dùng <code>translate()</code> để di chuyển, <code>scaleX()</code> cho thanh tiến trình, <code>::after</code> <code>opacity</code> cho bóng hover và <code>grid-template-rows</code> cho khung accordion chứa chữ đơn lẻ.</li>
-  <li>Đo <code>backdrop-filter: blur()</code> khi tắt GPU, tránh <code>will-change</code> cố định và <code>transition: all</code>.</li>
-  <li>Thêm <code>contain: layout paint</code> và <code>content-visibility: auto</code> kèm <code>contain-intrinsic-size</code> cho trang dài. Tiếp theo: nhịp và đường cong ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Bài 5.7</a>.</li>
+  <li>Động <code>transform</code> và <code>opacity</code> để giữ ở chặng ghép lớp, tránh <code>left</code>, <code>width</code>, <code>height</code>, <code>box-shadow</code> và <code>transition: all</code>.</li>
+  <li>Dùng <code>translateX</code> cho thanh bên, <code>scaleX</code> cho tiến trình, <code>grid-template-rows</code> kèm <code>opacity</code> cho khung chữ và <code>::after</code> cho bóng thẻ.</li>
+  <li>Giữ <code>will-change: auto</code> lúc nghỉ, gỡ ở <code>transitionend</code> và <code>transitioncancel</code>, có <code>prefers-reduced-motion</code> và dừng khi ẩn tab bằng <code>visibilitychange</code>.</li>
 </ul>
-<p><strong>Nguồn:</strong> MDN Web Docs (<code>developer.mozilla.org</code>: CSS performance optimization, <code>will-change</code>, <code>content-visibility</code>), web.dev (<code>web.dev</code>: Stick to compositor-only properties, <code>content-visibility</code>), W3C CSS Containment &amp; Will Change (<code>w3.org</code>).</p>
-
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Bài 5.1: Đường hiển thị và ngân sách 16,7 ms</span><span class="lc-sub">Năm bước vẽ khung, tần số quét và luồng hợp thành</span></span>
-  <span class="lc-cta">Mở</span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Bài 5.5: Ca thật, thanh menu mờ gây giật</span><span class="lc-sub">Bắt và sửa thủ phạm backdrop-filter: blur(16px)</span></span>
-  <span class="lc-cta">Mở</span>
-</a>
+<p><strong>Nguồn chính thức:</strong> MDN Web Docs (<code>developer.mozilla.org</code>), web.dev (<code>web.dev</code>: Stick to compositor-only properties), W3C CSS Will Change (<code>w3.org</code>).</p>

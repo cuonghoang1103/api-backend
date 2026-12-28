@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ Tay Mộc — Bản lỗi cần sửa</title>
+<style>
+  :root {
+    --bg: #f1f2f5;
+    --surface: #ffffff;
+    --stage: #e8eaef;
+    --line: #cfd4dc;
+    --ink: #1f2429;
+    --muted: #6c737d;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.18);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px 14px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    margin-bottom: 14px;
+  }
+
+  .topbar h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+  }
+
+  .topbar p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .state-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 170px;
+    padding: 8px;
+    background: var(--stage);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .robot {
+    display: block;
+    width: 128px;
+    height: 128px;
+  }
+
+  .body {
+    min-width: 0;
+    padding: 2px 4px;
+  }
+
+  .moment {
+    margin: 0 0 2px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .body h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .desc {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .alarm-box {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #dc2626;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+    margin-bottom: 8px;
+  }
+
+  .tiny-btn {
+    padding: 4px 10px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid #9ca3af;
+    background: #f3f4f6;
+    color: #111827;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .vague-wait {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+  }
+
+  .spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #cbd5e1;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+  }
+
+  .confetti-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  .kibi-arm-right {
+    transform-origin: 212px 198px;
+    transform: rotate(-42deg);
+  }
+
+  @media (max-width: 780px) {
+    .board { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .state-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <h1>Sổ Tay Mộc</h1>
+      <p>Bốn khoảnh khắc khi bạn đồng bộ ghi chú học tập trong tuần.</p>
+    </header>
+
+    <section class="board">
+      <article id="panel-empty" class="state-card" data-state="empty" data-loi="1">
+        <div class="stage">
+          <svg class="robot" viewBox="0 0 320 320" width="128" height="128" role="img" aria-label="Kibi">
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+            <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+            <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+            <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            <rect x="86" y="188" width="20" height="52" rx="10" class="shell-lit"/>
+            <g class="kibi-arm-right"><rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/></g>
+            <rect x="108" y="174" width="104" height="80" rx="24" class="shell-lit"/>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+            <circle cx="160" cy="32" r="9" class="signal-lit kibi-bulb"/>
+            <rect x="88" y="60" width="144" height="104" rx="30" class="shell-lit"/>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="moment">Lúc trống</p>
+          <h2>Không có dữ liệu (0 bản ghi)</h2>
+          <p class="desc">Danh sách trống.</p>
+        </div>
+      </article>
+
+      <article id="panel-waiting" class="state-card" data-state="waiting" data-loi="7">
+        <div class="stage">
+          <svg class="robot" viewBox="0 0 320 320" width="128" height="128" role="img" aria-label="Kibi">
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+            <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+            <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+            <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            <rect x="86" y="188" width="20" height="52" rx="10" class="shell-lit"/>
+            <g class="kibi-arm-right"><rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/></g>
+            <rect x="108" y="174" width="104" height="80" rx="24" class="shell-lit"/>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+            <circle cx="160" cy="32" r="9" class="signal-lit kibi-bulb"/>
+            <rect x="88" y="60" width="144" height="104" rx="30" class="shell-lit"/>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+          </svg>
+        </div>
+        <div class="body" data-loi="5">
+          <p class="moment">Lúc chờ</p>
+          <h2>Đang xử lý yêu cầu</h2>
+          <div class="vague-wait">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="wait-note">Vui lòng đợi một chút…</span>
+          </div>
+          <p class="desc">Xin đừng tắt trình duyệt cho tới khi xong.</p>
+        </div>
+      </article>
+
+      <article id="panel-error" class="state-card" data-state="error">
+        <div class="stage" data-loi="2">
+          <svg class="robot" viewBox="0 0 320 320" width="128" height="128" role="img" aria-label="Kibi vẫn cười vẫy tay khi lỗi">
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+            <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+            <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+            <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            <rect x="86" y="188" width="20" height="52" rx="10" class="shell-lit"/>
+            <g class="kibi-arm-right"><rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/></g>
+            <rect x="108" y="174" width="104" height="80" rx="24" class="shell-lit"/>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+            <circle cx="160" cy="32" r="9" class="signal-lit kibi-bulb"/>
+            <rect x="88" y="60" width="144" height="104" rx="30" class="shell-lit"/>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="moment">Lúc lỗi</p>
+          <div class="alarm-box" data-loi="3">LỖI 500! Bạn đã gửi yêu cầu thất bại (ERR_SYNC_FAIL)</div>
+          <div data-loi="4">
+            <button class="tiny-btn" type="button">Đóng</button>
+          </div>
+        </div>
+      </article>
+
+      <article id="panel-winning" class="state-card" data-state="winning">
+        <canvas id="win-canvas" class="confetti-layer" width="480" height="210" data-loi="6" aria-hidden="true"></canvas>
+        <div class="stage">
+          <svg class="robot" viewBox="0 0 320 320" width="128" height="128" role="img" aria-label="Kibi">
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+            <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+            <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+            <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            <rect x="86" y="188" width="20" height="52" rx="10" class="shell-lit"/>
+            <g class="kibi-arm-right"><rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/></g>
+            <rect x="108" y="174" width="104" height="80" rx="24" class="shell-lit"/>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+            <circle cx="160" cy="32" r="9" class="signal-lit kibi-bulb"/>
+            <rect x="88" y="60" width="144" height="104" rx="30" class="shell-lit"/>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="moment">Lúc thắng</p>
+          <h2>TUYỆT VỜI! BẠN ĐÃ ĐỒNG BỘ XONG!!!</h2>
+          <p class="desc">Chúc mừng bạn đã lưu thành công tất cả ghi chú hôm nay!</p>
+          <button class="tiny-btn" type="button">Tiếp tục</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const c = document.querySelector('#win-canvas');
+    const ctx = c.getContext('2d');
+    const colors = ['#ff006e', '#ffbe0b', '#3a86ff', '#00f5d4', '#fb5607', '#8338ec'];
+    let seed = 77;
+    const rand = () => {
+      seed = (1664525 * seed + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 140; i++) {
+      ctx.save();
+      ctx.translate(rand() * c.width, rand() * c.height);
+      ctx.rotate(rand() * Math.PI * 2);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fillRect(-10, -5, 20, 10);
+      ctx.restore();
+    }
+  </script>
+</body>
+</html>

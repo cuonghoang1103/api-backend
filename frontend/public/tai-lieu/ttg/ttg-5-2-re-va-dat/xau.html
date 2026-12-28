@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sổ tay Mùa Thu — Bản nhiều lỗi chuyển động</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #efece4;
+      --ink: #1b1f1d;
+      --muted: #565e59;
+      --border: #dedad0;
+      --accent: #0f6e56;
+      --accent-soft: #e3f1ec;
+      --accent-ink: #ffffff;
+      --done-bg: #e3f1ec;
+      --done-ink: #0c5945;
+      --edit-bg: #f4ecdc;
+      --edit-ink: #734c06;
+      --shadow-rest: 0 1px 3px rgb(20 28 24 / 0.08);
+      --shadow-hover: 0 16px 32px rgb(20 28 24 / 0.24);
+      --radius: 12px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131716;
+        --surface: #1b2120;
+        --surface-soft: #242c2a;
+        --ink: #ecefe9;
+        --muted: #a3ada7;
+        --border: #2f3836;
+        --accent: #5ec4a3;
+        --accent-soft: #17332b;
+        --accent-ink: #0d1714;
+        --done-bg: #17332b;
+        --done-ink: #7ed9bb;
+        --edit-bg: #352b17;
+        --edit-ink: #e9c472;
+        --shadow-rest: 0 1px 3px rgb(0 0 0 / 0.32);
+        --shadow-hover: 0 18px 34px rgb(0 0 0 / 0.52);
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.6 var(--font);
+    }
+
+    /* Bug 1: large sticky backdrop-filter re-blurs pixels on every scroll frame */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 62%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .brand svg {
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Bug 2: sidebar animates left + transition: all instead of transform */
+    .drawer {
+      position: relative;
+      left: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      transition: all 360ms linear;
+    }
+
+    .drawer.is-shifted {
+      left: -28px;
+    }
+
+    .drawer h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .drawer-nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    .drawer-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .drawer-nav a[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .workspace {
+      min-width: 0;
+      display: grid;
+      gap: 16px;
+    }
+
+    .page-head h1 {
+      margin: 0 0 4px;
+      font-size: clamp(21px, 3vw, 26px);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .page-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Bug 3: progress bar animates width every frame */
+    .progress-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .progress-label {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      flex: 1 1 180px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 50%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 320ms ease-out;
+    }
+
+    .progress-fill.is-full {
+      width: 100%;
+    }
+
+    /* Bug 4: accordion animates hardcoded height: 52px and clips the text */
+    .note-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .note-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .accordion {
+      height: 0;
+      overflow: hidden;
+      transition: height 280ms ease-out;
+    }
+
+    .accordion.is-open {
+      height: 52px;
+    }
+
+    .note-body {
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .note-body p {
+      margin: 0 0 6px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-rest);
+    }
+
+    /* Bug 5: animates box-shadow directly via transition: all */
+    .card-bad-shadow {
+      transition: all 240ms ease-out;
+    }
+
+    .card-bad-shadow:hover {
+      box-shadow: var(--shadow-hover);
+      margin-top: -3px;
+    }
+
+    /* Bug 6: permanent will-change: transform on every card */
+    .card-bad-wc {
+      will-change: transform;
+      transition: all 240ms ease-out;
+    }
+
+    .card-bad-wc:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill.done {
+      background: var(--done-bg);
+      color: var(--done-ink);
+    }
+
+    .pill.edit {
+      background: var(--edit-bg);
+      color: var(--edit-ink);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Bug 7: sync ticker reads layout in write loop, no visibilitychange pause, no prefers-reduced-motion */
+    .sync-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      font-size: 13.5px;
+    }
+
+    .sync-meter {
+      width: 140px;
+      display: grid;
+      gap: 3px;
+    }
+
+    .sync-bar {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Missing @media (prefers-reduced-motion: reduce) intentionally */
+  </style>
+</head>
+<body>
+  <header class="topbar" data-loi="1">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3" y="2.5" width="14" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6.5 6.5h7M6.5 10h7M6.5 13.5h4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Sổ tay Mùa Thu
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button id="toggle-drawer" type="button">Đẩy thanh bên</button>
+        <button id="run-demo" type="button" class="primary">Chạy thử</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside id="drawer" class="drawer" data-loi="2">
+      <h2>Mục lục bản thảo</h2>
+      <nav class="drawer-nav" aria-label="Danh mục bản thảo">
+        <a href="#feed" aria-current="page"><span>Bản nháp tuần 14</span><span>6</span></a>
+        <a href="#feed"><span>Ghi chú biên tập</span><span>3</span></a>
+        <a href="#feed"><span>Minh hoạ rời</span><span>4</span></a>
+        <a href="#feed"><span>Bản in thử</span><span>2</span></a>
+      </nav>
+    </aside>
+
+    <main class="workspace">
+      <div class="page-head">
+        <h1>Bàn soát bản thảo</h1>
+        <p>Theo dõi các bài viết ngắn của tập ghi chép trước ngày đóng bản in thử.</p>
+      </div>
+
+      <div class="progress-box" data-loi="3">
+        <span id="progress-text" class="progress-label">Tiến độ: 3 / 6 bài · 50%</span>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <button id="toggle-progress" type="button">Đổi mốc</button>
+      </div>
+
+      <section class="note-box" data-loi="4">
+        <div class="note-head">
+          <h2 class="note-title">Ghi chú biên tập tuần 14</h2>
+          <button id="toggle-note" type="button" aria-expanded="true">Thu gọn</button>
+        </div>
+        <div id="note-panel" class="accordion is-open">
+          <div class="note-body">
+            <p>Ba bài đầu đã chốt câu chữ và soát xong dấu tiếng Việt. Ba bài còn lại cần rút ngắn đoạn mở đầu để giữ nhịp đọc đều giữa các trang in khổ nhỏ, tránh tràn sang mặt sau.</p>
+            <p>Khi duyệt xong mục nào, bạn đánh dấu trực tiếp trên danh sách bên dưới để chốt bản in trước cuối tuần.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="feed" class="card-grid" aria-label="Danh sách bài viết">
+        <article class="card card-bad-shadow" data-loi="5">
+          <div class="card-top"><span>Bài 01</span><span class="pill done">Đã xong</span></div>
+          <h3>Quán trà góc đường Trần Phú</h3>
+          <p>Ghi nhanh ánh nắng sớm hắt qua khung cửa gỗ cũ và tiếng rao đầu ngõ.</p>
+          <div class="card-foot"><span>Minh Khang</span><span>1.240 từ</span></div>
+        </article>
+
+        <article class="card card-bad-wc" data-loi="6">
+          <div class="card-top"><span>Bài 02</span><span class="pill done">Đã xong</span></div>
+          <h3>Chuyến phà muộn qua sông Tiền</h3>
+          <p>Đoạn đối thoại ngắn với bác lái phà về những mùa nước nổi cách đây hai mươi năm.</p>
+          <div class="card-foot"><span>Minh Khang</span><span>980 từ</span></div>
+        </article>
+
+        <article class="card card-bad-wc" data-loi="6">
+          <div class="card-top"><span>Bài 03</span><span class="pill done">Đã xong</span></div>
+          <h3>Tiệm sửa đồng hồ gần chợ cũ</h3>
+          <p>Chi tiết về bộ kìm nhỏ, mùi dầu máy và cách giữ nhịp cho từng bánh răng.</p>
+          <div class="card-foot"><span>Lan Anh</span><span>1.410 từ</span></div>
+        </article>
+
+        <article class="card card-bad-wc" data-loi="6">
+          <div class="card-top"><span>Bài 04</span><span class="pill edit">Đang sửa</span></div>
+          <h3>Buổi chiều mưa trên sân ga nhỏ</h3>
+          <p>Cần cắt bớt đoạn tả cảnh đầu bài để vào thẳng cuộc trò chuyện ở phòng chờ.</p>
+          <div class="card-foot"><span>Minh Khang</span><span>1.620 từ</span></div>
+        </article>
+      </section>
+
+      <section class="sync-strip" data-loi="7">
+        <span>Đồng bộ bản nháp lên máy chủ nội bộ (tự cập nhật khi bấm Chạy thử)</span>
+        <div class="sync-meter">
+          <div class="sync-bar"></div>
+          <div class="sync-bar"></div>
+          <div class="sync-bar"></div>
+          <div class="sync-bar"></div>
+          <div class="sync-bar"></div>
+          <div class="sync-bar"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const drawer = document.getElementById('drawer');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const notePanel = document.getElementById('note-panel');
+    const toggleNoteBtn = document.getElementById('toggle-note');
+    const syncBars = [...document.querySelectorAll('.sync-bar')];
+    const runBtn = document.getElementById('run-demo');
+
+    document.getElementById('toggle-drawer').addEventListener('click', () => {
+      drawer.classList.toggle('is-shifted');
+    });
+
+    document.getElementById('toggle-progress').addEventListener('click', () => {
+      const full = progressFill.classList.toggle('is-full');
+      progressText.textContent = full ? 'Tiến độ: 6 / 6 bài · 100%' : 'Tiến độ: 3 / 6 bài · 50%';
+    });
+
+    toggleNoteBtn.addEventListener('click', () => {
+      const open = notePanel.classList.toggle('is-open');
+      toggleNoteBtn.setAttribute('aria-expanded', String(open));
+      toggleNoteBtn.textContent = open ? 'Thu gọn' : 'Mở ghi chú';
+    });
+
+    // Bug 7: interleaves width writes and offsetWidth reads across 6 bars (layout thrashing)
+    // and runs on setInterval without pausing on visibilitychange
+    let timerId = 0;
+    let tickCount = 0;
+    function stepBadLoop() {
+      tickCount += 1;
+      for (let i = 0; i < syncBars.length; i++) {
+        const bar = syncBars[i];
+        const w = 24 + (((tickCount * 5) + i * 19) % 116);
+        bar.style.width = w + 'px';
+        const forcedLayoutRead = bar.offsetWidth;
+        bar.dataset.w = String(forcedLayoutRead);
+      }
+    }
+
+    runBtn.addEventListener('click', () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = 0;
+        runBtn.textContent = 'Chạy thử';
+        return;
+      }
+      tickCount = 0;
+      runBtn.textContent = 'Dừng chạy';
+      drawer.classList.toggle('is-shifted');
+      progressFill.classList.toggle('is-full');
+      stepBadLoop();
+      timerId = setInterval(stepBadLoop, 60);
+    });
+  </script>
+</body>
+</html>

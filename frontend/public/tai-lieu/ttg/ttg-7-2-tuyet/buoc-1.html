@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="1000x590">
+  <title>Đồi thông đêm đông</title>
+  <style>
+    :root {
+      --nen: #f4f5f7;
+      --mat: #ffffff;
+      --chu: #18212e;
+      --phu: #526071;
+      --ke: #d8e0ea;
+      --nhan: #1c4e7a;
+      --nhan-chu: #ffffff;
+      --troi: #1e314a;
+      --doi-xa: #192a40;
+      --doi-gan: #111e2e;
+      --cua-so: #f0c470;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --nen: #0d131c;
+        --mat: #141d2b;
+        --chu: #eaf0f7;
+        --phu: #9aa9bc;
+        --ke: #253449;
+        --nhan: #6cb4eb;
+        --nhan-chu: #0d131c;
+        --troi: #0e1928;
+        --doi-xa: #142438;
+        --doi-gan: #0a121d;
+        --cua-so: #f4cf82;
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--nen);
+      color: var(--chu);
+      font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+
+    .khung {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 28px;
+    }
+
+    .dau {
+      margin-bottom: 16px;
+    }
+
+    .dau h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .mo-ta {
+      margin: 0;
+      color: var(--phu);
+      font-size: 15px;
+    }
+
+    .san-khau {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--troi);
+      border: 1px solid var(--ke);
+    }
+
+    #tuyet {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .doi-thong {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 1;
+      width: 100%;
+      height: 168px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .dieu-khien {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9px;
+      border: 1px solid var(--ke);
+      background: var(--mat);
+      color: var(--chu);
+      font: 600 15px/1 inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--nhan);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--nhan);
+      outline-offset: 2px;
+    }
+
+    button.chinh,
+    button[aria-pressed="true"] {
+      background: var(--nhan);
+      border-color: var(--nhan);
+      color: var(--nhan-chu);
+    }
+
+    .trang-thai {
+      margin-left: auto;
+      font-size: 14px;
+      color: var(--phu);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 560px) {
+      .khung {
+        padding: 16px 14px 24px;
+      }
+
+      .san-khau {
+        height: 310px;
+      }
+
+      .trang-thai {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="khung">
+    <header class="dau">
+      <h1>Đồi thông đêm đông</h1>
+      <p class="mo-ta">Đêm khuya trên sườn đồi, khung cửa sổ vẫn sáng đèn.</p>
+    </header>
+
+    <div class="san-khau">
+      <canvas id="tuyet" role="img" aria-label="Cảnh tuyết rơi đêm đông trên đồi thông"></canvas>
+      <svg class="doi-thong" viewBox="0 0 960 168" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 116 Q170 64 360 98 T740 84 T960 104 L960 168 L0 168 Z" fill="var(--doi-xa)"/>
+        <path d="M0 132 Q210 92 470 118 T960 108 L960 168 L0 168 Z" fill="var(--doi-gan)"/>
+        <g fill="var(--doi-gan)">
+          <polygon points="88,68 68,128 108,128"/>
+          <polygon points="124,80 108,128 140,128"/>
+          <polygon points="212,86 196,130 228,130"/>
+          <polygon points="804,74 784,126 824,126"/>
+          <polygon points="846,84 830,126 862,126"/>
+          <polygon points="884,64 862,126 906,126"/>
+        </g>
+        <g>
+          <polygon points="712,92 686,108 738,108" fill="var(--doi-gan)"/>
+          <rect x="692" y="108" width="40" height="24" fill="var(--doi-gan)"/>
+          <rect x="701" y="114" width="7" height="8" rx="1" fill="var(--cua-so)"/>
+          <rect x="714" y="114" width="7" height="8" rx="1" fill="var(--cua-so)"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="dieu-khien">
+      <button id="nut-chay" class="chinh" type="button" aria-pressed="false">Chạy tuyết</button>
+      <button id="nut-lai" type="button">Chạy lại</button>
+      <span id="trang-thai" class="trang-thai" aria-live="polite">Đang dừng</span>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('tuyet');
+    const ctx = canvas.getContext('2d');
+    const btnPlay = document.getElementById('nut-chay');
+    const btnReset = document.getElementById('nut-lai');
+    const statusEl = document.getElementById('trang-thai');
+
+    let W = 0;
+    let H = 0;
+
+    function makeRng(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    let rand = makeRng(202512);
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.round(rect.width);
+      H = Math.round(rect.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+
+    function setStatus(label, ms) {
+      const shown = ms < 0.1 ? '< 0,1' : ms.toFixed(1).replace('.', ',');
+      statusEl.textContent = `${label} · ${shown} ms/khung`;
+    }
+
+    function setPlayButton(active) {
+      btnPlay.textContent = active ? 'Tạm dừng' : 'Chạy tuyết';
+      btnPlay.setAttribute('aria-pressed', String(active));
+    }
+
+    function wireControls(handlers) {
+      const onToggle = () => (handlers.isRunning() ? handlers.stop() : handlers.start());
+      const onReplay = () => handlers.replay();
+      const onResize = () => {
+        resize();
+        handlers.redraw();
+      };
+      btnPlay.addEventListener('click', onToggle);
+      btnReset.addEventListener('click', onReplay);
+      window.addEventListener('resize', onResize);
+      return () => {
+        btnPlay.removeEventListener('click', onToggle);
+        btnReset.removeEventListener('click', onReplay);
+        window.removeEventListener('resize', onResize);
+      };
+    }
+
+    /* Step 1: a particle is a few numbers, drawn in one loop */
+    const COUNT = 120;
+    let flakes = [];
+
+    function createFlake() {
+      return {
+        x: rand() * W,
+        y: rand() * H,
+        r: 2.4,
+        vy: 56,
+        alpha: 0.72,
+        sway: 0,
+        phase: rand() * Math.PI * 2
+      };
+    }
+
+    function drawFlakes() {
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 244, 255, ${f.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    flakes = Array.from({ length: COUNT }, createFlake);
+    drawFlakes();
+  </script>
+</body>
+</html>

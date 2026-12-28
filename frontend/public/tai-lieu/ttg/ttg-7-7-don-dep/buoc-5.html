@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1040x690">
+<meta name="cat" content="1">
+<title>Xưởng Gốm Mây — Khung cảnh đèn giấy</title>
+<style>
+  :root {
+    --nen: #f6f4ee;
+    --mat: #ffffff;
+    --chu: #1a211e;
+    --phu: #525c57;
+    --ke: #ddd9ce;
+    --nhan: #0f6e56;
+    --nhan-chu: #ffffff;
+    --nhan-nen: #e3f1ec;
+    --nhan-dam: #0b5341;
+    --canh: #9a4322;
+    --canh-nen: #fbf0e8;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --nen: #121618;
+      --mat: #1a2023;
+      --chu: #ebeae4;
+      --phu: #a3ada8;
+      --ke: #2d363a;
+      --nhan: #6fd0ae;
+      --nhan-chu: #0d221c;
+      --nhan-nen: #16332b;
+      --nhan-dam: #9ce3c9;
+      --canh: #ebb17a;
+      --canh-nen: #34261a;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 16px/1.6 var(--font);
+  }
+
+  .trang {
+    max-width: 986px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  .dau-trang {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 16px;
+  }
+
+  .ten-xuong {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .phu-de {
+    margin: 2px 0 0;
+    color: var(--phu);
+    font-size: 14px;
+  }
+
+  .thanh-chuyen {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--chu);
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 0 16px;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--nhan);
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+
+  button[aria-pressed="true"],
+  button.chinh {
+    background: var(--nhan);
+    border-color: var(--nhan);
+    color: var(--nhan-chu);
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .khung-canh {
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(20, 26, 23, 0.05), 0 8px 24px rgba(20, 26, 23, 0.05);
+  }
+
+  .vung-canvas {
+    position: relative;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #111a24;
+  }
+
+  #san-khau {
+    display: block;
+    width: 100%;
+    height: 340px;
+  }
+
+  .chan-canh {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 12px 4px 0;
+  }
+
+  .nhom-trang-thai {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 14px;
+  }
+
+  .cham {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--phu);
+    flex-shrink: 0;
+  }
+
+  .cham.chay {
+    background: var(--nhan);
+  }
+
+  .cham.nghi {
+    background: var(--canh);
+  }
+
+  .dong-trang-thai {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 550;
+  }
+
+  .so-do-nho {
+    color: var(--phu);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .phieu-kiem {
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+  }
+
+  .dau-phieu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+
+  .dau-phieu h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 620;
+  }
+
+  .nhan-tong {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--nen);
+    color: var(--phu);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nhan-tong.dat {
+    background: var(--nhan-nen);
+    color: var(--nhan-dam);
+  }
+
+  .danh-sach-kiem {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 8px 20px;
+  }
+
+  .muc-kiem {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--phu);
+  }
+
+  .muc-kiem::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--ke);
+    flex-shrink: 0;
+    transform: translateY(1px);
+  }
+
+  .muc-kiem.dat {
+    color: var(--chu);
+  }
+
+  .muc-kiem.dat::before {
+    background: var(--nhan);
+    border-color: var(--nhan);
+  }
+
+  .ghi-chu-xuong {
+    max-width: 64ch;
+    padding-top: 8px;
+  }
+
+  .ghi-chu-xuong h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 620;
+  }
+
+  .ghi-chu-xuong p {
+    margin: 0 0 16px;
+    color: var(--phu);
+  }
+
+  .trang-lich {
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .trang-lich h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+
+  .trang-lich p {
+    margin: 0 0 16px;
+    color: var(--phu);
+    max-width: 60ch;
+  }
+
+  .bao-don {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--nhan-nen);
+    color: var(--nhan-dam);
+    font-size: 14px;
+    font-weight: 550;
+  }
+
+  .an {
+    display: none;
+  }
+
+  @media (max-width: 520px) {
+    .trang {
+      padding: 16px 14px 48px;
+    }
+
+    #san-khau {
+      height: 250px;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="trang">
+  <header class="dau-trang">
+    <div>
+      <h1 class="ten-xuong">Xưởng Gốm Mây</h1>
+      <p class="phu-de">Đèn giấy chiều trên mặt hồ sân sau</p>
+    </div>
+    <nav class="thanh-chuyen" aria-label="Chọn khu vực">
+      <button id="tab-canh" type="button" aria-pressed="true">Trang trưng bày</button>
+      <button id="tab-lich" type="button" aria-pressed="false">Lịch xưởng</button>
+    </nav>
+  </header>
+
+  <section id="khu-canh">
+    <div class="khung-canh" id="khung-canh">
+      <div class="vung-canvas">
+        <canvas id="san-khau" aria-label="Khung cảnh bốn mươi tám đèn giấy trôi nhẹ trên mặt hồ buổi tối"></canvas>
+      </div>
+      <div class="chan-canh">
+        <div class="nhom-trang-thai">
+          <span class="dong-trang-thai">
+            <span class="cham" id="cham-trang-thai" aria-hidden="true"></span>
+            <span id="trang-thai-chu">Chưa khởi chạy</span>
+          </span>
+          <span class="so-do-nho" id="do-ms">Chưa đo khung</span>
+        </div>
+        <button id="nut-chay" class="chinh" type="button">Chạy lại</button>
+      </div>
+    </div>
+
+    <aside class="phieu-kiem" aria-label="Phiếu kiểm vòng đời">
+      <div class="dau-phieu">
+        <h2>Phiếu kiểm trước khi đưa lên web</h2>
+        <span class="nhan-tong" id="nhan-tong">0/4 mục</span>
+      </div>
+      <ul class="danh-sach-kiem">
+        <li class="muc-kiem" id="muc-1">Chỉ một nhịp chạy, bấm dừng là tắt ngay</li>
+        <li class="muc-kiem" id="muc-2">Tự nghỉ khi khuất màn hình hoặc đổi thẻ</li>
+        <li class="muc-kiem" id="muc-3">Rời cảnh là gỡ bộ nghe và trả sạch bộ đệm</li>
+        <li class="muc-kiem" id="muc-4">Giữ khung tĩnh êm khi người dùng giảm chuyển động</li>
+      </ul>
+    </aside>
+
+    <article class="ghi-chu-xuong">
+      <h2>Ghi chú chiều muộn ở sân sau</h2>
+      <p>Mỗi tối cuối tuần, xưởng đốt lò đất nung xong lại thả vài chục chiếc đèn giấy nhỏ qua mặt ao phía sau nhà. Ngọn gió từ bờ tre thổi đều tay nên các đốm sáng chỉ trôi chầm chậm, đủ để khách ngồi uống trà mà không mỏi mắt.</p>
+      <p>Đoạn chữ dưới đây cố ý dài thêm một nhịp để bạn cuộn xuống đọc thử. Khi khung cảnh phía trên trượt hẳn khỏi màn hình, một trang web tử tế sẽ cho nó tạm nghỉ thay vì tiếp tục vẽ thầm sau lưng bạn.</p>
+      <p>Sáng thứ Hai xưởng mở cửa đón khách tập xoay bàn gốm từ chín giờ tới mười bảy giờ. Đất sét mộc sau khi tạo hình cần phơi mát hai ngày trong giàn gỗ trước khi tráng men tro trấu và đưa vào lò nung đợt mới.</p>
+      <p>Nếu bạn chuyển sang mục Lịch xưởng ở góc trên, toàn bộ khung cảnh sẽ được gỡ khỏi màn hình như khi người dùng chuyển sang trang khác. Quay lại vài lần rồi bấm Chạy lại mà đèn vẫn trôi đúng nhịp ban đầu, đó là dấu hiệu của một vòng đời gọn gàng.</p>
+    </article>
+  </section>
+
+  <section id="khu-lich" class="trang-lich an">
+    <h2>Lịch mở cửa xưởng tuần này</h2>
+    <p>Thứ Ba và Thứ Năm dành cho lớp làm tách trà tay cầm mộc. Cuối tuần mở xưởng tự do từ chín giờ sáng cho khách ghé thăm và thử tráng men.</p>
+    <p class="bao-don" id="bao-don">Chưa chạy dọn dẹp khi rời cảnh</p>
+  </section>
+</main>
+
+<script>
+const canvas = document.getElementById('san-khau');
+const ctx = canvas.getContext('2d');
+const nutChay = document.getElementById('nut-chay');
+const tabCanh = document.getElementById('tab-canh');
+const tabLich = document.getElementById('tab-lich');
+const khuCanh = document.getElementById('khu-canh');
+const khuLich = document.getElementById('khu-lich');
+const chamTrangThai = document.getElementById('cham-trang-thai');
+const trangThaiChu = document.getElementById('trang-thai-chu');
+const doMsEl = document.getElementById('do-ms');
+const nhanTongEl = document.getElementById('nhan-tong');
+const baoDonEl = document.getElementById('bao-don');
+
+const SO_HAT = 48;
+const cacMucKiem = { muc1: false, muc2: false, muc3: false, muc4: false };
+const cacHamDonThem = [];
+const cacHamGanThem = [];
+let rong = 920;
+let cao = 340;
+let muonChay = false;
+let daDon = false;
+
+function taoSoNgauNhien(hatGiong) {
+  let s = hatGiong >>> 0;
+  return () => {
+    s += 0x6d2b79f5;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function taoDanhSachHat(soLuong, w, h) {
+  const rd = taoSoNgauNhien(20260707);
+  const ds = [{ x: 120, y: 200, vx: 18, vy: -12, r: 4.5, alpha: 0.92, lop: 2 }];
+  for (let i = 1; i < soLuong; i++) {
+    const lop = i % 3;
+    ds.push({
+      x: rd() * w,
+      y: rd() * (h * 0.72),
+      vx: 10 + lop * 5 + rd() * 6,
+      vy: -(6 + lop * 3.5 + rd() * 4),
+      r: 2.2 + lop * 1.15 + rd() * 0.7,
+      alpha: 0.42 + lop * 0.22 + rd() * 0.12,
+      lop
+    });
+  }
+  return ds;
+}
+
+function dinhCoCanvas() {
+  const hop = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  rong = Math.max(280, Math.round(hop.width));
+  cao = Math.max(200, Math.round(hop.height));
+  canvas.width = Math.round(rong * dpr);
+  canvas.height = Math.round(cao * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function veNenDem() {
+  const duongChanTroi = cao * 0.72;
+  ctx.fillStyle = '#131d28';
+  ctx.fillRect(0, 0, rong, duongChanTroi);
+  ctx.fillStyle = '#182635';
+  ctx.beginPath();
+  ctx.moveTo(0, duongChanTroi);
+  ctx.quadraticCurveTo(rong * 0.25, duongChanTroi - 28, rong * 0.52, duongChanTroi - 10);
+  ctx.quadraticCurveTo(rong * 0.78, duongChanTroi - 34, rong, duongChanTroi - 8);
+  ctx.lineTo(rong, duongChanTroi);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#0e1620';
+  ctx.fillRect(0, duongChanTroi, rong, cao - duongChanTroi);
+  ctx.fillStyle = 'rgba(244, 234, 204, 0.85)';
+  ctx.beginPath();
+  ctx.arc(rong - 72, 54, 15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#131d28';
+  ctx.beginPath();
+  ctx.arc(rong - 66, 50, 14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(245, 206, 134, 0.08)';
+  ctx.fillRect(0, duongChanTroi, rong, 1.5);
+}
+
+function veMotDen(hat) {
+  const duongChanTroi = cao * 0.72;
+  ctx.save();
+  ctx.globalAlpha = hat.alpha * 0.22;
+  ctx.fillStyle = '#f5be63';
+  ctx.beginPath();
+  ctx.arc(hat.x, hat.y, hat.r * 3.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = hat.alpha;
+  ctx.fillStyle = hat.lop === 2 ? '#ffe9b5' : '#f3c16e';
+  ctx.beginPath();
+  ctx.arc(hat.x, hat.y, hat.r, 0, Math.PI * 2);
+  ctx.fill();
+  if (hat.y < duongChanTroi && hat.lop > 0) {
+    const bongY = duongChanTroi + (duongChanTroi - hat.y) * 0.34;
+    if (bongY < cao - 6) {
+      ctx.globalAlpha = hat.alpha * 0.16;
+      ctx.fillStyle = '#f3c16e';
+      ctx.fillRect(hat.x - hat.r * 1.4, bongY, hat.r * 2.8, 2);
+    }
+  }
+  ctx.restore();
+}
+
+function tuaKhungMau(soKhung, hamVe) {
+  const t0 = performance.now();
+  for (let i = 0; i < soKhung; i++) {
+    hamVe(0.016);
+  }
+  capNhatDoKhung((performance.now() - t0) / soKhung);
+}
+
+function capNhatDoKhung(ms) {
+  const chuSo = ms.toFixed(2).replace('.', ',');
+  doMsEl.textContent = chuSo + ' ms mỗi khung';
+}
+
+function capNhatTrangThai(cap) {
+  if (cap.muc1) cacMucKiem.muc1 = true;
+  if (cap.muc2) cacMucKiem.muc2 = true;
+  if (cap.muc3) cacMucKiem.muc3 = true;
+  if (cap.muc4) cacMucKiem.muc4 = true;
+  let tong = 0;
+  for (let i = 1; i <= 4; i++) {
+    const dat = cacMucKiem['muc' + i];
+    if (dat) tong++;
+    document.getElementById('muc-' + i).classList.toggle('dat', dat);
+  }
+  nhanTongEl.textContent = tong + '/4 mục';
+  nhanTongEl.classList.toggle('dat', tong === 4);
+
+  if (cap.nhip === 'khung-dau') {
+    chamTrangThai.className = 'cham';
+    trangThaiChu.textContent = 'Đã vẽ khung đầu tiên';
+  } else if (cap.nhip === 'san-sang') {
+    chamTrangThai.className = 'cham chay';
+    trangThaiChu.textContent = 'Dừng ở khung mẫu · bấm Chạy lại để xem';
+    nutChay.textContent = 'Chạy lại';
+  } else if (cap.nhip === 'chay') {
+    chamTrangThai.className = 'cham chay';
+    trangThaiChu.textContent = 'Đang trôi nhẹ';
+    nutChay.textContent = 'Tạm dừng';
+  } else if (cap.nhip === 'tam-dung') {
+    chamTrangThai.className = 'cham';
+    trangThaiChu.textContent = 'Đang tạm dừng';
+    nutChay.textContent = 'Chạy lại';
+  } else if (cap.nhip === 'nghi') {
+    chamTrangThai.className = 'cham nghi';
+    trangThaiChu.textContent = 'Tạm nghỉ ngoài khung nhìn';
+  } else if (cap.nhip === 'da-don') {
+    chamTrangThai.className = 'cham';
+    trangThaiChu.textContent = 'Đã dọn sạch khi rời cảnh';
+    baoDonEl.textContent = 'Đã huỷ vòng lặp, gỡ bộ nghe và trả sạch bộ đệm ảnh về 0';
+  } else if (cap.nhip === 'giam-dong') {
+    chamTrangThai.className = 'cham chay';
+    trangThaiChu.textContent = 'Đang giữ khung tĩnh theo cài đặt giảm chuyển động';
+    nutChay.textContent = 'Đang giữ khung tĩnh';
+  }
+}
+
+function ganChuyenTrang(khiRoi, khiQuayLai) {
+  tabLich.addEventListener('click', () => {
+    tabCanh.setAttribute('aria-pressed', 'false');
+    tabLich.setAttribute('aria-pressed', 'true');
+    khuCanh.classList.add('an');
+    khuLich.classList.remove('an');
+    khiRoi();
+  });
+  tabCanh.addEventListener('click', () => {
+    tabCanh.setAttribute('aria-pressed', 'true');
+    tabLich.setAttribute('aria-pressed', 'false');
+    khuLich.classList.add('an');
+    khuCanh.classList.remove('an');
+    khiQuayLai();
+  });
+}
+
+function khoiPhucCanh() {
+  if (!daDon || khuCanh.classList.contains('an')) return;
+  daDon = false;
+  dinhCoCanvas();
+  for (const h of taoDanhSachHat(SO_HAT, rong, cao)) danhSachHat.push(h);
+  document.addEventListener(SU_KIEN_TAB, khiDoiTab);
+  window.addEventListener('resize', khiDoiCo);
+  window.addEventListener(SU_KIEN_ROI, donDep);
+  nutChay.addEventListener('click', khiBamChay);
+  theoDoiKhung.observe(canvas);
+  tuaKhungMau(24, veMotKhung);
+  capNhatTrangThai({ nhip: 'san-sang', muc1: true, muc2: true, muc3: true });
+  cacHamGanThem.forEach((fn) => fn());
+}
+
+dinhCoCanvas();
+const danhSachHat = taoDanhSachHat(SO_HAT, rong, cao);
+
+/* Step 1: draw one frame and wrap every lantern smoothly */
+function veMotKhung(dt) {
+  ctx.clearRect(0, 0, rong, cao);
+  veNenDem();
+  for (const hat of danhSachHat) {
+    hat.x = (hat.x + hat.vx * dt + rong) % rong;
+    hat.y = (hat.y + hat.vy * dt + cao) % cao;
+    veMotDen(hat);
+  }
+}
+veMotKhung(0);
+capNhatTrangThai({ nhip: 'khung-dau' });
+
+
+
+/* Step 2: store the frame id so we can cancel and avoid double loops */
+let maKhung = 0;
+let mocTruoc = 0;
+let dangChay = false;
+
+function henKhung() {
+  maKhung = requestAnimationFrame(vongVe);
+}
+
+function dungVongLap() {
+  cancelAnimationFrame(maKhung);
+  maKhung = 0;
+}
+
+function vongVe(thoiDiem) {
+  const dt = mocTruoc ? Math.min((thoiDiem - mocTruoc) / 1000, 0.05) : 0.016; /* cap dt so returning from a pause never teleports lanterns */
+  mocTruoc = thoiDiem;
+  const batDauDo = performance.now();
+  veMotKhung(dt);
+  capNhatDoKhung(performance.now() - batDauDo);
+  if (dangChay) henKhung();
+}
+
+function batDauVongLap() {
+  if (maKhung) return; /* guard prevents two overlapping loops */
+  dangChay = true;
+  mocTruoc = 0;
+  henKhung();
+  capNhatTrangThai({ nhip: 'chay', muc1: true });
+}
+
+function khiBamChay() {
+  muonChay = !muonChay;
+  if (muonChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    capNhatTrangThai({ nhip: 'tam-dung', muc1: true });
+  }
+}
+
+tuaKhungMau(24, veMotKhung);
+capNhatTrangThai({ nhip: 'san-sang', muc1: true });
+nutChay.addEventListener('click', khiBamChay);
+
+
+
+/* Step 3: pause automatically when tab is hidden or stage scrolls off-screen */
+let trongKhungNhin = true;
+const SU_KIEN_TAB = 'visibilitychange';
+
+function dongBoChay() {
+  const nenChay = muonChay && !document.hidden && trongKhungNhin;
+  if (nenChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    if (muonChay) {
+      capNhatTrangThai({ nhip: 'nghi', muc2: true });
+    }
+  }
+}
+
+function khiDoiTab() {
+  dongBoChay();
+}
+
+const theoDoiKhung = new IntersectionObserver(
+  (cacMuc) => {
+    trongKhungNhin = cacMuc[0].isIntersecting;
+    dongBoChay();
+  },
+  { threshold: 0.05 } /* 5% visibility avoids false pauses on short mobile screens */
+);
+
+document.addEventListener(SU_KIEN_TAB, khiDoiTab);
+theoDoiKhung.observe(canvas);
+capNhatTrangThai({ muc2: true });
+
+
+
+/* Step 4: clean up frame, listeners, observer, and pixel buffer when leaving */
+const SU_KIEN_ROI = 'pagehide';
+
+function khiDoiCo() {
+  dinhCoCanvas();
+  veMotKhung(0);
+}
+
+function goNghe(dich, ten, ham) {
+  dich.removeEventListener(ten, ham);
+}
+
+window.addEventListener('resize', khiDoiCo);
+
+function donDep() {
+  if (daDon) return;
+  daDon = true;
+  muonChay = false;
+  dangChay = false;
+  dungVongLap();
+  goNghe(document, SU_KIEN_TAB, khiDoiTab);
+  goNghe(window, 'resize', khiDoiCo);
+  goNghe(window, SU_KIEN_ROI, donDep);
+  goNghe(nutChay, 'click', khiBamChay);
+  theoDoiKhung.disconnect();
+  cacHamDonThem.splice(0).forEach((fn) => fn());
+  canvas.width = canvas.height = 0; /* releasing the 2D backing store frees bitmap memory immediately */
+  danhSachHat.length = 0;
+  capNhatTrangThai({ nhip: 'da-don', muc3: true });
+}
+
+window.addEventListener(SU_KIEN_ROI, donDep);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) khoiPhucCanh();
+});
+ganChuyenTrang(donDep, khoiPhucCanh);
+capNhatTrangThai({ muc3: true });
+
+
+
+/* Step 5: respect prefers-reduced-motion and clean up its listener too */
+const truyVanGiamDong = window.matchMedia('(prefers-reduced-motion: reduce)');
+const SU_KIEN_MEDIA = 'change';
+
+function apDungGiamDong() {
+  const giam = truyVanGiamDong.matches;
+  nutChay.disabled = giam;
+  if (giam) {
+    muonChay = false;
+    dangChay = false;
+    dungVongLap();
+    veMotKhung(0);
+    capNhatTrangThai({ nhip: 'giam-dong', muc4: true });
+  } else {
+    capNhatTrangThai({ nhip: 'san-sang', muc4: true });
+  }
+}
+
+function ganGiamDong() {
+  truyVanGiamDong.addEventListener(SU_KIEN_MEDIA, apDungGiamDong);
+  cacHamDonThem.push(() => goNghe(truyVanGiamDong, SU_KIEN_MEDIA, apDungGiamDong));
+  apDungGiamDong();
+}
+
+cacHamGanThem.push(ganGiamDong);
+ganGiamDong();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huy hiệu Kibi — Bản xấu</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --muted: #525d57;
+    --shell: #35685b;
+    --outline: #182b26;
+    --metal: #72857e;
+    --visor: #15201d;
+    --visor-hi: #3a5c53;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --signal: #eb9834;
+    --catchlight: #ffffff;
+    --shadow: rgba(24, 43, 38, 0.14);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #20292c;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a1aea8;
+      --shell: #3d7868;
+      --outline: #0e1815;
+      --metal: #7c9189;
+      --visor: #0e1614;
+      --visor-hi: #2d4c43;
+      --eye: #86f7d1;
+      --mouth: #62dbb4;
+      --signal: #f4ad52;
+      --catchlight: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.42);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(240px, 288px) 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    min-height: 272px;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .desc {
+    margin: 0 0 20px;
+    color: var(--muted);
+    max-width: 38ch;
+  }
+
+  .note {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+    max-width: 38ch;
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .stage {
+      min-height: 232px;
+    }
+  }
+
+  .badge {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+  }
+
+  @media (max-width: 680px) {
+    .badge {
+      max-width: 208px;
+    }
+  }
+
+  .shell {
+    fill: var(--shell);
+    stroke: var(--outline);
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+
+  .shadow {
+    fill: var(--shadow);
+  }
+
+  .metal {
+    fill: var(--metal);
+    stroke: var(--outline);
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+
+  .visor {
+    fill: var(--visor);
+  }
+
+  .eye {
+    fill: var(--eye);
+  }
+
+  .signal {
+    fill: var(--signal);
+    stroke: var(--outline);
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+
+  .catchlight {
+    fill: var(--catchlight);
+  }
+
+  .glint {
+    stroke: var(--visor-hi);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .stem {
+    stroke: var(--outline);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .mouth {
+    fill: none;
+    stroke: var(--mouth);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Fault 6: forgot fill: none on the chest signal polyline */
+  .wave {
+    stroke: var(--eye);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Fault 7: oversized stroke with sharp miter corners on collar */
+  #collar {
+    stroke-width: 11;
+    stroke-linejoin: miter;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage">
+      <!-- Fault 1: viewBox too tight (192x204), slicing the right ear and cutting off the ground shadow -->
+      <svg id="kibi-badge" class="badge" viewBox="0 0 192 204" role="img" aria-labelledby="badge-title badge-desc" data-loi="1">
+        <title id="badge-title">Huy hiệu Kibi</title>
+        <desc id="badge-desc">Phiên bản có bảy lỗi toạ độ, viewBox, thứ tự vẽ và nét tô để người học tự tìm.</desc>
+
+        <ellipse id="ground-shadow" cx="120" cy="212" rx="64" ry="8" class="shadow"/>
+        <rect id="neck" x="104" y="154" width="32" height="18" rx="4" class="metal"/>
+        <!-- Fault 7: heavy stroke and sharp miter corners -->
+        <polygon id="collar" points="72,202 86,168 154,168 168,202" class="shell" data-loi="7"/>
+        <rect id="ear-right" x="182" y="96" width="16" height="36" rx="8" class="metal"/>
+        <rect id="head" x="56" y="62" width="128" height="96" rx="28" class="shell"/>
+        <!-- Fault 2: left ear drawn AFTER head so it sits on top instead of tucking behind -->
+        <rect id="ear-left" x="42" y="96" width="16" height="36" rx="8" class="metal" data-loi="2"/>
+
+        <!-- Fault 3: inner visor rx equals outer head rx (28), causing corners to bulge -->
+        <rect id="visor" x="70" y="76" width="100" height="68" rx="28" class="visor" data-loi="3"/>
+        <line id="visor-glint" x1="80" y1="85" x2="104" y2="85" class="glint"/>
+        <circle id="eye-left" cx="98" cy="106" r="11" class="eye"/>
+        <circle id="eye-left-dot" cx="94" cy="102" r="3.5" class="catchlight"/>
+        <!-- Fault 4: right eye pushed out to cx=152 instead of symmetric 142 -->
+        <circle id="eye-right" cx="152" cy="106" r="11" class="eye" data-loi="4"/>
+        <circle id="eye-right-dot" cx="148" cy="102" r="3.5" class="catchlight"/>
+        <!-- Fault 5: antenna stem ends stop short at y=53 and y=43, leaving gaps -->
+        <line id="antenna-stem" x1="120" y1="53" x2="120" y2="43" class="stem" data-loi="5"/>
+        <circle id="antenna-bulb" cx="120" cy="28" r="10" class="signal"/>
+        <circle id="bulb-dot" cx="117" cy="25" r="3" class="catchlight"/>
+
+        <polyline id="mouth" points="106,126 114,132 126,132 134,126" class="mouth"/>
+        <!-- Fault 6: open polyline missing fill: none -->
+        <polyline id="signal-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" class="wave" data-loi="6"/>
+      </svg>
+    </div>
+
+    <section class="info">
+      <h1>Huy hiệu Kibi</h1>
+      <p class="desc">Bản phác chân dung đầu tiên cho người bạn đồng hành của xưởng học giao diện, dựng gọn để gắn lên thẻ học viên và góc tài liệu.</p>
+      <p class="note">Trạng thái: sẵn sàng đồng hành · Xưởng Từng Bước</p>
+    </section>
+  </main>
+</body>
+</html>

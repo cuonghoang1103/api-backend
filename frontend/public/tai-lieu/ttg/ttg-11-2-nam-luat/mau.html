@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trang cá nhân — Trần Minh Khôi</title>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --ink: #1a1917;
+  --muted: #5c5751;
+  --line: #e4dfd7;
+  --accent: #a63617;
+  --accent-ink: #ffffff;
+  --status-ok: #1d6f42;
+  --art-bg: #f1ede6;
+  --art-ink: #3d3935;
+  --art-mid: #b9b1a5;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151412;
+    --surface: #1e1c19;
+    --ink: #f0ece6;
+    --muted: #aba49b;
+    --line: #312d28;
+    --accent: #e57a57;
+    --accent-ink: #151412;
+    --status-ok: #5ec48a;
+    --art-bg: #26231f;
+    --art-ink: #dcd6ce;
+    --art-mid: #6e675e;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font); }
+.page { max-width: 1040px; margin: 0 auto; padding: 0 24px 48px; }
+.site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+.status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.status-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--status-ok); flex-shrink: 0; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 24px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); text-decoration: none; }
+.site-nav a:hover, .note-link:hover, .text-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.hero { display: grid; gap: 16px; padding: 40px 0 24px; }
+.hero h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.15; letter-spacing: -0.025em; max-width: 18ch; text-wrap: balance; margin: 0; }
+.hero-lead { font-size: 18px; color: var(--muted); max-width: 54ch; margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); box-shadow: none; font-weight: 600; text-decoration: none; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(0.92); }
+.btn-ghost:hover { border-color: var(--ink); }
+.section { display: grid; margin-top: 48px; gap: 24px; }
+.section h2 { font-size: 24px; line-height: 1.3; letter-spacing: -0.015em; margin: 0; }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: none; overflow: hidden; }
+.card-art { border-bottom: 1px solid var(--line); }
+.card-art svg { display: block; width: 100%; height: auto; }
+.card-body { display: flex; flex-direction: column; gap: 8px; padding: 24px; flex: 1; }
+.card h3 { font-size: 19px; line-height: 1.35; margin: 0; }
+.card p { color: var(--muted); margin: 0; }
+.card-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 16px; }
+.notes-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.note-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.note-link, .text-link { color: var(--ink); text-decoration: none; }
+.meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.site-foot { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 48px; padding-top: 24px; gap: 16px; border-top: 1px solid var(--line); color: var(--muted); }
+.page :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="page" id="trang">
+  <header class="site-head">
+    <div class="head-left">
+      <a class="brand" href="#trang">Minh Khôi</a>
+      <span class="status"><span class="status-dot" aria-hidden="true"></span>Đang tìm kỳ thực tập hè</span>
+    </div>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="#du-an">Dự án</a>
+      <a href="#ghi-chep">Ghi chép</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Làm giao diện gọn tay, đọc rõ từ lần mở đầu tiên.</h1>
+    <p class="hero-lead">Mình là Trần Minh Khôi, sinh viên năm ba ngành Kỹ thuật phần mềm ở Đà Nẵng. Trang này giữ lại các bài tập giao diện và công cụ nhỏ mình tự viết bằng HTML, CSS và JavaScript.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#du-an">Xem dự án đã làm</a>
+      <a class="btn btn-ghost" href="#ghi-chep">Đọc sổ ghi chép</a>
+    </div>
+  </section>
+
+  <section class="section" id="du-an">
+    <h2>Dự án đã tự tay dựng</h2>
+    <div class="projects-grid">
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 320 160" role="img" aria-label="Minh hoạ bản đồ tuyến xe buýt với bốn điểm dừng">
+            <rect width="320" height="160" fill="var(--art-bg)"/>
+            <path d="M36 112 C96 112, 110 52, 172 52 S244 96, 284 48" fill="none" stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="36" y1="132" x2="284" y2="132" stroke="var(--art-mid)" stroke-width="1"/>
+            <circle cx="36" cy="112" r="5" fill="var(--surface)" stroke="var(--art-ink)" stroke-width="2.5"/>
+            <circle cx="118" cy="74" r="5" fill="var(--surface)" stroke="var(--art-ink)" stroke-width="2.5"/>
+            <circle cx="196" cy="64" r="5" fill="var(--surface)" stroke="var(--art-ink)" stroke-width="2.5"/>
+            <circle cx="284" cy="48" r="6" fill="var(--art-ink)"/>
+            <rect x="204" y="22" width="66" height="16" rx="4" fill="var(--surface)" stroke="var(--art-mid)"/>
+            <line x1="214" y1="30" x2="260" y2="30" stroke="var(--art-ink)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Bản đồ tuyến xe buýt Đà Nẵng</h3>
+          <p>Tra điểm dừng và giờ chuyến kế tiếp chỉ trong hai lần chạm, chạy mượt ngay cả khi mạng chậm.</p>
+          <div class="card-foot">
+            <span class="meta">2026</span>
+            <span class="meta">HTML · CSS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 320 160" role="img" aria-label="Minh hoạ sổ ghi chi tiêu chia theo từng mục">
+            <rect width="320" height="160" fill="var(--art-bg)"/>
+            <rect x="40" y="26" width="240" height="108" rx="4" fill="var(--surface)" stroke="var(--art-mid)"/>
+            <line x1="60" y1="54" x2="176" y2="54" stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="224" y1="54" x2="260" y2="54" stroke="var(--art-mid)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="60" y1="80" x2="208" y2="80" stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="232" y1="80" x2="260" y2="80" stroke="var(--art-mid)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="60" y1="106" x2="152" y2="106" stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="216" y1="106" x2="260" y2="106" stroke="var(--art-mid)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Sổ chi tiêu cho sinh viên ở trọ</h3>
+          <p>Ghi nhanh tiền ăn, tiền phòng và chia tiền điện nước cuối tháng cho cả nhóm, lưu trực tiếp ngay trên trình duyệt mà không cần đăng nhập.</p>
+          <div class="card-foot">
+            <span class="meta">2026</span>
+            <span class="meta">JavaScript</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art">
+          <svg viewBox="0 0 320 160" role="img" aria-label="Minh hoạ đồng hồ đếm ngược tập trung hai mươi lăm phút">
+            <rect width="320" height="160" fill="var(--art-bg)"/>
+            <circle cx="160" cy="80" r="46" fill="var(--surface)" stroke="var(--art-mid)" stroke-width="2"/>
+            <path d="M160 34 A46 46 0 1 1 119 102" fill="none" stroke="var(--art-ink)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="160" y1="80" x2="160" y2="52" stroke="var(--art-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="160" y1="80" x2="180" y2="90" stroke="var(--art-mid)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="160" cy="80" r="3" fill="var(--art-ink)"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Đồng hồ học 25 phút yên tĩnh</h3>
+          <p>Một màn hình đếm ngược gọn gàng, ghi lại số phiên tập trung trong tuần mà không có quảng cáo.</p>
+          <div class="card-foot">
+            <span class="meta">2025</span>
+            <span class="meta">CSS · SVG</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="ghi-chep">
+    <h2>Ghi chép gần đây</h2>
+    <ul class="notes-list">
+      <li class="note-item">
+        <a class="note-link" href="#du-an">Gom lại mười hai mẫu giao diện trong sổ tay</a>
+        <span class="meta"><time datetime="2026-03-18">18/03/2026</time></span>
+      </li>
+      <li class="note-item">
+        <a class="note-link" href="#du-an">Thử dựng lại phần đầu trang cho màn hình điện thoại</a>
+        <span class="meta"><time datetime="2026-03-04">04/03/2026</time></span>
+      </li>
+      <li class="note-item">
+        <a class="note-link" href="#du-an">Ghi chú sau buổi tập giải thích bố cục bằng lời</a>
+        <span class="meta"><time datetime="2026-02-21">21/02/2026</time></span>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="site-foot" id="lien-he">
+    <span>Trần Minh Khôi · Đà Nẵng · Tự viết bằng HTML và CSS</span>
+    <a class="text-link" href="mailto:minhkhoi.dev@example.com">minhkhoi.dev@example.com</a>
+  </footer>
+</main>
+</body>
+</html>

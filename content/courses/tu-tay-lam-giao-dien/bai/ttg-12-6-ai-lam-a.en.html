@@ -1,0 +1,564 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.6</span>
+<h2>Answering “Did AI make this?”</h2>
+<p class="lead">By the end of this lesson, you will hand-build an interview proof sheet that separates your own work from AI help, lays out three honest answer levels, and rehearses a calm five-minute live edit.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/mau.html" target="_blank" rel="noopener">the model proof sheet for Tran Minh Khoi</a> (a fictional student, shown only to set the craft bar) and study it for two minutes on desktop and phone widths. Jot down your three guesses on paper; we will check them at the end.</p>
+<ol>
+  <li>The sheet sits inside a centred column rather than stretching edge to edge. What maximum width in pixels would you guess?</li>
+  <li>Look at the four corners of the split bar near the top: how many pixels smaller is the inner bar radius than the outer frame radius?</li>
+  <li>In the live-edit section below, roughly how tall is each expandable row?</li>
+</ol>
+
+<h3>Breaking the model into five layers</h3>
+<p>The page is a flat record you can open when asked how your project was built, organised into five layers.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Hand-built vs AI ledger</span><span class="lz-d">Separates what you coded yourself from parts AI helped draft.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Three honest answer tiers</span><span class="lz-d">Places heavy-AI, light-AI, and all-hand-built scripts side by side.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Commit and decision trail</span><span class="lz-d">Pairs dated commits with short design reasons and discarded drafts.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Five-minute live-edit drill</span><span class="lz-d">Combines a three-step routine with concrete CSS diffs to rehearse aloud.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5</span><span class="lz-t">Honesty note and phone view</span><span class="lz-d">Closes on why lying always backfires and folds grids cleanly for phones.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and open it in both your editor and browser. It already includes Khoi’s sample text, the SVG stamp mark, and light and dark colour tokens; write your CSS below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: the authorship split bar and ledger</h3>
+<p>A vague reply like “I used AI a little” raises more doubt than clarity. After this step, the top pairs a proportion bar with an aligned three-column ledger like an ingredient label on a carton, making the split clear in three seconds.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-1.webp" width="1120" height="640" loading="lazy" alt="Two-tone proportion bar inside a thin frame above an aligned four-row three-column ledger"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Add <code>padding</code> on the outer bar shell for a thin breathing strip, then calculate <code>border-radius</code> for the inner fills so their corners run parallel to the shell. Set each segment’s <code>flex</code> weight to match Khoi’s item count, and add <code>align-items</code> on each row so titles and pills share one text baseline.</p>
+<pre><code>.split-bar {
+  display: flex;
+  gap: 4px;
+  height: 20px;
+  padding: ___;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 0 0 16px;
+}
+.split-hand,
+.split-ai {
+  border-radius: ___;
+}
+.split-hand {
+  flex: ___;
+  background: var(--accent);
+}
+.split-ai {
+  flex: ___;
+  background: var(--ai);
+}
+.ledger {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 124px minmax(0, 1.85fr);
+  gap: 10px 16px;
+  align-items: ___;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+.ledger-row:first-child {
+  border-top: 0;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">CSS Grid (Lesson 3.4)</a>:</strong> <code>minmax(0, 1.15fr)</code> lets a grid column shrink down when needed so long text cannot blow out the table.</p></div>
+<p><strong>You got it when:</strong> the green bar is three times as wide as the amber bar, the corner white strip never swells, and all four ledger rows align neatly in three columns.</p>
+<details><summary>Hint 1: a question back</summary><p>Out of the four ledger items, how many are hand-built and how many used AI help? How much shorter must the inner radius be than the outer shell so corner gaps stay even?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Count the hand-built rows versus the AI-assisted rows and use those exact whole numbers as flex weights. Pick the smallest step on a 4-pixel scale for shell padding, then subtract that thickness from the shell radius for the inner fills. Align each row along the bottom edge of its text.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>padding: 4px</code>, <code>border-radius: 8px</code>, <code>flex: 3</code> and <code>flex: 1</code>, and <code>align-items: baseline</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: authorship split bar and ledger */
+.split-bar {
+  display: flex;
+  gap: 4px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 0 0 16px;
+}
+.split-hand,
+.split-ai {
+  border-radius: 8px; /* 12px outer radius minus 4px padding */
+}
+.split-hand {
+  flex: 3; /* 3 of 4 items hand-built (75%) */
+  background: var(--accent);
+}
+.split-ai {
+  flex: 1; /* 1 of 4 items AI-assisted and rewritten (25%) */
+  background: var(--ai);
+}
+.ledger {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 124px minmax(0, 1.85fr);
+  gap: 10px 16px;
+  align-items: baseline;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+.ledger-row:first-child {
+  border-top: 0;
+}</code></pre><p>An outer radius of 12 minus 4 of padding gives 8, so both curves share one centre. The 3 to 1 split matches the four rows below.</p></details>
+<p><strong>Now break it on purpose:</strong> raise the inner <code>border-radius</code> to <code>12px</code> to match the shell. Look at the four corners: the diagonal gap swells from 4 pixels to 5.66 pixels, pinching the fills away from the frame. Return it to <code>8px</code>.</p>
+
+<h3>Step 2: three honest answer tiers with aligned footers</h3>
+<p>Every project sits at a different point on the AI spectrum, so this section lays out all three honest scripts side by side. Picture three columns on a train fare board: even when the middle description runs longer, the bottom refund line stays level across all three columns so your eye scans them in one sweep.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-2.webp" width="1120" height="1000" loading="lazy" alt="Three equal-height honest answer cards with their bottom follow-up lines aligned horizontally"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Fill in the column count inside <code>repeat</code> and set <code>gap</code> between cards. Inside each card, set <code>flex-direction</code> to stack items vertically, then set <code>margin-top</code> on the follow-up footer to pin it to the bottom edge. See <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Flexbox (3.3)</a> if you need a quick recap.</p>
+<pre><code>.tiers {
+  display: grid;
+  grid-template-columns: repeat(___, minmax(0, 1fr));
+  gap: ___;
+}
+.tier {
+  display: flex;
+  flex-direction: ___;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tier-follow {
+  margin-top: ___;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}</code></pre>
+<p><strong>You got it when:</strong> all three cards share one height and their bottom follow-up divider lines sit level across the row despite the longer middle quote.</p>
+<details><summary>Hint 1: a question back</summary><p>How many honest scenarios go in one row? Inside a vertical flex card, which top-margin keyword absorbs all extra space above the footer?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Count the scenario cards for the repeat count and pick a medium spacing step on the 8-pixel scale for the gap. Stack each card along the vertical axis, then give the footer the flexible Flexbox margin that pushes it to the bottom.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>repeat(3, minmax(0, 1fr))</code>, <code>gap: 16px</code>, <code>flex-direction: column</code>, and <code>margin-top: auto</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: three honest answer tiers with aligned footers */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tier-follow {
+  margin-top: auto; /* pins every follow-up check to one bottom baseline */
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}</code></pre><p>Grid matches all three card heights to the tallest quote, and <code>margin-top: auto</code> absorbs the spare height in the shorter two so every footer lines up.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>margin-top: auto</code> to <code>0</code>. The outer two bottom dividers jump one or two lines higher than the middle one, turning the row into a staircase. Put it back to <code>auto</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: claiming “I did it all without AI” when you did use it.</strong> One follow-up question about an unfamiliar class name or a live two-line edit exposes a bluff within three minutes. State your real split up front, and keep only borrowed lines you have read and trimmed yourself.</p></div>
+
+<h3>Step 3: the commit and design-journal trail</h3>
+<p>Claiming you spent two weeks on a site is weak next to three dated commits paired with discarded drafts. After this step, the entries sit along a thin rail centred through three dots like a clinic chart with dated visits showing real progress in order. For small-commit habits, see <a href="/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow">Git workflow (10.3)</a> and Lesson 12.2.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-3.webp" width="1120" height="1425" loading="lazy" alt="Three commit cards connected along a thin rail centred through three dots with aligned hashes on the left"></p>
+<p><strong>Try it first</strong> for about 9 minutes. On <code>.trail::before</code>, calculate <code>left</code> so the rail passes through the exact centre of the dots. On <code>.trail-item</code>, pick the left column width in <code>grid-template-columns</code> for a seven-character hash, and set <code>left</code> on <code>.trail-item::before</code> to pull each dot to the list edge. Finally, add <code>font-variant-numeric</code> to <code>.trail-meta</code> so dates line up vertically.</p>
+<pre><code>.trail {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 24px;
+}
+.trail::before {
+  content: "";
+  position: absolute;
+  left: ___;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: var(--line);
+}
+.trail-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.trail-item::before {
+  content: "";
+  position: absolute;
+  left: ___;
+  top: 19px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.trail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: ___;
+  color: var(--muted);
+}
+.trail-hash {
+  color: var(--accent);
+  font-weight: 600;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Position (Lesson 12.1)</a>:</strong> <code>::before</code> with <code>position: absolute</code> draws the rail and dots without adding empty HTML elements.</p></div>
+<p><strong>You got it when:</strong> the thin vertical line runs dead centre through all three green dots, and the hashes and dates stack in one straight left column.</p>
+<details><summary>Hint 1: a question back</summary><p>Where is the horizontal centre of a 12-pixel dot placed at the list’s left edge? Where must a 2-pixel rail start to share that centre?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Take half the dot width minus half the rail width for the rail’s horizontal offset. Pull the dot back with a negative offset matching the list’s left padding. Give the hash track just over a hundred pixels, and pick the numeric variant that forces equal digit widths.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>left: 5px</code> on the rail, <code>104px</code> for the hash track, <code>left: -24px</code> on the dot, and <code>font-variant-numeric: tabular-nums</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: commit and design-journal timeline */
+.trail {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 24px;
+}
+.trail::before {
+  content: "";
+  position: absolute;
+  left: 5px; /* centres the 2px rail at 6px, matching the 12px dot */
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: var(--line);
+}
+.trail-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.trail-item::before {
+  content: "";
+  position: absolute;
+  left: -24px; /* aligns dot at x=0..12px, centre at 6px */
+  top: 19px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.trail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums; /* aligns commit hashes and dates vertically */
+  color: var(--muted);
+}
+.trail-hash {
+  color: var(--accent);
+  font-weight: 600;
+}</code></pre><p>Both the dot and the rail land their centres on 6 pixels with zero wobble, while <code>tabular-nums</code> keeps the dates stacked straight.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>left: 5px</code> to <code>0px</code>. The rail shifts 5 pixels left to graze the outer edge of the dots so they hang off to one side. Return it to <code>5px</code>.</p>
+
+<h3>Step 4: the five-minute live-edit drill</h3>
+<p>Nothing ends doubt faster than calmly changing one CSS rule live while explaining why. After this step, the section splits into a compact three-step routine on the left and three expandable diff cases on the right, like a safety checklist taped beside a practice workbench.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-4.webp" width="1120" height="1825" loading="lazy" alt="Two-column live-edit section with a compact three-step card on the left and three expandable diff rows on the right"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.drill-grid</code>, set <code>gap</code> slightly wider than the card gutters above and set <code>align-items</code> so the left routine stays compact instead of stretching down. Give <code>.drill-case summary</code> a generous <code>min-height</code> for tapping, and set <code>overflow-x</code> on <code>.diff-box</code> so long code lines scroll cleanly.</p>
+<pre><code>.drill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: ___;
+  align-items: ___;
+}
+.drill-steps {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.drill-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.drill-cases {
+  display: grid;
+  gap: 10px;
+}
+.drill-case {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.drill-case summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  min-height: ___;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+.diff-box {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  background: var(--surface-soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the left three-step box wraps tightly around its text without an empty tail, each right-hand row feels spacious to click, and the diff box stays neatly inside its border.</p>
+<details><summary>Hint 1: a question back</summary><p>By default in CSS Grid, what happens to a shorter column next to a taller one? What minimum height keeps a clickable row comfortable for fingers?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Widen the column gap by one notch over the card gap above and pin both columns to the top edge. Set the summary minimum height slightly above the basic touch target, and let the code box scroll horizontally only when a line overflows.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>gap: 20px</code>, <code>align-items: start</code>, <code>min-height: 48px</code>, and <code>overflow-x: auto</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: five-minute live-edit drill and CSS diff */
+.drill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 20px;
+  align-items: start; /* keeps the left checklist from stretching when a case opens */
+}
+.drill-steps {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.drill-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.drill-cases {
+  display: grid;
+  gap: 10px;
+}
+.drill-case {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.drill-case summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  min-height: 48px; /* exceeds 44px touch target */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+.diff-box {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  background: var(--surface-soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto; /* scrolls long code lines instead of overflowing 390px */
+}</code></pre><p><code>align-items: start</code> keeps the left routine snug around step 3 even when you expand all three cases on the right.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>align-items: start</code> to <code>stretch</code> and open all three cases. The left card stretches down into a dead blank gap below step 3. Return it to <code>start</code>.</p>
+
+<h3>Step 5: the honesty block, keyboard focus, and 390px collapse</h3>
+<p>The closing strip states why lying always loses: one live check breaks trust across everything you did build. After this step, the bottom note splits into two columns, rows gain gentle hover shading plus an unclipped keyboard ring, and all five grids fold cleanly for phones like binding and trimming a finished booklet.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-5.webp" width="1120" height="2040" loading="lazy" alt="Complete proof sheet with two-column honesty block at the bottom and subtle hover shading on the first live-edit row"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Fill in the column count inside <code>repeat</code> for <code>.honesty-grid</code> so both sides face each other. On <code>:focus-visible</code>, set <code>outline</code> thickness and <code>outline-offset</code> so the ring stays intact inside a clipped rounded card. Finally, pick the <code>max-width</code> breakpoint where all five grids collapse to one column. For refreshers, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">transitions (12.2)</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">responsive design (3.5)</a>.</p>
+<pre><code>.honesty-note {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.honesty-grid {
+  display: grid;
+  grid-template-columns: repeat(___, minmax(0, 1fr));
+  gap: 20px;
+}
+.drill-case summary {
+  transition: background-color 140ms ease;
+}
+.drill-case summary:hover {
+  background: var(--surface-soft);
+}
+.drill-case summary:focus-visible {
+  outline: ___ solid var(--accent);
+  outline-offset: ___;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drill-case summary {
+    transition-duration: 0.01ms;
+  }
+}
+@media (max-width: ___) {
+  .page {
+    padding: 20px 16px 36px;
+  }
+  .ledger-row,
+  .tiers,
+  .trail-item,
+  .drill-grid,
+  .honesty-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>:</strong> <code>prefers-reduced-motion: reduce</code> shrinks transitions to nearly zero for people who turn on reduced motion.</p></div>
+<p><strong>You got it when:</strong> the bottom strip splits into two clean columns, Tab shows a complete unclipped focus ring, hovering shades a row gently, and narrowing to 390 pixels leaves zero horizontal scroll.</p>
+<details><summary>Hint 1: a question back</summary><p>Since the card clips overflow, what happens if an outline sits outside its border? Around what width do three side-by-side quote cards start getting cramped?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the repeat count to the two contrasting honesty columns. Give the focus ring a clear thickness and pull it inward with a negative offset equal to that thickness so the card never clips it. Place the breakpoint wider than a phone but narrower than a landscape tablet.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>repeat(2, minmax(0, 1fr))</code>, <code>outline: 3px solid var(--accent)</code>, <code>outline-offset: -3px</code>, and <code>@media (max-width: 680px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: honesty comparison, focus/hover polish, and 390px collapse */
+.honesty-note {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.honesty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.drill-case summary {
+  transition: background-color 140ms ease;
+}
+.drill-case summary:hover {
+  background: var(--surface-soft);
+}
+.drill-case summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px; /* inset so overflow: hidden does not clip the focus ring */
+}
+@media (prefers-reduced-motion: reduce) {
+  .drill-case summary {
+    transition-duration: 0.01ms;
+  }
+}
+@media (max-width: 680px) {
+  .page {
+    padding: 20px 16px 36px;
+  }
+  .ledger-row,
+  .tiers,
+  .trail-item,
+  .drill-grid,
+  .honesty-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre><p>Pulling the focus ring inward keeps clipped corners from slicing it off, while the 680-pixel breakpoint folds every grid cleanly for phones.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>outline-offset: -3px</code> to <code>3px</code> and press Tab to reach a drill row. The top and bottom edges of the focus ring vanish immediately. Return it to <code>-3px</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: ending a live edit on desktop without checking 390px or Tab focus.</strong> A code box can overflow or a focus ring can disappear once the interviewer narrows the window. Always spend the final fifteen seconds checking 390 pixels, dark mode, and Tab order before nodding.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Open the Lesson 12.6 interactive lab</span><span class="lc-sub">Drag real measurements, hunt 7 mistakes, and grade your own file</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-12-6-ai-lam-a.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Check your three opening guesses now: the reading column caps at <code>960px</code>, the split-bar inner radius is smaller than the outer shell by <code>4px</code> (<code>8px</code> vs <code>12px</code>), and each live-edit row is at least <code>48px</code> tall.</p>
+<table>
+  <thead><tr><th>Part</th><th>Model number</th><th>Why that number</th></tr></thead>
+  <tbody>
+    <tr><td>Reading column <code>.page</code></td><td><code>max-width: 960px</code></td><td>Fits three airy cards without letting prose stretch too wide.</td></tr>
+    <tr><td>Split bar</td><td><code>20px</code> tall, <code>12px</code> shell, <code>8px</code> fill</td><td>Inner radius equals outer minus 4px pad so corner gaps stay even.</td></tr>
+    <tr><td>Honest answer cards</td><td>3 columns, <code>20px</code> pad, <code>margin-top: auto</code></td><td>Gives quotes breathing room and aligns all three bottom checks.</td></tr>
+    <tr><td>Commit rail</td><td><code>2px</code> line at <code>left: 5px</code></td><td>Lands both the rail centre and 12px dot centre on 6px.</td></tr>
+    <tr><td>Drill row and mobile</td><td><code>48px</code> tall, <code>680px</code> break</td><td>Clears the 44px tap target and folds grids before cards squeeze.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Authorship split bar: 3 of 4 items hand-built (75%) and 1 item AI-assisted then rewritten (25%).
+Diagonal corner gap on the split bar with 8px inner radius: 4.00 px (matches the 4px side padding); with 12px inner radius matching the outer shell: 5.66 px (bulges by 1.66 px).
+Light mode contrast: primary text on card 16.42:1; secondary text on card 6.61:1; secondary text on honesty strip 5.60:1; hand-built tag 6.69:1; AI-assisted tag 5.74:1 (all above 4.5:1).
+Dark mode contrast: primary text on card 14.20:1; secondary text on card 7.19:1; secondary text on honesty strip 6.51:1; hand-built tag 6.39:1; AI-assisted tag 6.97:1 (all above 4.5:1).
+Broken secondary text in the ugly version (#9fa6ad on #efece4): 2.08:1, below the 4.5:1 normal-text threshold.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/xau.html" target="_blank" rel="noopener">the ugly version</a> and set a five-minute timer to find all seven common mistakes before opening the answers.</p>
+<details><summary>Open after hunting: answers for all 7 mistakes</summary>
+<ol>
+  <li><strong>Mistake 1:</strong> matching the 12px outer radius bulges the corners and splits 50/50 despite the 75% / 25% text.</li>
+  <li><strong>Mistake 2:</strong> 4px padding cramps text against the border and flex-wrap makes the role pills zigzag.</li>
+  <li><strong>Mistake 3:</strong> muddy 30px shadows weigh down the cards and missing <code>margin-top: auto</code> staggers the footers.</li>
+  <li><strong>Mistake 4:</strong> placing the rail at <code>left: 0</code> shifts it 5px off centre and missing <code>tabular-nums</code> wobbles the dates.</li>
+  <li><strong>Mistake 5:</strong> <code>align-items: stretch</code> leaves a dead blank void under step 3 and cramps the column gap.</li>
+  <li><strong>Mistake 6:</strong> 26px rows fall below 44px, <code>outline: none</code> breaks Tab focus, and neon diff colours glare.</li>
+  <li><strong>Mistake 7:</strong> washed-out grey copy drops to 2.08:1 contrast alongside a cliché 5px purple left stripe.</li>
+</ol>
+</details>
+
+<h3>Self-grade and compare with the solution</h3>
+<p>Paste your full HTML file into the grader inside <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a.html?lang=en" target="_blank" rel="noopener">the interactive lab</a> to measure all eight criteria and overlay your build on the model. Once every check passes, open <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/loi-giai.html" target="_blank" rel="noopener">the model solution</a> to compare comments line by line.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (35–45 minutes, no AI): build the proof sheet for your own site</strong></p>
+<p>Replace Khoi’s details with your real Chapter 12 project, including your true hand-built vs AI ratio, matching honest tier, three real commits with discarded drafts, and three live-edit drills. Then change at least three visual choices to fit your own taste.</p>
+<p>Keep the class hooks the grader checks (<code>.split-bar</code>, <code>.split-hand</code>, <code>.split-ai</code>, <code>.ledger-row</code>, <code>.tiers</code>, <code>.tier</code>, <code>.tier-follow</code>, <code>.trail</code>, <code>.trail-item</code>, <code>.trail-meta</code>, <code>.drill-grid</code>, <code>.drill-case</code>, <code>.diff-box</code>, <code>.honesty-note</code>, <code>.honesty-grid</code>, <code>.honesty-col</code>). The grader passes when the split bar is 16 to 32 pixels tall with concentric corners, ledger padding is at least 10 pixels, tier padding is at least 16 pixels, drill rows are at least 44 pixels, contrast clears 4.5:1, and 390 pixels has zero overflow. Customize your palette and page width freely: for example, switch the accent to slate blue <code>#244c7a</code> on <code>#e7eef7</code> (7.35:1 contrast), raise the split bar to 24 pixels with a 14-pixel shell and 10-pixel fill, and bump tier padding to 24 pixels.</p>
+<p><strong>Done when:</strong> all content belongs to your real project, at least three visual choices are yours, the grader reports 8 of 8 passing, and you can deliver your honest answer plus one five-minute live edit cleanly aloud.</p>
+</div>
+<p>When finished, write three lines in your <strong>design journal</strong> (what you chose, why, what you cut). Here is a realistic example:</p>
+<ol>
+  <li>I switched the accent to slate blue and raised the split bar to 24 pixels so the sheet matches my personal site.</li>
+  <li>Because two of my four sections used AI suggestions, I kept high contrast between the two tags for interview projectors.</li>
+  <li>I cut a hand-typed line counter because raw line counts reward bloat, keeping only three commits with discarded drafts.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> “This personal site looks pretty polished. Did AI build it for you?”</p>
+<p><strong>Sample 30-second answer:</strong> “To be upfront, I wrote the layout, dark palette, and CSS by hand from an empty file. I only asked AI to proofread my English copy and draft a contrast script, which I rewrote myself. It took two extra evenings, which is the tradeoff, yet I own every rule. Here is my commit trail, and I can tweak any token live right now.”</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">AI disclosure</span><span class="v">Stating clearly which parts you built by hand and where AI assisted.</span></div>
+  <div class="kv"><span class="k">commit trail</span><span class="v">Dated small Git commits showing real iteration over multiple sessions.</span></div>
+  <div class="kv"><span class="k">live edit</span><span class="v">Making a controlled code change in front of an interviewer while talking aloud.</span></div>
+  <div class="kv"><span class="k">concentric radius</span><span class="v">Inner radius equal to outer radius minus padding so corner gaps stay even.</span></div>
+  <div class="kv"><span class="k">focus-visible</span><span class="v">A keyboard-only focus ring that appears during Tab navigation.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Always be upfront about hand-built versus AI-assisted work; hiding it collapses under one live check.</li>
+  <li>Prepare the honest script for your real level (heavy AI, light AI, or none) and its follow-up proof.</li>
+  <li>Dated commits, discarded drafts, and a calm five-minute live edit prove authorship better than any claim.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — :focus-visible</span><span class="lc-sub">Official reference for keyboard focus styling (developer.mozilla.org)</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 — Target Size</span><span class="lc-sub">Official guidance on minimum tap targets and contrast (w3.org)</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-3-ai-thiet-ke" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI 11.3 — AI tools in design</span><span class="lc-sub">Where AI helps and where hand-crafted judgment matters most</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

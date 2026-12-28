@@ -1,0 +1,488 @@
+<span class="eyebrow">Chương 11 · Bài 11.1</span>
+<h2>Đọc lại sổ mẫu để tìm gu</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có một trang sổ mẫu đã nhóm do chính tay bạn dựng. Trang đó gom các mẫu hợp mắt thành lưới, đặt nhóm khác gu xuống đối chiếu, vẽ dải số đo chung và chốt bằng ba tính từ cùng ba điều không. Bài này nối sổ mẫu ở Bài 0.3 sang năm luật ở Bài 11.2 và trang đầu ở Bài 2.5.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi gõ mã, bạn mở <a href="/tai-lieu/ttg/ttg-11-1-gom-so-mau/mau.html" target="_blank" rel="noopener">trang mẫu của bài này</a> ở cỡ máy tính rồi thu về cỡ điện thoại. Đừng mở DevTools. Hãy nhìn bằng mắt thường và ghi ba câu đoán ra giấy để cuối bài so lại.</p>
+<ol>
+  <li>Giữa khoảng hở tách bốn thẻ hợp mắt với đệm chữ bên trong thẻ, khoảng nào lớn hơn và mỗi khoảng cỡ bao nhiêu điểm ảnh?</li>
+  <li>So hai ảnh ở nhóm đối chiếu với bốn ảnh phía trên, bạn đoán ảnh đối chiếu đang hạ độ rõ xuống bao nhiêu phần trăm?</li>
+  <li>Ở màn hình 1.280 điểm ảnh, khung nội dung chiếm khoảng bao nhiêu phần trăm bề rộng và chữ chính đạt tương phản mấy lần?</li>
+</ol>
+
+<h3>Mổ trang sổ mẫu thành các lớp</h3>
+<p>Trang sổ mẫu gồm bốn lớp xếp nối tiếp nhau, mỗi lớp gánh đúng một việc.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Nhóm mẫu hợp mắt</span><span class="lz-d">Đặt các mẫu bạn thích cạnh nhau trên cùng hàng để mắt thấy điểm lặp lại.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Nhóm đối chiếu</span><span class="lz-d">Giữ vài mẫu đẹp cho việc khác để thấy rõ biên giới gu của mình.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Thước dải số đo</span><span class="lz-d">Chuyển cảm giác chung thành khoảng số đo trên cùng một trục so sánh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Tuyên ngôn bằng lời</span><span class="lz-d">Gọi tên gu bằng ba tính từ cụ thể và ba điều bạn chủ động không dùng.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-11-1-gom-so-mau/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành <code>so-mau-gu.html</code>. Trong đó đã có sẵn biến màu sáng tối, sáu mẫu vẽ bằng SVG và khung bốn thanh đo. Bạn viết CSS mới ngay dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: xếp nhóm hợp mắt thành lưới đều</h3>
+<p>Mở tệp bắt đầu lên, sáu mẫu đang chồng thành một cột dọc nên bạn khó so điểm chung giữa chúng. Xong bước này, bốn mẫu hợp mắt trải phẳng trên cùng một hàng như thợ may trải các mảnh vải lên mặt bàn để soi chất liệu.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-1-gom-so-mau/buoc-1.webp" width="1120" height="480" loading="lazy" alt="Bốn thẻ mẫu hợp mắt xếp thành hàng bốn cột đều nhau, khung phẳng và chữ cách mép"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Ở <code>.swatch-grid</code>, bạn điền <code>gap</code> để tách các thẻ cho thoáng. Ở <code>.swatch</code>, bạn đặt <code>border</code> mảnh và <code>border-radius</code> vừa tay để đóng khung phẳng. Cuối cùng ở <code>.swatch-body</code>, bạn chọn <code>padding</code> để chữ có khoảng thở quanh mép.</p>
+<pre><code>.group {
+  margin-top: 32px;
+}
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: ___;
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: ___;
+  border-radius: ___;
+  overflow: hidden;
+}
+.swatch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4 khoá Nền tảng web</a>:</strong> hàm <code>minmax(min(100%, 220px), 1fr)</code> tự chia cột đều trên máy tính và co vừa khít trên điện thoại.</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn mẫu hợp mắt nằm gọn trên một hàng ở màn hình máy tính, có ranh giới phẳng nhẹ và chữ không dính mép khung.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu các thẻ mẫu dính sát vào nhau và chữ chạm viền, mắt bạn có tách từng mẫu ra để so điểm chung được không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt khoảng hở thoáng vừa giữa các thẻ. Kẻ viền thật mảnh bằng biến đường kẻ có sẵn ở đầu tệp, bo góc dịu vừa và cho chữ bên trong có đệm thở rõ quanh cạnh.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Các giá trị là <code>gap: 20px</code>, <code>border: 1px solid var(--line)</code>, <code>border-radius: 10px</code> và <code>padding: 16px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.group {
+  margin-top: 32px;
+}
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px; /* wide enough to separate samples clearly */
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line); /* thin edge instead of heavy shadow */
+  border-radius: 10px; /* sits inside the 6-10px swatch radius band */
+  overflow: hidden;
+}
+.swatch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px; /* lower edge of the 16-24px padding band */
+}</code></pre><p>Viền mảnh và bo góc vừa tay giữ khung tĩnh lặng, nhường toàn bộ sự chú ý cho hình mẫu bên trong.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>gap</code> của <code>.swatch-grid</code> và <code>padding</code> của <code>.swatch-body</code> về <code>0</code>. Bốn hình mẫu lập tức dính thành một dải rối mắt còn chữ thẻ này đụng thẳng vào mép thẻ bên cạnh. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: lùi nhóm đối chiếu xuống một bậc</h3>
+<p>Xong Bước 1, hai mẫu khác gu ở dưới vẫn sáng ngang nhóm trên. Không có gu nào hơn gu nào, nhưng hai mẫu đó hợp quà tặng vui tươi và đêm nhạc hơn là trang đọc tĩnh lặng. Hãy bày như tủ kính: nhóm bạn chọn ở kệ sáng ngang tầm mắt, nhóm đối chiếu lùi xuống kệ dưới dịu hơn.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-1-gom-so-mau/buoc-2.webp" width="1120" height="700" loading="lazy" alt="Nhóm bốn mẫu hợp mắt nằm trên, dưới có đường ngăn đứt và hai thẻ đối chiếu dạng ngang nền dịu hơn"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Ở <code>.group-contrast</code>, bạn thêm <code>border-top</code> để tách nhẹ nhóm dưới. Ở <code>.swatch-contrast</code>, bạn đổi <code>background</code> sang nền dịu và chỉnh <code>border-style</code> cho khác khung nét liền. Ở <code>.swatch-contrast .swatch-thumb</code>, bạn hạ nhẹ <code>opacity</code> để ảnh lùi lại.</p>
+<pre><code>.group-contrast {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: ___;
+}
+.swatch-grid-contrast {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.swatch-contrast {
+  flex-direction: row;
+  align-items: center;
+  background: ___;
+  border-style: ___;
+}
+.swatch-contrast .swatch-thumb {
+  flex: 0 0 180px;
+  opacity: ___;
+}
+@media (max-width: 560px) {
+  .swatch-contrast {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .swatch-contrast .swatch-thumb {
+    flex: none;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nheo mắt nhìn lướt cả trang, bốn thẻ sáng bên trên nổi thành cụm riêng còn hai thẻ ngang bên dưới lùi lại thành nền đối chiếu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn một nhóm thẻ tự lùi lại mà không cần gắn nhãn cảnh báo chói mắt, bạn có thể hạ nhẹ những yếu tố nào trên chính khung thẻ đó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ngăn phía trên bằng đường mảnh nét đứt. Trên thẻ đối chiếu, chọn biến nền dịu hơn đã có sẵn, đổi kiểu viền đồng bộ theo đường ngăn và hạ nhẹ độ trong suốt của ảnh xuống dưới mức rõ hoàn toàn một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn dòng là <code>border-top: 1px dashed var(--line)</code>, <code>background: var(--surface-muted)</code>, <code>border-style: dashed</code> và <code>opacity: 0.78</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.group-contrast {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--line);
+}
+.swatch-grid-contrast {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.swatch-contrast {
+  flex-direction: row;
+  align-items: center;
+  background: var(--surface-muted);
+  border-style: dashed;
+}
+.swatch-contrast .swatch-thumb {
+  flex: 0 0 180px;
+  opacity: 0.78; /* softer visual weight without losing clarity */
+}
+@media (max-width: 560px) {
+  .swatch-contrast {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .swatch-contrast .swatch-thumb {
+    flex: none;
+  }
+}</code></pre><p>Hạ thứ phụ xuống trước khi nâng thứ chính là thói quen giữ thứ bậc sạch từ Bài 1.1.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>opacity</code> của <code>.swatch-contrast .swatch-thumb</code> xuống <code>0.25</code>. Hai hình đối chiếu mờ như bóng ma khiến bạn không soi được chi tiết. Lùi xuống là hạ âm lượng vừa đủ, không phải xoá mất.</p>
+
+<h3>Bước 3: vẽ dải số đo chung và chấm nhóm khác gu lên cùng thước</h3>
+<p>Khen bốn mẫu là "dịu mắt" không giúp bạn làm lại cảm giác đó trên dự án mới. Gu là một khoảng số đo thoải mái, giống khoảng 24 tới 26 độ trong phòng chỉ hiện rõ biên giới khi bạn chấm thêm 16 độ và 34 độ lên cùng cây nhiệt kế.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-1-gom-so-mau/buoc-3.webp" width="1120" height="1010" loading="lazy" alt="Khung dải số đo hiện bốn thanh ngang tròn hai đầu với đoạn màu đậm ở vùng tụ và hai vòng tròn rỗng nằm ngoài"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Ở <code>.range-track</code>, bạn đặt <code>height</code> và <code>border-radius</code> để vẽ thanh tròn hai đầu. Ở <code>.range-band</code> và <code>.range-value</code>, bạn tô <code>background</code> màu nhấn và bật <code>font-variant-numeric</code> để cột số thẳng hàng. Ở <code>.range-dot</code>, bạn đặt <code>border-radius</code> tròn và <code>transform</code> kéo chấm về đúng trục thanh.</p>
+<pre><code>.range-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.range-row {
+  display: grid;
+  grid-template-columns: 185px 1fr 84px;
+  align-items: center;
+  gap: 16px;
+}
+.range-track {
+  position: relative;
+  height: ___;
+  background: var(--track);
+  border-radius: ___;
+}
+.range-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--start);
+  width: var(--span);
+  background: ___;
+  border-radius: inherit;
+}
+.range-value {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: ___;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .range-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+  }
+  .range-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+.range-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  aspect-ratio: 1;
+  border-radius: ___;
+  background: var(--surface);
+  border: 2px solid var(--ink-soft);
+  transform: ___;
+}
+.dot-a {
+  left: var(--dot-a);
+}
+.dot-b {
+  left: var(--dot-b);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>:</strong> hai biến <code>var(--start)</code> và <code>var(--span)</code> lấy vị trí bắt đầu và chiều rộng phần trăm đã ghi sẵn cho từng hàng.</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn thanh ngang bo tròn hiện ra cùng đoạn màu nhấn ngắn ở vùng tụ và tám vòng tròn rỗng nằm cân đúng giữa trục thanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn đẩy mép trên hình tròn xuống giữa thanh thước, tâm của nó nằm trên trục hay rớt xuống dưới, và kiểu chữ số nào giữ mọi chữ số rộng bằng nhau?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn chiều cao thanh gọn mắt và bán kính thật lớn để bo tròn hai đầu. Tô vùng tụ bằng biến màu nhấn duy nhất, bật chữ số dạng bảng cho cột phải, bo hình chấm thành tròn tuyệt đối rồi dùng phép dịch chuyển để kéo tâm vòng tròn lùi lại khớp đúng trục giữa thanh.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Các dòng là <code>height: 10px</code>, <code>border-radius: 999px</code> trên thanh, <code>background: var(--accent)</code>, <code>font-variant-numeric: tabular-nums</code>, <code>border-radius: 50%</code> trên chấm và <code>transform: translate(-50%, -50%)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.range-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.range-row {
+  display: grid;
+  grid-template-columns: 185px 1fr 84px;
+  align-items: center;
+  gap: 16px;
+}
+.range-track {
+  position: relative;
+  height: 10px; /* thick enough to scan, thin enough to stay calm */
+  background: var(--track);
+  border-radius: 999px;
+}
+.range-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--start);
+  width: var(--span);
+  background: var(--accent);
+  border-radius: inherit;
+}
+.range-value {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums; /* aligns digits vertically across rows */
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .range-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+  }
+  .range-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+.range-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--ink-soft);
+  transform: translate(-50%, -50%); /* centers the circle on the track axis */
+}
+.dot-a {
+  left: var(--dot-a);
+}
+.dot-b {
+  left: var(--dot-b);
+}</code></pre><p>Bốn mẫu thuộc bốn lĩnh vực khác nhau cùng tụ về một đoạn hẹp trong khi hai mẫu đối chiếu đứng hẳn ra ngoài: đó là bằng chứng rõ nhất của gu riêng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>transform</code> trên <code>.range-dot</code> và đặt <code>width: 100%</code> cho <code>.range-band</code>. Mọi vòng tròn rớt xuống dưới thanh 6 điểm ảnh, còn bốn dải tô kín cả thanh giống lúc góp mẫu không lọc: cái gì cũng thích nghĩa là chưa có gu.</p>
+
+<h3>Bước 4: viết ba tính từ và ba điều không để chốt gu</h3>
+<p>Hai cột cuối trang giống tờ nội quy treo trong bếp của đầu bếp: một bên ghi ba tính từ tả vị món ăn, bên kia ghi ba thứ không bao giờ cho vào nồi. Bạn dán đoạn HTML vào trong <code>&lt;div class="manifesto-grid"&gt;</code>, điền ba tính từ của mình rồi tạo dáng hai cột.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-1-gom-so-mau/buoc-4.webp" width="1120" height="1500" loading="lazy" alt="Trang sổ mẫu hoàn chỉnh với hai cột Ba tính từ và Ba điều không làm đặt cạnh nhau ở cuối trang"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán khối HTML sau vào bên trong <code>&lt;div class="manifesto-grid"&gt;</code> và điền ba tính từ hợp gu bạn vào ba chỗ trống. Ở CSS bên dưới, bạn điền <code>background</code> cho <code>.rule-keep</code> và <code>.rule-avoid</code> để hai cột tách biệt rõ vai trò.</p>
+<pre><code>&lt;div class="rule-box rule-keep"&gt;
+  &lt;h3&gt;Ba tính từ&lt;/h3&gt;
+  &lt;ol class="rule-list"&gt;
+    &lt;li&gt;&lt;strong&gt;___:&lt;/strong&gt; mỗi màn chỉ một việc chính, không nhồi hai thanh công cụ.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;___:&lt;/strong&gt; nền ngả giấy nhẹ thay vì trắng tinh lạnh mắt.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;___:&lt;/strong&gt; chữ chính lớn và đậm hẳn, chữ phụ lùi xuống nền.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;
+&lt;div class="rule-box rule-avoid"&gt;
+  &lt;h3&gt;Ba điều không làm&lt;/h3&gt;
+  &lt;ol class="rule-list"&gt;
+    &lt;li&gt;&lt;strong&gt;Không bóng dày:&lt;/strong&gt; tách khối bằng khoảng trống hoặc viền mảnh.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Không quá một màu nhấn:&lt;/strong&gt; màu nhấn chỉ dành cho chỗ cần bấm hoặc kết luận.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Không thẻ lồng thẻ:&lt;/strong&gt; không đặt khung viền nằm trong khung viền khác.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;</code></pre>
+<pre><code>.manifesto {
+  margin-top: 32px;
+}
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+.rule-box {
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+.rule-keep {
+  background: ___;
+  border-color: var(--accent);
+}
+.rule-avoid {
+  background: ___;
+  border-color: var(--avoid);
+}
+.rule-box h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.rule-keep h3 {
+  color: var(--accent);
+}
+.rule-avoid h3 {
+  color: var(--avoid);
+}
+.rule-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai cột bằng nhau hiện lên dưới khung thước đo với hai sắc nền dịu khác hẳn nhau, chữ rõ trên cả sáng lẫn tối và tự xếp chồng gọn ở cỡ điện thoại.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu bạn ghi ba tính từ chung chung như "đẹp" hay "hiện đại", hôm sau chỉnh CSS bạn có biết nên đổi con số nào không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đọc lại bốn thanh đo để chọn ba tính từ ngắn khớp với phần mô tả bên cạnh. Ở CSS, dùng hai biến nền nhạt dành riêng cho vai trò chọn và tránh đã có sẵn ở đầu tệp.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba tính từ mẫu là <code>Gọn</code>, <code>Ấm</code>, <code>Rõ</code>; hai dòng nền là <code>background: var(--accent-soft)</code> và <code>background: var(--avoid-soft)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>&lt;div class="rule-box rule-keep"&gt;
+  &lt;h3&gt;Ba tính từ&lt;/h3&gt;
+  &lt;ol class="rule-list"&gt;
+    &lt;li&gt;&lt;strong&gt;Gọn:&lt;/strong&gt; mỗi màn chỉ một việc chính, không nhồi hai thanh công cụ.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Ấm:&lt;/strong&gt; nền ngả giấy nhẹ thay vì trắng tinh lạnh mắt.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Rõ:&lt;/strong&gt; chữ chính lớn và đậm hẳn, chữ phụ lùi xuống nền.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;
+&lt;div class="rule-box rule-avoid"&gt;
+  &lt;h3&gt;Ba điều không làm&lt;/h3&gt;
+  &lt;ol class="rule-list"&gt;
+    &lt;li&gt;&lt;strong&gt;Không bóng dày:&lt;/strong&gt; tách khối bằng khoảng trống hoặc viền mảnh.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Không quá một màu nhấn:&lt;/strong&gt; màu nhấn chỉ dành cho chỗ cần bấm hoặc kết luận.&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Không thẻ lồng thẻ:&lt;/strong&gt; không đặt khung viền nằm trong khung viền khác.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/div&gt;</code></pre><pre><code>.manifesto {
+  margin-top: 32px;
+}
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+.rule-box {
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+.rule-keep {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.rule-avoid {
+  background: var(--avoid-soft);
+  border-color: var(--avoid);
+}
+.rule-box h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.rule-keep h3 {
+  color: var(--accent);
+}
+.rule-avoid h3 {
+  color: var(--avoid);
+}
+.rule-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+}</code></pre><p>Mỗi tính từ gắn với một dấu hiệu nhìn thấy được, còn ba điều không chặn sớm thói quen thêm hiệu ứng thừa. Sang Bài 11.2, hai cột này sẽ thành năm luật đo bằng máy.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi nền và viền cả hai cột về <code>var(--surface)</code> và <code>var(--line)</code>. Hai hộp lập tức giống hệt hai ô chữ bình thường, bạn phải đọc tiêu đề mới phân biệt được chọn và tránh.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng 11.1 để kéo thử thông số</span><span class="lc-sub">Kéo sáu thanh trượt, xem dòng CSS đổi trực tiếp và đối chiếu mức lệch với bản mẫu</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-1-gom-so-mau.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Mở lại ba câu đoán đầu bài để đối chiếu:</p>
+<ol>
+  <li><strong>Khoảng hở và đệm thẻ:</strong> khoảng hở lưới 20 điểm ảnh lớn hơn đệm trong thẻ 16 điểm ảnh, giữ đúng nguyên tắc khoảng ngoài lớn hơn khoảng trong ở Bài 1.2.</li>
+  <li><strong>Độ rõ ảnh đối chiếu:</strong> ảnh thu nhỏ nhóm đối chiếu giảm còn 78 phần trăm, vừa đủ lùi lại mà vẫn đọc rõ chi tiết.</li>
+  <li><strong>Khung nội dung và tương phản:</strong> khung trang rộng tối đa 1.040 điểm ảnh, chiếm 81,3 phần trăm màn hình 1.280 điểm ảnh, còn chữ chính trên thẻ sáng đạt tương phản 16,33 lần.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Khoảng hở và đệm thẻ</td><td><code>20px</code> và <code>16px</code></td><td>Tách bốn mẫu rõ trên hàng và giữ chữ thoáng quanh viền.</td></tr>
+    <tr><td>Ảnh đối chiếu</td><td><code>0.78</code></td><td>Hạ độ nổi vừa đủ để tách hai nhóm mà vẫn đọc rõ hình.</td></tr>
+    <tr><td>Thanh đo và chấm</td><td><code>10px</code> và <code>12px</code></td><td>Thanh mảnh gọn mắt, chấm nhỉnh hơn 2 điểm ảnh để nổi trên trục.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Chữ chính trên nền thẻ sáng: 16,33 lần, đạt mức AA.
+Chữ phụ trên nền thẻ nhóm đối chiếu sáng: 5,33 lần, đạt mức AA.
+Tiêu đề cột ba tính từ trên nền dịu sáng: 6,36 lần, đạt mức AA.
+Tiêu đề cột ba điều không trên nền dịu sáng: 7,96 lần, đạt mức AA.
+Chữ chính trên nền thẻ tối: 13,74 lần, đạt mức AA.
+Chữ phụ trên nền thẻ nhóm đối chiếu tối: 6,40 lần, đạt mức AA.
+Tiêu đề cột ba tính từ trên nền dịu tối: 5,97 lần, đạt mức AA.
+Tiêu đề cột ba điều không trên nền dịu tối: 6,11 lần, đạt mức AA.
+Chữ cột tuyên ngôn ở bản xấu: 2,39 lần, dưới ngưỡng AA 4,50 lần.
+Khung nội dung rộng 1040 điểm ảnh trên màn hình 1280 điểm ảnh, chiếm 81,3 phần trăm bề rộng.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nhầm gu riêng với bắt chước.</strong> Bắt chước là chép nguyên màu và bố cục của một trang rồi thay chữ. Tìm gu là gom nhiều mẫu khác lĩnh vực, đo ra dải tỉ lệ lặp lại rồi áp vào cấu trúc riêng của bạn.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chọn tính từ chung chung.</strong> Những từ như "hiện đại" hay "chuyên nghiệp" không giúp bạn chọn cỡ bo góc hay màu nền. Hãy gắn mỗi tính từ với dấu hiệu nhìn thấy được và ghép thêm ba điều không.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-11-1-gom-so-mau/xau.html" target="_blank" rel="noopener">phiên bản xấu của trang sổ mẫu</a> hoặc chơi mục 2 trên trang mô phỏng để tự tìm bảy lỗi trong năm phút.</p>
+<details><summary>Mở khi đã tự tìm: đáp án 7 lỗi</summary>
+<ol>
+  <li>Lưới bốn mẫu chỉ có <code>gap: 2px</code> nên các thẻ dính sát nhau.</li>
+  <li>Thẻ đầu tiên đệm chữ quá chật khiến tiêu đề dán sát viền.</li>
+  <li>Thẻ thứ hai mang bóng đen dày và bo góc 26 điểm ảnh, lạc hẳn khỏi nhóm.</li>
+  <li>Nhóm đối chiếu dùng viền cam đậm và nền rực, cướp mắt khỏi nhóm hợp gu.</li>
+  <li>Dải số đo đầu tiên tô kín 100 phần trăm thanh nên không ra vùng tụ nào.</li>
+  <li>Chấm đối chiếu thiếu lệnh căn giữa nên tụt khỏi trục và tô đặc trùng màu dải.</li>
+  <li>Hai cột tuyên ngôn dùng chung nền xám với chữ tương phản 2,39 lần, trượt chuẩn AA.</li>
+</ol>
+</details>
+
+<h3>Tự chấm bằng trang mô phỏng</h3>
+<p>Vào mục 3 trên <a href="/tai-lieu/ttg/ttg-11-1-gom-so-mau.html?lang=vi#tu-cham" target="_blank" rel="noopener">trang mô phỏng</a>, dán tệp <code>so-mau-gu.html</code> rồi bấm <strong>Chấm bài</strong>. Máy đo bảy tiêu chí trong khung khoá script và cho kéo thanh chồng hình lên mẫu. Sửa xong rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-11-1-gom-so-mau/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30–45 phút, không dùng AI): Đọc lại sổ mẫu thật</strong></p>
+<p>Từ sổ mẫu Bài 0.3, bạn thay dữ liệu, ba tính từ và ba điều không trong <code>so-mau-gu.html</code> bằng mẫu thật của mình, rồi đổi ít nhất ba quyết định (ví dụ bo góc <code>6px</code>, khoảng hở <code>28px</code>, màu nhấn xanh rừng <code>#1b5e43</code> trên nền <code>#e6f2ec</code>).</p>
+<p>Giữ nguyên các lớp <code>.swatch-grid</code>, <code>.swatch</code>, <code>.swatch-body</code>, <code>.group-contrast</code>, <code>.swatch-contrast</code>, <code>.range-track</code>, <code>.range-band</code>, <code>.range-dot</code>, <code>.rule-keep</code> và <code>.rule-avoid</code>. Bạn tự do đổi màu và chữ trong các khoảng máy chấm cho qua: khoảng hở 12 đến 32 điểm ảnh, bo góc đều 6 đến 20 điểm ảnh, đệm thẻ 12 đến 28 điểm ảnh, độ rõ ảnh đối chiếu 0,55 đến 0,88, thanh cao 6 đến 16 điểm ảnh với dải rộng 8 đến 65 phần trăm, chấm 8 đến 18 điểm ảnh lệch tâm tối đa 2 điểm ảnh, ba mục mỗi cột và tương phản từ 4,50 lần.</p>
+<p><strong>Đạt khi:</strong> qua đủ 7 trên 7 tiêu chí máy chấm, gọn ở 390 và 1.280 điểm ảnh, kèm nhật ký thiết kế ba dòng.</p>
+<p><strong>Nhật ký thiết kế:</strong></p>
+<ol>
+  <li><strong>Chọn gì:</strong> ba quyết định bạn đổi kèm số đo cụ thể.</li>
+  <li><strong>Vì sao:</strong> các số đó khớp với bốn mẫu hợp mắt trong sổ bạn ở đâu.</li>
+  <li><strong>Bỏ gì:</strong> một chi tiết bạn thấy đẹp ở nơi khác nhưng chủ động gạch đi.</li>
+</ol>
+<p><em>Ví dụ:</em> 1. Mình chọn nền giấy mát hơn, bo góc 6 điểm ảnh và màu xanh rừng đậm. 2. Bốn trang trong sổ mình đều bo 4 đến 8 điểm ảnh và chỉ dùng một màu nhấn. 3. Mình bỏ thẻ nền tối xen kẽ vì rối mắt khi đọc ban ngày.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Không có designer, bạn định hình phong cách giao diện thế nào để không thành chép trang mẫu?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mình không chép màu hay bố cục của một trang duy nhất. Mình lấy sáu mẫu khác lĩnh vực từ sổ mẫu, tách nhóm hợp sản phẩm khỏi nhóm đối chiếu rồi đo dải số chung về đệm, bo góc, tỉ lệ chữ và số màu nhấn. Tốn thêm một tiếng đầu dự án, nhưng đổi lại mình có ba tính từ, ba điều không cùng nhật ký thiết kế để cả nhóm kiểm chứng."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I never clone one site. I pull six cross-domain references from my swatch book, separate what fits from contrast cases, and measure shared ranges for padding, radius, type ratio, and accents. Spending an extra hour up front gives me three adjectives, three never-rules, and a design journal."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">swatch book</span><span class="v">Sổ mẫu lưu các giao diện bạn thích kèm lý do chúng hiệu quả.</span></div>
+  <div class="kv"><span class="k">contrast group</span><span class="v">Nhóm đối chiếu gồm các mẫu tốt cho việc khác để thấy rõ biên giới gu.</span></div>
+  <div class="kv"><span class="k">measurement band</span><span class="v">Dải số đo chung biểu diễn khoảng giá trị lặp lại giữa các mẫu bạn thích.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">Chế độ chữ số cùng bề rộng giúp cột số liệu thẳng hàng dọc.</span></div>
+  <div class="kv"><span class="k">taste manifesto</span><span class="v">Bản chốt gu gồm ba tính từ cụ thể đi cùng ba điều không làm.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Tách sổ mẫu thành nhóm hợp việc bạn làm và nhóm đối chiếu hợp cho việc khác.</li>
+  <li>Gu khác bắt chước ở chỗ bạn đo ra dải số chung từ nhiều lĩnh vực thay vì chép một lớp vỏ.</li>
+  <li>Ba tính từ có dấu hiệu nhìn thấy cùng ba điều không biến cảm tính thành tiêu chuẩn tự kiểm.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: CSS Grid Layout (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về lưới CSS và hàm minmax</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI: Understanding Contrast Minimum (w3.org)</span><span class="lc-sub">Chuẩn tương phản tối thiểu 4,5:1 mức AA</span></span>
+</a>

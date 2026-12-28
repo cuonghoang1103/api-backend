@@ -607,7 +607,8 @@
       }
     }
 
-    function cleanup() {
+    function cleanup(event) {
+      if (event.persisted) return; // the Back button may bring this page back as it was
       liveButtons.forEach((btn) => {
         stopButton(btn);
         btn.removeEventListener('click', onClickButton);

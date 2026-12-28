@@ -1,0 +1,276 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.8</span>
+<h2>Small files and accessible drawings</h2>
+<p class="lead">By the end of this lesson, you will have a lean Kibi profile sheet on your machine that adapts cleanly between light and dark themes and speaks clearly to screen readers. You will also calculate the mirrored coordinates yourself and compare SVG byte sizes between a raw export and your finished file.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading any code, open the <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/mau.html" target="_blank" rel="noopener">model page for this lesson</a> and inspect both the daytime Kibi card on the left and the nighttime card on the right. Write down three quick guesses on paper, and we will check the real measurements in Compare with the model:</p>
+<ol>
+  <li>Compared with a raw vector-editor export, roughly what percentage of raw SVG bytes do you think the finished page shaved off?</li>
+  <li>Look at Kibi's green shell and the three small icons on the dark card at the right: is the shell contrast barely around 3:1 or closer to 5:1, and roughly how high is the icon contrast?</li>
+  <li>Count the circles, rectangles, and strokes across the whole page: does the finished file use around 50, 70, or over 100 SVG shape elements?</li>
+</ol>
+
+<h3>Taking the model apart into four layers</h3>
+<p>Drawing Kibi in Lesson 6.4 is only half the job. Before shipping inline SVG on a real site, we split the model into four focused layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Lean paths</span><span class="lz-t">Clean integer corners</span><span class="lz-d">Matching corner strokes live in a single path without noisy decimal places.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Shared parts</span><span class="lz-t">Write once, stamp anywhere</span><span class="lz-d">Repeated eyes, ears, and icons sit in one template block so every copy stays in sync.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Theme colors</span><span class="lz-t">Adapt to light and dark</span><span class="lz-d">Robot fills follow CSS variables while small icons borrow the text color beside them.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Accessibility</span><span class="lz-t">Name art, hide decoration</span><span class="lz-d">The main character carries a clear spoken name while redundant icons stay silent.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it locally. It already contains the two-card layout, the light and dark color tokens, Kibi's body keeping every <code>id</code> from Lesson 6.4, and three icon symbols waiting at the top of <code>&lt;body&gt;</code>.</p>
+
+<h3>Step 1: trim decimals and merge four corner ticks into one path</h3>
+<p>Vector exports often carry four decimal places on every number and split matching strokes into separate tags. Cleaning them up is like giving walking directions to a friend: instead of four sticky notes crammed with long decimals, you write one crisp index card with whole steps. Combining same-style strokes into one <code>d</code> attribute is called <em>path merging</em>.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-1.webp" width="1040" height="480" loading="lazy" alt="The Kibi card now shows all four symmetrical corner ticks around the stage, while Kibi is still missing its right eye, right ear, and six icons."></p>
+<p><strong>Try it first</strong> for about 6 minutes. Find <code>&lt;path id="stage-frame"&gt;</code> in <code>bat-dau.html</code> and replace it with one clean path for all four corners. Uppercase <code>M</code> lifts the pen to jump to a new corner without drawing across Kibi. Uppercase <code>V</code> moves to an exact vertical coordinate, while lowercase <code>v</code> and <code>h</code> step vertically or horizontally from the current point. Kibi's <code>viewBox</code> is 320 square; the top-left corner sits 16 units inward with 18-unit arms.</p>
+<pre><code class="language-html">&lt;path id="stage-frame" class="frame" d="M16 34V16h18M___ 34V16h___M16 ___v18h18M___ ___v18h___"/&gt;</code></pre>
+<p><strong>You got it when:</strong> four symmetrical corner brackets frame Kibi evenly in all four corners, replacing the lone top-left bracket.</p>
+<details><summary>Hint 1: a question back</summary><p>If the canvas is 320 wide and the left edge sits 16 inward, where does the mirrored right edge sit? Heading back inward from the right edge, should the horizontal step be positive or negative?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For the two right corners, subtract the inset from the canvas width and flip the horizontal sign so each tick points inward. For the bottom corners, subtract the tick length from the bottom edge to find where each downward stroke starts.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The six blanks are <code>304</code>, <code>-18</code>, <code>286</code>, <code>304</code>, <code>286</code>, and <code>-18</code>. The complete string is <code>d="M16 34V16h18M304 34V16h-18M16 286v18h18M304 286v18h-18"</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code class="language-html">&lt;path id="stage-frame" class="frame" d="M16 34V16h18M304 34V16h-18M16 286v18h18M304 286v18h-18"/&gt;</code></pre>
+<p>One integer <code>&lt;path&gt;</code> now draws all four corners in almost the exact same byte size as the single messy corner you started with. You can weigh Kibi live in the Console with <code>new Blob([document.querySelector('.robot').outerHTML]).size</code>.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>h-18</code> in the top-right corner to <code>h18</code>. That horizontal tick points outward to the right, breaking symmetry with the other three corners. Change it back to <code>-18</code>.</p>
+
+<h3>Step 2: define repeated shapes once in defs and stamp them with use</h3>
+<p>Copy-pasting eyes, ears, and icons across a file adds bloat and lets copies drift apart whenever you edit one side. A cleaner workflow works like a rubber stamp: carve the shape once inside <code>&lt;defs&gt;</code>, then stamp it wherever needed with <code>&lt;use&gt;</code> (called <em>SVG symbol reuse</em>).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-2.webp" width="1040" height="480" loading="lazy" alt="Both Kibi drawings now have two symmetrical eyes and two ears, the three light-card icons appear clearly, while the dark-card shell and its three pasted icons still sink into the dark background."></p>
+<p><strong>Try it first</strong> for about 8 minutes. Place <code>#kibi-eye</code> and <code>#kibi-ear</code> inside <code>&lt;defs&gt;</code> of <code>&lt;svg class="sprite"&gt;</code>. Use <code>&lt;use&gt;</code> with <code>href</code> and <code>x</code> to stamp both ears in <code>#ears</code> and both eyes in <code>#eyes</code>, then copy those pairs into <code>.mini-ears</code> and <code>.mini-eyes</code> on the dark card. Finally, wire <code>href</code> inside the six empty <code>&lt;svg class="ico"&gt;</code> tags using the three <code>&lt;symbol&gt;</code> templates at the top of <code>bat-dau.html</code>. Kibi's centerline is x = 160.</p>
+<pre><code class="language-html">&lt;!-- Paste inside &lt;svg class="sprite"&gt;&lt;defs&gt; --&gt;
+&lt;g id="kibi-eye"&gt;
+  &lt;circle r="12" class="eye"/&gt;
+  &lt;circle cx="-4" cy="-4" r="4" class="catchlight"/&gt;
+&lt;/g&gt;
+&lt;rect id="kibi-ear" width="14" height="32" rx="7"/&gt;
+
+&lt;!-- Replace #ears (and copy the two &lt;use&gt; lines into .mini-ears) --&gt;
+&lt;g id="ears"&gt;
+  &lt;use href="#kibi-ear" x="76" y="96" class="metal-lit"/&gt;
+  &lt;use href="#kibi-ear" x="___" y="96" class="metal-shade"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Replace #eyes (and copy the two &lt;use&gt; lines into .mini-eyes) --&gt;
+&lt;g id="eyes"&gt;
+  &lt;use href="#kibi-eye" x="136" y="110"/&gt;
+  &lt;use href="#kibi-eye" x="___" y="110"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Fill the three empty &lt;svg class="ico"&gt; on both cards --&gt;
+&lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;use href="___"/&gt;&lt;/svg&gt;
+&lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;use href="___"/&gt;&lt;/svg&gt;
+&lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;use href="___"/&gt;&lt;/svg&gt;</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.4:</strong> the <code>&lt;symbol&gt;</code> tags at the top of the file are hidden templates with their own <code>viewBox</code> that only render when stamped by <code>&lt;use&gt;</code>.</p></div>
+<p><strong>You got it when:</strong> both Kibi drawings show two symmetrical eyes and two ears, and the three icons on the light card display crisp strokes; the three dark-card icons are pasted too, though they still sink into the dark surface until Step 3.</p>
+<details><summary>Hint 1: a question back</summary><p>How far to the left of x = 160 does the left eye sit? And since the 14-unit-wide ear rectangle positions from its left edge, how far is its inner edge from that centerline?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Add the left eye's distance from center onto the right side to place the right eye. For the right ear, mirror the inner edge of the left ear across center to find where the right ear begins. For the three UI icons, read the <code>&lt;symbol&gt;</code> IDs at the top of <code>bat-dau.html</code> and prefix each with a hash sign.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set the right ear to <code>x="230"</code>, the right eye to <code>x="184"</code>, and the three icons to <code>href="#ico-wave"</code>, <code>href="#ico-lamp"</code>, and <code>href="#ico-shield"</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code class="language-html">&lt;!-- Paste inside &lt;svg class="sprite"&gt;&lt;defs&gt; --&gt;
+&lt;g id="kibi-eye"&gt;
+  &lt;circle r="12" class="eye"/&gt;
+  &lt;circle cx="-4" cy="-4" r="4" class="catchlight"/&gt;
+&lt;/g&gt;
+&lt;rect id="kibi-ear" width="14" height="32" rx="7"/&gt;
+
+&lt;!-- Replace #ears in the main robot --&gt;
+&lt;g id="ears"&gt;
+  &lt;use href="#kibi-ear" x="76" y="96" class="metal-lit"/&gt;
+  &lt;use href="#kibi-ear" x="230" y="96" class="metal-shade"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Replace #eyes in the main robot --&gt;
+&lt;g id="eyes"&gt;
+  &lt;use href="#kibi-eye" x="136" y="110"/&gt;
+  &lt;use href="#kibi-eye" x="184" y="110"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Replace .mini-ears and .mini-eyes inside .robot-badge --&gt;
+&lt;g class="mini-ears"&gt;
+  &lt;use href="#kibi-ear" x="76" y="96" class="metal-lit"/&gt;
+  &lt;use href="#kibi-ear" x="230" y="96" class="metal-shade"/&gt;
+&lt;/g&gt;
+
+&lt;g class="mini-eyes"&gt;
+  &lt;use href="#kibi-eye" x="136" y="110"/&gt;
+  &lt;use href="#kibi-eye" x="184" y="110"/&gt;
+&lt;/g&gt;
+
+&lt;!-- Paste each line inside the existing &lt;svg class="ico" viewBox="0 0 24 24"&gt;&lt;/svg&gt; on both cards --&gt;
+&lt;use href="#ico-wave"/&gt;
+
+&lt;use href="#ico-lamp"/&gt;
+
+&lt;use href="#ico-shield"/&gt;</code></pre>
+<p>Leaving the ear template without a fill lets each <code>&lt;use&gt;</code> pass its own shading class, and each icon <code>&lt;use&gt;</code> goes inside the existing <code>&lt;svg class="ico" viewBox="0 0 24 24"&gt;</code> tags on both cards.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>r="12"</code> inside <code>#kibi-eye</code> to <code>r="6"</code>. All four eyes across both cards shrink to half size at once. Change it back to <code>12</code>.</p>
+
+<h3>Step 3: connect SVG colors to CSS variables and currentColor</h3>
+<p>Look at the dark card on the right: Kibi's shell looks dim and the three icons nearly disappear because their colors are still hardcoded for light mode. Fixing this is like dipping a brush straight into the inkwell of the sentence beside it: <code>currentColor</code> borrows the surrounding text color automatically, while CSS variables lift Kibi's shell on dark surfaces. For token setup basics, review <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Lesson 12.4 on design tokens</a> or Lesson 1.5 of this course.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-3.webp" width="1040" height="480" loading="lazy" alt="On the dark card at the right, Kibi's teal shell now lifts brightly off the dark stage and all three icons turn crisp light ink matching the text."></p>
+<p><strong>Try it first</strong> for about 6 minutes. Scroll below <code>/* Your code starts here */</code> at the end of <code>&lt;style&gt;</code>. Wire <code>fill</code> on the four shell and metal classes to the theme tokens already declared at the top of the file. Then set <code>stroke</code> on <code>.ico</code> so every icon follows the card's text color automatically.</p>
+<pre><code class="language-css">.shell-lit { fill: ___; }
+.shell-shade { fill: ___; }
+.metal-lit { fill: ___; }
+.metal-shade { fill: ___; }
+.ico { stroke: ___; }</code></pre>
+<p><strong>You got it when:</strong> on the dark card, Kibi's shell lifts clearly off the dark stage and the three small icons flip to crisp light strokes matching the labels.</p>
+<details><summary>Hint 1: a question back</summary><p>What names do the shell and metal tokens already use near the top of <code>&lt;style&gt;</code>? And which CSS color keyword inherits the active text <code>color</code> of the parent element?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match each class name to its custom property in <code>:root</code> and <code>[data-theme="dark"]</code> inside the CSS variable function. For <code>.ico</code>, avoid fixed hex codes and pick the built-in keyword that mirrors surrounding text color.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five values are <code>var(--shell-lit)</code>, <code>var(--shell-shade)</code>, <code>var(--metal-lit)</code>, <code>var(--metal-shade)</code>, and <code>currentColor</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code class="language-css">.shell-lit { fill: var(--shell-lit); }
+.shell-shade { fill: var(--shell-shade); }
+.metal-lit { fill: var(--metal-lit); }
+.metal-shade { fill: var(--metal-shade); }
+.ico { stroke: currentColor; }</code></pre>
+<p>CSS variables plus the existing <code>@media (prefers-color-scheme: dark)</code> block lift Kibi cleanly on both the preview tile and OS dark mode, while <code>currentColor</code> keeps every icon sharp without extra theme rules.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> set <code>.ico</code> stroke back to <code>#1b2420</code>. The light card looks fine, while the dark card's icons vanish into the background. Switch it back to <code>currentColor</code>.</p>
+
+<h3>Step 4: name meaningful art and hide decorative drawings</h3>
+<p>Picture a museum gallery: the featured painting needs a title plaque and curator note, while tiny floor arrows next to written signs stay quiet so a guide does not drown out the artwork. An <em>accessible SVG</em> uses the same rule: name drawings that carry unique meaning and hide icons whose neighboring text already says everything. See <a href="/courses/web-foundations/learn?lessonSlug=wf-2-5-tables-media-a11y">Lesson 2.5 on media and accessibility</a> for HTML foundations.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/buoc-4.webp" width="1040" height="480" loading="lazy" alt="The finished Kibi showcase with a concise caption beneath the main stage, matching the model page."></p>
+<p><strong>Try it first</strong> for about 7 minutes. Inside <code>&lt;svg class="robot"&gt;</code>, paste <code>&lt;title&gt;</code> (the drawing's short name) and <code>&lt;desc&gt;</code> (a fuller description) as the first two children, keeping all of Kibi's shapes below them. On the opening <code>&lt;svg class="robot"&gt;</code> tag, add <code>role</code> so assistive tech treats Kibi as one picture. Then point <code>aria-labelledby</code> to the <code>&lt;title&gt;</code> ID for the spoken name, point <code>aria-describedby</code> to the <code>&lt;desc&gt;</code> ID for the description, and place <code>&lt;figcaption&gt;</code> right after <code>&lt;/svg&gt;</code>. On all six <code>&lt;svg class="ico"&gt;</code> icons and <code>&lt;svg class="robot-badge"&gt;</code>, add <code>aria-hidden</code> so screen readers skip decorative graphics.</p>
+<pre><code class="language-html">&lt;!-- Paste title and desc as the first children of &lt;svg class="robot"&gt; --&gt;
+&lt;svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="___" aria-labelledby="___" aria-describedby="___"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+  &lt;!-- keep all of Kibi's shapes here --&gt;
+&lt;/svg&gt;
+&lt;figcaption class="stage-cap"&gt;Kibi ở tư thế đứng vững, tay phải khẽ giơ lên chào.&lt;/figcaption&gt;
+
+&lt;!-- Add to all six &lt;svg class="ico"&gt; and &lt;svg class="robot-badge"&gt; --&gt;
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="___" focusable="false"&gt;&lt;!-- keep your Step 2 &lt;use&gt; here --&gt;&lt;/svg&gt;</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.3:</strong> <code>focusable="false"</code> stops older browsers from putting keyboard Tab focus on decorative SVGs.</p></div>
+<p><strong>You got it when:</strong> a quiet caption appears beneath Kibi, hovering over Kibi pops up the <code>&lt;title&gt;</code> tooltip, and when you right-click Kibi, choose Inspect, and open the Accessibility tab next to Styles in DevTools, Kibi shows both its Name and Description while decorative icons stay ignored.</p>
+<details><summary>Hint 1: a question back</summary><p>Which ARIA role marks a vector drawing as a single picture? And which child ID inside the SVG should <code>aria-labelledby</code> and <code>aria-describedby</code> each point to?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give the main robot SVG the standard ARIA picture role, link its label attribute to the title element, and link its description attribute to the description element. On every decorative icon beside text and the night badge, enable the assistive-tech hide flag.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>role="img"</code>, <code>aria-labelledby="robot-title"</code>, <code>aria-describedby="robot-desc"</code>, and <code>aria-hidden="true"</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code class="language-html">&lt;svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title" aria-describedby="robot-desc"&gt;
+  &lt;title id="robot-title"&gt;Kibi — robot đồng hành&lt;/title&gt;
+  &lt;desc id="robot-desc"&gt;Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào.&lt;/desc&gt;
+
+  &lt;!-- keep all of Kibi's shapes here --&gt;
+
+&lt;/svg&gt;
+&lt;figcaption class="stage-cap"&gt;Kibi ở tư thế đứng vững, tay phải khẽ giơ lên chào.&lt;/figcaption&gt;
+
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;use href="#ico-wave"/&gt;&lt;/svg&gt;
+
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;use href="#ico-lamp"/&gt;&lt;/svg&gt;
+
+&lt;svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"&gt;&lt;use href="#ico-shield"/&gt;&lt;/svg&gt;
+
+&lt;svg class="robot-badge" viewBox="64 16 192 160" width="192" height="160" aria-hidden="true" focusable="false"&gt;
+
+  &lt;!-- keep the nighttime Kibi head shapes here --&gt;
+
+&lt;/svg&gt;</code></pre>
+<p>Splitting <code>aria-labelledby</code> for the title and <code>aria-describedby</code> for the description prevents screen readers from reading the description twice, while <code>aria-hidden="true"</code> keeps nearby icon lists quiet.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> remove both <code>&lt;title&gt;</code> and <code>aria-labelledby="robot-title"</code> from <code>&lt;svg class="robot"&gt;</code> and open the Accessibility tab next to Styles in DevTools. Kibi's accessible Name turns empty right away, even though <code>&lt;desc&gt;</code> still supplies the description. Put them back.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title">Open the Lesson 6.8 simulator</span>
+    <span class="lc-sub">Pull decimal precision and dark shell lightness, toggle path merging and use, and watch live byte counts update</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang.html?lang=en" target="_blank" rel="noopener">Open simulator</a>
+</div>
+<p>Now compare your three guesses from the start against the real measurements between the raw export <code>xau.html</code> and the finished model:</p>
+<ol>
+  <li>All inline SVGs shrank by <strong>41.8% raw bytes</strong> and 19.6% after gzip compression (the compression web servers normally apply before sending files).</li>
+  <li>Kibi's lifted dark shell reaches exactly <strong>5.00:1</strong>, while the <code>currentColor</code> icons reach <strong>14.31:1</strong>.</li>
+  <li>The finished page uses <strong>71 shape nodes</strong>, 15 fewer than the raw export.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Measured value</th><th>Why this choice</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>4 corner ticks</td><td>1 <code>path</code>, 97 bytes</td><td>Trimming 4 decimals, merging 4 paths, and moving repeated <code>fill</code> and <code>stroke</code> attributes into one CSS class saves 88.5%.</td></tr>
+    <tr><td>All inline SVGs</td><td>7,833 raw bytes, 1,583 after gzip</td><td>41.8% lighter than <code>xau.html</code> with 15 fewer shape nodes and identical rendering.</td></tr>
+    <tr><td>Dark-mode shell</td><td><code>#529482</code> on <code>#13191b</code> (5.00:1)</td><td>Separates cleanly off the dark stage instead of sinking at 1.47:1.</td></tr>
+    <tr><td>Dark-card icons</td><td><code>currentColor</code> (14.31:1)</td><td>Borrows card text ink automatically, fixing the near-invisible 1.04:1 stroke.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Corner frame before merging (4 paths, 4 decimal places): 842 bytes
+Corner frame after trimming and merging (1 path): 97 bytes (88.5% smaller)
+All inline SVGs in the ugly version: 13,468 raw bytes, 1,970 gzipped bytes, 86 shape nodes
+All inline SVGs in the final solution: 7,833 raw bytes (41.8% smaller), 1,583 gzipped bytes (19.6% smaller), 71 shape nodes
+Lit Kibi shell on light stage: 4.70:1, clears the 3:1 graphics target
+Hardcoded Kibi shell on dark stage (ugly version): 1.47:1, sinks into the background
+Lifted Kibi shell on dark stage (solution): 5.00:1, stands cleanly off the stage
+Hardcoded icon stroke on dark card: 1.04:1, nearly invisible
+currentColor icon stroke on dark card: 14.31:1, exceeds AAA contrast
+Symmetry around x = 160: eyes at 136 and 184 (24 units from center), ears at 76 and 230 (inner edge 70 units from center)</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: hiding meaningful art, or leaving icons beside text exposed.</strong> Cover the text around an SVG: if the drawing still adds unique meaning, name it with <code>role="img"</code> and <code>&lt;title&gt;</code>; if the text already says it all, hide the icon with <code>aria-hidden="true"</code>.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: stripping every decimal on tiny curved icons or merging different colors.</strong> Whole numbers look spotless on Kibi's 320 grid, but tight 16px icons with curves can distort at zero decimals, so keep 1 decimal when needed and only merge same-style paths.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/xau.html" target="_blank" rel="noopener">ugly version of the Kibi sheet</a> and take 5 minutes to find all 7 mistakes before opening the answers.</p>
+<details><summary>Answers: the 7 mistakes</summary>
+<ol>
+  <li>The four corners are split into four 4-decimal paths with uneven insets.</li>
+  <li>Copy-pasted eyes drifted out of sync, leaving the right eye smaller and higher.</li>
+  <li>Hardcoded dark-green fills sink Kibi's night shell into the dark stage.</li>
+  <li>Hardcoded <code>#1b2420</code> icon strokes nearly vanish on the dark card.</li>
+  <li>The main Kibi SVG lacks <code>role="img"</code>, <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, <code>aria-labelledby</code>, <code>aria-describedby</code>, and <code>&lt;figcaption&gt;</code>.</li>
+  <li>The light-card icons stay exposed to screen readers and jump from 14px to 26px.</li>
+  <li>The main card uses cramped 12px padding and a heavy, muddy drop shadow that makes the layout feel tight.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay the model</h3>
+<p>Open <strong>Grade your own file</strong> in the <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang.html?lang=en" target="_blank" rel="noopener">simulator</a> to test all 7 checks and slide the overlay, then compare your code with the <a href="/tai-lieu/ttg/ttg-6-8-gon-va-tro-nang/loi-giai.html" target="_blank" rel="noopener">model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, by hand with no AI)</strong></p>
+  <p>Customize at least three choices in your file while still passing all 7 checks in the self-grader. Keep Kibi's 12 original IDs from Lesson 6.4, <code>#stage-frame</code>, and classes <code>.robot</code>, <code>.card</code>, <code>.night-card</code>, and <code>.ico</code>:</p>
+  <ul>
+    <li><strong>Light and dark shell palette:</strong> try slate blue or another hue you like. For daytime, set <code>--shell-lit</code> to <code>#355e8a</code> and <code>--shell-shade</code> to <code>#234163</code>; at night, lift them to <code>#5d94cc</code> and <code>#3b6796</code> so the shell reaches 5.56:1 contrast. Update those tokens in <code>:root</code>, <code>[data-theme="dark"]</code>, and <code>@media (prefers-color-scheme: dark)</code>; keep the dark shell at 4.0:1 or higher against the dark stage and lighter than the light shell, and icons above 7.0:1.</li>
+    <li><strong>Corner frame <code>#stage-frame</code>:</strong> pick any whole-number inset from 10 to 24 and tick length from 12 to 26 recalculated from 320. Any choice in those two ranges keeps the frame symmetric and at least 272 wide, above the 240 minimum the grader requires.</li>
+    <li><strong>Icon size and voice:</strong> size <code>.ico</code> uniformly from 16px to 22px (grader allows 14px to 24px with at most 2px spread) and rewrite <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code>, and <code>&lt;figcaption&gt;</code> while keeping the robot under 6,200 bytes and total inline SVG under 9,500 bytes.</li>
+  </ul>
+  <p><strong>Done when:</strong> the self-grader scores 7 of 7, both light and dark views read cleanly, and 390px has no horizontal scrollbar.</p>
+  <p>Finish with a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li>Which three decisions did you change, and what values did you pick?</li>
+    <li>Why does your version fit your eye better than the model?</li>
+    <li>What option did you try and drop, and why?</li>
+  </ol>
+  <p><em>Example:</em> 1) I changed the shell to slate blue (#355e8a/#234163 light, #5d94cc/#3b6796 dark), set the corner inset to 22, and sized icons to 20px. 2) To my eye, slate blue calms the card for my portfolio notes and tighter ticks frame Kibi cleanly. 3) I dropped a pale yellow dark shell because it fought the amber antenna.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When inlining SVG in HTML, how do you keep the file lean while supporting dark mode and screen readers?"</p>
+<p><strong>30-second answer:</strong> "On a Kibi character sheet I built, I merged the four corner ticks into one integer path, moved repeated eyes, ears, and icons into <code>&lt;defs&gt;</code> and <code>&lt;use&gt;</code>, and wired fills and strokes to CSS variables plus <code>currentColor</code>. The trade-off is maintaining color tokens outside the SVG and auditing roles carefully: the main drawing gets <code>role="img"</code> with <code>aria-labelledby</code> and <code>aria-describedby</code> while decorative icons beside text get <code>aria-hidden="true"</code>. Comparing the raw vector export against the finished page showed 41.8 percent fewer raw SVG bytes and lifted dark-icon contrast from 1.04:1 to 14.31:1."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">path merging</span><span class="v">Combining same-style strokes into one <code>d</code> string using separate <code>M</code> moves.</span></div>
+  <div class="kv"><span class="k">&lt;defs&gt; &amp; &lt;use&gt;</span><span class="v">Defining a shape template once and stamping copies across the page.</span></div>
+  <div class="kv"><span class="k">currentColor</span><span class="v">A CSS keyword that lets an SVG inherit surrounding text color.</span></div>
+  <div class="kv"><span class="k">role="img"</span><span class="v">An ARIA role that presents an inline SVG as a single named image.</span></div>
+  <div class="kv"><span class="k">aria-hidden="true"</span><span class="v">An attribute hiding decorative icons when nearby text carries the meaning.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Trimming decimals and merging matching strokes cuts SVG file size sharply.</li>
+  <li>Defining repeated parts once in <code>&lt;defs&gt;</code> or <code>&lt;symbol&gt;</code> and stamping with <code>&lt;use&gt;</code> keeps copies aligned.</li>
+  <li>Use CSS variables for themed artwork and <code>currentColor</code> for icons; name meaningful art and hide decorative icons.</li>
+</ul>
+<p class="phu">Official references: <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use" target="_blank" rel="noopener">MDN Web Docs (developer.mozilla.org) — SVG &lt;use&gt;</a> and <a href="https://www.w3.org/TR/svg-aam-1.0/" target="_blank" rel="noopener">W3C (w3.org) — SVG Accessibility API Mappings</a>.</p>

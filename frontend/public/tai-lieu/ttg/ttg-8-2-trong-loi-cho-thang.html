@@ -1,0 +1,1568 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.2 — Lúc trống, lúc lỗi, lúc chờ, lúc thắng</title>
+<meta name="tieu-de-en" content="8.2 — Empty, error, waiting, winning · Interactive lab">
+<meta name="tieu-de-vi" content="8.2 — Lúc trống, lúc lỗi, lúc chờ, lúc thắng · Trang mô phỏng">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    margin: 0 0 var(--s4);
+    font-size: var(--c1);
+  }
+
+  .intro-links a {
+    color: var(--nhan);
+  }
+
+  .dial-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .dial-grid > * {
+    min-width: 0;
+  }
+
+  .dial-grid pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 860px) {
+    .dial-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .preview-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-width: 0;
+  }
+
+  @media (max-width: 580px) {
+    .preview-board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .p-card {
+    min-width: 0;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 16px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .p-stage {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    height: 118px;
+    border-radius: 8px;
+    border: 1px solid var(--ke);
+    background: var(--nen);
+  }
+
+  .p-stage.is-empty {
+    border-style: dashed;
+  }
+
+  .p-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .p-robot {
+    width: 96px;
+    height: 96px;
+    display: block;
+  }
+
+  .p-kicker {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--phu);
+  }
+
+  .p-title {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 650;
+  }
+
+  .p-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--phu);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .p-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--nen);
+    overflow: hidden;
+  }
+
+  .p-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--nhan);
+    transform-origin: left center;
+  }
+
+  .p-pill {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+
+  .p-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .p-btn-mock {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--ke);
+    background: transparent;
+    color: var(--chu);
+  }
+
+  .p-btn-mock.primary {
+    background: var(--nhan);
+    border-color: var(--nhan);
+    color: var(--mat);
+  }
+
+  .tone-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .code-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    margin: 0 0 var(--s2);
+  }
+
+  .diff-list {
+    margin: var(--s3) 0 0;
+    padding-left: 18px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .diff-list li {
+    margin-bottom: 4px;
+  }
+
+  /* Section 2: Ugly version bug hunt */
+  .bug-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+    margin: 0 0 var(--s4);
+  }
+
+  .bug-count {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bad-stage {
+    padding: 14px;
+    border-radius: var(--bo);
+    border: 1px solid var(--ke);
+    background: #eef0f4;
+    color: #1f2429;
+  }
+
+  .bad-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 700px) {
+    .bad-board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .bad-card {
+    position: relative;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #cbd2dc;
+    border-radius: 20px;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  }
+
+  .bad-card > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 480px) {
+    .bad-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .bad-robot-box {
+    height: 124px;
+    display: grid;
+    place-items: center;
+    background: #e5e8ef;
+    border: 1px solid #cbd2dc;
+    border-radius: 20px;
+  }
+
+  .bad-alarm {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #dc2626;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+    margin-bottom: 8px;
+  }
+
+  .bad-tiny {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 5px;
+    border: 1px solid #9ca3af;
+    background: #f3f4f6;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .bad-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid #cbd5e1;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  .bad-confetti {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+  }
+
+  [data-xau] [data-loi] {
+    cursor: pointer;
+    transition: outline-color 0.15s ease;
+  }
+
+  [data-xau] [data-loi]:hover {
+    outline: 2px dashed #0f6e56;
+    outline-offset: 2px;
+  }
+
+  [data-xau] [data-loi].is-found {
+    outline: 3px solid #0f6e56;
+    outline-offset: 2px;
+  }
+
+  [data-xau] [data-loi].is-hint {
+    outline: 3px dashed #b45309;
+    outline-offset: 3px;
+  }
+
+  .bug-log {
+    margin-top: var(--s4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+  }
+
+  /* Section 3: Grader and overlay */
+  textarea.code-in {
+    width: 100%;
+    min-height: 220px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--ma);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+  }
+
+  .grade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s4);
+  }
+
+  .grade-hidden {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 1120px;
+    height: 760px;
+    border: 0;
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  #overlay-user {
+    pointer-events: none;
+  }
+
+  .k-shell-lit { fill: #3e7365; }
+  .k-shell-shade { fill: #2a5247; }
+  .k-metal { fill: #5a6b65; }
+  .k-visor { fill: #15201d; }
+  .k-eye { fill: #7ef2cb; }
+  .k-mouth { fill: #58d4ac; }
+  .k-signal { fill: #eb9834; }
+  .k-happy-eye { fill: none; stroke: #7ef2cb; stroke-width: 6; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-8-2-trong-loi-cho-thang"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>8.2 — Empty, error, waiting, winning</span>
+    <span data-vi>8.2 — Lúc trống, lúc lỗi, lúc chờ, lúc thắng</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust the four state dials, hunt seven real bugs in the broken dashboard, and check your own code with live measurements.</span>
+    <span data-vi>Kéo thử thông số của bốn khoảnh khắc, tìm bảy lỗi thật trên bản xấu và tự chấm mã của bạn bằng phép đo trực tiếp.</span>
+  </p>
+
+  <div class="intro-links">
+    <a href="ttg-8-2-trong-loi-cho-thang/mau.html" target="_blank" rel="noopener"><span data-en>Open model page</span><span data-vi>Mở trang mẫu</span></a>
+    <a href="ttg-8-2-trong-loi-cho-thang/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter file</span><span data-vi>Mở tệp bắt đầu</span></a>
+    <a href="ttg-8-2-trong-loi-cho-thang/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly version</span><span data-vi>Mở phiên bản xấu</span></a>
+    <a href="ttg-8-2-trong-loi-cho-thang/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open reference solution</span><span data-vi>Mở lời giải mẫu</span></a>
+  </div>
+
+  <!-- SECTION 1: DIALS -->
+  <section class="san" aria-labelledby="sec-dials">
+    <h2 id="sec-dials">
+      <span data-en>1. Try the dials</span>
+      <span data-vi>1. Kéo thử thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Move any slider to see how grid spacing, honest time estimates, calm error tone, and celebration budget change all four moments.</span>
+      <span data-vi>Kéo từng thanh trượt để thấy khoảng cách lưới, ước lượng thời gian thật, sắc thái lỗi và mức ăn mừng làm thay đổi cả bốn khoảnh khắc ra sao.</span>
+    </p>
+
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Board gap</span><span data-vi>Khoảng cách lưới</span>: <span id="val-gap" class="so">20 px</span></span>
+        <input id="ctl-gap" type="range" min="8" max="36" step="2" value="20">
+      </label>
+      <label>
+        <span><span data-en>Files synced (of 4)</span><span data-vi>Tệp đã xong (trên 4)</span>: <span id="val-done" class="so">3</span></span>
+        <input id="ctl-done" type="range" min="0" max="4" step="1" value="3">
+      </label>
+      <label>
+        <span><span data-en>Seconds per file</span><span data-vi>Giây mỗi tệp</span>: <span id="val-sec" class="so">1</span></span>
+        <input id="ctl-sec" type="range" min="1" max="5" step="1" value="1">
+      </label>
+      <label>
+        <span><span data-en>Confetti pieces</span><span data-vi>Số mảnh pháo giấy</span>: <span id="val-count" class="so">16</span></span>
+        <input id="ctl-count" type="range" min="0" max="60" step="2" value="16">
+      </label>
+      <label>
+        <span><span data-en>Celebration length</span><span data-vi>Thời lượng ăn mừng</span>: <span id="val-ms" class="so">1,2 s</span></span>
+        <input id="ctl-ms" type="range" min="400" max="3600" step="200" value="1200">
+      </label>
+    </div>
+
+    <div class="dieu-khien">
+      <div class="tone-row" role="group" aria-label="Error tone">
+        <button class="tone-btn" type="button" data-tone="calm" aria-pressed="true"><span data-en>Calm terracotta (model)</span><span data-vi>Đất nung bình tĩnh (mẫu)</span></button>
+        <button class="tone-btn" type="button" data-tone="alarm" aria-pressed="false"><span data-en>Harsh alarm red</span><span data-vi>Đỏ báo động chói</span></button>
+        <button class="tone-btn" type="button" data-tone="gray" aria-pressed="false"><span data-en>Flat neutral gray</span><span data-vi>Xám lạnh nhạt</span></button>
+      </div>
+      <div class="tone-row">
+        <button id="btn-dial-replay" class="chinh" type="button"><span data-en>Replay wait and win</span><span data-vi>Chạy lại chờ và thắng</span></button>
+        <button id="btn-dial-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+      </div>
+    </div>
+
+    <div class="dial-grid">
+      <div id="preview-board" class="preview-board">
+        <div class="p-card">
+          <div class="p-stage is-empty">
+            <svg class="p-robot" viewBox="0 0 320 320" aria-hidden="true">
+              <g transform="rotate(-6 160 168)">
+                <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+                <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+                <rect x="157" y="40" width="6" height="16" rx="3" class="k-metal"/>
+                <circle cx="160" cy="32" r="9" class="k-signal"/>
+                <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+                <circle cx="136" cy="110" r="11" class="k-eye"/>
+                <circle cx="184" cy="110" r="11" class="k-eye"/>
+                <circle cx="160" cy="127" r="9" class="k-mouth"/>
+                <circle cx="160" cy="121" r="12" class="k-visor"/>
+              </g>
+            </svg>
+          </div>
+          <p class="p-kicker"><span data-en>Empty</span><span data-vi>Lúc trống</span></p>
+          <p class="p-title"><span data-en>No notes yet</span><span data-vi>Chưa có ghi chú nào</span></p>
+          <div class="p-btn-row"><span class="p-btn-mock primary"><span data-en>Create first note</span><span data-vi>Tạo ghi chú đầu tiên</span></span></div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-stage">
+            <svg class="p-robot" viewBox="0 0 320 320" aria-hidden="true">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="k-metal"/>
+              <circle cx="160" cy="32" r="9" class="k-signal"/>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <circle cx="136" cy="110" r="11" class="k-eye"/>
+              <circle cx="184" cy="110" r="11" class="k-eye"/>
+              <rect x="148" y="128" width="24" height="5" rx="2.5" class="k-mouth"/>
+            </svg>
+          </div>
+          <p class="p-kicker"><span data-en>Waiting</span><span data-vi>Lúc chờ</span></p>
+          <p class="p-title"><span data-en>Syncing 4 notes</span><span data-vi>Đang đồng bộ 4 ghi chú</span></p>
+          <div class="p-track"><div id="p-fill" class="p-fill"></div></div>
+          <p id="p-wait-text" class="p-sub">Đã xong 3 trên 4 tệp · còn khoảng 1 giây</p>
+        </div>
+
+        <div class="p-card">
+          <div id="p-err-stage" class="p-stage">
+            <svg class="p-robot" viewBox="0 0 320 320" aria-hidden="true">
+              <g transform="rotate(4 160 168)">
+                <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+                <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+                <rect x="157" y="40" width="6" height="16" rx="3" class="k-metal"/>
+                <circle id="p-err-bulb" cx="160" cy="32" r="9" fill="#9a3412"/>
+                <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+                <circle cx="136" cy="110" r="11" class="k-eye"/>
+                <circle cx="184" cy="110" r="11" class="k-eye"/>
+                <rect x="148" y="128" width="24" height="5" rx="2.5" class="k-mouth"/>
+              </g>
+            </svg>
+          </div>
+          <p class="p-kicker"><span data-en>Error</span><span data-vi>Lúc lỗi</span></p>
+          <p class="p-title"><span data-en>Could not reach the server</span><span data-vi>Chưa kết nối được máy chủ</span></p>
+          <div class="p-btn-row">
+            <span id="p-err-retry" class="p-btn-mock"><span data-en>Retry sync</span><span data-vi>Thử đồng bộ lại</span></span>
+            <span class="p-btn-mock"><span data-en>Save backup</span><span data-vi>Lưu bản sao</span></span>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-stage">
+            <canvas id="p-confetti" width="220" height="118" aria-hidden="true"></canvas>
+            <svg class="p-robot" viewBox="0 0 320 320" aria-hidden="true">
+              <g transform="rotate(-56 212 198)"><rect x="214" y="188" width="20" height="52" rx="10" class="k-shell-shade"/></g>
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="k-metal"/>
+              <circle cx="160" cy="32" r="9" class="k-signal"/>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <path d="M124 112 Q136 98 148 112" class="k-happy-eye"/>
+              <path d="M172 112 Q184 98 196 112" class="k-happy-eye"/>
+              <circle cx="160" cy="127" r="9" class="k-mouth"/>
+              <circle cx="160" cy="121" r="12" class="k-visor"/>
+            </svg>
+          </div>
+          <p class="p-kicker"><span data-en>Winning</span><span data-vi>Lúc thắng</span></p>
+          <span class="p-pill"><span data-en>Saved 100%</span><span data-vi>Hoàn tất 100%</span></span>
+          <p class="p-title"><span data-en>4 of 4 notes backed up</span><span data-vi>Đã sao lưu 4 trên 4 ghi chú</span></p>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-bar">
+          <strong><span data-en>Live CSS and JS values</span><span data-vi>Dòng CSS và JS đang đổi</span></strong>
+          <button id="btn-copy" type="button"><span data-en>Copy code</span><span data-vi>Chép mã</span></button>
+        </div>
+        <pre><code id="live-code"></code></pre>
+        <div id="diff-box" class="ket"></div>
+        <ul id="diff-list" class="diff-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BUG HUNT -->
+  <section class="san" aria-labelledby="sec-bugs">
+    <h2 id="sec-bugs">
+      <span data-en>2. Spot the 7 bugs in the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click any area below that breaks calm error handling, honest waiting, clear empty guidance, or restrained celebration.</span>
+      <span data-vi>Bấm vào từng vùng bên dưới mà bạn thấy sai về giọng điệu, lối đi, cách chờ, cách ăn mừng hoặc hình học góc bo.</span>
+    </p>
+
+    <div class="bug-toolbar">
+      <span id="bug-score" class="bug-count">0 / 7</span>
+      <button id="btn-bug-hint" type="button"><span data-en>Hint (highlight one area)</span><span data-vi>Gợi ý (khoanh một vùng)</span></button>
+      <button id="btn-bug-reset" type="button"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+    </div>
+
+    <div class="bad-stage" data-xau>
+      <div class="bad-board">
+        <div class="bad-card" data-loi="1" tabindex="0" role="button" aria-label="Empty card">
+          <div class="bad-robot-box">
+            <svg width="86" height="86" viewBox="0 0 320 320" aria-hidden="true">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+              <circle cx="160" cy="32" r="9" class="k-signal"/>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <circle cx="136" cy="110" r="11" class="k-eye"/>
+              <circle cx="184" cy="110" r="11" class="k-eye"/>
+              <circle cx="160" cy="127" r="9" class="k-mouth"/>
+              <circle cx="160" cy="121" r="12" class="k-visor"/>
+            </svg>
+          </div>
+          <div>
+            <p class="p-kicker"><span data-en>Empty</span><span data-vi>Lúc trống</span></p>
+            <p class="p-title"><span data-en>No data (0 records)</span><span data-vi>Không có dữ liệu (0 bản ghi)</span></p>
+            <p class="p-sub"><span data-en>List is empty.</span><span data-vi>Danh sách trống.</span></p>
+          </div>
+        </div>
+
+        <div class="bad-card" data-loi="7" tabindex="0" role="button" aria-label="Waiting card outer box with heavy shadow and matching corner radii">
+          <div class="bad-robot-box">
+            <svg width="86" height="86" viewBox="0 0 320 320" aria-hidden="true">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+              <circle cx="160" cy="32" r="9" class="k-signal"/>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <circle cx="136" cy="110" r="11" class="k-eye"/>
+              <circle cx="184" cy="110" r="11" class="k-eye"/>
+              <circle cx="160" cy="127" r="9" class="k-mouth"/>
+              <circle cx="160" cy="121" r="12" class="k-visor"/>
+            </svg>
+          </div>
+          <div data-loi="5" tabindex="0" role="button" aria-label="Waiting text">
+            <p class="p-kicker"><span data-en>Waiting</span><span data-vi>Lúc chờ</span></p>
+            <p class="p-title"><span data-en>Processing request</span><span data-vi>Đang xử lý yêu cầu</span></p>
+            <p class="p-sub"><span class="bad-spinner" aria-hidden="true"></span><span data-en>Please wait a bit...</span><span data-vi>Vui lòng đợi một chút…</span></p>
+          </div>
+        </div>
+
+        <div class="bad-card">
+          <div class="bad-robot-box" data-loi="2" tabindex="0" role="button" aria-label="Smiling robot in error card">
+            <svg width="86" height="86" viewBox="0 0 320 320" aria-hidden="true">
+              <g transform="rotate(-42 212 198)"><rect x="214" y="188" width="20" height="52" rx="10" class="k-shell-shade"/></g>
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+              <circle cx="160" cy="32" r="9" class="k-signal"/>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <circle cx="136" cy="110" r="11" class="k-eye"/>
+              <circle cx="184" cy="110" r="11" class="k-eye"/>
+              <circle cx="160" cy="127" r="9" class="k-mouth"/>
+              <circle cx="160" cy="121" r="12" class="k-visor"/>
+            </svg>
+          </div>
+          <div>
+            <p class="p-kicker"><span data-en>Error</span><span data-vi>Lúc lỗi</span></p>
+            <div class="bad-alarm" data-loi="3" tabindex="0" role="button">
+              <span data-en>ERROR 500! You sent an invalid request (ERR_SYNC_FAIL)</span>
+              <span data-vi>LỖI 500! Bạn đã gửi yêu cầu thất bại (ERR_SYNC_FAIL)</span>
+            </div>
+            <div data-loi="4" tabindex="0" role="button">
+              <span class="bad-tiny"><span data-en>Close</span><span data-vi>Đóng</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bad-card">
+          <canvas id="bad-canvas" class="bad-confetti" width="440" height="160" data-loi="6" tabindex="0" role="button" aria-label="Heavy confetti overlay"></canvas>
+          <div class="bad-robot-box">
+            <svg width="86" height="86" viewBox="0 0 320 320" aria-hidden="true">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-lit"/>
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-lit"/>
+              <circle cx="160" cy="32" r="9" class="k-signal"/>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <circle cx="136" cy="110" r="11" class="k-eye"/>
+              <circle cx="184" cy="110" r="11" class="k-eye"/>
+              <circle cx="160" cy="127" r="9" class="k-mouth"/>
+              <circle cx="160" cy="121" r="12" class="k-visor"/>
+            </svg>
+          </div>
+          <div>
+            <p class="p-kicker"><span data-en>Winning</span><span data-vi>Lúc thắng</span></p>
+            <p class="p-title"><span data-en>AWESOME! SYNC DONE!!!</span><span data-vi>TUYỆT VỜI! ĐÃ XONG!!!</span></p>
+            <span class="bad-tiny"><span data-en>Continue</span><span data-vi>Tiếp tục</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="bug-log" class="bug-log"></div>
+  </section>
+
+  <!-- SECTION 3: SELF-CHECK GRADER -->
+  <section class="san" aria-labelledby="sec-grade">
+    <h2 id="sec-grade">
+      <span data-en>3. Self-check and overlay compare</span>
+      <span data-vi>3. Tự chấm và chồng hình so với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (including style and script). Your code runs inside a sandboxed iframe with a 4-second timeout and reports real measurements back via postMessage.</span>
+      <span data-vi>Dán trọn tệp HTML bạn tự gõ (gồm cả style và script). Mã chạy trong khung iframe cô lập có giới hạn 4 giây rồi gửi số đo thật về bằng postMessage.</span>
+    </p>
+
+    <textarea id="code-input" class="code-in" spellcheck="false" aria-label="HTML code input" placeholder="<!doctype html>..."></textarea>
+
+    <div class="grade-actions">
+      <button id="btn-grade" class="chinh" type="button"><span data-en>Run self-check</span><span data-vi>Chấm bài</span></button>
+      <button id="btn-load-sol" type="button"><span data-en>Paste reference solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button id="btn-load-bad" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+      <button id="btn-clear-code" type="button"><span data-en>Clear</span><span data-vi>Xoá</span></button>
+    </div>
+
+    <div id="grade-summary" class="ket" hidden></div>
+    <div class="cuon">
+      <table id="grade-table" hidden>
+        <thead>
+          <tr>
+            <th><span data-en>Criterion</span><span data-vi>Tiêu chí</span></th>
+            <th><span data-en>Status</span><span data-vi>Kết quả</span></th>
+            <th><span data-en>Measured</span><span data-vi>Đo được</span></th>
+            <th><span data-en>Target and where to fix</span><span data-vi>Cần khoảng nào và sửa ở đâu</span></th>
+          </tr>
+        </thead>
+        <tbody id="grade-body"></tbody>
+      </table>
+    </div>
+
+    <iframe id="grade-frame" class="grade-hidden" sandbox="allow-scripts" title="Grader sandbox"></iframe>
+
+    <h3>
+      <span data-en>Overlay against the model</span>
+      <span data-vi>Chồng bản của bạn lên trang mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span id="val-op" class="so">50 %</span></span>
+        <input id="ctl-op" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="overlay-wrap">
+      <iframe id="overlay-model" src="ttg-8-2-trong-loi-cho-thang/mau.html" title="Model reference"></iframe>
+      <iframe id="overlay-user" sandbox="allow-scripts" title="Your pasted page" style="opacity: 0.5"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-8-2-trong-loi-cho-thang';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const fmtNum = (n, d = 0) => {
+    const s = d ? Number(n).toFixed(d) : String(n);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- SECTION 1: DIALS ---------- */
+  const MODEL = { gap: 20, done: 3, sec: 1, count: 16, ms: 1200, tone: 'calm' };
+  const TONES = {
+    calm: { warn: '#9a3412', soft: '#f9ece6', en: 'Calm terracotta', vi: 'Đất nung bình tĩnh' },
+    alarm: { warn: '#dc2626', soft: '#fee2e2', en: 'Harsh alarm red', vi: 'Đỏ báo động chói' },
+    gray: { warn: '#64748b', soft: '#f1f5f9', en: 'Flat neutral gray', vi: 'Xám lạnh nhạt' }
+  };
+
+  const state = { ...MODEL };
+  const ctlGap = UX.$('#ctl-gap');
+  const ctlDone = UX.$('#ctl-done');
+  const ctlSec = UX.$('#ctl-sec');
+  const ctlCount = UX.$('#ctl-count');
+  const ctlMs = UX.$('#ctl-ms');
+  const previewBoard = UX.$('#preview-board');
+  const pFill = UX.$('#p-fill');
+  const pWaitText = UX.$('#p-wait-text');
+  const pErrStage = UX.$('#p-err-stage');
+  const pErrBulb = UX.$('#p-err-bulb');
+  const pErrRetry = UX.$('#p-err-retry');
+  const pCanvas = UX.$('#p-confetti');
+  const pCtx = pCanvas.getContext('2d');
+  const liveCode = UX.$('#live-code');
+  const diffBox = UX.$('#diff-box');
+  const diffList = UX.$('#diff-list');
+  const toneBtns = UX.$$('.tone-btn');
+
+  function seeded(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (1664525 * s + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function makePieces(count) {
+    const rand = seeded(802);
+    const colors = ['#0f6e56', '#eb9834', '#58d4ac', '#3e7365'];
+    return Array.from({ length: count }, () => ({
+      x: 20 + rand() * 180,
+      y: 8 + rand() * 18,
+      vx: (rand() - 0.5) * 42,
+      vy: 30 + rand() * 44,
+      size: 5 + rand() * 4,
+      angle: rand() * Math.PI * 2,
+      spin: (rand() - 0.5) * 5,
+      color: colors[Math.floor(rand() * colors.length)]
+    }));
+  }
+
+  function drawPreviewConfetti(elapsed) {
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    if (state.count === 0 || elapsed >= state.ms) return;
+    const pieces = makePieces(state.count);
+    const t = elapsed / 1000;
+    const fade = Math.max(0, 1 - elapsed / state.ms);
+    pCtx.save();
+    pCtx.globalAlpha = fade;
+    for (const p of pieces) {
+      pCtx.save();
+      pCtx.translate(p.x + p.vx * t, p.y + p.vy * t + 22 * t * t);
+      pCtx.rotate(p.angle + p.spin * t);
+      pCtx.fillStyle = p.color;
+      pCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+      pCtx.restore();
+    }
+    pCtx.restore();
+  }
+
+  function renderWaitPreview(done, sec) {
+    const ratio = done / 4;
+    const remain = Math.ceil((4 - done) * sec);
+    pFill.style.transform = `scaleX(${ratio})`;
+    pWaitText.textContent = remain > 0
+      ? UX.t(`Done ${done} of 4 files · about ${remain} s left`, `Đã xong ${done} trên 4 tệp · còn khoảng ${remain} giây`)
+      : UX.t('Done 4 of 4 files · complete', 'Đã xong 4 trên 4 tệp · hoàn tất');
+  }
+
+  function renderDials() {
+    previewBoard.style.gap = state.gap + 'px';
+    UX.$('#val-gap').textContent = fmtNum(state.gap) + ' px';
+    UX.$('#val-done').textContent = fmtNum(state.done);
+    UX.$('#val-sec').textContent = fmtNum(state.sec) + UX.t(' s', ' giây');
+    UX.$('#val-count').textContent = fmtNum(state.count);
+    UX.$('#val-ms').textContent = fmtNum(state.ms / 1000, 1) + ' s';
+
+    const tone = TONES[state.tone];
+    pErrStage.style.background = tone.soft;
+    pErrBulb.setAttribute('fill', tone.warn);
+    pErrRetry.style.borderColor = tone.warn;
+    pErrRetry.style.color = tone.warn;
+    pErrRetry.style.background = tone.soft;
+    toneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tone === state.tone)));
+
+    renderWaitPreview(state.done, state.sec);
+    drawPreviewConfetti(Math.min(420, state.ms * 0.35));
+
+    liveCode.textContent =
+`.board { gap: ${state.gap}px; }
+:root { --warn: ${tone.warn}; --warn-soft: ${tone.soft}; }
+renderWait(${state.done}, 4, ${state.sec});
+const CONFETTI_COUNT = ${state.count};
+const CELEBRATE_MS = ${state.ms};`;
+
+    const diffs = [];
+    if (state.gap !== MODEL.gap) {
+      const d = state.gap - MODEL.gap;
+      diffs.push(UX.t(
+        `Board gap is ${d > 0 ? '+' : ''}${d} px off the model (${MODEL.gap} px).`,
+        `Khoảng cách lưới lệch ${d > 0 ? '+' : ''}${d} px so với mẫu (${MODEL.gap} px).`
+      ));
+    }
+    if (state.done !== MODEL.done) {
+      diffs.push(UX.t(
+        `Synced files set to ${state.done} instead of the model snapshot (${MODEL.done}).`,
+        `Số tệp đã xong đang là ${state.done}, khác khung mẫu (${MODEL.done}).`
+      ));
+    }
+    if (state.sec !== MODEL.sec) {
+      const d = state.sec - MODEL.sec;
+      diffs.push(UX.t(
+        `Seconds per file is ${d > 0 ? '+' : ''}${d} s off the model (${MODEL.sec} s).`,
+        `Giây mỗi tệp lệch ${d > 0 ? '+' : ''}${d} giây so với mẫu (${MODEL.sec} giây).`
+      ));
+    }
+    if (state.count !== MODEL.count) {
+      const d = state.count - MODEL.count;
+      diffs.push(UX.t(
+        `Confetti pieces: ${d > 0 ? '+' : ''}${d} vs model (${MODEL.count}).`,
+        `Số mảnh pháo giấy lệch ${d > 0 ? '+' : ''}${d} mảnh so với mẫu (${MODEL.count}).`
+      ));
+    }
+    if (state.ms !== MODEL.ms) {
+      const d = (state.ms - MODEL.ms) / 1000;
+      diffs.push(UX.t(
+        `Celebration length is ${d > 0 ? '+' : ''}${fmtNum(d, 1)} s off the model (${fmtNum(MODEL.ms / 1000, 1)} s).`,
+        `Thời lượng ăn mừng lệch ${d > 0 ? '+' : ''}${fmtNum(d, 1)} giây so với mẫu (${fmtNum(MODEL.ms / 1000, 1)} giây).`
+      ));
+    }
+    if (state.tone !== MODEL.tone) {
+      diffs.push(UX.t(
+        `Error tone is "${tone.en}" instead of "${TONES.calm.en}".`,
+        `Tông màu lỗi đang là "${tone.vi}", khác mẫu "${TONES.calm.vi}".`
+      ));
+    }
+
+    diffBox.className = diffs.length ? 'ket luu-y' : 'ket';
+    diffBox.textContent = diffs.length
+      ? UX.t(`${diffs.length} dial(s) differ from the model.`, `Đang có ${diffs.length} thông số lệch mẫu.`)
+      : UX.t('All 6 dials match the model.', 'Cả 6 thông số đang khớp đúng mẫu.');
+    diffList.innerHTML = diffs.map((x) => `<li>${x}</li>`).join('');
+  }
+
+  let dialRaf = 0;
+  function stopDialLoop() {
+    if (dialRaf) {
+      cancelAnimationFrame(dialRaf);
+      dialRaf = 0;
+    }
+  }
+
+  function runDialReplay() {
+    stopDialLoop();
+    if (reduceMotion.matches) {
+      renderWaitPreview(4, state.sec);
+      drawPreviewConfetti(state.ms);
+      return;
+    }
+    const start = performance.now();
+    const waitMs = 4 * state.sec * 1000;
+    function tick(now) {
+      if (document.hidden) {
+        stopDialLoop();
+        return;
+      }
+      const dt = now - start;
+      if (dt < waitMs) {
+        renderWaitPreview(Math.min(4, Math.floor((dt / waitMs) * 4)), state.sec);
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      } else {
+        renderWaitPreview(4, state.sec);
+        drawPreviewConfetti(dt - waitMs);
+      }
+      if (dt < waitMs + state.ms) {
+        dialRaf = requestAnimationFrame(tick);
+      } else {
+        dialRaf = 0;
+        drawPreviewConfetti(state.ms);
+      }
+    }
+    dialRaf = requestAnimationFrame(tick);
+  }
+
+  [
+    [ctlGap, 'gap'],
+    [ctlDone, 'done'],
+    [ctlSec, 'sec'],
+    [ctlCount, 'count'],
+    [ctlMs, 'ms']
+  ].forEach(([el, key]) => {
+    el.addEventListener('input', () => {
+      stopDialLoop();
+      state[key] = Number(el.value);
+      renderDials();
+    });
+  });
+
+  toneBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      state.tone = b.dataset.tone;
+      renderDials();
+    });
+  });
+
+  UX.$('#btn-dial-replay').addEventListener('click', runDialReplay);
+  UX.$('#btn-dial-reset').addEventListener('click', () => {
+    stopDialLoop();
+    Object.assign(state, MODEL);
+    ctlGap.value = MODEL.gap;
+    ctlDone.value = MODEL.done;
+    ctlSec.value = MODEL.sec;
+    ctlCount.value = MODEL.count;
+    ctlMs.value = MODEL.ms;
+    renderDials();
+  });
+
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(liveCode.textContent);
+      UX.$('#btn-copy').textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        UX.$('#btn-copy').textContent = UX.t('Copy code', 'Chép mã');
+      }, 1200);
+    } catch {}
+  });
+
+  /* ---------- SECTION 2: BUG HUNT ---------- */
+  const BUGS = {
+    1: {
+      tenEn: 'Dead-end empty state',
+      tenVi: 'Lúc trống cụt đường, không có nút bắt đầu',
+      saoEn: 'Showing "0 records" with no action button leaves a first-time visitor staring at a blank wall.',
+      saoVi: 'Chỉ báo "0 bản ghi" mà không có nút tạo mới khiến người mở lần đầu đứng hình không biết làm gì tiếp.',
+      suaEn: 'Add a short invitation and one clear primary button ("Create first note").',
+      suaVi: 'Thêm lời mời ngắn và một nút hành động chính duy nhất ("Tạo ghi chú đầu tiên").'
+    },
+    2: {
+      tenEn: 'Tone-deaf character expression',
+      tenVi: 'Kibi vẫn cười vẫy tay giữa lúc gặp lỗi',
+      saoEn: 'A grinning, waving mascot next to a sync failure feels careless and breaks trust.',
+      saoVi: 'Nhân vật cười tươi vẫy chào khi hệ thống vừa hỏng tạo cảm giác vô tâm, lệch cảm xúc.',
+      suaEn: 'Switch Kibi to a calm flat mouth, slight tilt, and muted terracotta signal bulb.',
+      suaVi: 'Đổi miệng Kibi sang nét ngang điềm tĩnh, nghiêng nhẹ đầu và chuyển đèn ăng-ten sang màu đất nung trầm.'
+    },
+    3: {
+      tenEn: 'Shouting error banner that blames the user',
+      tenVi: 'Báo lỗi đỏ chói, bóng dày và đổ lỗi kỹ thuật',
+      saoEn: 'Bright alarm red, heavy shadow, and raw error codes frighten people without saying if their notes are safe.',
+      saoVi: 'Nền đỏ gắt, bóng đổ dày và câu đổ lỗi kèm mã 500 làm người dùng hoảng mà không biết ghi chú có mất không.',
+      suaEn: 'Use a calm warm tint, drop the blame, and reassure that local notes are still safe.',
+      suaVi: 'Dùng nền đất nung dịu, bỏ lời đổ lỗi và nói rõ ghi chú trên máy vẫn còn nguyên.'
+    },
+    4: {
+      tenEn: 'No recovery path and tiny target',
+      tenVi: 'Thiếu lối thoát khi lỗi và nút quá nhỏ',
+      saoEn: 'One 28 px "Close" button gives no way to retry or save a local copy and fails touch target size.',
+      saoVi: 'Chỉ có một nút "Đóng" cao 28 px, vừa khó bấm vừa không cho thử lại hay lưu bản sao dự phòng.',
+      suaEn: 'Provide at least 44 px buttons for "Retry sync" and "Save backup".',
+      suaVi: 'Đặt hai nút cao tối thiểu 44 px là "Thử đồng bộ lại" và "Lưu bản sao".'
+    },
+    5: {
+      tenEn: 'Dishonest vague waiting',
+      tenVi: 'Lúc chờ mập mờ, không nói còn bao lâu',
+      saoEn: 'An endless spinner saying "Please wait a bit..." hides whether sync takes 3 seconds or 3 minutes.',
+      saoVi: 'Vòng xoay cùng câu "Vui lòng đợi một chút" không cho biết đã xong mấy tệp hay còn bao nhiêu giây.',
+      suaEn: 'Replace it with a real progress bar and a concrete count and second estimate.',
+      suaVi: 'Thay bằng thanh tiến độ thật kèm số tệp đã xong và ước lượng số giây còn lại.'
+    },
+    6: {
+      tenEn: 'Overdone confetti covering text and buttons',
+      tenVi: 'Ăn mừng quá tay, pháo giấy che kín chữ',
+      saoEn: '140 loud pieces spread across the entire card make the heading and button hard to read.',
+      saoVi: 'Rải dày đặc 140 mảnh màu chói tràn ra khỏi sân khấu làm rối mắt và che mờ nội dung.',
+      suaEn: 'Cap confetti around 16 muted pieces inside the character stage only, and fade out quickly.',
+      suaVi: 'Giữ khoảng 16 mảnh màu dịu nằm gọn trong sân khấu Kibi và tự tan nhanh trong 1,2 giây.'
+    },
+    7: {
+      tenEn: 'Same inner/outer radius and cramped shadow box',
+      tenVi: 'Bo góc trong bằng bo góc ngoài, chữ sát mép và bóng dày',
+      saoEn: 'Using 20 px radius on both card and inner stage widens the diagonal corner gap to 11.3 px, while 8 px padding and heavy black shadows crowd the card.',
+      saoVi: 'Vỏ ngoài bo 20 px, sân khấu trong cũng bo 20 px khiến khe góc chéo phình thành 11,3 px, cộng thêm đệm 8 px và bóng đen dày làm thẻ nặng nề.',
+      suaEn: 'Subtract padding from outer radius (24 - 16 = 8 px) and replace the heavy shadow with a thin border.',
+      suaVi: 'Lấy góc vỏ trừ khoảng đệm (24 - 16 = 8 px) và thay bóng dày bằng đường viền mảnh.'
+    }
+  };
+
+  function drawBadConfetti() {
+    const c = UX.$('#bad-canvas');
+    const ctx = c.getContext('2d');
+    const rand = seeded(77);
+    const cols = ['#ff006e', '#ffbe0b', '#3a86ff', '#00f5d4', '#fb5607', '#8338ec'];
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (let i = 0; i < 140; i++) {
+      ctx.save();
+      ctx.translate(rand() * c.width, rand() * c.height);
+      ctx.rotate(rand() * Math.PI * 2);
+      ctx.fillStyle = cols[i % cols.length];
+      ctx.fillRect(-9, -4, 18, 8);
+      ctx.restore();
+    }
+  }
+
+  const foundBugs = new Set();
+  const bugScore = UX.$('#bug-score');
+  const bugLog = UX.$('#bug-log');
+
+  function renderBugLog() {
+    bugScore.textContent = `${foundBugs.size} / 7`;
+    const items = [...foundBugs].sort((a, b) => a - b).map((id) => {
+      const b = BUGS[id];
+      const title = UX.t(b.tenEn, b.tenVi);
+      const why = UX.t(b.saoEn, b.saoVi);
+      const fix = UX.t(b.suaEn, b.suaVi);
+      return `<div class="ket"><strong>#${id} — ${title}</strong><br>${why}<br><em>${UX.t('Fix:', 'Cách sửa:')}</em> ${fix}</div>`;
+    });
+    bugLog.innerHTML = items.join('');
+  }
+
+  function markBug(el) {
+    const id = Number(el.dataset.loi);
+    if (!id) return;
+    foundBugs.add(id);
+    el.classList.remove('is-hint');
+    el.classList.add('is-found');
+    renderBugLog();
+  }
+
+  UX.$$('[data-xau] [data-loi]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      markBug(el);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        markBug(el);
+      }
+    });
+  });
+
+  UX.$('#btn-bug-hint').addEventListener('click', () => {
+    UX.$$('[data-xau] [data-loi].is-hint').forEach((el) => el.classList.remove('is-hint'));
+    for (let i = 1; i <= 7; i++) {
+      if (!foundBugs.has(i)) {
+        const target = UX.$(`[data-xau] [data-loi="${i}"]`);
+        if (target) {
+          target.classList.add('is-hint');
+          target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+        }
+        break;
+      }
+    }
+  });
+
+  UX.$('#btn-bug-reset').addEventListener('click', () => {
+    foundBugs.clear();
+    UX.$$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('is-found', 'is-hint'));
+    renderBugLog();
+  });
+
+  /* ---------- SECTION 3: SANDBOXED SELF-CHECK (allow-scripts ONLY, postMessage + timeout) ---------- */
+  const codeInput = UX.$('#code-input');
+  const gradeFrame = UX.$('#grade-frame');
+  const gradeSummary = UX.$('#grade-summary');
+  const gradeTable = UX.$('#grade-table');
+  const gradeBody = UX.$('#grade-body');
+  const overlayModel = UX.$('#overlay-model');
+  const overlayUser = UX.$('#overlay-user');
+  const ctlOp = UX.$('#ctl-op');
+  const valOp = UX.$('#val-op');
+
+  async function fetchSample(file) {
+    for (const url of [`${SLUG}/${file}`, `tep/${file}`]) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) return await res.text();
+      } catch {}
+    }
+    return '';
+  }
+
+  overlayModel.addEventListener('error', () => {
+    overlayModel.src = 'tep/mau.html';
+  });
+
+  UX.$('#btn-load-sol').addEventListener('click', async () => {
+    const txt = await fetchSample('loi-giai.html');
+    if (txt) {
+      codeInput.value = txt;
+      runGrade();
+    }
+  });
+
+  UX.$('#btn-load-bad').addEventListener('click', async () => {
+    const txt = await fetchSample('xau.html');
+    if (txt) {
+      codeInput.value = txt;
+      runGrade();
+    }
+  });
+
+  UX.$('#btn-clear-code').addEventListener('click', () => {
+    codeInput.value = '';
+    gradeSummary.hidden = true;
+    gradeTable.hidden = true;
+    overlayUser.srcdoc = '';
+  });
+
+  ctlOp.addEventListener('input', () => {
+    const v = Number(ctlOp.value);
+    valOp.textContent = v + ' %';
+    overlayUser.style.opacity = String(v / 100);
+  });
+
+  function buildHeadSpy() {
+    return `<script>
+(function(){
+  window.__ttgWinDraws = 0;
+  window.__ttgEvents = { reduceMotion: false, visibilitychange: false, pagehide: false };
+  var origAdd = EventTarget.prototype.addEventListener;
+  EventTarget.prototype.addEventListener = function(type, fn, opts) {
+    if (this === document && type === 'visibilitychange') window.__ttgEvents.visibilitychange = true;
+    if (this === window && type === 'pagehide') window.__ttgEvents.pagehide = true;
+    return origAdd.apply(this, arguments);
+  };
+  var origMM = window.matchMedia;
+  window.matchMedia = function(q) {
+    if (typeof q === 'string' && q.indexOf('prefers-reduced-motion') !== -1) window.__ttgEvents.reduceMotion = true;
+    return origMM.apply(this, arguments);
+  };
+  var proto = CanvasRenderingContext2D.prototype;
+  var origClear = proto.clearRect;
+  proto.clearRect = function() {
+    if (this.canvas && this.canvas.id === 'win-canvas') window.__ttgWinDraws = 0;
+    return origClear.apply(this, arguments);
+  };
+  ['fillRect', 'fill', 'strokeRect'].forEach(function(name) {
+    var orig = proto[name];
+    proto[name] = function() {
+      if (this.canvas && this.canvas.id === 'win-canvas') window.__ttgWinDraws++;
+      return orig.apply(this, arguments);
+    };
+  });
+})();
+<\/script>`;
+  }
+
+  function buildProbeScript(token) {
+    return `<script>
+(function(){
+  function parseRgb(str){
+    var m = (str || '').match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
+    if (!m) return null;
+    return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+  }
+  function isHarshRed(c){
+    return !!(c && c.a > 0.2 && c.r > 200 && c.g < 70 && c.b < 70);
+  }
+  function rgbSame(a, b){
+    if (!a || !b) return false;
+    return a.r === b.r && a.g === b.g && a.b === b.b && Math.abs(a.a - b.a) < 0.05;
+  }
+  function lum(c){
+    var a = [c.r, c.g, c.b].map(function(v){
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function contrast(a, b){
+    if (!a || !b) return 0;
+    var l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function canvasInkPct(canvas){
+    try {
+      var ctx = canvas.getContext('2d');
+      var img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      var nonZero = 0;
+      for (var i = 3; i < img.length; i += 4) if (img[i] > 20) nonZero++;
+      return Math.round((nonZero / (canvas.width * canvas.height)) * 1000) / 10;
+    } catch (e) {
+      return 0;
+    }
+  }
+  function measure(){
+    try {
+      var states = ['empty', 'waiting', 'error', 'winning'];
+      var foundStates = states.filter(function(s){ return !!document.querySelector('[data-state="' + s + '"]'); }).length;
+      var board = document.querySelector('.board');
+      var boardCs = board ? getComputedStyle(board) : null;
+      var boardDisplay = boardCs ? boardCs.display : 'none';
+      var boardGap = boardCs ? parseFloat(boardCs.columnGap || boardCs.gap || '0') || 0 : 0;
+
+      var emptyHead = document.querySelector('[data-state="empty"] .kibi-head-group');
+      var waitHead = document.querySelector('[data-state="waiting"] .kibi-head-group');
+      var errHead = document.querySelector('[data-state="error"] .kibi-head-group');
+      var errSmile = document.querySelector('[data-state="error"] .kibi-mouth-smile');
+      var errCalm = document.querySelector('[data-state="error"] .kibi-mouth-calm');
+      var winEyesOpen = document.querySelector('[data-state="winning"] .kibi-eyes-open');
+      var winEyesHappy = document.querySelector('[data-state="winning"] .kibi-eyes-happy');
+      var winArm = document.querySelector('[data-state="winning"] .kibi-arm-right');
+      var waitArm = document.querySelector('[data-state="waiting"] .kibi-arm-right');
+
+      var emptyHeadDiff = !!(emptyHead && waitHead && getComputedStyle(emptyHead).transform !== getComputedStyle(waitHead).transform);
+      var errorHeadDiff = !!(errHead && waitHead && getComputedStyle(errHead).transform !== getComputedStyle(waitHead).transform && (!emptyHead || getComputedStyle(errHead).transform !== getComputedStyle(emptyHead).transform));
+      var errorMouthCalm = !!(errSmile && errCalm && getComputedStyle(errSmile).display === 'none' && getComputedStyle(errCalm).display !== 'none');
+      var winEyesHappyOk = !!(winEyesOpen && winEyesHappy && getComputedStyle(winEyesOpen).display === 'none' && getComputedStyle(winEyesHappy).display !== 'none');
+      var winArmDiff = !!(winArm && waitArm && getComputedStyle(winArm).transform !== getComputedStyle(waitArm).transform);
+      var posesOk = (emptyHeadDiff ? 1 : 0) + (errorHeadDiff ? 1 : 0) + (errorMouthCalm ? 1 : 0) + (winEyesHappyOk ? 1 : 0) + (winArmDiff ? 1 : 0);
+
+      var emptyStage = document.querySelector('[data-state="empty"] .stage');
+      var emptyDashed = emptyStage ? getComputedStyle(emptyStage).borderTopStyle === 'dashed' : false;
+      var primaryBtn = document.querySelector('[data-state="empty"] .btn-primary');
+      var primaryHeight = primaryBtn ? primaryBtn.getBoundingClientRect().height : 0;
+      var primaryBg = primaryBtn ? parseRgb(getComputedStyle(primaryBtn).backgroundColor) : null;
+      var primaryFg = primaryBtn ? parseRgb(getComputedStyle(primaryBtn).color) : null;
+      var primaryContrast = (primaryBg && primaryBg.a > 0.2) ? contrast(primaryBg, primaryFg) : 0;
+
+      var errBulb = document.querySelector('[data-state="error"] .kibi-bulb');
+      var waitBulb = document.querySelector('[data-state="waiting"] .kibi-bulb');
+      var bulbDiff = !!(errBulb && waitBulb && getComputedStyle(errBulb).fill !== getComputedStyle(waitBulb).fill);
+      var errStage = document.querySelector('[data-state="error"] .stage');
+      var waitStage = document.querySelector('[data-state="waiting"] .stage');
+      var errStageBg = errStage ? parseRgb(getComputedStyle(errStage).backgroundColor) : null;
+      var waitStageBg = waitStage ? parseRgb(getComputedStyle(waitStage).backgroundColor) : null;
+      var errStageStyled = !!(errStageBg && waitStageBg && !rgbSame(errStageBg, waitStageBg));
+      var safeNote = document.querySelector('[data-state="error"] .safe-note');
+      var safeNoteBg = safeNote ? parseRgb(getComputedStyle(safeNote).backgroundColor) : null;
+      var safeNoteStyled = !!(safeNoteBg && safeNoteBg.a > 0.2);
+      var retryBtn = document.querySelector('[data-state="error"] .btn-retry');
+      var errSecBtn = document.querySelector('[data-state="error"] .btn-secondary');
+      var retryBg = retryBtn ? parseRgb(getComputedStyle(retryBtn).backgroundColor) : null;
+      var retryFg = retryBtn ? parseRgb(getComputedStyle(retryBtn).color) : null;
+      var retryBorder = retryBtn ? parseRgb(getComputedStyle(retryBtn).borderTopColor) : null;
+      var secFg = errSecBtn ? parseRgb(getComputedStyle(errSecBtn).color) : null;
+      var secBorder = errSecBtn ? parseRgb(getComputedStyle(errSecBtn).borderTopColor) : null;
+      var retryContrast = (retryBg && retryBg.a > 0.2) ? contrast(retryBg, retryFg) : 0;
+      var retryStyled = !!(retryBtn && retryBg && retryBg.a > 0.2 && retryContrast >= 4.5 && (!secBorder || !rgbSame(retryBorder, secBorder)) && (!secFg || !rgbSame(retryFg, secFg)));
+      var errButtons = document.querySelectorAll('[data-state="error"] button').length;
+      var errAlarm = document.querySelector('[data-state="error"] .alarm-box');
+      var alarmBg = errAlarm ? parseRgb(getComputedStyle(errAlarm).backgroundColor) : null;
+      var harshRed = isHarshRed(alarmBg) || isHarshRed(errStageBg) || isHarshRed(safeNoteBg) || isHarshRed(retryBg);
+
+      var bar = document.querySelector('[data-state="waiting"] [role="progressbar"]');
+      var valNow = bar ? Number(bar.getAttribute('aria-valuenow')) : 0;
+      var fill = document.querySelector('#progress-fill');
+      var fillRatio = 0;
+      var trackHeight = 0;
+      var trackHasBg = false;
+      var fillHeight = 0;
+      var fillHasBg = false;
+      var fillLeftAligned = false;
+      if (bar && fill) {
+        var br = bar.getBoundingClientRect();
+        var fr = fill.getBoundingClientRect();
+        trackHeight = Math.round(br.height);
+        fillHeight = Math.round(fr.height);
+        var tBg = parseRgb(getComputedStyle(bar).backgroundColor);
+        var fBg = parseRgb(getComputedStyle(fill).backgroundColor);
+        trackHasBg = !!(tBg && tBg.a > 0.2);
+        fillHasBg = !!(fBg && fBg.a > 0.2 && (!tBg || !rgbSame(fBg, tBg)));
+        fillLeftAligned = Math.abs(fr.left - br.left) <= 2;
+        fillRatio = br.width > 0 ? Math.round((fr.width / br.width) * 100) : 0;
+      }
+      var waitNoteEl = document.querySelector('#wait-note');
+      var waitText = waitNoteEl ? waitNoteEl.textContent.trim() : '';
+      var hasHonestTime = /\\d+\\s*(giây|phút|s\\b|sec|min)/i.test(waitText);
+
+      var winBadge = document.querySelector('[data-state="winning"] .win-badge');
+      var badgeVisible = !!(winBadge && getComputedStyle(winBadge).display !== 'none' && winBadge.getBoundingClientRect().height > 0);
+      var winCanvas = document.querySelector('#win-canvas');
+      var winStage = document.querySelector('[data-state="winning"] .stage');
+      var canvasInsideStage = false;
+      var canvasPassThrough = false;
+      var confettiCoverage = 0;
+      var winDraws = window.__ttgWinDraws || 0;
+      var confettiStops = null;
+      if (winCanvas && winStage) {
+        var cr = winCanvas.getBoundingClientRect();
+        var sr = winStage.getBoundingClientRect();
+        canvasInsideStage = cr.width > 0 && cr.width <= sr.width + 2 && cr.height <= sr.height + 2 && cr.left >= sr.left - 2 && cr.right <= sr.right + 2;
+        canvasPassThrough = getComputedStyle(winCanvas).pointerEvents === 'none';
+        confettiCoverage = canvasInkPct(winCanvas);
+        if (typeof window.drawConfetti === 'function') {
+          window.drawConfetti(2600);
+          var afterDraws = window.__ttgWinDraws || 0;
+          var afterInk = canvasInkPct(winCanvas);
+          confettiStops = (afterDraws === 0 && afterInk === 0);
+          window.drawConfetti(420);
+        }
+      }
+
+      var allBtns = Array.prototype.slice.call(document.querySelectorAll('button')).filter(function(b){
+        return b.getBoundingClientRect().height > 0;
+      });
+      var minBtnH = allBtns.length ? Math.round(Math.min.apply(null, allBtns.map(function(b){ return b.getBoundingClientRect().height; }))) : 0;
+      var overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
+      var ev = window.__ttgEvents || {};
+
+      parent.postMessage({
+        type: 'ttg-8-2-grade',
+        token: ${JSON.stringify(token)},
+        metrics: {
+          foundStates: foundStates,
+          boardDisplay: boardDisplay,
+          boardGap: Math.round(boardGap),
+          posesOk: posesOk,
+          emptyDashed: emptyDashed,
+          primaryHeight: Math.round(primaryHeight),
+          primaryContrast: Math.round(primaryContrast * 100) / 100,
+          bulbDiff: bulbDiff,
+          errStageStyled: errStageStyled,
+          safeNoteStyled: safeNoteStyled,
+          retryStyled: retryStyled,
+          retryContrast: Math.round(retryContrast * 100) / 100,
+          errButtons: errButtons,
+          harshRed: harshRed,
+          trackHeight: trackHeight,
+          trackHasBg: trackHasBg,
+          fillHeight: fillHeight,
+          fillHasBg: fillHasBg,
+          fillLeftAligned: fillLeftAligned,
+          valNow: valNow,
+          fillRatio: fillRatio,
+          waitText: waitText,
+          hasHonestTime: hasHonestTime,
+          badgeVisible: badgeVisible,
+          canvasInsideStage: canvasInsideStage,
+          canvasPassThrough: canvasPassThrough,
+          confettiCoverage: confettiCoverage,
+          winDraws: winDraws,
+          confettiStops: confettiStops,
+          minBtnH: minBtnH,
+          overflow: overflow,
+          reduceMotionCalled: !!ev.reduceMotion,
+          visibilityRegistered: !!ev.visibilitychange,
+          pagehideRegistered: !!ev.pagehide
+        }
+      }, '*');
+    } catch (err) {
+      parent.postMessage({ type: 'ttg-8-2-grade', token: ${JSON.stringify(token)}, error: String(err) }, '*');
+    }
+  }
+  setTimeout(measure, 180);
+})();
+<\/script>`;
+  }
+
+  let currentToken = '';
+  let gradeTimer = 0;
+  let lastSource = '';
+  let lastMetrics = null;
+
+  function evaluateMetrics(m, rawSource) {
+    const msMatch = rawSource.match(/CELEBRATE_MS\s*=\s*(\d+)/);
+    const msOkFallback = msMatch ? (Number(msMatch[1]) >= 400 && Number(msMatch[1]) <= 2500) : false;
+    const stopsOk = m.confettiStops === null ? msOkFallback : m.confettiStops;
+
+    const hasReduce = m.reduceMotionCalled && /prefers-reduced-motion/.test(rawSource);
+    const hasVis = m.visibilityRegistered;
+    const hasHide = m.pagehideRegistered;
+    const hasCancel = /cancelAnimationFrame\s*\(/.test(rawSource);
+    const guardsOk = (hasReduce ? 1 : 0) + (hasVis ? 1 : 0) + (hasHide ? 1 : 0) + (hasCancel ? 1 : 0);
+
+    const rows = [
+      {
+        nameEn: '1. Four-state grid and all 5 Kibi poses (Step 1)',
+        nameVi: '1. Lưới bốn khoảnh khắc và đủ 5 dáng Kibi (Bước 1)',
+        ok: m.foundStates === 4 && m.boardDisplay === 'grid' && m.boardGap >= 12 && m.boardGap <= 32 && m.posesOk === 5,
+        valEn: `${m.foundStates}/4 states, ${m.boardDisplay}, gap ${m.boardGap} px, Kibi poses ${m.posesOk}/5`,
+        valVi: `${m.foundStates}/4 thẻ, ${m.boardDisplay}, khe ${m.boardGap} px, dáng Kibi ${m.posesOk}/5`,
+        fixEn: 'Need 4 states in a Grid (gap 12–32 px) and all 5 poses: empty head tilt, error head tilt, calm error mouth, happy winning eyes, and swung winning right arm.',
+        fixVi: 'Cần đủ 4 thẻ trong Grid (gap 12–32 px) và đủ 5 dáng Kibi: đầu trống, đầu lỗi, miệng lỗi, mắt thắng và tay phải thắng.'
+      },
+      {
+        nameEn: '2. Empty state dashed stage and primary CTA (Step 2)',
+        nameVi: '2. Lúc trống có khung nét đứt và nút chính nổi (Bước 2)',
+        ok: m.emptyDashed && m.primaryHeight >= 44 && m.primaryContrast >= 4.5,
+        valEn: `dashed: ${m.emptyDashed ? 'yes' : 'no'}, height ${m.primaryHeight} px, contrast ${fmtNum(m.primaryContrast, 2)}:1`,
+        valVi: `nét đứt: ${m.emptyDashed ? 'có' : 'chưa'}, cao ${m.primaryHeight} px, tương phản ${fmtNum(m.primaryContrast, 2)} lần`,
+        fixEn: 'Need border-style: dashed on [data-state="empty"] .stage and .btn-primary >= 44 px with >= 4.5:1 contrast.',
+        fixVi: 'Cần border-style: dashed trên [data-state="empty"] .stage và .btn-primary cao >= 44 px, tương phản >= 4,5 lần.'
+      },
+      {
+        nameEn: '3. Calm error tone and styled recovery path (Step 3)',
+        nameVi: '3. Lúc lỗi bình tĩnh, nền dịu và hai lối thoát (Bước 3)',
+        ok: m.bulbDiff && m.errStageStyled && m.safeNoteStyled && m.retryStyled && m.errButtons >= 2 && !m.harshRed,
+        valEn: `bulb: ${m.bulbDiff ? 'yes' : 'no'}, stage/note tint: ${m.errStageStyled && m.safeNoteStyled ? 'yes' : 'no'}, retry styled (${fmtNum(m.retryContrast, 2)}:1): ${m.retryStyled ? 'yes' : 'no'}, ${m.errButtons} buttons, harsh red: ${m.harshRed ? 'yes' : 'no'}`,
+        valVi: `đèn: ${m.bulbDiff ? 'đổi' : 'chưa'}, nền sân khấu/hộp an toàn: ${m.errStageStyled && m.safeNoteStyled ? 'có' : 'chưa'}, nút thử lại (${fmtNum(m.retryContrast, 2)} lần): ${m.retryStyled ? 'đạt' : 'chưa'}, ${m.errButtons} nút, đỏ chói: ${m.harshRed ? 'có' : 'không'}`,
+        fixEn: 'Tint [data-state="error"] .stage and .safe-note calmly, shift .kibi-bulb fill, style .btn-retry (>= 4.5:1 contrast), avoid harsh red, and keep >= 2 buttons.',
+        fixVi: 'Tô nền dịu cho [data-state="error"] .stage và .safe-note, đổi màu .kibi-bulb, tạo viền/chữ/nền cho .btn-retry (>= 4,5 lần), tránh đỏ chói và giữ >= 2 nút.'
+      },
+      {
+        nameEn: '4. Visible left-anchored waiting bar and estimate (Step 4)',
+        nameVi: '4. Lúc chờ có rãnh hiện rõ, mọc từ trái và ước lượng giây (Bước 4)',
+        ok: m.trackHeight >= 4 && m.trackHasBg && m.fillHeight >= 4 && m.fillHasBg && m.fillLeftAligned && m.valNow >= 1 && m.valNow <= 99 && m.fillRatio >= 10 && m.fillRatio <= 95 && m.hasHonestTime,
+        valEn: `track ${m.trackHeight} px, fill ${m.fillRatio}% (left-aligned: ${m.fillLeftAligned ? 'yes' : 'no'}), aria-valuenow ${m.valNow}, "${m.waitText.slice(0, 34)}"`,
+        valVi: `rãnh ${m.trackHeight} px, thanh ${m.fillRatio}% (bám trái: ${m.fillLeftAligned ? 'có' : 'chưa'}), aria-valuenow ${m.valNow}, "${m.waitText.slice(0, 34)}"`,
+        fixEn: 'Give .progress-track visible height (>= 4 px) and background, anchor #progress-fill with transform-origin: left center, update aria-valuenow (1–99), and show estimated seconds in #wait-note.',
+        fixVi: 'Cho .progress-track chiều cao (>= 4 px) và nền rõ, neo #progress-fill bằng transform-origin: left center, cập nhật aria-valuenow (1–99) và ghi số giây ước lượng trong #wait-note.'
+      },
+      {
+        nameEn: '5. Restrained win badge, pass-through canvas, and brief confetti (Step 5)',
+        nameVi: '5. Lúc thắng gọn trong khung, không chặn chuột và dừng sớm (Bước 5)',
+        ok: m.badgeVisible && m.canvasInsideStage && m.canvasPassThrough && m.confettiCoverage > 0 && m.confettiCoverage <= 5 && m.winDraws >= 4 && m.winDraws <= 36 && stopsOk,
+        valEn: `badge: ${m.badgeVisible ? 'shown' : 'hidden'}, in stage: ${m.canvasInsideStage ? 'yes' : 'no'}, pointer-events none: ${m.canvasPassThrough ? 'yes' : 'no'}, ${m.winDraws} pieces (${fmtNum(m.confettiCoverage, 1)}%), stops <= 2.5 s: ${stopsOk ? 'yes' : 'no'}`,
+        valVi: `huy hiệu: ${m.badgeVisible ? 'hiện' : 'ẩn'}, gọn khung: ${m.canvasInsideStage ? 'có' : 'không'}, xuyên chuột: ${m.canvasPassThrough ? 'có' : 'không'}, ${m.winDraws} mảnh (${fmtNum(m.confettiCoverage, 1)}%), dừng <= 2,5 giây: ${stopsOk ? 'có' : 'chưa'}`,
+        fixEn: 'Show .win-badge, keep #win-canvas inside .stage with pointer-events: none, draw 4–36 pieces covering 0.1–5%, and stop cleanly within 2.5 seconds.',
+        fixVi: 'Hiện .win-badge, đặt #win-canvas gọn trong .stage với pointer-events: none, vẽ 4–36 mảnh phủ 0,1–5% và dừng sạch trong 2,5 giây.'
+      },
+      {
+        nameEn: '6. Touch targets and zero overflow at 1120 px',
+        nameVi: '6. Vùng bấm đạt chuẩn và không tràn ngang ở 1120 px',
+        ok: m.minBtnH >= 44 && !m.overflow,
+        valEn: `smallest button ${m.minBtnH} px, horizontal overflow: ${m.overflow ? 'yes' : 'no'}`,
+        valVi: `nút nhỏ nhất ${m.minBtnH} px, tràn ngang: ${m.overflow ? 'có' : 'không'}`,
+        fixEn: 'Set .btn min-height to at least 44 px and avoid horizontal overflow at 1120 px (also check 390 px and both themes manually).',
+        fixVi: 'Đặt min-height của .btn tối thiểu 44 px và giữ không tràn ngang ở 1120 px (tự kiểm thêm 390 px và hai nền sáng tối bằng tay).'
+      },
+      {
+        nameEn: '7. Motion, hidden-tab, pagehide, and cancelAnimationFrame guards (Step 5)',
+        nameVi: '7. Đủ 4 rào chắn: giảm chuyển động, ẩn tab, pagehide và huỷ khung (Bước 5)',
+        ok: guardsOk === 4,
+        valEn: `${guardsOk}/4 guards (reduced-motion: ${hasReduce ? 'yes' : 'no'}, visibilitychange: ${hasVis ? 'yes' : 'no'}, pagehide: ${hasHide ? 'yes' : 'no'}, cancelAnimationFrame: ${hasCancel ? 'yes' : 'no'})`,
+        valVi: `${guardsOk}/4 rào chắn (giảm chuyển động: ${hasReduce ? 'có' : 'thiếu'}, visibilitychange: ${hasVis ? 'có' : 'thiếu'}, pagehide: ${hasHide ? 'có' : 'thiếu'}, cancelAnimationFrame: ${hasCancel ? 'có' : 'thiếu'})`,
+        fixEn: 'Register all four guards separately: matchMedia prefers-reduced-motion, document visibilitychange listener, window pagehide listener, and cancelAnimationFrame.',
+        fixVi: 'Đủ cả bốn rào chắn: matchMedia prefers-reduced-motion, bộ nghe visibilitychange trên document, bộ nghe pagehide trên window và cancelAnimationFrame.'
+      }
+    ];
+    return rows;
+  }
+
+  function renderGradeTable() {
+    if (!lastMetrics) return;
+    const rows = evaluateMetrics(lastMetrics, lastSource);
+    const pass = rows.filter((r) => r.ok).length;
+    gradeSummary.hidden = false;
+    gradeSummary.className = pass === rows.length ? 'ket' : 'ket hong';
+    gradeSummary.textContent = UX.t(
+      `Passed ${pass} of ${rows.length} checks.`,
+      `Đạt ${pass} trên ${rows.length} tiêu chí.`
+    );
+    gradeTable.hidden = false;
+    gradeBody.innerHTML = rows.map((r) => `
+      <tr>
+        <td>${UX.t(r.nameEn, r.nameVi)}</td>
+        <td><strong>${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')}</strong></td>
+        <td>${UX.t(r.valEn, r.valVi)}</td>
+        <td>${UX.t(r.fixEn, r.fixVi)}</td>
+      </tr>`).join('');
+  }
+
+  function runGrade() {
+    const src = codeInput.value.trim();
+    if (!src) return;
+    lastSource = src;
+    lastMetrics = null;
+    clearTimeout(gradeTimer);
+    currentToken = 'tok-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    const headSpy = buildHeadSpy();
+    const probe = buildProbeScript(currentToken);
+    let injected = /<head[^>]*>/i.test(src) ? src.replace(/<head[^>]*>/i, (m) => m + '\n' + headSpy) : headSpy + '\n' + src;
+    injected = /<\/body>/i.test(injected) ? injected.replace(/<\/body>/i, probe + '\n</body>') : injected + '\n' + probe;
+
+    gradeSummary.hidden = false;
+    gradeSummary.className = 'ket luu-y';
+    gradeSummary.textContent = UX.t('Running your code in sandbox...', 'Đang chạy mã của bạn trong khung cô lập...');
+    gradeTable.hidden = true;
+
+    gradeFrame.srcdoc = injected;
+    overlayUser.srcdoc = src;
+
+    gradeTimer = setTimeout(() => {
+      gradeFrame.srcdoc = '';
+      currentToken = '';
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t(
+        'Timed out after 4 seconds. Check for an infinite loop or syntax error in your script.',
+        'Quá thời gian chấm (4 giây). Hãy kiểm tra vòng lặp vô hạn hoặc lỗi cú pháp trong mã của bạn.'
+      );
+    }, 4000);
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    const data = event.data;
+    if (!data || data.type !== 'ttg-8-2-grade' || data.token !== currentToken) return;
+    clearTimeout(gradeTimer);
+    if (data.error) {
+      gradeSummary.hidden = false;
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t('Script error while measuring: ', 'Lỗi khi đo mã: ') + data.error;
+      return;
+    }
+    lastMetrics = data.metrics;
+    renderGradeTable();
+  });
+
+  UX.$('#btn-grade').addEventListener('click', runGrade);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopDialLoop();
+  });
+  window.addEventListener('pagehide', () => {
+    stopDialLoop();
+    clearTimeout(gradeTimer);
+  });
+
+  function refreshAll() {
+    renderDials();
+    renderBugLog();
+    renderGradeTable();
+  }
+
+  UX.khiDoiTieng(refreshAll);
+  drawBadConfetti();
+  refreshAll();
+})();
+</script>
+</body>
+</html>

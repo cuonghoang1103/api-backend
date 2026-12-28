@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xưởng gốm Mộc An — Bản chưa sửa</title>
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --text: #1c1d1a;
+    --muted: #565851;
+    --border: #ddd6c7;
+
+    --wall-lit: #f7f3ea;
+    --wall-mid: #e6dfd1;
+    --wall-deep: #c9c0ae;
+
+    --shelf-top: #efe8da;
+    --shelf-front: #dfd5c2;
+    --shelf-edge: rgba(255, 255, 255, 0.72);
+
+    --orb-lit: #fffdf7;
+    --orb-mid: #d7cebe;
+    --orb-shade: #2d2a26;
+
+    --vase-lit: #eab396;
+    --vase-mid: #c17656;
+    --vase-shade: #75402c;
+
+    --caddy-lit: #c2d6c6;
+    --caddy-mid: #7d9885;
+    --caddy-shade: #4c5f52;
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .gallery {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 20px 36px;
+  }
+
+  .gallery-head {
+    margin-bottom: 20px;
+  }
+
+  .gallery-head h1 {
+    margin: 0 0 4px;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .gallery-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .stage {
+    position: relative;
+    height: 380px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--wall-mid);
+  }
+
+  /* Bug 7: studio wall highlight sits on bottom-right, contradicting the upper-left key light */
+  .wall {
+    position: absolute;
+    inset: 0 0 116px 0;
+    z-index: 1;
+    background: radial-gradient(
+      circle at 86% 84%,
+      var(--wall-lit) 0%,
+      var(--wall-mid) 50%,
+      var(--wall-deep) 100%
+    );
+  }
+
+  .shelf {
+    position: absolute;
+    inset: 264px 0 0 0;
+    z-index: 1;
+    background: var(--shelf-top);
+    border-top: 1px solid var(--shelf-edge);
+  }
+
+  .shelf::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 16px;
+    background: var(--shelf-front);
+    border-top: 1px solid var(--border);
+  }
+
+  .pieces {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    justify-items: center;
+    padding: 0 48px 56px;
+    pointer-events: none;
+  }
+
+  .piece {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .object-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .shape {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+
+  /* Bug 2: no fill light on the orb; shadow side crushes toward dead black */
+  .shape-orb {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 26% 24%,
+      var(--orb-lit) 0%,
+      var(--orb-mid) 40%,
+      var(--orb-shade) 92%
+    );
+  }
+
+  /* Bug 1: vase is lit from the right (250deg) while the other pieces are lit from the left */
+  .shape-vase {
+    width: 96px;
+    height: 164px;
+    border-radius: 16px 16px 10px 10px;
+    background: linear-gradient(
+      250deg,
+      var(--vase-lit) 0%,
+      var(--vase-mid) 44%,
+      var(--vase-shade) 100%
+    );
+  }
+
+  /* Bug 3: caddy has no rim light, so its shaded right edge blends flatly into the wall */
+  .shape-caddy {
+    width: 112px;
+    height: 116px;
+    border-radius: 20px 20px 12px 12px;
+    background: linear-gradient(
+      135deg,
+      var(--caddy-lit) 0%,
+      var(--caddy-mid) 48%,
+      var(--caddy-shade) 100%
+    );
+  }
+
+  .contact-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 84%;
+    height: 10px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.56);
+    filter: blur(4px);
+    z-index: 1;
+    pointer-events: auto;
+  }
+
+  /* Bug 4: orb's contact shadow is detached downward and over-blurred, making the orb float */
+  .piece-orb .contact-shadow {
+    bottom: -24px;
+    width: 72%;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.3);
+    filter: blur(11px);
+  }
+
+  .piece-orb .cast-shadow {
+    bottom: -24px;
+    opacity: 0.35;
+  }
+
+  .cast-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 96%;
+    height: 22px;
+    transform: translate(calc(-50% + 28px), 6px) skewX(28deg);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.42);
+    filter: blur(12px);
+    z-index: 0;
+    pointer-events: auto;
+  }
+
+  /* Bug 5: vase cast shadow shoots to the left, contradicting the upper-left light */
+  .piece-vase .cast-shadow {
+    transform: translate(calc(-50% - 34px), 6px) skewX(-28deg);
+    background: rgba(0, 0, 0, 0.36);
+  }
+
+  /* Bug 6: caddy cast shadow is harsh, nearly opaque pure black with tiny blur */
+  .piece-caddy .cast-shadow {
+    height: 24px;
+    background: rgba(0, 0, 0, 0.72);
+    filter: blur(3px);
+  }
+
+  .captions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0 48px;
+    text-align: center;
+  }
+
+  .caption-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .caption-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .gallery-foot {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .gallery {
+      padding: 20px 14px 28px;
+    }
+
+    .stage {
+      height: 260px;
+    }
+
+    .wall {
+      inset: 0 0 82px 0;
+    }
+
+    .shelf {
+      inset: 178px 0 0 0;
+    }
+
+    .pieces {
+      padding: 0 12px 40px;
+    }
+
+    .shape-orb {
+      width: 84px;
+      height: 84px;
+    }
+
+    .shape-vase {
+      width: 62px;
+      height: 108px;
+      border-radius: 12px 12px 8px 8px;
+    }
+
+    .shape-caddy {
+      width: 74px;
+      height: 78px;
+      border-radius: 14px 14px 8px 8px;
+    }
+
+    .captions {
+      padding: 0 8px;
+      gap: 8px;
+    }
+
+    .caption-name {
+      font-size: 13px;
+    }
+
+    .caption-meta {
+      font-size: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="gallery">
+    <header class="gallery-head">
+      <h1>Bộ sưu tập gốm men mờ — Mộc An</h1>
+      <p>Ba dáng bình đặt trên kệ đá vôi dưới ánh sáng xưởng chiều.</p>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Kệ trưng bày bản chưa sửa">
+      <div class="wall" data-loi="7" aria-hidden="true"></div>
+      <div class="shelf" aria-hidden="true"></div>
+      <div class="pieces">
+        <div class="piece piece-orb">
+          <div class="object-wrap">
+            <div class="cast-shadow" aria-hidden="true"></div>
+            <div class="contact-shadow" data-loi="4" aria-hidden="true"></div>
+            <div class="shape shape-orb" data-loi="2" role="img" aria-label="Bình cầu men ngà"></div>
+          </div>
+        </div>
+        <div class="piece piece-vase">
+          <div class="object-wrap">
+            <div class="cast-shadow" data-loi="5" aria-hidden="true"></div>
+            <div class="contact-shadow" aria-hidden="true"></div>
+            <div class="shape shape-vase" data-loi="1" role="img" aria-label="Lọ trụ đất nung"></div>
+          </div>
+        </div>
+        <div class="piece piece-caddy">
+          <div class="object-wrap">
+            <div class="cast-shadow" data-loi="6" aria-hidden="true"></div>
+            <div class="contact-shadow" aria-hidden="true"></div>
+            <div class="shape shape-caddy" data-loi="3" role="img" aria-label="Hộp trà men rêu"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="captions">
+      <div>
+        <span class="caption-name">Bình cầu men ngà</span>
+        <span class="caption-meta">Đường kính 14 cm · Men mờ</span>
+      </div>
+      <div>
+        <span class="caption-name">Lọ trụ đất nung</span>
+        <span class="caption-meta">Cao 18 cm · Gốm mộc</span>
+      </div>
+      <div>
+        <span class="caption-name">Hộp trà men rêu</span>
+        <span class="caption-meta">Vuông 12 cm · Men rêu</span>
+      </div>
+    </div>
+
+    <footer class="gallery-foot">
+      <span>Xưởng gốm Mộc An · Lô nung số 14</span>
+      <span>Nung củi 1.240 °C · 3 mẫu thử</span>
+    </footer>
+  </main>
+</body>
+</html>

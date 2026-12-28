@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="1120x580"><meta name="cat" content="1">
+  <title>Bản tin Xưởng chữ Mộc Lan</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f0efe8;
+      --ink: #1b211e;
+      --muted: #55615b;
+      --line: #dedcd2;
+      --accent: #0f6e56;
+      --accent-soft: #e2f2ec;
+      --accent-ink: #ffffff;
+      --warn: #a33b1f;
+      --warn-soft: #fae9e3;
+      --amber: #8a5a00;
+      --amber-soft: #faf0d7;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131716;
+        --surface: #1b211f;
+        --surface-soft: #232b28;
+        --ink: #ecefe9;
+        --muted: #a1aba5;
+        --line: #2e3733;
+        --accent: #68caa8;
+        --accent-soft: #17362d;
+        --accent-ink: #10201a;
+        --warn: #f19e88;
+        --warn-soft: #3d221b;
+        --amber: #ebc06c;
+        --amber-soft: #392e15;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+    }
+    .mark-main { fill: var(--accent); }
+    .mark-sub { fill: var(--muted); }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.2;
+      font-weight: 650;
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .status-pill[data-live="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .status-pill[data-live="true"] .status-dot {
+      background: var(--accent);
+    }
+    .btn-run {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 600 15px/1 inherit;
+      cursor: pointer;
+    }
+    .btn-run:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .ticker-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .ticker-track {
+      position: relative;
+      display: flex;
+      width: max-content;
+    }
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 24px;
+      padding-right: 24px;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .sep {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+    .studio-strip {
+      margin-top: 20px;
+    }
+    .cycle-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .cycle-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .cycle-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transform: scale(0.01, 1);
+    }
+    .meter-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      margin-top: 18px;
+    }
+    .meter-row {
+      display: grid;
+      gap: 6px;
+    }
+    .meter-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .meter-note {
+      color: var(--muted);
+    }
+    .meter-slot {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .meter-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transform: scale(0.15, 1);
+    }
+    /* Built-in visual check strip so every build step shows an immediate visual diff */
+    .probe {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .probe-top {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+    }
+    .probe-box {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .probe-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .probe-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .probe-tag[data-ok="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .vsync-bars {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      align-items: end;
+      height: 44px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+    }
+    .vsync-bar {
+      border-radius: 3px;
+      background: var(--accent);
+      height: 24px;
+    }
+    .vsync-bar[data-kind="dup"] {
+      background: var(--amber);
+      height: 34px;
+    }
+    .vsync-bar[data-kind="miss"] {
+      background: var(--warn);
+      height: 8px;
+    }
+    .film-rows {
+      display: grid;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+    }
+    .film-lane {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .film-rail {
+      position: relative;
+      height: 12px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .film-dot {
+      position: absolute;
+      top: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateX(-4px);
+    }
+    .film-dot[data-bad="true"] {
+      background: var(--warn);
+    }
+    .probe-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .probe-pill {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 500;
+    }
+    .probe-pill[data-ok="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .schedule {
+      margin-top: 32px;
+    }
+    .schedule h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      font-weight: 620;
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .slot-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .slot-time {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .slot-card h3 {
+      margin: 6px 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .slot-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .notes-block {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .notes-block h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .notes-block p {
+      margin: 0 0 12px;
+      max-width: 64ch;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .note-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .note-item h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .note-item p {
+      margin: 0;
+      font-size: 14px;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 14px 48px; }
+      .stage { padding: 16px; }
+      .meter-list,
+      .schedule-grid,
+      .notes-grid,
+      .probe-top,
+      .probe-pills { grid-template-columns: 1fr; }
+    }
+    /* Step 1: hint the browser to keep the ticker on a compositor layer */
+    .ticker-track {
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="page-head">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect class="mark-main" x="2.5" y="4" width="15" height="3.2" rx="1.6"/>
+            <rect class="mark-main" x="2.5" y="9" width="10.5" height="3.2" rx="1.6"/>
+            <rect class="mark-sub" x="2.5" y="14" width="6.5" height="2.4" rx="1.2"/>
+          </svg>
+        </span>
+        <div>
+          <h1>Bản tin Xưởng chữ Mộc Lan</h1>
+          <p class="sub">Lịch mở xưởng và các bản phát hành trong tuần</p>
+        </div>
+      </div>
+      <div class="controls">
+        <span class="status-pill" id="status-pill" data-live="false">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Đang dừng</span>
+        </span>
+        <button class="btn-run" id="toggle-run" type="button" aria-pressed="false">Chạy</button>
+      </div>
+    </header>
+
+    <section class="stage" id="news-stage" aria-label="Bảng tin chạy ngang và nhịp bốn phòng xưởng">
+      <div class="ticker-box">
+        <div class="ticker-track" id="ticker-track">
+          <div class="ticker-group">
+            <span class="ticker-item"><span class="sep" aria-hidden="true"></span>Số 14: Bộ phông Nếp Mới mở thử nghiệm ngày 18/11</span>
+            <span class="ticker-item"><span class="sep" aria-hidden="true"></span>Buổi xem bài tối thứ Năm tại phòng 204 lúc 19:00</span>
+            <span class="ticker-item"><span class="sep" aria-hidden="true"></span>Kho 24 lưới chữ in đã bổ sung bản chú thích mới</span>
+            <span class="ticker-item"><span class="sep" aria-hidden="true"></span>Hạn nộp mẫu triển lãm cuối kỳ lùi sang chủ nhật 22/11</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-item"><span class="sep"></span>Số 14: Bộ phông Nếp Mới mở thử nghiệm ngày 18/11</span>
+            <span class="ticker-item"><span class="sep"></span>Buổi xem bài tối thứ Năm tại phòng 204 lúc 19:00</span>
+            <span class="ticker-item"><span class="sep"></span>Kho 24 lưới chữ in đã bổ sung bản chú thích mới</span>
+            <span class="ticker-item"><span class="sep"></span>Hạn nộp mẫu triển lãm cuối kỳ lùi sang chủ nhật 22/11</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-strip">
+        <div class="cycle-head">
+          <span>Chu kỳ bảng tin</span>
+          <span class="num" id="cycle-pct">0%</span>
+        </div>
+        <div class="cycle-track">
+          <div class="cycle-fill" id="cycle-fill"></div>
+        </div>
+
+        <div class="meter-list">
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng in lụa</span><span class="meter-note">Đang in thử</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="0.2"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng vẽ chữ</span><span class="meter-note">Chỉnh nét dấu</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="1.1"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng đóng gáy</span><span class="meter-note">Khâu tay số 14</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="2.0"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng chụp mẫu</span><span class="meter-note">Đo sáng bìa</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="2.9"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="probe" id="probe" aria-label="Bảng soi bước dựng">
+      <div class="probe-top">
+        <div class="probe-box">
+          <div class="probe-label">
+            <span>Dải 12 khung hình (nhịp 60 Hz)</span>
+            <span class="probe-tag" id="tag-vsync" data-ok="false">Lệch nhịp</span>
+          </div>
+          <div class="vsync-bars" id="vsync-bars"></div>
+        </div>
+        <div class="probe-box">
+          <div class="probe-label">
+            <span>Dải 5 vị trí sau 1 giây (60 Hz so với 120 Hz)</span>
+            <span class="probe-tag" id="tag-film" data-ok="false">Lệch 2 lần</span>
+          </div>
+          <div class="film-rows" id="film-rows"></div>
+        </div>
+      </div>
+      <div class="probe-pills">
+        <div class="probe-pill" id="pill-rw" data-ok="false">Đọc và ghi xen kẽ: 5 lần dàn trang</div>
+        <div class="probe-pill" id="pill-clock" data-ok="false">2 vòng lặp rời nhau</div>
+        <div class="probe-pill" id="pill-guard" data-ok="false">Chưa dừng khi ẩn hay khuất</div>
+      </div>
+    </section>
+
+    <section class="schedule" aria-label="Lịch xưởng trong tuần">
+      <h2>Lịch mở cửa trong tuần</h2>
+      <div class="schedule-grid">
+        <article class="slot-card">
+          <div class="slot-time">Thứ Ba · 14:00 – 17:00</div>
+          <h3>In thử tờ gấp 2 màu</h3>
+          <p>Dùng giấy mỹ thuật định lượng 120 g, nhận tối đa 8 học viên mỗi ca tại phòng in lụa.</p>
+        </article>
+        <article class="slot-card">
+          <div class="slot-time">Thứ Tư · 18:30 – 20:30</div>
+          <h3>Soát dấu tiếng Việt trên màn hình</h3>
+          <p>Kiểm tra khoảng cách dấu mũ và dấu hỏi ở cỡ chữ nhỏ trên hai dòng điện thoại phổ biến.</p>
+        </article>
+        <article class="slot-card">
+          <div class="slot-time">Thứ Năm · 19:00 – 21:00</div>
+          <h3>Buổi xem bài mở</h3>
+          <p>Mang theo một trang mẫu tự tay dựng và sổ ghi chép ba quyết định vừa thay đổi.</p>
+        </article>
+        <article class="slot-card">
+          <div class="slot-time">Thứ Bảy · 09:30 – 11:30</div>
+          <h3>Khâu gáy sổ mẫu</h3>
+          <p>Tự đóng cuốn sổ tay 48 trang bằng chỉ lanh để lưu bản phác bố cục cho cả học kỳ.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="notes-block">
+      <h2>Ghi chú khi ghé xưởng</h2>
+      <p>Các buổi mở cửa đều miễn phí cho sinh viên mang theo bản vẽ hoặc tệp mã của mình. Khi cuộn xuống đọc phần lịch và ghi chú ở đây, bạn có thể xem chi tiết giờ mở cửa của từng phòng.</p>
+      <p>Mỗi tuần xưởng chọn bốn bản tin ngắn đặt lên dải chạy đầu trang để thông báo lịch phòng in, lịch xem bài và bản cập nhật thư viện lưới chữ.</p>
+      <div class="notes-grid">
+        <div class="note-item">
+          <h3>Dụng cụ mang theo</h3>
+          <p>Máy tính cá nhân có sẵn bản vẽ phác hoặc tệp HTML thử nghiệm, cùng sổ tay ghi chú cỡ chữ và khoảng cách.</p>
+        </div>
+        <div class="note-item">
+          <h3>Thư viện mẫu in</h3>
+          <p>Hơn hai trăm tờ in thử tiếng Việt xếp theo nhóm phông có chân và không chân, được mượn xem tại chỗ.</p>
+        </div>
+        <div class="note-item">
+          <h3>Phòng in lụa và đóng gáy</h3>
+          <p>Đăng ký trước hai ngày nếu bạn muốn in thử tờ gấp hai màu hoặc khâu gáy cuốn sổ mẫu riêng.</p>
+        </div>
+        <div class="note-item">
+          <h3>Giờ mở cửa cuối tuần</h3>
+          <p>Sáng thứ Bảy dành cho nhóm làm dự án tốt nghiệp; buổi chiều xưởng sắp xếp lại kho mẫu và nghỉ Chủ nhật.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const stage = document.getElementById('news-stage');
+    const track = document.getElementById('ticker-track');
+    const firstGroup = track.querySelector('.ticker-group');
+    const cycleFill = document.getElementById('cycle-fill');
+    const cyclePct = document.getElementById('cycle-pct');
+    const meterFills = [...document.querySelectorAll('.meter-fill')];
+    const runBtn = document.getElementById('toggle-run');
+    const statusPill = document.getElementById('status-pill');
+    const statusText = document.getElementById('status-text');
+    const engine = {};
+
+    /* Step 1: schedule frames on VSync and move with transform */
+    engine.scheduleFrame = (callback) => requestAnimationFrame(callback);
+    engine.cancelFrame = (id) => cancelAnimationFrame(id);
+    engine.moveTrack = (el, x) => {
+      el.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0)`;
+    };
+
+    /* Step 2: advance by clamped elapsed time in seconds */
+    const TICKER_SPEED = 72;
+    const MAX_DT = 0.05;
+    engine.computeDt = (now, last) => {
+      if (!last) return 0;
+      return Math.min((now - last) / 1000, MAX_DT);
+    };
+    engine.nextOffset = (x, dt, loopWidth) => {
+      if (loopWidth <= 0) return 0;
+      return (x + TICKER_SPEED * dt) % loopWidth;
+    };
+
+    /* Starter preview & diagnostic wiring (already complete — keep below your code) */
+    (function bootStudio() {
+      let has1 = false;
+      if (typeof engine.scheduleFrame === 'function' && typeof engine.cancelFrame === 'function' && typeof engine.moveTrack === 'function') {
+        let sawRaf = false;
+        let sawCancel = false;
+        const origR = window.requestAnimationFrame;
+        const origC = window.cancelAnimationFrame;
+        window.requestAnimationFrame = () => { sawRaf = true; return 99991; };
+        window.cancelAnimationFrame = (id) => { if (id === 99991) sawCancel = true; };
+        try {
+          const id = engine.scheduleFrame(() => {});
+          engine.cancelFrame(id);
+        } catch {}
+        window.requestAnimationFrame = origR;
+        window.cancelAnimationFrame = origC;
+        const probeEl = document.createElement('div');
+        try { engine.moveTrack(probeEl, 54); } catch {}
+        has1 = sawRaf && sawCancel && /translate/i.test(probeEl.style.transform || '') && !probeEl.style.left;
+      }
+
+      const has2 = typeof engine.computeDt === 'function' && typeof engine.nextOffset === 'function';
+
+      const tickerTask = typeof engine.createTickerTask === 'function' ? engine.createTickerTask() : null;
+      const meterTask = typeof engine.createMeterTask === 'function' ? engine.createMeterTask() : null;
+      const hasTasks = Boolean(
+        tickerTask && typeof tickerTask.read === 'function' && typeof tickerTask.write === 'function'
+        && meterTask && typeof meterTask.read === 'function' && typeof meterTask.write === 'function'
+      );
+      let has3 = false;
+      if (hasTasks) {
+        const cOrig = getComputedStyle(cycleFill).transformOrigin || '';
+        const mOrig = meterFills[0] ? (getComputedStyle(meterFills[0]).transformOrigin || '') : '';
+        has3 = /^0px/.test(cOrig) && /^0px/.test(mOrig);
+      }
+
+      let has4 = false;
+      if (typeof engine.createClock === 'function' && has1 && has2) {
+        const origSched = engine.scheduleFrame;
+        const origCanc = engine.cancelFrame;
+        const queued = [];
+        let cancels = 0;
+        engine.scheduleFrame = (fn) => { queued.push(fn); return queued.length; };
+        engine.cancelFrame = () => { cancels += 1; };
+        try {
+          const clk = engine.createClock();
+          if (clk && typeof clk.subscribe === 'function' && typeof clk.start === 'function' && typeof clk.stop === 'function' && typeof clk.isRunning === 'function') {
+            const order = [];
+            const dts = [];
+            const u1 = clk.subscribe({ read() { order.push('R1'); }, write(dt) { order.push('W1'); dts.push(dt); } });
+            const u2 = clk.subscribe({ read() { order.push('R2'); }, write() { order.push('W2'); } });
+            clk.start();
+            const oneLoop = queued.length === 1;
+            if (queued[0]) queued[0](1000);
+            if (queued[1]) queued[1](1016);
+            clk.stop();
+            const stoppedClean = cancels >= 1 && !clk.isRunning();
+            queued.length = 0;
+            clk.start();
+            let resumeDt = -1;
+            if (queued[0]) {
+              const prevLen = dts.length;
+              queued[0](6000);
+              if (dts.length > prevLen) resumeDt = dts[dts.length - 1];
+            }
+            if (typeof u1 === 'function') u1();
+            if (typeof u2 === 'function') u2();
+            has4 = oneLoop && order.slice(0, 4).join(',') === 'R1,R2,W1,W2' && stoppedClean && resumeDt === 0 && !clk.isRunning();
+          }
+        } catch {} finally {
+          engine.scheduleFrame = origSched;
+          engine.cancelFrame = origCanc;
+        }
+      }
+
+      let has5 = false;
+      if (typeof engine.setupGuards === 'function' && typeof engine.prefersReducedMotion === 'function') {
+        const origMM = window.matchMedia;
+        const origIO = window.IntersectionObserver;
+        let mmOk = false;
+        let ioOk = false;
+        try {
+          let qHit = false;
+          let fakeM = true;
+          window.matchMedia = (q) => {
+            if (/^\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)$/i.test(String(q).trim())) qHit = true;
+            return { matches: fakeM };
+          };
+          const a = Boolean(engine.prefersReducedMotion());
+          fakeM = false;
+          const b = Boolean(engine.prefersReducedMotion());
+          mmOk = qHit && a && !b;
+        } catch {} finally {
+          window.matchMedia = origMM;
+        }
+        try {
+          let cb = null;
+          let observed = false;
+          let disconnected = false;
+          window.IntersectionObserver = function (fn) {
+            cb = fn;
+            return { observe() { observed = true; }, disconnect() { disconnected = true; }, unobserve() {} };
+          };
+          const states = [];
+          const clean = engine.setupGuards(stage, (v) => states.push(Boolean(v)));
+          if (cb && observed) {
+            cb([{ isIntersecting: false }]);
+            cb([{ isIntersecting: true }]);
+          }
+          if (typeof clean === 'function') clean();
+          ioOk = observed && disconnected && states.includes(false) && states.includes(true);
+        } catch {} finally {
+          window.IntersectionObserver = origIO;
+        }
+        has5 = mmOk && ioOk;
+      }
+
+      const vsyncWrap = document.getElementById('vsync-bars');
+      const tagVsync = document.getElementById('tag-vsync');
+      const pattern = has1
+        ? Array(12).fill('ok')
+        : ['ok', 'ok', 'dup', 'ok', 'ok', 'miss', 'ok', 'ok', 'ok', 'dup', 'ok', 'ok'];
+      vsyncWrap.innerHTML = pattern.map((k) => `<span class="vsync-bar" data-kind="${k}"></span>`).join('');
+      tagVsync.dataset.ok = String(has1);
+      tagVsync.textContent = has1 ? 'Khớp từng khung' : 'Lệch nhịp hẹn giờ';
+
+      const filmRows = document.getElementById('film-rows');
+      const tagFilm = document.getElementById('tag-film');
+      let pos60 = [0, 15, 30, 45, 60];
+      let pos120 = [0, 30, 60, 90, 120];
+      let stallJump = 30;
+      if (has2) {
+        const sim = (hz) => {
+          const out = [0];
+          let cur = 0;
+          let t = 1000;
+          const step = 1000 / hz;
+          for (let q = 1; q <= 4; q += 1) {
+            for (let f = 0; f < hz / 4; f += 1) {
+              const dt = engine.computeDt(t + step, t);
+              cur = engine.nextOffset(cur, dt, 1000);
+              t += step;
+            }
+            out.push(cur);
+          }
+          return out;
+        };
+        pos60 = sim(60);
+        pos120 = sim(120);
+        stallJump = engine.nextOffset(0, engine.computeDt(1500, 1000), 1000);
+      }
+      const maxPos = Math.max(150, ...pos60, ...pos120);
+      const sameRate = has2 && engine.computeDt(1000, 0) === 0 && pos60[4] > 0 && Math.abs(pos60[4] - pos120[4]) < 1;
+      const capSafe = sameRate && stallJump > 0 && stallJump <= 14.5;
+      const aligned = sameRate && capSafe;
+      const laneHtml = (label, arr, bad) => {
+        const dots = arr
+          .map((v) => `<span class="film-dot" data-bad="${bad}" style="left:${Math.min(98, (v / maxPos) * 96 + 2).toFixed(1)}%"></span>`)
+          .join('');
+        return `<div class="film-lane"><span>${label}</span><div class="film-rail">${dots}</div></div>`;
+      };
+      filmRows.innerHTML = laneHtml('60 Hz', pos60, false) + laneHtml('120 Hz', pos120, !aligned);
+      tagFilm.dataset.ok = String(aligned);
+      tagFilm.textContent = aligned
+        ? 'Khớp nhau'
+        : sameRate
+          ? 'Chưa chặn bước khựng'
+          : '120 Hz nhanh gấp đôi';
+
+      const pillRw = document.getElementById('pill-rw');
+      pillRw.dataset.ok = String(has3);
+      pillRw.textContent = has3 ? 'Đọc hết 5 → ghi hết 5: 1 dàn trang' : 'Đọc và ghi xen kẽ: 5 lần dàn trang';
+
+      const pillClock = document.getElementById('pill-clock');
+      pillClock.dataset.ok = String(has4);
+      pillClock.textContent = has4 ? '1 đồng hồ chung · 2 hiệu ứng' : '2 vòng lặp rời nhau';
+
+      const pillGuard = document.getElementById('pill-guard');
+      pillGuard.dataset.ok = String(has5);
+      pillGuard.textContent = has5 ? 'Dừng khi ẩn · khuất · giảm động' : 'Chưa dừng khi ẩn hay khuất';
+
+      // Render one deterministic initial frame without starting continuous motion.
+      if (hasTasks) {
+        tickerTask.read();
+        meterTask.read();
+        tickerTask.write(0.75);
+        meterTask.write(0.75);
+      } else if (has1) {
+        engine.moveTrack(track, 54);
+      }
+
+      // Wire the Start / Pause button using whichever pieces exist so far.
+      let wanted = false;
+      let canRun = true;
+      let legacyId = 0;
+      let legacyX = 0;
+      let lastStamp = 0;
+      const clock = typeof engine.createClock === 'function' ? engine.createClock() : null;
+      const validClock = Boolean(clock && typeof clock.start === 'function' && typeof clock.stop === 'function');
+      if (clock && tickerTask && typeof clock.subscribe === 'function') clock.subscribe(tickerTask);
+      if (clock && meterTask && typeof clock.subscribe === 'function') clock.subscribe(meterTask);
+
+      function syncRun() {
+        const blocked = typeof engine.prefersReducedMotion === 'function' && engine.prefersReducedMotion();
+        const active = wanted && canRun && !blocked;
+        if (validClock) {
+          if (active) clock.start();
+          else clock.stop();
+        } else if (active && !legacyId) {
+          if (has1) {
+            const loop = (now) => {
+              const dt = has2 ? engine.computeDt(now, lastStamp) : 1 / 60;
+              lastStamp = now;
+              if (hasTasks) {
+                tickerTask.read();
+                meterTask.read();
+                tickerTask.write(dt);
+                meterTask.write(dt);
+              } else {
+                const w = firstGroup.offsetWidth || 600;
+                legacyX = has2 ? engine.nextOffset(legacyX, dt, w) : (legacyX + 1.2) % w;
+                engine.moveTrack(track, legacyX);
+              }
+              legacyId = engine.scheduleFrame(loop);
+            };
+            legacyId = engine.scheduleFrame(loop);
+          } else {
+            legacyId = setInterval(() => {
+              const w = firstGroup.offsetWidth || 600;
+              legacyX = (legacyX + 2) % w;
+              track.style.left = `${-legacyX}px`;
+            }, 16);
+          }
+        } else if (!active && legacyId) {
+          if (has1) engine.cancelFrame(legacyId);
+          else clearInterval(legacyId);
+          legacyId = 0;
+          lastStamp = 0;
+        }
+        statusPill.dataset.live = String(active);
+        if (blocked && wanted) statusText.textContent = 'Đang tắt theo cài đặt máy';
+        else if (active) statusText.textContent = 'Đang chạy';
+        else if (wanted && !canRun) statusText.textContent = 'Nghỉ khi khuất màn hình';
+        else statusText.textContent = 'Đang dừng';
+        runBtn.setAttribute('aria-pressed', String(wanted));
+        runBtn.textContent = wanted ? 'Tạm dừng' : 'Chạy';
+      }
+
+      if (typeof engine.setupGuards === 'function') {
+        engine.setupGuards(stage, (visible) => {
+          canRun = visible;
+          syncRun();
+        });
+      }
+
+      runBtn.addEventListener('click', () => {
+        wanted = !wanted;
+        syncRun();
+      });
+      syncRun();
+    })();
+  </script>
+</body>
+</html>

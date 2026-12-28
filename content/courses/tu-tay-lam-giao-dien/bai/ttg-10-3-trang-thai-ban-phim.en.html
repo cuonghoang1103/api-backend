@@ -1,0 +1,545 @@
+<span class="eyebrow">Chapter 10 · Lesson 10.3</span>
+<h2>States and keyboard access</h2>
+<p class="lead">A component that looks polished in a screenshot yet skips past Tab, loses focus when a modal closes, or stays silent to screen readers is not ready for a product. By the end of this lesson, you will have a React document shelf on your machine that works smoothly with both keyboard and mouse.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/mau.html" target="_blank" rel="noopener">model document shelf</a> and take your hand off the mouse for one minute. Navigate using <code>Tab</code>, <code>Space</code>, <code>Enter</code>, and <code>Escape</code>, then jot down three guesses to check at the end.</p>
+<ol>
+  <li>Look at the two icon buttons at the end of each row: how many pixels tall do you guess each button is at minimum so thumbs do not miss?</li>
+  <li>Look at the Restore button at the top right before deleting anything: roughly what percentage of opacity is it dimmed to, and how many pixels does an enabled button dip when pressed?</li>
+  <li>Press <code>Tab</code> until the green focus ring appears around a button: how thick do you guess the outline is, and how wide is the gap between it and the button border?</li>
+</ol>
+<p>Keep those three guesses on paper for now. We will compare them against real numbers in Compare with the model.</p>
+
+<h3>Splitting the model into four layers</h3>
+<p>The keyboard experience in this shelf comes from four distinct layers stacked together.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Real buttons</span><span class="lz-d">Every clickable control is a native HTML button so Tab stops cleanly and hover, press, and disabled states read at a glance.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Keyboard focus ring</span><span class="lz-d">The ring lights up when you move by keyboard and stays quiet when you click with a mouse.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Native dialog</span><span class="lz-d">The confirmation box locks the background while open, closes on Escape, and hands focus back to the trigger.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Screen-reader cues</span><span class="lz-d">Icon buttons have spoken names, toggles report pressed state, and a quiet footer announces every change.</span></div>
+</div>
+
+<p>Save the <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/bat-dau.html" target="_blank" rel="noopener">starter file <code>bat-dau.html</code></a> into its own folder on your computer, then download <a href="/tai-lieu/ttg/react/react-hoc.js" target="_blank" rel="noopener"><code>react-hoc.js</code></a> into a sibling <code>react</code> folder so double-clicking the HTML file runs JSX right away. In a real project you will use Vite to run React, and the JSX stays the same. The starter file already holds the light and dark tokens, layout, four sample documents, and base state, while leaving clickable <code>div</code> elements, an empty dialog, and no status bar for you to fix. For a quick refresher on React accessibility basics, review <a href="/courses/react/learn?lessonSlug=rx-8-4-a11y">React 8.4</a>.</p>
+
+<h3>Step 1: Switch to real buttons with clear states</h3>
+<p>Putting <code>onClick</code> on a <code>div</code> is like painting a doorbell on a brick wall. Mouse users can tap the painted spot and hear it ring, while anyone feeling along the wall with Tab slides right past. A native button wires Tab order, Space, Enter, and disabled behavior straight into the browser.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-1.webp" width="960" height="560" loading="lazy" alt="Document shelf with native filter buttons, a hovered pin icon button, and a dimmed Restore button"></p>
+<p><strong>Try it first</strong> for about 8 minutes. In <code>ActionButton</code>, switch to the native button tag and set <code>type</code> so it cannot submit a parent form by mistake. In CSS, set <code>min-height</code> for a comfortable touch target, and add <code>transform</code> on <code>:active:not(:disabled)</code> for a subtle press dip. Finally, set <code>opacity</code> on <code>:disabled</code> so locked controls look clearly inactive.</p>
+<pre><code>function ActionButton({ className = '', active = false, buttonRef, disabled = false, onClick, children }) {
+  return (
+    &lt;___
+      ref={buttonRef}
+      type="___"
+      disabled={disabled}
+      className={`btn ${active ? 'is-active' : ''} ${className}`.trim()}
+      onClick={onClick}
+    &gt;
+      {children}
+    &lt;/button&gt;
+  );
+}
+
+.btn {
+  min-height: ___;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.btn:active:not(:disabled) {
+  transform: ___;
+}
+
+.btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:disabled {
+  opacity: ___;
+  cursor: not-allowed;
+}</code></pre>
+<p><strong>You got it when:</strong> pressing <code>Tab</code> stops on both filter buttons and every row's icon buttons in order, pressing <code>Space</code> toggles a pin, and the Restore button looks dimmed and is skipped by Tab while all four documents are still there.</p>
+<details><summary>Hint 1: a question back</summary><p>What does a browser assume a button inside a form does if you omit its <code>type</code>? And what minimum height keeps phone taps accurate?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the native HTML button tag with the non-submitting button type, apply the standard touch target height from Lesson 2.1, nudge the button downward along the vertical axis by the smallest step while pressed, and place disabled opacity near the middle of the scale.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>&lt;button</code>, <code>type="button"</code>, <code>min-height: 44px;</code>, <code>transform: translateY(1px);</code>, and <code>opacity: 0.45;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Real button element so Tab, Enter, Space, and disabled work natively */
+function ActionButton({ className = '', active = false, buttonRef, disabled = false, onClick, children }) {
+  return (
+    &lt;button
+      ref={buttonRef}
+      type="button"
+      disabled={disabled}
+      className={`btn ${active ? 'is-active' : ''} ${className}`.trim()}
+      onClick={onClick}
+    &gt;
+      {children}
+    &lt;/button&gt;
+  );
+}</code></pre><pre><code>/* Step 1: Touch target size and interactive button states */
+.btn {
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}</code></pre><p>Using <code>&lt;button type="button"&gt;</code> unlocks native keyboard navigation with zero extra event handlers. Pairing states with <code>:not(:disabled)</code> keeps locked buttons from reacting on hover.</p></details>
+<p><strong>Now break it on purpose:</strong> set <code>opacity</code> on <code>.btn:disabled</code> to <code>1</code>. The Restore button now looks ready to click even though nothing happens, making the page feel broken. Set it back to your earlier value when done.</p>
+
+<h3>Step 2: Draw a clear focus ring with <code>:focus-visible</code></h3>
+<p>A focus ring is like a stage spotlight for keyboard navigation. Writing <code>outline: none</code> because mouse clicks look busy turns off that spotlight and leaves keyboard users in the dark. The <code>:focus-visible</code> pseudo-class shines only when the keyboard leads, and <code>outline-offset</code> keeps a clean gap outside the button border.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-2.webp" width="960" height="560" loading="lazy" alt="Document shelf with a crisp green focus ring separated from the first pin button"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Fill in the keyboard-only focus pseudo-class and choose the thickness for <code>outline</code> so the ring stands out. Next, add <code>outline-offset</code> to separate the ring from the button edge, then complete <code>prefers-reduced-motion</code> so transitions switch off for users who avoid motion.</p>
+<pre><code>.btn:___,
+.btn.is-focus {
+  outline: ___ solid var(--ring);
+  outline-offset: ___;
+}
+
+.btn-danger:focus-visible {
+  outline-color: var(--danger);
+}
+
+@media (prefers-reduced-motion: ___) {
+  .btn {
+    transition: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 5.6:</strong> <code>prefers-reduced-motion</code> checks whether the operating system asks for fewer animations so you can drop transitions (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>).</p></div>
+<p><strong>You got it when:</strong> pressing <code>Tab</code> draws a clear green ring separated from the button border in both light and dark modes, while clicking with a mouse leaves no ring behind.</p>
+<details><summary>Hint 1: a question back</summary><p>Which focus selector appears for keyboard input without lingering after a mouse click? And can your eye separate the ring from an active green border if the gap is zero?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the modern keyboard-aware focus pseudo-class. Pick a crisp ring thickness that reads immediately, leave enough offset gap so the ring never touches the button border, and use the standard keyword that turns down motion inside the media query.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>.btn:focus-visible</code>, <code>outline: 2px solid var(--ring);</code>, <code>outline-offset: 2px;</code>, and <code>@media (prefers-reduced-motion: reduce)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Visible focus ring for keyboard navigation */
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.btn-danger:focus-visible {
+  outline-color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}</code></pre><p>Because <code>outline</code> sits outside layout geometry, buttons never jump when focused. Reading <code>--ring</code> lets dark mode switch to a brighter mint ring for strong contrast.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>outline-offset</code> to <code>0px</code> and Tab onto the first pinned button. The focus ring merges into the active green border and turns muddy. Change it back to your earlier value.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: clearing outlines with <code>outline: none</code>.</strong> Hiding focus rings with no replacement leaves keyboard users blind on the page, and mouse-only testing never catches it. Keep the ring and tune it with <code>:focus-visible</code>.</p></div>
+
+<h3>Step 3: A native <code>&lt;dialog&gt;</code> that traps and returns focus</h3>
+<p>Opening a native <code>&lt;dialog&gt;</code> with <code>showModal()</code> is like stepping into a meeting room and closing the door. The browser handles the hard parts automatically: top-layer stacking, the dimmed backdrop, making the page behind inert so <code>Tab</code> stays inside, and closing on <code>Escape</code>. Your React code handles the rest: syncing <code>onClose</code> back to state when Escape fires, and restoring focus to <code>triggerRef</code> or to <code>fallbackRef</code> if the deleted row left the DOM.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-3.webp" width="960" height="560" loading="lazy" alt="Centered confirmation dialog over a dimmed backdrop with cancel and delete buttons"></p>
+<p><strong>Try it first</strong> for about 10 minutes. In <code>ConfirmDialog</code>, fill in the native dialog tag and call the modal open method on <code>el</code> so the browser locks the background. Next, wire the React close event prop for Escape and call the DOM focus method on <code>target</code>. Finally, style the pseudo-element that dims the page behind the dialog.</p>
+<pre><code>function ConfirmDialog({ doc, triggerRef, fallbackRef, onCancel, onConfirm }) {
+  const dialogRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() =&gt; {
+    const el = dialogRef.current;
+    if (!el) return;
+    if (doc) {
+      if (!el.open) el.___();
+      wasOpenRef.current = true;
+    } else if (wasOpenRef.current) {
+      if (el.open) el.close();
+      wasOpenRef.current = false;
+      const target = triggerRef.current?.isConnected
+        ? triggerRef.current
+        : fallbackRef.current;
+      target?.___();
+    }
+  }, [doc, triggerRef, fallbackRef]);
+
+  function handleClose() {
+    if (doc) onCancel();
+  }
+
+  return (
+    &lt;___
+      ref={dialogRef}
+      className="confirm-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-desc"
+      ___={handleClose}
+      onClick={(e) =&gt; { if (e.target === dialogRef.current) onCancel(); }}
+    &gt;
+      {doc &amp;&amp; (
+        &lt;div className="dialog-body"&gt;
+          &lt;h2 id="dialog-title" className="dialog-title"&gt;Xoá khỏi danh sách nhóm?&lt;/h2&gt;
+          &lt;p id="dialog-desc" className="dialog-desc"&gt;
+            Tài liệu &lt;strong&gt;{doc.title}&lt;/strong&gt; sẽ được gỡ khỏi kệ dùng chung. Bạn vẫn có thể khôi phục danh sách mẫu ngay sau đó.
+          &lt;/p&gt;
+          &lt;div className="dialog-actions"&gt;
+            &lt;ActionButton onClick={onCancel}&gt;Giữ lại&lt;/ActionButton&gt;
+            &lt;ActionButton className="btn-danger" onClick={() =&gt; onConfirm(doc)}&gt;
+              Xoá tài liệu
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/dialog&gt;
+  );
+}
+
+.confirm-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(15, 23, 20, 0.18);
+}
+
+.confirm-dialog::___ {
+  background: rgba(16, 22, 20, 0.45);
+}
+
+.dialog-body {
+  padding: 24px;
+}
+
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.dialog-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+  color: #ffffff;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>min(440px, calc(100vw - 32px))</code> caps dialog width on desktop while keeping side margins on phones, where <code>vw</code> is one percent of the viewport width.</p></div>
+<p><strong>You got it when:</strong> pressing <code>Enter</code> on a delete button opens the modal over a dimmed screen, <code>Tab</code> stays trapped between the two dialog buttons, <code>Escape</code> returns focus to that delete button, and confirming deletion moves focus to the All filter button.</p>
+<details><summary>Hint 1: a question back</summary><p>Which dialog method locks the page behind it into modal mode, and which event informs React that Escape closed the dialog?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the native HTML dialog tag, open it with the method whose name includes modal, listen to its close event with React camelCase naming, call the standard DOM focus method on the saved element, and target the double-colon pseudo-element for the dimmed veil.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>el.showModal()</code>, <code>target?.focus()</code>, <code>&lt;dialog</code>, <code>onClose={handleClose}</code>, and <code>.confirm-dialog::backdrop</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Native modal dialog that traps focus and returns it on close */
+function ConfirmDialog({ doc, triggerRef, fallbackRef, onCancel, onConfirm }) {
+  const dialogRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() =&gt; {
+    const el = dialogRef.current;
+    if (!el) return;
+    if (doc) {
+      if (!el.open) el.showModal();
+      wasOpenRef.current = true;
+    } else if (wasOpenRef.current) {
+      if (el.open) el.close();
+      wasOpenRef.current = false;
+      const target = triggerRef.current?.isConnected
+        ? triggerRef.current
+        : fallbackRef.current;
+      target?.focus();
+    }
+  }, [doc, triggerRef, fallbackRef]);
+
+  function handleClose() {
+    if (doc) onCancel();
+  }
+
+  return (
+    &lt;dialog
+      ref={dialogRef}
+      className="confirm-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-desc"
+      onClose={handleClose}
+      onClick={(e) =&gt; { if (e.target === dialogRef.current) onCancel(); }}
+    &gt;
+      {doc &amp;&amp; (
+        &lt;div className="dialog-body"&gt;
+          &lt;h2 id="dialog-title" className="dialog-title"&gt;Xoá khỏi danh sách nhóm?&lt;/h2&gt;
+          &lt;p id="dialog-desc" className="dialog-desc"&gt;
+            Tài liệu &lt;strong&gt;{doc.title}&lt;/strong&gt; sẽ được gỡ khỏi kệ dùng chung. Bạn vẫn có thể khôi phục danh sách mẫu ngay sau đó.
+          &lt;/p&gt;
+          &lt;div className="dialog-actions"&gt;
+            &lt;ActionButton onClick={onCancel}&gt;Giữ lại&lt;/ActionButton&gt;
+            &lt;ActionButton className="btn-danger" onClick={() =&gt; onConfirm(doc)}&gt;
+              Xoá tài liệu
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/dialog&gt;
+  );
+}</code></pre><pre><code>/* Step 3: Native dialog surface and dimmed backdrop */
+.confirm-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(15, 23, 20, 0.18);
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(16, 22, 20, 0.45);
+}
+
+.dialog-body {
+  padding: 24px;
+}
+
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.dialog-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+  color: #ffffff;
+}</code></pre><p>Putting the cancel button first keeps initial focus on the safe choice. Tracking <code>wasOpenRef</code> prevents the effect from moving focus on initial page load.</p></details>
+<p><strong>Now break it on purpose:</strong> swap <code>el.showModal()</code> for <code>el.show()</code> and click delete. The box opens without a dimmed backdrop, <code>Escape</code> stops closing it, and <code>Tab</code> escapes straight into the list behind. Change it back to <code>showModal()</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: rendering <code>&lt;dialog open&gt;</code> or calling <code>show()</code>.</strong> Neither opens a true modal, so the browser skips <code>::backdrop</code> and lets Tab wander outside. Always open via <code>showModal()</code> inside <code>useEffect</code>.</p></div>
+
+<h3>Step 4: Tell screen readers what is happening</h3>
+<p>Icon-only buttons and silent list updates are like nodding your head during a phone call. People in the room see it right away, while the caller hears only silence. Adding spoken labels, toggle states, and a polite live status bar turns those silent visual cues into clear announcements.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-4.webp" width="960" height="600" loading="lazy" alt="Finished document shelf with a quiet status bar along the bottom edge"></p>
+<p><strong>Try it first</strong> for about 8 minutes. In <code>DocRowActions</code>, add the pressed state attribute to the pin button and the accessible label attribute to both icon buttons. In <code>StatusBanner</code>, fill in <code>role</code> and <code>aria-live</code> so screen readers announce updates politely once the user pauses.</p>
+<pre><code>function DocRowActions({ doc, isFocusDemo, onTogglePin, onRequestDelete }) {
+  return (
+    &lt;div className="doc-actions"&gt;
+      &lt;button
+        type="button"
+        className={`btn icon-btn ${doc.pinned ? 'is-active' : ''} ${isFocusDemo ? 'is-focus' : ''}`.trim()}
+        ___={doc.pinned}
+        ___={doc.pinned ? `Bỏ ghim ${doc.title}` : `Ghim ${doc.title}`}
+        onClick={() =&gt; onTogglePin(doc)}
+      &gt;
+        &lt;PinIcon filled={doc.pinned} /&gt;
+      &lt;/button&gt;
+      &lt;button
+        type="button"
+        className="btn icon-btn btn-delete"
+        ___={`Xoá ${doc.title}`}
+        onClick={(e) =&gt; onRequestDelete(doc, e.currentTarget)}
+      &gt;
+        &lt;TrashIcon /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function StatusBanner({ message }) {
+  return (
+    &lt;p className="status-bar" role="___" aria-live="___"&gt;
+      {message}
+    &lt;/p&gt;
+  );
+}
+
+.status-bar {
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}</code></pre>
+<p><strong>You got it when:</strong> the bottom status bar appears and updates after every pin or delete, and inspecting any icon button in the DevTools Accessibility pane shows a full document-specific name instead of an empty string.</p>
+<details><summary>Hint 1: a question back</summary><p>If every trash button omits the document name, how would a screen-reader user know which row they are deleting? And should pinning an item interrupt speech immediately or wait for a pause?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Toggle controls use the ARIA pressed-state attribute, icon-only controls need the explicit text-label ARIA attribute, and the footer uses the non-urgent status role paired with polite live announcements.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>aria-pressed={doc.pinned}</code> and <code>aria-label</code> on both icon buttons, plus <code>role="status"</code> and <code>aria-live="polite"</code> on the status bar.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Screen-reader labels, toggle states, and polite live announcements */
+function DocRowActions({ doc, isFocusDemo, onTogglePin, onRequestDelete }) {
+  return (
+    &lt;div className="doc-actions"&gt;
+      &lt;button
+        type="button"
+        className={`btn icon-btn ${doc.pinned ? 'is-active' : ''} ${isFocusDemo ? 'is-focus' : ''}`.trim()}
+        aria-pressed={doc.pinned}
+        aria-label={doc.pinned ? `Bỏ ghim ${doc.title}` : `Ghim ${doc.title}`}
+        onClick={() =&gt; onTogglePin(doc)}
+      &gt;
+        &lt;PinIcon filled={doc.pinned} /&gt;
+      &lt;/button&gt;
+      &lt;button
+        type="button"
+        className="btn icon-btn btn-delete"
+        aria-label={`Xoá ${doc.title}`}
+        onClick={(e) =&gt; onRequestDelete(doc, e.currentTarget)}
+      &gt;
+        &lt;TrashIcon /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function StatusBanner({ message }) {
+  return (
+    &lt;p className="status-bar" role="status" aria-live="polite"&gt;
+      {message}
+    &lt;/p&gt;
+  );
+}</code></pre><pre><code>/* Step 4: Polite live region status bar */
+.status-bar {
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}</code></pre><p>Naming each document inside <code>aria-label</code> disambiguates every row button immediately. Pairing <code>role="status"</code> with <code>aria-live="polite"</code> reports outcomes cleanly without interrupting speech.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>aria-label</code> from the pin button and inspect it in the DevTools Accessibility tree. Because the SVG carries <code>aria-hidden="true"</code>, its accessible name drops to empty and screen readers only say "button". Restore it when done.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim.html?lang=en" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Open the interactive lab: pull the state and focus levers</span><span class="lc-sub">Tune ring width, offset, button height and test a live native dialog</span></span>
+    <span class="lc-cta">Open lab</span>
+  </a>
+</div>
+<p>Check your three guesses from the top. Each button has a minimum height of <code>44px</code> for accurate touch taps. The disabled Restore button dims to <code>0.45</code> (45%), and active buttons dip by <code>1px</code> on press. The <code>:focus-visible</code> ring is <code>2px</code> thick with a <code>2px</code> offset, reaching 6.46:1 contrast in light mode and 9.19:1 in dark mode.</p>
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Why that number</th></tr></thead>
+  <tbody>
+    <tr><td>Button minimum height</td><td><code>44px</code></td><td>Safe touch size that pairs evenly with a 20px icon and 11px side padding.</td></tr>
+    <tr><td>Disabled opacity</td><td><code>0.45</code></td><td>Clearly inactive while keeping the label readable.</td></tr>
+    <tr><td><code>:focus-visible</code> ring</td><td><code>2px</code> width, <code>2px</code> offset</td><td>Stays distinct from active borders and easily clears the 3:1 floor in both themes.</td></tr>
+    <tr><td>Bottom status bar</td><td><code>13px</code>, <code>5.75:1</code> contrast</td><td>Visually quiet yet passes AA in both light and dark modes.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Minimum button height in the solution: 44 px (the ugly version shrinks the pin control to 26 px).
+Keyboard focus ring: 2 px thick, separated from the button edge by 2 px.
+Focus ring contrast on the light card surface: 6.46:1, above the 3.00 UI threshold.
+Focus ring contrast on the dark card surface: 9.19:1, above the 3.00 UI threshold.
+Status bar text contrast in light mode: 5.75:1, meeting AA.
+Status bar text contrast in dark mode: 6.22:1, meeting AA.
+Status bar text contrast in the ugly version: 2.03:1, below the 4.50 AA floor.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/xau.html" target="_blank" rel="noopener">the ugly version of the shelf</a> for five minutes, test it with <code>Tab</code> and <code>Escape</code>, and hunt all seven bugs in section 2 of the interactive lab.</p>
+<details><summary>Answers for the 7 mistakes in the ugly version</summary>
+<ol>
+  <li>Filter tabs are plain <code>div</code> elements, so Tab skips them and <code>aria-pressed</code> is missing.</li>
+  <li>Delete buttons strip focus rings with <code>outline: none</code> and leave keyboard users lost.</li>
+  <li>Pin buttons are cramped 26px divs missing both <code>aria-label</code> and <code>aria-pressed</code>.</li>
+  <li>The Restore button has no <code>disabled</code> attribute or hover and active feedback.</li>
+  <li>The modal is a plain <code>div</code> instead of <code>&lt;dialog&gt;</code> with <code>showModal()</code>, so Tab leaks behind it.</li>
+  <li>Closing the box drops focus instead of returning it via a saved <code>triggerRef</code>.</li>
+  <li>The status line lacks <code>role="status"</code> and sits at 2.03:1 contrast on white.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay it</h3>
+<p>In section 3 of the interactive lab, paste your complete HTML file and click Grade my file. The sandboxed grader clicks Delete, checks <code>showModal()</code> and focus return, toggles Pin to verify live announcements, and measures button sizes and ring contrast. Drag the overlay slider below to inspect spacing against the model, then open <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/loi-giai.html" target="_blank" rel="noopener">the model solution</a> at the end.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (30 to 45 minutes, without AI writing your code).</strong> Adapt your shelf into a tool you actually want, such as a weekend reading queue or capstone notes list, changing at least three design choices while still passing all eight grader checks.</p>
+<p>Keep <code>#root</code>, <code>.panel</code>, <code>.btn</code>, <code>.doc-row</code>, <code>.btn-delete</code>, a native <code>&lt;dialog&gt;</code> with <code>aria-labelledby</code>, and a <code>role="status"</code> region. The grader accepts ring width <code>2px</code> to <code>4px</code>, ring offset <code>1px</code> to <code>5px</code>, button height at least <code>44px</code>, disabled opacity <code>0.30</code> to <code>0.65</code>, ring contrast at least <code>3.00:1</code>, and status contrast at least <code>4.50:1</code>. Everything else is yours to change: accent color, radius, items, and padding. One passing setup is cobalt <code>#1d4ed8</code> light and <code>#7aa2ff</code> dark, a <code>3px</code> ring with <code>3px</code> offset, <code>48px</code> buttons, and <code>0.50</code> disabled opacity.</p>
+<p><strong>Done when:</strong> you pass 8 of 8 grader checks, finish filtering, pinning, cancelling with <code>Escape</code>, and deleting with <code>Enter</code> using only the keyboard, and have zero horizontal overflow at 390px.</p>
+</div>
+<p>Finish with a three-line <strong>design journal</strong> entry:</p>
+<ol>
+  <li>What you chose to change from the model.</li>
+  <li>Why that choice fits your use case.</li>
+  <li>One option you tried and decided to drop.</li>
+</ol>
+<p>Example entry: I switched the list to four weekend reading articles, raised the focus ring to 3px cobalt for my older laptop display, and dropped a heavier dialog shadow that looked muddy in dark mode.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "In React, how do you build a keyboard-accessible confirmation dialog, and why not just use a fixed <code>div</code>?"</p>
+<p><strong>30-second spoken answer:</strong> "A fixed <code>div</code> lets Tab leak into the page behind it and usually drops focus on close. I use the native <code>&lt;dialog&gt;</code> element opened with <code>showModal()</code> inside <code>useEffect</code> so the browser handles top-layer stacking, backdrop, inert background, and <code>Escape</code>. The trade-off is syncing <code>onClose</code> back to React state and restoring focus with a saved <code>triggerRef</code>, falling back to a stable filter button if the deleted row unmounts. I verify the whole flow keyboard-only and inspect accessible names in DevTools."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">:focus-visible</span><span class="v">Shows the focus ring for keyboard navigation while staying quiet on mouse clicks.</span></div>
+  <div class="kv"><span class="k">showModal()</span><span class="v">Opens a native dialog in the top layer and traps Tab inside it.</span></div>
+  <div class="kv"><span class="k">inert</span><span class="v">Blocks pointer and keyboard access to background content behind an open modal.</span></div>
+  <div class="kv"><span class="k">aria-pressed</span><span class="v">Reports whether a toggle button is currently active to assistive technology.</span></div>
+  <div class="kv"><span class="k">role="status"</span><span class="v">Marks a polite live region that announces updates once the user pauses.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Use native <code>&lt;button type="button"&gt;</code> controls at least 44px tall with clear hover, active, selected, and disabled states.</li>
+  <li>Style focus with <code>:focus-visible</code> and <code>outline-offset</code> instead of stripping <code>outline</code>.</li>
+  <li>Open <code>&lt;dialog&gt;</code> via <code>showModal()</code>, sync <code>onClose</code> to React state, and return focus safely.</li>
+  <li>Label icon buttons with <code>aria-label</code>, mark toggles with <code>aria-pressed</code>, and announce updates through <code>role="status"</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: The &lt;dialog&gt; element</span><span class="lc-sub">developer.mozilla.org · How showModal(), ::backdrop, and the close event work</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">MDN: The :focus-visible pseudo-class</span><span class="lc-sub">developer.mozilla.org · Separating keyboard focus rings from mouse clicks</span></span>
+</a>

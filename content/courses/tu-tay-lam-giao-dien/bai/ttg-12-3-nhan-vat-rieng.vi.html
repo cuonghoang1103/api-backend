@@ -1,0 +1,565 @@
+<span class="eyebrow">Chương 12 · Bài 12.3</span>
+<h2>Một nhân vật của riêng bạn</h2>
+<p class="lead">Cuối bài này, bạn sẽ tự tay dựng xong Bấc, chiếc đèn bàn gốm trên trang cá nhân của sinh viên hư cấu Trần Thảo Vy. Bấc đứng yên khi bạn đọc, khẽ ngẩng chào khi bạn ghé qua và tự khép mắt khi bạn gõ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/mau.html" target="_blank" rel="noopener">trang mẫu của Trần Thảo Vy</a>. Hãy thử rê chuột lên Bấc, bấm vào ô gõ lời nhắn rồi kéo hẹp cửa sổ về cỡ điện thoại. Ghi ba câu đoán dưới đây ra giấy, tới mục So với mẫu mình cùng so:</p>
+<ol>
+<li>Chân đế rộng gấp khoảng mấy lần chao đèn, và chiếc đèn rộng khoảng mấy điểm ảnh?</li>
+<li>Khi rê chuột lên Bấc, đầu đèn ngẩng chừng mấy độ, và chùm sáng đậm mấy phần trăm?</li>
+<li>Khi bấm vào ô gõ, đầu đèn cúi chừng mấy độ, và thân đèn mờ còn mấy phần trăm?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Phần việc của Bấc chia thành bốn lớp rõ ràng:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Hình dáng từ tính cách</span><span class="lz-d">Khối dáng và màu sắc đi ra từ nét điềm tĩnh, không chép linh vật có sẵn.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Trạng thái nghỉ và khớp xoay</span><span class="lz-d">Đèn đứng yên khi chưa có ai chạm tới và ghim chốt xoay đúng khớp cổ.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Cử chỉ chào và lúc lui lại</span><span class="lz-d">Một cử động nhỏ đáp lời khi bạn ghé qua, cùng dáng khép mắt khi bạn đang gõ.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Chỗ đậu trong bố cục</span><span class="lz-d">Khay nhỏ nằm trong dòng trang và đổi thành hàng ngang trên màn hình hẹp.</span></div>
+</div>
+<p>Giờ bạn lưu <a href="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu bat-dau.html</a> về máy. Trong tệp có sẵn bố cục trang, biến màu sáng tối, khung SVG của Bấc và đoạn script đổi <code>data-state</code> khi bạn bấm hay gõ. Thuộc tính <code>data-state</code> là nhãn tự đặt trên thẻ HTML để CSS biết đèn đang nghỉ, chào hay tạm nghỉ. Bạn viết cả năm bước dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Tạo hình dáng từ tính cách</h3>
+<p>Thay vì chép con robot có sẵn, mình đi từ ba nét điềm tĩnh, gọn gàng, ấm áp của Thảo Vy để chọn chiếc đèn bàn gốm có chân rộng. Như khi phác tư thế đứng của người bạn trước lúc vẽ áo quần, xong bước này đèn gốm nhỏ lại, hiện màu thân ấm và đôi mắt rõ nét.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/buoc-1.webp" width="1120" height="1200" loading="lazy" alt="Trang sau bước 1 với chiếc đèn bàn gốm nhỏ đã có màu thân ấm và đôi mắt rõ, chùm sáng vàng vẫn bật gắt che gần hết cổ đèn"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Đặt <code>width</code> và <code>height</code> trên <code>.lamp</code> để định cỡ hình vuông nhỏ. Sau đó đặt <code>fill</code> cho nhóm thân gốm và <code>stroke</code> cho <code>.lamp-stem</code> từ biến màu đầu tệp.</p>
+<pre><code>.lamp {
+  display: block;
+  width: ___;
+  height: ___;
+  overflow: visible;
+}
+
+.lamp-base,
+.lamp-collar,
+.lamp-dome,
+.lamp-knob {
+  fill: ___;
+}
+
+.lamp-stem {
+  fill: none;
+  stroke: ___;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> đèn gốm nhỏ lại, thân có màu, mắt hiện rõ; cổ đèn còn bị chùm sáng che, Bước 2 sẽ xử lý.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nhân vật lớn ngang tiêu đề thì mắt người đọc dừng ở đâu, và màu thân cùng cổ đèn nằm ở biến nào trong <code>:root</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn một cỡ vuông dưới một trăm điểm ảnh, rồi dùng biến màu thân gốm cho bốn mảnh vỏ và biến màu cổ cho đường nối.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>width: 88px</code>, <code>height: 88px</code> trên <code>.lamp</code>, <code>fill: var(--lamp-ceramic)</code> cho thân và <code>stroke: var(--lamp-stem)</code> cho <code>.lamp-stem</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.lamp {
+  display: block;
+  width: 88px;
+  height: 88px;
+  overflow: visible;
+}
+
+.lamp-base,
+.lamp-collar,
+.lamp-dome,
+.lamp-knob {
+  fill: var(--lamp-ceramic);
+}
+
+.lamp-stem {
+  fill: none;
+  stroke: var(--lamp-stem);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}</code></pre><p>Cỡ 88px đủ rõ nét mặt mà riêng hình đèn chiếm chưa tới một phần trăm màn hình máy tính, còn biến màu giúp đèn tự khớp nền tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>width</code> và <code>height</code> lên <code>200px</code>. Diện tích đèn tăng hơn năm lần và lấn át tiêu đề. Xong trả về kích thước bạn vừa chọn.</p>
+
+<h3>Bước 2: Trạng thái nghỉ và khớp xoay</h3>
+<p>Sau Bước 1, chùm sáng vàng vẫn bật gắt và khung nút xám vẫn bọc quanh đèn. Như con ốc đồng ở cổ chiếc đèn bàn thật, chao đèn cần quay quanh đúng chốt cổ (Bài 6.3) và đứng yên lúc chưa có tương tác.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/buoc-2.webp" width="1120" height="1200" loading="lazy" alt="Trang sau bước 2 với Bấc ở trạng thái nghỉ dịu, chùm sáng đã ẩn và khung nút xám đã mất"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Phần bỏ khung nút đã có sẵn bên dưới. Trên <code>.lamp-head</code>, đặt <code>transform-origin</code> theo hai toạ độ ngang rồi dọc đúng chốt khớp (đơn vị toạ độ của <code>viewBox</code>). Tiếp theo thêm <code>transition</code> theo cú pháp "thuộc tính, thời gian, nhịp" (xem lại ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 khoá Nền tảng web</a>). Cuối cùng chỉnh <code>opacity</code> trên <code>.lamp-bulb</code> và <code>.lamp-beam</code> để bóng dịu nhẹ và chùm sáng im ắng lúc nghỉ.</p>
+<pre><code>.companion-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lamp-head {
+  transform-origin: ___;
+  transition: ___;
+}
+
+.lamp-bulb {
+  opacity: ___;
+  transition: opacity 220ms ease-out;
+}
+
+.lamp-beam {
+  opacity: ___;
+  transition: opacity 220ms ease-out;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> chùm sáng vàng tắt hẳn, bóng dịu nhẹ và khung nút xám biến mất. Mở tab Computed của <code>.lamp-head</code> trong DevTools thấy <code>transform-origin</code> trùng tâm chốt <code>.lamp-joint</code>.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vòng tròn chốt khớp <code>.lamp-joint</code> trong SVG đang ở toạ độ nào, và lúc nghỉ thì chùm sáng nên để độ rõ bằng mấy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tìm tâm hình tròn chốt khớp trong SVG để đặt <code>transform-origin</code> kèm chuyển cảnh ngắn cho <code>transform</code>, giữ bóng đèn dịu và nghĩ xem lúc chưa ai chạm thì đèn có cần rọi không.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>transform-origin: 56px 46px</code> và <code>transition: transform 240ms ease-out</code> trên <code>.lamp-head</code>; <code>opacity: 0.45</code> trên <code>.lamp-bulb</code>; <code>opacity: 0</code> trên <code>.lamp-beam</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.companion-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lamp-head {
+  transform-origin: 56px 46px;
+  transition: transform 240ms ease-out;
+}
+
+.lamp-bulb {
+  opacity: 0.45;
+  transition: opacity 220ms ease-out;
+}
+
+.lamp-beam {
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}</code></pre><p>Ghim tâm xoay vào <code>(56, 46)</code> giữ chao đèn liền mạch với cổ, còn tắt chùm sáng lúc nghỉ tạo khoảng lặng cho bước sau.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>opacity</code> của <code>.lamp-beam</code> lên <code>0.85</code>. Mảng vàng đậm che cổ đèn và kéo mắt xuống góc trang. Xong trả về như cũ.</p>
+
+<h3>Bước 3: Một cử chỉ chào khi ghé qua</h3>
+<p>Thay vì nhảy và xoay liên tục, ta chỉ làm một cử chỉ khi người đọc rê chuột hoặc bấm Tab tới Bấc. Như người bạn chung bàn khẽ ngẩng đầu bật đèn chào khi bạn đi ngang, xong bước này Bấc sẽ đáp lời êm ái.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/buoc-3.webp" width="1120" height="1200" loading="lazy" alt="Trang sau bước 3 khi rê chuột vào Bấc, đầu đèn hơi ngẩng lên quanh chốt cổ cùng vệt sáng ấm mỏng"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Vòng tiêu điểm bàn phím đã có sẵn. Trong CSS, <code>rotate()</code> với góc dương quay theo chiều kim đồng hồ; bạn điền <code>transform</code> trên <code>.lamp-head</code> để chao ngẩng lên một góc nhỏ. Sau đó chỉnh <code>opacity</code> cho <code>.lamp-bulb</code> sáng rõ và <code>.lamp-beam</code> hiện vệt sáng mỏng.</p>
+<pre><code>.companion-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.companion-btn:hover .lamp-head,
+.companion-btn:focus-visible .lamp-head,
+.companion-dock[data-state="greet"] .lamp-head {
+  transform: ___;
+}
+
+.companion-btn:hover .lamp-bulb,
+.companion-btn:focus-visible .lamp-bulb,
+.companion-dock[data-state="greet"] .lamp-bulb {
+  opacity: ___;
+}
+
+.companion-btn:hover .lamp-beam,
+.companion-btn:focus-visible .lamp-beam,
+.companion-dock[data-state="greet"] .lamp-beam {
+  opacity: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> rê chuột hoặc bấm Tab tới Bấc, đầu đèn ngẩng êm quanh chốt cổ không bị hở, bóng sáng rõ và vệt sáng mỏng rọi xuống quanh cổ đèn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Góc âm hay dương quay ngược chiều kim đồng hồ để phần chao bên phải ngẩng lên, và chùm sáng mỏng cỡ nào để vẫn thấy rõ cổ đèn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng <code>rotate</code> với góc âm vừa phải để chao ngẩng lên, cho bóng sáng rõ và giữ chùm sáng mỏng để nhìn xuyên qua thấy cổ đèn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform: rotate(-12deg)</code> cho <code>.lamp-head</code>, <code>opacity: 1</code> cho <code>.lamp-bulb</code> và <code>opacity: 0.28</code> cho <code>.lamp-beam</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.companion-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.companion-btn:hover .lamp-head,
+.companion-btn:focus-visible .lamp-head,
+.companion-dock[data-state="greet"] .lamp-head {
+  transform: rotate(-12deg);
+}
+
+.companion-btn:hover .lamp-bulb,
+.companion-btn:focus-visible .lamp-bulb,
+.companion-dock[data-state="greet"] .lamp-bulb {
+  opacity: 1;
+}
+
+.companion-btn:hover .lamp-beam,
+.companion-btn:focus-visible .lamp-beam,
+.companion-dock[data-state="greet"] .lamp-beam {
+  opacity: 0.28;
+}</code></pre><p>Góc ngẩng 12 độ đủ rõ mà không làm gãy dáng đèn, còn chùm sáng 0,28 giữ cảm giác ấm áp mà vẫn thấy cổ đèn phía sau.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tạm <code>transform-origin</code> ở Bước 2 thành <code>0 -100px</code> rồi rê chuột qua Bấc. Chao đèn văng sang phải, trượt hở khỏi chốt cổ hơn chục điểm ảnh. Xong trả lại toạ độ khớp cổ của Bước 2.</p>
+
+<h3>Bước 4: Trạng thái lui lại khi bạn gõ</h3>
+<p>Theo Bài 8.6, khi người xem gõ hoặc bấm "Tạm nghỉ", script có sẵn đã bật <code>data-state="quiet"</code>. Xong bước này, Bấc sẽ khẽ cúi đầu, khép hai mắt, dịu mờ đi và tôn trọng chế độ giảm chuyển động.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/buoc-4.webp" width="1120" height="1200" loading="lazy" alt="Trang sau bước 4 khi rê chuột qua nút tạm nghỉ, Bấc cúi nhẹ đầu, hai mắt dẹt thành nét nhắm và thân đèn dịu mờ"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Tâm mắt và nhánh giảm chuyển động đã có sẵn. Trên <code>.lamp</code>, bạn chỉnh <code>opacity</code> để thân đèn dịu lại. Trên <code>.lamp-head</code>, bạn dùng <code>transform</code> để đầu cúi nhẹ. Trên <code>.lamp-eye</code>, bạn dùng <code>transform</code> để khép mắt: <code>scaleY</code> ép hình theo chiều dọc, như bóp dẹt một viên đất nặn. Cuối cùng hạ <code>opacity</code> của <code>.lamp-bulb</code> gần như tắt.</p>
+<pre><code>.companion-dock .lamp {
+  transition: opacity 220ms ease-out;
+}
+
+.lamp-eye {
+  transform-origin: 66px 38px;
+  transition: transform 200ms ease-out;
+}
+
+.companion-dock[data-state="quiet"] .lamp,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp {
+  opacity: ___;
+}
+
+.companion-dock[data-state="quiet"] .lamp-head,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-head {
+  transform: ___;
+}
+
+.companion-dock[data-state="quiet"] .lamp-eye,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-eye {
+  transform: ___;
+}
+
+.companion-dock[data-state="quiet"] .lamp-bulb,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-bulb {
+  opacity: ___;
+}
+
+.companion-dock[data-state="quiet"] .lamp-beam,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-beam {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion-dock .lamp,
+  .lamp-head,
+  .lamp-bulb,
+  .lamp-beam,
+  .lamp-eye {
+    transition-duration: 0.01ms;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">Bài 3.1 khoá Nền tảng web</a>:</strong> <code>:has(…)</code> chọn một phần tử khi bên trong nó có thứ khớp điều kiện; ở đây là khay có nút đang được rê chuột.</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm vào ô gõ hoặc rê qua nút "Tạm nghỉ", đầu đèn cúi nhẹ, hai mắt dẹt tại chỗ và thân đèn dịu mờ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Co giãn theo trục nào sẽ biến chấm mắt tròn thành nét mi ngang, và góc dương hay âm làm đầu đèn cúi xuống?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giảm độ rõ toàn thân đèn để lùi vào nền, xoay đầu góc dương nhỏ, co đôi mắt theo trục dọc và hạ bóng xuống thấp hơn lúc nghỉ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>opacity: 0.58</code> cho <code>.lamp</code>, <code>transform: rotate(8deg)</code> cho <code>.lamp-head</code>, <code>transform: scaleY(0.18)</code> cho <code>.lamp-eye</code> và <code>opacity: 0.15</code> cho <code>.lamp-bulb</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.companion-dock .lamp {
+  transition: opacity 220ms ease-out;
+}
+
+.lamp-eye {
+  transform-origin: 66px 38px;
+  transition: transform 200ms ease-out;
+}
+
+.companion-dock[data-state="quiet"] .lamp,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp {
+  opacity: 0.58;
+}
+
+.companion-dock[data-state="quiet"] .lamp-head,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-head {
+  transform: rotate(8deg);
+}
+
+.companion-dock[data-state="quiet"] .lamp-eye,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-eye {
+  transform: scaleY(0.18);
+}
+
+.companion-dock[data-state="quiet"] .lamp-bulb,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-bulb {
+  opacity: 0.15;
+}
+
+.companion-dock[data-state="quiet"] .lamp-beam,
+.companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-beam {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion-dock .lamp,
+  .lamp-head,
+  .lamp-bulb,
+  .lamp-beam,
+  .lamp-eye {
+    transition-duration: 0.01ms;
+  }
+}</code></pre><p>Hai mắt cùng nằm trên <code>y = 38</code> nên ép <code>scaleY(0.18)</code> quanh <code>66px 38px</code> khép mắt tại đúng chỗ cũ mà không bị trôi lên trên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi thử <code>scaleY</code> trên <code>.lamp-eye</code> thành <code>scaleY(1.8)</code> rồi bấm vào ô gõ. Hai mắt kéo dài dọc thành hình bầu dục cao gần gấp đôi bề ngang, trông mở to thay vì khép lại. Xong trả về giá trị bạn vừa chọn.</p>
+
+<h3>Bước 5: Đặt vào trang mà không che chữ</h3>
+<p>Nhân vật dù gọn vẫn gây phiền nếu ghim nổi đè chữ trên điện thoại. Như kê đèn ở mép bàn thay vì đặt lên vở đang mở, ta xếp Bấc vào khay riêng bên phải và đổi sang hàng ngang khi màn hình hẹp.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/buoc-5.webp" width="1120" height="1020" loading="lazy" alt="Trang hoàn chỉnh sau bước 5 với Bấc trong khay nền dịu bên phải đoạn giới thiệu, nút tạm nghỉ cao dễ bấm và hai thẻ dự án thẳng hàng"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Khuôn lưới và màu nền khay đã có sẵn. Trên <code>.hero</code>, bạn đặt <code>gap</code> để tách cột chữ khỏi khay. Trên <code>.companion-dock</code>, đặt <code>width</code> và <code>padding</code> để khay gọn mà thoáng mép. Trên <code>.quiet-btn</code>, đặt <code>min-height</code> để nút dễ bấm. Trong <code>@media (max-width: 720px)</code>, bạn tự điền <code>flex-direction</code> cho <code>.companion-dock</code> để khay chuyển sang hàng ngang.</p>
+<pre><code>.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: ___;
+}
+
+.companion-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: ___;
+  padding: ___;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.companion-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.quiet-btn {
+  min-height: ___;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quiet-btn:hover {
+  border-color: var(--accent);
+}
+
+.quiet-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiet-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .companion-dock {
+    width: 100%;
+    flex-direction: ___;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+
+  .companion-note {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lamp {
+    width: 64px;
+    height: 64px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4 khoá Nền tảng web</a>:</strong> <code>minmax(0, 1fr)</code> cho cột chữ co lại khi màn hình hẹp mà không đẩy khay tràn mép.</p></div>
+<p><strong>Đúng rồi khi:</strong> Bấc ngồi gọn trong khay bên phải không chạm chữ, nút đủ cao để bấm và ở 390px khay xếp thành hàng ngang không tràn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khe giữa chữ và khay nên rộng hơn hay hẹp hơn đệm trong khay, nút cần cao tối thiểu mấy điểm ảnh, và đổi sang hàng ngang thì trục xếp đổi thế nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn khe theo nhịp 8 điểm ảnh tách chữ khỏi khay, đặt bề rộng khay gọn kèm đệm đều, giữ nút đạt chuẩn chạm di động, và đổi hướng xếp trên màn hình hẹp sang hàng ngang.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>gap: 32px</code> trên <code>.hero</code>, <code>width: 184px</code> và <code>padding: 16px</code> trên <code>.companion-dock</code>, <code>min-height: 44px</code> trên <code>.quiet-btn</code>, và <code>flex-direction: row</code> cho <code>.companion-dock</code> trong <code>@media (max-width: 720px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px;
+}
+
+.companion-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 184px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.companion-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.quiet-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quiet-btn:hover {
+  border-color: var(--accent);
+}
+
+.quiet-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.quiet-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .companion-dock {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+
+  .companion-note {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lamp {
+    width: 64px;
+    height: 64px;
+  }
+}</code></pre><p>Khe 32px tách rõ khay khỏi cột chữ, bề rộng 184px giữ khay gọn, còn chiều cao 44px giúp bấm tắt dễ trên điện thoại.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thêm tạm <code>position: fixed; right: 12px; bottom: 12px;</code> vào <code>.companion-dock</code> rồi kéo về 390px. Khay nổi đè lên thẻ dự án và lòi 12px ra ngoài mép trái; cuộn xuống cuối, nó che đáy khung lời nhắn. Xem xong xoá đi.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 12.3 để kéo thử thông số</a></span>
+    <span class="lc-sub">Kéo cỡ đèn, góc chào, tâm xoay và độ mờ rồi xem CSS đổi ngay bên cạnh.</span>
+  </span>
+</div>
+<p>Giờ mình so lại ba câu đoán đầu bài:</p>
+<ol>
+<li>Chân đế rộng 60 còn chao rộng 44 đơn vị khung vẽ, rộng hơn khoảng một phần ba; đèn rộng 88px mỗi cạnh.</li>
+<li>Khi rê chuột, đầu đèn ngẩng 12 độ và chùm sáng ở mức 28% (<code>0,28</code>).</li>
+<li>Khi bấm ô gõ, đầu cúi 8 độ và thân đèn mờ còn 58% (<code>0,58</code>).</li>
+</ol>
+<table>
+<thead><tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td>Cỡ đèn</td><td><code>88px</code> (64px ở 390px)</td><td>Theo mắt mình, cỡ này đủ rõ nét mà riêng hình đèn chiếm dưới một phần trăm màn hình.</td></tr>
+<tr><td>Khớp và chào</td><td>Tâm <code>56px 46px</code>, <code>-12deg</code>, chùm <code>0,28</code></td><td>Xoay đúng chốt cổ không bị lệch và đáp lời vừa đủ ấm.</td></tr>
+<tr><td>Tạm nghỉ</td><td>Cúi <code>8deg</code>, mắt <code>0,18</code>, thân <code>0,58</code></td><td>Nhường sự chú ý khi người đọc gõ chữ hoặc bấm tạm nghỉ.</td></tr>
+<tr><td>Khay và nút</td><td>Khay <code>184px</code>, khe <code>32px</code>, nút <code>44px</code></td><td>Nằm trong dòng trang và dễ chạm trên điện thoại.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Tỉ lệ bề rộng chân đế so với chao đèn: 60 trên 44 đơn vị khung vẽ, gấp 1,36 lần.
+Diện tích nhân vật trên màn hình 1280 nhân 720: bản mẫu 88px chiếm 0,84%, bản xấu 156px chiếm 2,64% (lớn gấp 3,14 lần).
+Độ lệch điểm khớp trên chao khi xoay -12 độ quanh góc trên trái (0, 0): bị dời 15,2 đơn vị khung vẽ, tương đương 11,1px; xoay đúng khớp cổ (56, 46): dời 0px.
+Tương phản mắt trên chao gốm: nền sáng 9,89 lần, nền tối 9,84 lần, đều đạt chuẩn AA.
+Tương phản dòng trạng thái trên nền khay: nền sáng 5,51 lần, nền tối 6,34 lần (bản xấu chỉ đạt 2,49 lần, không đủ chuẩn đọc).</div></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: cho nhân vật nhún nhảy lúc nghỉ.</strong> Hoạt ảnh lặp kéo mắt khỏi dự án; hãy giữ lúc nghỉ đứng yên hoàn toàn.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng <code>position: fixed</code> mà quên kiểm ở 390px.</strong> Trên điện thoại hộp nổi đè lên nội dung; hãy đặt khay trong dòng bố cục.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/xau.html" target="_blank" rel="noopener">phiên bản xấu xau.html</a> và tìm 7 lỗi trong năm phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary><ol>
+<li>Khay dùng <code>position: fixed</code> kèm bóng dày, đè lên khung gửi lời nhắn.</li>
+<li>Đèn phóng tới <code>156px</code>, diện tích lớn hơn ba lần mẫu và lấn át tiêu đề.</li>
+<li>Thân đèn tô xanh lam rực chọi hẳn với nền giấy ấm.</li>
+<li>Chùm sáng vàng bật sẵn ở <code>0,78</code> lúc nghỉ, che cổ đèn.</li>
+<li>Đầu đèn xoay quanh <code>0 0</code> làm chao bật rời khỏi chốt cổ.</li>
+<li>Chú thích in hoa ồn ào, màu xám chỉ đạt tương phản 2,49 lần.</li>
+<li>Nút tạm nghỉ cao <code>24px</code>, mất vòng tiêu điểm và bấm không tắt được.</li>
+</ol></details>
+
+<h3>Tự chấm và so lời giải</h3>
+<p>Dán mã bạn vừa gõ vào mục 3 của <a href="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng tự chấm</a> để đo tám tiêu chí và chồng lên mẫu, rồi mới mở <a href="/tai-lieu/ttg/ttg-12-3-nhan-vat-rieng/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu loi-giai.html</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30 đến 45 phút, tự làm không dùng AI)</strong></p>
+<p>Từ bản vừa dựng, bạn đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt tám tiêu chí. Bạn có thể vẽ lại SVG thành nhân vật khác, miễn giữ nguyên tên các lớp.</p>
+<p>Máy chấm cho bạn khoảng rộng để đổi, các mức cụ thể nằm trong mục dưới.</p>
+<details><summary>Các lớp cần giữ và tám mức máy chấm</summary>
+<p>Giữ nguyên các lớp <code>.hero-copy</code>, <code>.companion-dock</code> (cùng <code>data-state</code>), <code>.lamp</code>, <code>.lamp-head</code>, <code>.lamp-dome</code>, <code>.lamp-stem</code>, <code>.lamp-bulb</code>, <code>.lamp-beam</code>, <code>.lamp-eye</code> và <code>.quiet-btn</code>.</p>
+<ul>
+<li>Hình đèn rộng và cao trong khoảng <code>64px</code> tới <code>108px</code> và gần vuông.</li>
+<li>Chao đèn khác màu đen và khác màu mắt, còn cổ đèn dày từ <code>3px</code>.</li>
+<li>Lúc nghỉ, bóng nằm từ <code>0,20</code> tới <code>0,65</code>, còn chùm sáng tối đa <code>0,05</code>.</li>
+<li>Tâm xoay đầu đèn đặt ngang từ <code>40</code> tới <code>72</code> và dọc từ <code>34</code> tới <code>58</code>.</li>
+<li>Khi chào, đầu ngẩng <code>-22deg</code> tới <code>-5deg</code> kèm <code>:hover</code> và <code>:focus-visible</code>; bóng từ <code>0,80</code> còn chùm <code>0,12</code> tới <code>0,45</code>.</li>
+<li>Lúc tạm nghỉ, đầu cúi <code>3deg</code> tới <code>18deg</code>, mắt co tối đa <code>0,45</code> và thân mờ <code>0,35</code> tới <code>0,78</code>.</li>
+<li>Khay không dùng <code>fixed</code> hay <code>absolute</code>, không đè chữ hay tràn ở <code>390px</code>, và nút cao từ <code>44px</code>.</li>
+<li>Đầu đèn có <code>transition</code> từ <code>50ms</code>, nút đèn có vòng tiêu điểm và bài có <code>prefers-reduced-motion</code>.</li>
+</ul>
+</details>
+<p><strong>Đạt khi:</strong> bản chỉnh gu đạt 8/8 tiêu chí ở hai nền và hai cỡ 390px, 1280px, kèm ba dòng nhật ký thiết kế:</p>
+<ol>
+<li>Mình chọn gì cho tính cách, hình dáng và cử chỉ?</li>
+<li>Vì sao mình chọn hướng đó?</li>
+<li>Mình bỏ chi tiết hay chuyển động nào?</li>
+</ol>
+<p>Ví dụ: (1) Mình đổi Bấc sang màu đất nung, thu còn 76px và giảm góc chào còn -10 độ. Chùm sáng hạ về 0,24, còn độ mờ tạm nghỉ giữ 0,50. (2) Trang mình nhiều ghi chú kỹ thuật nên đèn nhỏ sẽ đỡ tranh mắt. (3) Mình bỏ ý định tự chớp mắt mỗi năm giây vì đọc thử thấy phân tâm.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Nhân vật này bạn tự làm phần nào, và làm sao để nó không gây rối?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Hình SVG có sẵn trong tệp bắt đầu; mình tự chọn cỡ, màu, tâm xoay và ba trạng thái từ ba nét điềm tĩnh, gọn gàng, ấm áp, vì theo mắt mình mẫu sẵn hay lệch tông chữ. Đèn đứng yên lúc nghỉ, ngẩng 12 độ khi rê chuột hoặc Tab, và khép mắt khi bạn gõ. Mình bỏ hoạt ảnh lặp, đặt khay trong cột riêng và riêng hình đèn chiếm dưới một phần trăm màn hình."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "The SVG came from the starter file; I chose the size, palette, pivot, and three states from three calm traits. It stays still at rest, nods 12 degrees on hover or focus, and dims when you type. I cut idle loops, docked it in flow, and kept the lamp itself under one percent of a desktop screen."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">silhouette</span><span class="v">Hình bóng nhận diện giúp mắt nhận ra nhân vật ngay khi tô phẳng một màu.</span></div>
+  <div class="kv"><span class="k">transform-origin</span><span class="v">Chốt cố định mà phần tử xoay hoặc co giãn quanh đó.</span></div>
+  <div class="kv"><span class="k">idle state</span><span class="v">Dáng đứng yên mặc định của nhân vật khi chưa có tương tác.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Truy vấn CSS giảm chuyển động theo thiết lập của người dùng.</span></div>
+  <div class="kv"><span class="k">companion dock</span><span class="v">Khay riêng trong dòng bố cục để nhân vật không bao giờ che chữ.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đi từ tính cách tới hình dáng riêng bằng hình khối gọn thay vì chép linh vật sẵn.</li>
+  <li>Giữ lúc nghỉ đứng yên, ghim đúng khớp cổ cho một cử chỉ chào và có trạng thái lui lại khi người xem gõ.</li>
+  <li>Đặt nhân vật trong dòng bố cục thay vì <code>position: fixed</code> để không che chữ ở 390px.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: transform-origin (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về tâm xoay và tâm co giãn trong CSS và SVG.</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Target Size Minimum (w3.org)</span><span class="lc-sub">Chuẩn tiếp cận về kích thước vùng bấm tối thiểu cho nút điều khiển.</span></span>
+</a>

@@ -1,0 +1,517 @@
+<span class="eyebrow">Chapter 11 · Lesson 11.4</span>
+<h2>Taking and giving feedback</h2>
+<p class="lead">By the end of this lesson you will have a feedback page you typed yourself: a box of questions at the top, four numbered pins on a mockup, and a column of notes split into three parts. You will also know how to ask for feedback you can use, and how to choose what to fix before you open your code.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-11-4-gop-y/mau.html" target="_blank" rel="noopener">the model page</a> on a wide screen and look at it for two minutes. Keep DevTools closed. Guess these three answers and write them down. We will compare them at the end.</p>
+<ol>
+  <li>How many times wider is the mockup column than the notes column, and how many pixels sit between them?</li>
+  <li>Roughly how many pixels across is each round pin?</li>
+  <li>Inside a note card, how many pixels wide is the label column on the left, and how far is the text from the card edge?</li>
+</ol>
+
+<h3>Breaking the model into five layers</h3>
+<p>When we show classmates our work, we often ask, “Does this look good?” That question mostly brings back polite praise or personal taste. The model page leads people through five layers instead.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Brief</span><span class="lz-t">A goal and clear questions</span><span class="lz-d">This box says who the page is for, what you want feedback on, and what will not change this round.</span></div>
+  <div class="lz-layer"><span class="lz-k">Two columns</span><span class="lz-t">The picture sits next to the words</span><span class="lz-d">People can compare the mockup with the notes without scrolling up and down.</span></div>
+  <div class="lz-layer"><span class="lz-k">Pins</span><span class="lz-t">Point at the exact spot</span><span class="lz-d">Each number sits on the detail being discussed, so nobody has to say “that thing near the top.”</span></div>
+  <div class="lz-layer"><span class="lz-k">Three rows</span><span class="lz-t">Separate opinion from problem</span><span class="lz-d">Every card answers three questions: what I see, what it affects, what to try.</span></div>
+  <div class="lz-layer"><span class="lz-k">Triage</span><span class="lz-t">Write it down, choose, then fix</span><span class="lz-d">A tag in the corner shows what to fix now, what can wait, and what stays.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-11-4-gop-y/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it to your computer. It already has the HTML, four made-up notes, an SVG mockup of a reading app home page, light and dark color variables, and the position of each pin. The sample text is in Vietnamese. Type your CSS under the line <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: The brief and the two-column layout</h3>
+<p>In the starter file the questions float on the background, and the notes sit far below the mockup, so you have to scroll to compare them. This step puts the questions in a light box and places the picture next to the words. Think of a form at the doctor’s office: the top says where it hurts, and the X-ray is clipped right beside the notes.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-1.webp" width="1120" height="660" loading="lazy" alt="The feedback page with a light goal box at the top, the mockup on the left, and a list of notes on the right"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.brief-bar</code>, <code>padding</code> keeps the text off the edge and <code>border-radius</code> rounds the box. On <code>.workspace</code>, <code>grid-template-columns</code> splits the width and <code>gap</code> opens space between the columns.</p>
+<pre><code>.brief-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: ___;
+  padding: ___;
+  margin-bottom: 24px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: ___;
+  gap: ___;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .brief-bar,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the questions sit inside one light box, the mockup stands next to the notes, and the columns stack when you narrow the window.</p>
+<details><summary>Hint 1: a question back</summary><p>The text in the mockup is already small. Should both columns get the same width?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Give the mockup column slightly more width than the notes, and make the side padding of the box larger than the top padding. Pick the other values from the spacing scale in Lesson 1.2.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.brief-bar</code>, fill in <code>border-radius: 12px</code> and <code>padding: 20px 24px</code>. On <code>.workspace</code>, fill in <code>grid-template-columns: 1.15fr 1fr</code> and <code>gap: 24px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>  .brief-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .brief-bar,
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre>
+<p>The brief comes first so everyone reads the goal before they comment. The mockup column is a little wider, so the small text in the picture stays readable.</p></details>
+<p><strong>Now break it on purpose:</strong> change the columns of <code>.workspace</code> to <code>1fr 2fr</code>. The mockup shrinks until its text is hard to read, while the notes stretch out. Change it back when you are done.</p>
+
+<h3>Step 2: Pins in the right spot on the mockup</h3>
+<p>The numbers 1, 2, 3, and 4 are plain links under the picture. This step moves them onto the four spots we want to discuss. It works like pinning a wall map: you measure from the edge of the map, and the center of the pin has to land on the dot.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-2.webp" width="1120" height="660" loading="lazy" alt="Four round markers numbered 1 to 4 sit on the mockup, each on a detail that has a note"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.canvas-stage</code>, <code>position</code> makes the picture the starting point for coordinates, and <code>border-radius</code> repeats the corner of the brief. On <code>.pin</code>, <code>position</code> lets the pin use its coordinates and <code>transform</code> pulls its center onto the spot. <code>width</code> and <code>height</code> set its size. You can review <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a> first.</p>
+<pre><code>.canvas-stage {
+  position: ___;
+  border: 1px solid var(--line);
+  border-radius: ___;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.pin {
+  position: ___;
+  width: ___;
+  height: ___;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: ___;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 2px var(--surface), 0 2px 6px rgba(0, 0, 0, 0.22);
+}</code></pre>
+<p><strong>You got it when:</strong> the row of numbers under the picture is gone, and four round pins sit on the top bar, the button group, the quote card, and the row of book cards.</p>
+<details><summary>Hint 1: a question back</summary><p>When you give a box a percentage position, does the browser place its top-left corner on that point, or its center?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The picture needs the kind of position that keeps its children inside it. The pin needs the kind that lifts it out of the text flow. Make it big enough to read the number without hiding the design. Then ask how much of its own size it should move back, in both directions.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.canvas-stage</code>, fill in <code>position: relative</code> and <code>border-radius: 12px</code>. On <code>.pin</code>, fill in <code>position: absolute</code>, <code>width: 30px</code>, <code>height: 30px</code>, and <code>transform: translate(-50%, -50%)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>  .canvas-stage {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .pin {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 0 2px var(--surface), 0 2px 6px rgba(0, 0, 0, 0.22);
+  }</code></pre>
+<p>The positions are percentages, so the pins stay on target when the picture grows or shrinks. The light ring separates each pin from the green buttons under it.</p></details>
+<p><strong>Now break it on purpose:</strong> delete the <code>transform</code> line on <code>.pin</code>. All four pins slide 15px right and 15px down, half their width, so pin 1 no longer sits fully on the top bar. Put the line back when you are done.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: asking “does it look good?” and then fixing everything people say.</strong> You can spot it when notes contradict each other: one person wants white, another wants dark. Write the goal and clear questions first, and allow yourself to keep things that are only a matter of taste.</p></div>
+
+<h3>Step 3: Split each note into three rows</h3>
+<p>The notes are still one long strip of text, so it is hard to tell what someone saw from what it causes. This step turns each note into a card with three rows: what I see, what it affects, what to try. It is like a repair form at a garage. The mechanic does not write “the car feels weird.” They write the symptom, the result, and the fix.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-3.webp" width="1120" height="820" loading="lazy" alt="The notes are now separate cards, each with three rows lined up along a label column on the left"></p>
+<p><strong>Try it first</strong> for about 10 minutes. On <code>.note-card</code>, <code>padding</code> keeps the text off the edge, and <code>border-radius</code> matches the two boxes you already built. On <code>.triad-row</code>, <code>grid-template-columns</code> makes a fixed label column and <code>border-top</code> draws a line between rows. Last, <code>margin</code> on <code>dd</code> removes the indent that browsers add.</p>
+<pre><code>.notes-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: ___;
+  padding: ___;
+}
+
+.triad {
+  margin: 12px 0 0;
+}
+
+.triad-row {
+  display: grid;
+  grid-template-columns: ___;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: ___;
+}
+
+.triad-row:last-child {
+  padding-bottom: 0;
+}
+
+.triad-row dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.triad-row dd {
+  margin: ___;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .triad-row {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a>:</strong> <code>minmax(0, 1fr)</code> lets the text column take the remaining space and still shrink on a narrow screen.</p></div>
+<p><strong>You got it when:</strong> the four notes are four cards, the three labels line up on the left, and the text is no longer indented.</p>
+<details><summary>Hint 1: a question back</summary><p>Which of the three labels is the longest? What happens to it if the label column is too narrow?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The label column only needs to fit the longest label on one line. The text gets the rest. Card padding is slightly smaller than the padding of the brief. The line uses the line color from the variables. The indent goes away completely.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.note-card</code>, fill in <code>border-radius: 12px</code> and <code>padding: 16px 18px</code>. On <code>.triad-row</code>, fill in <code>grid-template-columns: 108px minmax(0, 1fr)</code> and <code>border-top: 1px solid var(--line)</code>. On <code>.triad-row dd</code>, fill in <code>margin: 0</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>  .notes-panel {
+    display: grid;
+    gap: 14px;
+  }
+
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .triad {
+    margin: 12px 0 0;
+  }
+
+  .triad-row {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .triad-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .triad-row dt {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .triad-row dd {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 520px) {
+    .triad-row {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre>
+<p>Once people have to fill in the second row, a vague complaint shows that it has no reason behind it yet.</p></details>
+<p><strong>Now break it on purpose:</strong> change the columns of <code>.triad-row</code> to <code>1fr 1fr</code>. A short label now takes half the card, so the text on the right wraps onto more lines and the column gets longer. Change it back when you are done.</p>
+
+<h3>Step 4: Sort the notes before you fix anything</h3>
+<p>After hearing four notes, it is tempting to fix all four, even the ones that are only taste. This step turns the three decisions (fix, later, keep) into colored tags in the corner of each card. Picture three mail trays: one for today, one for next week, and one for letters you answered with a “no” and a reason.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-4.webp" width="1120" height="920" loading="lazy" alt="Each card has a pill-shaped tag on its right edge in one of three color tones, and card 3 has a quieter background"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.decision</code>, <code>margin-left</code> pushes the tag to the right and <code>border-radius</code> turns it into a pill. The “fix” tag needs a soft <code>background</code>, and the “keep” card needs a <code>background</code> that steps back a little.</p>
+<pre><code>.note-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.decision {
+  margin-left: ___;
+  padding: 4px 10px;
+  border-radius: ___;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-quyet-dinh="sua"] .decision {
+  background: ___;
+  color: var(--accent);
+}
+
+[data-quyet-dinh="sau"] .decision {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+[data-quyet-dinh="giu"] {
+  background: ___;
+}
+
+[data-quyet-dinh="giu"] .decision {
+  background: var(--neutral-soft);
+  color: var(--neutral-tag);
+}
+
+[data-quyet-dinh="giu"] .note-num {
+  background: var(--neutral-tag);
+  color: var(--surface);
+}</code></pre>
+<p><strong>You got it when:</strong> the tags sit on the right edge in three color tones, and card 3 has a quieter background while its text stays clear.</p>
+<details><summary>Hint 1: a question back</summary><p>In a flex row, which value makes the left margin take up all the leftover space?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Remember how you pushed a button to the right in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>. A pill needs a radius much larger than its height. Both backgrounds already exist as variables: one is the soft version of the accent color, the other is a quieter surface.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.decision</code>, fill in <code>margin-left: auto</code> and <code>border-radius: 999px</code>. Use <code>background: var(--accent-soft)</code> for the fix tag and <code>background: var(--surface-soft)</code> for the keep card.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>  .note-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .decision {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  [data-quyet-dinh="sua"] .decision {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  [data-quyet-dinh="sau"] .decision {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  [data-quyet-dinh="giu"] {
+    background: var(--surface-soft);
+  }
+
+  [data-quyet-dinh="giu"] .decision {
+    background: var(--neutral-soft);
+    color: var(--neutral-tag);
+  }
+
+  [data-quyet-dinh="giu"] .note-num {
+    background: var(--neutral-tag);
+    color: var(--surface);
+  }</code></pre>
+<p>The keep card changes its background instead of fading out, because you will want to read the reason again later.</p></details>
+<p><strong>Now break it on purpose:</strong> replace the <code>background</code> of the keep card with <code>opacity: 0.35</code>. All of card 3 fades, and its reason becomes hard to read. Change it back when you are done.</p>
+
+<h3>Step 5: Connect each pin to its card</h3>
+<p>People still have to match numbers between the picture and the notes. After this step, hovering a pin lights up the card with the same number, and clicking a pin jumps to that card. It is like putting one finger on a printout while your other hand highlights the matching note in the margin.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-5.webp" width="1120" height="920" loading="lazy" alt="Pin 1 is being hovered, so it is larger with a soft ring, and card 1 on the right has an accent-colored border"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On hover, <code>transform</code> makes the pin slightly larger without moving it. For people who use the Tab key, <code>outline</code> draws a focus ring. On the card, <code>scroll-margin-top</code> leaves room above it after the jump, and <code>border-color</code> lights up the edge.</p>
+<pre><code>.pin {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.pin:hover,
+.pin:focus-visible {
+  transform: ___;
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 4px 10px rgba(0, 0, 0, 0.24);
+}
+
+.pin:focus-visible {
+  outline: ___;
+  outline-offset: 3px;
+}
+
+.note-card {
+  scroll-margin-top: ___;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.note-card:target,
+.workspace:has(.pin-1:hover) #gop-y-1,
+.workspace:has(.pin-2:hover) #gop-y-2,
+.workspace:has(.pin-3:hover) #gop-y-3,
+.workspace:has(.pin-4:hover) #gop-y-4 {
+  border-color: ___;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin,
+  .note-card {
+    transition: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, review selectors in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">Web Foundations 3.1</a>:</strong> <code>:target</code> matches the element whose <code>id</code> comes after the <code>#</code> in the address bar. <code>:has()</code> lets the parent know which pin inside it is being hovered.</p></div>
+<p><strong>You got it when:</strong> hovering pin 1 makes it grow in place and lights up card 1. Pressing Tab shows a clear ring on each pin. Clicking pin 4 jumps to card 4.</p>
+<details><summary>Hint 1: a question back</summary><p>If you write a new <code>transform</code> for the hover state, does the line from Step 2 still apply?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep the part that centers the pin, then add a small scale-up in the same line. The focus ring and the card border both use the accent color. The space above the card only has to keep it off the edge of the window.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform: translate(-50%, -50%) scale(1.15)</code>, <code>outline: 3px solid var(--accent)</code>, <code>scroll-margin-top: 20px</code>, and <code>border-color: var(--accent)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>  .pin {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .pin:hover,
+  .pin:focus-visible {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px var(--accent-soft), 0 4px 10px rgba(0, 0, 0, 0.24);
+  }
+
+  .pin:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .note-card {
+    scroll-margin-top: 20px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .note-card:target,
+  .workspace:has(.pin-1:hover) #gop-y-1,
+  .workspace:has(.pin-2:hover) #gop-y-2,
+  .workspace:has(.pin-3:hover) #gop-y-3,
+  .workspace:has(.pin-4:hover) #gop-y-4 {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin,
+    .note-card {
+      transition: none;
+    }
+  }</code></pre>
+<p>A link such as <code>#gop-y-1</code> plus <code>:target</code> works with a mouse and a keyboard, with no JavaScript. The last block turns off motion for people who asked for less of it.</p></details>
+<p><strong>Now break it on purpose:</strong> leave only <code>scale(1.15)</code> on hover. The pin no longer grows in place. It jumps 15px toward the bottom right. Change it back when you are done.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: a later <code>transform</code> replaces the earlier one.</strong> You can spot it when an element jumps somewhere else on hover. Write all the functions again in one line, or use the separate <code>scale</code> property.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Open the interactive page for this lesson</span>
+    <span class="lc-sub">Drag the column ratio, pin size, label column, and card padding and watch the page change.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-4-gop-y.html?lang=en" target="_blank" rel="noopener">Open the page</a>
+</div>
+<p>Now check your three guesses. The mockup column is <strong>1.15 times</strong> as wide as the notes, with a <strong>24px</strong> gap. Each pin is <strong>30px</strong> across. The label column is <strong>108px</strong> wide, and the card padding is <strong>16px</strong> top and bottom and 18px on the sides.</p>
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td>Two columns</td><td><code>1.15fr 1fr</code>, 24px gap</td><td>The small text in the mockup stays readable.</td></tr>
+    <tr><td>Pin</td><td>30px, moved back by half</td><td>Big enough to read, and its center lands on the spot.</td></tr>
+    <tr><td>Label column</td><td>108px</td><td>It fits the longest label on one line.</td></tr>
+    <tr><td>Note card</td><td>16px and 18px padding, 12px corners</td><td>The corners match the brief and the picture.</td></tr>
+    <tr><td>Keep card</td><td>A new background, no fading</td><td>The text still has a contrast of 13.95:1.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Light theme, body ink on card: 16.47:1 (meets AAA)
+Light theme, muted label on card: 6.71:1 (meets AA)
+Light theme, ink on kept-note surface: 13.95:1 (stays readable without lowering opacity)
+Light theme, fix / later / keep badges: 6.90:1 / 6.93:1 / 7.14:1 (all meet AA)
+Dark theme, muted label on card: 7.31:1; fix badge: 7.05:1 (both meet AA)
+Ugly version, merged gray note on white: 2.57:1 (below the 4.5:1 AA floor)
+A 30 px pin without centering shifts 15 px per axis, or 21.2 px diagonally
+Model triage counts: 4 notes total with 2 to fix (50%), 1 for next round (25%), and 1 kept (25%)</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-11-4-gop-y/xau.html" target="_blank" rel="noopener">the ugly version</a> and find seven mistakes in five minutes. Some are about layout, and some are about how the question is asked.</p>
+<details>
+  <summary>Open after you have looked: the seven mistakes</summary>
+<ol>
+  <li>The brief only asks “does it look good?” and its purple gradient is louder than the mockup.</li>
+  <li>The columns are split 1 to 2.2 with a 4px gap, so the mockup is squeezed.</li>
+  <li>The pins are not centered, so they slide off their spots, and an 18px square is too cramped.</li>
+  <li>Card 1 has only 6px of padding, so the text touches the edge, plus a heavy black shadow.</li>
+  <li>Card 2 is one paragraph with no rows, and its gray text has a contrast of only 2.57:1.</li>
+  <li>Every tag is red, and the keep card fades to an opacity of 0.42, so it is hard to read.</li>
+  <li>The total says 4 notes, but the groups add up to 5.</li>
+</ol>
+</details>
+
+<h3>Check your work and overlay it</h3>
+<p>Open part 3 of <a href="/tai-lieu/ttg/ttg-11-4-gop-y.html?lang=en" target="_blank" rel="noopener">the interactive page</a>, paste your whole file, and run the check. It measures eight things and tells you where to fix each one. Drag the opacity slider to lay your page over the model. Only then open <a href="/tai-lieu/ttg/ttg-11-4-gop-y/loi-giai.html" target="_blank" rel="noopener">the solution file</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main exercise (30–45 minutes, no AI)</strong></p>
+  <p>Replace the mockup with your own home page from Lesson 2.5, rewrite the three questions, and show it to at least two people. Change at least three decisions based on your five rules from Lesson 11.2, and still pass 8 out of 8:</p>
+<ul>
+  <li><strong>Keep:</strong> every class name in the starter file and the three values of <code>data-quyet-dinh</code>. Each pin’s <code>href</code> must point to the <code>id</code> of its card.</li>
+  <li><strong>Ranges that pass:</strong> a mockup column 0.95 to 1.45 times as wide as the notes, with a 16–36px gap. Pins of 26–38px. Padding of 14–32px in the brief and the cards, with 6–20px corners. A label column of 84–140px.</li>
+  <li><strong>Free to change:</strong> the colors, the fonts, and every note. For example, 34px pins, a 32px gap, and 8px corners still pass.</li>
+</ul>
+  <p><strong>Done when:</strong> the page passes 8 out of 8, does not scroll sideways at 390px, and has at least one note you decided to keep, with a reason tied to the goal.</p>
+</div>
+<p>Then write three lines in your <strong>design journal</strong>, for example:</p>
+<ol>
+  <li><strong>What I chose:</strong> “I will fix two notes: fewer links in the top bar, and darker intro text.”</li>
+  <li><strong>Why:</strong> “The goal is for new visitors to see the trial button right away, and these two things pull the eye somewhere else.”</li>
+  <li><strong>What I dropped:</strong> “I am not changing the cream background to white. That is a matter of taste, and it does not block the goal.”</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> “What do you do when you get feedback you disagree with?”</p>
+<p><strong>A 30-second answer:</strong> “I don’t argue right away. I ask what they are looking at and what it stops the user from doing. Then I write everything down and sort it into three groups: fix now, next round, or keep, with a reason. Once a classmate told me to change a cream background to white. To my eye the warm color suited an evening reading page better, so I kept it and wrote down why. It is a little slower than fixing things on the spot, but I spend less time going back and forth.”</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design critique</span><span class="v">a session where people review work against a stated goal, not their taste.</span></div>
+  <div class="kv"><span class="k">triage</span><span class="v">sorting notes into fix now, later, or keep.</span></div>
+  <div class="kv"><span class="k">anchor pin</span><span class="v">a numbered marker that points to the exact spot being discussed.</span></div>
+  <div class="kv"><span class="k">scope</span><span class="v">what will change in this round and what will not.</span></div>
+  <div class="kv"><span class="k"><code>:target</code></span><span class="v">a CSS selector for the element that a <code>#</code> link just jumped to.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Don’t ask “does it look good?” State a goal and two or three clear questions.</li>
+  <li>Split feedback into what I see, what it affects, and what to try, so real problems stand apart from taste.</li>
+  <li>Write it down and sort it before you open your code. Lesson 11.5 covers fixing things round by round.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:target" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: :target</span><span class="lc-sub">developer.mozilla.org · Styling the element a link points to</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/articles/design-critiques/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group: Design Critiques</span><span class="lc-sub">nngroup.com · Running a critique around a goal</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI for Developers: Interactive prototypes</span><span class="lc-sub">Sharing an early version to get feedback</span></span>
+</a>

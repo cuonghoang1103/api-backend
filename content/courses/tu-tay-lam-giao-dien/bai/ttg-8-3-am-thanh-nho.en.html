@@ -1,0 +1,520 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.3</span>
+<h2>Small sounds, with an off switch</h2>
+<p class="lead">By the end of this lesson, you will build a daily checklist beside Kibi with subtle cues on check-off and save, plus an honest off switch that remembers your choice.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading further, open the <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/mau.html" target="_blank" rel="noopener">model page</a>, check a few tasks, click Save, and flip the top-right toggle. Write down estimates for these three questions to compare at the end.</p>
+<ol>
+  <li>How many external MP3 or WAV files does the model download, and roughly how many kilobytes is all the JavaScript you add?</li>
+  <li>On the 0 to 1 amplitude scale, where is the hard volume ceiling set, and where does the default tap volume sit below it?</li>
+  <li>Roughly how many milliseconds does each tap take to rise from silence to peak volume, and what contrast ratio does the active toggle reach on the light theme?</li>
+</ol>
+
+<h3>Taking the model apart into layers</h3>
+<p>This checklist card is built from five focused layers.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Gesture unlock gate</span><span class="lz-d">The audio engine waits quietly and wakes only after the user clicks the page.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Quiet cue layer</span><span class="lz-d">Every sound cue stays brief, gentle, and ends cleanly without speaker clicks.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Honest off switch</span><span class="lz-d">A visible top-right toggle shows its state clearly and silences every cue when muted.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Action-specific cues</span><span class="lz-d">Each action gets a distinct character paired with a calm glow on Kibi's antenna.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5</span><span class="lz-t">Memory and cleanup</span><span class="lz-d">The page remembers the mute choice across reloads and pauses audio when the tab hides.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it locally. HTML, Kibi, and color tokens are ready; paste every step's CSS before <code>&lt;/style&gt;</code> and append JavaScript below <code>/* Your JavaScript starts here */</code>.</p>
+
+<h3>Step 1: Wake the audio engine only after the first click</h3>
+<p>When this step is done, the status strip below the tasks switches from the unlinked message to ready while the audio engine stays idle so browsers do not block autoplay. Think of a motion-sensor faucet in a café: the pipe is connected, yet water flows only when your hand reaches out. In Web Audio, that pipe is an <code>AudioContext</code>, created lazily (only when first needed) on click.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-1.webp" width="820" height="640" loading="lazy" alt="Checklist card after Step 1 showing the warm feedback strip switched to the ready status message"></p>
+<p><strong>Try it first</strong> for about 6 minutes, pasting below <code>/* Your JavaScript starts here */</code>. Start <code>audioCtx</code> empty, write <code>ensureAudio()</code> using <code>window.AudioContext || window.webkitAudioContext</code> to create it lazily, and wake it if <code>audioCtx.state</code> is paused. Finish by calling <code>setStripMode('ready', 'Sẵn sàng khi bạn chạm')</code>.</p>
+<pre><code>    let audioCtx = ___;
+
+    function ensureAudio() {
+      if (audioCtx.state === ___) {
+        audioCtx.___();
+      }
+      return audioCtx;
+    }</code></pre>
+<p><strong>You got it when:</strong> the strip updates to the ready label and typing <code>audioCtx</code> in Console on load still prints <code>null</code>. Click the page, run <code>ensureAudio(); audioCtx.suspend()</code>, then run <code>ensureAudio()</code>; afterward <code>audioCtx.state</code> must be <code>'running'</code>.</p>
+<details><summary>Hint 1: a question back</summary><p>What empty value should hold an uncreated object on load, and what state name reports a paused audio context?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use JavaScript's explicit value for no object yet, then recall the paused state and wake-up method pair on a Web Audio context.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three blanks are <code>null</code>, <code>'suspended'</code>, and <code>resume</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>    /* Step 1: Lazy-create AudioContext only after a user gesture */
+    let audioCtx = null;
+
+    function ensureAudio() {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    setStripMode('ready', 'Sẵn sàng khi bạn chạm');</code></pre>
+<p>Lazy creation avoids autoplay warnings on load and keeps one shared context for the whole tab.</p></details>
+<p><strong>Now break it on purpose:</strong> call <code>ensureAudio()</code> at the bottom of your script and reload. Console logs an autoplay warning and the context stays paused. Remove that call afterward.</p>
+
+<h3>Step 2: Synthesize a quiet, short tone with a smooth fade-out</h3>
+<p>When this step is done, the flat line inside the strip becomes a tapering green curve, and calling the helper in Console plays a quiet tap. Tap a ceramic mug and the ring rises quickly, then fades cleanly to silence; that volume shape over time is the envelope, controlled by a <code>GainNode</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-2.webp" width="820" height="640" loading="lazy" alt="Checklist card after Step 2 showing a smooth green tapering envelope curve inside the feedback strip"></p>
+<p><strong>Try it first</strong> for about 10 minutes, pasting below Step 1. Inside <code>playTone</code>, fetch <code>ctx = ensureAudio()</code>, compute <code>start = ctx.currentTime + delay</code>, and set a low cap in <code>MAX_GAIN</code>. Then raise <code>gain.gain</code> briefly, schedule a curved fade-out, stop cleanly at <code>osc.stop</code>, and call <code>renderEnvelope</code> to draw the curve.</p>
+<pre><code>    const MAX_GAIN = ___;
+
+    function playTone(freq, duration = 0.09, volume = MAX_GAIN * 0.75, delay = 0) {
+      const level = Math.min(volume, MAX_GAIN);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(level, start + ___);
+      gain.gain.___(0.001, start + duration);
+      osc.stop(start + ___ + 0.01);
+    }</code></pre>
+<div class="callout"><p><strong>Borrowed for now:</strong> The oscillator <code>osc = ctx.createOscillator()</code> supplies the pitch source; set <code>osc.type = 'sine'</code>, assign <code>osc.frequency.setValueAtTime(freq, start)</code>, route <code>osc</code> through <code>gain</code> to <code>ctx.destination</code>, and call <code>osc.start(start)</code>. Focus this step solely on shaping the <code>GainNode</code> envelope.</p></div>
+<p><strong>You got it when:</strong> the flat line turns into a tapering green curve, and clicking the page then calling <code>playTone(520)</code> in Console plays a clean tap.</p>
+<details><summary>Hint 1: a question back</summary><p>Does a real chime fade in a straight line or drop quickly then taper, and why does it need a brief rise before hitting peak volume?</p></details>
+<details><summary>Hint 2: a direction</summary><p>An interface tap needs a very low cap and a brief click-free rise. Think of the Web Audio gain ramp that drops quickly then tapers toward zero, and stop right after the note's length.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>0.08</code>, <code>0.008</code>, <code>exponentialRampToValueAtTime</code>, and <code>duration</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>    /* Step 2: Synthesize a short, quiet tone with an exponential fade-out */
+    const MAX_GAIN = 0.08;
+
+    function playTone(freq, duration = 0.09, volume = MAX_GAIN * 0.75, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const level = Math.min(volume, MAX_GAIN);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(level, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.01);
+      renderEnvelope(duration, level);
+    }
+
+    renderEnvelope(0.09, MAX_GAIN * 0.75);</code></pre>
+<p>An 8 ms attack and exponential decay to 0.001 prevent speaker clicks, while <code>Math.min</code> enforces the ceiling.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: ramping exponentially down to exact zero.</strong> Passing 0 to <code>exponentialRampToValueAtTime</code> throws a RangeError before <code>osc.start</code> runs, so no sound plays at all. Always ramp to <code>0.001</code> before stopping.</p></div>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>osc.type</code> to <code>'square'</code> and remove the fade-out line, then run <code>playTone(520, 0.25)</code>. You hear a harsh buzz ending in a sharp pop. Restore both lines afterward.</p>
+
+<h3>Step 3: Build a clear off switch before wiring the cues</h3>
+<p>When this step is done, the top-right button turns into an emerald pill labeled on, and clicking it switches to a muted neutral pill with a cross icon. It works like a desk lamp switch beside your hand: one glance shows whether it is on or off. The <code>aria-pressed</code> attribute shares that state with keyboard and screen-reader users.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-3.webp" width="820" height="640" loading="lazy" alt="Checklist card after Step 3 with an emerald pill sound switch in the top right showing the active label and speaker waves"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Append CSS before <code>&lt;/style&gt;</code>: style <code>.sound-btn</code> as a pill with a comfortable <code>min-height</code>, use <code>[aria-pressed="true"]</code> for the active tint and to hide <code>.wave-off</code>, and hide <code>.wave-on</code> when <code>false</code>.</p>
+<pre><code>  .sound-btn {
+    min-height: ___;
+  }
+
+  .sound-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.3:</strong> <code>:focus-visible</code> shows a focus ring only for keyboard users. Smooth color shifts with <code>transition</code> are covered in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations Lesson 12.2</a>.</p></div>
+<p>Append JavaScript below Step 2. Inside <code>syncToggleUI</code>, pass <code>soundEnabled</code> as a string to <code>aria-pressed</code> and update <code>toggleLabel</code> plus <code>card.dataset.sound</code>; on click, flip the flag, call <code>syncToggleUI</code>, and play a tap only when turning back on.</p>
+<pre><code>    let soundEnabled = true;
+
+    function syncToggleUI() {
+      toggleBtn.setAttribute('aria-pressed', ___);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      soundEnabled = ___;
+      if (___) playTone(580, 0.08);
+    });</code></pre>
+<p><strong>You got it when:</strong> the top-right pill turns emerald showing only the speaker waves, measures at least 44 px tall in DevTools, and switches silently to the muted state on click.</p>
+<details><summary>Hint 1: a question back</summary><p>Why should an HTML attribute receive a string rather than a raw boolean, and should clicking mute play a sound?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Recall the minimum thumb tap height on touch screens. In JavaScript, convert the flag to a string for the attribute, flip it on click, and play the tap only when sound just turned on.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In CSS, set <code>min-height</code> to <code>44px</code>. In JavaScript, use <code>String(soundEnabled)</code>, <code>!soundEnabled</code>, and <code>soundEnabled</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>  /* Step 3: Accessible sound toggle with clear active and muted states */
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--stage);
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .sound-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .sound-btn[aria-pressed="true"] .wave-off {
+    display: none;
+  }
+
+  .sound-btn[aria-pressed="false"] .wave-on {
+    display: none;
+  }
+
+  .sound-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }</code></pre>
+<pre><code>    /* Step 3: Accessible sound toggle with aria-pressed and clear label */
+    let soundEnabled = true;
+
+    function syncToggleUI() {
+      toggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+      toggleLabel.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      card.dataset.sound = soundEnabled ? 'on' : 'off';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      syncToggleUI();
+      if (soundEnabled) {
+        playTone(580, 0.08);
+      }
+    });
+
+    syncToggleUI();</code></pre>
+<p>Styling straight from <code>[aria-pressed]</code> keeps visual state and screen-reader announcements in sync.</p></details>
+<p><strong>Now break it on purpose:</strong> hardcode <code>aria-pressed</code> to <code>'true'</code> inside <code>syncToggleUI</code> and click the switch. The label changes to off, yet the emerald tint and speaker icon never change. Restore it afterward.</p>
+
+<h3>Step 4: Give each action its own cue and a calm pulse on Kibi</h3>
+<p>When this step is done, the three cue chips turn into clean pills and Kibi's frame glows amber with an enlarged antenna whenever feedback fires. Like a friend's knock at the door, two light rising notes tell a different story from one quiet lower tap. Even when muted, Kibi still pulses so no one loses confirmation.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-4.webp" width="820" height="640" loading="lazy" alt="Checklist card after Step 4 showing three styled cue pills with the first highlighted and Kibi's frame glowing amber with an enlarged antenna"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Append CSS before <code>&lt;/style&gt;</code>: style the three <code>.cue-chip</code> buttons with comfortable height and an <code>.is-active</code> state, then fill Kibi's active <code>border-color</code> and subtle upward <code>transform</code>.</p>
+<pre><code>  .kibi-stage.is-chiming {
+    border-color: ___;
+    box-shadow: 0 0 0 3px rgba(235, 152, 52, 0.22);
+    transform: translateY(___);
+  }
+
+  .kibi-stage.is-chiming .kibi-antenna {
+    transform: scale(1.28);
+  }</code></pre>
+<p>The <code>CUES</code> pitch table and <code>CUE_LABELS</code> map are ready-made data to paste below Step 3:</p>
+<pre class="cho-san"><code>    const CUES = {
+      check: [
+        { freq: 520, duration: 0.07, volume: 0.055, delay: 0 },
+        { freq: 660, duration: 0.11, volume: 0.065, delay: 0.055 }
+      ],
+      uncheck: [
+        { freq: 420, duration: 0.08, volume: 0.045, delay: 0 }
+      ],
+      save: [
+        { freq: 480, duration: 0.08, volume: 0.05, delay: 0 },
+        { freq: 600, duration: 0.08, volume: 0.05, delay: 0.06 },
+        { freq: 720, duration: 0.12, volume: 0.06, delay: 0.12 }
+      ]
+    };
+
+    const CUE_LABELS = {
+      check: 'Nhịp gõ hoàn tất',
+      uncheck: 'Nhịp bỏ chọn nhẹ',
+      save: 'Đã lưu nháp xong'
+    };</code></pre>
+<p>Next, write <code>showVisualCue(name)</code> to highlight the chip, update the strip caption, and toggle <code>is-chiming</code> on <code>kibiStage</code> unless reduced motion is set. In the skeleton below, guard audio after <code>showVisualCue</code>, pass the check-off key, and wire clicks on <code>saveBtn</code>, <code>replayBtn</code>, and <code>cueChips</code>.</p>
+<pre><code>    function playCue(name) {
+      const notes = CUES[name];
+      if (!notes) return;
+      showVisualCue(name);
+      if (!___) return;
+      notes.forEach((n) => playTone(n.freq, n.duration, n.volume, n.delay));
+    }
+
+    taskList.addEventListener('change', (e) => {
+      if (!e.target.matches('.task-check')) return;
+      playCue(e.target.checked ? ___ : 'uncheck');
+    });</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 5.6:</strong> <code>window.matchMedia('(prefers-reduced-motion: reduce)')</code> respects reduced motion (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>). Filtering events with <code>e.target.matches</code> is in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Web Foundations Lesson 4.5</a>.</p></div>
+<p><strong>You got it when:</strong> the first chip highlights, Kibi's frame glows amber, nudges up slightly, and pulses its antenna, checking plays two rising notes while unchecking plays one lower note, and muting keeps Kibi responsive.</p>
+<details><summary>Hint 1: a question back</summary><p>On the CSS Y axis, does moving upward take a negative or positive value, and which flag from Step 3 tracks audio state?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Borrow the bright antenna token at the top of the stylesheet for the border and lift the frame upward slightly. In JS, return early when the Step 3 flag is off, and pass the completion key from <code>CUES</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In CSS, use <code>var(--signal-lit)</code> and <code>-2px</code>. In JavaScript, use <code>soundEnabled</code> and <code>'check'</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>  /* Step 4: Tactile cue preview chips and subtle Kibi visual pulse */
+  .cue-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cue-chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 560;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .cue-chip:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .cue-chip.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cue-chip:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .kibi-stage.is-chiming {
+    border-color: var(--signal-lit);
+    box-shadow: 0 0 0 3px rgba(235, 152, 52, 0.22);
+    transform: translateY(-2px);
+  }
+
+  .kibi-stage.is-chiming .kibi-antenna {
+    transform: scale(1.28);
+  }</code></pre>
+<pre><code>    /* Step 4: Distinct short cues for check, uncheck, and save, plus visual feedback */
+    const CUES = {
+      check: [
+        { freq: 520, duration: 0.07, volume: 0.055, delay: 0 },
+        { freq: 660, duration: 0.11, volume: 0.065, delay: 0.055 }
+      ],
+      uncheck: [
+        { freq: 420, duration: 0.08, volume: 0.045, delay: 0 }
+      ],
+      save: [
+        { freq: 480, duration: 0.08, volume: 0.05, delay: 0 },
+        { freq: 600, duration: 0.08, volume: 0.05, delay: 0.06 },
+        { freq: 720, duration: 0.12, volume: 0.06, delay: 0.12 }
+      ]
+    };
+
+    const CUE_LABELS = {
+      check: 'Nhịp gõ hoàn tất',
+      uncheck: 'Nhịp bỏ chọn nhẹ',
+      save: 'Đã lưu nháp xong'
+    };
+
+    let chimeTimer = null;
+
+    function showVisualCue(name) {
+      highlightChip(name);
+      setStripMode('active', CUE_LABELS[name] || 'Sẵn sàng khi bạn chạm');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      kibiStage.classList.add('is-chiming');
+      clearTimeout(chimeTimer);
+      chimeTimer = setTimeout(() => {
+        kibiStage.classList.remove('is-chiming');
+      }, 220);
+    }
+
+    function playCue(name) {
+      const notes = CUES[name];
+      if (!notes) return;
+      showVisualCue(name);
+      if (!soundEnabled) return;
+      notes.forEach((n) => playTone(n.freq, n.duration, n.volume, n.delay));
+    }
+
+    taskList.addEventListener('change', (e) => {
+      if (!e.target.matches('.task-check')) return;
+      playCue(e.target.checked ? 'check' : 'uncheck');
+    });
+
+    saveBtn.addEventListener('click', () => playCue('save'));
+    replayBtn.addEventListener('click', () => playCue('check'));
+    cueChips.forEach((chip) => {
+      chip.addEventListener('click', () => playCue(chip.dataset.cue));
+    });
+
+    highlightChip('check');</code></pre>
+<p>Running <code>showVisualCue</code> before the mute guard keeps sound strictly optional, while <code>prefers-reduced-motion</code> skips the 2 px lift.</p></details>
+<p><strong>Now break it on purpose:</strong> move the <code>showVisualCue(name)</code> call below the mute guard, mute the toggle, and click a task. Kibi freezes without speakers. Move it back above afterward.</p>
+
+<h3>Step 5: Remember the user's choice and pause when the tab hides</h3>
+<p>When this step is done, the persistence note appears under the progress bar and muting survives a reload. It is like a regular café knowing you take less sugar: you do not have to repeat yourself tomorrow. The browser stores that choice in <code>localStorage</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-5.webp" width="820" height="640" loading="lazy" alt="Finished checklist card after Step 5 showing the subtle preference note beneath the progress bar"></p>
+<p><strong>Try it first</strong> for about 7 minutes, appending below Step 4. Wrap <code>localStorage</code> reads and writes in <code>try / catch</code>, then restore <code>soundEnabled</code>, call <code>syncToggleUI()</code>, reveal <code>prefNote</code>, and save whenever the switch is clicked.</p>
+<pre><code>    const STORAGE_KEY = 'kibi-sound-enabled';
+
+    function readSoundPref() {
+      const saved = localStorage.___(STORAGE_KEY);
+      return saved === null ? true : saved === ___;
+    }
+
+    function saveSoundPref(enabled) {
+      localStorage.___(STORAGE_KEY, ___);
+    }</code></pre>
+<p>Pausing when the tab hides and closing the context on exit follow the cleanup habit from Lesson 7.7, so paste this block at the end of Step 5:</p>
+<pre class="cho-san"><code>    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      clearTimeout(chimeTimer);
+      if (audioCtx && audioCtx.state !== 'closed') {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    });</code></pre>
+<p><strong>You got it when:</strong> the quiet storage note appears under the progress bar, and muting then reloading keeps sound off.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does browser storage always return a string instead of a boolean, and what happens if you call it inside a strict iframe without catching errors?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Recall the read and write methods on browser storage, compare the saved string against the enabled text value, and convert the input flag to a string before saving.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>getItem</code>, <code>'true'</code>, <code>setItem</code>, and <code>String(enabled)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>    /* Step 5: Remember the user's mute choice and suspend audio when tab hides */
+    const STORAGE_KEY = 'kibi-sound-enabled';
+
+    function readSoundPref() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved === null ? true : saved === 'true';
+      } catch {
+        return true;
+      }
+    }
+
+    function saveSoundPref(enabled) {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(enabled));
+      } catch {}
+    }
+
+    soundEnabled = readSoundPref();
+    syncToggleUI();
+    prefNote.hidden = false;
+
+    toggleBtn.addEventListener('click', () => {
+      saveSoundPref(soundEnabled);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      clearTimeout(chimeTimer);
+      if (audioCtx && audioCtx.state !== 'closed') {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    });</code></pre>
+<p>Wrapping <code>localStorage</code> avoids errors in strict privacy modes, and setting <code>audioCtx = null</code> after <code>close()</code> keeps audio working if the reader hits Back.</p></details>
+<p><strong>Now break it on purpose:</strong> change the return line in <code>readSoundPref</code> to <code>return Boolean(saved);</code>, mute the toggle, and reload. Because <code>'false'</code> is non-empty, sound turns back on. Restore the string comparison afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: calling <code>localStorage</code> without <code>try / catch</code>.</strong> In sandboxed iframes or strict private mode, reading <code>localStorage</code> can throw a SecurityError that stops the rest of your script, so the mute choice is never saved. Always wrap reads and writes with a safe fallback.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho.html?lang=en" target="_blank" rel="noopener">Open the interactive lab: tune the envelope, spot 7 flaws, and run the silent self-check</a></span>
+    <span class="lc-sub">Adjust pitch, length, and peak gain to hear and see each change immediately.</span>
+  </span>
+</div>
+<p>Compare your three guesses against the model (dB is a relative loudness scale):</p>
+<ol>
+  <li>The model downloads <strong>0 external audio files</strong>; all the JavaScript you write across the five steps (including comments) is 4,769 bytes.</li>
+  <li>The hard ceiling is <strong>0.08</strong> (15.0 dB quieter than the ugly version), with default gain at 0.06 (17.5 dB quieter) using a <strong>sine</strong> wave.</li>
+  <li>Each tap ramps up over <strong>8 ms</strong> to prevent clicks, and the active toggle reaches <strong>5.32:1</strong> contrast on the light theme.</li>
+</ol>
+<table>
+  <thead><tr><th>Part</th><th>Model value</th><th>Why this value</th></tr></thead>
+  <tbody>
+    <tr><td>Default / cap gain</td><td>0.06 / max 0.08</td><td>Default is 17.5 dB quieter than the ugly version; the cap is 15.0 dB quieter.</td></tr>
+    <tr><td>Envelope and length</td><td>Rises in 8 ms, each note lasts 70–120 ms, then fades out</td><td>Prevents speaker clicks at both ends and keeps sound tied to the tap.</td></tr>
+    <tr><td>Check / Uncheck / Save</td><td>520→660 / 420 / 480→600→720 Hz</td><td>Pitch direction separates actions without raising volume.</td></tr>
+    <tr><td>Sound off switch</td><td>Min height 44 px, <code>aria-pressed</code></td><td>Comfortable mobile tap target and accurate assistive-tech state.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">External audio files downloaded: 0 files (0 bytes); all the JavaScript you write across the five steps (including comments) is 4769 bytes
+Default gain 0.06 (-24.4 dB, 17.5 dB quieter than the ugly version at 0.45), hard cap 0.08 (-21.9 dB, 15.0 dB quieter)
+Check-off two-note interval (520 Hz to 660 Hz): ratio 1.27, total span 165 ms; save chime finishes in 240 ms
+Light theme contrast: body text 15.91:1, strip caption 5.82:1, active sound switch 5.32:1 (all meet AA)
+Dark theme contrast: body text 14.31:1, active sound switch 6.88:1 (all meet AA)</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/xau.html" target="_blank" rel="noopener">ugly version</a> (turn speakers down first) to hunt 7 flaws in 5 minutes, or click them in Section 2 of the lab.</p>
+<details><summary>Answers: the 7 flaws in the ugly version</summary>
+<ol>
+  <li>Creates <code>AudioContext</code> on page load instead of waiting for a user click.</li>
+  <li>The mute button is only 26 px tall, has no text label, and lacks <code>aria-pressed</code>.</li>
+  <li>Gain of 0.45 and duration of 450 ms sound loud and tiring on every click.</li>
+  <li>Uses a harsh square wave and stops abruptly without a fade-out, causing clicks.</li>
+  <li>Plays the same 440 Hz tone everywhere and the Save button ignores mute.</li>
+  <li>Drops all visual feedback when muted, and shakes Kibi hard on every check while unmuted, ignoring <code>prefers-reduced-motion</code>.</li>
+  <li>Never saves mute in <code>localStorage</code> and never suspends on hidden tabs.</li>
+</ol>
+</details>
+
+<h3>Self-check and visual overlay</h3>
+<p>Open Section 3 in the <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho.html?lang=en" target="_blank" rel="noopener">interactive lab</a>, paste your HTML file, and run the silent 8-check grader plus visual overlay. Afterward open the <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/loi-giai.html" target="_blank" rel="noopener">model solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Make it yours (30 to 45 minutes, by hand without AI)</strong></p>
+<p>Customize at least three decisions while still passing all 8 checks. Keep <code>#sound-toggle</code>, <code>.task-check</code>, <code>#save-btn</code>, <code>#kibi-stage</code>, and <code>#cue-status</code> so the grader can inspect them.</p>
+<ul>
+  <li>Switch to a <code>triangle</code> wave (the grader accepts <code>sine</code> or <code>triangle</code>) and pick at least two distinct pitches, such as 440 to 554 Hz for check-off and 330 Hz for uncheck.</li>
+  <li>Tune peak gain between 0.01 and 0.12 (above 0.08, raise <code>MAX_GAIN</code> too so <code>Math.min</code> does not clamp it) and note length between 30 and 250 ms, tapering to 0.005 or less; swap in your own tasks while keeping the toggle ≥ 44 px tall.</li>
+</ul>
+<p><strong>Done when:</strong> your build passes all 8 checks, feels pleasant on rapid clicks, and stays muted after reload. Finish with a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What you chose to change from the model.</li>
+  <li>Why those numbers or timbre fit your page.</li>
+  <li>What idea you tried and cut.</li>
+</ol>
+<p>Example three-line journal: 1. I switched to <code>triangle</code>, lowered gain to 0.04, and tuned check-off to 440 then 554 Hz at 70 ms. 2. To my ear, a soft triangle sounds like a light wooden tap for an evening planner. 3. I tried a hover tick, found it noisy, and cut it.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real interview question:</strong> "If our team wants subtle sound cues in a web app, how would you implement them without annoying users?"</p>
+<p><strong>30-second spoken answer:</strong> "Web audio easily startles people or adds page weight. I synthesize cues with Web Audio for zero downloads and unlock <code>AudioContext</code> on the first click. I cap gain under 0.08 and keep each note near 100 ms. Each tail fades exponentially to 0.001 so the speaker never pops. The trade-off is a simpler timbre than recorded Foley, yet the page stays light. Users get a 44-pixel off switch whose choice persists in <code>localStorage</code>. Audio suspends when the tab hides, and visual cues stay active. I verified it by muting and reloading: the switch stayed Off, tasks stayed silent, and Kibi still pulsed visually."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Web Audio API</span><span class="v">Built-in browser interface for synthesizing and routing sound in JavaScript.</span></div>
+  <div class="kv"><span class="k">AudioContext</span><span class="v">The audio clock and graph container managing every sound node on a page.</span></div>
+  <div class="kv"><span class="k">OscillatorNode</span><span class="v">A sound source generating periodic waveforms such as sine or triangle.</span></div>
+  <div class="kv"><span class="k">GainNode</span><span class="v">An amplitude control node placed between the source and the speakers.</span></div>
+  <div class="kv"><span class="k">envelope</span><span class="v">The rise and decay volume curve over time that eliminates speaker clicks.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Synthesize cues with Web Audio and unlock <code>AudioContext</code> only on user interaction.</li>
+  <li>Keep each note quiet and brief, fading exponentially to 0.001 to prevent clicks.</li>
+  <li>Ship an accessible off switch, remember the choice, and keep visual feedback active.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Web Audio API (developer.mozilla.org)</span><span class="lc-sub">Official reference for AudioContext, OscillatorNode, and GainNode.</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI-ARIA Authoring Practices: Toggle Button (w3.org)</span><span class="lc-sub">Accessible pattern for using aria-pressed on toggle buttons.</span></span>
+</a>

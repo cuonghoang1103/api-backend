@@ -1,0 +1,454 @@
+<span class="eyebrow">Chương 8 · Bài 8.5</span>
+<h2>Mùa và ngày lễ</h2>
+<p class="lead">Cuối bài này, bạn sẽ tự tay dựng trang chào mừng Sổ học Mộc cùng robot Kibi biết đổi áo theo Tết, Trung thu và Giáng sinh, nhường quyền tắt cho người dùng và gỡ sạch khi hết lễ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/mau.html" target="_blank" rel="noopener">bản mẫu Mùa và ngày lễ</a>, thử các nút mùa, công tắc tắt và nền tối. Giữ DevTools đóng và ghi nhanh ba câu đoán ra giấy để cuối bài so:</p>
+<ol>
+  <li>Ba đợt Tết, Trung thu và Giáng sinh cộng lại chiếm khoảng bao nhiêu ngày trong năm?</li>
+  <li>Cánh hoa mai dịp Tết có chừa khoảng trống bên trái không, và khoảng đó chiếm khoảng mấy phần trăm chiều rộng thẻ?</li>
+  <li>Qua ba mùa ở hai nền sáng tối, cặp màu thấp nhất trên nút hay lời chúc đạt tương phản khoảng bao nhiêu lần?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Giao diện ngày lễ dễ chịu nhờ tách rạch ròi phần làm việc hằng ngày với phần trang trí:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp nội dung</span><span class="lz-t">Khung học hằng ngày đứng yên</span><span class="lz-d">Lời chào, nút chính, danh sách việc và thân Kibi luôn giữ nguyên vị trí.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp trang trí</span><span class="lz-t">Tấm phim trong đặt riêng</span><span class="lz-d">Chứa nền hạt và cành hoa góc, không chiếm chỗ và không chặn chuột.</span></div>
+  <div class="lz-layer"><span class="lz-k">Nhãn mùa gốc</span><span class="lz-t">Một thuộc tính đổi cả mùa</span><span class="lz-d">Đổi tên mùa trên khung ngoài là màu nhấn, cành góc và đồ của Kibi cùng đổi.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lịch và gỡ sạch</span><span class="lz-t">Đổi theo ô ngày, tự dọn sạch</span><span class="lz-d">Công tắc người dùng thắng ô ngày, hết khung lễ thì xoá sạch hạt lẫn vòng lặp.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về mở trên trình duyệt. Tệp đã có sẵn khung trang, Kibi (Bài 6.4), lịch lễ 2026 cùng các hàm phụ vẽ hạt và cập nhật giao diện; phần kiểu và logic mùa đang trống.</p>
+
+<h3>Bước 1: tách lớp trang trí khỏi nội dung</h3>
+<p>Ở tệp bắt đầu, một khoảng trống phía trên câu chào đẩy chữ và Kibi tụt xuống vì lớp trang trí nằm chung dòng chảy. Xong bước này, lớp trang trí giống tấm kính mỏng đặt riêng lên trang vở: chữ đứng yên còn cú bấm đi xuyên qua. Thẻ <code>#season-layer</code> đã có <code>aria-hidden="true"</code> để trình đọc màn hình bỏ qua phần trang trí.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-1.webp" width="960" height="660" loading="lazy" alt="Thẻ chào mừng Sổ học Mộc gọn gàng ở màu xanh ngọc, không còn khoảng trống lớn đẩy chữ xuống"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.hero-card</code>, bạn dùng <code>overflow</code> cắt hình thừa ngoài góc bo. Trên <code>.season-layer</code>, bạn đặt <code>position</code> để nhấc khỏi dòng chảy, <code>z-index</code> để xếp dưới chữ và <code>pointer-events</code> để nhường cú bấm. Cuối cùng, bạn nâng <code>z-index</code> của <code>.hero-content</code> lên một bậc.</p>
+<pre><code>.hero-card {
+  position: relative;
+  overflow: ___;
+}
+
+.season-layer {
+  position: ___;
+  inset: 0;
+  z-index: ___;
+  pointer-events: ___;
+}
+
+.hero-content {
+  position: relative;
+  z-index: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Bài 12.1</a>:</strong> <code>inset: 0</code> đặt bốn mép bằng không để lớp phủ khít khung cha.</p></div>
+<p><strong>Đúng rồi khi:</strong> khoảng trống lớn trên câu chào biến mất, chỉ còn một dải nhỏ chừa sẵn cho câu chúc, còn phần chữ và Kibi kéo lên gọn ở đỉnh thẻ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi tấm kính nằm chung dòng chảy với trang vở, vì sao nó đẩy chữ xuống; và khi phủ kín thẻ, điều gì cho chuột đi qua?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn giá trị cắt phần thừa, kiểu định vị rời dòng chảy, hai bậc xếp liền nhau để chữ nằm trên và giá trị bỏ qua chuột.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>hidden</code>, <code>absolute</code>, <code>0</code>, <code>none</code> và <code>1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: Isolate the decoration layer from layout and pointer events */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .season-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }</code></pre><p>Xếp lớp trang trí xuống dưới và tắt nhận chuột giữ bố cục lẫn nút bấm luôn an toàn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.season-layer</code> thành <code>z-index: 5</code> và <code>pointer-events: auto</code>. Chuột sẽ không còn bấm được nút chính hay bôi đen chữ. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: bảng màu riêng cho ba mùa ở hai nền</h3>
+<p>Nhuộm đỏ cả thẻ dịp Tết rất dễ mỏi mắt. Cách gọn hơn giống thay chao đèn bàn: nền tường trung tính giữ nguyên, ta chỉ đổi vài biến màu nhấn cho nút, nền nhãn và viền. Xong bước này, thẻ đổi sắc theo thuộc tính mùa có sẵn.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-2.webp" width="960" height="660" loading="lazy" alt="Thẻ chào mừng chuyển sang sắc hổ phách Trung thu ở nút chính, liên kết và viền thẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Khung <code>.shell</code> đã có <code>data-season="midautumn"</code> để bạn thấy ngay. Bạn điền tên ba mùa cho ba bộ chọn nền sáng (khối nền tối đã cho sẵn), rồi gán biến viền vào <code>border-color</code> của <code>.hero-card</code>.</p>
+<pre><code>.shell[data-season="___"] {
+  --accent: #b33124;
+  --accent-soft: #fdebe7;
+  --season-border: #e6b8ad;
+}
+
+.shell[data-season="___"] {
+  --accent: #8f4e08;
+  --accent-soft: #fbf0dc;
+  --season-border: #e3c28d;
+}
+
+.shell[data-season="___"] {
+  --accent: #1b6946;
+  --accent-soft: #e4f3ec;
+  --season-border: #b3d6c5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shell[data-season="midautumn"] {
+    --accent: #f0b95b;
+    --accent-soft: #362916;
+    --season-border: #695027;
+  }
+
+  .shell[data-season="xmas"] {
+    --accent: #73d1a4;
+    --accent-soft: #173327;
+    --season-border: #2c5e47;
+  }
+
+  .shell[data-season="tet"] {
+    --accent: #f29485;
+    --accent-soft: #3a1f1c;
+    --season-border: #6b3831;
+  }
+}
+
+.shell[data-season]:not([data-season="none"]) .hero-card {
+  border-color: var(___);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Bài 12.4</a>:</strong> khối <code>@media (prefers-color-scheme: dark)</code> nâng độ sáng màu nhấn khi máy ở nền tối.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút chính, liên kết và viền thẻ chuyển sang nâu hổ phách ấm còn nền thẻ vẫn trắng sạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Màu đỏ son, nâu hổ phách và xanh lá thông lần lượt khớp với dịp lễ nào trong bảng lịch của tệp bắt đầu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghép ba bảng màu đỏ, hổ phách, xanh thông đúng mã mùa trong <code>SEASON_WINDOWS</code>. Ở luật cuối, gọi đúng tên biến dành cho viền thẻ bạn vừa thấy ở trên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba tên mùa nền sáng là <code>tet</code>, <code>midautumn</code>, <code>xmas</code>; chỗ cuối là <code>--season-border</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: Thin seasonal tokens that keep AA contrast in light and dark themes */
+  .shell[data-season="tet"] {
+    --accent: #b33124;
+    --accent-soft: #fdebe7;
+    --season-border: #e6b8ad;
+  }
+
+  .shell[data-season="midautumn"] {
+    --accent: #8f4e08;
+    --accent-soft: #fbf0dc;
+    --season-border: #e3c28d;
+  }
+
+  .shell[data-season="xmas"] {
+    --accent: #1b6946;
+    --accent-soft: #e4f3ec;
+    --season-border: #b3d6c5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .shell[data-season="midautumn"] {
+      --accent: #f0b95b;
+      --accent-soft: #362916;
+      --season-border: #695027;
+    }
+
+    .shell[data-season="xmas"] {
+      --accent: #73d1a4;
+      --accent-soft: #173327;
+      --season-border: #2c5e47;
+    }
+
+    .shell[data-season="tet"] {
+      --accent: #f29485;
+      --accent-soft: #3a1f1c;
+      --season-border: #6b3831;
+    }
+  }
+
+  .shell[data-season]:not([data-season="none"]) .hero-card {
+    border-color: var(--season-border);
+  }</code></pre><p>Đổi ba biến màu giúp cả trang ăn nhập mà không phải sửa từng nút.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--accent</code> của <code>midautumn</code> nền sáng thành vàng <code>#f3cf18</code>. Chữ trắng trên nút lập tức mờ nhoè vì thiếu tương phản. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lấy màu vàng lễ hội tô nền nút.</strong> Vàng sáng hợp để vẽ hoa mai, nhưng đặt chữ trắng lên đó rất khó đọc. Hãy kiểm tương phản hai nền như ở Bài 1.5 và chỉ giữ sắc vàng cho nét vẽ.</p></div>
+
+<h3>Bước 3: chi tiết riêng cho Tết, Trung thu và Giáng sinh</h3>
+<p>Tết có cành mai và bao lì xì, Trung thu có trăng rằm và đèn ông sao, Giáng sinh có cành thông và mũ len. Ta cất cả ba bộ trong một tủ đồ ẩn sẵn, mỗi mùa chỉ mở đúng một móc áo theo <code>data-season</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-3.webp" width="960" height="660" loading="lazy" alt="Góc trên phải hiện rõ mây và hai đèn lồng nổi trên khung Kibi, Kibi có vầng trăng sau đầu và cầm đèn ông sao"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn ghim <code>.season-corner</code> vào góc trên phải bằng <code>top</code> và <code>right</code>, rồi nâng <code>z-index</code> cao hơn <code>.hero-content</code> để khung Kibi không che đèn lồng. Sau đó bạn đặt <code>display</code> để mở nhóm mùa và đổi <code>background</code> của <code>.kibi-stage</code> sang biến nền nhẹ.</p>
+<pre><code>.season-corner {
+  top: ___;
+  right: ___;
+  z-index: ___;
+  opacity: 0.92;
+}
+
+.shell[data-season="tet"] .motif-tet,
+.shell[data-season="tet"] .prop-tet,
+.shell[data-season="midautumn"] .motif-midautumn,
+.shell[data-season="midautumn"] .prop-midautumn,
+.shell[data-season="xmas"] .motif-xmas,
+.shell[data-season="xmas"] .prop-xmas {
+  display: ___;
+}
+
+.shell[data-season]:not([data-season="none"]) .kibi-stage {
+  background: var(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> góc trên phải hiện trọn mây cùng hai đèn lồng, Kibi cầm đèn ông sao dưới trăng rằm và khung Kibi chuyển nền kem ấm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao tệp bắt đầu ẩn sẵn sáu nhóm <code>.motif-*</code>, <code>.prop-*</code> và vì sao hình góc cần tầng xếp cao hơn khung Kibi?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghim hai mép trên phải sát cạnh, chọn bậc xếp ngay trên lớp nội dung, mở các nhóm ẩn bằng kiểu hiển thị khối, rồi dùng biến nền nhẹ từ bước trước.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>0</code>, <code>0</code>, <code>2</code>, <code>block</code> và <code>--accent-soft</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: Anchor corner art above the stage and reveal only the active holiday details */
+  .season-corner {
+    top: 0;
+    right: 0;
+    z-index: 2;
+    opacity: 0.92;
+  }
+
+  .shell[data-season="tet"] .motif-tet,
+  .shell[data-season="tet"] .prop-tet,
+  .shell[data-season="midautumn"] .motif-midautumn,
+  .shell[data-season="midautumn"] .prop-midautumn,
+  .shell[data-season="xmas"] .motif-xmas,
+  .shell[data-season="xmas"] .prop-xmas {
+    display: block;
+  }
+
+  .shell[data-season]:not([data-season="none"]) .kibi-stage {
+    background: var(--accent-soft);
+  }</code></pre><p>Ẩn mặc định rồi chỉ mở đúng nhóm giúp hai mùa không bao giờ chồng phụ kiện, còn đặt hình góc trên khung Kibi giữ đèn lồng luôn thấy rõ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>.shell[data-season="xmas"]</code> trước <code>.prop-xmas</code>. Mũ len và khăn Giáng sinh lập tức hiện trên Kibi ở mọi mùa, kể cả Trung thu. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: bật tắt theo ngày và theo ý người dùng</h3>
+<p>Hãy tưởng tượng chiếc đèn hiên có hẹn giờ bật mỗi tối: tiện thật, nhưng khi bạn gạt công tắc trong nhà sang tắt thì đèn phải tắt ngay. Trang trí ngày lễ cũng vậy, công tắc người dùng luôn quyết định cuối cùng. Xong bước này, trang đọc ô ngày thử <code>2026-02-17</code> để bật Tết và cho phép tắt sạch trang trí.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-4.webp" width="960" height="660" loading="lazy" alt="Trang đọc ngày 17 tháng 2 là Tết, hiện lời chúc năm mới, cành mai góc trên phải và Kibi cầm bao lì xì"></p>
+<p><strong>Bạn thử trước</strong> chừng 9 phút ở chỗ chú thích JavaScript. Trong <code>resolveSeason</code>, bạn dùng <code>slice</code> cắt tháng ngày từ <code>YYYY-MM-DD</code>, rồi kiểm xem chuỗi đó có nằm giữa <code>w.start</code> và <code>w.end</code> không. Trong <code>readPref</code> và <code>savePref</code>, bạn dùng chung một chuỗi đánh dấu tắt cho <code>localStorage</code>. Trong <code>applySeason</code>, bạn viết biểu thức để công tắc tắt thắng kết quả theo ngày, rồi ở hàm xử lý công tắc bạn đảo cờ bật tắt trước khi lưu.</p>
+<pre><code>function resolveSeason(isoDate) {
+  const mmdd = String(isoDate || "").slice(___);
+  const hit = SEASON_WINDOWS.find((w) =&gt; ___);
+  return hit ? hit.id : "none";
+}
+
+const readPref = () =&gt; { try { return localStorage.getItem(STORAGE_KEY) !== "___"; } catch { return true; } };
+const savePref = (on) =&gt; { try { localStorage.setItem(STORAGE_KEY, on ? "on" : "___"); } catch {} };
+let decorEnabled = readPref();
+
+function applySeason() {
+  const byDate = resolveSeason(dateInput.value);
+  const active = ___;
+  renderSeasonUI(active, decorEnabled);
+}
+
+wireSeasonControls(applySeason, () =&gt; {
+  decorEnabled = ___;
+  savePref(decorEnabled);
+  applySeason();
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5</a>:</strong> hàm <code>renderSeasonUI</code> có sẵn gọi <code>CustomEvent("seasonchange", ...)</code> để báo tín hiệu cho lớp hạt ở bước sau tách khỏi logic lịch.</p></div>
+<p><strong>Đúng rồi khi:</strong> tải lại trang là thẻ chuyển sang Tết kèm câu chúc, nút Tết sáng lên, và bấm Trang trí: Tắt thì mọi chi tiết lễ biến mất ngay.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong <code>"2026-02-17"</code>, tháng và ngày nằm từ chỉ số mấy tới mấy, và vì sao hàm đọc kiểm khác chuỗi tắt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đếm chỉ số từ không qua năm và dấu gạch đầu, rồi so sánh chuỗi tháng ngày nằm trong khoảng bắt đầu và kết thúc của từng đợt lễ. Hai hàm lưu đọc dùng chung từ tiếng Anh trái với bật; dòng chọn mùa dùng toán tử ba ngôi ưu tiên cờ công tắc; hàm công tắc đảo ngược cờ bật tắt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>5, 10</code>, <code>mmdd &gt;= w.start &amp;&amp; mmdd &lt;= w.end</code>, <code>off</code> (ở cả hai hàm lưu đọc), <code>decorEnabled ? byDate : "none"</code> và <code>!decorEnabled</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>    /* Step 4: Resolve holiday by date and let user preference override */
+    function resolveSeason(isoDate) {
+      const mmdd = String(isoDate || "").slice(5, 10);
+      const hit = SEASON_WINDOWS.find((w) =&gt; mmdd &gt;= w.start &amp;&amp; mmdd &lt;= w.end);
+      return hit ? hit.id : "none";
+    }
+
+    const readPref = () =&gt; { try { return localStorage.getItem(STORAGE_KEY) !== "off"; } catch { return true; } };
+    const savePref = (on) =&gt; { try { localStorage.setItem(STORAGE_KEY, on ? "on" : "off"); } catch {} };
+    let decorEnabled = readPref();
+
+    function applySeason() {
+      const byDate = resolveSeason(dateInput.value);
+      const active = decorEnabled ? byDate : "none";
+      renderSeasonUI(active, decorEnabled);
+    }
+
+    wireSeasonControls(applySeason, () =&gt; {
+      decorEnabled = !decorEnabled;
+      savePref(decorEnabled);
+      applySeason();
+    });</code></pre><p>So chuỗi <code>MM-DD</code> gọn cho bảng lịch năm 2026 này (với Tết và Trung thu theo âm lịch, sang năm mới bạn cập nhật khung ngày hoặc lưu bảng theo từng năm), còn <code>localStorage</code> nhớ lựa chọn tắt qua nhiều lần mở trang.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> sửa <code>applySeason</code> thành <code>const active = byDate;</code>. Giờ bấm tắt chỉ đổi chữ trên nút mà Tết vẫn bám nguyên trên màn hình. Xem xong thì trả lại.</p>
+
+<h3>Bước 5: hạt nhẹ cố định và gỡ sạch khi hết mùa</h3>
+<p>Hãy hình dung quả cầu tuyết trên bàn: đặt xuống là các hạt nằm yên ở một khung cân đối, chỉ trôi khi bạn bấm lắc và hết mùa thì cất gọn không rơi lại hạt nào. Hạt giống cố định (con số mở đầu cho bộ sinh ngẫu nhiên) giúp mọi lần tải vẽ đúng cùng một khung êm mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-5.webp" width="960" height="660" loading="lazy" alt="Nền thẻ Tết có thêm các cánh hoa mai rải nhẹ trên mặt thẻ và nút Chạy lại đã sáng"></p>
+<p><strong>Bạn thử trước</strong> chừng 9 phút ngay dưới Bước 4. Trong <code>stopLoop</code>, bạn gọi hàm huỷ khung đang xếp lịch cho <code>rafId</code>. Trong <code>teardownSeason</code>, bạn xoá trống <code>canvas</code>, gỡ sự kiện theo dõi ẩn hiện thẻ đã gắn ở <code>mountSeason</code> và khoá <code>replayBtn.disabled</code>. Ở hàm chạy lại, bạn kiểm cờ khớp của <code>reducedMotion</code> trước khi cho hạt trôi.</p>
+<pre><code>const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let rafId = 0;
+const onVisibility = () =&gt; { if (document.hidden) stopLoop(); };
+
+function stopLoop() {
+  if (rafId) { ___; rafId = 0; }
+}
+
+function teardownSeason() {
+  stopLoop();
+  activeSeason = "none";
+  ctx.___(0, 0, canvas.width, canvas.height);
+  document.removeEventListener("___", onVisibility);
+  replayBtn.disabled = ___;
+}
+
+function mountSeason(season) {
+  teardownSeason();
+  if (season === "none") return;
+  renderStill(season);
+  replayBtn.disabled = false;
+  document.addEventListener("___", onVisibility);
+}
+
+wireSeasonParticles(mountSeason, () =&gt; {
+  if (reducedMotion.___) return;
+  runBurst((id) =&gt; { rafId = id; }, stopLoop);
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>:</strong> <code>window.matchMedia("(prefers-reduced-motion: reduce)")</code> kiểm tra xem hệ điều hành có đang bật giảm chuyển động không.</p></div>
+<p><strong>Đúng rồi khi:</strong> thẻ Tết có sẵn cánh hoa trên nền, bấm Chạy lại hoa trôi êm rồi dừng, còn chọn Thường thì nền sạch và nút Chạy lại mờ đi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu về ngày thường mà bạn chỉ ẩn chữ chứ quên xoá <code>canvas</code>, điều gì còn đọng trên thẻ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi hàm huỷ đi cặp với <code>requestAnimationFrame</code> và dùng hàm xoá hình chữ nhật của ngữ cảnh 2D. Điền cùng tên sự kiện ẩn hiện thẻ ở cả hai chỗ gắn gỡ, đặt trạng thái khoá nút khi hết mùa và đọc cờ khớp của truy vấn media.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>cancelAnimationFrame(rafId)</code>, <code>clearRect</code>, <code>visibilitychange</code> (ở cả hai dòng), <code>true</code> và <code>matches</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>    /* Step 5: Mount seeded particles, respect reduced motion, and tear down cleanly */
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafId = 0;
+    const onVisibility = () =&gt; { if (document.hidden) stopLoop(); };
+
+    function stopLoop() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    function teardownSeason() {
+      stopLoop();
+      activeSeason = "none";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.removeEventListener("visibilitychange", onVisibility);
+      replayBtn.disabled = true;
+    }
+
+    function mountSeason(season) {
+      teardownSeason();
+      if (season === "none") return;
+      renderStill(season);
+      replayBtn.disabled = false;
+      document.addEventListener("visibilitychange", onVisibility);
+    }
+
+    wireSeasonParticles(mountSeason, () =&gt; {
+      if (reducedMotion.matches) return;
+      runBurst((id) =&gt; { rafId = id; }, stopLoop);
+    });</code></pre><p>Hạt giống cố định giúp khung mở đầu tái lập y hệt, còn <code>teardownSeason</code> dọn sạch vòng lặp và bộ nghe như Bài 7.7.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>ctx.clearRect(...)</code> trong <code>teardownSeason</code> rồi chuyển sang Thường. Thẻ đã về xanh ngọc nhưng các cánh hoa vẫn dính trên nền. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên gỡ đồ lễ khi không có ngày kết thúc.</strong> Nhiều trang bật tuyết bằng tay rồi sang tháng Ba vẫn rơi. Bảng lịch rõ ràng kèm hàm gỡ sạch sẽ đưa trang về ngày thường ngay khi qua lễ.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 8.5</a></span>
+    <span class="lc-sub">Kéo thử thông số hạt, tìm 7 lỗi và chạy máy tự chấm</span>
+  </span>
+</div>
+<p>Đối chiếu ba câu đoán đầu bài qua bảng dưới đây: hơn 90 % năm giữ vẻ ngày thường, tiêu đề bên trái luôn thoáng và mọi nút lẫn lời chúc ở cả ba mùa đều vượt chuẩn đọc AA.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Phần</th>
+      <th>Số đo của mẫu</th>
+      <th>Vì sao chọn số đó</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ba đợt lễ trong năm</td>
+      <td>35 ngày trên 365 ngày</td>
+      <td>Giữ ngày lễ là dịp hiếm để tạo niềm vui nhẹ mà không nhàm mắt.</td>
+    </tr>
+    <tr>
+      <td>Hạt và vùng trống trái</td>
+      <td>16 hạt, chừa 28 % trái</td>
+      <td>Đủ ấm quanh Kibi mà chữ sạch, theo mắt mình nhiều hơn sẽ rối.</td>
+    </tr>
+    <tr>
+      <td>Tương phản thấp nhất (ba mùa)</td>
+      <td>5,39 lần (sáng), 6,71 lần (tối)</td>
+      <td>Mọi nút và lời chúc ở cả ba mùa đều vượt chuẩn đọc AA.</td>
+    </tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Ngày thường (nền sáng): chữ trên nút 6,20 lần, chữ lời chúc trên nền nhẹ 5,37 lần, đều đạt AA.
+Tết (nền sáng): chữ trên nút 6,21 lần, chữ lời chúc trên nền nhẹ 5,39 lần, đều đạt AA.
+Trung thu (nền sáng): chữ trên nút 6,44 lần, chữ lời chúc trên nền nhẹ 5,70 lần, đều đạt AA.
+Giáng sinh (nền sáng): chữ trên nút 6,65 lần, chữ lời chúc trên nền nhẹ 5,81 lần, đều đạt AA.
+Ngày thường (nền tối): chữ trên nút 9,81 lần, chữ lời chúc trên nền nhẹ 6,88 lần, đều đạt AA.
+Tết (nền tối): chữ trên nút 8,11 lần, chữ lời chúc trên nền nhẹ 6,71 lần, đều đạt AA.
+Trung thu (nền tối): chữ trên nút 10,23 lần, chữ lời chúc trên nền nhẹ 7,94 lần, đều đạt AA.
+Giáng sinh (nền tối): chữ trên nút 9,88 lần, chữ lời chúc trên nền nhẹ 7,40 lần, đều đạt AA.
+Số hạt trang trí cố định là 16 hạt với hạt giống 805, tổng thời gian mở ba đợt lễ trong năm là 35 ngày (Tết 15 ngày, Trung thu 11 ngày, Giáng sinh 9 ngày).</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details>
+  <summary>Đáp án 7 lỗi của phiên bản xấu</summary>
+  <ol>
+    <li>Lớp trang trí nằm ở <code>z-index: 4</code> mà thiếu <code>pointer-events: none</code> và <code>aria-hidden</code>, chặn cú bấm.</li>
+    <li>Băng rôn nhét vào dòng nội dung, đẩy tiêu đề tụt xuống.</li>
+    <li>Lời chúc vàng trên nền kem chỉ đạt khoảng 1,5 lần tương phản.</li>
+    <li>Thẻ nhuộm hồng kèm viền đỏ gắt và bóng đỏ dày làm nặng nền đọc.</li>
+    <li>Phụ kiện ba mùa hiện chồng lên nhau trên Kibi vì không tách theo <code>data-season</code>.</li>
+    <li>Nút bật tắt bị khoá cứng, không cho người dùng tắt.</li>
+    <li>Ngày 15/05 vẫn sót viền đỏ, nhãn Tết và chấm trên <code>canvas</code>.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán tệp HTML của bạn vào mục Tự chấm ở <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le.html?lang=vi#tu-cham" target="_blank" rel="noopener">trang mô phỏng</a> để kiểm 7 tiêu chí và chồng hình, rồi mới mở <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> so lại.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành tự do (30 đến 45 phút, không dùng AI viết hộ)</strong></p>
+  <p>Giữ nguyên các định danh và lớp máy chấm đo (<code>#app</code>, <code>#sim-date</code>, <code>#decor-toggle</code>, <code>#replay-btn</code>, <code>#season-note</code>, <code>#season-layer</code>, <code>#season-canvas</code>, <code>#continue-btn</code>, <code>.hero-card</code>, <code>.hero-content</code>, <code>.season-corner</code>, <code>.cta-btn</code>, <code>.motif-*</code>, <code>.prop-*</code>), rồi đổi ít nhất ba quyết định:</p>
+  <ul>
+    <li>Đổi màu nhấn ba mùa (ví dụ <code>#9c2c24</code>, <code>#2c477a</code>, <code>#1f5c43</code>) sao cho khác nhau và đạt từ 4,5 lần.</li>
+    <li>Bạn có thể chỉnh đệm trên của <code>.hero-card</code> trong khoảng 11 đến 47px; cộng thêm viền 1px thì vẫn nằm trong ngưỡng 12–48px của máy chấm. Bạn cũng có thể đổi độ đậm của hình góc, miễn nó vẫn ghim ở <code>top: 0</code> và <code>right: 0</code>.</li>
+    <li>Bạn có thể đổi số hạt (từ 8 đến 28), hạt giống hoặc câu chúc. Sau khi đổi, ba ngày 17/02, 25/09, 24/12 vẫn phải ra đúng mùa, còn ngày 15/05 thì mặt vẽ phải trống hẳn.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> mã qua đủ 7 trên 7 tiêu chí máy chấm, rõ chữ hai nền và xong ba dòng nhật ký thiết kế.</p>
+</div>
+<p>Ghi ba dòng <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+  <li>Bạn đã chọn đổi gì?</li>
+  <li>Vì sao bạn chọn vậy?</li>
+  <li>Bạn đã thử gì rồi bỏ?</li>
+</ol>
+<p>Ví dụ: "1. Mình đổi Trung thu sang xanh chàm và giảm còn 10 hạt. 2. Theo mắt mình nền chàm làm trăng dịu hơn mà nút vẫn vượt 7 lần tương phản. 3. Mình từng rải hạt sát trái nhưng rối chữ nên giữ lại khoảng trống."</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Thêm không khí Tết và Giáng sinh mà không làm phiền người dùng và dễ gỡ sau lễ, bạn làm sao?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Mình tách trang trí sang lớp phủ riêng có <code>pointer-events: none</code> và <code>aria-hidden</code>, giữ sẵn chiều cao dòng chúc để bố cục lệch 0px, rồi đổi màu nhấn qua một thuộc tính <code>data-season</code>. Đánh đổi là cảm giác lễ dịu hơn tô cả trang, nhưng cặp màu thấp nhất trong ba mùa vẫn đạt 5,39 lần, công tắc <code>localStorage</code> thắng lịch ngày và đổi sang ngày thường thì <code>canvas</code> về 0 điểm ảnh."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I isolate seasonal visuals in a pointer-events: none, aria-hidden overlay under one data-season attribute. Contrast stays at least 5.39:1 across holidays, the localStorage toggle wins over dates, and off-season teardown clears the canvas to 0 pixels."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">decoration layer</span><span class="v">Lớp trang trí tách khỏi dòng nội dung để tháo lắp không xô lệch bố cục.</span></div>
+  <div class="kv"><span class="k">pointer-events: none</span><span class="v">Luật CSS giúp lớp phủ nhường cú bấm xuống phần tử bên dưới.</span></div>
+  <div class="kv"><span class="k">scoped tokens</span><span class="v">Biến màu chỉ đổi trong phạm vi một thuộc tính mùa.</span></div>
+  <div class="kv"><span class="k">user override</span><span class="v">Công tắc tắt của người dùng luôn ưu tiên cao hơn lịch tự động.</span></div>
+  <div class="kv"><span class="k">clean teardown</span><span class="v">Hàm huỷ vòng lặp, gỡ bộ nghe và xoá mặt vẽ khi hết mùa.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Tách lớp trang trí bằng định vị tuyệt đối, <code>pointer-events: none</code> và <code>aria-hidden="true"</code>.</li>
+  <li>Tết, Trung thu, Giáng sinh dùng bộ biến màu mỏng đạt AA cùng chi tiết riêng theo <code>data-season</code>.</li>
+  <li>Công tắc người dùng và <code>prefers-reduced-motion</code> luôn thắng lịch tự động.</li>
+  <li>Luôn có hàm gỡ sạch để huỷ khung hình, gỡ bộ nghe và xoá <code>canvas</code> khi hết mùa.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/pointer-events" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — pointer-events</span><span class="lc-sub">developer.mozilla.org · Cho cú bấm đi xuyên lớp phủ</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org · Tôn trọng giảm chuyển động</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1 — Contrast (Minimum)</span><span class="lc-sub">w3.org · Chuẩn tương phản AA trên hai nền</span></span>
+</a>

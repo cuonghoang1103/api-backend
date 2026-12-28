@@ -1,0 +1,592 @@
+<span class="eyebrow">Chương 10 · Bài 10.5</span>
+<h2>Kiểm bằng ảnh chụp</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có một bảng kiểm ảnh chụp tự viết bằng Canvas: biết đóng băng chuyển động, so điểm ảnh theo hai mức ngưỡng, chỉ đúng toạ độ vùng lệch và quét tự động hai cỡ màn hình trên hai nền sáng tối.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi gõ mã, bạn hãy mở <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/mau.html" target="_blank" rel="noopener">bản mẫu bảng kiểm ảnh chụp</a>, bấm qua bốn thẻ và kéo thử hai thanh trượt. Ghi lại ba phỏng đoán; cuối bài mình sẽ so.</p>
+<ol>
+  <li>Ở Bản đồ lệch bên phải, phần giống nhau hiện mờ như giấy can. Bạn đoán lớp nền đó giữ khoảng bao nhiêu phần trăm độ đậm?</li>
+  <li>Nếu chỉ chụp tự động một ảnh cỡ máy tính nền sáng, bạn sẽ bỏ lọt mấy lỗi trên bảng?</li>
+  <li>Màu nhấn của giao diện là xanh ngọc trầm, còn vùng lệch trên bản đồ lại dùng màu đỏ rực. Theo bạn, vì sao công cụ không dùng luôn màu nhấn của giao diện để tô vùng lệch?</li>
+</ol>
+
+<h3>Mổ bản mẫu thành các lớp</h3>
+<p>Công cụ này gồm năm bước nối nhau, tự động hoá cách chồng ảnh ở Bài 2.6.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Đóng băng</span><span class="lz-t">Giữ khung hình tĩnh</span><span class="lz-d">Tắt hoạt hình trước khi chụp để hai lần chụp không tự lệch.</span></div>
+  <div class="lz-layer"><span class="lz-k">Đọc ảnh</span><span class="lz-t">Vẽ lên Canvas</span><span class="lz-d">Đưa hai ảnh vào cùng cỡ rồi lấy mảng màu từng điểm ảnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">So lệch</span><span class="lz-t">Lọc nhiễu màu</span><span class="lz-d">Bỏ qua sai sắc nhỏ, tô đỏ vùng đổi thật và gom khung bao.</span></div>
+  <div class="lz-layer"><span class="lz-k">Báo cáo</span><span class="lz-t">Chấm theo tỉ lệ</span><span class="lz-d">Đổi số điểm lệch thành phần trăm và in toạ độ vùng hỏng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Ma trận</span><span class="lz-t">Hai cỡ, hai nền</span><span class="lz-d">Quét tự động cả điện thoại lẫn máy tính ở nền sáng và tối.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy rồi mở thẳng bằng trình duyệt. Trong đó đã có khung HTML, biến sáng tối từ Bài 10.4, bốn cặp hình SVG nội tuyến và đoạn tải trang tự gọi các hàm bạn viết.</p>
+
+<h3>Bước 1: Đóng băng chuyển động trước khi chụp</h3>
+<p>Một dấu chấm đang nhấp nháy sẽ khiến hai bức ảnh chụp cách nhau nửa giây khác màu nhau dù giao diện không hỏng. Xong bước này, trang vừa mở sẽ đứng yên hoàn toàn, hệt như cả lớp đứng im một nhịp trước khi thợ chụp ảnh bấm máy.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-1.webp" width="1100" height="680" loading="lazy" alt="Thanh đầu trang đã chuyển sang nhãn xanh đóng băng chuyển động, dấu chấm đứng yên còn ba khung Canvas vẫn trống"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong CSS, bạn điền <code>animation-duration</code> và <code>animation-iteration-count</code> để hoạt hình chạy xong ngay một lượt rồi dừng. Điền tiếp <code>transition-duration</code> để chuyển cảnh nhảy tức thì. Trong JavaScript, bạn gán chuỗi bật vào <code>dataset.freeze</code> và đọc <code>document.hidden</code> để tự đóng băng khi chuyển thẻ.</p>
+<pre><code>  html[data-freeze="on"] *,
+  html[data-freeze="on"] *::before,
+  html[data-freeze="on"] *::after {
+    animation-duration: ___ !important;
+    animation-iteration-count: ___ !important;
+    transition-duration: ___ !important;
+  }
+
+  html[data-freeze="on"] .capture-pill {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  html[data-freeze="on"] .pulse-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      animation: none;
+    }
+  }</code></pre>
+<pre><code>  function setFreeze(on) {
+    document.documentElement.dataset.freeze = on ? ___ : 'off';
+    btnFreeze.setAttribute('aria-pressed', String(on));
+    captureText.textContent = on ? 'Đã đóng băng chuyển động' : 'Chuyển động đang chạy';
+  }
+
+  function onFreezeClick() {
+    const isFrozen = document.documentElement.dataset.freeze === 'on';
+    setFreeze(!isFrozen);
+  }
+
+  function onTabChange() {
+    if (document.___) setFreeze(true);
+  }
+
+  btnFreeze.addEventListener('click', onFreezeClick);
+  document.addEventListener('visibilitychange', onTabChange);
+  window.addEventListener('pagehide', (e) => {
+    if (e.persisted) return; /* Back may bring this page back */
+    btnFreeze.removeEventListener('click', onFreezeClick);
+    document.removeEventListener('visibilitychange', onTabChange);
+  });</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.6:</strong> <code>prefers-reduced-motion</code> tắt chuyển động cho người dễ chóng mặt, còn <code>visibilitychange</code> và <code>pagehide</code> dừng và dọn bộ nghe khi rời thẻ (xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> nhãn góc trên đổi từ vàng sang xanh ngọc và dấu chấm đứng yên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đặt thời lượng đúng bằng 0 có thể làm mã chờ sự kiện kết thúc bị treo không? Hoạt hình cần chạy mấy lượt để dừng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Với hai thuộc tính thời lượng, hãy nghĩ tới đơn vị mili-giây nhỏ hơn nhiều một khung hình để trình duyệt không bỏ qua trạng thái kết thúc, kèm số lượt đủ chạy hết một chu kỳ. Ở JS, chuỗi bật khớp bộ chọn CSS và cờ thẻ khuất nằm trên <code>document</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>0.001ms</code> cho hai thuộc tính thời lượng, <code>1</code> cho lượt lặp, <code>'on'</code> và <code>document.hidden</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>  /* Step 1: freeze animations and transitions during capture */
+  html[data-freeze="on"] *,
+  html[data-freeze="on"] *::before,
+  html[data-freeze="on"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  html[data-freeze="on"] .capture-pill {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  html[data-freeze="on"] .pulse-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      animation: none;
+    }
+  }</code></pre>
+<pre><code>  /* Step 1: toggle capture freeze and pause when tab is hidden */
+  function setFreeze(on) {
+    document.documentElement.dataset.freeze = on ? 'on' : 'off';
+    btnFreeze.setAttribute('aria-pressed', String(on));
+    captureText.textContent = on ? 'Đã đóng băng chuyển động' : 'Chuyển động đang chạy';
+  }
+
+  function onFreezeClick() {
+    const isFrozen = document.documentElement.dataset.freeze === 'on';
+    setFreeze(!isFrozen);
+  }
+
+  function onTabChange() {
+    if (document.hidden) setFreeze(true);
+  }
+
+  btnFreeze.addEventListener('click', onFreezeClick);
+  document.addEventListener('visibilitychange', onTabChange);
+  window.addEventListener('pagehide', (e) => {
+    if (e.persisted) return; /* Back may bring this page back */
+    btnFreeze.removeEventListener('click', onFreezeClick);
+    document.removeEventListener('visibilitychange', onTabChange);
+  });</code></pre>
+<p>Thời lượng dương cực nhỏ giúp nhảy ngay tới khung cuối mà không nuốt sự kiện kết thúc, còn <code>!important</code> ghi đè mọi chuyển cảnh cục bộ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>animation-iteration-count</code> thành <code>infinite</code> rồi tải lại để thấy dấu chấm tiếp tục chạy vòng.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên tắt chuyển động khi chụp.</strong> Chấm nhấp nháy hay con trỏ gõ chữ làm hai lần chụp lệch ngẫu nhiên dù bố cục không đổi.</p></div>
+
+<h3>Bước 2: Vẽ hai ảnh lên Canvas và đọc điểm ảnh</h3>
+<p>Để so ảnh bằng mã, ta vẽ cả hai lên Canvas cùng cỡ rồi lấy mảng màu, giống đặt hai bản in lên bàn sáng kẻ ô để đọc bốn số mực từng ô.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-2.webp" width="1100" height="680" loading="lazy" alt="Hai khung Ảnh chuẩn và Ảnh mới đã hiện giao diện điện thoại sáng, còn ô Bản đồ lệch bên phải vẫn trống"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn gọi hàm vẽ ảnh lên <code>ctxBase</code> khớp rộng <code>W</code> và cao <code>H</code>, rồi gọi hàm đọc mảng điểm ảnh từ góc <code>(0, 0)</code> trên cả hai ngữ cảnh.</p>
+<pre><code>  async function drawPair(item) {
+    const [baseImg, currImg] = await Promise.all([
+      loadSvg(item.baseSvg),
+      loadSvg(item.currSvg)
+    ]);
+    ctxBase.clearRect(0, 0, W, H);
+    ctxCurr.clearRect(0, 0, W, H);
+    ctxBase.___(baseImg, 0, 0, ___, ___);
+    ctxCurr.drawImage(currImg, 0, 0, W, H);
+    return {
+      base: ctxBase.___(0, 0, W, H),
+      curr: ctxCurr.___(0, 0, W, H)
+    };
+  }</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở bài 5.3 khoá Nền tảng web:</strong> <code>await Promise.all([…])</code> đợi cả hai bức ảnh tải song song xong rồi mới vẽ xuống Canvas (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await">bài 5.3 khoá Nền tảng web</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> hai ô đầu hiện màn hình điện thoại sáng có nút ở Ảnh mới hơi tụt xuống, còn ô Bản đồ lệch vẫn trống.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Canvas dùng lệnh nào để dán ảnh, và truyền hai biến nào để phủ kín khung?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhìn dòng vẽ ảnh mới bên dưới để lấy tên hàm và cặp kích thước. Hai dòng trả về cần hàm đọc mảng điểm ảnh cùng hình chữ nhật đó.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>drawImage</code>, <code>W, H</code> và <code>getImageData</code> ở cả hai dòng trả về.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>  /* Step 2: draw both SVG snapshots onto Canvas and read RGBA pixels */
+  async function drawPair(item) {
+    const [baseImg, currImg] = await Promise.all([
+      loadSvg(item.baseSvg),
+      loadSvg(item.currSvg)
+    ]);
+    ctxBase.clearRect(0, 0, W, H);
+    ctxCurr.clearRect(0, 0, W, H);
+    ctxBase.drawImage(baseImg, 0, 0, W, H);
+    ctxCurr.drawImage(currImg, 0, 0, W, H);
+    return {
+      base: ctxBase.getImageData(0, 0, W, H),
+      curr: ctxCurr.getImageData(0, 0, W, H)
+    };
+  }</code></pre>
+<p>Xoá nền bằng <code>clearRect</code> tránh vết ảnh cũ sót lại, còn vẽ cùng kích thước giúp hai mảng điểm ảnh khớp từng ô.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi chiều cao khi vẽ <code>currImg</code> thành <code>H - 40</code> để thấy hình giữa bị bẹp ngắn và hở đáy.</p>
+
+<h3>Bước 3: So điểm ảnh theo ngưỡng và tô bản đồ lệch</h3>
+<p>Bộ vẽ chữ giữa các máy có thể lệch vài đơn vị màu mà mắt không thấy. Ta đo chênh lớn nhất trên bốn kênh rồi chỉ đánh dấu khi vượt ngưỡng, giống chấm hai bản in: bỏ qua vết mực hơi nhạt, chỉ khoanh đỏ chữ dịch chuyển trên nền chữ mờ.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-3.webp" width="1100" height="680" loading="lazy" alt="Ô Bản đồ lệch bên phải đã hiện nền xám mờ của màn hình điện thoại và hai vệt đỏ rõ quanh nút bấm bị tụt xuống"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Đặt bước nhảy vòng lặp bằng số kênh của một điểm ảnh, so <code>delta</code> với <code>tol</code>, rồi tính cột <code>x</code> bằng phép chia lấy dư theo chiều rộng. Với điểm giống nhau, đặt độ mờ kênh thứ tư đủ nhẹ rồi ghi kết quả lên <code>ctxDiff</code>.</p>
+<pre><code>  function diffPixels(base, curr, tol) {
+    const a = base.data;
+    const b = curr.data;
+    const out = ctxDiff.createImageData(W, H);
+    const d = out.data;
+    let changed = 0;
+    let minX = W;
+    let minY = H;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let i = 0; i &lt; a.length; i += ___) {
+      const delta = Math.max(
+        Math.abs(a[i] - b[i]),
+        Math.abs(a[i + 1] - b[i + 1]),
+        Math.abs(a[i + 2] - b[i + 2]),
+        Math.abs(a[i + 3] - b[i + 3])
+      );
+
+      if (delta ___ tol) {
+        changed += 1;
+        d[i] = 217;
+        d[i + 1] = 27;
+        d[i + 2] = 66;
+        d[i + 3] = 255;
+
+        const px = i / 4;
+        const x = px % ___;
+        const y = Math.floor(px / W);
+        if (x &lt; minX) minX = x;
+        if (x &gt; maxX) maxX = x;
+        if (y &lt; minY) minY = y;
+        if (y &gt; maxY) maxY = y;
+      } else {
+        const gray = Math.round(a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11);
+        d[i] = gray;
+        d[i + 1] = gray;
+        d[i + 2] = gray;
+        d[i + 3] = ___;
+      }
+    }
+
+    ctxDiff.___(out, 0, 0);
+    return {
+      changed,
+      total: W * H,
+      box: changed &gt; 0 ? { minX, minY, maxX, maxY } : null
+    };
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> Bản đồ lệch hiện nền điện thoại xám mờ và hai dải đỏ cánh sen quanh nút bị tụt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mỗi điểm ảnh RGBA chiếm mấy ô liên tiếp? Chia lấy dư cho chiều nào để ra cột ngang?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đếm bốn dòng <code>Math.abs</code> để biết bước nhảy và nhìn dòng tính <code>y</code> để chọn chiều rộng. Chỉ đánh dấu khi vượt hẳn ngưỡng; với nền xám hãy chọn một mức alpha thấp để đường nét cũ vừa đủ nhìn sau lớp đỏ, rồi dùng lệnh ghi đối ứng với bước trước.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>4</code>, <code>&gt;</code>, <code>W</code>, <code>64</code> và <code>putImageData</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>  /* Step 3: compare RGBA pixels against channel tolerance and paint diff map */
+  function diffPixels(base, curr, tol) {
+    const a = base.data;
+    const b = curr.data;
+    const out = ctxDiff.createImageData(W, H);
+    const d = out.data;
+    let changed = 0;
+    let minX = W;
+    let minY = H;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let i = 0; i &lt; a.length; i += 4) {
+      const delta = Math.max(
+        Math.abs(a[i] - b[i]),
+        Math.abs(a[i + 1] - b[i + 1]),
+        Math.abs(a[i + 2] - b[i + 2]),
+        Math.abs(a[i + 3] - b[i + 3])
+      );
+
+      if (delta &gt; tol) {
+        changed += 1;
+        /* Crimson stands apart from the teal UI accent */
+        d[i] = 217;
+        d[i + 1] = 27;
+        d[i + 2] = 66;
+        d[i + 3] = 255;
+
+        const px = i / 4;
+        const x = px % W;
+        const y = Math.floor(px / W);
+        if (x &lt; minX) minX = x;
+        if (x &gt; maxX) maxX = x;
+        if (y &lt; minY) minY = y;
+        if (y &gt; maxY) maxY = y;
+      } else {
+        /* 25% alpha grayscale keeps the UI structure visible behind the diff */
+        const gray = Math.round(a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11);
+        d[i] = gray;
+        d[i + 1] = gray;
+        d[i + 2] = gray;
+        d[i + 3] = 64;
+      }
+    }
+
+    ctxDiff.putImageData(out, 0, 0);
+    return {
+      changed,
+      total: W * H,
+      box: changed &gt; 0 ? { minX, minY, maxX, maxY } : null
+    };
+  }</code></pre>
+<p>Gom bốn biên <code>minX</code>, <code>maxX</code>, <code>minY</code>, <code>maxY</code> ngay trong một vòng lặp giúp ta biết đúng vùng lỗi mà không phải duyệt ảnh lần hai.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>d[i + 3] = 64;</code> thành <code>255</code> rồi tải lại để thấy nền xám đặc nặng lấn át vệt đỏ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt ngưỡng kênh màu bằng 0.</strong> Nhiễu khử răng cưa hay lệch 5 đơn vị sắc giữa hai máy sẽ khiến cả mảng lớn hoá đỏ.</p></div>
+
+<h3>Bước 4: Đặt ngưỡng tỉ lệ và viết báo cáo lệch</h3>
+<p>Số điểm lệch chưa đủ nếu thiếu diện tích ảnh. Bước này đổi sang phần trăm, so với hạn mức và in toạ độ lỗi, giống phiếu kiểm xưởng in ghi tỉ lệ hỏng và khoanh góc cần chỉnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-4.webp" width="1100" height="680" loading="lazy" alt="Thanh báo cáo dưới cùng đã hiện nhãn Lệch màu đỏ nhạt, số điểm ảnh lệch, phần trăm và toạ độ vùng lệch"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong CSS, gán biến nền cảnh báo cho nhãn báo lệch. Trong JS, chia cho tổng điểm ảnh trong <code>res</code>, so phần trăm với <code>maxRatio</code> và ghi trạng thái vào <code>dataset</code>.</p>
+<pre><code>  .verdict[data-state="pass"],
+  .case-stat[data-state="pass"] {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .verdict[data-state="fail"],
+  .case-stat[data-state="fail"] {
+    background: var(___);
+    color: var(--fail);
+  }
+
+  .case-stat[data-state] {
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+  }</code></pre>
+<pre><code>  function renderReport(res, maxRatio) {
+    const pct = (res.changed / res.___) * 100;
+    const failed = pct ___ maxRatio;
+    const state = failed ? 'fail' : 'pass';
+
+    repVerdict.dataset.___ = state;
+    repVerdict.textContent = failed
+      ? 'Lệch · vượt ngưỡng ' + fmtOne.format(maxRatio) + '%'
+      : 'Đạt · trong ngưỡng ' + fmtOne.format(maxRatio) + '%';
+
+    repPixels.textContent = fmtInt.format(res.changed) + ' / ' + fmtInt.format(res.total)
+      + ' điểm ảnh (' + fmtPct.format(pct) + '%)';
+
+    if (res.box) {
+      const b = res.box;
+      repBox.textContent = 'Vùng lệch: x ' + b.minX + '–' + b.maxX + ', y ' + b.minY + '–' + b.maxY;
+    } else {
+      repBox.textContent = 'Không có điểm ảnh lệch';
+    }
+    return { pct, state };
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> dải báo cáo đổi sang nhãn đỏ nhạt báo Lệch, kèm số điểm ảnh, phần trăm và toạ độ <code>x</code>, <code>y</code>.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trường nào của Bước 3 giữ tổng số điểm ảnh? Nếu tỉ lệ bằng đúng hạn mức thì đạt hay lệch?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem biến nền cảnh báo ở đầu CSS. Tên trường tổng nằm ngay hai dòng dưới, báo lệch là lớn hơn hẳn hạn mức và khoá <code>dataset</code> khớp tên thuộc tính trạng thái ở CSS phía trên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--fail-bg</code>, <code>total</code>, <code>&gt;</code> và <code>state</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>  /* Step 4: verdict badge states */
+  .verdict[data-state="pass"],
+  .case-stat[data-state="pass"] {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .verdict[data-state="fail"],
+  .case-stat[data-state="fail"] {
+    background: var(--fail-bg);
+    color: var(--fail);
+  }
+
+  .case-stat[data-state] {
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+  }</code></pre>
+<pre><code>  /* Step 4: compare diff ratio against maxRatio and write the report */
+  function renderReport(res, maxRatio) {
+    const pct = (res.changed / res.total) * 100;
+    const failed = pct &gt; maxRatio;
+    const state = failed ? 'fail' : 'pass';
+
+    repVerdict.dataset.state = state;
+    repVerdict.textContent = failed
+      ? 'Lệch · vượt ngưỡng ' + fmtOne.format(maxRatio) + '%'
+      : 'Đạt · trong ngưỡng ' + fmtOne.format(maxRatio) + '%';
+
+    repPixels.textContent = fmtInt.format(res.changed) + ' / ' + fmtInt.format(res.total)
+      + ' điểm ảnh (' + fmtPct.format(pct) + '%)';
+
+    if (res.box) {
+      const b = res.box;
+      repBox.textContent = 'Vùng lệch: x ' + b.minX + '–' + b.maxX + ', y ' + b.minY + '–' + b.maxY;
+    } else {
+      repBox.textContent = 'Không có điểm ảnh lệch';
+    }
+    return { pct, state };
+  }</code></pre>
+<p>Gắn trạng thái qua <code>data-state</code> giúp màu nhãn và chữ đọc đi chung một nguồn sự thật.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi giá trị đầu của <code>range-ratio</code> lên <code>5</code> rồi tải lại để thấy nút tụt rõ rệt vẫn bị báo xanh Đạt.</p>
+
+<h3>Bước 5: Chạy tự động đủ bốn trường hợp</h3>
+<p>Kiểm mỗi màn máy tính nền sáng sẽ lọt hết lỗi di động và nền tối. Bước này quét tự động bốn ca, giống thử áo mưa dưới mưa nhỏ, mưa lớn, gió tạt và trời lạnh trước khi bán.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-5.webp" width="1100" height="680" loading="lazy" alt="Cả bốn thẻ trường hợp ở phía trên đều đã hiện nhãn Đạt hoặc Lệch kèm phần trăm lệch và dòng tóm tắt tổng kết"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong <code>runMatrix</code>, duyệt mảng bốn cặp ảnh và tăng biến đếm ca đạt, cập nhật thuộc tính mục đang chọn trên nút thẻ, rồi gắn sự kiện kéo cho thanh ngưỡng màu.</p>
+<pre><code>  async function runMatrix() {
+    const tol = Number(tolInput.value);
+    const maxRatio = Number(ratioInput.value);
+    valTol.textContent = String(tol);
+    valRatio.textContent = fmtOne.format(maxRatio) + '%';
+
+    let passed = 0;
+
+    for (let i = 0; i &lt; ___.length; i += 1) {
+      const pair = await drawPair(CASES[i]);
+      const res = diffPixels(pair.base, pair.curr, tol);
+      const pct = (res.changed / res.total) * 100;
+      const state = pct &gt; maxRatio ? 'fail' : 'pass';
+      if (state === 'pass') ___ += 1;
+
+      const statEl = caseButtons[i].querySelector('.case-stat');
+      statEl.dataset.state = state;
+      statEl.textContent = (state === 'pass' ? 'Đạt · ' : 'Lệch · ') + fmtPct.format(pct) + '%';
+    }
+
+    const failed = CASES.length - passed;
+    matrixSummary.textContent = passed + '/' + CASES.length + ' đạt · ' + failed + ' cần kiểm tra';
+
+    caseButtons.forEach((btn, idx) => {
+      btn.setAttribute('___', idx === activeIndex ? 'true' : 'false');
+    });
+
+    const activePair = await drawPair(CASES[activeIndex]);
+    const activeRes = diffPixels(activePair.base, activePair.curr, tol);
+    renderReport(activeRes, maxRatio);
+  }
+
+  caseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeIndex = Number(btn.dataset.case);
+      runMatrix();
+    });
+  });
+
+  tolInput.addEventListener('___', runMatrix);
+  ratioInput.addEventListener('input', runMatrix);
+  btnRerun.addEventListener('click', runMatrix);</code></pre>
+<p><strong>Đúng rồi khi:</strong> cả bốn thẻ hiện nhãn Đạt hoặc Lệch kèm phần trăm, và bấm thẻ hay kéo thanh trượt đều cập nhật ngay.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mảng bốn cặp ảnh tên là gì? Sự kiện nào chạy liên tục khi tay đang kéo thanh trượt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tên mảng nằm ngay dòng kế tiếp, biến đếm khởi tạo ngay phía trên. Xem bộ chọn <code>.case-btn</code> trong CSS và dòng <code>ratioInput</code> ngay dưới.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>CASES</code>, <code>passed</code>, <code>aria-current</code> và <code>input</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>  /* Step 5: run all four matrix cases (two sizes x two themes) automatically */
+  async function runMatrix() {
+    const tol = Number(tolInput.value);
+    const maxRatio = Number(ratioInput.value);
+    valTol.textContent = String(tol);
+    valRatio.textContent = fmtOne.format(maxRatio) + '%';
+
+    let passed = 0;
+
+    for (let i = 0; i &lt; CASES.length; i += 1) {
+      const pair = await drawPair(CASES[i]);
+      const res = diffPixels(pair.base, pair.curr, tol);
+      const pct = (res.changed / res.total) * 100;
+      const state = pct &gt; maxRatio ? 'fail' : 'pass';
+      if (state === 'pass') passed += 1;
+
+      const statEl = caseButtons[i].querySelector('.case-stat');
+      statEl.dataset.state = state;
+      statEl.textContent = (state === 'pass' ? 'Đạt · ' : 'Lệch · ') + fmtPct.format(pct) + '%';
+    }
+
+    const failed = CASES.length - passed;
+    matrixSummary.textContent = passed + '/' + CASES.length + ' đạt · ' + failed + ' cần kiểm tra';
+
+    caseButtons.forEach((btn, idx) => {
+      btn.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
+    });
+
+    const activePair = await drawPair(CASES[activeIndex]);
+    const activeRes = diffPixels(activePair.base, activePair.curr, tol);
+    renderReport(activeRes, maxRatio);
+  }
+
+  caseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeIndex = Number(btn.dataset.case);
+      runMatrix();
+    });
+  });
+
+  tolInput.addEventListener('input', runMatrix);
+  ratioInput.addEventListener('input', runMatrix);
+  btnRerun.addEventListener('click', runMatrix);</code></pre>
+<p>Quét hết bốn ca rồi vẽ lại ca đang chọn ở lượt cuối giúp bảng tổng quan luôn khớp từng con số với thanh trượt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bấm thẻ <code>1280px · Nền sáng</code> rồi kéo Ngưỡng kênh màu về <code>0</code> để thấy cả thanh bên bùng đỏ vì lệch 5 đơn vị sắc.</p>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng tương tác Bài 10.5</span><span class="lc-sub">Kéo thử ngưỡng so ảnh, tìm 7 lỗi và tự chấm mã của bạn</span></span>
+  <span class="lc-cta">Mở mô phỏng</span>
+</a>
+<p>Đối chiếu ba câu đoán đầu bài: nền mờ trên bản đồ lệch dùng alpha <code>64</code> trên <code>255</code> (khoảng <code>25%</code>); chỉ chụp <code>1280px</code> nền sáng sẽ bỏ lọt cả hai lỗi ở <code>390px</code>; và bản đồ lệch dùng đỏ cánh sen thay cho xanh ngọc để vệt báo lỗi không lẫn vào nút bấm hay thanh tiến độ của chính ứng dụng.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Đóng băng</td><td><code>0.001ms</code>, lặp <code>1</code></td><td>Dừng ngay ở khung cuối mà không nuốt sự kiện <code>animationend</code>.</td></tr>
+    <tr><td>Ngưỡng màu</td><td><code>18</code> trên <code>255</code></td><td>Bỏ qua nhiễu khử răng cưa và lệch 5 đơn vị ở thanh bên.</td></tr>
+    <tr><td>Ngưỡng tỉ lệ</td><td><code>0,5%</code> (320 điểm)</td><td>Cho qua nhiễu biên nhỏ nhưng chặn lỗi dịch nút trên 3%.</td></tr>
+    <tr><td>Nền mờ lệch</td><td>Alpha <code>64</code> (25%)</td><td>Giữ khung bố cục dễ nhìn sau vệt đỏ cánh sen <code>#d91b42</code>.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Khung ảnh chụp: 320 × 200 điểm ảnh (64 000 điểm ảnh, mảng RGBA dài 256 000 byte).
+Ngưỡng kênh màu mặc định: 18 trên 255; độ lệch nhiễu thanh bên ở ca máy tính nền sáng là 5 trên 255 nên được bỏ qua.
+Ngưỡng tỉ lệ lệch mặc định: 0,5%, tương đương tối đa 320 điểm ảnh lệch trước khi báo hỏng.
+Độ mờ nền giữ nguyên trên bản đồ lệch: alpha 64 trên 255 (xấp xỉ 25,10%).
+Tương phản chữ chính trên thẻ sáng: 16,70 lần, đạt chuẩn AA.
+Tương phản chữ phụ trên thẻ sáng: 6,91 lần, đạt chuẩn AA.
+Tương phản chữ chính trên thẻ tối: 14,47 lần, đạt chuẩn AA.
+Tương phản nhãn báo lệch trên nền sáng: 5,71 lần; trên nền tối: 6,15 lần.
+Tương phản màu đỏ tô vùng lệch trên nền trắng: 5,02 lần.</div>
+</details>
+<p>Trong dự án thật, bạn đem đúng bốn quy tắc này sang Playwright như khối mã ngắn bên dưới; xem cách dựng trọn bài kiểm ở <a href="/courses/nextjs/learn?lessonSlug=nextjs-19-4-playwright-e2e">bài 19.4 khoá Next.js</a>. Riêng độ lệch màu, Playwright dùng <code>threshold</code> từ 0 tới 1 (mặc định 0,2), khác thang 0 tới 255 của thanh trượt ở đây.</p>
+<pre class="cho-san"><code>import { test, expect } from '@playwright/test';
+
+const MATRIX = [
+  { name: '390-light', width: 390, height: 844, colorScheme: 'light' },
+  { name: '390-dark', width: 390, height: 844, colorScheme: 'dark' },
+  { name: '1280-light', width: 1280, height: 800, colorScheme: 'light' },
+  { name: '1280-dark', width: 1280, height: 800, colorScheme: 'dark' }
+];
+
+for (const cfg of MATRIX) {
+  test(`snapshot ${cfg.name}`, async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: cfg.width, height: cfg.height },
+      colorScheme: cfg.colorScheme,
+      reducedMotion: 'reduce'
+    });
+    const page = await context.newPage();
+    await page.goto('/so-hoc-nang');
+    await expect(page).toHaveScreenshot(`home-${cfg.name}.png`, {
+      animations: 'disabled',
+      maxDiffPixelRatio: 0.005
+    });
+    await context.close();
+  });
+}</code></pre>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm 7 lỗi trong 5 phút, hoặc bấm trực tiếp ở phần hai của trang mô phỏng trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi ở phiên bản xấu</summary>
+<ol>
+  <li>Nhãn trên cùng để chấm nhấp nháy không có nút đóng băng và đệm 2px làm chữ sát viền.</li>
+  <li>Chỉ kiểm một ca 1280px nền sáng nên lọt lỗi di động và nền tối, lại thêm bóng đổ dày 30px.</li>
+  <li>Khung Ảnh mới bị ép cao 118px làm méo tỉ lệ so với Ảnh chuẩn.</li>
+  <li>Bản đồ lệch đặt ngưỡng 0 nên thanh bên hoá vàng rực, còn nền xanh đặc che mất bố cục.</li>
+  <li>Vỏ khung và khung Canvas cùng bo góc 22px nên khe hở ở bốn góc phình lệch.</li>
+  <li>Chữ điều khiển xám nhạt không đạt tương phản AA và nút bấm chỉ cao 26px.</li>
+  <li>Báo cáo chỉ có dải màu đỏ vàng chói mà thiếu số điểm ảnh, phần trăm và toạ độ vùng lệch.</li>
+</ol>
+</details>
+
+<h3>Tự chấm bằng trang mô phỏng</h3>
+<p>Dán trọn tệp HTML bạn vừa gõ vào mục 3 của trang mô phỏng để máy chấm kiểm đủ bảy tiêu chí trong khung cách ly, rồi kéo thanh chồng hình so với bản mẫu. Sửa xong hãy mở <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để đối chiếu lần cuối.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự làm không dùng AI)</strong></p>
+  <p>Từ bản vừa dựng, hãy đổi theo gu riêng ít nhất ba quyết định mà vẫn qua trọn 7/7 tiêu chí máy chấm. Giữ nguyên các <code>id</code> của ba Canvas, hai thanh kéo, ba vùng báo cáo và các lớp <code>.case-btn</code>, <code>.case-stat</code>, <code>.pulse-dot</code>.</p>
+  <ul>
+    <li>Đổi màu nhấn và màu tô lệch (độ lệch kênh trên 40, alpha 200–255), giữ tương phản chữ từ 4,5 lần ở hai nền.</li>
+    <li>Chỉnh nền giữ nguyên trong khoảng alpha <code>25</code> tới <code>150</code> (như <code>38</code> hoặc <code>102</code>) và ngưỡng tỉ lệ mặc định trong <code>0,2%</code> tới <code>2,5%</code>.</li>
+    <li>Giữ mọi nút cao ít nhất <code>44px</code>, không tràn ngang ở 390px, giữ nền tối và <code>prefers-reduced-motion</code>.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> đạt 7/7 ở trang mô phỏng ở cả hai nền và viết xong <strong>nhật ký thiết kế</strong> ba dòng.</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba quyết định bạn đổi so với mẫu.</li>
+    <li><strong>Vì sao:</strong> dựa trên thứ mắt thấy hoặc số đo được.</li>
+    <li><strong>Bỏ gì:</strong> một phương án từng thử rồi gỡ đi.</li>
+  </ol>
+  <p><em>Ví dụ:</em> (1) Mình đổi sang màu nhấn xanh chàm, tô lệch bằng cam đậm <code>rgb(234, 88, 12)</code> và nền xám alpha <code>45</code>. (2) Cam đậm tách mắt nhanh hơn trên nền tối mà vẫn rõ trên nền sáng. (3) Mình thử ngưỡng <code>0,05%</code> nhưng ca máy tính sáng báo lỗi giả nên nâng lên <code>0,3%</code>.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Thêm kiểm ảnh chụp vào CI thì làm sao tránh báo đỏ thất thường khiến cả nhóm tắt bỏ?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Khi tự dựng công cụ so ảnh trên bốn ca sáng tối, mình thấy báo giả hay đến từ hoạt hình chưa tắt và ngưỡng bằng 0. Mình đóng băng chuyển động về 0,001ms trước khi chụp, đặt ngưỡng tỉ lệ 0,5% kèm ngưỡng kênh màu để bỏ qua nhiễu khử răng cưa. Đánh đổi là bỏ qua sai lệch dưới nửa phần trăm, nhưng giữ tín hiệu sạch để bắt lỗi tụt nút di động và lỗi nền tối."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "From building my own Canvas diff tool across mobile, desktop, light, and dark captures, flaky tests come from live motion and zero tolerance. I freeze animations before capture and pair channel tolerance with a 0.5% ratio limit, trading away micro-noise so CI reliably catches real layout and dark-mode regressions."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">baseline image (ảnh chuẩn)</span><span class="v">Ảnh chụp đã duyệt làm mốc để so mọi bản dựng sau đó.</span></div>
+  <div class="kv"><span class="k">diff map (bản đồ lệch)</span><span class="v">Ảnh tô nổi điểm đổi màu trên nền gốc đã làm mờ.</span></div>
+  <div class="kv"><span class="k">channel tolerance</span><span class="v">Mức chênh tối đa trên mỗi kênh RGBA trước khi điểm ảnh bị tính là khác.</span></div>
+  <div class="kv"><span class="k">maxDiffPixelRatio</span><span class="v">Tỉ lệ điểm ảnh lệch tối đa cho phép trước khi bài kiểm trượt.</span></div>
+  <div class="kv"><span class="k">bounding box</span><span class="v">Khung chữ nhật nhỏ nhất ôm trọn vùng lệch để tìm đúng chỗ sửa.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đóng băng chuyển động về <code>0.001ms</code> và tôn trọng <code>prefers-reduced-motion</code> trước khi chụp.</li>
+  <li>Dùng Canvas vẽ hai ảnh cùng cỡ, đọc <code>getImageData</code> và lọc nhiễu bằng cả ngưỡng kênh màu lẫn ngưỡng tỉ lệ.</li>
+  <li>Luôn kiểm đủ hai cỡ màn hình trên hai nền sáng tối, rồi ánh xạ sang <code>toHaveScreenshot</code> của Playwright.</li>
+</ul>
+
+<a class="link-card" href="https://playwright.dev/docs/test-snapshots" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Playwright — Visual comparisons (playwright.dev)</span><span class="lc-sub">Tài liệu chính thức về toHaveScreenshot và maxDiffPixelRatio</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — CanvasRenderingContext2D.getImageData() (developer.mozilla.org)</span><span class="lc-sub">Cách đọc mảng điểm ảnh RGBA trong Canvas</span></span>
+</a>

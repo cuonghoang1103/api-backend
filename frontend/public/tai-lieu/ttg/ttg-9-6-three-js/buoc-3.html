@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="960x760">
+<title>Mô hình nhà vườn An Lạc — Bước 3</title>
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #fffefb;
+    --stage: #eae5da;
+    --ink: #1d2220;
+    --muted: #565f5a;
+    --line: #dcd6c9;
+    --accent: #235f57;
+    --accent-ink: #ffffff;
+    --pill-bg: rgba(255, 254, 251, 0.88);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #191f21;
+      --stage: #20282b;
+      --ink: #edf0ec;
+      --muted: #9da8a2;
+      --line: #2d373a;
+      --accent: #73cbb8;
+      --accent-ink: #102420;
+      --pill-bg: rgba(25, 31, 33, 0.88);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  .viewer {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 24px);
+  }
+
+  .viewer-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .viewer-head h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .status {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 8px;
+  }
+
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--stage);
+  }
+
+  @media (max-width: 600px) {
+    .stage {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  #stage-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  #stage-canvas:active {
+    cursor: grabbing;
+  }
+
+  .hint {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    margin: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--pill-bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.3;
+    pointer-events: none;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 8px 4px;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .actions button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .actions button:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .actions button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .actions button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+<main class="viewer">
+  <header class="viewer-head">
+    <h1>Mô hình nhà vườn An Lạc</h1>
+    <span class="status" id="model-status">Đang chờ cảnh</span>
+  </header>
+
+  <section class="card" aria-label="Khung xem mô hình ba chiều">
+    <div class="stage" id="stage">
+      <canvas id="stage-canvas" aria-label="Mô hình ba chiều căn nhà vườn, kéo để xoay"></canvas>
+      <p class="hint" id="orbit-hint" hidden>Kéo để xoay · Cuộn để thu phóng</p>
+    </div>
+
+    <div class="bar">
+      <p class="note">Nhà gỗ mái ngói tỉ lệ 1:50 · Xưởng An Lạc</p>
+      <div class="actions">
+        <button id="btn-reset" type="button" hidden>Chạy lại</button>
+        <button id="btn-spin" type="button" aria-pressed="false" hidden>Tự xoay</button>
+        <button id="btn-power" type="button" hidden>Tắt 3D</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../three/three-hoc.js"></script>
+<script>
+  const canvas = document.getElementById('stage-canvas');
+  const stage = document.getElementById('stage');
+  const statusEl = document.getElementById('model-status');
+  const orbitHint = document.getElementById('orbit-hint');
+  const btnReset = document.getElementById('btn-reset');
+  const btnSpin = document.getElementById('btn-spin');
+  const btnPower = document.getElementById('btn-power');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function buildBlockHouse() {
+    const group = new THREE.Group();
+    const makeMat = (hex) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.8 });
+
+    const ground = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.2, 48), makeMat(0x9db57c));
+    ground.position.y = -0.1;
+    ground.receiveShadow = true;
+    group.add(ground);
+
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(4.0, 2.2, 3.0), makeMat(0xf3e6d2));
+    walls.position.y = 1.1;
+    walls.castShadow = true;
+    walls.receiveShadow = true;
+    group.add(walls);
+
+    const roofMat = makeMat(0xb4573b);
+    const roofFront = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 2.45), roofMat);
+    roofFront.position.set(0, 2.88, 0.84);
+    roofFront.rotation.x = Math.PI / 4;
+    roofFront.castShadow = true;
+    roofFront.receiveShadow = true;
+    group.add(roofFront);
+
+    const roofBack = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 2.45), roofMat);
+    roofBack.position.set(0, 2.88, -0.84);
+    roofBack.rotation.x = -Math.PI / 4;
+    roofBack.castShadow = true;
+    roofBack.receiveShadow = true;
+    group.add(roofBack);
+
+    return group;
+  }
+
+  /* Step 1: scene, camera, renderer, and placeholder house */
+  const scene = new THREE.Scene();
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+  const targetPos = new THREE.Vector3(0, 1.3, 0);
+  camera.position.set(9.2, 5.8, 10.8);
+  camera.lookAt(targetPos);
+  const homePos = camera.position.clone();
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(width, height, false);
+
+  const modelSlot = new THREE.Group();
+  modelSlot.add(buildBlockHouse());
+  scene.add(modelSlot);
+  statusEl.textContent = 'Khối dựng thử';
+  renderer.render(scene, camera);
+
+  /* Step 2: sky fill, warm sun key light, and soft shadows */
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const skyLight = new THREE.HemisphereLight(0xcfe0ff, 0x7d8a68, 0.9);
+  scene.add(skyLight);
+
+  const sunLight = new THREE.DirectionalLight(0xfff1dc, 2.4);
+  sunLight.position.set(-7, 12, 9);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.near = 2;
+  sunLight.shadow.camera.far = 32;
+  sunLight.shadow.camera.left = -6;
+  sunLight.shadow.camera.right = 6;
+  sunLight.shadow.camera.top = 6;
+  sunLight.shadow.camera.bottom = -6;
+  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.normalBias = 0.04;
+  scene.add(sunLight);
+  renderer.render(scene, camera);
+
+  /* Step 3: load the Blender GLB model, keep the block house on fetch error */
+  const loader = new THREE.GLTFLoader();
+  loader.load(
+    '../nha/nha.glb',
+    (gltf) => {
+      gltf.scene.traverse((node) => {
+        if (node.isMesh) {
+          node.castShadow = true;
+          node.receiveShadow = true;
+        }
+      });
+      modelSlot.clear();
+      modelSlot.add(gltf.scene);
+      statusEl.textContent = 'Mô hình chi tiết';
+      renderer.render(scene, camera);
+    },
+    undefined,
+    () => {
+      statusEl.textContent = 'Bản khối dự phòng';
+    }
+  );
+</script>
+</body>
+</html>

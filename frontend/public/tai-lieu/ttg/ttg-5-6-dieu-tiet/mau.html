@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="vi" data-quality="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xưởng Sáng — Tạp chí Không Gian &amp; Vật Liệu</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #eeebe3;
+      --nav-glass: rgb(246 244 239 / 0.78);
+      --nav-solid: #f6f4ef;
+      --ink: #1b221e;
+      --muted: #545e58;
+      --line: #dad6cb;
+      --accent: #0f6e56;
+      --accent-ink: #ffffff;
+      --accent-soft: #e2f0ea;
+      --warn: #a64121;
+      --warn-soft: #faeae4;
+      --radius: 12px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131715;
+        --surface: #1b211e;
+        --surface-alt: #232b27;
+        --nav-glass: rgb(19 23 21 / 0.78);
+        --nav-solid: #131715;
+        --ink: #ecebe4;
+        --muted: #a6afa9;
+        --line: #2f3834;
+        --accent: #68cfa9;
+        --accent-ink: #0f1f18;
+        --accent-soft: #17332a;
+        --warn: #f09b7e;
+        --warn-soft: #3a231c;
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--font-sans);
+    }
+
+    /* Sticky frosted navigation bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--nav-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    button {
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mode-switch button {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .mode-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Main editorial layout */
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 28px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 56ch;
+    }
+
+    .issue-line {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font: 600 clamp(24px, 3.4vw, 34px)/1.2 var(--font-serif);
+      letter-spacing: -0.015em;
+    }
+
+    .hero p.summary {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Ambient light motes: stationary on load, move only when user starts playback */
+    .ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.24;
+      animation: drift 6s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    body.is-running .ambient-dot {
+      animation-play-state: running;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(14px, -12px, 0);
+      }
+    }
+
+    /* Studio strip: shows tier state, frame rhythm, and drawer filmstrip */
+    .studio-bar {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+
+    .tier-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .tier-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    .tier-pill .floor-mark {
+      display: none;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .tier-pill.is-floor .floor-mark {
+      display: inline;
+    }
+
+    .status-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .studio-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      align-items: start;
+    }
+
+    .panel-title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .frame-strip {
+      position: relative;
+      height: 68px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 8px 8px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+
+    .frame-strip.is-empty {
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .frame-bar {
+      flex: 1;
+      min-width: 4px;
+      border-radius: 3px 3px 0 0;
+      background: var(--accent);
+    }
+
+    .frame-bar.is-slow {
+      background: var(--warn);
+    }
+
+    .cutoff-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed var(--warn);
+      pointer-events: none;
+    }
+
+    .gov-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .gov-actions button {
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .filmstrip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .film-frame {
+      position: relative;
+      height: 68px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .film-card {
+      width: 100%;
+      height: 26px;
+      border-radius: 5px;
+      background: var(--accent);
+    }
+
+    .film-frame.is-empty {
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .note-line {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .note-line + .note-line {
+      margin-top: 4px;
+    }
+
+    /* Editorial articles */
+    .article-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
+
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .article-art {
+      aspect-ratio: 16 / 9;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      display: block;
+      width: 100%;
+    }
+
+    .article-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px;
+      flex: 1;
+    }
+
+    .article-body h2 {
+      margin: 0;
+      font: 600 18px/1.35 var(--font-serif);
+    }
+
+    .article-body p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .article-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Reading drawer */
+    .drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      width: min(320px, calc(100vw - 40px));
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 10px 28px rgb(0 0 0 / 0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: transform 200ms ease-out, opacity 200ms ease-out, visibility 200ms;
+    }
+
+    .drawer[data-open="true"] {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .drawer-list {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .drawer-list li {
+      margin-bottom: 4px;
+    }
+
+    .load-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .loader {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--line);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 750ms linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-nav {
+        padding: 10px 16px;
+      }
+      .page {
+        padding: 20px 16px 64px;
+      }
+      .hero {
+        padding: 20px 18px;
+      }
+    }
+
+
+    /* Step 1: four quality tiers on <html> */
+    html[data-quality="0"] .tier-pill[data-tier="0"],
+    html[data-quality="1"] .tier-pill[data-tier="1"],
+    html[data-quality="2"] .tier-pill[data-tier="2"],
+    html[data-quality="3"] .tier-pill[data-tier="3"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    html[data-quality="1"] .top-nav,
+    html[data-quality="2"] .top-nav,
+    html[data-quality="3"] .top-nav {
+      background: var(--nav-solid);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    html[data-quality="1"] .ambient-dot:nth-child(n + 15),
+    html[data-quality="2"] .ambient-dot:nth-child(n + 9),
+    html[data-quality="3"] .ambient-dot:nth-child(n + 6) {
+      display: none;
+    }
+
+    html[data-quality="3"] .ambient-dot {
+      animation-duration: 14s;
+    }
+
+    /* Step 4: reduced motion swaps travel for cross-fade */
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drawer {
+        transform: none;
+        transition: opacity 180ms ease-out, visibility 180ms;
+      }
+      .loader {
+        border: 0;
+        background: var(--accent);
+        animation: pulse 1400ms ease-in-out infinite;
+      }
+      .ambient-dot {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 21V11a3 3 0 0 1 6 0v10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      <span>Xưởng Sáng</span>
+    </a>
+    <div class="nav-right">
+      <div class="mode-switch" role="group" aria-label="Chế độ hiệu ứng">
+        <button type="button" data-choice="auto" aria-pressed="false">Tự động</button>
+        <button type="button" data-choice="full" aria-pressed="false">Đầy đủ</button>
+        <button type="button" data-choice="light" aria-pressed="false">Nhẹ</button>
+      </div>
+      <button type="button" id="toggle-drawer" aria-expanded="false">Mục lục</button>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero">
+      <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="issue-line">Số 14 · Mùa Đông · Tạp chí Không Gian &amp; Vật Liệu</p>
+        <h1>Ánh sáng tự nhiên trong những căn nhà hẹp bề ngang</h1>
+        <p class="summary">Sáu ghi chép từ những ngôi nhà phố, khoảng giếng trời và xưởng mộc nhỏ nơi vật liệu thô giữ nhịp sống chậm.</p>
+      </div>
+    </section>
+
+    <section class="studio-bar" aria-label="Bảng nhịp hiệu ứng của trang">
+      <div class="tier-row">
+        <div class="tier-strip" id="tier-strip">
+          <span class="tier-pill" data-tier="0">Mức 0 · Đầy đủ <span class="floor-mark">Sàn</span></span>
+          <span class="tier-pill" data-tier="1">Mức 1 · Nền đặc <span class="floor-mark">Sàn</span></span>
+          <span class="tier-pill" data-tier="2">Mức 2 · Nhẹ hạt <span class="floor-mark">Sàn</span></span>
+          <span class="tier-pill" data-tier="3">Mức 3 · Êm nhất <span class="floor-mark">Sàn</span></span>
+        </div>
+        <span class="status-meta" id="gov-status">Chưa nối bộ điều tiết</span>
+      </div>
+
+      <div class="studio-grid">
+        <div>
+          <p class="panel-title">Nhịp khung hình gần nhất</p>
+          <div class="frame-strip is-empty" id="frame-strip" aria-label="Dải nhịp khung hình">Chưa có bộ đo khung hình</div>
+          <p class="note-line" id="burst-status">Đang chờ bước đo nhịp khung.</p>
+          <div class="gov-actions">
+            <button type="button" class="primary" id="btn-play" disabled>Chạy cuộn thử</button>
+            <button type="button" id="btn-jank" disabled>Giả lập máy giật</button>
+            <button type="button" id="btn-calm" disabled>Giả lập êm lâu</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="panel-title">Ngăn kéo mục lục và ưu tiên</p>
+          <div class="filmstrip" id="filmstrip" aria-label="Bốn vị trí của ngăn kéo">
+            <div class="film-frame is-empty">1</div>
+            <div class="film-frame is-empty">2</div>
+            <div class="film-frame is-empty">3</div>
+            <div class="film-frame is-empty">4</div>
+          </div>
+          <p class="note-line" id="motion-status">Chưa nối chế độ giảm chuyển động.</p>
+          <p class="note-line" id="override-status">Chưa nối công tắc ưu tiên.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-grid" aria-label="Các bài viết trong số">
+      <article class="article-card">
+        <svg class="article-art" viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-alt)"/>
+          <path d="M96 180V88a64 64 0 0 1 128 0v92" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+          <circle cx="212" cy="54" r="18" fill="var(--warn)" opacity="0.28"/>
+          <line x1="40" y1="154" x2="280" y2="154" stroke="var(--line)" stroke-width="2"/>
+        </svg>
+        <div class="article-body">
+          <h2>Giếng trời giữa hai bức tường gạch mộc ở Hội An</h2>
+          <p>Cách một khoảng mở rộng chưa tới hai mét đưa nắng trưa xuống tận cầu thang gỗ mà không làm nóng phòng ngủ.</p>
+          <div class="article-meta">Trần Minh Khuê · 6 phút đọc</div>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <svg class="article-art" viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-alt)"/>
+          <rect x="64" y="34" width="192" height="112" rx="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="128" y1="34" x2="128" y2="146" stroke="var(--line)" stroke-width="2"/>
+          <line x1="192" y1="34" x2="192" y2="146" stroke="var(--line)" stroke-width="2"/>
+          <polygon points="128,146 192,146 232,180 168,180" fill="var(--accent)" opacity="0.16"/>
+        </svg>
+        <div class="article-body">
+          <h2>Lam gỗ dọc và bóng đổ đổi góc theo từng giờ chiều</h2>
+          <p>Ghi chép ánh sáng từ bảy giờ sáng tới năm giờ chiều trên cùng một hành lang tầng hai hướng Tây.</p>
+          <div class="article-meta">Nguyễn Hải Đăng · 8 phút đọc</div>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <svg class="article-art" viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-alt)"/>
+          <ellipse cx="160" cy="144" rx="58" ry="12" fill="var(--line)"/>
+          <path d="M126 142c-8-30 2-68 18-88h32c16 20 26 58 18 88Z" fill="none" stroke="var(--warn)" stroke-width="2.5"/>
+          <line x1="140" y1="92" x2="180" y2="92" stroke="var(--accent)" stroke-width="2"/>
+        </svg>
+        <div class="article-body">
+          <h2>Men tro bếp và độ nhám khiến mặt bàn bớt chói</h2>
+          <p>Một xưởng gốm nhỏ ở ngoại ô thử nghiệm bề mặt lì để ánh đèn vàng buổi tối dịu mắt hơn khi đọc sách.</p>
+          <div class="article-meta">Lê Thảo Vy · 5 phút đọc</div>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <svg class="article-art" viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-alt)"/>
+          <rect x="70" y="64" width="180" height="12" rx="3" fill="var(--accent)" opacity="0.25"/>
+          <line x1="88" y1="76" x2="88" y2="148" stroke="var(--ink)" stroke-width="2" opacity="0.5"/>
+          <line x1="232" y1="76" x2="232" y2="148" stroke="var(--ink)" stroke-width="2" opacity="0.5"/>
+          <circle cx="160" cy="44" r="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        </svg>
+        <div class="article-body">
+          <h2>Bàn làm việc bên cửa sổ Bắc: giữ ánh sáng đều cả ngày</h2>
+          <p>Vì sao nhiều người vẽ kỹ thuật thích ánh sáng khuếch tán từ bầu trời thay vì nắng chiếu thẳng lên mặt giấy.</p>
+          <div class="article-meta">Phạm Quang Huy · 7 phút đọc</div>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <svg class="article-art" viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-alt)"/>
+          <path d="M52 140 L160 44 L268 140" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+          <rect x="134" y="102" width="52" height="38" fill="none" stroke="var(--warn)" stroke-width="2"/>
+        </svg>
+        <div class="article-body">
+          <h2>Mái hiên sâu một mét rưỡi cho mùa mưa miền Trung</h2>
+          <p>Khoảng đệm giữa trong nhà và ngoài sân giúp mở cửa sổ đón gió cả khi trời đổ mưa rào cuối buổi chiều.</p>
+          <div class="article-meta">Đỗ Bảo Ngọc · 4 phút đọc</div>
+        </div>
+      </article>
+
+      <article class="article-card">
+        <svg class="article-art" viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-alt)"/>
+          <rect x="86" y="42" width="60" height="96" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <rect x="174" y="42" width="60" height="96" rx="4" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="146" y1="90" x2="174" y2="90" stroke="var(--warn)" stroke-width="2.5"/>
+        </svg>
+        <div class="article-body">
+          <h2>Mộng gỗ không đinh và tiếng kêu nhỏ khi thời tiết đổi mùa</h2>
+          <p>Để lại khe thở hai milimét ở khung cửa gỗ giúp cánh cửa đóng mở nhẹ tay qua cả mùa nồm lẫn mùa hanh.</p>
+          <div class="article-meta">Vũ Quốc An · 9 phút đọc</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" data-open="false" aria-label="Mục lục số này">
+    <div class="drawer-head">
+      <h3>Mục lục Số 14</h3>
+      <button type="button" id="close-drawer">Đóng</button>
+    </div>
+    <ol class="drawer-list">
+      <li>Giếng trời giữa hai bức tường gạch mộc</li>
+      <li>Lam gỗ dọc và bóng đổ đổi góc</li>
+      <li>Men tro bếp và độ nhám mặt bàn</li>
+    </ol>
+    <div class="load-row">
+      <span class="loader" aria-hidden="true"></span>
+      <span>Đang đồng bộ danh sách đọc…</span>
+    </div>
+  </aside>
+
+  <script>
+    /* Starter helpers: static light motes, frame bar painter, filmstrip painter, drawer toggle */
+    const SAMPLE_SMOOTH = [16.4, 16.7, 16.5, 16.9, 16.6, 17.1, 16.5, 16.8, 16.4, 17.0, 16.6, 16.9, 16.5, 16.8, 16.7, 16.6];
+    const SAMPLE_JANKY = [16.8, 36.2, 17.4, 38.5, 18.1, 41.0, 17.2, 34.8, 16.9, 39.4, 17.5, 35.6, 18.0, 42.1, 17.1, 37.3];
+
+    const ambientLayer = document.getElementById('ambient-layer');
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'ambient-dot';
+      dot.style.left = (((i * 37 + 7) % 92) + 4) + '%';
+      dot.style.top = (((i * 29 + 11) % 82) + 8) + '%';
+      dot.style.animationDelay = ((i % 6) * -0.9) + 's';
+      ambientLayer.appendChild(dot);
+    }
+
+    const drawerEl = document.getElementById('drawer');
+    const toggleDrawerBtn = document.getElementById('toggle-drawer');
+    const closeDrawerBtn = document.getElementById('close-drawer');
+    function setDrawerOpen(next) {
+      drawerEl.dataset.open = String(next);
+      toggleDrawerBtn.setAttribute('aria-expanded', String(next));
+    }
+    toggleDrawerBtn.addEventListener('click', () => setDrawerOpen(drawerEl.dataset.open !== 'true'));
+    closeDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
+
+    function renderBurst(frames, measureFn, classifyFn) {
+      const strip = document.getElementById('frame-strip');
+      const status = document.getElementById('burst-status');
+      const burst = measureFn(frames);
+      if (!burst) return null;
+      const grade = classifyFn(burst);
+      const maxScale = Math.max(52, burst.max + 4, burst.threshold + 8);
+      strip.className = 'frame-strip';
+      strip.innerHTML = '';
+      const line = document.createElement('div');
+      line.className = 'cutoff-line';
+      line.style.bottom = Math.min(92, (burst.threshold / maxScale) * 100) + '%';
+      strip.appendChild(line);
+      for (const ms of frames) {
+        const bar = document.createElement('span');
+        bar.className = 'frame-bar' + (ms > burst.threshold ? ' is-slow' : '');
+        bar.style.height = Math.max(8, (ms / maxScale) * 100) + '%';
+        strip.appendChild(bar);
+      }
+      const names = { smooth: 'êm', mild: 'hơi khựng', janky: 'giật', severe: 'giật nặng' };
+      status.textContent = 'Nhịp khung gần nhất: ' + names[grade] + '.';
+      return burst;
+    }
+
+    function renderFilmstrip() {
+      const strip = document.getElementById('filmstrip');
+      const cs = getComputedStyle(drawerEl);
+      const isReduced = !cs.transitionProperty.includes('transform')
+        && (cs.transform === 'none' || cs.transform === 'matrix(1, 0, 0, 1, 0, 0)');
+      const steps = [0.22, 0.48, 0.74, 1];
+      strip.innerHTML = '';
+      for (let i = 0; i < steps.length; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'film-frame';
+        const card = document.createElement('div');
+        card.className = 'film-card';
+        card.style.opacity = String(steps[i]);
+        card.style.transform = isReduced ? 'translateY(0)' : 'translateY(' + ((3 - i) * 7) + 'px)';
+        cell.appendChild(card);
+        strip.appendChild(cell);
+      }
+      document.getElementById('motion-status').textContent = isReduced
+        ? 'Chế độ giảm chuyển động: ngăn kéo mờ dần tại chỗ.'
+        : 'Chế độ bình thường: ngăn kéo trượt nhẹ kèm mờ dần.';
+    }
+
+    function renderGovernorBar(st, choice) {
+      const active = choice === 'light' ? 3 : choice === 'full' ? 0 : st.tier;
+      document.querySelectorAll('.tier-pill').forEach((pill) => {
+        const n = Number(pill.dataset.tier);
+        pill.classList.toggle('is-floor', st.floor === n && n > 0 && choice === null);
+      });
+      const modeText = choice === 'full' ? 'Đầy đủ' : choice === 'light' ? 'Nhẹ' : 'Tự động';
+      document.getElementById('gov-status').textContent =
+        'Đang chạy Mức ' + active + ' · Sàn ' + st.floor + ' · ' + modeText;
+    }
+
+    const ram = new Map();
+    const readK = (k) => { try { return localStorage.getItem(k); } catch { return ram.get(k) ?? null; } };
+    const writeK = (k, v) => { ram.set(k, v); try { localStorage.setItem(k, v); } catch {} };
+    const getChoice = () => {
+      const c = readK('q.choice');
+      return c === 'full' || c === 'light' ? c : null;
+    };
+
+    function saveState(st, now = Date.now()) {
+      const prev = /^([0-3]),([0-3]),(\d{1,15})$/.exec(readK('q.state') ?? '');
+      const same = prev && Number(prev[1]) === st.tier && Number(prev[2]) === st.floor;
+      const ts = same ? Number(prev[3]) : Math.round(now);
+      writeK('q.state', `${st.tier},${st.floor},${ts}`);
+    }
+
+    function applyModeUI(st, choice, active) {
+      document.documentElement.dataset.quality = String(active);
+      renderGovernorBar(st, choice);
+      document.querySelectorAll('[data-choice]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.choice === (choice ?? 'auto')));
+      });
+      const note = choice === 'full'
+        ? 'Bạn đã chọn Đầy đủ: bộ đo tự động nhường quyền.'
+        : choice === 'light'
+          ? 'Bạn đã chọn Nhẹ: trang giữ mức êm nhất.'
+          : 'Đang để Tự động: trang chỉ hạ mức khi đo thấy giật.';
+      document.getElementById('override-status').textContent = note;
+    }
+
+    function probeWebGLRenderer(onName) {
+      const run = () => {
+        let name = null;
+        try {
+          const gl = document.createElement('canvas').getContext('webgl', { powerPreference: 'low-power' });
+          if (gl) {
+            const ext = gl.getExtension('WEBGL_debug_renderer_info');
+            name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+          }
+        } catch {
+          name = null;
+        }
+        onName(name);
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 6000 });
+      else setTimeout(run, 2500);
+    }
+
+    function frameStats(frames) {
+      const sorted = frames.slice().sort((a, b) => a - b);
+      const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+      return { median: at(0.5), p10: at(0.1), p90: at(0.9), max: sorted[sorted.length - 1] };
+    }
+
+    function countNoRelief(st, ratio) {
+      if (st.prevRatio === null) return st.noRelief;
+      return ratio < st.prevRatio * 0.75 ? 0 : st.noRelief + 1;
+    }
+
+    function parseSavedState(raw) {
+      const m = /^([0-3]),([0-3]),(\d{1,15})$/.exec(raw ?? '');
+      if (!m) return null;
+      return { tier: Number(m[1]), floor: Number(m[2]), ts: Number(m[3]) };
+    }
+
+    let state = { tier: 0, floor: 0, streak: 0, calmSince: null, upgradedAt: null, prevRatio: null, noRelief: 0 };
+    let meterFns = null;
+    let stepFn = null;
+    let persistState = false;
+    let isGovernorLocked = () => false;
+    let demoNow = 1000;
+    let onGovernorUpdate = (st, persist = false) => {
+      if (persist && persistState) saveState(st);
+      document.documentElement.dataset.quality = String(st.tier);
+      renderGovernorBar(st, null);
+    };
+
+    function handleBurst(burst, now, persist) {
+      if (!stepFn || !burst || isGovernorLocked()) return;
+      state = stepFn(state, burst, now);
+      onGovernorUpdate(state, persist);
+    }
+
+    function connectMeter({ measureBurst, classify, watchScroll }) {
+      meterFns = { measureBurst, classify };
+      window.measureBurst = measureBurst;
+      window.classify = classify;
+      renderBurst(SAMPLE_SMOOTH, measureBurst, classify);
+      document.getElementById('gov-status').textContent = 'Đã nối bộ đo · chưa nối bộ hạ nấc';
+      const playBtn = document.getElementById('btn-play');
+      playBtn.disabled = false;
+      playBtn.addEventListener('click', () => {
+        const running = document.body.classList.toggle('is-running');
+        playBtn.textContent = running ? 'Tạm dừng' : 'Chạy cuộn thử';
+        demoNow += 2000;
+        const b = renderBurst(SAMPLE_SMOOTH, measureBurst, classify);
+        handleBurst(b, demoNow, false);
+      });
+      watchScroll((burst, now) => {
+        handleBurst(burst, now, true);
+      }, () => isGovernorLocked());
+    }
+
+    function connectGovernor({ step }) {
+      stepFn = step;
+      window.step = step;
+      onGovernorUpdate(state, false);
+      const jankBtn = document.getElementById('btn-jank');
+      const calmBtn = document.getElementById('btn-calm');
+      jankBtn.disabled = false;
+      calmBtn.disabled = false;
+      jankBtn.addEventListener('click', () => {
+        if (!meterFns) return;
+        demoNow += 2000;
+        const b = renderBurst(SAMPLE_JANKY, meterFns.measureBurst, meterFns.classify);
+        handleBurst(b, demoNow, false);
+      });
+      calmBtn.addEventListener('click', () => {
+        if (!meterFns) return;
+        demoNow += 95000;
+        const b = renderBurst(SAMPLE_SMOOTH, meterFns.measureBurst, meterFns.classify);
+        handleBurst(b, demoNow, false);
+      });
+    }
+
+    function connectDeviceCheck({ isSoftwareRenderer, startFromStorage }) {
+      window.isSoftwareRenderer = isSoftwareRenderer;
+      window.startFromStorage = startFromStorage;
+      persistState = true;
+      const saved = startFromStorage(readK('q.state'), false, Date.now());
+      state = { ...state, tier: saved.tier, floor: saved.floor };
+      onGovernorUpdate(state, false);
+      probeWebGLRenderer((name) => {
+        if (!isSoftwareRenderer(name)) return;
+        const merged = startFromStorage(readK('q.state'), true, Date.now());
+        state = { ...state, tier: Math.max(state.tier, merged.tier), floor: Math.max(state.floor, merged.floor) };
+        saveState(state);
+        onGovernorUpdate(state, false);
+      });
+    }
+
+    function connectOverride({ resolveTier, isLocked }) {
+      window.resolveTier = resolveTier;
+      isGovernorLocked = isLocked;
+      const apply = (st) => {
+        const choice = getChoice();
+        applyModeUI(st, choice, resolveTier(choice, st.tier));
+      };
+      onGovernorUpdate = (st, persist = true) => {
+        if (persist && persistState) saveState(st);
+        apply(st);
+      };
+      apply(state);
+      document.querySelectorAll('[data-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.choice === 'auto' ? null : btn.dataset.choice;
+          writeK('q.choice', next ?? 'auto');
+          apply(state);
+        });
+      });
+    }
+
+
+    /* Step 2: measure scroll bursts and recognise steady 30 Hz screens */
+    function measureBurst(frames) {
+      if (frames.length < 12) return null;
+      const { median, p10, p90, max } = frameStats(frames);
+      const steady = p90 / Math.max(1, p10) < 1.3;
+      // Steady 25-36 ms frames are likely a 30 Hz screen, so lift the cutoff
+      const threshold = steady && median > 25 && median < 36 ? median * 1.5 : 25;
+      const slow = frames.filter((ms) => ms > threshold).length;
+      return { ratio: slow / frames.length, max, threshold };
+    }
+
+    function classify(burst) {
+      if (burst.ratio >= 0.34) return 'severe';
+      if (burst.ratio >= 0.10) return 'janky';
+      if (burst.ratio >= 0.03) return 'mild';
+      return 'smooth';
+    }
+
+    function watchScroll(onBurst, isLocked) {
+      let last = 0, active = false;
+      addEventListener('scroll', () => {
+        last = performance.now();
+        if (active || isLocked()) return;
+        active = true;
+        const frames = [], t0 = last;
+        let prev = 0;
+        const tick = (t) => {
+          if (prev) frames.push(t - prev);
+          prev = t;
+          if (!document.hidden && t - t0 < 700 && performance.now() - last < 220) {
+            requestAnimationFrame(tick);
+          } else {
+            active = false;
+            const b = document.hidden ? null : measureBurst(frames);
+            if (b) onBurst(b, performance.now());
+          }
+        };
+        requestAnimationFrame(tick);
+      }, { passive: true, capture: true });
+    }
+
+    connectMeter({ measureBurst, classify, watchScroll });
+
+    /* Step 3: step down fast, upgrade slowly, and lock a floor */
+    const MAX_TIER = 3;
+    const CALM_MS = 60_000;
+    const PROBE_MS = 90_000;
+
+    function step(st, burst, now) {
+      const grade = classify(burst);
+      if (grade === 'smooth' || grade === 'mild') {
+        const calmSince = grade === 'smooth' ? (st.calmSince ?? now) : st.calmSince;
+        const reset = grade === 'smooth' ? { prevRatio: null, noRelief: 0 } : {};
+        const next = Object.assign({}, st, { streak: 0, calmSince }, reset);
+        if (grade === 'smooth' && next.tier > next.floor && calmSince !== null && now - calmSince >= CALM_MS) {
+          return Object.assign({}, next, { tier: next.tier - 1, calmSince: now, upgradedAt: now });
+        }
+        return next;
+      }
+      const noRelief = countNoRelief(st, burst.ratio);
+      const cur = Object.assign({}, st, { prevRatio: null, noRelief });
+      // Stop cutting if two downgrades failed to reduce stutter by at least 25%
+      if (cur.noRelief >= 2 && cur.tier >= 2) return Object.assign({}, cur, { streak: 0, calmSince: null });
+      if (grade !== 'severe' && cur.streak + 1 < 2) return Object.assign({}, cur, { streak: cur.streak + 1, calmSince: null });
+      if (cur.tier >= MAX_TIER) return Object.assign({}, cur, { streak: 0, calmSince: null });
+      const tier = cur.tier + 1;
+      // If stutter returns inside the 90 s probe window, lock a floor to stop flicker
+      const bounced = cur.upgradedAt !== null && now - cur.upgradedAt < PROBE_MS;
+      return Object.assign({}, cur, { tier, floor: bounced ? tier : cur.floor, streak: 0, calmSince: null, upgradedAt: null, prevRatio: burst.ratio });
+    }
+
+    connectGovernor({ step });
+
+    /* Step 4: listen to live OS reduced-motion changes */
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function syncMotion() {
+      renderFilmstrip();
+    }
+    syncMotion();
+    motionQuery.addEventListener('change', syncMotion);
+
+    /* Step 5: detect software renderers and expire saved state after 7 days */
+    const MEMORY_TTL_MS = 7 * 86_400_000;
+
+    function isSoftwareRenderer(name) {
+      return name === null || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+    }
+
+    function startFromStorage(raw, isSw, now) {
+      const base = isSw ? 1 : 0;
+      const saved = parseSavedState(raw);
+      if (!saved) return { tier: base, floor: base };
+      // Release saved tier and floor after 7 days so an update or reboot can recover
+      const age = now - saved.ts;
+      if (age < 0 || age >= MEMORY_TTL_MS) return { tier: base, floor: base };
+      return { tier: Math.max(saved.tier, base), floor: Math.max(saved.floor, base) };
+    }
+
+    connectDeviceCheck({ isSoftwareRenderer, startFromStorage });
+
+    /* Step 6: manual user choice always wins and locks the governor */
+    function resolveTier(choice, measured) {
+      if (choice === 'light') return MAX_TIER;
+      if (choice === 'full') return 0;
+      return measured;
+    }
+
+    connectOverride({
+      resolveTier,
+      isLocked: () => getChoice() !== null,
+    });
+  </script>
+</body>
+</html>

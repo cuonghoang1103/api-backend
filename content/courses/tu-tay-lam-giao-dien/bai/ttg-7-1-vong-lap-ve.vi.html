@@ -1,0 +1,317 @@
+<span class="eyebrow">Chương 7 · Bài 7.1</span>
+<h2>Vòng lặp vẽ trên Canvas</h2>
+<p class="lead">Cuối bài này, bạn sẽ có một đài quan sát bầu trời đêm bằng Canvas thuần, sắc nét trên màn hình mật độ cao, chạy đều mọi tần số, tự đo thời gian vẽ thật của từng khung và tự dừng khi ẩn thẻ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/mau.html" target="_blank" rel="noopener">bản mẫu đài quan sát</a> trong thẻ mới, bấm Chạy rồi thử Chạy lại. Ghi nháp ba câu đoán sau để cuối bài so:</p>
+<ol>
+<li>Trên máy tính, khung bầu trời rộng gấp mấy lần chiều cao của nó?</li>
+<li>Có khoảng bao nhiêu điểm sáng, và điểm xanh ngọc đi nhanh hơn điểm vàng ấm mấy phần?</li>
+<li>Trên màn hình mật độ 2x, bộ nhớ khung vẽ giữ vài trăm nghìn hay hơn một triệu điểm ảnh?</li>
+</ol>
+
+<h3>Mổ đài quan sát thành từng lớp</h3>
+<p>Một cảnh Canvas mượt gồm sáu lớp nối tiếp nhau:</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Nền vẽ</span><span class="lz-t">Khung điểm ảnh phẳng</span><span class="lz-d">Mỗi khung ta xoá sạch bảng vẽ rồi tô lại từ đầu.</span></div>
+<div class="lz-layer"><span class="lz-k">Độ nét</span><span class="lz-t">Khớp mật độ màn hình</span><span class="lz-d">Lưới bộ nhớ phóng theo thiết bị để đường mảnh không nhoè.</span></div>
+<div class="lz-layer"><span class="lz-k">Quy luật</span><span class="lz-t">Dịch chuyển theo giây</span><span class="lz-d">Mỗi điểm sáng trôi theo thời gian thật và vòng lại ở mép phải.</span></div>
+<div class="lz-layer"><span class="lz-k">Nhịp tim</span><span class="lz-t">Vòng lặp có kẹp trần</span><span class="lz-d">Trình duyệt gọi vẽ theo nhịp màn hình và kẹp bước thời gian.</span></div>
+<div class="lz-layer"><span class="lz-k">Đo thật</span><span class="lz-t">Bấm giờ mỗi khung</span><span class="lz-d">Đo chi phí vẽ thật bằng đồng hồ mili giây.</span></div>
+<div class="lz-layer"><span class="lz-k">Lịch sự</span><span class="lz-t">Dừng đúng lúc</span><span class="lz-d">Tôn trọng giảm chuyển động, ngưng khi ẩn thẻ và dọn khi rời trang.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về thành <code>index.html</code>. Tệp đã có sẵn vỏ thẻ, nút bấm, thanh thông số cùng các hàm vẽ và nối dây sẵn. Bạn gõ mã dưới <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: vẽ khung đầu tiên trên Canvas</h3>
+<p>Khác với SVG giữ từng hình thành thẻ riêng trong DOM (Chương 6), Canvas giống tấm bảng đen: vẽ xong bảng chỉ giữ màu từng điểm ảnh nên nhiều hạt vẫn nhẹ. Xong bước này, bầu trời đêm hiện lên trong chín dòng mã.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/buoc-1.webp" width="960" height="620" loading="lazy" alt="Khung bầu trời đêm hiện lên lưới tròn và các điểm sáng nhưng nét còn hơi mờ"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Bạn gọi <code>getContext</code> trên <code>canvas</code> để xin bút vẽ hai chiều, rồi dùng <code>clearRect</code> xoá khung cũ. Tiếp theo bạn đặt màu trời vào <code>fillStyle</code> và gọi <code>fillRect</code> phủ kín khung. Cuối hàm gọi <code>drawScene(ctx, p)</code> rồi chạy <code>drawFrame()</code>.</p>
+<pre><code>const ctx = canvas.getContext(___);
+function drawFrame() {
+  const p = palette();
+  ctx.clearRect(___);
+  ctx.fillStyle = ___;
+  ctx.fillRect(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> khung trống hiện ra bầu trời đêm có hai vòng ngắm và các điểm sáng, dù nét còn hơi mờ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chuỗi ngắn nào chọn mặt phẳng hai chiều cho <code>getContext</code>, và hình chữ nhật phủ kín khung bắt đầu từ đâu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem <code>palette()</code> trong tệp bắt đầu để lấy khoá màu trời. Hai lệnh hình chữ nhật đều bắt đầu ở gốc trên trái và phủ hết khung.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>'2d'</code>, <code>0, 0, width, height</code>, <code>p.sky</code> và <code>0, 0, width, height</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: get the 2D context and draw one frame */
+const ctx = canvas.getContext('2d');
+function drawFrame() {
+  const p = palette();
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = p.sky;
+  ctx.fillRect(0, 0, width, height);
+  drawScene(ctx, p);
+}
+drawFrame();</code></pre><p>Xoá sạch rồi tô nền giúp khung sau không dính vệt của khung trước.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>ctx.fillStyle = p.sky;</code> thành <code>ctx.fillStyle = 'red';</code> rồi tải lại. Cả nền bầu trời sẽ đỏ rực. Xem xong thì trả lại <code>p.sky</code>.</p>
+
+<h3>Bước 2: làm nét Canvas trên màn hình mật độ cao</h3>
+<p>Hình Bước 1 mờ vì lưới mặc định của Canvas chỉ rộng 300 nhân 150 điểm ảnh. Kéo nó ra hộp lớn giống phóng tấm bưu thiếp thành áp phích nên nét mảnh bị nhoè. Ta nhân cỡ hộp thật với mật độ màn hình, kẹp trần để tránh tốn chín lần điểm ảnh trên máy 3x, rồi đưa hệ toạ độ về điểm ảnh CSS.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/buoc-2.webp" width="960" height="620" loading="lazy" alt="Bầu trời đêm sắc nét với vòng tròn mảnh và mục Độ nét đã hiện tỉ lệ màn hình"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn đọc <code>window.devicePixelRatio</code> rồi điền mức trần kẹp mật độ. Tiếp đó bạn tính <code>canvas.width</code> và <code>canvas.height</code> theo <code>dpr</code>, rồi gọi <code>ctx.setTransform</code> với sáu tham số ma trận để phóng ngang dọc theo <code>dpr</code> mà không nghiêng hay dịch gốc. Cuối hàm gọi <code>syncAfterResize()</code> rồi chạy <code>resizeCanvas()</code>.</p>
+<pre><code>function resizeCanvas() {
+  readBoxSize();
+  dpr = Math.min(window.devicePixelRatio || 1, ___);
+  canvas.width = Math.round(___);
+  canvas.height = Math.round(___);
+  ctx.setTransform(___);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5 Nền tảng Web</a>:</strong> <code>readBoxSize()</code> dùng <code>getBoundingClientRect()</code> để lấy cỡ CSS thật của khung.</p></div>
+<p><strong>Đúng rồi khi:</strong> vòng lưới ngắm mảnh và sắc nét hẳn lên, còn mục Độ nét hiện tỉ lệ màn hình của bạn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mật độ tối đa nên kẹp ở số nguyên nào dưới 3, và lưới bộ nhớ nhân kích thước hộp với biến nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Kẹp trần dưới mức 3x, nhân từng chiều CSS với <code>dpr</code>, rồi truyền sáu số ma trận vào <code>setTransform</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>2</code>, <code>width * dpr</code>, <code>height * dpr</code> và <code>dpr, 0, 0, dpr, 0, 0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: match the backing store to CSS size and DPR */
+function resizeCanvas() {
+  readBoxSize();
+  dpr = Math.min(window.devicePixelRatio || 1, 2); // cap at 2x to avoid 9x pixel fill cost on 3x phones
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // keep drawing coordinates in CSS pixels
+  syncAfterResize();
+}
+resizeCanvas();</code></pre><p>Hàm <code>setTransform</code> ghi đè thẳng ma trận nên tỉ lệ phóng không bao giờ nhân chồng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>ctx.setTransform(...)</code> và đặt tạm <code>dpr = 2</code>. Cả bầu trời co về góc trên bên trái vì toạ độ CSS chỉ phủ nửa lưới. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng <code>ctx.scale(dpr, dpr)</code> thay vì <code>setTransform</code>.</strong> Gán <code>canvas.width</code> tự đặt lại ma trận, nhưng nếu gọi <code>scale</code> mà không gán lại kích thước thì tỉ lệ sẽ nhân chồng. Hãy dùng <code>setTransform</code> để luôn ghi thẳng đúng ma trận.</p></div>
+
+<h3>Bước 3: tính vị trí theo bước thời gian <code>dt</code></h3>
+<p>Cộng số điểm ảnh cố định mỗi khung giống đi bộ đếm bước thay vì xem đồng hồ: màn 120 Hz chạy nhanh gấp đôi màn 60 Hz. Muốn đều trên mọi màn hình, ta nhân vận tốc với số giây đã trôi <code>dt</code>.</p>
+<p>Hãy thử tính một hạt đứng ở <code>100 px</code> và đi <code>60 px/s</code>. Trên màn 60 Hz, mỗi khung cách nhau khoảng 0,0167 giây, nên sau ba khung đầu hạt lần lượt tới <code>101,0</code>, <code>102,0</code> và <code>103,0 px</code>. Trên màn 120 Hz, mỗi khung ngắn một nửa còn khoảng 0,0083 giây, nên hai khung cộng lại cũng đưa hạt tới đúng <code>101,0 px</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/buoc-3.webp" width="960" height="620" loading="lazy" alt="Các điểm sáng đã dịch sang phải so với Bước 2 và đồng hồ hiện 1,50 s"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trong <code>update(dt)</code>, bạn cộng quãng đường từ <code>b.vx</code> và <code>dt</code> vào <code>b.x</code>. Khi chấm sáng vượt khỏi <code>width</code> (tính cả bán kính <code>b.r</code>), bạn đưa nó về ngoài mép trái. Cuối hàm ghi giờ vào <code>outTime.textContent</code>, rồi gọi <code>update(1.5)</code> và <code>drawFrame()</code>.</p>
+<pre><code>function update(dt) {
+  elapsed += dt;
+  for (const b of bodies) {
+    b.x += ___;
+    if (b.x > ___) {
+      b.x = ___;
+    }
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> các điểm sáng dịch rõ sang phải so với Bước 2, và mục Thời gian đổi thành <code>1,50 s</code>.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Quãng đường bằng vận tốc nhân gì, và tâm chấm tròn phải vượt đâu để khuất hẳn bên phải?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nối vận tốc ngang với thời gian, và tính thêm bán kính chấm sáng ở hai mép để nó khuất hẳn rồi mới ló lại bên trái.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống là <code>b.vx * dt</code>, <code>width + b.r</code> và <code>-b.r</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: update positions with delta time dt */
+function update(dt) {
+  elapsed += dt;
+  for (const b of bodies) {
+    b.x += b.vx * dt;
+    if (b.x > width + b.r) {
+      b.x = -b.r;
+    }
+  }
+  outTime.textContent = fmt(elapsed, 2) + ' s';
+}
+update(1.5);
+drawFrame();</code></pre><p>Gọi <code>update(1.5)</code> giúp trang vừa mở đã dừng ở một khung cân đối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá nhánh <code>if</code> bao biên rồi đổi <code>update(1.5)</code> thành <code>update(120)</code>. Tải lại, toàn bộ các điểm sáng trôi tuột khỏi khung. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: nối vòng lặp <code>requestAnimationFrame</code> và kẹp trần <code>dt</code></h3>
+<p>Ta nối xoá, tính, vẽ thành vòng lặp bằng <code>requestAnimationFrame</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>). Như máy chiếu phim có chốt chặn tốc độ, ta kẹp trần <code>dt</code> để máy khựng giữa chừng không làm sao nhảy vọt.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/buoc-4.webp" width="960" height="620" loading="lazy" alt="Hai nút Chạy và Chạy lại đã sáng lên dùng được còn mục Vẽ khung vẫn là dấu gạch ngang"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trong <code>nextFrame</code>, bạn dùng <code>requestAnimationFrame</code> để hẹn hàm vẽ khung kế tiếp. Trong <code>tick</code>, bạn dùng <code>Math.min</code> kẹp <code>rawDt</code> ở cỡ ba khung 60 Hz rồi hẹn tiếp khung sau. Trong <code>stopLoop</code>, bạn dùng <code>cancelAnimationFrame</code>, gọi <code>markStopped()</code>, rồi nối nút bằng <code>wireControls(nextFrame, stopLoop)</code>.</p>
+<pre><code>function nextFrame() {
+  rafId = requestAnimationFrame(___);
+}
+
+function tick(now) {
+  if (!running) return;
+  const rawDt = lastTime ? (now - lastTime) / 1000 : 1 / 60;
+  const dt = Math.min(rawDt, ___);
+  lastTime = now;
+  stepFrame(dt);
+  ___;
+}
+
+function stopLoop() {
+  running = false;
+  cancelAnimationFrame(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai nút sáng lên bấm được, bấm Chạy làm bầu trời trôi êm còn bấm Tạm dừng thì đứng yên ngay.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Hàm nào truyền vào <code>requestAnimationFrame</code>, khoảng ba khung 60 Hz bằng bao nhiêu giây, và mã lịch nào đưa vào <code>cancelAnimationFrame</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Truyền hàm vẽ từng khung vào <code>requestAnimationFrame</code>, kẹp bước thời gian bằng số thập phân nhỏ hơn một phần mười giây, gọi lại hàm hẹn khung ở cuối vòng, rồi truyền biến lưu mã lịch vào <code>cancelAnimationFrame</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>tick</code>, <code>0.05</code>, <code>nextFrame()</code> và <code>rafId</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: requestAnimationFrame loop with clamped dt */
+function nextFrame() {
+  rafId = requestAnimationFrame(tick);
+}
+
+function tick(now) {
+  if (!running) return;
+  const rawDt = lastTime ? (now - lastTime) / 1000 : 1 / 60;
+  const dt = Math.min(rawDt, 0.05); // clamp at 50 ms so a sudden frame stall never teleports stars
+  lastTime = now;
+  stepFrame(dt);
+  nextFrame();
+}
+
+function stopLoop() {
+  running = false;
+  cancelAnimationFrame(rafId);
+  markStopped();
+}
+
+wireControls(nextFrame, stopLoop);</code></pre><p>Hàm <code>wireControls</code> đặt lại <code>lastTime = 0</code> mỗi khi bấm Chạy để tránh cộng dồn thời gian đứng yên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>0.05</code> thành <code>10</code>, bấm Chạy rồi chuyển sang thẻ khác năm giây và quay lại. Điểm xanh ngọc sẽ nhảy vọt khoảng 180 px trong một khung. Xem xong thì trả lại <code>0.05</code>.</p>
+
+<h3>Bước 5: đo thời gian vẽ thật của mỗi khung</h3>
+<p>Đoán bằng mắt xem vẽ nhanh hay chậm thì giống nấu ăn mà không nhìn đồng hồ: món quá lửa lúc nào không hay. Ta bọc <code>stepFrame</code> từ Bước 4 bằng một chiếc đồng hồ đo được phần lẻ mili giây (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Bài 14.4 Nền tảng Web</a>); lưu ý số đo phụ thuộc máy bạn.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/buoc-5.webp" width="960" height="620" loading="lazy" alt="Mục Vẽ khung đổi từ dấu gạch ngang sang số mili giây đo thật"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Bạn gán lại <code>stepFrame</code>: đọc mốc giờ trước khi vẽ vào <code>start</code>, rồi lấy mốc mới trừ <code>start</code> để ra <code>cost</code>. Ghi <code>fmt(cost, 2) + ' ms'</code> vào <code>outMs.textContent</code> rồi gọi <code>stepFrame(0)</code>.</p>
+<pre><code>stepFrame = (dt) => {
+  const start = ___;
+  if (dt > 0) update(dt);
+  drawFrame();
+  const cost = ___;
+};</code></pre>
+<p><strong>Đúng rồi khi:</strong> mục Vẽ khung đổi từ dấu gạch ngang sang số mili giây thật và tự cập nhật khi bấm Chạy.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đồng hồ nào đo tới phần lẻ mili giây, và làm sao tính thời gian giữa hai mốc?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi cùng một phương thức đồng hồ độ phân giải cao trước và sau khi vẽ, rồi lấy mốc sau trừ mốc đầu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Hai chỗ trống là <code>performance.now()</code> và <code>performance.now() - start</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: measure real frame cost with performance.now() */
+stepFrame = (dt) => {
+  const start = performance.now();
+  if (dt > 0) update(dt);
+  drawFrame();
+  const cost = performance.now() - start;
+  outMs.textContent = fmt(cost, 2) + ' ms';
+};
+stepFrame(0);</code></pre><p>Gọi <code>stepFrame(0)</code> đo khung tĩnh đầu mà không cộng thêm giờ.</p></details>
+
+<h3>Bước 6: tôn trọng chế độ giảm chuyển động</h3>
+<p>Vòng lặp tử tế giống đèn cảm biến hành lang: khi người xem bật giảm chuyển động (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>), trang giữ khung tĩnh. Hàm <code>window.matchMedia</code> kiểm tra điều kiện media như trong CSS và báo khi cài đặt đổi.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/buoc-6.webp" width="960" height="620" loading="lazy" alt="Khi bật giảm chuyển động, mục trạng thái ghi Giảm chuyển động, Khung tĩnh và bầu trời đứng yên"></p>
+<p>Hình trên chụp lúc bật giảm chuyển động. Ở máy không bật, bạn thấy chấm xanh ngọc và chữ Sẵn sàng.</p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn truyền điều kiện giảm chuyển động vào <code>window.matchMedia</code>, rồi dùng <code>motionQuery.matches</code> để gán <code>allowMotion</code>. Khi tắt chuyển động thì dừng vòng lặp, cuối hàm cập nhật <code>stateDot</code> bằng <code>classList.toggle('is-ready', allowMotion)</code>. Sau đó bạn gắn sự kiện qua <code>addEventListener</code>, gọi <code>wirePageGuards(motionQuery, syncMotion)</code> và <code>syncMotion()</code>.</p>
+<pre><code>const motionQuery = window.matchMedia(___);
+
+function syncMotion() {
+  allowMotion = ___;
+  if (!allowMotion) {
+    ___;
+    outState.textContent = 'Giảm chuyển động · Khung tĩnh';
+  } else {
+    outState.textContent = running ? 'Đang chạy' : 'Sẵn sàng';
+  }
+}
+
+motionQuery.addEventListener(___, syncMotion);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.7:</strong> <code>wirePageGuards</code> lắng nghe <code>visibilitychange</code> để dừng khi ẩn thẻ, <code>resize</code> để vẽ lại, cùng <code>pagehide</code> và <code>pageshow</code> để dọn bộ nghe khi rời trang.</p></div>
+<p><strong>Đúng rồi khi:</strong> chấm trạng thái đổi sang xanh ngọc kèm chữ Sẵn sàng, và sau khi bấm Chạy rồi chuyển sang thẻ khác và quay lại, trời đứng yên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Câu điều kiện media nào phát hiện giảm chuyển động, và khi <code>motionQuery.matches</code> đúng thì <code>allowMotion</code> bằng gì?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng câu điều kiện media trong cặp ngoặc đơn ở Bài 5.6, đảo ngược <code>motionQuery.matches</code>, dừng vòng lặp ở nhánh tắt chuyển động, rồi điền tên sự kiện đổi cài đặt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>'(prefers-reduced-motion: reduce)'</code>, <code>!motionQuery.matches</code>, <code>stopLoop()</code> và <code>'change'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 6</summary><pre><code>/* Step 6: respect prefers-reduced-motion, hidden tabs, resize, and cleanup */
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function syncMotion() {
+  allowMotion = !motionQuery.matches;
+  if (!allowMotion) {
+    stopLoop();
+    outState.textContent = 'Giảm chuyển động · Khung tĩnh';
+  } else {
+    outState.textContent = running ? 'Đang chạy' : 'Sẵn sàng';
+  }
+  stateDot.classList.toggle('is-ready', allowMotion);
+}
+
+motionQuery.addEventListener('change', syncMotion);
+wirePageGuards(motionQuery, syncMotion);
+syncMotion();</code></pre><p>Hàm <code>wirePageGuards</code> giữ bộ nghe khi <code>event.persisted</code> đúng để nút Quay lại vẫn hoạt động.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bật giả lập <code>prefers-reduced-motion: reduce</code> trong DevTools, tải lại rồi bấm Chạy: trời đứng yên, còn xoá <code>syncMotion();</code> đi thì trời vẫn trôi. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chọn nhầm Canvas và SVG.</strong> Dùng SVG cho biểu tượng, chữ chọn được hay bộ phận bấm riêng như con robot Chương 6. Dùng Canvas cho nhiều hạt chuyển động trên một thẻ DOM.</p></div>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-7-1-vong-lap-ve.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng 7.1 — Kéo thử, so Canvas với SVG, tìm lỗi và tự chấm</span><span class="lc-sub">Bật tắt clearRect và dt, kéo mật độ xuống 0,25x và tăng lên 400 điểm sáng</span></span>
+  <span class="lc-cta">Mở mô phỏng</span>
+</a>
+<p>Đáp án ba câu đoán đầu bài của bạn:</p>
+<ol>
+<li>Hộp <code>.stage</code> có tỉ lệ <code>2 : 1</code> (<code>838 × 419 px</code>), còn khung <code>&lt;canvas&gt;</code> bên trong là <code>836 × 417 px</code> và chuyển sang <code>16 : 10</code> dưới <code>520 px</code>.</li>
+<li>Có đúng <code>28</code> điểm sáng; điểm xanh ngọc đi <code>36 px/s</code> còn điểm vàng đi <code>24 px/s</code>, nhanh hơn <code>1,5</code> lần.</li>
+<li>Ở màn hình <code>2x</code>, lưới bộ nhớ giữ hơn một triệu điểm ảnh, gấp đúng bốn lần màn <code>1x</code>.</li>
+</ol>
+<table>
+<thead><tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao số đó</th></tr></thead>
+<tbody>
+<tr><td>Tỉ lệ khung</td><td><code>2 / 1</code> và <code>16 / 10</code></td><td>Rộng kiểu đài thiên văn trên máy tính và đủ cao ở 390 px.</td></tr>
+<tr><td>Trần mật độ</td><td><code>Math.min(dpr, 2)</code></td><td>Theo mắt mình đủ nét mà tránh tốn chín lần điểm ảnh ở 3x.</td></tr>
+<tr><td>Tốc độ điểm chính</td><td><code>36</code> và <code>24 px/s</code></td><td>Trôi êm, thấy rõ sự khác nhịp mà không rối mắt.</td></tr>
+<tr><td>Trần kẹp <code>dt</code></td><td><code>0,05 s</code></td><td>Giữ bước nhảy lớn nhất dưới 2 px nếu máy bị khựng giữa chừng.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Khung vẽ mặc định 300×150 có 45 000 điểm ảnh, bị kéo giãn 7,75 lần khi đặt vào hộp 836×417.
+Đặt lại kích thước ở mật độ 1x cho 348 612 điểm ảnh, mật độ 2x cho 1 394 448 điểm ảnh (gấp 4 lần), và 3x không kẹp lên tới 3 137 508 điểm ảnh (gấp 9 lần).
+Hạt sáng chính (bắt đầu 120 px, tốc độ 36 px mỗi giây) dùng bước thời gian dt: sau 0,05 giây ở 60 Hz và 120 Hz đều ở 121,80 px; sau 1 giây đều ở 156,00 px (độ lệch 0,00 px).
+Nếu cộng cố định 0,60 px mỗi khung: sau 1 giây màn 60 Hz tới 156,00 px còn màn 120 Hz vọt tới 192,00 px (lệch 36,00 px, nhanh gấp đôi).
+Nếu trình duyệt bị khựng 10 giây khi đang chạy: không kẹp thì hạt nhảy 360,00 px trong một khung; kẹp tối đa 0,05 giây thì bước nhảy lớn nhất chỉ 1,80 px.
+Tương phản bảng màu mẫu: chữ chính trên nền sáng đạt 16,25 lần, chữ phụ đạt 6,82 lần, màu nhấn đạt 6,20 lần; chữ chính nền tối đạt 14,15 lần, sao sáng trên trời đêm đạt 14,54 lần.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm 7 lỗi trong năm phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary>
+<ol>
+<li>Lỗi 1: giữ lưới 300×150 bị mờ và quên <code>clearRect</code> nên sao kéo vệt.</li>
+<li>Lỗi 2: cộng điểm ảnh cố định thay vì nhân <code>dt</code> làm màn 120 Hz nhanh gấp đôi.</li>
+<li>Lỗi 3: ghi cứng 60 FPS không dùng <code>performance.now()</code> và chữ phụ trượt chuẩn AA.</li>
+<li>Lỗi 4: nút Tạm dừng chỉ cao 28 px và bỏ vòng tiêu điểm bàn phím.</li>
+<li>Lỗi 5: nút Chạy lại nằm quá sát nút bên cạnh, góc của nó vuông trong khi nút kia bo tròn, và bấm vào thì cảnh không quay về đầu.</li>
+<li>Lỗi 6: tự chạy bỏ qua <code>prefers-reduced-motion</code> và không dừng khi ẩn thẻ.</li>
+<li>Lỗi 7: bóng đổ dày 44 px, viền thẻ thô 2 px và tiêu đề dính sát khung bầu trời.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và đối chiếu lời giải</h3>
+<p>Vào mục 3 của <a href="/tai-lieu/ttg/ttg-7-1-vong-lap-ve.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán tệp để chấm và chồng hình lên mẫu. Đạt đủ bảy tiêu chí rồi hãy mở <a href="/tai-lieu/ttg/ttg-7-1-vong-lap-ve/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI)</strong></p>
+<p>Từ bản đã đạt, đổi ít nhất ba quyết định theo gu riêng: bảng màu sáng tối đạt AA, số điểm sáng từ <code>12</code> tới <code>120</code> với tốc độ <code>15</code> tới <code>90 px/s</code> trong hàm <code>makeBodies</code> của tệp bắt đầu, và hình trong <code>drawBody</code> hoặc tỉ lệ khung (<code>16 / 9</code>, <code>4 / 3</code>).</p>
+<p><strong>Giữ để qua máy chấm:</strong> giữ <code>&lt;canvas id="sky"&gt;</code>, nút <code>#btn-toggle</code> và <code>#btn-replay</code> cao từ <code>44px</code>, ô <code>#out-ms</code> in mili giây thật, cùng <code>clearRect</code>, <code>fillRect</code>, <code>setTransform</code>, <code>requestAnimationFrame</code>, <code>cancelAnimationFrame</code>, <code>performance.now()</code>, <code>prefers-reduced-motion</code>, <code>visibilitychange</code> và <code>pagehide</code>.</p>
+<p><strong>Đạt khi:</strong> đạt 7 trên 7 ở máy chấm, không tràn ngang ở 390 px, đẹp hai nền sáng tối, và viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+<li>Bạn đã chọn đổi gì.</li>
+<li>Vì sao bạn chọn hướng đó.</li>
+<li>Ý tưởng nào bạn đã bỏ đi.</li>
+</ol>
+<p><strong>Ví dụ:</strong> (1) Mình đổi sang vịnh đêm xanh đậm, 48 phao hình thoi trôi 18 tới 42 px/s. (2) Theo mắt mình, hình thoi đi chậm trông yên tĩnh hơn. (3) Mình bỏ lưới tám cột vì rối ở màn 390 px.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn làm sao để Canvas vừa nét trên màn Retina vừa chạy đều ở 60 Hz và 120 Hz?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Hình mờ do lưới 300×150 bị kéo giãn, còn lệch tốc độ do cộng điểm ảnh cố định mỗi khung. Mình nhân kích thước hộp với <code>devicePixelRatio</code> kẹp tối đa 2 rồi gọi <code>setTransform</code>, và nhân vận tốc với <code>dt</code> kẹp 50 ms từ <code>requestAnimationFrame</code>. Mức giảm hơn nửa điểm ảnh ở 3x suy từ kích thước lưới, còn <code>performance.now()</code> chỉ đo mã vẽ."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "I scale the canvas by <code>Math.min(devicePixelRatio, 2)</code> with <code>setTransform</code> and multiply velocity by a 50 ms clamped <code>dt</code>. Cutting over half the pixels on 3x phones comes from the grid math, while <code>performance.now()</code> times the draw code."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">chế độ vẽ trực tiếp</span><span class="v">Canvas chỉ giữ điểm ảnh sau khi vẽ nên muốn đổi phải xoá và vẽ lại.</span></div>
+  <div class="kv"><span class="k">lưới điểm ảnh đệm</span><span class="v">Bộ nhớ điểm ảnh thật quy định bởi thuộc tính width và height của canvas.</span></div>
+  <div class="kv"><span class="k">setTransform</span><span class="v">Ghi đè thẳng ma trận biến đổi 2D mới thay vì nhân chồng lên ma trận cũ.</span></div>
+  <div class="kv"><span class="k">bước thời gian (dt)</span><span class="v">Số giây trôi giữa hai khung, giữ vận tốc đều mọi tần số màn hình.</span></div>
+  <div class="kv"><span class="k">kẹp trần dt</span><span class="v">Giới hạn dt tối đa để vật thể không nhảy cóc khi máy khựng giữa chừng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Vòng lặp Canvas gồm bốn nhịp: xoá bằng <code>clearRect</code>, tính bằng <code>vx * dt</code>, vẽ lại và hẹn khung qua <code>requestAnimationFrame</code>.</li>
+<li>Nhân kích thước canvas với <code>Math.min(devicePixelRatio, 2)</code> rồi gọi <code>setTransform</code> để nét trên màn mật độ cao.</li>
+<li>Kẹp <code>dt</code>, đo bằng <code>performance.now()</code>, tôn trọng <code>prefers-reduced-motion</code>, dừng khi ẩn thẻ và dùng Canvas khi có nhiều hạt thay vì SVG.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — Optimizing canvas</span><span class="lc-sub">Hướng dẫn về lưới đệm và mật độ điểm ảnh</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — requestAnimationFrame</span><span class="lc-sub">Tài liệu về dấu thời gian khung hình</span></span>
+</a>

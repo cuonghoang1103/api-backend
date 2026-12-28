@@ -1,0 +1,519 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.7</span>
+<h2>Changing expression smoothly</h2>
+<p class="lead">By the end of this lesson, your Kibi robot from Lesson 6.4 will blend smoothly between happy, sad, surprised, and thinking inside one hand-typed HTML file. Even if you switch moods halfway through a move, the mouth and brows glide from right where they are without jumping.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/mau.html" target="_blank" rel="noopener">the model page</a> and click across all four moods, including quick clicks before Kibi settles. Estimate in 320 × 320 <code>viewBox</code> units and jot down your guesses so we can compare at the end.</p>
+<ol>
+  <li>When <strong>Surprised</strong>, roughly how tall is the O mouth in total, and when <strong>Thinking</strong>, by how many units does the mouth shift off-center?</li>
+  <li>When <strong>Happy</strong>, roughly how many units stay clear below the mouth inside the visor, and is the <strong>Sad</strong> frown as deep as the smile or slightly gentler?</li>
+  <li>Roughly how many milliseconds (<code>ms</code>) does one full transition last, and about a third of the way through that time, has the mouth moved roughly halfway or closer to two-thirds?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>Kibi's face rests on four simple layers stacked together.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">The existing Kibi rig</span><span class="lz-d">The body, head, visor, and eyes stay identical to Lesson 6.4.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Number-driven mouth and brows</span><span class="lz-d">One mouth path and two brow paths rebuild from eight numbers.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Frame-by-frame blender</span><span class="lz-d">Each frame computes an in-between pose from the live face to the target.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Controls and safety guards</span><span class="lz-d">Four mood buttons, a progress bar, and Replay stop cleanly on tab hide.</span></div>
+</div>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save a local copy. It already includes Kibi's SVG, light and dark themes, four buttons, and the starter DOM variables you need. Add your code below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: draw the mouth from four numbers</h3>
+<p>Toggling four separate SVG mouths makes expressions pop harshly. After this step, one closed path bends into a smile or opens into an O like a rubber band shaped by four numbers: width, curve, opening, and horizontal shift.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-1.webp" width="840" height="440" loading="lazy" alt="Kibi shows a curved smile on the visor while the space above the eyes has no brows yet"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Add the horizontal shift to center <code>cx</code>, and offset the upper control point <code>yTop</code> and lower control point <code>yBot</code> by the mouth opening without shifting the vertical center. Inside <code>renderMouth</code>, pass the path string from your helper into the mouth element's <code>d</code> attribute.</p>
+<pre><code>  const POSES = {
+    happy: {
+      mouthW: 18, mouthCurve: 14, mouthOpen: 0, mouthX: 0,
+      browLY: 89, browRY: 89, browTilt: 0, browArch: 5,
+    },
+  };
+
+  function mouthPath(p) {
+    const cx = 160 + ___;
+    const my = 133 - p.mouthCurve * 0.25;
+    const xL = cx - p.mouthW;
+    const xR = cx + p.mouthW;
+    const yTop = my + p.mouthCurve - ___;
+    const yBot = my + p.mouthCurve + ___;
+    return `M ${xL} ${my} C ${xL} ${yTop} ${xR} ${yTop} ${xR} ${my} C ${xR} ${yBot} ${xL} ${yBot} ${xL} ${my} Z`;
+  }
+
+  function renderMouth(p) {
+    mouthEl.setAttribute('d', ___);
+  }
+
+  renderMouth(POSES.happy);</code></pre>
+<div class="callout"><p><strong>Recap from Lesson 6.2:</strong> the <code>C</code> command draws a cubic Bézier curve using two control points between the endpoints.</p></div>
+<p><strong>You got it when:</strong> the flat dash turns into a rounded smile beneath the eyes, while the brow area above stays blank.</p>
+<details><summary>Hint 1: a question back</summary><p>If <code>mouthOpen</code> is the distance between the upper and lower lip control points, how far should each control point move from the centerline?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For <code>cx</code>, look for the field in <code>p</code> that shifts the mouth sideways. For <code>yTop</code> and <code>yBot</code>, think about what share of <code>mouthOpen</code> each control point carries so the centerline stays put. In <code>renderMouth</code>, call the path helper you just finished with the incoming pose.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>p.mouthX</code>, <code>p.mouthOpen * 0.5</code>, <code>p.mouthOpen * 0.5</code>, and <code>mouthPath(p)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: Mouth path from four numbers */
+  const POSES = {
+    happy: {
+      mouthW: 18, mouthCurve: 14, mouthOpen: 0, mouthX: 0,
+      browLY: 89, browRY: 89, browTilt: 0, browArch: 5,
+    },
+  };
+
+  function mouthPath(p) {
+    /* Shift mouthY slightly opposite to mouthCurve so smile and frown stay optically centered */
+    const cx = 160 + p.mouthX;
+    const my = 133 - p.mouthCurve * 0.25;
+    const xL = cx - p.mouthW;
+    const xR = cx + p.mouthW;
+    const yTop = my + p.mouthCurve - p.mouthOpen * 0.5;
+    const yBot = my + p.mouthCurve + p.mouthOpen * 0.5;
+    return `M ${xL} ${my} C ${xL} ${yTop} ${xR} ${yTop} ${xR} ${my} C ${xR} ${yBot} ${xL} ${yBot} ${xL} ${my} Z`;
+  }
+
+  function renderMouth(p) {
+    mouthEl.setAttribute('d', mouthPath(p));
+  }
+
+  renderMouth(POSES.happy);</code></pre><p>Subtracting <code>p.mouthCurve * 0.25</code> keeps both smiles and frowns optically centered.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>mouthOpen: 0</code> to <code>14</code> and reload. The closed smile parts into an open mouth immediately; return it to <code>0</code> afterward.</p>
+
+<h3>Step 2: draw the eyebrows from four numbers</h3>
+<p>Without eyebrows, even a nice smile feels a bit flat. After this step, two curved brows appear above the eyes like two mirrored seesaws across the nose: one tilt number dips or lifts both outer tips together.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-2.webp" width="840" height="440" loading="lazy" alt="Kibi has a curved smile and two symmetrical arched eyebrows above the eyes"></p>
+<p><strong>Try it first</strong> for about 6 minutes. In <code>browPath</code>, compute endpoints <code>y0</code> and <code>y1</code> from tilt combined with mirror sign <code>side</code>, then lift the middle <code>Q</code> control point by <code>arch</code>. For the right brow, think about what the last argument should be so it mirrors the left brow.</p>
+<pre><code>  function browPath(cx, y, tilt, arch, side) {
+    const x0 = cx - 12;
+    const x1 = cx + 12;
+    const y0 = y + ___;
+    const y1 = y - ___;
+    return `M ${x0} ${y0} Q ${cx} ${___} ${x1} ${y1}`;
+  }
+
+  function renderBrows(p) {
+    browLeftEl.setAttribute('d', browPath(136, p.browLY, p.browTilt, p.browArch, 1));
+    browRightEl.setAttribute('d', browPath(184, p.browRY, p.browTilt, p.browArch, ___));
+  }
+
+  function renderFace(p) {
+    renderMouth(p);
+    renderBrows(p);
+  }
+
+  renderFace(POSES.happy);</code></pre>
+<div class="callout"><p><strong>Recap from Lesson 6.2:</strong> the <code>Q</code> command draws a quadratic Bézier curve using a single middle control point, just enough to bend a soft eyebrow arch.</p></div>
+<p><strong>You got it when:</strong> two softly arched mint brows sit cleanly above both eyes without touching the eyes or the visor rim.</p>
+<details><summary>Hint 1: a question back</summary><p>In SVG coordinates, does lifting the middle of a brow higher mean adding to <code>y</code> or subtracting from <code>y</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For endpoints <code>y0</code> and <code>y1</code>, combine <code>tilt</code> with <code>side</code> so each brow tilts in the right direction. Keep the SVG vertical axis direction in mind when lifting the arch control point, and compare against the left brow's last argument when choosing the right brow's.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>tilt * side</code>, <code>tilt * side</code>, <code>y - arch</code>, and <code>-1</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: Eyebrow paths from four numbers */
+  function browPath(cx, y, tilt, arch, side) {
+    /* side = 1 for left brow, -1 for right brow so positive tilt lifts both inner ends (sad) */
+    const x0 = cx - 12;
+    const x1 = cx + 12;
+    const y0 = y + tilt * side;
+    const y1 = y - tilt * side;
+    return `M ${x0} ${y0} Q ${cx} ${y - arch} ${x1} ${y1}`;
+  }
+
+  function renderBrows(p) {
+    browLeftEl.setAttribute('d', browPath(136, p.browLY, p.browTilt, p.browArch, 1));
+    browRightEl.setAttribute('d', browPath(184, p.browRY, p.browTilt, p.browArch, -1));
+  }
+
+  function renderFace(p) {
+    renderMouth(p);
+    renderBrows(p);
+  }
+
+  renderFace(POSES.happy);</code></pre><p>Separate left and right heights inside one helper support both mirrored sad brows and asymmetric thinking brows.</p></details>
+<p><strong>Now break it on purpose:</strong> change the right brow's last argument to <code>1</code> and try <code>browTilt: 5</code>. Both brows slant in parallel instead of mirroring; restore <code>-1</code> and <code>0</code> afterward.</p>
+
+<h3>Step 3: four expressions: happy, sad, surprised, thinking</h3>
+<p>Now define all four poses and wire up the buttons. Think of them as four drink recipes sharing the exact same eight ingredient names in different amounts so any pair can blend together.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-3.webp" width="840" height="440" loading="lazy" alt="The Happy button fills with the accent color and the status caption updates"></p>
+<p><strong>Try it first</strong> for about 7 minutes. All eight numbers for the remaining poses are ready, so focus on wiring the buttons. Inside <code>setMoodUI</code>, compare each button's mood against the active <code>mood</code> for <code>aria-pressed</code>, and pull the matching caption from <code>NOTES</code> into <code>noteEl.textContent</code>. Inside <code>goToMood</code>, call <code>moveToPose</code> with the chosen pose.</p>
+<pre><code>  POSES.sad = {
+    mouthW: 14, mouthCurve: -12, mouthOpen: 0, mouthX: 0,
+    browLY: 92, browRY: 92, browTilt: 4, browArch: 1,
+  };
+  POSES.surprised = {
+    mouthW: 8, mouthCurve: 0, mouthOpen: 18, mouthX: 0,
+    browLY: 85, browRY: 85, browTilt: 0, browArch: 7,
+  };
+  POSES.thinking = {
+    mouthW: 12, mouthCurve: -2, mouthOpen: 0, mouthX: 7,
+    browLY: 93, browRY: 86, browTilt: -2, browArch: 2,
+  };
+
+  let activeMood = 'happy';
+  let currentPose = Object.assign({}, POSES.happy);
+  let moveToPose = (pose) =&gt; {
+    currentPose = Object.assign({}, pose);
+    renderFace(currentPose);
+  };
+
+  function setMoodUI(mood) {
+    activeMood = mood;
+    buttons.forEach((btn) =&gt; {
+      btn.setAttribute('aria-pressed', String(___));
+    });
+    noteEl.textContent = ___;
+  }
+
+  function goToMood(mood) {
+    if (!POSES[mood]) return;
+    setMoodUI(mood);
+    ___;
+  }
+
+  buttons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; goToMood(btn.dataset.mood));
+  });
+
+  setMoodUI('happy');</code></pre>
+<div class="callout"><p><strong>Recap and borrowed for now:</strong> <code>Object.assign({}, pose)</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects" target="_blank" rel="noopener">Web Foundations 4.4</a>) clones the pose so <code>POSES</code> stays untouched. The <code>aria-pressed</code> attribute (Lesson 10.3) tells screen readers which toggle button is active.</p></div>
+<p><strong>You got it when:</strong> the Happy button fills with the accent color, the caption updates, and clicking all four buttons shows four distinct moods.</p>
+<details><summary>Hint 1: a question back</summary><p>Inside <code>forEach</code>, how can each button tell whether it is the selected one, and why does <code>goToMood</code> call <code>moveToPose</code> instead of <code>renderFace</code> directly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the <code>click</code> listener at the bottom to see where each button stores its mood key, then compare it to <code>mood</code>. Both <code>NOTES</code> and <code>POSES</code> are lookup objects keyed by mood, and <code>goToMood</code> calls the swappable helper defined above.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three blanks are <code>btn.dataset.mood === mood</code>, <code>NOTES[mood]</code>, and <code>moveToPose(POSES[mood])</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: Four expressions sharing the exact same eight keys */
+  POSES.sad = {
+    mouthW: 14, mouthCurve: -12, mouthOpen: 0, mouthX: 0,
+    browLY: 92, browRY: 92, browTilt: 4, browArch: 1,
+  };
+  POSES.surprised = {
+    mouthW: 8, mouthCurve: 0, mouthOpen: 18, mouthX: 0,
+    browLY: 85, browRY: 85, browTilt: 0, browArch: 7,
+  };
+  POSES.thinking = {
+    mouthW: 12, mouthCurve: -2, mouthOpen: 0, mouthX: 7,
+    browLY: 93, browRY: 86, browTilt: -2, browArch: 2,
+  };
+
+  let activeMood = 'happy';
+  let currentPose = Object.assign({}, POSES.happy);
+  let moveToPose = (pose) =&gt; {
+    currentPose = Object.assign({}, pose);
+    renderFace(currentPose);
+  };
+
+  function setMoodUI(mood) {
+    activeMood = mood;
+    buttons.forEach((btn) =&gt; {
+      btn.setAttribute('aria-pressed', String(btn.dataset.mood === mood));
+    });
+    noteEl.textContent = NOTES[mood];
+  }
+
+  function goToMood(mood) {
+    if (!POSES[mood]) return;
+    setMoodUI(mood);
+    moveToPose(POSES[mood]);
+  }
+
+  buttons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; goToMood(btn.dataset.mood));
+  });
+
+  setMoodUI('happy');</code></pre><p>Keeping <code>moveToPose</code> swappable lets the next step plug in smooth blending without editing the click listeners.</p></details>
+<p><strong>Now break it on purpose:</strong> in <code>POSES.thinking</code>, set both brows to <code>89</code> and <code>mouthX: 0</code>. Thinking turns blank right away; restore the asymmetric numbers afterward.</p>
+
+<h3>Step 4: blend poses smoothly and retarget mid-flight</h3>
+<p>Expressions still snap in one frame. After this step, all eight numbers glide smoothly like walking to a cafe: if you change your mind halfway and head to a bookstore instead, you turn straight from where you stand rather than snapping back to the start.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-4.webp" width="840" height="440" loading="lazy" alt="A slim green progress bar appears cleanly beneath the four mood buttons"></p>
+<p><strong>Try it first</strong> for about 9 minutes. Set the transition duration on <code>DURATION</code> and write linear interpolation in <code>lerp</code>. Inside <code>animateToPose</code>, cancel any pending frame ID and clone the live face pose into <code>startPose</code>.</p>
+<pre><code>  const DURATION = ___;
+  let rafId = 0;
+  let targetPose = Object.assign({}, POSES.happy);
+
+  function lerp(a, b, t) {
+    return ___;
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function mixPose(from, to, t) {
+    const out = {};
+    for (const key of Object.keys(from)) {
+      out[key] = lerp(from[key], to[key], t);
+    }
+    return out;
+  }
+
+  function setMeter(progress) {
+    meterEl.hidden = false;
+    meterFill.style.transform = `scaleX(${progress.toFixed(3)})`;
+  }
+
+  function animateToPose(target) {
+    targetPose = Object.assign({}, target);
+    if (rafId) {
+      cancelAnimationFrame(___);
+      rafId = 0;
+    }
+    if (skipMotion()) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+      return;
+    }
+    const startPose = Object.assign({}, ___);
+    const startTime = performance.now();
+    setMeter(0);
+
+    function tick(now) {
+      const raw = Math.min(1, (now - startTime) / DURATION);
+      const eased = easeOutCubic(raw);
+      currentPose = mixPose(startPose, targetPose, eased);
+      renderFace(currentPose);
+      setMeter(eased);
+      if (raw &lt; 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  moveToPose = animateToPose;
+  setMeter(1);</code></pre>
+<div class="callout"><p><strong>Recap from <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho" target="_blank" rel="noopener">Lesson 5.3</a> and formula provided:</strong> <code>requestAnimationFrame</code> syncs <code>tick</code> to display refresh, and <code>cancelAnimationFrame</code> stops the earlier loop. The provided <code>easeOutCubic</code> helper bends linear 0-to-1 progress into a cubic curve that slows gently near the end.</p></div>
+<p><strong>You got it when:</strong> a slim progress bar appears under the buttons, clicks glide smoothly, and rapid switching never jumps backward.</p>
+<details><summary>Hint 1: a question back</summary><p>If you click a new mood partway through a blend, which variable holds the exact eight numbers currently drawn on screen?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a duration crisp enough to feel immediate yet readable. In <code>lerp</code>, check what must come out at <code>t = 0</code> versus <code>t = 1</code>. Stop the pending frame and start from the pose visible on screen.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>340</code>, <code>a + (b - a) * t</code>, <code>rafId</code>, and <code>currentPose</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  /* Step 4: Smooth blending with ease-out and mid-flight retargeting */
+  const DURATION = 340; /* Brisk enough to feel responsive, long enough for the eye to follow */
+  let rafId = 0;
+  let targetPose = Object.assign({}, POSES.happy);
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function mixPose(from, to, t) {
+    const out = {};
+    for (const key of Object.keys(from)) {
+      out[key] = lerp(from[key], to[key], t);
+    }
+    return out;
+  }
+
+  function setMeter(progress) {
+    meterEl.hidden = false;
+    meterFill.style.transform = `scaleX(${progress.toFixed(3)})`;
+  }
+
+  function animateToPose(target) {
+    targetPose = Object.assign({}, target);
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (skipMotion()) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+      return;
+    }
+    /* Copy currentPose where the face actually is right now so retargeting never jumps */
+    const startPose = Object.assign({}, currentPose);
+    const startTime = performance.now();
+    setMeter(0);
+
+    function tick(now) {
+      const raw = Math.min(1, (now - startTime) / DURATION);
+      const eased = easeOutCubic(raw);
+      currentPose = mixPose(startPose, targetPose, eased);
+      renderFace(currentPose);
+      setMeter(eased);
+      if (raw &lt; 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  moveToPose = animateToPose;
+  setMeter(1);</code></pre><p>Cancelling <code>rafId</code> and cloning <code>currentPose</code> keep the first frame of the next blend aligned with zero jump.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>currentPose</code> in <code>startPose</code> to <code>POSES.happy</code>, then click Surprised and immediately click Sad. Kibi snaps back to a smile before frowning; restore <code>currentPose</code> right after.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: mixing incompatible SVG structures across moods.</strong> Drawing a smile as a curve and a surprised mouth as a separate <code>circle</code> blocks number blending and causes harsh pops. Keep one shared <code>M C C Z</code> skeleton.</p></div>
+
+<h3>Step 5: reduced motion, hidden-tab pause, and Replay</h3>
+<p>Polite animation acts like a fan that shuts off when everyone leaves the room and includes a quiet switch for motion-sensitive visitors (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener">Lesson 5.6</a>). After this step, Kibi respects reduced motion, pauses on tab hide or unload, and reveals the Replay button.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/buoc-5.webp" width="840" height="440" loading="lazy" alt="The Replay button appears beside the status caption, completing the model"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Wire <code>skipMotion</code> to the <code>matches</code> property on <code>REDUCE</code>, and check <code>hidden</code> on <code>document</code> to settle when the tab hides. Then listen for the <code>pagehide</code> event on <code>window</code> to clean up on leave, and reveal the Replay button.</p>
+<pre><code>  skipMotion = () =&gt; ___;
+
+  function stopAnimation(settle) {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (settle) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () =&gt; {
+    if (___) stopAnimation(true);
+  });
+
+  window.addEventListener(___, () =&gt; stopAnimation(false));
+
+  replayBtn.hidden = ___;
+  replayBtn.addEventListener('click', () =&gt; {
+    const fromKey = activeMood === 'happy' ? 'thinking' : 'happy';
+    currentPose = Object.assign({}, POSES[fromKey]);
+    renderFace(currentPose);
+    animateToPose(POSES[activeMood]);
+  });</code></pre>
+<p><strong>You got it when:</strong> the Replay button appears beside the caption, clicking it replays the smooth blend, and enabling reduced motion in DevTools switches expressions instantly.</p>
+<details><summary>Hint 1: a question back</summary><p>Why should hiding the tab settle Kibi cleanly to the target mood rather than freezing the face halfway?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Read <code>matches</code> on <code>REDUCE</code> to return a boolean, and check <code>hidden</code> on <code>document</code> inside the tab listener. Pass the <code>pagehide</code> event name as a quoted string, then set the boolean that unhides Replay.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>REDUCE.matches</code>, <code>document.hidden</code>, <code>'pagehide'</code>, and <code>false</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>  /* Step 5: Reduced motion, hidden-tab pause, cleanup, and Replay */
+  skipMotion = () =&gt; REDUCE.matches;
+
+  function stopAnimation(settle) {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (settle) {
+      currentPose = Object.assign({}, targetPose);
+      renderFace(currentPose);
+      setMeter(1);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () =&gt; {
+    if (document.hidden) stopAnimation(true);
+  });
+
+  window.addEventListener('pagehide', () =&gt; stopAnimation(false));
+
+  replayBtn.hidden = false;
+  replayBtn.addEventListener('click', () =&gt; {
+    const fromKey = activeMood === 'happy' ? 'thinking' : 'happy';
+    currentPose = Object.assign({}, POSES[fromKey]);
+    renderFace(currentPose);
+    animateToPose(POSES[activeMood]);
+  });</code></pre><p>Settling on tab hide keeps the face honest when visitors return, while <code>pagehide</code> frees the loop cleanly.</p></details>
+<p><strong>Now break it on purpose:</strong> emulate <code>prefers-reduced-motion: reduce</code> in DevTools and comment out the <code>skipMotion</code> line. Kibi keeps animating slowly despite the setting; uncomment it to restore instant switching.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Open Simulator 6.7: drag all eight numbers</span>
+    <span class="lc-sub">Tweak mouth and brow sliders, toggle the jump bug, hunt 7 bugs, and grade your HTML file.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam.html?lang=en" target="_blank" rel="noopener">Open simulator</a>
+</div>
+<p>Check your three guesses now. The surprised O mouth stands 17.5 units tall including its 4-unit stroke, and Thinking shifts 7 units right. The happy mouth leaves 6.0 units clear above the visor rim, and Sad curves at -12, slightly gentler than Happy's 14. Each blend lasts 340 ms, yet thanks to <code>easeOutCubic</code>, by 110 ms Kibi's mouth has already covered 69.0% of the trip.</p>
+<table>
+  <thead><tr><th>Part</th><th>Value (<code>viewBox</code>)</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td>Mouth and brow strokes</td><td>4 and 3.5 units, round caps</td><td>By eye, half a unit thinner keeps brows airy.</td></tr>
+    <tr><td>Transition timing</td><td>340 ms, <code>easeOutCubic</code></td><td>Brisk enough to feel responsive while giving the eye room to follow the bend.</td></tr>
+    <tr><td>Happy vs. surprised width</td><td>40 vs. 20 units</td><td>A 2-to-1 contrast reads clearly, with 6.0 units bottom clearance.</td></tr>
+    <tr><td>Thinking brow heights</td><td>Left 93, right 86</td><td>A 7-unit vertical split reads as curiosity without extra icons.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Display scale for the 320 viewBox: 0.9x on desktop (288 px) and 0.775x at 390 px mobile (248 px).
+Happy: mouth width 40.0 viewBox units, height 14.5 units, bottom visor clearance 6.0 units; brow clearance 8.8 units from visor top and 9.8 units from the eyes.
+Sad: mouth width 32.0 viewBox units, height 13.0 units, bottom visor clearance 10.0 units; brow clearance 10.3 units from visor top and 3.7 units from the eyes.
+Surprised: mouth width 20.0 viewBox units, height 17.5 units, bottom visor clearance 6.3 units; brow clearance 3.8 units from visor top and 14.0 units from the eyes.
+Thinking: mouth width 28.0 viewBox units, height 5.5 units, bottom visor clearance 12.5 units; brow clearance 6.3 units from visor top and 3.9 units from the eyes.
+At 110 ms out of 340 ms (eased progress 69.0%): the mouth width is 26.2 viewBox units and its visible lip gap is 9.3 units.
+Switching to Sad at 110 ms: starting from currentPose gives a 0.0-unit lip-gap jump and 0.0-unit width jump; mistakenly starting from the old Surprised target snaps the lip gap by 4.2 units and width by 6.2 units in a single frame.
+Active button contrast is 6.20:1 on light and 9.81:1 on dark; caption text reaches 6.45:1 on light and 7.19:1 on dark.
+Ugly version: the loud lime active button drops to 1.17:1 and the pale caption drops to 1.90:1.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: starting a mid-flight switch from the old target instead of <code>currentPose</code>.</strong> Interrupting at 110 ms that way snaps the visible lip gap by 4.2 units in a single frame. Always clone <code>currentPose</code> into <code>startPose</code> before launching the new loop.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/xau.html" target="_blank" rel="noopener">the ugly version of Kibi</a> and take 5 minutes to spot seven mistakes before checking the answers.</p>
+<details><summary>Answers for all 7 bugs</summary>
+<ol>
+  <li>The mouth uses stiff straight <code>L</code> segments touching the bottom visor edge.</li>
+  <li>The brows are chunky 7-unit butt-capped bars lowered into the eyes.</li>
+  <li>Four mood buttons sit squeezed with 2 px gaps and 28 px height.</li>
+  <li>The active button pairs white text with neon lime for 1.17:1 contrast.</li>
+  <li>The inner stage casts a heavy muddy black drop shadow inside a flat card.</li>
+  <li>The caption fades to 1.90:1 contrast and sits squeezed against the divider.</li>
+  <li>The bright red Replay button clashes, and moods snap harshly with no blend.</li>
+</ol>
+</details>
+
+<h3>Self-check and compare solutions</h3>
+<p>Paste your HTML into Self-check inside <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam.html?lang=en" target="_blank" rel="noopener">the simulator</a> to run all seven checks and overlay your card on the model. Once you hit 7/7, inspect <a href="/tai-lieu/ttg/ttg-6-7-doi-bieu-cam/loi-giai.html" target="_blank" rel="noopener">the reference solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, no AI): give Kibi your own personality</strong></p>
+  <p>Change at least three choices while still passing 7/7 in the grader. Keep Kibi's core IDs (<code>#head</code>, <code>#visor</code>, <code>#eyes</code>, <code>#mouth</code>, <code>#mouth-path</code>, <code>#brow-left</code>, <code>#brow-right</code>), the four <code>[data-mood]</code> buttons, <code>#mood-note</code>, and <code>#replay</code>.</p>
+  <ul>
+    <li><strong>Mouth:</strong> keep <code>mouthW</code> between 8 and 20 <code>viewBox</code> units. Surprised needs a mouth box at least 8 units tall.</li>
+    <li><strong>Brows:</strong> place brow heights between 84 and 93. Keep round-capped brow strokes between 2.5 and 5 units thick. On Thinking, separate the two brows by at least 4 units.</li>
+    <li><strong>Timing and controls:</strong> set <code>DURATION</code> between 220 and 420 ms. Keep every button at least 44 px tall and text contrast at least 4.5:1.</li>
+    <li><strong>Free to customize:</strong> pick a new light and dark accent color, reshape the four moods (keeping the mouth bottom at or above <code>y = 147</code>), and rewrite the four captions.</li>
+  </ul>
+  <p><strong>Done when:</strong> your file scores 7/7, looks clean at 390 px and 1280 px in both themes, and you finish your three-line design journal.</p>
+  <p><strong>Design journal:</strong></p>
+  <ol>
+    <li>What did you choose to change?</li>
+    <li>Why did you pick those numbers?</li>
+    <li>What did you try and cut?</li>
+  </ol>
+  <p><em>Example:</em></p>
+  <ol>
+    <li>I switched the accent to deep indigo, shortened the blend to 260 ms, and opened Happy by 6 units.</li>
+    <li>By eye, 260 ms fits a brisk notes widget, and deep indigo still holds 7.1:1 contrast on white.</li>
+    <li>I tried lifting the surprised brows to 80, but their peaks spilled past the top edge of the visor, so I lowered them to 84.</li>
+  </ol>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you keep an SVG character's expressions smooth when a user switches moods rapidly mid-transition?"</p>
+<p><strong>30-second sample answer:</strong> "Swapping separate SVG elements causes a harsh snap when interrupted. I drive the mouth and brows from one eight-number pose on a single path skeleton, blended in <code>requestAnimationFrame</code> with cubic ease-out over 340 ms. Whenever the user clicks mid-way, I cancel the old frame and start from <code>currentPose</code>, removing a 4.2-unit lip-gap jump compared with starting from the old target while honoring <code>prefers-reduced-motion</code> and hidden-tab cleanup."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">linear interpolation (lerp)</span><span class="v">Computing an in-between value between start and target using a 0 to 1 fraction.</span></div>
+  <div class="kv"><span class="k">easing curve</span><span class="v">A curve turning steady progress into motion that starts briskly and settles softly.</span></div>
+  <div class="kv"><span class="k">mid-flight retargeting</span><span class="v">Launching a new blend from the exact live pose so changing direction never jumps.</span></div>
+  <div class="kv"><span class="k">parametric path</span><span class="v">An SVG path generated from a few numbers rather than separate static shapes.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">A media query checking whether the user requested reduced motion in OS settings.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>One shared SVG path skeleton driven by eight numbers draws happy, sad, surprised, and thinking cleanly.</li>
+  <li>Smooth blending runs linear interpolation over every key with <code>easeOutCubic</code>, and mid-flight switches start from <code>currentPose</code>.</li>
+  <li>Every JS animation loop needs <code>prefers-reduced-motion</code> handling, hidden-tab settling, and clean teardown on page hide.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: SVG &lt;path&gt; (developer.mozilla.org)</span><span class="lc-sub">Official reference for M, C, Q, and Z path commands in SVG</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: requestAnimationFrame (developer.mozilla.org)</span><span class="lc-sub">Syncing JavaScript animation loops to the display refresh rate</span></span>
+</a>

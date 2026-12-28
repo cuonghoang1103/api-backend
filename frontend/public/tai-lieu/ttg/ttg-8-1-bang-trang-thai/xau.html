@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibi — Phiên bản xấu (7 lỗi để tìm)</title>
+<style>
+  :root {
+    --bg: #eff1f3;
+    --surface: #ffffff;
+    --ink: #22252a;
+    --muted: #9aa1a8;
+    --accent: #3b82f6;
+    --danger: #ff1e56;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #ff1e56;
+    --signal-shade: #b91c1c;
+    --panel: #1f332e;
+    --ground-shadow: rgba(0, 0, 0, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 20px 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  /* Bug 2: heavy stacked black shadows on both card and stage */
+  .desk {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 24px;
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+  }
+
+  .stage-panel {
+    display: grid;
+    gap: 10px;
+  }
+
+  .stage {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #e5e8ec;
+    border-radius: 20px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .robot {
+    display: block;
+    width: 100%;
+    max-width: 224px;
+    height: auto;
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  /* Bug 3: exaggerated pose that breaks calm character */
+  #head-group {
+    transform-origin: 160px 168px;
+    transform: rotate(22deg);
+  }
+
+  #arm-left {
+    transform-origin: 108px 198px;
+    transform: rotate(34deg);
+  }
+
+  #arm-right {
+    transform-origin: 212px 198px;
+    transform: rotate(-88deg);
+  }
+
+  #antenna-bulb {
+    fill: var(--danger);
+  }
+
+  .speech {
+    width: 100%;
+    padding: 6px 8px;
+    background: #fff;
+    border-radius: 16px;
+  }
+
+  .state-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3b82f6;
+  }
+
+  .state-line {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Bug 6: cramped buttons, under 44px, low contrast, uneven margins, no focus ring */
+  .triggers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .triggers button {
+    height: 28px;
+    padding: 2px 7px;
+    border: 1px solid #d7dce2;
+    border-radius: 4px;
+    background: #eceff2;
+    color: #8f98a1;
+    font: 500 12px/1 inherit;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .triggers button:nth-child(2) {
+    margin-left: 14px;
+  }
+
+  .triggers .burst-btn {
+    background: #ff1e56;
+    color: #ffd1dc;
+    border-color: #ff1e56;
+  }
+
+  /* Bug 7: hyperactive idle notice ignoring reduced motion and hidden tab */
+  .idle-box {
+    padding: 6px 8px;
+    background: #fff0f4;
+    border: 2px solid #ff1e56;
+    border-radius: 16px;
+    font-size: 12px;
+    color: #9f1239;
+  }
+
+  .sheet {
+    display: grid;
+    gap: 12px;
+  }
+
+  .sheet-head h1 {
+    margin: 0;
+    font-size: 26px;
+  }
+
+  .sheet-head p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .block-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Bug 1: vague adjectives with zero boundary rule and text pressed to the edge */
+  .temperament {
+    margin: 0;
+    padding: 4px 5px;
+    list-style: none;
+    background: #eef4ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  /* Bug 4: missing error/busy states and no priority column */
+  .state-board {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+  }
+
+  .state-board li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 7px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+  }
+
+  .state-board li:last-child {
+    border-bottom: 0;
+  }
+
+  .state-board li.is-active {
+    background: #dbeafe;
+  }
+
+  /* Bug 5: last event overwrites urgent alert */
+  .event-log {
+    margin: 0;
+    padding: 6px 8px;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #713f12;
+  }
+
+  @media (max-width: 740px) {
+    .desk {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="desk">
+    <div class="stage-panel">
+      <div class="stage" id="kibi-stage" data-state="greet" data-loi="2">
+        <div data-loi="3">
+          <svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Kibi bản xấu">
+            <defs>
+              <clipPath id="clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="clip-arm-left"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="clip-arm-right"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            </g>
+            <g>
+              <g id="arm-left">
+                <circle cx="108" cy="198" r="9" class="metal-lit"/>
+                <g clip-path="url(#clip-arm-left)">
+                  <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="96" cy="242" r="8" class="metal-lit"/>
+              </g>
+              <g id="arm-right">
+                <circle cx="212" cy="198" r="9" class="metal-shade"/>
+                <g clip-path="url(#clip-arm-right)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="metal-shade"/>
+              </g>
+            </g>
+            <g clip-path="url(#clip-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+              <circle cx="144" cy="213" r="7" fill="#ff1e56"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" fill="#ff1e56"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <g id="head-group">
+              <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+              <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+              <g clip-path="url(#clip-bulb)">
+                <circle cx="160" cy="32" r="9" class="signal-shade"/>
+                <circle id="antenna-bulb" cx="157" cy="29" r="9" class="signal-lit"/>
+              </g>
+              <g clip-path="url(#clip-head)">
+                <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+                <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+              </g>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+              <path d="M142 124 Q160 144 178 124" fill="none" stroke="var(--mouth)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="136" cy="110" r="12" class="eye"/>
+              <circle cx="184" cy="110" r="12" class="eye"/>
+            </g>
+          </svg>
+        </div>
+        <div class="speech">
+          <span class="state-name" id="kibi-state-name">Vui vẻ</span>
+          <p class="state-line" id="kibi-state-line">Hihi chào bạn nhé!!!</p>
+        </div>
+      </div>
+
+      <div class="triggers" id="trigger-wrap" data-loi="6">
+        <button type="button" data-event="hover">Rê chuột</button>
+        <button type="button" data-event="win">Thắng</button>
+        <button type="button" data-event="fail">Lỗi</button>
+        <button type="button" class="burst-btn" data-burst="fail,hover">3 sự kiện</button>
+      </div>
+
+      <div class="idle-box" id="idle-strip" data-loi="7">
+        <strong>Nhịp rảnh:</strong> <span id="bad-idle-status">Đang chạy · 0,4 giây/lần</span>
+      </div>
+    </div>
+
+    <section class="sheet">
+      <header class="sheet-head">
+        <h1>Kibi</h1>
+        <p>Trợ lý siêu vui nhộn của bạn</p>
+      </header>
+
+      <div>
+        <h2 class="block-title">Tính cách</h2>
+        <ol class="temperament" id="temperament-list" data-loi="1">
+          <li>Thân thiện, dễ thương, thông minh, vui nhộn, năng động.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h2 class="block-title">Bảng trạng thái</h2>
+        <ul class="state-board" id="state-board" data-loi="4">
+          <li><span>Bình tĩnh</span><span>Đứng yên</span></li>
+          <li class="is-active"><span>Vui vẻ</span><span>Cười lớn</span></li>
+          <li><span>Ăn mừng</span><span>Nhảy lên</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="block-title">Nhật ký sự kiện</h2>
+        <p class="event-log" id="event-log" data-loi="5">Gặp lỗi + Rê chuột cùng tới → chuyển sang Vui vẻ.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const stage = document.getElementById('kibi-stage');
+    const nameEl = document.getElementById('kibi-state-name');
+    const logEl = document.getElementById('event-log');
+    const headEl = document.getElementById('head-group');
+    const idleBoxEl = document.getElementById('idle-strip');
+    const idleStatusEl = document.getElementById('bad-idle-status');
+    document.getElementById('trigger-wrap').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const ev = b.dataset.event || (b.dataset.burst || '').split(',').pop();
+      stage.dataset.state = ev === 'win' ? 'celebrate' : 'greet';
+      nameEl.textContent = ev === 'win' ? 'Ăn mừng' : 'Vui vẻ';
+      logEl.textContent = 'Gặp lỗi + Rê chuột cùng tới → chuyển sang ' + nameEl.textContent + '.';
+    });
+    /* Bug 7: jitter every 400ms forever, ignoring hidden tab and reduced motion */
+    let tick = 0;
+    setInterval(() => {
+      tick += 1;
+      const angle = tick % 2 ? 26 : 19;
+      headEl.style.transform = `rotate(${angle}deg)`;
+      idleBoxEl.style.transform = tick % 2 ? 'translateX(2px)' : 'translateX(-2px)';
+      idleStatusEl.textContent = `Đang rung nhịp #${tick} · 0,4 giây/lần`;
+    }, 400);
+  </script>
+</body>
+</html>

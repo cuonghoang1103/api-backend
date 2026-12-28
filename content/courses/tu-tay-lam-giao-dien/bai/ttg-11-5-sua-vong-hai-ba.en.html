@@ -1,0 +1,447 @@
+<span class="eyebrow">Chapter 11 · Lesson 11.5</span>
+<h2>Round two, round three</h2>
+<p class="lead">By the end of this lesson you will have a page that shows four rounds of the same card side by side: the first draft, then layout, then type, then color and details. You will also have a calm way to revise: one topic per round, and a clear point where you stop.</p>
+
+<h3>Look first, then guess</h3>
+<p>In my experience, a first draft is worth leaving overnight. When you open it the next morning, you notice things you had stopped seeing the night before. Open <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/mau.html" target="_blank" rel="noopener">the model page</a>, look from left to right with DevTools closed, and write down three guesses:</p>
+<ol>
+  <li>From Round 1 to Round 2, how many pixels wider is the white band around the picture?</li>
+  <li>In Round 3, how many pixels larger is the title than the description?</li>
+  <li>Look at the corners of the picture in Rounds 3 and 4. Which ones are rounder, and which ones have a more even gap around them?</li>
+</ol>
+<p>Put your notes away. We will compare them at the end.</p>
+
+<h3>Breaking the model into five layers of work</h3>
+<p>Each round fixes one group of things, and later rounds keep everything the earlier ones did.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">The comparison table</span><span class="lz-d">Four versions of one card sit in a row, so your eye can compare them right away.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Layout</span><span class="lz-d">Round two only handles space and the bottom of the card. Type and color stay the same.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Type</span><span class="lz-d">Round three separates the title, the description, and the small details into three levels.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Color and corners</span><span class="lz-d">Round four uses fewer colors, a lighter border, and better corners on the picture.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5</span><span class="lz-t">Feedback and a stopping point</span><span class="lz-d">The card reacts to a mouse or a keyboard, and a small box reminds you when to stop.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it to your computer. It has the HTML for four cards, the SVG picture, light and dark color variables, and the styles for the Round 1 draft. The sample text is in Vietnamese. The second card has the class <code>.r2</code>, the third adds <code>.r3</code>, and the fourth adds <code>.r4</code>, so each round inherits the one before it. Type your CSS under the line <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Put the four rounds side by side</h3>
+<p>In the starter file the cards are stacked, so by the time you scroll to the last one you have forgotten the first. This step puts all four in one row. It is like laying four printed photos on a table instead of flipping through an album.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-1.webp" width="1160" height="540" loading="lazy" alt="Four versions of the same card in one row, all still looking like the first draft"></p>
+<p><strong>Try it first</strong> for about 5 minutes. On <code>.board</code>, <code>display</code> turns on columns and <code>gap</code> separates them. On the same element, <code>align-items</code> makes the four columns equally tall. On <code>.stage</code>, <code>gap</code> separates the round name, the card, and the note below it.</p>
+<pre><code>.board {
+  display: ___;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: ___;
+  align-items: ___;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a>:</strong> <code>repeat(auto-fit, minmax(…))</code> picks the number of columns from the screen width, so a phone gets just one.</p></div>
+<p><strong>You got it when:</strong> on a wide screen, the four rounds stand in one row with even gaps.</p>
+<details><summary>Hint 1: a question back</summary><p>Should the gap between two columns be wider or narrower than the gap between a round name and its card?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The column line you were given belongs to the grid system, so the display value has to match it. Pick a roomy step from the scale in Lesson 1.2 for the outer gap, and a smaller one inside. To make the columns equally tall, choose the value that stretches them.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.board</code>, fill in <code>display: grid</code>, <code>gap: 16px</code>, and <code>align-items: stretch</code>. On <code>.stage</code>, fill in <code>gap: 10px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }</code></pre>
+<p>The outer gap is wider than the inner one, so your eye connects each name and note with the right card.</p></details>
+<p><strong>Now break it on purpose:</strong> change the <code>gap</code> on <code>.board</code> to <code>0px</code>. The borders touch, and it gets hard to see where one round ends and the next begins. Change it back when you are done.</p>
+
+<h3>Step 2: Round two only fixes the layout</h3>
+<p>When you open a draft the next morning, the first thing you usually notice is that it feels cramped. This step adds space to the last three cards and moves the footer to the bottom, while Round 1 stays as it was. It is like clearing your desk before you shop for a lamp. A nice lamp does not help a messy desk.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-2.webp" width="1160" height="620" loading="lazy" alt="Round 1 is still cramped, while the other three cards have more space and footers that line up at the bottom"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.r2</code>, <code>padding</code> opens the white band around the card and <code>gap</code> separates the picture from the text. In <code>.card-body</code>, <code>gap</code> separates the text blocks. In the footer, <code>margin-top</code> pushes the row down, and <code>justify-content</code> sends the count and the button to opposite sides. You can review <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>.</p>
+<pre><code>.r2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  padding: ___;
+}
+
+.r2 .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  padding: 4px 8px 8px;
+}
+
+.r2 .card-foot {
+  margin-top: ___;
+  padding-top: 8px;
+  justify-content: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the last three cards have more space than Round 1, and the button on each of them sits at the bottom right.</p>
+<details><summary>Hint 1: a question back</summary><p>In a flex column, which value lets a top margin take up all the free space above an element?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The band around the card and the gap under the picture can share one step of the spacing scale, clearly larger than in the draft. The gap between text blocks is a little smaller, so the text stays together. The footer takes the free space and pushes its two items to the ends.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.r2</code>, fill in <code>gap: 12px</code> and <code>padding: 12px</code>. On <code>.r2 .card-body</code>, fill in <code>gap: 10px</code>. On <code>.r2 .card-foot</code>, fill in <code>margin-top: auto</code> and <code>justify-content: space-between</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>    .r2 {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .r2 .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 8px 8px;
+    }
+
+    .r2 .card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      justify-content: space-between;
+    }</code></pre>
+<p>Type and color have not changed, so you can see how much the layout helped by itself.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>space-between</code> to <code>flex-start</code>. The count and the button bunch up on the left and leave a hole on the right. Change it back when you are done.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 1: fixing layout, type, and color all at once.</strong> If the card gets better, you don’t know why. If it gets worse, you have to search from the start. Finish one topic, compare it with the previous version, and then move on.</p></div>
+
+<h3>Step 3: Round three only fixes the type</h3>
+<p>Round 2 has enough space, but the title, the description, and the date still speak at the same volume. This step gives them three levels, the way a good storyteller stresses the opening line, keeps an even pace, and lowers their voice for side details.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-3.webp" width="1160" height="640" loading="lazy" alt="Rounds 3 and 4 have a large bold title, a description with more line spacing, and a smaller date than Round 2"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On the title, <code>font-size</code> brings it forward and <code>line-height</code> keeps its two lines together. The description uses the same two properties, but to step back and open up its lines. Last, <code>font-size</code> makes the date and the count smaller.</p>
+<pre><code>.r3 .card-title {
+  margin: 0;
+  font-size: ___;
+  line-height: ___;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.r3 .card-desc {
+  margin: 0;
+  font-size: ___;
+  line-height: ___;
+  font-weight: 400;
+}
+
+.r3 .card-meta,
+.r3 .card-count {
+  margin: 0;
+  font-size: ___;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.3:</strong> <code>letter-spacing</code> pulls the title letters slightly closer, and <code>tabular-nums</code> gives every digit the same width.</p></div>
+<p><strong>You got it when:</strong> you squint at Round 3 and the title stands out first, the description lines are clearly apart, and the date comes last.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does a two-line title need tighter lines than a longer description?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the description as your middle point, slightly smaller than in the draft. From there, make the title clearly larger and the small details smaller but still readable. For the description, use the line spacing you chose for Vietnamese text in Lesson 1.3.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>For the title, fill in <code>font-size: 19px</code> and <code>line-height: 1.3</code>. For the description, fill in <code>font-size: 14px</code> and <code>line-height: 1.6</code>. For the date and the count, fill in <code>font-size: 12px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>    .r3 .card-title {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .r3 .card-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .r3 .card-meta,
+    .r3 .card-count {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }</code></pre>
+<p>The description and details step back a little, so the title stands out without being huge.</p></details>
+<p><strong>Now break it on purpose:</strong> change the <code>line-height</code> of the description to <code>1.15</code>. The accent marks nearly touch the line above, and three short lines already feel tiring. Change it back when you are done.</p>
+
+<h3>Step 4: Round four simplifies color and fixes the corners</h3>
+<p>Round 3 reads well, but one small card still has a light blue picture, an orange tag, a dark blue button, and a thick border. This step brings them into one color family. It is like putting away the whole box of markers and leaving just one on the desk.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-4.webp" width="1160" height="650" loading="lazy" alt="Round 4 uses one family of forest green, a thin border, corners that match the card, and a taller button than Round 3"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.r4</code>, <code>border</code> becomes one thin line. The tag and the button get a new <code>background</code>, and the small text gets a new <code>color</code>, all from the variables at the top of the file (review <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>). The button needs a <code>min-height</code> that suits a finger. For the picture, work out <code>border-radius</code> from the card corner and the padding, as you did in Lesson 2.2.</p>
+<pre><code>.r4 {
+  border: ___;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.r4 .card-cover {
+  border-radius: ___;
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+}
+
+.r4 .card-tag {
+  background: ___;
+  color: var(--tag-ink);
+}
+
+.r4 .card-date,
+.r4 .card-desc,
+.r4 .card-count {
+  color: ___;
+}
+
+.r4 .card-btn {
+  background: ___;
+  color: var(--accent-ink);
+  min-height: ___;
+  padding: 0 16px;
+  border-radius: 10px;
+}</code></pre>
+<p><strong>You got it when:</strong> Round 4 uses one color family from the picture to the button, the button is taller than in the other rounds, and the gap at the picture’s corners is about as thick as along its sides.</p>
+<details><summary>Hint 1: a question back</summary><p>If two curves should run side by side, how much shorter must the inner radius be than the outer one?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For the picture, take the corner of the card and subtract the padding you wrote in Step 2. For the colors, read the variable names at the top of the file: one is for lines, one for quieter text, one for the accent, and one for its pale version. For the button, reuse the comfortable height from Lesson 2.1.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in, from top to bottom: <code>border: 1px solid var(--line)</code>, <code>border-radius: 8px</code>, <code>background: var(--accent-soft)</code>, <code>color: var(--ink-muted)</code>, <code>background: var(--accent)</code>, and <code>min-height: 44px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>    .r4 {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .r4 .card-cover {
+      border-radius: 8px;
+      background: var(--cover-bg);
+      color: var(--cover-ink);
+    }
+
+    .r4 .card-tag {
+      background: var(--accent-soft);
+      color: var(--tag-ink);
+    }
+
+    .r4 .card-date,
+    .r4 .card-desc,
+    .r4 .card-count {
+      color: var(--ink-muted);
+    }
+
+    .r4 .card-btn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+    }</code></pre>
+<p>The card corner is 20 and the padding is 12, so the picture gets 8. The border is only 1px, so I leave it out of this sum.</p></details>
+<p><strong>Now break it on purpose:</strong> set the picture’s corner to <code>20px</code>, the same as the card. The gap swells at all four corners, and the picture looks like it slipped out of its frame. Change it back when you are done.</p>
+
+<h3>Step 5: A light response and a place to stop</h3>
+<p>The card is calm now, but it still needs to react when someone hovers over it or presses Tab. This step also puts three “when do I stop?” questions in a box at the end of the page. Think of the last coat of oil on a wooden table: once it feels smooth, stop. More sanding only wears down the edges.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-5.webp" width="1160" height="820" loading="lazy" alt="Round 4 is being hovered and sits slightly higher, with a three-column box of stopping questions below"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On hover, <code>transform</code> lifts the card a little and <code>background</code> darkens the button. For the Tab key, <code>outline</code> draws a ring around the button and <code>outline-offset</code> moves it off the edge. The stopping box needs the same <code>border</code> as the Round 4 card. In the last block, <code>transform</code> has to cancel the lift.</p>
+<pre><code>.r4 {
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.r4:hover {
+  border-color: var(--border-hover);
+  transform: ___;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.r4 .card-btn:hover {
+  background: ___;
+}
+
+.r4 .card-btn:focus-visible {
+  outline: ___;
+  outline-offset: ___;
+}
+
+.stop-bar {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: ___;
+  border-radius: 16px;
+}
+
+.stop-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r4 {
+    transition: none;
+  }
+
+  .r4:hover {
+    transform: ___;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.7 and 10.3:</strong> <code>prefers-reduced-motion</code> detects people who asked for less motion, and <code>:focus-visible</code> shows the ring for keyboard users.</p></div>
+<p><strong>You got it when:</strong> the Round 4 card lifts slightly on hover, Tab shows a clear ring around the button, and the three questions at the bottom sit in three columns inside a box.</p>
+<details><summary>Hint 1: a question back</summary><p>On the vertical axis in CSS, is “up” a negative or a positive number?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Lift the card only a few pixels, just enough to show that it reacts. The button uses the accent variable made for hover. The ring is a solid line, thick enough to see, in the accent color, and slightly away from the button. For reduced motion, use the keyword that cancels a transform.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform: translateY(-2px)</code>, <code>background: var(--accent-hover)</code>, <code>outline: 3px solid var(--accent)</code>, <code>outline-offset: 2px</code>, <code>border: 1px solid var(--line)</code>, and <code>transform: none</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>    .r4 {
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .r4:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .r4 .card-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .r4 .card-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .stop-bar {
+      margin-top: 28px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .stop-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 16px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .r4 {
+        transition: none;
+      }
+
+      .r4:hover {
+        transform: none;
+      }
+    }</code></pre>
+<p>A 2px lift over 160ms is enough to show a reaction without disturbing the whole row.</p></details>
+<p><strong>Now break it on purpose:</strong> change it to <code>translateY(-14px)</code>. The card jumps about one line of text every time the pointer passes over it. Change it back when you are done.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap 2: doing too much.</strong> The card is clean, and then we add a dark shadow and a thick border because it feels too simple. You can spot it when you see the shadow and border before the words from a distance. When all three stopping questions are fine, close the file.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Open the interactive page for this lesson</span>
+    <span class="lc-sub">Drag the settings of Round 4 and watch the card change.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba.html?lang=en" target="_blank" rel="noopener">Open the page</a>
+</div>
+<p>Now check your three guesses. The padding grows from 6px to <strong>12px</strong>, so the band is <strong>6px</strong> wider. The Round 3 title is 19px and the description is 14px, a difference of <strong>5px</strong>. The picture in Round 3 has rounder corners (20px, the same as the card), so the gap swells at the corners. Round 4 uses only <strong>8px</strong>, and its gap is more even.</p>
+<table>
+  <thead><tr><th>Part</th><th>Measurement</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td>Gap between rounds</td><td>16px, and 10px inside a column</td><td>The outer gap is wider than the inner one.</td></tr>
+    <tr><td>Padding in Rounds 2 to 4</td><td>12px</td><td>Twice the draft, and the picture is still large.</td></tr>
+    <tr><td>Type in Rounds 3 and 4</td><td>19px, 14px, 12px</td><td>Three clear reading levels.</td></tr>
+    <tr><td>Description line height</td><td>1.6</td><td>Vietnamese accent marks have enough room.</td></tr>
+    <tr><td>Picture corners in Round 4</td><td>8px</td><td>A 20px card corner minus 12px of padding.</td></tr>
+    <tr><td>Border and button in Round 4</td><td>1px and 44px</td><td>A lighter frame, and a button that is easy to tap.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Light theme: title on card surface measures 16.33:1, muted copy measures 6.71:1, both above WCAG AA.
+Light theme in Round 4: button label on accent measures 7.17:1, tag label on soft tint measures 7.83:1.
+Dark theme: title measures 14.10:1, muted copy measures 7.15:1, Round 4 button measures 8.26:1, and tag measures 8.55:1.
+Concentric cover corners in Round 4 (20 px outer, 12 px padding, 8 px inner): diagonal corner gap is exactly 12.00 px, matching the side padding.
+Equal inner and outer corners (20 px inner, as in Round 1): diagonal corner gap swells to 16.97 px, 4.97 px wider than the side strip.
+Square inner corners (0 px inner): diagonal corner gap pinches to 8.69 px, 3.31 px narrower than the side strip.
+Type scale: Rounds 1 and 2 have a title-to-body ratio of 1.07x; Rounds 3 and 4 open it to 1.36x with a 1.60 body line-height.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/xau.html" target="_blank" rel="noopener">the ugly version</a> and find seven mistakes in five minutes. They are spread across Rounds 2 to 4.</p>
+<details>
+  <summary>Open after you have looked: the seven mistakes</summary>
+<ol>
+  <li>The Round 2 footer does not reach the bottom, and its count and button bunch up on the left.</li>
+  <li>The Round 3 title is only 16px, too close to the 15px description.</li>
+  <li>The Round 3 description has a line height of 1.15, so its lines stick together.</li>
+  <li>The Round 4 picture has the same corner as the card, so the gap swells at the corners.</li>
+  <li>The Round 4 tag is bright orange and competes with the title and the button.</li>
+  <li>The Round 4 button is only 28px tall and loses its ring when you press Tab.</li>
+  <li>The Round 4 card has a dark shadow, a 2px border, and only 5px of padding.</li>
+</ol>
+</details>
+
+<h3>Check your work and overlay it</h3>
+<p>Open the self-check part of <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba.html?lang=en" target="_blank" rel="noopener">the interactive page</a>, paste your whole file, and run the check. It measures seven things and tells you where to fix each one. Drag the opacity slider to lay your page over the model. Only then open <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/loi-giai.html" target="_blank" rel="noopener">the solution file</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main exercise (30–45 minutes, no AI)</strong></p>
+  <p>Replace the card content with a real project from your home page in Lesson 2.5, or work on the two notes you chose in Lesson 11.4. Change at least three decisions to suit your own taste, and still pass 7 out of 7:</p>
+<ul>
+  <li><strong>Keep:</strong> every class name in the starter file.</li>
+  <li><strong>Ranges that pass:</strong> a <code>.board</code> gap of 12–28px and <code>.r2</code> padding of 10–24px. A Round 3 title of 18–26px, at least 3px larger than the description, with a description line height of 1.45–1.85 and small text of 13px or less. A Round 4 border of 1.5px or less, a button at least 44px tall, and button text with a contrast of 4.5:1 or more.</li>
+  <li><strong>Free to change:</strong> the accent color, the content, and the corner pair, as long as the picture corner equals the card corner minus the padding. For a sharp look, try card 14, padding 10, picture 4. For a soft look, try card 24, padding 16, picture 8.</li>
+</ul>
+  <p><strong>Done when:</strong> the page passes 7 out of 7, does not scroll sideways at 390px, reads well in light and dark, and you can say what each round fixed.</p>
+</div>
+<p>Then write three lines in your <strong>design journal</strong>, for example:</p>
+<ol>
+  <li><strong>What I chose:</strong> “I picked a terracotta accent, 14px card corners, 10px padding, and a 20px title.”</li>
+  <li><strong>Why:</strong> “This card is for a spending notebook, and I want it to feel neat and serious.”</li>
+  <li><strong>What I dropped:</strong> “I wanted a colored glow around the button. I tried it, it looked messy, so I took it out.”</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> “When a screen is finished but still feels off, how do you keep improving it, and how do you know when to stop?”</p>
+<p><strong>A 30-second answer:</strong> “If I have time, I leave it overnight, because right after I finish, I can’t see it clearly anymore. Then I work in rounds, one topic at a time: layout first, then type, then color and details. I keep the old version next to the new one, so I can show what each change did. It takes longer than fixing everything in one go. I stop when nothing gets in the way of reading, the main point still stands out when I squint, and more changes would not help people finish their task faster.”</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">iteration</span><span class="v">one round of changing something and looking again, with one topic per round.</span></div>
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">the order in which your eye moves from the main point to the details.</span></div>
+  <div class="kv"><span class="k">concentric corners</span><span class="v">the inner corner equals the outer corner minus the padding.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">blurring your view to see what stands out first.</span></div>
+  <div class="kv"><span class="k">stopping rule</span><span class="v">a condition you write down in advance so you know when it is good enough.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Leave a draft overnight before you revise it. You will see more.</li>
+  <li>One topic per round: layout, type, then color and details. Always put the new version next to the old one.</li>
+  <li>Write down when you will stop before you start on the details.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: CSS grid layout</span><span class="lc-sub">developer.mozilla.org · Reference for CSS grid</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Contrast (Minimum)</span><span class="lc-sub">w3.org · The AA contrast rule</span></span>
+</a>

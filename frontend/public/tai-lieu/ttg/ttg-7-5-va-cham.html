@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.5 — Va chạm và chạm tay · Phòng thí nghiệm</title>
+<meta name="tieu-de-en" content="7.5 — Collisions and touch · Interactive lab">
+<meta name="tieu-de-vi" content="7.5 — Va chạm và chạm tay · Phòng thí nghiệm">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .lab-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+  .tray-box {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 16px;
+    padding: 8px;
+  }
+  #sim-canvas {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border-radius: 8px;
+    background: var(--ma);
+    touch-action: none;
+    cursor: grab;
+  }
+  #sim-canvas.is-dragging { cursor: grabbing; }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--s3);
+  }
+  .bar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+  }
+  .meter {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: var(--s2) 0 0;
+  }
+  .ctrl-grid {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    margin: var(--s4) 0;
+  }
+  .ctrl {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+  }
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--phu);
+  }
+  .ctrl-head .so { color: var(--chu); }
+  .diff-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s3);
+    display: grid;
+    gap: 6px;
+    font-size: var(--c1);
+  }
+  .diff-list li {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: var(--vang-nen);
+  }
+  .diff-list li.ok {
+    background: var(--nhan-nen);
+  }
+  /* Section 2: Spot the 7 flaws inside [data-xau] */
+  .xau-wrap {
+    background: #f4f4f4;
+    color: #222;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: 10px;
+    margin: 0 0 var(--s4);
+  }
+  .xau-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .xau-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+  }
+  .xau-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #a6a39b;
+  }
+  .xau-actions {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    min-height: 44px;
+    align-items: center;
+  }
+  .xau-mini {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 3px;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: #222;
+    font-size: 12px;
+  }
+  .xau-mini.pri {
+    background: #d9462f;
+    border-color: #d9462f;
+    color: #fff;
+  }
+  .xau-frame {
+    position: relative;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+  }
+  .xau-stage {
+    position: relative;
+  }
+  #xau-canvas {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border-radius: 20px;
+    background: #e9e4db;
+  }
+  .xau-spot {
+    position: absolute;
+    border: 2px dashed transparent;
+    background: transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .xau-spot:hover { border-color: rgba(15, 110, 86, 0.55); }
+  .xau-spot.is-hint, .xau-hit.is-hint {
+    outline: 3px dashed var(--vang);
+    outline-offset: 2px;
+  }
+  .xau-spot.is-found, .xau-hit.is-found {
+    border-color: var(--nhan);
+    background: rgba(15, 110, 86, 0.14);
+  }
+  .sp-frame { left: 4px; top: 4px; width: 48px; height: 48px; border-radius: 16px; }
+  .sp-aspect { left: 6%; top: 10%; width: 22%; height: 28%; }
+  .sp-overlap { left: 34%; top: 36%; width: 24%; height: 30%; }
+  .sp-wall { right: 0; top: 44%; width: 13%; height: 28%; }
+  .sp-energy { left: 64%; top: 10%; width: 24%; height: 28%; }
+  .xau-bar {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 6px 0 0;
+    padding: 10px 8px;
+    min-height: 44px;
+    font-size: 12px;
+    color: #a8a49c;
+    background: transparent;
+    border: 2px dashed transparent;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .xau-bar:hover { border-color: rgba(15, 110, 86, 0.55); }
+  .bug-log {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .bug-log li {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  /* Section 3: Grader & overlay */
+  textarea.code-in {
+    width: 100%;
+    min-height: 210px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    color: var(--chu);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  .grade-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--s3) 0 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .grade-list li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  .grade-list li.fail { background: var(--canh-nen); }
+  .grade-list strong { display: block; margin-bottom: 2px; }
+  .hidden-frame {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 900px;
+    height: 580px;
+    border: 0;
+  }
+  .overlay-stage {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  .overlay-stage iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  #ov-user { pointer-events: none; }
+  @media (max-width: 600px) {
+    #sim-canvas { height: 290px; }
+    #xau-canvas { height: 260px; }
+    .overlay-stage { height: 420px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-7-5-va-cham">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>7.5 — Collisions and touch</span>
+    <span data-vi>7.5 — Va chạm và chạm tay</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the physics sliders, spot seven real bugs in the broken tray, then grade your own HTML file in an isolated sandbox.</span>
+    <span data-vi>Kéo thử các thông số vật lý, tìm bảy lỗi thật ở khay xấu, rồi tự chấm tệp HTML bạn gõ trong khung cô lập.</span>
+  </p>
+
+  <!-- Section 1: Try the parameters -->
+  <section class="san" aria-labelledby="sec1-h">
+    <h2 id="sec1-h">
+      <span data-en>1. Try the parameters</span>
+      <span data-vi>1. Kéo thử thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Grab and throw any marble directly on the tray, or drag a slider to see how bounce, separation, drag, and throw cap change motion immediately.</span>
+      <span data-vi>Chạm, kéo và ném thẳng một viên bi trên khay, hoặc kéo thanh trượt để thấy độ nảy, tách chồng lấn, ma sát và giới hạn tốc độ ném đổi chuyển động ngay.</span>
+    </p>
+
+    <div class="lab-grid">
+      <div>
+        <div class="tray-box">
+          <canvas id="sim-canvas" aria-label="Khay bi mô phỏng va chạm"></canvas>
+        </div>
+        <div class="bar">
+          <div class="bar-group">
+            <button id="sim-play" type="button" class="chinh">
+              <span data-en>Run</span>
+              <span data-vi>Chạy</span>
+            </button>
+            <button id="sim-replay" type="button">
+              <span data-en>Replay from seed</span>
+              <span data-vi>Chạy lại từ hạt giống</span>
+            </button>
+            <button id="sim-reset" type="button">
+              <span data-en>Reset to model</span>
+              <span data-vi>Về mẫu</span>
+            </button>
+          </div>
+        </div>
+        <p class="meter" id="sim-meter"></p>
+      </div>
+
+      <div>
+        <pre><code id="live-code"></code></pre>
+        <div class="bar" style="margin-top:0;margin-bottom:var(--s3)">
+          <button id="copy-code" type="button">
+            <span data-en>Copy lines</span>
+            <span data-vi>Chép đoạn mã</span>
+          </button>
+          <span class="phu" id="copy-note" aria-live="polite"></span>
+        </div>
+        <ul class="diff-list" id="diff-list"></ul>
+      </div>
+    </div>
+
+    <div class="ctrl-grid">
+      <label class="ctrl">
+        <span class="ctrl-head">
+          <span><span data-en>Wall bounce</span><span data-vi>Độ nảy tường</span></span>
+          <span class="so" id="val-wall"></span>
+        </span>
+        <input id="sl-wall" type="range" min="0.20" max="1.15" step="0.01" value="0.78">
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-head">
+          <span><span data-en>Marble bounce</span><span data-vi>Độ nảy hai bi</span></span>
+          <span class="so" id="val-ball"></span>
+        </span>
+        <input id="sl-ball" type="range" min="0.20" max="1.10" step="0.01" value="0.84">
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-head">
+          <span><span data-en>Separation factor</span><span data-vi>Hệ số tách chồng lấn</span></span>
+          <span class="so" id="val-sep"></span>
+        </span>
+        <input id="sl-sep" type="range" min="0.00" max="1.00" step="0.05" value="0.50">
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-head">
+          <span><span data-en>Rolling drag</span><span data-vi>Ma sát mặt khay</span></span>
+          <span class="so" id="val-drag"></span>
+        </span>
+        <input id="sl-drag" type="range" min="0.00" max="1.50" step="0.05" value="0.35">
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-head">
+          <span><span data-en>Max throw speed</span><span data-vi>Tốc độ ném tối đa</span></span>
+          <span class="so" id="val-throw"></span>
+        </span>
+        <input id="sl-throw" type="range" min="400" max="2400" step="50" value="1400">
+      </label>
+      <label class="ctrl">
+        <span class="ctrl-head">
+          <span><span data-en>Marble count</span><span data-vi>Số viên bi</span></span>
+          <span class="so" id="val-count"></span>
+        </span>
+        <input id="sl-count" type="range" min="6" max="24" step="1" value="11">
+      </label>
+    </div>
+  </section>
+
+  <!-- Section 2: Spot the 7 flaws -->
+  <section class="san" aria-labelledby="sec2-h">
+    <h2 id="sec2-h">
+      <span data-en>2. Spot the 7 flaws</span>
+      <span data-vi>2. Tìm 7 lỗi ở phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click any area that looks wrong in this broken tray. You can also open the standalone file at </span>
+      <span data-vi>Bấm vào chỗ bạn thấy sai trên khay xấu bên dưới. Bạn cũng có thể mở riêng tệp tại </span>
+      <a href="ttg-7-5-va-cham/xau.html" target="_blank" rel="noopener">ttg-7-5-va-cham/xau.html</a>.
+    </p>
+
+    <div class="bar" style="margin-top:0;margin-bottom:var(--s3)">
+      <strong class="so" id="bug-score">0/7</strong>
+      <div class="bar-group">
+        <button id="bug-run" type="button">
+          <span data-en>Run broken tray</span>
+          <span data-vi>Chạy thử khay xấu</span>
+        </button>
+        <button id="bug-hint" type="button">
+          <span data-en>Hint (circle one area)</span>
+          <span data-vi>Gợi ý (khoanh một vùng)</span>
+        </button>
+        <button id="bug-reset" type="button">
+          <span data-en>Reset hunt</span>
+          <span data-vi>Tìm lại từ đầu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="xau-wrap" data-xau>
+      <div class="xau-top">
+        <div>
+          <p class="xau-title">Khay bi gốm</p>
+          <p class="xau-sub">Chạm, kéo rồi thả một viên bi để ném qua khay.</p>
+        </div>
+        <button type="button" class="xau-actions xau-hit" data-loi="1" aria-label="Vùng nút điều khiển nhỏ">
+          <span class="xau-mini">Chạy</span>
+          <span class="xau-mini pri">Chạy lại</span>
+        </button>
+      </div>
+      <div class="xau-frame">
+        <button type="button" class="xau-spot sp-frame" data-loi="2" aria-label="Góc khung và bóng đổ dày"></button>
+        <div class="xau-stage">
+          <canvas id="xau-canvas" width="420" height="300" aria-label="Khay bi phiên bản lỗi"></canvas>
+          <button type="button" class="xau-spot sp-aspect" data-loi="3" aria-label="Viên bi bị kéo dẹt thành bầu dục"></button>
+          <button type="button" class="xau-spot sp-overlap" data-loi="4" aria-label="Hai viên bi chui vào nhau"></button>
+          <button type="button" class="xau-spot sp-wall" data-loi="5" aria-label="Viên bi bị cắt nửa ở tường phải"></button>
+          <button type="button" class="xau-spot sp-energy" data-loi="6" aria-label="Viên bi nảy mạnh tăng tốc quá đà"></button>
+        </div>
+        <button type="button" class="xau-bar xau-hit" data-loi="7" aria-label="Thanh gợi ý mờ và thiếu khoá cuộn trang">Kéo thử một viên bi trên khay.</button>
+      </div>
+    </div>
+
+    <ul class="bug-log" id="bug-log" aria-live="polite"></ul>
+  </section>
+
+  <!-- Section 3: Self-grader + overlay -->
+  <section class="san" aria-labelledby="sec3-h">
+    <h2 id="sec3-h">
+      <span data-en>3. Grade your own code</span>
+      <span data-vi>3. Tự chấm mã của bạn</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. Your code runs inside an isolated sandbox iframe (allow-scripts only, no allow-same-origin) with a 4.5-second timeout, then sends real physics measurements back via postMessage.</span>
+      <span data-vi>Dán trọn tệp HTML bạn tự gõ vào ô dưới. Mã chạy trong khung iframe cô lập (chỉ allow-scripts, không kèm allow-same-origin) có giờ hết hạn 4,5 giây, rồi gửi số đo vật lý thật ra bằng postMessage.</span>
+    </p>
+
+    <textarea id="code-in" class="code-in" spellcheck="false" aria-label="Ô dán mã HTML của bạn"></textarea>
+
+    <div class="bar">
+      <div class="bar-group">
+        <button id="btn-grade" type="button" class="chinh">
+          <span data-en>Grade my code</span>
+          <span data-vi>Chấm bài</span>
+        </button>
+        <button id="btn-load-good" type="button">
+          <span data-en>Paste model solution</span>
+          <span data-vi>Dán lời giải mẫu</span>
+        </button>
+        <button id="btn-load-bad" type="button">
+          <span data-en>Paste ugly version</span>
+          <span data-vi>Dán bản xấu</span>
+        </button>
+      </div>
+      <span class="so" id="grade-summary" aria-live="polite"></span>
+    </div>
+
+    <div id="grade-status"></div>
+    <ul class="grade-list" id="grade-list"></ul>
+    <iframe id="grade-frame" class="hidden-frame" sandbox="allow-scripts" title="Khung chấm bài cô lập"></iframe>
+
+    <h3>
+      <span data-en>Overlay comparison on top of the model</span>
+      <span data-vi>Chồng hình bản của bạn lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="flex:1;min-width:220px">
+        <span>
+          <span data-en>Your version opacity</span>
+          <span data-vi>Độ trong suốt bản của bạn</span>:
+          <strong class="so" id="ov-val">50%</strong>
+        </span>
+        <input id="ov-range" type="range" min="0" max="100" step="1" value="50">
+      </label>
+      <a href="ttg-7-5-va-cham/mau.html" target="_blank" rel="noopener">
+        <span data-en>Open model in new tab</span>
+        <span data-vi>Mở mẫu ở thẻ mới</span>
+      </a>
+    </div>
+    <div class="overlay-stage">
+      <iframe id="ov-model" src="ttg-7-5-va-cham/mau.html" title="Bản mẫu"></iframe>
+      <iframe id="ov-user" sandbox="allow-scripts" style="opacity:0.5" title="Bản của bạn"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const fmtNum = (n, d = 2) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => {
+    const s = Math.round(n).toString();
+    const sep = window.UX.lang === 'vi' ? '.' : ',';
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  };
+
+  /* ---------- SECTION 1: LIVE SIMULATION ---------- */
+  const MODEL = { wall: 0.78, ball: 0.84, sep: 0.50, drag: 0.35, maxThrow: 1400, count: 11 };
+  const params = { ...MODEL };
+  const SEED = 39;
+  const PREVIEW_FRAMES = 44;
+  const FIXED_DT = 1 / 60;
+  const COLORS_LIGHT = ['#c85a3a', '#4c7c6b', '#c98c32', '#2e526b', '#5d646b', '#b84835', '#6e7d47'];
+  const COLORS_DARK  = ['#df7252', '#67a08c', '#dfa44b', '#5282a3', '#858f98', '#d66550', '#8fa162'];
+
+  const simCanvas = $('#sim-canvas');
+  const sctx = simCanvas.getContext('2d');
+  const sim = { w: 0, h: 0, marbles: [], ripples: [], overlaps: 0, maxOv: 0, stepMs: 0 };
+  const drag = { ball: null, pointerId: null, px: 0, py: 0, vx: 0, vy: 0, lastTime: 0, preview: false };
+  let simRunning = false;
+  let simRaf = 0;
+  let simLastTs = 0;
+
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let x = Math.imul(s ^ (s >>> 15), 1 | s);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function resizeSim() {
+    const r = simCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sim.w = r.width;
+    sim.h = r.height;
+    simCanvas.width = Math.round(r.width * dpr);
+    simCanvas.height = Math.round(r.height * dpr);
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnMarbles(w, h, count) {
+    const rand = makeRng(SEED);
+    const scale = Math.min(1, w / 680);
+    const cols = count > 16 ? 5 : 4;
+    const rows = Math.ceil(count / cols);
+    const list = [];
+    for (let i = 0; i < count; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const r = Math.round((21 + rand() * 14) * scale);
+      const cx = (col + 0.5 + (rand() - 0.5) * 0.36) * (w / cols);
+      const cy = (row + 0.5 + (rand() - 0.5) * 0.32) * (h / rows);
+      const angle = rand() * Math.PI * 2;
+      const speed = (130 + rand() * 150) * scale;
+      list.push({
+        x: Math.max(r + 8, Math.min(w - r - 8, cx)),
+        y: Math.max(r + 8, Math.min(h - r - 8, cy)),
+        r,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        colorIdx: i % 7
+      });
+    }
+    return list;
+  }
+
+  function stepSim(dt) {
+    const t0 = performance.now();
+    const damp = Math.max(0, 1 - params.drag * dt);
+    for (const b of sim.marbles) {
+      b.vx *= damp;
+      b.vy *= damp;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * params.wall; }
+      else if (b.x > sim.w - b.r) { b.x = sim.w - b.r; b.vx = -Math.abs(b.vx) * params.wall; }
+      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * params.wall; }
+      else if (b.y > sim.h - b.r) { b.y = sim.h - b.r; b.vy = -Math.abs(b.vy) * params.wall; }
+    }
+    const ms = sim.marbles;
+    for (let i = 0; i < ms.length; i++) {
+      for (let j = i + 1; j < ms.length; j++) {
+        const a = ms[i], b = ms[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const minD = a.r + b.r;
+        const dSq = dx * dx + dy * dy;
+        if (dSq >= minD * minD) continue;
+        const dist = Math.sqrt(dSq) || 0.001;
+        const nx = dx / dist, ny = dy / dist;
+        const push = (minD - dist) * params.sep;
+        a.x -= nx * push; a.y -= ny * push;
+        b.x += nx * push; b.y += ny * push;
+        const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (vn < 0) {
+          const imA = 1 / (a.r * a.r), imB = 1 / (b.r * b.r);
+          const imp = -(1 + params.ball) * vn / (imA + imB);
+          a.vx -= imp * imA * nx; a.vy -= imp * imA * ny;
+          b.vx += imp * imB * nx; b.vy += imp * imB * ny;
+          if (Math.abs(vn) > 35) sim.ripples.push({ x: a.x + nx * a.r, y: a.y + ny * a.r, age: 0 });
+        }
+      }
+    }
+    if (drag.ball && !drag.preview) {
+      drag.ball.x = Math.max(drag.ball.r, Math.min(sim.w - drag.ball.r, drag.px));
+      drag.ball.y = Math.max(drag.ball.r, Math.min(sim.h - drag.ball.r, drag.py));
+      drag.ball.vx = 0; drag.ball.vy = 0;
+    }
+    let ov = 0, maxOv = 0;
+    for (let i = 0; i < ms.length; i++) {
+      for (let j = i + 1; j < ms.length; j++) {
+        const d = Math.hypot(ms[j].x - ms[i].x, ms[j].y - ms[i].y);
+        const minD = ms[i].r + ms[j].r;
+        if (d < minD - 0.2) { ov++; maxOv = Math.max(maxOv, minD - d); }
+      }
+    }
+    sim.overlaps = ov;
+    sim.maxOv = maxOv;
+    for (let i = sim.ripples.length - 1; i >= 0; i--) {
+      sim.ripples[i].age += dt;
+      if (sim.ripples[i].age > 0.34) sim.ripples.splice(i, 1);
+    }
+    sim.stepMs = performance.now() - t0;
+  }
+
+  function renderSim() {
+    const dark = darkScheme.matches;
+    const cols = dark ? COLORS_DARK : COLORS_LIGHT;
+    const accent = dark ? '#e07a58' : '#b84b2e';
+    sctx.fillStyle = dark ? '#171c20' : '#ebe6dc';
+    sctx.fillRect(0, 0, sim.w, sim.h);
+    sctx.fillStyle = dark ? '#2b333a' : '#d0c9ba';
+    for (let x = 32; x < sim.w; x += 32) {
+      for (let y = 32; y < sim.h; y += 32) {
+        sctx.beginPath(); sctx.arc(x, y, 1.3, 0, Math.PI * 2); sctx.fill();
+      }
+    }
+    sctx.save();
+    sctx.strokeStyle = accent;
+    for (const rp of sim.ripples) {
+      const p = rp.age / 0.34;
+      sctx.globalAlpha = Math.max(0, (1 - p) * 0.55);
+      sctx.lineWidth = 1.5;
+      sctx.beginPath(); sctx.arc(rp.x, rp.y, 5 + p * 20, 0, Math.PI * 2); sctx.stroke();
+    }
+    sctx.restore();
+
+    for (const b of sim.marbles) {
+      const lifted = b === drag.ball;
+      sctx.beginPath();
+      sctx.arc(b.x + (lifted ? 6 : 3), b.y + (lifted ? 8 : 5), b.r, 0, Math.PI * 2);
+      sctx.fillStyle = dark ? 'rgba(0,0,0,0.42)' : 'rgba(30,26,20,0.16)';
+      sctx.fill();
+
+      sctx.beginPath();
+      sctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      sctx.fillStyle = cols[b.colorIdx % cols.length];
+      sctx.fill();
+      sctx.lineWidth = 1.4;
+      sctx.strokeStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.36)';
+      sctx.stroke();
+
+      sctx.beginPath();
+      sctx.arc(b.x, b.y, b.r * 0.68, Math.PI * 1.08, Math.PI * 1.48);
+      sctx.lineWidth = 2.2;
+      sctx.lineCap = 'round';
+      sctx.strokeStyle = 'rgba(255,255,255,0.42)';
+      sctx.stroke();
+    }
+
+    if (drag.ball) {
+      const b = drag.ball;
+      const clamp = (v) => Math.max(-params.maxThrow, Math.min(params.maxThrow, v));
+      const tx = b.x + clamp(drag.vx) * 0.14;
+      const ty = b.y + clamp(drag.vy) * 0.14;
+      sctx.save();
+      sctx.strokeStyle = accent;
+      sctx.lineWidth = 2;
+      sctx.setLineDash([5, 5]);
+      sctx.beginPath(); sctx.arc(b.x, b.y, b.r + 5, 0, Math.PI * 2); sctx.stroke();
+      if (Math.hypot(tx - b.x, ty - b.y) > 8) {
+        sctx.beginPath(); sctx.moveTo(b.x, b.y); sctx.lineTo(tx, ty); sctx.stroke();
+        sctx.setLineDash([]);
+        sctx.fillStyle = accent;
+        sctx.beginPath(); sctx.arc(tx, ty, 3.8, 0, Math.PI * 2); sctx.fill();
+      }
+      sctx.restore();
+    }
+    updateMeter();
+  }
+
+  function updateMeter() {
+    const pairs = (params.count * (params.count - 1)) / 2;
+    $('#sim-meter').textContent = t(
+      `${pairs} pairs/frame · overlaps: ${sim.overlaps} (max ${fmtNum(sim.maxOv, 1)} px) · last step: ${fmtNum(sim.stepMs, 3)} ms via performance.now() (device-dependent)`,
+      `${pairs} cặp/khung · chồng lấn: ${sim.overlaps} (sâu nhất ${fmtNum(sim.maxOv, 1)} px) · khung vừa tính: ${fmtNum(sim.stepMs, 3)} ms bằng performance.now() (phụ thuộc máy)`
+    );
+  }
+
+  function setSimRun(on) {
+    if (on && reducedMotion.matches) on = false;
+    simRunning = on;
+    $('#sim-play').innerHTML = simRunning
+      ? '<span data-en>Pause</span><span data-vi>Tạm dừng</span>'
+      : '<span data-en>Run</span><span data-vi>Chạy</span>';
+    if (simRunning) {
+      drag.preview = false;
+      if (drag.ball && drag.pointerId === null) drag.ball = null;
+      simLastTs = 0;
+      simRaf = requestAnimationFrame(simTick);
+    } else if (simRaf) {
+      cancelAnimationFrame(simRaf);
+      simRaf = 0;
+    }
+  }
+
+  function simTick(ts) {
+    if (!simRunning) return;
+    const dt = simLastTs ? Math.min((ts - simLastTs) / 1000, 0.033) : FIXED_DT;
+    simLastTs = ts;
+    stepSim(dt);
+    renderSim();
+    simRaf = requestAnimationFrame(simTick);
+  }
+
+  function resetSim(autoRun) {
+    setSimRun(false);
+    sim.ripples.length = 0;
+    drag.ball = null;
+    drag.pointerId = null;
+    drag.preview = false;
+    sim.marbles = spawnMarbles(sim.w, sim.h, params.count);
+    if (!autoRun) {
+      for (let f = 0; f < PREVIEW_FRAMES; f++) stepSim(FIXED_DT);
+      if (sim.marbles[0]) {
+        drag.ball = sim.marbles[0];
+        drag.preview = true;
+        drag.px = drag.ball.x;
+        drag.py = drag.ball.y;
+        drag.vx = 420;
+        drag.vy = -150;
+      }
+      renderSim();
+    } else {
+      renderSim();
+      setSimRun(true);
+    }
+  }
+
+  function updateCodeAndDiff() {
+    $('#val-wall').textContent = fmtNum(params.wall, 2);
+    $('#val-ball').textContent = fmtNum(params.ball, 2);
+    $('#val-sep').textContent = fmtNum(params.sep, 2);
+    $('#val-drag').textContent = fmtNum(params.drag, 2);
+    $('#val-throw').textContent = fmtInt(params.maxThrow) + ' px/s';
+    $('#val-count').textContent = String(params.count);
+
+    $('#live-code').textContent =
+`const WALL_BOUNCE = ${params.wall.toFixed(2)};
+const BALL_BOUNCE = ${params.ball.toFixed(2)};
+const SEPARATION  = ${params.sep.toFixed(2)};
+const DRAG        = ${params.drag.toFixed(2)};
+const MAX_THROW   = ${params.maxThrow};
+// marble count: ${params.count} (${(params.count * (params.count - 1)) / 2} pairs/frame)`;
+
+    const diffs = [];
+    const check = (k, labelEn, labelVi, d, unit = '') => {
+      const delta = params[k] - MODEL[k];
+      if (Math.abs(delta) < 0.001) return;
+      const sign = delta > 0 ? '+' : '';
+      const val = d === 0 ? fmtInt(delta) : fmtNum(delta, d);
+      diffs.push(t(
+        `${labelEn}: ${sign}${val}${unit} vs model (${d === 0 ? fmtInt(MODEL[k]) : fmtNum(MODEL[k], d)}${unit})`,
+        `${labelVi}: ${sign}${val}${unit} so với mẫu (${d === 0 ? fmtInt(MODEL[k]) : fmtNum(MODEL[k], d)}${unit})`
+      ));
+    };
+    check('wall', 'WALL_BOUNCE', 'WALL_BOUNCE', 2);
+    check('ball', 'BALL_BOUNCE', 'BALL_BOUNCE', 2);
+    check('sep', 'SEPARATION', 'SEPARATION', 2);
+    check('drag', 'DRAG', 'DRAG', 2);
+    check('maxThrow', 'MAX_THROW', 'MAX_THROW', 0, ' px/s');
+    check('count', 'COUNT', 'Số bi', 0);
+
+    const ul = $('#diff-list');
+    ul.innerHTML = '';
+    if (!diffs.length) {
+      const li = document.createElement('li');
+      li.className = 'ok';
+      li.textContent = t('All 6 parameters match the model.', 'Cả 6 thông số đang khớp đúng với mẫu.');
+      ul.appendChild(li);
+    } else {
+      for (const line of diffs) {
+        const li = document.createElement('li');
+        li.textContent = line;
+        ul.appendChild(li);
+      }
+    }
+  }
+
+  function bindSlider(id, key, isInt) {
+    const el = $(id);
+    el.addEventListener('input', () => {
+      params[key] = isInt ? parseInt(el.value, 10) : parseFloat(el.value);
+      updateCodeAndDiff();
+      if (key === 'count' || !simRunning) resetSim(simRunning);
+    });
+  }
+  bindSlider('#sl-wall', 'wall', false);
+  bindSlider('#sl-ball', 'ball', false);
+  bindSlider('#sl-sep', 'sep', false);
+  bindSlider('#sl-drag', 'drag', false);
+  bindSlider('#sl-throw', 'maxThrow', true);
+  bindSlider('#sl-count', 'count', true);
+
+  $('#sim-play').addEventListener('click', () => setSimRun(!simRunning));
+  $('#sim-replay').addEventListener('click', () => resetSim(true));
+  $('#sim-reset').addEventListener('click', () => {
+    Object.assign(params, MODEL);
+    $('#sl-wall').value = MODEL.wall;
+    $('#sl-ball').value = MODEL.ball;
+    $('#sl-sep').value = MODEL.sep;
+    $('#sl-drag').value = MODEL.drag;
+    $('#sl-throw').value = MODEL.maxThrow;
+    $('#sl-count').value = MODEL.count;
+    updateCodeAndDiff();
+    resetSim(false);
+  });
+
+  $('#copy-code').addEventListener('click', async () => {
+    const txt = $('#live-code').textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      $('#copy-note').textContent = t('Copied.', 'Đã chép.');
+    } catch {
+      $('#copy-note').textContent = t('Select and copy manually.', 'Hãy bôi đen và chép tay.');
+    }
+    setTimeout(() => { $('#copy-note').textContent = ''; }, 1800);
+  });
+
+  function simPt(e) {
+    const r = simCanvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  simCanvas.addEventListener('pointerdown', (e) => {
+    const pt = simPt(e);
+    let hit = null;
+    for (let i = sim.marbles.length - 1; i >= 0; i--) {
+      const b = sim.marbles[i];
+      if ((pt.x - b.x) ** 2 + (pt.y - b.y) ** 2 <= b.r * b.r) { hit = b; break; }
+    }
+    if (!hit) return;
+    drag.ball = hit; drag.pointerId = e.pointerId; drag.preview = false;
+    drag.px = pt.x; drag.py = pt.y; drag.vx = 0; drag.vy = 0; drag.lastTime = performance.now();
+    hit.vx = 0; hit.vy = 0;
+    simCanvas.classList.add('is-dragging');
+    try { simCanvas.setPointerCapture(e.pointerId); } catch {}
+    if (!simRunning && !reducedMotion.matches) setSimRun(true);
+    renderSim();
+  });
+  simCanvas.addEventListener('pointermove', (e) => {
+    if (!drag.ball || e.pointerId !== drag.pointerId) return;
+    const pt = simPt(e);
+    const now = performance.now();
+    const dt = Math.max((now - drag.lastTime) / 1000, 0.008);
+    drag.vx = drag.vx * 0.35 + ((pt.x - drag.px) / dt) * 0.65;
+    drag.vy = drag.vy * 0.35 + ((pt.y - drag.py) / dt) * 0.65;
+    drag.px = pt.x; drag.py = pt.y; drag.lastTime = now;
+    drag.ball.x = Math.max(drag.ball.r, Math.min(sim.w - drag.ball.r, pt.x));
+    drag.ball.y = Math.max(drag.ball.r, Math.min(sim.h - drag.ball.r, pt.y));
+    if (!simRunning) renderSim();
+  });
+  const endSimDrag = (e) => {
+    if (!drag.ball || e.pointerId !== drag.pointerId) return;
+    const stale = performance.now() - drag.lastTime > 80;
+    drag.ball.vx = stale ? 0 : Math.max(-params.maxThrow, Math.min(params.maxThrow, drag.vx));
+    drag.ball.vy = stale ? 0 : Math.max(-params.maxThrow, Math.min(params.maxThrow, drag.vy));
+    drag.ball = null; drag.pointerId = null;
+    simCanvas.classList.remove('is-dragging');
+    if (!simRunning) renderSim();
+  };
+  simCanvas.addEventListener('pointerup', endSimDrag);
+  simCanvas.addEventListener('pointercancel', endSimDrag);
+
+  /* ---------- SECTION 2: SPOT THE 7 FLAWS ---------- */
+  const BUGS = {
+    1: {
+      en: ['Undersized touch buttons (24 px tall)', 'Tiny buttons packed 2 px apart are easy to mis-tap on a touch screen right beside a draggable canvas.', 'Give buttons min-height: 44px and at least an 8px gap.'],
+      vi: ['Nút bấm quá nhỏ (cao 24 px) và dính sát', 'Nút nhỏ xíu cách nhau 2 px rất dễ bấm nhầm bằng ngón tay ngay cạnh khay bi cảm ứng.', 'Đặt min-height: 44px và gap tối thiểu 8px cho hàng nút.']
+    },
+    2: {
+      en: ['Heavy black shadow and mismatched corner radii', 'Outer radius 20px, padding 12px, and inner radius 20px bloat the diagonal corner gap, while a harsh black shadow makes the tray look pasted on.', 'Match inner radius to outer minus padding (10px) and replace the heavy shadow with a quiet 1px border.'] ,
+      vi: ['Bóng đen dày và bo góc trong bằng bo góc ngoài', 'Vỏ bo 20px, đệm 12px mà khay trong cũng bo 20px làm khe góc chéo phình to, còn bóng đen dày làm khung nặng nề.', 'Đặt bo góc trong bằng bo ngoài trừ đệm (10px) và thay bóng dày bằng viền mảnh 1px.']
+    },
+    3: {
+      en: ['Stretched canvas turns circles into blurry ovals', 'The canvas backing store stays 420x300 while CSS stretches it wider, distorting circular marbles and breaking circular hit-testing.', 'Resize canvas.width and canvas.height from getBoundingClientRect() times devicePixelRatio.'] ,
+      vi: ['Kéo dãn canvas làm bi tròn méo thành hình bầu dục mờ', 'Khung vẽ giữ cứng 420×300 còn CSS kéo rộng ra, khiến bi méo và phép đo khoảng cách tròn bị lệch.', 'Cập nhật canvas.width và canvas.height theo getBoundingClientRect() nhân devicePixelRatio.']
+    },
+    4: {
+      en: ['Marbles sink into each other (no separation)', 'Skipping positional correction lets two marbles stay overlapped halfway inside each other.', 'Compute overlap = minDist - dist and push each marble back by half along the normal vector.'] ,
+      vi: ['Bi chui sâu vào nhau vì thiếu tách chồng lấn', 'Không đẩy hai hình tròn ra theo trục nối tâm khiến chúng lồng vào nhau giữa khay.', 'Tính overlap = minDist - dist rồi đẩy mỗi viên lùi nửa phần đó theo pháp tuyến.']
+    },
+    5: {
+      en: ['Right wall clips half the marble', 'Checking x > width forgets the marble radius, so the circle passes halfway through the frame before reversing.', 'Clamp to width - b.r and b.r on all four edges.'] ,
+      vi: ['Bi bị cắt mất nửa ở tường phải', 'Kiểm tra x > width mà quên trừ bán kính b.r khiến nửa viên bi lọt ra ngoài thành khay.', 'Giới hạn tâm bi trong khoảng b.r tới width - b.r ở cả bốn cạnh.']
+    },
+    6: {
+      en: ['Restitution above 1 adds energy every bounce', 'Multiplying speed by 1.14 on wall contact makes marbles accelerate wildly instead of settling.', 'Keep WALL_BOUNCE below 1 (such as 0.78) so every bounce loses energy.'] ,
+      vi: ['Hệ số nảy lớn hơn 1 làm bi càng nảy càng nhanh', 'Nhân vận tốc với 1,14 mỗi lần chạm tường khiến bi tăng tốc mất kiểm soát thay vì dịu dần.', 'Giữ hệ số nảy dưới 1 (như 0,78) để mỗi cú va chạm đều mất bớt năng lượng.']
+    },
+    7: {
+      en: ['Low-contrast hint and missing touch-action: none', 'Light grey text fails contrast, and without touch-action: none and grab cursors, dragging on a phone scrolls the whole page.', 'Set touch-action: none and cursor: grab on the canvas, and darken muted text to pass AA.'] ,
+      vi: ['Chữ mờ thiếu tương phản và quên touch-action: none', 'Dòng chữ xám nhạt khó đọc, còn trên điện thoại kéo tay trên khay sẽ cuộn cả trang web thay vì kéo bi.', 'Thêm touch-action: none, cursor: grab cho canvas và tăng độ đậm chữ phụ đạt AA.']
+    }
+  };
+
+  const foundBugs = new Set();
+  const XAU_COLS = ['#c85a3a', '#4c7c6b', '#c98c32', '#2e526b', '#5d646b', '#b84835', '#6e7d47'];
+  let xauMarbles = [];
+  let xauRunning = false;
+  let xauRaf = 0;
+
+  function makeXauMarbles() {
+    return [
+      { x: 66,  y: 66,  r: 22, vx: 95,   vy: 42,  ci: 0 },
+      { x: 186, y: 146, r: 22, vx: 110,  vy: -25, ci: 1 },
+      { x: 204, y: 152, r: 20, vx: -95,  vy: 30,  ci: 2 },
+      { x: 416, y: 168, r: 22, vx: 120,  vy: -20, ci: 3 },
+      { x: 318, y: 66,  r: 19, vx: -290, vy: 135, ci: 5 },
+      { x: 118, y: 228, r: 18, vx: 80,   vy: -90, ci: 4 },
+      { x: 268, y: 232, r: 21, vx: -75,  vy: -65, ci: 6 },
+      { x: 156, y: 74,  r: 16, vx: 65,   vy: 70,  ci: 2 },
+      { x: 342, y: 248, r: 17, vx: -60,  vy: -55, ci: 0 }
+    ];
+  }
+
+  function stepXau() {
+    const dt = 1 / 60;
+    for (const b of xauMarbles) {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.x < 0) { b.x = 0; b.vx = Math.min(3600, Math.abs(b.vx) * 1.14); }
+      else if (b.x > 420) { b.x = 420; b.vx = -Math.min(3600, Math.abs(b.vx) * 1.14); }
+      if (b.y < 0) { b.y = 0; b.vy = Math.min(3600, Math.abs(b.vy) * 1.14); }
+      else if (b.y > 300) { b.y = 300; b.vy = -Math.min(3600, Math.abs(b.vy) * 1.14); }
+    }
+  }
+
+  function drawUglyCanvas() {
+    const c = $('#xau-canvas');
+    const g = c.getContext('2d');
+    g.fillStyle = '#e9e4db';
+    g.fillRect(0, 0, 420, 300);
+    const fast = xauMarbles[4];
+    if (fast) {
+      g.save();
+      g.strokeStyle = 'rgba(184, 72, 53, 0.36)';
+      g.lineWidth = 10;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(fast.x, fast.y);
+      g.lineTo(fast.x - fast.vx * 0.14, fast.y - fast.vy * 0.14);
+      g.stroke();
+      g.restore();
+    }
+    for (const b of xauMarbles) {
+      g.beginPath(); g.arc(b.x, b.y, b.r, 0, Math.PI * 2); g.fillStyle = XAU_COLS[b.ci]; g.fill();
+    }
+  }
+
+  function xauTick() {
+    if (!xauRunning) return;
+    stepXau();
+    drawUglyCanvas();
+    xauRaf = requestAnimationFrame(xauTick);
+  }
+
+  function setXauRun(on) {
+    if (on && reducedMotion.matches) on = false;
+    xauRunning = on;
+    $('#bug-run').innerHTML = xauRunning
+      ? '<span data-en>Stop broken tray</span><span data-vi>Dừng khay xấu</span>'
+      : '<span data-en>Run broken tray</span><span data-vi>Chạy thử khay xấu</span>';
+    if (xauRunning) {
+      xauRaf = requestAnimationFrame(xauTick);
+    } else {
+      if (xauRaf) { cancelAnimationFrame(xauRaf); xauRaf = 0; }
+      xauMarbles = makeXauMarbles();
+      drawUglyCanvas();
+    }
+  }
+
+  $('#bug-run').addEventListener('click', () => setXauRun(!xauRunning));
+
+  function renderBugLog() {
+    $('#bug-score').textContent = `${foundBugs.size}/7`;
+    const ul = $('#bug-log');
+    ul.innerHTML = '';
+    for (const id of [...foundBugs].sort((a, b) => a - b)) {
+      const [name, why, fix] = BUGS[id][window.UX.lang];
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>#${id} · ${name}</strong>${why} ${fix}`;
+      ul.appendChild(li);
+    }
+  }
+
+  $$('[data-xau] [data-loi]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = Number(el.dataset.loi);
+      foundBugs.add(id);
+      el.classList.remove('is-hint');
+      el.classList.add('is-found');
+      renderBugLog();
+    });
+  });
+
+  $('#bug-hint').addEventListener('click', () => {
+    $$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('is-hint'));
+    for (let id = 1; id <= 7; id++) {
+      if (!foundBugs.has(id)) {
+        const el = $(`[data-xau] [data-loi="${id}"]`);
+        if (el) { el.classList.add('is-hint'); el.focus(); }
+        break;
+      }
+    }
+  });
+
+  $('#bug-reset').addEventListener('click', () => {
+    foundBugs.clear();
+    $$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('is-found', 'is-hint'));
+    setXauRun(false);
+    renderBugLog();
+  });
+
+  /* ---------- SECTION 3: SANDBOXED SELF-GRADER ---------- */
+  const gradeFrame = $('#grade-frame');
+  const ovUser = $('#ov-user');
+  const codeIn = $('#code-in');
+  let runToken = '';
+  let gradeTimer = 0;
+
+  function buildHarness(token) {
+    return `\n<script>
+(function(){
+  const TOKEN = ${JSON.stringify(token)};
+  function send(payload){ window.parent.postMessage({ type: 'ttg-grade', token: TOKEN, ...payload }, '*'); }
+  function runTests(){
+    const out = [];
+    try {
+      const canvas = document.getElementById('tray');
+      const tray = window.TRAY;
+      if (!canvas) {
+        send({ error: 'no-canvas', results: [] });
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const cs = getComputedStyle(canvas);
+
+      // 1. Canvas aspect ratio & marble pixels (compared against empty tray)
+      const cssRatio = rect.width / Math.max(1, rect.height);
+      const bufRatio = canvas.width / Math.max(1, canvas.height);
+      const ratioDiff = Math.abs(cssRatio - bufRatio);
+      let drawnPixels = 0;
+      try {
+        const ctx = canvas.getContext('2d');
+        const sw = Math.min(canvas.width, 400), sh = Math.min(canvas.height, 260);
+        const img1 = ctx.getImageData(0, 0, sw, sh).data;
+        if (tray && typeof tray.render === 'function' && Array.isArray(tray.marbles)) {
+          const saved = tray.marbles.slice();
+          tray.marbles.length = 0;
+          tray.render();
+          const img0 = ctx.getImageData(0, 0, sw, sh).data;
+          saved.forEach((m) => tray.marbles.push(m));
+          tray.render();
+          for (let i = 0; i < img1.length; i += 16) {
+            if (Math.abs(img1[i]-img0[i]) + Math.abs(img1[i+1]-img0[i+1]) + Math.abs(img1[i+2]-img0[i+2]) > 25) drawnPixels++;
+          }
+        } else {
+          const r0 = img1[0], g0 = img1[1], b0 = img1[2];
+          for (let i = 0; i < img1.length; i += 16) {
+            if (Math.abs(img1[i]-r0) + Math.abs(img1[i+1]-g0) + Math.abs(img1[i+2]-b0) > 25) drawnPixels++;
+          }
+        }
+      } catch (e) {}
+      out.push({ id: 'canvas', pass: ratioDiff <= 0.08 && drawnPixels >= 40, ratioDiff, drawnPixels });
+
+      // 2. Wall containment & single-frame wall bounce speed loss
+      let outOfBounds = 0, wallSpeedRatio = 0, wallPass = false;
+      if (tray && typeof tray.step === 'function' && Array.isArray(tray.marbles) && tray.marbles.length >= 2) {
+        if (typeof tray.reset === 'function') tray.reset(false);
+        const w = tray.width || rect.width;
+        const h = tray.height || rect.height;
+        const saved = tray.marbles.slice();
+        tray.marbles.length = 0;
+        tray.marbles.push({ x: w - 26, y: h * 0.5, r: 24, vx: 360, vy: 0, colorIdx: 0 });
+        tray.step(1 / 60);
+        const bTest = tray.marbles[0];
+        const bouncedLeft = bTest.vx < 0;
+        wallSpeedRatio = Math.abs(bTest.vx) / 360;
+        if (bTest.x > w - bTest.r + 1.5 || bTest.x < bTest.r - 1.5) outOfBounds++;
+        tray.marbles.length = 0;
+        saved.forEach((m) => tray.marbles.push(m));
+        for (let f = 0; f < 45; f++) tray.step(1 / 60);
+        for (const b of tray.marbles) {
+          if (b.x < b.r - 1.5 || b.x > w - b.r + 1.5 || b.y < b.r - 1.5 || b.y > h - b.r + 1.5) outOfBounds++;
+        }
+        wallPass = outOfBounds === 0 && bouncedLeft && wallSpeedRatio >= 0.40 && wallSpeedRatio <= 0.93;
+      }
+      out.push({ id: 'walls', pass: wallPass, outOfBounds, speedRatio: wallSpeedRatio });
+
+      // 3. Overlap detector (Step 2): findOverlaps() catches overlapping pair and ignores clear pair
+      let ovHit = -1, ovMiss = -1, detectPass = false;
+      if (tray && typeof findOverlaps === 'function' && Array.isArray(tray.marbles) && Array.isArray(tray.overlaps)) {
+        const saved = tray.marbles.slice();
+        tray.marbles.length = 0;
+        tray.marbles.push({ x: 200, y: 180, r: 24, vx: 0, vy: 0, colorIdx: 0 });
+        tray.marbles.push({ x: 234, y: 180, r: 24, vx: 0, vy: 0, colorIdx: 1 });
+        findOverlaps();
+        ovHit = tray.overlaps.length;
+        tray.marbles[1].x = 280;
+        findOverlaps();
+        ovMiss = tray.overlaps.length;
+        tray.marbles.length = 0;
+        saved.forEach((m) => tray.marbles.push(m));
+        findOverlaps();
+        detectPass = ovHit === 1 && ovMiss === 0;
+      }
+      out.push({ id: 'detect', pass: detectPass, ovHit, ovMiss });
+
+      // 4. No sunken marbles on paused tray
+      let maxOvTray = 999, ovPairs = 0;
+      if (tray && typeof tray.reset === 'function' && Array.isArray(tray.marbles)) {
+        tray.reset(false);
+        maxOvTray = 0;
+        for (let i = 0; i < tray.marbles.length; i++) {
+          for (let j = i + 1; j < tray.marbles.length; j++) {
+            const a = tray.marbles[i], b = tray.marbles[j];
+            const d = Math.hypot(b.x - a.x, b.y - a.y);
+            const ov = (a.r + b.r) - d;
+            if (ov > 0.2) { ovPairs++; maxOvTray = Math.max(maxOvTray, ov); }
+          }
+        }
+      }
+      out.push({ id: 'noOverlap', pass: maxOvTray <= 2.0 && tray && tray.marbles.length >= 2, maxOvTray, ovPairs });
+
+      // 5. Positional separation test (deliberate 14px overlap)
+      let sepRemain = 999;
+      if (tray && typeof tray.step === 'function' && Array.isArray(tray.marbles)) {
+        const saved = tray.marbles.slice();
+        tray.marbles.length = 0;
+        tray.marbles.push({ x: 200, y: 180, r: 24, vx: 0, vy: 0, colorIdx: 0 });
+        tray.marbles.push({ x: 234, y: 180, r: 24, vx: 0, vy: 0, colorIdx: 1 });
+        tray.step(1 / 60);
+        tray.step(1 / 60);
+        const d = Math.hypot(tray.marbles[1].x - tray.marbles[0].x, tray.marbles[1].y - tray.marbles[0].y);
+        sepRemain = Math.max(0, 48 - d);
+        tray.marbles.length = 0;
+        saved.forEach((m) => tray.marbles.push(m));
+      }
+      out.push({ id: 'separate', pass: sepRemain <= 2.0, sepRemain });
+
+      // 6. Head-on impulse & energy loss test
+      let vTarget = 0, bounceRatio = 0, bouncePass = false;
+      if (tray && typeof tray.step === 'function' && Array.isArray(tray.marbles)) {
+        const saved = tray.marbles.slice();
+        tray.marbles.length = 0;
+        tray.marbles.push({ x: 200, y: 180, r: 24, vx: 240, vy: 0, colorIdx: 0 });
+        tray.marbles.push({ x: 247, y: 180, r: 24, vx: 0, vy: 0, colorIdx: 1 });
+        const ke0 = 240 * 240;
+        tray.step(1 / 60);
+        const vA = tray.marbles[0].vx;
+        const vB = tray.marbles[1].vx;
+        vTarget = vB;
+        bounceRatio = (vA * vA + vB * vB) / ke0;
+        bouncePass = vB >= 48 && bounceRatio >= 0.35 && bounceRatio <= 0.985;
+        tray.marbles.length = 0;
+        saved.forEach((m) => tray.marbles.push(m));
+      }
+      out.push({ id: 'bounce', pass: bouncePass, vTarget, bounceRatio });
+
+      // 7. Touch-action + drag and throw via PointerEvent
+      const touchNone = cs.touchAction === 'none';
+      let moved = 0, throwSpd = 0, touchPass = false;
+      if (tray && typeof tray.reset === 'function' && tray.marbles.length >= 1) {
+        tray.reset(false);
+        const b = tray.marbles[0];
+        const sx = rect.left + b.x, sy = rect.top + b.y;
+        const x0 = b.x;
+        const dir = b.x < rect.width * 0.5 ? 36 : -36;
+        canvas.dispatchEvent(new PointerEvent('pointerdown', { clientX: sx, clientY: sy, pointerId: 7, bubbles: true }));
+        canvas.dispatchEvent(new PointerEvent('pointermove', { clientX: sx + dir, clientY: sy, pointerId: 7, bubbles: true }));
+        if (typeof tray.step === 'function') tray.step(1 / 60);
+        moved = Math.abs(b.x - x0);
+        canvas.dispatchEvent(new PointerEvent('pointerup', { clientX: sx + dir, clientY: sy, pointerId: 7, bubbles: true }));
+        throwSpd = Math.hypot(b.vx, b.vy);
+        touchPass = touchNone && moved >= 15 && throwSpd >= 50 && throwSpd <= 2600;
+        tray.reset(false);
+      }
+      out.push({ id: 'touch', pass: touchPass, touchNone, moved, throwSpd });
+
+      // 8. 44px button target + performance.now() step time
+      const btns = [...document.querySelectorAll('button')];
+      const minBtnH = btns.length ? Math.min(...btns.map((el) => el.getBoundingClientRect().height)) : 0;
+      let avgMs = 99;
+      if (tray && typeof tray.step === 'function') {
+        const t0 = performance.now();
+        for (let f = 0; f < 60; f++) tray.step(1 / 60);
+        avgMs = (performance.now() - t0) / 60;
+        if (typeof tray.reset === 'function') tray.reset(false);
+      }
+      out.push({ id: 'craft', pass: minBtnH >= 43.5 && avgMs < 8, minBtnH, avgMs });
+
+      send({ results: out });
+    } catch (err) {
+      send({ error: String(err && err.message ? err.message : err), results: out });
+    }
+  }
+  setTimeout(runTests, 120);
+})();
+<\\/script>`;
+  }
+
+  function injectHarness(html, token) {
+    const script = buildHarness(token).replace('<\\/script>', '</' + 'script>');
+    if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, script + '\n</body>');
+    return html + script;
+  }
+
+  function formatCriterion(item) {
+    switch (item.id) {
+      case 'canvas':
+        return {
+          title: t('1. Crisp circular canvas & rendered marbles', '1. Canvas đúng tỉ lệ và đã vẽ bi'),
+          detail: t(
+            `Aspect-ratio error: ${fmtNum(item.ratioDiff, 3)} (need <= 0.080), marble pixels sampled: ${item.drawnPixels} (need >= 40). Fix in resize() and drawMarbles().`,
+            `Độ lệch tỉ lệ rộng/cao: ${fmtNum(item.ratioDiff, 3)} (cần <= 0,080), điểm ảnh bi đo được: ${item.drawnPixels} (cần >= 40). Sửa ở resize() và drawMarbles().`
+          )
+        };
+      case 'walls':
+        return {
+          title: t('2. Wall containment and energy loss', '2. Giữ bi trong 4 tường và mất năng lượng'),
+          detail: t(
+            `Out-of-bounds marbles: ${item.outOfBounds} (need 0), speed kept after 1 wall-hit frame: ${fmtNum(item.speedRatio * 100, 1)}% (need 40–93%). Fix in stepMarbles() and WALL_BOUNCE.`,
+            `Số bi lọt khỏi tường: ${item.outOfBounds} (cần 0), tỉ số tốc độ sau 1 khung chạm tường: ${fmtNum(item.speedRatio * 100, 1)}% (cần 40–93%). Sửa ở stepMarbles() và WALL_BOUNCE.`
+          )
+        };
+      case 'detect':
+        return {
+          title: t('3. Overlap detection finds touching pairs', '3. Phát hiện đúng cặp bi chạm nhau'),
+          detail: t(
+            item.ovHit < 0
+              ? 'findOverlaps() was not found. Implement Step 2 so touching pairs are pushed into tray.overlaps.'
+              : `Overlapping pair hits: ${item.ovHit} (need 1), clear pair hits: ${item.ovMiss} (need 0). Fix in findOverlaps().`,
+            item.ovHit < 0
+              ? 'Chưa tìm thấy hàm findOverlaps(). Hoàn thiện Bước 2 để đưa các cặp chạm vào tray.overlaps.'
+              : `Cặp chồng đếm được: ${item.ovHit} (cần 1), cặp rời đếm được: ${item.ovMiss} (cần 0). Sửa ở findOverlaps().`
+          )
+        };
+      case 'noOverlap':
+        return {
+          title: t('4. No overlapping marbles on the tray', '4. Không để bi chui vào nhau trên khay'),
+          detail: t(
+            `Deepest overlap at frame 44: ${fmtNum(item.maxOvTray, 1)} px across ${item.ovPairs} pairs (need <= 2.0 px). Fix in resolvePairs() and separatePair().`,
+            `Độ chồng sâu nhất ở khung 44: ${fmtNum(item.maxOvTray, 1)} px trên ${item.ovPairs} cặp (cần <= 2,0 px). Sửa ở resolvePairs() và separatePair().`
+          )
+        };
+      case 'separate':
+        return {
+          title: t('5. Positional correction pushes overlaps apart', '5. Tách chồng lấn khi hai bi lún vào nhau'),
+          detail: t(
+            `Remaining overlap after 14 px squeeze test: ${fmtNum(item.sepRemain, 1)} px (need <= 2.0 px). Fix SEPARATION and separatePair().`,
+            `Độ chồng còn lại sau phép ép 14 px: ${fmtNum(item.sepRemain, 1)} px (cần <= 2,0 px). Sửa SEPARATION và separatePair().`
+          )
+        };
+      case 'bounce':
+        return {
+          title: t('6. Circle-to-circle bounce with energy loss', '6. Nảy giữa hai bi có mất năng lượng'),
+          detail: t(
+            `Target launch speed: ${fmtNum(item.vTarget, 1)} px/s (need >= 48), kinetic energy kept: ${fmtNum(item.bounceRatio * 100, 1)}% (need 35–98.5%). Fix bouncePair() and BALL_BOUNCE.`,
+            `Tốc độ bi bị đụng bật đi: ${fmtNum(item.vTarget, 1)} px/s (cần >= 48), động năng còn lại: ${fmtNum(item.bounceRatio * 100, 1)}% (cần 35–98,5%). Sửa bouncePair() và BALL_BOUNCE.`
+          )
+        };
+      case 'touch':
+        return {
+          title: t('7. Touch drag, throw velocity, and touch-action: none', '7. Chạm, kéo, ném và khoá cuộn touch-action: none'),
+          detail: t(
+            `touch-action: ${item.touchNone ? 'none' : 'missing'}, drag distance: ${fmtNum(item.moved, 1)} px (need >= 15), throw speed: ${fmtNum(item.throwSpd, 0)} px/s (need 50–2,600). Fix CSS #tray and attachTouch().`,
+            `touch-action: ${item.touchNone ? 'none' : 'thiếu'}, quãng kéo đo được: ${fmtNum(item.moved, 1)} px (cần >= 15), tốc độ ném: ${fmtNum(item.throwSpd, 0)} px/s (cần 50–2.600). Sửa CSS #tray và attachTouch().`
+          )
+        };
+      default:
+        return {
+          title: t('8. 44 px touch buttons & frame budget', '8. Vùng bấm nút 44 px và tốc độ khung hình'),
+          detail: t(
+            `Smallest button height: ${fmtNum(item.minBtnH, 1)} px (need >= 44), physics step: ${fmtNum(item.avgMs, 3)} ms/frame via performance.now() (need < 8 ms; device-dependent).`,
+            `Chiều cao nút nhỏ nhất: ${fmtNum(item.minBtnH, 1)} px (cần >= 44), thời gian tính: ${fmtNum(item.avgMs, 3)} ms/khung bằng performance.now() (cần < 8 ms; phụ thuộc máy).`
+          )
+        };
+    }
+  }
+
+  let lastResults = null;
+  function renderGradeResults(results, errMsg) {
+    const st = $('#grade-status');
+    const ul = $('#grade-list');
+    ul.innerHTML = '';
+    if (errMsg) {
+      st.innerHTML = `<div class="ket hong">${errMsg}</div>`;
+      $('#grade-summary').textContent = '';
+      return;
+    }
+    st.innerHTML = '';
+    let passed = 0;
+    for (const r of results) {
+      if (r.pass) passed++;
+      const info = formatCriterion(r);
+      const li = document.createElement('li');
+      if (!r.pass) li.className = 'fail';
+      li.innerHTML = `<strong>${r.pass ? '✓' : '✗'} ${info.title}</strong>${info.detail}`;
+      ul.appendChild(li);
+    }
+    $('#grade-summary').textContent = t(`${passed}/${results.length} passed`, `Đạt ${passed}/${results.length} tiêu chí`);
+  }
+
+  function runGrade() {
+    const raw = codeIn.value.trim();
+    if (!raw) {
+      renderGradeResults([], t('Paste your HTML code first.', 'Hãy dán mã HTML của bạn trước.'));
+      return;
+    }
+    clearTimeout(gradeTimer);
+    runToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8);
+    $('#grade-status').innerHTML = `<div class="ket luu-y">${t('Running in isolated sandbox…', 'Đang chạy trong khung cô lập…')}</div>`;
+    $('#grade-list').innerHTML = '';
+    $('#grade-summary').textContent = '';
+
+    gradeFrame.srcdoc = injectHarness(raw, runToken);
+    ovUser.srcdoc = raw;
+
+    gradeTimer = setTimeout(() => {
+      runToken = '';
+      gradeFrame.srcdoc = '';
+      renderGradeResults([], t(
+        'Timed out after 4.5 seconds. Check for an infinite loop or a script error that stops execution.',
+        'Quá giờ sau 4,5 giây. Kiểm tra xem mã có vòng lặp vô hạn hoặc lỗi cú pháp làm dừng kịch bản không.'
+      ));
+    }, 4500);
+  }
+
+  function onMessage(e) {
+    if (e.source !== gradeFrame.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg-grade' || e.data.token !== runToken) return;
+    clearTimeout(gradeTimer);
+    runToken = '';
+    if (e.data.error && (!e.data.results || !e.data.results.length)) {
+      const msg = e.data.error === 'no-canvas'
+        ? t('No <canvas id="tray"> found in your pasted HTML.', 'Không tìm thấy thẻ <canvas id="tray"> trong mã bạn dán.')
+        : t('Script error: ', 'Lỗi kịch bản: ') + e.data.error;
+      lastResults = null;
+      renderGradeResults([], msg);
+      return;
+    }
+    lastResults = e.data.results;
+    renderGradeResults(lastResults, null);
+  }
+  window.addEventListener('message', onMessage);
+
+  $('#btn-grade').addEventListener('click', runGrade);
+
+  async function loadSample(path) {
+    try {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      codeIn.value = await res.text();
+      runGrade();
+    } catch {
+      renderGradeResults([], t(
+        `Could not fetch ${path} directly (for example under file://). Open ${path}, copy its source, and paste it here.`,
+        `Không nạp tự động được ${path} (ví dụ khi mở thẳng qua file://). Hãy mở ${path}, chép mã nguồn rồi dán vào ô trên.`
+      ));
+    }
+  }
+  $('#btn-load-good').addEventListener('click', () => loadSample('ttg-7-5-va-cham/loi-giai.html'));
+  $('#btn-load-bad').addEventListener('click', () => loadSample('ttg-7-5-va-cham/xau.html'));
+
+  $('#ov-range').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#ov-val').textContent = v + '%';
+    ovUser.style.opacity = String(v / 100);
+  });
+
+  /* ---------- LIFECYCLE & LANGUAGE ---------- */
+  function onVisibility() { if (document.hidden) { setSimRun(false); setXauRun(false); } }
+  function onResize() { resizeSim(); resetSim(false); }
+  function onScheme() { renderSim(); }
+
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('resize', onResize);
+  darkScheme.addEventListener('change', onScheme);
+  window.addEventListener('pagehide', (e) => {
+    setSimRun(false);
+    setXauRun(false);
+    if (e.persisted) return; // the Back button may bring this page back as it was
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('resize', onResize);
+    darkScheme.removeEventListener('change', onScheme);
+    window.removeEventListener('message', onMessage);
+  });
+
+  khiDoiTieng(() => {
+    updateCodeAndDiff();
+    updateMeter();
+    renderBugLog();
+    if (lastResults) renderGradeResults(lastResults, null);
+  });
+
+  resizeSim();
+  updateCodeAndDiff();
+  resetSim(false);
+  xauMarbles = makeXauMarbles();
+  drawUglyCanvas();
+  renderBugLog();
+})();
+</script>
+</body>
+</html>

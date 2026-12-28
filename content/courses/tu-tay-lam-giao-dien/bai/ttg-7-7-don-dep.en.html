@@ -1,0 +1,491 @@
+<span class="eyebrow">Chapter 7 · Lesson 7.7</span>
+<h2>Cleaning up when leaving the page</h2>
+<p class="lead">By the end of this lesson, you will have an HTML file you typed yourself running a paper-lantern scene on plain Canvas. It pauses when scrolled off-screen or hidden, cancels its loop, removes listeners, and frees its pixel buffer when you leave.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-7-7-don-dep/mau.html" target="_blank" rel="noopener">the model scene</a>, click <code>Chạy lại</code> (Run), scroll to the bottom, and switch to <code>Lịch xưởng</code> (Schedule). Jot down your guesses to three questions so we can compare at the end:</p>
+<ol>
+  <li>On a sharp 2x display, roughly how many megabytes of pixel memory does this 920 by 340 Canvas hold, and by what factor does it swell uncapped at 3x?</li>
+  <li>If you scroll below the pond for five minutes at 60 fps and forget to pause, how many thousand wasted frames does it paint?</li>
+  <li>At 60 frames per second, how many milliseconds does the browser give each frame, and roughly what percentage of that budget does the model use?</li>
+</ol>
+
+<h3>Taking the model apart</h3>
+<p>The scene splits into four clear layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">The stage</span><span class="lz-t">sky, pond, and lanterns</span><span class="lz-d">This layer wipes the old frame, nudges each lantern with the breeze, and repaints.</span></div>
+  <div class="lz-layer"><span class="lz-k">The clock</span><span class="lz-t">one single frame loop</span><span class="lz-d">This layer holds the cancel key to stop at once and times each draw.</span></div>
+  <div class="lz-layer"><span class="lz-k">Visibility</span><span class="lz-t">rests out of sight</span><span class="lz-d">This layer pauses drawing whenever you scroll past or switch tabs.</span></div>
+  <div class="lz-layer"><span class="lz-k">Cleanup</span><span class="lz-t">frees resources on exit</span><span class="lz-d">This layer detaches listeners, releases pixel memory, and holds a still frame for reduced motion.</span></div>
+</div>
+<p>Open <a href="/tai-lieu/ttg/ttg-7-7-don-dep/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it locally. It uses system fonts, with light and dark styles, random seed, and status helpers wired in.</p>
+
+<h3>Step 1: draw the first lantern frame and particle drift</h3>
+<p>Right now the dark canvas in the starter file is blank. After ten lines of code, forty-eight lanterns stand still, ready to advance each tick and wrap back across the edge with modulo, like figures on a spinning lantern carousel reappearing on the next turn.</p>
+<p>The first lantern starts at x = 120 and y = 200. Each second it moves right by 18 pixels and upward by 12 pixels. With each tick lasting 0.016 seconds, the lantern nudges right and upward by less than half a pixel per frame.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-1.webp" width="1040" height="690" loading="lazy" alt="The dark canvas shows forty-eight warm glowing paper lanterns standing still above the pond with the opening frame status"></p>
+<p><strong>Try it first</strong> for about eight minutes. Call <code>clearRect</code> to wipe the old frame before painting a new one. Inside the loop, combine <code>hat.vx</code> with <code>dt</code> to move each lantern horizontally. Do the same with <code>hat.vy</code> vertically, then call <code>veMotKhung</code> for a still opening frame.</p>
+<pre><code>function veMotKhung(dt) {
+  ctx.___(0, 0, rong, cao);
+  veNenDem();
+  for (const hat of danhSachHat) {
+    hat.x = (hat.x + ___ + rong) % rong;
+    hat.y = (hat.y + ___ + cao) % cao;
+    veMotDen(hat);
+  }
+}
+veMotKhung(___);
+capNhatTrangThai({ nhip: 'khung-dau' });</code></pre>
+<p><strong>You got it when:</strong> the empty dark rectangle fills with forty-eight glowing lanterns standing still and the footer reports the opening frame.</p>
+<details><summary>Hint 1: a question back</summary><p>Why wipe the old frame before painting the background and lanterns? What elapsed time keeps the opening frame at its starting coordinates?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Call the rectangle-clearing method on <code>ctx</code> at the top of the function. Each lantern stores speed on both axes and the function receives elapsed seconds; think how distance relates to those two.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>clearRect</code>, <code>hat.vx * dt</code>, <code>hat.vy * dt</code>, and <code>0</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: draw one frame and wrap every lantern smoothly */
+function veMotKhung(dt) {
+  ctx.clearRect(0, 0, rong, cao);
+  veNenDem();
+  for (const hat of danhSachHat) {
+    hat.x = (hat.x + hat.vx * dt + rong) % rong;
+    hat.y = (hat.y + hat.vy * dt + cao) % cao;
+    veMotDen(hat);
+  }
+}
+veMotKhung(0);
+capNhatTrangThai({ nhip: 'khung-dau' });</code></pre><p>Adding width and height before modulo keeps coordinates positive when a lantern floats past the top edge.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove the frame-clearing line you just filled in along with <code>veNenDem()</code>, then run <code>for (let i = 0; i &lt; 300; i++) veMotKhung(0.016)</code> in the Console. Three hundred ticks smear every lantern into bright streaks because old frames stay behind. Restore both lines afterward.</p>
+
+<h3>Step 2: hold the frame id to avoid double loops and cancel cleanly</h3>
+<p>By the end of this step, clicking <code>Chạy lại</code> (Run) sets the lanterns drifting and clicking <code>Tạm dừng</code> (Pause) stops them at once. Every scheduled animation frame returns a ticket number, like booking a wake-up call at a hotel front desk. Leaving without cancelling leaves the phone ringing; booking another without checking makes two alarms ring together, repainting the same frame twice and doubling CPU work.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-2.webp" width="1040" height="690" loading="lazy" alt="The lanterns sit at sample frame twenty-four with live millisecond draw timing and the first checklist dot lit"></p>
+<p><strong>Try it first</strong> for about eight minutes. Use <code>requestAnimationFrame</code> to schedule the next frame and <code>cancelAnimationFrame</code> to stop a pending one. Inside <code>batDauVongLap</code>, check <code>maKhung</code> to return early when a loop is already active.</p>
+<pre><code>let maKhung = 0;
+let mocTruoc = 0;
+let dangChay = false;
+
+function henKhung() {
+  maKhung = ___(vongVe);
+}
+
+function dungVongLap() {
+  ___(maKhung);
+  maKhung = 0;
+}
+
+function vongVe(thoiDiem) {
+  const dt = mocTruoc ? Math.min((thoiDiem - mocTruoc) / 1000, 0.05) : 0.016;
+  mocTruoc = thoiDiem;
+  const batDauDo = performance.now();
+  veMotKhung(dt);
+  capNhatDoKhung(performance.now() - batDauDo);
+  if (dangChay) henKhung();
+}
+
+function batDauVongLap() {
+  if (___) return;
+  dangChay = true;
+  mocTruoc = 0;
+  henKhung();
+  capNhatTrangThai({ nhip: 'chay', muc1: true });
+}
+
+function khiBamChay() {
+  muonChay = !muonChay;
+  if (muonChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    capNhatTrangThai({ nhip: 'tam-dung', muc1: true });
+  }
+}
+
+tuaKhungMau(24, veMotKhung);
+capNhatTrangThai({ nhip: 'san-sang', muc1: true });
+nutChay.addEventListener('click', khiBamChay);</code></pre>
+<div class="callout"><p><strong>Borrowed for now:</strong> <code>Math.min(..., 0.05)</code> caps the time step after a pause (Lesson 7.1). The <code>performance.now()</code> pair times each frame on your device (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Lesson 5.4</a>).</p></div>
+<p><strong>You got it when:</strong> clicking <code>Chạy lại</code> (Run) starts the drift while the millisecond readout updates live, and clicking <code>Tạm dừng</code> (Pause) stops at once with zero Console errors.</p>
+<details><summary>Hint 1: a question back</summary><p>If you cancel the frame without clearing the id variable, what will the guard think next time? Which of the two frame functions takes <code>vongVe</code>, and which one takes <code>maKhung</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The scheduling call takes the draw callback for the next tick, while the cancel call takes the stored ticket id. Inside the start function, check the stored frame id before scheduling another tick.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three blanks are <code>requestAnimationFrame</code>, <code>cancelAnimationFrame</code>, and <code>maKhung</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: store the frame id so we can cancel and avoid double loops */
+let maKhung = 0;
+let mocTruoc = 0;
+let dangChay = false;
+
+function henKhung() {
+  maKhung = requestAnimationFrame(vongVe);
+}
+
+function dungVongLap() {
+  cancelAnimationFrame(maKhung);
+  maKhung = 0;
+}
+
+function vongVe(thoiDiem) {
+  const dt = mocTruoc ? Math.min((thoiDiem - mocTruoc) / 1000, 0.05) : 0.016; /* cap dt so returning from a pause never teleports lanterns */
+  mocTruoc = thoiDiem;
+  const batDauDo = performance.now();
+  veMotKhung(dt);
+  capNhatDoKhung(performance.now() - batDauDo);
+  if (dangChay) henKhung();
+}
+
+function batDauVongLap() {
+  if (maKhung) return; /* guard prevents two overlapping loops */
+  dangChay = true;
+  mocTruoc = 0;
+  henKhung();
+  capNhatTrangThai({ nhip: 'chay', muc1: true });
+}
+
+function khiBamChay() {
+  muonChay = !muonChay;
+  if (muonChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    capNhatTrangThai({ nhip: 'tam-dung', muc1: true });
+  }
+}
+
+tuaKhungMau(24, veMotKhung);
+capNhatTrangThai({ nhip: 'san-sang', muc1: true });
+nutChay.addEventListener('click', khiBamChay);</code></pre><p>Naming <code>khiBamChay</code> lets Step 4 detach that exact listener on exit.</p></details>
+<p><strong>Now break it on purpose:</strong> comment out the guard line at the top of <code>batDauVongLap</code>, click <code>Chạy lại</code>, and call <code>batDauVongLap()</code> twice in the Console. Speed looks unchanged because callbacks in the same frame share one timestamp (giving <code>dt = 0</code> on extra calls), yet the browser repaints three times per frame. Swap <code>veMotKhung(dt)</code> for <code>veMotKhung(0.016)</code> to see the drift triple immediately. Restore both lines afterward.</p>
+
+<h3>Step 3: pause automatically when the canvas scrolls off-screen</h3>
+<p>While the tab stays open and you scroll down to read the notes below, the loop keeps painting off-screen and draining battery. Wire the pond like a hallway motion-sensor lamp: lit while in view, automatically off when scrolled away. The <code>threshold</code> option sets the visible fraction of the canvas from 0 to 1.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-3.webp" width="1040" height="690" loading="lazy" alt="Two of the four readiness checklist items are active after wiring visibility and viewport observers"></p>
+<p><strong>Try it first</strong> for about eight minutes. Create an <code>IntersectionObserver</code> to watch the canvas and call <code>observe</code> to start tracking it. Inside its callback, read the <code>isIntersecting</code> flag on the first entry and pick a tiny <code>threshold</code>.</p>
+<pre><code>let trongKhungNhin = true;
+const SU_KIEN_TAB = 'visibilitychange';
+
+function dongBoChay() {
+  const nenChay = muonChay && !document.hidden && trongKhungNhin;
+  if (nenChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    if (muonChay) {
+      capNhatTrangThai({ nhip: 'nghi', muc2: true });
+    }
+  }
+}
+
+function khiDoiTab() {
+  dongBoChay();
+}
+
+const theoDoiKhung = new ___(
+  (cacMuc) => {
+    trongKhungNhin = cacMuc[0].___;
+    dongBoChay();
+  },
+  { threshold: ___ }
+);
+
+document.addEventListener(SU_KIEN_TAB, khiDoiTab);
+theoDoiKhung.___(canvas);
+capNhatTrangThai({ muc2: true });</code></pre>
+<div class="callout"><p><strong>Borrowed from Lesson 6.5:</strong> <code>visibilitychange</code> and <code>document.hidden</code> are pre-filled to pause playback when switching tabs.</p></div>
+<p><strong>You got it when:</strong> clicking <code>Chạy lại</code> and slowly scrolling the pond nearly past the top edge turns the footer status dot amber for resting, and scrolling back up resumes drift.</p>
+<details><summary>Hint 1: a question back</summary><p>What happens on a short phone if the threshold equals 1 when an edge clips? Between <code>IntersectionObserver</code> and <code>observe</code>, which one goes after <code>new</code> and which one attaches to the canvas?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Construct the observer with <code>new</code>, read the overlap flag on the first entry in the array, then attach it to <code>canvas</code>. Pick a tiny visible fraction so it does not pause too soon.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>IntersectionObserver</code>, <code>isIntersecting</code>, <code>0.05</code>, and <code>observe</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: pause automatically when tab is hidden or stage scrolls off-screen */
+let trongKhungNhin = true;
+const SU_KIEN_TAB = 'visibilitychange';
+
+function dongBoChay() {
+  const nenChay = muonChay && !document.hidden && trongKhungNhin;
+  if (nenChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    if (muonChay) {
+      capNhatTrangThai({ nhip: 'nghi', muc2: true });
+    }
+  }
+}
+
+function khiDoiTab() {
+  dongBoChay();
+}
+
+const theoDoiKhung = new IntersectionObserver(
+  (cacMuc) => {
+    trongKhungNhin = cacMuc[0].isIntersecting;
+    dongBoChay();
+  },
+  { threshold: 0.05 } /* 5% visibility avoids false pauses on short mobile screens */
+);
+
+document.addEventListener(SU_KIEN_TAB, khiDoiTab);
+theoDoiKhung.observe(canvas);
+capNhatTrangThai({ muc2: true });</code></pre><p>Observing <code>canvas</code> directly keeps the footer status dot in view at the exact moment playback rests.</p></details>
+<p><strong>Now break it on purpose:</strong> change the threshold you just filled in to 1, click <code>Chạy lại</code>, and shorten your window until the bottom edge of the pond clips slightly. The lanterns freeze right in front of you. Restore your earlier threshold afterward.</p>
+
+<h3>Step 4: clean up listeners, observer, and pixel memory on leave</h3>
+<p>Leaving a Canvas scene is like closing a pottery studio at night: turn off the wheel, cancel tomorrow's clay delivery, and wipe the bench clear. We cancel the frame, remove listeners, and disconnect the observer. Next we shrink the Canvas to release its pixel buffer. When the visitor hits Back, the scene rebuilds cleanly. See <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Lesson 15.4</a> or <a href="/courses/react/learn?lessonSlug=rx-4-1-use-effect">Lesson 4.1 on React effects</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-4.webp" width="1040" height="690" loading="lazy" alt="Three of the four checklist items are active after wiring exit cleanup when leaving the scene"></p>
+<p><strong>Try it first</strong> for about eight minutes. In <code>goNghe</code>, use <code>removeEventListener</code> to detach each named handler on exit. In <code>donDep</code>, call <code>disconnect</code> to stop the observer, then shrink the canvas dimensions so the browser releases its backing store.</p>
+<pre><code>const SU_KIEN_ROI = 'pagehide';
+
+function khiDoiCo() {
+  dinhCoCanvas();
+  veMotKhung(0);
+}
+
+function goNghe(dich, ten, ham) {
+  dich.___(ten, ham);
+}
+
+window.addEventListener('resize', khiDoiCo);
+
+function donDep() {
+  if (daDon) return;
+  daDon = true;
+  muonChay = false;
+  dangChay = false;
+  dungVongLap();
+  goNghe(document, SU_KIEN_TAB, khiDoiTab);
+  goNghe(window, 'resize', khiDoiCo);
+  goNghe(window, SU_KIEN_ROI, donDep);
+  goNghe(nutChay, 'click', khiBamChay);
+  theoDoiKhung.___();
+  cacHamDonThem.splice(0).forEach((fn) => fn());
+  canvas.width = canvas.height = ___;
+  danhSachHat.length = 0;
+  capNhatTrangThai({ nhip: 'da-don', muc3: true });
+}
+
+window.addEventListener(SU_KIEN_ROI, donDep);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) khoiPhucCanh();
+});
+ganChuyenTrang(donDep, khoiPhucCanh);
+capNhatTrangThai({ muc3: true });</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.2:</strong> <code>pagehide</code> runs cleanup on exit while <code>pageshow</code> rebuilds the scene on Back navigation; <code>cacHamDonThem</code>, <code>cacHamGanThem</code>, <code>ganChuyenTrang</code>, and <code>khoiPhucCanh</code> are starter-file helpers that group teardown and restore hooks.</p></div>
+<p><strong>You got it when:</strong> clicking <code>Lịch xưởng</code> shows the clean-exit banner and <code>canvas.width</code> in Console drops its old width; returning to <code>Trang trưng bày</code> and clicking <code>Chạy lại</code> restores smooth drift.</p>
+<details><summary>Hint 1: a question back</summary><p>What size makes <code>canvas</code> hold no pixels at all? Why do you still need to shut down the observer after cancelling the loop?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Call the detach method on <code>dich</code> with the event name and handler, call the teardown method on <code>theoDoiKhung</code>, and choose the smallest dimension that holds no pixels.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three blanks are <code>removeEventListener</code>, <code>disconnect</code>, and <code>0</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: clean up frame, listeners, observer, and pixel buffer when leaving */
+const SU_KIEN_ROI = 'pagehide';
+
+function khiDoiCo() {
+  dinhCoCanvas();
+  veMotKhung(0);
+}
+
+function goNghe(dich, ten, ham) {
+  dich.removeEventListener(ten, ham);
+}
+
+window.addEventListener('resize', khiDoiCo);
+
+function donDep() {
+  if (daDon) return;
+  daDon = true;
+  muonChay = false;
+  dangChay = false;
+  dungVongLap();
+  goNghe(document, SU_KIEN_TAB, khiDoiTab);
+  goNghe(window, 'resize', khiDoiCo);
+  goNghe(window, SU_KIEN_ROI, donDep);
+  goNghe(nutChay, 'click', khiBamChay);
+  theoDoiKhung.disconnect();
+  cacHamDonThem.splice(0).forEach((fn) => fn());
+  canvas.width = canvas.height = 0; /* releasing the 2D backing store frees bitmap memory immediately */
+  danhSachHat.length = 0;
+  capNhatTrangThai({ nhip: 'da-don', muc3: true });
+}
+
+window.addEventListener(SU_KIEN_ROI, donDep);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) khoiPhucCanh();
+});
+ganChuyenTrang(donDep, khoiPhucCanh);
+capNhatTrangThai({ muc3: true });</code></pre><p>The <code>daDon</code> flag makes repeated calls safe, and <code>pageshow</code> checks <code>e.persisted</code> to rebuild cleanly from back-forward cache.</p></details>
+<p><strong>Now break it on purpose:</strong> swap <code>khiDoiTab</code> in <code>goNghe(document, SU_KIEN_TAB, khiDoiTab)</code> for <code>() =&gt; dongBoChay()</code>, click <code>Lịch xưởng</code>, and run <code>getEventListeners(document).visibilitychange</code> in Chrome DevTools Console. The old listener stays attached because two arrow functions are distinct objects. Restore <code>khiDoiTab</code> afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: passing an anonymous arrow to <code>addEventListener</code> or <code>removeEventListener</code>.</strong> Adding inline arrows stacks a fresh listener on every visit, while removing with a fresh arrow leaves the old listener behind. Give the handler a name and pass that exact reference in both places.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: hiding a Canvas with <code>display: none</code> without cleanup.</strong> The canvas disappears visually, yet its loop, listeners, and pixel buffer stay alive in RAM. Always run cleanup before hiding.</p></div>
+
+<h3>Step 5: respect reduced motion and finish the pre-ship checklist</h3>
+<p>The last gate honors the visitor's motion setting, like a musician who spots a quiet-zone sign and holds one calm chord instead of walking off stage. The image below shows reduced-motion mode so you can see the locked still frame; normally you see <code>Chạy lại</code> and 4/4 checks. See <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-5.webp" width="1040" height="690" loading="lazy" alt="All four readiness checklist items are lit four out of four with the button locked to a calm still frame under reduced motion"></p>
+<p><strong>Try it first</strong> for about eight minutes. Call <code>matchMedia</code> to query the reduced-motion rule and store the <code>change</code> event to catch live updates. Inside <code>apDungGiamDong</code>, read the <code>matches</code> flag to hold a still frame when active and restore playback when off.</p>
+<pre><code>const truyVanGiamDong = window.___('(___)');
+const SU_KIEN_MEDIA = '___';
+
+function apDungGiamDong() {
+  const giam = truyVanGiamDong.___;
+  nutChay.disabled = giam;
+  if (giam) {
+    muonChay = false;
+    dangChay = false;
+    dungVongLap();
+    veMotKhung(0);
+    capNhatTrangThai({ nhip: 'giam-dong', muc4: true });
+  } else {
+    capNhatTrangThai({ nhip: 'san-sang', muc4: true });
+  }
+}
+
+function ganGiamDong() {
+  truyVanGiamDong.addEventListener(SU_KIEN_MEDIA, apDungGiamDong);
+  cacHamDonThem.push(() => goNghe(truyVanGiamDong, SU_KIEN_MEDIA, apDungGiamDong));
+  apDungGiamDong();
+}
+
+cacHamGanThem.push(ganGiamDong);
+ganGiamDong();</code></pre>
+<p><strong>You got it when:</strong> the checklist shows 4/4, emulating reduced motion in DevTools locks the button as <code>Đang giữ khung tĩnh</code> on a still frame, and turning emulation off restores <code>Chạy lại</code>.</p>
+<details><summary>Hint 1: a question back</summary><p>Which CSS <code>@media</code> feature checks whether the visitor asked for reduced motion? When that setting is active, does <code>matches</code> return true or false?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Call the media-query method on <code>window</code> with the CSS reduced-motion rule, listen for updates on the returned object, then read its match flag to lock or unlock the run button.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>matchMedia</code>, <code>prefers-reduced-motion: reduce</code>, <code>change</code>, and <code>matches</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: respect prefers-reduced-motion and clean up its listener too */
+const truyVanGiamDong = window.matchMedia('(prefers-reduced-motion: reduce)');
+const SU_KIEN_MEDIA = 'change';
+
+function apDungGiamDong() {
+  const giam = truyVanGiamDong.matches;
+  nutChay.disabled = giam;
+  if (giam) {
+    muonChay = false;
+    dangChay = false;
+    dungVongLap();
+    veMotKhung(0);
+    capNhatTrangThai({ nhip: 'giam-dong', muc4: true });
+  } else {
+    capNhatTrangThai({ nhip: 'san-sang', muc4: true });
+  }
+}
+
+function ganGiamDong() {
+  truyVanGiamDong.addEventListener(SU_KIEN_MEDIA, apDungGiamDong);
+  cacHamDonThem.push(() => goNghe(truyVanGiamDong, SU_KIEN_MEDIA, apDungGiamDong));
+  apDungGiamDong();
+}
+
+cacHamGanThem.push(ganGiamDong);
+ganGiamDong();</code></pre><p>Reusing <code>goNghe</code> inside <code>cacHamDonThem</code> guarantees the <code>matchMedia</code> listener detaches on exit.</p></details>
+<p><strong>Now break it on purpose:</strong> swap <code>veMotKhung(0)</code> inside <code>if (giam)</code> for <code>ctx.clearRect(0, 0, rong, cao)</code> and turn on reduced motion. Visitors see an empty black box that looks broken. Restore <code>veMotKhung(0)</code> afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-7-7-don-dep.html?lang=en">Open the interactive Canvas cleanup lab</a></span>
+    <span class="lc-sub">Tweak parameters, toggle cleanup to watch leaks, spot seven bugs, and run the grader.</span>
+  </span>
+</div>
+<p>Check your three opening guesses:</p>
+<ol>
+  <li>A 920 by 340 Canvas at 2x holds 4.77 MB, swelling to 10.74 MB uncapped at 3x (2.25 times larger).</li>
+  <li>Scrolling past the pond for five minutes at 60 fps without pausing wastes 18,000 frames and 864,000 particle updates.</li>
+  <li>At 60 fps, each frame gets at most 16.7 ms; forty-eight lanterns typically take about 0.1 to 0.4 ms, under three percent of that budget.</li>
+</ol>
+<table>
+  <thead><tr><th>Part</th><th>Model value</th><th>Why this choice</th></tr></thead>
+  <tbody>
+    <tr><td>Pixel density cap</td><td><code>Math.min(dpr, 2)</code></td><td>Stays crisp on high-DPI screens while avoiding a 2.25x buffer jump.</td></tr>
+    <tr><td>Inner frame radius</td><td><code>7 px</code>, taking the 20 px outer radius minus 1 px border and 12 px padding</td><td>Matches the diagonal corner gap to the exact 13 px side inset.</td></tr>
+    <tr><td>Off-screen threshold</td><td><code>threshold: 0.05</code></td><td>Pauses only when almost gone, avoiding false freezes on short viewports.</td></tr>
+    <tr><td>Exit buffer reset</td><td><code>width = height = 0</code></td><td>Frees 4.77 MB immediately instead of waiting for automatic garbage collection.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Sample lantern starts at (120, 200) moving right at 18 px/s and upward at 12 px/s:
+Frame 1: x is 120.29 px, y is 199.81 px
+Frame 2: x is 120.58 px, y is 199.62 px
+Frame 3: x is 120.86 px, y is 199.42 px
+Backing buffer for the 920 by 340 stage at 1x density: 1.19 MB
+Backing buffer for 920 by 340 at 2x density (high-DPI screen): 4.77 MB
+Backing buffer for 920 by 340 if uncapped at 3x density: 10.74 MB
+Backing buffer on a 390 px screen (336 by 250 stage) at 2x vs 3x: 1.28 MB vs 2.88 MB
+Backing buffer after resetting width and height to 0: 0 KB
+One forgotten loop after 5 minutes scrolled off-screen (open tab, 60 fps): 18,000 wasted frames and 864,000 particle updates
+Three overlapping loops scrolled off-screen for 5 minutes without cleanup: 54,000 wasted frames and 2,592,000 particle updates
+Light mode primary text contrast: 16.40:1 (passes AAA)
+Light mode muted text contrast: 6.94:1 (passes AA)
+Light mode primary button contrast: 6.20:1 (passes AA)
+Dark mode primary text contrast: 13.67:1 (passes AAA)
+Ugly version status text contrast: 2.14:1 (fails AA)</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-7-7-don-dep/xau.html" target="_blank" rel="noopener">the ugly version of this page</a>, try clicking <code>Chạy lại</code> and <code>Lịch xưởng</code>, and give yourself five minutes to spot seven mistakes before peeking.</p>
+<details><summary>Open after hunting: the seven mistakes</summary>
+<ol>
+  <li>Mistake 1: a 300 by 150 buffer stretched without pixel-density scaling turns round lanterns into blurry ovals.</li>
+  <li>Mistake 2: clicking <code>Chạy lại</code> spawns overlapping <code>requestAnimationFrame</code> loops without cancelling; its fixed step makes lanterns speed up and waste CPU work.</li>
+  <li>Mistake 3: equal 18 px outer and inner radii make the diagonal corner gap bulge, paired with a heavy shadow (the model subtracts 1 px border and 12 px padding for 7 px).</li>
+  <li>Mistake 4: view tabs drop to 26 px tall (below 44 px) with harsh cyan borders clashing with the warm palette.</li>
+  <li>Mistake 5: pale grey status text falls to 2.14:1 contrast, failing AA and hugging the edge.</li>
+  <li>Mistake 6: nested box with a thick left stripe whose frame counter keeps climbing while scrolled off-screen or under reduced motion.</li>
+  <li>Mistake 7: clicking <code>Lịch xưởng</code> only hides the stage with <code>display: none</code> while the buffer stays 300 by 150 and the counter keeps climbing.</li>
+</ol>
+</details>
+
+<h3>Grade yourself and overlay</h3>
+<p>Return to <a href="/tai-lieu/ttg/ttg-7-7-don-dep.html?lang=en">the interactive lab</a>, paste your file into Section 3, test both 1280 px and 390 px grader widths, and slide the overlay over the model. Open <a href="/tai-lieu/ttg/ttg-7-7-don-dep/loi-giai.html" target="_blank" rel="noopener">the reference solution</a> afterward to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, no AI): build your own particle world</strong></p>
+<p>From the file you built, change at least three decisions to match your taste (garden fireflies or evening snow) and re-run the grader. If you change particle count, update <code>SO_HAT</code> (so startup and restore stay in sync) and update <code>aria-label</code> on <code>&lt;canvas&gt;</code>. Keep six <code>id</code> hooks: <code>san-khau</code>, <code>nut-chay</code>, <code>tab-canh</code>, <code>tab-lich</code>, <code>trang-thai-chu</code>, and <code>do-ms</code>. Your custom version passes the grader as long as it stays within these bounds:</p>
+<ul>
+  <li>The canvas paints at least three distinct color tones.</li>
+  <li>Your pixel-density cap stays between 1.5 and 3.</li>
+  <li>Each frame drawn inside <code>requestAnimationFrame</code> finishes under 16.7 ms.</li>
+  <li>Your pause <code>threshold</code> stays between 0 and 0.40.</li>
+  <li>Every button is at least 44 px tall, status text reaches 4.5:1 contrast, and the page never overflows horizontally.</li>
+</ul>
+<p><strong>Done when:</strong> your file passes 8 out of 8 checks in the grader at both 390 px and 1280 px (plus light and dark mode checked in DevTools), with a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you keep and change across palette, particle count, speed, or pause threshold?</li>
+  <li>Why did those choices fit the mood you wanted?</li>
+  <li>What detail did you cut because it felt noisy or slowed down frame time?</li>
+</ol>
+<details><summary>Example three-line journal from a student</summary>
+<ol>
+  <li>I changed <code>SO_HAT</code> to 64 warm-green fireflies with a matching <code>aria-label</code>, slowed horizontal drift to 10 px/s, and set the threshold to 0.10.</li>
+  <li>To my eye, slower drift feels like a quiet garden after rain, and 0.10 still works smoothly on a narrow phone.</li>
+  <li>I cut <code>shadowBlur</code> after <code>performance.now()</code> showed frame time spiking, returning to two translucent circles.</li>
+</ol>
+</details>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When you put a Canvas scene on a multi-route page, how do you stop it from draining battery or leaking memory?"</p>
+<p><strong>30-second spoken answer:</strong> "Hiding a Canvas with CSS does not stop its loop or pixel buffer. I pause playback through an <code>IntersectionObserver</code> at 0.05 and <code>visibilitychange</code>. On leave and <code>pagehide</code>, cleanup cancels the frame, removes named listeners, disconnects the observer, and sets <code>canvas.width = canvas.height = 0</code> to free 4.77 MB immediately."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">cancelAnimationFrame</span><span class="v">Cancels a scheduled animation tick using the exact id returned earlier.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">Event that fires when the visitor switches tabs or minimizes the window.</span></div>
+  <div class="kv"><span class="k">IntersectionObserver</span><span class="v">Browser observer that reports when an element enters or leaves the viewport.</span></div>
+  <div class="kv"><span class="k">backing store</span><span class="v">Raw pixel memory allocated for a Canvas, freed when width and height reset to zero.</span></div>
+  <div class="kv"><span class="k">pagehide</span><span class="v">Event fired when leaving a page so cleanup can run in time.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">System setting asking for less motion, best answered with a calm still frame.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Always store the <code>requestAnimationFrame</code> id, guard against duplicate loops, and stop with <code>cancelAnimationFrame</code>.</li>
+  <li>Combine <code>IntersectionObserver</code> on <code>canvas</code> with <code>document.hidden</code> in one sync function to pause work nobody sees.</li>
+  <li>Run full cleanup on exit: cancel frames, remove named listeners, disconnect observers, zero Canvas dimensions, and respect reduced motion.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Window cancelAnimationFrame()</span><span class="lc-sub">Official documentation on developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Intersection Observer API</span><span class="lc-sub">Official documentation on developer.mozilla.org</span></span>
+</a>

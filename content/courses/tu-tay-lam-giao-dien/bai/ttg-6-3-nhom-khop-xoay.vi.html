@@ -1,0 +1,239 @@
+<span class="eyebrow">Chương 6 · Bài 6.3</span>
+<h2>Nhóm, khớp và tâm xoay</h2>
+<p class="lead">Cuối bài này, bạn sẽ có một tệp HTML tự tay gõ, vẽ bản khung đầu tiên của con robot Kibi đang nghiêng mình vẫy chào. Bạn sẽ biết gom bộ phận thành cây nhóm và đặt tâm xoay ngay tại chốt khớp để cánh tay cử động liền mạch, không bao giờ rời vai.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/mau.html" target="_blank" rel="noopener">bản mẫu Kibi bản khung</a> trong trình duyệt. Chỉ dùng mắt thường, bạn đoán ba câu sau rồi ghi ra giấy để cuối bài mình so:</p>
+<ol>
+  <li>Phần thân trên chỉ hơi nghiêng sang trái: bạn đoán góc nghiêng vào khoảng 5 đến 10 độ, hay 15 đến 20 độ?</li>
+  <li>Từ lúc tay buông thẳng tới dáng vẫy trong bản mẫu, bạn đoán tổng góc xoay cộng dồn của cả chuỗi tay là khoảng bao nhiêu độ?</li>
+  <li>Nếu đặt tâm xoay vai vào giữa cánh tay trên thay vì ở chốt tròn, đầu vai sẽ trượt rời 3 đến 4 đơn vị hay hở rộng hơn bề ngang cánh tay?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Con robot được chia thành ba lớp rõ vai trò:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp nền tĩnh</span><span class="lz-t">Bóng mặt đất và hai chân</span><span class="lz-d">Hai phần này đứng ngoài nhóm thân để chân và bóng đổ luôn bám chặt trên sàn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp gốc động</span><span class="lz-t">Thân, đầu và tay trái nghỉ</span><span class="lz-d">Tất cả nằm chung trong một nhóm thân để cùng nghiêng quanh chốt eo.</span></div>
+  <div class="lz-layer"><span class="lz-k">Chuỗi khớp tay</span><span class="lz-t">Cánh tay trên, cẳng tay và bàn tay</span><span class="lz-d">Ba đoạn cánh tay phải nối tiếp nhau để khi khớp trên xoay thì các phần nối sau đi cùng.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu bat-dau.html</a> về máy và mở bằng trình soạn mã. Bên trong đã có khung thẻ, bảng màu sáng tối, hình SVG đứng thẳng và dòng <code>/* Your code starts here */</code>, còn ba nhóm tay phải đang nằm rời ở cuối.</p>
+
+<h3>Bước 1: đặt tâm xoay ở vai và nâng cánh tay trên</h3>
+<p>Trong tệp bắt đầu, cánh tay phải đang buông thẳng sát hông. Xong bước này, cánh tay trên sẽ nhấc gọn sang phải quanh chốt vai, giống cánh cửa gỗ xoay êm vì bản lề bắt sát mép khung chứ không đóng giữa tấm cửa.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-1.webp" width="840" height="440" loading="lazy" alt="Cánh tay trên đã nhấc lên quanh chốt vai, cẳng tay và bàn tay vẫn ở lại bên dưới"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút ngay dưới dòng <code>/* Your code starts here */</code>. Dòng <code>transform-box</code> mình cho sẵn, nó bảo trình duyệt đo toạ độ theo khung lưới SVG. Bạn điền <code>transform-origin</code> để ghim tâm xoay vào chốt vai, rồi dùng <code>transform</code> với <code>rotate()</code> để nhấc cánh tay ngược chiều kim đồng hồ.</p>
+<pre><code>#shoulder {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<div class="callout"><p><strong>Nhắc lại từ Bài 5.2:</strong> <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat"><code>transform: rotate()</code></a> xoay hình mà không làm trang phải tính lại bố cục.</p></div>
+<p><strong>Đúng rồi khi:</strong> cánh tay trên màu xanh đậm đã nhấc xiên sang phải, chốt vai khít giữa thân và tay, còn cẳng tay và bàn tay tạm bị bỏ lại phía dưới.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Làm sao biết toạ độ chốt vai mà không đoán mò? Bạn nhìn hai thuộc tính tâm hình tròn ngay trong <code>#shoulder</code> xem chúng ghi gì?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lấy hai số của <code>transform-origin</code> từ <code>cx</code> và <code>cy</code> trên vòng tròn chốt trong <code>#shoulder</code>, thêm đơn vị điểm ảnh, rồi xoay ngược chiều kim đồng hồ bằng một góc âm rộng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform-origin: 186px 176px;</code> và <code>transform: rotate(-64deg);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>#shoulder {
+  transform-box: view-box;
+  transform-origin: 186px 176px;
+  transform: rotate(-64deg);
+}</code></pre><p>Giá trị <code>view-box</code> vốn là mặc định của hình SVG nhưng viết rõ để tránh nhầm với <code>fill-box</code>; chốt vai nằm tại <code>(186, 176)</code>, nên khi xoay ngược chiều kim đồng hồ 64 độ, đầu trên cánh tay giữ nguyên vị trí trên chốt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá dòng <code>transform-origin</code> bạn vừa viết. Cánh tay trên biến mất khỏi hình, vì nó quay lên phía trên khung vẽ quanh góc <code>(0, 0)</code> và bị SVG cắt phần ngoài khung. Xem xong bạn trả lại dòng cũ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy hay gặp: tay rời vai vì nhầm tâm xoay SVG với HTML.</strong> Ở HTML, tâm xoay mặc định ở giữa hộp; sang SVG, nó mặc định ở góc <code>(0, 0)</code>. Muốn khớp khít, luôn neo <code>transform-box</code> theo khung lưới SVG cùng đúng toạ độ chốt.</p></div>
+
+<h3>Bước 2: lồng vai, khuỷu và bàn tay thành cây nhóm</h3>
+<p>Ở Bước 1, cẳng tay và bàn tay bị bỏ lại phía dưới vì chưa nằm chung trong thẻ <code>&lt;g&gt;</code>, là thẻ gom nhiều hình thành một khối để cùng xoay. Xong bước này, cả hai sẽ tự động khớp vào đầu khuỷu thành một đường liền mạch, giống chiếc cần cẩu nhiều khúc bắt bu-lông nối tiếp nên nâng khúc gốc là các khúc ngoài đi theo.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-2.webp" width="840" height="440" loading="lazy" alt="Cẳng tay và bàn tay đã nối thẳng theo cánh tay trên thành một đường liền mạch từ vai"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút trong thẻ <code>&lt;svg&gt;</code>. Bạn cắt ba nhóm <code>#shoulder</code>, <code>#elbow</code> và <code>#hand</code> đang nằm rời sau <code>#torso</code>, đặt ngay sau khi <code>#arm-left</code> đóng và trước thẻ <code>&lt;/g&gt;</code> kế tiếp. Sau đó bạn tự quyết định thẻ đóng <code>&lt;/g&gt;</code> ở ba chỗ trống đặt đâu để cha bọc lấy con.</p>
+<pre><code>&lt;g id="shoulder"&gt;
+  &lt;rect x="177" y="167" width="18" height="66" rx="9" class="shell"/&gt;
+  &lt;circle cx="186" cy="176" r="10" class="joint"/&gt;
+  &lt;circle cx="186" cy="176" r="4" class="pin"/&gt;
+___
+
+&lt;g id="elbow"&gt;
+  &lt;rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/&gt;
+  &lt;circle cx="186" cy="224" r="9" class="joint"/&gt;
+  &lt;circle cx="186" cy="224" r="3.5" class="pin"/&gt;
+___
+
+&lt;g id="hand"&gt;
+  &lt;rect x="175" y="258" width="22" height="28" rx="10" class="signal"/&gt;
+  &lt;rect x="193" y="264" width="10" height="16" rx="5" class="signal"/&gt;
+  &lt;circle cx="186" cy="266" r="7" class="joint"/&gt;
+  &lt;circle cx="186" cy="266" r="2.8" class="pin"/&gt;
+___</code></pre>
+<p><strong>Đúng rồi khi:</strong> cẳng tay xanh nhạt và bàn tay cam không còn lơ lửng phía dưới mà duỗi thẳng nối tiếp cánh tay trên, các chốt nằm gọn đúng tim ống tay.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn nâng vai lên, đoạn tay nào gắn trực tiếp vào vai, và bộ phận nào nối ở đầu dưới cẳng tay?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhóm nào phải đi theo khi phần trên xoay thì nằm bên trong nhóm đó, nên thẻ đóng <code>&lt;/g&gt;</code> của cha viết sau khi con đóng. Cả cánh tay phải đi theo thân, nên hãy đặt trọn khối trong <code>#torso</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bỏ thẻ <code>&lt;/g&gt;</code> ngay sau hình của <code>#shoulder</code> và <code>#elbow</code> để lồng <code>#elbow</code> vào <code>#shoulder</code>, <code>#hand</code> vào <code>#elbow</code>, rồi đặt ba thẻ <code>&lt;/g&gt;</code> ở cuối, ngay sau khi <code>#arm-left</code> đóng.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>&lt;g id="shoulder"&gt;
+  &lt;rect x="177" y="167" width="18" height="66" rx="9" class="shell"/&gt;
+  &lt;circle cx="186" cy="176" r="10" class="joint"/&gt;
+  &lt;circle cx="186" cy="176" r="4" class="pin"/&gt;
+  &lt;g id="elbow"&gt;
+    &lt;rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/&gt;
+    &lt;circle cx="186" cy="224" r="9" class="joint"/&gt;
+    &lt;circle cx="186" cy="224" r="3.5" class="pin"/&gt;
+    &lt;g id="hand"&gt;
+      &lt;rect x="175" y="258" width="22" height="28" rx="10" class="signal"/&gt;
+      &lt;rect x="193" y="264" width="10" height="16" rx="5" class="signal"/&gt;
+      &lt;circle cx="186" cy="266" r="7" class="joint"/&gt;
+      &lt;circle cx="186" cy="266" r="2.8" class="pin"/&gt;
+    &lt;/g&gt;
+  &lt;/g&gt;
+&lt;/g&gt;</code></pre><p>Khi lồng thành cây <code>#torso &gt; #shoulder &gt; #elbow &gt; #hand</code>, phép xoay ở vai tự động kéo toàn bộ các nhóm con đi theo.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> kéo riêng <code>&lt;g id="hand"&gt;</code> ra ngoài <code>#shoulder</code> (đặt ngay sau thẻ đóng của <code>#shoulder</code>). Bàn tay cam lập tức rơi tụt xuống gần hông trong khi cẳng tay vẫn nâng lên. Xem xong bạn đưa lại <code>#hand</code> vào trong <code>#elbow</code>.</p>
+
+<h3>Bước 3: gập khuỷu tay để giơ cẳng tay lên</h3>
+<p>Xong bước này, cẳng tay sẽ gập ngược lên ngang mặt và kéo theo bàn tay. Giống như đi lại trong toa tàu đang chạy, bạn đo bước từ cửa toa mình chứ không đo từ nhà ga, vì hệ toạ độ của <code>#elbow</code> đã xoay sẵn theo <code>#shoulder</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-3.webp" width="840" height="440" loading="lazy" alt="Cẳng tay đã gập hướng lên trên tại chốt khuỷu, nâng bàn tay màu cam lên ngang mặt robot"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút với quy tắc cho <code>#elbow</code>. Mình giữ sẵn <code>transform-box</code> như Bước 1. Bạn đặt <code>transform-origin</code> ở chốt khuỷu rồi xoay <code>transform</code> ngược chiều kim đồng hồ.</p>
+<pre><code>#elbow {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cẳng tay gập lên tạo góc nhọn rõ rệt, bàn tay cam lên gần ngang mặt robot, còn chốt khuỷu tròn trịa ngay giữa chỗ gập.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì <code>#elbow</code> dùng hệ toạ độ dáng nghỉ bên trong vai, bạn cần đọc <code>cx</code> và <code>cy</code> của vòng tròn chốt nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lấy cặp số <code>transform-origin</code> từ chốt tròn trong <code>#elbow</code>, rồi xoay ngược chiều kim đồng hồ một góc âm lớn hơn góc vai một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform-origin: 186px 224px;</code> và <code>transform: rotate(-76deg);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>#elbow {
+  transform-box: view-box;
+  transform-origin: 186px 224px;
+  transform: rotate(-76deg);
+}</code></pre><p>Trong hệ trục của vai, chốt khuỷu vẫn ở đúng <code>(186, 224)</code> nên cẳng tay gập khít tại chỗ và kéo luôn bàn tay lên theo.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transform-origin</code> của <code>#elbow</code> thành <code>229px 197px</code>, đúng chỗ bạn đang thấy chốt khuỷu trên màn hình lúc này. Cẳng tay vẫn bật khỏi khuỷu chừng 63 đơn vị, vì <code>#elbow</code> đo theo hệ của vai chứ không theo màn hình. Xong thì trả lại giá trị cũ.</p>
+
+<h3>Bước 4: xoay cổ tay cho bàn tay dựng gần thẳng</h3>
+<p>Xong bước này, riêng bàn tay màu cam sẽ khẽ xoay vào trong để đứng gần thẳng, giống lúc bạn cầm cán cờ vẫy mà chỉ cần lắc nhẹ cổ tay là lá cờ đứng thẳng.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-4.webp" width="840" height="440" loading="lazy" alt="Bàn tay màu cam đã xoay nhẹ tại cổ tay để đứng gần thẳng lên trên, ngón cái hướng về phía đầu"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút với quy tắc cho <code>#hand</code>. Mình giữ sẵn <code>transform-box</code> như trước. Bạn ghim <code>transform-origin</code> vào chốt cổ tay rồi xoay <code>transform</code> ngược chiều kim đồng hồ một góc nhỏ.</p>
+<pre><code>#hand {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bàn tay cam bẻ nhẹ vào trong đứng gần thẳng đứng với ngón cái quay về phía mặt Kibi, còn chốt cổ tay vẫn dính khít đầu cẳng tay.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn bàn tay chỉ xoay quanh cổ tay mà không rời cẳng tay, bạn đọc toạ độ tâm từ vòng tròn nào trong <code>#hand</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lấy <code>cx</code> và <code>cy</code> từ chốt tròn trong <code>#hand</code> cho <code>transform-origin</code>, rồi xoay thêm một góc âm nhỏ vừa đủ để bàn tay đứng gần thẳng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform-origin: 186px 266px;</code> và <code>transform: rotate(-22deg);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>#hand {
+  transform-box: view-box;
+  transform-origin: 186px 266px;
+  transform: rotate(-22deg);
+}</code></pre><p>Góc nhỏ 22 độ ở cổ tay bù độ xiên của cẳng tay để lòng bàn tay mở thẳng tự nhiên trong khi chốt cổ tay đứng yên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transform-origin</code> của <code>#hand</code> thành <code>186px 286px</code> với góc <code>-44deg</code>. Cả bàn tay lẫn chốt cổ tay sẽ lệch khỏi đầu cẳng tay chừng 15 đơn vị vì hai hình tròn chốt nằm ngay trong <code>#hand</code>. Xem xong bạn trả lại giá trị cũ.</p>
+
+<h3>Bước 5: nghiêng thân từ eo để cả người cùng vẫy</h3>
+<p>Xong bước cuối này, cả phần thân trên sẽ hơi nghiêng sang trái quanh chốt eo, giống chiếc đèn bàn có chân đế nặng nên cần đèn nghiêng mượt còn chân đế vẫn đứng im.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-5.webp" width="840" height="440" loading="lazy" alt="Toàn bộ thân trên, đầu và cánh tay vẫy nghiêng nhẹ sang trái quanh chốt eo, hai chân đứng vững"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút với quy tắc cho <code>#torso</code>. Mình giữ sẵn <code>transform-box</code> như trước. Bạn đặt <code>transform-origin</code> vào chốt eo rồi xoay <code>transform</code> ngược chiều kim đồng hồ một góc thật nhẹ.</p>
+<pre><code>#torso {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> đầu, ăng-ten, thân và cả hai tay cùng nghiêng nhẹ sang trái, chốt eo dính khít trên hông, còn hai bàn chân và bóng đất không hề nhúc nhích.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Giữa đáy thân và hai chân có nhóm <code>#waist-pin</code>: toạ độ vòng tròn bên trong nó cho bạn biết điểm nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lấy <code>cx</code> và <code>cy</code> từ <code>#waist-pin</code> cho <code>transform-origin</code>, rồi chọn một góc âm thật nhỏ để dáng nghiêng tự nhiên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform-origin: 136px 248px;</code> và <code>transform: rotate(-7deg);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>#torso {
+  transform-box: view-box;
+  transform-origin: 136px 248px;
+  transform: rotate(-7deg);
+}</code></pre><p>Xoay gốc cây <code>#torso</code> quanh chốt eo <code>(136, 248)</code> kéo đầu, ngực và cả ba khớp tay phải nghiêng cùng một nhịp trong khi hai chân vẫn bám sàn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transform-origin</code> của <code>#torso</code> thành <code>136px 200px</code> với góc <code>-16deg</code>. Đáy thân sẽ trượt khỏi hai chân. Xong thì trả lại giá trị cũ.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy hay gặp: nhét nhầm phần bám đất vào nhóm động.</strong> Nếu bọc bóng mặt đất hoặc hai chân vào trong <code>#torso</code>, mỗi lần thân nghiêng là bóng đổ cũng nhấc khỏi sàn.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 6.3 để kéo thử từng khớp và dời tâm xoay</a></span>
+    <span class="lc-sub">Thử tắt lồng cây, dời tâm vai và xem trực tiếp độ hở khớp tính theo thời gian thực</span>
+  </span>
+</div>
+<p>Đáp án ba câu đoán đầu bài: thân trên chỉ nghiêng <strong>-7 độ</strong>, còn tổng góc tích luỹ ở bàn tay là <strong>-169 độ</strong>. Khi đặt tâm vai vào giữa cánh tay, đầu vai trượt rời rộng hơn cả bề ngang 18 đơn vị của ống tay (mở mục gập bên dưới để xem độ hở chính xác).</p>
+<table>
+  <thead>
+    <tr><th>Bộ phận</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Thân (<code>#torso</code>)</td><td>Tâm <code>136px 248px</code>, góc <code>-7deg</code></td><td>Đặt ngay chốt eo để chân đứng yên; góc nhỏ tạo dáng lấy đà dịu mắt.</td></tr>
+    <tr><td>Vai (<code>#shoulder</code>)</td><td>Tâm <code>186px 176px</code>, góc <code>-64deg</code></td><td>Trùng chốt vai nên độ hở bằng 0; mở cánh tay ra ngoài rộng rãi.</td></tr>
+    <tr><td>Khuỷu (<code>#elbow</code>)</td><td>Tâm <code>186px 224px</code>, góc <code>-76deg</code></td><td>Dùng toạ độ dáng nghỉ trong trục vai; nâng tay ngang mặt không chạm đầu.</td></tr>
+    <tr><td>Cổ tay (<code>#hand</code>)</td><td>Tâm <code>186px 266px</code>, góc <code>-22deg</code></td><td>Đưa tổng góc lên -169 độ để bàn tay dựng gần thẳng rất thân thiện.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Độ hở ở chốt vai sau khi xoay: 0,00 đơn vị, chốt nằm tại (176,85; 170,44).
+Độ hở ở chốt khuỷu sau khi xoay: 0,00 đơn vị, chốt nằm tại (222,24; 186,07).
+Chốt cổ tay nằm tại (245,11; 150,85), đầu bàn tay lên tới (248,93; 131,21).
+Tổng góc tích luỹ ở bàn tay: -169 độ (chỉ nghiêng 11 độ so với phương thẳng đứng).
+Nếu quên đặt tâm xoay vai (mặc định góc trên trái): chốt vai bật xa 271,39 đơn vị.
+Nếu đặt tâm xoay vai ở giữa cánh tay trên (186; 200): chốt vai trượt khỏi hốc 25,44 đơn vị.
+Nếu đặt tâm xoay khuỷu theo toạ độ màn hình ở Bước 3 (229; 197): cẳng tay bật khỏi khuỷu 62,52 đơn vị.
+Tương phản chữ tiêu đề nền sáng: 15,91 lần; chữ phụ nền sáng: 6,67 lần.
+Tương phản chữ tiêu đề nền tối: 14,31 lần; chữ phụ nền tối: 7,19 lần.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/xau.html" target="_blank" rel="noopener">phiên bản xấu xau.html</a> (hoặc bấm trực tiếp vào mục Tìm 7 lỗi trên trang mô phỏng) và tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi ở bản xấu</summary>
+<ol>
+  <li>Lỗi 1 trên <code>#shoulder</code>: tâm xoay đặt ở giữa cánh tay trên làm đầu vai trượt rời khỏi thân.</li>
+  <li>Lỗi 2 trên <code>#elbow</code>: cẳng tay nằm ngoài <code>#shoulder</code> nên bị bỏ lại phía dưới.</li>
+  <li>Lỗi 3 trên <code>#hand</code>: bàn tay vừa rời khỏi <code>#elbow</code> vừa xoay quanh đầu ngón tay nên kéo cả chốt cổ tay lệch khỏi đầu cẳng tay.</li>
+  <li>Lỗi 4 trên <code>#head</code>: đầu đặt ngoài <code>#torso</code> nên thân nghiêng còn đầu đứng thẳng làm gãy cổ.</li>
+  <li>Lỗi 5 trên <code>#torso</code>: tâm xoay ở giữa ngực làm đáy thân trượt lệch khỏi hai chân.</li>
+  <li>Lỗi 6 trên <code>#ground-shadow</code>: bóng đất đặt trong <code>#torso</code> nên bị nhấc nghiêng khỏi mặt sàn.</li>
+  <li>Lỗi 7 trên <code>.info</code>: chữ bó sát dòng và đoạn, còn màu chữ xám nhạt thiếu tương phản AA.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay.html?lang=vi" target="_blank" rel="noopener">mục Tự chấm trên trang mô phỏng</a>, dán tệp của bạn để đo 7 tiêu chí và chồng lên mẫu bằng thanh độ trong suốt. Sửa xong hết bạn mới mở <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/loi-giai.html" target="_blank" rel="noopener">loi-giai.html</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Tự biến tấu dáng chào (30 đến 45 phút, không dùng AI)</strong></p>
+  <p>Từ bản vừa dựng, bạn đổi ít nhất ba quyết định theo gu riêng. Giữ nguyên các <code>id</code> gồm <code>#torso</code>, <code>#shoulder</code>, <code>#elbow</code>, <code>#hand</code>, <code>#legs</code> và <code>#ground-shadow</code>, đặt tâm xoay đúng chốt để độ hở không quá 3 đơn vị. Góc vai cho phép từ <code>-105deg</code> tới <code>-20deg</code> và khuỷu từ <code>-110deg</code> tới <code>-20deg</code>. Riêng cổ tay và thân đều được âm hoặc dương, với độ lớn cổ tay từ <code>8deg</code> tới <code>45deg</code> và thân từ <code>3deg</code> tới <code>18deg</code>. Ví dụ thân <code>-10deg</code>, vai <code>-96deg</code>, khuỷu <code>-48deg</code> và tay <code>-12deg</code> vẫn đạt đủ; bạn tự do đổi màu sáng tối (tương phản từ 4,5 lần) và lời chào.</p>
+  <p><strong>Đạt khi:</strong> trang đẹp ở 390px và 1280px trên hai nền, máy chấm đạt 7 trên 7, và bạn ghi đủ 3 dòng <strong>nhật ký thiết kế</strong>:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> nêu ba thay đổi cụ thể của bạn.</li>
+    <li><strong>Vì sao:</strong> giải thích cảm giác bạn muốn tạo ra.</li>
+    <li><strong>Bỏ gì:</strong> ghi một phương án bạn đã thử rồi bỏ.</li>
+  </ol>
+  <p>Ví dụ ba dòng: (1) Mình chọn dáng giơ tay cao như gợi ý trên, đổi vỏ sang xanh lam trầm và viết lại lời chào ngắn hơn. (2) Theo mắt mình, dáng vẫy cao đi với màu trầm tạo cảm giác vui mà gọn. (3) Mình thử nghiêng thân 18 độ nhưng nhìn hơi chới với nên hạ xuống 10 độ.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao xoay cánh tay SVG hay làm tay rời vai, và bạn tổ chức mã thế nào?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Tay rời vai vì tâm xoay mặc định của SVG nằm ở góc trên trái chứ không ở khớp, còn nhóm rời thì xoay cha con không đi theo. Mình lồng cây từ thân tới vai, khuỷu, tay, đặt <code>transform-box: view-box</code> và ghim <code>transform-origin</code> đúng chốt khớp. Đánh đổi là phải giữ chân và bóng đất ngoài nhóm thân. Đo bằng ma trận SVG, mọi chốt đều hở 0 đơn vị."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Arms detach because SVG pivots default to the top-left corner and flat groups ignore parent rotation. I nest torso, shoulder, elbow and hand, set <code>transform-box: view-box</code> and pin each <code>transform-origin</code> to its joint. The trade-off is keeping grounded parts outside the torso. Measured with the SVG matrix, every joint stays at zero gap."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">group (<code>&lt;g&gt;</code>)</span><span class="v">thẻ nhóm SVG: gom nhiều hình để cùng di chuyển hoặc xoay.</span></div>
+  <div class="kv"><span class="k">rig tree</span><span class="v">cây khớp cha con: cấu trúc lồng nhóm giúp con tự đi theo cha.</span></div>
+  <div class="kv"><span class="k">pivot (<code>transform-origin</code>)</span><span class="v">tâm xoay: điểm đứng yên làm bản lề khi phần tử xoay quanh nó.</span></div>
+  <div class="kv"><span class="k"><code>transform-box: view-box</code></span><span class="v">hệ chiếu khung nhìn: neo toạ độ tâm xoay theo đúng lưới SVG.</span></div>
+  <div class="kv"><span class="k">local space</span><span class="v">hệ toạ độ cục bộ: mặt phẳng riêng của nhóm con tự xoay theo cha.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lồng phần động thành cây <code>&lt;g&gt;</code> (<code>#torso</code> bọc <code>#shoulder</code> bọc <code>#elbow</code> bọc <code>#hand</code>) để xoay cha là con đi theo.</li>
+  <li>Ghép <code>transform-box: view-box</code> với <code>transform-origin</code> ngay tại chốt khớp thay vì góc mặc định hay giữa hình.</li>
+  <li>Giữ chân và bóng đổ ngoài nhóm thân để chuẩn bị cho Kibi ở Bài 6.4 và tay mềm ở Bài 6.6.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/transform-box" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: transform-box (developer.mozilla.org)</span><span class="lc-sub">Giải thích view-box và fill-box khi biến đổi phần tử SVG</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/SVG2/coords.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C SVG 2: Coordinate Systems (w3.org)</span><span class="lc-sub">Đặc tả chính thức về hệ toạ độ lồng nhau trong nhóm SVG</span></span>
+</a>

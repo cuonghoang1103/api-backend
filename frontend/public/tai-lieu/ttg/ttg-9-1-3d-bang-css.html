@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.1 — 3D chỉ bằng CSS — Trang mô phỏng</title>
+<meta name="tieu-de-en" content="9.1 — 3D with CSS alone — Interactive Lab">
+<meta name="tieu-de-vi" content="9.1 — 3D chỉ bằng CSS — Trang mô phỏng">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .hang-link{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4);font-size:var(--c1)}
+  .hang-link a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1px solid var(--ke);border-radius:8px;color:var(--nhan);text-decoration:none;background:var(--mat)}
+  .hang-link a:hover{border-color:var(--nhan)}
+  .san-3d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5);padding:var(--s5) var(--s3);background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);justify-items:center;align-items:center;margin:0 0 var(--s4)}
+  .cot-vat{display:grid;justify-items:center;gap:var(--s3)}
+  .nhan-vat{font-size:var(--c1);color:var(--phu);margin:0}
+  .mp-scene{width:236px;height:300px;display:grid;place-items:center;perspective:900px}
+  .mp-tilt{width:236px;height:300px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 160ms ease-out}
+  .mp-flip{position:relative;width:236px;height:300px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .mp-flip.lat{transform:rotateY(180deg)}
+  .mp-face{position:absolute;inset:0;border-radius:14px;border:1px solid var(--ke);padding:18px;display:flex;flex-direction:column;background:var(--mat);backface-visibility:hidden;box-shadow:0 10px 22px rgba(0,0,0,.09)}
+  .mp-back{background:var(--nhan-nen);transform:rotateY(180deg)}
+  .mp-face h4{margin:8px 0 4px;font-size:18px;line-height:1.25}
+  .mp-face p{margin:0;font-size:13px;color:var(--phu)}
+  .mp-face .chan{margin-top:auto;padding-top:10px;border-top:1px solid var(--ke);display:flex;justify-content:space-between;font-size:12px;color:var(--phu)}
+  .mp-bang{margin:10px 0;display:grid;gap:8px;font-size:13px}
+  .mp-bang div{display:flex;justify-content:space-between;padding-bottom:6px;border-bottom:1px solid var(--ke)}
+  .mp-cube{position:relative;width:140px;height:140px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-26deg);transition:transform .2s ease-out}
+  .mp-mat{position:absolute;inset:0;border:1px solid var(--ke);padding:12px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--chu)}
+  .mp-truoc{background:var(--mat);transform:translateZ(var(--half,70px))}
+  .mp-sau{background:var(--ma);transform:rotateY(180deg) translateZ(var(--half,70px))}
+  .mp-phai{background:var(--nhan-nen);transform:rotateY(90deg) translateZ(var(--half,70px))}
+  .mp-trai{background:var(--ma);transform:rotateY(-90deg) translateZ(var(--half,70px))}
+  .mp-tren{background:var(--nen);align-items:center;justify-content:center;transform:rotateX(90deg) translateZ(var(--half,70px))}
+  .mp-duoi{background:var(--ke);align-items:center;justify-content:center;transform:rotateX(-90deg) translateZ(var(--half,70px))}
+  .luoi-keo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--s3) var(--s4);margin:0 0 var(--s4)}
+  .luoi-keo label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+  .hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+  .lech-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2);font-size:var(--c1)}
+  .lech-list li{padding:var(--s2) var(--s3);border-radius:8px;background:var(--ma)}
+  .lech-list li.khac{background:var(--vang-nen);color:var(--chu)}
+  .khung-ma{position:relative}
+  .khung-ma pre{margin:0;font-size:13px;line-height:1.5}
+  .ma-dau{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+  /* Bản xấu bọc trong [data-xau] */
+  [data-xau]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5);padding:var(--s5) var(--s3);background:#eef0ea;color:#1b2420;border:1px solid var(--ke);border-radius:var(--bo);justify-items:center;align-items:start;margin:0 0 var(--s4)}
+  [data-xau] .x-col{display:grid;justify-items:center;gap:12px}
+  [data-xau] .x-scene{width:236px;height:290px;display:grid;place-items:center;perspective:210px}
+  [data-xau] .x-tilt{width:236px;height:290px;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(24deg);cursor:pointer}
+  [data-xau] .x-card{position:relative;width:236px;height:290px;transform-style:preserve-3d}
+  [data-xau] .x-front,[data-xau] .x-back{position:absolute;inset:0;border-radius:14px;border:1px solid #c6c6bc;padding:6px;display:flex;flex-direction:column;box-shadow:0 22px 40px rgba(0,0,0,.42);backface-visibility:visible}
+  [data-xau] .x-front{background:#fff;color:#1b2420;cursor:pointer}
+  [data-xau] .x-back{background:rgba(232,240,229,.58);color:#1b2420;transform:rotateY(180deg);cursor:pointer}
+  [data-xau] .x-front h4,[data-xau] .x-back h4{margin:4px 0;font-size:17px}
+  [data-xau] .x-front p,[data-xau] .x-back p{margin:0;font-size:12.5px;color:#444}
+  [data-xau] .x-cube-scene{width:236px;height:290px;display:grid;place-items:center;perspective:210px;cursor:pointer}
+  [data-xau] .x-cube{position:relative;width:136px;height:136px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-26deg);cursor:pointer}
+  [data-xau] .x-mat{position:absolute;inset:0;border:1px solid #a6a698;padding:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;background:#dcd8c8;color:#1b2420}
+  [data-xau] .x-m1{transform:translateZ(88px)}
+  [data-xau] .x-m2{transform:rotateY(180deg) translateZ(88px)}
+  [data-xau] .x-m3{background:#2bd97c;color:#fff6a8;border-color:#18b863;transform:rotateY(90deg) translateZ(88px);cursor:pointer}
+  [data-xau] .x-m4{transform:rotateY(-90deg) translateZ(88px)}
+  [data-xau] .x-m5{align-items:center;justify-content:center;transform:rotateX(90deg) translateZ(88px)}
+  [data-xau] .x-m6{align-items:center;justify-content:center;transform:rotateX(-90deg) translateZ(88px)}
+  [data-xau] .x-controls{display:flex;gap:4px;cursor:pointer;padding:4px}
+  [data-xau] .x-mini-btn{height:26px;min-height:26px;padding:0 8px;border-radius:4px;border:1px solid #bdbdb2;background:#fff;color:#333;font-size:12px;pointer-events:none}
+  [data-xau] [data-loi].da-tim{outline:3px solid var(--nhan);outline-offset:3px}
+  [data-xau] [data-loi].goi-y{outline:3px dashed var(--canh);outline-offset:4px}
+  .tim-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)}
+  .tim-list li{padding:var(--s3);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+  textarea#ma-nop{width:100%;min-height:200px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical;margin:0 0 var(--s3)}
+  .cham-ds{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
+  .cham-ds li{padding:var(--s3);border-radius:8px;font-size:var(--c1)}
+  .cham-ds li.ok{background:var(--nhan-nen)}
+  .cham-ds li.no{background:var(--canh-nen)}
+  .chong-khung{position:relative;width:100%;height:520px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--nen)}
+  .chong-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+  #khung-do{position:fixed;left:-9999px;top:0;width:960px;height:680px;border:0;visibility:hidden}
+  button[aria-pressed="true"] code { background: transparent; color: inherit; }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-9-1-3d-bang-css"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>9.1 — 3D with CSS alone</span><span data-vi>9.1 — 3D chỉ bằng CSS</span></h1>
+<p class="phu"><span data-en>Drag the controls to watch perspective, card flip, cube depth, and pointer tilt respond right away. Then spot seven real flaws and grade your own file.</span><span data-vi>Kéo các thanh trượt để thấy phối cảnh, thẻ lật, hộp sáu mặt và góc nghiêng đổi ngay trước mắt. Sau đó tìm bảy lỗi thật và tự chấm tệp của bạn.</span></p>
+
+<div class="hang-link">
+  <a href="ttg-9-1-3d-bang-css/mau.html" target="_blank" rel="noopener"><span data-en>Model page</span><span data-vi>Xem trang mẫu</span></a>
+  <a href="ttg-9-1-3d-bang-css/bat-dau.html" target="_blank" rel="noopener"><span data-en>Starter file</span><span data-vi>Tệp bắt đầu</span></a>
+  <a href="ttg-9-1-3d-bang-css/xau.html" target="_blank" rel="noopener"><span data-en>Ugly version</span><span data-vi>Phiên bản xấu</span></a>
+  <a href="ttg-9-1-3d-bang-css/loi-giai.html" target="_blank" rel="noopener"><span data-en>Solution file</span><span data-vi>Lời giải mẫu</span></a>
+</div>
+
+<section class="san" aria-labelledby="t-keo">
+  <h2 id="t-keo"><span data-en>1. Explore live</span><span data-vi>1. Kéo thử</span></h2>
+  <p class="phu"><span data-en>Move your pointer across the tasting card to feel the current tilt limit, or drag any slider below.</span><span data-vi>Rê con trỏ trên thẻ nếm thử để cảm nhận giới hạn nghiêng hiện tại, hoặc kéo bất kỳ thanh nào bên dưới.</span></p>
+
+  <div class="san-3d">
+    <div class="cot-vat">
+      <p class="nhan-vat"><span data-en>Two-sided card (hover to tilt)</span><span data-vi>Thẻ hai mặt (rê chuột để nghiêng)</span></p>
+      <div class="mp-scene" id="mp-card-scene">
+        <div class="mp-tilt" id="mp-card-tilt">
+          <div class="mp-flip" id="mp-card-flip">
+            <div class="mp-face" id="mp-face-front">
+              <p>Cầu Đất · 1.450 m</p>
+              <svg width="88" height="60" viewBox="0 0 120 84" fill="none" style="margin:12px auto" aria-hidden="true">
+                <path d="M16 68c18-12 34-18 52-18 14 0 26 4 36 12" stroke="var(--vang)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M58 54C42 46 34 31 38 14c17 4 29 16 32 34" stroke="var(--nhan)" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M58 54C71 45 82 34 86 20c-13 2-24 10-29 22" stroke="var(--nhan)" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <h4>Ô Long Mây Sớm</h4>
+              <p><span data-en>Soft jasmine aroma, crisp golden tea.</span><span data-vi>Hương hoa nhài nhẹ, nước vàng trong.</span></p>
+              <div class="chan"><span>80 g</span><span>Vụ xuân</span></div>
+            </div>
+            <div class="mp-face mp-back" id="mp-face-back">
+              <h4><span data-en>Brewing guide</span><span data-vi>Cách pha chuẩn</span></h4>
+              <div class="mp-bang">
+                <div><span><span data-en>Water</span><span data-vi>Nước</span></span><strong>88 °C</strong></div>
+                <div><span><span data-en>Leaf</span><span data-vi>Lượng trà</span></span><strong>5 g</strong></div>
+                <div><span><span data-en>Steep</span><span data-vi>Hãm đầu</span></span><strong>2m 30s</strong></div>
+              </div>
+              <p><span data-en>Warm the pot first to open the leaves.</span><span data-vi>Tráng ấm trước khi thả trà để đánh thức hương.</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cot-vat">
+      <p class="nhan-vat"><span data-en>Six-faced box (140 px preview edge)</span><span data-vi>Khối hộp sáu mặt (cạnh xem thử 140 px)</span></p>
+      <div class="mp-scene" id="mp-cube-scene">
+        <div class="mp-cube" id="mp-cube">
+          <div class="mp-mat mp-truoc"><span>Đồi Sương</span><strong>Ô Long Mây Sớm</strong><span>80 g</span></div>
+          <div class="mp-mat mp-sau"><span>Bảo quản</span><span>Kín gió, tránh nắng</span></div>
+          <div class="mp-mat mp-phai"><span>Vùng trồng</span><strong>Cầu Đất</strong><span>1.450 m</span></div>
+          <div class="mp-mat mp-trai"><span>Hương vị</span><strong>Hoa nhài</strong><span>Hậu ngọt</span></div>
+          <div class="mp-mat mp-tren"><strong>Vụ Xuân</strong></div>
+          <div class="mp-mat mp-duoi"><span>Lô 04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="luoi-keo">
+    <label>
+      <span><code>perspective</code>: <strong class="so" id="v-persp">900 px</strong></span>
+      <input id="r-persp" type="range" min="200" max="1600" step="20" value="900">
+    </label>
+    <label>
+      <span><code>rotateX</code>: <strong class="so" id="v-rx">-18°</strong></span>
+      <input id="r-rx" type="range" min="-60" max="60" step="1" value="-18">
+    </label>
+    <label>
+      <span><code>rotateY</code>: <strong class="so" id="v-ry">-26°</strong></span>
+      <input id="r-ry" type="range" min="-180" max="180" step="2" value="-26">
+    </label>
+    <label>
+      <span><code>--half</code> <span data-en>(model 80 px)</span><span data-vi>(mẫu 80 px)</span>: <strong class="so" id="v-half">80 px</strong></span>
+      <input id="r-half" type="range" min="40" max="120" step="2" value="80">
+    </label>
+    <label>
+      <span><code>MAX_TILT</code>: <strong class="so" id="v-tilt">10°</strong></span>
+      <input id="r-tilt" type="range" min="0" max="36" step="1" value="10">
+    </label>
+  </div>
+
+  <div class="hang-nut">
+    <button id="b-flip" type="button" aria-pressed="false"><span data-en>Flip card</span><span data-vi>Lật thẻ</span></button>
+    <button id="b-preserve" type="button" aria-pressed="true"><code>transform-style: preserve-3d</code></button>
+    <button id="b-backface" type="button" aria-pressed="true"><code>backface-visibility: hidden</code></button>
+    <button id="b-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+  </div>
+
+  <div class="hai">
+    <div class="khung-ma">
+      <div class="ma-dau">
+        <strong><span data-en>Live CSS &amp; tilt limit</span><span data-vi>CSS &amp; giới hạn nghiêng đang chạy</span></strong>
+        <button id="b-copy" type="button"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+      </div>
+      <pre><code id="ma-song"></code></pre>
+    </div>
+    <div>
+      <p><strong><span data-en>Difference from model</span><span data-vi>Độ lệch so với mẫu</span></strong></p>
+      <ul class="lech-list" id="lech-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t-loi">
+  <h2 id="t-loi"><span data-en>2. Spot the 7 flaws</span><span data-vi>2. Tìm 7 lỗi</span></h2>
+  <p class="phu"><span data-en>Click (or press Enter on) the seven places that look wrong in this version.</span><span data-vi>Bấm (hoặc chọn bằng phím rồi nhấn Enter) vào bảy chỗ thấy sai trên bản xấu bên dưới.</span></p>
+
+  <div class="hang-nut">
+    <span class="ket" id="dem-loi" style="margin:0;display:inline-flex;align-items:center">0 / 7</span>
+    <button id="b-goi-y" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button id="b-tim-lai" type="button"><span data-en>Reset</span><span data-vi>Tìm lại</span></button>
+  </div>
+
+  <div data-xau id="khu-xau">
+    <div class="x-col">
+      <div class="x-scene">
+        <div class="x-tilt" data-loi="6" tabindex="0" role="button">
+          <div class="x-card">
+            <div class="x-front" data-loi="3" tabindex="0" role="button">
+              <p>Cầu Đất · 1.450 m</p>
+              <h4>Ô Long Mây Sớm</h4>
+              <p>Hương hoa nhài nhẹ, nước vàng trong, hậu ngọt thanh.</p>
+              <p style="margin-top:auto">Vụ xuân · 80 g</p>
+            </div>
+            <div class="x-back" data-loi="2" tabindex="0" role="button">
+              <h4>Cách pha chuẩn</h4>
+              <p>Nước 88 °C · 5 g · 2 phút 30 giây</p>
+              <p>Tráng ấm bằng nước nóng trước khi thả trà.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="x-controls" data-loi="7" tabindex="0" role="button">
+        <span class="x-mini-btn">Lật xem cách pha</span>
+        <span class="x-mini-btn">Góc 3/4</span>
+      </div>
+    </div>
+
+    <div class="x-col">
+      <div class="x-cube-scene" data-loi="1" tabindex="0" role="button">
+        <div class="x-cube" data-loi="4" tabindex="0" role="button">
+          <div class="x-mat x-m1"><span>Đồi Sương</span><strong>Ô Long Mây Sớm</strong></div>
+          <div class="x-mat x-m2"><span>Bảo quản</span></div>
+          <div class="x-mat x-m3" data-loi="5" tabindex="0" role="button"><span>Vùng trồng</span><strong>Cầu Đất</strong><span>1.450 m</span></div>
+          <div class="x-mat x-m4"><span>Hoa nhài</span></div>
+          <div class="x-mat x-m5"><span>Vụ Xuân</span></div>
+          <div class="x-mat x-m6"><span>Lô 04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loi-hien-tai" class="ket" hidden></div>
+  <ul class="tim-list" id="ds-tim"></ul>
+</section>
+
+<section class="san" aria-labelledby="t-cham">
+  <h2 id="t-cham"><span data-en>3. Self-check &amp; overlay</span><span data-vi>3. Tự chấm &amp; chồng hình</span></h2>
+  <p class="phu"><span data-en>Paste your complete HTML file below. The grader runs it in a sandboxed iframe, measures real 3D transforms and pointer tilt, and overlays your result on the model.</span><span data-vi>Dán toàn bộ tệp HTML của bạn vào ô bên dưới. Máy chấm chạy tệp trong khung tách biệt, đo thật các phép biến đổi 3D và góc nghiêng con trỏ, rồi chồng bản của bạn lên mẫu.</span></p>
+
+  <label for="ma-nop" class="phu"><span data-en>Your HTML file</span><span data-vi>Mã HTML của bạn</span></label>
+  <textarea id="ma-nop" spellcheck="false"></textarea>
+
+  <div class="hang-nut">
+    <button id="b-cham" class="chinh" type="button"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button id="b-dan-mau" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="b-dan-xau" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    <button id="b-xoa" type="button"><span data-en>Clear</span><span data-vi>Xoá</span></button>
+  </div>
+
+  <div id="ket-qua-tong" class="ket" hidden></div>
+  <ul class="cham-ds" id="cham-ds"></ul>
+
+  <h3><span data-en>Overlay against the model</span><span data-vi>Chồng hình lên mẫu</span></h3>
+  <div class="dieu-khien">
+    <label>
+      <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <strong class="so" id="v-mo">50%</strong></span>
+      <input id="r-mo" type="range" min="0" max="100" step="5" value="50">
+    </label>
+  </div>
+  <div class="chong-khung">
+    <iframe id="khung-mau" title="Trang mẫu" src="ttg-9-1-3d-bang-css/mau.html"></iframe>
+    <iframe id="khung-chong" title="Bản của bạn" sandbox="allow-scripts" style="opacity:0.5"></iframe>
+  </div>
+</section>
+
+<iframe id="khung-do" title="Khung đo tự động" sandbox="allow-scripts"></iframe>
+</main>
+
+<script>
+(() => {
+  const { t, khiDoiTieng, $ } = window.UX;
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => Math.round(n).toLocaleString(window.UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  /* ===== 1. Explore live ===== */
+  const MODEL = { persp: 900, rx: -18, ry: -26, half: 80, tilt: 10, preserve: true, backface: true };
+  const st = { ...MODEL, flipped: false };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const rPersp = $('#r-persp'), rRx = $('#r-rx'), rRy = $('#r-ry'), rHalf = $('#r-half'), rTilt = $('#r-tilt');
+  const bFlip = $('#b-flip'), bPreserve = $('#b-preserve'), bBackface = $('#b-backface'), bReset = $('#b-reset'), bCopy = $('#b-copy');
+  const cardScene = $('#mp-card-scene'), cardTilt = $('#mp-card-tilt'), cardFlip = $('#mp-card-flip');
+  const faceFront = $('#mp-face-front'), faceBack = $('#mp-face-back');
+  const cubeScene = $('#mp-cube-scene'), cubeEl = $('#mp-cube');
+
+  function veKeo() {
+    $('#v-persp').textContent = `${fmtInt(st.persp)} px`;
+    $('#v-rx').textContent = `${st.rx}°`;
+    $('#v-ry').textContent = `${st.ry}°`;
+    $('#v-half').textContent = `${st.half} px`;
+    $('#v-tilt').textContent = `${st.tilt}°`;
+
+    cardScene.style.perspective = `${st.persp}px`;
+    cubeScene.style.perspective = `${st.persp}px`;
+    const ts = st.preserve ? 'preserve-3d' : 'flat';
+    cardTilt.style.transformStyle = ts;
+    cardFlip.style.transformStyle = ts;
+    cubeEl.style.transformStyle = ts;
+    const bf = st.backface ? 'hidden' : 'visible';
+    faceFront.style.backfaceVisibility = bf;
+    faceBack.style.backfaceVisibility = bf;
+    cardFlip.classList.toggle('lat', st.flipped);
+
+    const previewHalf = (st.half / 80) * 70;
+    cubeEl.style.setProperty('--half', `${previewHalf.toFixed(1)}px`);
+    cubeEl.style.transform = `rotateX(${st.rx}deg) rotateY(${st.ry}deg)`;
+
+    bFlip.setAttribute('aria-pressed', String(st.flipped));
+    bPreserve.setAttribute('aria-pressed', String(st.preserve));
+    bPreserve.innerHTML = `<code>transform-style: ${ts}</code>`;
+    bBackface.setAttribute('aria-pressed', String(st.backface));
+    bBackface.innerHTML = `<code>backface-visibility: ${bf}</code>`;
+
+    $('#ma-song').textContent = [
+      `.scene { perspective: ${st.persp}px; }`,
+      `.tilt-wrap, .flip-card, .cube { transform-style: ${ts}; }`,
+      `.card-face { backface-visibility: ${bf}; }`,
+      `.scene-cube { --half: ${st.half}px; }`,
+      `.cube { transform: rotateX(${st.rx}deg) rotateY(${st.ry}deg); }`,
+      `const MAX_TILT = ${st.tilt};`
+    ].join('\n');
+
+    const rows = [
+      { k: 'perspective', v: st.persp, m: MODEL.persp, u: ' px' },
+      { k: 'rotateX', v: st.rx, m: MODEL.rx, u: '°' },
+      { k: 'rotateY', v: st.ry, m: MODEL.ry, u: '°' },
+      { k: '--half', v: st.half, m: MODEL.half, u: ' px' },
+      { k: 'MAX_TILT', v: st.tilt, m: MODEL.tilt, u: '°' },
+      { k: 'transform-style', v: ts, m: 'preserve-3d', bool: true },
+      { k: 'backface-visibility', v: bf, m: 'hidden', bool: true }
+    ];
+    $('#lech-list').innerHTML = rows.map((row) => {
+      if (row.bool) {
+        const same = row.v === row.m;
+        const msg = same
+          ? t(`${row.k}: matches model (${row.m})`, `${row.k}: đúng mẫu (${row.m})`)
+          : t(`${row.k}: ${row.v} (model uses ${row.m})`, `${row.k}: đang là ${row.v} (mẫu dùng ${row.m})`);
+        return `<li class="${same ? '' : 'khac'}">${msg}</li>`;
+      }
+      const d = row.v - row.m;
+      const sign = d > 0 ? '+' : '';
+      const msg = d === 0
+        ? t(`${row.k}: matches model (${row.m}${row.u})`, `${row.k}: đúng mẫu (${row.m}${row.u})`)
+        : t(`${row.k}: ${sign}${d}${row.u} from model (${row.m}${row.u})`, `${row.k}: lệch ${sign}${d}${row.u} so với mẫu (${row.m}${row.u})`);
+      return `<li class="${d === 0 ? '' : 'khac'}">${msg}</li>`;
+    }).join('');
+  }
+
+  [rPersp, rRx, rRy, rHalf, rTilt].forEach((inp) => inp.addEventListener('input', () => {
+    st.persp = Number(rPersp.value);
+    st.rx = Number(rRx.value);
+    st.ry = Number(rRy.value);
+    st.half = Number(rHalf.value);
+    st.tilt = Number(rTilt.value);
+    veKeo();
+  }));
+
+  bFlip.addEventListener('click', () => { st.flipped = !st.flipped; veKeo(); });
+  bPreserve.addEventListener('click', () => { st.preserve = !st.preserve; veKeo(); });
+  bBackface.addEventListener('click', () => { st.backface = !st.backface; veKeo(); });
+  bReset.addEventListener('click', () => {
+    Object.assign(st, MODEL, { flipped: false });
+    rPersp.value = st.persp; rRx.value = st.rx; rRy.value = st.ry; rHalf.value = st.half; rTilt.value = st.tilt;
+    cardTilt.style.setProperty('--rx', '0deg');
+    cardTilt.style.setProperty('--ry', '0deg');
+    veKeo();
+  });
+
+  bCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#ma-song').textContent);
+      bCopy.textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { bCopy.textContent = t('Copy CSS', 'Chép CSS'); }, 1200);
+    } catch {}
+  });
+
+  cardScene.addEventListener('pointermove', (e) => {
+    if (reduced.matches || e.pointerType === 'touch') return;
+    const rect = cardScene.getBoundingClientRect();
+    const px = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+    const py = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+    cardTilt.style.setProperty('--rx', `${(-py * st.tilt).toFixed(2)}deg`);
+    cardTilt.style.setProperty('--ry', `${(px * st.tilt).toFixed(2)}deg`);
+  });
+  cardScene.addEventListener('pointerleave', () => {
+    cardTilt.style.setProperty('--rx', '0deg');
+    cardTilt.style.setProperty('--ry', '0deg');
+  });
+
+  /* ===== 2. Spot the 7 flaws ===== */
+  const LOI = {
+    1: {
+      ten: ['Perspective too close (220 px)', 'Phối cảnh quá gần (220 px)'],
+      sao: ['The eye sits almost on the surface, stretching near corners like a peephole.', 'Mắt đứng quá sát vật, kéo giãn các góc gần như nhìn qua mắt mèo.'],
+      sua: ['Set perspective between 700 px and 1,100 px (model uses 900 px).', 'Đặt perspective khoảng 700 đến 1.100 px (mẫu dùng 900 px).']
+    },
+    2: {
+      ten: ['Backface left visible', 'Không ẩn mặt sau thẻ'],
+      sao: ['Without backface-visibility: hidden, the rotated back face bleeds mirrored text across the front.', 'Thiếu backface-visibility: hidden khiến mặt sau đã xoay vẫn lộ chữ ngược đè lên mặt trước.'],
+      sua: ['Add backface-visibility: hidden to .card-face.', 'Thêm backface-visibility: hidden vào .card-face.']
+    },
+    3: {
+      ten: ['Cramped padding and muddy shadow', 'Chữ sát mép và bóng quá dày'],
+      sao: ['A 6 px padding presses text against the border while a dark 44 px blur muddies the card.', 'Đệm 6 px ép chữ sát viền, còn bóng đen dày làm thẻ trông nặng và bẩn.'],
+      sua: ['Use 24 px padding and a soft, low-alpha shadow.', 'Tăng đệm lên 24 px và hạ độ đậm bóng đổ.']
+    },
+    4: {
+      ten: ['Wrong half-edge depth on the cube', 'Đẩy mặt hộp sai nửa cạnh'],
+      sao: ['Pushing faces out by 104 px on a 160 px box leaves wide gaps along every seam.', 'Hộp rộng 160 px nhưng đẩy ra 104 px nên sáu mặt tách rời, hở đường nối.'],
+      sua: ['Set --half to exactly half the cube edge (80 px for a 160 px box).', 'Đặt --half bằng đúng một nửa cạnh hộp (80 px cho hộp 160 px).']
+    },
+    5: {
+      ten: ['Clashing color and failing contrast', 'Màu chọi và tương phản thấp'],
+      sao: ['Pale yellow on neon green hits 1.68:1 contrast (far below AA) and breaks the box shading.', 'Chữ vàng nhạt trên nền xanh gắt chỉ đạt 1,68 lần (không đạt AA) và phá hướng sáng của hộp.'],
+      sua: ['Keep all six faces in quiet tonal steps of one paper palette with AA text.', 'Giữ sáu mặt cùng một họ màu dịu theo hướng sáng, chữ đạt chuẩn AA.']
+    },
+    6: {
+      ten: ['Uncapped pointer tilt', 'Góc nghiêng quá lớn, không giới hạn'],
+      sao: ['Tilting past 25° squashes lines and makes the card tiring to read.', 'Nghiêng quá 25 độ làm chữ méo ngang và gây mỏi mắt khi rê chuột.'],
+      sua: ['Clamp tilt around 8°–12° (model caps at 10°) and return to 0° on pointerleave.', 'Giới hạn góc nghiêng trong khoảng 8 đến 12 độ (mẫu chặn ở 10 độ) và trả về 0 khi rời chuột.']
+    },
+    7: {
+      ten: ['Undersized buttons without focus cue', 'Nút quá nhỏ và mất vòng chọn phím'],
+      sao: ['28 px buttons miss touch targets and outline: none hides keyboard focus.', 'Nút cao 28 px khó bấm trên điện thoại, còn outline: none làm người dùng bàn phím lạc chỗ.'],
+      sua: ['Keep buttons at least 44 px tall with a clear :focus-visible outline and aria-pressed style.', 'Giữ nút cao tối thiểu 44 px, có :focus-visible rõ và đổi màu khi đang chọn.']
+    }
+  };
+
+  const daTim = new Set();
+  const khuXau = $('#khu-xau');
+  const loiHienTai = $('#loi-hien-tai');
+
+  function veTim() {
+    $('#dem-loi').textContent = `${daTim.size} / 7`;
+    $('#ds-tim').innerHTML = [...daTim].sort((a, b) => a - b).map((id) => {
+      const x = LOI[id];
+      return `<li><strong>#${id} · ${t(x.ten[0], x.ten[1])}</strong> — ${t(x.sao[0], x.sao[1])} <em>${t('Fix:', 'Sửa:')}</em> ${t(x.sua[0], x.sua[1])}</li>`;
+    }).join('');
+  }
+
+  function chonLoi(el) {
+    const id = Number(el.dataset.loi);
+    if (!LOI[id]) return;
+    khuXau.querySelectorAll('.goi-y').forEach((n) => n.classList.remove('goi-y'));
+    el.classList.add('da-tim');
+    daTim.add(id);
+    const x = LOI[id];
+    loiHienTai.hidden = false;
+    loiHienTai.innerHTML = `<strong>#${id} · ${t(x.ten[0], x.ten[1])}</strong><br>${t(x.sao[0], x.sao[1])}<br><strong>${t('Fix:', 'Cách sửa:')}</strong> ${t(x.sua[0], x.sua[1])}`;
+    veTim();
+  }
+
+  khuXau.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-loi]');
+    if (target) chonLoi(target);
+  });
+  khuXau.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const target = e.target.closest('[data-loi]');
+    if (target) { e.preventDefault(); chonLoi(target); }
+  });
+
+  $('#b-goi-y').addEventListener('click', () => {
+    khuXau.querySelectorAll('.goi-y').forEach((n) => n.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!daTim.has(i)) {
+        const el = khuXau.querySelector(`[data-loi="${i}"]`);
+        if (el) { el.classList.add('goi-y'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        break;
+      }
+    }
+  });
+
+  $('#b-tim-lai').addEventListener('click', () => {
+    daTim.clear();
+    khuXau.querySelectorAll('[data-loi]').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    loiHienTai.hidden = true;
+    veTim();
+  });
+
+  /* ===== 3. Self-check grader (sandbox="allow-scripts" + postMessage) ===== */
+  const maNop = $('#ma-nop');
+  const khungDo = $('#khung-do');
+  const khungChong = $('#khung-chong');
+  const rMo = $('#r-mo');
+  let hanDo = null;
+  let kqCuoi = null;
+
+  const PROBE = `<script>(function(){
+    function angleFromVarOrMatrix(el, prop, axis){
+      var raw = el.style.getPropertyValue(prop);
+      if (raw) { var n = parseFloat(raw); if (!isNaN(n)) return n; }
+      var tr = getComputedStyle(el).transform;
+      if (!tr || tr === 'none') return 0;
+      try {
+        var m = new DOMMatrix(tr);
+        return axis === 'x' ? Math.asin(Math.max(-1, Math.min(1, m.m23))) * 180 / Math.PI
+                            : Math.asin(Math.max(-1, Math.min(1, m.m31))) * 180 / Math.PI;
+      } catch (e) { return 0; }
+    }
+    setTimeout(function(){
+      try {
+        var scene = document.querySelector('.scene');
+        var cardScene = document.querySelector('#card-scene') || scene;
+        var cardTilt = document.querySelector('#card-tilt') || document.querySelector('.tilt-wrap');
+        var flipCard = document.querySelector('#flip-card') || document.querySelector('.flip-card');
+        var flipBtn = document.querySelector('#flip-btn');
+        var cardFace = document.querySelector('.card-face');
+        var cardBack = document.querySelector('.card-back');
+        var cube = document.querySelector('.cube');
+        var faces = Array.prototype.slice.call(document.querySelectorAll('.cube .face'));
+        var btns = Array.prototype.slice.call(document.querySelectorAll('.controls button'));
+
+        var perspStr = scene ? getComputedStyle(scene).perspective : 'none';
+        var persp = perspStr && perspStr !== 'none' ? parseFloat(perspStr) : 0;
+
+        var tsCard = flipCard ? getComputedStyle(flipCard).transformStyle : 'flat';
+        var tsCube = cube ? getComputedStyle(cube).transformStyle : 'flat';
+
+        var bfFront = cardFace ? getComputedStyle(cardFace).backfaceVisibility : 'visible';
+        var bfBack = cardBack ? getComputedStyle(cardBack).backfaceVisibility : 'visible';
+
+        var backRot = false;
+        if (cardBack) {
+          var bm = getComputedStyle(cardBack).transform;
+          if (bm && bm !== 'none') {
+            var dm = new DOMMatrix(bm);
+            backRot = dm.m11 < -0.8;
+          }
+        }
+        var flipWorks = false;
+        if (flipCard && flipBtn) {
+          var prevDur = flipCard.style.transitionDuration;
+          flipCard.style.transitionDuration = '0s';
+          flipBtn.click();
+          var fm = getComputedStyle(flipCard).transform;
+          if (fm && fm !== 'none') {
+            var fdm = new DOMMatrix(fm);
+            flipWorks = fdm.m11 < -0.8;
+          }
+          flipBtn.click();
+          flipCard.style.transitionDuration = prevDur;
+        }
+
+        var cubeW = cube ? cube.getBoundingClientRect().width : 0;
+        var cubeEdge = cube ? parseFloat(getComputedStyle(cube).width) : 0;
+        var expectedHalf = cubeEdge / 2;
+        var maxSeamErr = 999;
+        var distinctDirs = 0;
+        var measuredHalf = 0;
+        if (faces.length === 6 && expectedHalf > 0) {
+          var dirs = {};
+          maxSeamErr = 0;
+          var sumR = 0;
+          faces.forEach(function(f){
+            var tr = getComputedStyle(f).transform;
+            if (!tr || tr === 'none') { maxSeamErr = 999; return; }
+            var m = new DOMMatrix(tr);
+            var r = Math.hypot(m.m41, m.m42, m.m43);
+            sumR += r;
+            maxSeamErr = Math.max(maxSeamErr, Math.abs(r - expectedHalf));
+            var key = Math.round(m.m41 / Math.max(1, r)) + ',' + Math.round(m.m42 / Math.max(1, r)) + ',' + Math.round(m.m43 / Math.max(1, r));
+            dirs[key] = true;
+          });
+          measuredHalf = sumR / 6;
+          distinctDirs = Object.keys(dirs).length;
+        }
+
+        var tiltMax = 0;
+        var tiltReset = 99;
+        if (cardScene && cardTilt) {
+          var rect = cardScene.getBoundingClientRect();
+          cardScene.dispatchEvent(new PointerEvent('pointermove', {
+            clientX: rect.left + rect.width,
+            clientY: rect.top,
+            pointerType: 'mouse',
+            bubbles: true
+          }));
+          var rx1 = Math.abs(angleFromVarOrMatrix(cardTilt, '--rx', 'x'));
+          var ry1 = Math.abs(angleFromVarOrMatrix(cardTilt, '--ry', 'y'));
+          tiltMax = Math.max(rx1, ry1);
+          cardScene.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse', bubbles: true }));
+          var rx0 = Math.abs(angleFromVarOrMatrix(cardTilt, '--rx', 'x'));
+          var ry0 = Math.abs(angleFromVarOrMatrix(cardTilt, '--ry', 'y'));
+          tiltReset = Math.max(rx0, ry0);
+        }
+
+        var minBtnH = btns.length ? Math.min.apply(null, btns.map(function(b){ return b.getBoundingClientRect().height; })) : 0;
+
+        parent.postMessage({
+          type: 'cham-9-1',
+          persp: persp,
+          tsCard: tsCard,
+          tsCube: tsCube,
+          bfFront: bfFront,
+          bfBack: bfBack,
+          backRot: backRot,
+          flipWorks: flipWorks,
+          faceCount: faces.length,
+          cubeEdge: cubeEdge,
+          measuredHalf: measuredHalf,
+          maxSeamErr: maxSeamErr,
+          distinctDirs: distinctDirs,
+          tiltMax: tiltMax,
+          tiltReset: tiltReset,
+          minBtnH: minBtnH
+        }, '*');
+      } catch (err) {
+        parent.postMessage({ type: 'cham-9-1', error: String(err) }, '*');
+      }
+    }, 120);
+  })();<` + `/script>`;
+
+  function veKetQua(d) {
+    kqCuoi = d;
+    const tong = $('#ket-qua-tong');
+    const ds = $('#cham-ds');
+    if (!d) return;
+    if (d.timeout) {
+      tong.hidden = false;
+      tong.className = 'ket hong';
+      tong.textContent = t('Timed out after 2.5 seconds. Check for an infinite loop or syntax error in your script.', 'Quá giờ 2,5 giây. Kiểm tra xem mã JS có vòng lặp vô hạn hay lỗi cú pháp không.');
+      ds.innerHTML = '';
+      return;
+    }
+    if (d.error) {
+      tong.hidden = false;
+      tong.className = 'ket hong';
+      tong.textContent = t('Error while measuring: ', 'Lỗi khi đo: ') + d.error;
+      ds.innerHTML = '';
+      return;
+    }
+
+    const checks = [
+      {
+        ok: d.persp >= 600 && d.persp <= 1400,
+        ten: t('Step 1 — Perspective distance', 'Bước 1 — Khoảng cách phối cảnh'),
+        chi: t(`Measured ${fmt(d.persp, 0)} px on .scene. Needed: 600–1,400 px. Fix .scene { perspective }.`, `Đo được ${fmt(d.persp, 0)} px trên .scene. Cần: 600–1.400 px. Sửa thuộc tính perspective trên .scene.`)
+      },
+      {
+        ok: d.tsCard === 'preserve-3d' && d.tsCube === 'preserve-3d',
+        ten: t('Step 1 — 3D child space', 'Bước 1 — Giữ không gian 3D cho con'),
+        chi: t(`Measured .flip-card: ${d.tsCard}, .cube: ${d.tsCube}. Both need preserve-3d.`, `Đo được .flip-card: ${d.tsCard}, .cube: ${d.tsCube}. Cả hai cần preserve-3d.`)
+      },
+      {
+        ok: d.bfFront === 'hidden' && d.bfBack === 'hidden',
+        ten: t('Step 2 — Hide backfaces', 'Bước 2 — Ẩn mặt sau thẻ'),
+        chi: t(`Measured .card-face: ${d.bfFront}, .card-back: ${d.bfBack}. Both need hidden.`, `Đo được .card-face: ${d.bfFront}, .card-back: ${d.bfBack}. Cả hai cần hidden.`)
+      },
+      {
+        ok: d.backRot && d.flipWorks,
+        ten: t('Step 2 — 180° two-sided flip', 'Bước 2 — Lật thẻ 180 độ'),
+        chi: d.backRot && d.flipWorks
+          ? t('Back face starts at 180° and clicking #flip-btn rotates #flip-card by 180°.', 'Mặt sau xoay sẵn 180 độ và bấm #flip-btn làm #flip-card xoay đúng 180 độ.')
+          : t(`Back pre-rotated: ${d.backRot ? 'yes' : 'no'}; flip button rotates card: ${d.flipWorks ? 'yes' : 'no'}. Check .card-back and .flip-card.is-flipped.`, `Mặt sau xoay sẵn: ${d.backRot ? 'có' : 'chưa'}; bấm nút làm thẻ lật: ${d.flipWorks ? 'có' : 'chưa'}. Kiểm tra .card-back và .flip-card.is-flipped.`)
+      },
+      {
+        ok: d.faceCount === 6 && d.distinctDirs === 6 && d.maxSeamErr <= 2 && d.cubeEdge >= 120 && d.cubeEdge <= 220,
+        ten: t('Step 3 — Six cube faces meet tightly', 'Bước 3 — Sáu mặt hộp khớp kín'),
+        chi: t(`Measured ${d.faceCount} faces in ${d.distinctDirs} directions, edge ${fmt(d.cubeEdge, 0)} px, average depth ${fmt(d.measuredHalf, 1)} px (need ${fmt(d.cubeEdge / 2, 1)} px ± 2 px).`, `Đo được ${d.faceCount} mặt ở ${d.distinctDirs} hướng, cạnh ${fmt(d.cubeEdge, 0)} px, độ đẩy trung bình ${fmt(d.measuredHalf, 1)} px (cần ${fmt(d.cubeEdge / 2, 1)} px, sai số tối đa 2 px).`)
+      },
+      {
+        ok: d.tiltMax >= 3.8 && d.tiltMax <= 18.2 && d.tiltReset <= 1,
+        ten: t('Step 4 — Capped pointer tilt and reset', 'Bước 4 — Nghiêng theo con trỏ có giới hạn và trả về 0'),
+        chi: t(`Corner tilt measured ${fmt(d.tiltMax, 1)}° (need 4°–18°); after pointerleave: ${fmt(d.tiltReset, 1)}° (need ≤ 1°).`, `Góc nghiêng ở góc thẻ đo được ${fmt(d.tiltMax, 1)}° (cần 4°–18°); khi rời chuột còn ${fmt(d.tiltReset, 1)}° (cần không quá 1°).`)
+      },
+      {
+        ok: d.minBtnH >= 44,
+        ten: t('Accessible button height', 'Chiều cao nút đủ vùng bấm'),
+        chi: t(`Smallest control button is ${fmt(d.minBtnH, 0)} px tall. Needed: at least 44 px.`, `Nút nhỏ nhất cao ${fmt(d.minBtnH, 0)} px. Cần: tối thiểu 44 px.`)
+      }
+    ];
+
+    const dat = checks.filter((c) => c.ok).length;
+    tong.hidden = false;
+    tong.className = dat === checks.length ? 'ket' : 'ket hong';
+    tong.textContent = dat === checks.length
+      ? t(`Passed all ${dat} of ${checks.length} checks.`, `Đạt trọn ${dat} / ${checks.length} tiêu chí.`)
+      : t(`Passed ${dat} of ${checks.length} checks. Fix the red items below.`, `Đạt ${dat} / ${checks.length} tiêu chí. Hãy sửa các mục nền đỏ bên dưới.`);
+    ds.innerHTML = checks.map((c) => `<li class="${c.ok ? 'ok' : 'no'}"><strong>${c.ok ? '✓' : '✗'} ${c.ten}</strong><br>${c.chi}</li>`).join('');
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== khungDo.contentWindow) return;
+    if (!event.data || event.data.type !== 'cham-9-1') return;
+    clearTimeout(hanDo);
+    veKetQua(event.data);
+  });
+
+  function chamMa() {
+    const raw = maNop.value.trim();
+    if (!raw) return;
+    clearTimeout(hanDo);
+    const injected = /<\/body>/i.test(raw) ? raw.replace(/<\/body>/i, `${PROBE}</body>`) : `${raw}${PROBE}`;
+    khungDo.srcdoc = injected;
+    khungChong.srcdoc = raw;
+    hanDo = setTimeout(() => veKetQua({ timeout: true }), 2500);
+  }
+
+  const FALLBACK_MAU = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+  body{margin:0;background:#f5f2ea;color:#1b2420;font:16px/1.5 sans-serif}.studio{display:flex;gap:28px;justify-content:center;padding:32px}
+  .scene{width:280px;height:360px;display:grid;place-items:center;perspective:900px}
+  .tilt-wrap{width:280px;height:360px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .flip-card{position:relative;width:280px;height:360px;transform-style:preserve-3d}.flip-card.is-flipped{transform:rotateY(180deg)}
+  .card-face{position:absolute;inset:0;padding:24px;border-radius:16px;background:#fffdf8;border:1px solid #d6d2c5;backface-visibility:hidden}
+  .card-back{background:#eef2ec;transform:rotateY(180deg)}.scene-cube{--half:80px}
+  .cube{position:relative;width:160px;height:160px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-26deg)}
+  .face{position:absolute;inset:0;background:#ebe5d5;border:1px solid #bfb6a0}
+  .face-front{transform:translateZ(var(--half))}.face-back{transform:rotateY(180deg) translateZ(var(--half))}
+  .face-right{transform:rotateY(90deg) translateZ(var(--half))}.face-left{transform:rotateY(-90deg) translateZ(var(--half))}
+  .face-top{transform:rotateX(90deg) translateZ(var(--half))}.face-bottom{transform:rotateX(-90deg) translateZ(var(--half))}
+  .controls button{min-height:44px;padding:0 16px}</style></head><body>
+  <div class="studio"><div><div class="scene" id="card-scene"><div class="tilt-wrap" id="card-tilt"><div class="flip-card" id="flip-card">
+  <div class="card-face card-front">Ô Long Mây Sớm</div><div class="card-face card-back">Cách pha</div></div></div></div>
+  <div class="controls"><button id="flip-btn" type="button">Lật</button></div></div>
+  <div><div class="scene scene-cube"><div class="cube" id="tea-cube"><div class="face face-front"></div><div class="face face-back"></div>
+  <div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div>
+  </div></div><div class="controls"><button type="button" data-view="iso">Góc 3/4</button></div></div></div>
+  <script>document.getElementById('flip-btn').addEventListener('click',()=>document.getElementById('flip-card').classList.toggle('is-flipped'));
+  const s=document.getElementById('card-scene'),w=document.getElementById('card-tilt'),c=(v,l)=>Math.max(-l,Math.min(l,v));
+  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();const px=((e.clientX-r.left)/r.width)*2-1,py=((e.clientY-r.top)/r.height)*2-1;
+  w.style.setProperty('--rx',c(-py*10,10)+'deg');w.style.setProperty('--ry',c(px*10,10)+'deg');});
+  s.addEventListener('pointerleave',()=>{w.style.setProperty('--rx','0deg');w.style.setProperty('--ry','0deg');});<` + `/script></body></html>`;
+
+  const FALLBACK_XAU = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+  .scene{width:280px;height:360px;perspective:220px}.tilt-wrap{transform-style:preserve-3d}
+  .flip-card{position:relative;width:280px;height:360px;transform-style:preserve-3d}.card-face{position:absolute;inset:0;backface-visibility:visible}
+  .card-back{transform:rotateY(180deg)}.cube{position:relative;width:160px;height:160px;transform-style:preserve-3d}
+  .face{position:absolute;inset:0}.face-front{transform:translateZ(104px)}.face-back{transform:rotateY(180deg) translateZ(104px)}
+  .face-right{transform:rotateY(90deg) translateZ(104px)}.face-left{transform:rotateY(-90deg) translateZ(104px)}
+  .face-top{transform:rotateX(90deg) translateZ(104px)}.face-bottom{transform:rotateX(-90deg) translateZ(104px)}
+  .controls button{height:28px}</style></head><body>
+  <div class="scene" id="card-scene"><div class="tilt-wrap" id="card-tilt"><div class="flip-card" id="flip-card">
+  <div class="card-face card-front">A</div><div class="card-face card-back">B</div></div></div></div>
+  <div class="controls"><button id="flip-btn" type="button">Lật</button></div>
+  <div class="scene"><div class="cube"><div class="face face-front"></div><div class="face face-back"></div>
+  <div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div></div>
+  <script>const s=document.getElementById('card-scene'),w=document.getElementById('card-tilt');
+  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();w.style.setProperty('--rx',(((e.clientY-r.top)/r.height)*2-1)*-42+'deg');
+  w.style.setProperty('--ry',(((e.clientX-r.left)/r.width)*2-1)*42+'deg');});<` + `/script></body></html>`;
+
+  async function taiTep(duong, duPhong) {
+    try {
+      const res = await fetch(duong);
+      if (res.ok) return await res.text();
+    } catch {}
+    return duPhong;
+  }
+
+  $('#b-cham').addEventListener('click', chamMa);
+  $('#b-dan-mau').addEventListener('click', async () => {
+    maNop.value = await taiTep('ttg-9-1-3d-bang-css/loi-giai.html', FALLBACK_MAU);
+    chamMa();
+  });
+  $('#b-dan-xau').addEventListener('click', async () => {
+    maNop.value = await taiTep('ttg-9-1-3d-bang-css/xau.html', FALLBACK_XAU);
+    chamMa();
+  });
+  $('#b-xoa').addEventListener('click', () => {
+    maNop.value = '';
+    khungChong.srcdoc = '';
+    $('#ket-qua-tong').hidden = true;
+    $('#cham-ds').innerHTML = '';
+    kqCuoi = null;
+  });
+
+  rMo.addEventListener('input', () => {
+    const v = Number(rMo.value);
+    $('#v-mo').textContent = `${v}%`;
+    khungChong.style.opacity = String(v / 100);
+  });
+
+  khiDoiTieng(() => {
+    veKeo();
+    veTim();
+    if (kqCuoi) veKetQua(kqCuoi);
+  });
+
+  veKeo();
+  veTim();
+})();
+</script>
+</body></html>

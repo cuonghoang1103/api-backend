@@ -1,0 +1,360 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.1</span>
+<h2>3D with CSS alone</h2>
+<p class="lead">By the end of this lesson, you will build a small fictional tea showcase with plain CSS 3D and a bit of JavaScript: a two-sided tasting card that flips cleanly and tilts gently toward your pointer, beside a six-faced tea box you can view from multiple angles.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading further, open the <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/mau.html" target="_blank" rel="noopener">Doi Suong Tea Studio model page</a> in a separate tab. Glide your pointer across the left card, click the flip button, and try all three angle buttons under the box on the right.</p>
+<p>Jot down three guesses on paper so we can check them together at the end:</p>
+<ol>
+  <li>When the card flips or when you inspect the box edges, the nearer side grows only slightly larger than the far side instead of distorting harshly. Roughly how many pixels away is the virtual eye placed?</li>
+  <li>All six faces of the box meet with zero seam gaps. How many pixels from the box center do you think each face is pushed, and which face uses the brightest paper shade?</li>
+  <li>When your pointer reaches a corner of the card, the tilt stays subtle enough to keep every line crisp. Around how many degrees is the maximum tilt capped?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>All the 3D behavior on the model comes from four nested layers ordered from outside to inside.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Perspective stage</span><span class="lz-d">The static outer frame that sets how close or far the viewer sits from the 3D object.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Tilt wrapper</span><span class="lz-d">A middle layer that receives gentle tilt angles as the pointer moves over the stage and resets on leave.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Two-sided flip card</span><span class="lz-d">Holds the front and back faces back-to-back and rotates half a turn when clicked.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Six-faced box</span><span class="lz-d">Six square walls starting stacked at the center, then turning outward and pushing to the edges.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/bat-dau.html" target="_blank" rel="noopener">starter file</a> to your machine. It already handles the repetitive parts: light and dark tokens, the two-column grid (see <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a>), sample copy, inline SVG tea leaves, and button click listeners. Type your code right below the starter comment.</p>
+
+<h3>Step 1: Set perspective and 3D space</h3>
+<p>When you open the starter file, both the card and the right-hand square sit completely flat. After this step, the square on the right tilts in space with its near edge slightly taller than its far edge. Think of holding a hardcover notebook: right against your nose the corners warp wildly, while at arm's length the shape feels calm. In CSS, that eye distance is <code>perspective</code>, and keeping child elements inside a deep display box instead of flattening them onto glass is <code>transform-style</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-1.webp" width="960" height="620" loading="lazy" alt="Model after step 1 showing the right square tilted with perspective taper while the left card still shows its back face"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Set <code>perspective</code> on <code>.scene</code> to define the eye distance. Next, set <code>transform-style</code> on <code>.tilt-wrap</code>, <code>.flip-card</code>, and <code>.cube</code> so child faces keep real depth. Finally, fill in the horizontal turn in <code>rotateY</code> on <code>.cube</code> so the box rests turned slightly to one side.</p>
+<pre><code>.scene {
+  perspective: ___;
+}
+
+.tilt-wrap,
+.flip-card,
+.cube {
+  transform-style: ___;
+}
+
+.cube {
+  transform: rotateX(-18deg) rotateY(___);
+}</code></pre>
+<p><strong>You got it when:</strong> the right-hand square tilts clearly in 3D, with its right edge slightly taller than its left edge.</p>
+<details><summary>Hint 1: a question back</summary><p>What happens to a book's corners when held too close to your eye, and which side of the box should pivot toward you?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick an eye distance roughly three to four times the card width so perspective stays calm. Choose the child-space mode that preserves three dimensions. Use a negative horizontal angle in the twenties to turn the right side toward you.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three blanks are <code>perspective: 900px</code>, <code>transform-style: preserve-3d</code>, and <code>rotateY(-26deg)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: perspective and 3D space */
+  .scene {
+    perspective: 900px; /* calm eye distance; below 400px edges distort */
+  }
+
+  .tilt-wrap,
+  .flip-card,
+  .cube {
+    transform-style: preserve-3d; /* keep children in 3D space instead of flattening */
+  }
+
+  .cube {
+    transform: rotateX(-18deg) rotateY(-26deg); /* show front, right, and top at rest */
+  }</code></pre><p>Nine hundred pixels gives natural depth, while the two negative resting angles expose the top and right faces right away.</p></details>
+<p><strong>Now break it on purpose:</strong> lower <code>perspective</code> to 220 pixels. The right-hand square stretches sharply like a peephole lens. Change it back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: missing <code>preserve-3d</code> on a middle wrapper.</strong> If <code>.flip-card</code> has <code>preserve-3d</code> but <code>.tilt-wrap</code> between it and <code>.scene</code> does not, the browser flattens the whole 3D tree there. Putting <code>overflow: hidden</code> on any 3D parent also silently resets it to flat.</p></div>
+
+<h3>Step 2: Build a two-sided flip card</h3>
+<p>In Step 1, the brewing guide sits on top of the front face because it appears later in the HTML. After this step, both sides sit back-to-back like a postcard: the front shows cleanly at rest, and clicking the button turns the card smoothly to reveal upright text on the back. Picture gluing two photo prints back-to-back and spinning them between your fingers: whichever print faces away vanishes thanks to <code>backface-visibility</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-2.webp" width="960" height="620" loading="lazy" alt="Model after step 2 showing the clean front tea card on the left while the right side still shows one tilted square"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Set <code>backface-visibility</code> on <code>.card-face</code> so rear-facing surfaces disappear. Pre-rotate <code>.card-back</code> around <code>rotateY</code> so it faces backward behind the front. Then fill in the matching turn on <code>.flip-card.is-flipped</code> so clicking flips the card over.</p>
+<pre><code>.card-face {
+  backface-visibility: ___;
+}
+
+.card-back {
+  transform: rotateY(___);
+}
+
+.flip-card {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(___);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 4.2:</strong> <code>cubic-bezier(0.22, 1, 0.36, 1)</code> eases the turn smoothly to a stop; basic <code>transition</code> syntax is in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>.</p></div>
+<p><strong>You got it when:</strong> the botanical front face appears cleanly on load, and clicking the flip button turns smoothly to the back with zero mirrored letters.</p>
+<details><summary>Hint 1: a question back</summary><p>How much of a full circle must a postcard spin around its vertical center line to show its opposite side?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick the value that hides a face the moment it turns away. Both the pre-rotated back panel and the flipped card wrapper turn half a circle around the vertical axis.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>backface-visibility: hidden</code>, <code>transform: rotateY(180deg)</code> on <code>.card-back</code>, and <code>transform: rotateY(180deg)</code> on <code>.flip-card.is-flipped</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: two-sided flip card */
+  .card-face {
+    backface-visibility: hidden; /* hide each side once it faces away */
+  }
+
+  .card-back {
+    transform: rotateY(180deg); /* face away at rest so flipping reveals it upright */
+  }
+
+  .flip-card {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }</code></pre><p>Pre-rotating the back face half a turn hides it at rest; rotating the wrapper another half turn lands the back upright.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>backface-visibility</code> to <code>visible</code>. Mirrored text from the back immediately bleeds across the front card. Switch it back to <code>hidden</code>.</p>
+
+<h3>Step 3: Assemble the six cube faces</h3>
+<p>All six tea box walls are still stacked flat at the center of the right stage. After this step, they form a closed paper box whose seams lock tightly and turn cleanly with the three buttons underneath. Picture folding a flat box net: first rotate each wall to face its own direction, then push all six outward from the center by the exact same distance so every edge meets.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-3.webp" width="960" height="620" loading="lazy" alt="Model after step 3 showing the closed six-faced tea box on the right with three visible sides meeting cleanly"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>--half</code> on <code>.scene-cube</code> to hold the shared push distance from center to face. Then fill in each <code>rotateY</code> or <code>rotateX</code> angle for the five remaining faces right before <code>translateZ(var(--half))</code>.</p>
+<pre><code>.scene-cube {
+  --half: ___;
+}
+
+.cube {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cube[data-view="front"] {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+.cube[data-view="back"] {
+  transform: rotateX(-14deg) rotateY(154deg);
+}
+
+.face-front {
+  transform: translateZ(var(--half));
+}
+
+.face-back {
+  transform: rotateY(___) translateZ(var(--half));
+}
+
+.face-right {
+  transform: rotateY(___) translateZ(var(--half));
+}
+
+.face-left {
+  transform: rotateY(___) translateZ(var(--half));
+}
+
+.face-top {
+  transform: rotateX(___) translateZ(var(--half));
+}
+
+.face-bottom {
+  transform: rotateX(___) translateZ(var(--half));
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.1:</strong> the variable <code>--half</code> and <code>var()</code> keep one shared depth across all six faces; see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>.</p></div>
+<p><strong>You got it when:</strong> the flat square unfolds into a closed box showing its stamped top lid, front label, and shaded right wall with no seam gaps.</p>
+<details><summary>Hint 1: a question back</summary><p>If the front and back walls sit equally far on opposite sides of the center, what dimension of the box must their combined distance match?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the width of <code>.cube</code> in the starter file and split it in two for the push distance. The back wall faces directly opposite, while the left, right, top, and bottom walls each turn a positive or negative quarter-turn.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--half: 80px</code>, back <code>rotateY(180deg)</code>, right <code>rotateY(90deg)</code>, left <code>rotateY(-90deg)</code>, top <code>rotateX(90deg)</code>, and bottom <code>rotateX(-90deg)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: assemble the six cube faces */
+  .scene-cube {
+    --half: 80px; /* exact half of the 160px cube edge so seams close */
+  }
+
+  .cube {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cube[data-view="front"] {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+
+  .cube[data-view="back"] {
+    transform: rotateX(-14deg) rotateY(154deg);
+  }
+
+  .face-front {
+    transform: translateZ(var(--half));
+  }
+
+  .face-back {
+    transform: rotateY(180deg) translateZ(var(--half));
+  }
+
+  .face-right {
+    transform: rotateY(90deg) translateZ(var(--half));
+  }
+
+  .face-left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+  }
+
+  .face-top {
+    transform: rotateX(90deg) translateZ(var(--half));
+  }
+
+  .face-bottom {
+    transform: rotateX(-90deg) translateZ(var(--half));
+  }</code></pre><p>One shared variable keeps every edge sealed whenever you decide to resize the box later.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>--half</code> to 104 pixels. All six walls pull apart immediately with wide gaps along every seam. Set it back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: writing <code>translateZ</code> before the rotation.</strong> Rotating a panel first and then pushing <code>translateZ(var(--half))</code> faces it outward and moves it cleanly into place. Reversing the order slides it forward first and spins it in place, shattering the box into crossing planes.</p></div>
+
+<h3>Step 4: Capped pointer tilt</h3>
+<p>After this final step, the card tilts softly toward your pointer, returns smoothly to flat on leave, and stays still when reduced motion is enabled. Picture balancing a stiff greeting card on one fingertip and nudging its top-right corner: that corner dips slightly away, yet you never tilt it steeply enough to hurt readability.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-4.webp" width="960" height="620" loading="lazy" alt="Completed model after step 4 with the pointer over the top-right seal tilting the tasting card gently"></p>
+<p><strong>Try it first</strong> for about 8 minutes. In CSS, fill in the horizontal and vertical rotation functions on <code>.tilt-wrap</code> to read <code>--rx</code> and <code>--ry</code>. In JavaScript, set <code>MAX_TILT</code> to cap the angle, then write the expressions for <code>rx</code> and <code>ry</code> from normalized offsets <code>px</code> and <code>py</code>.</p>
+<pre><code>.tilt-wrap {
+  transform: ___(var(--rx, 0deg)) ___(var(--ry, 0deg));
+  transition: transform 160ms ease-out;
+}</code></pre>
+<pre><code>const cardScene = document.getElementById('card-scene');
+const cardTilt = document.getElementById('card-tilt');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const MAX_TILT = ___;
+const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+const tiltCtrl = new AbortController();
+
+function resetTilt() {
+  cardTilt.style.setProperty('--rx', '0deg');
+  cardTilt.style.setProperty('--ry', '0deg');
+}
+
+cardScene.addEventListener('pointermove', (event) => {
+  if (reducedMotion.matches || event.pointerType === 'touch') return;
+  const rect = cardScene.getBoundingClientRect();
+  const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  const py = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+  const rx = clamp(___, MAX_TILT);
+  const ry = clamp(___, MAX_TILT);
+  cardTilt.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+  cardTilt.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+}, { signal: tiltCtrl.signal });
+
+cardScene.addEventListener('pointerleave', resetTilt, { signal: tiltCtrl.signal });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetTilt();
+}, { signal: tiltCtrl.signal });
+window.addEventListener('pagehide', () => tiltCtrl.abort());</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 4.7 and 7.7:</strong> <code>prefers-reduced-motion</code> disables tilt for motion-sensitive readers (Lesson 4.7), while <code>AbortController</code> and <code>visibilitychange</code> reset hidden tabs and remove listeners on exit (Lesson 7.7); review DOM events in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Web Foundations 4.5</a>.</p></div>
+<p><strong>You got it when:</strong> moving to the top-right corner gently dips that corner inward, leaving the stage flattens the card smoothly, and fast edge sweeps never squash the text.</p>
+<details><summary>Hint 1: a question back</summary><p>When your pointer moves toward the top edge, which axis does the card hinge around, and should the vertical offset flip sign?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The first CSS variable drives rotation around the horizontal axis, and the second drives the vertical axis. Keep the cap right around a small two-digit limit. Because screen Y grows downward, invert the vertical offset before scaling it, while keeping the horizontal offset sign unchanged.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))</code>; in JS write <code>const MAX_TILT = 10</code>, <code>const rx = clamp(-py * MAX_TILT, MAX_TILT)</code>, and <code>const ry = clamp(px * MAX_TILT, MAX_TILT)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  /* Step 4: capped pointer tilt */
+  .tilt-wrap {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 160ms ease-out;
+  }</code></pre><pre><code>  /* Step 4: capped pointer tilt */
+  const cardScene = document.getElementById('card-scene');
+  const cardTilt = document.getElementById('card-tilt');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const MAX_TILT = 10; // cap tilt so text stays crisp and calm
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  const tiltCtrl = new AbortController();
+
+  function resetTilt() {
+    cardTilt.style.setProperty('--rx', '0deg');
+    cardTilt.style.setProperty('--ry', '0deg');
+  }
+
+  cardScene.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || event.pointerType === 'touch') return;
+    const rect = cardScene.getBoundingClientRect();
+    const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const py = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    const rx = clamp(-py * MAX_TILT, MAX_TILT);
+    const ry = clamp(px * MAX_TILT, MAX_TILT);
+    cardTilt.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+    cardTilt.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+  }, { signal: tiltCtrl.signal });
+
+  cardScene.addEventListener('pointerleave', resetTilt, { signal: tiltCtrl.signal });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetTilt();
+  }, { signal: tiltCtrl.signal });
+  window.addEventListener('pagehide', () => tiltCtrl.abort());</code></pre><p>Listening on the static <code>#card-scene</code> prevents edge jitter while updating only <code>transform</code> stays smooth (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>).</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>MAX_TILT</code> to 42 and sweep to the right edge. The text narrows by a quarter and feels tiring to track. Set it back afterward.</p>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-9-1-3d-bang-css.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Open Interactive Lab 9.1: Drag every 3D value live</span><span class="lc-sub">Adjust perspective, box depth, and tilt cap while watching the exact CSS update</span></span>
+  <span class="lc-cta">Open lab</span>
+</a>
+<p>Check your three opening guesses now. The stage uses a 900-pixel perspective so the near edge grows under twenty pixels taller than the far edge. Each cube face pushes out 80 pixels, exact half of the 160-pixel box, and the top lid uses the brightest paper shade to suggest overhead light. Pointer tilt caps at 10 degrees to preserve almost full reading width.</p>
+<table>
+<thead><tr><th>Part</th><th>Model value</th><th>Why this value</th></tr></thead>
+<tbody>
+<tr><td><code>.scene</code></td><td><code>perspective: 900px</code></td><td>Over three times card width, giving depth without peephole distortion.</td></tr>
+<tr><td><code>.card-face</code></td><td><code>backface-visibility: hidden</code></td><td>Hides rear faces so mirrored text never bleeds through.</td></tr>
+<tr><td><code>.cube</code> at rest</td><td><code>rotateX(-18deg) rotateY(-26deg)</code></td><td>To my eye, this angle reveals three sides while keeping the front label clear.</td></tr>
+<tr><td><code>.scene-cube</code></td><td><code>--half: 80px</code></td><td>Exact half of the 160-pixel cube edge so every seam closes tightly.</td></tr>
+<tr><td><code>MAX_TILT</code></td><td><code>10</code> deg</td><td>Tactile response while preserving 98.5% of horizontal width.</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">280 x 360 card tilted 10 deg at 900 px perspective: near edge is 19.5 px taller than far edge.
+Same card at 220 px perspective: near edge is 80.5 px taller, 4.1 times stronger distortion.
+160 px cube pushed by half its edge (80 px): corner seam gap is 0.0 px; pushed to 104 px leaves a 33.9 px gap along each seam.
+Projected width at 10 deg tilt stays 275.7 px (98.5%); at 42 deg it shrinks to 208.1 px (74.3%).
+Light card heading contrast: 15.65:1; light muted text: 6.59:1; dark card heading: 13.80:1 (all meet AA).
+Loud right cube face in the ugly version (#fff6a8 on #2bd97c): contrast drops to 1.68:1, below AA.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/xau.html" target="_blank" rel="noopener">ugly version</a> or section 2 of the interactive lab. Spend five minutes spotting all seven real flaws before opening the answer list.</p>
+<details><summary>Open after 5 minutes: the seven flaws</summary>
+<ol>
+  <li>Perspective is far too close (220 pixels), warping near corners like a peephole.</li>
+  <li>Missing <code>backface-visibility: hidden</code> lets mirrored back text bleed across the front.</li>
+  <li>Tight 6-pixel padding cramps text against the border while a dark shadow muddies the card.</li>
+  <li>Setting <code>--half</code> to 104 pixels on a 160-pixel box splits all six walls open along the seams.</li>
+  <li>The neon green right face with pale yellow text hits 1.68:1 contrast and breaks the lighting.</li>
+  <li>Uncapped tilt leans steeply at rest and swings to 42 degrees on hover, squashing the copy.</li>
+  <li>Control buttons shrink to 28 pixels tall, strip focus outlines, and hide active view states.</li>
+</ol>
+</details>
+
+<h3>Grade yourself and overlay</h3>
+<p>Open section 3 of <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css.html?lang=en" target="_blank" rel="noopener">Interactive Lab 9.1</a>, paste your complete HTML file, and press "Grade my code". The grader runs your page in a sandboxed iframe to measure perspective, card flip, six-face seams, and pointer tilt clamping. Drag the overlay opacity slider against the model, then compare with the <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/loi-giai.html" target="_blank" rel="noopener">model solution file</a> last.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (30–45 minutes, by hand without AI): Turn it into your own item</strong></p>
+<p>From the file you built, turn the tea display into your own fictional item (such as a roasted coffee tin or flashcard pack) by changing at least three design decisions while still passing all 7 grader checks:</p>
+<ul>
+  <li><strong>Keep for the grader:</strong> <code>.scene</code>, <code>#card-scene</code>, <code>#card-tilt</code>, <code>#flip-card</code>, <code>#flip-btn</code>, <code>.card-face</code>, <code>.card-back</code>, <code>.cube</code>, <code>.face</code>, and buttons inside <code>.controls</code> (at least 44 pixels tall).</li>
+  <li><strong>Accepted ranges:</strong> <code>perspective</code> from 600 to 1,400 pixels (such as 720 or 1,150); cube edge from 120 to 220 pixels with <code>--half</code> at exact half (such as a 180-pixel box with <code>--half: 90px</code>); <code>MAX_TILT</code> from 4 to 18 degrees (such as 7 or 14 degrees) returning to 0 on leave.</li>
+  <li><strong>Free to change:</strong> light and dark palettes, copy, inline SVG art, corner radius, and resting cube angle.</li>
+</ul>
+<p><strong>Done when:</strong> you pass 7 of 7 grader checks, the page stays clean at 390 and 1,280 pixels in both themes, and you write a three-line design journal (what you changed, why, and what you dropped). Example:</p>
+<ol>
+  <li>I changed it to a 180-pixel coffee tin with a 90-pixel half-edge, 1,100-pixel perspective, and a 7-degree tilt cap.</li>
+  <li>To my eye, the larger box makes the roast notes easier to read, and calmer depth fits warm kraft paper tones.</li>
+  <li>I first tried a 16-degree cap for more drama, but the text felt wobbly while reading so I dialed it down to 7 degrees.</li>
+</ol>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why did you build the flip card and box with pure CSS 3D instead of Three.js, and how did you prevent motion discomfort or edge flicker?"</p>
+<p><strong>30-second spoken answer:</strong> "For a flip card and a simple geometric box, pure CSS 3D gives real depth without shipping hundreds of kilobytes of JavaScript. I kept perspective at 900 pixels so edges stay calm, drove all six faces from one half-edge variable, and animated only transform to stay smooth. The trade-off is no curved meshes or real lighting, where I would move to Three.js in Lesson 9.6. To prevent discomfort and edge flicker, I capped tilt at 10 degrees, bound pointer events to the static outer stage, honored reduced motion, and cleaned up listeners on exit."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">perspective</span><span class="v">sets the virtual eye distance to a 3D stage, where smaller numbers produce stronger foreshortening.</span></div>
+  <div class="kv"><span class="k">preserve-3d</span><span class="v">keeps child elements positioned in real 3D space instead of flattening them onto their parent.</span></div>
+  <div class="kv"><span class="k">backface-visibility</span><span class="v">set to hidden so the rear side of an element vanishes once rotation turns it away.</span></div>
+  <div class="kv"><span class="k">translateZ</span><span class="v">pushes a face closer to the viewer or farther back along the axis perpendicular to the screen.</span></div>
+  <div class="kv"><span class="k">clamp</span><span class="v">bounds a computed value so it always stays between a chosen minimum and maximum limit.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Place <code>perspective</code> on a static stage and <code>transform-style: preserve-3d</code> on every wrapper between the stage and its 3D children.</li>
+  <li>A flip card pre-rotates its back face half a turn and hides rear faces with <code>backface-visibility: hidden</code>, while a box always rotates each face before pushing <code>translateZ</code> by exact half its edge.</li>
+  <li>Pointer tilt needs a small angle cap, events bound to a non-rotating parent, support for <code>prefers-reduced-motion</code>, and cleanup on exit.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/perspective" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): perspective</span><span class="lc-sub">Official reference on 3D eye distance in CSS</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): transform-style</span><span class="lc-sub">Details on preserve-3d, flat, and properties that flatten 3D space</span></span>
+</a>

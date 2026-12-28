@@ -1,0 +1,508 @@
+<span class="eyebrow">Chương 8 · Bài 8.6</span>
+<h2>Đừng làm phiền</h2>
+<p class="lead">Cuối bài này, bạn sẽ tự tay dựng xong Sổ đọc Mây Trắng cùng robot Kibi biết giảm nhịp chào theo số lần ghé, tự im khi bạn gõ hay cuộn và tắt hết hiệu ứng bằng một nút.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/mau.html" target="_blank" rel="noopener">trang mẫu Sổ đọc Mây Trắng</a> ở thẻ mới, đừng mở DevTools vội. Bấm thử các nút, gõ vài chữ rồi ghi ba dự đoán sau ra giấy để cuối bài mình so:</p>
+<ol>
+  <li>Khi bấm Lần 1 rồi Chạy lại, tay Kibi vẫy mấy nhịp rồi dừng?</li>
+  <li>Từ Lần 1 sang Lần 10, Kibi nhỏ đi khoảng bao nhiêu phần trăm?</li>
+  <li>Khi bạn gõ rồi ngừng tay, thanh Kibi mờ còn bao nhiêu và đợi mấy giây mới sáng lại?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành bốn lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Cặp thẻ trước và sau</span><span class="lz-d">Thẻ trái giữ kiểu chào ồn ào ở lần mười để bạn so trực tiếp với thẻ bên phải.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Thanh nhân vật giảm nhịp</span><span class="lz-d">Kibi và lời chào rút gọn dần theo số lần ghé thay vì lặp mãi kịch bản ngày đầu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Cảm biến đang đọc và gõ</span><span class="lz-d">Khung đọc và ô ghi chú báo lúc bạn tập trung để phần trang trí lùi xuống nền sau.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Công tắc tổng và cài đặt máy</span><span class="lz-d">Một nút tắt toàn bộ hiệu ứng, nhớ lựa chọn và đọc cài đặt của hệ thống.</span></div>
+</div>
+<p>Lưu <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy: bên trong đã có bộ màu sáng tối, robot Kibi (Bài 6.4), thẻ Trước, khung đọc, ô ghi chú, nút Chạy lại và hàm tiếng bấm (Bài 8.3).</p>
+
+<h3>Bước 1: Kibi gọn sang một bên, vẫy có điểm dừng</h3>
+<p>Ở tệp bắt đầu, thanh Kibi đang to, nền cam gắt và vẫy mãi. Chuyển động vô tận cạnh chữ giống như có người đứng vẫy tay bên bàn học suốt buổi. Xong bước này, Kibi đứng gọn sang trái trong dải màu dịu và chỉ vẫy vài nhịp rồi nghỉ.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-1.webp" width="1120" height="740" loading="lazy" alt="Trang Sổ đọc Mây Trắng sau bước 1: thanh Kibi bên thẻ Sau gọn thành hàng ngang nền xanh dịu trên khung đọc"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn xếp <code>.companion</code> thành hàng ngang Flexbox (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Bài 3.3 nền tảng web</a>), rồi đổi <code>background</code> và <code>border-color</code> sang cặp biến màu nhấn dịu. Trên <code>.kibi-mini</code>, bạn thu <code>width</code> và khoá <code>flex</code> để robot không méo. Trên <code>#kibi-wave-pivot</code>, bạn kéo chậm <code>animation-duration</code> và giới hạn <code>animation-iteration-count</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 nền tảng web</a>).</p>
+<pre><code>.companion {
+  /* xếp ngang bằng flex, căn giữa dọc, canh trái, khoảng cách và đệm gọn */
+  ___
+  background: ___;
+  border-color: ___;
+}
+
+.kibi-mini {
+  /* chiều rộng gọn và khoá co giãn */
+  ___
+}
+
+#workspace[data-tier="full"] #kibi-wave-pivot {
+  animation-duration: ___;
+  animation-iteration-count: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5 nền tảng web</a>:</strong> <code>data-tier</code> gắn nhãn trạng thái lên thẻ HTML để CSS chọn luật theo từng bậc.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh Kibi gọn thành hàng ngang nền xanh dịu cao chừng ba dòng chữ, tay phải vẫy vài nhịp rồi dừng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cặp biến màu nào làm dịu nền và viền? Cú vẫy nên chạy mấy nhịp thì vừa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xếp hàng ngang căn giữa dọc bằng Flexbox, chọn cặp biến dịu của màu nhấn, thu Kibi vừa cụm chữ chào và giữ nguyên không co giãn, rồi kéo nhịp vẫy chậm hơn với số lần lặp nhỏ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>display: flex</code>, <code>align-items: center</code>, <code>gap: 12px</code>, <code>text-align: left</code>, <code>padding: 12px 14px</code>, <code>var(--accent-soft)</code> và <code>var(--accent-line)</code>; Kibi dùng <code>56px</code>, <code>flex: none</code>; tay vẫy dùng <code>0.9s</code> và <code>2</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Tuck Kibi into a compact row and cap the welcome wave at two beats */
+.companion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.kibi-mini {
+  width: 56px;
+  flex: none;
+}
+
+#workspace[data-tier="full"] #kibi-wave-pivot {
+  animation-duration: 0.9s;
+  animation-iteration-count: 2;
+}</code></pre><p>Cỡ 56 px đủ rõ nụ cười mà không lấn át bài đọc, còn hai nhịp vẫy 0,9 giây chào vừa đủ rồi dừng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>animation-iteration-count</code> thành <code>infinite</code> rồi đọc bài bên dưới. Mắt sẽ bị kéo lên tay vẫy liên tục. Xong thì trả lại số bạn đã điền.</p>
+
+<h3>Bước 2: Giảm dần theo số lần gặp</h3>
+<p>Quán cà phê quen hôm đầu giới thiệu món, vài hôm sau chỉ gật đầu, tới lần mười thì lặng lẽ đặt ly quen lên bàn. Giao diện cũng cần độ giảm dần theo số lần gặp, tiếng Anh gọi là progressive decay. Xong bước này, chọn Lần 1, Lần 4 và Lần 10 sẽ rút Kibi xuống còn một dòng tĩnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-2.webp" width="1120" height="740" loading="lazy" alt="Trang Sổ đọc Mây Trắng sau bước 2: thẻ Sau mở ở Lần 10 với Kibi nhỏ gọn trên thanh mảnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Ở hai mức sau, bạn ẩn <code>.greet-tip</code> bằng <code>display</code> và tắt vẫy trên <code>#kibi-wave-pivot</code> bằng <code>animation</code>. Ở mức <code>minimal</code>, bạn làm mảnh thanh chào với nền trong suốt và thu <code>width</code> của <code>.kibi-mini</code>. Trong JavaScript, bạn viết <code>tierForVisit</code> và <code>applyVisit</code> rồi gắn sự kiện bấm cho các nút lần ghé.</p>
+<pre><code>#workspace[data-tier="short"] .greet-tip,
+#workspace[data-tier="minimal"] .greet-tip {
+  display: ___;
+}
+
+#workspace[data-tier="short"] #kibi-wave-pivot,
+#workspace[data-tier="minimal"] #kibi-wave-pivot {
+  animation: ___;
+}
+
+#workspace[data-tier="minimal"] .companion {
+  /* đệm mảnh, bỏ nền màu và dùng viền thường */
+  ___
+}
+
+#workspace[data-tier="minimal"] .kibi-mini {
+  width: ___;
+}
+
+#workspace[data-tier="minimal"] .greet-title {
+  color: var(--muted);
+  font-weight: 500;
+}</code></pre>
+<pre><code>function tierForVisit(count) {
+  /* trả về 'full', 'short' hoặc 'minimal' theo count */
+  ___
+}
+
+function applyVisit(count) {
+  /* gán workspace.dataset.tier, đổi greetTitle/greetTip từ GREETINGS[tier] và cập nhật aria-pressed */
+  ___
+}
+
+/* gắn sự kiện click cho từng nút trong visitButtons rồi gọi applyVisit cho lần ghé mặc định */</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.1 và Bài 10.3:</strong> <code>dataset.tier</code> đọc và ghi thuộc tính <code>data-tier</code>, còn <code>aria-pressed</code> báo trạng thái nút cho trình đọc màn hình.</p></div>
+<p><strong>Đúng rồi khi:</strong> trang mở sẵn ở Lần 10 với thanh Kibi mảnh không nền xanh và không dòng mẹo. Khi bấm Lần 1, Lần 4, Lần 10, thanh chào giảm dần.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ở lần thứ mười, có cần khung màu quanh Kibi nữa không? Sau mấy lần ghé thì người đọc đã quen màn hình?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ẩn mẹo và tắt vẫy ở hai mức sau, rút đệm và bỏ màu nền thanh tối giản, rồi thu Kibi nhỏ hơn lần đầu. Trong JS, chia mốc ra ba bậc, đổi chữ từ <code>GREETINGS</code> và cập nhật <code>aria-pressed</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS điền <code>none</code>, <code>none</code>, <code>padding: 8px 12px</code>, <code>background: transparent</code>, <code>border-color: var(--line)</code> và <code>36px</code>. JS: <code>count &lt;= 1</code> trả <code>'full'</code>, <code>count &lt;= 4</code> trả <code>'short'</code>, còn lại <code>'minimal'</code>; cập nhật <code>dataset.tier</code>, lời chào, gắn <code>click</code> và gọi <code>applyVisit(10)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Strip the tip on repeat visits and tuck Kibi into a quiet bar from visit 5 */
+#workspace[data-tier="short"] .greet-tip,
+#workspace[data-tier="minimal"] .greet-tip {
+  display: none;
+}
+
+#workspace[data-tier="short"] #kibi-wave-pivot,
+#workspace[data-tier="minimal"] #kibi-wave-pivot {
+  animation: none;
+}
+
+#workspace[data-tier="minimal"] .companion {
+  padding: 8px 12px;
+  background: transparent;
+  border-color: var(--line);
+}
+
+#workspace[data-tier="minimal"] .kibi-mini {
+  width: 36px;
+}
+
+#workspace[data-tier="minimal"] .greet-title {
+  color: var(--muted);
+  font-weight: 500;
+}</code></pre>
+<pre><code>/* Step 2: Map visit count to a quieter tier and wire the visit buttons */
+function tierForVisit(count) {
+  if (count &lt;= 1) return 'full';
+  if (count &lt;= 4) return 'short';
+  return 'minimal';
+}
+
+function applyVisit(count) {
+  const tier = tierForVisit(count);
+  workspace.dataset.tier = tier;
+  greetTitle.textContent = GREETINGS[tier].title;
+  greetTip.textContent = GREETINGS[tier].tip;
+  visitButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.visit) === count));
+  });
+}
+
+visitButtons.forEach((btn) =&gt; {
+  btn.addEventListener('click', () =&gt; applyVisit(Number(btn.dataset.visit)));
+});
+
+applyVisit(10);</code></pre><p>Ba bậc rõ ràng giữ niềm vui ngày đầu nhưng nhường không gian cho ghi chú từ lần năm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>background</code> ở mức <code>minimal</code> thành <code>var(--accent-soft)</code> rồi chọn Lần 10. Thanh Kibi lại hiện nền xanh hút mắt khỏi bài đọc. Xong thì trả lại giá trị bạn đã điền.</p>
+
+<h3>Bước 3: Đang gõ, đang đọc thì im</h3>
+<p>Như người bạn chung bàn học: thấy bạn cúi xuống viết, họ tự im và đợi bạn ngừng tay mới nói tiếp. Cách hoãn phản hồi tới khi thao tác dừng hẳn gọi là debounce. Xong bước này, cứ gõ hay cuộn là thanh Kibi tự mờ xuống và đứng yên.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-3.webp" width="1120" height="740" loading="lazy" alt="Trang Sổ đọc Mây Trắng sau bước 3: khi đang gõ ở Lần 1, thanh Kibi mờ xuống và nhãn Đang gõ · Kibi giữ yên sáng lên ở chân thẻ Sau"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Khi <code>data-busy="true"</code>, bạn hạ <code>opacity</code> kèm <code>transition</code> trên <code>.companion</code> để thanh mờ êm không nhảy khung, rồi tắt <code>animation</code> trên <code>#kibi-wave-pivot</code>. Trong JavaScript, bạn đặt mili giây chờ cho <code>BUSY_HOLD_MS</code> rồi viết <code>setBusy</code>, <code>cancelBusy</code> và <code>markBusy</code> bằng <code>clearTimeout</code> với <code>setTimeout</code>, sau đó gắn sự kiện gõ cho <code>noteInput</code>.</p>
+<pre><code>#workspace[data-busy="true"] .companion {
+  /* hạ độ rõ và thêm chuyển cảnh mượt */
+  ___
+}
+
+#workspace[data-busy="true"] #kibi-wave-pivot {
+  animation: ___;
+}
+
+.guard-pill {
+  display: inline-flex;
+}</code></pre>
+<pre><code>const BUSY_HOLD_MS = ___;
+let busyTimer = 0;
+
+function setBusy(isBusy) {
+  /* gán workspace.dataset.busy và đổi chữ guardPill */
+  ___
+}
+
+function cancelBusy() {
+  /* huỷ đồng hồ chờ rồi gọi setBusy(false) */
+  ___
+}
+
+function markBusy() {
+  /* gọi setBusy(true), huỷ đồng hồ cũ và hẹn BUSY_HOLD_MS mới tắt */
+  ___
+}
+
+readingBox.addEventListener('scroll', markBusy, { passive: true });
+/* gắn focus, input vào markBusy và blur vào cancelBusy trên noteInput, rồi gọi setBusy(false) */</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.5:</strong> <code>{ passive: true }</code> báo hàm lắng nghe cuộn không chặn thao tác để khung chữ lướt mượt.</p></div>
+<p><strong>Đúng rồi khi:</strong> chọn Lần 1 rồi gõ vào ô ghi chú, thanh Kibi mờ xuống, tay dừng vẫy và chân thẻ hiện "Đang gõ · Kibi giữ yên" cho tới sau khi ngừng tay một lát.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu quên huỷ đồng hồ cũ mỗi phím mới, thanh Kibi sẽ làm gì lúc bạn đang viết?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hạ độ rõ kèm chuyển cảnh êm mà không đổi chiều cao hộp, tắt vẫy khi bận và đặt khoảng nghỉ tránh chớp tắt. Trong JS, <code>cancelBusy</code> huỷ <code>busyTimer</code>, còn <code>markBusy</code> đặt lại đồng hồ mỗi phím.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>opacity: 0.35</code>, <code>transition: opacity 220ms ease</code>, <code>animation: none</code> và <code>BUSY_HOLD_MS = 1800</code>. Huỷ <code>busyTimer</code> bằng <code>clearTimeout</code> trong <code>cancelBusy</code> lẫn <code>markBusy</code>, hẹn <code>setTimeout</code>, gắn <code>focus</code>, <code>input</code>, <code>blur</code> rồi gọi <code>setBusy(false)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Dim the companion while the user types or scrolls, and show a calm status pill */
+#workspace[data-busy="true"] .companion {
+  opacity: 0.35;
+  transition: opacity 220ms ease;
+}
+
+#workspace[data-busy="true"] #kibi-wave-pivot {
+  animation: none;
+}
+
+.guard-pill {
+  display: inline-flex;
+}</code></pre>
+<pre><code>/* Step 3: Enter busy mode on focus, input, or scroll, then wait 1.8s after activity stops */
+const BUSY_HOLD_MS = 1800;
+let busyTimer = 0;
+
+function setBusy(isBusy) {
+  workspace.dataset.busy = String(isBusy);
+  guardPill.textContent = isBusy ? 'Đang gõ · Kibi giữ yên' : 'Tự im khi gõ hoặc cuộn';
+}
+
+function cancelBusy() {
+  clearTimeout(busyTimer);
+  setBusy(false);
+}
+
+function markBusy() {
+  setBusy(true);
+  clearTimeout(busyTimer);
+  busyTimer = setTimeout(() =&gt; setBusy(false), BUSY_HOLD_MS);
+}
+
+noteInput.addEventListener('focus', markBusy);
+noteInput.addEventListener('input', markBusy);
+readingBox.addEventListener('scroll', markBusy, { passive: true });
+noteInput.addEventListener('blur', cancelBusy);
+
+setBusy(false);</code></pre><p>Hạ độ rõ xuống 0,35 giữ nguyên chiều cao hộp để ô nhập không nhảy, còn 1,8 giây tránh nhấp nháy giữa các từ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>BUSY_HOLD_MS</code> xuống <code>150</code> rồi gõ chậm. Thanh Kibi sẽ chớp sáng tắt theo từng phím. Xong thì trả lại số bạn đã điền.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: ẩn thanh nhân vật bằng <code>display: none</code> khi đang gõ.</strong> Nếu thanh phía trên biến mất lúc bạn bấm vào ô nhập, khung đọc và ô viết sẽ nhảy tụt lên dưới con trỏ. Khi bận chỉ nên hạ độ rõ, còn chỉ ẩn hẳn khi bấm nút tắt tổng.</p></div>
+
+<h3>Bước 4: Một nút tắt hết và nhớ lựa chọn</h3>
+<p>Như công tắc tổng ở cửa phòng ngủ: gạt một lần tắt hết đèn trang trí lẫn tiếng chuông, hôm sau vẫn nhớ. Xong bước này, nút góc trên thành công tắc bo tròn ẩn thanh Kibi, tắt tiếng bấm Lưu và giữ nguyên khi tải lại.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-4.webp" width="1120" height="740" loading="lazy" alt="Trang Sổ đọc Mây Trắng sau bước 4: nút Tắt hết hiệu ứng ở góc trên thành công tắc bo tròn kèm chấm trạng thái"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Bạn tạo dáng <code>.quiet-btn</code> thành nút bo tròn có <code>min-height</code> thoải mái khi chạm, rồi đổi màu khi <code>aria-pressed="true"</code> và ẩn <code>.companion</code> bằng <code>display</code> khi <code>data-quiet="true"</code>. Trong JavaScript, bạn viết <code>applyQuiet</code> dùng <code>localStorage</code> (ngăn lưu của trình duyệt, Bài 8.3), nối nút tắt, chặn tiếng ở nút Lưu và đọc lại khi tải trang.</p>
+<pre><code>.quiet-btn {
+  /* công tắc bo tròn, min-height đủ chạm thoải mái, viền, màu và phông rõ */
+  ___
+}
+
+.quiet-btn[aria-pressed="true"] {
+  /* chuyển sang màu nhấn khi đang bật */
+  ___
+}
+
+#workspace[data-quiet="true"] .companion {
+  display: ___;
+}</code></pre>
+<pre><code>const QUIET_KEY = 'maytrang.quiet';
+
+function applyQuiet(isQuiet) {
+  /* gán workspace.dataset.quiet, aria-pressed, đổi quietLabel và lưu vào localStorage trong try/catch */
+  ___
+}
+
+quietBtn.addEventListener('click', () =&gt; {
+  /* đảo trạng thái hiện tại rồi gọi applyQuiet */
+  ___
+});
+
+saveBtn.addEventListener('click', () =&gt; {
+  /* chỉ gọi playSoftChime() khi chưa bật yên tĩnh */
+  ___
+});
+
+/* lúc mở trang: đọc QUIET_KEY từ localStorage trong try/catch rồi gọi applyQuiet */</code></pre>
+<p><strong>Đúng rồi khi:</strong> nút góc trên thành công tắc bo tròn có chấm nhỏ. Bấm vào thì nút đổi màu nhấn, ẩn Kibi, tắt tiếng Lưu và tải lại vẫn nhớ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>WCAG AAA (2.5.5) đặt mức vùng chạm thoải mái là bao nhiêu điểm ảnh (AA 2.5.8 chỉ đòi 24 px)? Cặp động từ nào ghi và đọc khoá trong trình duyệt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xếp chấm và chữ trên cùng hàng ngang, bo tròn hết cỡ, đặt chiều cao khớp các nút khác, đổi màu nhấn khi bật và bỏ hẳn thanh Kibi lúc yên tĩnh. Trong JS, bọc <code>localStorage</code> bằng <code>try/catch</code> và thoát sớm trước <code>playSoftChime()</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS: <code>.quiet-btn</code> dùng <code>min-height: 44px</code>, <code>padding: 0 16px</code>, <code>border-radius: 999px</code>; khi bật dùng <code>var(--accent)</code> và <code>var(--accent-ink)</code>; ẩn thanh bằng <code>display: none</code>. JS: dùng <code>setItem</code>, <code>getItem</code> và thoát sớm khi <code>data-quiet</code> là <code>'true'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Style the single master quiet switch and hide decorative companion UI when active */
+.quiet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.quiet-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+#workspace[data-quiet="true"] .companion {
+  display: none;
+}</code></pre>
+<pre><code>/* Step 4: Wire one master switch that silences companion UI and optional click sound, and persists choice */
+const QUIET_KEY = 'maytrang.quiet';
+
+function applyQuiet(isQuiet) {
+  workspace.dataset.quiet = String(isQuiet);
+  quietBtn.setAttribute('aria-pressed', String(isQuiet));
+  quietLabel.textContent = isQuiet ? 'Đang yên tĩnh' : 'Tắt hết hiệu ứng';
+  try {
+    localStorage.setItem(QUIET_KEY, isQuiet ? '1' : '0');
+  } catch {}
+}
+
+quietBtn.addEventListener('click', () =&gt; {
+  const next = workspace.dataset.quiet !== 'true';
+  applyQuiet(next);
+});
+
+saveBtn.addEventListener('click', () =&gt; {
+  if (workspace.dataset.quiet === 'true') return;
+  playSoftChime();
+});
+
+let savedQuiet = false;
+try {
+  savedQuiet = localStorage.getItem(QUIET_KEY) === '1';
+} catch {}
+applyQuiet(savedQuiet);</code></pre><p>Một cờ <code>data-quiet</code> điều khiển chung cả hình lẫn tiếng, còn <code>localStorage</code> giúp người dùng chỉ phải tắt đúng một lần.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá tạm dòng kiểm tra <code>data-quiet</code> trong sự kiện bấm Lưu rồi bật Đang yên tĩnh và bấm Lưu. Loa vẫn kêu bíp làm mất lòng tin ngay. Xong thì trả lại dòng đó.</p>
+
+<h3>Bước 5: Tôn trọng cài đặt máy và dừng khi ẩn thẻ</h3>
+<p>Như khách đã dặn lễ tân "đừng mở nhạc": vào phòng là nhạc tắt sẵn, không phải dặn lại. Trang web cũng đọc sẵn tuỳ chọn giảm chuyển động của máy (Bài 4.7 và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>) và tạm dừng khi bạn chuyển thẻ.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-5.webp" width="1120" height="740" loading="lazy" alt="Trang Sổ đọc Mây Trắng sau bước 5: nhãn Chuyển động nhẹ · tab đang mở hiện cạnh nhãn tự im ở chân thẻ Sau"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn đặt <code>animation-play-state</code> khi <code>data-paused="true"</code> để dừng tay vẫy, rồi điền tên truy vấn giảm chuyển động cùng luật tắt hoạt hình vào <code>@media</code>. Trong JavaScript, bạn đưa cùng truy vấn đó vào <code>matchMedia</code>, viết thân <code>syncEnv</code> và điền sự kiện đổi thẻ trên <code>document</code>.</p>
+<pre><code>.env-pill {
+  display: inline-flex;
+}
+
+#workspace[data-paused="true"] #kibi-wave-pivot {
+  animation-play-state: ___;
+}
+
+@media (___: reduce) {
+  #kibi-wave-pivot,
+  #before-wave-pivot,
+  .before-dot {
+    /* tắt hẳn hoạt hình và co thời gian chuyển cảnh xuống gần 0 */
+    ___
+  }
+}</code></pre>
+<pre><code>const motionQuery = matchMedia('(___: reduce)');
+
+function syncEnv() {
+  /* đọc document.hidden, cập nhật data-paused, gọi cancelBusy() khi ẩn và ghi chữ vào envPill */
+  ___
+}
+
+document.addEventListener('___', syncEnv);
+window.addEventListener('pagehide', cancelBusy);
+/* gắn thêm sự kiện change cho motionQuery rồi gọi syncEnv() lúc mở trang */</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a> và Bài 7.7:</strong> <code>matchMedia(…)</code> giúp JavaScript kiểm tra <code>@media</code> và nghe khi cài đặt đổi. Sự kiện <code>pagehide</code> huỷ đồng hồ lúc rời trang mà vẫn giữ bộ nhớ đệm quay lại (bfcache).</p></div>
+<p><strong>Đúng rồi khi:</strong> chân thẻ Sau hiện nhãn "Chuyển động nhẹ · tab đang mở", và khi bật giảm chuyển động trong DevTools Rendering, cả tay Kibi lẫn chấm đỏ thẻ Trước đều đứng yên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi chuyển sang thẻ khác, vì sao nên dừng cả tay vẫy lẫn trạng thái bận?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tìm trạng thái giữ hoạt hình đứng yên, truy vấn <code>@media</code> đọc tuỳ chọn giảm chuyển động, cách <code>syncEnv</code> đồng bộ <code>document.hidden</code> với chữ nhãn và sự kiện báo đổi thẻ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>paused</code>, <code>prefers-reduced-motion</code>, <code>animation: none !important</code> và <code>transition-duration: 0.01ms !important</code>. Trong <code>syncEnv</code>, gán <code>data-paused</code>, gọi <code>cancelBusy()</code> khi ẩn, đổi <code>envPill</code>; lắng nghe <code>'visibilitychange'</code>, <code>change</code> trên <code>motionQuery</code> rồi gọi <code>syncEnv()</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: Respect system reduced-motion preference and pause motion when the tab is hidden */
+.env-pill {
+  display: inline-flex;
+}
+
+#workspace[data-paused="true"] #kibi-wave-pivot {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kibi-wave-pivot,
+  #before-wave-pivot,
+  .before-dot {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre>
+<pre><code>/* Step 5: Sync reduced-motion preference, pause on hidden tab, and cancel timers on exit */
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+
+function syncEnv() {
+  const hidden = document.hidden;
+  workspace.dataset.paused = String(hidden);
+  if (hidden) cancelBusy();
+  envPill.textContent = motionQuery.matches
+    ? 'Hệ thống: giảm chuyển động'
+    : hidden
+      ? 'Tab ẩn · đã tạm dừng'
+      : 'Chuyển động nhẹ · tab đang mở';
+}
+
+document.addEventListener('visibilitychange', syncEnv);
+motionQuery.addEventListener('change', syncEnv);
+window.addEventListener('pagehide', cancelBusy);
+
+syncEnv();</code></pre><p>Gọi <code>cancelBusy()</code> khi ẩn thẻ giúp không bị kẹt trạng thái bận, còn chỉ huỷ đồng hồ ở <code>pagehide</code> (không gỡ bộ lắng nghe) để khi trang được mở lại từ bộ nhớ đệm, nó vẫn biết dừng lúc bạn ẩn thẻ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá <code>.before-dot</code> khỏi luật giảm chuyển động rồi bật giả lập ở mục Rendering trong DevTools. Tay Kibi dừng nhưng chấm đỏ thẻ Trước vẫn nháy. Xong thì thêm lại bộ chọn đó.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gọi <code>localStorage</code> mà không bọc <code>try/catch</code>.</strong> Trong <code>iframe</code> cô lập hoặc khi người dùng chặn lưu trữ, đọc hay ghi <code>localStorage</code> trần sẽ ném lỗi bảo mật và dừng mã phía sau.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng 8.6 — Kéo thử, tìm 7 lỗi và tự chấm</span><span class="lc-sub">Kéo số nhịp vẫy, ngưỡng giảm bậc, độ mờ khi gõ và xem mã đổi ngay</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>So lại ba dự đoán đầu bài:</p>
+<ol>
+  <li>Lần 1: Kibi vẫy 2 nhịp (0,9 giây mỗi nhịp) rồi đứng yên.</li>
+  <li>Lần 10: Kibi thu từ 56 xuống 36 px (giảm 35,7 phần trăm) trên nền trong suốt.</li>
+  <li>Khi gõ: thanh Kibi hạ độ rõ còn 35 phần trăm và đợi 1,8 giây mới sáng lại.</li>
+</ol>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Lần 1</td><td>Kibi 56 px · 2 nhịp 0,9 s</td><td>Theo mắt mình, rõ nụ cười và xong trước khi bạn đọc.</td></tr>
+    <tr><td>Lần 5 trở đi</td><td>Kibi 36 px · nền trong suốt</td><td>Giảm 35,7 phần trăm bề rộng để mắt đi thẳng xuống bài đọc.</td></tr>
+    <tr><td>Đang gõ</td><td>Độ rõ 0,35 · chờ 1,8 s</td><td>Lùi đủ sâu mà không nhảy bố cục hay chớp tắt giữa các từ.</td></tr>
+    <tr><td>Nút tắt hết</td><td>Cao tối thiểu 44 px</td><td>Đạt mức vùng chạm thoải mái WCAG AAA (2.5.5) ở cả 390 lẫn 1280 px.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Tương phản chữ chính trên nền thẻ (sáng): 15,91 lần, đạt mức AAA
+Tương phản chữ phụ trên nền thẻ (sáng): 6,86 lần, đạt mức AA
+Tương phản nút tắt hết khi bật (sáng): 6,20 lần, đạt mức AA
+Tương phản chữ chính trên nền thẻ (tối): 14,31 lần, đạt mức AAA
+Tương phản nút tắt hết khi bật (tối): 9,32 lần, đạt mức AAA
+Cỡ Kibi giảm từ 56 px xuống 36 px ở lần ghé thứ 10 (giảm 35,7 %)
+Tổng thời gian vẫy ở lần 1: 1,8 giây (2 nhịp); ở lần 10 là 0 giây
+Độ rõ khi đang gõ: 35 %; thời gian giữ im sau phím cuối: 1,8 giây</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc Mục 2 trang mô phỏng) và đặt 5 phút tự tìm đủ 7 lỗi làm phiền.</p>
+<details>
+  <summary>Đáp án 7 lỗi</summary>
+  <ol>
+    <li>Kibi vẫy tay vô hạn ở lần ghé thứ mười, kéo mắt liên tục khỏi bài đọc.</li>
+    <li>Lời chào và câu hướng dẫn dài của lần đầu vẫn giữ nguyên tới lần mười.</li>
+    <li>Hộp mẹo nổi đè lên dòng đầu ô ghi chú ngay lúc người dùng muốn viết.</li>
+    <li>Nút tắt bị giấu nhỏ xíu cao 22 px bằng chữ xám mờ ở đáy thẻ.</li>
+    <li>Bốn ô tích rời rạc bắt người dùng tự tắt từng mục thay vì một nút tổng.</li>
+    <li>Nhãn đỏ nhấp nháy liên tục tạo báo động giả và bỏ qua cài đặt giảm chuyển động.</li>
+    <li>Khung đọc chữ sát mép, chữ xám trên nền xám khó đọc.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình lên mẫu</h3>
+<p>Vào Mục 3 trên <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien.html?lang=vi#tu-cham" target="_blank" rel="noopener">trang mô phỏng</a>, dán tệp HTML bạn gõ rồi bấm Chấm bài để đo bảy tiêu chí và chồng lên mẫu. Đạt đủ 7 trên 7 rồi hãy so với <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự làm không dùng AI)</strong></p>
+  <p>Đổi ít nhất ba quyết định theo gu riêng mà vẫn qua máy chấm. Hãy giữ nguyên các <code>id</code> và lớp của tệp bắt đầu để máy đo đúng phần tử.</p>
+  <ul>
+    <li>Đổi bài đọc, lời chào và màu nhấn riêng sao cho nút bật đạt tương phản AA ở cả hai nền.</li>
+    <li>Vùng máy cho qua: Kibi lần 1 từ 44 tới 68 px, nhịp vẫy 1 tới 4, Kibi lần 10 từ 24 tới 42 px (nhỏ hơn lần 1), độ rõ khi gõ 0,15 tới 0,55, nút tắt cao từ 44 px.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> qua đủ 7 tiêu chí, không tràn ngang ở 390 px và có đủ ba dòng nhật ký thiết kế.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> đúng ba dòng (chọn gì, vì sao, bỏ gì). Ví dụ:</p>
+<ol>
+  <li>Mình đổi thành sổ chép hợp âm, giảm vẫy còn 1 nhịp và hạ độ rõ khi gõ xuống 0,25.</li>
+  <li>Theo mắt mình, một nhịp vẫy là đủ chào, còn mức 0,25 đỡ làm phân tâm khỏi nốt nhạc.</li>
+  <li>Mình rút lời chào lần bốn còn hai chữ ngắn cho đỡ lặp.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn muốn thêm nhân vật cho sản phẩm có cá tính, nhưng quản lý lo người dùng sẽ khó chịu sau vài tuần. Bạn kiểm soát bằng mã thế nào?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Vấn đề không ở nhân vật mà ở việc lặp mãi kiểu chào ngày đầu. Mình chia ba bậc để từ lần năm nó thu thành dòng tĩnh không nền màu. Khi người dùng gõ hay cuộn, mình hạ độ rõ xuống 0,35 và đợi 1,8 giây mới sáng lại. Đánh đổi là người cũ ít thấy hoạt hình hơn, còn theo mắt mình thì đỡ cắt mạch hơn, dù mình chưa đo với người dùng. Mình gắn thêm nút tắt hết 44 px lưu qua <code>localStorage</code>, tôn trọng <code>prefers-reduced-motion</code> và dừng khi ẩn thẻ."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I decay the mascot across three visit tiers, dim it to 0.35 while typing or scrolling, and ship one 44 px master quiet switch with reduced-motion and hidden-tab guards."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">progressive decay</span><span class="v">Giảm dần độ nổi bật của lời chào theo số lần người dùng quay lại.</span></div>
+  <div class="kv"><span class="k">debounce</span><span class="v">Đợi thao tác gõ hoặc cuộn ngừng đủ một khoảng rồi mới khôi phục giao diện.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Truy vấn đọc cài đặt giảm chuyển động từ hệ điều hành.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">Sự kiện phát ra mỗi khi thẻ trình duyệt bị ẩn hoặc hiện lại.</span></div>
+  <div class="kv"><span class="k">pagehide</span><span class="v">Sự kiện lúc rời trang dùng để huỷ bộ hẹn giờ đang chờ mà vẫn giữ nguyên bộ nhớ đệm quay lại.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giữ nhân vật ở vai phụ, vẫy hữu hạn và giảm dần qua ba bậc theo số lần gặp.</li>
+  <li>Đang gõ hay đang cuộn thì hạ độ rõ và ngừng chuyển động mà không làm nhảy bố cục.</li>
+  <li>Một nút tắt hết cao 44 px có lưu lựa chọn, đi kèm tôn trọng giảm chuyển động và dừng khi thẻ ẩn.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — prefers-reduced-motion</span><span class="lc-sub">Tài liệu chính thức về truy vấn giảm chuyển động</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — Page Visibility API</span><span class="lc-sub">Tài liệu chính thức về document.hidden và visibilitychange</span></span>
+</a>

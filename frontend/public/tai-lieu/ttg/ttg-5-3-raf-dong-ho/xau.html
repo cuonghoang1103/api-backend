@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản tin Xưởng chữ Mộc Lan (bản giật)</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #f0efe8;
+      --ink: #1b211e;
+      --muted: #55615b;
+      --line: #dedcd2;
+      --accent: #0f6e56;
+      --accent-soft: #e2f2ec;
+      --accent-ink: #ffffff;
+      --warn: #a33b1f;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+    /* Bug 1: sticky backdrop blur re-samples moving content behind it on every scroll frame */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--line);
+    }
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.2;
+      font-weight: 650;
+    }
+    .sub {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    /* Bug 7: infinite box-shadow pulse repainting every frame with zero prefers-reduced-motion guard */
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(163, 59, 31, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(163, 59, 31, 0); }
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fae9e3;
+      color: var(--warn);
+      font-size: 14px;
+      font-weight: 600;
+      animation: pulse-ring 1.1s linear infinite;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+    .btn-run {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 600 15px/1 inherit;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .ticker-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    /* Bug 3: animates left instead of transform */
+    .ticker-track {
+      position: relative;
+      left: 0;
+      display: flex;
+      width: max-content;
+    }
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 24px;
+      padding-right: 24px;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .sep {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .studio-strip {
+      margin-top: 20px;
+    }
+    .cycle-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    /* Bug 4: animates width with transition: all fighting the JS timer */
+    .cycle-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .cycle-fill {
+      width: 24%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: all 0.25s linear;
+    }
+    .meter-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      margin-top: 18px;
+    }
+    .meter-row {
+      display: grid;
+      gap: 6px;
+    }
+    .meter-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .meter-note {
+      color: var(--muted);
+    }
+    .meter-slot {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    /* Bug 5: animates width directly while reading offsetWidth in the same loop */
+    .meter-fill {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .schedule {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .schedule h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 620;
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .slot-card {
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .slot-card h3 {
+      margin: 4px 0;
+      font-size: 15px;
+    }
+    .slot-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .timer-note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--warn);
+      font-variant-numeric: tabular-nums;
+    }
+    .spacer {
+      height: 520px;
+      padding-top: 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    @media (max-width: 640px) {
+      .meter-list,
+      .schedule-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-bar" data-loi="1">
+    <div class="sticky-inner">
+      <div>
+        <h1>Bản tin Xưởng chữ Mộc Lan</h1>
+        <p class="sub">Lịch mở xưởng và các bản phát hành trong tuần</p>
+      </div>
+      <div class="controls">
+        <span class="live-badge" data-loi="7">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="status-text">Nhịp tự do</span>
+        </span>
+        <button class="btn-run" id="toggle-run" type="button" data-loi="2" aria-pressed="false">Chạy</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stage" id="news-stage">
+      <div class="ticker-box" data-loi="3">
+        <div class="ticker-track" id="ticker-track">
+          <div class="ticker-group">
+            <span class="ticker-item"><span class="sep"></span>Số 14: Bộ phông Nếp Mới mở thử nghiệm ngày 18/11</span>
+            <span class="ticker-item"><span class="sep"></span>Buổi xem bài tối thứ Năm tại phòng 204 lúc 19:00</span>
+            <span class="ticker-item"><span class="sep"></span>Kho 24 lưới chữ in đã bổ sung bản chú thích mới</span>
+            <span class="ticker-item"><span class="sep"></span>Hạn nộp mẫu triển lãm cuối kỳ lùi sang chủ nhật 22/11</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-item"><span class="sep"></span>Số 14: Bộ phông Nếp Mới mở thử nghiệm ngày 18/11</span>
+            <span class="ticker-item"><span class="sep"></span>Buổi xem bài tối thứ Năm tại phòng 204 lúc 19:00</span>
+            <span class="ticker-item"><span class="sep"></span>Kho 24 lưới chữ in đã bổ sung bản chú thích mới</span>
+            <span class="ticker-item"><span class="sep"></span>Hạn nộp mẫu triển lãm cuối kỳ lùi sang chủ nhật 22/11</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-strip">
+        <div class="cycle-head">
+          <span>Chu kỳ bảng tin</span>
+          <span id="cycle-pct">24%</span>
+        </div>
+        <div class="cycle-track" data-loi="4">
+          <div class="cycle-fill" id="cycle-fill"></div>
+        </div>
+
+        <div class="meter-list" data-loi="5">
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng in lụa</span><span class="meter-note">Đang in thử</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="0.2"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng vẽ chữ</span><span class="meter-note">Chỉnh nét dấu</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="1.1"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng đóng gáy</span><span class="meter-note">Khâu tay số 14</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="2.0"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-meta"><span>Phòng chụp mẫu</span><span class="meter-note">Đo sáng bìa</span></div>
+            <div class="meter-slot"><div class="meter-fill" data-phase="2.9"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" data-loi="6">
+      <h2>Lịch mở cửa trong tuần</h2>
+      <div class="schedule-grid">
+        <article class="slot-card">
+          <h3>Thứ Ba · In thử tờ gấp 2 màu</h3>
+          <p>Dùng giấy mỹ thuật định lượng 120 g tại phòng in lụa.</p>
+        </article>
+        <article class="slot-card">
+          <h3>Thứ Năm · Buổi xem bài mở</h3>
+          <p>Mang theo một trang mẫu tự tay dựng và sổ ghi chép.</p>
+        </article>
+      </div>
+      <p class="timer-note" id="timer-note">Lượt cập nhật bảng tin: 0</p>
+    </section>
+
+    <div class="spacer">Các buổi mở cửa đều miễn phí cho sinh viên mang theo bản vẽ hoặc tệp mã của mình. Khi xem lịch xưởng bên dưới, hãy để ý số lượt cập nhật ở phía trên.</div>
+  </main>
+
+  <script>
+    (() => {
+      const track = document.getElementById('ticker-track');
+      const firstGroup = track.querySelector('.ticker-group');
+      const cycleFill = document.getElementById('cycle-fill');
+      const cyclePct = document.getElementById('cycle-pct');
+      const meterFills = [...document.querySelectorAll('.meter-fill')];
+      const runBtn = document.getElementById('toggle-run');
+      const timerNote = document.getElementById('timer-note');
+
+      let tickerTimer = 0;
+      let meterTimer = 0;
+      let x = 48;
+      let ticks = 0;
+      const phases = meterFills.map((el) => Number(el.dataset.phase) || 0);
+
+      track.style.left = `${-x}px`;
+
+      function startBrokenLoops() {
+        // Bug 2 & 3: setInterval(16) with fixed per-frame pixel step and layout-triggering left
+        tickerTimer = setInterval(() => {
+          const loopWidth = firstGroup.offsetWidth || 600;
+          x = (x + 3) % loopWidth;
+          track.style.left = `${-x}px`;
+          const pct = Math.round((x / loopWidth) * 100);
+          // Bug 4: width write fighting transition: all
+          cycleFill.style.width = `${pct}%`;
+          cyclePct.textContent = `${pct}%`;
+          ticks += 1;
+          timerNote.textContent = `Lượt cập nhật bảng tin: ${ticks}`;
+        }, 16);
+
+        // Bug 5: second separate timer interleaving offsetWidth reads and style.width writes
+        meterTimer = setInterval(() => {
+          meterFills.forEach((el, i) => {
+            const slotW = el.parentElement.offsetWidth;
+            phases[i] += 0.08;
+            const px = Math.round(slotW * (0.25 + 0.7 * (0.5 + 0.5 * Math.sin(phases[i]))));
+            el.style.width = `${px}px`;
+          });
+        }, 20);
+      }
+
+      function stopBrokenLoops() {
+        clearInterval(tickerTimer);
+        clearInterval(meterTimer);
+        tickerTimer = 0;
+        meterTimer = 0;
+      }
+
+      runBtn.addEventListener('click', () => {
+        if (tickerTimer) {
+          stopBrokenLoops();
+          runBtn.setAttribute('aria-pressed', 'false');
+          runBtn.textContent = 'Chạy';
+        } else {
+          startBrokenLoops();
+          runBtn.setAttribute('aria-pressed', 'true');
+          runBtn.textContent = 'Tạm dừng';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

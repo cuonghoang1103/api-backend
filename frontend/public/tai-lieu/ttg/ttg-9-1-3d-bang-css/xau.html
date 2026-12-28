@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiệm Trà Đồi Sương — Phiên bản xấu</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #eef0ea;
+    color: #1b2420;
+    font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+  }
+
+  .page-head {
+    margin: 0 0 24px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: #525f58;
+  }
+
+  .studio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+
+  .panel {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 15px;
+    color: #525f58;
+  }
+
+  /* Flaw 1: perspective too close, causing harsh fish-eye distortion */
+  .scene {
+    width: 280px;
+    height: 360px;
+    display: grid;
+    place-items: center;
+    perspective: 220px;
+  }
+
+  /* Flaw 6: uncapped tilt resting far too steeply */
+  .tilt-wrap {
+    width: 280px;
+    height: 360px;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 18deg)) rotateY(var(--ry, 26deg));
+  }
+
+  .flip-card {
+    position: relative;
+    width: 280px;
+    height: 360px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+
+  .flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  /* Flaw 3: cramped padding and heavy dark drop shadow */
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    border: 1px solid #c9c9be;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 44px rgba(0, 0, 0, 0.44);
+    backface-visibility: visible;
+  }
+
+  .card-front {
+    background: #ffffff;
+  }
+
+  /* Flaw 2: backface-visibility left visible so mirrored text bleeds through */
+  .card-back {
+    background: rgba(235, 242, 232, 0.58);
+    transform: rotateY(180deg);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .card-art {
+    margin: 12px auto;
+    display: block;
+    color: #1e5f4a;
+  }
+
+  .card-title {
+    margin: 0 0 4px;
+    font-size: 21px;
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+  }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid #d4d4c8;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .back-title {
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
+
+  .brew-specs {
+    margin: 8px 0;
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .brew-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #c4cec0;
+    padding-bottom: 4px;
+  }
+
+  .brew-row dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Flaw 4: translateZ(104px) on a 160px cube splits every seam open */
+  .scene-cube {
+    --half: 104px;
+  }
+
+  .cube {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    transform-style: preserve-3d;
+    transform: rotateX(-18deg) rotateY(-26deg);
+    transition: transform 0.55s ease;
+  }
+
+  .cube[data-view="front"] {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+
+  .cube[data-view="back"] {
+    transform: rotateX(-14deg) rotateY(154deg);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #a8a89a;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 13px;
+    background: #dcd8c8;
+  }
+
+  .face-front {
+    transform: translateZ(var(--half));
+  }
+
+  .face-back {
+    transform: rotateY(180deg) translateZ(var(--half));
+  }
+
+  /* Flaw 5: clashing saturated color and low text contrast */
+  .face-right {
+    background: #2bd97c;
+    color: #fff6a8;
+    border-color: #18b863;
+    transform: rotateY(90deg) translateZ(var(--half));
+  }
+
+  .face-left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+  }
+
+  .face-top {
+    align-items: center;
+    justify-content: center;
+    transform: rotateX(90deg) translateZ(var(--half));
+  }
+
+  .face-bottom {
+    align-items: center;
+    justify-content: center;
+    transform: rotateX(-90deg) translateZ(var(--half));
+  }
+
+  .face-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+  }
+
+  /* Flaw 7: tiny buttons under 44px, removed focus outline, no active cue */
+  .controls {
+    display: flex;
+    gap: 4px;
+  }
+
+  .btn {
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 1px solid #bdbdb2;
+    background: #ffffff;
+    color: #333;
+    font: 500 12px/1 inherit;
+    cursor: pointer;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <h1>Tiệm Trà Đồi Sương</h1>
+    <p>Hộp mẫu vụ xuân và thẻ hướng dẫn pha cho một ấm trà đầu ngày.</p>
+  </header>
+
+  <main class="studio">
+    <section class="panel">
+      <h2 class="panel-title">Thẻ nếm thử</h2>
+      <div class="scene" id="card-scene">
+        <div class="tilt-wrap" id="card-tilt" data-loi="6">
+          <div class="flip-card" id="flip-card">
+            <article class="card-face card-front" data-loi="3">
+              <div class="card-top">
+                <span>Cầu Đất · 1.450 m</span>
+                <span>2026</span>
+              </div>
+              <svg class="card-art" width="110" height="76" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+                <path d="M16 68c18-12 34-18 52-18 14 0 26 4 36 12" stroke="#965b1c" stroke-width="1.6"/>
+                <path d="M58 54C42 46 34 31 38 14c17 4 29 16 32 34" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M58 54C71 45 82 34 86 20c-13 2-24 10-29 22" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+              <h3 class="card-title">Ô Long Mây Sớm</h3>
+              <p class="card-desc">Hương hoa nhài nhẹ, nước vàng trong, hậu ngọt thanh kéo dài.</p>
+              <div class="card-foot">
+                <span>Vụ xuân · 80 g</span>
+                <span>Thu hái tay</span>
+              </div>
+            </article>
+
+            <article class="card-face card-back" data-loi="2">
+              <h3 class="back-title">Cách pha chuẩn</h3>
+              <dl class="brew-specs">
+                <div class="brew-row"><dt>Nhiệt độ nước</dt><dd>88 °C</dd></div>
+                <div class="brew-row"><dt>Lượng trà</dt><dd>5 g</dd></div>
+                <div class="brew-row"><dt>Lần hãm đầu</dt><dd>2 phút 30 giây</dd></div>
+              </dl>
+              <p>Tráng ấm bằng nước nóng trước khi thả trà.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls" data-loi="7">
+        <button type="button" class="btn" id="flip-btn" aria-pressed="false">Lật xem cách pha</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Hộp mẫu vụ xuân</h2>
+      <div class="scene scene-cube" id="cube-scene" data-loi="1">
+        <div class="cube" id="tea-cube" data-view="iso" data-loi="4">
+          <div class="face face-front">
+            <span>Đồi Sương</span>
+            <div>
+              <p class="face-name">Ô Long Mây Sớm</p>
+              <span>Vụ xuân · 80 g</span>
+            </div>
+          </div>
+          <div class="face face-back">
+            <span>Bảo quản</span>
+            <span>Đóng gói tại Đà Lạt</span>
+          </div>
+          <div class="face face-right" data-loi="5">
+            <span>Vùng trồng</span>
+            <div>
+              <p class="face-name">Cầu Đất</p>
+              <span>Độ cao 1.450 m</span>
+            </div>
+            <span>Lá nguyên</span>
+          </div>
+          <div class="face face-left">
+            <span>Hương vị</span>
+            <p class="face-name">Hoa nhài</p>
+          </div>
+          <div class="face face-top">
+            <span>Vụ Xuân</span>
+          </div>
+          <div class="face face-bottom">
+            <span>Lô 04</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn" data-view="iso">Góc 3/4</button>
+        <button type="button" class="btn" data-view="front">Mặt trước</button>
+        <button type="button" class="btn" data-view="back">Mặt sau</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const flipCard = document.getElementById('flip-card');
+  const flipBtn = document.getElementById('flip-btn');
+  flipBtn.addEventListener('click', () => {
+    const flipped = flipCard.classList.toggle('is-flipped');
+    flipBtn.setAttribute('aria-pressed', String(flipped));
+  });
+
+  const teaCube = document.getElementById('tea-cube');
+  document.querySelectorAll('[data-view]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      teaCube.dataset.view = btn.dataset.view;
+    });
+  });
+
+  const cardScene = document.getElementById('card-scene');
+  const cardTilt = document.getElementById('card-tilt');
+  cardScene.addEventListener('pointermove', (event) => {
+    const rect = cardScene.getBoundingClientRect();
+    const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const py = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    cardTilt.style.setProperty('--rx', `${(-py * 42).toFixed(1)}deg`);
+    cardTilt.style.setProperty('--ry', `${(px * 42).toFixed(1)}deg`);
+  });
+</script>
+</body>
+</html>

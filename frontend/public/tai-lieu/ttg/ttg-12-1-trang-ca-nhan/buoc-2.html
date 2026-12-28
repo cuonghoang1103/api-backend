@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="chup" content="390x2920">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phạm Khánh An — Trang cá nhân</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #efece4;
+  --ink: #1a1d1b;
+  --ink-soft: #525954;
+  --accent: #a83c20;
+  --accent-hover: #892e16;
+  --on-accent: #ffffff;
+  --line: #dcd8ce;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141615;
+    --surface: #1d201e;
+    --ink: #eceae4;
+    --ink-soft: #a3aaa5;
+    --accent: #eb8a6c;
+    --accent-hover: #f3a48b;
+    --on-accent: #141615;
+    --line: #2d322f;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+}
+a { color: inherit; }
+h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+ol { list-style: none; }
+svg { display: block; width: 100%; height: 100%; }
+
+/* Step 1: spacing tokens and 390px single-column shell */
+:root {
+  --s-1: 8px;
+  --s-2: 16px;       /* mobile side margin for a 390px viewport */
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;       /* vertical section rhythm on small screens */
+  --s-6: 72px;       /* wider vertical rhythm on desktop */
+  --radius: 10px;
+  --page-max: 920px; /* prevents wide screens from stretching rows */
+}
+
+.page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--s-2);
+}
+
+.hero,
+.section,
+.site-foot {
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+/* Step 2: top bar and two-font editorial hierarchy */
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  padding-block: var(--s-2);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.brand,
+.site-nav a,
+.proj-link,
+.contact-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* reliable finger tap target */
+}
+
+.brand,
+.site-nav a {
+  text-decoration: none;
+}
+
+.brand,
+.hero-title,
+.sec-title,
+.proj-title,
+.contact-mail {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.site-nav a {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.role {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: var(--s-2);
+}
+
+.hero-title {
+  font-size: clamp(32px, 5.5vw, 52px);
+  line-height: 1.12; /* tight leading keeps display headlines unified */
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin-bottom: var(--s-3);
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 54ch; /* keeps lines short enough to scan comfortably */
+  margin-bottom: var(--s-4);
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-head">
+    <a class="brand" href="#top">Phạm Khánh An</a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="#du-an">Dự án</a>
+      <a href="#ve-toi">Về tôi</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <p class="role">Sinh viên năm ba Công nghệ thông tin · Đà Nẵng</p>
+      <h1 class="hero-title">Tôi tự tay dựng giao diện web gọn, nhanh và <em>dễ đọc</em> trên màn hình nhỏ.</h1>
+      <p class="hero-lead">Tôi đang học năm ba và tìm kỳ thực tập giao diện web vào mùa hè tới. Dưới đây là ba sản phẩm nhỏ tôi tự phác giấy và viết bằng HTML, CSS, JavaScript thuần.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#du-an">Xem ba dự án</a>
+        <a class="btn btn-ghost" href="#lien-he">Gửi thư trao đổi</a>
+      </div>
+    </section>
+
+    <section class="section" id="du-an">
+      <div class="sec-head">
+        <h2 class="sec-title">Dự án tự làm</h2>
+        <p class="sec-note">Ba bài làm chọn lọc, mỗi bài giải một việc thật quanh ký túc xá và lớp học.</p>
+      </div>
+      <ol class="project-list">
+        <li class="project">
+          <div class="proj-thumb">
+            <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="240" fill="var(--surface)"/>
+              <rect x="28" y="44" width="264" height="152" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+              <rect x="46" y="62" width="96" height="10" rx="3" fill="var(--ink)"/>
+              <rect x="218" y="62" width="56" height="10" rx="3" fill="var(--accent)"/>
+              <line x1="46" y1="88" x2="274" y2="88" stroke="var(--line)"/>
+              <circle cx="52" cy="108" r="4" fill="var(--accent)"/>
+              <rect x="66" y="104" width="112" height="8" rx="3" fill="var(--ink-soft)" opacity=".65"/>
+              <rect x="226" y="104" width="48" height="8" rx="3" fill="var(--ink)" opacity=".8"/>
+              <circle cx="52" cy="134" r="4" fill="var(--ink-soft)" opacity=".5"/>
+              <rect x="66" y="130" width="94" height="8" rx="3" fill="var(--ink-soft)" opacity=".65"/>
+              <rect x="232" y="130" width="42" height="8" rx="3" fill="var(--ink)" opacity=".8"/>
+              <circle cx="52" cy="160" r="4" fill="var(--ink-soft)" opacity=".5"/>
+              <rect x="66" y="156" width="128" height="8" rx="3" fill="var(--ink-soft)" opacity=".65"/>
+              <rect x="220" y="156" width="54" height="8" rx="3" fill="var(--ink)" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="proj-body">
+            <p class="proj-meta">01 · 2026 · HTML, CSS, lưu trên máy</p>
+            <h3 class="proj-title">Sổ chi tiêu phòng trọ</h3>
+            <p class="proj-desc">Ghi nhanh tiền điện, nước và đồ dùng chung của bốn bạn cùng phòng, tự chia theo số ngày ở thực tế thay vì mở bảng tính.</p>
+            <a class="proj-link" href="#lien-he">Hỏi xem ghi chú thiết kế</a>
+          </div>
+        </li>
+        <li class="project">
+          <div class="proj-thumb">
+            <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="160" fill="var(--surface)"/>
+              <rect x="54" y="19" width="212" height="122" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+              <rect x="70" y="35" width="98" height="8" rx="3" fill="var(--ink)"/>
+              <line x1="78" y1="71" x2="242" y2="71" stroke="var(--line)" stroke-width="3"/>
+              <line x1="78" y1="71" x2="184" y2="71" stroke="var(--accent)" stroke-width="3"/>
+              <circle cx="78" cy="71" r="5" fill="var(--ink)"/>
+              <circle cx="131" cy="71" r="5" fill="var(--ink)"/>
+              <circle cx="184" cy="71" r="10" fill="var(--accent)" opacity=".2"/>
+              <circle cx="184" cy="71" r="5" fill="var(--accent)"/>
+              <circle cx="242" cy="71" r="5" fill="var(--bg)" stroke="var(--ink-soft)" stroke-width="2"/>
+              <rect x="70" y="99" width="64" height="22" rx="5" fill="var(--accent)"/>
+              <rect x="82" y="106" width="40" height="7" rx="3" fill="var(--on-accent)"/>
+              <rect x="144" y="99" width="64" height="22" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+              <rect x="156" y="106" width="40" height="7" rx="3" fill="var(--ink-soft)"/>
+            </svg>
+          </div>
+          <div class="proj-body">
+            <p class="proj-meta">02 · 2025 · Giao diện di động, SVG</p>
+            <h3 class="proj-title">Lịch xe buýt nội thành Đà Nẵng theo tuyến giờ cao điểm</h3>
+            <p class="proj-desc">Tra chuyến kế tiếp chỉ với hai lần chạm khi đứng ngoài trời nắng, ưu tiên cỡ chữ lớn và độ tương phản cao để liếc qua là thấy giờ.</p>
+            <a class="proj-link" href="#lien-he">Hỏi xem ghi chú thiết kế</a>
+          </div>
+        </li>
+        <li class="project">
+          <div class="proj-thumb">
+            <svg viewBox="0 0 320 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="320" height="280" fill="var(--surface)"/>
+              <rect x="28" y="64" width="264" height="152" rx="8" fill="var(--bg)" stroke="var(--line)"/>
+              <rect x="52" y="166" width="84" height="24" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+              <rect x="52" y="136" width="84" height="24" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+              <rect x="52" y="106" width="84" height="24" rx="5" fill="var(--accent)"/>
+              <path d="M150 118 C184 118 184 148 214 148" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="218" cy="148" r="4" fill="var(--accent)"/>
+              <rect x="184" y="86" width="84" height="10" rx="3" fill="var(--ink)"/>
+              <rect x="184" y="104" width="66" height="7" rx="3" fill="var(--ink-soft)" opacity=".7"/>
+              <rect x="184" y="168" width="84" height="22" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+            </svg>
+          </div>
+          <div class="proj-body">
+            <p class="proj-meta">03 · 2025 · Canvas, JavaScript thuần</p>
+            <h3 class="proj-title">Góc ôn tập ngăn xếp và hàng đợi</h3>
+            <p class="proj-desc">Cho bạn cùng lớp tự bấm thêm và lấy phần tử từng bước để hiểu đường đi của dữ liệu trước kỳ thi giữa kỳ.</p>
+            <a class="proj-link" href="#lien-he">Hỏi xem ghi chú thiết kế</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="ve-toi">
+      <div class="about-grid">
+        <div class="about-intro">
+          <h2 class="sec-title">Điều tôi chú trọng khi làm web</h2>
+          <p class="about-copy">Mỗi bài tập nhóm ở trường đều dạy tôi một chuyện: trang web chỉ thật sự có ích khi người dùng mở trên điện thoại cũ vẫn đọc rõ và bấm không nhầm.</p>
+        </div>
+        <dl class="principles">
+          <div class="principle">
+            <dt>Đọc nhanh trong vài giây</dt>
+            <dd>Đưa thông tin người xem cần lên trước và bỏ bớt những dòng chữ dài dòng không ai đọc hết.</dd>
+          </div>
+          <div class="principle">
+            <dt>Gọn gàng, ít rườm rà</dt>
+            <dd>Giữ trang thoáng đãng để nội dung tự nổi bật thay vì trang trí bằng nhiều khung viền chói mắt.</dd>
+          </div>
+          <div class="principle">
+            <dt>Dùng tốt cả ngày lẫn đêm</dt>
+            <dd>Chăm chút độ rõ của chữ ở hai chế độ màn hình và bảo đảm bàn phím đi qua được mọi liên kết.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="lien-he">
+    <h2 class="sec-title">Trao đổi về thực tập hoặc góp ý giao diện</h2>
+    <p class="foot-note">Nếu bạn muốn xem mã nguồn từng bước hoặc góp ý chỗ nào chưa dễ đọc, cứ gửi thư cho tôi.</p>
+    <a class="contact-mail" href="mailto:an@khanhan.example">an@khanhan.example</a>
+    <div class="foot-meta">
+      <span>Phạm Khánh An · Đà Nẵng</span>
+      <span>Tự viết bằng HTML và CSS thuần</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

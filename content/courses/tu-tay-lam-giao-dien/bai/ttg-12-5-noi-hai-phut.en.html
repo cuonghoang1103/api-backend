@@ -1,0 +1,398 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.5</span>
+<h2>Talking about your interface in two minutes</h2>
+<p class="lead">By the end of this lesson, you will have a hand-built two-minute talk sheet on your machine: four timed beats covering problem, decision, trade-off, and measured result, direct links to your design journal, short English cues, and a rehearsal clock.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/mau.html" target="_blank" rel="noopener">model talk sheet</a> for fictional student Le Hoai Nam in light and dark mode. Skip DevTools and write down three guesses by eye to check at the end:</p>
+<ol>
+  <li>In each beat card, roughly what share of the card width does the left column take?</li>
+  <li>Roughly how many words is the main script, and should you speak faster or slower than everyday pace to leave room for opening four journal pages?</li>
+  <li>In dark mode, how does the journal link change colour, and does its contrast stay above the reading bar?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>The model splits into four layers, each handling one clear job:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Header and pace bar</span><span class="lz-t">anchors context and timing</span><span class="lz-d">Names the interface piece and sizes four time blocks in seconds.</span></div>
+  <div class="lz-layer"><span class="lz-k">Label and journal rail</span><span class="lz-t">opens the exact evidence page</span><span class="lz-d">Holds the timestamp, beat title, and a direct link to the journal entry.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bilingual script column</span><span class="lz-t">separates main text from short English</span><span class="lz-d">Places the main script on top and a short English strip on a soft tint below.</span></div>
+  <div class="lz-layer"><span class="lz-k">Rehearsal panel</span><span class="lz-t">times and reviews delivery</span><span class="lz-d">Holds the two-minute clock, controls, and three checks after recording.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it as <code>two-minute-talk.html</code>. It includes the sample HTML, tiny SVG sketch, light and dark colour tokens, base panel and hover styles, and timer script; write your CSS below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: divide the 120-second budget and separate the four beats</h3>
+<p>In practice, beginners often spend too long on background and rush past their measured result. After this step, the four time blocks sit in one proportional horizontal bar and the space between beats below doubles. Think of the bar like a four-stop train timetable: seeing each stop's length upfront keeps your pacing steady.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-1.webp" width="1040" height="688" loading="lazy" alt="The four time-budget segments sit horizontally in one proportional bar, and the first two beats below are separated by a wider vertical gap"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.pace-bar</code>, use <code>grid-template-columns</code> to size the four segments by their seconds with a crisp <code>gap</code> between them. On <code>.beat-list</code>, add <code>gap</code> to separate the four beats (see <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Lesson 3.4 on CSS Grid</a> if needed).</p>
+<pre><code>.pace-bar {
+  display: grid;
+  grid-template-columns: ___;
+  gap: ___;
+  margin-bottom: 24px;
+}
+
+.pace-seg {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.beat-list {
+  display: grid;
+  gap: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> all four segments sit in one horizontal row with Decision visibly wider than Problem, and the vertical gap between beats below roughly doubles compared to the starter file.</p>
+<details><summary>Hint 1: a question back</summary><p>How can you pass the four second counts already printed on the page straight into CSS Grid tracks without converting them to percentages?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about which four numbers on the page should set each Grid column's share, paired with a thin seam between segments and a step from the 4 and 8 spacing scale for the beat list.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.pace-bar</code>, fill in <code>grid-template-columns: 25fr 35fr 30fr 30fr</code> and <code>gap: 4px</code>; on <code>.beat-list</code>, fill in <code>gap: 16px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>/* Step 1: proportional 120-second pace bar and beat list */
+.pace-bar {
+  display: grid;
+  grid-template-columns: 25fr 35fr 30fr 30fr; /* seconds per beat: 25 + 35 + 30 + 30 = 120 */
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.pace-seg {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.beat-list {
+  display: grid;
+  gap: 16px;
+}</code></pre>
+<p>Feeding seconds straight into <code>fr</code> keeps the four tracks summing to 120 parts so one glance tells you the rhythm of the whole talk.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change the four tracks to <code>1fr 1fr 1fr 1fr</code>. All four boxes become the exact same width even though two beats differ by 10 seconds, erasing the pacing cue. Change it back once you see it.</p>
+
+<h3>Step 2: split the label rail and the journal jump link</h3>
+<p>Nothing stalls an interview faster than clicking through six tabs looking for an older screenshot. After this step, each beat becomes a two-column card with its journal link aligned in the left rail. It works like four paper index tabs in a notebook: place your <code>nhat-ky.html</code> file beside it (or replace each <code>href</code> with your real URL) and one click opens that entry in a new tab.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-2.webp" width="1040" height="668" loading="lazy" alt="The first two beats are now bordered cards with a left column holding the beat title and highlighted journal link beside the spoken text on the right"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.beat</code>, add <code>padding</code> so text breathes inside the border, then set <code>grid-template-columns</code> and <code>gap</code> for a fixed left rail beside the script. On <code>.journal-link</code>, set <code>min-height</code> to a comfortable target size following <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Lesson 7.2</a> (each link shows a commit hash, the short ID of a saved change in Git; see <a href="/courses/web-foundations/learn?lessonSlug=wf-1-3-git">Lesson 1.3</a>).</p>
+<pre><code>.beat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: ___;
+  display: grid;
+  grid-template-columns: ___;
+  gap: ___;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .beat {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.journal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: ___;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}</code></pre>
+<p><strong>You got it when:</strong> the beats sit on clean bordered surfaces, the journal links line up down the left rail, and each link is tall enough to click comfortably.</p>
+<details><summary>Hint 1: a question back</summary><p>How wide must the left rail be so a twenty-character journal link stays on one line, and what comfortable target height does WCAG 2.2 AAA recommend (taller than the 24px AA minimum)?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the card's inner padding and column gap for balance. Give the left rail a fixed width for the label and journal link, let the script fill the rest, and give the link a comfortable touch height.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.beat</code>, fill in <code>padding: 20px</code>, <code>grid-template-columns: 200px 1fr</code>, and <code>gap: 20px</code>; on <code>.journal-link</code>, fill in <code>min-height: 44px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>/* Step 2: two-column beat card and journal jump chip */
+.beat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 200px 1fr; /* fixed cue-label rail beside flexible spoken script */
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .beat {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.journal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px; /* comfortable tap target while presenting */
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}</code></pre>
+<p>A 200px left rail aligns all four journal links on desktop, 44px hits the comfortable WCAG 2.2 AAA target size (above the 24px AA minimum), and the media query stacks cards below 720px.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>200px 1fr</code> to <code>1fr</code> on desktop. Every journal link drops into the prose column, making the sheet taller and harder to scan mid-answer. Restore two columns afterwards.</p>
+
+<h3>Step 3: cap the reading measure and shade the short English strip</h3>
+<p>When an interviewer switches to English mid-call, having both languages on the same white background slows your eye down. After this step, the main script opens up vertically at a shorter line length and the short English line sits on a tinted strip below. It works like paired lyrics under a melody: the top line holds your main flow while the softer band lets you drop into English immediately.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-3.webp" width="1040" height="690" loading="lazy" alt="The first two cards show a roomier, shorter-line main script on top and a tinted strip holding the short English cue underneath"></p>
+<p><strong>Try it first</strong> for about 7 minutes. On <code>.cue-vi</code>, open up <code>line-height</code> from the page's <code>1.4</code> baseline and cap <code>max-width</code> for easy eye return. On <code>.cue-en</code>, set <code>background</code> to the soft surface token, add <code>padding</code>, and match <code>max-width</code> so both blocks share a right edge.</p>
+<pre><code>.cue-vi {
+  font-size: 16px;
+  line-height: ___;
+  max-width: ___;
+  margin: 0 0 12px;
+}
+
+.cue-en {
+  background: ___;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: ___;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: ___;
+  margin: 0;
+}</code></pre>
+<p><strong>You got it when:</strong> the main script breathes noticeably more than the <code>1.4</code> baseline, its lines wrap well before the right card edge, and the English cue sits inside its own tinted strip underneath.</p>
+<details><summary>Hint 1: a question back</summary><p>Roughly how many characters make a comfortable line of body text, and which starter colour variable is meant for a softer recessed surface?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a relaxed unitless line height roomier than the page baseline and cap both blocks near sixty-five characters wide. Call the soft surface variable for the English strip with slightly wider horizontal padding.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>On <code>.cue-vi</code>, fill in <code>line-height: 1.6</code> and <code>max-width: 560px</code>; on <code>.cue-en</code>, fill in <code>background: var(--surface-soft)</code>, <code>padding: 12px 14px</code>, and <code>max-width: 560px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>/* Step 3: readable Vietnamese measure and shaded English strip */
+.cue-vi {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 560px; /* roughly 62–68 characters per line for calm reading */
+  margin: 0 0 12px;
+}
+
+.cue-en {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 560px;
+  margin: 0;
+}</code></pre>
+<p>Capping both cues at 560px keeps lines near 65 characters, and the soft surface tint separates English cleanly without extra borders.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> set <code>background: transparent</code> and <code>padding: 0</code> on <code>.cue-en</code>. Even with the 12px gap and muted 15px type, the English line loses its framed zone and reads like a grey footnote on the white card. Restore both rules afterwards.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: translating long sentences word for word into English.</strong> Read each English beat aloud: if one sentence takes two breaths, split it into short lines with plain verbs like switched, dropped, and rose.</p>
+</div>
+
+<h3>Step 4: build the rehearsal clock and active-beat spotlight</h3>
+<p>Without rehearsing against a real timer, a two-minute talk easily drifts past three minutes. After this step, the bottom panel displays a large steady clock and the active beat lights up in sync on both the pace bar and its card. Picture a soft stage spotlight following the speaker.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-4.webp" width="1040" height="1510" loading="lazy" alt="The complete talk sheet: the first pace segment and beat card wear the active accent highlight, the first journal link shows its hover state, and the rehearsal panel displays a large 02:00 clock with three checks"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>font-size</code> on <code>.timer-clock</code> so you can read it across your desk, and set <code>min-height</code> on both buttons. Use the accent token for <code>background</code> on <code>.pace-seg.is-active</code> and <code>border-color</code> on <code>.beat.is-active</code>. Finally, draw an <code>outline</code> on <code>:focus-visible</code> for Tab navigation.</p>
+<pre><code>.timer-clock {
+  font-family: var(--mono);
+  font-size: ___;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 96px;
+}
+
+.btn-primary,
+.btn-ghost {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: ___;
+  padding: 0 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pace-seg.is-active {
+  background: ___;
+  color: var(--on-accent);
+}
+
+.beat.is-active {
+  border-color: ___;
+  box-shadow: 0 2px 10px rgba(27, 31, 29, 0.08);
+}
+
+:focus-visible {
+  outline: ___;
+  outline-offset: 2px;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now in this step:</strong> <code>font: inherit</code> makes buttons reuse the page font, and <code>tabular-nums</code> keeps digits equal-width so the clock stays steady. The panel shell, hover states, and <code>prefers-reduced-motion</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>) are already in the starter file.</p></div>
+<p><strong>You got it when:</strong> the <code>02:00</code> clock stands out beside the two buttons, the first pace segment and beat card light up in sync, clicking the start button moves the highlight to beat 2 after 25 seconds, and pressing Tab draws a thicker accent focus ring instead of the browser default.</p>
+<details><summary>Hint 1: a question back</summary><p>How much larger than body text should a rehearsal clock be to read at arm's length, and which colour variable marks the active beat across the page?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Size the clock so you can read it across your desk and keep both buttons comfortably clickable. Think about which accent variable should link the active pace block, active card border, and keyboard focus ring.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>.timer-clock</code> with <code>font-size: 28px</code>, <code>.btn-primary, .btn-ghost</code> with <code>min-height: 44px</code>, <code>.pace-seg.is-active</code> with <code>background: var(--accent)</code>, <code>.beat.is-active</code> with <code>border-color: var(--accent)</code>, and <code>:focus-visible</code> with <code>outline: 3px solid var(--accent)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>/* Step 4: rehearsal clock, button target size, active beat highlight, and focus ring */
+.timer-clock {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums; /* keep digits steady even if switched to a sans-serif font */
+  min-width: 96px;
+}
+
+.btn-primary,
+.btn-ghost {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pace-seg.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.beat.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(27, 31, 29, 0.08);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre>
+<p>Monospace already keeps digits equal-width, and <code>tabular-nums</code> keeps the clock steady even if you later switch to a proportional font; <code>--on-accent</code> keeps the active segment crisp in both themes.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> shrink <code>.timer-clock</code> to <code>15px</code> and hard-code <code>color: #ffffff</code> on <code>.pace-seg.is-active</code> in dark mode. The clock fades into the status line and white text over the light dark-mode accent loses sharpness. Restore both rules afterwards.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut.html?lang=en" target="_blank" rel="noopener">Open the 12.5 interactive lab to adjust, inspect, and grade</a></span>
+    <span class="lc-sub">Drag seven live controls, copy the CSS, and see how far each value moves from the model.</span>
+  </span>
+</div>
+<p>Compare your three opening guesses (exact counts and ratios sit in Numbers for the curious below):</p>
+<ol>
+  <li><strong>Card left rail:</strong> fixed at <code>200px</code>, just under a quarter of the card width so all four journal links align vertically.</li>
+  <li><strong>Script length:</strong> the main script stays concise (under two hundred words) so you speak calmly and keep room to open four journal pages.</li>
+  <li><strong>Journal link:</strong> in dark mode, the chip swaps from deep terracotta on warm cream to light terracotta on deep brown so contrast stays above the 4.5 AA bar.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Part of the sheet</th><th>Model measurement</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Pace bar <code>.pace-bar</code></td><td><code>25fr 35fr 30fr 30fr</code>, gap <code>4px</code></td><td>Mirrors the real 120-second split so your eye spots the longest beat at once.</td></tr>
+    <tr><td>Beat card and journal link</td><td>Rail <code>200px</code>, padding <code>20px</code>, journal link <code>44px</code></td><td>Aligns all four journal links and hits the comfortable AAA target size.</td></tr>
+    <tr><td>Script pair <code>.cue-vi</code>, <code>.cue-en</code></td><td>Max-width <code>560px</code>, line-height <code>1.6</code></td><td>Caps lines near 65 characters and tints English cleanly apart.</td></tr>
+    <tr><td>Clock and buttons</td><td>Clock <code>28px</code> <code>tabular-nums</code>, buttons <code>44px</code></td><td>Readable from across your desk and steady even with proportional fonts.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Total four-beat budget: 120 seconds (25 + 35 + 30 + 30 s), widest-to-narrowest bar ratio is 1.40.
+Model script length: 171 Vietnamese words (85.5 words per minute) and 106 English words (53.0 words per minute), leaving room to switch journal pages.
+Journal chip contrast in light mode: 6.36 to 1, dark mode: 6.19 to 1 (both above the 4.5 AA threshold).
+English cue strip contrast in light mode: 5.60 to 1; the ugly version has 7 tagged flaws and drops the journal chip to 2.33 to 1.</div>
+</details>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Trap: rehearsing silently instead of recording aloud.</strong> In practice, silent reading moves much faster than speaking aloud, so a quick-looking script easily runs long. Start the clock, record yourself on your phone, and listen back to spot breath runs or filler words.</p>
+</div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/xau.html" target="_blank" rel="noopener">ugly version</a> (or click inside the interactive lab) and try to spot all seven flaws in five minutes.</p>
+<details><summary>Open after you have looked: the seven flaws</summary>
+<ol>
+  <li><strong>Flaw 1:</strong> four equal <code>1fr</code> columns hide the real 25, 35, 30, and 30 second split.</li>
+  <li><strong>Flaw 2:</strong> zero gap between beats and cramped 8px padding make the cards collide.</li>
+  <li><strong>Flaw 3:</strong> collapsing labels and cues into one flat column slows live scanning.</li>
+  <li><strong>Flaw 4:</strong> a 26px journal link with faint grey text drops below the AA contrast bar.</li>
+  <li><strong>Flaw 5:</strong> sharing the white surface with no max-width blurs both languages across overly wide lines.</li>
+  <li><strong>Flaw 6:</strong> a heavy 28px black shadow and small 16px non-tabular clock hurt readability.</li>
+  <li><strong>Flaw 7:</strong> 30px buttons strip keyboard focus rings and leave no active beat indicator.</li>
+</ol>
+</details>
+
+<h3>Grade your page and overlay on the model</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut.html?lang=en" target="_blank" rel="noopener">12.5 interactive lab</a>, paste your full HTML into section 3, and click Grade my code. Drag the overlay slider to spot alignment shifts, then open the <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/loi-giai.html" target="_blank" rel="noopener">model solution</a> last.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, by hand without AI): a two-minute talk sheet for your own site</strong></p>
+  <p>Replace Le Hoai Nam's story with <strong>one real interface decision</strong> from your personal site, point each <code>href</code> to your Lesson 12.2 journal anchors, write your four short English cues, and customise at least three visual choices while still passing the grader:</p>
+  <ul>
+    <li><strong>Classes to keep for the grader:</strong> <code>.pace-bar</code>, <code>.pace-seg</code>, <code>.beat-list</code>, <code>.beat</code>, <code>.beat-meta</code>, <code>.beat-body</code>, <code>.journal-link</code>, <code>.cue-vi</code>, <code>.cue-en</code>, <code>.timer-clock</code>, <code>.btn-primary</code>, <code>.is-active</code>.</li>
+    <li><strong>Accepted grader ranges:</strong> Change the sheet to fit your own style; whenever you want to check how far the grader lets each value move, open the section below.</li>
+    <li><strong>Safe customisation example:</strong> You can switch timing to <code>20fr 40fr 30fr 30fr</code> (update the printed seconds, <code>data-sec</code>, <code>.beat-step</code> timestamps, and the <code>spans</code> and <code>names</code> arrays in the script), raise beat gap to <code>24px</code>, and shift both <code>:root</code> blocks to pine green (light <code>#0f6e56</code> on <code>#e2f1ea</code>; dark <code>#6fd0ae</code> on <code>#17382f</code>).</li>
+  </ul>
+  <details><summary>Accepted grader ranges</summary>
+    <ul>
+      <li>The four pace segments must sit on one row, with the widest segment at least <code>1.15</code> times the narrowest.</li>
+      <li>The gap between beat cards must stay between <code>12px</code> and <code>28px</code>.</li>
+      <li>Each beat card needs two columns on desktop, a left rail between <code>160px</code> and <code>260px</code>, and card padding between <code>16px</code> and <code>32px</code>.</li>
+      <li>Both the journal link and the primary button must be at least <code>44px</code> tall, and the journal link needs contrast of <code>4.5</code> or higher.</li>
+      <li>The main script <code>.cue-vi</code> must set a <code>max-width</code> so it stays at <code>600px</code> or less with a line-height ratio from <code>1.45</code> to <code>1.8</code>, while <code>.cue-en</code> needs its own background tint and at least <code>10px</code> of left padding.</li>
+      <li>The rehearsal clock <code>.timer-clock</code> must be at least <code>22px</code> with <code>tabular-nums</code> enabled.</li>
+      <li>The active beat must stand out on both its card and its pace segment, the sheet needs a visible <code>:focus-visible</code> rule, and neither <code>390px</code> nor <code>1280px</code> may overflow horizontally.</li>
+    </ul>
+  </details>
+  <p><strong>Done when:</strong> your page passes 8 of 8 checks, and you have recorded one main-language run between 1 minute 50 seconds and 2 minutes 05 seconds plus a crisp English run under one minute.</p>
+  <p><strong>Design journal (three lines):</strong></p>
+  <ol>
+    <li><strong>What I chose:</strong> three choices you customised.</li>
+    <li><strong>Why:</strong> how they improve scanning or pacing live.</li>
+    <li><strong>What I dropped:</strong> one detail you cut after listening back.</li>
+  </ol>
+  <p><em>Real student example:</em> (1) Picked a 20, 40, 30, 30 second split, raised beat gap to 24px, and switched the accent to pine green to match my site. (2) My Decision beat covers two header revisions, so five extra seconds stopped me from rushing. (3) Trimmed a long side comment in Beat 3 and shortened the English cue in Beat 4 after my recording ran to 2 minutes 18 seconds.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "In two minutes, walk me through one interface decision on your personal site and how you verified it."</p>
+<p><strong>Model spoken answer (fictional student Le Hoai Nam; replace with your real numbers, state test conditions, and only claim hand-coded work where true):</strong> "On my first 390px build, three cards sat in one row, wrapping titles onto four lines and dropping dark-mode caption contrast to 3.1. Here is day four in my journal. I switched to one column, lightened captions, and used one terracotta accent. The trade-off was dropping large mobile covers so two projects fit on the first screen; to my eye it reads calmer. Re-measuring hit 5.4 contrast, zero overflow, and 8.2ms scroll frames under 4x CPU throttling; I coded this layout by hand across four commits."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">four-beat arc</span><span class="v">A concise walkthrough order covering problem, decision, trade-off, and measured result.</span></div>
+  <div class="kv"><span class="k">time budget</span><span class="v">Fixed seconds assigned to each beat so the full story lands inside two minutes.</span></div>
+  <div class="kv"><span class="k">trade-off</span><span class="v">What you consciously give up to earn a higher-priority layout or user gain.</span></div>
+  <div class="kv"><span class="k">anchor link</span><span class="v">A hash URL that jumps straight to the exact dated entry in your design journal.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">Equal-width digits 0 through 9 that stop ticking timers from wobbling even in proportional fonts.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Structure a two-minute talk into four timed beats: problem, decision, trade-off, and measured result.</li>
+  <li>Pair direct journal anchor links with short English cues so evidence and language switches stay effortless.</li>
+  <li>Always rehearse aloud against a timer and listen back; see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio">Lesson 11.4 on presenting portfolio work</a> to connect this script to your case studies.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — font-variant-numeric</span><span class="lc-sub">Official reference for tabular-nums lining figures in countdown timers.</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org) — Contrast (Minimum)</span><span class="lc-sub">Official 4.5 to 1 minimum contrast guideline across light and dark modes.</span></span>
+</a>

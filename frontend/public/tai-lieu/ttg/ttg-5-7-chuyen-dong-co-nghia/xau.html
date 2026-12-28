@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đơn đặt sách #M-408 — Phiên bản có 7 lỗi chuyển động</title>
+<style>
+  /* Intentionally flawed motion version: 7 real smoothness & timing mistakes */
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --surface-soft: #efece3;
+    --ink: #1b201e;
+    --muted: #58615c;
+    --line: #dcd8cd;
+    --accent: #0f6e56;
+    --accent-soft: #e3f1eb;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--font);
+  }
+
+  .page {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 28px 20px 44px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+
+  .brand h1 {
+    margin: 0 0 4px;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    font-weight: 680;
+  }
+
+  .brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Bug 6: distracting infinite pulsing loop right next to readable text */
+  @keyframes idle-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.65; }
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    animation: idle-pulse 1.2s linear infinite;
+  }
+
+  /* Bug 1: transition: all 450ms linear and exaggerated scale(0.86) press */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 14px/1 var(--font);
+    cursor: pointer;
+    transition: all 450ms linear;
+  }
+
+  .btn:active {
+    transform: scale(0.86);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Bug 7: sluggish 420ms transition on high-frequency filter tabs + no reduced-motion rule */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font: 600 13px/1 var(--font);
+    cursor: pointer;
+    transition: all 420ms ease-in;
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+    transform: translateY(-4px);
+  }
+
+  /* Bug 5: uncapped 80ms stagger across 12 cards -> last card settles past 1.1s */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(36px);
+    transition: all 300ms linear;
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .card.is-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .cover {
+    flex: 0 0 36px;
+    height: 46px;
+    border-radius: 6px;
+  }
+
+  .card-body {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .card-author {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .card-meta {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-qty {
+    color: var(--muted);
+  }
+
+  .card-price {
+    font-weight: 650;
+  }
+
+  /* Bug 4: heavy full-screen backdrop-filter blur over the 12-card grid */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(18, 24, 21, 0.34);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 650ms ease-out;
+  }
+
+  .overlay[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 600ms linear;
+  }
+
+  /* Bug 2 & Bug 3: animates layout property `top` with 600ms linear enter and even slower 650ms ease-out exit */
+  .dialog {
+    position: relative;
+    top: 44px;
+    width: min(440px, 100%);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: top 650ms ease-out, opacity 650ms ease-out;
+  }
+
+  .overlay[data-open="true"] .dialog {
+    top: 0;
+    opacity: 1;
+    transition: top 600ms linear, opacity 600ms linear;
+  }
+
+  .dialog h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 680;
+  }
+
+  .dialog p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .summary-list {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    list-style: none;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Đơn đặt sách #M-408</h1>
+      <p>Tiệm Sách Mộc · 12 đầu sách (13 cuốn) · Tổng 1.850.000 đ</p>
+    </div>
+    <div class="actions">
+      <span id="order-status" class="status-pill" data-loi="6">Chờ xác nhận</span>
+      <button id="btn-replay" class="btn" type="button">Chạy lại danh sách</button>
+      <button id="btn-open" class="btn btn-primary" type="button" data-loi="1">Xác nhận đơn</button>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Lọc theo nhóm sách" data-loi="7">
+    <button class="chip" type="button" data-cat="all" aria-pressed="true">Tất cả (12)</button>
+    <button class="chip" type="button" data-cat="thiet-ke" aria-pressed="false">Thiết kế (4)</button>
+    <button class="chip" type="button" data-cat="van-hoc" aria-pressed="false">Văn học (4)</button>
+    <button class="chip" type="button" data-cat="thu-cong" aria-pressed="false">Thủ công (4)</button>
+  </div>
+
+  <section id="card-grid" class="grid" aria-label="Danh sách 12 đầu sách" data-loi="5">
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 0">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#d9e8e1"/><rect x="6" y="8" width="22" height="5" rx="2" fill="#0f6e56"/></svg>
+      <div class="card-body"><h2 class="card-title">Sổ tay vẽ ký hoạ phố cũ</h2><p class="card-author">Minh Khôi</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">145.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 1">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e8e2d5"/><rect x="6" y="16" width="22" height="16" rx="3" fill="#b7a487"/></svg>
+      <div class="card-body"><h2 class="card-title">Chữ in và khoảng thở</h2><p class="card-author">Thu Hà</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">180.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="thu-cong" style="--i: 2">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#efe2d8"/><circle cx="17" cy="20" r="9" fill="#b86b43"/></svg>
+      <div class="card-body"><h2 class="card-title">Màu của giấy dó</h2><p class="card-author">Quốc Bảo</p><div class="card-meta"><span class="card-qty">2 cuốn</span><span class="card-price">240.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="thu-cong" style="--i: 3">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#dde5ea"/><rect x="7" y="10" width="20" height="20" rx="10" fill="#4f6d7a"/></svg>
+      <div class="card-body"><h2 class="card-title">Ghi chép từ xưởng gốm</h2><p class="card-author">Lan Phương</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">135.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 4">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e3e8df"/><rect x="7" y="8" width="8" height="28" rx="2" fill="#466353"/></svg>
+      <div class="card-body"><h2 class="card-title">Nhịp điệu trong kiến trúc nhà ống</h2><p class="card-author">Hoàng Nam</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">210.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="van-hoc" style="--i: 5">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e5e1eb"/><path d="M7 30 L17 12 L27 30 Z" fill="#6b5c82"/></svg>
+      <div class="card-body"><h2 class="card-title">Tản văn mùa mưa cao nguyên</h2><p class="card-author">Khánh Linh</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">95.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="van-hoc" style="--i: 6">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e6eadc"/><path d="M6 12 H28 M6 22 H22" stroke="#536b47" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="card-body"><h2 class="card-title">Bản đồ những con hẻm nhỏ</h2><p class="card-author">Gia Huy</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">165.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="thu-cong" style="--i: 7">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#ece3d7"/><rect x="6" y="10" width="10" height="10" rx="2" fill="#8f6841"/></svg>
+      <div class="card-body"><h2 class="card-title">Một trăm kiểu ghép gỗ mộc</h2><p class="card-author">Đức Anh</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">190.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 8">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#f0ebd8"/><circle cx="17" cy="18" r="8" fill="#c79a2b"/></svg>
+      <div class="card-body"><h2 class="card-title">Ánh sáng tự nhiên cho phòng đọc</h2><p class="card-author">Thảo Vy</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">155.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="van-hoc" style="--i: 9">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e8dfe0"/><rect x="7" y="11" width="20" height="14" rx="2" fill="#8a565d"/></svg>
+      <div class="card-body"><h2 class="card-title">Những lá thư gửi người đóng sách</h2><p class="card-author">Bảo Ngọc</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">110.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="thu-cong" style="--i: 10">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#dbe7e5"/><path d="M17 9 C23 18 24 26 17 34 C10 26 11 18 17 9 Z" fill="#2f6f6a"/></svg>
+      <div class="card-body"><h2 class="card-title">Cách pha mực thảo mộc</h2><p class="card-author">Tấn Phát</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">125.000 đ</span></div></div>
+    </article>
+    <article class="card is-in" data-cat="van-hoc" style="--i: 11">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#eae4dc"/><rect x="8" y="13" width="18" height="14" rx="4" fill="#6f5846"/></svg>
+      <div class="card-body"><h2 class="card-title">Nhật ký tiệm cà phê cuối ngõ</h2><p class="card-author">Mỹ Duyên</p><div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">100.000 đ</span></div></div>
+    </article>
+  </section>
+</main>
+
+<div id="dialog-overlay" class="overlay" data-open="false" aria-hidden="true" data-loi="4">
+  <div id="confirm-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" data-loi="2">
+    <h2 id="dialog-title">Xác nhận đơn đặt sách #M-408</h2>
+    <p>Đơn sẽ được gói giấy kraft tại chi nhánh Quận 3 và giao trong chiều nay.</p>
+    <ul class="summary-list">
+      <li><span>Số lượng</span><strong>12 đầu sách (13 cuốn)</strong></li>
+      <li><span>Giao tới</span><strong>42 đường Lê Lợi, phường Bến Nghé</strong></li>
+      <li><span>Tổng thanh toán</span><strong>1.850.000 đ</strong></li>
+    </ul>
+    <div class="dialog-actions">
+      <button id="btn-close" class="btn" type="button" data-loi="3">Quay lại</button>
+      <button id="btn-confirm" class="btn btn-primary" type="button">Chốt đơn ngay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const overlay = document.getElementById('dialog-overlay');
+  const btnOpen = document.getElementById('btn-open');
+  const btnClose = document.getElementById('btn-close');
+  const btnConfirm = document.getElementById('btn-confirm');
+  const btnReplay = document.getElementById('btn-replay');
+  const cards = [...document.querySelectorAll('.card')];
+  const chips = [...document.querySelectorAll('.chip')];
+
+  function setDialogOpen(open) {
+    overlay.dataset.open = String(open);
+    overlay.setAttribute('aria-hidden', String(!open));
+  }
+
+  btnOpen.addEventListener('click', () => setDialogOpen(true));
+  btnClose.addEventListener('click', () => setDialogOpen(false));
+  btnConfirm.addEventListener('click', () => setDialogOpen(false));
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) setDialogOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.dataset.open === 'true') setDialogOpen(false);
+  });
+
+  btnReplay.addEventListener('click', () => {
+    cards.forEach((c) => {
+      c.style.transition = 'none';
+      c.classList.remove('is-in');
+    });
+    void document.body.offsetWidth;
+    cards.forEach((c) => {
+      c.style.transition = '';
+    });
+    void document.body.offsetWidth;
+    requestAnimationFrame(() => {
+      cards.forEach((c) => c.classList.add('is-in'));
+    });
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.cat;
+      chips.forEach((b) => b.setAttribute('aria-pressed', String(b === chip)));
+      cards.forEach((card) => {
+        card.hidden = !(cat === 'all' || card.dataset.cat === cat);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

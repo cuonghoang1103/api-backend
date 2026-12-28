@@ -1,0 +1,434 @@
+<span class="eyebrow">Chương 7 · Bài 7.5</span>
+<h2>Va chạm và chạm tay</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một khay bi gốm bằng Canvas thuần: bi nảy có mất năng lượng, không chui vào nhau, và kéo ném được trên cả điện thoại.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-7-5-va-cham/mau.html" target="_blank" rel="noopener">bản mẫu khay bi gốm</a>, bấm Chạy lại rồi kéo ném vài viên để đoán ba điều sau:</p>
+<ol>
+  <li>Bi đập thành hay hai bi đập nhau giữ tỉ lệ tốc độ bật ra theo hướng đụng cao hơn, khoảng bao nhiêu phần trăm?</li>
+  <li>Khi vẩy thật nhanh, tốc độ ném bị chặn ở mức mấy trăm hay hơn một nghìn điểm ảnh mỗi giây?</li>
+  <li>Khi một bi đụng thẳng vào một bi bằng cỡ đang đứng yên, động năng còn lại khoảng bao nhiêu phần trăm?</li>
+</ol>
+<p>Bạn ghi ba câu đoán lại, cuối bài mình sẽ so.</p>
+
+<h3>Mổ khay bi thành năm lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Di chuyển và bốn thành</span><span class="lz-d">Vẽ bi, hãm nhẹ bằng ma sát và bật lại ở bốn cạnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Phát hiện bi chạm nhau</span><span class="lz-d">So khoảng cách hai tâm với tổng hai bán kính cho từng cặp.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Tách chồng lấn</span><span class="lz-d">Đẩy hai viên bi đang lún lùi dọc đường nối tâm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Nảy và truyền lực</span><span class="lz-d">Trao đổi vận tốc theo khối lượng và giảm bớt năng lượng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Chạm, kéo và ném</span><span class="lz-d">Bắt chuột lẫn ngón tay bằng một bộ sự kiện rồi ném khi thả.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-7-5-va-cham/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Trong đó có sẵn khay nền, bộ tạo bi, các hàm vẽ phụ và vòng lặp tự dừng khi ẩn tab hay rời trang (Bài 7.7).</p>
+
+<h3>Bước 1: vẽ bi và nảy mất năng lượng ở bốn cạnh</h3>
+<p>Chỉ khoảng mười dòng mã lõi là cả đàn bi hiện lên và bật trong khung. Giống quả bóng rổ thả xuống sân, mỗi lần nảy lại thấp hơn lần trước vì mỗi cú đập lấy đi một phần lực; tỉ lệ tốc độ giữ lại gọi là hệ số đàn hồi, tiếng Anh là restitution.</p>
+<p>Xét một bi chạy sang phải 360 px/s, mỗi khung dài 1/60 giây. Thành phải ở mốc 576 với hệ số nảy thử là 0,8. Khung 1, bi tới mốc 570. Khung 2, bi chạm 576 và đổi vận tốc thành âm 288. Khung 3, bi lùi về 571,2.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-5-va-cham/buoc-1.webp" width="960" height="590" loading="lazy" alt="Khay bi đã hiện đủ mười một viên trong bốn cạnh nhưng vài cặp ở giữa vẫn chồng lên nhau"></p>
+<p><strong>Bạn thử trước</strong> khoảng 7 phút, dán sau dòng <code>/* Your code starts here */</code>. Chọn <code>WALL_BOUNCE</code> dưới một để bi bật chậm dần. Lặp mảng bi trong <code>drawMarbles</code> để vẽ, rồi cập nhật vị trí và bật bốn cạnh trong <code>stepMarbles</code>.</p>
+<pre><code>const WALL_BOUNCE = ___;
+const DRAG = 0.35;
+
+function drawMarbles() {
+  /* loop tray.marbles and call drawMarble(b, b === drag.ball) */
+  ___;
+}
+
+function stepMarbles(dt) {
+  const damp = Math.max(0, 1 - DRAG * dt);
+  for (const b of tray.marbles) {
+    /* apply damp to b.vx, b.vy and advance b.x, b.y by dt */
+    ___;
+    /* keep b.x inside left and right walls, bounce b.vx inward by WALL_BOUNCE */
+    ___;
+    /* keep b.y inside top and bottom walls, bounce b.vy inward by WALL_BOUNCE */
+    ___;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mọi viên bi hiện gọn trong bốn thành và chậm dần khi chạy, còn ở giữa vài cặp vẫn đi xuyên nhau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu thành phải ở <code>tray.width</code> và bi có bán kính <code>b.r</code>, tâm bi dừng ở đâu để mép vừa chạm thành?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn số thập phân dưới một cho <code>WALL_BOUNCE</code> và lặp mảng bi để vẽ. Nhân vận tốc với <code>damp</code>, kẹp tâm cách mép một bán kính rồi dùng <code>Math.abs</code> để vận tốc bật vào trong.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>WALL_BOUNCE = 0.78</code>, <code>drawMarble(b, b === drag.ball)</code>, <code>b.x += b.vx * dt</code> (tương tự cho <code>y</code>), mốc <code>tray.width - b.r</code> và <code>tray.height - b.r</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>const WALL_BOUNCE = 0.78;   /* keeps 78% of perpendicular speed on rim impact so marbles settle naturally */
+const DRAG = 0.35;          /* gentle rolling friction per second on ceramic clay */
+
+function drawMarbles() {
+  for (const b of tray.marbles) {
+    drawMarble(b, b === drag.ball);
+  }
+}
+
+function stepMarbles(dt) {
+  const damp = Math.max(0, 1 - DRAG * dt);
+  for (const b of tray.marbles) {
+    b.vx *= damp;
+    b.vy *= damp;
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    if (b.x &lt; b.r) {
+      b.x = b.r;
+      b.vx = Math.abs(b.vx) * WALL_BOUNCE;
+    } else if (b.x &gt; tray.width - b.r) {
+      b.x = tray.width - b.r;
+      b.vx = -Math.abs(b.vx) * WALL_BOUNCE;
+    }
+    if (b.y &lt; b.r) {
+      b.y = b.r;
+      b.vy = Math.abs(b.vy) * WALL_BOUNCE;
+    } else if (b.y &gt; tray.height - b.r) {
+      b.y = tray.height - b.r;
+      b.vy = -Math.abs(b.vy) * WALL_BOUNCE;
+    }
+  }
+}</code></pre><p>Hàm <code>Math.abs</code> ép vận tốc quay vào trong để bi không kẹt rung ở mép.</p><p><strong>Thử làm sai xem sao:</strong> đổi <code>WALL_BOUNCE</code> thành <code>2.2</code> rồi bấm Chạy lại. Số này thắng cả lực cản nên sau vài giây bi bật càng lúc càng nhanh; xem xong trả về số cũ.</p></details>
+
+<h3>Bước 2: phát hiện hai hình tròn chạm nhau</h3>
+<p>Trước khi đẩy bi ra, máy cần biết cặp nào đang chạm. Giống hai người bung ô đi qua sân, bạn chỉ cần so khoảng cách hai cán ô với tổng hai bán kính.</p>
+<p>Xét hai bi có tổng bán kính là 52, bình phương bằng 2.704. Khung 1, hai tâm cách nhau 60 nên chưa chạm. Khung 2, khoảng cách còn 54 nên vẫn hở. Khung 3, khoảng cách xuống 48 nên hai bi đã chồng nhau.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-5-va-cham/buoc-2.webp" width="960" height="590" loading="lazy" alt="Ba cặp bi chồng lên nhau ở giữa khay được khoanh vòng đất nung kèm đoạn thẳng nối tâm"></p>
+<p><strong>Bạn thử trước</strong> khoảng 6 phút, dán ngay dưới Bước 1. Trong <code>findOverlaps</code>, chọn điểm bắt đầu cho <code>j</code> để mỗi cặp chỉ kiểm một lần. Tính ngưỡng <code>limit</code> rồi so bình phương khoảng cách để đẩy cặp chạm vào <code>tray.overlaps</code>.</p>
+<pre><code>function findOverlaps(pad = 0.5) {
+  tray.overlaps.length = 0;
+  const ms = tray.marbles;
+  for (let i = 0; i &lt; ms.length; i++) {
+    for (let j = ___; j &lt; ms.length; j++) {
+      /* compute dx, dy from ms[i] to ms[j], and touching limit minus pad */
+      ___;
+      /* if squared distance is under squared limit, push [a, b] to tray.overlaps */
+      ___;
+    }
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> các cặp bi chồng nhau hiện vòng đất nung và đường nối tâm, còn bi đứng riêng không có vòng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đã kiểm bi 0 với bi 3 rồi thì lúc tới bi 3 bạn có cần kiểm lại bi 0 hay chính nó không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn điểm khởi đầu cho <code>j</code> để bỏ qua cặp đã xét và chính viên <code>i</code>. Dùng khoảng chạm tối thiểu làm <code>limit</code> rồi so bình phương theo Pytago.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>j = i + 1</code>, <code>limit = a.r + b.r - pad</code> và điều kiện <code>dx * dx + dy * dy &lt; limit * limit</code> để đẩy <code>[a, b]</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>function findOverlaps(pad = 0.5) {
+  tray.overlaps.length = 0;
+  const ms = tray.marbles;
+  for (let i = 0; i &lt; ms.length; i++) {
+    for (let j = i + 1; j &lt; ms.length; j++) {
+      const a = ms[i];
+      const b = ms[j];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const limit = a.r + b.r - pad;
+      if (dx * dx + dy * dy &lt; limit * limit) {
+        tray.overlaps.push([a, b]);
+      }
+    }
+  }
+}</code></pre><p>So bình phương tránh gọi căn bậc hai khi không chạm, còn <code>pad = 0.5</code> ngăn sai số làm tròn làm loé vòng; với hàng nghìn hạt ta chia ô như Bài 7.6.</p><p><strong>Thử làm sai xem sao:</strong> đổi giá trị bắt đầu của <code>j</code> bạn vừa điền thành <code>0</code> rồi tải lại. Mọi viên bi tự chạm chính nó nên cả đàn đều sáng vòng; xem xong trả lại như cũ.</p></details>
+
+<h3>Bước 3: tách chồng lấn để bi không chui vào nhau</h3>
+<p>Do khung hình nhảy rời rạc, hai bi kịp lún vào nhau vài điểm ảnh trước khi ta biết. Giống hai người chạm vai trong hành lang, mỗi người lùi một phần chỗ chạm dọc đường nối hai thân; bước này gọi là tách chồng lấn, tiếng Anh là positional correction.</p>
+<p>Tiếp cặp bi Bước 2 đang lún 4 điểm ảnh ở khoảng cách 48. Khung 1, mỗi viên lùi 2 điểm ảnh để khoảng cách trả lại 52. Khung 2, chúng tiến thêm rồi lại được đẩy về 52. Khung 3, hai mép áp sát mà không lún.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-5-va-cham/buoc-3.webp" width="960" height="590" loading="lazy" alt="Toàn bộ vòng cảnh báo biến mất và các viên bi đứng tách nhau gọn gàng chạm mép"></p>
+<p><strong>Bạn thử trước</strong> khoảng 7 phút, dán ngay dưới Bước 2. Chọn tỉ lệ <code>SEPARATION</code> rồi đẩy hai bi ngược chiều nhau trong <code>separatePair</code>. Tiếp theo, tính độ lún <code>overlap</code> trong <code>resolvePairs</code> để tách cặp đang lún và gọi thêm <code>bouncePair</code> khi hàm đó đã có.</p>
+<pre><code>const SEPARATION = ___;
+
+function separatePair(a, b, nx, ny, overlap) {
+  /* compute push from overlap and SEPARATION, then move a back and b forward along (nx, ny) */
+  ___;
+}
+
+function resolvePairs() {
+  findOverlaps(0);
+  for (const [a, b] of tray.overlaps) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy) || 0.001;
+    const nx = dx / dist, ny = dy / dist;
+    const overlap = ___;
+    /* skip if overlap &lt;= 0, call separatePair, then call bouncePair if defined */
+    ___;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 9.6:</strong> <code>nx</code> và <code>ny</code> là hướng dài đúng một từ tâm A sang tâm B (pháp tuyến) để hai bi lùi thẳng ngược nhau.</p></div>
+<p><strong>Đúng rồi khi:</strong> mọi vòng cảnh báo biến mất và không cặp bi nào chồng lên nhau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để chia đều phần lún cho hai viên thì mỗi viên lùi bao nhiêu phần, và độ lún là hiệu của hai khoảng cách nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn tỉ lệ chia đều cho <code>SEPARATION</code> để dịch hai viên ngược nhau dọc pháp tuyến. Tính độ lún từ khoảng chạm tối thiểu so với <code>dist</code> rồi gọi hàm tách.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>SEPARATION = 0.5</code>, <code>push = overlap * SEPARATION</code>, <code>a.x -= nx * push</code> (còn <code>b</code> dùng <code>+=</code>) và <code>overlap = a.r + b.r - dist</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>const SEPARATION = 0.5;     /* each marble steps back half of the overlap */
+
+function separatePair(a, b, nx, ny, overlap) {
+  const push = overlap * SEPARATION;
+  a.x -= nx * push;
+  a.y -= ny * push;
+  b.x += nx * push;
+  b.y += ny * push;
+}
+
+function resolvePairs() {
+  findOverlaps(0);
+  for (const [a, b] of tray.overlaps) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy) || 0.001;
+    const nx = dx / dist, ny = dy / dist;
+    const overlap = a.r + b.r - dist;
+    if (overlap &lt;= 0) continue;
+    separatePair(a, b, nx, ny, overlap);
+    if (typeof bouncePair === 'function') bouncePair(a, b, nx, ny);
+  }
+}</code></pre><p>Gài <code>|| 0.001</code> chặn chia cho không thành <code>NaN</code> nếu hai tâm trùng khít.</p><p><strong>Thử làm sai xem sao:</strong> đảo dấu cả bốn dòng trong <code>separatePair</code> rồi bấm Chạy lại. Hai viên chạm nhau sẽ lún sâu, chui qua nhau rồi giật sang bên kia; xem xong trả dấu cũ.</p></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên chặn chia cho không khi hai tâm trùng nhau.</strong> Khi <code>dist</code> bằng không, <code>dx / dist</code> ra <code>NaN</code> làm cả hai bi biến mất; luôn gài <code>0.001</code> dự phòng.</p></div>
+
+<h3>Bước 4: nảy giữa hai bi có khối lượng và mất năng lượng</h3>
+<p>Giống bàn bi-a, khi hai bi chạm nhau chỉ phần vận tốc lao thẳng vào nhau mới tạo cú đẩy đổi tốc độ tức thì; lượng đổi vận tốc đó gọi là xung lực va chạm, tiếng Anh là collision impulse.</p>
+<p>Thử hai bi bằng nhau, nảy thử 0,8, bi A chạy 240 đụng bi B đứng yên. Khung 1, bi A tiến đều về phía B. Khung 2 lúc chạm, bi A còn 24 còn bi B bật đi 216. Khung 3, bi A nhích nhẹ còn bi B lướt xa.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-5-va-cham/buoc-4.webp" width="960" height="590" loading="lazy" alt="Các viên bi tản đều trên khay kèm ba vòng sóng mảnh tại các điểm vừa va chạm"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút, dán ngay dưới Bước 3. Chọn <code>BALL_BOUNCE</code> dưới một rồi thoát sớm khi hai bi đang tách ra. Tính <code>impulse</code> để đổi vận tốc hai bi, rồi thêm vòng sóng vào <code>tray.ripples</code> khi va chạm mạnh.</p>
+<pre><code>const BALL_BOUNCE = ___;
+
+function bouncePair(a, b, nx, ny) {
+  const velAlongNormal = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+  /* return early if marbles are already separating */
+  if (___) return;
+  const invMassA = 1 / (a.r * a.r);
+  const invMassB = 1 / (b.r * b.r);
+  /* compute impulse from BALL_BOUNCE, velAlongNormal, invMassA, invMassB */
+  const impulse = ___;
+  /* apply impulse along (nx, ny) to a (minus) and b (plus) */
+  ___;
+  /* if impact speed exceeds 35, push a contact ripple to tray.ripples */
+  ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 9.6:</strong> Tích vô hướng trong <code>velAlongNormal</code> lấy riêng phần vận tốc lao vào nhau. Nghịch đảo khối lượng <code>1 / (r * r)</code> giúp bi nhẹ bật mạnh hơn bi nặng.</p></div>
+<p><strong>Đúng rồi khi:</strong> đàn bi tản rộng kèm vòng sóng mảnh tại điểm chạm, và bi lớn đẩy bi nhỏ bật xa hơn hẳn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi A tiến vào B theo chiều pháp tuyến từ A sang B thì hiệu vận tốc B trừ A mang dấu gì?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn số thập phân dưới một cho <code>BALL_BOUNCE</code> và thoát sớm khi hai bi đang rời nhau. Tính xung lực theo tổng hai nghịch đảo khối lượng rồi đổi vận tốc hai bi ngược dấu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>BALL_BOUNCE = 0.84</code>, thoát khi <code>velAlongNormal &gt; 0</code>, <code>impulse = -(1 + BALL_BOUNCE) * velAlongNormal / (invMassA + invMassB)</code>, và thêm sóng khi <code>Math.abs(velAlongNormal) &gt; 35</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>const BALL_BOUNCE = 0.84;   /* ceramic clack keeps 84% of closing speed */
+
+function bouncePair(a, b, nx, ny) {
+  const velAlongNormal = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+  if (velAlongNormal &gt; 0) return; /* already separating, do not pull back */
+  const invMassA = 1 / (a.r * a.r);
+  const invMassB = 1 / (b.r * b.r);
+  const impulse = -(1 + BALL_BOUNCE) * velAlongNormal / (invMassA + invMassB);
+  a.vx -= impulse * invMassA * nx;
+  a.vy -= impulse * invMassA * ny;
+  b.vx += impulse * invMassB * nx;
+  b.vy += impulse * invMassB * ny;
+  if (Math.abs(velAlongNormal) &gt; 35) {
+    tray.ripples.push({ x: a.x + nx * a.r, y: a.y + ny * a.r, age: 0 });
+  }
+}</code></pre><p>Khối lượng theo diện tích <code>r * r</code> làm bi lớn đầm tay hơn hẳn khi đụng bi nhỏ.</p><p><strong>Thử làm sai xem sao:</strong> đảo dấu so sánh bạn vừa điền trong <code>bouncePair</code> rồi bấm Chạy lại. Bi không còn bật ra khỏi nhau và vòng sóng biến mất; xem xong đảo lại dấu cũ.</p></details>
+
+<h3>Bước 5: chạm, kéo và ném bằng Pointer Events</h3>
+<p>Giống như gạt đồng xu trên bàn bằng ngón tay: đè xuống thì đồng xu dừng, rê thì trượt theo, nhấc tay thì phóng đi vừa tầm. Trình duyệt gom chuột, bút và cảm ứng vào sự kiện con trỏ (Pointer Events), đi kèm <code>touch-action</code> để tắt cuộn trang.</p>
+<p>Xét cú vẩy sang phải qua ba khung cách nhau 1/60 giây, tay dịch 14 điểm ảnh mỗi nhịp. Khung 1, tay giữ bi yên ở mốc 180 nên vận tốc bằng 0. Khung 2, tay kéo sang 194 nên tốc độ ném lên khoảng 546. Khung 3, tay tới 208 rồi thả khiến bi phóng đi khoảng 737.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-5-va-cham/buoc-5.webp" width="960" height="590" loading="lazy" alt="Khay bi hoàn chỉnh với một viên bi đất nung được nhấc lên kèm vòng nét đứt và đường ngắm ném"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút: dán CSS sau <code>/* Your CSS starts here */</code> và JS dưới Bước 4. Trong CSS, điền <code>touch-action</code> để tắt cuộn trang. Trong script, chọn trần <code>MAX_THROW</code>, viết <code>pointerPoint</code> và <code>pickMarble</code> để bắt bi, rồi viết <code>clampSpeed</code> và <code>attachTouch</code> để kéo ném.</p>
+<pre><code>#tray {
+  touch-action: ___;
+  cursor: grab;
+}
+#tray.is-dragging {
+  cursor: grabbing;
+}</code></pre>
+<pre><code>const MAX_THROW = ___;
+
+function pointerPoint(e) {
+  /* return pointer x and y relative to canvas.getBoundingClientRect() */
+  ___;
+}
+
+function pickMarble(x, y) {
+  /* loop tray.marbles backward and return the first marble containing (x, y) */
+  ___;
+}
+
+function clampSpeed(v) {
+  /* clamp v between -MAX_THROW and MAX_THROW */
+  ___;
+}
+
+function attachTouch() {
+  /* onDown: pick marble, reset drag state, call setPointerCapture(e.pointerId), add is-dragging */
+  /* onMove: guard pointerId, call smoothDragVelocity(pt), clamp marble inside tray */
+  /* onUp: guard pointerId, launch via clampSpeed unless idle over 80 ms, clear drag and is-dragging */
+  /* bind pointerdown, pointermove, pointerup, pointercancel and return a cleanup function */
+  ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5 khoá Nền tảng web</a> và Bài 9.6:</strong> <code>setPointerCapture</code> giữ kéo khi tay ra ngoài khay. <code>smoothDragVelocity</code> trộn 0,35 tốc độ cũ với 0,65 tốc độ mới để tay khỏi giật.</p></div>
+<p><strong>Đúng rồi khi:</strong> lúc mở trang có một bi mang vòng nét đứt và đường ngắm, kéo thả là bi phóng đi mà trang không cuộn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Kiểm tra điểm chạm nằm trong hình tròn có giống Bước 2 nhưng một bán kính bằng không không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tắt cử chỉ cảm ứng mặc định và chọn trần <code>MAX_THROW</code>. Đổi toạ độ theo khung khay, duyệt ngược để bắt bi, kẹp hai đầu trần rồi gắn bốn sự kiện con trỏ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS dùng <code>touch-action: none</code>. JS dùng <code>MAX_THROW = 1400</code>, <code>dx * dx + dy * dy &lt;= b.r * b.r</code>, <code>Math.max(-MAX_THROW, Math.min(MAX_THROW, v))</code> và bốn sự kiện <code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code>, <code>pointercancel</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>#tray {
+  touch-action: none;
+  cursor: grab;
+}
+#tray.is-dragging {
+  cursor: grabbing;
+}</code></pre><pre><code>const MAX_THROW = 1400;     /* cap flick speed per axis so jitter never shoots too fast or tunnels through marbles */
+
+function pointerPoint(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+function pickMarble(x, y) {
+  for (let i = tray.marbles.length - 1; i &gt;= 0; i--) {
+    const b = tray.marbles[i];
+    const dx = x - b.x;
+    const dy = y - b.y;
+    if (dx * dx + dy * dy &lt;= b.r * b.r) return b;
+  }
+  return null;
+}
+
+function clampSpeed(v) {
+  return Math.max(-MAX_THROW, Math.min(MAX_THROW, v));
+}
+
+function attachTouch() {
+  function onDown(e) {
+    const pt = pointerPoint(e);
+    const hit = pickMarble(pt.x, pt.y);
+    if (!hit) return;
+    drag.ball = hit;
+    drag.pointerId = e.pointerId;
+    drag.preview = false;
+    drag.px = pt.x;
+    drag.py = pt.y;
+    drag.vx = 0;
+    drag.vy = 0;
+    drag.lastTime = performance.now();
+    hit.vx = 0;
+    hit.vy = 0;
+    canvas.classList.add('is-dragging');
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    if (!running &amp;&amp; !reducedMotion.matches) setRunning(true);
+    render();
+  }
+
+  function onMove(e) {
+    if (!drag.ball || e.pointerId !== drag.pointerId) return;
+    const pt = pointerPoint(e);
+    smoothDragVelocity(pt);
+    drag.ball.x = Math.max(drag.ball.r, Math.min(tray.width - drag.ball.r, pt.x));
+    drag.ball.y = Math.max(drag.ball.r, Math.min(tray.height - drag.ball.r, pt.y));
+    if (!running) render();
+  }
+
+  function onUp(e) {
+    if (!drag.ball || e.pointerId !== drag.pointerId) return;
+    const stale = performance.now() - drag.lastTime &gt; 80;
+    drag.ball.vx = stale ? 0 : clampSpeed(drag.vx);
+    drag.ball.vy = stale ? 0 : clampSpeed(drag.vy);
+    drag.ball = null;
+    drag.pointerId = null;
+    canvas.classList.remove('is-dragging');
+    if (!running) render();
+  }
+
+  canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onUp);
+  return () =&gt; {
+    canvas.removeEventListener('pointerdown', onDown);
+    canvas.removeEventListener('pointermove', onMove);
+    canvas.removeEventListener('pointerup', onUp);
+    canvas.removeEventListener('pointercancel', onUp);
+  };
+}</code></pre><p>Duyệt ngược bắt đúng viên trên cùng, mốc 80 ms tránh bi tự vọt khi dừng tay rồi thả, còn <code>pointercancel</code> tránh kẹt bi.</p><p><strong>Thử làm sai xem sao:</strong> tạm thêm <code>body { min-height: 200vh; }</code>, gỡ dòng <code>touch-action</code> rồi kéo dọc ở chế độ điện thoại DevTools. Trình duyệt cuộn trang thay vì kéo bi; xem xong trả lại cả hai.</p></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên trừ toạ độ khung canvas.</strong> <code>e.clientX</code> tính từ góc màn hình nên bấm sẽ lệch lên trên; luôn trừ <code>rect.left</code> và <code>rect.top</code> từ <code>getBoundingClientRect()</code>.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở phòng thí nghiệm bài 7.5</span>
+    <span class="lc-sub">Kéo thử sáu thông số, đo thật bằng performance.now(), tìm bảy lỗi và tự chấm</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-7-5-va-cham.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Đối chiếu ba câu đoán: hai bi đụng nhau giữ 84 phần trăm tốc độ lao vào nhau dọc đường nối tâm, còn thành giữ 78 phần trăm phần tốc độ vuông góc với thành. Trần ném là 1.400 px/s theo từng trục, và khi đụng thẳng một bi bằng cỡ đứng yên, động năng còn lại là 85,3 phần trăm.</p>
+<table>
+  <thead>
+    <tr><th>Thông số</th><th>Số của mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>WALL_BOUNCE</code></td><td><code>0,78</code></td><td>Theo mắt mình, giữ 78 phần trăm tốc độ vuông góc giúp bi bật rõ mà dừng sớm.</td></tr>
+    <tr><td><code>BALL_BOUNCE</code></td><td><code>0,84</code></td><td>Gốm chạm gốm giòn hơn thành, mất 14,7 phần trăm động năng khi đụng bi đứng yên.</td></tr>
+    <tr><td><code>SEPARATION</code></td><td><code>0,50</code></td><td>Chia đều độ lún cho hai viên trong cặp.</td></tr>
+    <tr><td><code>DRAG</code></td><td><code>0,35</code></td><td>Hãm bi trượt êm về đứng yên.</td></tr>
+    <tr><td><code>MAX_THROW</code></td><td><code>1.400 px/s</code></td><td>Đủ mạnh phá cụm mà cú vẩy giật không phóng quá nhanh hay xuyên qua bi khác.</td></tr>
+  </tbody>
+</table>
+<p>Với 11 bi, máy chỉ kiểm 55 cặp mỗi khung, rất nhẹ so với ngân sách 16,7 ms ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>; số đo <code>performance.now()</code> phụ thuộc máy chạy.</p>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Số cặp cần kiểm tra với 11 viên bi: 55 cặp mỗi khung (11 × 10 / 2), giảm hơn một nửa so với 121 cặp nếu lặp từ đầu.
+Khung dừng 44 ở Bước 1 và 2 (chưa tách chồng lấn): 3 cặp đang chui vào nhau, sâu nhất 29,7 px.
+Khung dừng 44 ở Bước 3 (đã tách chồng lấn): 0 cặp chui vào nhau, độ chồng sâu nhất 0,0 px.
+Khung dừng 44 ở Bước 4 và 5 (đã tách và nảy): 0 cặp chồng lấn, 3 vòng sóng va chạm còn hiện.
+Kiểm 3 khung nảy tường (bi bán kính 24 px, biên phải 576 px): khung 1 ở 570,0 px (360,0 px/s), khung 2 chạm biên ở 576,0 px (-280,8 px/s), khung 3 lùi về 571,3 px.
+Va chạm trực diện hai bi bằng nhau (240 px/s đụng bi đứng yên, hệ số nảy 0,84): bi đánh còn 19,2 px/s, bi bị đánh đi 220,8 px/s, giữ 85,3 phần trăm động năng và mất 14,7 phần trăm.
+Đo bằng performance.now() qua 2000 khung (11 bi, 55 cặp): trung bình dưới 1 ms mỗi khung, dưới xa ngưỡng 16,7 ms (số chính xác phụ thuộc máy).</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-5-va-cham/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> tìm bảy lỗi trong 5 phút, hoặc bấm ngay ở Mục 2 trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary><ol>
+  <li>Lỗi 1: hai nút chỉ cao 24–26 px và dính sát 2 px.</li>
+  <li>Lỗi 2: vỏ đổ bóng đen dày và bo góc trong bằng bo ngoài 20 px.</li>
+  <li>Lỗi 3: canvas giữ cứng 420×300 bị CSS kéo rộng làm bi méo bầu dục.</li>
+  <li>Lỗi 4: thiếu tách chồng lấn nên hai bi giữa khay lún vào nhau.</li>
+  <li>Lỗi 5: tường phải quên trừ bán kính nên bi bị cắt nửa.</li>
+  <li>Lỗi 6: hệ số nảy tường 1,14 làm bi càng nảy càng nhanh.</li>
+  <li>Lỗi 7: thiếu <code>touch-action: none</code>, thiếu con trỏ kéo và chữ mờ.</li>
+</ol></details>
+
+<h3>Tự chấm và so với lời giải</h3>
+<p>Dán tệp HTML vào Mục 3 của <a href="/tai-lieu/ttg/ttg-7-5-va-cham.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để chạy 8 phép đo (ghi lại số đo <code>performance.now()</code> ở tiêu chí 8) và chồng hình lên mẫu, rồi mới mở <a href="/tai-lieu/ttg/ttg-7-5-va-cham/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự tay gõ, không dùng AI)</strong></p>
+  <p>Đổi khay bi sang gu riêng với ít nhất ba quyết định khác mẫu, giữ nguyên <code>&lt;canvas id="tray"&gt;</code>, <code>window.TRAY</code> và nút cao 44 px trở lên. Máy chấm nhận <code>WALL_BOUNCE</code> 0,50–0,92, <code>BALL_BOUNCE</code> 0,50–0,94, <code>SEPARATION</code> 0,40–0,60, <code>DRAG</code> 0,10–1,00 và <code>MAX_THROW</code> 600–2.200. Đổi màu ở <code>COLORS_LIGHT</code>, <code>COLORS_DARK</code>; trong <code>makeMarbles</code>, chỉnh số bi 6–20 ở <code>i &lt; 11</code> (tăng <code>rows = 3</code> nếu hơn 12 viên) và cỡ bi ở <code>21 + rand() * 14</code>.</p>
+  <p><strong>Đạt khi:</strong> đạt 8/8 ở máy tự chấm, đẹp ở hai nền sáng tối, không tràn ngang ở 390 px và kéo ném đúng cảm giác bạn muốn.</p>
+</div>
+<p>Ghi ba dòng <strong>nhật ký thiết kế</strong> vào sổ:</p>
+<ol>
+  <li>Bạn đã đổi cụ thể những gì?</li>
+  <li>Vì sao bạn chọn các số đó?</li>
+  <li>Bạn đã thử và bỏ ý nào?</li>
+</ol>
+<p>Ví dụ nhật ký khay đá cuội:</p>
+<ol>
+  <li>Mình đổi năm tông đá xám và rêu, hạ nảy tường còn 0,58 và nảy bi còn 0,64.</li>
+  <li>Theo mắt mình, đá cuội cần dừng sớm và đầm tay nên mình tăng ma sát lên 0,75.</li>
+  <li>Mình thử 20 viên to nhưng khay bị chật lúc kéo nên rút về 12 viên.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao va chạm hình tròn cần tách chồng lấn riêng, và bạn xử lý kéo trên điện thoại ra sao?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Khung hình nhảy rời rạc nên lúc phát hiện chạm hai bi đã lún vào nhau; chỉ đổi vận tốc thì chúng vẫn chui vào nhau. Mình tách chồng lấn dọc pháp tuyến trước rồi mới tính xung lực với hệ số đàn hồi dưới một. Đánh đổi là kiểm từng cặp tốn bình phương số bi, nhưng 11 bi chỉ có 55 cặp và đo bằng <code>performance.now()</code> ở mục tự chấm nhẹ hơn nhiều ngưỡng 16,7 ms. Trên điện thoại, mình dùng Pointer Events, thêm <code>touch-action: none</code> để không cuộn và <code>setPointerCapture</code> để không mất bi khi tay ra ngoài khay."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Discrete frames mean circles overlap on contact, so changing velocity alone leaves them sunk. I separate along the normal first, then apply a restitution impulse below one; checking all 55 pairs for 11 marbles stays well under 16.7 ms in the lab's <code>performance.now()</code> check. On mobile, <code>touch-action: none</code> stops page scroll and <code>setPointerCapture</code> keeps tracking outside the tray."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">restitution</span><span class="v">hệ số đàn hồi: tỉ lệ tốc độ giữ lại sau va chạm.</span></div>
+  <div class="kv"><span class="k">collision normal</span><span class="v">pháp tuyến va chạm: vector dài một nối tâm này sang tâm kia.</span></div>
+  <div class="kv"><span class="k">positional correction</span><span class="v">tách chồng lấn: đẩy hai hình tròn đang lún ra khỏi nhau trước khi nảy.</span></div>
+  <div class="kv"><span class="k">collision impulse</span><span class="v">xung lực va chạm: lượng đổi vận tốc dọc pháp tuyến theo khối lượng.</span></div>
+  <div class="kv"><span class="k">Pointer Events</span><span class="v">sự kiện con trỏ: một bộ sự kiện chung cho chuột, bút và cảm ứng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>So bình phương khoảng cách hai tâm với bình phương ngưỡng chạm giúp tránh gọi căn bậc hai.</li>
+  <li>Tách chồng lấn dọc pháp tuyến trước khi tính xung lực và giữ hệ số đàn hồi dưới một.</li>
+  <li>Dùng Pointer Events với <code>touch-action: none</code>, <code>setPointerCapture</code> và trần tốc độ giúp kéo ném chắc tay.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · Pointer events</span><span class="lc-sub">developer.mozilla.org · Tài liệu sự kiện con trỏ và setPointerCapture</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · CanvasRenderingContext2D</span><span class="lc-sub">developer.mozilla.org · Tài liệu vẽ hình tròn và nét trên Canvas 2D</span></span>
+</a>

@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="390x820">
+<meta name="cat" content="1">
+<title>Trần Gia Hân — Kiểm tra trước khi phát hành</title>
+<style>
+  :root {
+    --nen: #f7f6f2;
+    --nen-dau: rgba(247, 246, 242, 0.96);
+    --mat: #ffffff;
+    --chu: #18201d;
+    --phu: #9aa39f; /* intentionally low contrast before Step 2 */
+    --ke: #dad9d0;
+    --nhan: #145c4b;
+    --nhan-chu: #ffffff;
+    --uu-tien-nen: #fdf4e4;
+    --uu-tien-chip: #fde7df;
+    --uu-tien-chu: #8f2d14;
+    --dat-nen: #e6f4ee;
+    --dat-chu: #68b89b; /* intentionally low contrast before Step 2 */
+    --cho-nen: #fbf1dc;
+    --cho-chu: #744700;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --nen: #131816;
+      --nen-dau: rgba(19, 24, 22, 0.96);
+      --mat: #1b2220;
+      --chu: #ebf0ed;
+      --phu: #56635e; /* intentionally low contrast before Step 2 */
+      --ke: #2d3733;
+      --nhan: #6fd0ae;
+      --nhan-chu: #10211c;
+      --uu-tien-nen: #2b2319;
+      --uu-tien-chip: #462319;
+      --uu-tien-chu: #ffb8a3;
+      --dat-nen: #16342a;
+      --dat-chu: #2d7a60; /* intentionally low contrast before Step 2 */
+      --cho-nen: #352a14;
+      --cho-chu: #f2c97d;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 16px/1.6 var(--font);
+  }
+
+  .an-mat {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .khung {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .dau-noi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+  }
+
+  .ten-trang {
+    color: var(--chu);
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .dieu-huong {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dieu-huong a {
+    color: var(--phu);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .dieu-huong a:hover {
+    color: var(--chu);
+  }
+
+  .dieu-huong a.nut-chinh {
+    color: var(--nhan-chu);
+  }
+
+  .nut-chinh {
+    background: var(--nhan);
+    color: var(--nhan-chu);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .gioi-thieu {
+    padding: 36px 0 28px;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 3.6vw, 36px);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  .mo-ta {
+    margin: 0;
+    color: var(--phu);
+    max-width: 60ch;
+  }
+
+  .khu-du-an {
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .luoi-du-an {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .the-du-an {
+    display: flex;
+    flex-direction: column;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 16px;
+    padding: 8px;
+  }
+
+  .hinh-du-an {
+    display: block;
+    width: 100%;
+    aspect-ratio: 20 / 9;
+    border-radius: 8px;
+    background: var(--nen);
+    border: 1px solid var(--ke);
+  }
+
+  .than-the {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 12px 10px;
+  }
+
+  .the-du-an h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 650;
+  }
+
+  .mo-ta-the {
+    margin: 0 0 16px;
+    color: var(--phu);
+    font-size: 15px;
+  }
+
+  .nut-xem {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--nhan);
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid var(--ke);
+    background: var(--nen);
+  }
+
+  .khu-bang {
+    margin-bottom: 48px;
+  }
+
+  .khu-bang .mo-ta {
+    margin-bottom: 16px;
+  }
+
+  .muc {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--phu);
+    background: var(--nen);
+    white-space: nowrap;
+  }
+
+  .ghi-chu {
+    display: block;
+    font-size: 13px;
+    color: var(--phu);
+    margin-top: 2px;
+  }
+
+  .dau-tt {
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .chan-trang {
+    border-top: 1px solid var(--ke);
+    padding: 20px 0 36px;
+    font-size: 14px;
+    color: var(--phu);
+  }
+
+  /* Step 1: keyboard skip link, 44px targets, and clear focus ring */
+  .skip-link {
+    position: absolute;
+    top: -64px;
+    left: 16px;
+    z-index: 20;
+    background: var(--nhan);
+    color: var(--nhan-chu);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible,
+  .is-focus .skip-link {
+    top: 12px;
+  }
+
+  .skip-link,
+  .dieu-huong a,
+  .nut-chinh,
+  .nut-xem {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  .is-focus .skip-link {
+    outline: 3px solid var(--nhan);
+    outline-offset: 3px;
+  }
+
+  /* Step 2: WCAG AA contrast in both themes and clear status pills */
+  :root {
+    --phu: #4b5752;
+    --dat-chu: #0e5a46;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --phu: #a6b4ae;
+      --dat-chu: #86dec0;
+    }
+  }
+
+  .nhan-tt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nhan-tt.dat {
+    background: var(--dat-nen);
+    color: var(--dat-chu);
+  }
+
+  .nhan-tt.cho {
+    background: var(--cho-nen);
+    color: var(--cho-chu);
+  }
+
+  /* Step 3: before-and-after measurement table, worst issue first */
+  .cuon-bang {
+    overflow-x: auto;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 14px;
+  }
+
+  .bang-do {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  .bang-do th,
+  .bang-do td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--ke);
+    vertical-align: middle;
+  }
+
+  .bang-do th {
+    color: var(--phu);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bang-do tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .bang-do .cot-so {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hang-nang-nhat {
+    background: var(--uu-tien-nen);
+  }
+
+  .muc-1 {
+    background: var(--uu-tien-chip);
+    color: var(--uu-tien-chu);
+  }
+
+  /* Step 4: lightweight sticky header and compositor card lift */
+  .dau-trang {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--nen-dau);
+    border-bottom: 1px solid var(--ke);
+  }
+
+  .the-du-an {
+    transition-property: transform, border-color;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  .the-du-an:hover,
+  .the-du-an:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--nhan);
+  }
+
+  /* Step 5: respect reduced motion and stack cleanly at 390px */
+  @media (prefers-reduced-motion: reduce) {
+    .the-du-an {
+      transition-duration: 0.01ms;
+    }
+
+    .the-du-an:hover,
+    .the-du-an:focus-within {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dau-noi {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-block: 10px;
+    }
+
+    .luoi-du-an {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua tới nội dung chính</a>
+
+<header class="dau-trang">
+  <div class="khung dau-noi">
+    <a class="ten-trang" href="#noi-dung">Trần Gia Hân</a>
+    <nav class="dieu-huong" aria-label="Điều hướng chính">
+      <a href="#du-an">Dự án</a>
+      <a href="#bang-do">Bảng đo</a>
+      <a class="nut-chinh" href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="noi-dung" class="khung">
+  <section class="gioi-thieu">
+    <h1>Hai dự án nhỏ và bảng đo trước khi phát hành</h1>
+    <p class="mo-ta">Mỗi bản dựng trang cá nhân đều được đo lại trên máy giả lập chậm và duyệt một vòng bằng phím Tab trước khi nộp bài cuối khoá.</p>
+  </section>
+
+  <section id="du-an" class="khu-du-an" aria-labelledby="td-du-an">
+    <h2 id="td-du-an">Dự án đã kiểm tra</h2>
+    <div class="luoi-du-an">
+      <article class="the-du-an">
+        <svg class="hinh-du-an" viewBox="0 0 400 180" aria-hidden="true">
+          <rect x="24" y="24" width="160" height="16" rx="4" fill="var(--ke)"/>
+          <rect x="24" y="54" width="352" height="1" fill="var(--ke)"/>
+          <rect x="24" y="114" width="44" height="42" rx="6" fill="var(--ke)"/>
+          <rect x="84" y="88" width="44" height="68" rx="6" fill="var(--ke)"/>
+          <rect x="144" y="70" width="44" height="86" rx="6" fill="var(--nhan)"/>
+          <rect x="204" y="100" width="44" height="56" rx="6" fill="var(--ke)"/>
+          <rect x="276" y="74" width="100" height="12" rx="4" fill="var(--ke)"/>
+          <rect x="276" y="96" width="72" height="10" rx="4" fill="var(--ke)"/>
+          <rect x="276" y="120" width="88" height="24" rx="6" fill="var(--dat-nen)"/>
+        </svg>
+        <div class="than-the">
+          <h3>Sổ chi tiêu ký túc xá</h3>
+          <p class="mo-ta-the">Ghi nhanh tiền điện, nước và đồ dùng chung theo từng phòng, lọc theo tháng không cần tải lại trang.</p>
+          <a class="nut-xem" href="#bang-do">Xem ghi chú đo</a>
+        </div>
+      </article>
+
+      <article class="the-du-an">
+        <svg class="hinh-du-an" viewBox="0 0 400 180" aria-hidden="true">
+          <rect x="24" y="24" width="140" height="16" rx="4" fill="var(--ke)"/>
+          <rect x="24" y="56" width="108" height="44" rx="8" fill="var(--mat)" stroke="var(--ke)"/>
+          <rect x="146" y="56" width="108" height="44" rx="8" fill="var(--dat-nen)" stroke="var(--nhan)"/>
+          <rect x="268" y="56" width="108" height="44" rx="8" fill="var(--mat)" stroke="var(--ke)"/>
+          <rect x="24" y="112" width="108" height="44" rx="8" fill="var(--mat)" stroke="var(--ke)"/>
+          <rect x="146" y="112" width="108" height="44" rx="8" fill="var(--mat)" stroke="var(--ke)"/>
+          <rect x="268" y="112" width="108" height="44" rx="8" fill="var(--cho-nen)" stroke="var(--ke)"/>
+        </svg>
+        <div class="than-the">
+          <h3>Lịch trực phòng máy</h3>
+          <p class="mo-ta-the">Chia ca trực câu lạc bộ theo tuần, đổi ca bằng hai phím mũi tên và báo trùng lịch ngay tại chỗ.</p>
+          <a class="nut-xem" href="#bang-do">Xem ghi chú đo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="bang-do" class="khu-bang" aria-labelledby="td-bang">
+    <h2 id="td-bang">Bảng số trước và sau</h2>
+    <p class="mo-ta">Các hạng mục được xếp từ vấn đề nặng nhất xuống nhẹ nhất để sửa đúng thứ làm người dùng vấp trước tiên.</p>
+    <div class="cuon-bang">
+      <table class="bang-do">
+        <caption class="an-mat">Bảng đo độ mượt và khả năng tiếp cận trước và sau khi sửa</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mức</th>
+            <th scope="col">Hạng mục kiểm tra</th>
+            <th scope="col" class="cot-so">Trước</th>
+            <th scope="col" class="cot-so">Sau</th>
+            <th scope="col">Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hang-nang-nhat">
+            <td><span class="muc muc-1">Ưu tiên 1</span></td>
+            <td><strong>Cuộn trang dự án trên máy chậm</strong><span class="ghi-chu">Giả lập giảm bốn lần tốc độ xử lý</span></td>
+            <td class="cot-so">38,4 ms</td>
+            <td class="cot-so">9,2 ms</td>
+            <td><span class="nhan-tt dat"><span class="dau-tt" aria-hidden="true">✓</span>Đã sửa</span></td>
+          </tr>
+          <tr>
+            <td><span class="muc">Ưu tiên 2</span></td>
+            <td><strong>Đi hết liên kết bằng phím Tab</strong><span class="ghi-chu">Duyệt từ đầu trang tới cuối không dùng chuột</span></td>
+            <td class="cot-so">2 / 7 mục</td>
+            <td class="cot-so">7 / 7 mục</td>
+            <td><span class="nhan-tt dat"><span class="dau-tt" aria-hidden="true">✓</span>Đã sửa</span></td>
+          </tr>
+          <tr>
+            <td><span class="muc">Ưu tiên 3</span></td>
+            <td><strong>Độ rõ chữ phụ ở nền tối</strong><span class="ghi-chu">Đo chữ chú thích trên bề mặt thẻ tối</span></td>
+            <td class="cot-so">2,6 lần</td>
+            <td class="cot-so">7,5 lần</td>
+            <td><span class="nhan-tt dat"><span class="dau-tt" aria-hidden="true">✓</span>Đã sửa</span></td>
+          </tr>
+          <tr>
+            <td><span class="muc">Ưu tiên 4</span></td>
+            <td><strong>Đọc mốc trang bằng trình đọc màn hình</strong><span class="ghi-chu">Kiểm nhảy giữa thanh đầu, nội dung chính và bảng</span></td>
+            <td class="cot-so">Thiếu mốc</td>
+            <td class="cot-so">Đủ mốc</td>
+            <td><span class="nhan-tt cho"><span class="dau-tt" aria-hidden="true">○</span>Chờ soát</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer id="lien-he" class="chan-trang">
+  <div class="khung">Ghi chép phát hành của Trần Gia Hân · Cập nhật trước buổi bảo vệ đồ án cuối kỳ.</div>
+</footer>
+</body>
+</html>

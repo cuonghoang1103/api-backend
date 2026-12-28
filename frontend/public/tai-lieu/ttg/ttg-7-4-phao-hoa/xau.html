@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đêm pháo hoa ven sông — Bản xấu</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 8px;
+    background: #141720;
+    color: #d8dce6;
+    font: 400 14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .bar h1 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .bar-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tiny-btn {
+    font: 400 12px/1 inherit;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 4px;
+    border: 1px solid #30374a;
+    background: #222735;
+    color: #676d7c;
+    cursor: pointer;
+  }
+  .auto-pill {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #3a1f28;
+    color: #f3a6ba;
+    border: 1px solid #6b3042;
+  }
+  .stage {
+    position: relative;
+    border: 2px solid #2b3245;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #07090f;
+  }
+  #sky {
+    display: block;
+    width: 100%;
+    height: 460px;
+    cursor: crosshair;
+  }
+  .zone {
+    position: absolute;
+    pointer-events: none;
+  }
+  .z1 { left: 2%; top: 10%; width: 31%; height: 64%; }
+  .z2 { left: 34%; top: 10%; width: 32%; height: 64%; }
+  .z3 { left: 67%; top: 10%; width: 31%; height: 64%; }
+  .count-badge {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(15, 18, 28, 0.85);
+    border: 1px solid #444d63;
+    color: #f2c97d;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar">
+    <h1>Đêm pháo hoa ven sông</h1>
+    <div class="bar-right">
+      <button id="replay" class="tiny-btn" type="button" data-loi="6">Bắn lại</button>
+      <span class="auto-pill" data-loi="7">Tự bắn liên tục</span>
+    </div>
+  </header>
+  <div class="stage">
+    <canvas id="sky" width="300" height="150" data-loi="5" aria-label="Bầu trời pháo hoa bản có lỗi"></canvas>
+    <div class="zone z1" data-loi="1"></div>
+    <div class="zone z2" data-loi="2"></div>
+    <div class="zone z3" data-loi="3"></div>
+    <div class="count-badge" id="badge" data-loi="4">0 hạt</div>
+  </div>
+</main>
+<script>
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+const badge = document.getElementById('badge');
+const sparks = [];
+let seed = 91;
+
+function rand() {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+
+// Each zone demonstrates one isolated flaw while getting the other two right:
+// zone 1 (left, x 0..100): clearRect wipes trails, but has gravity + lighter glow
+// zone 2 (center, x 100..200): source-over flat core, but has trails + gravity
+// zone 3 (right, x 200..300): zero gravity stiff spokes, but has trails + lighter glow
+function spawnZoneBurst(zone, cx, cy, hue, count) {
+  for (let i = 0; i < count; i++) {
+    const a = zone === 3
+      ? (Math.PI * 2 * (i % 14)) / 14
+      : (Math.PI * 2 * i) / count + (rand() - 0.5) * 0.12;
+    const sp = zone === 3 ? 22 + (i % 5) * 14 : 24 + rand() * 58;
+    sparks.push({
+      zone,
+      x: cx,
+      y: cy,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp,
+      hue: hue + (rand() - 0.5) * 16,
+      r: zone === 2 ? 2.1 : 1.7,
+      life: 1,
+      decay: 0.16 + rand() * 0.10
+    });
+  }
+}
+
+function seedUncappedCloud() {
+  // Deliberately seed >1,000 live sparks with no MAX_SPARKS cap
+  for (let i = 0; i < 860; i++) {
+    const zone = (i % 3) + 1;
+    const xMin = (zone - 1) * 100 + 6;
+    sparks.push({
+      zone,
+      x: xMin + rand() * 88,
+      y: 16 + rand() * 116,
+      vx: (rand() - 0.5) * 14,
+      vy: (rand() - 0.5) * 14,
+      hue: zone === 1 ? 40 : zone === 2 ? 10 : 192,
+      r: 1.0,
+      life: 0.35 + rand() * 0.55,
+      decay: 0.04 + rand() * 0.05
+    });
+  }
+}
+
+function updateBadge() {
+  badge.textContent = sparks.length.toLocaleString('vi-VN') + ' hạt';
+}
+
+function seedBadScene() {
+  sparks.length = 0;
+  seed = 91;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#07090f';
+  ctx.fillRect(0, 0, 300, 150);
+  seedUncappedCloud();
+  spawnZoneBurst(1, 50, 48, 40, 88);
+  spawnZoneBurst(2, 150, 48, 10, 96);
+  spawnZoneBurst(3, 250, 56, 192, 84);
+  updateBadge();
+}
+
+function stepBad(dt) {
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.vx *= 0.982;
+    if (s.zone === 3) {
+      // Flaw 3: zero gravity on the right burst
+      s.vy *= 0.982;
+    } else {
+      s.vy = s.vy * 0.982 + 78 * dt;
+    }
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life -= s.decay * dt;
+    if (s.life <= 0) sparks.splice(i, 1);
+  }
+
+  // Flaw 1: left third is wiped clean every frame with clearRect (no trails)
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.clearRect(0, 0, 100, 150);
+  ctx.fillStyle = '#07090f';
+  ctx.fillRect(0, 0, 100, 150);
+
+  // Center and right thirds keep translucent sky veil for trails
+  ctx.fillStyle = 'rgba(7, 9, 15, 0.16)';
+  ctx.fillRect(100, 0, 200, 150);
+
+  // Draw zone 1 (left) and zone 3 (right) with additive lighter glow
+  ctx.globalCompositeOperation = 'lighter';
+  for (const s of sparks) {
+    if (s.zone === 2) continue;
+    ctx.globalAlpha = Math.max(0, Math.min(1, s.life));
+    ctx.fillStyle = `hsl(${s.hue}, 92%, 62%)`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Flaw 2: draw zone 2 (center) with source-over so overlapping cores stay flat and dull
+  ctx.globalCompositeOperation = 'source-over';
+  for (const s of sparks) {
+    if (s.zone !== 2) continue;
+    ctx.globalAlpha = Math.max(0, Math.min(1, s.life));
+    ctx.fillStyle = `hsl(${s.hue}, 68%, 48%)`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+  updateBadge();
+}
+
+document.getElementById('replay').addEventListener('click', () => {
+  spawnZoneBurst(1, 50, 44, 40, 90);
+  spawnZoneBurst(2, 150, 44, 10, 90);
+  spawnZoneBurst(3, 250, 52, 192, 84);
+  updateBadge();
+});
+
+canvas.addEventListener('pointerdown', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 300;
+  const y = ((e.clientY - rect.top) / rect.height) * 150;
+  const zone = x < 100 ? 1 : x < 200 ? 2 : 3;
+  spawnZoneBurst(zone, x, y, zone === 1 ? 40 : zone === 2 ? 10 : 192, 140);
+  updateBadge();
+});
+
+seedBadScene();
+for (let f = 0; f < 22; f++) stepBad(1 / 60);
+
+// Flaw 7: unstoppable auto-fire loop that ignores prefers-reduced-motion and hidden tabs
+let nextZone = 1;
+setInterval(() => {
+  const cx = nextZone === 1 ? 50 : nextZone === 2 ? 150 : 250;
+  const hue = nextZone === 1 ? 40 : nextZone === 2 ? 10 : 192;
+  spawnZoneBurst(nextZone, cx, 46 + (rand() - 0.5) * 14, hue, 110);
+  nextZone = (nextZone % 3) + 1;
+  updateBadge();
+}, 950);
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min((now - lastT) / 1000, 0.05) || 1 / 60;
+  lastT = now;
+  stepBad(dt);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

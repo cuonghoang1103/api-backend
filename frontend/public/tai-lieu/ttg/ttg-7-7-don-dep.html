@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.7 — Mô phỏng dọn dẹp Canvas khi rời trang</title>
+<meta name="tieu-de-en" content="7.7 — Interactive Canvas cleanup simulator">
+<meta name="tieu-de-vi" content="7.7 — Mô phỏng dọn dẹp Canvas khi rời trang">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .luoi-keo {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .luoi-keo > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 820px) {
+    .luoi-keo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .khung-ve {
+    background: #111a24;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--ke);
+    margin-bottom: var(--s3);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #san-thu {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 280px;
+  }
+
+  .hang-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-bottom: var(--s3);
+    align-items: center;
+  }
+
+  .thong-so-song {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    font-size: var(--c1);
+    color: var(--phu);
+    margin-bottom: var(--s3);
+  }
+
+  .thong-so-song strong {
+    color: var(--chu);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .thong-so-song strong.canh {
+    color: var(--canh);
+  }
+
+  .keo-luoi {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    margin-bottom: var(--s3);
+  }
+
+  .keo-muc {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .keo-dau {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    align-items: baseline;
+  }
+
+  .keo-dau .so {
+    color: var(--chu);
+  }
+
+  .lech-mau {
+    font-size: var(--c1);
+    padding: var(--s2) var(--s3);
+    border-radius: 8px;
+    background: var(--ma);
+    margin-bottom: var(--s3);
+  }
+
+  .lech-mau.co-lech {
+    background: var(--vang-nen);
+    color: var(--chu);
+  }
+
+  .khung-ma-dau {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+
+  .khung-ma-dau h3 {
+    margin: 0;
+    font-size: var(--c2);
+  }
+
+  #ma-hien-tai {
+    font-size: 13px;
+    line-height: 1.5;
+    max-height: 290px;
+    overflow: auto;
+    max-width: 100%;
+  }
+
+  .khung-xau-boc {
+    border: 1px solid var(--ke);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--mat);
+    margin-bottom: var(--s3);
+  }
+
+  #khung-xau-frame {
+    display: block;
+    width: 100%;
+    height: 490px;
+    border: 0;
+    background: #eef1f5;
+  }
+
+  .vung-chon-ban-phim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-bottom: var(--s3);
+  }
+
+  .vung-chon-ban-phim button.da-tim {
+    background: var(--nhan-nen);
+    border-color: var(--nhan);
+    color: var(--chu);
+  }
+
+  .dem-loi {
+    font-size: var(--c2);
+    font-weight: 620;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #ma-nguoi-hoc {
+    width: 100%;
+    min-height: 180px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--ma);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+
+  .bang-cham {
+    list-style: none;
+    margin: var(--s3) 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .bang-cham li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .bang-cham li.truot {
+    background: var(--canh-nen);
+  }
+
+  .bang-cham strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .chong-khung {
+    position: relative;
+    height: 520px;
+    border: 1px solid var(--ke);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--mat);
+    margin-top: var(--s3);
+  }
+
+  .chong-khung iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  #khung-cham {
+    position: fixed;
+    width: 1280px;
+    height: 760px;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    border: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .ghi-chu-may {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: 0 0 var(--s3);
+  }
+
+  .nhom-kho {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-7-7-don-dep">
+    <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>7.7 — Canvas lifecycle and cleanup lab</span>
+  <span data-vi>7.7 — Phòng thử vòng đời và dọn dẹp Canvas</span>
+</h1>
+<p class="phu">
+  <span data-en>Drag the parameters, simulate scrolling off-screen or leaving the page, spot seven real bugs in the broken version, and run the live sandbox grader on your own file.</span>
+  <span data-vi>Kéo thử các thông số, giả lập cuộn khuất màn hình hay rời trang, tìm bảy lỗi thật trong bản xấu, rồi chạy máy chấm trực tiếp trên tệp bạn tự gõ.</span>
+</p>
+
+<!-- SECTION 1: KEO THU -->
+<section class="san" aria-labelledby="td-keo">
+  <h2 id="td-keo">
+    <span data-en>1. Try the controls and watch resources change</span>
+    <span data-vi>1. Kéo thử thông số và xem tài nguyên thay đổi</span>
+  </h2>
+
+  <div class="luoi-keo">
+    <div>
+      <div class="khung-ve">
+        <canvas id="san-thu" aria-label="Khung Canvas mô phỏng vòng đời đèn giấy"></canvas>
+      </div>
+
+      <div class="thong-so-song" id="thong-so-song" aria-live="polite"></div>
+
+      <div class="hang-nut">
+        <button id="nut-chay-thu" class="chinh" type="button" aria-pressed="false">
+          <span data-en>Run loop</span><span data-vi>Chạy thử</span>
+        </button>
+        <button id="nut-an-tab" type="button" aria-pressed="false">
+          <span data-en>Simulate hidden tab</span><span data-vi>Giả lập ẩn tab</span>
+        </button>
+        <button id="nut-khuat" type="button" aria-pressed="false">
+          <span data-en>Scroll to 3% visible</span><span data-vi>Cuộn còn 3% khung</span>
+        </button>
+        <button id="nut-che-do-don" type="button" aria-pressed="true">
+          <span data-en>Cleanup on leave: ON</span><span data-vi>Dọn khi rời: BẬT</span>
+        </button>
+        <button id="nut-roi-lai" type="button">
+          <span data-en>Leave and return</span><span data-vi>Rời rồi quay lại</span>
+        </button>
+        <button id="nut-ve-mau" type="button">
+          <span data-en>Reset to model</span><span data-vi>Về mẫu</span>
+        </button>
+      </div>
+
+      <div class="keo-luoi">
+        <label class="keo-muc">
+          <span class="keo-dau">
+            <span><span data-en>Lantern count</span><span data-vi>Số hạt đèn</span></span>
+            <span class="so" id="val-hat">48</span>
+          </span>
+          <input id="in-hat" type="range" min="16" max="160" step="4" value="48">
+        </label>
+
+        <label class="keo-muc">
+          <span class="keo-dau">
+            <span><span data-en>Horizontal breeze (px/s)</span><span data-vi>Gió ngang (px/giây)</span></span>
+            <span class="so" id="val-vx">18</span>
+          </span>
+          <input id="in-vx" type="range" min="0" max="60" step="2" value="18">
+        </label>
+
+        <label class="keo-muc">
+          <span class="keo-dau">
+            <span><span data-en>Upward drift (px/s)</span><span data-vi>Tốc độ bay lên (px/giây)</span></span>
+            <span class="so" id="val-vy">12</span>
+          </span>
+          <input id="in-vy" type="range" min="4" max="40" step="2" value="12">
+        </label>
+
+        <label class="keo-muc">
+          <span class="keo-dau">
+            <span><span data-en>Observer threshold</span><span data-vi>Ngưỡng khuất màn hình</span></span>
+            <span class="so" id="val-th">0,05</span>
+          </span>
+          <input id="in-th" type="range" min="0" max="0.5" step="0.05" value="0.05">
+        </label>
+
+        <label class="keo-muc">
+          <span class="keo-dau">
+            <span><span data-en>Visible canvas fraction</span><span data-vi>Phần khung còn thấy</span></span>
+            <span class="so" id="val-hien">100%</span>
+          </span>
+          <input id="in-hien" type="range" min="0" max="100" step="1" value="100">
+        </label>
+
+        <label class="keo-muc">
+          <span class="keo-dau">
+            <span><span data-en>Max pixel density cap</span><span data-vi>Chặn mật độ điểm ảnh</span></span>
+            <span class="so" id="val-dpr">2</span>
+          </span>
+          <input id="in-dpr" type="range" min="1" max="3" step="0.5" value="2">
+        </label>
+      </div>
+
+      <p class="ghi-chu-may">
+        <span data-en>Frame duration is measured live with performance.now() and depends on your device CPU, GPU, and power mode. Drag "Visible canvas fraction" below the dashed threshold line to watch auto-pause trigger.</span>
+        <span data-vi>Thời gian vẽ khung được đo trực tiếp bằng performance.now() và phụ thuộc vào CPU, GPU và chế độ pin trên máy bạn. Kéo thanh "Phần khung còn thấy" xuống dưới vạch nét đứt để thấy cảnh tự nghỉ.</span>
+      </p>
+    </div>
+
+    <div>
+      <div id="lech-mau" class="lech-mau" aria-live="polite"></div>
+      <div class="khung-ma-dau">
+        <h3><span data-en>Live lines being changed</span><span data-vi>Các dòng mã đang được đổi</span></h3>
+        <button id="nut-chep-ma" type="button">
+          <span data-en>Copy code</span><span data-vi>Chép mã</span>
+        </button>
+      </div>
+      <pre id="ma-hien-tai"><code></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: TIM LOI -->
+<section class="san" aria-labelledby="td-loi">
+  <h2 id="td-loi">
+    <span data-en>2. Spot seven real mistakes in the ugly version</span>
+    <span data-vi>2. Tìm bảy lỗi thật trong phiên bản xấu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Click any broken area inside the page below (or pick a numbered region with the keyboard). Try clicking Chạy lại and Lịch xưởng inside the preview to watch the counters leak. Use Hint to highlight one unfound mistake.</span>
+    <span data-vi>Bấm thẳng vào chỗ thấy sai trên trang xấu bên dưới (hoặc chọn vùng bằng bàn phím). Thử bấm Chạy lại và Lịch xưởng ngay trong khung để thấy bộ đếm tăng mãi. Bấm Gợi ý để khoanh một lỗi bạn chưa tìm ra.</span>
+  </p>
+
+  <div class="hang-nut">
+    <span class="dem-loi" id="dem-loi">0/7</span>
+    <button id="nut-goi-y" type="button">
+      <span data-en>Hint</span><span data-vi>Gợi ý</span>
+    </button>
+    <button id="nut-lam-moi-loi" type="button">
+      <span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span>
+    </button>
+    <a href="ttg-7-7-don-dep/xau.html" target="_blank" rel="noopener">
+      <span data-en>Open ugly version in a new tab</span><span data-vi>Mở bản xấu ở tab mới</span>
+    </a>
+  </div>
+
+  <div id="giai-thich-loi" class="ket" aria-live="polite">
+    <span data-en>Click a faulty element below to see its name, why it hurts the page, and a one-sentence fix.</span>
+    <span data-vi>Bấm vào một vùng bị lỗi bên dưới để xem tên lỗi, vì sao xấu và cách sửa trong một câu.</span>
+  </div>
+
+  <div data-xau>
+    <div class="khung-xau-boc">
+      <iframe id="khung-xau-frame" src="ttg-7-7-don-dep/xau.html" title="Phiên bản xấu có bảy lỗi"></iframe>
+    </div>
+    <div class="vung-chon-ban-phim" id="nut-vung-loi" aria-label="Chọn vùng lỗi bằng bàn phím"></div>
+  </div>
+</section>
+
+<!-- SECTION 3: TU CHAM -->
+<section class="san" aria-labelledby="td-cham">
+  <h2 id="td-cham">
+    <span data-en>3. Grade your own file and overlay with the model</span>
+    <span data-vi>3. Tự chấm tệp của bạn và chồng hình với mẫu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Paste your complete HTML file (HTML, CSS, and JS). It runs inside an isolated allow-scripts sandbox for a few seconds with a timeout guard, then reports real measurements back via postMessage. Switch the grader width between 1280 px and 390 px to check both layouts.</span>
+    <span data-vi>Dán trọn tệp HTML của bạn (gồm HTML, CSS và JS). Mã chạy trong khung cô lập allow-scripts vài giây kèm giờ hết hạn chống treo, rồi gửi kết quả đo thật ra qua postMessage. Đổi khổ chấm giữa 1280 px và 390 px để kiểm cả hai kích thước.</span>
+  </p>
+
+  <label for="ma-nguoi-hoc" class="phu" style="display:block;margin-bottom:6px">
+    <span data-en>Your HTML + CSS + JS code:</span>
+    <span data-vi>Mã HTML + CSS + JS của bạn:</span>
+  </label>
+  <textarea id="ma-nguoi-hoc" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+  <div class="hang-nut">
+    <button id="nut-cham" class="chinh" type="button">
+      <span data-en>Run live grader</span><span data-vi>Chạy máy chấm</span>
+    </button>
+    <button id="nut-dan-mau" type="button">
+      <span data-en>Paste sample solution</span><span data-vi>Dán lời giải mẫu</span>
+    </button>
+    <button id="nut-dan-xau" type="button">
+      <span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span>
+    </button>
+    <span class="nhom-kho">
+      <span><span data-en>Grader width:</span><span data-vi>Khổ chấm:</span></span>
+      <button id="kho-1280" type="button" aria-pressed="true">1280 px</button>
+      <button id="kho-390" type="button" aria-pressed="false">390 px</button>
+    </span>
+  </div>
+
+  <div id="tom-tat-cham" class="ket" aria-live="polite">
+    <span data-en>Paste your code or click "Paste sample solution" to test all eight runtime checks.</span>
+    <span data-vi>Dán mã của bạn hoặc bấm "Dán lời giải mẫu" để thử đủ tám tiêu chí đo chạy thật.</span>
+  </div>
+  <ul class="bang-cham" id="bang-cham"></ul>
+
+  <h3>
+    <span data-en>Overlay comparison with the model</span>
+    <span data-vi>Chồng hình bản của bạn lên mẫu</span>
+  </h3>
+  <label class="keo-muc" style="max-width:340px">
+    <span class="keo-dau">
+      <span><span data-en>Your layer opacity</span><span data-vi>Độ rõ lớp của bạn</span></span>
+      <span class="so" id="val-chong">50%</span>
+    </span>
+    <input id="in-chong" type="range" min="0" max="100" step="5" value="50">
+  </label>
+
+  <div class="chong-khung">
+    <iframe id="khung-mau-chong" src="ttg-7-7-don-dep/mau.html" title="Bản mẫu đối chiếu"></iframe>
+    <iframe id="khung-chong" sandbox="allow-scripts" title="Bản của bạn chồng lên mẫu" style="opacity:0.5"></iframe>
+  </div>
+  <iframe id="khung-cham" sandbox="allow-scripts" title="Khung chạy chấm điểm cô lập"></iframe>
+</section>
+</main>
+
+<script>
+(() => {
+  const { $, t, khiDoiTieng } = window.UX;
+  const fmtNum = (n, d = 2) => {
+    const lang = window.UX.lang;
+    return Number(n).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+  };
+  const fmtInt = (n) => Math.round(n).toLocaleString(window.UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  /* ===== SECTION 1: LIVE CANVAS LIFECYCLE PLAYGROUND ===== */
+  const MAU = { soHat: 48, vx: 18, vy: 12, threshold: 0.05, phanHien: 100, dprMax: 2 };
+  const tt = {
+    ...MAU,
+    dangChay: false,
+    anTab: false,
+    coDonDep: true,
+    soVongSong: 0,
+    soVongRoRi: 0,
+    soBoNghe: 3,
+    lanChuyenTrang: 0,
+    msCuoi: 0
+  };
+
+  const giamChuyenDong = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sanThu = $('#san-thu');
+  const ctx = sanThu.getContext('2d');
+  let rong = 600;
+  let cao = 280;
+  let maVongChinh = 0;
+  let cacMaRoRi = [];
+  let mocTruoc = 0;
+  let danhSach = [];
+
+  function taoRd(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s += 0x6d2b79f5;
+      let u = Math.imul(s ^ (s >>> 15), 1 | s);
+      u ^= u + Math.imul(u ^ (u >>> 7), 61 | u);
+      return ((u ^ (u >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function taoHat() {
+    const rd = taoRd(20260707);
+    const ds = [{ x: 120, y: 170, vx: tt.vx, vy: -tt.vy, r: 4.5, alpha: 0.92, lop: 2 }];
+    for (let i = 1; i < tt.soHat; i++) {
+      const lop = i % 3;
+      const tiLeX = (10 + lop * 5 + rd() * 6) / 18;
+      const tiLeY = (6 + lop * 3.5 + rd() * 4) / 12;
+      ds.push({
+        x: rd() * rong,
+        y: rd() * (cao * 0.72),
+        vx: tt.vx * tiLeX,
+        vy: -tt.vy * tiLeY,
+        r: 2.1 + lop * 1.1 + rd() * 0.6,
+        alpha: 0.42 + lop * 0.22 + rd() * 0.12,
+        lop
+      });
+    }
+    return ds;
+  }
+
+  function biKhuatTheoNguong() {
+    const tiLe = tt.phanHien / 100;
+    if (tiLe <= 0) return true;
+    return tiLe < tt.threshold;
+  }
+
+  function dinhCoThu() {
+    const hop = sanThu.parentElement;
+    const dpr = Math.min(window.devicePixelRatio || 1, tt.dprMax);
+    const w = (hop && hop.clientWidth) || sanThu.getBoundingClientRect().width || 560;
+    const h = sanThu.getBoundingClientRect().height || 280;
+    rong = Math.max(200, Math.round(w));
+    cao = Math.max(200, Math.round(h));
+    sanThu.width = Math.round(rong * dpr);
+    sanThu.height = Math.round(cao * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function veKhungThu(dt) {
+    const t0 = performance.now();
+    ctx.clearRect(0, 0, rong, cao);
+    const chanTroi = cao * 0.72;
+    ctx.fillStyle = '#131d28';
+    ctx.fillRect(0, 0, rong, chanTroi);
+    ctx.fillStyle = '#182635';
+    ctx.beginPath();
+    ctx.moveTo(0, chanTroi);
+    ctx.quadraticCurveTo(rong * 0.3, chanTroi - 26, rong * 0.56, chanTroi - 10);
+    ctx.quadraticCurveTo(rong * 0.82, chanTroi - 30, rong, chanTroi - 8);
+    ctx.lineTo(rong, chanTroi);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#0e1620';
+    ctx.fillRect(0, chanTroi, rong, cao - chanTroi);
+
+    for (const h of danhSach) {
+      h.x = (h.x + h.vx * dt + rong) % rong;
+      h.y = (h.y + h.vy * dt + cao) % cao;
+      ctx.save();
+      ctx.globalAlpha = h.alpha * 0.22;
+      ctx.fillStyle = '#f5be63';
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, h.r * 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = h.alpha;
+      ctx.fillStyle = h.lop === 2 ? '#ffe9b5' : '#f3c16e';
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* Visual overlay for scrolled-off portion and threshold line */
+    const chieuKhuat = Math.round(cao * (1 - tt.phanHien / 100));
+    if (chieuKhuat > 0) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(10, 14, 20, 0.72)';
+      ctx.fillRect(0, 0, rong, chieuKhuat);
+      ctx.strokeStyle = 'rgba(235, 177, 122, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, chieuKhuat);
+      ctx.lineTo(rong, chieuKhuat);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const yNguong = Math.round(cao * (1 - tt.threshold));
+    if (tt.threshold > 0) {
+      ctx.save();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = biKhuatTheoNguong() ? '#f2a08a' : 'rgba(111, 208, 174, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, yNguong);
+      ctx.lineTo(rong, yNguong);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = '600 12px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillStyle = biKhuatTheoNguong() ? '#f2a08a' : '#9ce3c9';
+      const nhan = `threshold ${fmtNum(tt.threshold, 2)} (${fmtInt(tt.threshold * 100)}%)`;
+      ctx.fillText(nhan, 10, Math.max(16, yNguong - 6));
+      ctx.restore();
+    }
+
+    tt.msCuoi = performance.now() - t0;
+  }
+
+  function capNhatSoVong() {
+    tt.soVongRoRi = cacMaRoRi.length;
+    tt.soVongSong = (maVongChinh ? 1 : 0) + cacMaRoRi.length;
+  }
+
+  function dungVongChinh() {
+    if (maVongChinh) {
+      cancelAnimationFrame(maVongChinh);
+      maVongChinh = 0;
+    }
+    capNhatSoVong();
+  }
+
+  function dungHetVong() {
+    dungVongChinh();
+    for (const id of cacMaRoRi) cancelAnimationFrame(id);
+    cacMaRoRi = [];
+    capNhatSoVong();
+  }
+
+  function batVongChinh() {
+    if (giamChuyenDong.matches || maVongChinh) return;
+    mocTruoc = 0;
+    const buoc = (now) => {
+      const dt = mocTruoc ? Math.min((now - mocTruoc) / 1000, 0.05) : 0.016;
+      mocTruoc = now;
+      veKhungThu(dt);
+      capNhatThongSo();
+      if (maVongChinh) maVongChinh = requestAnimationFrame(buoc);
+    };
+    maVongChinh = requestAnimationFrame(buoc);
+    capNhatSoVong();
+  }
+
+  function themVongRoRi() {
+    if (giamChuyenDong.matches) return;
+    const chiSo = cacMaRoRi.length;
+    const buoc = (now) => {
+      const dt = mocTruoc ? Math.min((now - mocTruoc) / 1000, 0.05) : 0.016;
+      mocTruoc = now;
+      veKhungThu(dt);
+      capNhatThongSo();
+      if (cacMaRoRi[chiSo]) cacMaRoRi[chiSo] = requestAnimationFrame(buoc);
+    };
+    cacMaRoRi.push(requestAnimationFrame(buoc));
+    capNhatSoVong();
+  }
+
+  function dongBoThu() {
+    const biAn = tt.anTab || biKhuatTheoNguong();
+    if (tt.coDonDep) {
+      dungHetVong();
+      if (tt.dangChay && !biAn && !giamChuyenDong.matches) batVongChinh();
+    } else {
+      if (tt.dangChay && !giamChuyenDong.matches) batVongChinh();
+      else dungVongChinh();
+    }
+    if (!tt.soVongSong) veKhungThu(0);
+    capNhatGiaoDienThu();
+  }
+
+  function veKhungTinh() {
+    dinhCoThu();
+    danhSach = taoHat();
+    for (let i = 0; i < 24; i++) veKhungThu(0.016);
+  }
+
+  function capNhatThongSo() {
+    const mb = (sanThu.width * sanThu.height * 4) / (1024 * 1024);
+    const biAn = tt.anTab || biKhuatTheoNguong();
+    const canhVong = tt.soVongSong > 1 || (!tt.coDonDep && biAn && tt.soVongSong > 0);
+    const nhanTrangThai = biAn && tt.dangChay
+      ? (tt.coDonDep ? t('Auto-paused', 'Đang tự nghỉ') : t('Still drawing off-screen!', 'Vẫn vẽ khi khuất!'))
+      : (tt.soVongRoRi > 0 && !maVongChinh ? t(`${tt.soVongRoRi} leaked loop(s) alive`, `${tt.soVongRoRi} vòng rò rỉ còn sống`) : '');
+    $('#thong-so-song').innerHTML = [
+      `<span>${t('Active loops', 'Vòng lặp sống')}: <strong class="${canhVong ? 'canh' : ''}">${fmtInt(tt.soVongSong)}</strong></span>`,
+      `<span>${t('Listeners', 'Bộ nghe')}: <strong class="${tt.soBoNghe > 3 ? 'canh' : ''}">${fmtInt(tt.soBoNghe)}</strong></span>`,
+      `<span>${t('Buffer', 'Bộ đệm ảnh')}: <strong>${fmtNum(mb, 2)} MB</strong></span>`,
+      `<span>${t('Frame cost', 'Vẽ 1 khung')}: <strong>${fmtNum(tt.msCuoi, 2)} ms</strong></span>`,
+      nhanTrangThai ? `<span><strong class="${canhVong ? 'canh' : ''}">${nhanTrangThai}</strong></span>` : ''
+    ].filter(Boolean).join('');
+  }
+
+  function capNhatGiaoDienThu() {
+    $('#val-hat').textContent = fmtInt(tt.soHat);
+    $('#val-vx').textContent = fmtInt(tt.vx);
+    $('#val-vy').textContent = fmtInt(tt.vy);
+    $('#val-th').textContent = fmtNum(tt.threshold, 2);
+    $('#val-hien').textContent = fmtInt(tt.phanHien) + '%';
+    $('#val-dpr').textContent = fmtNum(tt.dprMax, tt.dprMax % 1 ? 1 : 0);
+
+    const nutChay = $('#nut-chay-thu');
+    nutChay.setAttribute('aria-pressed', String(tt.dangChay));
+    nutChay.textContent = giamChuyenDong.matches
+      ? t('Reduced motion active', 'Đang bật giảm chuyển động')
+      : tt.dangChay
+        ? t('Pause loop', 'Tạm dừng')
+        : t('Run loop', 'Chạy thử');
+
+    $('#nut-an-tab').setAttribute('aria-pressed', String(tt.anTab));
+    $('#nut-khuat').setAttribute('aria-pressed', String(tt.phanHien <= 3));
+    const nutDon = $('#nut-che-do-don');
+    nutDon.setAttribute('aria-pressed', String(tt.coDonDep));
+    nutDon.textContent = tt.coDonDep
+      ? t('Cleanup on leave: ON', 'Dọn khi rời: BẬT')
+      : t('Cleanup on leave: OFF (leaking)', 'Dọn khi rời: TẮT (rò rỉ)');
+
+    const lech = [];
+    if (tt.soHat !== MAU.soHat) lech.push(`${t('Lanterns', 'Số hạt')}: ${tt.soHat > MAU.soHat ? '+' : ''}${fmtInt(tt.soHat - MAU.soHat)}`);
+    if (tt.vx !== MAU.vx) lech.push(`${t('Breeze vx', 'Gió ngang')}: ${tt.vx > MAU.vx ? '+' : ''}${fmtInt(tt.vx - MAU.vx)} px/s`);
+    if (tt.vy !== MAU.vy) lech.push(`${t('Drift vy', 'Bay lên')}: ${tt.vy > MAU.vy ? '+' : ''}${fmtInt(tt.vy - MAU.vy)} px/s`);
+    if (Math.abs(tt.threshold - MAU.threshold) > 0.001) lech.push(`threshold: ${tt.threshold > MAU.threshold ? '+' : ''}${fmtNum(tt.threshold - MAU.threshold, 2)}`);
+    if (tt.phanHien !== MAU.phanHien) lech.push(`${t('Visible', 'Còn thấy')}: ${fmtInt(tt.phanHien)}%`);
+    if (Math.abs(tt.dprMax - MAU.dprMax) > 0.01) lech.push(`dprMax: ${tt.dprMax > MAU.dprMax ? '+' : ''}${fmtNum(tt.dprMax - MAU.dprMax, 1)}`);
+    if (!tt.coDonDep) lech.push(t('Cleanup disabled', 'Đang tắt dọn dẹp'));
+
+    const lechEl = $('#lech-mau');
+    lechEl.classList.toggle('co-lech', lech.length > 0);
+    lechEl.textContent = lech.length
+      ? `${t('Differs from model', 'Đang lệch mẫu')}: ${lech.join(' · ')}`
+      : t('Matches the model on every parameter.', 'Đang khớp mẫu ở mọi thông số.');
+
+    const ma = [
+      `const dpr = Math.min(window.devicePixelRatio || 1, ${tt.dprMax});`,
+      `const danhSachHat = taoDanhSachHat(${tt.soHat}, rong, cao);`,
+      `/* Sample particle velocity: vx = ${tt.vx}, vy = -${tt.vy} */`,
+      `const theoDoiKhung = new IntersectionObserver(cb, { threshold: ${tt.threshold.toFixed(2)} });`,
+      tt.coDonDep
+        ? `function donDep() {\n  cancelAnimationFrame(maKhung);\n  theoDoiKhung.disconnect();\n  canvas.width = canvas.height = 0;\n}`
+        : `/* Missing cleanup: leaving keeps ${Math.max(1, tt.soVongSong)} loop(s) and ${tt.soBoNghe} listener(s) alive */`
+    ].join('\n');
+    $('#ma-hien-tai code').textContent = ma;
+    capNhatThongSo();
+  }
+
+  $('#in-hat').addEventListener('input', (e) => { tt.soHat = Number(e.target.value); veKhungTinh(); capNhatGiaoDienThu(); });
+  $('#in-vx').addEventListener('input', (e) => { tt.vx = Number(e.target.value); veKhungTinh(); capNhatGiaoDienThu(); });
+  $('#in-vy').addEventListener('input', (e) => { tt.vy = Number(e.target.value); veKhungTinh(); capNhatGiaoDienThu(); });
+  $('#in-th').addEventListener('input', (e) => { tt.threshold = Number(e.target.value); dongBoThu(); });
+  $('#in-hien').addEventListener('input', (e) => { tt.phanHien = Number(e.target.value); dongBoThu(); });
+  $('#in-dpr').addEventListener('input', (e) => { tt.dprMax = Number(e.target.value); veKhungTinh(); capNhatGiaoDienThu(); });
+
+  $('#nut-chay-thu').addEventListener('click', () => {
+    if (giamChuyenDong.matches) return;
+    tt.dangChay = !tt.dangChay;
+    dongBoThu();
+  });
+
+  $('#nut-an-tab').addEventListener('click', () => {
+    tt.anTab = !tt.anTab;
+    dongBoThu();
+  });
+
+  $('#nut-khuat').addEventListener('click', () => {
+    tt.phanHien = tt.phanHien <= 3 ? 100 : 3;
+    $('#in-hien').value = tt.phanHien;
+    dongBoThu();
+  });
+
+  $('#nut-che-do-don').addEventListener('click', () => {
+    tt.coDonDep = !tt.coDonDep;
+    if (tt.coDonDep) {
+      tt.soBoNghe = 3;
+      dongBoThu();
+    } else {
+      capNhatGiaoDienThu();
+    }
+  });
+
+  $('#nut-roi-lai').addEventListener('click', () => {
+    tt.lanChuyenTrang++;
+    if (tt.coDonDep) {
+      dungHetVong();
+      sanThu.width = 0;
+      sanThu.height = 0;
+      tt.soBoNghe = 3;
+      veKhungTinh();
+      if (tt.dangChay && !tt.anTab && !biKhuatTheoNguong() && !giamChuyenDong.matches) batVongChinh();
+    } else {
+      tt.soBoNghe += 3;
+      if (maVongChinh) {
+        cacMaRoRi.push(maVongChinh);
+        maVongChinh = 0;
+      } else if (!giamChuyenDong.matches) {
+        themVongRoRi();
+      }
+      tt.dangChay = !giamChuyenDong.matches;
+      if (tt.dangChay) batVongChinh();
+    }
+    capNhatGiaoDienThu();
+  });
+
+  $('#nut-ve-mau').addEventListener('click', () => {
+    dungHetVong();
+    Object.assign(tt, { ...MAU, dangChay: false, anTab: false, coDonDep: true, soVongSong: 0, soVongRoRi: 0, soBoNghe: 3 });
+    $('#in-hat').value = MAU.soHat;
+    $('#in-vx').value = MAU.vx;
+    $('#in-vy').value = MAU.vy;
+    $('#in-th').value = MAU.threshold;
+    $('#in-hien').value = MAU.phanHien;
+    $('#in-dpr').value = MAU.dprMax;
+    veKhungTinh();
+    capNhatGiaoDienThu();
+  });
+
+  $('#nut-chep-ma').addEventListener('click', async () => {
+    const code = $('#ma-hien-tai code').textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      $('#nut-chep-ma').textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { $('#nut-chep-ma').textContent = t('Copy code', 'Chép mã'); }, 1400);
+    } catch {}
+  });
+
+  window.addEventListener('resize', () => { veKhungTinh(); capNhatThongSo(); });
+  veKhungTinh();
+  capNhatGiaoDienThu();
+
+  /* ===== SECTION 2: SPOT THE 7 BUGS ===== */
+  const DS_LOI = {
+    1: {
+      ten: ['Blurry stretched canvas (missing DPR)', 'Canvas mờ và méo vì quên nhân mật độ điểm ảnh'],
+      taiSao: ['A 300x150 backing buffer stretched across the full card turns round lanterns into fuzzy ovals.', 'Bộ đệm 300x150 bị kéo giãn hết chiều ngang làm đèn tròn hoá thành chấm bầu dục mờ nhòe.'],
+      sua: ['Multiply canvas.width and canvas.height by Math.min(devicePixelRatio, 2) and call ctx.setTransform(dpr, 0, 0, dpr, 0, 0).', 'Nhân canvas.width và canvas.height với Math.min(devicePixelRatio, 2) rồi gọi ctx.setTransform(dpr, 0, 0, dpr, 0, 0).']
+    },
+    2: {
+      ten: ['Overlapping loops with no cancel key', 'Bấm chạy chồng nhiều vòng lặp vì không lưu mã huỷ'],
+      taiSao: ['Every click schedules another requestAnimationFrame without cancelling the previous one; this page uses a fixed step so lanterns speed up, and even with dt it doubles redraw work and battery drain.', 'Mỗi lần bấm lại gọi thêm một requestAnimationFrame mới mà không huỷ vòng cũ; bản xấu dùng bước cố định nên đèn lao nhanh hơn, còn ngay cả khi dùng dt vẫn vẽ trùng gấp đôi gây tốn pin.'],
+      sua: ['Store the returned frame id, guard with if (maKhung) return, and cancel it with cancelAnimationFrame(maKhung).', 'Lưu mã khung trả về, chặn bằng if (maKhung) return và dừng bằng cancelAnimationFrame(maKhung).']
+    },
+    3: {
+      ten: ['Inner radius matches outer radius plus heavy shadow', 'Bo góc trong bằng bo góc ngoài kèm bóng dày nặng'],
+      taiSao: ['Equal 18px outer and inner radii make the diagonal corner gap bulge wide, and the dark 42px shadow makes the frame look muddy.', 'Bo ngoài và trong cùng 18px làm khe góc chéo phình to, còn bóng 42px dày đậm làm khung nặng nề.'],
+      sua: ['Set inner radius to outer radius minus border and padding (20px - 1px - 12px = 7px) and use a soft two-layer shadow.', 'Đặt bo góc trong bằng bo ngoài trừ viền và đệm (20px - 1px - 12px = 7px) và dùng bóng hai lớp nhẹ.']
+    },
+    4: {
+      ten: ['Cramped buttons below 44px with clashing neon colors', 'Nút quá thấp dưới 44px và màu xanh chói lệch tông'],
+      taiSao: ['26px tall buttons are hard to tap on phones, and bright cyan borders clash with the warm studio palette.', 'Nút cao 26px rất khó bấm trên điện thoại, còn viền xanh chói lệch hẳn với tông giấy ấm của xưởng.'],
+      sua: ['Give every button min-height: 44px, comfortable horizontal padding, and one restrained accent token.', 'Đặt min-height: 44px cho mọi nút, đệm ngang thoáng và chỉ dùng một màu nhấn tiết chế.']
+    },
+    5: {
+      ten: ['Low-contrast status text stuck to the edge', 'Chữ trạng thái tương phản thấp và dính sát mép'],
+      taiSao: ['Light grey #9ba4b0 on #e9edf2 drops to 2.14:1 contrast, failing WCAG AA and tiring the eyes.', 'Chữ xám nhạt #9ba4b0 trên nền #e9edf2 chỉ đạt tương phản 2,14:1, trượt chuẩn AA và khó đọc.'],
+      sua: ['Use a muted ink token that clears 4.5:1 contrast and add breathing space above the status row.', 'Dùng màu chữ phụ đạt tối thiểu 4,5:1 và chừa khoảng thoáng rõ phía trên dòng trạng thái.']
+    },
+    6: {
+      ten: ['No off-screen pause, no reduced-motion guard, and nested box with left stripe', 'Bỏ quên tự nghỉ khi cuộn khuất, bỏ qua giảm chuyển động và lồng hộp có viền màu cạnh trái'],
+      taiSao: ['The frame counter keeps climbing at 60 fps even while scrolled off-screen in an open tab or under reduced motion, wasting battery inside a cluttered nested card.', 'Bộ đếm khung vẫn tăng liên tục 60 khung mỗi giây dù cuộn khuất màn hình khi thẻ vẫn mở hoặc bật giảm chuyển động, vừa hao pin vừa rối mắt vì hộp lồng hộp.'],
+      sua: ['Pause via IntersectionObserver, visibilitychange, and matchMedia("(prefers-reduced-motion: reduce)") inside one clean container.', 'Cho dừng qua IntersectionObserver, visibilitychange và matchMedia("(prefers-reduced-motion: reduce)") trong một khung gọn duy nhất.']
+    },
+    7: {
+      ten: ['Leaving only hides the panel with display: none', 'Rời trang chỉ ẩn bằng display: none mà không dọn dẹp'],
+      taiSao: ['After switching to Lịch xưởng, the frame counter keeps climbing and the canvas buffer stays 300 x 150 in memory instead of dropping to zero.', 'Sau khi bấm Lịch xưởng, bộ đếm khung vẫn tăng đều và bộ đệm vẫn giữ nguyên 300 x 150 trong bộ nhớ thay vì trả về 0.'],
+      sua: ['Run donDep() on leave to cancel the frame, removeEventListener, disconnect the observer, and set canvas.width = canvas.height = 0.', 'Gọi donDep() khi rời để huỷ khung, removeEventListener, disconnect observer và đặt canvas.width = canvas.height = 0.']
+    }
+  };
+
+  const daTim = new Set();
+  const khungXau = $('#khung-xau-frame');
+  const nutVungLoi = $('#nut-vung-loi');
+
+  function veNutVungLoi() {
+    nutVungLoi.innerHTML = '';
+    for (let i = 1; i <= 7; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = `${t('Spot', 'Vùng')} ${i}`;
+      if (daTim.has(i)) b.classList.add('da-tim');
+      b.addEventListener('click', () => chonLoi(i));
+      nutVungLoi.appendChild(b);
+    }
+    $('#dem-loi').textContent = `${daTim.size}/7`;
+  }
+
+  function chonLoi(so) {
+    const muc = DS_LOI[so];
+    if (!muc) return;
+    daTim.add(so);
+    veNutVungLoi();
+    const vi = window.UX.lang === 'vi' ? 1 : 0;
+    $('#giai-thich-loi').innerHTML = `<strong>#${so} — ${muc.ten[vi]}</strong><br>${muc.taiSao[vi]}<br><em>${t('Fix', 'Cách sửa')}:</em> ${muc.sua[vi]}`;
+    try {
+      const el = khungXau.contentDocument.querySelector(`[data-loi="${so}"]`);
+      if (el) el.style.outline = '3px solid #0f6e56';
+    } catch {}
+  }
+
+  function ganBamKhungXau() {
+    try {
+      const doc = khungXau.contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll('[data-loi]').forEach((el) => {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          chonLoi(Number(el.getAttribute('data-loi')));
+        });
+      });
+    } catch {}
+  }
+
+  khungXau.addEventListener('load', ganBamKhungXau);
+
+  $('#nut-goi-y').addEventListener('click', () => {
+    for (let i = 1; i <= 7; i++) {
+      if (!daTim.has(i)) {
+        try {
+          const el = khungXau.contentDocument.querySelector(`[data-loi="${i}"]`);
+          if (el) {
+            el.style.outline = '3px dashed #9a4322';
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } catch {}
+        $('#giai-thich-loi').textContent = t(
+          `Hint: look closely at spot #${i} highlighted with a dashed outline (or press Spot ${i}).`,
+          `Gợi ý: nhìn kỹ vùng #${i} vừa được viền nét đứt (hoặc bấm nút Vùng ${i}).`
+        );
+        return;
+      }
+    }
+    $('#giai-thich-loi').textContent = t('You found all 7 mistakes!', 'Bạn đã tìm đủ cả 7 lỗi!');
+  });
+
+  $('#nut-lam-moi-loi').addEventListener('click', () => {
+    daTim.clear();
+    veNutVungLoi();
+    try {
+      khungXau.contentDocument.querySelectorAll('[data-loi]').forEach((el) => { el.style.outline = ''; });
+    } catch {}
+    $('#giai-thich-loi').textContent = t(
+      'Click a faulty element below to see its name, why it hurts the page, and a one-sentence fix.',
+      'Bấm vào một vùng bị lỗi bên dưới để xem tên lỗi, vì sao xấu và cách sửa trong một câu.'
+    );
+  });
+
+  veNutVungLoi();
+
+  /* ===== SECTION 3: SANDBOXED LIVE GRADER (allow-scripts ONLY, postMessage + event.source + timeout) ===== */
+  const khungCham = $('#khung-cham');
+  const khungChong = $('#khung-chong');
+  const oMa = $('#ma-nguoi-hoc');
+  let maPhienHienTai = '';
+  let henGioCham = 0;
+  let khoCham = 1280;
+
+  function datKhoCham(rongPx) {
+    khoCham = rongPx;
+    khungCham.style.width = rongPx + 'px';
+    $('#kho-1280').setAttribute('aria-pressed', String(rongPx === 1280));
+    $('#kho-390').setAttribute('aria-pressed', String(rongPx === 390));
+    if (oMa.value.trim()) chayCham();
+  }
+
+  $('#kho-1280').addEventListener('click', () => datKhoCham(1280));
+  $('#kho-390').addEventListener('click', () => datKhoCham(390));
+
+  function dungDoanDo(maPhien, maNguon) {
+    const maNguonAnToan = JSON.stringify(maNguon).replace(/</g, '\\u003c');
+    const maPhienAnToan = JSON.stringify(maPhien).replace(/</g, '\\u003c');
+
+    const dauDo = `<script>
+(function(){
+  const __S = window.__TTG_AUDIT = {
+    rafActive: new Set(),
+    rafTotal: 0,
+    rafMaxConcurrent: 0,
+    cafCalls: 0,
+    inRaf: false,
+    perfNowCalls: 0,
+    perfNowInRaf: 0,
+    fakeHidden: false,
+    listeners: { docVis: 0, winResize: 0, winPagehide: 0, mqChange: 0 },
+    removed: { docVis: 0, winResize: 0, winPagehide: 0, mqChange: 0 },
+    ioInstances: [],
+    ioDisconnects: 0,
+    mqReducedQueried: false,
+    sourceText: ${maNguonAnToan}
+  };
+  try {
+    Object.defineProperty(document, 'hidden', {
+      configurable: true,
+      get: function(){ return __S.fakeHidden; }
+    });
+  } catch {}
+  const origPerf = performance.now.bind(performance);
+  performance.now = function(){
+    __S.perfNowCalls++;
+    if (__S.inRaf) __S.perfNowInRaf++;
+    return origPerf();
+  };
+  const origRaf = window.requestAnimationFrame.bind(window);
+  const origCaf = window.cancelAnimationFrame.bind(window);
+  window.requestAnimationFrame = function(cb){
+    __S.rafTotal++;
+    let id = 0;
+    id = origRaf(function(ts){
+      __S.rafActive.delete(id);
+      __S.inRaf = true;
+      try {
+        return cb(ts);
+      } finally {
+        __S.inRaf = false;
+      }
+    });
+    __S.rafActive.add(id);
+    if (__S.rafActive.size > __S.rafMaxConcurrent) __S.rafMaxConcurrent = __S.rafActive.size;
+    return id;
+  };
+  window.cancelAnimationFrame = function(id){
+    if (id) __S.cafCalls++;
+    __S.rafActive.delete(id);
+    return origCaf(id);
+  };
+  const origAdd = EventTarget.prototype.addEventListener;
+  const origRem = EventTarget.prototype.removeEventListener;
+  function ghiNhanGo(target, type){
+    if (target === document && type === 'visibilitychange') __S.removed.docVis++;
+    if (target === window && type === 'resize') __S.removed.winResize++;
+    if (target === window && type === 'pagehide') __S.removed.winPagehide++;
+    if (target && typeof target.media === 'string' && target.media.includes('prefers-reduced-motion') && type === 'change') __S.removed.mqChange++;
+  }
+  EventTarget.prototype.addEventListener = function(type, fn, opt){
+    const target = this;
+    if (target === document && type === 'visibilitychange') __S.listeners.docVis++;
+    if (target === window && type === 'resize') __S.listeners.winResize++;
+    if (target === window && type === 'pagehide') __S.listeners.winPagehide++;
+    if (target && typeof target.media === 'string' && target.media.includes('prefers-reduced-motion') && type === 'change') __S.listeners.mqChange++;
+    if (opt && typeof opt === 'object' && opt.signal && typeof opt.signal.addEventListener === 'function') {
+      origAdd.call(opt.signal, 'abort', function(){ ghiNhanGo(target, type); }, { once: true });
+    }
+    return origAdd.call(target, type, fn, opt);
+  };
+  EventTarget.prototype.removeEventListener = function(type, fn, opt){
+    ghiNhanGo(this, type);
+    return origRem.call(this, type, fn, opt);
+  };
+  const OrigIO = window.IntersectionObserver;
+  window.IntersectionObserver = function(cb, opt){
+    const inst = OrigIO ? new OrigIO(cb, opt) : { observe(){}, disconnect(){}, unobserve(){} };
+    const rec = { cb, threshold: opt && typeof opt.threshold === 'number' ? opt.threshold : 0, observed: 0, disconnected: false };
+    const oObs = inst.observe.bind(inst);
+    const oDis = inst.disconnect.bind(inst);
+    inst.observe = function(el){ rec.observed++; return oObs(el); };
+    inst.disconnect = function(){ rec.disconnected = true; __S.ioDisconnects++; return oDis(); };
+    __S.ioInstances.push(rec);
+    return inst;
+  };
+  const origMM = window.matchMedia.bind(window);
+  window.matchMedia = function(q){
+    if (typeof q === 'string' && q.includes('prefers-reduced-motion')) {
+      __S.mqReducedQueried = true;
+      const listeners = new Set();
+      return {
+        matches: false,
+        media: q,
+        addEventListener(type, fn, opt){
+          if (type === 'change') {
+            __S.listeners.mqChange++;
+            listeners.add(fn);
+            if (opt && typeof opt === 'object' && opt.signal && typeof opt.signal.addEventListener === 'function') {
+              origAdd.call(opt.signal, 'abort', function(){
+                if (listeners.delete(fn)) __S.removed.mqChange++;
+              }, { once: true });
+            }
+          }
+        },
+        removeEventListener(type, fn){
+          if (type === 'change' && listeners.delete(fn)) __S.removed.mqChange++;
+        }
+      };
+    }
+    return origMM(q);
+  };
+})();
+<\/script>`;
+
+    const duoiDo = `<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    const S = window.__TTG_AUDIT;
+    function parseRgb(str){
+      const m = (str || '').match(/\\d+/g);
+      return m ? m.slice(0, 3).map(Number) : [0, 0, 0];
+    }
+    function lum(rgb){
+      const [r, g, b] = rgb.map(v => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    function contrast(a, b){
+      const l1 = lum(a), l2 = lum(b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    function bgColor(el){
+      let cur = el;
+      while (cur && cur.nodeType === 1) {
+        const bg = getComputedStyle(cur).backgroundColor;
+        if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return parseRgb(bg);
+        cur = cur.parentElement;
+      }
+      return [255, 255, 255];
+    }
+
+    const cv = document.getElementById('san-khau') || document.querySelector('canvas');
+    const rect = cv ? cv.getBoundingClientRect() : { width: 0, height: 0 };
+    const w0 = cv ? cv.width : 0;
+    const h0 = cv ? cv.height : 0;
+
+    let distinctColors = 0;
+    if (cv && w0 > 0 && h0 > 0) {
+      try {
+        const data = cv.getContext('2d').getImageData(0, 0, w0, h0).data;
+        const set = new Set();
+        const step = Math.max(4, Math.floor(data.length / 6000) * 4);
+        for (let i = 0; i < data.length; i += step) {
+          if (data[i + 3] > 20) set.add((data[i] >> 4) + ',' + (data[i + 1] >> 4) + ',' + (data[i + 2] >> 4));
+          if (set.size >= 8) break;
+        }
+        distinctColors = set.size;
+      } catch {}
+    }
+
+    const ratioCanvas = h0 > 0 ? w0 / h0 : 0;
+    const ratioCss = rect.height > 0 ? rect.width / rect.height : 0;
+    const ratioDiff = Math.abs(ratioCanvas - ratioCss);
+    const dprReal = Math.min(window.devicePixelRatio || 1, 2);
+    const scaleRatio = rect.width > 0 ? w0 / rect.width : 0;
+
+    const btnRun = document.getElementById('nut-chay');
+    const btnLeave = document.getElementById('tab-lich');
+    const btnStay = document.getElementById('tab-canh');
+    const statusEl = document.getElementById('trang-thai-chu');
+    const msEl = document.getElementById('do-ms');
+
+    /* Measure layout, button heights, and contrast BEFORE leaving hides #nut-chay */
+    const overflow = document.documentElement.scrollWidth > window.innerWidth;
+    const btnHeights = [btnRun, btnLeave, btnStay].filter(Boolean).map(b => Math.round(b.getBoundingClientRect().height));
+    const minBtnH = btnHeights.length ? Math.min(...btnHeights) : 0;
+    const statusContrast = statusEl ? contrast(parseRgb(getComputedStyle(statusEl).color), bgColor(statusEl)) : 0;
+
+    /* Clear pre-loop timing so only real rAF ticks count for Step 2 */
+    if (msEl) msEl.textContent = '';
+    S.perfNowInRaf = 0;
+
+    let activeAfterStart = 0;
+    if (btnRun && !btnRun.disabled) {
+      btnRun.click();
+      activeAfterStart = S.rafActive.size;
+    }
+
+    setTimeout(function(){
+      const perfNowInRaf = S.perfNowInRaf;
+      const msText = msEl ? msEl.textContent.trim() : '';
+      const msMatch = msText.match(/(\\d+[.,]\\d+)/);
+      const msVal = msMatch ? parseFloat(msMatch[1].replace(',', '.')) : -1;
+
+      /* Re-trigger observer & visibilitychange while running to catch missing if (maKhung) guard */
+      if (S.ioInstances.length > 0) {
+        try { S.ioInstances[0].cb([{ isIntersecting: true, target: cv }]); } catch {}
+      }
+      try { document.dispatchEvent(new Event('visibilitychange')); } catch {}
+
+      /* Test Step 3: off-screen IntersectionObserver and hidden tab visibilitychange */
+      let activeAfterOffscreen = -1;
+      let activeAfterHidden = -1;
+      if (btnRun && !btnRun.disabled) {
+        if (S.ioInstances.length > 0) {
+          try {
+            S.ioInstances[0].cb([{ isIntersecting: false, target: cv }]);
+            activeAfterOffscreen = S.rafActive.size;
+            S.ioInstances[0].cb([{ isIntersecting: true, target: cv }]);
+          } catch {}
+        }
+        try {
+          S.fakeHidden = true;
+          document.dispatchEvent(new Event('visibilitychange'));
+          activeAfterHidden = S.rafActive.size;
+          S.fakeHidden = false;
+          document.dispatchEvent(new Event('visibilitychange'));
+        } catch {}
+      }
+
+      /* Test Step 2: manual pause */
+      let activeAfterStop = S.rafActive.size;
+      if (btnRun && !btnRun.disabled) {
+        btnRun.click();
+        activeAfterStop = S.rafActive.size;
+      }
+
+      /* Test Step 4: restart loop so we leave WHILE actively running */
+      if (btnRun && !btnRun.disabled && S.rafActive.size === 0) {
+        btnRun.click();
+      }
+      let widthAfterLeave = w0;
+      let heightAfterLeave = h0;
+      let activeAfterLeave = S.rafActive.size;
+      if (btnLeave) {
+        btnLeave.click();
+        widthAfterLeave = cv ? cv.width : 0;
+        heightAfterLeave = cv ? cv.height : 0;
+        activeAfterLeave = S.rafActive.size;
+      }
+
+      parent.postMessage({
+        loai: 'ttg-7-7-ket-qua',
+        maPhien: ${maPhienAnToan},
+        duLieu: {
+          viewportW: window.innerWidth,
+          hasCanvas: Boolean(cv),
+          w0, h0, distinctColors,
+          scaleRatio, dprReal, ratioDiff,
+          rafMaxConcurrent: S.rafMaxConcurrent,
+          cafCalls: S.cafCalls,
+          activeAfterStart, activeAfterStop,
+          perfNowInRaf,
+          hasPerfInSource: /performance\\.now\\s*\\(/.test(S.sourceText),
+          msVal, msText,
+          docVisAdded: S.listeners.docVis,
+          ioCount: S.ioInstances.length,
+          ioObserved: S.ioInstances.reduce((a, x) => a + x.observed, 0),
+          ioThreshold: S.ioInstances[0] ? S.ioInstances[0].threshold : -1,
+          activeAfterOffscreen,
+          activeAfterHidden,
+          activeAfterLeave,
+          widthAfterLeave, heightAfterLeave,
+          ioDisconnects: S.ioDisconnects,
+          docVisRemoved: S.removed.docVis,
+          winResizeRemoved: S.removed.winResize,
+          winPagehideAdded: S.listeners.winPagehide,
+          mqReducedQueried: S.mqReducedQueried,
+          mqChangeAdded: S.listeners.mqChange,
+          mqChangeRemoved: S.removed.mqChange,
+          overflow, minBtnH, statusContrast
+        }
+      }, '*');
+    }, 90);
+  }, 120);
+});
+<\/script>`;
+
+    let html = maNguon;
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, (m) => m + dauDo);
+    else html = dauDo + html;
+    const cuoiBody = html.toLowerCase().lastIndexOf('</body>');
+    if (cuoiBody >= 0) html = html.slice(0, cuoiBody) + duoiDo + html.slice(cuoiBody);
+    else html = html + duoiDo;
+    return html;
+  }
+
+  function hienKetQuaCham(d) {
+    const kq = [
+      {
+        dat: d.hasCanvas && d.w0 > 0 && d.h0 > 0 && d.distinctColors >= 3,
+        ten: t('Step 1 — Draws visible lanterns on #san-khau', 'Bước 1 — Vẽ được cảnh đèn giấy trên #san-khau'),
+        chiTiet: t(
+          `Measured ${d.w0}x${d.h0} px with ${d.distinctColors} distinct color tones (need >= 3). Fix: draw backdrop and particles inside veMotKhung(dt).`,
+          `Đo được ${d.w0}x${d.h0} px với ${d.distinctColors} sắc độ màu (cần tối thiểu 3). Sửa trong veMotKhung(dt).`
+        )
+      },
+      {
+        dat: d.scaleRatio >= Math.min(d.dprReal, 1.5) * 0.9 && d.scaleRatio <= 3.1 && d.ratioDiff < 0.12,
+        ten: t('Step 1 — Crisp DPR scaling without stretching', 'Bước 1 — Sắc nét theo mật độ điểm ảnh, không bị kéo giãn'),
+        chiTiet: t(
+          `Measured scale ${fmtNum(d.scaleRatio, 2)}x, aspect diff ${fmtNum(d.ratioDiff, 2)} (need scale >= ${fmtNum(Math.min(d.dprReal, 1.5), 1)}x and diff < 0.12). Fix in dinhCoCanvas().`,
+          `Đo được tỉ lệ ${fmtNum(d.scaleRatio, 2)} lần, lệch khung ${fmtNum(d.ratioDiff, 2)} (cần tỉ lệ >= ${fmtNum(Math.min(d.dprReal, 1.5), 1)} và lệch dưới 0,12). Sửa trong dinhCoCanvas().`
+        )
+      },
+      {
+        dat: d.activeAfterStart >= 1 && d.rafMaxConcurrent <= 1 && d.cafCalls >= 1 && d.activeAfterStop === 0,
+        ten: t('Step 2 — Single loop with cancelAnimationFrame', 'Bước 2 — Một vòng lặp duy nhất và huỷ được bằng cancelAnimationFrame'),
+        chiTiet: t(
+          `Max concurrent loops: ${d.rafMaxConcurrent} (need <= 1), cancel calls: ${d.cafCalls} (need >= 1), active after pause: ${d.activeAfterStop} (need 0). Fix in batDauVongLap() and dungVongLap().`,
+          `Số vòng chạy cùng lúc tối đa: ${d.rafMaxConcurrent} (cần <= 1), số lần huỷ: ${d.cafCalls} (cần >= 1), còn chạy sau khi dừng: ${d.activeAfterStop} (cần 0). Sửa ở batDauVongLap() và dungVongLap().`
+        )
+      },
+      {
+        dat: d.hasPerfInSource && d.perfNowInRaf >= 2 && d.msVal >= 0 && d.msVal < 16.7,
+        ten: t('Step 2 — Measures real frame time inside rAF with performance.now()', 'Bước 2 — Đo thời gian khung thật trong rAF bằng performance.now()'),
+        chiTiet: t(
+          `Measured "${d.msText || 'none'}" inside rAF (${d.perfNowInRaf} performance.now calls in rAF, need >= 2 and < 16.7 ms). Fix: wrap veMotKhung(dt) inside vongVe with performance.now() and update #do-ms.`,
+          `Đo được "${d.msText || 'chưa có'}" trong rAF (${d.perfNowInRaf} lần gọi performance.now trong rAF, cần >= 2 và dưới 16,7 ms). Sửa: bọc veMotKhung(dt) trong vongVe bằng performance.now() và cập nhật #do-ms.`
+        )
+      },
+      {
+        dat: d.docVisAdded >= 1 && d.ioCount >= 1 && d.ioObserved >= 1 && d.ioThreshold >= 0 && d.ioThreshold <= 0.4 && d.activeAfterOffscreen === 0 && d.activeAfterHidden === 0,
+        ten: t('Step 3 — Auto-pauses on hidden tab and off-screen scroll', 'Bước 3 — Tự nghỉ khi ẩn tab và khi khuất màn hình'),
+        chiTiet: t(
+          `visibilitychange listeners: ${d.docVisAdded}, loops when hidden: ${d.activeAfterHidden} (need 0), observers: ${d.ioCount} (threshold ${fmtNum(d.ioThreshold, 2)}, need 0–0.40), loops off-screen: ${d.activeAfterOffscreen} (need 0). Fix in dongBoChay() and IntersectionObserver.`,
+          `Bộ nghe visibilitychange: ${d.docVisAdded}, vòng chạy khi ẩn tab: ${d.activeAfterHidden} (cần 0), observer: ${d.ioCount} (ngưỡng ${fmtNum(d.ioThreshold, 2)}, cần 0–0,40), vòng chạy khi khuất: ${d.activeAfterOffscreen} (cần 0). Sửa ở dongBoChay() và IntersectionObserver.`
+        )
+      },
+      {
+        dat: d.activeAfterLeave === 0 && d.ioDisconnects >= 1 && d.docVisRemoved >= 1 && d.widthAfterLeave === 0 && d.heightAfterLeave === 0 && d.winPagehideAdded >= 1,
+        ten: t('Step 4 — Full cleanup on leave (frame, listeners, observer, buffer)', 'Bước 4 — Dọn trọn gói khi rời trang (khung, bộ nghe, observer, bộ đệm)'),
+        chiTiet: t(
+          `After leaving while running: loops ${d.activeAfterLeave} (need 0), observer disconnects ${d.ioDisconnects}, visibilitychange removed ${d.docVisRemoved}, buffer ${d.widthAfterLeave}x${d.heightAfterLeave} (need 0x0), pagehide wired ${d.winPagehideAdded}. Fix in donDep().`,
+          `Sau khi rời lúc đang chạy: vòng sống ${d.activeAfterLeave} (cần 0), ngắt observer ${d.ioDisconnects}, gỡ visibilitychange ${d.docVisRemoved}, bộ đệm ${d.widthAfterLeave}x${d.heightAfterLeave} (cần 0x0), gắn pagehide ${d.winPagehideAdded}. Sửa trong donDep().`
+        )
+      },
+      {
+        dat: d.mqReducedQueried && d.mqChangeAdded >= 1 && d.mqChangeRemoved >= 1,
+        ten: t('Step 5 — Respects prefers-reduced-motion and cleans up its listener', 'Bước 5 — Tôn trọng prefers-reduced-motion và gỡ bộ nghe khi rời'),
+        chiTiet: t(
+          `matchMedia queried: ${d.mqReducedQueried ? 'yes' : 'no'}, change listener added: ${d.mqChangeAdded}, removed on leave: ${d.mqChangeRemoved}. Fix in ganGiamDong() and apDungGiamDong().`,
+          `Đã hỏi matchMedia: ${d.mqReducedQueried ? 'có' : 'chưa'}, gắn bộ nghe change: ${d.mqChangeAdded}, gỡ khi rời: ${d.mqChangeRemoved}. Sửa ở ganGiamDong() và apDungGiamDong().`
+        )
+      },
+      {
+        dat: !d.overflow && d.minBtnH >= 44 && d.statusContrast >= 4.5,
+        ten: t(`Layout at ${d.viewportW} px, tap targets (>= 44px), and status contrast (>= 4.5:1)`, `Không tràn ngang ở ${d.viewportW} px, vùng bấm >= 44px và tương phản trạng thái >= 4,5`),
+        chiTiet: t(
+          `Horizontal overflow: ${d.overflow ? 'yes' : 'no'}, smallest button: ${d.minBtnH}px (need >= 44px), status contrast: ${fmtNum(d.statusContrast, 2)}:1 (need >= 4.5:1).`,
+          `Tràn ngang: ${d.overflow ? 'có' : 'không'}, nút thấp nhất: ${d.minBtnH}px (cần >= 44px), tương phản chữ trạng thái: ${fmtNum(d.statusContrast, 2)} lần (cần >= 4,5).`
+        )
+      }
+    ];
+
+    const soDat = kq.filter((x) => x.dat).length;
+    const tom = $('#tom-tat-cham');
+    tom.className = 'ket' + (soDat === kq.length ? '' : ' hong');
+    tom.textContent = t(
+      `Passed ${soDat}/${kq.length} checks at ${d.viewportW} px.`,
+      `Đạt ${soDat}/${kq.length} tiêu chí ở khổ ${d.viewportW} px.`
+    );
+    $('#bang-cham').innerHTML = kq
+      .map((x) => `<li class="${x.dat ? '' : 'truot'}"><strong>${x.dat ? '✓' : '✗'} ${x.ten}</strong>${x.chiTiet}</li>`)
+      .join('');
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== khungCham.contentWindow) return;
+    const data = e.data;
+    if (!data || data.loai !== 'ttg-7-7-ket-qua' || data.maPhien !== maPhienHienTai) return;
+    clearTimeout(henGioCham);
+    hienKetQuaCham(data.duLieu);
+  });
+
+  function chayCham() {
+    const ma = oMa.value.trim();
+    if (!ma) {
+      $('#tom-tat-cham').className = 'ket luu-y';
+      $('#tom-tat-cham').textContent = t('Please paste your HTML file first.', 'Hãy dán trọn tệp HTML của bạn trước.');
+      return;
+    }
+    clearTimeout(henGioCham);
+    maPhienHienTai = 'p-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    $('#tom-tat-cham').className = 'ket luu-y';
+    $('#tom-tat-cham').textContent = t('Running your code inside the sandbox...', 'Đang chạy mã của bạn trong khung cô lập...');
+    $('#bang-cham').innerHTML = '';
+
+    khungCham.style.width = khoCham + 'px';
+    khungChong.srcdoc = ma;
+    khungCham.srcdoc = dungDoanDo(maPhienHienTai, ma);
+
+    henGioCham = setTimeout(() => {
+      khungCham.srcdoc = '';
+      $('#tom-tat-cham').className = 'ket hong';
+      $('#tom-tat-cham').textContent = t(
+        'Timed out after 4.5 seconds: check for an infinite loop or a runtime error in your script.',
+        'Hết giờ sau 4,5 giây: kiểm tra xem mã có vòng lặp vô hạn hoặc lỗi dừng script không.'
+      );
+    }, 4500);
+  }
+
+  $('#nut-cham').addEventListener('click', chayCham);
+
+  async function danTuTep(duongDan) {
+    try {
+      const res = await fetch(duongDan);
+      if (!res.ok) throw new Error(res.statusText);
+      oMa.value = await res.text();
+      chayCham();
+    } catch {
+      $('#tom-tat-cham').className = 'ket hong';
+      $('#tom-tat-cham').textContent = t(
+        'Could not fetch the sample file directly (open via a local HTTP server or paste the file manually).',
+        'Không nạp trực tiếp được tệp mẫu (hãy mở qua máy chủ HTTP cục bộ hoặc mở tệp rồi dán vào ô này).'
+      );
+    }
+  }
+
+  $('#nut-dan-mau').addEventListener('click', () => danTuTep('ttg-7-7-don-dep/loi-giai.html'));
+  $('#nut-dan-xau').addEventListener('click', () => danTuTep('ttg-7-7-don-dep/xau.html'));
+
+  $('#in-chong').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#val-chong').textContent = v + '%';
+    khungChong.style.opacity = String(v / 100);
+  });
+
+  khiDoiTieng(() => {
+    capNhatGiaoDienThu();
+    veNutVungLoi();
+  });
+})();
+</script>
+</body></html>

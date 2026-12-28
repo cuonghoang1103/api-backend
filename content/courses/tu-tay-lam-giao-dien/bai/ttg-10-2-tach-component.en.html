@@ -1,0 +1,551 @@
+<span class="eyebrow">Chapter 10 · Lesson 10.2</span>
+<h2>Splitting into React components</h2>
+<p class="lead">By the end of this lesson, you will have a React craft-workshop page running locally on your machine. You will know how to split components by job, keep props small and clear, isolate pointer effects in a custom hook, and clean up listeners on unmount.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-10-2-tach-component/mau.html" target="_blank" rel="noopener">the model page for this lesson</a> in your browser. Hover the cards, click the category filters, save a spot, and hide the list, then jot down three guesses to check at the end.</p>
+<ol>
+  <li>Aside from <code>App</code> and the SVG art, how many reusable UI components should this page split into?</li>
+  <li>When your pointer reaches a card edge, roughly how many degrees does the card tilt while headings stay crisp?</li>
+  <li>How many props does each complete workshop card need from its parent?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>You already know React syntax from <a href="/courses/react/learn?lessonSlug=rx-1-1-component">React 1.1</a> and custom hooks from <a href="/courses/react/learn?lessonSlug=rx-4-4-custom-hook">React 4.4</a>. Here we focus on where to cut: divide by what each layer owns instead of wrapping every visual box.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Primitives</span><span class="lz-t">Shared pill and action button</span><span class="lz-d">Each piece owns one role so the toolbar and card footers share identical hit targets.</span></div>
+  <div class="lz-layer"><span class="lz-k">Content block</span><span class="lz-t">Single workshop card</span><span class="lz-d">The card takes display data and one click callback, knowing nothing about filters.</span></div>
+  <div class="lz-layer"><span class="lz-k">Effect layer</span><span class="lz-t">Spotlight in a custom hook</span><span class="lz-d">Pointer math and tilt limits stay outside the card markup so other views can reuse them.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lifecycle</span><span class="lz-t">Pause and clean up on unmount</span><span class="lz-d">Switching tabs or hiding the list stops frames and detaches listeners immediately.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-10-2-tach-component/bat-dau.html" target="_blank" rel="noopener">the starter file</a> into its own lesson folder, then download <a href="/tai-lieu/ttg/react/react-hoc.js" target="_blank" rel="noopener">react-hoc.js</a> into a folder named <code>react</code> right beside your lesson folder. In a real project you use Vite, and the JSX stays the same. The starter already holds light and dark CSS, four workshops, SVG art, <code>App</code>, and empty stubs so double-clicking runs right away.</p>
+
+<h3>Step 1: Split two small primitives by job</h3>
+<p>Scattering raw buttons and labels everywhere turns every size or active-colour change into a hunt. Like sorting a kitchen drawer so knives stay separate from measuring spoons by job, we extract <code>Tag</code> and <code>ActionButton</code> so the top toolbar shifts into clean, uniform controls.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-1.webp" width="1120" height="440" loading="lazy" alt="Toolbar with tall uniform filter buttons, terracotta active highlight, and a soft saved pill above four raw text boxes"></p>
+<p><strong>Try it first</strong> for about 6 minutes by replacing the first two stubs. In <code>Tag</code>, check <code>tone</code> to apply the highlighted pill class. In <code>ActionButton</code>, switch to the primary class via <code>variant</code>, append the active class using <code>active</code>, and pass that flag to <code>aria-pressed</code>.</p>
+<pre><code>  function Tag({ tone = 'neutral', children }) {
+    const cls = tone === '___' ? 'tag tag--accent' : 'tag';
+    return &lt;span className={cls}&gt;{children}&lt;/span&gt;;
+  }
+
+  function ActionButton({ variant = 'ghost', active = false, onClick, children }) {
+    const toneClass = variant === '___' ? 'btn--primary' : 'btn--ghost';
+    const activeClass = active ? ' ___' : '';
+    return (
+      &lt;button
+        type="button"
+        className={`btn ${toneClass}${activeClass}`}
+        aria-pressed={___}
+        onClick={onClick}
+      &gt;
+        {children}
+      &lt;/button&gt;
+    );
+  }</code></pre>
+<p><strong>You got it when:</strong> the four filter buttons stop looking like default grey buttons, the first button stands out with a terracotta fill, and the saved count renders as a warm rounded pill.</p>
+<details><summary>Hint 1: a question back</summary><p>In the starter CSS, what role names appear after the double hyphens on tag and button classes? Which prop inside the button reports whether it is selected?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the highlighted label tone passed by the toolbar, compare the main button variant and selected modifier class in CSS, and wire the pressed attribute to the button's selection flag.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>accent</code>, <code>primary</code>, <code>btn--active</code>, and <code>active</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: Small primitives split by job */
+  function Tag({ tone = 'neutral', children }) {
+    const cls = tone === 'accent' ? 'tag tag--accent' : 'tag';
+    return &lt;span className={cls}&gt;{children}&lt;/span&gt;;
+  }
+
+  function ActionButton({ variant = 'ghost', active = false, onClick, children }) {
+    const toneClass = variant === 'primary' ? 'btn--primary' : 'btn--ghost';
+    const activeClass = active ? ' btn--active' : '';
+    return (
+      &lt;button
+        type="button"
+        className={`btn ${toneClass}${activeClass}`}
+        aria-pressed={active}
+        onClick={onClick}
+      &gt;
+        {children}
+      &lt;/button&gt;
+    );
+  }</code></pre><p>Both primitives accept semantic roles instead of raw colours, keeping tap height and focus rings identical across the toolbar and cards.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>activeClass</code> from <code>ActionButton</code> and click across categories. The list still filters, yet every button looks identical so you lose track of the active filter; put it back once seen.</p>
+
+<h3>Step 2: Keep a small, clear prop surface on the card</h3>
+<p>The four workshops below the toolbar are still bare dashed text boxes. A tidy card works like a train ticket carrying only trip details and seat status rather than paper thickness; after this step, a clean two-column grid renders with illustrations, pills, progress bars, and aligned bottom buttons.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-2.webp" width="1120" height="1060" loading="lazy" alt="Two-column grid of four illustrated workshop cards with tags, progress bars, and aligned footers, still matte without spotlight"></p>
+<p><strong>Try it first</strong> for about 10 minutes by replacing <code>WorkshopCard</code>. Create an empty <code>useRef</code> for the card DOM node and compute the filled percentage from capacity on <code>item</code>. Then give the category tag its highlighted tone, switch the button variant when saved, and pass the workshop ID to <code>onToggleSave</code>.</p>
+<pre><code>  function WorkshopCard({ item, index, saved, onToggleSave, sweepTick }) {
+    const cardRef = useRef(___);
+    useSpotlight(cardRef, index, sweepTick);
+    const pct = Math.round((item.seatsTaken / ___) * 100);
+
+    return (
+      &lt;article ref={cardRef} className="card"&gt;
+        &lt;div className="spotlight" aria-hidden="true" /&gt;
+        &lt;div className="card-art"&gt;
+          &lt;ArtSvg id={item.id} /&gt;
+        &lt;/div&gt;
+        &lt;div className="card-body"&gt;
+          &lt;div className="card-meta"&gt;
+            &lt;Tag tone="___"&gt;{item.category}&lt;/Tag&gt;
+            &lt;Tag tone="neutral"&gt;{item.duration}&lt;/Tag&gt;
+          &lt;/div&gt;
+          &lt;h2 className="card-title"&gt;{item.title}&lt;/h2&gt;
+          &lt;p className="card-desc"&gt;{item.summary}&lt;/p&gt;
+          &lt;div className="seat-row"&gt;
+            &lt;div className="seat-label"&gt;
+              &lt;span&gt;Đã đăng ký&lt;/span&gt;
+              &lt;span&gt;{item.seatsTaken}/{item.seatsMax} chỗ ({pct}%)&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;progress
+              className="seat-progress"
+              value={item.seatsTaken}
+              max={item.seatsMax}
+              aria-label="Số chỗ đã đăng ký"
+            /&gt;
+          &lt;/div&gt;
+          &lt;div className="card-foot"&gt;
+            &lt;span className="card-host"&gt;Hướng dẫn: {item.host}&lt;/span&gt;
+            &lt;ActionButton
+              variant={saved ? '___' : 'ghost'}
+              active={saved}
+              onClick={() =&gt; onToggleSave(___)}
+            &gt;
+              {saved ? 'Đã giữ chỗ' : 'Giữ chỗ'}
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    );
+  }</code></pre>
+<p><strong>You got it when:</strong> four illustrated cards align in two rows, footer buttons share one baseline despite unequal summaries, and clicking save on card two turns it solid terracotta while the toolbar count rises to two.</p>
+<details><summary>Hint 1: a question back</summary><p>What empty value starts an unattached DOM <code>ref</code>? Which field on <code>item</code> lets the parent toggle that exact workshop?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the standard initial value for an empty DOM ref and divide by the capacity field on <code>item</code>. Give the category tag the highlighted role from Step 1, switch a saved button to the main variant, and report clicks with the workshop's unique key.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five blanks are <code>null</code>, <code>item.seatsMax</code>, <code>accent</code>, <code>primary</code>, and <code>item.id</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: Card component with a small, clear prop surface (5 props) */
+  function WorkshopCard({ item, index, saved, onToggleSave, sweepTick }) {
+    const cardRef = useRef(null);
+    useSpotlight(cardRef, index, sweepTick);
+    const pct = Math.round((item.seatsTaken / item.seatsMax) * 100);
+
+    return (
+      &lt;article ref={cardRef} className="card"&gt;
+        &lt;div className="spotlight" aria-hidden="true" /&gt;
+        &lt;div className="card-art"&gt;
+          &lt;ArtSvg id={item.id} /&gt;
+        &lt;/div&gt;
+        &lt;div className="card-body"&gt;
+          &lt;div className="card-meta"&gt;
+            &lt;Tag tone="accent"&gt;{item.category}&lt;/Tag&gt;
+            &lt;Tag tone="neutral"&gt;{item.duration}&lt;/Tag&gt;
+          &lt;/div&gt;
+          &lt;h2 className="card-title"&gt;{item.title}&lt;/h2&gt;
+          &lt;p className="card-desc"&gt;{item.summary}&lt;/p&gt;
+          &lt;div className="seat-row"&gt;
+            &lt;div className="seat-label"&gt;
+              &lt;span&gt;Đã đăng ký&lt;/span&gt;
+              &lt;span&gt;{item.seatsTaken}/{item.seatsMax} chỗ ({pct}%)&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;progress
+              className="seat-progress"
+              value={item.seatsTaken}
+              max={item.seatsMax}
+              aria-label="Số chỗ đã đăng ký"
+            /&gt;
+          &lt;/div&gt;
+          &lt;div className="card-foot"&gt;
+            &lt;span className="card-host"&gt;Hướng dẫn: {item.host}&lt;/span&gt;
+            &lt;ActionButton
+              variant={saved ? 'primary' : 'ghost'}
+              active={saved}
+              onClick={() =&gt; onToggleSave(item.id)}
+            &gt;
+              {saved ? 'Đã giữ chỗ' : 'Giữ chỗ'}
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    );
+  }</code></pre><p>Delegating saved state to the parent keeps the toolbar badge and every card button in sync without duplicating state.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>onToggleSave(item.id)</code> to <code>onToggleSave(item.category)</code> and click save on card two. The toolbar count rises while the button stays unhighlighted because the parent compares IDs; switch it back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: turning a card into a style-prop control panel.</strong> Adding raw props like <code>bgColor</code> or <code>padding</code> makes cards drift into clashing colours. Keep tokens in CSS as in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a> and expose only semantic roles.</p></div>
+
+<h3>Step 3: Isolate the spotlight effect in a custom hook</h3>
+<p>The four cards look tidy, yet their surfaces stay completely matte under your pointer. Like putting a dimmer switch in a wall box separate from the lampshade, moving pointer math into <code>useSpotlight</code> leaves card markup clean while adding a soft resting sheen and gentle hover tilt.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-3.webp" width="1120" height="1060" loading="lazy" alt="Four cards with soft terracotta spotlight highlights, the hovered first card glowing brighter under the pointer"></p>
+<p><strong>Try it first</strong> for about 10 minutes by replacing <code>useSpotlight</code>. Check the reduced-motion media query, set a gentle tilt cap, and pick a smoothing factor. Fill in the horizontal spotlight CSS variable and call the frame cancel helper inside cleanup.</p>
+<pre><code>  function useSpotlight(ref, index, sweepTick) {
+    const paused = useTabPaused();
+
+    useEffect(() =&gt; {
+      const el = ref.current;
+      if (!el) return;
+
+      const reduced = window.matchMedia('___').matches;
+      const maxTilt = ___;
+      const lerp = ___;
+      const restX = 24 + (index * 17) % 44;
+      const restY = 22 + (index * 13) % 24;
+      const cur = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      const tgt = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      let rafId = 0;
+
+      function paint() {
+        el.style.setProperty('___', `${cur.x.toFixed(1)}%`);
+        el.style.setProperty('--my', `${cur.y.toFixed(1)}%`);
+        el.style.setProperty('--rx', `${cur.rx.toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${cur.ry.toFixed(2)}deg`);
+        el.style.setProperty('--glow', cur.glow.toFixed(2));
+      }
+
+      function step() {
+        cur.x += (tgt.x - cur.x) * lerp;
+        cur.y += (tgt.y - cur.y) * lerp;
+        cur.rx += (tgt.rx - cur.rx) * lerp;
+        cur.ry += (tgt.ry - cur.ry) * lerp;
+        cur.glow += (tgt.glow - cur.glow) * lerp;
+        paint();
+        const done = Math.abs(tgt.x - cur.x) &lt; 0.08 &amp;&amp; Math.abs(tgt.rx - cur.rx) &lt; 0.04;
+        rafId = done ? 0 : requestAnimationFrame(step);
+      }
+
+      function startLoop() {
+        if (paused || rafId) return;
+        rafId = requestAnimationFrame(step);
+      }
+
+      function onMove(e) {
+        const box = el.getBoundingClientRect();
+        const px = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+        tgt.x = px * 100;
+        tgt.y = py * 100;
+        tgt.rx = reduced ? 0 : (0.5 - py) * maxTilt * 2;
+        tgt.ry = reduced ? 0 : (px - 0.5) * maxTilt * 2;
+        tgt.glow = 1;
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      function onLeave() {
+        Object.assign(tgt, { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 });
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      if (sweepTick &gt; 0 &amp;&amp; !reduced &amp;&amp; !paused) {
+        cur.x = 8;
+        cur.y = 14;
+        cur.glow = 1;
+        paint();
+        startLoop();
+      } else {
+        paint();
+      }
+
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerleave', onLeave);
+
+      return () =&gt; {
+        ___(rafId);
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerleave', onLeave);
+      };
+    }, [ref, index, sweepTick, paused]);
+  }</code></pre>
+<p><strong>You got it when:</strong> reloading reveals a soft warm highlight resting across each card instead of plain white, and moving your pointer glides the light smoothly with a subtle tilt.</p>
+<details><summary>Hint 1: a question back</summary><p>Which media query detects a user's reduced-motion setting? Which horizontal variable sits beside <code>--my</code> in <code>.spotlight</code>, and which browser call cancels a pending frame?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the <code>@media</code> block at the bottom of the CSS for the reduced-motion query string. Keep tilt gentle and use a small smoothing fraction under a quarter. Read the horizontal variable name next to <code>--my</code>, and pair <code>requestAnimationFrame</code> with its cancel helper.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five blanks are <code>(prefers-reduced-motion: reduce)</code>, <code>4</code>, <code>0.16</code>, <code>--mx</code>, and <code>cancelAnimationFrame</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: Spotlight and subtle 3D tilt isolated in a dedicated hook */
+  function useSpotlight(ref, index, sweepTick) {
+    const paused = useTabPaused();
+
+    useEffect(() =&gt; {
+      const el = ref.current;
+      if (!el) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* 4 degrees keeps the tilt tangible without feeling dizzy */
+      const maxTilt = 4;
+      /* 0.16 smooths pointer jumps over ~10 frames without feeling sluggish */
+      const lerp = 0.16;
+      /* Deterministic resting highlight so initial render looks balanced */
+      const restX = 24 + (index * 17) % 44;
+      const restY = 22 + (index * 13) % 24;
+      const cur = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      const tgt = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      let rafId = 0;
+
+      function paint() {
+        el.style.setProperty('--mx', `${cur.x.toFixed(1)}%`);
+        el.style.setProperty('--my', `${cur.y.toFixed(1)}%`);
+        el.style.setProperty('--rx', `${cur.rx.toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${cur.ry.toFixed(2)}deg`);
+        el.style.setProperty('--glow', cur.glow.toFixed(2));
+      }
+
+      function step() {
+        cur.x += (tgt.x - cur.x) * lerp;
+        cur.y += (tgt.y - cur.y) * lerp;
+        cur.rx += (tgt.rx - cur.rx) * lerp;
+        cur.ry += (tgt.ry - cur.ry) * lerp;
+        cur.glow += (tgt.glow - cur.glow) * lerp;
+        paint();
+        const done = Math.abs(tgt.x - cur.x) &lt; 0.08 &amp;&amp; Math.abs(tgt.rx - cur.rx) &lt; 0.04;
+        rafId = done ? 0 : requestAnimationFrame(step);
+      }
+
+      function startLoop() {
+        if (paused || rafId) return;
+        rafId = requestAnimationFrame(step);
+      }
+
+      function onMove(e) {
+        const box = el.getBoundingClientRect();
+        const px = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+        tgt.x = px * 100;
+        tgt.y = py * 100;
+        tgt.rx = reduced ? 0 : (0.5 - py) * maxTilt * 2;
+        tgt.ry = reduced ? 0 : (px - 0.5) * maxTilt * 2;
+        tgt.glow = 1;
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      function onLeave() {
+        Object.assign(tgt, { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 });
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      if (sweepTick &gt; 0 &amp;&amp; !reduced &amp;&amp; !paused) {
+        cur.x = 8;
+        cur.y = 14;
+        cur.glow = 1;
+        paint();
+        startLoop();
+      } else {
+        paint();
+      }
+
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerleave', onLeave);
+
+      /* Clean up frame loop and listeners whenever this card unmounts */
+      return () =&gt; {
+        cancelAnimationFrame(rafId);
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerleave', onLeave);
+      };
+    }, [ref, index, sweepTick, paused]);
+  }</code></pre><p>The loop stops once settled, syncs frames as in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>, and honours reduced motion as in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>maxTilt</code> to <code>18</code> and hover a corner. The card bends harshly and softens headings; restore the gentler value once you see it.</p>
+
+<h3>Step 4: Pause in hidden tabs and clean up on unmount</h3>
+<p>A refined card still hurts a real app if it leaves listeners or frames running after unmount. Like shutting off the stove and closing the tap before leaving a rented kitchen, this step pauses effects when tabs hide and adds Replay and Hide List controls to test unmounting directly.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-4.webp" width="1120" height="1060" loading="lazy" alt="Complete workshop page with filters on the left, replay and hide buttons on the right, and four softly lit cards below"></p>
+<p><strong>Try it first</strong> for about 8 minutes by replacing <code>useTabPaused</code> and <code>FilterBar</code>. In <code>useTabPaused</code>, read the hidden-tab flag, attach the visibility event on <code>document</code>, and remove it on cleanup. In <code>FilterBar</code>, connect Replay to its callback and switch the hide label with <code>showGrid</code>.</p>
+<pre><code>  function useTabPaused() {
+    const [paused, setPaused] = useState(document.___);
+
+    useEffect(() =&gt; {
+      function onVisibility() {
+        setPaused(document.hidden);
+      }
+      document.addEventListener('___', onVisibility);
+      return () =&gt; {
+        document.___('visibilitychange', onVisibility);
+      };
+    }, []);
+
+    return paused;
+  }
+
+  function FilterBar({ categories, selected, savedCount, showGrid, onSelect, onReplay, onToggleGrid }) {
+    return (
+      &lt;div className="toolbar"&gt;
+        &lt;div className="toolbar-filters"&gt;
+          {categories.map((cat) =&gt; (
+            &lt;ActionButton
+              key={cat}
+              variant="ghost"
+              active={cat === selected}
+              onClick={() =&gt; onSelect(cat)}
+            &gt;
+              {cat}
+            &lt;/ActionButton&gt;
+          ))}
+          &lt;Tag tone="accent"&gt;Đã giữ: {savedCount}&lt;/Tag&gt;
+        &lt;/div&gt;
+        &lt;div className="toolbar-actions"&gt;
+          &lt;ActionButton variant="ghost" active={false} onClick={___}&gt;
+            Chạy lại
+          &lt;/ActionButton&gt;
+          &lt;ActionButton variant="ghost" active={!showGrid} onClick={onToggleGrid}&gt;
+            {___ ? 'Ẩn danh sách' : 'Hiện danh sách'}
+          &lt;/ActionButton&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    );
+  }</code></pre>
+<p><strong>You got it when:</strong> Replay and Hide List appear on the right of the toolbar; Replay sweeps light across all cards, and Hide List unmounts the grid while flipping the label.</p>
+<details><summary>Hint 1: a question back</summary><p>Which boolean property on <code>document</code> turns <code>true</code> when a tab is hidden? Which prop in <code>FilterBar</code> triggers the replay sweep?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the line inside <code>onVisibility</code> for the hidden property name. Match the event string already in the cleanup line and pair <code>addEventListener</code> with its removal method. In <code>FilterBar</code>, fill the replay callback and the grid visibility flag.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five blanks are <code>hidden</code>, <code>visibilitychange</code>, <code>removeEventListener</code>, <code>onReplay</code>, and <code>showGrid</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  /* Step 4: Pause when tab is hidden, clean up on unmount, and wire controls */
+  function useTabPaused() {
+    const [paused, setPaused] = useState(document.hidden);
+
+    useEffect(() =&gt; {
+      function onVisibility() {
+        setPaused(document.hidden);
+      }
+      document.addEventListener('visibilitychange', onVisibility);
+      return () =&gt; {
+        document.removeEventListener('visibilitychange', onVisibility);
+      };
+    }, []);
+
+    return paused;
+  }
+
+  function FilterBar({ categories, selected, savedCount, showGrid, onSelect, onReplay, onToggleGrid }) {
+    return (
+      &lt;div className="toolbar"&gt;
+        &lt;div className="toolbar-filters"&gt;
+          {categories.map((cat) =&gt; (
+            &lt;ActionButton
+              key={cat}
+              variant="ghost"
+              active={cat === selected}
+              onClick={() =&gt; onSelect(cat)}
+            &gt;
+              {cat}
+            &lt;/ActionButton&gt;
+          ))}
+          &lt;Tag tone="accent"&gt;Đã giữ: {savedCount}&lt;/Tag&gt;
+        &lt;/div&gt;
+        &lt;div className="toolbar-actions"&gt;
+          &lt;ActionButton variant="ghost" active={false} onClick={onReplay}&gt;
+            Chạy lại
+          &lt;/ActionButton&gt;
+          &lt;ActionButton variant="ghost" active={!showGrid} onClick={onToggleGrid}&gt;
+            {showGrid ? 'Ẩn danh sách' : 'Hiện danh sách'}
+          &lt;/ActionButton&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    );
+  }</code></pre><p>Filtering or hiding the grid runs each hook's teardown automatically, clearing all listeners and pending frames.</p></details>
+<p><strong>Now break it on purpose:</strong> delete the <code>return () =&gt; { ... }</code> cleanup inside <code>useTabPaused</code> and toggle Hide List several times. Nothing breaks visibly right away, yet every mount piles four new <code>visibilitychange</code> listeners onto <code>document</code>; put the cleanup back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Pitfall: forgetting <code>useEffect</code> cleanup across filter switches.</strong> Browsers stay silent when you skip <code>removeEventListener</code>, so leaks only appear after repeated clicks slow the page down. Review leak checks in <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Web Foundations 15.4</a> and pair each attach with a detach.</p></div>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-10-2-tach-component.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Lesson 10.2 Interactive Lab: Tune, hunt bugs, and self-grade</span><span class="lc-sub">Adjust tilt, toggle unmount cleanup, and grade your React file</span></span>
+</a>
+<p>Now check your three guesses. The page splits into 4 reusable UI components (<code>Tag</code>, <code>ActionButton</code>, <code>WorkshopCard</code>, <code>FilterBar</code>) plus 2 hooks (<code>useSpotlight</code>, <code>useTabPaused</code>). Max tilt is 4 degrees; in my experience, 3 to 5 degrees feels responsive while keeping text steady. Finally, <code>WorkshopCard</code> takes just 5 props.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Measurement or choice</th><th>Why</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Primitives</td><td><code>Tag</code> (2 props), <code>ActionButton</code> (4 props)</td><td>Takes semantic roles instead of raw colour props.</td></tr>
+    <tr><td>Workshop card</td><td><code>WorkshopCard</code> takes 5 props</td><td>Receives one data object, saved flag, and callback cleanly.</td></tr>
+    <tr><td>Concentric corners</td><td>16 px outer, 8 px pad, 8 px inner</td><td>Matching centres keep the diagonal gap at 8 px like the sides.</td></tr>
+    <tr><td>Tilt cap</td><td>Max 4°, lerp 0.16</td><td>Glides smoothly under pointer motion without blurring headings.</td></tr>
+    <tr><td>Listener balance</td><td>3 attached, 3 removed on unmount</td><td>Stops listeners and frames from stacking across filters.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Prop counts in the solution: Tag takes 2, ActionButton takes 4, WorkshopCard takes 5, FilterBar takes 7.
+Prop count in the ugly card: BadCard takes 14 props mixing data and style flags.
+Event listener balance in the solution: 3 added, 3 removed on unmount.
+Event listener balance in the ugly version: 1 added, 0 removed on unmount.
+Diagonal corner gap with an 8 px inner radius (16 px outer, 8 px padding): 8.00 px, matching the side gap.
+Diagonal corner gap with an equal 16 px inner radius: 11.31 px, bulging by 3.31 px.
+Light mode contrast: primary text 17.00:1, muted text 6.79:1, accent on card 6.87:1, accent tag 5.81:1.
+Dark mode contrast: primary text 14.35:1, accent on card 6.83:1, button label on accent 7.60:1.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-10-2-tach-component/xau.html" target="_blank" rel="noopener">the ugly version of this page</a> and hunt all 7 mistakes in five minutes. Click across categories and watch the right end of the toolbar too.</p>
+<details><summary>Open the 7 answers after hunting on your own</summary>
+<ol>
+  <li>Bug 1: card one accepts raw colour and padding props, crushing its edge to 3 px and clashing in blue.</li>
+  <li>Bug 2: card two splits by visual rectangle, nesting a bordered box inside the card.</li>
+  <li>Bug 3: toolbar filter buttons shrink to 28 px tall with no selected styling.</li>
+  <li>Bug 4: card three uses a shorter artwork box and a 16 px inner radius matching the shell, bulging the diagonal gap.</li>
+  <li>Bug 5: card four omits bottom alignment on its footer, leaving the action button floating mid-card.</li>
+  <li>Bug 6: card three applies an uncapped 16-degree tilt with a heavy black shadow and ignores reduced motion.</li>
+  <li>Bug 7: missing cleanup makes the leaked listener counter climb every time filters change.</li>
+</ol>
+</details>
+
+<h3>Self-grade and overlay</h3>
+<p>Open the self-grader in the <a href="/tai-lieu/ttg/ttg-10-2-tach-component.html?lang=en" target="_blank" rel="noopener">Lesson 10.2 Interactive Lab</a>, paste your HTML file, and run all 8 sandboxed checks. Drag the overlay opacity slider against the model, then inspect <a href="/tai-lieu/ttg/ttg-10-2-tach-component/loi-giai.html" target="_blank" rel="noopener">the full model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, by hand with no AI)</strong></p>
+<p>Adapt the page to a topic you care about and change at least three decisions to match your taste while still passing all 8 grader checks.</p>
+<ul>
+  <li><strong>Keep for the grader:</strong> names <code>Tag</code>, <code>ActionButton</code>, <code>WorkshopCard</code>, <code>FilterBar</code>, <code>useSpotlight</code>; classes <code>.tag</code>, <code>.btn</code>, <code>.card</code>, <code>.card-art</code>, <code>.card-foot</code>, <code>.card-title</code>, <code>.toolbar</code>; <code>aria-pressed</code>; four initial cards with a 2-card category labelled <code>Gốm</code> during grading, plus <code>Chạy lại</code> and <code>Ẩn danh sách</code> buttons.</li>
+  <li><strong>Accepted ranges:</strong> <code>WorkshopCard</code> taking 4 to 6 props; <code>--radius-card</code> from 10 px to 24 px with inner radius at least 4 px smaller; <code>maxTilt</code> from 2° to 6°; button height 44 px to 52 px; any palette whose card heading contrast stays at least 4.5:1.</li>
+</ul>
+<p><strong>Done when:</strong> your file runs on double-click, passes 8/8 lab checks at both 390 px and 1280 px, respects reduced motion, and includes the three-line design journal below.</p>
+<p><strong>Design journal:</strong></p>
+<ol>
+  <li>Which three decisions did you change?</li>
+  <li>Why did you choose them?</li>
+  <li>What did you try and drop?</li>
+</ol>
+<p><em>Example:</em> 1. I switched the accent to deep moss green, raised outer radius to 20 px with 12 px inner, and lowered tilt to 2.5 degrees. 2. Moss green suits my plant workshop theme, and to my eye gentler tilt keeps dark-mode text steadier. 3. I tried a tinted green shadow, dropped it because it muddied the light paper, and kept a subtle neutral shadow.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real question:</strong> When turning an interactive card into reusable React components, how do you decide where to split components and hooks, and how do you prevent leaks?</p>
+<p><strong>30-second spoken answer:</strong> I split by job, not visual boxes. <code>Tag</code> and <code>ActionButton</code> take semantic roles instead of raw styles, while <code>WorkshopCard</code> stays at five props. Pointer lighting touches the DOM and <code>requestAnimationFrame</code>, so I isolate it in <code>useSpotlight</code>; the trade-off is one extra hook, but the card stays readable and handles reduced motion and hidden tabs cleanly. Every listener and frame has a matching teardown on unmount, verified by hiding the grid and confirming active listeners drop to zero.</p>
+
+<h3>🗂 Terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">split by job</span><span class="v">Dividing components by responsibility rather than wrapping every visual box.</span></div>
+  <div class="kv"><span class="k">prop surface</span><span class="v">The inputs a component accepts; smaller role-based surfaces stay reusable.</span></div>
+  <div class="kv"><span class="k">custom hook</span><span class="v">A function starting with <code>use</code> that isolates DOM effects or state.</span></div>
+  <div class="kv"><span class="k">cleanup function</span><span class="v">The function returned from <code>useEffect</code> to remove listeners and cancel frames.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">The browser event signalling a hidden or visible tab so animations pause.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Split by job: extract shared <code>Tag</code> and <code>ActionButton</code> primitives instead of nesting boxes.</li>
+  <li>Keep props small and semantic rather than exposing raw colour and spacing overrides.</li>
+  <li>Isolate pointer math and <code>prefers-reduced-motion</code> inside a dedicated custom hook.</li>
+  <li>Pair every listener and frame with unmount cleanup, and pause when the tab is hidden.</li>
+</ul>
+
+<a class="link-card" href="https://react.dev/learn/thinking-in-react" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">React Docs (react.dev): Thinking in React</span><span class="lc-sub">Official guide to breaking a UI into a component tree and placing state</span></span>
+</a>
+<a class="link-card" href="https://react.dev/learn/reusing-logic-with-custom-hooks" target="_blank" rel="noopener">
+  <span class="lc-ico">🪝</span>
+  <span class="lc-body"><span class="lc-title">React Docs (react.dev): Reusing Logic with Custom Hooks</span><span class="lc-sub">Official reference on extracting effects into hooks and cleaning up useEffect</span></span>
+</a>

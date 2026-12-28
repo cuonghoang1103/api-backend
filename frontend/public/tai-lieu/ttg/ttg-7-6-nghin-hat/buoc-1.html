@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1040x640">
+<title>Đàn hạt mặt hồ</title>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --pond-bg: #f3efe4;
+    --ink: #1a221f;
+    --muted: #4e5954;
+    --line: #dcd7ca;
+    --accent: #0f6e56;
+    --accent-ink: #ffffff;
+    --warn: #9a5408;
+    --track: #e6e2d6;
+    --radius-outer: 16px;
+    --radius-inner: 10px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1418;
+      --surface: #141c22;
+      --pond-bg: #0c1318;
+      --ink: #e8eeec;
+      --muted: #9aa8a4;
+      --line: #25313a;
+      --accent: #5ed1b0;
+      --accent-ink: #0d1814;
+      --warn: #eab85b;
+      --track: #222e36;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.55 var(--font);
+    display: grid;
+    place-items: center;
+    padding: 20px 16px;
+  }
+  .stage {
+    width: 100%;
+    max-width: 960px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-outer);
+    padding: 20px;
+    display: grid;
+    gap: 16px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 20px;
+  }
+  .head h1 {
+    margin: 0 0 4px;
+    font-size: clamp(20px, 3vw, 24px);
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    font: 500 14px/1 var(--font);
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  button:hover {
+    border-color: var(--accent);
+  }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .pond-wrap {
+    border-radius: var(--radius-inner);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    background: var(--pond-bg);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 420px;
+    touch-action: none;
+  }
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, auto)) minmax(180px, 1fr);
+    gap: 12px 24px;
+    align-items: center;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+  }
+  .stat {
+    display: grid;
+    gap: 2px;
+  }
+  .stat span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat strong {
+    font-size: 15px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .budget-wrap {
+    display: grid;
+    gap: 6px;
+  }
+  .budget-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .budget-top strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .budget-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--track);
+    overflow: hidden;
+  }
+  .budget-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 160ms ease, background-color 160ms ease;
+  }
+  .budget-fill[data-state="warn"] {
+    background: var(--warn);
+  }
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .stage { padding: 14px; gap: 12px; }
+    canvas { height: 320px; }
+    .hud {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .budget-wrap {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button, .budget-fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <div>
+      <h1>Đàn hạt mặt hồ</h1>
+      <p>Bấm Chạy để xem dòng chảy; rê con trỏ qua mặt hồ để rẽ đàn hạt.</p>
+    </div>
+    <div class="actions">
+      <button id="btn-toggle" class="primary" type="button" aria-pressed="false">Chạy</button>
+      <button id="btn-reset" type="button">Chạy lại</button>
+    </div>
+  </header>
+  <div class="pond-wrap">
+    <canvas id="pond" aria-label="Bức tranh đàn hạt trôi trên mặt hồ"></canvas>
+  </div>
+  <footer class="hud" aria-live="polite">
+    <div class="stat">
+      <span>Hạt hiển thị</span>
+      <strong id="stat-count">—</strong>
+    </div>
+    <div class="stat">
+      <span>Tính</span>
+      <strong id="stat-sim">—</strong>
+    </div>
+    <div class="stat">
+      <span>Vẽ</span>
+      <strong id="stat-draw">—</strong>
+    </div>
+    <div class="budget-wrap">
+      <div class="budget-top">
+        <span>Tải khung hình</span>
+        <strong id="stat-mode">—</strong>
+      </div>
+      <div class="budget-track">
+        <div class="budget-fill" id="meter-fill"></div>
+      </div>
+    </div>
+  </footer>
+</main>
+<script>
+const canvas = document.getElementById('pond');
+const ctx = canvas.getContext('2d');
+const elCount = document.getElementById('stat-count');
+const elSim = document.getElementById('stat-sim');
+const elDraw = document.getElementById('stat-draw');
+const elMode = document.getElementById('stat-mode');
+const elMeter = document.getElementById('meter-fill');
+const btnToggle = document.getElementById('btn-toggle');
+const btnReset = document.getElementById('btn-reset');
+
+const MAX_COUNT = 2000;
+const MIN_COUNT = 300;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+let W = 920;
+let H = 420;
+let dpr = 1;
+let activeCount = MAX_COUNT;
+let simMs = 0;
+let drawMs = 0;
+let slowFrames = 0;
+let fastFrames = 0;
+let running = false;
+let rafId = 0;
+let particles = [];
+const linkCoords = [];
+const pointer = { x: -999, y: -999, active: false };
+
+const pipeline = {
+  motion: null,
+  neighbors: null,
+  drawLinks: null,
+  draw: null,
+  adapt: null,
+  frame: null,
+  onPalette: null,
+};
+
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function getPalette() {
+  if (darkScheme.matches) {
+    return {
+      bg: '#0c1318',
+      core: '#72e0be',
+      halo: 'rgba(114, 224, 190, 0.36)',
+      warmCore: '#f4c95d',
+      warmHalo: 'rgba(244, 201, 93, 0.36)',
+      link: 'rgba(114, 224, 190, 0.24)',
+    };
+  }
+  return {
+    bg: '#f3efe4',
+    core: '#0f6e56',
+    halo: 'rgba(15, 110, 86, 0.28)',
+    warmCore: '#b45d1a',
+    warmHalo: 'rgba(180, 93, 26, 0.28)',
+    link: 'rgba(15, 110, 86, 0.24)',
+  };
+}
+
+let palette = getPalette();
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  W = Math.max(280, Math.round(rect.width));
+  H = Math.max(260, Math.round(rect.height));
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function createParticles() {
+  const rng = makeRng(76);
+  particles = new Array(MAX_COUNT);
+  for (let i = 0; i < MAX_COUNT; i++) {
+    particles[i] = {
+      x: rng() * W,
+      y: rng() * H,
+      vx: (rng() - 0.35) * 0.9,
+      vy: (rng() - 0.5) * 0.6,
+      phase: rng() * Math.PI * 2,
+      warm: rng() < 0.24 ? 1 : 0,
+    };
+  }
+}
+
+function fmtNum(n) {
+  return Math.round(n).toLocaleString('vi-VN');
+}
+
+function fmtMs(n) {
+  return n.toFixed(1).replace('.', ',') + ' ms';
+}
+
+function renderOnce() {
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0, 0, W, H);
+  if (pipeline.frame) {
+    pipeline.frame();
+  }
+}
+
+function loop() {
+  if (!running) return;
+  renderOnce();
+  rafId = requestAnimationFrame(loop);
+}
+
+function start() {
+  if (running) return;
+  if (reducedMotion.matches) {
+    renderOnce();
+    return;
+  }
+  running = true;
+  btnToggle.textContent = 'Tạm dừng';
+  btnToggle.setAttribute('aria-pressed', 'true');
+  rafId = requestAnimationFrame(loop);
+}
+
+function stop() {
+  running = false;
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  btnToggle.textContent = 'Chạy';
+  btnToggle.setAttribute('aria-pressed', 'false');
+}
+
+function resetWorld() {
+  stop();
+  activeCount = MAX_COUNT;
+  simMs = 0;
+  drawMs = 0;
+  slowFrames = 0;
+  fastFrames = 0;
+  createParticles();
+  for (let k = 0; k < 36; k++) {
+    if (pipeline.motion) pipeline.motion(activeCount);
+    if (pipeline.neighbors) pipeline.neighbors(activeCount);
+  }
+  renderOnce();
+}
+
+btnToggle.addEventListener('click', () => (running ? stop() : start()));
+btnReset.addEventListener('click', resetWorld);
+
+canvas.addEventListener('pointermove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = e.clientX - rect.left;
+  pointer.y = e.clientY - rect.top;
+  pointer.active = true;
+});
+canvas.addEventListener('pointerleave', () => {
+  pointer.active = false;
+});
+
+function onVisibility() {
+  if (document.hidden && running) stop();
+}
+function onResize() {
+  resizeCanvas();
+  renderOnce();
+}
+function onScheme() {
+  palette = getPalette();
+  if (pipeline.onPalette) pipeline.onPalette();
+  renderOnce();
+}
+
+document.addEventListener('visibilitychange', onVisibility);
+window.addEventListener('resize', onResize);
+darkScheme.addEventListener('change', onScheme);
+window.addEventListener('pagehide', (event) => {
+  stop();
+  if (event.persisted) return; /* Back may bring this page back */
+  document.removeEventListener('visibilitychange', onVisibility);
+  window.removeEventListener('resize', onResize);
+  darkScheme.removeEventListener('change', onScheme);
+});
+
+resizeCanvas();
+
+function stepMotion(count) {
+  for (let i = 0; i < count; i++) {
+    const p = particles[i];
+    p.vx += Math.sin(p.y * 0.014 + p.phase) * 0.008;
+    p.vy += Math.cos(p.x * 0.012 + p.phase) * 0.006;
+    if (pointer.active) {
+      const dx = p.x - pointer.x;
+      const dy = p.y - pointer.y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 > 1 && d2 < 6400) {
+        const d = Math.sqrt(d2);
+        const push = (1 - d / 80) * 0.45;
+        p.vx += (dx / d) * push;
+        p.vy += (dy / d) * push;
+      }
+    }
+    p.vx *= 0.985;
+    p.vy *= 0.985;
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) p.x += W;
+    else if (p.x > W) p.x -= W;
+    if (p.y < 0) p.y += H;
+    else if (p.y > H) p.y -= H;
+  }
+}
+
+function drawRaw(count) {
+  ctx.fillStyle = palette.core;
+  for (let i = 0; i < count; i++) {
+    const p = particles[i];
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawLinks() {
+  if (!linkCoords.length) return;
+  ctx.strokeStyle = palette.link;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 0; i < linkCoords.length; i += 4) {
+    ctx.moveTo(linkCoords[i], linkCoords[i + 1]);
+    ctx.lineTo(linkCoords[i + 2], linkCoords[i + 3]);
+  }
+  ctx.stroke();
+}
+
+pipeline.motion = stepMotion;
+pipeline.draw = drawRaw;
+
+/* Step 1: Measure math vs drawing */
+function measureFrame() {
+  const t0 = performance.now();
+  if (pipeline.motion) pipeline.motion(activeCount);
+  if (pipeline.neighbors) pipeline.neighbors(activeCount);
+  const t1 = performance.now();
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0, 0, W, H);
+  if (pipeline.drawLinks) pipeline.drawLinks();
+  if (pipeline.draw) pipeline.draw(activeCount);
+  const t2 = performance.now();
+
+  const curSim = t1 - t0;
+  const curDraw = t2 - t1;
+  simMs = simMs ? simMs * 0.85 + curSim * 0.15 : curSim;
+  drawMs = drawMs ? drawMs * 0.85 + curDraw * 0.15 : curDraw;
+  elCount.textContent = fmtNum(activeCount);
+  elSim.textContent = fmtMs(simMs);
+  elDraw.textContent = fmtMs(drawMs);
+  if (pipeline.adapt) pipeline.adapt(simMs + drawMs);
+}
+
+pipeline.frame = measureFrame;
+
+resetWorld();
+</script>
+</body>
+</html>

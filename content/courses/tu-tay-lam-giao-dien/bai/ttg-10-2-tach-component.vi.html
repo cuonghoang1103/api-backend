@@ -1,0 +1,552 @@
+<span class="eyebrow">Chương 10 · Bài 10.2</span>
+<h2>Tách thành component React</h2>
+<p class="lead">Cuối bài này, bạn có một trang lịch xưởng thủ công chạy bằng React ngay trên máy. Bạn sẽ biết cắt giao diện theo việc, giữ thuộc tính gọn rõ, đưa hiệu ứng vào hook riêng và dọn sạch bộ nghe khi gỡ thẻ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Hãy mở <a href="/tai-lieu/ttg/ttg-10-2-tach-component/mau.html" target="_blank" rel="noopener">trang mẫu của bài này</a> trên trình duyệt. Rê con trỏ qua từng thẻ, bấm lọc nhóm, giữ chỗ và thử ẩn hiện danh sách, rồi ghi ra giấy ba phán đoán dưới đây để cuối bài mình so lại.</p>
+<ol>
+  <li>Ngoài <code>App</code> và hình minh hoạ, trang này nên cắt thành mấy component giao diện độc lập?</li>
+  <li>Khi rê con trỏ ra sát mép thẻ, thẻ nghiêng tối đa chừng bao nhiêu độ để chữ vẫn đứng chắc?</li>
+  <li>Mỗi tấm thẻ đầy đủ chỉ cần nhận vào mấy thuộc tính từ cha?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Bạn đã biết cú pháp React ở <a href="/courses/react/learn?lessonSlug=rx-1-1-component">bài 1.1 khoá React</a> và custom hook ở <a href="/courses/react/learn?lessonSlug=rx-4-4-custom-hook">bài 4.4 khoá React</a>. Ở đây mình chia theo việc mỗi lớp đảm nhận thay vì bọc khung quanh từng ô chữ nhật.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Mảnh gốc</span><span class="lz-t">Nhãn và nút dùng chung</span><span class="lz-d">Mỗi mảnh lo một vai trò nhỏ để thanh lọc và chân thẻ chung chuẩn bấm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Khối nội dung</span><span class="lz-t">Thẻ buổi thực hành</span><span class="lz-d">Thẻ chỉ nhận dữ liệu cần bày và một hàm báo ngược khi người dùng bấm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp hiệu ứng</span><span class="lz-t">Ánh sáng trong hook riêng</span><span class="lz-d">Phép tính con trỏ và độ nghiêng tách hẳn khỏi phần bày chữ của thẻ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Vòng đời</span><span class="lz-t">Dừng khi ẩn tab và dọn sạch</span><span class="lz-d">Đổi tab hay ẩn danh sách thì khung hình và bộ nghe tự tắt ngay.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-10-2-tach-component/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về thư mục bài của bạn, rồi tải <a href="/tai-lieu/ttg/react/react-hoc.js" target="_blank" rel="noopener">react-hoc.js</a> đặt vào thư mục <code>react</code> nằm ngay cạnh thư mục bài. Trong dự án thật thì dùng Vite, phần JSX giữ nguyên. Tệp bắt đầu đã có sẵn CSS sáng tối, bốn buổi thực hành, hình SVG, <code>App</code> và các hàm rỗng để bạn bấm đúp mở là chạy ngay.</p>
+
+<h3>Bước 1: Cắt hai mảnh gốc theo việc</h3>
+<p>Gõ nút và nhãn rải rác khắp nơi khiến mỗi lần đổi chiều cao hay màu đang chọn bạn phải sửa từng chỗ. Giống như sắp ngăn kéo bếp để dao thái nằm riêng với thìa đong theo công dụng, mình tách nhãn chỉ đọc và nút bấm thành <code>Tag</code> và <code>ActionButton</code> để thanh lọc trên cùng đổi thành hàng nút gọn đều.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-1.webp" width="1120" height="440" loading="lazy" alt="Thanh lọc có nút bấm cao đều, nút Tất cả nổi màu đất nung và nhãn đếm số buổi đã giữ, dưới vẫn là bốn khung chữ thô"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút bằng cách thay hai hàm rỗng đầu tiên. Ở <code>Tag</code>, bạn kiểm tra <code>tone</code> để bật lớp màu nhấn. Ở <code>ActionButton</code>, bạn dựa vào <code>variant</code> để chọn kiểu nút chính, thêm lớp đang chọn theo <code>active</code>, rồi truyền cờ trạng thái vào <code>aria-pressed</code>.</p>
+<pre><code>  function Tag({ tone = 'neutral', children }) {
+    const cls = tone === '___' ? 'tag tag--accent' : 'tag';
+    return &lt;span className={cls}&gt;{children}&lt;/span&gt;;
+  }
+
+  function ActionButton({ variant = 'ghost', active = false, onClick, children }) {
+    const toneClass = variant === '___' ? 'btn--primary' : 'btn--ghost';
+    const activeClass = active ? ' ___' : '';
+    return (
+      &lt;button
+        type="button"
+        className={`btn ${toneClass}${activeClass}`}
+        aria-pressed={___}
+        onClick={onClick}
+      &gt;
+        {children}
+      &lt;/button&gt;
+    );
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> bốn nút lọc hết dáng xám mặc định, nút Tất cả nổi nền đất nung, và dòng đếm số buổi đã giữ thành chiếc nhãn bo tròn màu ấm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong CSS có sẵn, hậu tố sau dấu gạch đôi của nhãn và nút mang tên vai trò gì? Biến nào trong nút cho biết nó đang được chọn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>So tên sắc độ nổi mà thanh lọc truyền xuống cho nhãn, đối chiếu biến thể nút chính và lớp đang bật trong CSS, rồi nối thuộc tính trợ năng với cờ bật tắt của nút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống lần lượt là <code>accent</code>, <code>primary</code>, <code>btn--active</code> và <code>active</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: Small primitives split by job */
+  function Tag({ tone = 'neutral', children }) {
+    const cls = tone === 'accent' ? 'tag tag--accent' : 'tag';
+    return &lt;span className={cls}&gt;{children}&lt;/span&gt;;
+  }
+
+  function ActionButton({ variant = 'ghost', active = false, onClick, children }) {
+    const toneClass = variant === 'primary' ? 'btn--primary' : 'btn--ghost';
+    const activeClass = active ? ' btn--active' : '';
+    return (
+      &lt;button
+        type="button"
+        className={`btn ${toneClass}${activeClass}`}
+        aria-pressed={active}
+        onClick={onClick}
+      &gt;
+        {children}
+      &lt;/button&gt;
+    );
+  }</code></pre><p>Cả hai mảnh chỉ nhận vai trò ngữ nghĩa nên thanh lọc và chân thẻ luôn giữ chung chiều cao bấm và vòng tiêu điểm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>activeClass</code> khỏi <code>ActionButton</code> rồi bấm đổi sang Gốm. Danh sách đổi theo nhưng bốn nút phía trên giống hệt nhau nên bạn mất dấu nhóm đang chọn; xem xong thì gắn lại.</p>
+
+<h3>Bước 2: Giữ thuộc tính ít mà rõ cho tấm thẻ</h3>
+<p>Bốn buổi thực hành hiện mới là bốn khung nét đứt in chữ thô. Một tấm thẻ gọn giống như chiếc vé tàu chỉ in chuyến đi và tình trạng chỗ chứ không ghi màu giấy hay cỡ chữ; xong bước này, lưới hai cột hiện đủ hình vẽ, nhãn, thanh chỗ ngồi và nút giữ chỗ thẳng đáy.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-2.webp" width="1120" height="1060" loading="lazy" alt="Lưới bốn thẻ buổi thực hành hiện đủ hình vẽ, nhãn, thanh chỗ ngồi và nút thẳng đáy, mặt thẻ còn phẳng chưa có ánh sáng"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút bằng cách thay hàm <code>WorkshopCard</code>. Khởi tạo một <code>useRef</code> trống cho thẻ DOM và tính phần trăm chỗ từ sức chứa tối đa của <code>item</code>. Sau đó đặt sắc độ nổi cho nhãn nhóm nghề, đổi biến thể nút khi đã giữ chỗ, và gửi mã buổi về <code>onToggleSave</code>.</p>
+<pre><code>  function WorkshopCard({ item, index, saved, onToggleSave, sweepTick }) {
+    const cardRef = useRef(___);
+    useSpotlight(cardRef, index, sweepTick);
+    const pct = Math.round((item.seatsTaken / ___) * 100);
+
+    return (
+      &lt;article ref={cardRef} className="card"&gt;
+        &lt;div className="spotlight" aria-hidden="true" /&gt;
+        &lt;div className="card-art"&gt;
+          &lt;ArtSvg id={item.id} /&gt;
+        &lt;/div&gt;
+        &lt;div className="card-body"&gt;
+          &lt;div className="card-meta"&gt;
+            &lt;Tag tone="___"&gt;{item.category}&lt;/Tag&gt;
+            &lt;Tag tone="neutral"&gt;{item.duration}&lt;/Tag&gt;
+          &lt;/div&gt;
+          &lt;h2 className="card-title"&gt;{item.title}&lt;/h2&gt;
+          &lt;p className="card-desc"&gt;{item.summary}&lt;/p&gt;
+          &lt;div className="seat-row"&gt;
+            &lt;div className="seat-label"&gt;
+              &lt;span&gt;Đã đăng ký&lt;/span&gt;
+              &lt;span&gt;{item.seatsTaken}/{item.seatsMax} chỗ ({pct}%)&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;progress
+              className="seat-progress"
+              value={item.seatsTaken}
+              max={item.seatsMax}
+              aria-label="Số chỗ đã đăng ký"
+            /&gt;
+          &lt;/div&gt;
+          &lt;div className="card-foot"&gt;
+            &lt;span className="card-host"&gt;Hướng dẫn: {item.host}&lt;/span&gt;
+            &lt;ActionButton
+              variant={saved ? '___' : 'ghost'}
+              active={saved}
+              onClick={() =&gt; onToggleSave(___)}
+            &gt;
+              {saved ? 'Đã giữ chỗ' : 'Giữ chỗ'}
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    );
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> bốn thẻ chia hai hàng gọn gàng, đáy nút hai thẻ cùng hàng thẳng tắp dù mô tả dài ngắn khác nhau, và bấm Giữ chỗ trên thẻ hai làm nút đổi màu đất nung cùng bộ đếm tăng lên hai.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một <code>ref</code> giữ thẻ DOM nên bắt đầu bằng giá trị trống nào? Khi bấm giữ chỗ, cha cần trường nào của <code>item</code> để bật tắt đúng buổi đó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng giá trị khởi tạo chuẩn cho ref chưa gắn DOM và chia cho sức chứa tối đa của <code>item</code>. Nhãn đầu dùng sắc độ nổi của Bước 1, nút đã giữ dùng biến thể chính, và hàm bấm trả về khoá định danh duy nhất của buổi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống lần lượt là <code>null</code>, <code>item.seatsMax</code>, <code>accent</code>, <code>primary</code> và <code>item.id</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: Card component with a small, clear prop surface (5 props) */
+  function WorkshopCard({ item, index, saved, onToggleSave, sweepTick }) {
+    const cardRef = useRef(null);
+    useSpotlight(cardRef, index, sweepTick);
+    const pct = Math.round((item.seatsTaken / item.seatsMax) * 100);
+
+    return (
+      &lt;article ref={cardRef} className="card"&gt;
+        &lt;div className="spotlight" aria-hidden="true" /&gt;
+        &lt;div className="card-art"&gt;
+          &lt;ArtSvg id={item.id} /&gt;
+        &lt;/div&gt;
+        &lt;div className="card-body"&gt;
+          &lt;div className="card-meta"&gt;
+            &lt;Tag tone="accent"&gt;{item.category}&lt;/Tag&gt;
+            &lt;Tag tone="neutral"&gt;{item.duration}&lt;/Tag&gt;
+          &lt;/div&gt;
+          &lt;h2 className="card-title"&gt;{item.title}&lt;/h2&gt;
+          &lt;p className="card-desc"&gt;{item.summary}&lt;/p&gt;
+          &lt;div className="seat-row"&gt;
+            &lt;div className="seat-label"&gt;
+              &lt;span&gt;Đã đăng ký&lt;/span&gt;
+              &lt;span&gt;{item.seatsTaken}/{item.seatsMax} chỗ ({pct}%)&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;progress
+              className="seat-progress"
+              value={item.seatsTaken}
+              max={item.seatsMax}
+              aria-label="Số chỗ đã đăng ký"
+            /&gt;
+          &lt;/div&gt;
+          &lt;div className="card-foot"&gt;
+            &lt;span className="card-host"&gt;Hướng dẫn: {item.host}&lt;/span&gt;
+            &lt;ActionButton
+              variant={saved ? 'primary' : 'ghost'}
+              active={saved}
+              onClick={() =&gt; onToggleSave(item.id)}
+            &gt;
+              {saved ? 'Đã giữ chỗ' : 'Giữ chỗ'}
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    );
+  }</code></pre><p>Thẻ không giữ trạng thái lưu riêng mà báo ngược mã buổi lên cha nên số đếm luôn khớp với nút dưới thẻ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>onToggleSave(item.id)</code> thành <code>onToggleSave(item.category)</code> rồi bấm Giữ chỗ trên thẻ hai. Bộ đếm phía trên vẫn tăng nhưng nút dưới thẻ đứng im vì cha so theo mã buổi; xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: biến thẻ thành bảng chỉnh màu với hàng chục prop.</strong> Thêm các prop <code>bgColor</code> hay <code>padding</code> khiến lưới nhanh chóng chọi màu và lệch đệm. Hãy khoá màu trong bộ biến CSS như ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a> và chỉ nhận tên vai trò.</p></div>
+
+<h3>Bước 3: Gom hiệu ứng ánh sáng vào hook riêng</h3>
+<p>Bốn tấm thẻ đã gọn nhưng bề mặt vẫn phẳng và đứng im lúc rê chuột. Giống như lắp công tắc chỉnh sáng trong hộp âm tường tách khỏi chao đèn, mình gom phép tính con trỏ và khung hình vào <code>useSpotlight</code> để mỗi thẻ có vệt sáng ấm dịu trượt mượt theo tay.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-3.webp" width="1120" height="1060" loading="lazy" alt="Bốn thẻ có vệt sáng ấm dịu, thẻ đầu tiên đang được rê chuột nên quầng sáng rõ hơn quanh con trỏ"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút bằng cách thay hàm <code>useSpotlight</code>. Kiểm tra truy vấn media báo chế độ giảm chuyển động, đặt góc nghiêng tối đa cùng hệ số làm mượt mỗi khung hình. Điền tên biến CSS toạ độ ngang cho vùng sáng và gọi hàm huỷ khung hình khi dọn dẹp.</p>
+<pre><code>  function useSpotlight(ref, index, sweepTick) {
+    const paused = useTabPaused();
+
+    useEffect(() =&gt; {
+      const el = ref.current;
+      if (!el) return;
+
+      const reduced = window.matchMedia('___').matches;
+      const maxTilt = ___;
+      const lerp = ___;
+      const restX = 24 + (index * 17) % 44;
+      const restY = 22 + (index * 13) % 24;
+      const cur = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      const tgt = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      let rafId = 0;
+
+      function paint() {
+        el.style.setProperty('___', `${cur.x.toFixed(1)}%`);
+        el.style.setProperty('--my', `${cur.y.toFixed(1)}%`);
+        el.style.setProperty('--rx', `${cur.rx.toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${cur.ry.toFixed(2)}deg`);
+        el.style.setProperty('--glow', cur.glow.toFixed(2));
+      }
+
+      function step() {
+        cur.x += (tgt.x - cur.x) * lerp;
+        cur.y += (tgt.y - cur.y) * lerp;
+        cur.rx += (tgt.rx - cur.rx) * lerp;
+        cur.ry += (tgt.ry - cur.ry) * lerp;
+        cur.glow += (tgt.glow - cur.glow) * lerp;
+        paint();
+        const done = Math.abs(tgt.x - cur.x) &lt; 0.08 &amp;&amp; Math.abs(tgt.rx - cur.rx) &lt; 0.04;
+        rafId = done ? 0 : requestAnimationFrame(step);
+      }
+
+      function startLoop() {
+        if (paused || rafId) return;
+        rafId = requestAnimationFrame(step);
+      }
+
+      function onMove(e) {
+        const box = el.getBoundingClientRect();
+        const px = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+        tgt.x = px * 100;
+        tgt.y = py * 100;
+        tgt.rx = reduced ? 0 : (0.5 - py) * maxTilt * 2;
+        tgt.ry = reduced ? 0 : (px - 0.5) * maxTilt * 2;
+        tgt.glow = 1;
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      function onLeave() {
+        Object.assign(tgt, { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 });
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      if (sweepTick &gt; 0 &amp;&amp; !reduced &amp;&amp; !paused) {
+        cur.x = 8;
+        cur.y = 14;
+        cur.glow = 1;
+        paint();
+        startLoop();
+      } else {
+        paint();
+      }
+
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerleave', onLeave);
+
+      return () =&gt; {
+        ___(rafId);
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerleave', onLeave);
+      };
+    }, [ref, index, sweepTick, paused]);
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> tải lại trang bạn thấy vệt sáng ấm nằm sẵn trên từng thẻ thay vì mặt trắng phẳng, và rê con trỏ qua thì vệt sáng trượt êm kèm góc nghiêng nhẹ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chuỗi media nào báo người dùng muốn giảm chuyển động? Lớp <code>.spotlight</code> đọc biến ngang tên gì, và hàm nào huỷ khung hình đã hẹn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem quy tắc <code>@media</code> cuối CSS để lấy chuỗi giảm chuyển động. Giữ góc nghiêng rất nhỏ và hệ số làm mượt là số thập phân bé dưới một phần tư. Biến ngang nằm ngay cạnh <code>--my</code>, còn hàm huỷ là cặp đối xứng của <code>requestAnimationFrame</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống lần lượt là <code>(prefers-reduced-motion: reduce)</code>, <code>4</code>, <code>0.16</code>, <code>--mx</code> và <code>cancelAnimationFrame</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: Spotlight and subtle 3D tilt isolated in a dedicated hook */
+  function useSpotlight(ref, index, sweepTick) {
+    const paused = useTabPaused();
+
+    useEffect(() =&gt; {
+      const el = ref.current;
+      if (!el) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* 4 degrees keeps the tilt tangible without feeling dizzy */
+      const maxTilt = 4;
+      /* 0.16 smooths pointer jumps over ~10 frames without feeling sluggish */
+      const lerp = 0.16;
+      /* Deterministic resting highlight so initial render looks balanced */
+      const restX = 24 + (index * 17) % 44;
+      const restY = 22 + (index * 13) % 24;
+      const cur = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      const tgt = { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 };
+      let rafId = 0;
+
+      function paint() {
+        el.style.setProperty('--mx', `${cur.x.toFixed(1)}%`);
+        el.style.setProperty('--my', `${cur.y.toFixed(1)}%`);
+        el.style.setProperty('--rx', `${cur.rx.toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${cur.ry.toFixed(2)}deg`);
+        el.style.setProperty('--glow', cur.glow.toFixed(2));
+      }
+
+      function step() {
+        cur.x += (tgt.x - cur.x) * lerp;
+        cur.y += (tgt.y - cur.y) * lerp;
+        cur.rx += (tgt.rx - cur.rx) * lerp;
+        cur.ry += (tgt.ry - cur.ry) * lerp;
+        cur.glow += (tgt.glow - cur.glow) * lerp;
+        paint();
+        const done = Math.abs(tgt.x - cur.x) &lt; 0.08 &amp;&amp; Math.abs(tgt.rx - cur.rx) &lt; 0.04;
+        rafId = done ? 0 : requestAnimationFrame(step);
+      }
+
+      function startLoop() {
+        if (paused || rafId) return;
+        rafId = requestAnimationFrame(step);
+      }
+
+      function onMove(e) {
+        const box = el.getBoundingClientRect();
+        const px = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
+        tgt.x = px * 100;
+        tgt.y = py * 100;
+        tgt.rx = reduced ? 0 : (0.5 - py) * maxTilt * 2;
+        tgt.ry = reduced ? 0 : (px - 0.5) * maxTilt * 2;
+        tgt.glow = 1;
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      function onLeave() {
+        Object.assign(tgt, { x: restX, y: restY, rx: 0, ry: 0, glow: 0.72 });
+        if (reduced) {
+          Object.assign(cur, tgt);
+          paint();
+        } else {
+          startLoop();
+        }
+      }
+
+      if (sweepTick &gt; 0 &amp;&amp; !reduced &amp;&amp; !paused) {
+        cur.x = 8;
+        cur.y = 14;
+        cur.glow = 1;
+        paint();
+        startLoop();
+      } else {
+        paint();
+      }
+
+      el.addEventListener('pointermove', onMove);
+      el.addEventListener('pointerleave', onLeave);
+
+      /* Clean up frame loop and listeners whenever this card unmounts */
+      return () =&gt; {
+        cancelAnimationFrame(rafId);
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerleave', onLeave);
+      };
+    }, [ref, index, sweepTick, paused]);
+  }</code></pre><p>Vòng lặp chỉ chạy khi ánh sáng đang đuổi theo con trỏ rồi tự dừng lúc tới đích, đồng bộ với nhịp màn hình như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a> và tôn trọng giảm chuyển động như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>maxTilt</code> lên <code>18</code> rồi rê lên góc thẻ. Thẻ lật gắt làm chữ tiêu đề hơi nhoè và rất mỏi mắt; xem xong thì trả lại giá trị ban đầu.</p>
+
+<h3>Bước 4: Dừng khi tab ẩn và dọn dẹp lúc gỡ thẻ</h3>
+<p>Component đẹp vẫn làm chậm sản phẩm nếu quên tắt khung hình và bộ nghe lúc rời màn hình. Giống như tắt bếp và khoá vòi nước trước khi rời gian bếp thuê, xong bước này hiệu ứng tự dừng khi ẩn tab, còn thanh công cụ thêm nút Chạy lại và Ẩn danh sách để kiểm tra việc tháo thẻ.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-2-tach-component/buoc-4.webp" width="1120" height="1060" loading="lazy" alt="Trang hoàn chỉnh có thanh lọc bên trái, hai nút Chạy lại và Ẩn danh sách bên phải, dưới là bốn thẻ có vệt sáng ấm"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút bằng cách thay <code>useTabPaused</code> và <code>FilterBar</code>. Trong <code>useTabPaused</code>, đọc thuộc tính báo tab đang khuất, đăng ký sự kiện đổi hiển thị trên <code>document</code> rồi gỡ đúng sự kiện đó khi tháo. Trong <code>FilterBar</code>, nối nút Chạy lại với hàm quét ánh sáng và đổi chữ nút ẩn hiện theo <code>showGrid</code>.</p>
+<pre><code>  function useTabPaused() {
+    const [paused, setPaused] = useState(document.___);
+
+    useEffect(() =&gt; {
+      function onVisibility() {
+        setPaused(document.hidden);
+      }
+      document.addEventListener('___', onVisibility);
+      return () =&gt; {
+        document.___('visibilitychange', onVisibility);
+      };
+    }, []);
+
+    return paused;
+  }
+
+  function FilterBar({ categories, selected, savedCount, showGrid, onSelect, onReplay, onToggleGrid }) {
+    return (
+      &lt;div className="toolbar"&gt;
+        &lt;div className="toolbar-filters"&gt;
+          {categories.map((cat) =&gt; (
+            &lt;ActionButton
+              key={cat}
+              variant="ghost"
+              active={cat === selected}
+              onClick={() =&gt; onSelect(cat)}
+            &gt;
+              {cat}
+            &lt;/ActionButton&gt;
+          ))}
+          &lt;Tag tone="accent"&gt;Đã giữ: {savedCount}&lt;/Tag&gt;
+        &lt;/div&gt;
+        &lt;div className="toolbar-actions"&gt;
+          &lt;ActionButton variant="ghost" active={false} onClick={___}&gt;
+            Chạy lại
+          &lt;/ActionButton&gt;
+          &lt;ActionButton variant="ghost" active={!showGrid} onClick={onToggleGrid}&gt;
+            {___ ? 'Ẩn danh sách' : 'Hiện danh sách'}
+          &lt;/ActionButton&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    );
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> bên phải thanh công cụ hiện nút Chạy lại và Ẩn danh sách; bấm Chạy lại thấy vệt sáng quét qua bốn thẻ, còn bấm Ẩn danh sách thì lưới biến mất và nút đổi sang Hiện danh sách.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thuộc tính nào trên <code>document</code> trả về <code>true</code> lúc tab bị khuất? Trong <code>FilterBar</code>, prop nào chịu trách nhiệm quét lại ánh sáng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhìn dòng trong <code>onVisibility</code> để thấy thuộc tính báo tab ẩn. Tên sự kiện trùng với nhánh dọn dẹp, còn hàm gỡ đối xứng với <code>addEventListener</code>. Ở <code>FilterBar</code>, điền hàm chạy lại và cờ báo lưới đang hiện.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống lần lượt là <code>hidden</code>, <code>visibilitychange</code>, <code>removeEventListener</code>, <code>onReplay</code> và <code>showGrid</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: Pause when tab is hidden, clean up on unmount, and wire controls */
+  function useTabPaused() {
+    const [paused, setPaused] = useState(document.hidden);
+
+    useEffect(() =&gt; {
+      function onVisibility() {
+        setPaused(document.hidden);
+      }
+      document.addEventListener('visibilitychange', onVisibility);
+      return () =&gt; {
+        document.removeEventListener('visibilitychange', onVisibility);
+      };
+    }, []);
+
+    return paused;
+  }
+
+  function FilterBar({ categories, selected, savedCount, showGrid, onSelect, onReplay, onToggleGrid }) {
+    return (
+      &lt;div className="toolbar"&gt;
+        &lt;div className="toolbar-filters"&gt;
+          {categories.map((cat) =&gt; (
+            &lt;ActionButton
+              key={cat}
+              variant="ghost"
+              active={cat === selected}
+              onClick={() =&gt; onSelect(cat)}
+            &gt;
+              {cat}
+            &lt;/ActionButton&gt;
+          ))}
+          &lt;Tag tone="accent"&gt;Đã giữ: {savedCount}&lt;/Tag&gt;
+        &lt;/div&gt;
+        &lt;div className="toolbar-actions"&gt;
+          &lt;ActionButton variant="ghost" active={false} onClick={onReplay}&gt;
+            Chạy lại
+          &lt;/ActionButton&gt;
+          &lt;ActionButton variant="ghost" active={!showGrid} onClick={onToggleGrid}&gt;
+            {showGrid ? 'Ẩn danh sách' : 'Hiện danh sách'}
+          &lt;/ActionButton&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    );
+  }</code></pre><p>Mỗi lần đổi nhóm lọc hay ẩn danh sách, React chạy nhánh dọn dẹp của từng hook để gỡ sạch bộ nghe và dừng mọi khung hình đang chờ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá nhánh <code>return () =&gt; { ... }</code> trong <code>useTabPaused</code> rồi ẩn hiện danh sách vài lần. Màn hình chưa báo lỗi, nhưng mỗi lượt gắn lại chất thêm bốn bộ nghe <code>visibilitychange</code> không tắt trên <code>document</code>; xong thì khôi phục lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên dọn <code>useEffect</code> khi đổi bộ lọc.</strong> Trình duyệt không báo lỗi đỏ khi thiếu <code>removeEventListener</code> nên rò rỉ chỉ lộ sau nhiều lượt bấm. Xem thêm cách soi bộ nhớ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">bài 15.4 khoá Nền tảng web</a> và luôn viết dòng gỡ cạnh dòng gắn.</p></div>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-10-2-tach-component.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng Bài 10.2: Kéo thử, tìm lỗi và tự chấm</span><span class="lc-sub">Kéo góc nghiêng, gỡ thẻ xem bộ nghe giảm thật và chấm tệp của bạn</span></span>
+</a>
+<p>Giờ mình so ba câu đoán đầu bài. Trang tách thành 4 component giao diện (<code>Tag</code>, <code>ActionButton</code>, <code>WorkshopCard</code>, <code>FilterBar</code>) đi cùng 2 hook (<code>useSpotlight</code>, <code>useTabPaused</code>). Góc nghiêng tối đa là 4 độ vì theo kinh nghiệm của mình, khoảng 3 đến 5 độ vừa sống động vừa giữ chữ đứng chắc. Riêng <code>WorkshopCard</code> chỉ nhận 5 thuộc tính gọn rõ.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo hoặc quyết định</th><th>Vì sao chọn vậy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mảnh dùng lại</td><td><code>Tag</code> (2 prop), <code>ActionButton</code> (4 prop)</td><td>Nhận vai trò và trạng thái thay vì mở cửa cho màu rời.</td></tr>
+    <tr><td>Thẻ xưởng</td><td><code>WorkshopCard</code> nhận 5 prop</td><td>Gói dữ liệu cùng cờ lưu và hàm báo lại nên dễ đọc.</td></tr>
+    <tr><td>Góc đồng tâm</td><td>Vỏ 16 px, đệm 8 px, ảnh 8 px</td><td>Tâm cong trùng nhau giúp khe chéo giữ đúng 8 px.</td></tr>
+    <tr><td>Góc nghiêng</td><td>Tối đa 4°, làm mượt 0,16</td><td>Phản hồi êm tay mà không làm chữ tiêu đề bị nhoè.</td></tr>
+    <tr><td>Dọn bộ nghe</td><td>Gắn 3 loại, gỡ đủ 3 khi tháo</td><td>Ngăn bộ nghe và khung hình chạy ngầm chồng chất.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Số thuộc tính ở lời giải: Tag có 2, ActionButton có 4, WorkshopCard có 5, FilterBar có 7.
+Số thuộc tính ở thẻ bản xấu: BadCard có 14 thuộc tính trộn cả dữ liệu lẫn cờ kiểu dáng.
+Cân bằng bộ nghe ở lời giải: gắn 3, gỡ 3 khi tháo thẻ.
+Cân bằng bộ nghe ở bản xấu: gắn 1, gỡ 0 khi tháo thẻ.
+Khe chéo ở góc thẻ khi góc trong 8 px (vỏ 16 px, đệm 8 px): 8,00 px, đều đúng bằng cạnh.
+Khe chéo ở góc thẻ khi góc trong bằng vỏ 16 px: 11,31 px, phình thêm 3,31 px.
+Tương phản nền sáng: chữ chính 17,00 lần, chữ phụ 6,79 lần, màu nhấn trên nền thẻ 6,87 lần, nhãn màu nhấn 5,81 lần.
+Tương phản nền tối: chữ chính 14,35 lần, màu nhấn trên nền thẻ 6,83 lần, chữ trên nút chính 7,60 lần.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-10-2-tach-component/xau.html" target="_blank" rel="noopener">phiên bản xấu của trang này</a> và tự tìm 7 lỗi trong năm phút. Nhớ bấm đổi bộ lọc rồi nhìn kỹ góc phải thanh công cụ.</p>
+<details><summary>Mở đáp án 7 lỗi sau khi bạn đã tự tìm</summary>
+<ol>
+  <li>Lỗi 1: thẻ một nhận quá nhiều prop màu và đệm rời nên viền bóp còn 3 px và chọi màu xanh.</li>
+  <li>Lỗi 2: thẻ hai cắt theo hình nên bọc thêm khung viền lồng ngay trong vỏ thẻ.</li>
+  <li>Lỗi 3: nút lọc trên thanh công cụ chỉ cao 28 px và thiếu trạng thái đang chọn.</li>
+  <li>Lỗi 4: ảnh thẻ ba thấp hơn thẻ cùng hàng và bo góc trong 16 px bằng vỏ nên khe chéo phình ra.</li>
+  <li>Lỗi 5: chân thẻ bốn thiếu căn đáy nên nút giữ chỗ lơ lửng giữa thẻ.</li>
+  <li>Lỗi 6: thẻ ba nghiêng tới 16 độ cùng bóng đen dày bết và bỏ qua giảm chuyển động.</li>
+  <li>Lỗi 7: thiếu hàm dọn dẹp nên bộ đếm bộ nghe chưa gỡ cứ tăng dần sau mỗi lần đổi bộ lọc.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục Tự chấm ở <a href="/tai-lieu/ttg/ttg-10-2-tach-component.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng Bài 10.2</a>, dán tệp bạn gõ để máy chấm 8 tiêu chí trong khung cách ly. Kéo thanh độ rõ chồng hình với mẫu, rồi mở <a href="/tai-lieu/ttg/ttg-10-2-tach-component/loi-giai.html" target="_blank" rel="noopener">tệp lời giải đầy đủ</a> để so sau cùng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, tự gõ không dùng AI)</strong></p>
+<p>Đổi chủ đề sang danh mục bạn thích và thay ít nhất ba quyết định theo gu riêng mà vẫn qua đủ 8/8 tiêu chí máy chấm.</p>
+<ul>
+  <li><strong>Giữ nguyên cho máy chấm:</strong> tên hàm <code>Tag</code>, <code>ActionButton</code>, <code>WorkshopCard</code>, <code>FilterBar</code>, <code>useSpotlight</code>; lớp <code>.tag</code>, <code>.btn</code>, <code>.card</code>, <code>.card-art</code>, <code>.card-foot</code>, <code>.card-title</code>, <code>.toolbar</code>; <code>aria-pressed</code>; 4 thẻ ban đầu có nhóm <code>Gốm</code> gồm 2 thẻ cùng nút <code>Chạy lại</code> và <code>Ẩn danh sách</code>.</li>
+  <li><strong>Khoảng số máy chấm cho qua:</strong> <code>WorkshopCard</code> từ 4 đến 6 prop; <code>--radius-card</code> từ 10 px tới 24 px với góc ảnh nhỏ hơn vỏ ít nhất 4 px; <code>maxTilt</code> từ 2° tới 6°; chiều cao nút 44 px tới 52 px; màu tự do miễn tương phản tiêu đề đạt từ 4,5 lần trở lên.</li>
+</ul>
+<p><strong>Đạt khi:</strong> tệp chạy mượt trên máy, qua 8/8 tiêu chí ở cả 390 px và 1280 px, tôn trọng giảm chuyển động, và có nhật ký thiết kế ba dòng.</p>
+<p><strong>Nhật ký thiết kế:</strong></p>
+<ol>
+  <li>Bạn đã đổi ba quyết định nào?</li>
+  <li>Vì sao bạn chọn vậy?</li>
+  <li>Bạn đã thử gì rồi bỏ?</li>
+</ol>
+<p><em>Ví dụ:</em> 1. Mình đổi màu nhấn sang xanh rêu đậm, tăng vỏ lên 20 px với ảnh 12 px, giảm nghiêng còn 2,5 độ. 2. Xanh rêu hợp chủ đề xưởng cây, còn nghiêng nhẹ giúp chữ nền tối đứng chắc hơn theo mắt mình. 3. Mình thử bóng xanh quanh thẻ nhưng nền sáng bị bẩn nên bỏ.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> Khi chuyển một thẻ có hiệu ứng sang React, bạn dựa vào đâu để cắt component với hook, và làm sao chắc chắn không rò rỉ bộ nhớ?</p>
+<p><strong>Trả lời 30 giây:</strong> Mình cắt theo việc thay vì theo hình: <code>Tag</code> và <code>ActionButton</code> nhận vai trò thay vì mã màu, còn <code>WorkshopCard</code> giữ đúng 5 prop. Ánh sáng và nghiêng đụng tới DOM cùng <code>requestAnimationFrame</code> nên mình tách sang <code>useSpotlight</code>; đánh đổi là thêm một hook nhưng thẻ đọc rất gọn. Mọi bộ nghe và khung hình đều có dòng gỡ tương ứng trong <code>useEffect</code>, kiểm chứng bằng cách ẩn lưới để số bộ nghe về 0.</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> I split by job, not boxes. <code>Tag</code> and <code>ActionButton</code> take semantic roles, while <code>WorkshopCard</code> stays at five props. Pointer lighting lives in <code>useSpotlight</code>; the trade-off is one extra hook, but the card stays clean and respects reduced motion and hidden tabs. Every listener has a matching cleanup, verified by hiding the grid until active listeners hit zero.</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">split by job</span><span class="v">Cắt component theo việc nó đảm nhận thay vì bọc từng hình chữ nhật.</span></div>
+  <div class="kv"><span class="k">prop surface</span><span class="v">Tập thuộc tính đầu vào của component; gọn rõ thì dễ tái dùng.</span></div>
+  <div class="kv"><span class="k">custom hook</span><span class="v">Hàm bắt đầu bằng <code>use</code> gói riêng hiệu ứng DOM để dùng chung.</span></div>
+  <div class="kv"><span class="k">cleanup function</span><span class="v">Hàm trả về từ <code>useEffect</code> để gỡ bộ nghe và huỷ khung hình.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">Sự kiện báo tab ẩn hoặc hiện để dừng hoạt hình tiết kiệm pin.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Cắt theo việc: tách <code>Tag</code> và <code>ActionButton</code> dùng chung, tránh hộp lồng hộp.</li>
+  <li>Giữ bộ thuộc tính ít mà rõ theo vai trò thay vì mở nhiều cờ màu rời.</li>
+  <li>Đưa phép tính con trỏ và <code>prefers-reduced-motion</code> vào hook riêng.</li>
+  <li>Ghép cặp mọi bộ nghe và khung hình với hàm gỡ khi tháo thẻ, dừng khi tab khuất.</li>
+</ul>
+
+<a class="link-card" href="https://react.dev/learn/thinking-in-react" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">React Docs (react.dev): Thinking in React</span><span class="lc-sub">Tài liệu chính thức về cách chia cây component và đặt trạng thái</span></span>
+</a>
+<a class="link-card" href="https://react.dev/learn/reusing-logic-with-custom-hooks" target="_blank" rel="noopener">
+  <span class="lc-ico">🪝</span>
+  <span class="lc-body"><span class="lc-title">React Docs (react.dev): Reusing Logic with Custom Hooks</span><span class="lc-sub">Tài liệu chính thức về tách hiệu ứng vào hook và dọn dẹp useEffect</span></span>
+</a>

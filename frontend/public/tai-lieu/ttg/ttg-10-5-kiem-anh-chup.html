@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.5 — Kiểm bằng ảnh chụp</title>
+<meta name="tieu-de-en" content="10.5 — Testing with screenshots">
+<meta name="tieu-de-vi" content="10.5 — Kiểm bằng ảnh chụp">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .tabs-case {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .tabs-case button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--s2) var(--s3);
+    min-height: 58px;
+    text-align: left;
+  }
+
+  .tabs-case .stat {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.9;
+  }
+
+  .canvas-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s3);
+    margin: 0 0 var(--s4);
+  }
+
+  .canvas-card {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .canvas-card figcaption {
+    font-size: var(--c1);
+    color: var(--phu);
+    font-weight: 560;
+  }
+
+  .canvas-card canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--ke);
+    border-radius: 6px;
+    background: var(--ma);
+  }
+
+  .sim-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  .ctrl-list {
+    display: grid;
+    gap: var(--s3);
+  }
+
+  .ctrl-row {
+    display: grid;
+    gap: 4px;
+  }
+
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .ctrl-head strong {
+    font-family: var(--mono);
+    color: var(--chu);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+    margin: var(--s2) 0 var(--s3);
+  }
+
+  .diff-list {
+    margin: 0 0 var(--s3);
+    padding-left: 18px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .diff-list li {
+    margin: 2px 0;
+  }
+
+  .freeze-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 560;
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+
+  .freeze-demo.live {
+    background: var(--vang-nen);
+    color: var(--vang);
+  }
+
+  .sim-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .freeze-demo.live .sim-dot {
+    animation: sim-pulse 0.9s ease-in-out infinite;
+  }
+
+  @keyframes sim-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(1.45); }
+  }
+
+  .report-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    align-items: center;
+    margin: 0 0 var(--s4);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 620;
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+
+  .badge.fail {
+    background: var(--canh-nen);
+    color: var(--canh);
+  }
+
+  /* Ugly version stage for Fault Finder (isolated inside [data-xau]) */
+  [data-xau] {
+    background: #ededed;
+    color: #222;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0 0 var(--s4);
+  }
+
+  [data-xau] [data-loi] {
+    cursor: pointer;
+    position: relative;
+    transition: outline-color 140ms ease;
+  }
+
+  [data-xau] [data-loi].da-tim {
+    outline: 3px solid #0f6e56;
+    outline-offset: 2px;
+  }
+
+  [data-xau] [data-loi].goi-y {
+    outline: 3px dashed #a33b1f;
+    outline-offset: 3px;
+  }
+
+  [data-xau] .u-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  [data-xau] .u-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: #fff176;
+    color: #6b4d00;
+    border: 1px solid #d4a600;
+    font-size: 12px;
+  }
+
+  [data-xau] .u-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d91b42;
+  }
+
+  [data-xau] .u-single {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 2px solid #999;
+    border-radius: 10px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    color: #222;
+    min-height: 44px;
+  }
+
+  [data-xau] .u-panel {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 22px;
+    padding: 16px;
+  }
+
+  [data-xau] .u-stage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  [data-xau] .u-shot {
+    margin: 0;
+  }
+
+  [data-xau] .u-shot figcaption {
+    font-size: 12px;
+    margin-bottom: 4px;
+    color: #444;
+  }
+
+  [data-xau] .u-shot canvas {
+    display: block;
+    width: 100%;
+    border: 1px solid #bbb;
+    border-radius: 22px;
+    background: #fafafa;
+  }
+
+  [data-xau] #u-curr {
+    height: 98px;
+  }
+
+  [data-xau] .u-ctrls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 4px;
+    color: #a9afb0;
+    font-size: 12px;
+  }
+
+  [data-xau] .u-ctrls .u-fakebtn {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    background: #f5f5f5;
+    color: #9ea4a5;
+    border: 1px solid #ddd;
+  }
+
+  [data-xau] .u-rep {
+    margin-top: 8px;
+    padding: 6px 8px;
+    background: #ff6b6b;
+    color: #fff200;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .fault-log {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fault-log li {
+    background: var(--nhan-nen);
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    font-size: var(--c1);
+  }
+
+  /* Self-grader */
+  textarea.code-box {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--s3);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--chu);
+    background: var(--ma);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    resize: vertical;
+  }
+
+  .criteria {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .criteria li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .criteria li.truot {
+    background: var(--canh-nen);
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  #grade-frame {
+    pointer-events: auto;
+  }
+
+  @media (max-width: 780px) {
+    .tabs-case {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .canvas-row,
+    .sim-grid,
+    [data-xau] .u-stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .overlay-wrap {
+      height: 620px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-10-5-kiem-anh-chup">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>10.5 — Testing with screenshots</span>
+    <span data-vi>10.5 — Kiểm bằng ảnh chụp</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust real pixel-diff thresholds, spot seven faults in a broken report, and grade your own Canvas screenshot checker in an isolated sandbox.</span>
+    <span data-vi>Kéo thử các ngưỡng so ảnh thật, tìm bảy lỗi trong bảng kiểm hỏng, và tự chấm công cụ so ảnh Canvas bạn vừa gõ trong khung cách ly.</span>
+  </p>
+
+  <!-- SECTION 1: KEO THU -->
+  <section class="san" aria-labelledby="s1-title">
+    <h2 id="s1-title">
+      <span data-en>1. Try the parameters</span>
+      <span data-vi>1. Kéo thử các thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Switch across all four size-and-theme captures, drag channel tolerance or max ratio, and watch false alarms or missed bugs appear immediately.</span>
+      <span data-vi>Đổi qua bốn trường hợp cỡ và nền, kéo ngưỡng kênh màu hoặc ngưỡng tỉ lệ lệch để thấy báo nhầm hoặc lọt lỗi ngay lập tức.</span>
+    </p>
+
+    <div id="sim-cases" class="tabs-case" role="group" aria-label="Matrix cases">
+      <button type="button" data-idx="0" aria-pressed="true">
+        <span data-en>390px · Light</span><span data-vi>390px · Nền sáng</span>
+        <span class="stat" id="mstat-0">…</span>
+      </button>
+      <button type="button" data-idx="1" aria-pressed="false">
+        <span data-en>390px · Dark</span><span data-vi>390px · Nền tối</span>
+        <span class="stat" id="mstat-1">…</span>
+      </button>
+      <button type="button" data-idx="2" aria-pressed="false">
+        <span data-en>1280px · Light</span><span data-vi>1280px · Nền sáng</span>
+        <span class="stat" id="mstat-2">…</span>
+      </button>
+      <button type="button" data-idx="3" aria-pressed="false">
+        <span data-en>1280px · Dark</span><span data-vi>1280px · Nền tối</span>
+        <span class="stat" id="mstat-3">…</span>
+      </button>
+    </div>
+
+    <div class="canvas-row">
+      <figure class="canvas-card">
+        <figcaption><span data-en>Baseline</span><span data-vi>Ảnh chuẩn</span></figcaption>
+        <canvas id="s-base" width="320" height="200"></canvas>
+      </figure>
+      <figure class="canvas-card">
+        <figcaption><span data-en>Current</span><span data-vi>Ảnh mới</span></figcaption>
+        <canvas id="s-curr" width="320" height="200"></canvas>
+      </figure>
+      <figure class="canvas-card">
+        <figcaption><span data-en>Diff map</span><span data-vi>Bản đồ lệch</span></figcaption>
+        <canvas id="s-diff" width="320" height="200"></canvas>
+      </figure>
+    </div>
+
+    <div class="report-bar" aria-live="polite">
+      <span id="s-verdict" class="badge">…</span>
+      <span id="s-pixels" class="so">…</span>
+      <span id="s-box" class="phu">…</span>
+      <span id="s-freeze-pill" class="freeze-demo">
+        <span class="sim-dot" aria-hidden="true"></span>
+        <span id="s-freeze-lbl">…</span>
+      </span>
+    </div>
+
+    <div class="sim-grid">
+      <div class="ctrl-list">
+        <label class="ctrl-row" for="in-tol">
+          <span class="ctrl-head">
+            <span><span data-en>Channel tolerance (0–60)</span><span data-vi>Ngưỡng kênh màu (0–60)</span></span>
+            <strong id="out-tol">18</strong>
+          </span>
+          <input id="in-tol" type="range" min="0" max="60" step="1" value="18">
+        </label>
+
+        <label class="ctrl-row" for="in-ratio">
+          <span class="ctrl-head">
+            <span><span data-en>Max diff ratio (0–5%)</span><span data-vi>Ngưỡng tỉ lệ lệch (0–5%)</span></span>
+            <strong id="out-ratio">0,5%</strong>
+          </span>
+          <input id="in-ratio" type="range" min="0" max="5" step="0.1" value="0.5">
+        </label>
+
+        <label class="ctrl-row" for="in-ghost">
+          <span class="ctrl-head">
+            <span><span data-en>Unchanged background opacity</span><span data-vi>Độ đậm nền giữ nguyên</span></span>
+            <strong id="out-ghost">25%</strong>
+          </span>
+          <input id="in-ghost" type="range" min="0" max="100" step="5" value="25">
+        </label>
+
+        <label class="ctrl-row" for="in-shift">
+          <span class="ctrl-head">
+            <span><span data-en>Simulated button shift (390px light)</span><span data-vi>Độ dịch nút giả lập (390px sáng)</span></span>
+            <strong id="out-shift">8 px</strong>
+          </span>
+          <input id="in-shift" type="range" min="0" max="20" step="1" value="8">
+        </label>
+
+        <div class="btn-row">
+          <button id="btn-sim-freeze" type="button" aria-pressed="true">
+            <span data-en>Freeze motion: On</span>
+            <span data-vi>Đóng băng chuyển động: Bật</span>
+          </button>
+          <button id="btn-reset-sim" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="btn-row" style="margin-top:0">
+          <button id="btn-copy-code" type="button">
+            <span data-en>Copy active code</span>
+            <span data-vi>Chép đoạn mã</span>
+          </button>
+          <a href="ttg-10-5-kiem-anh-chup/mau.html" target="_blank" rel="noopener">
+            <span data-en>Open full model</span>
+            <span data-vi>Mở bản mẫu đầy đủ</span>
+          </a>
+        </div>
+        <pre><code id="live-code"></code></pre>
+        <ul id="diff-from-model" class="diff-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TIM LOI -->
+  <section class="san" aria-labelledby="s2-title">
+    <h2 id="s2-title">
+      <span data-en>2. Spot the 7 faults</span>
+      <span data-vi>2. Tìm 7 lỗi ở bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any broken part of this screenshot report. Each fault is a real visual or testing mistake beginners make.</span>
+      <span data-vi>Bấm trực tiếp vào chỗ bạn thấy hỏng trên bảng kiểm dưới đây. Mỗi lỗi là một sai sót thật người mới hay gặp.</span>
+    </p>
+
+    <div class="btn-row">
+      <span id="fault-count" class="so">0 / 7</span>
+      <button id="btn-hint-fault" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="btn-reset-fault" type="button">
+        <span data-en>Reset</span>
+        <span data-vi>Làm lại</span>
+      </button>
+      <a href="ttg-10-5-kiem-anh-chup/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open ugly version in new tab</span>
+        <span data-vi>Mở bản xấu ở thẻ mới</span>
+      </a>
+    </div>
+
+    <div data-xau>
+      <div class="u-top">
+        <strong>Kiểm ảnh chụp · Sổ Học Nắng</strong>
+        <span class="u-pill" data-loi="1" tabindex="0" role="button">
+          <span class="u-dot" aria-hidden="true"></span>
+          <span>Đang chạy hoạt hình khi chụp</span>
+        </span>
+      </div>
+
+      <button class="u-single" type="button" data-loi="2">
+        <strong>1280px · Nền sáng</strong> — Chỉ kiểm một cỡ máy tính nền sáng
+      </button>
+
+      <div class="u-panel" data-loi="5" tabindex="0">
+        <div class="u-stage">
+          <figure class="u-shot">
+            <figcaption>Ảnh chuẩn</figcaption>
+            <canvas id="u-base" width="320" height="200"></canvas>
+          </figure>
+          <figure class="u-shot" data-loi="3" tabindex="0">
+            <figcaption>Ảnh mới</figcaption>
+            <canvas id="u-curr" width="320" height="200"></canvas>
+          </figure>
+          <figure class="u-shot" data-loi="4" tabindex="0">
+            <figcaption>Bản đồ lệch (ngưỡng 0)</figcaption>
+            <canvas id="u-diff" width="320" height="200"></canvas>
+          </figure>
+        </div>
+
+        <div class="u-ctrls" data-loi="6" tabindex="0">
+          <span>Ngưỡng màu: 0</span>
+          <span class="u-fakebtn">Chạy</span>
+        </div>
+
+        <div class="u-rep" data-loi="7" tabindex="0">LỖI! CÓ KHÁC BIỆT!</div>
+      </div>
+    </div>
+
+    <ul id="fault-log" class="fault-log" aria-live="polite"></ul>
+  </section>
+
+  <!-- SECTION 3: TU CHAM -->
+  <section class="san" aria-labelledby="s3-title">
+    <h2 id="s3-title">
+      <span data-en>3. Grade your own code</span>
+      <span data-vi>3. Tự chấm mã của bạn</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with CSS and JavaScript). It runs inside a sandboxed iframe with a 3.5-second timeout and reports measurements back via postMessage.</span>
+      <span data-vi>Dán trọn tệp HTML (gồm CSS và JavaScript) của bạn vào đây. Máy chấm chạy mã trong khung cách ly có giờ hết hạn 3,5 giây và gửi số đo ra bằng postMessage.</span>
+    </p>
+
+    <div class="btn-row">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-paste-sol" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-ugly" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+      <a href="ttg-10-5-kiem-anh-chup/loi-giai.html" target="_blank" rel="noopener">
+        <span data-en>Open model solution</span>
+        <span data-vi>Mở tệp lời giải</span>
+      </a>
+    </div>
+
+    <textarea id="code-in" class="code-box" aria-label="HTML code input" placeholder="<!doctype html>..."></textarea>
+
+    <p id="grade-summary" class="ket" style="margin-top:12px" aria-live="polite">
+      <span data-en>Paste your code and press Grade my code to measure all seven criteria.</span>
+      <span data-vi>Dán mã của bạn rồi bấm Chấm bài để đo đủ bảy tiêu chí.</span>
+    </p>
+
+    <ul id="criteria-list" class="criteria"></ul>
+
+    <h3>
+      <span data-en>Overlay comparison on the model</span>
+      <span data-vi>Chồng bản của bạn lên bản mẫu</span>
+    </h3>
+    <label class="ctrl-row" for="in-overlay" style="max-width:340px;margin-bottom:12px">
+      <span class="ctrl-head">
+        <span><span data-en>Your build opacity</span><span data-vi>Độ đậm bản của bạn</span></span>
+        <strong id="out-overlay">65%</strong>
+      </span>
+      <input id="in-overlay" type="range" min="0" max="100" step="5" value="65">
+    </label>
+
+    <div class="overlay-wrap">
+      <iframe id="model-frame" title="Model preview" src="ttg-10-5-kiem-anh-chup/mau.html"></iframe>
+      <iframe id="grade-frame" title="Your build preview" sandbox="allow-scripts"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const W = 320;
+  const H = 200;
+  const MODEL = { tol: 18, maxRatio: 0.5, ghostPct: 25, shiftPx: 8, freeze: true };
+  let state = { caseIdx: 0, tol: 18, maxRatio: 0.5, ghostPct: 25, shiftPx: 8, freeze: true };
+
+  function fmtInt(n) {
+    return new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US').format(n);
+  }
+  function fmtDec(n, digits) {
+    return new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits
+    }).format(n);
+  }
+
+  function toDataSvg(inner) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">' + inner + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function mobileScene(o) {
+    return [
+      '<rect width="320" height="200" fill="' + o.backdrop + '"/>',
+      '<rect x="84" y="8" width="152" height="184" rx="12" fill="' + o.cardBg + '" stroke="' + o.frameStroke + '" stroke-width="1"/>',
+      '<circle cx="' + (o.dotCx || 102) + '" cy="24" r="' + (o.dotR || 5) + '" fill="' + o.accent + '"/>',
+      '<rect x="114" y="21" width="56" height="6" rx="3" fill="' + o.ink + '"/>',
+      '<rect x="206" y="21" width="16" height="2" fill="' + o.muted + '"/>',
+      '<rect x="206" y="26" width="16" height="2" fill="' + o.muted + '"/>',
+      '<rect x="85" y="38" width="150" height="1" fill="' + o.line + '"/>',
+      '<rect x="96" y="48" width="128" height="76" rx="8" fill="' + o.innerBg + '" stroke="' + o.line + '" stroke-width="1"/>',
+      '<rect x="106" y="58" width="52" height="12" rx="6" fill="' + o.tagBg + '"/>',
+      '<rect x="114" y="62" width="36" height="4" rx="2" fill="' + o.tagInk + '"/>',
+      '<rect x="106" y="78" width="96" height="7" rx="3" fill="' + o.ink + '"/>',
+      '<rect x="106" y="91" width="74" height="5" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="106" y="106" width="108" height="6" rx="3" fill="' + o.track + '"/>',
+      '<rect x="106" y="106" width="74" height="6" rx="3" fill="' + o.accent + '"/>',
+      '<rect x="102" y="' + o.btnY + '" width="116" height="24" rx="6" fill="' + o.btnBg + '"/>',
+      '<rect x="136" y="' + (o.btnY + 9) + '" width="48" height="6" rx="3" fill="' + o.btnInk + '"/>'
+    ].join('');
+  }
+
+  function desktopScene(o) {
+    return [
+      '<rect width="320" height="200" fill="' + o.backdrop + '"/>',
+      '<rect x="12" y="10" width="296" height="180" rx="8" fill="' + o.cardBg + '" stroke="' + o.line + '" stroke-width="1"/>',
+      '<rect x="13" y="11" width="294" height="26" fill="' + o.topBg + '"/>',
+      '<rect x="13" y="37" width="294" height="1" fill="' + o.line + '"/>',
+      '<circle cx="' + (o.dotCx || 28) + '" cy="24" r="' + (o.dotR || 5) + '" fill="' + o.accent + '"/>',
+      '<rect x="40" y="21" width="48" height="6" rx="3" fill="' + o.ink + '"/>',
+      '<rect x="114" y="22" width="28" height="4" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="150" y="22" width="28" height="4" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="250" y="17" width="44" height="14" rx="5" fill="' + o.accent + '"/>',
+      '<rect x="13" y="38" width="68" height="151" fill="' + o.sideBg + '"/>',
+      '<rect x="81" y="38" width="1" height="151" fill="' + o.line + '"/>',
+      '<rect x="24" y="52" width="44" height="6" rx="3" fill="' + o.accent + '"/>',
+      '<rect x="24" y="68" width="38" height="5" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="24" y="82" width="42" height="5" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="24" y="96" width="32" height="5" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="94" y="50" width="84" height="8" rx="3" fill="' + o.ink + '"/>',
+      '<rect x="' + o.dotX + '" y="52" width="6" height="6" rx="3" fill="' + o.accent + '"/>',
+      '<rect x="94" y="68" width="96" height="106" rx="8" fill="' + o.innerBg + '" stroke="' + o.line + '" stroke-width="1"/>',
+      '<rect x="104" y="78" width="76" height="36" rx="5" fill="' + o.thumbBg + '"/>',
+      '<rect x="104" y="124" width="64" height="6" rx="3" fill="' + o.ink + '"/>',
+      '<rect x="104" y="136" width="52" height="5" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="104" y="152" width="76" height="6" rx="3" fill="' + o.track + '"/>',
+      '<rect x="104" y="152" width="54" height="6" rx="3" fill="' + o.accent + '"/>',
+      '<rect x="200" y="68" width="96" height="106" rx="8" fill="' + o.innerBg + '" stroke="' + o.line + '" stroke-width="1"/>',
+      '<rect x="210" y="78" width="76" height="36" rx="5" fill="' + o.thumbBg + '"/>',
+      '<rect x="210" y="124" width="58" height="6" rx="3" fill="' + o.ink + '"/>',
+      '<rect x="210" y="136" width="48" height="5" rx="2" fill="' + o.muted + '"/>',
+      '<rect x="210" y="152" width="76" height="6" rx="3" fill="' + o.track + '"/>',
+      '<rect x="210" y="152" width="38" height="6" rx="3" fill="' + o.accent + '"/>'
+    ].join('');
+  }
+
+  const LM = { backdrop: '#eeece4', cardBg: '#ffffff', frameStroke: '#d4d0c5', line: '#e5e2d8', innerBg: '#f7f6f2', ink: '#1a1f1d', muted: '#6a736e', accent: '#0e6655', tagBg: '#e3f1ec', tagInk: '#0e6655', track: '#dfdcd2', btnY: 140, btnBg: '#0e6655', btnInk: '#ffffff' };
+  const DM = { backdrop: '#131719', cardBg: '#1c2225', frameStroke: '#303a3e', line: '#2c3539', innerBg: '#232b2e', ink: '#e8eeec', muted: '#95a19b', accent: '#5ec9a7', tagBg: '#16352d', tagInk: '#5ec9a7', track: '#323d42', btnY: 140, btnBg: '#5ec9a7', btnInk: '#121617' };
+  const LD = { backdrop: '#eeece4', cardBg: '#ffffff', topBg: '#f7f6f2', sideBg: '#faf9f5', innerBg: '#f7f6f2', thumbBg: '#e3f1ec', line: '#dfdcd2', ink: '#1a1f1d', muted: '#6a736e', accent: '#0e6655', track: '#dfdcd2', dotX: 186 };
+  const DD = { backdrop: '#131719', cardBg: '#1c2225', topBg: '#20282b', sideBg: '#181e20', innerBg: '#232b2e', thumbBg: '#16352d', line: '#303a3e', ink: '#e8eeec', muted: '#95a19b', accent: '#5ec9a7', track: '#323d42', dotX: 186 };
+
+  function buildCases() {
+    const jitter = state.freeze ? {} : { dotR: 9, dotCx: 34 };
+    const mobJitter = state.freeze ? {} : { dotR: 9, dotCx: 108 };
+    return [
+      {
+        base: toDataSvg(mobileScene(LM)),
+        curr: toDataSvg(mobileScene(Object.assign({}, LM, { btnY: 140 + state.shiftPx }, mobJitter)))
+      },
+      {
+        base: toDataSvg(mobileScene(DM)),
+        curr: toDataSvg(mobileScene(Object.assign({}, DM, { tagBg: '#e3f1ec', btnBg: '#e3f1ec', btnInk: '#ffffff' }, mobJitter)))
+      },
+      {
+        base: toDataSvg(desktopScene(LD)),
+        curr: toDataSvg(desktopScene(Object.assign({}, LD, { sideBg: '#f5f4f0', dotX: 189 }, jitter)))
+      },
+      {
+        base: toDataSvg(desktopScene(DD)),
+        curr: toDataSvg(desktopScene(Object.assign({}, DD, jitter)))
+      }
+    ];
+  }
+
+  function loadImg(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.src = url;
+    });
+  }
+
+  const cBase = UX.$('#s-base').getContext('2d', { willReadFrequently: true });
+  const cCurr = UX.$('#s-curr').getContext('2d', { willReadFrequently: true });
+  const cDiff = UX.$('#s-diff').getContext('2d');
+  const off1 = document.createElement('canvas'); off1.width = W; off1.height = H;
+  const off2 = document.createElement('canvas'); off2.width = W; off2.height = H;
+  const oCtx1 = off1.getContext('2d', { willReadFrequently: true });
+  const oCtx2 = off2.getContext('2d', { willReadFrequently: true });
+
+  async function computeCase(pair, drawVisible) {
+    const [i1, i2] = await Promise.all([loadImg(pair.base), loadImg(pair.curr)]);
+    const ctx1 = drawVisible ? cBase : oCtx1;
+    const ctx2 = drawVisible ? cCurr : oCtx2;
+    ctx1.clearRect(0, 0, W, H);
+    ctx2.clearRect(0, 0, W, H);
+    ctx1.drawImage(i1, 0, 0, W, H);
+    ctx2.drawImage(i2, 0, 0, W, H);
+    const a = ctx1.getImageData(0, 0, W, H).data;
+    const b = ctx2.getImageData(0, 0, W, H).data;
+    const out = drawVisible ? cDiff.createImageData(W, H) : null;
+    const d = out ? out.data : null;
+    const ghostAlpha = Math.round((state.ghostPct / 100) * 255);
+    let changed = 0, minX = W, minY = H, maxX = -1, maxY = -1;
+
+    for (let i = 0; i < a.length; i += 4) {
+      const delta = Math.max(
+        Math.abs(a[i] - b[i]),
+        Math.abs(a[i + 1] - b[i + 1]),
+        Math.abs(a[i + 2] - b[i + 2]),
+        Math.abs(a[i + 3] - b[i + 3])
+      );
+      if (delta > state.tol) {
+        changed += 1;
+        if (d) {
+          d[i] = 217; d[i + 1] = 27; d[i + 2] = 66; d[i + 3] = 255;
+        }
+        const px = i / 4;
+        const x = px % W;
+        const y = Math.floor(px / W);
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      } else if (d) {
+        const g = Math.round(a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11);
+        d[i] = g; d[i + 1] = g; d[i + 2] = g; d[i + 3] = ghostAlpha;
+      }
+    }
+    if (drawVisible) cDiff.putImageData(out, 0, 0);
+    return { changed, total: W * H, pct: (changed / (W * H)) * 100, box: changed ? { minX, minY, maxX, maxY } : null };
+  }
+
+  let simToken = 0;
+  async function renderSim() {
+    const myTok = ++simToken;
+    UX.$('#out-tol').textContent = fmtInt(state.tol);
+    UX.$('#out-ratio').textContent = fmtDec(state.maxRatio, 1) + '%';
+    UX.$('#out-ghost').textContent = fmtInt(state.ghostPct) + '%';
+    UX.$('#out-shift').textContent = fmtInt(state.shiftPx) + ' px';
+
+    const pill = UX.$('#s-freeze-pill');
+    pill.classList.toggle('live', !state.freeze);
+    UX.$('#s-freeze-lbl').textContent = state.freeze
+      ? UX.t('Motion frozen', 'Đã đóng băng chuyển động')
+      : UX.t('Motion active (capture jitter)', 'Chuyển động đang chạy (dễ nhiễu)');
+
+    const btnFr = UX.$('#btn-sim-freeze');
+    btnFr.setAttribute('aria-pressed', String(state.freeze));
+    btnFr.innerHTML = state.freeze
+      ? '<span data-en>Freeze motion: On</span><span data-vi>Đóng băng chuyển động: Bật</span>'
+      : '<span data-en>Freeze motion: Off</span><span data-vi>Đóng băng chuyển động: Tắt</span>';
+
+    const cases = buildCases();
+    for (let i = 0; i < cases.length; i += 1) {
+      const res = await computeCase(cases[i], i === state.caseIdx);
+      if (myTok !== simToken) return;
+      const failed = res.pct > state.maxRatio;
+      const lbl = failed ? UX.t('Fail', 'Lệch') : UX.t('Pass', 'Đạt');
+      UX.$('#mstat-' + i).textContent = lbl + ' · ' + fmtDec(res.pct, 2) + '%';
+      if (i === state.caseIdx) {
+        const v = UX.$('#s-verdict');
+        v.className = 'badge' + (failed ? ' fail' : '');
+        v.textContent = failed
+          ? UX.t('Fail · above ' + fmtDec(state.maxRatio, 1) + '%', 'Lệch · vượt ngưỡng ' + fmtDec(state.maxRatio, 1) + '%')
+          : UX.t('Pass · within ' + fmtDec(state.maxRatio, 1) + '%', 'Đạt · trong ngưỡng ' + fmtDec(state.maxRatio, 1) + '%');
+        UX.$('#s-pixels').textContent = fmtInt(res.changed) + ' / ' + fmtInt(res.total) + ' px (' + fmtDec(res.pct, 2) + '%)';
+        UX.$('#s-box').textContent = res.box
+          ? UX.t('Diff box: x ' + res.box.minX + '–' + res.box.maxX + ', y ' + res.box.minY + '–' + res.box.maxY,
+                 'Vùng lệch: x ' + res.box.minX + '–' + res.box.maxX + ', y ' + res.box.minY + '–' + res.box.maxY)
+          : UX.t('No differing pixels', 'Không có điểm ảnh lệch');
+      }
+    }
+
+    const ghostAlpha = Math.round((state.ghostPct / 100) * 255);
+    UX.$('#live-code').textContent =
+      'const channelTolerance = ' + state.tol + ';\n' +
+      'const maxDiffPercent = ' + state.maxRatio.toFixed(1) + ';\n' +
+      'const unchangedAlpha = ' + ghostAlpha + '; /* ' + state.ghostPct + '% */\n' +
+      'document.documentElement.dataset.freeze = \'' + (state.freeze ? 'on' : 'off') + '\';';
+
+    const diffs = [];
+    if (state.tol !== MODEL.tol) {
+      const d = state.tol - MODEL.tol;
+      diffs.push(UX.t(
+        'Channel tolerance: ' + (d > 0 ? '+' : '') + d + ' from model (' + MODEL.tol + ').',
+        'Ngưỡng kênh màu: lệch ' + (d > 0 ? '+' : '') + fmtInt(d) + ' so với mẫu (' + MODEL.tol + ').'
+      ));
+    }
+    if (Math.abs(state.maxRatio - MODEL.maxRatio) > 0.001) {
+      const d = state.maxRatio - MODEL.maxRatio;
+      diffs.push(UX.t(
+        'Max diff ratio: ' + (d > 0 ? '+' : '') + fmtDec(d, 1) + '% from model (' + fmtDec(MODEL.maxRatio, 1) + '%).',
+        'Ngưỡng tỉ lệ lệch: lệch ' + (d > 0 ? '+' : '') + fmtDec(d, 1) + '% so với mẫu (' + fmtDec(MODEL.maxRatio, 1) + '%).'
+      ));
+    }
+    if (state.ghostPct !== MODEL.ghostPct) {
+      const d = state.ghostPct - MODEL.ghostPct;
+      diffs.push(UX.t(
+        'Unchanged opacity: ' + (d > 0 ? '+' : '') + d + '% from model (' + MODEL.ghostPct + '%).',
+        'Độ đậm nền giữ nguyên: lệch ' + (d > 0 ? '+' : '') + fmtInt(d) + '% so với mẫu (' + MODEL.ghostPct + '%).'
+      ));
+    }
+    if (state.shiftPx !== MODEL.shiftPx) {
+      const d = state.shiftPx - MODEL.shiftPx;
+      diffs.push(UX.t(
+        'Button shift: ' + (d > 0 ? '+' : '') + d + ' px from model (' + MODEL.shiftPx + ' px).',
+        'Độ dịch nút: lệch ' + (d > 0 ? '+' : '') + fmtInt(d) + ' px so với mẫu (' + MODEL.shiftPx + ' px).'
+      ));
+    }
+    if (state.freeze !== MODEL.freeze) {
+      diffs.push(UX.t(
+        'Motion freeze is off (model keeps it on before capture).',
+        'Đóng băng chuyển động đang tắt (bản mẫu bật sẵn trước khi chụp).'
+      ));
+    }
+    UX.$('#diff-from-model').innerHTML = diffs.length
+      ? diffs.map((t) => '<li>' + t + '</li>').join('')
+      : '<li>' + UX.t('All values match the model.', 'Mọi thông số đang khớp đúng bản mẫu.') + '</li>';
+  }
+
+  UX.$$('#sim-cases button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.caseIdx = Number(btn.dataset.idx);
+      UX.$$('#sim-cases button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderSim();
+    });
+  });
+
+  UX.$('#in-tol').addEventListener('input', (e) => { state.tol = Number(e.target.value); renderSim(); });
+  UX.$('#in-ratio').addEventListener('input', (e) => { state.maxRatio = Number(e.target.value); renderSim(); });
+  UX.$('#in-ghost').addEventListener('input', (e) => { state.ghostPct = Number(e.target.value); renderSim(); });
+  UX.$('#in-shift').addEventListener('input', (e) => { state.shiftPx = Number(e.target.value); renderSim(); });
+  UX.$('#btn-sim-freeze').addEventListener('click', () => { state.freeze = !state.freeze; renderSim(); });
+  UX.$('#btn-reset-sim').addEventListener('click', () => {
+    state = Object.assign({ caseIdx: state.caseIdx }, MODEL);
+    UX.$('#in-tol').value = MODEL.tol;
+    UX.$('#in-ratio').value = MODEL.maxRatio;
+    UX.$('#in-ghost').value = MODEL.ghostPct;
+    UX.$('#in-shift').value = MODEL.shiftPx;
+    renderSim();
+  });
+
+  UX.$('#btn-copy-code').addEventListener('click', async () => {
+    const txt = UX.$('#live-code').textContent;
+    try { await navigator.clipboard.writeText(txt); } catch {}
+    const btn = UX.$('#btn-copy-code');
+    btn.innerHTML = '<span data-en>Copied</span><span data-vi>Đã chép</span>';
+    setTimeout(() => {
+      btn.innerHTML = '<span data-en>Copy active code</span><span data-vi>Chép đoạn mã</span>';
+    }, 1200);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !state.freeze) {
+      state.freeze = true;
+      renderSim();
+    }
+  });
+
+  /* SECTION 2: FAULT FINDER */
+  const FAULTS = {
+    1: {
+      en: ['Motion left running during capture', 'An animating indicator changes frame by frame, creating flaky screenshots, and its tight 2px padding crowds the text.', 'Freeze animations to 0.001ms before capture and give the badge 6px by 12px padding.'],
+      vi: ['Chưa đóng băng chuyển động khi chụp', 'Dấu chấm nhấp nháy đổi theo từng khung hình làm ảnh chụp lệch ngẫu nhiên, lại thêm đệm 2px làm chữ sát viền.', 'Đóng băng hoạt hình về 0.001ms trước khi chụp và tăng đệm nhãn lên 6px 12px.']
+    },
+    2: {
+      en: ['Only one desktop light case', 'Checking only 1280px light mode hides both mobile and dark-mode regressions, while the heavy shadow adds clutter.', 'Run all four cases (390px and 1280px in light and dark) with flat crisp cards.'],
+      vi: ['Chỉ kiểm một cỡ máy tính nền sáng', 'Bỏ qua cỡ 390px và nền tối nên lọt sạch hai lỗi thật, còn bóng đổ dày 30px làm thẻ nặng nề.', 'Chạy đủ bốn trường hợp (390px và 1280px, nền sáng và tối) trên lưới thẻ phẳng gọn.']
+    },
+    3: {
+      en: ['Distorted aspect ratio on current snapshot', 'Forcing the middle canvas to a shorter height squashes the screen, making visual inspection misleading.', 'Keep all three canvases locked to the same 16:10 aspect ratio and 320 by 200 buffer.'] ,
+      vi: ['Khung ảnh mới bị ép dẹt sai tỉ lệ', 'Ép chiều cao ô giữa thấp hơn hai ô kia làm giao diện bị bóp méo, mắt không so được.', 'Giữ cả ba khung Canvas cùng tỉ lệ 16/10 và cùng cỡ đệm 320 × 200.']
+    },
+    4: {
+      en: ['Zero tolerance and opaque neon diff map', 'With tolerance set to 0, a tiny 5-unit sidebar tint lights up the whole pane, and opaque green hides the UI behind it.', 'Use a channel tolerance around 18 and dim unchanged pixels to 25% grayscale so crimson diffs stand out.'],
+      vi: ['Ngưỡng bằng 0 và nền bản đồ lệch chói mắt', 'Đặt ngưỡng 0 khiến nhiễu 5 đơn vị làm sáng rực cả thanh bên, còn nền xanh đặc che mất bố cục gốc.', 'Đặt ngưỡng kênh màu khoảng 18 và hạ phần giống nhau thành xám mờ 25% để vệt đỏ nổi rõ.']
+    },
+    5: {
+      en: ['Inner and outer corner radius are identical', 'Both the outer panel and inner canvases use a 22px radius, so the corner gap balloons unevenly.', 'Subtract padding from the outer radius (14px outer, 6px inner) so the corners run parallel.'],
+      vi: ['Bo góc trong bằng đúng bo góc ngoài', 'Cả vỏ khung lẫn ô Canvas đều bo 22px nên khe hở ở bốn góc phình to lệch nhịp.', 'Giảm bo góc trong nhỏ hơn vỏ ngoài (vỏ 14px, ô trong 6px) để mép cong song song.']
+    },
+    6: {
+      en: ['Low-contrast labels and cramped controls', 'Light gray text on a near-white strip fails contrast guidelines, and a 24px button is hard to tap.', 'Use dark readable labels (at least 4.5:1 contrast) and give every control a 44px minimum height.'],
+      vi: ['Chữ điều khiển nhạt và nút quá nhỏ', 'Chữ xám nhạt trên nền trắng không đạt tương phản AA, nút cao 24px rất khó bấm trên màn cảm ứng.', 'Dùng màu chữ đạt tương phản từ 4,5 lần trở lên và đặt chiều cao tối thiểu 44px cho nút.']
+    },
+    7: {
+      en: ['Color-only banner with no measurements', 'A loud yellow-on-red alert says nothing about how many pixels changed, the threshold, or where to look.', 'Report the pass/fail threshold, exact pixel count, percentage, and bounding box coordinates.'],
+      vi: ['Báo cáo chỉ có màu chọi mà không có số đo', 'Dải đỏ chữ vàng chỉ kêu lỗi mà không nói lệch bao nhiêu điểm ảnh, ngưỡng là mấy hay hỏng ở đâu.', 'In rõ trạng thái theo ngưỡng, số điểm ảnh, phần trăm lệch và toạ độ vùng lệch.']
+    }
+  };
+
+  const foundFaults = new Set();
+  function drawUglyCanvases() {
+    const u1 = UX.$('#u-base').getContext('2d', { willReadFrequently: true });
+    const u2 = UX.$('#u-curr').getContext('2d', { willReadFrequently: true });
+    const u3 = UX.$('#u-diff').getContext('2d');
+    Promise.all([
+      loadImg(toDataSvg(desktopScene(LD))),
+      loadImg(toDataSvg(desktopScene(Object.assign({}, LD, { sideBg: '#f5f4f0', dotX: 189 }))))
+    ]).then(([i1, i2]) => {
+      u1.drawImage(i1, 0, 0, W, H);
+      u2.drawImage(i2, 0, 0, W, H);
+      const a = u1.getImageData(0, 0, W, H).data;
+      const b = u2.getImageData(0, 0, W, H).data;
+      const out = u3.createImageData(W, H);
+      const d = out.data;
+      for (let i = 0; i < a.length; i += 4) {
+        if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) {
+          d[i] = 255; d[i + 1] = 230; d[i + 2] = 0; d[i + 3] = 255;
+        } else {
+          d[i] = 30; d[i + 1] = 175; d[i + 2] = 65; d[i + 3] = 255;
+        }
+      }
+      u3.putImageData(out, 0, 0);
+    });
+  }
+
+  function renderFaultLog() {
+    UX.$('#fault-count').textContent = foundFaults.size + ' / 7';
+    const items = [...foundFaults].sort((a, b) => a - b).map((id) => {
+      const f = UX.lang === 'vi' ? FAULTS[id].vi : FAULTS[id].en;
+      return '<li><strong>#' + id + ' · ' + f[0] + ':</strong> ' + f[1] + ' ' + f[2] + '</li>';
+    });
+    UX.$('#fault-log').innerHTML = items.join('');
+  }
+
+  UX.$$('[data-xau] [data-loi]').forEach((el) => {
+    const pick = (e) => {
+      e.stopPropagation();
+      const id = Number(el.dataset.loi);
+      foundFaults.add(id);
+      el.classList.remove('goi-y');
+      el.classList.add('da-tim');
+      renderFaultLog();
+    };
+    el.addEventListener('click', pick);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pick(e);
+      }
+    });
+  });
+
+  UX.$('#btn-hint-fault').addEventListener('click', () => {
+    UX.$$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i += 1) {
+      if (!foundFaults.has(i)) {
+        const target = UX.$('[data-xau] [data-loi="' + i + '"]');
+        if (target) {
+          target.classList.add('goi-y');
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        break;
+      }
+    }
+  });
+
+  UX.$('#btn-reset-fault').addEventListener('click', () => {
+    foundFaults.clear();
+    UX.$$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderFaultLog();
+  });
+
+  /* SECTION 3: SELF-GRADER (sandbox="allow-scripts", postMessage + timeout) */
+  const gradeFrame = UX.$('#grade-frame');
+  const codeIn = UX.$('#code-in');
+  let activeGradeToken = null;
+  let gradeTimer = null;
+
+  function buildProbe(token) {
+    return '<script>(function(){' +
+      'const TOKEN=' + JSON.stringify(token) + ';' +
+      'function wait(ms){return new Promise(r=>setTimeout(r,ms));}' +
+      'function countNonEmpty(cv){try{const d=cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>0)n++;return n;}catch(e){return -1;}}' +
+      'function inspectDiff(cv){try{const d=cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data;let hi=0,ghost=0;for(let i=0;i<d.length;i+=4){const a=d[i+3],r=d[i],g=d[i+1],b=d[i+2];const chroma=Math.max(Math.abs(r-g),Math.abs(r-b),Math.abs(g-b));if(a>=200&&chroma>40)hi++;else if(a>=20&&a<=160)ghost++;}return {hi,ghost};}catch(e){return {hi:-1,ghost:-1};}}' +
+      'async function measure(){' +
+      '  await wait(450);' +
+      '  const res={};' +
+      '  const cssText=Array.from(document.styleSheets).map(s=>{try{return Array.from(s.cssRules).map(r=>r.cssText).join("\\n");}catch{return "";}}).join("\\n");' +
+      '  const dot=document.querySelector(".pulse-dot");' +
+      '  const dur=dot?parseFloat(getComputedStyle(dot).animationDuration||"99"):99;' +
+      '  res.freezeOn=document.documentElement.dataset.freeze==="on";' +
+      '  res.animDur=isNaN(dur)?99:dur;' +
+      '  res.hasReduced=/prefers-reduced-motion/i.test(cssText);' +
+      '  res.hasDark=/prefers-color-scheme\\s*:\\s*dark/i.test(cssText);' +
+      '  const cBase=document.getElementById("cv-base"),cCurr=document.getElementById("cv-curr"),cDiff=document.getElementById("cv-diff");' +
+      '  res.basePx=cBase?countNonEmpty(cBase):0;' +
+      '  res.currPx=cCurr?countNonEmpty(cCurr):0;' +
+      '  res.baseRatio=cBase?Number((cBase.getBoundingClientRect().width/Math.max(1,cBase.getBoundingClientRect().height)).toFixed(2)):0;' +
+      '  res.currRatio=cCurr?Number((cCurr.getBoundingClientRect().width/Math.max(1,cCurr.getBoundingClientRect().height)).toFixed(2)):0;' +
+      '  const diffInfo=cDiff?inspectDiff(cDiff):{hi:0,ghost:0};' +
+      '  res.diffHi=diffInfo.hi; res.diffGhost=diffInfo.ghost;' +
+      '  const btns=Array.from(document.querySelectorAll(".case-btn"));' +
+      '  res.caseCount=btns.length;' +
+      '  const stats=btns.map(b=>b.querySelector(".case-stat"));' +
+      '  res.statsWithPct=stats.filter(s=>s&&/%/.test(s.textContent)).length;' +
+      '  res.passCases=stats.filter(s=>s&&s.dataset.state==="pass").length;' +
+      '  res.failCases=stats.filter(s=>s&&s.dataset.state==="fail").length;' +
+      '  const repV=document.getElementById("rep-verdict"),repP=document.getElementById("rep-pixels"),repB=document.getElementById("rep-box");' +
+      '  res.verdictInit=repV?repV.dataset.state||"":"";' +
+      '  res.hasPctText=Boolean(repP&&/%/.test(repP.textContent));' +
+      '  res.hasBoxCoords=Boolean(repB&&/x\\s*\\d+/.test(repB.textContent)&&/y\\s*\\d+/.test(repB.textContent));' +
+      '  const rInput=document.getElementById("range-ratio");' +
+      '  res.verdictHigh="";' +
+      '  if(rInput){const oldR=rInput.value;rInput.value="5";rInput.dispatchEvent(new Event("input",{bubbles:true}));await wait(160);res.verdictHigh=repV?repV.dataset.state||"":"";rInput.value=oldR;rInput.dispatchEvent(new Event("input",{bubbles:true}));await wait(160);}' +
+      '  const tInput=document.getElementById("range-tol");' +
+      '  res.tolZeroHi=0; res.tolDefHi=0;' +
+      '  if(tInput&&btns[2]){' +
+      '    const oldT=tInput.value;' +
+      '    btns[2].click(); await wait(160);' +
+      '    tInput.value="0"; tInput.dispatchEvent(new Event("input",{bubbles:true})); await wait(180);' +
+      '    res.tolZeroHi=cDiff?inspectDiff(cDiff).hi:0;' +
+      '    tInput.value="18"; tInput.dispatchEvent(new Event("input",{bubbles:true})); await wait(180);' +
+      '    res.tolDefHi=cDiff?inspectDiff(cDiff).hi:0;' +
+      '    tInput.value=oldT; btns[0].click(); await wait(180);' +
+      '  }' +
+      '  const allBtns=Array.from(document.querySelectorAll("button"));' +
+      '  res.minBtnH=allBtns.length?Math.round(Math.min.apply(null,allBtns.map(b=>b.getBoundingClientRect().height))):0;' +
+      '  res.overflow=document.documentElement.scrollWidth>window.innerWidth+1;' +
+      '  parent.postMessage({type:"ttg-10-5-grade",token:TOKEN,data:res},"*");' +
+      '}' +
+      'if(document.readyState==="complete")measure();else window.addEventListener("load",measure);' +
+      '})();<\/script>';
+  }
+
+  let lastGradeData = null;
+  function renderGradeResults(d) {
+    lastGradeData = d;
+    if (!d) return;
+    const checks = [
+      {
+        ok: d.freezeOn && d.animDur <= 0.01 && d.hasReduced,
+        en: ['Step 1 — Motion frozen before capture', 'Measured: freeze=' + (d.freezeOn ? 'on' : 'off') + ', animation-duration=' + d.animDur + 's, reduced-motion=' + (d.hasReduced ? 'yes' : 'no') + '. Required: freeze on, duration <= 0.01s, prefers-reduced-motion rule.', 'Add the html[data-freeze="on"] rule with 0.001ms duration and call setFreeze(true) on load.'],
+        vi: ['Bước 1 — Đóng băng chuyển động khi chụp', 'Đo được: freeze=' + (d.freezeOn ? 'on' : 'off') + ', animation-duration=' + d.animDur + 's, reduced-motion=' + (d.hasReduced ? 'có' : 'chưa') + '. Cần: freeze bật, thời lượng <= 0,01s, có @media (prefers-reduced-motion: reduce).', 'Thêm luật html[data-freeze="on"] đặt thời lượng 0.001ms và gọi setFreeze(true) lúc mở trang.']
+      },
+      {
+        ok: d.basePx > 5000 && d.currPx > 5000 && Math.abs(d.baseRatio - d.currRatio) < 0.15 && d.baseRatio >= 1.3 && d.baseRatio <= 2.0,
+        en: ['Step 2 — Both snapshots drawn on Canvas at matching ratio', 'Measured: baseline ' + fmtInt(d.basePx) + ' px, current ' + fmtInt(d.currPx) + ' px, ratios ' + d.baseRatio + ' vs ' + d.currRatio + '. Required: > 5,000 painted pixels each and matching ratio (1.3–2.0).', 'Draw both SVG images with drawImage(img, 0, 0, W, H) and keep identical aspect-ratio on both canvases.'],
+        vi: ['Bước 2 — Vẽ đủ hai ảnh chuẩn và mới cùng tỉ lệ', 'Đo được: ảnh chuẩn ' + fmtInt(d.basePx) + ' điểm ảnh, ảnh mới ' + fmtInt(d.currPx) + ' điểm ảnh, tỉ lệ ' + fmtDec(d.baseRatio, 2) + ' so với ' + fmtDec(d.currRatio, 2) + '. Cần: mỗi ảnh trên 5.000 điểm ảnh và khớp tỉ lệ (1,3–2,0).', 'Vẽ cả hai ảnh bằng drawImage(img, 0, 0, W, H) và giữ cùng aspect-ratio cho hai khung Canvas.']
+      },
+      {
+        ok: d.diffHi >= 500 && d.diffGhost >= 5000,
+        en: ['Step 3 — Diff map highlights changes over dimmed context', 'Measured: ' + fmtInt(d.diffHi) + ' highlighted pixels, ' + fmtInt(d.diffGhost) + ' dimmed background pixels. Required: >= 500 highlighted and >= 5,000 dimmed (alpha 20–160).', 'Paint differing pixels in a vivid color (alpha 255) and unchanged pixels in dimmed grayscale (alpha 20–160), then call putImageData.'],
+        vi: ['Bước 3 — Bản đồ lệch tô nổi điểm khác trên nền mờ', 'Đo được: ' + fmtInt(d.diffHi) + ' điểm ảnh tô nổi, ' + fmtInt(d.diffGhost) + ' điểm nền mờ. Cần: ít nhất 500 điểm tô nổi và 5.000 điểm nền mờ (alpha 20–160).', 'Tô điểm lệch bằng màu đậm (alpha 255), hạ phần giống nhau thành xám mờ (alpha 20–160) rồi gọi putImageData.']
+      },
+      {
+        ok: d.tolZeroHi > d.tolDefHi + 500,
+        en: ['Step 3 — Channel tolerance filters subtle shading noise', 'Measured on desktop light: tol=0 gave ' + fmtInt(d.tolZeroHi) + ' diff px vs tol=18 gave ' + fmtInt(d.tolDefHi) + ' diff px. Required: tol=0 catches > 500 more pixels than tol=18.', 'Compare max channel distance delta against tol (delta > tol) and re-run on #range-tol input.'],
+        vi: ['Bước 3 — Ngưỡng kênh màu lọc được nhiễu nhỏ', 'Đo ở ca 1280px sáng: ngưỡng 0 ra ' + fmtInt(d.tolZeroHi) + ' điểm lệch, ngưỡng 18 ra ' + fmtInt(d.tolDefHi) + ' điểm. Cần: ngưỡng 0 bắt nhiều hơn ngưỡng 18 ít nhất 500 điểm.', 'So độ lệch kênh lớn nhất với ngưỡng (delta > tol) và gắn sự kiện input cho thanh #range-tol.']
+      },
+      {
+        ok: d.verdictInit === 'fail' && d.verdictHigh === 'pass' && d.hasPctText && d.hasBoxCoords,
+        en: ['Step 4 — Ratio threshold and diff report with coordinates', 'Measured: initial verdict=' + (d.verdictInit || 'none') + ', at 5% verdict=' + (d.verdictHigh || 'none') + ', pct=' + (d.hasPctText ? 'yes' : 'no') + ', box=' + (d.hasBoxCoords ? 'yes' : 'no') + '. Required: fail at default, pass at 5%, percentage and x/y box.', 'Compute pct = (changed / total) * 100, set #rep-verdict data-state from pct > maxRatio, and write #rep-pixels and #rep-box.'],
+        vi: ['Bước 4 — Ngưỡng tỉ lệ và báo cáo đủ số đo, toạ độ', 'Đo được: trạng thái đầu ' + (d.verdictInit || 'trống') + ', ở 5% thành ' + (d.verdictHigh || 'trống') + ', phần trăm ' + (d.hasPctText ? 'có' : 'thiếu') + ', toạ độ ' + (d.hasBoxCoords ? 'có' : 'thiếu') + '. Cần: lệch lúc đầu, đạt ở 5%, có % và vùng x/y.', 'Tính pct = (changed / total) * 100, gán data-state cho #rep-verdict theo pct > maxRatio, in đủ #rep-pixels và #rep-box.']
+      },
+      {
+        ok: d.caseCount >= 4 && d.statsWithPct >= 4 && d.passCases >= 1 && d.failCases >= 1,
+        en: ['Step 5 — Full 2x2 matrix (two sizes, two themes)', 'Measured: ' + d.caseCount + ' cases, ' + d.statsWithPct + ' with %, ' + d.passCases + ' pass, ' + d.failCases + ' fail. Required: >= 4 cases all computed with at least 1 pass and 1 fail.', 'Loop through all four CASES in runMatrix() and update every .case-btn .case-stat with data-state and percentage.'],
+        vi: ['Bước 5 — Chạy đủ ma trận bốn trường hợp (hai cỡ × hai nền)', 'Đo được: ' + d.caseCount + ' trường hợp, ' + d.statsWithPct + ' ô có %, ' + d.passCases + ' đạt, ' + d.failCases + ' lệch. Cần: đủ 4 ô có %, ít nhất 1 đạt và 1 lệch.', 'Duyệt đủ bốn phần tử CASES trong runMatrix() và điền data-state cùng phần trăm vào từng .case-stat.']
+      },
+      {
+        ok: d.minBtnH >= 42 && !d.overflow && d.hasDark,
+        en: ['Usability — 44px targets, no overflow, dark mode', 'Measured: smallest button ' + d.minBtnH + 'px, horizontal overflow=' + (d.overflow ? 'yes' : 'no') + ', dark theme=' + (d.hasDark ? 'yes' : 'no') + '. Required: >= 42px buttons, no overflow, prefers-color-scheme: dark.', 'Keep min-height: 44px on buttons, avoid fixed wide widths, and include @media (prefers-color-scheme: dark).'],
+        vi: ['Khả năng dùng — nút đủ 44px, không tràn ngang, có nền tối', 'Đo được: nút thấp nhất ' + d.minBtnH + 'px, tràn ngang ' + (d.overflow ? 'có' : 'không') + ', nền tối ' + (d.hasDark ? 'có' : 'chưa') + '. Cần: nút >= 42px, không tràn, có prefers-color-scheme: dark.', 'Giữ min-height: 44px cho nút bấm, không tràn ngang và giữ khối @media (prefers-color-scheme: dark).']
+      }
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    const sum = UX.$('#grade-summary');
+    sum.className = 'ket' + (passed === checks.length ? '' : ' hong');
+    sum.textContent = UX.t(
+      'Score: ' + passed + ' / ' + checks.length + (passed === checks.length ? ' — All criteria passed.' : ' — Check the failed items below.'),
+      'Kết quả: ' + passed + ' / ' + checks.length + (passed === checks.length ? ' — Đạt đủ mọi tiêu chí.' : ' — Xem các mục chưa đạt ở bên dưới.')
+    );
+
+    UX.$('#criteria-list').innerHTML = checks.map((c) => {
+      const t = UX.lang === 'vi' ? c.vi : c.en;
+      const prefix = c.ok ? UX.t('Pass · ', 'Đạt · ') : UX.t('Needs fix · ', 'Chưa đạt · ');
+      return '<li class="' + (c.ok ? '' : 'truot') + '"><strong>' + prefix + t[0] + '</strong><br>' + t[1] + (c.ok ? '' : '<br>' + t[2]) + '</li>';
+    }).join('');
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== gradeFrame.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg-10-5-grade' || e.data.token !== activeGradeToken) return;
+    clearTimeout(gradeTimer);
+    renderGradeResults(e.data.data);
+  });
+
+  function runGrader() {
+    const raw = codeIn.value.trim();
+    if (!raw) {
+      const sum = UX.$('#grade-summary');
+      sum.className = 'ket hong';
+      sum.textContent = UX.t('Paste your HTML file first.', 'Hãy dán tệp HTML của bạn trước.');
+      return;
+    }
+    clearTimeout(gradeTimer);
+    const token = 'g-' + Math.random().toString(36).slice(2) + '-' + Date.now();
+    activeGradeToken = token;
+    const probe = buildProbe(token);
+    const injected = /<\/body>/i.test(raw)
+      ? raw.replace(/<\/body>/i, probe + '</body>')
+      : raw + probe;
+
+    const sum = UX.$('#grade-summary');
+    sum.className = 'ket luu-y';
+    sum.textContent = UX.t('Running in sandbox (3.5s limit)...', 'Đang chạy trong khung cách ly (giới hạn 3,5 giây)...');
+    UX.$('#criteria-list').innerHTML = '';
+
+    gradeFrame.srcdoc = injected;
+    gradeTimer = setTimeout(() => {
+      activeGradeToken = null;
+      gradeFrame.srcdoc = '';
+      sum.className = 'ket hong';
+      sum.textContent = UX.t(
+        'Timed out after 3.5 seconds — check for an infinite loop or a JavaScript syntax error.',
+        'Hết 3,5 giây mà chưa có phản hồi — hãy kiểm xem mã có vòng lặp vô hạn hoặc lỗi cú pháp JavaScript không.'
+      );
+    }, 3500);
+  }
+
+  async function loadSampleIntoBox(file) {
+    try {
+      const resp = await fetch('ttg-10-5-kiem-anh-chup/' + file);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      codeIn.value = await resp.text();
+      runGrader();
+    } catch {
+      const sum = UX.$('#grade-summary');
+      sum.className = 'ket luu-y';
+      sum.textContent = UX.t(
+        'Browser blocked local file fetch. Open ttg-10-5-kiem-anh-chup/' + file + ', copy its source, and paste it here.',
+        'Trình duyệt chặn đọc tệp trực tiếp từ ổ đĩa. Hãy mở ttg-10-5-kiem-anh-chup/' + file + ', chép mã rồi dán vào ô trên.'
+      );
+    }
+  }
+
+  UX.$('#btn-grade').addEventListener('click', runGrader);
+  UX.$('#btn-paste-sol').addEventListener('click', () => loadSampleIntoBox('loi-giai.html'));
+  UX.$('#btn-paste-ugly').addEventListener('click', () => loadSampleIntoBox('xau.html'));
+
+  UX.$('#in-overlay').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    UX.$('#out-overlay').textContent = fmtInt(v) + '%';
+    gradeFrame.style.opacity = String(v / 100);
+  });
+  gradeFrame.style.opacity = '0.65';
+
+  UX.khiDoiTieng(() => {
+    renderSim();
+    renderFaultLog();
+    if (lastGradeData) renderGradeResults(lastGradeData);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderSim();
+    drawUglyCanvases();
+  });
+})();
+</script>
+</body>
+</html>

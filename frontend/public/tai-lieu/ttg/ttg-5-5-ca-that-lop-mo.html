@@ -2,57 +2,46 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5.5: Case LOPMO2512 Blurred header simulator</title>
-<meta name="tieu-de-en" content="5.5: Case LOPMO2512 Blurred header &amp; scroll stutter lab">
-<meta name="tieu-de-vi" content="5.5: Ca LOPMO2512 Mô phỏng thanh menu mờ và cuộn giật">
+<title>5.5: Thanh menu mờ và cuộn giật</title>
+<meta name="tieu-de-en" content="5.5: Case LOPMO2512 Blurred header simulator, bug hunt, and grader">
+<meta name="tieu-de-vi" content="5.5: Ca LOPMO2512 Kéo thử thanh menu mờ, tìm 7 lỗi và tự chấm">
 <link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
 <style>
-  .mo-dau{margin-bottom:var(--s4)}
+  .mo-dau{margin-bottom:var(--s3)}
+  .ghi-chu-mp{font-size:var(--c1);color:var(--phu);margin:0 0 var(--s4);max-width:74ch}
+  .muc-nhanh{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+  .muc-nhanh a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);text-decoration:none;font-size:var(--c1);font-weight:550}
+  .muc-nhanh a:hover{border-color:var(--nhan);color:var(--nhan)}
+
   .hang-nhanh{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
   .hang-nhanh .day-phai{margin-left:auto}
   .sim-luoi{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
   @media (max-width:860px){.sim-luoi{grid-template-columns:1fr}.hang-nhanh .day-phai{margin-left:0}}
 
-  /* Mini browser viewport */
-  .man-hinh{position:relative;height:360px;overflow-y:auto;border:1px solid var(--ke);border-radius:var(--bo);background:#f7f6f2;color:#1d2320;--phu:#59625d;overscroll-behavior:contain}
-  .man-hinh.toi{background:#14181a;color:#e9ecea;--phu:#a5afa9}
-  .man-hinh .phu{color:#59625d;margin:var(--s1) 0 0;font-size:var(--c1)}
-  .man-hinh.toi .phu{color:#a5afa9}
-  .thanh-tren{position:sticky;top:0;z-index:4;height:56px;padding:0 var(--s3);display:flex;align-items:center;justify-content:space-between;gap:var(--s2);font-size:var(--c1);font-weight:600;white-space:nowrap}
+  /* Mini scrollable viewport */
+  .man-hinh{position:relative;height:360px;overflow-y:auto;border:1px solid var(--ke);border-radius:var(--bo);background:#f7f6f2;color:#1d2320;overscroll-behavior:contain}
+  .man-hinh.toi{background:#14181a;color:#e9ecea}
+  .thanh-tren{position:sticky;top:0;z-index:4;height:64px;padding:0 var(--s4);display:flex;align-items:center;justify-content:space-between;gap:var(--s2);font-size:var(--c1);font-weight:650;white-space:nowrap}
   .thanh-tren .muc-menu{display:flex;gap:var(--s3);font-weight:500}
   @media (max-width:420px){.thanh-tren .muc-menu{gap:var(--s2)}}
-  .lop-tuyet{position:sticky;top:56px;height:0;overflow:visible;z-index:3;pointer-events:none}
-  .lop-tuyet canvas{display:block;width:100%;height:304px}
+  .lop-tuyet{position:sticky;top:64px;height:0;overflow:visible;z-index:3;pointer-events:none}
+  .lop-tuyet canvas{display:block;width:100%;height:296px}
   .noi-dung{padding:var(--s4);display:grid;gap:var(--s3)}
   .bieu-ngu-toi{background:#0f172a;color:#f8fafc;padding:var(--s5) var(--s4);border-radius:8px}
   .bieu-ngu-toi p{margin:var(--s1) 0 0;color:#cbd5e1;font-size:var(--c1)}
   .the-trang{background:#ffffff;color:#1d2320;border:1px solid #dcdcd3;padding:var(--s4);border-radius:8px}
   .the-trang p{margin:var(--s1) 0 0;color:#475569;font-size:var(--c1)}
-  .the-thuong{padding:var(--s4) 0;border-bottom:1px solid #dcdcd3}
+  .the-thuong{padding:var(--s3) 0;border-bottom:1px solid #dcdcd3}
   .man-hinh.toi .the-thuong{border-bottom-color:#333c3f}
   .the-thuong p{margin:var(--s1) 0 0;font-size:var(--c1);opacity:.82}
-
-  .khu-lang{padding:var(--s3) 0}
-  .o-lang{display:grid;grid-template-columns:repeat(auto-fill,minmax(12px,1fr));gap:2px;margin-top:var(--s2)}
-  .nha-px{height:10px;border-radius:2px;background:#0f6e56;opacity:.75}
-  .nha-px.sang{background:#8a5a00;opacity:1}
-  @keyframes nhap-nhay{0%,100%{opacity:1}50%{opacity:.35}}
-  .o-lang.dang-chay .nha-px.sang{animation:nhap-nhay .55s linear infinite}
-  .o-lang.tam-dung .nha-px.sang{animation-play-state:paused}
-  body:has(#khu-lang[data-dem="1"]) .nha-px.sang{background:#a33b1f}
-  #khu-lang.ban-dem .nha-px.sang{background:#8a5a00}
-  .ghi-chu-mp{font-size:var(--c1);color:var(--phu);margin:0 0 var(--s4);max-width:none}
-
   .thanh-robot{position:sticky;bottom:8px;z-index:3;height:0;overflow:visible;pointer-events:none;display:flex;justify-content:flex-end;padding-right:var(--s3)}
   .robot-box{transform:translateY(-30px);height:26px;padding:0 10px;border-radius:6px;background:#0f6e56;color:#ffffff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
   .robot-mat{width:6px;height:6px;border-radius:2px;background:#ffffff}
 
-  /* Frame chart below viewport */
   .bieu-do-khung{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--ke)}
   .bieu-do-dau{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--c1);color:var(--phu);margin-bottom:var(--s2)}
-  #bieu-do{display:block;width:100%;height:112px;border-radius:6px;background:var(--ma)}
+  #bieu-do{display:block;width:100%;height:108px;border-radius:6px;background:var(--ma)}
 
-  /* Right column: telemetry + flat controls separated by rules */
   .chi-so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--ke)}
   .o-so{display:grid;gap:2px;align-content:start}
   .o-so .nhan{font-size:var(--c1);color:var(--phu)}
@@ -65,25 +54,63 @@
   .nhom-dk{display:grid;gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--ke)}
   .nhom-dk:last-of-type{border-bottom:0;padding-bottom:var(--s3)}
   .nhom-dk h3{margin:0;font-size:var(--c2);font-weight:650}
-  .hang-truong{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);align-items:start}
-  @media (max-width:520px){.hang-truong{grid-template-columns:1fr}.chi-so{grid-template-columns:1fr}}
-  .truong{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+  .luoi-keo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);align-items:start}
+  @media (max-width:520px){.luoi-keo,.chi-so{grid-template-columns:1fr}}
+  .truong{display:grid;gap:4px;font-size:var(--c1);color:var(--phu)}
+  .truong-dau{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
+  .truong-dau .so{color:var(--chu)}
   .truong select{width:100%}
-  .hang-cong-tac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);align-items:stretch}
-  @media (max-width:520px){.hang-cong-tac{grid-template-columns:1fr}}
-  .hang-cong-tac button{font-size:var(--c1);padding:var(--s2) var(--s3);text-align:left;line-height:1.3}
+  .hang-cong-tac{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .hang-cong-tac button{font-size:var(--c1);padding:var(--s2) var(--s3)}
 
-  /* Quiz section */
-  .cau-hoi{border:0;margin:0;padding:var(--s4) 0;border-top:1px solid var(--ke);display:grid;gap:var(--s2)}
-  .cau-hoi:first-of-type{border-top:0;padding-top:0}
-  .cau-hoi legend{font-weight:620;padding:0;margin-bottom:var(--s2);float:left;width:100%}
-  .chon{display:flex;align-items:center;gap:var(--s3);min-height:44px;padding:var(--s2) var(--s3);border-radius:8px;cursor:pointer;font-size:var(--c1)}
-  .chon:hover{background:var(--ma)}
-  .chon input{width:18px;height:18px;accent-color:var(--nhan);flex:0 0 auto;margin:0}
-  .gop-y{font-size:var(--c1);margin:var(--s1) 0 0;color:var(--phu)}
-  .gop-y.dung{color:var(--nhan);font-weight:600}
-  .gop-y.sai{color:var(--canh);font-weight:600}
-  .hang-cham{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+  .ma-hop{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ke)}
+  .ma-dau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+  .lech-ds{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3);font-size:13px}
+  .the-lech{padding:4px 10px;border-radius:999px;background:var(--vang-nen);color:var(--vang);font-weight:600}
+  .the-lech.khop{background:var(--nhan-nen);color:var(--nhan)}
+
+  /* Section 2: Bug hunt ([data-xau]) */
+  .xau-dau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
+  .xau-khung{border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:#f7f6f2;color:#1d2320;margin-bottom:var(--s4)}
+  .xau-khung [data-loi]{cursor:pointer;position:relative}
+  .xau-khung [data-loi]:hover{outline:2px dashed #0f6e56;outline-offset:-2px}
+  .xau-khung [data-loi].da-tim{outline:3px solid #0f6e56;outline-offset:-3px}
+  .xau-khung [data-loi].goi-y{outline:3px solid #a33b1f;outline-offset:-2px}
+  .xau-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(247,246,242,0.52);backdrop-filter:blur(20px);border-bottom:1px solid #dcdcd3;font-size:14px;font-weight:650}
+  .xau-sub{background:rgba(20,24,26,0.48);color:#e9ecea;font-size:13px;padding:8px 16px;text-align:center}
+  .xau-hero{background:#0f172a;color:#f8fafc;padding:20px 16px}
+  .xau-kicker{display:inline-block;font-size:13px;color:#86efac;font-weight:600;margin-left:14px;padding:2px 6px;border:1px dashed #334155;border-radius:4px}
+  .xau-hero h4{margin:8px 0 4px;font-size:20px}
+  .xau-hero p{margin:0;color:#cbd5e1;font-size:14px}
+  .xau-than{padding:16px;display:grid;gap:12px}
+  .xau-cong-cu{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;background:#ffffff;border:1px solid #dcdcd3;border-radius:8px;font-size:13px}
+  .xau-dem{padding:6px 10px;border-radius:6px;background:#eeede6;color:#1d2320;font-variant-numeric:tabular-nums}
+  .xau-nhay{padding:6px 10px;border-radius:999px;background:#fbe9e2;color:#a33b1f;font-weight:600}
+  .xau-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:600px){.xau-luoi{grid-template-columns:1fr}}
+  .xau-the{padding:14px 16px;border-radius:10px;background:#ffffff;border:1px solid #dcdcd3;box-shadow:0 16px 32px rgba(15,23,42,0.22);font-size:14px}
+  .xau-the.toi{background:#0f172a;color:#f8fafc;border-color:#1e293b;box-shadow:none}
+  .xau-lang{padding:12px 14px;border-radius:10px;background:#ffffff;border:1px solid #dcdcd3;font-size:13px}
+  .xau-o-nho{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:8px}
+  .xau-o-nho span{height:8px;border-radius:2px;background:#94a3b8}
+  .loi-chi-tiet{display:grid;gap:var(--s2)}
+  .loi-muc{padding:var(--s3) var(--s4);border-radius:8px;background:var(--ma);font-size:var(--c1)}
+
+  /* Section 3: Self-grader + Overlay */
+  .nhap-ma{width:100%;min-height:200px;font-family:var(--mono);font-size:13px;line-height:1.5;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--ma);color:var(--chu);resize:vertical;margin-bottom:var(--s3)}
+  .hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s4)}
+  .ket-cham{display:grid;gap:var(--s2);margin-bottom:var(--s4)}
+  .tieu-chi{display:grid;gap:4px;padding:var(--s3) var(--s4);border-radius:8px;background:var(--ma);font-size:var(--c1)}
+  .tieu-chi.dat{background:var(--nhan-nen)}
+  .tieu-chi.truot{background:var(--canh-nen)}
+  .tieu-chi strong{color:var(--chu)}
+  .khung-an{position:absolute;width:1040px;height:680px;left:-9999px;top:0;border:0;pointer-events:none}
+
+  .chong-khung{position:relative;height:460px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--mat)}
+  .chong-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #ov-user{pointer-events:none}
+  .thanh-chong{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-bottom:var(--s3);font-size:var(--c1)}
+  .thanh-chong input[type=range]{max-width:260px}
 </style>
 </head>
 <body><main>
@@ -96,27 +123,47 @@
 </div>
 
 <h1>
-  <span data-en>Case LOPMO2512: Blurred header &amp; scroll stutter lab</span>
-  <span data-vi>Ca LOPMO2512: Mô phỏng thanh menu mờ và cuộn giật</span>
+  <span data-en>Case LOPMO2512: Blurred header lab</span>
+  <span data-vi>Ca LOPMO2512: Phòng thử thanh menu mờ</span>
 </h1>
 <p class="phu mo-dau">
-  <span data-en>Hide one suspect at a time, switch machine profiles, and run a simulated 2s scroll pass to compare which change removes the stutter and keeps WCAG AA contrast.</span>
-  <span data-vi>Giấu từng nghi phạm một, đổi loại máy và chạy thử lượt cuộn mô phỏng 2 giây để so xem thay đổi nào hết giật mà vẫn đạt tương phản WCAG AA.</span>
+  <span data-en>Tune header blur and opacity live, spot all 7 smoothness bugs, and grade your own HTML file in a sandboxed runner.</span>
+  <span data-vi>Kéo thử độ mờ và độ đục ngay tại chỗ, tìm đủ 7 lỗi độ mượt và tự chấm tệp HTML bạn gõ trong khung chạy riêng.</span>
 </p>
 <p class="ghi-chu-mp">
-  <span data-en>Simulation note: frame delays are created by a busy-loop matching your chosen profile (modeled on Case LOPMO2512 numbers), not benchmarking your own device or browser blur. WCAG contrast math, the 600-element DOM mount, <code>body:has(...)</code> toggling, and tile animation pause run live.</span>
-  <span data-vi>Mô phỏng: độ trễ khung hình được tạo bằng vòng lặp theo cấu hình bạn chọn (dựa trên số đo ca LOPMO2512), không phải đo máy bạn hay đo lớp mờ của trình duyệt. Phép tính tương phản WCAG, chèn 600 phần tử DOM, bật/tắt <code>body:has(...)</code> và tạm dừng hoạt hình chạy thật trên trang.</span>
+  <span data-en>Note: the 2s scroll test simulates software-renderer frame delays based on Case LOPMO2512 numbers rather than benchmarking your own GPU. Contrast math, live CSS preview, and the sandboxed self-grader run live.</span>
+  <span data-vi>Lưu ý: nút chạy cuộn 2 giây mô phỏng độ trễ khung hình theo số đo ca LOPMO2512, không đo phần cứng máy bạn. Phép tính tương phản WCAG, CSS xem trước và máy tự chấm chạy thật trên trang.</span>
 </p>
 
-<section class="san" aria-label="Scroll smoothness simulator">
+<nav class="muc-nhanh" aria-label="Jump to section">
+  <a href="#keo-thu"><span data-en>1. Tune &amp; measure</span><span data-vi>1. Kéo thử</span></a>
+  <a href="#tim-loi"><span data-en>2. Spot 7 bugs</span><span data-vi>2. Tìm 7 lỗi</span></a>
+  <a href="#tu-cham"><span data-en>3. Grade your code</span><span data-vi>3. Tự chấm</span></a>
+</nav>
+
+<!-- PART 1: KEO THU -->
+<section class="san" id="keo-thu" aria-labelledby="td-keo">
+  <h2 id="td-keo">
+    <span data-en>1. Tune the sticky header</span>
+    <span data-vi>1. Kéo thử thanh đầu trang</span>
+  </h2>
+
   <div class="hang-nhanh">
-    <button id="btn-hong" type="button">
-      <span data-en>Load broken state (LOPMO2512)</span>
-      <span data-vi>Nạp trạng thái hỏng (LOPMO2512)</span>
+    <button id="btn-ve-mau" type="button">
+      <span data-en>Reset to model (Top-only blur)</span>
+      <span data-vi>Về mẫu (Mờ đầu trang)</span>
     </button>
-    <button id="btn-sua" type="button">
-      <span data-en>Load fixed state (Tier 1 solid)</span>
-      <span data-vi>Nạp trạng thái đã sửa (Nấc 1 đặc)</span>
+    <button id="btn-dac" type="button">
+      <span data-en>Solid + 1px border</span>
+      <span data-vi>Nền đặc + viền 1px</span>
+    </button>
+    <button id="btn-gan-dac" type="button">
+      <span data-en>Near-solid 94%</span>
+      <span data-vi>Gần đặc 94%</span>
+    </button>
+    <button id="btn-hong" type="button">
+      <span data-en>Broken LOPMO2512</span>
+      <span data-vi>Bản hỏng LOPMO2512</span>
     </button>
     <button id="btn-chay" type="button" class="chinh day-phai">
       <span data-en>Run 2s scroll test</span>
@@ -126,49 +173,40 @@
 
   <div class="sim-luoi">
     <div>
-      <div id="man-hinh" class="man-hinh" tabindex="0" aria-label="Scrollable preview page">
+      <div id="man-hinh" class="man-hinh" tabindex="0" aria-label="Scrollable preview">
         <header id="thanh-tren" class="thanh-tren">
-          <span>cuongthai.com</span>
+          <span>Sổ Tay Xưởng</span>
           <span class="muc-menu">
-            <span data-en>Courses</span><span data-vi>Khoá học</span>
-            <span data-en>Labs</span><span data-vi>Thực hành</span>
-            <span data-en>Notes</span><span data-vi>Ghi chú</span>
+            <span data-en>Notes</span><span data-vi>Bài viết</span>
+            <span data-en>Book</span><span data-vi>Sổ mẫu</span>
+            <span data-en>Log</span><span data-vi>Ghi chú</span>
           </span>
         </header>
         <div id="lop-tuyet" class="lop-tuyet" aria-hidden="true"><canvas id="cv-tuyet"></canvas></div>
         <div class="noi-dung">
           <div class="bieu-ngu-toi">
-            <strong><span data-en>Dark hero banner (#0f172a)</span><span data-vi>Banner đầu trang nền tối (#0f172a)</span></strong>
-            <p><span data-en>Scroll this dark band behind a light header to test contrast and backdrop blur.</span><span data-vi>Cuộn mảng tối này qua phía sau thanh menu sáng để kiểm tương phản và lớp mờ.</span></p>
+            <strong><span data-en>Dark hero banner (#0f172a)</span><span data-vi>Khối đầu trang tối (#0f172a)</span></strong>
+            <p><span data-en>Scroll this dark block under the light header to inspect blur and readability.</span><span data-vi>Cuộn mảng tối này qua sau thanh sáng để xem lớp mờ và độ dễ đọc.</span></p>
           </div>
           <div class="the-trang">
-            <strong><span data-en>Bright white card (#ffffff)</span><span data-vi>Thẻ nội dung nền trắng (#ffffff)</span></strong>
-            <p><span data-en>Switch the preview to Dark mode and scroll this white card under a low-opacity bar.</span><span data-vi>Đổi khung xem sang nền tối rồi cuộn thẻ trắng này qua dưới thanh độ đục thấp.</span></p>
+            <strong><span data-en>Bright white card (#ffffff)</span><span data-vi>Thẻ nền trắng (#ffffff)</span></strong>
+            <p><span data-en>Switch to Dark preview and lower opacity to 55% to watch contrast drop below AA.</span><span data-vi>Bật khung nền tối rồi hạ độ đục xuống 55% để thấy tương phản rớt dưới AA.</span></p>
           </div>
           <div class="the-thuong">
-            <strong><span data-en>Lesson 5.1: 16.7 ms frame budget</span><span data-vi>Bài 5.1: Ngân sách khung hình 16,7 ms</span></strong>
-            <p><span data-en>At 60 Hz, every frame that crosses 25 ms feels like a stutter while scrolling.</span><span data-vi>Ở 60 Hz, mỗi khung vượt 25 ms đều tạo cảm giác khựng khi kéo trang.</span></p>
-          </div>
-          <div class="the-thuong">
-            <strong><span data-en>Lesson 5.4: Hide one suspect at a time</span><span data-vi>Bài 5.4: Giấu từng thứ một rồi đo</span></strong>
-            <p><span data-en>Snow and the robot move visibly, so people blame them before measuring the sticky bar.</span><span data-vi>Tuyết và robot chuyển động rõ nên ai cũng nghi chúng trước khi đo thanh dính đầu trang.</span></p>
+            <strong><span data-en>Notebook entry 1</span><span data-vi>Ghi chép bàn đọc</span></strong>
+            <p><span data-en>Every scroll step changes pixels under a sticky frosted bar, forcing a fresh blur pass.</span><span data-vi>Mỗi bước cuộn đều đổi điểm ảnh sau kính mờ, ép tính lại toàn bộ dải thanh.</span></p>
           </div>
           <div class="bieu-ngu-toi">
-            <strong><span data-en>Mid-page dark callout (#0f172a)</span><span data-vi>Khối nổi nền tối giữa trang (#0f172a)</span></strong>
-            <p><span data-en>Every scroll step changes the pixels behind a blurred bar, forcing a fresh blur pass.</span><span data-vi>Mỗi bước cuộn đều đổi điểm ảnh sau thanh mờ, ép trình duyệt tính mờ lại từ đầu.</span></p>
-          </div>
-          <div class="khu-lang" id="khu-lang">
-            <strong><span data-en>Case 2: 600-element pixel village</span><span data-vi>Ca 2: Làng pixel 600 phần tử</span></strong>
-            <p class="phu" id="mo-ta-lang"></p>
-            <div class="o-lang" id="o-lang"></div>
+            <strong><span data-en>Mid-page dark card (#0f172a)</span><span data-vi>Thẻ tối giữa trang (#0f172a)</span></strong>
+            <p><span data-en>Solid and 94% near-solid keep contrast steady over both dark and white blocks.</span><span data-vi>Nền đặc và gần đặc 94% giữ chữ rõ đều trên cả mảng tối lẫn thẻ trắng.</span></p>
           </div>
           <div class="the-trang">
-            <strong><span data-en>End of scroll track</span><span data-vi>Cuối đường cuộn thử</span></strong>
-            <p><span data-en>Compare the frame chart below across machine profiles and header modes.</span><span data-vi>So sánh biểu đồ khung bên dưới giữa các loại máy và kiểu thanh menu.</span></p>
+            <strong><span data-en>End of scroll test track</span><span data-vi>Cuối đường cuộn thử</span></strong>
+            <p><span data-en>Check the frame duration chart below after running a pass.</span><span data-vi>Xem biểu đồ thời gian khung bên dưới sau khi chạy xong một lượt.</span></p>
           </div>
         </div>
         <div id="thanh-robot" class="thanh-robot" aria-hidden="true">
-          <span class="robot-box" id="robot-box"><span class="robot-mat"></span><span>CuongMini</span></span>
+          <span class="robot-box" id="robot-box"><span class="robot-mat"></span><span>MiniBot</span></span>
         </div>
       </div>
 
@@ -177,7 +215,7 @@
           <span><span data-en>Simulated frame durations (ms)</span><span data-vi>Thời gian từng khung mô phỏng (ms)</span></span>
           <span id="chu-thich-bd"></span>
         </div>
-        <canvas id="bieu-do" width="560" height="112" aria-label="Frame duration bar chart"></canvas>
+        <canvas id="bieu-do" width="560" height="108" aria-label="Frame duration bar chart"></canvas>
       </div>
     </div>
 
@@ -194,7 +232,7 @@
           <span class="phu-chu" id="kpi-max-phu"></span>
         </div>
         <div class="o-so">
-          <span class="nhan"><span data-en>Model backdrop reads / frame</span><span data-vi>Lượt đọc nền (mô hình) / khung</span></span>
+          <span class="nhan"><span data-en>Model backdrop reads / frame</span><span data-vi>Lượt đọc nền mô hình / khung</span></span>
           <span class="so gia-tri" id="kpi-doc">--</span>
           <span class="phu-chu" id="kpi-doc-phu"></span>
         </div>
@@ -206,102 +244,168 @@
       </div>
 
       <div class="nhom-dk">
-        <h3><span data-en>Machine and header</span><span data-vi>Loại máy và thanh menu</span></h3>
-        <div class="hang-truong">
+        <h3><span data-en>Header parameters</span><span data-vi>Thông số thanh đầu trang</span></h3>
+        <div class="luoi-keo">
+          <label class="truong">
+            <span class="truong-dau"><span><span data-en>Blur radius</span><span data-vi>Độ mờ blur</span></span><span class="so" id="val-blur">12 px</span></span>
+            <input id="rng-blur" type="range" min="0" max="24" step="1" value="12">
+          </label>
+          <label class="truong">
+            <span class="truong-dau"><span><span data-en>Background opacity</span><span data-vi>Độ đục nền</span></span><span class="so" id="val-alpha">80%</span></span>
+            <input id="rng-alpha" type="range" min="40" max="100" step="1" value="80">
+          </label>
+          <label class="truong">
+            <span class="truong-dau"><span><span data-en>Header height</span><span data-vi>Chiều cao thanh</span></span><span class="so" id="val-cao">64 px</span></span>
+            <input id="rng-cao" type="range" min="48" max="96" step="2" value="64">
+          </label>
+          <label class="truong">
+            <span class="truong-dau"><span><span data-en>Bottom border</span><span data-vi>Viền dưới</span></span><span class="so" id="val-vien">1 px</span></span>
+            <input id="rng-vien" type="range" min="0" max="4" step="1" value="1">
+          </label>
+          <label class="truong">
+            <span class="truong-dau"><span><span data-en>Scroll-to-solid threshold</span><span data-vi>Ngưỡng cuộn đổi đặc</span></span><span class="so" id="val-nguong">8 px</span></span>
+            <input id="rng-nguong" type="range" min="0" max="48" step="2" value="8">
+          </label>
           <label class="truong">
             <span><span data-en>Machine profile</span><span data-vi>Cấu hình máy</span></span>
             <select id="sel-may">
-              <option value="mem">SwiftShader (no GPU)</option>
-              <option value="cham4">4x slower CPU + GPU</option>
-              <option value="gpu">Hardware GPU (60 Hz)</option>
-            </select>
-          </label>
-          <label class="truong">
-            <span><span data-en>Header style</span><span data-vi>Kiểu thanh menu</span></span>
-            <select id="sel-bar">
-              <option value="blur">Broken: blur(16px)</option>
-              <option value="solid">Fix 1: Solid + 1px border</option>
-              <option value="near">Fix 2: Near-solid 94%</option>
-              <option value="idle">Fix 3: Blur at top only</option>
-              <option value="low">Trap: Low opacity 55%</option>
+              <option value="mem">SwiftShader</option>
+              <option value="cham4">4x CPU</option>
+              <option value="gpu">GPU</option>
             </select>
           </label>
         </div>
-      </div>
-
-      <div class="nhom-dk">
-        <h3><span data-en>Isolate suspects (hide one by one)</span><span data-vi>Cô lập nghi phạm (giấu từng thứ)</span></h3>
         <div class="hang-cong-tac">
+          <button id="tog-toponly" type="button" aria-pressed="false"></button>
+          <button id="tog-nen" type="button" aria-pressed="false"></button>
           <button id="tog-tuyet" type="button" aria-pressed="true"></button>
           <button id="tog-robot" type="button" aria-pressed="true"></button>
-          <button id="tog-lang" type="button" aria-pressed="true"></button>
-          <button id="tog-nen" type="button" aria-pressed="false"></button>
         </div>
       </div>
 
       <div id="ket-luan" class="ket" role="status"></div>
     </div>
   </div>
+
+  <div class="ma-hop">
+    <div class="ma-dau">
+      <strong><span data-en>Live CSS &amp; difference from model</span><span data-vi>CSS đang đổi và độ lệch so với mẫu</span></strong>
+      <button id="btn-chep" type="button">
+        <span data-en>Copy CSS</span>
+        <span data-vi>Chép CSS</span>
+      </button>
+    </div>
+    <div class="lech-ds" id="lech-ds"></div>
+    <pre><code id="ma-css"></code></pre>
+  </div>
 </section>
 
-<section class="san" aria-labelledby="td-thu-thach">
-  <h2 id="td-thu-thach">
-    <span data-en>Quick check: prove you found the real causes</span>
-    <span data-vi>Thử thách nhanh: kiểm tra bạn đã bắt đúng thủ phạm chưa</span>
+<!-- PART 2: TIM 7 LOI -->
+<section class="san" id="tim-loi" aria-labelledby="td-loi">
+  <div class="xau-dau">
+    <div>
+      <h2 id="td-loi">
+        <span data-en>2. Spot all 7 smoothness bugs</span>
+        <span data-vi>2. Tìm đủ 7 lỗi độ mượt</span>
+      </h2>
+      <p class="phu">
+        <span data-en>Click any faulty part on the ugly page below. You can also open <a href="ttg-5-5-ca-that-lop-mo/xau.html" target="_blank" rel="noopener">xau.html</a> in a new tab to inspect its code.</span>
+        <span data-vi>Bấm vào chỗ bạn thấy có lỗi trên bản xấu bên dưới. Bạn cũng có thể mở <a href="ttg-5-5-ca-that-lop-mo/xau.html" target="_blank" rel="noopener">xau.html</a> ở tab mới để soi mã.</span>
+      </p>
+    </div>
+    <div class="hang-cong-tac">
+      <span class="so" id="dem-loi" aria-live="polite">0 / 7</span>
+      <button id="btn-goi-y" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <button id="btn-reset-loi" type="button"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    </div>
+  </div>
+
+  <div class="xau-khung" data-xau id="ban-xau">
+    <div class="xau-bar" data-loi="1" tabindex="0" role="button">
+      <span>Sổ Tay Xưởng</span>
+      <span>Bài viết · Sổ mẫu · Ghi chú</span>
+    </div>
+    <div class="xau-sub" data-loi="2" tabindex="0" role="button">
+      Bản tin tháng 12 · Lịch mở cửa xưởng vào sáng thứ Bảy hằng tuần
+    </div>
+    <div class="xau-hero">
+      <span class="xau-kicker" data-loi="3" tabindex="0" role="button">Số 14 · Ghi chép mùa đông</span>
+      <h4>Ghi chép từ góc bàn làm việc</h4>
+      <p>Những bài viết ngắn về giấy mực, ánh sáng buổi sáng và xưởng mộc phố cũ.</p>
+    </div>
+    <div class="xau-than">
+      <div class="xau-cong-cu">
+        <span class="xau-dem" data-loi="5" tabindex="0" role="button">Bộ đếm nền: 48 nhịp</span>
+        <span class="xau-nhay" data-loi="7" tabindex="0" role="button">Trạng thái: luôn nhấp nháy</span>
+      </div>
+      <div class="xau-luoi">
+        <div class="xau-the" data-loi="4" tabindex="0" role="button">
+          <strong>Giữ góc bàn đọc đủ sáng vào ngày mưa</strong>
+          <p>Một bóng đèn bàn ấm đặt lệch trái bốn mươi độ giúp trang giấy không bị lóa, còn mắt đỡ mỏi hẳn sau hai giờ đọc liền.</p>
+        </div>
+        <div class="xau-the toi">
+          <strong>Ba loại dầu lau cho mặt bàn gỗ tần bì</strong>
+          <p>Dầu lanh thấm chậm nhưng giữ nguyên vân nhám tự nhiên, hợp với mặt bàn để sổ tay hằng ngày.</p>
+        </div>
+      </div>
+      <div class="xau-lang" data-loi="6" tabindex="0" role="button">
+        <strong>Dải 80 ô ghi chú</strong>
+        <div class="xau-o-nho" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bao-loi" class="ket" role="status"></div>
+  <div id="ds-loi" class="loi-chi-tiet"></div>
+</section>
+
+<!-- PART 3: TU CHAM + CHONG HINH -->
+<section class="san" id="tu-cham" aria-labelledby="td-cham">
+  <h2 id="td-cham">
+    <span data-en>3. Grade your code and overlay on the model</span>
+    <span data-vi>3. Tự chấm mã của bạn và chồng hình lên mẫu</span>
   </h2>
   <p class="phu">
-    <span data-en>Use the simulator above to verify each answer before clicking Check.</span>
-    <span data-vi>Dùng khung mô phỏng phía trên để tự kiểm từng ý trước khi bấm Chấm bài.</span>
+    <span data-en>Paste your complete HTML file below. The grader runs it inside a sandboxed iframe (allow-scripts without allow-same-origin), measures computed styles and scroll behavior, and overlays it on the model.</span>
+    <span data-vi>Dán toàn bộ tệp HTML của bạn vào ô dưới. Máy chấm chạy mã trong iframe tách biệt (chỉ allow-scripts, không allow-same-origin), đo kiểu đã tính và hành vi cuộn, rồi chồng lên mẫu.</span>
   </p>
 
-  <form id="form-kiem">
-    <fieldset class="cau-hoi">
-      <legend>
-        <span data-en>1. Under Software renderer (SwiftShader), hiding snow and robot leaves slow frames high. Which single switch drops slow frames near 0%?</span>
-        <span data-vi>1. Ở máy vẽ bằng phần mềm (SwiftShader), giấu tuyết và robot rồi mà khung chậm vẫn cao. Đúng một thay đổi nào kéo khung chậm về sát 0%?</span>
-      </legend>
-      <label class="chon"><input type="radio" name="q1" value="a"><span><span data-en>Hide the pixel robot and double the snow interval</span><span data-vi>Giấu robot pixel và giảm nhịp rơi của tuyết</span></span></label>
-      <label class="chon"><input type="radio" name="q1" value="b"><span><span data-en>Remove backdrop-filter: blur(16px) by switching the sticky bar to solid or 94% near-solid</span><span data-vi>Bỏ backdrop-filter: blur(16px), đổi thanh dính sang nền đặc hoặc nền gần đặc 94%</span></span></label>
-      <label class="chon"><input type="radio" name="q1" value="c"><span><span data-en>Switch the page from Light mode to Dark mode</span><span data-vi>Đổi trang từ nền sáng sang nền tối</span></span></label>
-      <p class="gop-y" id="gy-q1"></p>
-    </fieldset>
+  <textarea id="o-ma" class="nhap-ma" spellcheck="false" aria-label="Paste your HTML code"></textarea>
+  <div class="hang-nut">
+    <button id="btn-cham" type="button" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-dan-mau" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="btn-dan-xau" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    <button id="btn-xoa" type="button"><span data-en>Clear</span><span data-vi>Xoá</span></button>
+  </div>
 
-    <fieldset class="cau-hoi">
-      <legend>
-        <span data-en>2. In Dark preview mode, a bright white card (#ffffff) scrolls behind the sticky bar. Which no-blur option stays above WCAG AA (4.5:1)?</span>
-        <span data-vi>2. Ở khung xem nền tối, một thẻ trắng (#ffffff) cuộn qua sau thanh dính. Phương án không làm mờ nào vẫn đạt chuẩn WCAG AA (4,5:1)?</span>
-      </legend>
-      <label class="chon"><input type="radio" name="q2" value="a"><span><span data-en>Low opacity 55% dark bar (rgba 0.55)</span><span data-vi>Thanh tối độ đục thấp 55% (rgba 0,55)</span></span></label>
-      <label class="chon"><input type="radio" name="q2" value="b"><span><span data-en>Near-solid 94% dark bar (rgba 0.94) or solid dark bar</span><span data-vi>Thanh tối gần đặc 94% (rgba 0,94) hoặc thanh tối nền đặc</span></span></label>
-      <label class="chon"><input type="radio" name="q2" value="c"><span><span data-en>Transparent bar with no background color</span><span data-vi>Thanh trong suốt hoàn toàn không có màu nền</span></span></label>
-      <p class="gop-y" id="gy-q2"></p>
-    </fieldset>
+  <div id="tong-cham" class="ket" role="status"></div>
+  <div id="ds-cham" class="ket-cham"></div>
+  <iframe id="grade-frame" class="khung-an" sandbox="allow-scripts" title="Sandboxed grader frame"></iframe>
 
-    <fieldset class="cau-hoi">
-      <legend>
-        <span data-en>3. In Case 2 (4x slower CPU), scrolling freezes for 324 ms when the 600-element village mounts and body:has(...) runs. What fixes both?</span>
-        <span data-vi>3. Ở Ca 2 (CPU chậm 4 lần), cuộn bị kẹt 324 ms khi làng 600 phần tử dựng giữa chừng và body:has(...) chạy. Cách nào sửa cả hai?</span>
-      </legend>
-      <label class="chon"><input type="radio" name="q3" value="a"><span><span data-en>Keep body:has(...) and add will-change: transform to all 600 elements</span><span data-vi>Giữ nguyên body:has(...) và gắn will-change: transform lên cả 600 phần tử</span></span></label>
-      <label class="chon"><input type="radio" name="q3" value="b"><span><span data-en>Build the 600 elements while idle, pause animations while scrolling, and replace body:has(...) with a scoped class</span><span data-vi>Dựng sẵn 600 phần tử lúc trang rảnh, đứng im khi đang cuộn và thay body:has(...) bằng lớp cục bộ</span></span></label>
-      <label class="chon"><input type="radio" name="q3" value="c"><span><span data-en>Run setInterval every 10 ms to check scroll position</span><span data-vi>Dùng setInterval mỗi 10 ms để kiểm tra vị trí cuộn</span></span></label>
-      <p class="gop-y" id="gy-q3"></p>
-    </fieldset>
-
-    <div class="hang-cham">
-      <button type="submit" class="chinh">
-        <span data-en>Check answers</span>
-        <span data-vi>Chấm bài</span>
-      </button>
-      <button type="button" id="btn-lam-lai">
-        <span data-en>Reset</span>
-        <span data-vi>Làm lại</span>
-      </button>
-      <span id="diem-so" class="so" aria-live="polite"></span>
-    </div>
-  </form>
+  <h3>
+    <span data-en>Overlay comparison: yours on top of the model</span>
+    <span data-vi>Chồng hình: bản của bạn trên mẫu</span>
+  </h3>
+  <div class="thanh-chong">
+    <label for="rng-chong">
+      <span data-en>Your page opacity:</span>
+      <span data-vi>Độ trong suốt bản của bạn:</span>
+    </label>
+    <input id="rng-chong" type="range" min="0" max="100" step="5" value="50">
+    <span class="so" id="val-chong">50%</span>
+  </div>
+  <div class="chong-khung">
+    <iframe id="ov-mau" src="ttg-5-5-ca-that-lop-mo/mau.html" title="Model preview"></iframe>
+    <iframe id="ov-user" sandbox="allow-scripts" title="Your code overlay"></iframe>
+  </div>
 </section>
 </main>
+
 <script>
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -310,17 +414,11 @@
   const fmtInt = (n) => Math.round(n).toLocaleString(loc());
   const giamCD = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const MODEL = { blur: 12, alpha: 80, cao: 64, vien: 1, nguong: 8, topOnly: true };
   const state = {
-    may: 'mem',
-    bar: 'blur',
-    tuyet: true,
-    robot: true,
-    langHong: true,
-    toi: false,
-    frames: [],
-    chay: false,
-    daDungLang: false,
-    daCham: false
+    blur: 12, alpha: 80, cao: 64, vien: 1, nguong: 8, topOnly: true,
+    may: 'mem', toi: false, tuyet: true, robot: true,
+    frames: [], chay: false
   };
 
   // WCAG 2.1 luminance & contrast
@@ -329,12 +427,8 @@
   const contrast = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
   const blend = (fg, bg, a) => fg.map((v, i) => Math.round(v * a + bg[i] * (1 - a)));
 
-  // Snow flakes data (drawn only on demand)
-  const flakes = Array.from({ length: 34 }, (_, i) => ({
-    x: (i * 37) % 100,
-    y: (i * 53) % 100,
-    r: 1.5 + (i % 3) * 0.7,
-    vy: 0.4 + (i % 4) * 0.25
+  const flakes = Array.from({ length: 30 }, (_, i) => ({
+    x: (i * 37) % 100, y: (i * 53) % 100, r: 1.5 + (i % 3) * 0.7, vy: 0.4 + (i % 4) * 0.25
   }));
 
   function capNhatSelectLabels() {
@@ -342,79 +436,73 @@
     m[0].text = UX.t('Software renderer (SwiftShader)', 'Vẽ phần mềm (SwiftShader, không GPU)');
     m[1].text = UX.t('4x slower CPU (with GPU)', 'CPU chậm 4 lần (có card đồ hoạ)');
     m[2].text = UX.t('Hardware GPU (60 Hz)', 'Máy có card đồ hoạ (60 Hz)');
-    const b = $('#sel-bar').options;
-    b[0].text = UX.t('Broken: backdrop-filter blur(16px)', 'Hỏng: backdrop-filter blur(16px)');
-    b[1].text = UX.t('Fix 1: Solid + 1px border (Tier 1)', 'Sửa 1: Nền đặc + viền 1px (Nấc 1)');
-    b[2].text = UX.t('Fix 2: Near-solid 94% (no blur)', 'Sửa 2: Nền gần đặc 94% (không mờ)');
-    b[3].text = UX.t('Fix 3: Blur at top only (solid on scroll)', 'Sửa 3: Chỉ mờ đầu trang (cuộn đổi đặc)');
-    b[4].text = UX.t('Trap: Low opacity 55% (no blur)', 'Bẫy: Độ đục thấp 55% (không mờ)');
   }
 
   function tinhDocNen() {
-    // Upper-bound unoptimized 2-pass Gaussian model at 1366x64 DPR 1
-    const px = 1366 * 64; // 87,424 px
-    const taps = (4 * 16 + 1) * 2; // 130 taps (naive 2-pass +/-2 sigma)
-    if (state.bar === 'blur') return { reads: px * taps, desc: UX.t('Naive 2-pass Gaussian upper bound (1366x64 DPR 1)', 'Cận trên Gauss 2 lượt chưa tối ưu (1366x64 DPR 1)') };
-    if (state.bar === 'near' || state.bar === 'low') return { reads: px, desc: UX.t('1 alpha blend/px, no blur pass', '1 phép trộn/điểm ảnh, không lượt làm mờ') };
-    if (state.bar === 'idle') return { reads: 0, desc: UX.t('0 while scrolled past 8 px (solid)', '0 khi đã cuộn quá 8 px (đổi nền đặc)') };
-    return { reads: 0, desc: UX.t('0 backdrop reads (cached solid layer)', '0 lượt đọc nền (lớp nền đặc giữ nguyên)') };
+    const px = 1366 * state.cao;
+    if (state.blur > 0 && !state.topOnly) {
+      const taps = (4 * state.blur + 1) * 2;
+      return {
+        reads: px * taps,
+        desc: UX.t(`Naive 2-pass Gaussian estimate (1366x${state.cao} DPR 1)`, `Ước lượng ngây thơ Gauss 2 lượt (1366x${state.cao} DPR 1)`)
+      };
+    }
+    if (state.topOnly) {
+      return {
+        reads: 0,
+        desc: UX.t(`0 while scrolled past ${state.nguong} px`, `0 khi cuộn quá ${state.nguong} px`)
+      };
+    }
+    if (state.alpha < 100) {
+      return {
+        reads: px,
+        desc: UX.t('1 alpha blend/px, zero blur passes', '1 phép trộn/điểm ảnh, không lượt làm mờ')
+      };
+    }
+    return {
+      reads: 0,
+      desc: UX.t('0 backdrop reads (solid cached layer)', '0 lượt đọc nền (lớp nền đặc giữ nguyên)')
+    };
+  }
+
+  // Shared slow-frame model for both baseline preview and 2s simulated scroll loop
+  function moHinhCham() {
+    const blurOnScroll = state.blur > 0 && !state.topOnly;
+    if (state.may !== 'mem' || !blurOnScroll) return { slowFrac: 0, extraMs: 0, maxMs: 16.7 };
+    const slowFrac = Math.min(0.35, (state.blur / 16) * 0.30);
+    const extraMs = 10 + state.blur * 1.15;
+    return { slowFrac, extraMs, maxMs: 16.7 + extraMs };
   }
 
   function tinhTuongPhan() {
     const txt = state.toi ? [233, 236, 234] : [29, 35, 32];
     const bar = state.toi ? [20, 24, 26] : [247, 246, 242];
     const under = state.toi ? [255, 255, 255] : [15, 23, 42];
-    let a = 1.0;
-    if (state.bar === 'blur') a = 0.72;
-    else if (state.bar === 'near') a = 0.94;
-    else if (state.bar === 'low') a = 0.55;
-    else a = 1.0;
-    const bg = blend(bar, under, a);
-    return { ratio: contrast(txt, bg), alpha: a };
+    if (state.topOnly) {
+      const topC = contrast(txt, blend(bar, [15, 23, 42], state.alpha / 100));
+      const scrolledC = contrast(txt, blend(bar, under, 1.0));
+      return Math.min(topC, scrolledC);
+    }
+    return contrast(txt, blend(bar, under, state.alpha / 100));
   }
 
   function veThanhMenu(daCuon) {
     const nav = $('#thanh-tren');
-    const bgLight = [247, 246, 242];
-    const bgDark = [20, 24, 26];
-    const rgb = state.toi ? bgDark : bgLight;
-    const borderCol = state.toi ? '#333c3f' : '#dcdcd3';
+    const rgb = state.toi ? [20, 24, 26] : [247, 246, 242];
+    const line = state.toi ? '#333c3f' : '#dcdcd3';
+    nav.style.height = state.cao + 'px';
     nav.style.color = state.toi ? '#e9ecea' : '#1d2320';
-    nav.style.backdropFilter = 'none';
-    nav.style.webkitBackdropFilter = 'none';
-    nav.style.borderBottom = '1px solid ' + borderCol;
+    $('#lop-tuyet').style.top = state.cao + 'px';
 
-    if (state.bar === 'blur') {
-      nav.style.background = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.72)`;
-      nav.style.backdropFilter = 'blur(16px)';
-      nav.style.webkitBackdropFilter = 'blur(16px)';
-    } else if (state.bar === 'solid') {
-      nav.style.background = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
-    } else if (state.bar === 'near') {
-      nav.style.background = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.94)`;
-    } else if (state.bar === 'low') {
-      nav.style.background = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.55)`;
-    } else if (state.bar === 'idle') {
-      if (daCuon) {
-        nav.style.background = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
-      } else {
-        nav.style.background = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.80)`;
-        nav.style.backdropFilter = 'blur(12px)';
-        nav.style.webkitBackdropFilter = 'blur(12px)';
-      }
-    }
-  }
+    const scrolledOff = state.topOnly && daCuon;
+    const activeBlur = scrolledOff ? 0 : state.blur;
+    const activeAlpha = scrolledOff ? 1 : state.alpha / 100;
 
-  function dungLang(soLuong) {
-    const o = $('#o-lang');
-    o.textContent = '';
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < soLuong; i++) {
-      const d = document.createElement('span');
-      d.className = i % 7 === 0 ? 'nha-px sang' : 'nha-px';
-      frag.append(d);
-    }
-    o.append(frag);
+    nav.style.background = activeAlpha >= 1 ? `rgb(${rgb[0]},${rgb[1]},${rgb[2]})` : `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${activeAlpha.toFixed(2)})`;
+    nav.style.backdropFilter = activeBlur > 0 ? `blur(${activeBlur}px)` : 'none';
+    nav.style.webkitBackdropFilter = activeBlur > 0 ? `blur(${activeBlur}px)` : 'none';
+    const borderVisible = state.vien > 0 && (!state.topOnly || daCuon);
+    nav.style.borderBottom = borderVisible ? `${state.vien}px solid ${line}` : `${state.vien}px solid transparent`;
   }
 
   function veTuyet(buoc) {
@@ -422,8 +510,8 @@
     const wrap = $('#lop-tuyet');
     wrap.style.display = state.tuyet ? 'block' : 'none';
     if (!state.tuyet) return;
-    const w = Math.max(100, cv.clientWidth || 480);
-    const h = 304;
+    const w = Math.max(100, cv.clientWidth || 460);
+    const h = 296;
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     const ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, w, h);
@@ -446,12 +534,9 @@
     const y25 = h - (25 / maxMs) * (h - 14) - 6;
     const y16 = h - (16.67 / maxMs) * (h - 14) - 6;
 
-    // 16.7ms line
     ctx.strokeStyle = dark ? '#6fd0ae' : '#0f6e56';
     ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(0, y16); ctx.lineTo(w, y16); ctx.stroke();
-
-    // 25ms threshold line
     ctx.strokeStyle = dark ? '#f2a08a' : '#a33b1f';
     ctx.beginPath(); ctx.moveTo(0, y25); ctx.lineTo(w, y25); ctx.stroke();
     ctx.setLineDash([]);
@@ -474,81 +559,109 @@
     }
   }
 
-  function uocLuongChuaChay() {
-    // Modeled baseline preview before user clicks Run
-    const blurOn = state.bar === 'blur';
-    if (state.may === 'mem' && blurOn) return { slowPct: 30.0, maxMs: state.langHong ? 55.0 : 33.3, measured: false };
-    if (state.may === 'cham4' && state.langHong) return { slowPct: 7.5, maxMs: 175.0, measured: false };
-    if (state.may === 'mem' && state.langHong) return { slowPct: 1.0, maxMs: 55.0, measured: false };
-    return { slowPct: 0.0, maxMs: 16.7, measured: false };
+  function taoCssHienTai() {
+    const a = (state.alpha / 100).toFixed(2);
+    const bgLine = state.alpha === 100 ? '  background: var(--bar-solid);' : `  background: rgba(var(--bar-rgb), ${a});`;
+    const blurLine = state.blur > 0 ? `  backdrop-filter: blur(${state.blur}px);` : '  backdrop-filter: none;';
+    const borderLine = state.vien > 0 ? `  border-bottom: ${state.vien}px solid var(--line);` : '  border-bottom: none;';
+    const topBorderLine = state.topOnly ? '  border-bottom-color: transparent;' : borderLine;
+    let css = `.site-header {\n  position: sticky;\n  top: 0;\n  height: ${state.cao}px;\n${bgLine}\n${blurLine}\n${topBorderLine}\n}`;
+    if (state.topOnly) {
+      css += `\n.site-header.is-scrolled {\n  background: var(--bar-solid);\n  backdrop-filter: none;\n${borderLine}\n}\n/* JS: header.classList.toggle('is-scrolled', window.scrollY >= ${state.nguong}); */`;
+    }
+    return css;
+  }
+
+  function veDoLech() {
+    const ds = $('#lech-ds');
+    ds.textContent = '';
+    const diffs = [];
+    const add = (label, diff, unit) => {
+      if (diff !== 0) diffs.push(`${label}: ${diff > 0 ? '+' : ''}${fmtInt(diff)}${unit}`);
+    };
+    add(UX.t('blur', 'độ mờ'), state.blur - MODEL.blur, ' px');
+    add(UX.t('opacity', 'độ đục'), state.alpha - MODEL.alpha, '%');
+    add(UX.t('height', 'chiều cao'), state.cao - MODEL.cao, ' px');
+    add(UX.t('border', 'viền dưới'), state.vien - MODEL.vien, ' px');
+    add(UX.t('threshold', 'ngưỡng cuộn'), state.nguong - MODEL.nguong, ' px');
+    if (state.topOnly !== MODEL.topOnly) {
+      diffs.push(state.topOnly
+        ? UX.t('mode: top-only blur active', 'chế độ: chỉ mờ đầu trang')
+        : UX.t('mode: top-only blur off', 'chế độ: tắt mờ đầu trang'));
+    }
+    if (!diffs.length) {
+      const s = document.createElement('span');
+      s.className = 'the-lech khop';
+      s.textContent = UX.t('Matches model defaults', 'Đang khớp hoàn toàn với mẫu');
+      ds.append(s);
+    } else {
+      for (const d of diffs) {
+        const s = document.createElement('span');
+        s.className = 'the-lech';
+        s.textContent = d;
+        ds.append(s);
+      }
+    }
   }
 
   function veGiaoDien() {
     capNhatSelectLabels();
     $('#sel-may').value = state.may;
-    $('#sel-bar').value = state.bar;
+    $('#rng-blur').value = state.blur;
+    $('#rng-alpha').value = state.alpha;
+    $('#rng-cao').value = state.cao;
+    $('#rng-vien').value = state.vien;
+    $('#rng-nguong').value = state.nguong;
+
+    $('#val-blur').textContent = `${fmtInt(state.blur)} px`;
+    $('#val-alpha').textContent = `${fmtInt(state.alpha)}%`;
+    $('#val-cao').textContent = `${fmtInt(state.cao)} px`;
+    $('#val-vien').textContent = `${fmtInt(state.vien)} px`;
+    $('#val-nguong').textContent = `${fmtInt(state.nguong)} px`;
 
     const man = $('#man-hinh');
     man.classList.toggle('toi', state.toi);
-    veThanhMenu(man.scrollTop > 8);
+    veThanhMenu(man.scrollTop >= state.nguong);
 
-    // Toggle buttons
     const setTog = (id, on, enOn, viOn, enOff, viOff) => {
       const b = $(id);
       b.setAttribute('aria-pressed', String(on));
       b.textContent = on ? UX.t(enOn, viOn) : UX.t(enOff, viOff);
     };
-    setTog('#tog-tuyet', state.tuyet, 'Snow: Visible', 'Tuyết: Đang hiện', 'Snow: Hidden', 'Tuyết: Đã giấu');
-    setTog('#tog-robot', state.robot, 'Robot: Visible', 'Robot: Đang hiện', 'Robot: Hidden', 'Robot: Đã giấu');
-    setTog('#tog-lang', state.langHong, 'Village: Mid-scroll 600 + :has()', 'Làng: Dựng 600 lúc cuộn + :has()', 'Village: Idle pre-built + class', 'Làng: Dựng lúc rảnh + lớp riêng');
-    setTog('#tog-nen', state.toi, 'Preview: Dark mode', 'Khung xem: Nền tối', 'Preview: Light mode', 'Khung xem: Nền sáng');
-
+    setTog('#tog-toponly', state.topOnly, 'Top-only blur: On', 'Chỉ mờ đầu trang: Bật', 'Top-only blur: Off', 'Chỉ mờ đầu trang: Tắt');
+    setTog('#tog-nen', state.toi, 'Preview: Dark', 'Khung xem: Tối', 'Preview: Light', 'Khung xem: Sáng');
+    setTog('#tog-tuyet', state.tuyet, 'Snow: Visible', 'Tuyết: Hiện', 'Snow: Hidden', 'Tuyết: Giấu');
+    setTog('#tog-robot', state.robot, 'Robot: Visible', 'Robot: Hiện', 'Robot: Hidden', 'Robot: Giấu');
     $('#thanh-robot').style.display = state.robot ? 'flex' : 'none';
-    const khuLang = $('#khu-lang');
-    const oLang = $('#o-lang');
-    khuLang.classList.toggle('ban-dem', !state.langHong);
-    if (!state.chay) {
-      khuLang.removeAttribute('data-dem');
-      oLang.classList.remove('dang-chay', 'tam-dung');
-    }
-    $('#mo-ta-lang').textContent = state.langHong
-      ? UX.t('Broken mode: inserts 600 nodes mid-scroll, blinks tiles while scrolling, and toggles body:has(#khu-lang[data-dem="1"]) (4x CPU delay simulated).', 'Chế độ hỏng: chèn 600 phần tử giữa lúc cuộn, ô sáng nhấp nháy khi cuộn và bật/tắt body:has(#khu-lang[data-dem="1"]) (độ trễ CPU 4x được giả lập).')
-      : UX.t('Fixed mode: 600 nodes pre-built before scroll, tile animation paused while scrolling, local class #khu-lang.ban-dem.', 'Chế độ đã sửa: 600 phần tử dựng sẵn trước khi cuộn, hoạt hình ô tạm dừng khi cuộn, dùng lớp cục bộ #khu-lang.ban-dem.');
-
-    if (!state.langHong && !state.daDungLang) {
-      dungLang(600);
-      state.daDungLang = true;
-    } else if (state.langHong && !state.chay) {
-      oLang.textContent = '';
-      state.daDungLang = false;
-    }
-
     veTuyet(false);
 
-    // Metrics
     const doc = tinhDocNen();
-    const tp = tinhTuongPhan();
+    const ratio = tinhTuongPhan();
+    const blurOnScroll = state.blur > 0 && !state.topOnly;
+
     let slowPct, maxMs, measured;
+    const mh = moHinhCham();
     if (state.frames.length) {
-      const slowCount = state.frames.filter((x) => x > 25).length;
-      slowPct = (slowCount / state.frames.length) * 100;
+      slowPct = (state.frames.filter((x) => x > 25).length / state.frames.length) * 100;
       maxMs = Math.max(...state.frames);
       measured = true;
     } else {
-      ({ slowPct, maxMs, measured } = uocLuongChuaChay());
+      measured = false;
+      slowPct = mh.slowFrac * 100;
+      maxMs = mh.maxMs;
     }
 
     const kCham = $('#kpi-cham');
     kCham.textContent = fmt(slowPct, 1) + '%';
     kCham.className = 'so gia-tri ' + (slowPct >= 10 ? 'loi' : slowPct >= 3 ? 'chu-y' : 'dat');
     $('#kpi-cham-phu').textContent = measured
-      ? UX.t(`Simulated across ${fmtInt(state.frames.length)} frames`, `Mô phỏng trên ${fmtInt(state.frames.length)} khung`)
-      : UX.t('Modeled baseline (click Run to simulate)', 'Mức mẫu ban đầu (bấm Chạy để mô phỏng)');
+      ? UX.t(`Simulated over ${fmtInt(state.frames.length)} frames`, `Mô phỏng trên ${fmtInt(state.frames.length)} khung`)
+      : UX.t('Modeled baseline (click Run)', 'Mức ước lượng (bấm Chạy)');
 
     const kMax = $('#kpi-max');
     kMax.textContent = fmt(maxMs, 1) + ' ms';
     kMax.className = 'so gia-tri ' + (maxMs > 40 ? 'loi' : maxMs > 25 ? 'chu-y' : 'dat');
-    $('#kpi-max-phu').textContent = UX.t('Target: <= 16.7 ms (25 ms threshold)', 'Mục tiêu: <= 16,7 ms (ngưỡng chậm 25 ms)');
+    $('#kpi-max-phu').textContent = UX.t('Target <= 16.7 ms (25 ms threshold)', 'Mục tiêu <= 16,7 ms (ngưỡng 25 ms)');
 
     const kDoc = $('#kpi-doc');
     kDoc.textContent = fmtInt(doc.reads);
@@ -556,63 +669,51 @@
     $('#kpi-doc-phu').textContent = doc.desc;
 
     const kTp = $('#kpi-tp');
-    const passAA = tp.ratio >= 4.5;
-    kTp.textContent = fmt(tp.ratio, 2) + ':1';
+    const passAA = ratio >= 4.5;
+    kTp.textContent = fmt(ratio, 2) + ':1';
     kTp.className = 'so gia-tri ' + (passAA ? 'dat' : 'loi');
     $('#kpi-tp-phu').textContent = passAA
-      ? UX.t('PASS WCAG 1.4.3 AA (>= 4.5:1)', 'ĐẠT WCAG 1.4.3 AA (>= 4,5:1)')
-      : UX.t('FAIL WCAG 1.4.3 AA (< 4.5:1)', 'RỚT WCAG 1.4.3 AA (< 4,5:1)');
+      ? UX.t('Meets WCAG AA (>= 4.5:1)', 'Đạt WCAG AA (>= 4,5:1)')
+      : UX.t('Below WCAG AA (< 4.5:1)', 'Dưới WCAG AA (< 4,5:1)');
 
     $('#chu-thich-bd').textContent = UX.t('Dashed lines: 16.7 ms & 25 ms', 'Đường đứt: 16,7 ms và 25 ms');
 
-    // Verdict callout: "Smooth and accessible" only when passAA && bar !== 'blur' && !langHong
     const ket = $('#ket-luan');
     if (!passAA) {
       ket.className = 'ket hong';
       ket.textContent = UX.t(
-        'Contrast trap: removing blur while keeping 55% opacity drops dark-mode contrast over white cards to ' + fmt(tp.ratio, 2) + ':1 (below 4.5:1 AA). Raise opacity to 94% or use a solid background.',
-        'Bẫy tương phản: bỏ làm mờ nhưng giữ độ đục 55% làm tương phản nền tối trên thẻ trắng tụt xuống ' + fmt(tp.ratio, 2) + ':1 (dưới 4,5:1 AA). Hãy nâng độ đục lên 94% hoặc dùng nền đặc.'
+        `Contrast fails AA (${fmt(ratio, 2)}:1). Raise background opacity to at least 92% or use a solid fill.`,
+        `Tương phản chưa đạt AA (${fmt(ratio, 2)}:1). Hãy nâng độ đục nền lên tối thiểu 92% hoặc dùng nền đặc.`
       );
-    } else if (state.may === 'mem' && state.bar === 'blur') {
+    } else if (state.may === 'mem' && blurOnScroll) {
       ket.className = 'ket hong';
       ket.textContent = UX.t(
-        'Stutter on software renderer: even if you hide snow and the robot, sticky blur(16px) still forces the CPU to re-blur the backdrop every frame (up to ' + fmtInt(doc.reads) + ' reads/frame in the unoptimized Gaussian model). Switch Header style to Solid or Near-solid 94%.',
-        'Giật trên máy vẽ phần mềm: dù bạn giấu cả tuyết lẫn robot, thanh mờ blur(16px) vẫn bắt CPU làm mờ lại nền sau mỗi khung (tối đa ' + fmtInt(doc.reads) + ' lượt đọc/khung theo mô hình Gauss chưa tối ưu). Hãy đổi thanh menu sang Nền đặc hoặc Nền gần đặc 94%.'
+        `Software renderer stutter: sticky blur(${state.blur}px) re-blurs every scroll frame even if snow and robot are hidden. Drop blur to 0 px or turn on Top-only blur.`,
+        `Giật trên máy vẽ phần mềm: thanh dính blur(${state.blur}px) tính lại mỗi khung dù đã giấu tuyết và robot. Hãy kéo độ mờ về 0 px hoặc bật Chỉ mờ đầu trang.`
       );
-    } else if (state.may === 'cham4' && state.langHong) {
+    } else if (blurOnScroll) {
       ket.className = 'ket luu-y';
       ket.textContent = UX.t(
-        'Case 2 spike on 4x slower CPU: building 600 village nodes mid-scroll plus body:has(...) causes a long freeze frame' + (state.bar === 'blur' ? ' (and GPU still hides sticky blur(16px) on this profile).' : '. Toggle Village to "Idle pre-built + class" and re-run.'),
-        'Cú khựng Ca 2 trên CPU chậm 4 lần: dựng 600 phần tử làng ngay lúc cuộn cộng body:has(...) gây một khung đứng hình dài' + (state.bar === 'blur' ? ' (và GPU ở cấu hình này vẫn đang giấu lỗi thanh mờ blur(16px)).' : '. Hãy đổi nút Làng sang "Dựng lúc rảnh + lớp riêng" rồi chạy lại.')
-      );
-    } else if (state.bar === 'blur') {
-      ket.className = 'ket luu-y';
-      ket.textContent = UX.t(
-        'Hidden blur bug: hardware GPU hides sticky blur(16px) even with 4x CPU throttle (~0% slow frames here, yet up to ' + fmtInt(doc.reads) + ' model reads/frame). Switch Machine profile to "Software renderer (SwiftShader)" to expose it' + (state.langHong ? '; Village is also still in mid-scroll broken mode.' : '.'),
-        'Lỗi thanh mờ bị che giấu: card đồ hoạ che mất chi phí blur(16px) kể cả khi bóp CPU 4 lần (ở đây gần 0% khung chậm, dù mô hình tới ' + fmtInt(doc.reads) + ' lượt đọc/khung). Hãy đổi Cấu hình máy sang "Vẽ phần mềm (SwiftShader)" để thấy lỗi' + (state.langHong ? '; ngoài ra Làng vẫn đang ở chế độ hỏng dựng giữa cuộn.' : '.')
-      );
-    } else if (state.langHong) {
-      ket.className = 'ket luu-y';
-      ket.textContent = UX.t(
-        'Header blur is fixed, but Case 2 is still active: Village still mounts 600 nodes mid-scroll and triggers body:has(...) (causing a mid-scroll spike). Switch Village to "Idle pre-built + class" to clear both cases.',
-        'Thanh menu đã hết lỗi mờ, nhưng Ca 2 vẫn còn: Làng vẫn chèn 600 phần tử giữa chừng cuộn và kích hoạt body:has(...) (gây khung khựng khi cuộn tới làng). Hãy đổi Làng sang "Dựng lúc rảnh + lớp riêng" để sửa trọn cả hai ca.'
+        `Hidden blur cost: hardware GPU hides blur(${state.blur}px) here even at 4x CPU throttle. Switch Machine profile to SwiftShader to see it.`,
+        `Chi phí mờ bị che giấu: card đồ hoạ che mất blur(${state.blur}px) kể cả khi bóp CPU 4 lần. Đổi Cấu hình máy sang SwiftShader để thấy rõ.`
       );
     } else {
       ket.className = 'ket';
       ket.textContent = UX.t(
-        'Smooth and accessible: zero blur reads while scrolling, no mid-scroll DOM spike, and worst-case header contrast passes WCAG AA (' + fmt(tp.ratio, 2) + ':1).',
-        'Mượt và dễ đọc: không tốn lượt làm mờ khi cuộn, không có cú dựng DOM giữa chừng cuộn, và tương phản xấu nhất của thanh menu đạt WCAG AA (' + fmt(tp.ratio, 2) + ':1).'
+        `Smooth and readable: zero blur passes while scrolling and worst-case contrast is ${fmt(ratio, 2)}:1 (AA).`,
+        `Mượt và dễ đọc: không còn lượt làm mờ khi cuộn và tương phản xấu nhất đạt ${fmt(ratio, 2)}:1 (đạt AA).`
       );
     }
 
+    $('#ma-css').textContent = taoCssHienTai();
+    veDoLech();
     veBieuDo();
-    if (state.daCham) chamBai(false);
   }
 
   function banTai(ms) {
     if (ms <= 0) return;
     const end = performance.now() + ms;
-    while (performance.now() < end) { /* bounded simulation of software rasterization / throttled CPU */ }
+    while (performance.now() < end) {}
   }
 
   function chayThuCuon() {
@@ -621,86 +722,42 @@
     state.frames = [];
     const btn = $('#btn-chay');
     btn.disabled = true;
-
     const man = $('#man-hinh');
-    const khuLang = $('#khu-lang');
-    const oLang = $('#o-lang');
     man.scrollTop = 0;
-    khuLang.removeAttribute('data-dem');
-    oLang.classList.remove('dang-chay', 'tam-dung');
-    if (state.langHong) {
-      oLang.textContent = '';
-      state.daDungLang = false;
-    } else {
-      if (!state.daDungLang) { dungLang(600); state.daDungLang = true; }
-      oLang.classList.add('dang-chay', 'tam-dung'); // animation paused while scrolling in fixed mode
-    }
-
     const totalMs = 2000;
     const maxScroll = Math.max(120, man.scrollHeight - man.clientHeight);
     const reduced = giamCD();
-    let start = null;
-    let prevNow = 0;
-    let step = 0;
-    let villageMounted = !state.langHong;
+    const mh = moHinhCham();
+    let start = null, prevNow = 0, slowAcc = 0;
 
     function tick(now) {
-      if (start === null) {
-        start = now;
-        prevNow = now;
-      } else {
-        state.frames.push(now - prevNow);
-        prevNow = now;
-      }
+      if (start === null) { start = now; prevNow = now; }
+      else { state.frames.push(now - prevNow); prevNow = now; }
 
       const elapsed = now - start;
       const p = Math.max(0, Math.min(1, elapsed / totalMs));
       const wave = p < 0.72 ? (p / 0.72) : (1 - (p - 0.72) / 0.28);
-      const targetY = reduced ? (Math.round(wave * 6) / 6) * maxScroll : wave * maxScroll;
-      man.scrollTop = targetY;
-      veThanhMenu(man.scrollTop > 8);
+      man.scrollTop = reduced ? (Math.round(wave * 6) / 6) * maxScroll : wave * maxScroll;
+      veThanhMenu(man.scrollTop >= state.nguong);
 
       if (state.tuyet && !reduced) veTuyet(true);
       if (state.robot && !reduced) {
-        const dx = Math.sin(elapsed / 160) * 14;
-        $('#robot-box').style.transform = `translate(${dx.toFixed(1)}px, -30px)`;
+        $('#robot-box').style.transform = `translate(${(Math.sin(elapsed / 160) * 14).toFixed(1)}px, -30px)`;
       }
 
-      // Case 2: real 600-element mount mid-scroll when crossing 55%, plus real body:has(...) & unpaused animation
-      let extraWork = 0;
-      if (!villageMounted && wave > 0.55) {
-        villageMounted = true;
-        dungLang(600);
-        if (!reduced) oLang.classList.add('dang-chay');
-        khuLang.setAttribute('data-dem', '1');
-        man.offsetHeight; // force synchronous layout like the broken village
-        if (state.may === 'cham4') extraWork += 160;
-        else if (state.may === 'mem') extraWork += 45;
-      } else if (state.langHong && villageMounted && step % 8 === 0) {
-        // Real body:has(#khu-lang[data-dem="1"]) invalidation toggle during scroll
-        if (khuLang.getAttribute('data-dem') === '1') khuLang.removeAttribute('data-dem');
-        else khuLang.setAttribute('data-dem', '1');
+      if (mh.slowFrac > 0) {
+        slowAcc += mh.slowFrac;
+        if (slowAcc >= 1) {
+          slowAcc -= 1;
+          banTai(mh.extraMs);
+        }
       }
-
-      // Case 1: simulated software rasterizer blur cost (~30% of frames busy for 30 ms -> > 25 ms reliably)
-      if (state.may === 'mem' && state.bar === 'blur') {
-        if (step % 10 === 1 || step % 10 === 4 || step % 10 === 7) extraWork += 30;
-      }
-      // Simulated Case 2 style churn under 4x CPU (~7% slow frames total with mount spike)
-      if (state.may === 'cham4' && state.langHong && step % 15 === 5) {
-        extraWork += 30;
-      }
-
-      if (extraWork > 0) banTai(extraWork);
-      step += 1;
 
       if (elapsed < totalMs) {
         requestAnimationFrame(tick);
       } else {
         state.chay = false;
         btn.disabled = false;
-        khuLang.removeAttribute('data-dem');
-        oLang.classList.remove('dang-chay', 'tam-dung');
         $('#robot-box').style.transform = 'translateY(-30px)';
         veGiaoDien();
       }
@@ -708,68 +765,496 @@
     requestAnimationFrame(tick);
   }
 
-  function chamBai(capNhatCo = true) {
-    if (capNhatCo) state.daCham = true;
-    const ans = { q1: 'b', q2: 'b', q3: 'b' };
-    const msgs = {
-      q1: {
-        ok: UX.t('Correct: hiding suspects pinpointed sticky backdrop-filter: blur(16px) (12-35% slow frames on cuongthai.com); on a dedicated SwiftShader test page, keeping blur gave 26-32% and removing it left 0-0.3%.', 'Đúng: giấu từng thứ chỉ ra thủ phạm là backdrop-filter: blur(16px) dính đầu trang (12-35% trên cuongthai.com); trên trang đo riêng với SwiftShader, có lớp mờ là 26-32%, bỏ đi còn 0-0,3%.'),
-        no: UX.t('Try again in the simulator: hide snow and robot on SwiftShader, then switch Header style to Solid.', 'Thử lại ở khung trên: giấu tuyết và robot trên SwiftShader, rồi đổi Kiểu thanh menu sang Nền đặc.')
-      },
-      q2: {
-        ok: UX.t('Correct: dark 94% near-solid gives 12.83:1 and solid gives 15.02:1 over white cards, whereas 55% drops to 3.34:1 (fails AA).', 'Đúng: nền tối gần đặc 94% đạt 12,83:1 và nền đặc đạt 15,02:1 trên thẻ trắng, còn 55% tụt xuống 3,34:1 (rớt AA).'),
-        no: UX.t('Switch Preview to Dark mode above and compare "Near-solid 94%" against "Low opacity 55%" in the contrast readout.', 'Đổi Khung xem sang Nền tối ở trên rồi so "Nền gần đặc 94%" với "Độ đục thấp 55%" ở ô Tương phản.')
-      },
-      q3: {
-        ok: UX.t('Correct: pre-building while idle removes the 150-200 ms mid-scroll layout burst, and a scoped class avoids whole-page style invalidation.', 'Đúng: dựng sẵn lúc rảnh bỏ hẳn cú dàn trang 150-200 ms giữa cuộn, và lớp cục bộ tránh tính lại kiểu toàn trang.'),
-        no: UX.t('Re-read Case 2: mounting 600 nodes mid-scroll plus body:has(...) caused the 324 ms freeze.', 'Xem lại Ca 2: dựng 600 phần tử giữa chừng cuộn cộng body:has(...) mới là nguyên nhân gây khung 324 ms.')
-      }
+  /* PART 2: BUG HUNT */
+  const BUGS = {
+    1: {
+      ten: ['Always-on sticky blur(20px)', 'Thanh dính luôn làm mờ blur(20px)'],
+      lyDo: ['Re-blurs the whole header strip every scroll frame, crushing software renderers.', 'Mỗi khung cuộn phải đọc và làm mờ lại toàn bộ dải đầu trang, làm máy không GPU rớt khung mạnh.'],
+      sua: ['Switch to solid + 1px hairline border, 94% near-solid, or blur only at scroll top with a tier-1 fallback.', 'Đổi sang nền đặc có viền 1 px, nền gần đặc 94% hoặc chỉ mờ đầu trang kèm nền đặc cho máy yếu.']
+    },
+    2: {
+      ten: ['Low-opacity strip (48%) without blur', 'Dải tối độ đục 48% không làm mờ'],
+      lyDo: ['Light text over a 48% dark strip drops below 4.5:1 WCAG AA when white cards slide underneath.', 'Chữ sáng trên dải tối độ đục 48% tụt xuống dưới 4,5:1 khi thẻ trắng trượt phía sau.'],
+      sua: ['Raise background opacity to 92-96% or use a solid background.', 'Nâng độ đục nền lên 92 tới 96% hoặc dùng nền đặc.']
+    },
+    3: {
+      ten: ['Animating margin-left (layout property)', 'Động thuộc tính bố cục margin-left'],
+      lyDo: ['Changing margin-left inside @keyframes forces layout recalculation on every frame.', 'Đổi margin-left trong @keyframes ép trình duyệt tính lại bố cục ở mọi khung hình.'],
+      sua: ['Animate transform: translateX(...) instead so only the compositor runs.', 'Đổi sang transform: translateX(...) để chỉ chạy ở bước ghép lớp.']
+    },
+    4: {
+      ten: ['transition: all animating height and heavy shadow', 'Dùng transition: all và đổi height, bóng đổ dày khi rê'],
+      lyDo: ['Animating height shifts every card below it and repaints a large shadow every frame.', 'Động height kéo lưới thẻ bên dưới nhảy theo và vẽ lại bóng đổ lớn liên tục.'],
+      sua: ['Animate only transform: translateY(-3px) and keep height fixed.', 'Chỉ động transform: translateY(-3px) và giữ cố định chiều cao thẻ.']
+    },
+    5: {
+      ten: ['Background setInterval never pauses on hidden tab', 'setInterval chạy nền không dừng khi ẩn tab'],
+      lyDo: ['Wastes CPU and battery in background tabs and drifts out of sync with display frames.', 'Ngốn CPU và pin ngay cả khi người đọc chuyển sang tab khác, lại lệch nhịp màn hình.'],
+      sua: ['Use requestAnimationFrame only on demand and pause on visibilitychange when document.hidden is true.', 'Dùng requestAnimationFrame khi người dùng bấm và dừng lại ở sự kiện visibilitychange khi document.hidden là true.']
+    },
+    6: {
+      ten: ['Page-wide body:has(...) plus layout thrashing', 'Treo body:has(...) và đọc offsetHeight trong vòng ghi'],
+      lyDo: ['Invalidates styles across the whole page and forces synchronous layout inside a loop.', 'Làm tính lại kiểu toàn trang và ép dàn trang đồng bộ lặp đi lặp lại trong vòng lặp.'],
+      sua: ['Put the state class on the local container and batch all DOM reads before writes.', 'Đặt lớp trạng thái trên phần tử cha gần nhất và tách riêng lượt đọc DOM trước lượt ghi.']
+    },
+    7: {
+      ten: ['Missing prefers-reduced-motion media query', 'Thiếu luật @media (prefers-reduced-motion: reduce)'],
+      lyDo: ['Keeps pulsing animation running even for visitors who asked their OS to reduce motion.', 'Giữ hiệu ứng nhấp nháy chạy suốt dù người dùng đã bật giảm chuyển động trên hệ điều hành.'],
+      sua: ['Add @media (prefers-reduced-motion: reduce) to turn off transitions and animations.', 'Thêm @media (prefers-reduced-motion: reduce) để tắt transition và animation.']
+    }
+  };
+  const found = new Set();
+
+  function veLoi() {
+    $('#dem-loi').textContent = `${found.size} / 7`;
+    const ds = $('#ds-loi');
+    ds.textContent = '';
+    for (const id of [...found].sort((a, b) => a - b)) {
+      const b = BUGS[id];
+      const div = document.createElement('div');
+      div.className = 'loi-muc';
+      div.innerHTML = `<strong>${id}. ${UX.t(b.ten[0], b.ten[1])}</strong><br>${UX.t(b.lyDo[0], b.lyDo[1])} <em>${UX.t('Fix:', 'Cách sửa:')}</em> ${UX.t(b.sua[0], b.sua[1])}`;
+      ds.append(div);
+    }
+    const bao = $('#bao-loi');
+    if (found.size === 7) {
+      bao.className = 'ket';
+      bao.textContent = UX.t('All 7 smoothness bugs found. Every single one is easy to avoid once you know what to look for.', 'Bạn đã tìm đủ 7 lỗi độ mượt. Lỗi nào cũng tránh được gọn gàng khi biết chỗ cần soi.');
+    } else if (!found.size) {
+      bao.className = 'ket luu-y';
+      bao.textContent = UX.t('Click directly on any element in the ugly preview above that causes stutter or hurts readability.', 'Bấm thẳng vào phần tử bạn nghi gây giật hoặc làm giảm độ dễ đọc ở khung bản xấu phía trên.');
+    } else {
+      bao.className = 'ket';
+      bao.textContent = UX.t(`Found ${found.size} of 7 bugs. Keep inspecting the remaining blocks.`, `Đã tìm thấy ${found.size} trên 7 lỗi. Hãy soi tiếp các khối còn lại.`);
+    }
+  }
+
+  function chonLoi(el) {
+    const id = Number(el.dataset.loi);
+    if (!BUGS[id]) return;
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    found.add(id);
+    veLoi();
+  }
+
+  /* PART 3: SANDBOXED SELF-GRADER (allow-scripts ONLY, postMessage + event.source + timeout) */
+  let activeToken = '';
+  let gradeTimer = 0;
+
+  function buildProbeScript(token) {
+    return `<script>
+(function(){
+  function parseRgb(str){
+    var m = String(str || '').match(/rgba?\\(\\s*([\\d.]+)\\s*,\\s*([\\d.]+)\\s*,\\s*([\\d.]+)(?:\\s*,\\s*([\\d.]+))?\\s*\\)/);
+    if(!m) return [247,246,242,1];
+    return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+  }
+  function parseBlurPx(str){
+    var m = String(str || '').match(/blur\\(\\s*([\\d.]+)px\\s*\\)/i);
+    return m ? Number(m[1]) : 0;
+  }
+  function srgb(c){ var s=c/255; return s<=0.04045 ? s/12.92 : Math.pow((s+0.055)/1.055, 2.4); }
+  function lum(rgb){ return 0.2126*srgb(rgb[0]) + 0.7152*srgb(rgb[1]) + 0.0722*srgb(rgb[2]); }
+  function ratio(a,b){ var l1=lum(a), l2=lum(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+  function blend(fg,bg,a){ return [Math.round(fg[0]*a+bg[0]*(1-a)), Math.round(fg[1]*a+bg[1]*(1-a)), Math.round(fg[2]*a+bg[2]*(1-a))]; }
+  function pickMode(hdr, mode){
+    var btn = document.querySelector('[data-pick="' + mode + '"]');
+    if (btn) btn.click();
+    else hdr.dataset.mode = mode;
+  }
+  function readHdr(hdr){
+    var cs = getComputedStyle(hdr);
+    var bg = parseRgb(cs.backgroundColor);
+    var txt = parseRgb(cs.color);
+    var bf = cs.backdropFilter || cs.webkitBackdropFilter || 'none';
+    return {
+      position: cs.position,
+      top: cs.top,
+      height: Math.round(hdr.getBoundingClientRect().height),
+      blur: bf,
+      blurPx: parseBlurPx(bf),
+      alpha: bg[3],
+      border: parseFloat(cs.borderBottomWidth) || 0,
+      contrastDarkHero: ratio(txt, blend(bg, [15,23,42], bg[3])),
+      contrastWhiteCard: ratio(txt, blend(bg, [255,255,255], bg[3]))
     };
-    let score = 0;
-    for (const k of ['q1', 'q2', 'q3']) {
-      const pick = document.querySelector(`input[name="${k}"]:checked`)?.value;
-      const el = $('#gy-' + k);
-      if (pick === ans[k]) {
-        score += 1;
-        el.className = 'gop-y dung';
-        el.textContent = msgs[k].ok;
-      } else {
-        el.className = 'gop-y sai';
-        el.textContent = msgs[k].no;
+  }
+  function run(){
+    var hdr = document.querySelector('#site-header, header.site-header, header');
+    var card = document.querySelector('.card');
+    var out = { ok: !!hdr, hasCard: !!card };
+    var spacer = null;
+    var origSB = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (document.documentElement.scrollHeight < window.innerHeight + 60) {
+      spacer = document.createElement('div');
+      spacer.style.height = '320px';
+      document.body.appendChild(spacer);
+    }
+    if (hdr) {
+      var origTier = document.documentElement.dataset.tier;
+      out.origTier = origTier === undefined ? '' : String(origTier);
+      document.documentElement.dataset.tier = '0';
+
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event('scroll'));
+      pickMode(hdr, 'solid');
+      out.solid = readHdr(hdr);
+
+      pickMode(hdr, 'near');
+      out.near = readHdr(hdr);
+
+      pickMode(hdr, 'top-blur');
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event('scroll'));
+      out.top0 = readHdr(hdr);
+
+      window.scrollTo(0, 3);
+      window.dispatchEvent(new Event('scroll'));
+      out.top3 = readHdr(hdr);
+
+      window.scrollTo(0, 25);
+      window.dispatchEvent(new Event('scroll'));
+      out.scrolled = readHdr(hdr);
+      out.scrolledY = window.scrollY;
+
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event('scroll'));
+      document.documentElement.dataset.tier = '1';
+      out.tier1 = readHdr(hdr);
+
+      if (origTier === undefined) delete document.documentElement.dataset.tier;
+      else document.documentElement.dataset.tier = origTier;
+    }
+    if (card) {
+      out.cardTransition = getComputedStyle(card).transitionProperty || 'none';
+    } else {
+      out.cardTransition = 'missing';
+    }
+
+    var hasReduced = false, reducedDisables = false, badKeyframe = false, hasBodyHas = false;
+    var hoverLiftPx = null, hoverBadLayout = false, hasHoverRule = false;
+    function scanRules(rules, inReduced){
+      for (var j = 0; j < rules.length; j++) {
+        var r = rules[j];
+        var t = r.cssText || '';
+        if (r.type === 4) {
+          var cond = (r.conditionText || (r.media && r.media.mediaText) || '');
+          var isRed = /prefers-reduced-motion\\s*:\\s*reduce/i.test(cond);
+          if (isRed) hasReduced = true;
+          scanRules(r.cssRules || [], inReduced || isRed);
+          continue;
+        }
+        if (r.type === 7 || /^@keyframes/i.test(t)) {
+          if (/(?:^|[{;\\s])(left|top|margin-left|margin-top|width|height)\\s*:/i.test(t)) badKeyframe = true;
+          continue;
+        }
+        if (r.type === 1) {
+          var sel = r.selectorText || '';
+          if (/body\\s*:has\\(/i.test(sel) || /body\\s*:has\\(/i.test(t)) hasBodyHas = true;
+          if (inReduced) {
+            if (/\\b(transition|animation)\\s*:\\s*none/i.test(t)) reducedDisables = true;
+          } else if (/\\.card\\s*:hover\\b/.test(sel)) {
+            hasHoverRule = true;
+            var tr = (r.style && r.style.transform) ? r.style.transform : '';
+            var mY = tr.match(/translateY\\(\\s*(-?[\\d.]+)px\\s*\\)/i) || tr.match(/translate(?:3d)?\\(\\s*[^,]+,\\s*(-?[\\d.]+)px/i);
+            if (mY) hoverLiftPx = Number(mY[1]);
+            if (r.style && (r.style.margin || r.style.marginTop || r.style.marginBottom || r.style.height || r.style.width || r.style.top || r.style.left)) {
+              hoverBadLayout = true;
+            }
+          }
+        }
       }
     }
-    $('#diem-so').textContent = UX.t(`Score: ${score} / 3`, `Điểm: ${score} / 3`);
+    try {
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        scanRules(document.styleSheets[i].cssRules || [], false);
+      }
+    } catch (e) {}
+    out.hasReduced = hasReduced && reducedDisables;
+    out.badKeyframe = badKeyframe;
+    out.hasBodyHas = hasBodyHas;
+    out.hasHoverRule = hasHoverRule;
+    out.hoverLiftPx = hoverLiftPx;
+    out.hoverBadLayout = hoverBadLayout;
+
+    var visPaused = false;
+    try {
+      var runBtn = document.querySelector('#btn-run');
+      var origCAF = window.cancelAnimationFrame;
+      var origCI = window.clearInterval;
+      var origMM = window.matchMedia;
+      window.matchMedia = function(q){
+        if (/prefers-reduced-motion/i.test(String(q))) return { matches: false, media: q, addListener: function(){}, removeListener: function(){} };
+        return origMM.call(window, q);
+      };
+      window.cancelAnimationFrame = function(id){
+        visPaused = true;
+        return origCAF.call(window, id);
+      };
+      window.clearInterval = function(id){
+        visPaused = true;
+        return origCI.call(window, id);
+      };
+      if (runBtn) {
+        var beforeTxt = runBtn.textContent;
+        runBtn.click();
+        var afterClickTxt = runBtn.textContent;
+        var origHidden = Object.getOwnPropertyDescriptor(Document.prototype, 'hidden') || Object.getOwnPropertyDescriptor(document, 'hidden');
+        Object.defineProperty(document, 'hidden', { configurable: true, get: function(){ return true; } });
+        document.dispatchEvent(new Event('visibilitychange'));
+        if (afterClickTxt !== beforeTxt && runBtn.textContent === beforeTxt) visPaused = true;
+        if (origHidden) Object.defineProperty(document, 'hidden', origHidden);
+        else delete document.hidden;
+        window.cancelAnimationFrame = origCAF;
+        window.clearInterval = origCI;
+        if (!visPaused && afterClickTxt !== beforeTxt) runBtn.click();
+      } else {
+        window.cancelAnimationFrame = origCAF;
+        window.clearInterval = origCI;
+      }
+      window.matchMedia = origMM;
+    } catch (e) {}
+    out.visPaused = visPaused;
+
+    window.scrollTo(0, 0);
+    document.documentElement.style.scrollBehavior = origSB;
+    if (spacer) spacer.remove();
+    window.parent.postMessage({ type: 'ttg-5-5-grade', token: ${JSON.stringify(token)}, data: out }, '*');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 60); });
+  else setTimeout(run, 60);
+})();
+<\/script>`;
+  }
+
+  function injectProbe(html, token) {
+    const probe = buildProbeScript(token);
+    if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, probe + '</body>');
+    return html + probe;
+  }
+
+  function danhGia(code, data) {
+    const results = [];
+    const add = (pass, titleEn, titleVi, detailEn, detailVi) => {
+      results.push({ pass, title: UX.t(titleEn, titleVi), detail: UX.t(detailEn, detailVi) });
+    };
+    const s = data.solid || {};
+    const n = data.near || {};
+    const t0 = data.top0 || {};
+    const t3 = data.top3 || {};
+    const sc = data.scrolled || {};
+    const t1 = data.tier1 || {};
+
+    const posOk = data.ok && s.position === 'sticky' && s.top === '0px' && s.height >= 48 && s.height <= 80;
+    add(posOk,
+      '1. Sticky header pinned at top (48-80 px)',
+      '1. Thanh dính đầu trang (cao 48 tới 80 px)',
+      `Measured: position=${s.position || 'none'}, top=${s.top || 'auto'}, height=${s.height || 0}px. Needs sticky, 0px, 48-80px on #site-header.`,
+      `Đo được: position=${s.position || 'không có'}, top=${s.top || 'auto'}, cao ${s.height || 0} px. Cần sticky, 0px và cao 48 tới 80 px trên #site-header.`
+    );
+
+    const solidOk = data.ok && s.blur === 'none' && (s.alpha || 0) >= 0.98;
+    const nearOk = data.ok && n.blur === 'none' && (n.alpha || 0) >= 0.90 && (n.alpha || 0) <= 0.985;
+    add(solidOk && nearOk,
+      '2. Solid (100%) and near-solid (90-98%) modes run with zero blur',
+      '2. Chế độ nền đặc (100%) và gần đặc (90 tới 98%) đều tắt mờ',
+      `Solid mode: blur=${s.blur || 'unknown'}, opacity=${Math.round((s.alpha || 0) * 100)}%. Near mode: blur=${n.blur || 'unknown'}, opacity=${Math.round((n.alpha || 0) * 100)}%. Fix in Steps 2 and 3.`,
+      `Nền đặc: blur=${s.blur || 'không rõ'}, độ đục ${Math.round((s.alpha || 0) * 100)}%. Gần đặc: blur=${n.blur || 'không rõ'}, độ đục ${Math.round((n.alpha || 0) * 100)}%. Sửa ở Bước 2 và Bước 3.`
+    );
+
+    const minC = Math.min(
+      s.contrastDarkHero || 0, s.contrastWhiteCard || 0,
+      n.contrastDarkHero || 0, n.contrastWhiteCard || 0,
+      sc.contrastDarkHero || 0, sc.contrastWhiteCard || 0
+    );
+    const minAlpha = Math.min(s.alpha || 0, n.alpha || 0, sc.alpha || 0);
+    const contrastOk = data.ok && minC >= 4.5 && minAlpha >= 0.90;
+    add(contrastOk,
+      '3. Header text contrast meets WCAG AA (>= 4.5:1) with >= 90% opacity in solid, near, and scrolled states',
+      '3. Tương phản chữ thanh đạt chuẩn AA (>= 4,5:1) và độ đục >= 90% ở nền đặc, gần đặc và lúc cuộn',
+      `Measured worst contrast (current theme): ${fmt(minC, 2)}:1, lowest opacity ${Math.round(minAlpha * 100)}%. Needs >= 4.5:1 and >= 90%.`,
+      `Đo được tương phản thấp nhất (theo nền hiện tại): ${fmt(minC, 2)}:1, độ đục thấp nhất ${Math.round(minAlpha * 100)}%. Cần từ 4,5:1 và từ 90% trở lên.`
+    );
+
+    const borderOk = data.ok && s.border >= 1 && s.border <= 2 && sc.border >= 1 && sc.border <= 2;
+    add(borderOk,
+      '4. Crisp bottom hairline border (1-2 px) when solid or scrolled',
+      '4. Đường viền dưới mảnh rõ nét (1 tới 2 px) khi ở nền đặc và lúc cuộn',
+      `Measured: solid=${s.border || 0}px, scrolled=${sc.border || 0}px. Needs 1px to 2px.`,
+      `Đo được: nền đặc=${s.border || 0} px, lúc cuộn=${sc.border || 0} px. Cần 1 tới 2 px.`
+    );
+
+    const topBlurOk = data.ok && t0.blurPx >= 8 && t0.blurPx <= 16 && t3.blurPx >= 8 && sc.blur === 'none' && (sc.alpha || 0) >= 0.90;
+    add(topBlurOk,
+      '5. Top-only blur (8-16 px at top) switches to solid within 4-24 px scroll',
+      '5. Chỉ mờ ở đỉnh (8 tới 16 px) và đổi sang nền đặc trong ngưỡng cuộn 4 tới 24 px',
+      `At y=0: blur=${t0.blur || 'none'}; at y=3: blur=${t3.blur || 'none'}; at y=${data.scrolledY || 25}: blur=${sc.blur || 'unknown'}, opacity=${Math.round((sc.alpha || 0) * 100)}% (Step 3).`,
+      `Tại y=0: blur=${t0.blur || 'none'}; tại y=3: blur=${t3.blur || 'none'}; tại y=${data.scrolledY || 25}: blur=${sc.blur || 'không rõ'}, độ đục ${Math.round((sc.alpha || 0) * 100)}% (Bước 3).`
+    );
+
+    const tierSetOk = data.origTier === '0' || data.origTier === '1';
+    const tierOk = data.ok && tierSetOk && t1.blur === 'none' && (t1.alpha || 0) >= 0.98 && t1.border >= 1 && t1.border <= 2;
+    add(tierOk,
+      '6. Software-renderer fallback sets data-tier and forces solid under data-tier="1"',
+      '6. Tự hạ nền đặc: gắn data-tier khi tải và ép nền đặc ở data-tier="1"',
+      `Initial data-tier="${data.origTier || 'missing'}"; under data-tier="1" at y=0: blur=${t1.blur || 'unknown'}, opacity=${Math.round((t1.alpha || 0) * 100)}%, border=${t1.border || 0}px (Step 4).`,
+      `Ban đầu data-tier="${data.origTier || 'chưa gắn'}"; khi đặt data-tier="1" ở y=0: blur=${t1.blur || 'không rõ'}, độ đục ${Math.round((t1.alpha || 0) * 100)}%, viền ${t1.border || 0} px (Bước 4).`
+    );
+
+    const badTrans = /\b(all|height|width|top|left|margin)\b/i.test(data.cardTransition || '');
+    const transOk = data.hasCard && /\btransform\b/i.test(data.cardTransition || '') && !badTrans;
+    const hoverOk = data.hasHoverRule && !data.hoverBadLayout && data.hoverLiftPx !== null && data.hoverLiftPx <= -2 && data.hoverLiftPx >= -6;
+    const motionOk = transOk && hoverOk && !data.badKeyframe && !data.hasBodyHas && data.hasReduced && data.visPaused;
+    add(motionOk,
+      '7. Clean motion: .card transform lift (-2 to -6 px), reduced-motion, pause on hidden tab',
+      '7. Chuyển động sạch: nhấc .card bằng transform (-2 tới -6 px), giảm chuyển động và dừng khi ẩn tab',
+      `Card found=${data.hasCard ? 'yes' : 'no'}; transition=${data.cardTransition}; hover translateY=${data.hoverLiftPx === null ? 'missing' : data.hoverLiftPx + 'px'}${data.hoverBadLayout ? ' (layout prop!)' : ''}; reduced-motion=${data.hasReduced ? 'yes' : 'no'}; hidden-tab pause=${data.visPaused ? 'yes' : 'no'} (Step 4).`,
+      `Có .card=${data.hasCard ? 'có' : 'thiếu'}; transition=${data.cardTransition}; rê translateY=${data.hoverLiftPx === null ? 'thiếu' : data.hoverLiftPx + 'px'}${data.hoverBadLayout ? ' (động bố cục!)' : ''}; prefers-reduced-motion=${data.hasReduced ? 'có' : 'thiếu'}; dừng khi ẩn tab=${data.visPaused ? 'có' : 'chưa'} (Bước 4).`
+    );
+
+    const passed = results.filter((r) => r.pass).length;
+    const tong = $('#tong-cham');
+    tong.className = passed === results.length ? 'ket' : passed >= 5 ? 'ket luu-y' : 'ket hong';
+    tong.textContent = UX.t(`Passed ${passed} / ${results.length} criteria.`, `Đạt ${passed} / ${results.length} tiêu chí.`);
+
+    const ds = $('#ds-cham');
+    ds.textContent = '';
+    for (const r of results) {
+      const div = document.createElement('div');
+      div.className = 'tieu-chi ' + (r.pass ? 'dat' : 'truot');
+      div.innerHTML = `<strong>${r.pass ? '[Đạt] ' : '[Chưa đạt] '}${r.title}</strong><span>${r.detail}</span>`;
+      if (UX.lang === 'en') div.querySelector('strong').textContent = (r.pass ? '[Pass] ' : '[Fail] ') + r.title;
+      ds.append(div);
+    }
+  }
+
+  let lastGrade = null;
+  function chamMa() {
+    const code = $('#o-ma').value.trim();
+    if (!code) {
+      $('#tong-cham').className = 'ket luu-y';
+      $('#tong-cham').textContent = UX.t('Paste your HTML code first, or click "Paste model solution" to test the grader.', 'Hãy dán mã HTML của bạn trước, hoặc bấm "Dán lời giải mẫu" để thử máy chấm.');
+      return;
+    }
+    const frame = $('#grade-frame');
+    activeToken = 'tk-' + Math.random().toString(36).slice(2);
+    clearTimeout(gradeTimer);
+    $('#tong-cham').className = 'ket luu-y';
+    $('#tong-cham').textContent = UX.t('Running inside sandboxed iframe...', 'Đang chạy đo trong khung tách biệt...');
+
+    $('#ov-user').srcdoc = code;
+    frame.srcdoc = injectProbe(code, activeToken);
+
+    gradeTimer = setTimeout(() => {
+      activeToken = '';
+      $('#tong-cham').className = 'ket hong';
+      $('#tong-cham').textContent = UX.t('Timed out waiting for the sandboxed frame (check for JS syntax errors in pasted code).', 'Quá thời gian chờ khung đo trả lời (hãy kiểm xem mã dán vào có lỗi cú pháp JavaScript không).');
+    }, 3000);
+  }
+
+  window.addEventListener('message', (e) => {
+    const frame = $('#grade-frame');
+    if (e.source !== frame.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg-5-5-grade' || e.data.token !== activeToken) return;
+    clearTimeout(gradeTimer);
+    activeToken = '';
+    lastGrade = { code: $('#o-ma').value, data: e.data.data };
+    danhGia(lastGrade.code, lastGrade.data);
+  });
+
+  async function napTep(duongDan, tenLoi) {
+    try {
+      const r = await fetch(duongDan);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      $('#o-ma').value = await r.text();
+      chamMa();
+    } catch {
+      $('#tong-cham').className = 'ket luu-y';
+      $('#tong-cham').textContent = UX.t(
+        `Could not auto-fetch ${tenLoi} over file://. Open ${duongDan}, copy its source, and paste it above.`,
+        `Không tự nạp được ${tenLoi} khi mở trực tiếp bằng file://. Hãy mở tệp ${duongDan}, chép mã nguồn rồi dán vào ô trên.`
+      );
+    }
   }
 
   addEventListener('DOMContentLoaded', () => {
+    $('#rng-blur').addEventListener('input', (e) => { state.blur = Number(e.target.value); state.frames = []; veGiaoDien(); });
+    $('#rng-alpha').addEventListener('input', (e) => { state.alpha = Number(e.target.value); state.frames = []; veGiaoDien(); });
+    $('#rng-cao').addEventListener('input', (e) => { state.cao = Number(e.target.value); state.frames = []; veGiaoDien(); });
+    $('#rng-vien').addEventListener('input', (e) => { state.vien = Number(e.target.value); veGiaoDien(); });
+    $('#rng-nguong').addEventListener('input', (e) => { state.nguong = Number(e.target.value); veGiaoDien(); });
     $('#sel-may').addEventListener('change', (e) => { state.may = e.target.value; state.frames = []; veGiaoDien(); });
-    $('#sel-bar').addEventListener('change', (e) => { state.bar = e.target.value; state.frames = []; veGiaoDien(); });
-    $('#tog-tuyet').addEventListener('click', () => { state.tuyet = !state.tuyet; state.frames = []; veGiaoDien(); });
-    $('#tog-robot').addEventListener('click', () => { state.robot = !state.robot; state.frames = []; veGiaoDien(); });
-    $('#tog-lang').addEventListener('click', () => { state.langHong = !state.langHong; state.daDungLang = false; state.frames = []; veGiaoDien(); });
+
+    $('#tog-toponly').addEventListener('click', () => { state.topOnly = !state.topOnly; state.frames = []; veGiaoDien(); });
     $('#tog-nen').addEventListener('click', () => { state.toi = !state.toi; veGiaoDien(); });
+    $('#tog-tuyet').addEventListener('click', () => { state.tuyet = !state.tuyet; veGiaoDien(); });
+    $('#tog-robot').addEventListener('click', () => { state.robot = !state.robot; veGiaoDien(); });
 
-    $('#btn-hong').addEventListener('click', () => {
-      state.may = 'mem'; state.bar = 'blur'; state.tuyet = true; state.robot = true; state.langHong = true; state.daDungLang = false; state.frames = [];
-      veGiaoDien();
-    });
-    $('#btn-sua').addEventListener('click', () => {
-      state.may = 'mem'; state.bar = 'solid'; state.tuyet = true; state.robot = true; state.langHong = false; state.daDungLang = false; state.frames = [];
-      veGiaoDien();
-    });
+    $('#btn-ve-mau').addEventListener('click', () => { Object.assign(state, MODEL); state.frames = []; veGiaoDien(); });
+    $('#btn-dac').addEventListener('click', () => { Object.assign(state, { blur: 0, alpha: 100, cao: 64, vien: 1, nguong: 8, topOnly: false, frames: [] }); veGiaoDien(); });
+    $('#btn-gan-dac').addEventListener('click', () => { Object.assign(state, { blur: 0, alpha: 94, cao: 64, vien: 1, nguong: 8, topOnly: false, frames: [] }); veGiaoDien(); });
+    $('#btn-hong').addEventListener('click', () => { Object.assign(state, { blur: 16, alpha: 72, cao: 64, vien: 0, nguong: 8, topOnly: false, may: 'mem', frames: [] }); veGiaoDien(); });
     $('#btn-chay').addEventListener('click', chayThuCuon);
-    $('#man-hinh').addEventListener('scroll', () => { veThanhMenu($('#man-hinh').scrollTop > 8); }, { passive: true });
+    $('#man-hinh').addEventListener('scroll', () => { veThanhMenu($('#man-hinh').scrollTop >= state.nguong); });
 
-    $('#form-kiem').addEventListener('submit', (e) => { e.preventDefault(); chamBai(true); });
-    $('#btn-lam-lai').addEventListener('click', () => {
-      $('#form-kiem').reset();
-      state.daCham = false;
-      for (const k of ['q1', 'q2', 'q3']) { $('#gy-' + k).textContent = ''; $('#gy-' + k).className = 'gop-y'; }
-      $('#diem-so').textContent = '';
+    $('#btn-chep').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('#ma-css').textContent);
+        const b = $('#btn-chep');
+        const old = b.innerHTML;
+        b.textContent = UX.t('Copied', 'Đã chép');
+        setTimeout(() => { b.innerHTML = old; }, 1200);
+      } catch {}
     });
 
-    UX.khiDoiTieng(veGiaoDien);
+    // Bug hunt handlers
+    document.querySelectorAll('#ban-xau [data-loi]').forEach((el) => {
+      el.addEventListener('click', () => chonLoi(el));
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chonLoi(el); } });
+    });
+    $('#btn-goi-y').addEventListener('click', () => {
+      document.querySelectorAll('#ban-xau [data-loi]').forEach((el) => el.classList.remove('goi-y'));
+      for (let i = 1; i <= 7; i++) {
+        if (!found.has(i)) {
+          const target = document.querySelector(`#ban-xau [data-loi="${i}"]`);
+          if (target) { target.classList.add('goi-y'); target.scrollIntoView({ behavior: giamCD() ? 'auto' : 'smooth', block: 'nearest' }); }
+          break;
+        }
+      }
+    });
+    $('#btn-reset-loi').addEventListener('click', () => {
+      found.clear();
+      document.querySelectorAll('#ban-xau [data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+      veLoi();
+    });
+
+    // Grader & overlay handlers
+    $('#btn-cham').addEventListener('click', chamMa);
+    $('#btn-dan-mau').addEventListener('click', () => napTep('ttg-5-5-ca-that-lop-mo/loi-giai.html', 'loi-giai.html'));
+    $('#btn-dan-xau').addEventListener('click', () => napTep('ttg-5-5-ca-that-lop-mo/xau.html', 'xau.html'));
+    $('#btn-xoa').addEventListener('click', () => {
+      $('#o-ma').value = '';
+      $('#ds-cham').textContent = '';
+      $('#tong-cham').textContent = '';
+      $('#ov-user').srcdoc = '';
+      lastGrade = null;
+    });
+    $('#rng-chong').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      $('#val-chong').textContent = `${v}%`;
+      $('#ov-user').style.opacity = String(v / 100);
+    });
+    $('#ov-user').style.opacity = '0.5';
+
+    UX.khiDoiTieng(() => {
+      veGiaoDien();
+      veLoi();
+      if (lastGrade) danhGia(lastGrade.code, lastGrade.data);
+    });
     veGiaoDien();
+    veLoi();
   });
 })();
 </script>

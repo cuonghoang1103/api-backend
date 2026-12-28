@@ -1,0 +1,564 @@
+<span class="eyebrow">Chương 10 · Bài 10.4</span>
+<h2>Sáng và tối, Việt và Anh</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có màn hình đọc sách Đèn Bàn hỗ trợ cả nền sáng tối lẫn tiếng Việt và tiếng Anh, không nháy trắng lúc tải và không vỡ bố cục khi chữ dài ra.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/mau.html" target="_blank" rel="noopener">bản mẫu Đèn Bàn</a>, bấm đổi tiếng và đổi sáng tối, rồi thu hẹp cửa sổ về cỡ điện thoại. Bạn khoan mở DevTools; hãy nhìn bằng mắt thường và ghi nhanh ba câu đoán sau, cuối bài mình so lại:</p>
+<ol>
+  <li>Ở nền tối, nút hành động chính có độ tương phản cao hơn hay thấp hơn so với nền sáng?</li>
+  <li>Khi chuyển từ tiếng Anh sang tiếng Việt, nhãn nút phụ dài thêm chừng bao nhiêu phần trăm?</li>
+  <li>Chiều cao dòng tiêu đề lớn hơn cỡ chữ khoảng bao nhiêu lần, còn ảnh bìa ở nền tối đã dịu đi khoảng bao nhiêu phần trăm?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Một giao diện hai nền, hai thứ tiếng tách gọn thành bốn lớp:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Bảng màu</span><span class="lz-t">Hai bảng giá trị, một bộ tên</span><span class="lz-d">Thành phần gọi màu theo vai trò, còn bảng sáng và tối nằm riêng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Chữ và hộp</span><span class="lz-t">Ẩn ngôn ngữ và chịu chữ dài</span><span class="lz-d">CSS ẩn ngôn ngữ còn lại, còn hàng nút tự xuống dòng khi chữ dài ra.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Hình vẽ</span><span class="lz-t">Ảnh và SVG đổi theo nền</span><span class="lz-d">Tranh SVG dùng chung biến màu với trang và đổi cảnh ngày đêm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Khởi tạo</span><span class="lz-t">Gắn nền trước lần vẽ đầu</span><span class="lz-d">Đoạn script ngắn ở đầu trang đọc lựa chọn đã lưu trước khi trình duyệt vẽ.</span></div>
+</div>
+<p>Giờ bạn mở <a href="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy thành <code>den-ban.html</code>. Trong đó đã có sẵn khung HTML, chữ song ngữ, hình vẽ và bố cục đen trắng; bạn viết tiếp dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: hai bảng giá trị, một bộ tên</h3>
+<p>Tệp bắt đầu đang là nền trắng chữ đen. Thay vì tô màu cứng lên từng nút, ta giữ một bộ tên vai trò cho hai bảng giá trị, giống kịch bản sân khấu chỉ ghi "đèn nền" và "đèn chính": khi đổi cảnh, thợ đèn chỉ tráo bảng công suất mà không sửa dòng kịch bản nào (ôn biến CSS ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/buoc-1.webp" width="1120" height="880" loading="lazy" alt="Trang Đèn Bàn đã có màu giấy ấm và nút xanh đậm, nhưng chữ Việt Anh vẫn hiện chung và khung SVG vẫn tối đen"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong <code>html[data-theme="dark"]</code>, bạn đặt <code>color-scheme</code> để trình duyệt đổi thanh cuộn theo nền tối. Tiếp đó, bạn chọn <code>--bg</code> và <code>--surface</code> để nền tối dịu và thẻ sáng hơn nền một bậc. Sau cùng, bạn nâng sáng <code>--accent</code> và đặt <code>--accent-ink</code> sao cho chữ trên nút nổi rõ.</p>
+<pre><code>:root {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #ece9e1;
+  --ink: #1a211d;
+  --ink-muted: #525c56;
+  --border: #dcd8ce;
+  --accent: #0f6b54;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1f1eb;
+  --shadow-card: 0 1px 2px rgba(26, 33, 29, 0.06), 0 10px 26px rgba(26, 33, 29, 0.05);
+}
+html[data-theme="dark"] {
+  color-scheme: ___;
+  --bg: ___;
+  --surface: ___;
+  --surface-2: #232c29;
+  --ink: #e7ece9;
+  --ink-muted: #9da9a3;
+  --border: #2e3935;
+  --accent: ___;
+  --accent-ink: ___;
+  --accent-soft: #18352c;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+.topbar, .panel-main, .panel-art {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+.seg, .note-card, .book-strip {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.lead, .note-meta, .book-meta, .art-caption, .nav a, .seg button {
+  color: var(--ink-muted);
+}
+.nav a:hover, .nav a[aria-current="page"] {
+  color: var(--ink);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--ink);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+button:focus-visible, a:focus-visible {
+  outline-color: var(--accent);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> trang chuyển sang sắc giấy ấm với hai thẻ trắng và nút xanh đậm, còn khi thêm tạm <code>data-theme="dark"</code> trong DevTools thì cả trang lật sang nền tối dịu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu thẻ tối trùng màu đen tuyền với nền thì mắt có tách được mép thẻ không, và chữ trắng trên nút sáng có rõ không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dòng đầu nhận tên chế độ tối; nền và mặt thẻ dùng hai sắc trầm gần đen nhưng thẻ sáng hơn một chút, còn màu nhấn sáng hơn thì chữ trên nút cần đổi sang sắc đậm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm giá trị là <code>color-scheme: dark</code>, <code>--bg: #121716</code>, <code>--surface: #1a211f</code>, <code>--accent: #63caa5</code> và <code>--accent-ink: #0d211b</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>:root {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-2: #ece9e1;
+  --ink: #1a211d;
+  --ink-muted: #525c56;
+  --border: #dcd8ce;
+  --accent: #0f6b54;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1f1eb;
+  --shadow-card: 0 1px 2px rgba(26, 33, 29, 0.06), 0 10px 26px rgba(26, 33, 29, 0.05);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121716;       /* dark slate-pine, never pure #000 */
+  --surface: #1a211f;  /* lifted 1 step lighter for card elevation */
+  --surface-2: #232c29;
+  --ink: #e7ece9;      /* soft off-white to avoid halation */
+  --ink-muted: #9da9a3;
+  --border: #2e3935;
+  --accent: #63caa5;   /* lifted mint-teal for AA contrast on dark */
+  --accent-ink: #0d211b;
+  --accent-soft: #18352c;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+.topbar, .panel-main, .panel-art {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+.seg, .note-card, .book-strip {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.lead, .note-meta, .book-meta, .art-caption, .nav a, .seg button {
+  color: var(--ink-muted);
+}
+.nav a:hover, .nav a[aria-current="page"] {
+  color: var(--ink);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--ink);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+button:focus-visible, a:focus-visible {
+  outline-color: var(--accent);
+}</code></pre><p>Hai bảng dùng chung đúng một bộ tên nên các thành phần không cần viết luật riêng cho nền tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--accent</code> ở bảng tối về <code>#0f6b54</code> rồi bật <code>data-theme="dark"</code>. Nút chính sẽ chìm vào thẻ tối và chữ đậm phía trên rất khó đọc. Xem xong thì trả lại màu cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: mang nền đen tuyền và màu nhấn nền sáng sang nền tối.</strong> Đảo sang <code>#000000</code> làm chữ trắng bị loá, còn giữ màu xanh đậm khiến nút tụt dưới chuẩn AA. Hãy dùng nền trầm nhỉnh hơn đen và nâng sáng màu nhấn lẫn chữ phụ (xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">bài 8.1 khoá UX/UI cho lập trình viên</a>).</p></div>
+
+<h3>Bước 2: đổi ngôn ngữ và giữ bố cục khi chữ dài ra</h3>
+<p>Ở Bước 1, chữ Việt và Anh đang hiện chung, hai nút bị xén đuôi và dấu tiếng Việt dính sát. Bố cục song ngữ cần giống bìa hồ sơ có gáy xếp ly chứ không phải hộp gỗ đóng cứng: khi xấp chữ tiếng Việt dài hơn, khung tự giãn ra thay vì cắt mất chữ (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">bài 3.3 khoá Nền tảng web</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/buoc-2.webp" width="1120" height="790" loading="lazy" alt="Trang Đèn Bàn chỉ còn hiện đúng tiếng Việt, nút bấm hiện đủ chữ, tiêu đề thoáng dấu và không tràn ngang"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn cho thanh trên và hàng nút xuống dòng bằng <code>flex-wrap</code>, rồi mở chiều rộng <code>.btn</code> bằng <code>width</code>. Kế tiếp, bạn nới <code>line-height</code> cho <code>.hero-title</code> và <code>body</code>. Sau cùng, bạn đặt <code>min-width</code> và <code>overflow-wrap</code> để tên tệp dài tự ngắt dòng.</p>
+<pre><code>[data-lang] {
+  display: none;
+}
+html[lang="vi"] [data-lang="vi"],
+html[lang="en"] [data-lang="en"] {
+  display: inline;
+}
+.topbar, .nav, .actions {
+  flex-wrap: ___;
+}
+.btn {
+  width: ___;
+  white-space: normal;
+  text-align: center;
+}
+.hero-title {
+  line-height: ___;
+}
+body {
+  line-height: ___;
+}
+.desk {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+.panel-main, .panel-art, .note-card, .book-meta-wrap {
+  min-width: ___;
+  overflow-wrap: ___;
+}
+@media (max-width: 780px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .panel-main, .panel-art {
+    padding: 20px;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tiếng Anh lặp lại biến mất, hai nút hiện trọn chữ Việt không bị cắt, tiêu đề thoáng dấu và ở 390px tên tệp dài tự xuống dòng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cột trong Grid muốn co nhỏ hơn nội dung dài thì sàn rộng tối thiểu phải bằng mấy, và nút song ngữ có nên khoá cứng chiều rộng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hàng flex cần từ khoá cho phép rớt hàng, còn nút nên co giãn theo nhãn thay vì khoá chiều rộng. Tiêu đề cần thoáng hơn kiểu không dấu, thân văn đủ rộng, còn cột chứa tên tệp cần tháo mức rộng tối thiểu mặc định rồi cho phép ngắt chuỗi bất cứ chỗ nào chạm mép.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Sáu giá trị là <code>flex-wrap: wrap</code>, <code>width: auto</code>, <code>line-height: 1.3</code> cho <code>.hero-title</code>, <code>line-height: 1.6</code> cho <code>body</code>, <code>min-width: 0</code> và <code>overflow-wrap: anywhere</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>[data-lang] {
+  display: none;
+}
+html[lang="vi"] [data-lang="vi"],
+html[lang="en"] [data-lang="en"] {
+  display: inline;
+}
+.topbar, .nav, .actions {
+  flex-wrap: wrap;
+}
+.btn {
+  width: auto;
+  white-space: normal;
+  text-align: center;
+}
+.hero-title {
+  line-height: 1.3;  /* breathing room for stacked Vietnamese diacritics */
+}
+body {
+  line-height: 1.6;
+}
+.desk {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+.panel-main, .panel-art, .note-card, .book-meta-wrap {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 780px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .panel-main, .panel-art {
+    padding: 20px;
+  }
+}</code></pre><p>Bám theo thuộc tính <code>lang</code> trên thẻ <code>html</code> vừa gọn vừa giúp trình đọc màn hình đọc đúng giọng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>line-height</code> của <code>.hero-title</code> xuống <code>1.02</code> rồi kéo hẹp cửa sổ cho tiêu đề rớt hai dòng. Dấu mũ ở dòng dưới sẽ gần chạm chân chữ dòng trên; xem xong bạn trả lại giá trị cũ.</p>
+
+<h3>Bước 3: ảnh và SVG đổi màu theo nền</h3>
+<p>Cuối Bước 2, khung cửa sổ SVG vẫn đen đặc với mặt trời đè lên mặt trăng. Tranh trên giao diện hai nền cần hành xử như ô kính cửa sổ thay vì miếng nhãn trắng dán lên tường đen: sang đêm thì trời tối lại, trăng và đèn bàn hiện ra, còn ảnh bìa dịu bớt chói.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/buoc-3.webp" width="1120" height="790" loading="lazy" alt="Khung cửa sổ SVG đã hiện rõ bầu trời sáng, mặt trời, hai ngọn đồi, đèn bàn, sách mở và cốc gốm, nhưng nút chọn ngôn ngữ và nền chưa sáng trạng thái"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn nối <code>stroke</code> của <code>.brand-icon</code> theo màu chữ hiện tại và đặt biến màu trời vào <code>fill</code> của <code>.art-sky</code>. Tiếp theo, bạn dùng <code>opacity</code> để giấu <code>.art-night</code> ban ngày và giấu <code>.art-day</code> ban đêm. Sau cùng, bạn thêm hàm hạ sáng trong <code>filter</code> cho <code>.cover-img</code>.</p>
+<pre><code>:root {
+  --art-sky: #dcebf2;
+  --art-hill-far: #a8c7bc;
+  --art-hill-near: #739e8d;
+  --art-sun: #f0b95b;
+  --art-cloud: #f9fbfc;
+  --art-desk: #d8cbb8;
+  --art-paper: #fffdf8;
+  --art-mug: #c97b54;
+  --art-glow: rgba(240, 185, 91, 0);
+}
+html[data-theme="dark"] {
+  --art-sky: #17222c;
+  --art-hill-far: #1f3330;
+  --art-hill-near: #182925;
+  --art-sun: #f3d98b;
+  --art-cloud: #273947;
+  --art-desk: #332d27;
+  --art-paper: #272e2b;
+  --art-mug: #b06a48;
+  --art-glow: rgba(243, 217, 139, 0.22);
+}
+.brand-icon {
+  color: var(--accent);
+  stroke: ___;
+}
+.art-sky { fill: var(___); }
+.art-hill-far { fill: var(--art-hill-far); }
+.art-hill-near { fill: var(--art-hill-near); }
+.art-sun, .art-moon { fill: var(--art-sun); }
+.art-cloud { fill: var(--art-cloud); }
+.art-window { stroke: var(--surface); fill: none; }
+.art-desk { fill: var(--art-desk); }
+.art-lamp { fill: var(--accent); }
+.art-paper { fill: var(--art-paper); stroke: var(--border); }
+.art-line { stroke: var(--ink-muted); opacity: 0.45; }
+.art-mug { fill: var(--art-mug); }
+.art-mug-handle { stroke: var(--art-mug); }
+.art-glow { fill: var(--art-glow); }
+.art-day { opacity: 1; transition: opacity 220ms ease; }
+.art-night { opacity: ___; transition: opacity 220ms ease; }
+html[data-theme="dark"] .art-day { opacity: ___; }
+html[data-theme="dark"] .art-night { opacity: 1; }
+html[data-theme="dark"] .cover-img {
+  filter: ___ contrast(1.05);
+  border-color: var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-day, .art-night { transition: none; }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> khung tranh hiện rõ cảnh ban ngày mà không có trăng sao đè lên; khi bật <code>data-theme="dark"</code> trong DevTools thì cảnh chuyển sang đêm có quầng đèn và bìa sách dịu lại.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ khoá nào giúp nét SVG tự lấy màu chữ hiện tại, và độ mờ bằng mấy thì lớp thừa biến mất hẳn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Biểu tượng đèn dùng từ khoá kế thừa màu chữ, bầu trời gọi lại biến trời ở đầu khối, hai chỗ độ mờ là mức ẩn hoàn toàn, còn bộ lọc ảnh giảm độ sáng xuống dưới mức gốc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống là <code>stroke: currentColor</code>, <code>fill: var(--art-sky)</code>, <code>opacity: 0</code> cho <code>.art-night</code>, <code>opacity: 0</code> cho <code>html[data-theme="dark"] .art-day</code> và <code>filter: brightness(0.86) contrast(1.05)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>:root {
+  --art-sky: #dcebf2;
+  --art-hill-far: #a8c7bc;
+  --art-hill-near: #739e8d;
+  --art-sun: #f0b95b;
+  --art-cloud: #f9fbfc;
+  --art-desk: #d8cbb8;
+  --art-paper: #fffdf8;
+  --art-mug: #c97b54;
+  --art-glow: rgba(240, 185, 91, 0);
+}
+html[data-theme="dark"] {
+  --art-sky: #17222c;
+  --art-hill-far: #1f3330;
+  --art-hill-near: #182925;
+  --art-sun: #f3d98b;
+  --art-cloud: #273947;
+  --art-desk: #332d27;
+  --art-paper: #272e2b;
+  --art-mug: #b06a48;
+  --art-glow: rgba(243, 217, 139, 0.22);
+}
+.brand-icon {
+  color: var(--accent);
+  stroke: currentColor;
+}
+.art-sky { fill: var(--art-sky); }
+.art-hill-far { fill: var(--art-hill-far); }
+.art-hill-near { fill: var(--art-hill-near); }
+.art-sun, .art-moon { fill: var(--art-sun); }
+.art-cloud { fill: var(--art-cloud); }
+.art-window { stroke: var(--surface); fill: none; }
+.art-desk { fill: var(--art-desk); }
+.art-lamp { fill: var(--accent); }
+.art-paper { fill: var(--art-paper); stroke: var(--border); }
+.art-line { stroke: var(--ink-muted); opacity: 0.45; }
+.art-mug { fill: var(--art-mug); }
+.art-mug-handle { stroke: var(--art-mug); }
+.art-glow { fill: var(--art-glow); }
+.art-day { opacity: 1; transition: opacity 220ms ease; }
+.art-night { opacity: 0; transition: opacity 220ms ease; }
+html[data-theme="dark"] .art-day { opacity: 0; }
+html[data-theme="dark"] .art-night { opacity: 1; }
+html[data-theme="dark"] .cover-img {
+  filter: brightness(0.86) contrast(1.05); /* tame bright cover on dark card */
+  border-color: var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-day, .art-night { transition: none; }
+}</code></pre><p>Dùng biến màu giúp một bức tranh SVG phục vụ trọn cả hai nền, còn <code>prefers-reduced-motion</code> tắt chuyển mờ khi người dùng không thích hiệu ứng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá luật <code>html[data-theme="dark"] .art-day { opacity: 0; }</code> rồi bật nền tối. Mặt trời và mây sẽ nổi đè lên mặt trăng khuyết trên trời đêm; xem xong bạn đặt lại dòng đó.</p>
+
+<h3>Bước 4: không nháy trắng lúc tải và bật nút chuyển đổi</h3>
+<p>Hai cụm nút <code>VI / EN</code> và <code>Sáng / Tối</code> vẫn chưa sáng ô đang chọn và bấm chưa đổi. Nếu đặt hết JavaScript ở cuối trang, trình duyệt sẽ vẽ khung sáng trước rồi mới lật sang tối, gây chớp trắng. Đặt đoạn script đồng bộ trong <code>&lt;head&gt;</code> giống kéo rèm trước khi bật đèn sân khấu: người xem thấy đúng nền đêm ngay khung đầu (ôn sự kiện DOM ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">bài 4.5 khoá Nền tảng web</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/buoc-4.webp" width="1120" height="790" loading="lazy" alt="Trang Đèn Bàn hoàn chỉnh với hai ô nút đang chọn VI và Sáng nổi bật bằng nền trắng trên thanh công cụ"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán đoạn đầu vào <code>&lt;head&gt;</code> trên <code>&lt;style&gt;</code>: truyền truy vấn nền tối vào <code>matchMedia</code>, rồi gắn lên <code>documentElement.dataset</code> và thuộc tính ngôn ngữ. Dán đoạn hai trước <code>&lt;/body&gt;</code>: điền thuộc tính trạng thái vào <code>setAttribute</code> rồi gọi hàm đồng bộ khi trang mở.</p>
+<pre><code>&lt;!-- Paste inside &lt;head&gt;, before &lt;style&gt; --&gt;
+&lt;script&gt;
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('denban.theme'); } catch (e) {}
+  window.__darkMQ = window.matchMedia('___');
+  var theme = saved === 'dark' || saved === 'light'
+    ? saved
+    : (window.__darkMQ.matches ? 'dark' : 'light');
+  document.documentElement.dataset.___ = theme;
+  var lang = null;
+  try { lang = localStorage.getItem('denban.lang'); } catch (e) {}
+  if (lang === 'en' || lang === 'vi') document.documentElement.___ = lang;
+})();
+&lt;/script&gt;
+
+&lt;!-- Paste right before &lt;/body&gt; --&gt;
+&lt;script&gt;
+const root = document.documentElement;
+const themeBtns = document.querySelectorAll('[data-set-theme]');
+const langBtns = document.querySelectorAll('[data-set-lang]');
+
+function mark(btns, key, val) {
+  btns.forEach((b) => b.setAttribute('___', String(b.dataset[key] === val)));
+}
+function syncButtons() {
+  mark(themeBtns, 'setTheme', root.dataset.theme);
+  mark(langBtns, 'setLang', root.lang);
+}
+function setTheme(next, persist) {
+  root.dataset.theme = next;
+  if (persist) { try { localStorage.setItem('denban.theme', next); } catch {} }
+  syncButtons();
+}
+function setLang(next) {
+  root.lang = next;
+  try { localStorage.setItem('denban.lang', next); } catch {}
+  syncButtons();
+}
+themeBtns.forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.setTheme, true)));
+langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+window.__darkMQ.addEventListener('change', (e) => {
+  var saved = null;
+  try { saved = localStorage.getItem('denban.theme'); } catch {}
+  if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
+});
+___();
+&lt;/script&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai ô <code>VI</code> và <code>Sáng</code> nổi bật bằng nền trắng ngay lúc mở trang; bấm <code>Tối</code> rồi nhấn F5 thì nền tối giữ nguyên không nháy trắng, còn bấm <code>EN</code> thì cả trang đổi sang tiếng Anh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thẻ <code>html</code> đang dùng tên dữ liệu nào để bật bảng màu tối, thuộc tính nào để đổi ngôn ngữ, và nút chuyển trạng thái cần thuộc tính ARIA nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chuỗi trong <code>matchMedia</code> là điều kiện media hỏi chế độ tối từ hệ điều hành; hai chỗ kế tiếp khớp tên thuộc tính chủ đề và ngôn ngữ trên thẻ gốc. Ở đoạn dưới, thuộc tính truyền vào <code>setAttribute</code> khớp bộ chọn ở Bước 1, còn dòng cuối gọi hàm cập nhật nút ngay phía trên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống là <code>(prefers-color-scheme: dark)</code>, <code>document.documentElement.dataset.theme = theme</code>, <code>document.documentElement.lang = lang</code>, <code>aria-pressed</code> và <code>syncButtons()</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>&lt;script&gt;
+/* Step 4: apply saved or system theme and language before first paint */
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem('denban.theme'); } catch (e) {}
+  window.__darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+  var theme = saved === 'dark' || saved === 'light'
+    ? saved
+    : (window.__darkMQ.matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = theme;
+  var lang = null;
+  try { lang = localStorage.getItem('denban.lang'); } catch (e) {}
+  if (lang === 'en' || lang === 'vi') document.documentElement.lang = lang;
+})();
+&lt;/script&gt;</code></pre><pre><code>&lt;script&gt;
+/* Step 4: wire theme and language switches and sync aria-pressed */
+const root = document.documentElement;
+const themeBtns = document.querySelectorAll('[data-set-theme]');
+const langBtns = document.querySelectorAll('[data-set-lang]');
+
+function mark(btns, key, val) {
+  btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === val)));
+}
+function syncButtons() {
+  mark(themeBtns, 'setTheme', root.dataset.theme);
+  mark(langBtns, 'setLang', root.lang);
+}
+function setTheme(next, persist) {
+  root.dataset.theme = next;
+  if (persist) { try { localStorage.setItem('denban.theme', next); } catch {} }
+  syncButtons();
+}
+function setLang(next) {
+  root.lang = next;
+  try { localStorage.setItem('denban.lang', next); } catch {}
+  syncButtons();
+}
+themeBtns.forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.setTheme, true)));
+langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+window.__darkMQ.addEventListener('change', (e) => {
+  var saved = null;
+  try { saved = localStorage.getItem('denban.theme'); } catch {}
+  if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
+});
+syncButtons();
+&lt;/script&gt;</code></pre><p>Chạy đồng bộ trong <code>&lt;head&gt;</code> chặn đứng cú nháy trắng, còn <code>try / catch</code> quanh <code>localStorage</code> tránh lỗi ở chế độ duyệt riêng tư chặt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> chuyển đoạn script đầu xuống cuối <code>&lt;body&gt;</code> rồi tải lại trang ở nền tối (hoặc thử nút Mô phỏng tải lại trong trang mô phỏng). Bạn sẽ thấy màn hình lóe trắng một nhịp trước khi sẫm lại; xem xong nhớ đưa về <code>&lt;head&gt;</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đọc <code>localStorage</code> trong script có <code>defer</code> hoặc trong <code>useEffect</code>.</strong> Trình duyệt luôn vẽ khung sáng đầu tiên trước khi mã tải trễ kịp chạy, gây chói mắt mỗi lần mở trang mới. Hãy luôn giữ một đoạn script nội tuyến siêu gọn ngay trong <code>&lt;head&gt;</code>.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng 10.4 để kéo thử các thông số</span>
+    <span class="lc-sub">Kéo độ sáng thẻ tối, màu nhấn, chiều cao dòng, bề rộng khung và thử cú nháy trắng.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Đối chiếu ba câu đoán đầu bài: nút chính nền tối đạt tương phản cao hơn nền sáng (8,41 lần so với 6,46 lần); nút phụ phình từ 12 lên 21 ký tự (tăng 75 %); dòng tiêu đề là 1,3 và ảnh bìa nền tối giảm 14 % xuống còn 86 % độ sáng.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nền và thẻ tối</td><td><code>#121716</code> và <code>#1a211f</code></td><td>Tránh đen tuyền gây loá, thẻ sáng hơn một bậc để tách lớp.</td></tr>
+    <tr><td>Nút chính nền tối</td><td><code>#63caa5</code> và <code>#0d211b</code></td><td>Nâng sáng màu nhấn và dùng chữ đậm đạt tương phản 8,41 lần.</td></tr>
+    <tr><td>Chiều cao dòng</td><td><code>1,3</code> và <code>1,6</code></td><td>Đủ khoảng trống cho dấu xếp tầng tiếng Việt.</td></tr>
+    <tr><td>Vùng bấm tối thiểu</td><td><code>44px</code></td><td>Dễ chạm bằng ngón tay trên điện thoại.</td></tr>
+    <tr><td>Bộ lọc ảnh bìa</td><td><code>brightness(0.86) contrast(1.05)</code></td><td>Hạ độ chói ảnh sáng trên thẻ tối mà vẫn rõ nét.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Nền sáng, chữ chính trên mặt thẻ: 16,42 lần, đạt chuẩn AAA.
+Nền sáng, chữ phụ trên mặt thẻ: 6,94 lần, đạt chuẩn AA.
+Nền sáng, chữ trắng trên nút chính: 6,46 lần, đạt chuẩn AA.
+Nền tối, chữ chính trên mặt thẻ: 13,72 lần, đạt chuẩn AAA.
+Nền tối, chữ phụ trên mặt thẻ: 6,74 lần, đạt chuẩn AA.
+Nền tối, chữ đậm trên nút nhấn sáng: 8,41 lần, đạt chuẩn AAA.
+Bản xấu, nút chính giữ màu nền sáng với chữ tối: 2,79 lần, không đạt AA.
+Nút phụ tiếng Việt dài 21 ký tự so với 12 ký tự tiếng Anh, tăng 75 %.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc chơi mục Tìm lỗi trong trang mô phỏng) để tự tìm 7 lỗi thật trong 5 phút trước khi mở đáp án.</p>
+<details>
+  <summary>Đáp án 7 lỗi trong bản xấu</summary>
+  <ol>
+    <li>Liên kết điều hướng khoá rộng 78px theo chữ tiếng Anh nên nhãn tiếng Việt bị xén cụt đuôi.</li>
+    <li>Tiêu đề đặt chiều cao dòng 1,02 quá chật khiến dấu tiếng Việt chạm sát dòng trên.</li>
+    <li>Nút chính giữ màu xanh đậm nền sáng với chữ tối nên tương phản tụt còn 2,79 lần.</li>
+    <li>Nút phụ ép khung 124 nhân 32px khiến chữ Việt tràn viền và vùng bấm dưới 44px.</li>
+    <li>Thẻ ghi chú thiếu <code>min-width: 0</code> và <code>overflow-wrap</code> nên tên tệp dài đâm xuyên cạnh thẻ.</li>
+    <li>Khung tranh SVG tô cứng màu trời sáng và nền trắng chói lọi lạc tông trên nền đen.</li>
+    <li>Khối tiến độ sách dùng chữ xám chìm (2,45 lần) và ảnh bìa sáng gắt không hạ độ chói.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm bài của bạn</h3>
+<p>Bạn dán tệp <code>den-ban.html</code> vào mục <strong>Tự chấm</strong> trên <a href="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 10.4</a> để máy chấm tự kiểm 8 tiêu chí ở khổ 390px và chồng bản của bạn lên mẫu. Sửa xong rồi hãy mở <a href="/tai-lieu/ttg/ttg-10-4-sang-toi-viet-anh/loi-giai.html" target="_blank" rel="noopener">lời giải đầy đủ</a> để đối chiếu sau cùng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự làm không dùng AI)</strong></p>
+  <p>Từ bản vừa dựng, bạn đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt trọn 8 tiêu chí máy chấm:</p>
+  <ul>
+    <li><strong>Cần giữ:</strong> thuộc tính <code>data-set-theme</code>, <code>data-set-lang</code>, <code>data-lang</code> và các lớp <code>.panel-main</code>, <code>.hero-title</code>, <code>.lead</code>, <code>.btn-primary</code>, <code>.btn-ghost</code>, <code>.note-card</code>, <code>.art-sky</code>, <code>.art-day</code>, <code>.art-night</code>, <code>.cover-img</code>.</li>
+    <li><strong>Khoảng số đạt chuẩn:</strong> độ sáng nền sáng từ 0,70, nền tối 0,004–0,09; tương phản chữ chính từ 7 lần, chữ phụ và nút chính từ 4,5 lần ở cả hai nền; dòng tiêu đề 1,22–1,55, thân 1,45–1,90; nút cao từ 44px; độ sáng ảnh nền tối 0,65–0,95.</li>
+    <li><strong>Tự do đổi gu:</strong> đổi tông nhấn sang xanh chàm (<code>#1f548c</code> nền sáng, <code>#82b7f2</code> với chữ <code>#0d1d30</code> nền tối), đổi sắc nền, viết lại nội dung ứng dụng của bạn và phối lại màu tranh SVG.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> đạt 8 trên 8 tiêu chí, tải lại nền tối không nháy trắng và đổi Việt Anh ở 390px không tràn chữ.</p>
+</div>
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã đổi gì?</li>
+  <li>Vì sao bạn chọn vậy?</li>
+  <li>Bạn đã bỏ phương án nào?</li>
+</ol>
+<p>Ví dụ ba dòng thật:</p>
+<ol>
+  <li>Mình đổi màu nhấn sang xanh chàm (#1f548c sáng, #82b7f2 tối) và nâng dòng tiêu đề lên 1,35.</li>
+  <li>Theo mắt mình xanh chàm hợp sổ ghi chép lịch sử, còn 1,35 giúp dấu tiếng Việt thoáng hơn ở 390px.</li>
+  <li>Mình thử nền tối pha tím nhưng chữ phụ hơi đục trên máy cũ nên quay về xám lạnh.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn làm sáng tối và song ngữ Việt Anh thế nào để không nháy trắng và không vỡ bố cục?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Hai lỗi phổ biến là trang chớp trắng lúc mở và nút tiếng Việt bị cắt đuôi. Mình giữ một bộ biến CSS theo vai trò cho hai bảng giá trị sáng tối, nối luôn màu SVG vào đó. Để chặn nháy trắng, mình chạy một đoạn script nội tuyến đồng bộ trong head đọc localStorage hoặc prefers-color-scheme trước lần vẽ đầu; đánh đổi là phải giữ đoạn này thật ngắn. Với chữ dài, mình bỏ chiều rộng cứng, dùng flex-wrap, min-width: 0 và dòng 1,3 cho tiêu đề, rồi đo tương phản AA và kiểm tràn ở 390px cho cả hai tiếng."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I back one semantic variable set with light and dark tables, bind SVG fills to those tokens, and run a tiny synchronous head script before first paint to stop flashes. For bilingual copy, I drop fixed button widths, use flex-wrap, min-width: 0, and a 1.3 heading line height, then verify AA contrast and zero overflow at 390px."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">semantic token</span><span class="v">biến đặt tên theo vai trò như nền hay chữ phụ thay vì tên màu cụ thể.</span></div>
+  <div class="kv"><span class="k">color-scheme</span><span class="v">thuộc tính báo nền sáng tối cho trình duyệt để đổi thanh cuộn và ô nhập sẵn.</span></div>
+  <div class="kv"><span class="k">FOWT</span><span class="v">lỗi lóe sai nền trong tích tắc vì script chọn nền chạy sau lần vẽ đầu tiên.</span></div>
+  <div class="kv"><span class="k">text expansion</span><span class="v">độ giãn dài của nhãn chữ khi dịch sang ngôn ngữ khác.</span></div>
+  <div class="kv"><span class="k">currentColor</span><span class="v">từ khoá CSS lấy màu chữ hiện tại của phần tử để tô nét biểu tượng SVG.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giữ một bộ tên biến theo vai trò cho cả hai bảng sáng tối và đo tương phản trên mọi bề mặt.</li>
+  <li>Đặt script nội tuyến ngắn chạy đồng bộ trong <code>&lt;head&gt;</code> để gắn nền và ngôn ngữ trước lần vẽ đầu.</li>
+  <li>Không khoá cứng chiều rộng nút; kết hợp <code>flex-wrap</code>, <code>min-width: 0</code>, <code>overflow-wrap</code> và chiều cao dòng thoáng cho dấu Việt.</li>
+  <li>Nối SVG vào biến màu, dùng <code>currentColor</code> cho biểu tượng và hạ sáng nhẹ ảnh bìa ở nền tối.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: color-scheme</span><span class="lc-sub">Tài liệu trên developer.mozilla.org về cách báo nền sáng tối cho trình duyệt.</span></span>
+</a>
+<a class="link-card" href="https://web.dev/articles/building/a-theme-switch-component" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">web.dev: Building a theme switch component</span><span class="lc-sub">Hướng dẫn trên web.dev về nút đổi sáng tối, lưu lựa chọn và tránh nháy nền.</span></span>
+</a>

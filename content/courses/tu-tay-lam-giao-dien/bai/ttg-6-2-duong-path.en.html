@@ -1,0 +1,243 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.2</span>
+<h2>Paths and hand-drawn Bézier curves</h2>
+<p class="lead">By the end of this lesson, you will hand-code a single HTML file drawing the Clay Sprout character with pure <code>&lt;path&gt;</code> elements in both light and dark themes. You will read <code>M</code>, <code>L</code>, <code>Q</code>, <code>A</code>, and <code>C</code> like walking directions, align handles to avoid kinks, and defend every number in an interview. This prepares you directly for building Kibi the robot in Lesson 6.4.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-6-2-duong-path/mau.html" target="_blank" rel="noopener">Clay Sprout model</a> at full size without checking its source code. Study it for a minute and jot down your visual guesses to compare at the end:</p>
+<ol>
+<li>Where the collar rim meets the pot body, about how many units does the rim's bottom edge overhang the pot wall on each side?</li>
+<li>About how many units below the mouth corners does the lowest midpoint of the smile dip?</li>
+<li>Is the thin background halo half as thick, a third as thick, or nearly the same weight as the main outline?</li>
+</ol>
+
+<h3>Break the model into layers</h3>
+<p>Clay Sprout stacks four layers from back to front inside the <code>viewBox</code> from Lesson 6.1, so HTML order alone decides what sits in front.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Sunlit backdrop</span><span class="lz-t">two circular arcs behind the sprout</span><span class="lz-d">A warm dome and a lighter outer ring frame the foliage softly against the stage.</span></div>
+  <div class="lz-layer"><span class="lz-k">Sprout stem</span><span class="lz-t">a flowing S-curved spine</span><span class="lz-d">Placed behind the collar rim so its base tucks neatly inside the pot opening.</span></div>
+  <div class="lz-layer"><span class="lz-k">Pot and face</span><span class="lz-t">two trapezoids with calm eyes and smile</span><span class="lz-d">Anchors the character over the shadow while keeping facial details crisp on top.</span></div>
+  <div class="lz-layer"><span class="lz-k">Stroke polish</span><span class="lz-t">rounded endings and stepped weights</span><span class="lz-d">A few CSS rules soften sharp tips and let background lines recede.</span></div>
+</div>
+<p>Save a local copy of the <a href="/tai-lieu/ttg/ttg-6-2-duong-path/bat-dau.html" target="_blank" rel="noopener">starter file</a> and open it beside your editor. It already includes the card, light and dark tokens, ground shadow, and two eyes.</p>
+
+<h3>Step 1: draft the pot body and rim with M, L, and Z</h3>
+<p>Before writing code, sketch the pot on 320×320 graph paper with a vertical axis at <code>x = 160</code>, mark its corners, and read those pairs in order. The <code>d</code> string works like walking directions: <code>M</code> means stand here, <code>L</code> means walk straight to the next corner, and <code>Z</code> means return to where you started. After this step, you will see a closed stoneware pot wrapping around the two eyes.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-1.webp" width="860" height="440" loading="lazy" alt="Closed stoneware pot body and rim wrapping around the two eyes, with empty space above"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Paste both paths inside <code>&lt;g id="pot-group"&gt;</code> and complete the coordinates in each <code>d</code> attribute. The first two blanks mirror the right corners of the pot body across axis 160. The last two set the rim's bottom corners so the rim tapers slightly inward and overhangs both sides evenly.</p>
+<pre><code>&lt;path id="pot-body" class="pot-fill ink-stroke" d="M 106 184 L ___ 184 L ___ 268 L 122 268 Z"/&gt;
+&lt;path id="pot-rim" class="pot-rim ink-stroke" d="M 96 164 L 224 164 L ___ 184 L ___ 184 Z"/&gt;</code></pre>
+<p><strong>You got it when:</strong> the pot body has all four outlined sides and both eyes sit centered inside it. The collar rim overhangs evenly on both sides.</p>
+<details><summary>Hint 1: a question back</summary><p>How far does each left corner of the pot body sit from the vertical axis 160 so you can mirror the right side? Where should the rim's bottom corners sit to overhang evenly on both sides?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Measure each left pot corner's distance from 160 and add that exact distance to the right. For the rim bottom, choose a symmetric pair tucked slightly inside the rim top while still overhanging the pot opening evenly.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>214</code> and <code>198</code> on the right side of <code>#pot-body</code>, and <code>220</code> and <code>100</code> for the rim bottom corners.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>          &lt;path id="pot-body" class="pot-fill ink-stroke" d="M 106 184 L 214 184 L 198 268 L 122 268 Z"/&gt;
+          &lt;path id="pot-rim" class="pot-rim ink-stroke" d="M 96 164 L 224 164 L 220 184 L 100 184 Z"/&gt;</code></pre>
+<p>Every left and right corner mirrors evenly across x = 160 so the pot stands upright, and <code>Z</code> strokes the fourth side cleanly.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> remove the trailing <code>Z</code> on <code>#pot-body</code>. The cream fill still closes, yet the left border disappears completely. Put <code>Z</code> back afterward.</p>
+
+<h3>Step 2: pull one-handle curves with Q</h3>
+<p>A quadratic Bézier curve <code>Q</code> acts like stretching a rubber band between two pins and pulling the middle gently with one finger: the line bends smoothly toward your fingertip without touching it. After this step, the pot smiles warmly beneath two green leaves.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-2.webp" width="860" height="440" loading="lazy" alt="Stoneware pot smiling below the eyes with two green leaves floating above the rim"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Paste the leaves inside <code>&lt;g id="sprout-leaves"&gt;</code> and the smile at the end of <code>&lt;g id="face"&gt;</code>, then complete each <code>d</code> attribute. The first two blanks set the horizontal control points for both leaves. The last two place the x and y handle for the smile.</p>
+<pre><code>&lt;path id="leaf-left" class="leaf-fill ink-stroke" d="M 160 96 Q 128 96 96 64 Q ___ 60 160 96 Z"/&gt;
+&lt;path id="leaf-right" class="leaf-shade ink-stroke" d="M 160 96 Q 186 58 226 58 Q ___ 92 160 96 Z"/&gt;
+
+&lt;path id="smile" class="line-only ink-stroke" d="M 146 232 Q ___ ___ 174 232"/&gt;</code></pre>
+<p><strong>You got it when:</strong> a smooth curved smile appears below the eyes and two green leaves meet cleanly above the pot.</p>
+<details><summary>Hint 1: a question back</summary><p>Which vertical axis keeps the smile symmetric? To dip downward rather than arch upward, should the handle y value be larger or smaller than the corners?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Place the missing leaf handle x values near each blade's horizontal middle, and position the smile handle balanced horizontally on the center axis and lowered below the mouth corners.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>132</code> on the left leaf, <code>196</code> on the right leaf, and <code>160</code> with <code>244</code> on the smile.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>          &lt;path id="leaf-left" class="leaf-fill ink-stroke" d="M 160 96 Q 128 96 96 64 Q 132 60 160 96 Z"/&gt;
+          &lt;path id="leaf-right" class="leaf-shade ink-stroke" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/&gt;
+
+          &lt;path id="smile" class="line-only ink-stroke" d="M 146 232 Q 160 244 174 232"/&gt;</code></pre>
+<p>Two opposing <code>Q</code> curves shape clean botanical leaves with minimal points, and pulling the smile handle straight down keeps the face calm.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change the smile handle y to <code>220</code>. The mouth flips upside down into a frown right below the eyes. Return it to the number you filled in.</p>
+
+<h3>Step 3: draw a true sun dome with the arc command A</h3>
+<p>For an exact semicircle, the arc command <code>A</code> beats guessing Bézier handles every time. It works like bending a circular strip of a fixed radius from one nail to another and picking which side the curve bows toward. After this step, a warm sun dome and outer halo rise behind the leaves.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-3.webp" width="860" height="440" loading="lazy" alt="Warm sunlit semicircle and concentric outer halo arc rising behind the pot and leaves"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Paste both paths inside <code>&lt;g id="backdrop"&gt;</code> and fill in each <code>d</code> attribute. On each line, the first two blanks set the equal radii of that semicircle. The third blank is <code>sweep-flag</code>, which decides whether the arc bows upward or downward.</p>
+<pre><code>&lt;path id="sun-arc" class="sun-fill" d="M 88 164 A ___ ___ 0 0 ___ 232 164 Z"/&gt;
+&lt;path id="sun-halo" class="line-only halo-stroke" d="M 76 164 A ___ ___ 0 0 ___ 244 164"/&gt;</code></pre>
+<div class="callout"><p><strong>Borrowed for now:</strong> in the pre-filled <code>0 0</code> of <code>A</code>, the first zero sets ellipse rotation and the second selects the shorter arc.</p></div>
+<p><strong>You got it when:</strong> a warm semicircle rises evenly above the rim behind the leaves, framed by a wider concentric arc outside it.</p>
+<details><summary>Hint 1: a question back</summary><p>The spans from 88 to 232 and from 76 to 244 are full diameters, so how do the radii relate to them? Between 0 and 1, which sweep flag curves an arc upward?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For a true semicircle, both radii are equal and follow from the distance between each arc's endpoints. Both arcs curve upward in the same direction, so they share the same sweep flag.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>72</code>, <code>72</code>, and sweep flag <code>1</code> on <code>#sun-arc</code>, then <code>84</code>, <code>84</code>, and sweep flag <code>1</code> on <code>#sun-halo</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>          &lt;path id="sun-arc" class="sun-fill" d="M 88 164 A 72 72 0 0 1 232 164 Z"/&gt;
+          &lt;path id="sun-halo" class="line-only halo-stroke" d="M 76 164 A 84 84 0 0 1 244 164"/&gt;</code></pre>
+<p>Sharing the exact center on the pot rim keeps the gap even all around, and <code>#backdrop</code> places both arcs behind the pot automatically.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>sweep-flag</code> on <code>#sun-arc</code> to <code>0</code>. The semicircle flips upside down behind the pot walls instead of rising above them. Restore the value you filled in.</p>
+
+<h3>Step 4: curve a smooth S-shaped stem with C</h3>
+<p>A cubic Bézier curve <code>C</code> gives you two independent handles: one steers departure, the other steers arrival. Joining two <code>C</code> segments is like two highway bends meeting at a bridge: whichever heading you exit the first bend on, the second must enter along that exact straight line, or the path kinks. After this step, a smooth S-curved stem links the pot rim to the leaf base.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-4.webp" width="860" height="440" loading="lazy" alt="Smooth S-curved stem connecting the center of the pot rim cleanly up to the leaf base"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Paste the stem inside <code>&lt;g id="sprout-stem"&gt;</code> and complete its <code>d</code> attribute. The first two blanks place the join point halfway up the stem. The final two place the outgoing handle mirrored directly opposite <code>142 146</code> across that join.</p>
+<pre><code>&lt;path id="stem" class="line-only ink-stroke" d="M 160 164 C 160 148, 142 146, ___ ___ C ___ ___, 168 106, 160 96"/&gt;</code></pre>
+<p><strong>You got it when:</strong> an S-shaped stem rises from the middle of the pot rim to where both leaves meet, flowing smoothly through the center with zero bend.</p>
+<details><summary>Hint 1: a question back</summary><p>Stepping from incoming handle <code>(142, 146)</code> to the middle join moves right by some amount and up by some amount. Where does repeating that exact same step land on the far side of the join?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose a join point slightly left of center halfway up the stem, then position the outgoing handle opposite the incoming handle along the same straight line through that join.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill join point <code>152</code> and <code>130</code>, and mirrored outgoing handle <code>162</code> and <code>114</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>          &lt;path id="stem" class="line-only ink-stroke" d="M 160 164 C 160 148, 142 146, 152 130 C 162 114, 168 106, 160 96"/&gt;</code></pre>
+<p>Going from <code>(142, 146)</code> to <code>(152, 130)</code> shifts by +10 and -16; repeating that step lands on <code>(162, 114)</code> so both tangents align seamlessly.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change the second segment's first handle to <code>134 118</code>. Right across the sun dome, the stem snaps into a sharp bent elbow. Restore the pair you filled in.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: joining two cubic C curves with unaligned handles.</strong> When handles around a join fall off one straight line, the eye catches a sharp crease even at small sizes. Mirror the incoming handle mathematically across the join point so both stay aligned.</p></div>
+
+<h3>Step 5: soften stroke caps and joins in CSS</h3>
+<p>In Step 4, needle spikes still poke past both leaf tips and the smile ends chop off flat. Rounding strokes in CSS works like switching to a round-nib ink pen so sharp leaf corners soften and open ends turn smooth.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-5.webp" width="860" height="440" loading="lazy" alt="Finished Clay Sprout with rounded stroke caps, soft leaf tips, and a lighter outer sun halo"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Paste these rules right below <code>/* Your code starts here */</code>. Fill in the two blanks for <code>stroke-linecap</code> to round open line ends and <code>stroke-linejoin</code> to round sharp corners. The three <code>stroke-width</code> rules for the stem, smile, and halo are pre-filled to step the weights.</p>
+<pre><code>.ink-stroke,
+.halo-stroke {
+  stroke-linecap: ___;
+  stroke-linejoin: ___;
+}
+
+#stem {
+  stroke-width: 4.5;
+}
+
+#smile {
+  stroke-width: 3.5;
+}
+
+.halo-stroke {
+  stroke-width: 2;
+}</code></pre>
+<p><strong>You got it when:</strong> spiky needle tips on both leaves melt into soft rounded points, smile ends turn round, and the outer halo steps softly behind the foliage.</p>
+<details><summary>Hint 1: a question back</summary><p>Between flat, square, and rounded endings, which suits a soft ink nib and removes sharp spikes on leaf tips?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Both cap and join properties accept the same smoothing value to soften every open end and sharp corner.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>round</code> for both <code>stroke-linecap</code> and <code>stroke-linejoin</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>  .ink-stroke,
+  .halo-stroke {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #stem {
+    stroke-width: 4.5;
+  }
+
+  #smile {
+    stroke-width: 3.5;
+  }
+
+  .halo-stroke {
+    stroke-width: 2;
+  }</code></pre>
+<p>Rounded caps and joins remove harsh spikes at acute leaf tips, and stepped weights let the character lead while the background arc steps back.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> switch <code>stroke-linejoin</code> to <code>miter</code> and <code>stroke-linecap</code> to <code>butt</code>. Sharp <code>miter</code> corners shoot spikes past the leaf tips, and flat <code>butt</code> caps chop off both ends of the smile. Restore the value you filled in.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: omitting Z on filled paths.</strong> Because browsers still fill an unclosed shape cleanly, it is easy to miss that the final edge has no stroke at all.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title">Open the interactive Bézier handle lab</span>
+    <span class="lc-sub">Drag control points right on the SVG, inspect the join angle, and grade your code.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-2-duong-path.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Now check your three visual guesses. First, the rim bottom is 120 units wide while the pot opening is 108, so the rim overhangs by 6 units on each side. Second, the smile handle sits 12 units below the corners, pulling the curve's lowest point down by 6 units. Third, the halo stroke is 2 units wide, exactly half the 4-unit main contour.</p>
+<table>
+<thead><tr><th>Part</th><th>Model measurement</th><th>Why that number</th></tr></thead>
+<tbody>
+<tr><td>Pot body <code>#pot-body</code></td><td>Top 108, base 76, height 84</td><td>Tapered sides feel sturdy and ceramic rather than boxy.</td></tr>
+<tr><td>Pot rim <code>#pot-rim</code></td><td>Top 128, base 120, height 20</td><td>Even overhang defines the collar cleanly.</td></tr>
+<tr><td>Smile <code>#smile</code></td><td>Width 28, handle (160, 244)</td><td>Narrower than eye spacing keeps the face calm.</td></tr>
+<tr><td>Sun dome and halo</td><td>Radii 72 and 84, <code>sweep</code> 1</td><td>Shared rim center leaves an even breathing band.</td></tr>
+<tr><td>Stem join <code>#stem</code></td><td>Join (152, 130), handles (142, 146) and (162, 114)</td><td>Mirrored handles hold the tangent bend at 0 degrees.</td></tr>
+<tr><td>Stroke hierarchy</td><td>Stem 4.5 · contour 4 · smile 3.5 · halo 2</td><td>Foreground silhouette leads while the halo steps back.</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Pot body is symmetric around x = 160: top width 108 units, base width 76 units, height 84 units.
+Smile pulls toward (160, 244), placing its lowest point at y = 238, a gentle 6-unit dip below the corners.
+Left leaf tip opens at 51.3 degrees: a miter join on a 4-unit stroke juts out 4.6 units instead of rounding cleanly at 2 units.
+Sun dome radius is 72 and concentric halo radius is 84, keeping a steady 12-unit band around center (160, 164).
+Stem join tangent bend is 0.0 degrees in the model (collinear handles) versus a sharp 88.3-degree kink in the ugly version.
+Ink stroke contrast on the pot body measures 11.11:1 in light mode and 9.60:1 in dark mode.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-6-2-duong-path/xau.html" target="_blank" rel="noopener">ugly version</a> for five minutes to spot seven common path mistakes, or click them in Section 2 of the lab before checking the answers.</p>
+<details><summary>Answers: the 7 mistakes in the ugly version</summary>
+<ol>
+<li><code>#pot-body</code> omits <code>Z</code>, dropping its left border, and skews the base off center.</li>
+<li><code>#pot-rim</code> sits flush on the left while jutting far right with sharp <code>miter</code> corners.</li>
+<li><code>#smile</code> uses straight <code>L</code> segments in a stiff V with chopped <code>butt</code> caps.</li>
+<li><code>#leaf-left</code> pulls its handle too deep so the belly droops and the leaf loses its tapered shape.</li>
+<li><code>#sun-arc</code> uses <code>sweep-flag</code> 0, flipping the dome upside down behind the pot.</li>
+<li><code>#stem</code> misaligns the outgoing handle at the join, snapping an elbow almost at a right angle.</li>
+<li><code>#sun-halo</code> draws a heavy 5-unit dark line with flat ends that fights the sprout.</li>
+</ol>
+</details>
+
+<h3>Self-check and overlay</h3>
+<p>Paste your full HTML file into Section 3 of the <a href="/tai-lieu/ttg/ttg-6-2-duong-path.html?lang=en" target="_blank" rel="noopener">interactive lab</a> to verify all seven checks and slide the opacity overlay against the model. Afterwards, open the <a href="/tai-lieu/ttg/ttg-6-2-duong-path/loi-giai.html" target="_blank" rel="noopener">reference solution</a> to inspect the comments explaining each number.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, typed by hand without AI)</strong></p>
+<p>Adapt your Clay Sprout with at least three deliberate changes while still passing all 7/7 checks. Keep the IDs <code>#pot-body</code>, <code>#pot-rim</code>, <code>#smile</code>, <code>#leaf-left</code>, <code>#leaf-right</code>, <code>#sun-arc</code>, <code>#sun-halo</code>, and <code>#stem</code>.</p>
+<p>Accepted grader ranges:</p>
+<ul>
+<li>Both pot paths end with <code>Z</code>, stay centered from 154 to 166, and keep the rim wider than the body.</li>
+<li>The smile uses <code>Q</code> with a midpoint dip from 2 to 12 units.</li>
+<li>Each leaf closes two <code>Q</code> curves, spans at least 32 wide and 18 tall, and keeps the left leaf at most 60 tall.</li>
+<li>Both sun dome and halo tops sit above the 140 line, meaning <code>y</code> is under 140, with the halo at least 8 units wider.</li>
+<li>The stem uses at least two <code>C</code> segments, stands at least 45 tall, and bends at most 8 degrees at the join.</li>
+<li>Both stroke caps and joins stay set to <code>round</code>.</li>
+<li>The main contour is 3 to 6 wide, and the stem is thicker than the contour up to 7.</li>
+<li>The smile is thinner than the contour and at least 1.5 wide.</li>
+<li>The halo is 1 to 3 wide and at least 1 unit thinner than the contour.</li>
+</ul>
+<p>When changing a sun arc radius to <code>r</code>, move both endpoints to <code>160−r</code> and <code>160+r</code>. Light and dark colors are yours to customize.</p>
+<p><strong>Done when:</strong> your file passes 7/7 checks, shows no horizontal overflow at 390px or 1280px in light and dark mode, and includes your three-line <strong>design journal</strong>:</p>
+<ol>
+<li>Which three decisions did you change?</li>
+<li>Why did you pick each change?</li>
+<li>What idea did you try and drop?</li>
+</ol>
+<p>Example: 1) I lowered the smile handle to 250, changed the dome to <code>M 100 164 A 60 60 0 0 1 220 164 Z</code> and halo to <code>M 86 164 A 74 74 0 0 1 234 164</code>, and made the pot pale terracotta. 2) A smaller dome lets both leaves stand higher. 3) I tried leaning the stem 20 units left, but it felt off-balance so I reverted it.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> When hand-coding two joined cubic <code>C</code> curves in SVG, how do you prevent a kink without opening a vector editor?</p>
+<p><strong>Sample answer (30 seconds):</strong> A kink appears when handles leave a join in different directions. I prevent it by mirroring the incoming handle across the join so both align. That takes seconds of simple math and keeps the SVG clean. On my sprout stem, shifting a handle off-axis raised the bend to 88 degrees, and mirroring it back brought it to 0.</p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">path data (d)</span><span class="v">The command string inside a path element describing moves, lines, arcs, and curves.</span></div>
+  <div class="kv"><span class="k">quadratic Bézier (Q)</span><span class="v">A curve pulled by one control point between its start and end anchors.</span></div>
+  <div class="kv"><span class="k">cubic Bézier (C)</span><span class="v">A curve shaped by two independent handles, suited for flowing S-curves.</span></div>
+  <div class="kv"><span class="k">elliptical arc (A)</span><span class="v">A circular or elliptical segment defined by two radii, two flags, and an endpoint.</span></div>
+  <div class="kv"><span class="k">collinear handles</span><span class="v">Incoming and outgoing handles aligned on one straight line through a join point.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Read <code>d</code> like walking directions: <code>M</code> moves, <code>L</code> draws straight, <code>Z</code> closes, <code>Q</code> pulls one handle, <code>A</code> swings an arc, and <code>C</code> shapes two handles.</li>
+  <li>To join two <code>C</code> curves smoothly without a kink, mirror the incoming handle across the join point so all three points line up.</li>
+  <li>Use <code>round</code> caps and joins to remove sharp spikes at leaf tips and soften open ends.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — SVG Paths</span><span class="lc-sub">Reference guide to M, L, Q, C, and A commands on developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/SVG2/paths.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C SVG 2 — Paths Specification</span><span class="lc-sub">Official SVG path syntax specification on w3.org</span></span>
+</a>

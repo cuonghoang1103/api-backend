@@ -1,0 +1,232 @@
+<span class="eyebrow">Chapter 7 · Lesson 7.3</span>
+<h2>Gravity and wind</h2>
+<p class="lead">By the end of this lesson, you will have a pure Canvas wind chamber on your machine with no libraries. Twenty-four particles fall under gravity, bend smoothly as the wind turns, settle toward a steady speed through air drag, and show three live force arrows right on the tracked particle.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading ahead, open the <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/mau.html" target="_blank" rel="noopener">Wind Chamber model page</a> and watch it for two minutes. Click <strong>Chạy</strong> (play) and <strong>Chạy lại</strong> (replay) a few times, then write down your three guesses on paper so we can check them in Compare with the model:</p>
+<ol>
+  <li>On the paused opening frame, roughly how many particle diameters long is the downward terracotta arrow, and does its tip reach the ground line?</li>
+  <li>When you click <strong>Chạy</strong> (play) and count silently, about how many seconds pass between each reversal of the top-right wind bar?</li>
+  <li>While the tracked particle falls, does the upward ochre drag arrow ever grow clearly longer than the downward gravity arrow?</li>
+</ol>
+
+<h3>Break the model into layers</h3>
+<p>The page splits into three clear layers so the boilerplate stays separate from the physics you type yourself.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Chamber and flock</span><span class="lz-t">Surface, floor ticks, wind bar, and 24 particles</span><span class="lz-d">This layer draws the light or dark backdrop, the upper-right wind meter, and twenty-four seeded particles with short trails.</span></div>
+  <div class="lz-layer"><span class="lz-k">Frame physics</span><span class="lz-t">Four functions for forces and motion</span><span class="lz-d">This is the code you write by hand: gravity, smooth wind, air drag, and adding velocity to position.</span></div>
+  <div class="lz-layer"><span class="lz-k">Arrows and guards</span><span class="lz-t">Three force vectors and a polite loop</span><span class="lz-d">Force arrows sit on the tracked particle, while the loop respects reduced motion, pauses on hidden tabs, and cancels on unload.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/bat-dau.html" target="_blank" rel="noopener">starter file</a>, save it locally as an HTML file, and open it in your browser. The layout, light and dark palette, high-DPI Canvas setup from Lesson 7.1, the <code>drawArrow</code> helper, and the buttons are ready; you will write all four steps right below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: gravity through two additions</h3>
+<p>Like rolling a marble off a table, gravity does not teleport the marble downward. On each tick, gravity adds a small slice to its falling speed; that added slice is called acceleration. The updated speed is called velocity, and velocity is what moves the marble downward. Fewer than ten lines of code will drop the whole flock in smooth curves. Trace a sample gravity value of <code>300</code> at sixty frames per second for a particle starting at height <code>72</code> and vertical velocity <code>0</code>: frame 1 gives velocity <code>5</code> and height <code>72.08</code>; frame 2 gives <code>10</code> and <code>72.25</code>; frame 3 gives <code>15</code> and <code>72.50</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-1.webp" width="960" height="620" loading="lazy" alt="Twenty-four particles curving downward and to the right, with no wind turn or force arrows yet"></p>
+<p><strong>Try it first</strong> for about 8 minutes. In the code below, <code>p</code> is a particle with position <code>p.x</code>, <code>p.y</code> and velocity <code>p.vx</code>, <code>p.vy</code>; <code>dt</code> is the elapsed seconds since the previous frame, which is <code>1/60</code> at sixty frames per second. Declare <code>GRAVITY</code> for the downward pull per second. Make <code>applyGravity</code> accelerate the particle downward over time, and make <code>moveParticle</code> advance both coordinates using its current velocity.</p>
+<pre><code>const GRAVITY = ___;
+
+function applyGravity(p, dt) {
+  p.vy += ___ * dt;
+}
+
+function moveParticle(p, dt) {
+  p.x += ___ * dt;
+  p.y += ___ * dt;
+}</code></pre>
+<p><strong>You got it when:</strong> reloading the page turns the frozen top row into twenty-four particles arcing downward toward the floor line.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do we multiply by <code>dt</code> before adding, and does the Canvas vertical axis increase downward or upward?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think in units and axis direction: the vertical axis increases downward so the pull is a moderate positive number, and acceleration needs the frame step to become a speed change. For position, displacement on each axis depends only on that axis's own velocity over one frame.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>const GRAVITY = 240;</code>, write <code>p.vy += GRAVITY * dt;</code>, then write <code>p.x += p.vx * dt;</code> and <code>p.y += p.vy * dt;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: gravity adds to velocity, velocity adds to position */
+const GRAVITY = 240; /* px/s^2 downward pull */
+
+function applyGravity(p, dt) {
+  p.vy += GRAVITY * dt;
+}
+
+function moveParticle(p, dt) {
+  p.x += p.vx * dt;
+  p.y += p.vy * dt;
+}</code></pre><p>Two chained additions create real momentum, and multiplying by <code>dt</code> keeps the drop uniform across monitor refresh rates.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>GRAVITY</code> to <code>0</code> and reload. Every curve turns into a straight segment, each tilted at its own angle because vertical speed never changes; restore <code>240</code> afterward.</p>
+
+<h3>Step 2: wind that shifts smoothly</h3>
+<p>Think of steering a heavy boat: when you pick a new heading, the bow never snaps instantly and instead closes a small slice of the remaining gap on each beat, called exponential easing. After this step, wind shifts smoothly instead of snapping, pushing the flock sideways across the chamber before easing back. The starter flips <code>windTarget</code> between <code>180</code> and <code>-150</code>; with a sample easing rate of <code>3</code> (five percent per frame), wind climbs from <code>0</code> toward <code>180</code> through <code>9</code>, <code>17.55</code>, and <code>25.67</code> over the first three frames.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-2.webp" width="960" height="620" loading="lazy" alt="Particles falling near the floor with trails slanting much further right than Step 1 and the top-right wind bar pointing left"></p>
+<p><strong>Try it first</strong> for about 8 minutes right below Step 1. Declare <code>WIND_EASE</code> for how quickly wind chases its new direction. Make <code>updateWind</code> nudge the current breeze <code>wind</code> gradually toward <code>windTarget</code>, and make <code>applyWind</code> push each particle horizontally with that breeze.</p>
+<pre><code>const WIND_EASE = ___;
+
+function updateWind(dt) {
+  wind += (___ - ___) * WIND_EASE * dt;
+}
+
+function applyWind(p, dt) {
+  p.vx += ___ * dt;
+}</code></pre>
+<p><strong>You got it when:</strong> the top-right wind bar points clearly left of center instead of sitting flat, and the trails slant much further right than in Step 1.</p>
+<details><summary>Hint 1: a question back</summary><p>To measure how far away the target is and which direction to move, which value do you subtract from which?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a modest positive easing rate so reversals feel calm. To make the adjustment point the right way whether the target sits above or below the current value, think about how to express the remaining gap to the target, then consider which velocity axis of the particle wind pushes.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>const WIND_EASE = 2.4;</code>, write <code>wind += (windTarget - wind) * WIND_EASE * dt;</code> and <code>p.vx += wind * dt;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: wind eases toward its target instead of snapping */
+const WIND_EASE = 2.4; /* closes 4% of the gap per 60 Hz frame */
+
+function updateWind(dt) {
+  wind += (windTarget - wind) * WIND_EASE * dt;
+}
+
+function applyWind(p, dt) {
+  p.vx += wind * dt;
+}</code></pre><p>Closing a small slice of the remaining gap makes turns settle softly, giving the breeze believable weight.</p></details>
+<p><strong>Now break it on purpose:</strong> replace the body of <code>updateWind</code> with <code>wind = windTarget;</code> and reload. The top-right wind bar stretches almost twice as far toward the left end and snaps straight across when you press play, and the ringed particle stops nearly fifty pixels further right; restore the easing line afterward.</p>
+
+<h3>Step 3: air drag caps the speed</h3>
+<p>Like wading through waist-deep water, slow movement meets almost no resistance while fast movement gets pushed back hard. Air drag grows with speed and pushes opposite to motion, so downward speed stops growing forever and particles stay floating mid-chamber instead of slamming into the floor. Trace a sample drag rate of <code>3</code> (trimming five percent per frame) when gravity adds <code>4</code> each frame: starting from vertical velocity <code>0</code>, the first three frames reach <code>3.80</code>, <code>7.41</code>, and <code>10.84</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-3.webp" width="960" height="620" loading="lazy" alt="Particles hovering near the middle of the chamber with compact curved trails, no force arrows yet"></p>
+<p><strong>Try it first</strong> for about 6 minutes right below Step 2. Declare <code>DRAG</code> for air thickness. Make <code>applyDrag</code> damp velocity on both axes so faster particles are held back harder.</p>
+<pre><code>const DRAG = ___;
+
+function applyDrag(p, dt) {
+  p.vx -= ___ * DRAG * dt;
+  p.vy -= ___ * DRAG * dt;
+}</code></pre>
+<p><strong>You got it when:</strong> compared with Step 2, the flock hovers high in the middle of the canvas instead of sinking near the floor, and the ringed particle sits near center height.</p>
+<details><summary>Hint 1: a question back</summary><p>When a particle moves left so <code>p.vx</code> is negative, does subtracting a fraction of <code>p.vx</code> pull speed toward zero or make it more negative?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose a small positive drag number suited to light paper seeds. Each line already starts with subtraction, so think about which quantity on each axis makes drag stronger at higher speed while still opposing motion after a reversal.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>const DRAG = 1.5;</code>, then write <code>p.vx -= p.vx * DRAG * dt;</code> and <code>p.vy -= p.vy * DRAG * dt;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: air drag pushes opposite to velocity */
+const DRAG = 1.5; /* 60 Hz discrete cap = (240 / 1.5) * (1 - 1.5 / 60) = 156 px/s (160 continuous) */
+
+function applyDrag(p, dt) {
+  p.vx -= p.vx * DRAG * dt;
+  p.vy -= p.vy * DRAG * dt;
+}</code></pre><p>Subtracting a negative velocity adds back toward zero, so two short lines damp every direction cleanly and give particles light, floating weight.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>DRAG</code> to <code>6</code> and reload. The ringed particle barely leaves the upper half as if sinking through syrup; restore <code>1.5</code> afterward.</p>
+
+<h3>Step 4: draw force arrows on the particle</h3>
+<p>Each force is a horizontal and vertical number pair called a force vector, like directions saying how many steps sideways and how many steps down. Acceleration uses different units from screen pixels, so we multiply every vector by <code>FORCE_SCALE</code> to give all three arrows a balanced length and reveal the invisible tug-of-war on the tracked particle.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-4.webp" width="960" height="620" loading="lazy" alt="Three colored arrows in terracotta, teal, and ochre with crisp arrowheads radiating from the ringed particle"></p>
+<p><strong>Try it first</strong> for about 10 minutes right below Step 3. Declare <code>FORCE_SCALE</code> to scale arrow lengths for readability. The starter file already defines <code>drawArrow</code>; inside <code>drawForceArrows</code>, call <code>drawArrow</code> three times on the tracked particle for gravity, wind, and air drag. You will need <code>GRAVITY</code>, <code>wind</code>, <code>p.vx</code>, <code>p.vy</code>, and <code>DRAG</code>; the two parameters <code>fx</code> and <code>fy</code> are the horizontal and vertical components of the force.</p>
+<pre><code>const FORCE_SCALE = ___;
+
+function drawForceArrows(ctx, p) {
+  drawArrow(ctx, p.x, p.y, 0, ___, colors.gravity, 'Trọng lực');
+  drawArrow(ctx, p.x, p.y, ___, 0, colors.wind, 'Gió');
+  drawArrow(ctx, p.x, p.y, ___, ___, colors.drag, 'Lực cản');
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 7.5:</strong> Inside the starter's <code>drawArrow</code> helper, <code>Math.hypot(dx, dy)</code> finds vector length so tiny arrows stay hidden. <code>Math.atan2(dy, dx)</code> returns the travel angle so both arrowhead wings point cleanly backward.</p></div>
+<p><strong>You got it when:</strong> three sharp labeled arrows radiate from the ringed particle in three distinct directions, and clicking <strong>Mũi tên lực</strong> (force arrows) toggles them right away.</p>
+<details><summary>Hint 1: a question back</summary><p>Gravity acts only vertically and wind acts only horizontally, while drag opposes both velocity axes; which call needs minus signs?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a scale below one so the arrows stay proportional to the canvas. Check the order of <code>fx</code> and <code>fy</code> in <code>drawArrow</code>: decide which axis each force acts on, and remember that drag points opposite to the velocity you damped in Step 3.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>const FORCE_SCALE = 0.42;</code>, then pass <code>GRAVITY</code>, <code>wind</code>, and <code>-p.vx * DRAG, -p.vy * DRAG</code> into the three <code>drawArrow</code> calls.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: draw scaled force arrows on the tracked particle */
+const FORCE_SCALE = 0.42; /* scales acceleration into canvas pixels */
+
+function drawForceArrows(ctx, p) {
+  drawArrow(ctx, p.x, p.y, 0, GRAVITY, colors.gravity, 'Trọng lực');
+  drawArrow(ctx, p.x, p.y, wind, 0, colors.wind, 'Gió');
+  drawArrow(ctx, p.x, p.y, -p.vx * DRAG, -p.vy * DRAG, colors.drag, 'Lực cản');
+}</code></pre><p>Drawing force arrows straight onto the Canvas exposes physics bugs in seconds instead of hunting through Console logs.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>FORCE_SCALE</code> to <code>1</code> and reload. The gravity arrow grows more than twice as long and runs past the bottom edge of the canvas; restore <code>0.42</code> afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio.html?lang=en" target="_blank" rel="noopener">Open interactive lab 7.3 to drag the parameters</a></span>
+    <span class="lc-sub">Adjust gravity, wind easing, drag, arrow scale, and snapshot frame to watch curves update live.</span>
+  </span>
+</div>
+<p>Now check your three opening guesses. First, the gravity arrow measures <code>100.8</code> pixels, nearly eight times the particle's <code>13</code>-pixel diameter, and stops comfortably above the ground line. Second, the wind target flips steadily every <code>1</code> second. Third, the drag arrow never clearly overtakes gravity from a gentle start. Once drag balances gravity, downward speed settles at a steady pace called terminal velocity; in this sixty-frame discrete step it sits around <code>156</code> pixels per second (<code>160</code> in the continuous formula), and total drag only nudges past gravity by a couple of pixels when horizontal wind adds to it.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model value</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>GRAVITY</code></td><td>240 px/s²</td><td>Divides cleanly by 60 Hz into 4 px/s per frame for a calm drop.</td></tr>
+    <tr><td><code>WIND_EASE</code></td><td>2.4</td><td>Closes 4% of the gap per frame for rounded turns without sluggish lag.</td></tr>
+    <tr><td><code>DRAG</code></td><td>1.5</td><td>Keeps vertical speed settling around 156 px/s so the flock stays centered at frame 96.</td></tr>
+    <tr><td><code>FORCE_SCALE</code></td><td>0.42</td><td>Scales gravity to 100.8 px so all three arrows stay inside the chamber.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Probe particle on frame 1 (gravity only): vy reaches 4.0 px/s, y reaches 72.07 px.
+Probe particle on frame 2 (gravity only): vy reaches 8.0 px/s, y reaches 72.20 px.
+Probe particle on frame 3 (gravity only): vy reaches 12.0 px/s, y reaches 72.40 px.
+Smooth wind over the first 3 frames (target 180): 7.20, then 14.11, then 20.75 px/s^2.
+Probe particle at frame 96 without drag: y drops to 382.4 px and downward speed vy reaches 384.0 px/s.
+Probe particle at frame 96 with drag 1.5: y stays at 229.1 px (153.3 px higher), and vy settles to 142.3 px/s toward the 60 Hz cap of 156 px/s (160 px/s continuous).
+Force arrow lengths at frame 96 (scale 0.42): gravity 100.8 px, wind 33.9 px, drag 91.3 px.
+Physics step cost: under 5 ms for 24 particles across 96 frames (measured with performance.now(); exact time depends on your machine).</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: forgetting to clamp <code>dt</code> on tab switches.</strong> If you do not clamp <code>dt</code> with <code>Math.min(raw, 0.05)</code>, returning after several seconds feeds a giant step into one frame and flings particles off screen; pairing that clamp with pausing on <code>visibilitychange</code> keeps the scene tidy, see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: letting <code>DRAG * dt</code> exceed one.</strong> Once that product passes one, subtracting drag flips velocity sign every frame; past two, the swings grow larger until particles explode off screen. Always clamp <code>dt</code> small and keep <code>DRAG</code> moderate.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/xau.html" target="_blank" rel="noopener">ugly version</a>, set a five-minute timer, and find seven flaws, or click them directly in section 2 of the lab page.</p>
+<details><summary>Open after searching: seven flaws in the ugly version</summary>
+<ol>
+  <li>The canvas keeps a 300x150 backing buffer stretched out of proportion by CSS into blurry ovals.</li>
+  <li>Wind snaps straight to its target in one frame, slamming the top-right wind bar all the way to the edge instead of turning smoothly.</li>
+  <li>Air drag is missing, so particles accelerate nonstop and pile onto the floor.</li>
+  <li>Force arrows draw raw acceleration with no scale, no arrowheads, and no drag vector.</li>
+  <li>Buttons are 26px tall with 3px gaps, no active state, and stripped focus rings.</li>
+  <li>The card uses a heavy shadow and identical 18px outer and inner radii that bulge corners.</li>
+  <li>The legend uses clashing low-contrast colors flush on the edge and ignores reduced motion.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay</h3>
+<p>Open section 3 of the <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio.html?lang=en" target="_blank" rel="noopener">interactive lab</a>, paste your file, and click <strong>Grade my code</strong> to check all seven criteria inside a timed sandbox. Slide the overlay over the model, then open the <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/loi-giai.html" target="_blank" rel="noopener">solution file</a> last to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, typed by hand without AI)</strong></p>
+  <p>From your passing file, make at least three deliberate changes to fit your taste (AA light and dark colors, particle sizes, trail length, or physics tuning) while still passing all seven grader checks:</p>
+  <ul>
+    <li>Keep <code>id="world"</code>, the six physics and arrow function names, buttons at least 44px tall, and the three guards (<code>prefers-reduced-motion</code>, <code>visibilitychange</code>, <code>cancelAnimationFrame</code>).</li>
+    <li>Freely tune <code>GRAVITY</code> from <code>140</code> to <code>440</code>, <code>WIND_EASE</code> from <code>0.8</code> to <code>6.0</code>, <code>DRAG</code> from <code>0.6</code> to <code>3.5</code>, and <code>FORCE_SCALE</code> from <code>0.25</code> to <code>0.75</code>.</li>
+  </ul>
+  <p><strong>Done when:</strong> your page looks sharp in light and dark mode, fits 390px and 1280px cleanly, passes 7 of 7 checks, and has the three-line design journal below.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What mood and parameter values did you pick?</li>
+  <li>Why did those numbers fit your eye?</li>
+  <li>What did you try and decide to cut?</li>
+</ol>
+<p>One short three-line example:</p>
+<ol>
+  <li>I built drifting hearth ash with <code>GRAVITY = 160</code>, <code>DRAG = 2.2</code>, <code>WIND_EASE = 1.4</code> on warm paper.</li>
+  <li>Capping 60 Hz speed near 70 pixels per second kept particles floating longer, and slower wind easing felt calmer to my eye.</li>
+  <li>I tried stretching trails to 140 frames, saw a tangled web, and trimmed them back to 64 frames.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why did you integrate gravity, eased wind, and drag per frame instead of following a fixed curve?"</p>
+<p><strong>Sample 30-second answer:</strong> "A fixed curve snaps the moment wind changes mid-flight. I integrate three forces per frame: gravity, eased wind closing four percent of the gap each frame, and velocity-proportional drag for a natural terminal speed. Because step size matters, I clamp <code>dt</code> at fifty milliseconds, pause on <code>visibilitychange</code>, respect <code>prefers-reduced-motion</code>, and draw live force arrows on the tracked particle to verify each component visually."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">velocity</span><span class="v">How many pixels a particle moves each second along the horizontal and vertical axes.</span></div>
+  <div class="kv"><span class="k">acceleration</span><span class="v">How much velocity changes each second whenever a force acts on a particle.</span></div>
+  <div class="kv"><span class="k">exponential easing</span><span class="v">Closing a small percentage of the remaining gap each frame so values turn smoothly.</span></div>
+  <div class="kv"><span class="k">air drag</span><span class="v">A force pushing opposite to velocity that grows stronger as speed rises.</span></div>
+  <div class="kv"><span class="k">terminal velocity</span><span class="v">The steady speed reached when opposing drag balances downward gravity.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Two additions multiplied by <code>dt</code> produce natural gravity arcs that match across refresh rates.</li>
+  <li>Easing wind by a fraction of the remaining gap makes wind shifts smooth instead of snapping abruptly.</li>
+  <li>Velocity-proportional drag caps speed naturally, and scaled force arrows make physics easy to debug.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: CanvasRenderingContext2D</span><span class="lc-sub">developer.mozilla.org · Official reference for 2D Canvas drawing commands.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener">
+  <span class="lc-ico">⏱</span>
+  <span class="lc-body"><span class="lc-title">MDN: performance.now()</span><span class="lc-sub">developer.mozilla.org · High-resolution timer for measuring frame computation cost.</span></span>
+</a>

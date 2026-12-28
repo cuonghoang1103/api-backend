@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.3 — Một trang, ba phong cách</title>
+<meta name="tieu-de-en" content="11.3 — One page in three styles">
+<meta name="tieu-de-vi" content="11.3 — Một trang, ba phong cách">
+<link rel="stylesheet" href="chung.css">
+<link rel="stylesheet" href="phong/phong.css">
+<script src="chung.js"></script>
+<style>
+  .nhom-nut { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s4); }
+  .luoi-keo { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; }
+  @media (max-width: 820px) { .luoi-keo { grid-template-columns: 1fr; } }
+  .bang-keo { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin: 0 0 var(--s4); }
+  .bang-keo label { display: grid; gap: 4px; font-size: var(--c1); color: var(--phu); }
+  .bang-keo .dong-nhan { display: flex; justify-content: space-between; gap: var(--s2); align-items: baseline; }
+  .bang-keo .so { color: var(--chu); }
+
+  /* Preview stage for Playground */
+  .san-xem { background: var(--nen); border: 1px solid var(--ke); border-radius: var(--bo); padding: var(--s4); }
+  .xem-trang {
+    background: var(--p-nen); color: var(--p-chu); font-family: var(--p-phong-than);
+    padding: var(--p-dem); border: var(--p-vien); border-radius: var(--p-bo-goc);
+    box-shadow: var(--p-bong); display: flex; flex-direction: column; gap: var(--p-nhip);
+    max-width: 400px; margin: 0 auto;
+  }
+  :where(.xem-trang) a { color: inherit; text-decoration: none; }
+  .xem-dau { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; border-bottom: var(--p-ke-dau); padding-bottom: var(--p-dem-dau); }
+  .xem-thuong-hieu { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+  .xem-icon { width: 22px; height: 22px; color: var(--p-nhan); flex: none; }
+  .xem-phu { color: var(--p-phu); font-size: 13px; }
+  .xem-so-ky { margin: 0; font-size: 13px; color: var(--p-phu); font-style: var(--p-nghieng); }
+  .xem-tieu-de { margin: 0; font-family: var(--p-phong-td); font-size: var(--p-co-td); line-height: var(--p-dong-td); letter-spacing: var(--p-gian-td); font-weight: var(--p-dam-td); text-wrap: balance; }
+  .xem-dan { margin: 0; font-size: var(--p-co-than); line-height: 1.55; color: var(--p-phu); }
+  .xem-mo-dau { display: flex; flex-direction: column; gap: 10px; }
+  .xem-hanh-dong { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .xem-nut {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 18px; border-radius: var(--p-bo-nut); font-size: 14px; font-weight: 600;
+    transition: transform var(--p-toc-do) var(--p-cong), background-color var(--p-toc-do) ease, box-shadow var(--p-toc-do) var(--p-cong), opacity var(--p-toc-do) ease;
+  }
+  .xem-chinh { background: var(--p-nhan); color: var(--p-nhan-chu); border: var(--p-vien-nut); box-shadow: var(--p-bong-nut); }
+  .xem-nut-phu { background: var(--p-mat); color: var(--p-chu); border: var(--p-vien-phu); }
+  .xem-chinh.dang-re { transform: var(--p-re-dich); box-shadow: var(--p-re-bong); opacity: var(--p-re-mo); background: var(--p-re-nen); }
+  .xem-muc-luc { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .xem-dong { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; background: var(--p-dong-nen); border-radius: var(--p-dong-bo); padding: var(--p-dong-dem); border-top: var(--p-dong-ke); }
+  .xem-gio { font-size: 13px; font-weight: 700; color: var(--p-nhan); font-variant-numeric: tabular-nums; background: var(--p-gio-nen); border: var(--p-gio-vien); border-radius: var(--p-gio-bo); padding: var(--p-gio-dem); transform: var(--p-gio-xoay); }
+  .xem-ten { margin: 0 0 2px; font-size: var(--p-co-than); font-weight: 600; line-height: 1.35; }
+  .xem-ct { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--p-phu); }
+  .xem-chan { margin: 0; font-size: 13px; color: var(--p-phu); font-variant-numeric: tabular-nums; }
+
+  .khung-ma { display: grid; gap: var(--s3); }
+  .khung-ma pre { margin: 0; max-height: 360px; font-size: 13px; line-height: 1.5; }
+  .lech-ds { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--c1); }
+  .lech-ds li { padding: 6px 10px; border-radius: 6px; background: var(--vang-nen); }
+  .lech-ds li.khop { background: var(--nhan-nen); }
+
+  /* Spot the 7 mistakes */
+  .thanh-xau { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; margin: 0 0 var(--s3); }
+  .khung-xau-boc { border: 1px solid var(--ke); border-radius: var(--bo); overflow: hidden; background: var(--nen); margin: 0 0 var(--s3); }
+  .khung-xau-boc iframe { display: block; width: 100%; height: 780px; border: 0; }
+  .ds-loi { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); font-size: var(--c1); }
+  .ds-loi li { padding: var(--s2) var(--s3); border-radius: 8px; background: var(--nhan-nen); }
+
+  /* Self grader */
+  .o-dan { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 0 0 var(--s3); }
+  .o-dan label { display: grid; gap: 6px; font-size: var(--c1); color: var(--phu); }
+  textarea { width: 100%; min-height: 170px; padding: var(--s3); border: 1px solid var(--ke); border-radius: 8px; background: var(--nen); color: var(--chu); font: 400 13px/1.45 var(--mono); resize: vertical; }
+  .ds-cham { list-style: none; margin: var(--s3) 0; padding: 0; display: grid; gap: var(--s2); font-size: var(--c1); }
+  .ds-cham li { padding: var(--s3); border-radius: 8px; background: var(--nhan-nen); }
+  .ds-cham li.truot { background: var(--canh-nen); }
+  .ds-cham strong { display: block; margin-bottom: 2px; }
+  .khung-chong-bo { position: relative; border: 1px solid var(--ke); border-radius: var(--bo); overflow: hidden; background: var(--nen); height: 780px; }
+  .khung-chong-bo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #khung-cham { pointer-events: none; }
+  .thanh-chong { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin: var(--s3) 0; font-size: var(--c1); color: var(--phu); }
+  .thanh-chong label { display: flex; align-items: center; gap: var(--s3); flex: 1 1 240px; }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-11-3-ba-phong-cach">
+    <span data-en>Back to the lesson</span><span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>11.3 — One page in three styles</span><span data-vi>11.3 — Một trang, ba phong cách</span></h1>
+<p class="phu">
+  <span data-en>Swap tokens first, tweak shape details second. Drag controls, hunt the seven flaws, or paste your code for real measured checks.</span>
+  <span data-vi>Thay token trước, thay hình sau. Kéo thử từng thông số, tìm 7 lỗi ở bản xấu, hoặc dán mã của bạn để máy đo và chấm trực tiếp.</span>
+</p>
+
+<!-- SECTION 1: PLAYGROUND -->
+<section class="san" aria-labelledby="t-keo">
+  <h2 id="t-keo"><span data-en>1. Drag the tokens</span><span data-vi>1. Kéo thử bộ token</span></h2>
+  <p class="phu">
+    <span data-en>Pick a style as your starting point, then push its typography, spacing, corners, and pace to see what carries the mood.</span>
+    <span data-vi>Chọn một phong cách làm mốc, rồi kéo chữ, khoảng cách, bo góc và tốc độ để thấy yếu tố nào thật sự tạo ra cảm giác.</span>
+  </p>
+
+  <div class="nhom-nut" role="group" aria-label="Style presets">
+    <button type="button" data-mau="tinh-lang" aria-pressed="true"><span data-en>Calm</span><span data-vi>Tĩnh lặng</span></button>
+    <button type="button" data-mau="vui-nhon" aria-pressed="false"><span data-en>Playful</span><span data-vi>Vui nhộn</span></button>
+    <button type="button" data-mau="trang-trong" aria-pressed="false"><span data-en>Formal</span><span data-vi>Trang trọng</span></button>
+    <button type="button" id="nut-ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+    <button type="button" id="nut-thu-re" aria-pressed="false"><span data-en>Preview button hover</span><span data-vi>Thử trạng thái rê nút</span></button>
+  </div>
+
+  <div class="bang-keo">
+    <label>
+      <span class="dong-nhan"><span data-en>Typeface</span><span data-vi>Phông chữ</span></span>
+      <select id="k-phong">
+        <option value="Be Vietnam Pro">Be Vietnam Pro</option>
+        <option value="Nunito">Nunito</option>
+        <option value="Newsreader">Newsreader</option>
+      </select>
+    </label>
+    <label>
+      <span class="dong-nhan"><span data-en>Heading size</span><span data-vi>Cỡ tiêu đề</span><span class="so" id="v-co-td"></span></span>
+      <input id="k-co-td" type="range" min="20" max="34" step="1" value="24">
+    </label>
+    <label>
+      <span class="dong-nhan"><span data-en>Frame padding</span><span data-vi>Đệm khung</span><span class="so" id="v-dem"></span></span>
+      <input id="k-dem" type="range" min="10" max="36" step="2" value="28">
+    </label>
+    <label>
+      <span class="dong-nhan"><span data-en>Vertical gap</span><span data-vi>Nhịp dọc</span><span class="so" id="v-nhip"></span></span>
+      <input id="k-nhip" type="range" min="10" max="30" step="2" value="22">
+    </label>
+    <label>
+      <span class="dong-nhan"><span data-en>Frame radius</span><span data-vi>Bo góc khung</span><span class="so" id="v-bo-goc"></span></span>
+      <input id="k-bo-goc" type="range" min="0" max="28" step="2" value="14">
+    </label>
+    <label>
+      <span class="dong-nhan"><span data-en>Button radius</span><span data-vi>Bo góc nút</span><span class="so" id="v-bo-nut"></span></span>
+      <input id="k-bo-nut" type="range" min="0" max="32" step="2" value="10">
+    </label>
+    <label>
+      <span class="dong-nhan"><span data-en>Motion pace</span><span data-vi>Nhịp chuyển động</span><span class="so" id="v-toc-do"></span></span>
+      <input id="k-toc-do" type="range" min="100" max="440" step="20" value="300">
+    </label>
+    <label>
+      <span class="dong-nhan"><span data-en>Surface and rules</span><span data-vi>Bề mặt và viền</span></span>
+      <select id="k-mat">
+        <option value="tinh-lang">1px hairline + tinted strips</option>
+        <option value="vui-nhon">2px ink border + hard shadow</option>
+        <option value="trang-trong">Double rule + zero shadow</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="luoi-keo">
+    <div class="san-xem">
+      <article class="xem-trang" id="xem-trang">
+        <header class="xem-dau">
+          <span class="xem-thuong-hieu">
+            <svg class="xem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/>
+              <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21V5.5z"/>
+            </svg>
+            <span>Sổ Thứ Bảy</span>
+          </span>
+          <a class="xem-phu" href="#lich-demo" onclick="return false">Lịch số 12</a>
+        </header>
+        <section class="xem-mo-dau">
+          <p class="xem-so-ky">Số 12 · Chiều thứ bảy tuần này</p>
+          <h3 class="xem-tieu-de">Đọc chậm một chương, ghi lại điều đáng nhớ</h3>
+          <p class="xem-dan">Mười hai người ngồi chung bàn gỗ, đọc trọn một chương sách giấy rồi đổi cho nhau ba dòng ghi chú viết tay.</p>
+          <div class="xem-hanh-dong">
+            <a class="xem-nut xem-chinh" id="xem-nut-chinh" href="#giu-demo" onclick="return false">Giữ một chỗ</a>
+            <a class="xem-nut xem-nut-phu" href="#muc-demo" onclick="return false">Mục lục</a>
+          </div>
+        </section>
+        <ul class="xem-muc-luc">
+          <li class="xem-dong">
+            <span class="xem-gio">15:00</span>
+            <div>
+              <p class="xem-ten">Đọc yên lặng bên cửa sổ</p>
+              <p class="xem-ct">Bốn mươi lăm phút không điện thoại, trà nóng pha sẵn.</p>
+            </div>
+          </li>
+          <li class="xem-dong">
+            <span class="xem-gio">16:00</span>
+            <div>
+              <p class="xem-ten">Đổi ba dòng ghi chú bằng tay</p>
+              <p class="xem-ct">Mỗi người đọc to một câu mình đánh dấu và nói vì sao câu đó níu chân mình.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="xem-chan">18 Bến Đò · Đã có 9 trên 12 bạn giữ chỗ (75 %)</p>
+      </article>
+    </div>
+
+    <div class="khung-ma">
+      <div class="nhom-nut" style="margin:0">
+        <button type="button" id="nut-chep" class="chinh"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+        <span id="bao-chep" class="phu" aria-live="polite"></span>
+      </div>
+      <pre><code id="ma-css"></code></pre>
+      <ul class="lech-ds" id="ds-lech" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: SPOT 7 FLAWS -->
+<section class="san" aria-labelledby="t-loi">
+  <h2 id="t-loi"><span data-en>2. Spot the 7 flaws</span><span data-vi>2. Tìm 7 lỗi ở bản xấu</span></h2>
+  <p class="phu">
+    <span data-en>Click or press Enter on any part of the page below that breaks the feel or usability.</span>
+    <span data-vi>Bấm chuột hoặc nhấn Enter vào chỗ bạn thấy lệch phong cách hoặc khó dùng trên bản dưới đây.</span>
+  </p>
+
+  <div class="thanh-xau">
+    <div class="so" id="dem-loi" aria-live="polite"></div>
+    <div class="nhom-nut" style="margin:0">
+      <button type="button" id="nut-goi-y"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <button type="button" id="nut-lam-lai"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+      <a class="phu" href="ttg-11-3-ba-phong-cach/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly page in new tab</span><span data-vi>Mở riêng bản xấu</span></a>
+    </div>
+  </div>
+
+  <div id="chi-tiet-loi" class="ket" hidden aria-live="polite"></div>
+  <div class="khung-xau-boc" data-xau>
+    <iframe id="khung-xau" src="ttg-11-3-ba-phong-cach/xau.html" title="Ugly version with 7 flaws"></iframe>
+  </div>
+  <ul class="ds-loi" id="ds-tim-duoc"></ul>
+</section>
+
+<!-- SECTION 3: SELF-GRADER & OVERLAY -->
+<section class="san" aria-labelledby="t-cham">
+  <h2 id="t-cham"><span data-en>3. Self-check and overlay</span><span data-vi>3. Tự chấm mã và chồng hình</span></h2>
+  <p class="phu">
+    <span data-en>Paste your HTML and CSS below (or paste your full single HTML file into the HTML box). Scripts never run in the preview frame.</span>
+    <span data-vi>Dán phần HTML và CSS của bạn vào hai ô dưới đây (hoặc dán nguyên tệp HTML vào ô HTML). Khung chấm tắt hoàn toàn JavaScript.</span>
+  </p>
+
+  <div class="nhom-nut">
+    <button type="button" id="nut-cham" class="chinh"><span data-en>Check my code</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="nut-dan-mau"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button type="button" id="nut-dan-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+
+  <div class="o-dan">
+    <label>
+      <span>HTML (<span data-en>body markup or full HTML file</span><span data-vi>phần body hoặc nguyên tệp HTML</span>)</span>
+      <textarea id="nhap-html" spellcheck="false"></textarea>
+    </label>
+    <label>
+      <span>CSS (<span data-en>contents inside style tag</span><span data-vi>phần trong thẻ style</span>)</span>
+      <textarea id="nhap-css" spellcheck="false"></textarea>
+    </label>
+  </div>
+
+  <div id="tom-tat-cham" class="ket" hidden aria-live="polite"></div>
+  <ul class="ds-cham" id="ds-cham"></ul>
+
+  <h3><span data-en>Overlay on the model</span><span data-vi>Chồng bản của bạn lên mẫu</span></h3>
+  <div class="thanh-chong">
+    <label>
+      <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span></span>
+      <input id="do-mo" type="range" min="0" max="100" step="5" value="65">
+      <span class="so" id="v-do-mo">65%</span>
+    </label>
+    <a class="phu" href="ttg-11-3-ba-phong-cach/mau.html" target="_blank" rel="noopener"><span data-en>Open model page</span><span data-vi>Mở riêng bản mẫu</span></a>
+  </div>
+  <div class="khung-chong-bo">
+    <iframe id="khung-mau-nen" src="ttg-11-3-ba-phong-cach/mau.html" title="Model reference"></iframe>
+    <iframe id="khung-cham" sandbox="allow-same-origin" title="Your rendered page"></iframe>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-11-3-ba-phong-cach';
+  const fmt = (n, d = 0) => {
+    const s = d ? Number(n).toFixed(d) : String(Math.round(n));
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const isDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+
+  /* ---------- SECTION 1: PLAYGROUND ---------- */
+  const PRESETS = {
+    'tinh-lang': {
+      phong: 'Be Vietnam Pro', coTd: 24, dongTd: 1.32, gianTd: '-0.015em', damTd: 600, coThan: 15,
+      dem: 28, nhip: 22, boGoc: 14, boNut: 10, tocDo: 300, cong: 'ease-out', mat: 'tinh-lang',
+      light: { nen: '#f7f8f5', mat: '#ebf0e9', chu: '#1d2924', phu: '#4a5b53', ke: '#d4dcd5', nhan: '#275c4c', nhanChu: '#f7f8f5' },
+      dark:  { nen: '#171d1b', mat: '#202926', chu: '#e6ede9', phu: '#9fb0a7', ke: '#2f3d38', nhan: '#78bfa6', nhanChu: '#11211c' }
+    },
+    'vui-nhon': {
+      phong: 'Nunito', coTd: 25, dongTd: 1.24, gianTd: '-0.01em', damTd: 700, coThan: 15,
+      dem: 22, nhip: 16, boGoc: 22, boNut: 32, tocDo: 160, cong: 'cubic-bezier(0.34, 1.56, 0.64, 1)', mat: 'vui-nhon',
+      light: { nen: '#fffaf0', mat: '#ffefc7', chu: '#211c17', phu: '#5c4e3f', ke: '#211c17', nhan: '#b83d18', nhanChu: '#fffaf0' },
+      dark:  { nen: '#211b15', mat: '#33291e', chu: '#fdf5e6', phu: '#cbbba6', ke: '#e6c690', nhan: '#f2845c', nhanChu: '#21140d' }
+    },
+    'trang-trong': {
+      phong: 'Newsreader', coTd: 28, dongTd: 1.18, gianTd: '-0.02em', damTd: 500, coThan: 16,
+      dem: 24, nhip: 18, boGoc: 0, boNut: 0, tocDo: 200, cong: 'ease', mat: 'trang-trong',
+      light: { nen: '#fbf9f4', mat: '#fbf9f4', chu: '#1a1817', phu: '#57514c', ke: '#c8c1b6', nhan: '#751f2d', nhanChu: '#fbf9f4' },
+      dark:  { nen: '#181615', mat: '#181615', chu: '#efeae2', phu: '#b1a89d', ke: '#46403b', nhan: '#e395a0', nhanChu: '#211013' }
+    }
+  };
+
+  let curKey = 'tinh-lang';
+  const state = { ...PRESETS[curKey] };
+  const el = (id) => document.getElementById(id);
+
+  const fontStack = (f) => f === 'Newsreader' ? "'Newsreader', Georgia, serif" : `'${f}', system-ui, sans-serif`;
+  const boNutPx = (v) => (Number(v) >= 32 ? '999px' : `${v}px`);
+
+  function syncInputs() {
+    el('k-phong').value = state.phong;
+    el('k-co-td').value = state.coTd;
+    el('k-dem').value = state.dem;
+    el('k-nhip').value = state.nhip;
+    el('k-bo-goc').value = state.boGoc;
+    el('k-bo-nut').value = state.boNut;
+    el('k-toc-do').value = state.tocDo;
+    el('k-mat').value = state.mat;
+  }
+
+  function renderPlayground() {
+    const p = PRESETS[curKey];
+    const pal = isDark() ? p.dark : p.light;
+    const card = el('xem-trang');
+    const s = card.style;
+    const bNut = boNutPx(state.boNut);
+
+    s.setProperty('--p-nen', pal.nen);
+    s.setProperty('--p-mat', pal.mat);
+    s.setProperty('--p-chu', pal.chu);
+    s.setProperty('--p-phu', pal.phu);
+    s.setProperty('--p-nhan', pal.nhan);
+    s.setProperty('--p-nhan-chu', pal.nhanChu);
+    s.setProperty('--p-phong-td', fontStack(state.phong));
+    s.setProperty('--p-phong-than', fontStack(state.phong));
+    s.setProperty('--p-co-td', state.coTd + 'px');
+    s.setProperty('--p-dong-td', state.phong === 'Newsreader' ? '1.18' : state.phong === 'Nunito' ? '1.24' : '1.32');
+    s.setProperty('--p-gian-td', state.phong === 'Newsreader' ? '-0.02em' : '-0.015em');
+    s.setProperty('--p-dam-td', state.phong === 'Newsreader' ? '500' : state.phong === 'Nunito' ? '700' : '600');
+    s.setProperty('--p-co-than', state.phong === 'Newsreader' ? '16px' : '15px');
+    s.setProperty('--p-dem', state.dem + 'px');
+    s.setProperty('--p-nhip', state.nhip + 'px');
+    s.setProperty('--p-bo-goc', state.boGoc + 'px');
+    s.setProperty('--p-bo-nut', bNut);
+    s.setProperty('--p-toc-do', state.tocDo + 'ms');
+
+    let vienCss = `1px solid ${pal.ke}`, bongCss = '0 1px 3px rgb(20 35 30 / 0.05)', congCss = 'ease-out';
+    if (state.mat === 'tinh-lang') {
+      s.setProperty('--p-vien', vienCss);
+      s.setProperty('--p-vien-nut', '1px solid transparent');
+      s.setProperty('--p-vien-phu', vienCss);
+      s.setProperty('--p-bong', bongCss);
+      s.setProperty('--p-bong-nut', 'none');
+      s.setProperty('--p-ke-dau', '0'); s.setProperty('--p-dem-dau', '0');
+      s.setProperty('--p-nghieng', 'normal');
+      s.setProperty('--p-dong-nen', pal.mat); s.setProperty('--p-dong-bo', bNut);
+      s.setProperty('--p-dong-dem', '12px 14px'); s.setProperty('--p-dong-ke', '0');
+      s.setProperty('--p-gio-nen', 'transparent'); s.setProperty('--p-gio-vien', '0');
+      s.setProperty('--p-gio-bo', '0'); s.setProperty('--p-gio-dem', '0'); s.setProperty('--p-gio-xoay', 'none');
+      s.setProperty('--p-re-dich', 'none'); s.setProperty('--p-re-bong', 'none'); s.setProperty('--p-re-mo', '0.88'); s.setProperty('--p-re-nen', pal.nhan);
+    } else if (state.mat === 'vui-nhon') {
+      vienCss = `2px solid ${pal.ke}`; bongCss = `4px 4px 0 ${pal.ke}`; congCss = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+      s.setProperty('--p-vien', vienCss);
+      s.setProperty('--p-vien-nut', vienCss);
+      s.setProperty('--p-vien-phu', vienCss);
+      s.setProperty('--p-bong', bongCss);
+      s.setProperty('--p-bong-nut', `2px 2px 0 ${pal.ke}`);
+      s.setProperty('--p-ke-dau', '0'); s.setProperty('--p-dem-dau', '0');
+      s.setProperty('--p-nghieng', 'normal');
+      s.setProperty('--p-dong-nen', 'transparent'); s.setProperty('--p-dong-bo', '0');
+      s.setProperty('--p-dong-dem', '0'); s.setProperty('--p-dong-ke', '0');
+      s.setProperty('--p-gio-nen', pal.mat); s.setProperty('--p-gio-vien', vienCss);
+      s.setProperty('--p-gio-bo', bNut); s.setProperty('--p-gio-dem', '2px 10px'); s.setProperty('--p-gio-xoay', 'rotate(-2deg)');
+      s.setProperty('--p-re-dich', 'translate(-2px, -2px)'); s.setProperty('--p-re-bong', bongCss); s.setProperty('--p-re-mo', '1'); s.setProperty('--p-re-nen', pal.nhan);
+    } else {
+      vienCss = `1px solid ${pal.ke}`; bongCss = 'none'; congCss = 'ease';
+      s.setProperty('--p-vien', vienCss);
+      s.setProperty('--p-vien-nut', `1px solid ${pal.nhan}`);
+      s.setProperty('--p-vien-phu', `1px solid ${pal.chu}`);
+      s.setProperty('--p-bong', 'none');
+      s.setProperty('--p-bong-nut', 'none');
+      s.setProperty('--p-ke-dau', `3px double ${pal.ke}`); s.setProperty('--p-dem-dau', '12px');
+      s.setProperty('--p-nghieng', 'italic');
+      s.setProperty('--p-dong-nen', 'transparent'); s.setProperty('--p-dong-bo', '0');
+      s.setProperty('--p-dong-dem', '12px 0 0'); s.setProperty('--p-dong-ke', `1px solid ${pal.ke}`);
+      s.setProperty('--p-gio-nen', 'transparent'); s.setProperty('--p-gio-vien', '0');
+      s.setProperty('--p-gio-bo', '0'); s.setProperty('--p-gio-dem', '0'); s.setProperty('--p-gio-xoay', 'none');
+      s.setProperty('--p-re-dich', 'none'); s.setProperty('--p-re-bong', 'none'); s.setProperty('--p-re-mo', '1'); s.setProperty('--p-re-nen', pal.chu);
+    }
+    s.setProperty('--p-cong', congCss);
+
+    el('v-co-td').textContent = `${fmt(state.coTd)} px`;
+    el('v-dem').textContent = `${fmt(state.dem)} px`;
+    el('v-nhip').textContent = `${fmt(state.nhip)} px`;
+    el('v-bo-goc').textContent = `${fmt(state.boGoc)} px`;
+    el('v-bo-nut').textContent = Number(state.boNut) >= 32 ? '999 px' : `${fmt(state.boNut)} px`;
+    el('v-toc-do').textContent = `${fmt(state.tocDo)} ms`;
+
+    const opts = el('k-mat').options;
+    opts[0].textContent = UX.t('1px hairline + tinted strips', 'Viền mảnh 1px + dải lịch nền dịu');
+    opts[1].textContent = UX.t('2px ink border + hard shadow', 'Viền đậm 2px + bóng cứng lệch');
+    opts[2].textContent = UX.t('Double header rule + zero shadow', 'Đường kẻ đôi + không bóng');
+
+    el('ma-css').textContent =
+`[data-phong-cach="${curKey}"] {
+  --phong-tieu-de: ${fontStack(state.phong)};
+  --phong-than: var(--phong-tieu-de);
+  --co-tieu-de: ${state.coTd}px;
+  --dem: ${state.dem}px;
+  --nhip: ${state.nhip}px;
+  --bo-goc: ${state.boGoc}px;
+  --bo-nut: ${bNut};
+  --vien: ${vienCss};
+  --bong: ${bongCss};
+  --toc-do: ${state.tocDo}ms;
+  --duong-cong: ${congCss};
+}`;
+
+    const diffs = [];
+    if (state.phong !== p.phong) diffs.push(UX.t(`Typeface: ${state.phong} (model uses ${p.phong})`, `Phông chữ: ${state.phong} (mẫu dùng ${p.phong})`));
+    const numCheck = [
+      ['coTd', 'Heading size', 'Cỡ tiêu đề', 'px'],
+      ['dem', 'Frame padding', 'Đệm khung', 'px'],
+      ['nhip', 'Vertical gap', 'Nhịp dọc', 'px'],
+      ['boGoc', 'Frame radius', 'Bo góc khung', 'px'],
+      ['tocDo', 'Motion pace', 'Nhịp chuyển động', 'ms']
+    ];
+    for (const [k, enN, viN, u] of numCheck) {
+      const d = Number(state[k]) - Number(p[k]);
+      if (d !== 0) {
+        const sign = d > 0 ? '+' : '';
+        diffs.push(UX.t(`${enN}: ${sign}${fmt(d)} ${u} vs model (${fmt(p[k])} ${u})`, `${viN}: lệch ${sign}${fmt(d)} ${u} so với mẫu (${fmt(p[k])} ${u})`));
+      }
+    }
+    if (boNutPx(state.boNut) !== boNutPx(p.boNut)) {
+      diffs.push(UX.t(`Button radius: ${boNutPx(state.boNut)} (model uses ${boNutPx(p.boNut)})`, `Bo góc nút: ${boNutPx(state.boNut)} (mẫu dùng ${boNutPx(p.boNut)})`));
+    }
+    if (state.mat !== p.mat) {
+      diffs.push(UX.t('Surface treatment differs from this style model', 'Kiểu bề mặt và viền đang khác mẫu của phong cách này'));
+    }
+
+    const ul = el('ds-lech');
+    if (!diffs.length) {
+      ul.innerHTML = `<li class="khop">${UX.t('Matches the model tokens for this style.', 'Đang khớp đúng bộ token mẫu của phong cách này.')}</li>`;
+    } else {
+      ul.innerHTML = diffs.map((d) => `<li>${d}</li>`).join('');
+    }
+  }
+
+  UX.$$('[data-mau]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curKey = btn.dataset.mau;
+      Object.assign(state, PRESETS[curKey]);
+      UX.$$('[data-mau]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      syncInputs();
+      renderPlayground();
+    });
+  });
+
+  el('nut-ve-mau').addEventListener('click', () => {
+    Object.assign(state, PRESETS[curKey]);
+    syncInputs();
+    renderPlayground();
+  });
+
+  el('nut-thu-re').addEventListener('click', (e) => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    el('xem-nut-chinh').classList.toggle('dang-re', on);
+  });
+
+  for (const [id, key] of [['k-phong','phong'],['k-co-td','coTd'],['k-dem','dem'],['k-nhip','nhip'],['k-bo-goc','boGoc'],['k-bo-nut','boNut'],['k-toc-do','tocDo'],['k-mat','mat']]) {
+    el(id).addEventListener('input', (e) => {
+      state[key] = e.target.type === 'range' ? Number(e.target.value) : e.target.value;
+      renderPlayground();
+    });
+  }
+
+  el('nut-chep').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(el('ma-css').textContent);
+      el('bao-chep').textContent = UX.t('Copied.', 'Đã chép.');
+    } catch {
+      el('bao-chep').textContent = UX.t('Select the code box to copy.', 'Hãy bôi đen khối mã để chép.');
+    }
+    setTimeout(() => { el('bao-chep').textContent = ''; }, 1800);
+  });
+
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderPlayground);
+
+  /* ---------- SECTION 2: SPOT 7 FLAWS ---------- */
+  const FLAWS = {
+    1: {
+      col: 'trang-trong',
+      en: ['Color-only swap on Formal', 'The headline keeps the exact same sans-serif font, weight, and size as Calm, so changing only the accent color fails to create a formal voice.', 'Switch the Formal heading and body to a serif typeface such as Newsreader and raise its headline size to 28px.'],
+      vi: ['Bản Trang trọng chỉ đổi màu', 'Tiêu đề vẫn dùng hệt phông không chân, cỡ chữ và độ đậm của bản Tĩnh lặng, nên đổi mỗi màu nhấn chưa đủ tạo cảm giác trang trọng.', 'Đổi phông của bản Trang trọng sang chữ có chân như Newsreader và nâng tiêu đề lên 28px.']
+    },
+    2: {
+      col: 'tinh-lang',
+      en: ['Cramped edge padding on Calm', '8px padding and 8px vertical gaps press text against the card border, destroying the open breathing room that Calm depends on.', 'Increase Calm frame padding to about 28px and vertical gap to 22px.'],
+      vi: ['Bản Tĩnh lặng bị ép sát mép', 'Đệm khung 8px và khe dọc 8px làm chữ dính sát viền, đánh mất hoàn toàn khoảng thở vốn là linh hồn của bản Tĩnh lặng.', 'Tăng đệm khung bản Tĩnh lặng lên khoảng 28px và nhịp dọc lên 22px.']
+    },
+    3: {
+      col: 'vui-nhon',
+      en: ['Broken Vietnamese diacritics (Poppins)', 'Poppins lacks Vietnamese glyphs, so accented letters fall back to a mismatched system font and wobble along the baseline.', 'Replace Poppins with Nunito, which carries rounded playful strokes and full Vietnamese diacritics.'],
+      vi: ['Gãy dấu tiếng Việt vì dùng Poppins', 'Poppins không có bộ chữ tiếng Việt nên các chữ có dấu bị rơi về phông hệ thống, nét đậm nhạt lệch hẳn nhau.', 'Thay Poppins bằng Nunito để vừa giữ nét tròn vui nhộn vừa đủ dấu tiếng Việt.']
+    },
+    4: {
+      col: 'vui-nhon',
+      en: ['Heavy muddy drop shadow on Playful', 'A wide, dark blurred shadow (0 14px 32px rgba(0,0,0,0.42)) makes the warm cream card look dirty and heavy instead of playful.', 'Use a crisp 2px ink border with a zero-blur 4px 4px 0 offset shadow.'],
+      vi: ['Bóng đổ đen đặc và nhoè rộng ở bản Vui nhộn', 'Lớp bóng đen mờ rộng 32px làm nền kem bị bẩn và nặng nề thay vì tươi tắn như miếng dán.', 'Thay bằng viền đậm 2px cùng lớp bóng cứng không mờ 4px 4px 0.']
+    },
+    5: {
+      col: 'tinh-lang',
+      en: ['Tiny low-contrast button on Calm', 'White text on pale mint (#9fd3c0) gives only 1.67:1 contrast, and the 30px height is well below the 44px touch target.', 'Darken the button background to a deep moss tone (#275c4c) and set min-height to 44px.'],
+      vi: ['Nút bản Tĩnh lặng vừa thấp vừa nhạt tương phản', 'Chữ trắng trên nền xanh nhạt chỉ đạt tương phản 1,67 lần, lại cao có 30px nên khó đọc và khó bấm trên điện thoại.', 'Dùng màu nền đậm hơn như #275c4c để đạt AA và đặt chiều cao tối thiểu 44px.']
+    },
+    6: {
+      col: 'vui-nhon',
+      en: ['Mismatched corners on Playful button', 'A razor-sharp 0px button inside a 26px bubbly card breaks the rounded shape language.', 'Give the Playful button a pill radius (999px) so its corners echo the outer card.'],
+      vi: ['Góc nút vuông sắc lạc quẻ trong vỏ cong bản Vui nhộn', 'Khung ngoài bo tròn tới 26px nhưng nút bên trong lại vuông 0px làm hai hình đối chọi nhau.', 'Đặt bo góc nút thành dạng viên thuốc 999px để ăn nhập với khung tròn.']
+    },
+    7: {
+      col: 'trang-trong',
+      en: ['Nested shadowed cards inside Formal', 'Wrapping each schedule row in its own rounded, shadowed white card turns a clean editorial layout into boxes inside boxes.', 'Remove the inner card boxes and shadows, and separate schedule rows with crisp 1px horizontal rules.'],
+      vi: ['Thẻ lồng thẻ có bóng trong bản Trang trọng', 'Bọc từng dòng lịch trong hộp trắng bo tròn có bóng đổ làm trang báo giấy biến thành hộp lồng hộp nặng nề.', 'Gỡ khung hộp và bóng bên trong, thay bằng một đường kẻ ngang mảnh 1px.']
+    }
+  };
+
+  const found = new Set();
+  let lastFlaw = null;
+  let xauDoc = null;
+
+  function renderFlaws() {
+    el('dem-loi').textContent = UX.t(`Found ${found.size} / 7 flaws`, `Đã tìm thấy ${found.size} / 7 lỗi`);
+    const box = el('chi-tiet-loi');
+    if (lastFlaw) {
+      const f = FLAWS[lastFlaw][UX.lang];
+      box.hidden = false;
+      box.className = 'ket';
+      box.innerHTML = `<strong>${UX.t('Flaw', 'Lỗi')} #${lastFlaw}: ${f[0]}</strong><p style="margin:6px 0 4px">${f[1]}</p><p style="margin:0"><strong>${UX.t('Fix:', 'Cách sửa:')}</strong> ${f[2]}</p>`;
+    }
+    const ul = el('ds-tim-duoc');
+    ul.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const f = FLAWS[id][UX.lang];
+      return `<li><strong>#${id} · ${f[0]}</strong> — ${f[2]}</li>`;
+    }).join('');
+  }
+
+  function wireXauFrame() {
+    const fr = el('khung-xau');
+    try {
+      xauDoc = fr.contentDocument;
+      if (!xauDoc || !xauDoc.body) return;
+      const h = xauDoc.documentElement.scrollHeight;
+      if (h > 300) fr.style.height = (h + 24) + 'px';
+      const st = xauDoc.createElement('style');
+      st.textContent = `
+        [data-loi] { cursor: pointer; transition: outline-color 150ms ease; }
+        [data-loi]:hover { outline: 2px dashed #0f6e56; outline-offset: 2px; }
+        [data-loi].da-tim { outline: 3px solid #0f6e56 !important; outline-offset: 2px; }
+        .vung-goi-y { outline: 3px dashed #8a5a00 !important; outline-offset: 6px; }
+      `;
+      xauDoc.head.appendChild(st);
+      xauDoc.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+      const pick = (node) => {
+        const id = Number(node.dataset.loi);
+        if (!FLAWS[id]) return;
+        found.add(id);
+        lastFlaw = id;
+        node.classList.add('da-tim');
+        xauDoc.querySelectorAll('.vung-goi-y').forEach((n) => n.classList.remove('vung-goi-y'));
+        renderFlaws();
+      };
+      xauDoc.querySelectorAll('[data-loi]').forEach((node) => {
+        node.setAttribute('tabindex', '0');
+        node.setAttribute('role', 'button');
+        node.addEventListener('click', (e) => {
+          const hit = e.target.closest('[data-loi]');
+          if (hit === node) { e.stopPropagation(); pick(node); }
+        });
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pick(node); }
+        });
+      });
+    } catch {
+      const box = el('chi-tiet-loi');
+      box.hidden = false;
+      box.className = 'ket luu-y';
+      box.textContent = UX.t('Open this lab over a local web server to click directly inside the preview frame.', 'Hãy mở trang mô phỏng qua máy chủ web để bấm trực tiếp vào bản xấu.');
+    }
+  }
+
+  el('khung-xau').addEventListener('load', wireXauFrame);
+
+  el('nut-goi-y').addEventListener('click', () => {
+    const next = [1, 2, 3, 4, 5, 6, 7].find((id) => !found.has(id));
+    const box = el('chi-tiet-loi');
+    box.hidden = false;
+    if (!next) {
+      box.className = 'ket';
+      box.textContent = UX.t('You already found all 7 flaws.', 'Bạn đã tìm đủ cả 7 lỗi.');
+      return;
+    }
+    const colKey = FLAWS[next].col;
+    const colNames = {
+      'tinh-lang': UX.t('Calm (first column)', 'Tĩnh lặng (cột đầu)'),
+      'vui-nhon': UX.t('Playful (middle column)', 'Vui nhộn (cột giữa)'),
+      'trang-trong': UX.t('Formal (third column)', 'Trang trọng (cột cuối)')
+    };
+    box.className = 'ket luu-y';
+    box.textContent = UX.t(`Hint: inspect the outlined area in ${colNames[colKey]}.`, `Gợi ý: hãy soi vùng vừa khoanh ở cột ${colNames[colKey]}.`);
+    if (xauDoc) {
+      xauDoc.querySelectorAll('.vung-goi-y').forEach((n) => n.classList.remove('vung-goi-y'));
+      const region = xauDoc.querySelector(`[data-phong-cach="${colKey}"]`);
+      if (region) { region.classList.add('vung-goi-y'); region.scrollIntoView({ block: 'nearest' }); }
+    }
+  });
+
+  el('nut-lam-lai').addEventListener('click', () => {
+    found.clear();
+    lastFlaw = null;
+    el('chi-tiet-loi').hidden = true;
+    if (xauDoc) xauDoc.querySelectorAll('.da-tim, .vung-goi-y').forEach((n) => n.classList.remove('da-tim', 'vung-goi-y'));
+    renderFlaws();
+  });
+
+  /* ---------- SECTION 3: SELF-GRADER ---------- */
+  const parseRgb = (str) => {
+    const m = (str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])] : [255, 255, 255, 1];
+  };
+  const lumRgb = ([r, g, b]) => {
+    const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const contrastRgb = (a, b) => {
+    const l1 = lumRgb(a), l2 = lumRgb(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const parseShadow = (sh) => {
+    if (!sh || sh === 'none') return { none: true, blur: 0, offset: 0 };
+    const nums = sh.replace(/rgba?\([^)]+\)/g, '').match(/-?\d+(?:\.\d+)?px/g)?.map((x) => parseFloat(x)) || [];
+    const ox = Math.abs(nums[0] || 0), oy = Math.abs(nums[1] || 0), blur = nums[2] || 0;
+    return { none: false, blur, offset: Math.max(ox, oy) };
+  };
+  const parseMs = (t) => {
+    const first = (t || '0s').split(',')[0].trim();
+    return first.endsWith('ms') ? parseFloat(first) : parseFloat(first) * 1000;
+  };
+  const firstFont = (f) => (f || '').split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+
+  let lastResults = null;
+
+  function renderGrade() {
+    if (!lastResults) return;
+    const passCount = lastResults.filter((r) => r.ok).length;
+    const sum = el('tom-tat-cham');
+    sum.hidden = false;
+    sum.className = passCount === lastResults.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passCount} of ${lastResults.length} measured checks.`,
+      `Đạt ${passCount} trên ${lastResults.length} tiêu chí đo trực tiếp.`
+    );
+    el('ds-cham').innerHTML = lastResults.map((r) =>
+      `<li class="${r.ok ? '' : 'truot'}"><strong>${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Chưa đạt')} · ${UX.t(r.enTitle, r.viTitle)}</strong>${UX.t(r.enMsg, r.viMsg)}</li>`
+    ).join('');
+  }
+
+  function buildSrcdoc() {
+    const rawHtml = el('nhap-html').value.trim();
+    const rawCss = el('nhap-css').value.trim();
+    const stripScripts = (s) => s.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son[a-z]+\s*=\s*["'][^"']*["']/gi, '');
+    if (/<!doctype|<html/i.test(rawHtml)) {
+      let doc = stripScripts(rawHtml).replace(/href=["']\.\.\/phong\/phong\.css["']/g, 'href="phong/phong.css"');
+      if (rawCss && !doc.includes(rawCss.slice(0, 40))) {
+        doc = doc.replace(/<\/head>/i, `<style>${rawCss}</style></head>`);
+      }
+      return doc;
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="phong/phong.css"><style>${stripScripts(rawCss)}</style></head><body>${stripScripts(rawHtml)}</body></html>`;
+  }
+
+  function runGrader() {
+    const fr = el('khung-cham');
+    fr.onload = async () => {
+      const doc = fr.contentDocument;
+      if (!doc || !doc.body) return;
+      try { await doc.fonts?.ready; } catch {}
+      const win = fr.contentWindow;
+      const cs = (node) => win.getComputedStyle(node);
+      const q = (sel) => doc.querySelector(sel);
+
+      const tl = q('[data-phong-cach="tinh-lang"]');
+      const vn = q('[data-phong-cach="vui-nhon"]');
+      const tt = q('[data-phong-cach="trang-trong"]');
+
+      const res = [];
+
+      // 1. Structure + Step 1 base wiring
+      if (!tl || !vn || !tt) {
+        res.push({
+          ok: false,
+          enTitle: 'One HTML shell, three style attributes',
+          viTitle: 'Một khung HTML, ba thuộc tính phong cách',
+          enMsg: 'Missing one of [data-phong-cach="tinh-lang"], "vui-nhon", or "trang-trong". Keep all three panels in the HTML.',
+          viMsg: 'Thiếu một trong ba thuộc tính data-phong-cach (tinh-lang, vui-nhon, trang-trong). Hãy giữ đủ ba cột trong HTML.'
+        });
+        lastResults = res;
+        renderGrade();
+        return;
+      }
+      const sig = (p) => `${p.querySelectorAll('h2').length}-${p.querySelectorAll('.nut-chinh').length}-${p.querySelectorAll('.dong-lich').length}`;
+      const sameHtml = sig(tl) === sig(vn) && sig(vn) === sig(tt) && tl.querySelectorAll('.dong-lich').length >= 2;
+      const pads = [tl, vn, tt].map((p) => parseFloat(cs(p).paddingLeft));
+      const gaps = [tl, vn, tt].map((p) => parseFloat(cs(p).rowGap) || 0);
+      const ok1 = sameHtml && Math.min(...pads) >= 14 && Math.min(...gaps) >= 12;
+      res.push({
+        ok: ok1,
+        enTitle: 'One HTML shell wired to shared tokens (Step 1)',
+        viTitle: 'Một khung HTML nối vào bộ token chung (Bước 1)',
+        enMsg: `Measured min padding ${fmt(Math.min(...pads))} px and min gap ${fmt(Math.min(...gaps))} px (need >= 14 px padding, >= 12 px gap, identical structure). Fix .trang padding/gap in Step 1.`,
+        viMsg: `Đo được đệm nhỏ nhất ${fmt(Math.min(...pads))} px và khe dọc nhỏ nhất ${fmt(Math.min(...gaps))} px (cần đệm từ 14 px, khe từ 12 px, cùng cấu trúc HTML). Kiểm tra luật .trang ở Bước 1.`
+      });
+
+      // 2. Typography distinction + no Poppins
+      const hNodes = [tl, vn, tt].map((p) => p.querySelector('.tieu-de') || p.querySelector('h2'));
+      const fonts = hNodes.map((n) => (n ? firstFont(cs(n).fontFamily) : ''));
+      const sizes = hNodes.map((n) => (n ? parseFloat(cs(n).fontSize) : 0));
+      const bodySizes = [tl, vn, tt].map((p) => parseFloat(cs(p.querySelector('.dan') || p).fontSize));
+      const uniqFonts = new Set(fonts.filter(Boolean)).size;
+      const hasPoppins = fonts.some((f) => f.includes('poppins'));
+      const minScale = Math.min(...sizes.map((sz, i) => sz / (bodySizes[i] || 15)));
+      const ok2 = uniqFonts >= 2 && !hasPoppins && Math.min(...sizes) >= 22 && minScale >= 1.35 && fonts[2] !== fonts[0];
+      res.push({
+        ok: ok2,
+        enTitle: 'Distinct typography with Vietnamese support (Steps 2–4)',
+        viTitle: 'Phông chữ phân tách rõ và đủ dấu tiếng Việt (Bước 2–4)',
+        enMsg: `Measured heading fonts: ${fonts.join(' / ')}; min heading size ${fmt(Math.min(...sizes))} px (ratio ${fmt(minScale, 2)}x). Need >= 2 distinct fonts, Formal different from Calm, no Poppins, heading >= 22 px.`,
+        viMsg: `Đo được phông tiêu đề: ${fonts.join(' / ')}; cỡ nhỏ nhất ${fmt(Math.min(...sizes))} px (tỉ lệ ${fmt(minScale, 2)} lần). Cần ít nhất 2 họ phông khác nhau, Trang trọng khác Tĩnh lặng, không dùng Poppins, tiêu đề từ 22 px.`
+      });
+
+      // 3. Calm breathing room vs tighter sibling
+      const padTl = parseFloat(cs(tl).paddingLeft), padVn = parseFloat(cs(vn).paddingLeft), padTt = parseFloat(cs(tt).paddingLeft);
+      const gapTl = parseFloat(cs(tl).rowGap) || 0, gapVn = parseFloat(cs(vn).rowGap) || 0;
+      const spread = Math.max(padTl - padVn, padTl - padTt, gapTl - gapVn);
+      const ok3 = padTl >= 22 && padTl <= 36 && Math.min(padTl, padVn, padTt) >= 14 && spread >= 4;
+      res.push({
+        ok: ok3,
+        enTitle: 'Calm breathing room differs from tighter styles (Step 2)',
+        viTitle: 'Khoảng thở bản Tĩnh lặng rộng hơn rõ rệt (Bước 2)',
+        enMsg: `Measured padding Calm ${fmt(padTl)} px, Playful ${fmt(padVn)} px, Formal ${fmt(padTt)} px; max spread ${fmt(spread)} px. Need Calm padding 22–36 px and >= 4 px wider than a sibling.`,
+        viMsg: `Đo được đệm Tĩnh lặng ${fmt(padTl)} px, Vui nhộn ${fmt(padVn)} px, Trang trọng ${fmt(padTt)} px; chênh lớn nhất ${fmt(spread)} px. Cần đệm Tĩnh lặng trong 22–36 px và rộng hơn ít nhất 4 px.`
+      });
+
+      // 4. Three-tier corner language
+      const rTl = parseFloat(cs(tl).borderTopLeftRadius);
+      const rVn = parseFloat(cs(vn).borderTopLeftRadius);
+      const rTt = parseFloat(cs(tt).borderTopLeftRadius);
+      const bVnNode = vn.querySelector('.nut-chinh');
+      const rBtnVn = bVnNode ? parseFloat(cs(bVnNode).borderTopLeftRadius) : 0;
+      const ok4 = rTt <= 4 && rTl >= 8 && rTl <= 18 && rVn >= 18 && rVn > rTl && rTl > rTt && rBtnVn >= 16;
+      res.push({
+        ok: ok4,
+        enTitle: 'Three-step corner hierarchy (Steps 2–4)',
+        viTitle: 'Ngôn ngữ bo góc tách ba bậc rõ ràng (Bước 2–4)',
+        enMsg: `Measured frame radii: Formal ${fmt(rTt)} px, Calm ${fmt(rTl)} px, Playful ${fmt(rVn)} px (Playful button ${fmt(rBtnVn)} px). Need Formal <= 4 px, Calm 8–18 px, Playful >= 18 px (button >= 16 px).`,
+        viMsg: `Đo được bo góc khung: Trang trọng ${fmt(rTt)} px, Tĩnh lặng ${fmt(rTl)} px, Vui nhộn ${fmt(rVn)} px (nút Vui nhộn ${fmt(rBtnVn)} px). Cần Trang trọng <= 4 px, Tĩnh lặng 8–18 px, Vui nhộn >= 18 px và nút >= 16 px.`
+      });
+
+      // 5. Borders and shadows match each personality
+      const bwVn = parseFloat(cs(vn).borderTopWidth);
+      const shVn = parseShadow(cs(vn).boxShadow);
+      const shTt = parseShadow(cs(tt).boxShadow);
+      const innerTt = tt.querySelector('.dong-lich');
+      const shInnerTt = innerTt ? parseShadow(cs(innerTt).boxShadow) : { none: true };
+      const ok5 = (bwVn >= 2 || (!shVn.none && shVn.blur <= 1 && shVn.offset >= 2)) && shVn.blur <= 2 && shTt.none && shInnerTt.none;
+      res.push({
+        ok: ok5,
+        enTitle: 'Borders and shadows fit each style (Steps 3–4)',
+        viTitle: 'Viền và bóng đổ đúng chất từng phong cách (Bước 3–4)',
+        enMsg: `Playful border ${fmt(bwVn)} px, shadow blur ${fmt(shVn.blur)} px (offset ${fmt(shVn.offset)} px); Formal has ${shTt.none && shInnerTt.none ? 'no' : 'extra'} shadow. Need crisp Playful outline/hard shadow (blur <= 2 px) and zero shadow on Formal.`,
+        viMsg: `Vui nhộn có viền ${fmt(bwVn)} px, độ mờ bóng ${fmt(shVn.blur)} px (lệch ${fmt(shVn.offset)} px); Trang trọng ${shTt.none && shInnerTt.none ? 'không có bóng' : 'đang dính bóng'}. Cần Vui nhộn viền sắc/bóng cứng (mờ <= 2 px) và Trang trọng không bóng.`
+      });
+
+      // 6. Contrast AA & 44px touch target across all 3
+      let minContrast = 99, minBtnH = 999;
+      for (const p of [tl, vn, tt]) {
+        const bg = parseRgb(cs(p).backgroundColor);
+        const h = p.querySelector('.tieu-de') || p.querySelector('h2');
+        if (h) minContrast = Math.min(minContrast, contrastRgb(parseRgb(cs(h).color), bg));
+        const btn = p.querySelector('.nut-chinh');
+        if (btn) {
+          minContrast = Math.min(minContrast, contrastRgb(parseRgb(cs(btn).color), parseRgb(cs(btn).backgroundColor)));
+          minBtnH = Math.min(minBtnH, btn.getBoundingClientRect().height);
+        }
+      }
+      const ok6 = minContrast >= 4.5 && minBtnH >= 43.5;
+      res.push({
+        ok: ok6,
+        enTitle: 'AA contrast and 44px buttons across all styles',
+        viTitle: 'Đạt tương phản AA và nút cao từ 44 px ở cả ba bản',
+        enMsg: `Lowest measured contrast ${fmt(minContrast, 2)}:1 (need >= 4.5:1) and shortest primary button ${fmt(minBtnH)} px (need >= 44 px). Check .nut min-height and accent colors.`,
+        viMsg: `Tương phản thấp nhất đo được ${fmt(minContrast, 2)} lần (cần từ 4,5 lần) và nút chính thấp nhất ${fmt(minBtnH)} px (cần từ 44 px). Kiểm tra min-height trên .nut và màu nút.`
+      });
+
+      // 7. Step 5 shape details & motion rhythm
+      const btnTl = tl.querySelector('.nut-chinh') || tl;
+      const btnVn = vn.querySelector('.nut-chinh') || vn;
+      const reduced = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasTrans = cs(btnTl).transitionProperty.includes('transform') || cs(btnTl).transitionProperty.includes('background');
+      const durTl = reduced && hasTrans ? parseMs(cs(tl).getPropertyValue('--toc-do')) : parseMs(cs(btnTl).transitionDuration);
+      const durVn = reduced && hasTrans ? parseMs(cs(vn).getPropertyValue('--toc-do')) : parseMs(cs(btnVn).transitionDuration);
+      const ttHeadStyle = cs(tt.querySelector('.dau-trang') || tt).borderBottomStyle;
+      const ttSoStyle = cs(tt.querySelector('.so-ky') || tt).fontStyle;
+      const vnGioTf = cs(vn.querySelector('.gio') || vn).transform;
+      const tlRowBg = cs(tl.querySelector('.dong-lich') || tl).backgroundColor;
+      const tlBg = cs(tl).backgroundColor;
+      const detailsCount = [
+        ttHeadStyle === 'double' || ttSoStyle === 'italic',
+        vnGioTf && vnGioTf !== 'none',
+        tlRowBg !== 'rgba(0, 0, 0, 0)' && tlRowBg !== tlBg
+      ].filter(Boolean).length;
+      const ok7 = hasTrans && durTl >= 240 && durVn > 0 && durVn <= 200 && detailsCount >= 2;
+      res.push({
+        ok: ok7,
+        enTitle: 'Shape details and motion pace (Step 5)',
+        viTitle: 'Chi tiết hình khối và nhịp chuyển động riêng (Bước 5)',
+        enMsg: `Measured button transition: Calm ${fmt(durTl)} ms (need >= 240 ms), Playful ${fmt(durVn)} ms (need 1–200 ms); ${detailsCount}/3 finishing details detected. Check Step 5 rules.`,
+        viMsg: `Đo được thời lượng chuyển động nút: Tĩnh lặng ${fmt(durTl)} ms (cần >= 240 ms), Vui nhộn ${fmt(durVn)} ms (cần 1–200 ms); tìm thấy ${detailsCount}/3 chi tiết hoàn thiện. Kiểm tra Bước 5.`
+      });
+
+      lastResults = res;
+      renderGrade();
+    };
+    fr.srcdoc = buildSrcdoc();
+  }
+
+  async function loadSampleIntoBoxes(file) {
+    try {
+      const text = await (await fetch(`${SLUG}/${file}`)).text();
+      const styleMatch = text.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+      const bodyMatch = text.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+      el('nhap-css').value = styleMatch ? styleMatch[1].trim() : '';
+      el('nhap-html').value = bodyMatch ? bodyMatch[1].trim() : text.trim();
+      runGrader();
+    } catch {
+      const sum = el('tom-tat-cham');
+      sum.hidden = false;
+      sum.className = 'ket luu-y';
+      sum.textContent = UX.t(`Could not fetch ${SLUG}/${file}. Open via a local server or paste manually.`, `Không nạp được ${SLUG}/${file}. Hãy mở qua máy chủ web hoặc dán mã thủ công.`);
+    }
+  }
+
+  el('nut-cham').addEventListener('click', runGrader);
+  el('nut-dan-mau').addEventListener('click', () => loadSampleIntoBoxes('loi-giai.html'));
+  el('nut-dan-xau').addEventListener('click', () => loadSampleIntoBoxes('xau.html'));
+
+  el('do-mo').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    el('khung-cham').style.opacity = String(v / 100);
+    el('v-do-mo').textContent = `${fmt(v)}%`;
+  });
+  el('khung-cham').style.opacity = '0.65';
+
+  UX.khiDoiTieng(() => {
+    renderPlayground();
+    renderFlaws();
+    renderGrade();
+  });
+
+  syncInputs();
+  renderPlayground();
+  renderFlaws();
+})();
+</script>
+</body></html>

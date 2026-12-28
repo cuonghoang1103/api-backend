@@ -1,332 +1,320 @@
 <span class="eyebrow">Chương 5 · Bài 5.4</span>
 <h2>Đo độ mượt bằng tab Performance</h2>
-<p class="lead">Đừng đoán mò khi thấy trang giật. Bạn sẽ học cách ghi lượt cuộn ở tab Performance, dùng lớp phủ Rendering, thử CPU chậm lẫn vẽ phần mềm, chạy bộ đếm khung chậm 20 dòng và đọc INP.</p>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một bảng đo khung chậm gọn nhẹ ở góc trang tủ đọc, rồi dùng nó cùng ngăn Performance để bắt đúng thủ phạm làm trang giật.</p>
 
-<h3>Cảnh quen thuộc: "Trên máy mình mượt mà"</h3>
-<p>Bạn dựng trang có thanh menu dính nền mờ, thẻ đổ bóng và chút hiệu ứng nhẹ. Trên laptop của bạn, trang cuộn êm. Sang máy văn phòng cũ, trang lại khựng từng nhịp. Bạn mất một tiếng xoá hiệu ứng mà trang vẫn giật.</p>
-<p>Chuyện đó từng xảy ra trên <code>cuongthai.com</code>. Ai cũng nghi tuyết và robot, nhưng đo mốc rồi giấu từng thứ một mới thấy cả hai vô tội. Thủ phạm là thanh menu dính dùng <code>backdrop-filter: blur(16px)</code>. Trên máy vẽ phần mềm (không GPU), nó đẩy 12 tới 35% khung quá 25 ms, còn máy có GPU chỉ quanh 0%. Bài 5.5 kể trọn ca đó, còn bài này dạy cách đo.</p>
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, hãy mở <a href="/tai-lieu/ttg/ttg-5-4-do-performance/mau.html" target="_blank" rel="noopener">trang mẫu của bài này</a>, cuộn vài vòng rồi bấm nút chạy đo ở góc phải bên dưới. Ghi nhanh ba câu đoán ra giấy để cuối bài mình so lại.</p>
+<ol>
+  <li>Thanh đầu trang dùng nền đặc. Nếu đổi sang kính mờ rồi bật CPU chậm bốn lần trên laptop có GPU, lỗi giật khi cuộn có lộ ngay không?</li>
+  <li>Một lượt cuộn có 115 khung êm và một cú đứng 190 ms. Bạn đoán FPS trung bình sẽ tụt thấp hay vẫn trông khá mượt?</li>
+  <li>Trong ngăn Performance, dải Main hiện ba màu vàng, tím và xanh lá. Bạn đoán màu tím ứng với phần việc nào của trình duyệt?</li>
+</ol>
 
-<h3>Bước 1: đo trước, giấu từng thứ một, đo lại</h3>
-<p>Gỡ lỗi độ mượt giống tìm nhánh điện gây sụt áp: ngắt từng cầu dao xem đèn hết nhấp nháy chưa.</p>
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Đo mốc</span><span class="lz-d">Ghi 3 lượt giống nhau, lưu tỉ lệ khung quá 25 ms và khung dài nhất.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Giấu một thứ</span><span class="lz-d">Tắt đúng một luật CSS hay bộ lắng nghe (listener), không tắt hai thứ cùng lúc.</span></div>
-  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Đo lại</span><span class="lz-d">Cuộn đúng tốc độ, quãng đường và mức giả lập máy như lúc đầu.</span></div>
-  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Giữ phần hiệu quả</span><span class="lz-d">Số không đổi thì bật lại ngay, rồi thử nghi phạm kế tiếp.</span></div>
-</div>
-<p>Mốc cần giữ là tỉ lệ khung quá <strong>25 ms</strong>: máy thường dưới <strong>1%</strong>, máy yếu hoặc máy vẽ phần mềm dưới <strong>5%</strong>. Trên màn 60 Hz (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>), mỗi khung chỉ có <strong>16,7 ms</strong>. Năm bước đường hiển thị xem ở <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>.</p>
-<pre><code class="language-css">/* Mốc ban đầu: thanh mờ dính làm mờ lại nền phía sau ở mỗi khung */
-.site-header {
-  position: sticky;
-  top: 0;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-}
-/* Thử cô lập: chỉ đổi đúng quy tắc này */
-.site-header.test-solid {
-  background: #fff;
-  backdrop-filter: none;
-}</code></pre>
-
-<h3>Bước 2: ghi lượt cuộn và đọc bản ghi Performance</h3>
-<p>Mở trang trong cửa sổ ẩn danh để tiện ích không làm nhiễu số đo, vào tab <strong>Performance</strong> của DevTools, bấm ghi, cuộn đều <strong>3 tới 5 giây</strong> rồi dừng. Bản ghi gồm bốn lớp từ trên xuống:</p>
+<h3>Mổ trang mẫu thành các lớp</h3>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Dải khung</span><span class="lz-t">Nhịp màn hình</span><span class="lz-d">Mỗi ô là một khung, ô càng rộng chạy càng lâu: dưới 16,7 ms là êm, ô đỏ là khung rớt.</span></div>
-  <div class="lz-layer"><span class="lz-k">Main: vàng</span><span class="lz-t">Chạy JS</span><span class="lz-d">Hàm sự kiện, React render và timer nằm ở đây. Bấm vào khối vàng để xem cây gọi hàm.</span></div>
-  <div class="lz-layer"><span class="lz-k">Main: tím</span><span class="lz-t">Kiểu &amp; Layout</span><span class="lz-d">Lớp này hiện <code>Recalculate Style</code> và <code>Layout</code>. Dãy vạch tím dày là <strong>layout thrashing</strong>: JS ghi style rồi đọc kích thước xen kẽ, ép trình duyệt dàn trang liên tục trong một khung, như thợ mộc bào một nhát lại đo thước.</span></div>
-  <div class="lz-layer"><span class="lz-k">Main: xanh</span><span class="lz-t">Paint</span><span class="lz-d">Ô xanh rộng lặp lại lúc cuộn cho thấy trình duyệt tô lại pixel mỗi khung.</span></div>
+  <div class="lz-layer"><span class="lz-k">Thanh dính trên cùng</span><span class="lz-t">Giữ tiêu đề và nút lọc trong tầm tay</span><span class="lz-d">Đứng ở mép trên với nền đặc để tránh tính lại độ mờ khi nội dung trượt qua.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lưới thẻ bài đọc</span><span class="lz-t">Nội dung thật để thử cuộn và rê</span><span class="lz-d">Mười tám thẻ xếp theo lưới đáp ứng, lọc bằng một lớp CSS và nhấc nhẹ bằng hiệu ứng rẻ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bảng đo góc trang</span><span class="lz-t">Đồng hồ theo dõi từng khung hình</span><span class="lz-d">Nằm ở góc phải bên dưới, vẽ dải cột khung, chạy bộ đếm khung chậm và tự dừng khi ẩn tab.</span></div>
 </div>
-<p>Thanh <strong>Task</strong> xám trên dải Main dài quá <strong>50 ms</strong> có <strong>tam giác đỏ ở góc</strong>: đó là <strong>long task (tác vụ dài)</strong>. Một task <strong>120 ms</strong> làm đơ cú bấm hơn bảy nhịp 60 Hz. Bấm vào task đó, mở Bottom-Up rồi sắp theo cột Self Time.</p>
-<p>Phía trên dải Main là dải <strong>Interactions</strong>. Mỗi cú bấm hay gõ hiện thành thanh ngang có râu tách ba chặng độ trễ, còn thanh vượt <strong>200 ms</strong> sẽ nổi rõ để bạn soi INP.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: tin FPS trung bình trên bản ghi ngắn.</strong> Như đi đường phẳng rồi sập một ổ gà sâu, tốc độ trung bình vẫn cao nhưng người ngồi xe nhớ rõ cú xóc. Bản ghi gồm 115 khung êm cộng một cú đứng 190 ms vẫn trung bình 55 FPS dù rất giật, nên hãy đọc <strong>khung dài nhất</strong>, <strong>tỉ lệ &gt; 25 ms</strong> và long task.</p></div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-4-do-performance/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã có sẵn mười tám bài đọc, nút lọc, bảng màu, khung hộp bảng đo và các hàm phụ trợ, kèm dòng <code>/* Your code starts here */</code> ở cuối CSS và JS.</p>
 
-<h3>Bước 3: soi trực tiếp ở ngăn Rendering</h3>
-<p>Mở Command Menu (Ctrl/Cmd+Shift+P), chạy "Show Rendering" rồi bật từng lớp khi cuộn:</p>
-<ul>
-  <li><strong>Paint flashing:</strong> chớp xanh vùng vừa tô lại. Trang mượt gần như không chớp, còn thẻ chớp xanh liên tục là dấu hiệu vẽ lại đắt (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>).</li>
-  <li><strong>Layer borders:</strong> kẻ viền lớp GPU và lưới ô để thấy thiếu hay thừa lớp do <code>will-change</code>.</li>
-  <li><strong>Frame Rendering Stats (bộ đo FPS):</strong> bảng nổi hiện trực tiếp FPS, cột khung và bộ nhớ GPU.</li>
-</ul>
-<div class="cuon">
-<table>
-<thead><tr><th>Cần kiểm</th><th>Công cụ</th><th>Dấu hiệu lỗi</th></tr></thead>
-<tbody>
-<tr><td>Cuộn có vẽ lại pixel?</td><td>Rendering: Paint flashing</td><td>Vùng lớn chớp xanh từng nhịp</td></tr>
-<tr><td>Thiếu hay thừa lớp?</td><td>Rendering: Layer borders</td><td>Viền thừa xuất hiện khắp nơi</td></tr>
-<tr><td>Quét nhanh độ mượt</td><td>Rendering: Frame Rendering Stats</td><td>Tỉ lệ khung rớt tăng, FPS tụt khi cuộn, hoặc bộ nhớ GPU tăng liên tục</td></tr>
-<tr><td>JS, Layout hay Paint nào giật?</td><td>Performance (Frames + Main)</td><td>Khung rớt đỏ, dãy tím dày, task &gt; 50 ms</td></tr>
-<tr><td>Kiểm điện thoại yếu</td><td>Performance: CPU 4x hoặc 6x</td><td>Tỉ lệ khung chậm (&gt; 25 ms) vượt 5%</td></tr>
-<tr><td>Lớp mờ khi thiếu GPU</td><td>Tắt tăng tốc phần cứng</td><td>Có GPU gần 0%, tắt GPU 12 tới 35% khung chậm</td></tr>
-<tr><td>React render thừa</td><td>React Profiler (<a href="/courses/react/learn?lessonSlug=rx-8-1-do">React 8.1</a>)</td><td>Dòng không liên quan sáng lên khi bấm</td></tr>
-</tbody>
-</table>
-</div>
-
-<h3>Bước 4: CPU chậm 4x/6x và vì sao chưa đủ</h3>
-<p>Trong Performance, <strong>4x slowdown</strong> tương đương điện thoại tầm trung, còn <strong>6x</strong> tương đương máy giá rẻ cũ. Ở mức 4x, lượt dàn trang <strong>10 ms</strong> phình thành <strong>40 ms</strong> và lộ ngay.</p>
-<p>Điểm mù là <strong>làm chậm CPU không làm chậm GPU</strong>, như đeo ba lô nặng giả làm người chạy yếu nhưng lên dốc lại đi thang cuốn. GPU laptop che mất lỗi trên máy văn phòng, máy ảo hay máy cũ chạy <strong>vẽ phần mềm (software rendering)</strong> như SwiftShader.</p>
-<p>Trên <code>cuongthai.com</code>, máy có GPU vẫn gần <strong>0%</strong> khung chậm ở CPU 4x, còn máy vẽ phần mềm vọt lên <strong>12 tới 35%</strong>. Đo riêng trên máy vẽ phần mềm, thanh dính <code>backdrop-filter: blur(16px)</code> gây <strong>26 tới 32%</strong> khung chậm, bỏ đi còn <strong>0 tới 0,3%</strong>. Tắt "Dùng tăng tốc đồ hoạ khi khả dụng" trong cài đặt hệ thống Chrome (áp dụng cả trình duyệt), khởi chạy lại, đo rồi bật lại.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: thấy "CPU 4x đạt" là yên tâm phát hành.</strong> Khi dùng <code>backdrop-filter</code> hay làm mờ lớn, hãy luôn đo thêm một lượt khi tắt tăng tốc phần cứng.</p></div>
-
-<h3>Bước 5: tự viết bộ đếm khung chậm 20 dòng</h3>
-<p>Dán bộ đếm <code>requestAnimationFrame</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>) vào Console, để trang đứng yên <strong>0,6 giây</strong> tới khi thấy <code>Scroll now!</code> rồi cuộn đều <strong>3 giây</strong>:</p>
-<pre><code class="language-js">async function measureScroll(sec = 3) {
-  const rec = (ms) =&gt; new Promise((ok) =&gt; {
-    const d = []; let prev = 0, t0 = performance.now();
-    const tick = (t) =&gt; { if (prev) d.push(t - prev); prev = t;
-      t - t0 &lt; ms ? requestAnimationFrame(tick) : ok(d); };
-    requestAnimationFrame(tick);
-  });
-  const at = (s, q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
-  const idle = (await rec(600)).sort((a, b) =&gt; a - b);
-  const ip50 = at(idle, 0.5);
-  const is30 = at(idle, 0.9) / Math.max(1, at(idle, 0.1)) &lt; 1.3 &amp;&amp; ip50 &gt; 25 &amp;&amp; ip50 &lt; 36;
-  const limit = is30 ? ip50 * 1.5 : 25;
-  console.log('Scroll now!');
-  const d = await rec(sec * 1000);
-  const s = [...d].sort((a, b) =&gt; a - b);
-  const p50 = at(s, 0.5), slow = (d.filter((x) =&gt; x &gt; limit).length / d.length) * 100;
-  const fps = 1000 / (d.reduce((a, b) =&gt; a + b, 0) / d.length);
-  console.log({ frames: d.length, idleP50: +ip50.toFixed(1), p50: +p50.toFixed(1),
-    limit: +limit.toFixed(1), slowPct: +slow.toFixed(1), maxMs: +s[s.length - 1].toFixed(1), fps: Math.round(fps) });
+<h3>Bước 1: Ghim bảng đo vào góc và giữ hiệu ứng nhẹ</h3>
+<p>Ở tệp bắt đầu, bảng đo nằm dưới đáy trang. Xong bước này, nó đứng ở góc phải bên dưới như đồng hồ tốc độ trên bảng lái xe, chữ số thẳng cột, thanh dính dùng nền đặc và thẻ bài nhấc lên một hai điểm ảnh khi rê chuột.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-1.webp" width="1120" height="640" loading="lazy" alt="Trang tủ đọc với thẻ đầu nhấc nhẹ khi rê chuột, bảng đo ghim góc phải bên dưới, ô dải khung trống và chỉ số đang mờ"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Tắt lọc nền trên <code>.site-bar</code> bằng <code>backdrop-filter</code>. Trên <code>.entry</code>, dùng thuộc tính rẻ (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>) cho <code>transition</code> và nhấc qua <code>translateY</code>. Ghim <code>.hud</code> bằng <code>position</code> rồi đặt <code>font-variant-numeric</code> để chữ số đều rộng.</p>
+<pre><code>.site-bar {
+  backdrop-filter: ___;
 }
-measureScroll(3);</code></pre>
-<p>Hàm xếp thời lượng khung từ ngắn tới dài: <code>p10</code>, <code>p50</code>, <code>p90</code> là giá trị ở mốc 10%, 50% (trung vị) và 90%. Hàm đo nhịp màn hình lúc đứng yên trước để chỉ nới <code>limit</code> khi màn 30 Hz thật sự ổn định (<code>p90 / p10 &lt; 1,3</code>), nên trang nặng ghìm ở <strong>33,4 ms</strong> trên màn 60 Hz vẫn bị bắt.</p>
-<p>Thử trên năm chuỗi 50 khung tự đặt số (không phải số đo thật, bảng ở mục gập cuối bài): mẫu ép dàn trang có <code>p50</code> tưởng êm ở <strong>17,6 ms</strong> nhưng có <strong>12,0%</strong> khung chậm, đỉnh <strong>94,0 ms</strong>. Mẫu kẹt 30 fps trên màn 60 Hz bị chấm <strong>100,0%</strong> chậm. Với màn 30 Hz thật, bộ đếm nâng ngưỡng lên <strong>50,1 ms</strong> nên chỉ có <strong>0,0%</strong> chậm.</p>
+.entry {
+  transition: ___ 180ms ease-out;
+}
+.entry:hover {
+  transform: translateY(___);
+}
+.hud {
+  position: ___;
+  font-variant-numeric: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cuộn xuống mà bảng vẫn ở góc phải bên dưới, và rê chuột làm thẻ nhích lên êm mà hàng dưới đứng yên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thanh dính có cần làm mờ nền không? Thuộc tính nào nhấc thẻ mà không đẩy hàng dưới, và muốn đi lên thì dùng dấu gì? Kiểu định vị nào ghim bảng theo cửa sổ, và kiểu số nào giúp chữ số đều chiều rộng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tắt bộ lọc nền trên thanh dính, nhấc thẻ theo trục dọc bằng thuộc tính không dàn lại trang, rồi ghim bảng theo cửa sổ cùng kiểu chữ số đều rộng để số không rung ngang.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>backdrop-filter: none</code>, <code>transition: transform 180ms ease-out</code>, <code>transform: translateY(-2px)</code>, <code>position: fixed</code> và <code>font-variant-numeric: tabular-nums</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>/* Step 1: pin the corner meter, keep the sticky bar solid, hover with transform only */
+.site-bar {
+  backdrop-filter: none;
+}
+.entry {
+  transition: transform 180ms ease-out;
+}
+.entry:hover {
+  transform: translateY(-2px);
+}
+.hud {
+  position: fixed;
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+<p>Nền đặc tránh tính lại độ mờ khi cuộn, còn <code>transform</code> dịch thẻ mà không dàn lại bố cục.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>transform: translateY(-2px)</code> thành <code>margin-top: -6px</code> rồi rê thẻ đầu. Thẻ nhảy phắt lên 6 px và cao thêm 6 px, không trượt êm; thu về một cột thì các thẻ dưới mới bị kéo theo. Xong trả lại như cũ.</p>
 
-<h3>Bước 6: INP là gì (độ nhạy khi bấm và gõ)</h3>
-<p><strong>INP (Interaction to Next Paint)</strong> là chỉ số Core Web Vitals đo độ trễ từ tương tác tới lần vẽ kế tiếp (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Web Foundations 14.4</a>, <a href="/courses/nextjs/learn?lessonSlug=nextjs-17-5-core-web-vitals">Next.js 17.5</a>). INP phản ánh một trong những tương tác chậm nhất suốt lượt ghé, không phải cú bấm lẻ. Ngưỡng ở bách phân vị thứ 75 người dùng thật: từ <strong>200 ms</strong> trở xuống là <strong>tốt</strong>, trên <strong>200 tới 500 ms</strong> là <strong>cần cải thiện</strong>, vượt <strong>500 ms</strong> là <strong>kém</strong>.</p>
-<p>Ba chặng của cú bấm giống gọi món ở quán: chờ nhân viên ghi đơn là <strong>input delay</strong> (chờ luồng chính rảnh), bếp nấu là <strong>processing</strong> (chạy hàm xử lý), bưng món ra bàn là <strong>presentation delay</strong> (tính kiểu, dàn trang, vẽ).</p>
-<p>Dán đoạn sau vào Console, bấm nút cần đo rồi đọc ba chặng in ra (bốn kịch bản Node giả lập ở mục gập cuối bài):</p>
-<pre><code class="language-js">new PerformanceObserver((list) =&gt; {
-  for (const e of list.getEntries()) {
-    if (!e.interactionId) continue;
-    console.log(e.name, { totalMs: Math.round(e.duration),
-      inputDelay: Math.round(e.processingStart - e.startTime),
-      processing: Math.round(e.processingEnd - e.processingStart),
-      presentation: Math.round(e.duration - (e.processingEnd - e.startTime)) });
+<h3>Bước 2: Vẽ dải ô khung hình và đường mốc ngưỡng</h3>
+<p>Xếp từng khung hình dưới một đường mốc giúp mắt đọc ngay nhịp đều hay gồ ghề, giống nhìn màn hình theo dõi nhịp tim từng giây. Xong bước này, bảng hiện 24 cột đứng từ đáy dưới đường nét đứt, khung vượt ngưỡng sẽ bật đỏ gạch.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-2.webp" width="1120" height="640" loading="lazy" alt="Bảng đo góc trang đã hiện dải 24 cột xanh ngọc đứng dưới đường nét đứt ngưỡng khung chậm"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Ở CSS, căn cột chạm đáy bằng <code>align-items</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>) và tô màu cảnh báo cho <code>.hud-bar.is-slow</code>. Ở JavaScript, dùng hàm phụ trợ <code>drawBarStrip</code> đã có sẵn trong tệp bắt đầu để so <code>ms</code> với ngưỡng rồi gán chiều cao phần trăm cho cột.</p>
+<pre><code>.hud-bars {
+  align-items: ___;
+}
+.hud-bar.is-slow {
+  background: ___;
+}</code></pre>
+<pre><code>function renderBars(deltas, limit) {
+  drawBarStrip(deltas, (bar, ms, pct) =&gt; {
+    bar.className = ms &gt; ___ ? 'hud-bar is-slow' : 'hud-bar';
+    bar.style.height = ___ + '%';
+  });
+}
+renderBars(READY_BARS, DEFAULT_LIMIT);</code></pre>
+<p><strong>Đúng rồi khi:</strong> bảng hiện 24 cột xanh ngọc bám đáy dưới đường nét đứt, và khi đổi tạm một số trong <code>READY_BARS</code> thành <code>48</code>, cột đó vượt đường nét đứt và bật đỏ (xong trả lại <code>16.9</code>).</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Giá trị trục chéo nào đẩy các cột chạm đáy hộp Flexbox? Biến màu nào ở đầu tệp dùng cho cảnh báo đỏ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Căn các cột chạm đáy hộp và dùng biến màu cảnh báo trong <code>:root</code>. Trong hàm callback, so <code>ms</code> với tham số ngưỡng rồi gán biến phần trăm vừa nhận kèm ký hiệu đơn vị.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>align-items: flex-end</code>, <code>background: var(--bad)</code>, <code>ms &gt; limit</code> và <code>bar.style.height = pct + '%'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>/* Step 2: frame bar strip and slow-frame threshold line */
+.hud-bars {
+  align-items: flex-end;
+}
+.hud-bar.is-slow {
+  background: var(--bad);
+}</code></pre>
+<pre><code>/* Step 2: draw the last 24 frame times as scaled bars */
+function renderBars(deltas, limit) {
+  drawBarStrip(deltas, (bar, ms, pct) =&gt; {
+    bar.className = ms &gt; limit ? 'hud-bar is-slow' : 'hud-bar';
+    bar.style.height = pct + '%';
+  });
+}
+renderBars(READY_BARS, DEFAULT_LIMIT);</code></pre>
+<p>Hàm <code>renderBars</code> chỉ tô đỏ những cột vượt quá ngưỡng truyền vào, còn đường nét đứt trong tệp bắt đầu đã đặt sẵn đúng tầm chiều cao đó để mắt thấy khung chậm vượt mốc ngay.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>align-items: flex-end</code> thành <code>align-items: flex-start</code> rồi tải lại. Cả 24 cột treo ngược từ mép trên, khiến đường mốc ở đáy vô nghĩa. Xem xong trả về <code>flex-end</code>.</p>
+
+<h3>Bước 3: Viết bộ đếm khung chậm và kiểm tra màn 30 Hz</h3>
+<p>Muốn đo thật mà không báo nhầm màn tiết kiệm pin 30 Hz, bộ đếm phải kiểm nhịp màn hình trước. Giống cảnh sát giao thông phải xem biển tốc độ của đoạn đường rồi mới biết xe nào chạy quá. Xong bước này, bấm Chạy đo sẽ dò nhịp bằng <code>requestAnimationFrame</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>) rồi ghi 3 giây cuộn thật.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-3.webp" width="1120" height="640" loading="lazy" alt="Bảng đo góc trang ở trạng thái sẵn sàng với chấm xanh ngọc, nút chạy đo nổi bật và bốn ô số rõ nét"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Trong <code>recordFrames</code>, gọi <code>watchWindow</code> cùng hàm hẹn khung kế tiếp và hiệu hai mốc thời gian. Trong <code>summarizeFrames</code>, điền mốc mặc định 60 Hz rồi lọc khung vượt ngưỡng. Trong <code>runMeasure</code>, truyền thời lượng cuộn 3 giây và đưa đúng cặp mảng vào hàm tổng hợp.</p>
+<pre><code>function recordFrames(ms) {
+  return watchWindow(ms, (tick) =&gt; ___(tick), (t, prev) =&gt; ___);
+}
+
+function summarizeFrames(deltas, idle) {
+  const b = baseStats(deltas, idle);
+  const limit = b.is30 ? b.ip50 * 1.5 : ___;
+  const slowPct = (deltas.filter((x) =&gt; x &gt; ___).length / deltas.length) * 100;
+  return { p50: b.p50, limit, slowPct, maxMs: b.maxMs, fps: b.fps };
+}
+
+async function runMeasure() {
+  if (measuring) return;
+  const idle = await probeIdle();
+  if (!idle) return;
+  const deltas = await recordFrames(___);
+  if (measuring &amp;&amp; deltas.length &gt;= 8) {
+    showMeasureResult(deltas, summarizeFrames(___));
   }
-}).observe({ type: 'event', buffered: true, durationThreshold: 40 });</code></pre>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: tối ưu onClick khi Input Delay chiếm chủ yếu.</strong> Nhân viên bận bàn khác thì bếp có nấu nhanh gấp đôi, khách vẫn chờ lâu. Ở ca xếp hàng sau tác vụ dài (bảng cuối bài: 165 ms chờ + 32 ms xử lý + 21 ms vẽ), cắt đôi hàm <strong>32 ms</strong> chỉ bớt <strong>16 ms</strong>, tổng vẫn <strong>202 ms</strong> (quá <strong>200 ms</strong>). Hãy xem đủ ba chặng ở dải Interactions trước.</p></div>
-<p><strong>Thử làm sai xem sao:</strong> tải lại trang để gỡ bộ quan sát cũ, đổi <code>durationThreshold: 40</code> thành <code>500</code> rồi dán vào Console. Bấm nút đang khựng 300 ms: mắt thấy trang đứng nhưng Console im bặt vì tương tác dưới 500 ms đã bị lọc bỏ. Xong thì tải lại và trả về <code>40</code>.</p>
+}
 
-<h3>Mô phỏng tương tác: tự tay cô lập trang giật</h3>
+enableHud(runMeasure);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await">Web Foundations 5.3</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>:</strong> <code>async</code> và <code>await</code> giúp đợi thu xong từng lượt rồi mới tính, còn <code>b.is30</code> trong <code>baseStats</code> nhận ra màn 30 Hz chạy đều. Trung vị (<code>p50</code>) là số đứng giữa khi xếp các khung từ nhanh tới chậm.</p></div>
+<p><strong>Đúng rồi khi:</strong> chấm trạng thái và nút Chạy đo chuyển xanh ngọc; bấm Chạy đo rồi cuộn 3 giây sẽ hiện bốn chỉ số thật tuỳ cấu hình máy bạn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ <code>t</code> và <code>prev</code>, làm sao tính thời lượng khung? Mốc nào lớn hơn 16,7 ms chừng nửa khung, và <code>summarizeFrames</code> nhận mảng nào trước?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi hàm bám nhịp vẽ trong <code>recordFrames</code> và lấy hiệu hai mốc thời gian. Ngoài màn 30 Hz, chọn mốc lớn hơn ngân sách 60 Hz chừng nửa khung rồi lọc các khung vượt biến ngưỡng. Ở <code>runMeasure</code>, đổi ba giây sang mili giây rồi truyền hai mảng đúng thứ tự tham số.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>requestAnimationFrame(tick)</code>, <code>t - prev</code>, mốc mặc định <code>25</code>, <code>x &gt; limit</code>, <code>recordFrames(3000)</code> và <code>summarizeFrames(deltas, idle)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>/* Step 3: slow-frame counter with 30 Hz idle check */
+function recordFrames(ms) {
+  return watchWindow(ms, (tick) =&gt; requestAnimationFrame(tick), (t, prev) =&gt; t - prev);
+}
+
+function summarizeFrames(deltas, idle) {
+  const b = baseStats(deltas, idle);
+  const limit = b.is30 ? b.ip50 * 1.5 : 25;
+  const slowPct = (deltas.filter((x) =&gt; x &gt; limit).length / deltas.length) * 100;
+  return { p50: b.p50, limit, slowPct, maxMs: b.maxMs, fps: b.fps };
+}
+
+async function runMeasure() {
+  if (measuring) return;
+  const idle = await probeIdle();
+  if (!idle) return;
+  const deltas = await recordFrames(3000);
+  if (measuring &amp;&amp; deltas.length &gt;= 8) {
+    showMeasureResult(deltas, summarizeFrames(deltas, idle));
+  }
+}
+
+enableHud(runMeasure);</code></pre>
+<p>Dò nhịp đứng yên trước giúp phân biệt màn 30 Hz tiết kiệm pin với trang nặng bị kẹt ở 33 ms trên màn 60 Hz.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>25</code> trong <code>limit</code> thành <code>5</code> rồi bấm Chạy đo. Đo xong (khoảng 4 giây), cả 24 cột bật đỏ trên màn thường dù lúc cuộn thấy êm. Xong trả lại <code>25</code>.</p>
+
+<h3>Bước 4: Dừng vòng đo khi ẩn tab và tôn trọng giảm chuyển động</h3>
+<p>Để vòng lặp chạy ngầm lúc chuyển tab giống như để xe nổ máy ngoài cửa suốt buổi sáng. Xong bước này, bảng đo hiện huy hiệu Tự dừng khi ẩn, tự huỷ khung lúc đổi tab và tắt nhấc thẻ khi bật giảm chuyển động.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-4.webp" width="1120" height="640" loading="lazy" alt="Trang hoàn chỉnh với huy hiệu Tự dừng khi ẩn hiện ngay dưới tiêu đề bảng đo góc trang"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Ở CSS, bật <code>.hud-guard</code> hiện lại ngay dưới tiêu đề bằng <code>display</code>, rồi thêm truy vấn giảm chuyển động rút <code>transition-duration</code> về gần không. Ở JavaScript, nghe sự kiện đổi hiển thị trên <code>document</code>, kiểm tab ẩn rồi huỷ khung đang chờ.</p>
+<pre><code>.hud-guard {
+  display: ___;
+}
+@media (___: reduce) {
+  .entry {
+    transition-duration: ___;
+  }
+  .entry:hover {
+    transform: none;
+  }
+}</code></pre>
+<pre><code>document.addEventListener('___', () =&gt; {
+  if (document.___ &amp;&amp; rafId) {
+    ___(rafId);
+    rafId = 0;
+    measuring = false;
+    hudNote.textContent = 'Đã tạm dừng vì tab đang ẩn.';
+    hudRun.disabled = false;
+  }
+});</code></pre>
+<p><strong>Đúng rồi khi:</strong> huy hiệu Tự dừng khi ẩn hiện ngay dưới tiêu đề bảng đo; bấm Chạy đo, sang tab khác rồi quay lại sẽ thấy báo đã tạm dừng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Giá trị <code>display</code> nào cho huy hiệu rộng vừa đúng chữ và căn giữa? Truy vấn nào kiểm giảm chuyển động, và sự kiện nào báo tab bị ẩn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hiện <code>.hud-guard</code> bằng hộp linh hoạt chỉ rộng vừa đúng chữ, rồi thêm truy vấn giảm chuyển động kèm thời lượng cực ngắn. Ở JavaScript, nghe sự kiện đổi hiển thị, kiểm thuộc tính báo trang khuất rồi gọi hàm huỷ đối xứng với <code>requestAnimationFrame</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>display: inline-flex</code>, <code>@media (prefers-reduced-motion: reduce)</code>, <code>transition-duration: 0.01ms</code>, <code>visibilitychange</code>, <code>document.hidden</code> và <code>cancelAnimationFrame(rafId)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>/* Step 4: tab-hide guard badge and reduced-motion rule */
+.hud-guard {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry {
+    transition-duration: 0.01ms;
+  }
+  .entry:hover {
+    transform: none;
+  }
+}</code></pre>
+<pre><code>/* Step 4: stop the measurement loop when the tab is hidden */
+document.addEventListener('visibilitychange', () =&gt; {
+  if (document.hidden &amp;&amp; rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    measuring = false;
+    hudNote.textContent = 'Đã tạm dừng vì tab đang ẩn.';
+    hudRun.disabled = false;
+  }
+});</code></pre>
+<p>Huỷ khung khi ẩn tab tránh cộng dồn thời gian nghỉ thành một đỉnh giả, còn luật giảm chuyển động bảo vệ người dễ chóng mặt.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá cả khối <code>document.addEventListener('visibilitychange', …)</code>, bấm Chạy đo, đợi dòng "Cuộn trang đều trong 3 giây!" rồi sang tab khác hai giây và quay lại. Đỉnh khung hình vọt lên hơn 1.000 ms. Xong trả lại.</p>
+
+<h3>So với mẫu</h3>
 <div class="link-card codelab">
   <span class="lc-ico">🎛️</span>
   <span class="lc-body">
     <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-4-do-performance.html?lang=vi">Mở phòng đo Performance và độ mượt</a></span>
-    <span class="lc-sub">Chạy lượt cuộn, đổi CPU 4x/6x và vẽ phần mềm, bật lớp phủ Rendering, đo INP, giải 3 ca.</span>
+    <span class="lc-sub">Bạn kéo thử độ mờ, giả lập máy chậm, tìm 7 lỗi và tự chấm mã.</span>
   </span>
 </div>
+<p>Giờ mình so lại ba câu đoán đầu bài.</p>
 <ul>
-  <li>Chạy lượt cuộn ở <strong>Trang đang hỏng</strong> trên <strong>Máy có GPU</strong>, rồi đổi sang <strong>Vẽ phần mềm</strong> để thấy tỉ lệ khung chậm vượt 25%.</li>
-  <li>Tắt từng nghi phạm để tách lỗi làm mờ khi thiếu GPU khỏi dãy cột tím Layout ở CPU 4x.</li>
-  <li>Bật <strong>Paint flashing</strong> và <strong>Layer borders</strong> để thấy khối vẽ lại liên tục.</li>
-  <li>Bấm <strong>Thử bấm nút lọc (INP)</strong> trước và sau khi tắt vòng lặp 300 ms, rồi làm thử thách.</li>
+  <li><strong>Câu 1 (thanh kính mờ và CPU 4x):</strong> Không lộ ngay trên máy có GPU, vì chậm CPU không làm chậm GPU, giống đeo ba lô nặng đi thang cuốn. Trên <code>cuongthai.com</code>, khi chạy vẽ phần mềm không GPU, thanh <code>backdrop-filter: blur(16px)</code> đẩy khung chậm lên 26 tới 32%, còn bỏ lớp mờ thì tụt về gần 0% (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>).</li>
+  <li><strong>Câu 2 (bẫy FPS trung bình):</strong> Bản ghi đó vẫn trung bình khoảng 55 FPS dù mắt thấy khựng rõ. Bạn nên đọc tỉ lệ khung quá 25 ms và khung dài nhất.</li>
+  <li><strong>Câu 3 (màu trong Performance):</strong> Dải <strong>Main</strong> tô <strong>vàng</strong> cho JS, <strong>tím</strong> cho Style và Layout, còn <strong>xanh lá</strong> cho Paint (<a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>).</li>
 </ul>
 
-<div class="callout ok">
-<p><strong>🧪 Thực hành (30 phút): đo và chữa một trang giật trên máy mình</strong></p>
-<p>Xong bài này, bạn có trang mẫu từng giật rõ trên cả CPU chậm lẫn máy không GPU, nay đã sửa mượt kèm đủ số đo trước và sau.</p>
-<ol>
-  <li>Tạo <code>lab-do-muot.html</code> với bốn nghi phạm: thanh dính <code>backdrop-filter: blur(16px)</code>, 250 thẻ đổ bóng, hàm <code>scroll</code> đọc <code>offsetHeight</code> rồi ghi <code>paddingBottom</code> cùng màu nền hoặc viền từng thẻ, và nút Lọc chạy vòng lặp 300 ms chặn luồng chính. Mở qua <code>npx serve</code>.</li>
-  <li>Trong cửa sổ ẩn danh, bật <strong>CPU 4x</strong> ở Performance, ghi 4 giây cuộn, chạy <code>measureScroll(3)</code> để lưu <code>slowPct</code>, <code>maxMs</code> và bật <strong>Paint flashing</strong> để xem thẻ chớp xanh.</li>
-  <li>Sửa từng nghi phạm rồi đo lại: dọn lỗi ép dàn trang lúc cuộn, tắt tăng tốc phần cứng trong Chrome để đo thanh mờ dính rồi đổi sang nền đặc.</li>
-  <li>Bỏ đoạn chặn luồng chính ở nút Lọc nhưng vẫn lọc được thẻ, rồi kiểm tra bằng <strong>Interactions</strong> và bộ quan sát INP.</li>
-</ol>
-<pre><code class="language-html">&lt;!-- Khung ba phần cần điền để chữa lỗi trong lab-do-muot.html sau khi đã ghi mốc --&gt;
-&lt;style&gt;
-  .site-header {
-    position: sticky;
-    top: 0;
-    background: ___;
-    backdrop-filter: ___;
-  }
-&lt;/style&gt;
-&lt;script&gt;
-  // 1. Dọn vòng lặp đọc offsetHeight và ghi style trên 250 thẻ khi cuộn:
-  window.addEventListener('scroll', () =&gt; {
-    ___
-  }, { passive: ___ });
-
-  // 2. Bỏ vòng lặp chặn luồng chính trong nút Lọc, chỉ lọc danh sách và cập nhật số đếm:
-  filterBtn.addEventListener('click', () =&gt; {
-    ___
-  });
-&lt;/script&gt;</code></pre>
-<p><strong>Đạt khi:</strong> trên màn 60 Hz, ở cả CPU 4x lẫn tắt tăng tốc phần cứng, <code>measureScroll(3)</code> đều in <code>p50</code> quanh 16,7 ms, <code>slowPct</code> dưới 5%, <code>maxMs</code> dưới 35 ms. Hết cảnh báo ép dàn trang, thẻ ngừng chớp xanh, nút Lọc đạt INP từ 200 ms trở xuống.</p>
+<div class="cuon">
+<table>
+<thead><tr><th>Phần cần đọc</th><th>Ngưỡng hoặc dấu hiệu</th><th>Vì sao chọn mốc này</th></tr></thead>
+<tbody>
+<tr><td>Ngân sách khung (60 Hz)</td><td>16,7 ms</td><td>Vượt mốc này sẽ trễ nhịp làm mới màn hình.</td></tr>
+<tr><td>Ngưỡng khung chậm</td><td>25 ms (hoặc 1,5 lần nhịp 30 Hz)</td><td>Bắt khung rớt thật mà không báo nhầm màn 30 Hz.</td></tr>
+<tr><td>Long task</td><td>Trên 50 ms, tam giác đỏ</td><td>Chặn luồng chính hơn ba khung, làm trễ cú bấm.</td></tr>
+<tr><td>CPU 4x và tắt GPU</td><td>Thử cả hai chế độ</td><td>CPU 4x bắt lỗi JS và Layout; tắt GPU bắt lỗi <code>backdrop-filter</code>.</td></tr>
+</tbody>
+</table>
 </div>
-<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao cả danh sách thẻ chớp xanh lúc cuộn dù nội dung không đổi? Và khi tắt tăng tốc phần cứng, phần nào buộc CPU tính lại điểm ảnh phía sau mỗi khung?</p></details>
-<details><summary>Nấc 2: chỉ hướng</summary><p>Sửa từng mảng rồi đo lại ngay. Ở sự kiện cuộn, bỏ vòng lặp đọc kích thước và ghi kiểu thẻ, chỉ giữ bước kiểm tra gọn cho thanh đầu trang kèm tuỳ chọn không chặn cuộn. Ở thanh dính, đổi nền đặc và tắt lọc nền. Ở nút Lọc, bỏ vòng lặp đồng bộ rồi dùng class cho CSS ẩn thẻ không khớp.</p></details>
-<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>#fff</code> cho <code>background</code> và <code>none</code> cho <code>backdrop-filter</code> ở <code>.site-header</code>. Ở sự kiện cuộn, xoá vòng lặp đọc <code>offsetHeight</code> và ghi <code>paddingBottom</code> hay màu thẻ. Dùng biến cờ để chỉ gọi <code>header.classList.toggle('scrolled', next)</code> khi qua mốc cuộn kèm <code>{ passive: true }</code>. Ở nút Lọc, xoá vòng lặp <code>while</code>, đảo <code>onlyFeatured</code>, gọi <code>list.classList.toggle('only-featured', onlyFeatured)</code> kèm CSS <code>.grid.only-featured .card:not([data-featured="1"]) { display: none; }</code> rồi cập nhật số đếm. Tắt "Dùng tăng tốc đồ hoạ khi khả dụng" trong Chrome, khởi chạy lại rồi đo 4 giây cuộn.</p></details>
-<details><summary>Mở khi đã thử: bài làm mẫu</summary>
-<pre><code class="language-html">&lt;!doctype html&gt;
-&lt;html lang="vi"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;Lab đo độ mượt đã sửa&lt;/title&gt;
-  &lt;style&gt;
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: #f5f5f4;
-      color: #1c1917;
-    }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 20px;
-      background: #fff;
-      backdrop-filter: none;
-      border-bottom: 1px solid #e7e5e4;
-    }
-    .site-header.scrolled {
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      padding: 16px 20px;
-    }
-    .card {
-      padding: 14px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid #e7e5e4;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-    .grid.only-featured .card:not([data-featured="1"]) {
-      display: none;
-    }
-    button {
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header class="site-header" id="header"&gt;
-    &lt;strong id="status"&gt;Hiển thị 250 / 250 thẻ&lt;/strong&gt;
-    &lt;button type="button" id="filterBtn"&gt;Lọc thẻ nổi bật&lt;/button&gt;
-  &lt;/header&gt;
-  &lt;main class="grid" id="list"&gt;&lt;/main&gt;
-  &lt;script&gt;
-    const header = document.getElementById('header');
-    const list = document.getElementById('list');
-    const statusEl = document.getElementById('status');
-    const filterBtn = document.getElementById('filterBtn');
-    const total = 250;
-    let featuredCount = 0;
-
-    const frag = document.createDocumentFragment();
-    for (let i = 1; i &lt;= total; i++) {
-      const card = document.createElement('article');
-      const isFeatured = i % 3 === 0;
-      if (isFeatured) featuredCount++;
-      card.className = 'card';
-      card.dataset.featured = isFeatured ? '1' : '0';
-      card.textContent = isFeatured ? 'Thẻ nổi bật #' + i : 'Thẻ thường #' + i;
-      frag.appendChild(card);
-    }
-    list.appendChild(frag);
-
-    let stuck = false;
-    window.addEventListener('scroll', () =&gt; {
-      const next = window.scrollY &gt; 8;
-      if (next !== stuck) {
-        stuck = next;
-        header.classList.toggle('scrolled', next);
-      }
-    }, { passive: true });
-
-    let onlyFeatured = false;
-    filterBtn.addEventListener('click', () =&gt; {
-      onlyFeatured = !onlyFeatured;
-      list.classList.toggle('only-featured', onlyFeatured);
-      filterBtn.textContent = onlyFeatured ? 'Hiện cả 250 thẻ' : 'Lọc thẻ nổi bật';
-      statusEl.textContent = onlyFeatured
-        ? 'Hiển thị ' + featuredCount + ' / ' + total + ' thẻ nổi bật'
-        : 'Hiển thị ' + total + ' / ' + total + ' thẻ';
-    });
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p>Bản mẫu dùng nền đặc, chỉ đổi class khi qua mốc cuộn nên thẻ không còn chớp xanh, còn nút Lọc giữ ngay 83 thẻ nổi bật.</p>
-</details>
 
 <details><summary>Số đo cho người tò mò</summary>
-<p>Bộ đếm 20 dòng chạy bằng Node trên năm chuỗi 50 khung giả lập:</p>
-<div class="out">60 Hz mượt (mẫu sạch)            | nghỉ 16,7 ms | p50 16,8 ms | ngưỡng 25,0 ms | chậm   0,0% | đỉnh 17,6 ms | 59 fps | Mượt
-Thanh mờ dính (mẫu gai blur)     | nghỉ 16,7 ms | p50 19,2 ms | ngưỡng 25,0 ms | chậm  30,0% | đỉnh 38,4 ms | 44 fps | Giật
-Ép dàn trang (1 tác vụ dài)      | nghỉ 16,7 ms | p50 17,6 ms | ngưỡng 25,0 ms | chậm  12,0% | đỉnh 94,0 ms | 49 fps | Giật
-Kẹt 30 fps trên màn 60 Hz        | nghỉ 16,7 ms | p50 33,4 ms | ngưỡng 25,0 ms | chậm 100,0% | đỉnh 33,7 ms | 30 fps | Giật
-Màn 30 Hz thật (tiết kiệm pin)   | nghỉ 33,4 ms | p50 33,4 ms | ngưỡng 50,1 ms | chậm   0,0% | đỉnh 33,7 ms | 30 fps | Mượt</div>
-<p>Phép tách ba chặng INP trên bốn kịch bản bấm nút giả lập:</p>
-<div class="out">Bấm lọc nhẹ              | chờ  12 ms + xử lý  24 ms + vẽ  18 ms =  54 ms | Tốt (&lt;= 200 ms)
-Xếp hàng sau tác vụ dài  | chờ 165 ms + xử lý  32 ms + vẽ  21 ms = 218 ms | Cần cải thiện (200-500 ms)
-Hàm lọc đồng bộ nặng     | chờ  18 ms + xử lý 230 ms + vẽ  64 ms = 312 ms | Cần cải thiện (200-500 ms)
-Đổi kiểu cả cây DOM lớn  | chờ  25 ms + xử lý 390 ms + vẽ 125 ms = 540 ms | Kém (&gt; 500 ms)</div>
+<p>Bộ đếm khung chậm chạy bằng Node trên năm chuỗi 50 khung mẫu (minh hoạ thuật toán, không phải số máy bạn):</p>
+<div class="out">Màn 60 Hz chạy sạch: đứng yên 16,7 ms, trung vị 16,8 ms, ngưỡng 25,0 ms, khung chậm 0,0%, đỉnh 17,6 ms, 59 khung/giây (Mượt)
+Thanh kính mờ dính (mẫu gai độ mờ): đứng yên 16,7 ms, trung vị 19,2 ms, ngưỡng 25,0 ms, khung chậm 30,0%, đỉnh 38,4 ms, 44 khung/giây (Giật)
+Ép dàn trang (có 1 tác vụ dài): đứng yên 16,7 ms, trung vị 17,6 ms, ngưỡng 25,0 ms, khung chậm 12,0%, đỉnh 94,0 ms, 49 khung/giây (Giật)
+Kẹt 30 khung/giây trên màn 60 Hz: đứng yên 16,7 ms, trung vị 33,4 ms, ngưỡng 25,0 ms, khung chậm 100,0%, đỉnh 33,7 ms, 30 khung/giây (Giật)
+Màn 30 Hz thật (tiết kiệm pin): đứng yên 33,4 ms, trung vị 33,4 ms, ngưỡng 50,1 ms, khung chậm 0,0%, đỉnh 33,7 ms, 30 khung/giây (Mượt)</div>
 </details>
 
-<h3>Hỏi đáp khi đi làm</h3>
-<ul>
-  <li><strong>Người review PR: "Bỏ lớp mờ này có đo thật không?"</strong><br>Đưa bảng tỉ lệ khung chậm và khung dài nhất trước và sau trên cùng lượt cuộn ở máy có GPU lẫn vẽ phần mềm.</li>
-  <li><strong>Designer: "Lighthouse đạt sao QA báo cuộn giật?"</strong><br>Lighthouse đo lúc tải trang chứ không đo cuộn, còn GPU mạnh che lỗi vẽ phần mềm. Gửi bản ghi Performance 4 giây kèm clip Paint flashing.</li>
-  <li><strong>Phỏng vấn: "FPS đẹp mà bấm nút trễ, bạn kiểm tra gì?"</strong><br>Kiểm tra INP và các long task quá 50 ms, rồi tách ba chặng input delay, processing và presentation.</li>
-</ul>
-<p><strong>Câu tiếng Anh dùng trong PR hoặc họp nhóm:</strong> "I recorded three 4-second scroll passes under 4x CPU and software rendering, isolated the sticky blur, and cut slow frames (&gt; 25 ms) from 29% to under 1%."</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: tin FPS trung bình trên bản ghi ngắn.</strong> Như chạy đường phẳng rồi sập ổ gà sâu, tốc độ trung bình vẫn cao nhưng cú xóc rất rõ. Bạn nên giữ tỉ lệ khung quá 25 ms dưới 1% ở máy thường và dưới 5% ở máy yếu.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ nhìn Paint flashing khi kiểm kính mờ.</strong> Công cụ này trong ngăn Rendering chỉ tô vùng vẽ lại chứ không hiện công ghép lớp của <code>backdrop-filter</code>. Hễ dùng kính mờ, bạn hãy đo thêm một lượt khi tắt tăng tốc phần cứng trong Chrome.</p></div>
 
-<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-4-do-performance/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> ở cửa sổ ẩn danh và tự đo trong 5 phút trước khi mở đáp án:</p>
+<ol>
+  <li>Mở <strong>Performance</strong>, ghi 3 giây cuộn đều kèm bấm nút lọc rồi dừng.</li>
+  <li>Ghi ra giấy số đo máy bạn: khung rớt đỏ, dãy vạch tím ép dàn trang và long task lúc bấm.</li>
+  <li>Sang <strong>Elements</strong>, tắt từng nghi phạm (như <code>backdrop-filter</code> trên <code>.site-bar</code>) rồi đo lại y hệt để xem số đổi.</li>
+</ol>
+<details><summary>Đáp án 7 lỗi trên phiên bản xấu</summary>
+<ol>
+  <li><strong>Lỗi 1 (thanh dính):</strong> dùng <code>backdrop-filter: blur(20px)</code> làm máy vẽ phần mềm giật khi cuộn.</li>
+  <li><strong>Lỗi 2 (nút lọc):</strong> chạy vòng lặp đồng bộ 260 ms chặn luồng chính lúc bấm.</li>
+  <li><strong>Lỗi 3 (thanh tiến độ):</strong> sự kiện cuộn đọc <code>offsetHeight</code> rồi ghi kiểu thẻ, gây ép dàn trang.</li>
+  <li><strong>Lỗi 4 (mọi thẻ bài, đánh dấu ở thẻ đầu):</strong> rê chuột dùng <code>transition: all</code> cùng <code>margin-top</code> và bóng dày.</li>
+  <li><strong>Lỗi 5 (nhãn cập nhật):</strong> <code>@keyframes</code> động <code>left</code> mãi và thiếu <code>prefers-reduced-motion</code>.</li>
+  <li><strong>Lỗi 6 (ô chỉ số):</strong> chỉ hiện FPS trung bình, thiếu dải khung và <code>tabular-nums</code>.</li>
+  <li><strong>Lỗi 7 (vòng đo):</strong> chạy <code>requestAnimationFrame</code> liên tục mà không dừng khi ẩn tab.</li>
+</ol>
+</details>
+
+<h3>Tự chấm bằng trang mô phỏng</h3>
+<p>Mở mục Tự chấm ở <a href="/tai-lieu/ttg/ttg-5-4-do-performance.html?lang=vi">trang mô phỏng</a>, dán tệp bạn gõ để chấm 6 tiêu chí và chồng hình với mẫu. Sau cùng mới mở <a href="/tai-lieu/ttg/ttg-5-4-do-performance/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Tự làm trong 35 phút (không dùng AI):</strong> Đổi ít nhất ba quyết định trên trang vừa dựng mà vẫn qua đủ 6 tiêu chí.</p>
+<p><strong>Giữ cho máy chấm:</strong> <code>.site-bar</code>, <code>.entry</code>, <code>.hud</code>, <code>#hud-run</code>, <code>.hud-bar</code>, <code>.hud-bar.is-slow</code>, <code>#hud-bars</code>, <code>summarizeFrames(deltas, idle)</code> cùng ba lớp bảo vệ (<code>backdrop-filter: none</code>, <code>visibilitychange</code> gọi <code>cancelAnimationFrame</code>, và <code>prefers-reduced-motion: reduce</code> đổi trên <code>.entry</code>).</p>
+<p><strong>Tự do đổi:</strong> bạn có thể đổi bảng màu, chủ đề tủ đọc, đưa bảng đo sang góc trái dưới miễn giữ <code>position: fixed</code>, và chỉnh độ nhấc thẻ như <code>translateY(-3px)</code>. Bạn có thể dùng từ 16 tới 32 cột, miễn là đổi cả <code>slice(-24)</code> lẫn số phần tử trong <code>READY_BARS</code>. Máy chấm cần thấy ít nhất 12 cột.</p>
+<p><strong>Đạt khi:</strong> bài qua 6/6 tiêu chí và viết xong nhật ký ba dòng. Ngoài ra, khi bật CPU chậm bốn lần, số khung chậm vẫn dưới 5%, và trang không bị tràn ngang ở màn rộng 390 px.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã chọn đổi gì?</li>
+  <li>Vì sao chọn vậy và số đo nào xác nhận?</li>
+  <li>Bạn đã bỏ phương án nào để giữ mượt?</li>
+</ol>
+<p>Ví dụ: 1. Mình đổi sang nền giấy ấm với màu chàm, đưa bảng sang góc trái dưới và tăng lên 28 cột. 2. Góc trái khỏi che cột thẻ bên phải, còn đo CPU 4x giữ khung chậm dưới 1% với đỉnh 19,4 ms. 3. Mình bỏ thanh mờ 14 px vì tắt GPU làm khung chậm vượt 20%.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Thanh menu kính mờ mượt trên máy bạn nhưng QA báo giật trên máy văn phòng. Bạn điều tra sao?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mình không đoán mò mà gỡ hiệu ứng. Mình ghi ba lượt cuộn trong Performance ở cửa sổ ẩn danh và lấy tỉ lệ khung quá 25 ms làm mốc. Vì CPU 4x không chậm GPU, mình tắt thêm tăng tốc phần cứng rồi giấu từng nghi phạm một; khi số đo chỉ vào thanh mờ, mình đổi sang nền đặc và gửi số trước sau vào PR."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I log frames over 25 ms in incognito Performance, turn off graphics acceleration, and hide one suspect at a time. When numbers isolate the blur, I switch to a solid bar and attach before-and-after numbers."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Frames track</span><span class="v">Dải hiện thời lượng từng khung và dấu đỏ khung rớt.</span></div>
-  <div class="kv"><span class="k">Main thread</span><span class="v">Luồng chính: vàng là JS, tím là kiểu và layout, xanh là vẽ và ghép lớp.</span></div>
-  <div class="kv"><span class="k">Long task</span><span class="v">Tác vụ trên luồng chính dài quá 50 ms có tam giác đỏ ở góc.</span></div>
-  <div class="kv"><span class="k">Paint flashing</span><span class="v">Lớp phủ Rendering chớp xanh vùng vừa vẽ lại.</span></div>
-  <div class="kv"><span class="k">Layer borders</span><span class="v">Lớp phủ Rendering kẻ viền lớp GPU và lưới ô.</span></div>
-  <div class="kv"><span class="k">Software rendering</span><span class="v">Vẽ pixel bằng CPU (SwiftShader) khi thiếu GPU.</span></div>
-  <div class="kv"><span class="k">INP</span><span class="v">Độ trễ từ lúc tương tác tới lần vẽ kế tiếp (tốt &lt;= 200 ms, kém &gt; 500 ms).</span></div>
+  <div class="kv"><span class="k">Frames track</span><span class="v">Dải trên cùng tab Performance hiện thời lượng từng khung và tô đỏ khung rớt.</span></div>
+  <div class="kv"><span class="k">Main thread</span><span class="v">Luồng chính tô vàng cho JS, tím cho kiểu và bố cục, xanh lá cho vẽ điểm ảnh.</span></div>
+  <div class="kv"><span class="k">Layout thrashing</span><span class="v">Đọc kích thước và ghi kiểu xen kẽ trong cùng khung, tạo dãy vạch tím dày.</span></div>
+  <div class="kv"><span class="k">Long task</span><span class="v">Tác vụ luồng chính dài quá 50 ms, có tam giác đỏ cảnh báo ở góc.</span></div>
+  <div class="kv"><span class="k">Software rendering</span><span class="v">Vẽ bằng CPU khi thiếu GPU, làm lỗi kính mờ lộ rõ.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
 <ul>
-  <li>Đo mốc trước, giấu từng nghi phạm một, rồi đo lại y hệt.</li>
-  <li>Đọc dải Frames, khối vàng JS, tím Layout, xanh Paint và long task quá 50 ms có tam giác đỏ.</li>
-  <li>Dùng ngăn Rendering (Paint flashing, Layer borders, bộ đo FPS) để kiểm tra nhanh CSS.</li>
-  <li>Thử cả CPU 4x/6x lẫn tắt tăng tốc phần cứng để không lọt lỗi làm mờ thiếu GPU.</li>
-  <li>Dùng bộ đếm <code>requestAnimationFrame</code> 20 dòng để đo cuộn an toàn trên màn 30 Hz và kiểm tra đủ ba chặng INP (&lt;= 200 ms).</li>
+  <li>Đo mốc trước, giấu từng nghi phạm một rồi đo lại y hệt.</li>
+  <li>Đọc dải khung, tỉ lệ quá 25 ms, khung đỉnh và ba màu chính thay cho FPS trung bình.</li>
+  <li>CPU 4x không làm chậm GPU nên hễ dùng lớp mờ phải đo thêm lượt tắt tăng tốc phần cứng.</li>
 </ul>
 
-<a class="link-card" href="https://developer.chrome.com/docs/devtools" target="_blank" rel="noopener">
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/performance" target="_blank" rel="noopener">
   <span class="lc-ico">📗</span>
-  <span class="lc-body"><span class="lc-title">Chrome for Developers (developer.chrome.com)</span><span class="lc-sub">Trace Performance, CPU throttling, Paint flashing, Layer borders</span></span>
+  <span class="lc-body"><span class="lc-title">Chrome for Developers (developer.chrome.com)</span><span class="lc-sub">Hướng dẫn đọc bản ghi Performance, giả lập CPU và ngăn Rendering.</span></span>
 </a>
-<a class="link-card" href="https://web.dev/" target="_blank" rel="noopener">
-  <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">web.dev: INP và Long tasks</span><span class="lc-sub">Ngưỡng Core Web Vitals (200 / 500 ms) và ba chặng INP</span></span>
-</a>
-<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener">
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
   <span class="lc-ico">📙</span>
-  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org)</span><span class="lc-sub">PerformanceObserver và requestAnimationFrame</span></span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Bài 5.5: Ca thật thanh menu mờ</span><span class="lc-sub">Phân tích vụ backdrop-filter dính và ba cách sửa</span></span>
-  <span class="lc-cta">Mở</span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Web Foundations 15.1: Đường hiển thị</span><span class="lc-sub">Năm bước và phép đo layout thrashing</span></span>
-  <span class="lc-cta">Mở</span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-8-1-do" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">React 8.1: React Profiler</span><span class="lc-sub">Tìm component render lại tốn thời gian</span></span>
-  <span class="lc-cta">Mở</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về requestAnimationFrame và sự kiện visibilitychange.</span></span>
 </a>

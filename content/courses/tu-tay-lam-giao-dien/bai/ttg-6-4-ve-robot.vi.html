@@ -22,8 +22,8 @@
   <div class="lz-layer"><span class="lz-k">Lớp 5 · Mặt</span><span class="lz-t">kính, miệng, mắt</span><span class="lz-d">Vẽ sau cùng để giữ làm điểm nhìn chính.</span></div>
 </div>
 
-<h3>Bước 1: mở giấy kẻ ô và phác bóng dáng</h3>
-<p>Như nhìn người quen ngược nắng, ta nhận ra họ qua bóng dáng (silhouette) trước khi thấy mặt. Hình dung <code>viewBox</code> như giấy kẻ ô giữ nguyên toạ độ khi co giãn, <code>rx</code> giống góc bánh xà phòng dùng lâu thì càng tròn, còn <code>&lt;g&gt;</code> giống cái kẹp gom nhiều hình thành một bộ. Xong bước này bạn sẽ thấy bóng dáng phẳng của Kibi đứng cân.</p>
+<h3>Bước 1: dựng khung toạ độ và phác bóng dáng</h3>
+<p>Như nhìn người quen ngược nắng, ta nhận ra họ qua bóng dáng (silhouette) trước khi thấy mặt. Ở bước này ta dùng lại <code>viewBox</code>, độ bo góc <code>rx</code> (Bài 6.1) và thẻ nhóm <code>&lt;g&gt;</code> (Bài 6.3). Xong bước này bạn sẽ thấy bóng dáng phẳng của Kibi đứng cân.</p>
 <p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-1.webp" width="440" height="380" loading="lazy" alt="Bóng dáng phẳng của robot Kibi gồm đầu rộng hơn thân, hai tai, cổ, chân và bóng sàn"></p>
 <p>Khung HTML và CSS thẻ ở dưới; bạn dán khối biến màu kế tiếp vào trong <code>&lt;style&gt;</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Token thiết kế và chế độ sáng/tối</a>).</p>
 <pre class="cho-san"><code class="language-html">&lt;!doctype html&gt;
@@ -66,6 +66,7 @@
   &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> phần CSS trên dùng <code>clamp</code>, <code>minmax</code>, <code>ch</code> và <code>svh</code>. Bạn cứ chép nguyên các giá trị này.</p></div>
 <pre class="cho-san"><code class="language-css">:root {
   --bg: #f6f5f0; --surface: #ffffff; --stage: #efeee7; --line: #dfddd4;
   --ink: #1b2420; --muted: #56615b;
@@ -146,14 +147,14 @@
   &lt;rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/&gt;
 
 &lt;/svg&gt;</code></pre><p>Theo kinh nghiệm, đầu rộng hơn thân tạo thiện cảm trước khi có mặt, còn hai tai lồng vào vỏ 2 đơn vị để kín mép.</p></details>
-<p><strong>Thử làm sai xem sao:</strong> đổi đầu thành <code>x="108" width="104"</code> và thân thành <code>x="88" width="144"</code> thì đầu nhỏ hơn thân làm Kibi nặng hẳn, còn hai tai lơ lửng cách đầu. Tiếp theo, thử đổi <code>viewBox</code> thành <code>0 0 640 640</code>: Kibi co lại còn một nửa và dạt lên góc trên bên trái. Xem xong bạn trả lại như cũ.</p>
+<p><strong>Thử làm sai xem sao:</strong> đổi đầu thành <code>x="108" width="104"</code> và thân thành <code>x="88" width="144"</code> thì đầu nhỏ hơn thân làm Kibi nặng hẳn, còn hai tai lơ lửng cách đầu. Thử đổi <code>rx="30"</code> của đầu thành <code>0</code> thì bốn góc sắc nhọn lại, đầu biến thành cục gạch. Tiếp theo, đổi <code>viewBox</code> thành <code>0 0 640 640</code>: Kibi co lại còn một nửa và dạt lên góc trên bên trái. Xem xong bạn trả lại như cũ.</p>
 
 <div class="pitfall co-tieu-de">
   <p><strong>Bẫy: vẽ chi tiết trước khi chốt dáng.</strong> Vẽ mắt trước khi cân đầu với thân buộc bạn sửa hàng chục toạ độ sau đó. Thu nhỏ cỡ con tem để kiểm bóng dáng trước.</p>
 </div>
 
 <h3>Bước 2: kính mặt, đôi mắt và nụ cười</h3>
-<p>Kính lùi 16 đơn vị trong đầu; xong bước này viền xanh bốn góc sẽ dày đều như hai làn đường ở khúc cua (Bài 2.2). Theo kinh nghiệm, mắt to đặt giữa kính trông có hồn hơn. Mỗi mắt thêm một đốm trắng, gọi là catchlight, giống ô cửa sổ phản chiếu trong mắt người. Bên dưới là một nét cười mảnh, vẽ bằng cách lấy một hình tròn màu kính che một hình tròn sáng, giống lấy đồng xu che gần hết một đồng xu khác, chỉ chừa vành trăng (Bài 6.2).</p>
+<p>Kính lùi 16 đơn vị trong đầu, nên xong bước này viền xanh quanh bốn góc sẽ dày đều nhau (Bài 2.2). Theo kinh nghiệm, mắt to đặt giữa kính kèm một đốm trắng nhỏ (catchlight) ở góc trên bên trái sẽ giúp gương mặt có hồn hơn. Bên dưới là nét cười mảnh tạo bằng một hình tròn màu kính che một hình tròn sáng, giống lấy đồng xu che gần hết một đồng xu khác.</p>
 <p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-2.webp" width="440" height="380" loading="lazy" alt="Robot Kibi có kính mặt đồng tâm, hai mắt tròn sáng kèm đốm trắng và nụ cười mảnh"></p>
 <p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt nhóm <code>#face</code> cuối SVG để mặt nằm trên đầu. Bạn cần điền <code>rx</code> cho kính, <code>r</code> và <code>cy</code> cho miệng, rồi <code>cx</code> cho hai mắt và hai đốm sáng (đốm sáng lệch lên trái so với tâm mắt).</p>
 <pre><code class="language-html">&lt;g id="face"&gt;
@@ -194,7 +195,7 @@
 <h3>Bước 3: ánh sáng hai sắc độ và ăng ten</h3>
 <p>Ta tạo khối bằng hai sắc độ từ một đèn và <code>clip-path</code>. Hình dung <code>&lt;clipPath&gt;</code> như bìa khoét khuôn: tô mảng tối kín khuôn rồi dịch bản sáng về phía đèn để phần thừa bị cắt gọn, và gắn thêm ăng ten cam ấm (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">Màu và tương phản</a>).</p>
 <p><img src="/tai-lieu/ttg/ttg-6-4-ve-robot/buoc-3.webp" width="440" height="380" loading="lazy" alt="Robot Kibi nổi khối bằng ánh sáng hai sắc độ trên đầu và thân kèm ăng ten cam ấm"></p>
-<p><strong>Bạn thử trước</strong> chừng 8 phút. Thẻ <code>&lt;defs&gt;</code> giống ngăn kéo đựng khuôn: chưa hiện cho tới khi được gọi tên. Đặt <code>&lt;defs&gt;</code> chứa ba khuôn cắt sau <code>&lt;desc&gt;</code>, bọc <code>&lt;rect&gt;</code> thân tối ở Bước 1 vào <code>&lt;g id="torso"&gt;</code> kèm bản sáng, thay đầu phẳng bằng nhóm <code>#head</code> gắn khuôn cắt, và chèn <code>#antenna</code> trước <code>#head</code> để giấu chân. Điền <code>clip-path</code>, <code>class</code>, <code>x</code>, <code>y</code>, <code>cx</code> và <code>cy</code>.</p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt <code>&lt;defs&gt;</code> chứa ba khuôn cắt sau <code>&lt;desc&gt;</code>, bọc <code>&lt;rect&gt;</code> thân tối ở Bước 1 vào <code>&lt;g id="torso"&gt;</code> kèm bản sáng, thay đầu phẳng bằng nhóm <code>#head</code> gắn khuôn cắt, và chèn <code>#antenna</code> trước <code>#head</code> để giấu chân. Điền <code>clip-path</code>, <code>class</code>, <code>x</code>, <code>y</code>, <code>cx</code> và <code>cy</code>.</p>
 <pre><code class="language-html">&lt;defs&gt;
   &lt;clipPath id="clip-head"&gt;
     &lt;rect x="88" y="60" width="144" height="104" rx="30"/&gt;
@@ -226,6 +227,7 @@
   &lt;rect x="88" y="60" width="144" height="104" rx="30" class="___"/&gt;
   &lt;rect x="___" y="___" width="144" height="104" rx="30" class="shell-lit"/&gt;
 &lt;/g&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 6.8:</strong> thẻ <code>&lt;defs&gt;</code> giữ các khuôn dùng lại và chưa vẽ lên màn hình cho tới khi được gọi. Bạn cứ chép nguyên khối đó.</p></div>
 <p><strong>Đúng rồi khi:</strong> cạnh phải và đáy của đầu, thân và bóng ăng ten có dải tối cong mềm, đối diện vị trí đốm trắng trong mắt.</p>
 <details><summary>Nấc 1: hỏi ngược</summary><p>Đốm trắng trên mắt nằm ở góc nào? Muốn đầu và thân cùng hướng sáng đó thì mảng sáng dịch theo chiều âm hay dương của <code>x</code>, <code>y</code>?</p></details>
 <details><summary>Nấc 2: chỉ hướng</summary><p>Gắn <code>clip-path</code> thân và đầu bằng <code>url(#tên-khuôn)</code> trỏ tới khuôn trong <code>&lt;defs&gt;</code>, còn nền đầu dùng lớp tối như thân. Đèn ở trên trái nên bạn giảm <code>x</code>, <code>y</code> của mảng sáng trên thân và đầu, đồng thời giảm <code>cx</code>, <code>cy</code> cho cả mảng sáng lẫn đốm trắng trên bóng ăng ten để lộ dải tối dưới phải.</p></details>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô hình nhà vườn An Lạc — Bản xấu</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #eef0f3;
+    color: #222;
+    font: 400 15px/1.45 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  .viewer {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .viewer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .viewer-head h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 16px;
+    padding: 12px;
+  }
+
+  .stage {
+    position: relative;
+    height: 440px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #14181f;
+  }
+
+  #stage-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: default;
+  }
+
+  .spot {
+    position: absolute;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .spot-fov {
+    left: 26%;
+    top: 26%;
+    width: 24%;
+    height: 36%;
+  }
+
+  .spot-shadow {
+    left: 52%;
+    top: 32%;
+    width: 22%;
+    height: 34%;
+  }
+
+  .spot-jagged {
+    left: 34%;
+    top: 12%;
+    width: 30%;
+    height: 16%;
+  }
+
+  .spot-under {
+    left: 28%;
+    top: 68%;
+    width: 44%;
+    height: 20%;
+  }
+
+  .bad-hint {
+    position: absolute;
+    left: 2px;
+    bottom: 2px;
+    margin: 0;
+    padding: 2px 5px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #6b7280;
+    font-size: 12px;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+  }
+
+  .bar button {
+    padding: 5px 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #f4f4f4;
+    color: #333;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .bad-footer {
+    font-size: 13px;
+    color: #777;
+  }
+</style>
+</head>
+<body>
+<main class="viewer">
+  <header class="viewer-head">
+    <h1>Mô hình nhà vườn An Lạc</h1>
+    <span class="bad-footer" data-loi="7">Đang kết xuất</span>
+  </header>
+
+  <section class="card">
+    <div class="stage" id="stage">
+      <canvas id="stage-canvas"></canvas>
+      <div class="spot spot-fov" data-loi="1" aria-hidden="true"></div>
+      <div class="spot spot-shadow" data-loi="2" aria-hidden="true"></div>
+      <div class="spot spot-jagged" data-loi="3" aria-hidden="true"></div>
+      <div class="spot spot-under" data-loi="4" aria-hidden="true"></div>
+      <p class="bad-hint" data-loi="6">Kéo chuột để xoay mô hình</p>
+    </div>
+
+    <div class="bar">
+      <span class="bad-footer">Nhà gỗ mái ngói tỉ lệ 1:50</span>
+      <div data-loi="5">
+        <button id="btn-spin" type="button">Đang xoay</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../three/three-hoc.js"></script>
+<script>
+  const canvas = document.getElementById('stage-canvas');
+  const stage = document.getElementById('stage');
+
+  function buildBlockHouse() {
+    const group = new THREE.Group();
+    const makeMat = (hex) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.7 });
+    const ground = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.2, 32), makeMat(0x9db57c));
+    ground.position.y = -0.1;
+    group.add(ground);
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(4.0, 2.2, 3.0), makeMat(0xf3e6d2));
+    walls.position.y = 1.1;
+    group.add(walls);
+    const roofMat = makeMat(0xb4573b);
+    const rf = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 2.45), roofMat);
+    rf.position.set(0, 2.88, 0.84);
+    rf.rotation.x = Math.PI / 4;
+    group.add(rf);
+    const rb = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 2.45), roofMat);
+    rb.position.set(0, 2.88, -0.84);
+    rb.rotation.x = -Math.PI / 4;
+    group.add(rb);
+    return group;
+  }
+
+  const scene = new THREE.Scene();
+  /* Mistake 1: ultra-wide 85 deg FOV too close distorts walls */
+  const camera = new THREE.PerspectiveCamera(85, stage.clientWidth / stage.clientHeight, 0.1, 100);
+  /* Mistake 4: camera placed too low and polar angle unlocked exposes ground underside */
+  camera.position.set(4.1, 0.6, 5.2);
+  camera.lookAt(0, 1.4, 0);
+
+  /* Mistake 3: antialias off and low internal pixel ratio creates jagged stairs */
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
+  renderer.setPixelRatio(0.55);
+  renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+
+  const slot = new THREE.Group();
+  slot.add(buildBlockHouse());
+  scene.add(slot);
+
+  /* Mistake 2: single harsh directional light with no sky fill leaves shadows pitch black */
+  const harshLight = new THREE.DirectionalLight(0xffffff, 5.0);
+  harshLight.position.set(-10, 8, 2);
+  scene.add(harshLight);
+
+  const loader = new THREE.GLTFLoader();
+  loader.load(
+    '../nha/nha.glb',
+    (gltf) => {
+      slot.clear();
+      slot.add(gltf.scene);
+      renderer.render(scene, camera);
+    },
+    undefined,
+    () => {}
+  );
+
+  /* Mistake 4 & 5: no damping, no angle/distance limits, frantic auto-rotate */
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 1.4, 0);
+  controls.enableDamping = false;
+  controls.maxPolarAngle = Math.PI;
+  controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.autoRotateSpeed = 6.5;
+
+  /* Mistake 7: no ResizeObserver, no visibility pause, no dispose on pagehide */
+  function loop() {
+    requestAnimationFrame(loop);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  loop();
+</script>
+</body>
+</html>

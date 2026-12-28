@@ -1,0 +1,592 @@
+<span class="eyebrow">Chapter 10 · Lesson 10.5</span>
+<h2>Testing with screenshots</h2>
+<p class="lead">By the end of this lesson, you will have a Canvas screenshot diff tool on your machine that freezes motion, compares pixels with two thresholds, reports exact diff coordinates, and checks two screen sizes in both light and dark themes.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before writing code, open <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/mau.html" target="_blank" rel="noopener">the screenshot checker model</a>, click all four cases at the top, and drag both sliders. Write down three quick guesses; we will compare them at the end.</p>
+<ol>
+  <li>In the Diff map on the right, unchanged areas stay faint like tracing paper over the original screen. By eye, roughly what percentage of the original opacity does that background keep?</li>
+  <li>If a team only captures one automated desktop screenshot in light mode, how many real regressions in this four-case matrix slip past them?</li>
+  <li>The interface uses a calm slate-teal accent, yet the diff map paints changes in bright crimson. Why do you think the tool avoids reusing the interface accent color for diff highlights?</li>
+</ol>
+<p>Jot your answers down and move on; we will check them in Compare with the model.</p>
+
+<h3>Breaking the model into layers</h3>
+<p>This checker is just five small jobs chained together, turning the manual overlay check from Lesson 2.6 into an automated sweep.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Freeze</span><span class="lz-t">Hold every frame still</span><span class="lz-d">Stop animations and transitions before capture so repeat shots stay identical.</span></div>
+  <div class="lz-layer"><span class="lz-k">Read</span><span class="lz-t">Draw onto Canvas</span><span class="lz-d">Paint both images at the same size and extract their pixel arrays.</span></div>
+  <div class="lz-layer"><span class="lz-k">Diff</span><span class="lz-t">Filter noise and highlight changes</span><span class="lz-d">Skip tiny rendering drift, paint real changes red, and track their bounds.</span></div>
+  <div class="lz-layer"><span class="lz-k">Report</span><span class="lz-t">Judge by ratio</span><span class="lz-d">Turn changed pixels into a percentage, check the limit, and print coordinates.</span></div>
+  <div class="lz-layer"><span class="lz-k">Matrix</span><span class="lz-t">Sweep sizes and themes</span><span class="lz-d">Check mobile and desktop across both light and dark modes automatically.</span></div>
+</div>
+<p>Now download <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and open it directly in your browser. It already includes the HTML shell, light and dark tokens from Lesson 10.4, four inline SVG snapshot pairs, and a small load helper that calls each function as you build it.</p>
+
+<h3>Step 1: Freeze motion before capturing</h3>
+<p>A pulsing dot makes two screenshots taken half a second apart disagree even when nothing broke. After this step, the page opens completely still, just like a group photo where everyone holds still for one beat before the shutter clicks.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-1.webp" width="1100" height="680" loading="lazy" alt="Header shows the calm teal motion-frozen badge with a steady dot while the three canvases below are still empty"></p>
+<p><strong>Try it first</strong> for about 6 minutes. In CSS, fill in <code>animation-duration</code> and <code>animation-iteration-count</code> so animations finish in one instant pass, and set <code>transition-duration</code> to collapse transitions. In JavaScript, assign the active string to <code>dataset.freeze</code> and check <code>document.hidden</code> to freeze when the tab hides.</p>
+<pre><code>  html[data-freeze="on"] *,
+  html[data-freeze="on"] *::before,
+  html[data-freeze="on"] *::after {
+    animation-duration: ___ !important;
+    animation-iteration-count: ___ !important;
+    transition-duration: ___ !important;
+  }
+
+  html[data-freeze="on"] .capture-pill {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  html[data-freeze="on"] .pulse-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      animation: none;
+    }
+  }</code></pre>
+<pre><code>  function setFreeze(on) {
+    document.documentElement.dataset.freeze = on ? ___ : 'off';
+    btnFreeze.setAttribute('aria-pressed', String(on));
+    captureText.textContent = on ? 'Đã đóng băng chuyển động' : 'Chuyển động đang chạy';
+  }
+
+  function onFreezeClick() {
+    const isFrozen = document.documentElement.dataset.freeze === 'on';
+    setFreeze(!isFrozen);
+  }
+
+  function onTabChange() {
+    if (document.___) setFreeze(true);
+  }
+
+  btnFreeze.addEventListener('click', onFreezeClick);
+  document.addEventListener('visibilitychange', onTabChange);
+  window.addEventListener('pagehide', (e) => {
+    if (e.persisted) return; /* Back may bring this page back */
+    btnFreeze.removeEventListener('click', onFreezeClick);
+    document.removeEventListener('visibilitychange', onTabChange);
+  });</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 4.7 and Lesson 5.6:</strong> <code>prefers-reduced-motion: reduce</code> respects motion-sensitive users, while <code>visibilitychange</code> and <code>pagehide</code> pause and clean up listeners when leaving the tab (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>).</p></div>
+<p><strong>You got it when:</strong> the top-right badge turns from amber to calm teal, the freeze button lights up, and the status dot stays completely still.</p>
+<details><summary>Hint 1: a question back</summary><p>If a script waits for an animation-end event, could exact zero duration stall it? And how many iterations let an animation reach its end frame and stop?</p></details>
+<details><summary>Hint 2: a direction</summary><p>For both durations, think in milliseconds far shorter than one frame without skipping the final state, and pick just enough iterations for a single run. In JS, match your CSS selector value and read the hidden-tab flag on <code>document</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>animation-duration: 0.001ms !important;</code>, <code>animation-iteration-count: 1 !important;</code>, and <code>transition-duration: 0.001ms !important;</code>; in JS fill in <code>'on'</code> and <code>document.hidden</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>  /* Step 1: freeze animations and transitions during capture */
+  html[data-freeze="on"] *,
+  html[data-freeze="on"] *::before,
+  html[data-freeze="on"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  html[data-freeze="on"] .capture-pill {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  html[data-freeze="on"] .pulse-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      animation: none;
+    }
+  }</code></pre>
+<pre><code>  /* Step 1: toggle capture freeze and pause when tab is hidden */
+  function setFreeze(on) {
+    document.documentElement.dataset.freeze = on ? 'on' : 'off';
+    btnFreeze.setAttribute('aria-pressed', String(on));
+    captureText.textContent = on ? 'Đã đóng băng chuyển động' : 'Chuyển động đang chạy';
+  }
+
+  function onFreezeClick() {
+    const isFrozen = document.documentElement.dataset.freeze === 'on';
+    setFreeze(!isFrozen);
+  }
+
+  function onTabChange() {
+    if (document.hidden) setFreeze(true);
+  }
+
+  btnFreeze.addEventListener('click', onFreezeClick);
+  document.addEventListener('visibilitychange', onTabChange);
+  window.addEventListener('pagehide', (e) => {
+    if (e.persisted) return; /* Back may bring this page back */
+    btnFreeze.removeEventListener('click', onFreezeClick);
+    document.removeEventListener('visibilitychange', onTabChange);
+  });</code></pre>
+<p>A tiny positive duration jumps straight to the final frame without silencing completion events, while <code>!important</code> overrides local transitions.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>animation-iteration-count</code> to <code>infinite</code> and reload. The dot keeps cycling instead of resting; change it back afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: leaving motion running during capture.</strong> Pulsing dots or blinking carets make repeat screenshots fail randomly even when nothing moved. Always freeze motion first.</p></div>
+
+<h3>Step 2: Draw both snapshots onto Canvas and read pixels</h3>
+<p>To compare images in code, we draw both onto identical canvases and pull out their pixel colors. It works like laying two printed pages on a numbered light-table grid to inspect four ink numbers per square.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-2.webp" width="1100" height="680" loading="lazy" alt="Baseline and Current canvases now display the light mobile layout while the Diff map on the right remains empty"></p>
+<p><strong>Try it first</strong> for about 6 minutes. After both images load, paint the baseline onto <code>ctxBase</code> across width <code>W</code> and height <code>H</code>. Then read the pixel data from <code>(0, 0)</code> on both contexts.</p>
+<pre><code>  async function drawPair(item) {
+    const [baseImg, currImg] = await Promise.all([
+      loadSvg(item.baseSvg),
+      loadSvg(item.currSvg)
+    ]);
+    ctxBase.clearRect(0, 0, W, H);
+    ctxCurr.clearRect(0, 0, W, H);
+    ctxBase.___(baseImg, 0, 0, ___, ___);
+    ctxCurr.drawImage(currImg, 0, 0, W, H);
+    return {
+      base: ctxBase.___(0, 0, W, H),
+      curr: ctxCurr.___(0, 0, W, H)
+    };
+  }</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Web Foundations 5.3:</strong> <code>await Promise.all([…])</code> waits for both images to load in parallel before painting (see <a href="/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await">Web Foundations 5.3</a>).</p></div>
+<p><strong>You got it when:</strong> Baseline and Current both show the light phone layout with the bottom button slightly lower in Current, while the Diff map stays blank.</p>
+<details><summary>Hint 1: a question back</summary><p>Which 2D context method stamps an image onto Canvas, and which two constants size it to fill the whole frame?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the line directly below the first blank for the painting method and size variables. The return fields need the pixel-reading method for that same rectangle.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>ctxBase.drawImage(baseImg, 0, 0, W, H);</code> plus <code>ctxBase.getImageData(0, 0, W, H)</code> and <code>ctxCurr.getImageData(0, 0, W, H)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>  /* Step 2: draw both SVG snapshots onto Canvas and read RGBA pixels */
+  async function drawPair(item) {
+    const [baseImg, currImg] = await Promise.all([
+      loadSvg(item.baseSvg),
+      loadSvg(item.currSvg)
+    ]);
+    ctxBase.clearRect(0, 0, W, H);
+    ctxCurr.clearRect(0, 0, W, H);
+    ctxBase.drawImage(baseImg, 0, 0, W, H);
+    ctxCurr.drawImage(currImg, 0, 0, W, H);
+    return {
+      base: ctxBase.getImageData(0, 0, W, H),
+      curr: ctxCurr.getImageData(0, 0, W, H)
+    };
+  }</code></pre>
+<p>Clearing with <code>clearRect</code> avoids leftover pixels, and matching <code>W</code> and <code>H</code> keeps both arrays equal in length.</p></details>
+<p><strong>Now break it on purpose:</strong> change the height in the <code>currImg</code> draw call to <code>H - 40</code>. The middle phone preview squashes vertically and leaves a gap at the bottom; restore <code>H</code> afterward.</p>
+
+<h3>Step 3: Compare pixels by tolerance and paint the diff map</h3>
+<p>Font smoothing across machines can nudge RGB values by a few units without visible change. Instead of exact equality, we compare the largest RGBA channel delta against a tolerance, like proofreading two sheets by ignoring tiny ink shifts while circling moved words in red over a faded copy.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-3.webp" width="1100" height="680" loading="lazy" alt="Diff map canvas now shows a muted gray ghost of the phone layout with crisp crimson highlights around the shifted bottom button"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Step the loop by the number of channels per pixel and test <code>delta</code> against <code>tol</code>. For changed pixels, get column <code>x</code> from <code>px</code> using remainder by width. For matching pixels, set a low alpha on the gray channel, then paint the output onto <code>ctxDiff</code>.</p>
+<pre><code>  function diffPixels(base, curr, tol) {
+    const a = base.data;
+    const b = curr.data;
+    const out = ctxDiff.createImageData(W, H);
+    const d = out.data;
+    let changed = 0;
+    let minX = W;
+    let minY = H;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let i = 0; i &lt; a.length; i += ___) {
+      const delta = Math.max(
+        Math.abs(a[i] - b[i]),
+        Math.abs(a[i + 1] - b[i + 1]),
+        Math.abs(a[i + 2] - b[i + 2]),
+        Math.abs(a[i + 3] - b[i + 3])
+      );
+
+      if (delta ___ tol) {
+        changed += 1;
+        d[i] = 217;
+        d[i + 1] = 27;
+        d[i + 2] = 66;
+        d[i + 3] = 255;
+
+        const px = i / 4;
+        const x = px % ___;
+        const y = Math.floor(px / W);
+        if (x &lt; minX) minX = x;
+        if (x &gt; maxX) maxX = x;
+        if (y &lt; minY) minY = y;
+        if (y &gt; maxY) maxY = y;
+      } else {
+        const gray = Math.round(a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11);
+        d[i] = gray;
+        d[i + 1] = gray;
+        d[i + 2] = gray;
+        d[i + 3] = ___;
+      }
+    }
+
+    ctxDiff.___(out, 0, 0);
+    return {
+      changed,
+      total: W * H,
+      box: changed &gt; 0 ? { minX, minY, maxX, maxY } : null
+    };
+  }</code></pre>
+<p><strong>You got it when:</strong> the Diff map shows a soft gray ghost of the phone with two bright crimson bands where the bottom button moved.</p>
+<details><summary>Hint 1: a question back</summary><p>How many consecutive slots hold one RGBA pixel? And remainder by which dimension gives a pixel's column?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Count the four <code>Math.abs</code> lines for the loop step, and check the row line below <code>x</code> for the width variable. Flag only deltas strictly above tolerance, pick a low alpha so the gray outline stays subtle behind crimson, and finish with the write counterpart to Step 2's read method.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>i += 4</code>, <code>delta &gt; tol</code>, <code>px % W</code>, <code>d[i + 3] = 64;</code>, and <code>ctxDiff.putImageData(out, 0, 0);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>  /* Step 3: compare RGBA pixels against channel tolerance and paint diff map */
+  function diffPixels(base, curr, tol) {
+    const a = base.data;
+    const b = curr.data;
+    const out = ctxDiff.createImageData(W, H);
+    const d = out.data;
+    let changed = 0;
+    let minX = W;
+    let minY = H;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let i = 0; i &lt; a.length; i += 4) {
+      const delta = Math.max(
+        Math.abs(a[i] - b[i]),
+        Math.abs(a[i + 1] - b[i + 1]),
+        Math.abs(a[i + 2] - b[i + 2]),
+        Math.abs(a[i + 3] - b[i + 3])
+      );
+
+      if (delta &gt; tol) {
+        changed += 1;
+        /* Crimson stands apart from the teal UI accent */
+        d[i] = 217;
+        d[i + 1] = 27;
+        d[i + 2] = 66;
+        d[i + 3] = 255;
+
+        const px = i / 4;
+        const x = px % W;
+        const y = Math.floor(px / W);
+        if (x &lt; minX) minX = x;
+        if (x &gt; maxX) maxX = x;
+        if (y &lt; minY) minY = y;
+        if (y &gt; maxY) maxY = y;
+      } else {
+        /* 25% alpha grayscale keeps the UI structure visible behind the diff */
+        const gray = Math.round(a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11);
+        d[i] = gray;
+        d[i + 1] = gray;
+        d[i + 2] = gray;
+        d[i + 3] = 64;
+      }
+    }
+
+    ctxDiff.putImageData(out, 0, 0);
+    return {
+      changed,
+      total: W * H,
+      box: changed &gt; 0 ? { minX, minY, maxX, maxY } : null
+    };
+  }</code></pre>
+<p>Updating <code>minX</code>, <code>maxX</code>, <code>minY</code>, and <code>maxY</code> in the same loop locates the bug in a single pass.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>d[i + 3] = 64;</code> to <code>255</code> and reload. The opaque gray background turns heavy and slows your eye down; switch it back afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: setting channel tolerance to zero.</strong> Subpixel font smoothing or a 5-unit surface tint shift across machines turns big regions red with false alarms.</p></div>
+
+<h3>Step 4: Set the ratio threshold and write the diff report</h3>
+<p>A raw count of changed pixels means little without the image area. Here you compute a percentage, compare it to your limit, and print coordinates, like a print inspector logging defect percentage and circling the exact corner to fix.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-4.webp" width="1100" height="680" loading="lazy" alt="Bottom report bar now shows a tinted fail badge, exact pixel count, percentage, and x/y diff box coordinates"></p>
+<p><strong>Try it first</strong> for about 6 minutes. In CSS, apply the failure background token to failing badges. In JavaScript, divide changed pixels by the total field on <code>res</code>, compare the percentage against <code>maxRatio</code>, and write the verdict state onto <code>dataset</code>.</p>
+<pre><code>  .verdict[data-state="pass"],
+  .case-stat[data-state="pass"] {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .verdict[data-state="fail"],
+  .case-stat[data-state="fail"] {
+    background: var(___);
+    color: var(--fail);
+  }
+
+  .case-stat[data-state] {
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+  }</code></pre>
+<pre><code>  function renderReport(res, maxRatio) {
+    const pct = (res.changed / res.___) * 100;
+    const failed = pct ___ maxRatio;
+    const state = failed ? 'fail' : 'pass';
+
+    repVerdict.dataset.___ = state;
+    repVerdict.textContent = failed
+      ? 'Lệch · vượt ngưỡng ' + fmtOne.format(maxRatio) + '%'
+      : 'Đạt · trong ngưỡng ' + fmtOne.format(maxRatio) + '%';
+
+    repPixels.textContent = fmtInt.format(res.changed) + ' / ' + fmtInt.format(res.total)
+      + ' điểm ảnh (' + fmtPct.format(pct) + '%)';
+
+    if (res.box) {
+      const b = res.box;
+      repBox.textContent = 'Vùng lệch: x ' + b.minX + '–' + b.maxX + ', y ' + b.minY + '–' + b.maxY;
+    } else {
+      repBox.textContent = 'Không có điểm ảnh lệch';
+    }
+    return { pct, state };
+  }</code></pre>
+<p><strong>You got it when:</strong> the bottom bar replaces its waiting text with a red-tinted fail badge, exact pixel counts, percentage, and the button's <code>x</code> and <code>y</code> bounds.</p>
+<details><summary>Hint 1: a question back</summary><p>Which field from Step 3 stores the total pixel count? And if the ratio equals the limit, should it pass or fail?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Find the fail background variable at the top of the CSS. In JS, the total field appears two lines below, failing means strictly exceeding the limit, and the <code>dataset</code> key matches the state attribute used in your CSS.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>background: var(--fail-bg);</code>, <code>res.total</code>, <code>pct &gt; maxRatio</code>, and <code>repVerdict.dataset.state = state;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>  /* Step 4: verdict badge states */
+  .verdict[data-state="pass"],
+  .case-stat[data-state="pass"] {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .verdict[data-state="fail"],
+  .case-stat[data-state="fail"] {
+    background: var(--fail-bg);
+    color: var(--fail);
+  }
+
+  .case-stat[data-state] {
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+  }</code></pre>
+<pre><code>  /* Step 4: compare diff ratio against maxRatio and write the report */
+  function renderReport(res, maxRatio) {
+    const pct = (res.changed / res.total) * 100;
+    const failed = pct &gt; maxRatio;
+    const state = failed ? 'fail' : 'pass';
+
+    repVerdict.dataset.state = state;
+    repVerdict.textContent = failed
+      ? 'Lệch · vượt ngưỡng ' + fmtOne.format(maxRatio) + '%'
+      : 'Đạt · trong ngưỡng ' + fmtOne.format(maxRatio) + '%';
+
+    repPixels.textContent = fmtInt.format(res.changed) + ' / ' + fmtInt.format(res.total)
+      + ' điểm ảnh (' + fmtPct.format(pct) + '%)';
+
+    if (res.box) {
+      const b = res.box;
+      repBox.textContent = 'Vùng lệch: x ' + b.minX + '–' + b.maxX + ', y ' + b.minY + '–' + b.maxY;
+    } else {
+      repBox.textContent = 'Không có điểm ảnh lệch';
+    }
+    return { pct, state };
+  }</code></pre>
+<p>Driving both color and copy from one <code>data-state</code> attribute keeps the report clear without relying on color alone.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>range-ratio</code>'s default value from <code>0.5</code> to <code>5</code> and reload. The shifted button now falsely passes; restore <code>0.5</code> afterward.</p>
+
+<h3>Step 5: Run all four matrix captures automatically</h3>
+<p>Checking only desktop light mode misses mobile and dark-mode bugs completely. This final step sweeps all four captures and updates live on every click or slider drag, like testing a rain jacket in drizzle, downpour, wind, and cold before shipping.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/buoc-5.webp" width="1100" height="680" loading="lazy" alt="All four matrix cards at the top now display computed pass or fail badges with percentages and an overall pass count"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Inside <code>runMatrix</code>, loop across the four snapshot pairs and count passing cases. Update the active-item attribute on each case button, then wire the live slider event on the tolerance input.</p>
+<pre><code>  async function runMatrix() {
+    const tol = Number(tolInput.value);
+    const maxRatio = Number(ratioInput.value);
+    valTol.textContent = String(tol);
+    valRatio.textContent = fmtOne.format(maxRatio) + '%';
+
+    let passed = 0;
+
+    for (let i = 0; i &lt; ___.length; i += 1) {
+      const pair = await drawPair(CASES[i]);
+      const res = diffPixels(pair.base, pair.curr, tol);
+      const pct = (res.changed / res.total) * 100;
+      const state = pct &gt; maxRatio ? 'fail' : 'pass';
+      if (state === 'pass') ___ += 1;
+
+      const statEl = caseButtons[i].querySelector('.case-stat');
+      statEl.dataset.state = state;
+      statEl.textContent = (state === 'pass' ? 'Đạt · ' : 'Lệch · ') + fmtPct.format(pct) + '%';
+    }
+
+    const failed = CASES.length - passed;
+    matrixSummary.textContent = passed + '/' + CASES.length + ' đạt · ' + failed + ' cần kiểm tra';
+
+    caseButtons.forEach((btn, idx) => {
+      btn.setAttribute('___', idx === activeIndex ? 'true' : 'false');
+    });
+
+    const activePair = await drawPair(CASES[activeIndex]);
+    const activeRes = diffPixels(activePair.base, activePair.curr, tol);
+    renderReport(activeRes, maxRatio);
+  }
+
+  caseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeIndex = Number(btn.dataset.case);
+      runMatrix();
+    });
+  });
+
+  tolInput.addEventListener('___', runMatrix);
+  ratioInput.addEventListener('input', runMatrix);
+  btnRerun.addEventListener('click', runMatrix);</code></pre>
+<p><strong>You got it when:</strong> all four cards show pass or fail badges with percentages, the summary counts all four cases, and clicking cards or dragging sliders updates everything instantly.</p>
+<details><summary>Hint 1: a question back</summary><p>What is the name of the four-case array at the top of the script? And which slider event fires continuously while dragging?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The array name sits on the next line inside the loop, and the pass counter starts right above it. Check the <code>.case-btn</code> selector in CSS for the active attribute, and match the event on <code>ratioInput</code> below.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four blanks are <code>CASES</code>, <code>passed</code>, <code>aria-current</code>, and <code>input</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code>  /* Step 5: run all four matrix cases (two sizes x two themes) automatically */
+  async function runMatrix() {
+    const tol = Number(tolInput.value);
+    const maxRatio = Number(ratioInput.value);
+    valTol.textContent = String(tol);
+    valRatio.textContent = fmtOne.format(maxRatio) + '%';
+
+    let passed = 0;
+
+    for (let i = 0; i &lt; CASES.length; i += 1) {
+      const pair = await drawPair(CASES[i]);
+      const res = diffPixels(pair.base, pair.curr, tol);
+      const pct = (res.changed / res.total) * 100;
+      const state = pct &gt; maxRatio ? 'fail' : 'pass';
+      if (state === 'pass') passed += 1;
+
+      const statEl = caseButtons[i].querySelector('.case-stat');
+      statEl.dataset.state = state;
+      statEl.textContent = (state === 'pass' ? 'Đạt · ' : 'Lệch · ') + fmtPct.format(pct) + '%';
+    }
+
+    const failed = CASES.length - passed;
+    matrixSummary.textContent = passed + '/' + CASES.length + ' đạt · ' + failed + ' cần kiểm tra';
+
+    caseButtons.forEach((btn, idx) => {
+      btn.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
+    });
+
+    const activePair = await drawPair(CASES[activeIndex]);
+    const activeRes = diffPixels(activePair.base, activePair.curr, tol);
+    renderReport(activeRes, maxRatio);
+  }
+
+  caseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeIndex = Number(btn.dataset.case);
+      runMatrix();
+    });
+  });
+
+  tolInput.addEventListener('input', runMatrix);
+  ratioInput.addEventListener('input', runMatrix);
+  btnRerun.addEventListener('click', runMatrix);</code></pre>
+<p>Sweeping all four cases and redrawing the active one last keeps every badge in sync with the sliders in milliseconds.</p></details>
+<p><strong>Now break it on purpose:</strong> select the <code>1280px · Nền sáng</code> card and drag Channel tolerance down to <code>0</code>. The whole sidebar flashes red over a 5-unit tint difference, showing why channel tolerance matters.</p>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body"><span class="lc-title">Open the Lesson 10.5 interactive simulator</span><span class="lc-sub">Tune diff thresholds, hunt 7 faults in the broken build, and grade your own code</span></span>
+  <span class="lc-cta">Open simulator</span>
+</a>
+<p>Let us check your three guesses. First, the unchanged background on the diff map uses alpha <code>64</code> of <code>255</code>, about <code>25%</code> opacity so crimson stands out while the layout stays legible. Second, capturing only <code>1280px</code> light mode misses both real regressions because both live at <code>390px</code>, with one only showing in dark mode. Third, the diff highlight uses crimson instead of teal so error marks never blend into the app's own teal buttons or progress bars.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Value</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Motion freeze</td><td><code>0.001ms</code>, <code>1</code> run</td><td>Lands on the final frame without silencing <code>animationend</code>.</td></tr>
+    <tr><td>Channel tolerance</td><td><code>18</code> of <code>255</code></td><td>Absorbs font smoothing and the 5-unit sidebar tint noise.</td></tr>
+    <tr><td>Max diff ratio</td><td><code>0.5%</code> (320 px)</td><td>Allows tiny edge noise while blocking layout shifts above 3%.</td></tr>
+    <tr><td>Diff ghost opacity</td><td>Alpha <code>64</code> (25%)</td><td>Keeps layout legible behind crimson <code>#d91b42</code> highlights.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Snapshot canvas: 320 x 200 pixels (64,000 pixels, 256,000 bytes in the RGBA buffer).
+Default channel tolerance: 18 of 255; the desktop light sidebar shift is 5 of 255, so it is ignored.
+Default max diff ratio: 0.5%, allowing up to 320 changed pixels before failing.
+Unchanged background opacity on the diff map: alpha 64 of 255 (about 25.10%).
+Primary text contrast on light card: 16.70:1, passes AA.
+Muted text contrast on light card: 6.91:1, passes AA.
+Primary text contrast on dark card: 14.47:1, passes AA.
+Fail badge contrast on light surface: 5.71:1; on dark surface: 6.15:1.
+Crimson diff highlight contrast on white canvas: 5.02:1.</div>
+</details>
+<p>In production repos, you hand the exact same four rules to Playwright as shown below; see full end-to-end setups in <a href="/courses/nextjs/learn?lessonSlug=nextjs-19-4-playwright-e2e">Next.js Lesson 19.4</a>. For colour drift, Playwright uses its own <code>threshold</code> from 0 to 1 (default 0.2), a different scale from the 0 to 255 slider here.</p>
+<pre class="cho-san"><code>import { test, expect } from '@playwright/test';
+
+const MATRIX = [
+  { name: '390-light', width: 390, height: 844, colorScheme: 'light' },
+  { name: '390-dark', width: 390, height: 844, colorScheme: 'dark' },
+  { name: '1280-light', width: 1280, height: 800, colorScheme: 'light' },
+  { name: '1280-dark', width: 1280, height: 800, colorScheme: 'dark' }
+];
+
+for (const cfg of MATRIX) {
+  test(`snapshot ${cfg.name}`, async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: cfg.width, height: cfg.height },
+      colorScheme: cfg.colorScheme,
+      reducedMotion: 'reduce'
+    });
+    const page = await context.newPage();
+    await page.goto('/so-hoc-nang');
+    await expect(page).toHaveScreenshot(`home-${cfg.name}.png`, {
+      animations: 'disabled',
+      maxDiffPixelRatio: 0.005
+    });
+    await context.close();
+  });
+}</code></pre>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/xau.html" target="_blank" rel="noopener">the ugly version</a> and hunt all 7 faults in 5 minutes, or click them in Section 2 of the simulator before opening the answers.</p>
+<details><summary>Answers: the 7 faults in the ugly version</summary>
+<ol>
+  <li>The header pill leaves its dot pulsing with no freeze control and cramped 2px padding.</li>
+  <li>Only one 1280px light case runs, missing mobile and dark-mode bugs under a heavy 30px shadow.</li>
+  <li>The middle Current canvas is forced to 118px tall, distorting its aspect ratio.</li>
+  <li>Zero tolerance turns the sidebar solid yellow while opaque green hides the layout behind it.</li>
+  <li>Outer panel and inner canvases both use a 22px radius, bulging the corner gap unevenly.</li>
+  <li>Controls use low-contrast gray labels that fail AA and a tiny 26px button.</li>
+  <li>The report flashes a loud red-and-yellow banner with no pixel counts, ratio, or coordinates.</li>
+</ol>
+</details>
+
+<h3>Grade your build in the simulator</h3>
+<p>Paste your full HTML file into Section 3 of the simulator to test all seven criteria inside a sandboxed frame and scrub an overlay against the model. After fixing any gaps, open <a href="/tai-lieu/ttg/ttg-10-5-kiem-anh-chup/loi-giai.html" target="_blank" rel="noopener">the model solution</a> for a final check.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, by hand without AI)</strong></p>
+  <p>Customize at least three design or threshold choices while still passing all 7/7 grader checks. Keep these IDs and classes intact: <code>#cv-base</code>, <code>#cv-curr</code>, <code>#cv-diff</code>, <code>#range-tol</code>, <code>#range-ratio</code>, <code>#rep-verdict</code>, <code>#rep-pixels</code>, <code>#rep-box</code>, <code>.case-btn</code>, <code>.case-stat</code>, and <code>.pulse-dot</code>.</p>
+  <ul>
+    <li>Pick your own UI accent and diff highlight color pair (highlight channel spread above 40, alpha 200 to 255) while keeping text contrast at least 4.5:1 in both themes.</li>
+    <li>Tune the unchanged diff-map background opacity anywhere between alpha <code>25</code> and <code>150</code> (for example <code>38</code> or <code>102</code>) to suit your eye.</li>
+    <li>Set the default max diff ratio between <code>0.2%</code> and <code>2.5%</code> (such as <code>0.3%</code> or <code>1.0%</code>), keep all buttons at least <code>44px</code> tall, and keep <code>prefers-color-scheme: dark</code> plus <code>prefers-reduced-motion</code>.</li>
+  </ul>
+  <p><strong>Done when:</strong> your file runs cleanly in light and dark modes, scores 7/7 in the simulator, and you write your three-line <strong>design journal</strong> below.</p>
+  <ol>
+    <li><strong>What I chose:</strong> name the three changes from the model.</li>
+    <li><strong>Why:</strong> ground each choice in what you saw or measured.</li>
+    <li><strong>What I dropped:</strong> one option you tested and threw away.</li>
+  </ol>
+  <p><em>Example:</em> (1) I switched the accent to deep indigo, painted diffs in burnt orange <code>rgb(234, 88, 12)</code>, and set unchanged alpha to <code>45</code>. (2) On my dark monitor, burnt orange separated faster than crimson while staying crisp on light surfaces. (3) I tried lowering the default ratio to <code>0.05%</code>, but the 3px desktop dot shift failed immediately, so I raised it back to <code>0.3%</code>.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "If we add screenshot tests to CI, how do you stop them from turning flaky until the team disables them?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "From building my own Canvas diff tool across mobile, desktop, light, and dark captures, flaky screenshot tests almost always come from live motion and zero-tolerance diffs. I freeze animations to 0.001ms or use Playwright's disabled animations flag before capture, and pair channel tolerance with a 0.5% pixel ratio limit to absorb font-smoothing noise. The trade-off is letting sub-percent micro-shifts pass, while keeping CI clean enough to reliably catch mobile layout shifts and dark-mode token regressions."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">baseline image</span><span class="v">The approved reference screenshot every new build is compared against.</span></div>
+  <div class="kv"><span class="k">diff map</span><span class="v">An image painting changed pixels brightly over a faded copy of the original.</span></div>
+  <div class="kv"><span class="k">channel tolerance</span><span class="v">The maximum RGBA channel drift allowed before a pixel counts as changed.</span></div>
+  <div class="kv"><span class="k">maxDiffPixelRatio</span><span class="v">The maximum fraction of differing pixels allowed before a check fails.</span></div>
+  <div class="kv"><span class="k">bounding box</span><span class="v">The smallest rectangle enclosing all changed pixels so you know where to look.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Freeze animations to <code>0.001ms</code> and respect <code>prefers-reduced-motion</code> before capturing screenshots.</li>
+  <li>Draw both snapshots onto Canvas at matching sizes, read <code>getImageData</code>, and filter noise with channel and ratio thresholds.</li>
+  <li>Always test at least two screen sizes across light and dark modes, then map those rules to Playwright's <code>toHaveScreenshot</code>.</li>
+</ul>
+
+<a class="link-card" href="https://playwright.dev/docs/test-snapshots" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Playwright — Visual comparisons (playwright.dev)</span><span class="lc-sub">Official docs for toHaveScreenshot and maxDiffPixelRatio</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — CanvasRenderingContext2D.getImageData() (developer.mozilla.org)</span><span class="lc-sub">How Canvas reads flat RGBA pixel arrays</span></span>
+</a>

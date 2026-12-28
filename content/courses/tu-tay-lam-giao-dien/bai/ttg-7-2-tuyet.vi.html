@@ -1,0 +1,433 @@
+<span class="eyebrow">Chương 7 · Bài 7.2</span>
+<h2>Hạt: tuyết rơi nhiều lớp bằng Canvas thuần</h2>
+<p class="lead">Học xong bài này, bạn sẽ có cảnh tuyết rơi ba tầng sâu bằng Canvas thuần, lắc theo gió, tự quay vòng và giải thích được từng con số khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-2-tuyet/mau.html" target="_blank" rel="noopener">bản mẫu Đồi thông đêm đông</a> ở tab mới, chưa xem mã. Nhìn khung đứng yên rồi bấm Chạy tuyết và ghi ba phỏng đoán để cuối bài so:</p>
+<ol>
+  <li>Cả khung trời trong bản mẫu có chừng bao nhiêu hạt tuyết?</li>
+  <li>Độ đục của bông tuyết sát mắt gấp khoảng mấy lần chấm nhỏ phía xa?</li>
+  <li>Gió đẩy màn tuyết nghiêng sang trái hay phải, mạnh hay nhẹ?</li>
+</ol>
+<p>Ghi xong ba phỏng đoán rồi hẵng đọc tiếp.</p>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Cảnh tuyết gồm bốn lớp việc xếp chồng lên nhau.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Phông nền và đồi thông</span><span class="lz-d">Trời đêm và đồi thông SVG đứng yên dưới đáy để Canvas chỉ vẽ tuyết.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Danh sách hạt tuyết</span><span class="lz-d">Mỗi hạt là một đối tượng nhỏ giữ vị trí, cỡ, độ đục, tốc độ và pha lắc.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Chuyển động và tái dùng</span><span class="lz-d">Mỗi khung, hạt rơi xuống, lắc theo gió rồi quay lại mép kia khi ra khỏi khung.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Vòng lặp biết dừng</span><span class="lz-d">Đồng hồ đo tốc độ vẽ thật, nghỉ khi ẩn tab và tôn trọng giảm chuyển động.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-2-tuyet/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành <code>tuyet.html</code>. Tệp có sẵn nền sáng tối, đồi thông SVG, hai nút bấm kèm hàm nối nút <code>wireControls</code>, hàm căn nét (Bài 7.1) và bộ ngẫu nhiên cố định. Thẻ <code>&lt;canvas&gt;</code> đã có sẵn <code>role="img"</code> và <code>aria-label</code> cho trình đọc màn hình (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-5-tables-media-a11y">Nền tảng Web 2.5</a>). Bạn gõ mã dưới dòng <code>/* Your code starts here */</code>, tự điền chỗ trống và viết nốt các dòng có chú thích ở từng bước trước khi mở đáp án.</p>
+
+<h3>Bước 1: biến mỗi hạt thành vài con số và vẽ ra ngay</h3>
+<p>Xong bước này, bầu trời đêm phủ đầy chấm tuyết trắng chỉ bằng hai hàm ngắn. Mỗi bông tuyết giống một tấm thẻ ghi vị trí, cỡ, tốc độ, độ đục và góc pha để trình duyệt đọc lần lượt rồi chấm lên kính.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-1.webp" width="1000" height="590" loading="lazy" alt="Khung đêm đông phủ đầy các chấm tuyết trắng cùng kích thước và độ sáng trên nền trời xanh đậm có đồi thông"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Chọn số hạt cho <code>COUNT</code> để trời có tuyết mà vẫn thấy đồi thông. Nhân <code>rand()</code> với biến chiều rộng và chiều cao khung để rải đều hạt, rồi đưa trường bán kính của hạt vào <code>ctx.arc</code>.</p>
+<pre><code>/* Step 1: a particle is a few numbers, drawn in one loop */
+const COUNT = ___;
+let flakes = [];
+
+function createFlake() {
+  return {
+    x: rand() * ___,
+    y: rand() * ___,
+    /* Set default r: 2.4, vy: 56, alpha: 0.72, sway: 0, phase: rand() * Math.PI * 2 */
+  };
+}
+
+function drawFlakes() {
+  /* Clear (0, 0, W, H), loop over flakes, beginPath, arc, fillStyle with f.alpha, fill */
+  ctx.arc(f.x, f.y, f.___, 0, Math.PI * 2);
+}
+
+flakes = Array.from({ length: COUNT }, createFlake);
+drawFlakes();</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects">Nền tảng Web 4.4</a>:</strong> <code>Array.from({ length: COUNT }, createFlake)</code> tạo mảng mới bằng cách gọi <code>createFlake</code> đủ từng đó lần.</p></div>
+<p><strong>Đúng rồi khi:</strong> bầu trời trống bỗng hiện đầy chấm tuyết trắng rải đều khắp khung, chấm nào cũng cùng cỡ và độ sáng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì <code>rand()</code> nằm từ không tới một, bạn nhân nó với hai biến kích thước nào? Trường nào lưu bán kính?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn số hạt vừa thoáng trên khung rộng. Dùng hai biến kích thước hàm <code>resize</code> đã tính và đọc trường bán kính của hạt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>COUNT = 120</code>, rải bằng <code>rand() * W</code>, <code>rand() * H</code> và vẽ bằng <code>f.r</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: a particle is a few numbers, drawn in one loop */
+const COUNT = 120;
+let flakes = [];
+
+function createFlake() {
+  return {
+    x: rand() * W,
+    y: rand() * H,
+    r: 2.4,
+    vy: 56,
+    alpha: 0.72,
+    sway: 0,
+    phase: rand() * Math.PI * 2
+  };
+}
+
+function drawFlakes() {
+  ctx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(235, 244, 255, ${f.alpha})`;
+    ctx.fill();
+  }
+}
+
+flakes = Array.from({ length: COUNT }, createFlake);
+drawFlakes();</code></pre><p>Mỗi hạt chỉ là vài con số nên một vòng lặp vẽ trọn bầu trời mà không cần thẻ DOM.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>COUNT</code> thành <code>1200</code>. Trời chi chít chấm khiến đồi thông rối và khó nhìn hơn; xem xong thì trả lại.</p>
+
+<h3>Bước 2: tách ba lớp xa gần để có chiều sâu</h3>
+<p>Xong bước này, tường chấm đều tách thành ba tầng sâu: lớp xa bé mờ, lớp gần to rõ. Giống ngồi tàu nhìn qua kính, cây xa trôi chậm còn cột điện sát ray vụt qua nhanh. Trong cùng một khoảnh khắc, hạt gần đi được đoạn dài hơn hạt xa nhiều lần.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-2.webp" width="1000" height="590" loading="lazy" alt="Cảnh tuyết đã tách thành ba lớp xa gần rõ rệt, nhiều chấm nhỏ mờ phía xa và ít bông lớn sáng rõ ở gần"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Điền độ đục <code>alpha</code> cho lớp xa và lớp gần trong <code>LAYERS</code>. Dùng lại tỉ lệ ngẫu nhiên của bán kính khi tính <code>f.vy</code> để hạt to rơi nhanh hơn, rồi gán độ lắc từ <code>spec</code> vào <code>f.sway</code>.</p>
+<pre><code>/* Step 2: far layer is small and slow, near layer is large and fast */
+const LAYERS = [
+  { rMin: 1.1, rMax: 1.8, vyMin: 22, vyMax: 36, alpha: ___, sway: 10 },
+  { rMin: 1.9, rMax: 2.9, vyMin: 44, vyMax: 68, alpha: 0.64, sway: 18 },
+  { rMin: 3.0, rMax: 4.4, vyMin: 78, vyMax: 112, alpha: ___, sway: 28 }
+];
+
+function applyDepth(f, i) {
+  /* Pick layer 0 (first 50%), 1 (next 32%), or 2 (last 18%) and one random t */
+  f.vy = spec.vyMin + ___ * (spec.vyMax - spec.vyMin);
+  f.sway = spec.___;
+  /* Also assign f.r with the same t and copy spec.alpha to f.alpha */
+}
+/* Run applyDepth on flakes, then call drawFlakes() */</code></pre>
+<p><strong>Đúng rồi khi:</strong> bầu trời tách thành bụi tuyết nhỏ mờ phía sâu và ít bông lớn sáng rõ phía trước.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Lớp giữa đã ở giữa thang độ đục thì lớp xa và gần nên lệch về hai phía nào? Nếu cỡ và tốc độ gọi <code>rand()</code> riêng thì sao?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt độ đục hai lớp xa gần đối xứng quanh lớp giữa. Tốc độ rơi dùng chung biến ngẫu nhiên với bán kính, còn độ lắc đọc từ cấu hình lớp.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Lớp xa đặt <code>alpha: 0.36</code>, lớp gần <code>alpha: 0.92</code>, tốc độ dùng <code>t</code> và độ lắc là <code>spec.sway</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: far layer is small and slow, near layer is large and fast */
+const LAYERS = [
+  { rMin: 1.1, rMax: 1.8, vyMin: 22, vyMax: 36, alpha: 0.36, sway: 10 },
+  { rMin: 1.9, rMax: 2.9, vyMin: 44, vyMax: 68, alpha: 0.64, sway: 18 },
+  { rMin: 3.0, rMax: 4.4, vyMin: 78, vyMax: 112, alpha: 0.92, sway: 28 }
+];
+
+function applyDepth(f, i) {
+  const layer = i &lt; COUNT * 0.5 ? 0 : i &lt; COUNT * 0.82 ? 1 : 2;
+  const spec = LAYERS[layer];
+  const t = rand();
+  f.r = spec.rMin + t * (spec.rMax - spec.rMin);
+  f.vy = spec.vyMin + t * (spec.vyMax - spec.vyMin);
+  f.alpha = spec.alpha;
+  f.sway = spec.sway;
+}
+
+flakes.forEach(applyDepth);
+drawFlakes();</code></pre><p>Dùng chung một số <code>t</code> giữ cỡ hạt đi đôi với tốc độ rơi, còn nửa số hạt nằm ở lớp xa cho hợp phối cảnh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tráo <code>alpha</code> hai lớp xa gần thành <code>0.92</code> và <code>0.36</code>. Bông lớn hoá bóng mờ còn chấm xa sáng gắt làm mất chiều sâu; xem xong thì sửa lại.</p>
+
+<h3>Bước 3: tính đường rơi và độ lắc gió bằng hàm sin</h3>
+<p>Xong bước này, khung vẽ hiện cảnh tuyết đã rơi xuống và nghiêng theo gió sau 210 khung. Giống tờ giấy thả từ ban công vừa rơi vừa chao qua lại, hàm <code>Math.sin</code> đổi góc tăng dần thành số dao động mượt từ -1 tới 1. Nhân số đó với độ lắc của hạt là bông tuyết biết chao qua chao lại.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-3.webp" width="1000" height="590" loading="lazy" alt="Sau hơn ba giây rơi theo gió mà chưa tái dùng, các hạt tuyết đã trôi xuống dưới và nửa trên bầu trời bắt đầu thưa trống"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Chọn tốc độ gió cho <code>WIND</code> để quyết định hướng và độ nghiêng. Trong <code>Math.sin</code>, cộng góc pha riêng để các bông lắc lệch nhịp, rồi nhân với trường biên độ lắc của hạt.</p>
+<pre><code>/* Step 3: fall downward and sway with the wind */
+const WIND = ___;
+const SWAY_RATE = 1.4;
+let elapsed = 0;
+
+function moveFlake(f, dt, time) {
+  const vx = WIND + Math.sin(time * SWAY_RATE + f.___) * f.___;
+  /* Update f.x and f.y using vx, f.vy, and dt */
+}
+
+function advance(frames, afterMove, dt = 1 / 60) {
+  /* Loop frames times: add dt to elapsed, move each flake, run optional afterMove, then drawFlakes */
+}
+/* Call advance(210) to preview 3.5 seconds of motion */</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.1:</strong> biến <code>dt</code> là số giây giữa hai khung, đổi vận tốc px/giây thành quãng đường mỗi khung.</p></div>
+<p><strong>Đúng rồi khi:</strong> sau 210 khung, các bông tuyết đã trôi xuống và lệch nghiêng, làm dải trời trên thưa hẳn so với Bước 2.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bỏ góc pha riêng trong <code>Math.sin</code> thì các hạt lắc giống nhau thế nào? Trường nào của hạt quyết định khoảng lắc rộng hay hẹp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn tốc độ gió nhỏ hơn tốc độ rơi để tuyết chỉ nghiêng nhẹ. Cộng góc pha ở Bước 1 vào hàm sin rồi nhân với trường độ lắc ở Bước 2.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>const WIND = 14;</code>, cộng <code>f.phase</code> trong <code>Math.sin</code> và nhân với <code>f.sway</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: fall downward and sway with the wind */
+const WIND = 14;
+const SWAY_RATE = 1.4;
+let elapsed = 0;
+
+function moveFlake(f, dt, time) {
+  const vx = WIND + Math.sin(time * SWAY_RATE + f.phase) * f.sway;
+  f.x += vx * dt;
+  f.y += f.vy * dt;
+}
+
+function advance(frames, afterMove, dt = 1 / 60) {
+  for (let k = 0; k &lt; frames; k++) {
+    elapsed += dt;
+    for (const f of flakes) {
+      moveFlake(f, dt, elapsed);
+      if (afterMove) afterMove(f);
+    }
+  }
+  drawFlakes();
+}
+
+advance(210);</code></pre><p>Hàm <code>advance</code> dựng khung mẫu ngay, còn gió đổi dần sẽ học ở Bài 7.3. Ví dụ hạt gần từ (200; 100) rơi 96 px/giây với gió 14 và lắc 28 qua ba khung 60 Hz tới (200,24; 101,60), (200,50; 103,20) và (200,77; 104,80).</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bỏ <code>Math.sin</code> để vận tốc thành <code>WIND + (time * SWAY_RATE + f.phase) * f.sway</code>. Vận tốc ngang tăng dương mãi nên sau 210 khung khoảng một phần tư trời bên trái trống trơn và các bông gần dồn về mép phải. Xem xong bạn nhớ trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên nhân <code>dt</code> vào vận tốc.</strong> Cộng số điểm ảnh cố định mỗi khung khiến màn hình 120 Hz rơi nhanh gấp đôi 60 Hz, nên bạn luôn nhân tốc độ với <code>dt</code>.</p></div>
+
+<h3>Bước 4: tái dùng hạt rơi khỏi màn để bầu trời luôn đầy</h3>
+<p>Xong bước này, hạt qua mép sẽ vòng sang mép đối diện, như diễn viên khuất cánh gà phải rồi đi ra từ cánh gà trái. Hạt vừa khuất hẳn dưới đáy thì được đưa lên ngay trên mép trên rồi trôi vào êm.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-4.webp" width="1000" height="590" loading="lazy" alt="Bầu trời đã đầy tuyết đều từ mép trên xuống đáy nhờ tái dùng các hạt vừa rơi khỏi khung"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Khi hạt quá đáy, đặt <code>f.y</code> để cả hình tròn khuất trọn ngay trên mép trên. Khi gió đẩy hạt quá hai mép bên, đặt <code>f.x</code> khuất trọn ngoài mép đối diện.</p>
+<pre><code>/* Step 4: recycle snowflakes that leave the screen */
+function recycleFlake(f) {
+  if (f.y &gt; H + f.r) {
+    f.y = ___;
+    /* Pick a fresh random f.x across W */
+  }
+  if (f.x &gt; W + f.r) f.x = ___;
+  else if (f.x &lt; -f.r) f.x = ___;
+}
+
+function resetWorld(frames) {
+  /* Reset rand(202512) and elapsed, rebuild flakes with applyDepth, then call advance(frames, recycleFlake) */
+}
+/* Call resetWorld(180) to preview the recycled sky */</code></pre>
+<p><strong>Đúng rồi khi:</strong> khoảng trời trống phía trên ở Bước 3 biến mất, tuyết phủ đều từ sát mép trên xuống đồi thông.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đặt tâm tròn tại 0 thì nửa bông đã lộ sẵn chưa? Tâm cần lùi thêm bao nhiêu để hình khuất hẳn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tâm hình tròn cần nằm ngoài mỗi mép đúng một khoảng để cả bông khuất hẳn, nhớ mép trên và trái ở 0 còn mép phải ở <code>W</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>f.y = -f.r</code> khi quá đáy, <code>f.x = -f.r</code> khi quá phải và <code>f.x = W + f.r</code> khi quá trái.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: recycle snowflakes that leave the screen */
+function recycleFlake(f) {
+  if (f.y &gt; H + f.r) {
+    f.y = -f.r;
+    f.x = rand() * W;
+  }
+  if (f.x &gt; W + f.r) {
+    f.x = -f.r;
+  } else if (f.x &lt; -f.r) {
+    f.x = W + f.r;
+  }
+}
+
+function resetWorld(frames) {
+  rand = makeRng(202512);
+  elapsed = 0;
+  flakes = Array.from({ length: COUNT }, createFlake);
+  flakes.forEach(applyDepth);
+  advance(frames, recycleFlake);
+}
+
+resetWorld(180);</code></pre><p>Đổi lại <code>x</code> ngẫu nhiên khi qua đáy tránh lặp cột dọc, còn mảng hạt giữ nguyên độ dài mãi mãi.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>f.y = -f.r</code> thành <code>f.y = H - f.r</code>. Sau 180 khung, dải trời trên trống hẳn còn hàng chục hạt dồn sát cạnh đáy. Xem xong bạn nhớ khôi phục.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gọi <code>push</code> tạo hạt mới mà quên dọn hạt cũ.</strong> Sau vài phút mảng phình lên hàng chục nghìn hạt làm máy khựng, nên bạn luôn tái dùng mảng cũ.</p></div>
+
+<h3>Bước 5: nối vòng lặp mượt, đo bằng <code>performance.now()</code> và biết tự dừng</h3>
+<p>Xong bước này, hai nút hoạt động, góc phải hiện thời gian vẽ và vòng lặp tự nghỉ khi tab ẩn hay giảm chuyển động. Giống vị khách biết điều: cần yên tĩnh thì nói khẽ, rời phòng thì tắt đèn. Khi bạn rời tab lâu, chặn trần bước thời gian giúp tuyết nối lại êm ái.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-5.webp" width="1000" height="590" loading="lazy" alt="Bản hoàn chỉnh Đồi thông đêm đông dừng ở khung mẫu với hai nút điều khiển và chỉ số đo thời gian vẽ thực tế"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Điền truy vấn giảm chuyển động vào <code>window.matchMedia</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>). Trong <code>tick</code>, trừ mốc thời gian lấy trước khi vẽ, rồi truyền mã khung đang hẹn vào <code>cancelAnimationFrame</code> trong <code>stop</code>.</p>
+<pre><code>/* Step 5: smooth loop, timing, reduced motion, tab pause, and cleanup */
+const reduceMotion = window.matchMedia('(___)').matches;
+let rafId = 0;
+let running = false;
+let lastTime = 0;
+let avgMs = 0;
+
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  const t0 = performance.now();
+  advance(1, recycleFlake, dt);
+  const ms = performance.now() - ___;
+  avgMs = avgMs ? avgMs * 0.9 + ms * 0.1 : ms;
+  setStatus('Đang chạy', avgMs);
+  if (running) rafId = requestAnimationFrame(tick);
+}
+
+function start() {
+  /* If reduceMotion, advance 12 frames and return; else set running, call setPlayButton(true), start rAF */
+}
+
+function stop() {
+  running = false;
+  cancelAnimationFrame(___);
+  /* Call setPlayButton(false) and setStatus('Đang dừng', avgMs) */
+}
+
+function onVisibility() {
+  /* If document.hidden, cancel rafId; else if running, reset lastTime and resume rAF */
+}
+
+/* Wire buttons via wireControls, write cleanup, and preview frame 241 */
+document.addEventListener('visibilitychange', onVisibility);
+window.addEventListener('pagehide', cleanup);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>, Bài 6.5, Bài 7.1 và Bài 7.7:</strong> <code>requestAnimationFrame</code> hẹn hàm vẽ chạy theo nhịp màn hình. Trần <code>dt</code> bằng <code>0.05</code> chặn bước thời gian vọt lớn khi bạn rời tab. Dòng <code>avgMs * 0.9 + ms * 0.1</code> làm mượt số đo để chữ khỏi nhấp nháy. Sự kiện <code>visibilitychange</code> báo lúc tab ẩn, còn <code>pagehide</code> dọn vòng lặp khi rời trang.</p></div>
+<p><strong>Đúng rồi khi:</strong> góc phải hiện <code>Khung mẫu</code> kèm số <code>ms/khung</code> đo bằng <code>performance.now()</code> và nút Chạy tuyết chạy mượt. Số này tuỳ máy, miễn thấp hơn nhiều ngưỡng 16,7 ms của Bài 5.1.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Truy vấn CSS nào kiểm giảm chuyển động? Bạn trừ mốc nào sau khi vẽ xong, và biến nào giữ mã khung cần huỷ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng truy vấn media cho chế độ giảm chuyển động. Trong <code>tick</code>, trừ mốc thời gian bạn lấy ngay trước <code>advance</code>, còn trong <code>stop</code> truyền biến nhận từ <code>requestAnimationFrame</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống là <code>prefers-reduced-motion: reduce</code>, <code>t0</code> và <code>rafId</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: smooth loop, timing, reduced motion, tab pause, and cleanup */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rafId = 0;
+let running = false;
+let lastTime = 0;
+let avgMs = 0;
+
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  const t0 = performance.now();
+  advance(1, recycleFlake, dt);
+  const ms = performance.now() - t0;
+  avgMs = avgMs ? avgMs * 0.9 + ms * 0.1 : ms;
+  setStatus('Đang chạy', avgMs);
+  if (running) rafId = requestAnimationFrame(tick);
+}
+
+function start() {
+  if (reduceMotion) {
+    advance(12, recycleFlake);
+    statusEl.textContent = 'Đang bật giảm chuyển động · bấm Chạy lại để xem khung mới';
+    return;
+  }
+  if (running) return;
+  running = true;
+  lastTime = performance.now();
+  setPlayButton(true);
+  rafId = requestAnimationFrame(tick);
+}
+
+function stop() {
+  running = false;
+  cancelAnimationFrame(rafId);
+  setPlayButton(false);
+  setStatus('Đang dừng', avgMs);
+}
+
+function onVisibility() {
+  if (document.hidden) {
+    if (running) cancelAnimationFrame(rafId);
+  } else if (running) {
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+}
+
+const unwireControls = wireControls({
+  isRunning: () =&gt; running,
+  start,
+  stop,
+  replay: () =&gt; {
+    stop();
+    resetWorld(240);
+    if (reduceMotion) statusEl.textContent = 'Khung mẫu · đang bật giảm chuyển động';
+    else start();
+  },
+  redraw: drawFlakes
+});
+
+function cleanup(event) {
+  cancelAnimationFrame(rafId);
+  if (event.persisted) return; /* Back may bring this page back */
+  unwireControls();
+  document.removeEventListener('visibilitychange', onVisibility);
+  window.removeEventListener('pagehide', cleanup);
+}
+
+document.addEventListener('visibilitychange', onVisibility);
+window.addEventListener('pagehide', cleanup);
+
+resetWorld(240);
+const t0 = performance.now();
+advance(1, recycleFlake, 1 / 60);
+avgMs = performance.now() - t0;
+setStatus('Khung mẫu', avgMs);</code></pre><p>Dừng ở khung 241 từ hạt giống cố định giúp chụp ảnh giống nhau và không làm bất ngờ người nhạy chuyển động.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>0.05</code> thành <code>10</code>, bỏ nhánh ẩn tab rồi chuyển tab năm giây. Khi quay lại, hơn nửa số hạt dồn thành một hàng sát mép trên vì vượt đáy cùng lúc, còn nửa trên bầu trời gần như trống trơn. Xem xong bạn nhớ trả lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-7-2-tuyet.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 7.2: kéo thử thông số, tìm lỗi và tự chấm</a></span>
+    <span class="lc-sub">Kéo số hạt, cỡ lớp gần, gió ngang và bật tắt tái dùng để thấy ảnh đổi ngay.</span>
+  </span>
+</div>
+<p>Đáp án ba câu đoán: khung có 120 hạt, lớp gần đục gấp hai lần rưỡi lớp xa (0,92 so với 0,36), và gió thổi nhẹ sang phải ở mức 14 kèm nhịp lắc sin.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tổng số hạt <code>COUNT</code></td><td>120 hạt</td><td>Theo mắt mình, đủ không khí đông mà không che đồi thông.</td></tr>
+    <tr><td>Lớp xa (50 %)</td><td><code>r</code> 1,1–1,8 px · <code>vy</code> 22–36 · <code>alpha</code> 0,36</td><td>Chiếm nửa số hạt để dựng lớp nền mờ chậm.</td></tr>
+    <tr><td>Lớp giữa (32 %)</td><td><code>r</code> 1,9–2,9 px · <code>vy</code> 44–68 · <code>alpha</code> 0,64</td><td>Nối mượt giữa bụi tuyết xa và bông lớn phía trước.</td></tr>
+    <tr><td>Lớp gần (18 %)</td><td><code>r</code> 3,0–4,4 px · <code>vy</code> 78–112 · <code>alpha</code> 0,92</td><td>Ít hạt hơn nhưng to, rõ và rơi nhanh gấp hơn ba lần lớp xa.</td></tr>
+    <tr><td>Gió và trần <code>dt</code></td><td><code>WIND</code> 14 · <code>SWAY_RATE</code> 1,4 · trần 0,05 giây</td><td>Tạo nhịp lắc tự nhiên và chặn cú nhảy khi quay lại tab.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Phân bổ 120 hạt theo ba lớp: lớp xa 60 hạt (bán kính trung bình 1,46 px, tốc độ 29,2 px/giây), lớp giữa 39 hạt (2,39 px, 55,6 px/giây), lớp gần 21 hạt (3,74 px, 96,0 px/giây).
+Tốc độ rơi trung bình của lớp gần gấp 3,28 lần lớp xa.
+Một hạt lớp gần bắt đầu ở (200, 100) với gió 14 px/giây và biên độ lắc 28 px/giây: Khung 1: x = 200,24 px, y = 101,60 px; Khung 2: x = 200,50 px, y = 103,20 px; Khung 3: x = 200,77 px, y = 104,80 px.
+Sau 210 khung hình (3,5 giây) nếu không tái dùng: 51 trên 120 hạt đã rơi khỏi khung vẽ.
+Sau 600 khung hình (10 giây) có tái dùng: mảng vẫn giữ đúng 120 hạt, đã đưa vòng lại 149 lượt qua cạnh đáy và 23 lượt qua hai cạnh bên.
+Tương phản tiêu đề nền sáng: 14,86 lần; tiêu đề nền tối: 16,24 lần; chữ phụ nền sáng: 5,89 lần; chữ phụ nền tối: 7,79 lần.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-7-2-tuyet/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và dành năm phút tự soi 7 lỗi thật, hoặc bấm trực tiếp trong mục 2 trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi trong bản xấu</summary>
+<ol>
+  <li><strong>Lỗi 1:</strong> không tái dùng hạt nên phần trên bầu trời trống sau vài giây.</li>
+  <li><strong>Lỗi 2:</strong> mọi hạt cùng cỡ và độ mờ nên khung phẳng như chấm bi.</li>
+  <li><strong>Lỗi 3:</strong> bỏ <code>clearRect</code> làm mỗi hạt kéo vệt trắng đục.</li>
+  <li><strong>Lỗi 4:</strong> thiếu gió và hàm sin nên tuyết rơi thẳng như mưa.</li>
+  <li><strong>Lỗi 5:</strong> chữ xanh xám trên nền tối thiếu tương phản AA (2,84 và 2,23) và lệch mép khung 6 px.</li>
+  <li><strong>Lỗi 6:</strong> nút cao 26 px, thiếu nút dừng và bỏ qua giảm chuyển động.</li>
+  <li><strong>Lỗi 7:</strong> khung 360×170 thiếu <code>devicePixelRatio</code> bị mờ méo, nhồi 340 hạt và thêm bóng dày.</li>
+</ol>
+</details>
+
+<h3>Tự chấm bài của bạn</h3>
+<p>Dán <code>tuyet.html</code> vào mục 3 <a href="/tai-lieu/ttg/ttg-7-2-tuyet.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 7.2</a> để chấm bảy tiêu chí và chồng hình. Sửa xong bạn mới mở <a href="/tai-lieu/ttg/ttg-7-2-tuyet/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI)</strong></p>
+<p>Đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt 7 tiêu chí. Bạn giữ <code>&lt;canvas id="tuyet"&gt;</code>, <code>#nut-chay</code> cùng phần lắc lệch pha, tái dùng hạt và tự dừng của vòng lặp. Về số đo, máy chấp nhận <code>COUNT</code> từ 40 tới 300, tỉ lệ bán kính và tốc độ từ 1,8 lần, chênh độ đục từ 0,25. Bạn tự do đổi màu trời, màu tuyết, dáng đồi và gió, ví dụ 80 hạt ánh kem với gió <code>-16</code>.</p>
+<p><strong>Đạt khi:</strong> đẹp ở 390 px và 1280 px, đạt 7 trên 7 tiêu chí và vẽ dưới 8 ms bằng <code>performance.now()</code> trên máy bạn.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã đổi gì so với mẫu?</li>
+  <li>Vì sao bạn chọn hướng đó?</li>
+  <li>Bạn đã bỏ gì để cảnh khỏi rối?</li>
+</ol>
+<p>Ví dụ: <em>(1) Mình giảm còn 85 hạt, đảo gió -18 và làm trời chàm đậm. (2) Mình muốn cảm giác yên tĩnh nửa đêm. (3) Mình bỏ sao nhấp nháy vì dễ rối mắt.</em></p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn vẽ tuyết bằng Canvas thuần thay vì CSS hay thư viện hạt?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Thay vì để trình duyệt quản lý 120 thẻ DOM, mình gom 120 đối tượng số vào một mảng trên Canvas. Mình chia ba lớp xa gần, lắc theo hàm sin lệch pha và tái dùng hạt để bộ nhớ không tăng. Vì Canvas thiếu ngữ nghĩa cho trình đọc màn hình, mình gắn <code>role="img"</code> và <code>aria-label</code>, tôn trọng <code>prefers-reduced-motion</code>, nghỉ khi tab ẩn và dọn khi rời trang. Đo bằng <code>performance.now()</code> trên máy mình dưới một mili giây mỗi khung."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Instead of 120 DOM nodes, I keep 120 objects in one Canvas array with depth layers, phased sway, and recycling. I add role=img and aria-label, honor reduced motion, pause on hidden tabs, and clean up on pagehide, measuring under 1 ms per frame."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">particle</span><span class="v">Hạt: đối tượng nhẹ giữ vài con số để vẽ lên Canvas.</span></div>
+  <div class="kv"><span class="k">depth layer</span><span class="v">Lớp chiều sâu: tách hạt thành tầng xa mờ chậm và gần rõ nhanh.</span></div>
+  <div class="kv"><span class="k">phase</span><span class="v">Góc pha: độ lệch ban đầu trong sóng sin giúp hạt lắc lệch nhịp.</span></div>
+  <div class="kv"><span class="k">object recycling</span><span class="v">Tái dùng đối tượng: đưa hạt rời khung về mép kia thay vì cấp mới.</span></div>
+  <div class="kv"><span class="k">delta time (dt)</span><span class="v">Bước thời gian: số giây giữa hai khung giữ tốc độ đều mọi màn hình.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Mỗi bông tuyết trên Canvas là vài con số vẽ lại sau <code>clearRect</code>.</li>
+  <li>Chiều sâu đến từ ba tín hiệu cùng lúc: xa nhỏ mờ chậm, gần to rõ nhanh.</li>
+  <li>Hạt lắc theo gió bằng <code>Math.sin</code> cộng pha riêng, nhân <code>dt</code> và quay vòng ở <code>-f.r</code>.</li>
+  <li>Vòng lặp dừng khi giảm chuyển động, chặn trần <code>dt</code>, nghỉ khi tab ẩn và dọn khi rời trang.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): Canvas API</span><span class="lc-sub">Tài liệu chính thức về ngữ cảnh vẽ 2D, arc và clearRect.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener">
+  <span class="lc-ico">⏱</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): performance.now()</span><span class="lc-sub">Cách đo thời gian vẽ thực tế ở mức dưới mili giây.</span></span>
+</a>

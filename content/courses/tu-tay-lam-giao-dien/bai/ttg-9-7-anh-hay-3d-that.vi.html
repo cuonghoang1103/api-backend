@@ -1,0 +1,834 @@
+<span class="eyebrow">Chương 9 · Bài 9.7</span>
+<h2>Chọn ảnh dựng sẵn hay 3D thật</h2>
+<p class="lead">Cuối bài này, trên máy bạn sẽ có trang giới thiệu mô hình gỗ Nhà Gió Đồi mở nhanh bằng ảnh dựng sẵn, tự kiểm tra máy yếu và chỉ tải Three.js sau khi người dùng bấm. Bạn cũng sẽ giải thích được vì sao phần lớn trang web chỉ cần ảnh là đủ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/mau.html" target="_blank" rel="noopener">bản mẫu Nhà Gió Đồi</a> trong tab mới, đừng bật DevTools vội. Hãy quan sát rồi ghi lại ba câu đoán dưới đây, cuối bài mình so.</p>
+<ol>
+  <li>So ảnh WebP ban ngày với Three.js cộng tệp mô hình gốc, bạn đoán bản 3D chưa nén nặng gấp khoảng năm lần, mười lăm lần hay hơn ba mươi lần?</li>
+  <li>Trên mạng 4 Mbps, bạn đoán ảnh 1200 nhân 900 của căn nhà tải xong trong khoảng năm mươi phần nghìn giây, nửa giây hay hơn hai giây?</li>
+  <li>Nếu chỉ mười lăm phần trăm khách bấm xoay trên một nghìn lượt xem, việc tự tải 3D lúc mở sẽ lãng phí khoảng 20 MB, 80 MB hay gần 200 MB?</li>
+</ol>
+<p>Ghi nhanh ba câu đoán ra giấy để tới mục So với mẫu mình đối chiếu bằng số đo thật.</p>
+
+<h3>Mổ mẫu thành bốn lớp</h3>
+<p>Cả trang chia thành bốn lớp rõ việc, đi theo đúng thứ tự người xem chạm vào trang.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Khung ảnh dựng sẵn</span><span class="lz-d">Chừa chỗ ổn định cho căn nhà bằng tấm ảnh nhẹ để chữ và nút đặt hàng dùng được ngay.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Thanh ánh sáng và nút gọi 3D</span><span class="lz-d">Đặt nút đổi ngày đêm và nút mở xoay ở mép dưới khung để người xem tự quyết định.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Cổng gác máy yếu</span><span class="lz-d">Kiểm tra tùy chọn giảm chuyển động, tiết kiệm dữ liệu và sức máy trước khi cho tải phần nặng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Bộ nạp 3D khi cần</span><span class="lz-d">Chỉ tải thư viện sau khi bấm, chỉ vẽ lúc xoay và giải phóng bộ nhớ ngay khi đóng.</span></div>
+</div>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu bat-dau.html</a> rồi lưu vào một thư mục riêng, cạnh thư mục <code>nha</code> (<a href="/tai-lieu/ttg/nha/nha.zip">tải gói</a>) và thư mục <code>three</code> chứa <a href="/tai-lieu/ttg/three/three-hoc.js" target="_blank" rel="noopener"><code>three-hoc.js</code></a>. Trong tệp đã có bộ màu sáng tối, cột chữ, nút đặt hàng và hàm <code>createHouseViewer</code> từ Bài 9.6. Mở trực tiếp tệp trên máy sẽ dùng căn nhà khối hộp dự phòng vì trình duyệt chặn tải <code>.glb</code>; chạy <code>npx serve</code> ở thư mục cha để nạp mô hình Blender.</p>
+
+<h3>Bước 1: Giữ chỗ bằng khung ảnh dựng sẵn để trang dùng được ngay</h3>
+<p>Phần lớn khách vào trang chỉ xem dáng sản phẩm và giá rồi rời đi, giống tủ kính treo sẵn ảnh in sắc nét để khách thấy món đồ ngay khi tiệm mở cửa. Xong bước này, cột chữ và khung ảnh đứng cạnh nhau cân đối.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-1.webp" width="1120" height="520" loading="lazy" alt="Trang Nhà Gió Đồi sau bước một với cột chữ bên trái và khung ảnh bo góc bên phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán đoạn luật vào <code>&lt;style&gt;</code> và điền bốn chỗ trống: <code>aspect-ratio</code> giữ tỉ lệ khớp ảnh 1200 nhân 900, còn <code>border-radius</code> bo bốn góc khung. Kế đó, <code>overflow</code> cắt phần tràn ở góc, còn <code>object-fit</code> giữ trọn căn nhà bên trong.</p>
+<pre><code>.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: ___;
+  border-radius: ___;
+  overflow: ___;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.stage[data-mood="toi"] {
+  background: var(--stage-night);
+}
+
+.stage[data-mood="sang"] {
+  background: var(--stage-day);
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: ___;
+}
+
+.canvas-slot {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-slot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">bài 12.1 khoá Nền tảng web</a>:</strong> hàm <code>minmax(0, 1fr)</code> cho cột co nhỏ không tràn ngang, còn <code>inset: 0</code> trải lớp canvas khớp bốn cạnh khung cha.</p></div>
+<p><strong>Đúng rồi khi:</strong> hai cột nằm ngang trên màn rộng, thấy trọn ống khói lẫn đĩa cỏ và thu về cỡ điện thoại không tràn ngang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Tỉ lệ 1200 chia 900 rút gọn ra cặp số nào? Và giữa cắt kín khung với giữ trọn vật thể, bạn chọn kiểu nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Rút gọn tỉ lệ ảnh gốc cho khung chứa, chọn độ bo mềm vừa mắt cho vỏ lớn, ẩn phần tràn ở góc và chọn kiểu co giãn giữ nguyên toàn bộ căn nhà.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn dòng là <code>aspect-ratio: 4 / 3</code>, <code>border-radius: 20px</code>, <code>overflow: hidden</code> và <code>object-fit: contain</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Lock the 4:3 frame around the pre-rendered WebP image */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.stage[data-mood="toi"] {
+  background: var(--stage-night);
+}
+
+.stage[data-mood="sang"] {
+  background: var(--stage-day);
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.canvas-slot {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-slot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}</code></pre><p>Khung 4 chia 3 khớp ảnh Blender 1200 nhân 900 nên trang không nhảy lúc tải, còn <code>contain</code> giữ trọn dáng nhà.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>object-fit</code> sang <code>cover</code> và thay <code>aspect-ratio</code> bằng <code>height: 230px</code>. Bạn sẽ thấy ống khói và đáy cỏ bị xén cụt ngay. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: Đặt thanh đổi ánh sáng và nút gọi 3D làm mặt tiền</h3>
+<p>Kỹ thuật này là mẫu mặt tiền (facade pattern), giống tủ trưng bày bảo tàng đặt công tắc nhỏ ở góc để ai cần mới bật bàn xoay. Xong bước này, mép dưới khung ảnh có nút Ban ngày, Ban đêm và nút Xem xoay 3D bo góc đồng tâm.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-2.webp" width="1120" height="520" loading="lazy" alt="Khung ảnh ngôi nhà đã có thanh nút Ban ngày, Ban đêm và nút Xem xoay 3D ở mép dưới"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán đoạn HTML thanh nút vào trong <code>.stage</code>, ngay dưới <code>.canvas-slot</code>.</p>
+<pre class="cho-san"><code>&lt;div class="stage-bar"&gt;
+  &lt;div class="mood-group" role="group" aria-label="Ánh sáng ảnh"&gt;
+    &lt;button class="mood-btn" type="button" data-mood="sang" aria-pressed="true"&gt;Ban ngày&lt;/button&gt;
+    &lt;button class="mood-btn" type="button" data-mood="toi" aria-pressed="false"&gt;Ban đêm&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="toggle-3d" id="toggle-3d" type="button" aria-pressed="false"&gt;Xem xoay 3D&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<p>Rồi thêm đoạn CSS này vào <code>&lt;style&gt;</code> và điền bốn chỗ trống: <code>position</code> ghim thanh nút vào đáy khung, còn <code>justify-content</code> đẩy hai nhóm nút về hai mép. Trên nút gọi 3D, <code>min-height</code> giữ vùng bấm dễ chạm, còn <code>border-radius</code> lấy góc vỏ trừ khoảng lùi 12 px.</p>
+<pre><code>.stage-bar {
+  position: ___;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: ___;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.mood-group {
+  display: flex;
+  gap: 6px;
+}
+
+.mood-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.mood-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.toggle-3d {
+  min-height: ___;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: ___;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.toggle-3d:hover,
+.mood-btn:hover {
+  border-color: var(--accent);
+}
+
+.toggle-3d:focus-visible,
+.mood-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle-3d:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thanh nút nằm gọn bên trong mép dưới khung ảnh, nút 3D áp góc phải với khe cong đều tay và phím Tab hiện rõ viền chọn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để ghim một thanh đè lên khung cha có vị trí tương đối thì dùng kiểu định vị nào, và bán kính góc trong nhỏ hơn vỏ ngoài bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghim thanh nút theo khung cha rồi tách hai cụm nút sang hai đầu bằng Flexbox. Đặt chiều cao nút đủ vùng chạm thoải mái trên điện thoại và tính độ cong góc nút sao cho đường cong của nút cùng tâm với đường cong vỏ ngoài.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn dòng là <code>position: absolute</code>, <code>justify-content: space-between</code>, <code>min-height: 44px</code> và <code>border-radius: 8px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>&lt;div class="stage-bar"&gt;
+  &lt;div class="mood-group" role="group" aria-label="Ánh sáng ảnh"&gt;
+    &lt;button class="mood-btn" type="button" data-mood="sang" aria-pressed="true"&gt;Ban ngày&lt;/button&gt;
+    &lt;button class="mood-btn" type="button" data-mood="toi" aria-pressed="false"&gt;Ban đêm&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="toggle-3d" id="toggle-3d" type="button" aria-pressed="false"&gt;Xem xoay 3D&lt;/button&gt;
+&lt;/div&gt;</code></pre><pre><code>/* Step 2: Facade controls on the still image (20 - 12 = 8px concentric corners) */
+.stage-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.mood-group {
+  display: flex;
+  gap: 6px;
+}
+
+.mood-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.mood-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.toggle-3d {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.toggle-3d:hover,
+.mood-btn:hover {
+  border-color: var(--accent);
+}
+
+.toggle-3d:focus-visible,
+.mood-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle-3d:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}</code></pre><p>Vỏ bo 20 trừ khoảng lùi 12 cho góc nút 8 nên hai cung tròn đồng tâm và khe ở góc chéo không bị phình to.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>border-radius</code> của <code>.toggle-3d</code> lên <code>20px</code> và hạ <code>min-height</code> xuống <code>24px</code>. Khe ở góc chéo phình rộng hẳn ra còn cái nút co bé khó bấm. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: Chặn sớm trên máy yếu và đổi ảnh ngày đêm không tốn 3D</h3>
+<p>Điện thoại yếu hay máy vẽ bằng SwiftShader (như <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>) rất dễ rớt khung khi chạy WebGL. Giống người dẫn đường kiểm tra giày ở chân dốc: nếu đường trơn thì ngắm cảnh ở trạm dưới vẫn trọn vẹn hơn là cố leo rồi trượt.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-3.webp" width="1120" height="570" loading="lazy" alt="Bên dưới khung ảnh xuất hiện thanh trạng thái thiết bị có chấm màu và câu báo rõ"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán ba dòng HTML sau vào trong <code>#device-row</code>.</p>
+<pre class="cho-san"><code>&lt;div class="device-bar" id="device-bar"&gt;
+  &lt;span class="status-dot" id="status-dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;p class="device-text" id="device-text" aria-live="polite"&gt;Đang kiểm tra thiết bị&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<p>Thêm CSS thanh trạng thái với <code>margin-top</code> rồi dán mã kiểm tra vào cuối <code>&lt;script&gt;</code>. Câu <code>matchMedia</code> kiểm giảm chuyển động, thuộc tính trên <code>navigator.connection</code> kiểm tiết kiệm mạng; kế đó đặt ngưỡng cho <code>deviceMemory</code> và <code>hardwareConcurrency</code>, rồi tra ảnh trong <code>PHOTOS</code>.</p>
+<pre><code>.device-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: ___;
+}
+
+.device-bar {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--ok-dot);
+}
+
+.device-bar[data-state="limited"] .status-dot {
+  background: var(--warn-dot);
+}
+
+.device-text {
+  margin: 0;
+}</code></pre>
+<pre><code>const stage = document.getElementById('stage');
+const posterImg = document.getElementById('poster-img');
+const toggleBtn = document.getElementById('toggle-3d');
+const deviceBar = document.getElementById('device-bar');
+const deviceText = document.getElementById('device-text');
+const moodButtons = document.querySelectorAll('.mood-btn');
+
+function hasSoftwareGPU() {
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+    return /swiftshader|llvmpipe|software/i.test(String(name));
+  } catch {
+    return true;
+  }
+}
+
+function canRun3D() {
+  if (window.matchMedia('(___)').matches) {
+    return { ok: false, reason: 'Thiết bị bật giảm chuyển động nên giữ ảnh tĩnh.' };
+  }
+  if (navigator.connection && navigator.connection.___) {
+    return { ok: false, reason: 'Đang bật tiết kiệm dữ liệu nên giữ ảnh tĩnh.' };
+  }
+  if ((navigator.deviceMemory && navigator.deviceMemory &lt; ___) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency &lt; ___)) {
+    return { ok: false, reason: 'Thiết bị cấu hình nhẹ nên giữ ảnh tĩnh cho mượt.' };
+  }
+  if (hasSoftwareGPU()) {
+    return { ok: false, reason: 'Không có đồ hoạ phần cứng nên giữ ảnh tĩnh.' };
+  }
+  return { ok: true, reason: 'Đang dùng ảnh tĩnh. Mở xoay 3D bất cứ lúc nào khi cần.' };
+}
+
+function setMood(mood) {
+  stage.dataset.mood = mood;
+  posterImg.src = PHOTOS[___];
+  moodButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mood === mood));
+  });
+}
+
+moodButtons.forEach((btn) =&gt; {
+  btn.addEventListener('click', () =&gt; setMood(btn.dataset.mood));
+});
+
+const deviceCheck = canRun3D();
+deviceText.textContent = deviceCheck.reason;
+if (!deviceCheck.ok) {
+  deviceBar.dataset.state = 'limited';
+  toggleBtn.disabled = true;
+}
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  setMood('toi');
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thanh trạng thái hiện dưới khung với chấm xanh và dòng chữ rõ, bấm Ban đêm thì nhà đổi sang ảnh sáng đèn ngay mà không tải 3D.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Truy vấn media nào báo người dùng muốn giảm chuyển động, và thuộc tính nào trên đối tượng mạng báo bật tiết kiệm dữ liệu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chừa một khoảng thở nhỏ theo thang 4/8 giữa khung ảnh và thanh trạng thái. Truy vấn giảm chuyển động là tên quen thuộc ở Chương 4; cờ tiết kiệm dữ liệu viết kiểu lạc đà; ngưỡng RAM và số luồng là một số nguyên nhỏ cho máy tầm trung; khoá tra bảng <code>PHOTOS</code> là tham số của <code>setMood</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Các chỗ trống là <code>margin-top: 12px</code>, <code>prefers-reduced-motion: reduce</code>, <code>saveData</code>, <code>4</code> (hai chỗ) và <code>mood</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>&lt;div class="device-bar" id="device-bar"&gt;
+  &lt;span class="status-dot" id="status-dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;p class="device-text" id="device-text" aria-live="polite"&gt;Đang kiểm tra thiết bị&lt;/p&gt;
+&lt;/div&gt;</code></pre><pre><code>/* Step 3: Device guardrail status strip below the stage */
+.device-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.device-bar {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--ok-dot);
+}
+
+.device-bar[data-state="limited"] .status-dot {
+  background: var(--warn-dot);
+}
+
+.device-text {
+  margin: 0;
+}</code></pre><pre><code>/* Step 3: Guard weak devices and swap day/night pre-rendered images */
+const stage = document.getElementById('stage');
+const posterImg = document.getElementById('poster-img');
+const toggleBtn = document.getElementById('toggle-3d');
+const deviceBar = document.getElementById('device-bar');
+const deviceText = document.getElementById('device-text');
+const moodButtons = document.querySelectorAll('.mood-btn');
+
+function hasSoftwareGPU() {
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+    return /swiftshader|llvmpipe|software/i.test(String(name));
+  } catch {
+    return true;
+  }
+}
+
+function canRun3D() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return { ok: false, reason: 'Thiết bị bật giảm chuyển động nên giữ ảnh tĩnh.' };
+  }
+  if (navigator.connection && navigator.connection.saveData) {
+    return { ok: false, reason: 'Đang bật tiết kiệm dữ liệu nên giữ ảnh tĩnh.' };
+  }
+  if ((navigator.deviceMemory && navigator.deviceMemory &lt; 4) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency &lt; 4)) {
+    return { ok: false, reason: 'Thiết bị cấu hình nhẹ nên giữ ảnh tĩnh cho mượt.' };
+  }
+  if (hasSoftwareGPU()) {
+    return { ok: false, reason: 'Không có đồ hoạ phần cứng nên giữ ảnh tĩnh.' };
+  }
+  return { ok: true, reason: 'Đang dùng ảnh tĩnh. Mở xoay 3D bất cứ lúc nào khi cần.' };
+}
+
+function setMood(mood) {
+  stage.dataset.mood = mood;
+  posterImg.src = PHOTOS[mood];
+  moodButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mood === mood));
+  });
+}
+
+moodButtons.forEach((btn) =&gt; {
+  btn.addEventListener('click', () =&gt; setMood(btn.dataset.mood));
+});
+
+const deviceCheck = canRun3D();
+deviceText.textContent = deviceCheck.reason;
+if (!deviceCheck.ok) {
+  deviceBar.dataset.state = 'limited';
+  toggleBtn.disabled = true;
+}
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  setMood('toi');
+}</code></pre><p>Hàm <code>hasSoftwareGPU</code> phát hiện máy vẽ bằng phần mềm, còn <code>setMood</code> đổi ảnh ngày đêm nhẹ tênh không cần 3D.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bật giả lập <code>prefers-reduced-motion: reduce</code> trong DevTools Rendering rồi tải lại trang. Chấm đổi sang màu hổ phách và nút 3D tự khoá lại để tôn trọng người xem. Thử xong thì tắt giả lập.</p>
+
+<h3>Bước 4: Chỉ tải Three.js sau khi bấm, vẽ theo nhu cầu và dọn sạch</h3>
+<p>Giờ ta nối Three.js như chiếc đèn bàn có công tắc thật: chỉ bật khi cần soi chi tiết, tắt là không tốn điện. Ta dùng vẽ theo nhu cầu (demand rendering) để GPU chỉ vẽ lúc góc nhìn thay đổi.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-4.webp" width="1120" height="570" loading="lazy" alt="Nút Xem xoay 3D nổi màu xanh đậm và nhãn Chế độ Ảnh tĩnh hiện cạnh thanh trạng thái"></p>
+<p><strong>Bạn thử trước</strong> chừng 12 phút. Thêm nhãn sau vào <code>#device-row</code> ngay dưới <code>.device-bar</code>, rồi dán phần CSS và JavaScript vào cuối tệp.</p>
+<pre><code>&lt;span class="mode-chip" id="mode-chip"&gt;Chế độ: ___&lt;/span&gt;</code></pre>
+<p>Trong CSS, <code>white-space</code> giữ nhãn trên một dòng. Trong JavaScript, bạn gán <code>s.src</code> chỉ trong <code>loadThreeOnce</code>, kiểm thuộc tính ẩn tab trên <code>document</code>, nghe sự kiện đổi góc trên <code>controls</code> và sự kiện rời trang trên <code>window</code>.</p>
+<pre><code>.toggle-3d.is-ready {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.toggle-3d.is-ready:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.mode-chip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: ___;
+}</code></pre>
+<pre><code>const canvasSlot = document.getElementById('canvas-slot');
+const modeChip = document.getElementById('mode-chip');
+let threePromise = null;
+let activeScene = null;
+
+function loadThreeOnce() {
+  if (window.THREE) return Promise.resolve(window.THREE);
+  if (threePromise) return threePromise;
+  threePromise = new Promise((resolve, reject) =&gt; {
+    const s = document.createElement('script');
+    s.src = ___;
+    s.async = true;
+    s.onload = () =&gt; resolve(window.THREE);
+    s.onerror = () =&gt; { threePromise = null; reject(new Error('Load failed')); };
+    document.head.appendChild(s);
+  });
+  return threePromise;
+}
+
+function unmount3D() {
+  if (!activeScene) return;
+  activeScene.cleanup();
+  activeScene = null;
+  canvasSlot.hidden = true;
+  canvasSlot.textContent = '';
+  posterImg.hidden = false;
+  toggleBtn.setAttribute('aria-pressed', 'false');
+  toggleBtn.textContent = 'Xem xoay 3D';
+  modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+  deviceText.textContent = deviceCheck.reason;
+}
+
+async function mount3D() {
+  toggleBtn.disabled = true;
+  modeChip.textContent = 'Đang tải 3D';
+  deviceText.textContent = 'Kéo trong khung để xoay căn nhà.';
+  try {
+    const THREE = await loadThreeOnce();
+    const viewer = createHouseViewer(THREE, stage, canvasSlot, () =&gt; {
+      deviceText.textContent = 'Đang dùng mô hình hộp dự phòng (chạy npx serve để nạp tệp đầy đủ).';
+    });
+
+    let rafId = 0;
+    const requestRender = () =&gt; {
+      if (document.___ || rafId) return;
+      rafId = requestAnimationFrame(() =&gt; {
+        rafId = 0;
+        viewer.renderOnce();
+      });
+    };
+
+    const onVisibility = () =&gt; {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden) {
+        requestRender();
+      }
+    };
+
+    viewer.controls.addEventListener(___, requestRender);
+    window.addEventListener('resize', viewer.resize);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    activeScene = {
+      cleanup() {
+        if (rafId) cancelAnimationFrame(rafId);
+        viewer.controls.removeEventListener('change', requestRender);
+        window.removeEventListener('resize', viewer.resize);
+        document.removeEventListener('visibilitychange', onVisibility);
+        viewer.dispose();
+      }
+    };
+
+    posterImg.hidden = true;
+    canvasSlot.hidden = false;
+    toggleBtn.setAttribute('aria-pressed', 'true');
+    toggleBtn.textContent = 'Quay về ảnh tĩnh';
+    modeChip.textContent = 'Đang xoay 3D';
+    requestRender();
+  } catch {
+    modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+    deviceText.textContent = 'Không nạp được chế độ xoay, đang giữ ảnh tĩnh.';
+  } finally {
+    toggleBtn.disabled = false;
+  }
+}
+
+if (deviceCheck.ok) {
+  toggleBtn.classList.add('is-ready');
+} else {
+  toggleBtn.textContent = 'Giữ ảnh tĩnh';
+}
+
+toggleBtn.addEventListener('click', () =&gt; {
+  if (activeScene) unmount3D();
+  else mount3D();
+});
+
+window.addEventListener(___, unmount3D);</code></pre>
+<p><strong>Đúng rồi khi:</strong> nút 3D sáng nền xanh đậm, nhãn chế độ hiện cạnh thanh trạng thái, tab Network không tải Three.js trước khi bấm, bấm xong xoay mượt và bấm Quay về ảnh tĩnh là thẻ canvas biến mất sạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Sự kiện nào của OrbitControls chỉ bắn ra khi máy ảnh di chuyển, và sự kiện nào trên cửa sổ báo trang sắp bị rời hoặc ẩn hẳn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhãn chế độ mở đầu ghi đúng trạng thái ảnh đang hiện, còn thuộc tính CSS ngăn chữ xuống dòng. Đường dẫn script trỏ sang thư mục chứa thư viện Three.js cạnh thư mục bài; cờ trên <code>document</code> cho biết tab đang khuất; sự kiện của <code>OrbitControls</code> báo góc nhìn vừa đổi; sự kiện dọn dẹp nằm ở vòng đời rời trang.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Sáu chỗ trống là <code>Ảnh tĩnh</code>, <code>white-space: nowrap</code>, <code>'../three/three-hoc.js'</code>, <code>hidden</code>, <code>'change'</code> và <code>'pagehide'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>&lt;span class="mode-chip" id="mode-chip"&gt;Chế độ: Ảnh tĩnh&lt;/span&gt;</code></pre><pre><code>/* Step 4: Accent ready trigger and live viewing mode label */
+.toggle-3d.is-ready {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.toggle-3d.is-ready:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.mode-chip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}</code></pre><pre><code>/* Step 4: Load Three.js only after click, render on demand, and dispose on exit */
+const canvasSlot = document.getElementById('canvas-slot');
+const modeChip = document.getElementById('mode-chip');
+let threePromise = null;
+let activeScene = null;
+
+function loadThreeOnce() {
+  if (window.THREE) return Promise.resolve(window.THREE);
+  if (threePromise) return threePromise;
+  threePromise = new Promise((resolve, reject) =&gt; {
+    const s = document.createElement('script');
+    s.src = '../three/three-hoc.js';
+    s.async = true;
+    s.onload = () =&gt; resolve(window.THREE);
+    s.onerror = () =&gt; { threePromise = null; reject(new Error('Load failed')); };
+    document.head.appendChild(s);
+  });
+  return threePromise;
+}
+
+function unmount3D() {
+  if (!activeScene) return;
+  activeScene.cleanup();
+  activeScene = null;
+  canvasSlot.hidden = true;
+  canvasSlot.textContent = '';
+  posterImg.hidden = false;
+  toggleBtn.setAttribute('aria-pressed', 'false');
+  toggleBtn.textContent = 'Xem xoay 3D';
+  modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+  deviceText.textContent = deviceCheck.reason;
+}
+
+async function mount3D() {
+  toggleBtn.disabled = true;
+  modeChip.textContent = 'Đang tải 3D';
+  deviceText.textContent = 'Kéo trong khung để xoay căn nhà.';
+  try {
+    const THREE = await loadThreeOnce();
+    const viewer = createHouseViewer(THREE, stage, canvasSlot, () =&gt; {
+      deviceText.textContent = 'Đang dùng mô hình hộp dự phòng (chạy npx serve để nạp tệp đầy đủ).';
+    });
+
+    let rafId = 0;
+    const requestRender = () =&gt; {
+      if (document.hidden || rafId) return;
+      rafId = requestAnimationFrame(() =&gt; {
+        rafId = 0;
+        viewer.renderOnce();
+      });
+    };
+
+    const onVisibility = () =&gt; {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden) {
+        requestRender();
+      }
+    };
+
+    viewer.controls.addEventListener('change', requestRender);
+    window.addEventListener('resize', viewer.resize);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    activeScene = {
+      cleanup() {
+        if (rafId) cancelAnimationFrame(rafId);
+        viewer.controls.removeEventListener('change', requestRender);
+        window.removeEventListener('resize', viewer.resize);
+        document.removeEventListener('visibilitychange', onVisibility);
+        viewer.dispose();
+      }
+    };
+
+    posterImg.hidden = true;
+    canvasSlot.hidden = false;
+    toggleBtn.setAttribute('aria-pressed', 'true');
+    toggleBtn.textContent = 'Quay về ảnh tĩnh';
+    modeChip.textContent = 'Đang xoay 3D';
+    requestRender();
+  } catch {
+    modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+    deviceText.textContent = 'Không nạp được chế độ xoay, đang giữ ảnh tĩnh.';
+  } finally {
+    toggleBtn.disabled = false;
+  }
+}
+
+if (deviceCheck.ok) {
+  toggleBtn.classList.add('is-ready');
+} else {
+  toggleBtn.textContent = 'Giữ ảnh tĩnh';
+}
+
+toggleBtn.addEventListener('click', () =&gt; {
+  if (activeScene) unmount3D();
+  else mount3D();
+});
+
+window.addEventListener('pagehide', unmount3D);</code></pre><p>Khách không bấm xoay trả đúng 0 byte 3D, còn người xoay xong buông tay là GPU nghỉ hẳn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>requestRender</code> thành vòng lặp gọi <code>requestAnimationFrame</code> liên tục dù chuột đứng yên rồi mở tab Performance. Bạn sẽ thấy trình duyệt vẽ lại sáu mươi khung vô ích mỗi giây cho một căn nhà bất động. Xem xong nhớ trả về sự kiện <code>change</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that.html?lang=vi" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Mở trang mô phỏng 9.7: kéo thử và tự chấm</span><span class="lc-sub">Đổi tốc độ mạng, sức máy và tỉ lệ khách xoay để xem số đo đổi ngay</span></span>
+  </a>
+</div>
+<p>Giờ so ba câu đoán: Three.js cộng <code>nha.glb</code> nặng 979,8 KB gốc, gấp 37,1 lần ảnh WebP 26,4 KB (235,0 KB nén); trên mạng 4 Mbps ảnh tải xong khoảng 54 ms còn 3D nén mất 481 ms; và tự tải 3D khi 15 % khách xoay sẽ lãng phí khoảng 195 MB mỗi nghìn lượt.</p>
+<table>
+  <thead>
+    <tr><th>Phương án</th><th>Cỡ tải lúc mở</th><th>Pin và máy yếu</th><th>Chất lượng và công sức</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Một ảnh dựng sẵn</td><td>26,4 KB</td><td>Gần 0, mượt mọi máy</td><td>Ánh sáng Blender đẹp nhất; ít công nhất.</td></tr>
+    <tr><td>Ảnh nhiều lớp (Bài 9.5)</td><td>46,5 KB</td><td>Nhẹ, chỉ dịch vài px</td><td>Giữ chất lượng Blender; công vừa.</td></tr>
+    <tr><td>Ảnh trước, 3D khi bấm</td><td>26,4 KB (+235 KB khi bấm)</td><td>0 khung lúc yên, chặn máy yếu</td><td>Dùng ngay, xoay thật khi cần; công khá.</td></tr>
+    <tr><td>Tải 3D ngay khi mở</td><td>235 KB nén (979,8 KB gốc)</td><td>Nặng lúc mở, dễ giật</td><td>Khó mịn bằng ảnh sẵn; tốn công nhất.</td></tr>
+  </tbody>
+</table>
+<p>Theo kinh nghiệm của mình, phần lớn trường hợp ảnh dựng sẵn hoặc ba lớp ảnh là đủ. Chỉ dùng 3D thật khi việc xoay tự do giúp trực tiếp cho quyết định của người dùng.</p>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Một ảnh dựng sẵn ban ngày (canh-sang): 26,4 KB, tải xong trong khoảng 54 ms trên mạng 4 Mbps.
+Một ảnh dựng sẵn ban đêm (canh-toi): 21,0 KB, hai ảnh ngày và đêm cộng lại 47,4 KB.
+Ba lớp ảnh ghép thị sai ban ngày: 46,5 KB, khoảng 95 ms trên mạng 4 Mbps.
+Ba chiều thật (three-hoc cộng nha): 979,8 KB nguyên gốc, còn 235,0 KB khi nén gzip (481 ms trên mạng 4 Mbps).
+So với một ảnh ban ngày: bản ba chiều nặng gấp 37,1 lần khi chưa nén và gấp 9,0 lần sau nén gzip.
+Tương phản chữ nút chính trên nền xanh đậm (#ffffff trên #185e4c): 7,65 lần, đạt chuẩn AA.
+Tương phản chữ thanh trạng thái trên nền trắng (#505953 trên #ffffff): 7,25 lần, đạt chuẩn AA.</div></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử trên máy mạnh rồi tưởng ai cũng mượt.</strong> Điện thoại cũ hay máy chạy SwiftShader rớt khung rất mạnh. Hãy luôn đo ở mạng chậm, CPU chậm bốn lần theo <a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">bài 14.4 khoá Nền tảng web</a> và kiểm tra hàm chặn đồ hoạ phần mềm trước khi phát hành.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: tải lười xong vẫn để vòng lặp 60 khung chạy mãi.</strong> Nếu giữ <code>requestAnimationFrame</code> chạy không nghỉ thì máy vẫn nóng và hao pin khi người đọc đứng yên. Chỉ vẽ theo sự kiện <code>change</code>, dừng khi ẩn tab và gọi <code>dispose()</code> lúc đóng.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Dành năm phút mở <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/xau.html" target="_blank" rel="noopener">phiên bản xấu xau.html</a> để tìm đủ bảy lỗi thường gặp khi đặt 3D lên trang giới thiệu.</p>
+<details><summary>Mở sau khi tự tìm: bảy lỗi trong bản xấu</summary>
+<ol>
+  <li>Khung cố định chiều cao 230 px với <code>object-fit: cover</code> xén cụt ống khói và đáy cỏ.</li>
+  <li>Màn chắn tải 3D 1 MB che giữa căn nhà khiến trang không dùng được ngay.</li>
+  <li>Nút Xem 3D chỉ cao 24 px, thấp hơn nhiều so với vùng bấm 44 px.</li>
+  <li>Thẻ góc trên bên trái bo 20 px bằng vỏ ngoài dù lùi 12 px làm khe góc chéo phình ra.</li>
+  <li>Dòng trạng thái màu xám quá nhạt trên nền trắng nên tương phản rất kém.</li>
+  <li>Bốn nút in hoa đầy thuật ngữ như WEBGL 60FPS chen chúc che chân nhà.</li>
+  <li>Vòng lặp 60 khung chạy mãi bỏ qua giảm chuyển động, đốt pin và không chặn máy yếu.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục 3 của <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 9.7</a>, dán mã của bạn để chấm bảy tiêu chí và chồng hình với mẫu. Sau cùng, đối chiếu với <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/loi-giai.html" target="_blank" rel="noopener">lời giải loi-giai.html</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, tự tay làm không nhờ AI)</strong></p>
+<p>Đổi bản vừa dựng thành trang sản phẩm hư cấu theo gu riêng với ít nhất ba quyết định khác mẫu mà vẫn qua máy chấm. Giữ các lớp máy chấm đọc (<code>.hero</code>, <code>.copy</code>, <code>.visual</code>, <code>.stage</code>, <code>.poster-img</code>, <code>.stage-bar</code>, <code>.toggle-3d</code>, <code>.buy</code>, <code>.device-bar</code>, <code>.device-text</code>, <code>[data-mood="toi"]</code>) cùng tỉ lệ 4 chia 3 và <code>object-fit: contain</code>. Bạn tự do chọn bo <code>.stage</code> trong 12–28 px, khoảng lùi <code>.stage-bar</code> trong 8–20 px với bo <code>.toggle-3d</code> lệch tối đa 4 px quanh hiệu hai số (ví dụ 16 và 10 thì nút 6 px), nút cao tối thiểu 44 px, đổi màu nhấn và chữ miễn tương phản <code>.device-bar</code> từ 4,5 trở lên.</p>
+<p><strong>Đạt khi:</strong> qua 7 trên 7 tiêu chí với ba thay đổi riêng, gọn ở sáng tối cỡ 390 và 1280 px, Network chưa tải Three.js trước khi bấm, và viết đủ ba dòng nhật ký thiết kế.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Chọn gì: ba quyết định bạn đã đổi.</li>
+  <li>Vì sao: lý do theo mắt và số đo.</li>
+  <li>Bỏ gì: một ý đã thử rồi bỏ.</li>
+</ol>
+<p>Ví dụ: <em>1. Mình đổi màu nhấn sang nâu gạch, bo vỏ 16 px với nút 6 px và viết lại câu chuyện xưởng mộc. 2. Theo mắt mình nâu gạch hợp mái ngói, tương phản chữ trắng vẫn hơn 6 lần. 3. Mình bỏ ý cho nhà tự xoay lúc mở vì máy yếu bị rớt khung.</em></p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Trang sản phẩm nên gắn Three.js thật hay dùng ảnh dựng sẵn là đủ?"</p>
+<p><strong>Trả lời 30 giây:</strong> "Mình dùng ảnh dựng sẵn làm mặc định và chỉ tải Three.js sau cú bấm khi việc xoay thật sự giúp khách quyết định. Khi đo cùng căn nhà, ảnh WebP chỉ 26,4 KB, còn Three.js cộng mô hình tới 235 KB nén và gần 1 MB gốc, dễ giật trên máy yếu. Đánh đổi là thêm một lần bấm, nhưng phần lớn khách thấy trang tức thì và không hao pin."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I default to a pre-rendered image and load Three.js on click only when orbiting helps users decide. On my house benchmark, WebP is 26.4 KB while Three.js plus the model is 235 KB gzipped and almost 1 MB raw. The trade-off is one click, but most visitors get an instant page with zero idle GPU drain."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">pre-rendered image</span><span class="v">ảnh dựng sẵn xuất ánh sáng từ phần mềm 3D thành tệp ảnh nhẹ.</span></div>
+  <div class="kv"><span class="k">facade pattern</span><span class="v">mẫu mặt tiền hiện ảnh nhẹ trước, chỉ tải phần nặng khi người dùng bấm.</span></div>
+  <div class="kv"><span class="k">demand rendering</span><span class="v">vẽ theo nhu cầu chỉ vẽ khung mới khi góc nhìn đổi.</span></div>
+  <div class="kv"><span class="k">software renderer</span><span class="v">bộ vẽ phần mềm chạy WebGL bằng CPU nên rất dễ giật khung.</span></div>
+  <div class="kv"><span class="k">resource disposal</span><span class="v">giải phóng bộ nhớ đồ hoạ của hình khối, vật liệu và trình vẽ khi đóng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Phần lớn trường hợp chỉ cần ảnh dựng sẵn hoặc ba lớp ảnh là đủ đẹp, nhẹ hơn 3D thật hàng chục lần.</li>
+  <li>Luôn đo ở mạng chậm, CPU chậm và kiểm tra máy không có GPU trước khi bật WebGL.</li>
+  <li>Khi thật sự cần 3D, giữ ảnh làm mặt tiền, chỉ tải sau cú bấm, vẽ theo nhu cầu và gọi <code>dispose()</code> lúc đóng.</li>
+</ul>
+
+<a class="link-card" href="https://threejs.org/manual/#en/rendering-on-demand" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Three.js Manual: Rendering on Demand (threejs.org)</span><span class="lc-sub">Tài liệu chính thức cách vẽ theo sự kiện change để tiết kiệm pin</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/fetchPriority" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">MDN: HTMLImageElement.fetchPriority (developer.mozilla.org)</span><span class="lc-sub">Ưu tiên tải sớm ảnh mặt tiền chính trên màn hình đầu</span></span>
+</a>

@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.3 — Mô phỏng nhóm, khớp và tâm xoay</title>
+<meta name="tieu-de-en" content="6.3 — Groups, joints and pivots lab">
+<meta name="tieu-de-vi" content="6.3 — Mô phỏng nhóm, khớp và tâm xoay">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  /* Theme-aware colors for the interactive Kibi prototype rig */
+  :root {
+    --stage-bg: #efeee7;
+    --shell: #3e7365;
+    --shell-light: #528c7d;
+    --metal: #5d706a;
+    --joint: #2d443d;
+    --pin: #eef2ef;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal: #eb9834;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+    --guide: #0f6e56;
+    --err: #a33b1f;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --stage-bg: #13191b;
+      --shell: #4f8f7e;
+      --shell-light: #64a896;
+      --metal: #728780;
+      --joint: #273b35;
+      --pin: #e8f0ec;
+      --visor: #0e1614;
+      --visor-hi: #233832;
+      --eye: #86f7d1;
+      --mouth: #62dbb4;
+      --catchlight: #ffffff;
+      --signal: #f4ad52;
+      --panel: #1a2c27;
+      --ground-shadow: rgba(0, 0, 0, 0.45);
+      --guide: #6fd0ae;
+      --err: #f2a08a;
+    }
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell { fill: var(--shell); }
+  .shell-light { fill: var(--shell-light); }
+  .metal { fill: var(--metal); }
+  .joint { fill: var(--joint); }
+  .pin { fill: var(--pin); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal { fill: var(--signal); }
+  .panel { fill: var(--panel); }
+
+  .play-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(260px, 360px) 1fr;
+    align-items: start;
+  }
+
+  .svg-stage {
+    background: var(--stage-bg);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s4);
+    display: grid;
+    place-items: center;
+  }
+
+  .svg-stage svg {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ctrl-grid {
+    display: grid;
+    gap: var(--s3) var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    margin-bottom: var(--s4);
+  }
+
+  .ctrl-grid label {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    align-items: baseline;
+  }
+
+  .ctrl-head .so {
+    color: var(--chu);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    margin-bottom: var(--s2);
+  }
+
+  .code-bar span {
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .diff-list {
+    margin: var(--s3) 0 0;
+    padding-left: 1.2em;
+    font-size: var(--c1);
+  }
+
+  .diff-list li {
+    margin-bottom: 4px;
+  }
+
+  .guide-line {
+    stroke: var(--guide);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    fill: none;
+  }
+
+  .guide-ring {
+    stroke: var(--guide);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .guide-err {
+    stroke: var(--err);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+    fill: none;
+  }
+
+  .guide-dot {
+    fill: var(--err);
+  }
+
+  /* Section 2: Ugly version bug hunt */
+  [data-xau] .bad-card {
+    display: grid;
+    grid-template-columns: minmax(240px, 300px) 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 24px;
+    background: #ffffff;
+    color: #1b2420;
+    border: 1px solid #dfddd4;
+    border-radius: 20px;
+    margin-bottom: var(--s4);
+  }
+
+  [data-xau] .bad-stage {
+    background: #efeee7;
+    border-radius: 12px;
+    padding: 14px;
+    display: grid;
+    place-items: center;
+  }
+
+  [data-xau] .bad-stage svg {
+    display: block;
+    width: 100%;
+    max-width: 276px;
+    height: auto;
+  }
+
+  [data-xau] .bad-info {
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  [data-xau] .bad-info h3 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    line-height: 1.1;
+    color: #1b2420;
+  }
+
+  [data-xau] .bad-info p {
+    margin: 0 0 6px;
+    color: #8b948f;
+    font-size: 13.5px;
+    line-height: 1.3;
+  }
+
+  [data-xau] [data-loi] {
+    cursor: pointer;
+  }
+
+  [data-xau] [data-loi]:focus-visible {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+
+  [data-xau] .loi-goi-y {
+    filter: drop-shadow(0 0 4px var(--vang));
+  }
+
+  [data-xau] .loi-da-tim {
+    filter: drop-shadow(0 0 4px var(--nhan));
+  }
+
+  [data-xau] .bad-info.loi-goi-y {
+    outline: 3px dashed var(--vang);
+    outline-offset: 2px;
+  }
+
+  [data-xau] .bad-info.loi-da-tim {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+
+  #bad-torso {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(-14deg);
+  }
+
+  #bad-shoulder {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(-64deg);
+  }
+
+  #bad-elbow {
+    transform-box: view-box;
+    transform-origin: 186px 224px;
+    transform: rotate(-42deg);
+  }
+
+  #bad-hand {
+    transform-box: view-box;
+    transform-origin: 186px 286px;
+    transform: rotate(-44deg);
+  }
+
+  .bug-found-list {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .bug-item {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    font-size: var(--c1);
+  }
+
+  /* Section 3: Grader and overlay */
+  textarea.code-in {
+    width: 100%;
+    min-height: 220px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--ma);
+    color: var(--chu);
+    font: 400 13.5px/1.5 var(--mono);
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+
+  .grade-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s5);
+  }
+
+  .grade-row {
+    display: grid;
+    gap: 2px;
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .grade-row.fail {
+    background: var(--canh-nen);
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    height: 430px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  .sr-frame {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 840px;
+    height: 440px;
+    border: 0;
+    visibility: hidden;
+  }
+
+  @media (max-width: 760px) {
+    .play-grid,
+    [data-xau] .bad-card {
+      grid-template-columns: 1fr;
+    }
+
+    .overlay-wrap {
+      height: 540px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-6-3-nhom-khop-xoay">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>6.3 — Groups, joints and pivots</span>
+    <span data-vi>6.3 — Nhóm, khớp và tâm xoay</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag each joint angle or shift the shoulder pivot to see how parent groups carry children and why a wrong pivot detaches the arm.</span>
+    <span data-vi>Kéo từng góc khớp hoặc dời tâm xoay vai để thấy nhóm cha kéo con đi theo, và vì sao sai tâm xoay làm tay rời khỏi vai.</span>
+  </p>
+
+  <!-- SECTION 1: PLAYGROUND -->
+  <section class="san" aria-labelledby="h-play">
+    <h2 id="h-play">
+      <span data-en>1. Pull the joints and shift the pivot</span>
+      <span data-vi>1. Kéo thử từng khớp và dời tâm xoay</span>
+    </h2>
+
+    <div class="btn-row">
+      <button id="btn-nest" type="button" aria-pressed="true"></button>
+      <button id="btn-guides" type="button" aria-pressed="true"></button>
+      <button id="btn-center-bug" type="button">
+        <span data-en>Test arm-center pivot bug</span>
+        <span data-vi>Thử lỗi tâm ở giữa tay</span>
+      </button>
+      <button id="btn-reset" type="button">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="play-grid">
+      <div>
+        <div class="svg-stage">
+          <svg id="play-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Interactive articulated Kibi prototype">
+            <ellipse id="p-shadow" cx="136" cy="296" rx="68" ry="8" class="ground-shadow"/>
+            <g id="p-legs">
+              <rect x="108" y="250" width="20" height="36" rx="10" class="metal"/>
+              <rect x="144" y="250" width="20" height="36" rx="10" class="metal"/>
+              <rect x="100" y="274" width="32" height="16" rx="8" class="metal"/>
+              <rect x="140" y="274" width="32" height="16" rx="8" class="metal"/>
+            </g>
+            <g id="p-torso">
+              <rect x="92" y="156" width="88" height="92" rx="22" class="shell"/>
+              <g id="p-chest">
+                <rect x="110" y="182" width="52" height="28" rx="8" class="panel"/>
+                <circle cx="125" cy="196" r="5" class="eye"/>
+                <rect x="137" y="193" width="17" height="6" rx="3" class="signal"/>
+              </g>
+              <rect x="124" y="142" width="24" height="18" rx="6" class="metal"/>
+              <g id="p-head">
+                <rect x="133" y="48" width="6" height="16" rx="3" class="metal"/>
+                <circle cx="136" cy="42" r="7" class="signal"/>
+                <rect x="80" y="62" width="112" height="84" rx="24" class="shell"/>
+                <rect x="94" y="76" width="84" height="56" rx="10" class="visor"/>
+                <rect x="102" y="82" width="24" height="4" rx="2" class="visor-hi"/>
+                <circle cx="136" cy="116" r="8" class="mouth"/>
+                <circle cx="136" cy="110" r="10" class="visor"/>
+                <circle cx="116" cy="102" r="9" class="eye"/>
+                <circle cx="113" cy="99" r="2.8" class="catchlight"/>
+                <circle cx="156" cy="102" r="9" class="eye"/>
+                <circle cx="153" cy="99" r="2.8" class="catchlight"/>
+              </g>
+              <g id="p-arm-left">
+                <rect x="77" y="167" width="18" height="66" rx="9" class="shell"/>
+                <circle cx="86" cy="236" r="9" class="metal"/>
+                <circle cx="86" cy="176" r="10" class="joint"/>
+                <circle cx="86" cy="176" r="4" class="pin"/>
+              </g>
+              <g id="p-shoulder">
+                <rect x="177" y="167" width="18" height="66" rx="9" class="shell"/>
+                <circle cx="186" cy="176" r="10" class="joint"/>
+                <circle cx="186" cy="176" r="4" class="pin"/>
+                <g id="p-elbow">
+                  <rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/>
+                  <circle cx="186" cy="224" r="9" class="joint"/>
+                  <circle cx="186" cy="224" r="3.5" class="pin"/>
+                  <g id="p-hand">
+                    <rect x="175" y="258" width="22" height="28" rx="10" class="signal"/>
+                    <rect x="193" y="264" width="10" height="16" rx="5" class="signal"/>
+                    <circle cx="186" cy="266" r="7" class="joint"/>
+                    <circle cx="186" cy="266" r="2.8" class="pin"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g id="p-waist-pin">
+              <circle cx="136" cy="248" r="9" class="joint"/>
+              <circle cx="136" cy="248" r="3.5" class="pin"/>
+            </g>
+            <g id="p-guides" aria-hidden="true"></g>
+          </svg>
+        </div>
+
+        <div id="gap-status" class="ket" style="margin-top:12px"></div>
+      </div>
+
+      <div>
+        <div class="ctrl-grid">
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Torso lean (#torso)</span><span data-vi>Nghiêng thân (#torso)</span></span>
+              <span id="v-torso" class="so"></span>
+            </span>
+            <input id="sl-torso" type="range" min="-20" max="20" step="1" value="-7">
+          </label>
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Shoulder lift (#shoulder)</span><span data-vi>Nâng vai (#shoulder)</span></span>
+              <span id="v-shoulder" class="so"></span>
+            </span>
+            <input id="sl-shoulder" type="range" min="-110" max="30" step="1" value="-64">
+          </label>
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Elbow bend (#elbow)</span><span data-vi>Gập khuỷu (#elbow)</span></span>
+              <span id="v-elbow" class="so"></span>
+            </span>
+            <input id="sl-elbow" type="range" min="-120" max="20" step="1" value="-76">
+          </label>
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Wrist tilt (#hand)</span><span data-vi>Nghiêng cổ tay (#hand)</span></span>
+              <span id="v-hand" class="so"></span>
+            </span>
+            <input id="sl-hand" type="range" min="-50" max="50" step="1" value="-22">
+          </label>
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Shoulder pivot X offset</span><span data-vi>Lệch tâm vai theo X</span></span>
+              <span id="v-ox" class="so"></span>
+            </span>
+            <input id="sl-ox" type="range" min="-40" max="40" step="1" value="0">
+          </label>
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Shoulder pivot Y offset</span><span data-vi>Lệch tâm vai theo Y</span></span>
+              <span id="v-oy" class="so"></span>
+            </span>
+            <input id="sl-oy" type="range" min="-40" max="40" step="1" value="0">
+          </label>
+        </div>
+
+        <div class="code-bar">
+          <span>
+            <span data-en>Live CSS generated by your sliders</span>
+            <span data-vi>Các dòng CSS đang thay đổi theo thanh kéo</span>
+          </span>
+          <button id="btn-copy" type="button">
+            <span data-en>Copy CSS</span>
+            <span data-vi>Chép CSS</span>
+          </button>
+        </div>
+        <pre><code id="live-css"></code></pre>
+
+        <div id="diff-box" class="ket"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SPOT THE 7 BUGS -->
+  <section class="san" aria-labelledby="h-bugs">
+    <h2 id="h-bugs">
+      <span data-en>2. Find the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi ở phiên bản xấu</span>
+    </h2>
+    <p>
+      <span data-en>Click (or press Tab and Enter) on any part of the figure or card below that looks detached, misaligned or cramped.</span>
+      <span data-vi>Bấm (hoặc dùng Tab rồi Enter) vào bất kỳ bộ phận nào trên hình hoặc khối chữ bên dưới mà bạn thấy bị rời, lệch hoặc chật chội.</span>
+    </p>
+
+    <div class="btn-row">
+      <button id="btn-hint" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="btn-reset-bugs" type="button">
+        <span data-en>Start over</span>
+        <span data-vi>Làm lại</span>
+      </button>
+      <span id="bug-score" class="so" style="align-self:center;margin-left:auto"></span>
+    </div>
+
+    <div data-xau>
+      <div class="bad-card">
+        <div class="bad-stage">
+          <svg viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Broken robot rig with 7 mistakes">
+            <g id="bad-legs">
+              <rect x="108" y="250" width="20" height="36" rx="10" class="metal"/>
+              <rect x="144" y="250" width="20" height="36" rx="10" class="metal"/>
+              <rect x="100" y="274" width="32" height="16" rx="8" class="metal"/>
+              <rect x="140" y="274" width="32" height="16" rx="8" class="metal"/>
+            </g>
+
+            <g id="bad-torso" data-loi="5" tabindex="0" role="button">
+              <ellipse id="bad-shadow" data-loi="6" tabindex="0" role="button" cx="136" cy="296" rx="68" ry="8" class="ground-shadow"/>
+              <rect x="92" y="156" width="88" height="92" rx="22" class="shell"/>
+              <rect x="110" y="182" width="52" height="28" rx="8" class="panel"/>
+              <circle cx="125" cy="196" r="5" class="eye"/>
+              <rect x="137" y="193" width="17" height="6" rx="3" class="signal"/>
+              <rect x="124" y="142" width="24" height="18" rx="6" class="metal"/>
+              <rect x="77" y="167" width="18" height="66" rx="9" class="shell"/>
+              <circle cx="86" cy="236" r="9" class="metal"/>
+              <circle cx="86" cy="176" r="10" class="joint"/>
+              <circle cx="86" cy="176" r="4" class="pin"/>
+            </g>
+
+            <g id="bad-head" data-loi="4" tabindex="0" role="button">
+              <rect x="133" y="48" width="6" height="16" rx="3" class="metal"/>
+              <circle cx="136" cy="42" r="7" class="signal"/>
+              <rect x="80" y="62" width="112" height="84" rx="24" class="shell"/>
+              <rect x="94" y="76" width="84" height="56" rx="10" class="visor"/>
+              <rect x="102" y="82" width="24" height="4" rx="2" class="visor-hi"/>
+              <circle cx="136" cy="116" r="8" class="mouth"/>
+              <circle cx="136" cy="110" r="10" class="visor"/>
+              <circle cx="116" cy="102" r="9" class="eye"/>
+              <circle cx="113" cy="99" r="2.8" class="catchlight"/>
+              <circle cx="156" cy="102" r="9" class="eye"/>
+              <circle cx="153" cy="99" r="2.8" class="catchlight"/>
+            </g>
+
+            <g id="bad-shoulder" data-loi="1" tabindex="0" role="button">
+              <rect x="177" y="167" width="18" height="66" rx="9" class="shell"/>
+              <circle cx="186" cy="176" r="10" class="joint"/>
+              <circle cx="186" cy="176" r="4" class="pin"/>
+            </g>
+
+            <g id="bad-elbow" data-loi="2" tabindex="0" role="button">
+              <rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/>
+              <circle cx="186" cy="224" r="9" class="joint"/>
+              <circle cx="186" cy="224" r="3.5" class="pin"/>
+            </g>
+
+            <g id="bad-hand" data-loi="3" tabindex="0" role="button">
+              <rect x="175" y="258" width="22" height="28" rx="10" class="signal"/>
+              <rect x="193" y="264" width="10" height="16" rx="5" class="signal"/>
+              <circle cx="186" cy="266" r="7" class="joint"/>
+              <circle cx="186" cy="266" r="2.8" class="pin"/>
+            </g>
+
+            <g id="bad-waist-pin">
+              <circle cx="136" cy="248" r="9" class="joint"/>
+              <circle cx="136" cy="248" r="3.5" class="pin"/>
+            </g>
+          </svg>
+        </div>
+
+        <section class="bad-info" data-loi="7" tabindex="0" role="button">
+          <h3>Kibi bản khung</h3>
+          <p>Bản mẫu ghép từ các khối hình cơ bản để thử dáng vẫy tay trước khi vẽ hoàn chỉnh.</p>
+          <p>Mỗi đoạn tay gắn chặt vào chốt tròn của nó, nên khi thân hơi nghiêng, cả cánh tay vẫn đi theo liền mạch.</p>
+        </section>
+      </div>
+    </div>
+
+    <div id="bug-feedback" class="ket luu-y" hidden></div>
+    <div id="bug-found-list" class="bug-found-list"></div>
+  </section>
+
+  <!-- SECTION 3: SELF-GRADER & OVERLAY -->
+  <section class="san" aria-labelledby="h-grade">
+    <h2 id="h-grade">
+      <span data-en>3. Grade your code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng lên mẫu</span>
+    </h2>
+    <p>
+      <span data-en>Paste your complete HTML file (with CSS and SVG) below. The grader measures your real SVG group tree, joint pin gaps, rotation angles, dark mode and text contrast inside a sandboxed iframe.</span>
+      <span data-vi>Dán toàn bộ tệp HTML (gồm cả CSS và SVG) của bạn vào ô dưới. Máy chấm đo trực tiếp cây nhóm SVG, độ hở từng chốt khớp, góc xoay, nền tối và độ tương phản chữ trong khung cô lập.</span>
+    </p>
+
+    <label for="user-code" class="phu" style="display:block;margin-bottom:6px;font-size:14px">
+      <span data-en>Your HTML + CSS code</span>
+      <span data-vi>Mã HTML + CSS của bạn</span>
+    </label>
+    <textarea id="user-code" class="code-in" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+    <div class="btn-row">
+      <button id="btn-grade" type="button" class="chinh">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-paste-good" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div id="grade-summary" class="ket" hidden></div>
+    <div id="grade-list" class="grade-list"></div>
+
+    <h3>
+      <span data-en>Overlay comparison</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="min-width:240px">
+        <span class="ctrl-head">
+          <span><span data-en>Your layer opacity</span><span data-vi>Độ rõ lớp của bạn</span></span>
+          <span id="v-opacity" class="so"></span>
+        </span>
+        <input id="sl-opacity" type="range" min="0" max="100" step="1" value="65">
+      </label>
+    </div>
+
+    <div class="overlay-wrap">
+      <iframe id="ov-model" title="Model reference" sandbox="allow-same-origin" src="ttg-6-3-nhom-khop-xoay/mau.html"></iframe>
+      <iframe id="ov-user" title="Your submission" sandbox="allow-same-origin" style="opacity:0.65"></iframe>
+    </div>
+    <iframe id="grade-frame" class="sr-frame" title="Grader sandbox" sandbox="allow-same-origin"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-6-3-nhom-khop-xoay';
+  const MODEL = { torso: -7, shoulder: -64, elbow: -76, hand: -22, ox: 0, oy: 0, nested: true };
+  const PINS = { waist: [136, 248], shoulder: [186, 176], elbow: [186, 224], wrist: [186, 266] };
+
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => (n > 0 ? '+' + n : String(n));
+
+  /* ---------- 1. PLAYGROUND ---------- */
+  const state = { ...MODEL, guides: true };
+  const elTorso = UX.$('#p-torso');
+  const elShoulder = UX.$('#p-shoulder');
+  const elElbow = UX.$('#p-elbow');
+  const elHand = UX.$('#p-hand');
+  const elSvg = UX.$('#play-svg');
+  const elWaistPin = UX.$('#p-waist-pin');
+  const elGuides = UX.$('#p-guides');
+
+  const slTorso = UX.$('#sl-torso');
+  const slShoulder = UX.$('#sl-shoulder');
+  const slElbow = UX.$('#sl-elbow');
+  const slHand = UX.$('#sl-hand');
+  const slOx = UX.$('#sl-ox');
+  const slOy = UX.$('#sl-oy');
+
+  const rotPt = ([x, y], [px, py], deg) => {
+    const r = (deg * Math.PI) / 180;
+    const c = Math.cos(r), s = Math.sin(r);
+    const dx = x - px, dy = y - py;
+    return [px + dx * c - dy * s, py + dx * s + dy * c];
+  };
+
+  const setNesting = (nested) => {
+    if (nested) {
+      elTorso.appendChild(elShoulder);
+      elShoulder.appendChild(elElbow);
+      elElbow.appendChild(elHand);
+    } else {
+      elSvg.insertBefore(elShoulder, elWaistPin);
+      elSvg.insertBefore(elElbow, elWaistPin);
+      elSvg.insertBefore(elHand, elWaistPin);
+    }
+  };
+
+  const applyRig = () => {
+    setNesting(state.nested);
+    const shOx = PINS.shoulder[0] + state.ox;
+    const shOy = PINS.shoulder[1] + state.oy;
+
+    elTorso.style.transformBox = 'view-box';
+    elTorso.style.transformOrigin = `${PINS.waist[0]}px ${PINS.waist[1]}px`;
+    elTorso.style.transform = `rotate(${state.torso}deg)`;
+
+    elShoulder.style.transformBox = 'view-box';
+    elShoulder.style.transformOrigin = `${shOx}px ${shOy}px`;
+    elShoulder.style.transform = `rotate(${state.shoulder}deg)`;
+
+    elElbow.style.transformBox = 'view-box';
+    elElbow.style.transformOrigin = `${PINS.elbow[0]}px ${PINS.elbow[1]}px`;
+    elElbow.style.transform = `rotate(${state.elbow}deg)`;
+
+    elHand.style.transformBox = 'view-box';
+    elHand.style.transformOrigin = `${PINS.wrist[0]}px ${PINS.wrist[1]}px`;
+    elHand.style.transform = `rotate(${state.hand}deg)`;
+
+    UX.$('#v-torso').textContent = `${state.torso}°`;
+    UX.$('#v-shoulder').textContent = `${state.shoulder}°`;
+    UX.$('#v-elbow').textContent = `${state.elbow}°`;
+    UX.$('#v-hand').textContent = `${state.hand}°`;
+    UX.$('#v-ox').textContent = `${fmtInt(state.ox)} px`;
+    UX.$('#v-oy').textContent = `${fmtInt(state.oy)} px`;
+
+    UX.$('#btn-nest').setAttribute('aria-pressed', String(state.nested));
+    UX.$('#btn-nest').textContent = state.nested
+      ? UX.t('Hierarchy: nested tree', 'Cấu trúc: cây lồng nhau')
+      : UX.t('Hierarchy: flat siblings', 'Cấu trúc: nhóm rời nhau');
+
+    UX.$('#btn-guides').setAttribute('aria-pressed', String(state.guides));
+    UX.$('#btn-guides').textContent = state.guides
+      ? UX.t('Pivot guides: on', 'Lưới tâm xoay: bật')
+      : UX.t('Pivot guides: off', 'Lưới tâm xoay: tắt');
+
+    // Compute exact shoulder socket vs rotated shoulder pin gap
+    const socketWorld = rotPt(PINS.shoulder, PINS.waist, state.torso);
+    const shLocal = rotPt(PINS.shoulder, [shOx, shOy], state.shoulder);
+    const pinWorld = state.nested ? rotPt(shLocal, PINS.waist, state.torso) : shLocal;
+    const shGap = Math.hypot(pinWorld[0] - socketWorld[0], pinWorld[1] - socketWorld[1]);
+
+    // Guides overlay
+    if (state.guides) {
+      const elbInSh = rotPt(PINS.elbow, [shOx, shOy], state.shoulder);
+      const elbWorld = state.nested ? rotPt(elbInSh, PINS.waist, state.torso) : PINS.elbow;
+      const wriInElb = rotPt(PINS.wrist, PINS.elbow, state.elbow);
+      const wriInSh = rotPt(wriInElb, [shOx, shOy], state.shoulder);
+      const wriWorld = state.nested ? rotPt(wriInSh, PINS.waist, state.torso) : PINS.wrist;
+      const pivWorld = state.nested ? rotPt([shOx, shOy], PINS.waist, state.torso) : [shOx, shOy];
+
+      const cross = (p) =>
+        `<line class="guide-line" x1="${p[0]-10}" y1="${p[1]}" x2="${p[0]+10}" y2="${p[1]}"/>` +
+        `<line class="guide-line" x1="${p[0]}" y1="${p[1]-10}" x2="${p[0]}" y2="${p[1]+10}"/>` +
+        `<circle class="guide-ring" cx="${p[0]}" cy="${p[1]}" r="13"/>`;
+
+      let html = cross(PINS.waist) + cross(socketWorld) + cross(elbWorld) + cross(wriWorld);
+      if (shGap > 0.5) {
+        html +=
+          `<line class="guide-err" x1="${socketWorld[0]}" y1="${socketWorld[1]}" x2="${pinWorld[0]}" y2="${pinWorld[1]}"/>` +
+          `<circle class="guide-dot" cx="${pivWorld[0]}" cy="${pivWorld[1]}" r="4.5"/>`;
+      }
+      elGuides.innerHTML = html;
+    } else {
+      elGuides.innerHTML = '';
+    }
+
+    // Gap status box
+    const gapBox = UX.$('#gap-status');
+    gapBox.classList.toggle('hong', shGap > 0.5 || !state.nested);
+    if (!state.nested) {
+      gapBox.textContent = UX.t(
+        `Flat groups: rotating the shoulder leaves the forearm behind, and shoulder pin gap is ${fmt(shGap)} units.`,
+        `Nhóm đang rời nhau: xoay vai thì cẳng tay bị bỏ lại, còn chốt vai đang hở ${fmt(shGap)} đơn vị.`
+      );
+    } else if (shGap > 0.5) {
+      gapBox.textContent = UX.t(
+        `Arm detached from shoulder socket by ${fmt(shGap)} units because the shoulder pivot sits at (${shOx}, ${shOy}) instead of (186, 176).`,
+        `Tay đã rời khỏi hốc vai ${fmt(shGap)} đơn vị vì tâm xoay vai đang ở (${shOx}; ${shOy}) thay vì (186; 176).`
+      );
+    } else {
+      gapBox.textContent = UX.t(
+        `Shoulder socket gap: ${fmt(0)} units. Every joint pin stays locked while all four segments move together.`,
+        `Độ hở hốc vai: ${fmt(0)} đơn vị. Cả bốn chốt khớp đều ăn khít khi toàn bộ cánh tay cử động.`
+      );
+    }
+
+    // Live CSS code
+    const cssText =
+`#torso {
+  transform-box: view-box;
+  transform-origin: 136px 248px;
+  transform: rotate(${state.torso}deg);
+}
+
+#shoulder {
+  transform-box: view-box;
+  transform-origin: ${shOx}px ${shOy}px;
+  transform: rotate(${state.shoulder}deg);
+}
+
+#elbow {
+  transform-box: view-box;
+  transform-origin: 186px 224px;
+  transform: rotate(${state.elbow}deg);
+}
+
+#hand {
+  transform-box: view-box;
+  transform-origin: 186px 266px;
+  transform: rotate(${state.hand}deg);
+}`;
+    UX.$('#live-css').textContent = cssText;
+
+    // Diff from model
+    const diffs = [];
+    if (state.torso !== MODEL.torso) diffs.push(UX.t(`Torso: ${state.torso}° (${fmtInt(state.torso - MODEL.torso)}° from model ${MODEL.torso}°)`, `Thân: ${state.torso}° (lệch ${fmtInt(state.torso - MODEL.torso)}° so với mẫu ${MODEL.torso}°)`));
+    if (state.shoulder !== MODEL.shoulder) diffs.push(UX.t(`Shoulder: ${state.shoulder}° (${fmtInt(state.shoulder - MODEL.shoulder)}° from model ${MODEL.shoulder}°)`, `Vai: ${state.shoulder}° (lệch ${fmtInt(state.shoulder - MODEL.shoulder)}° so với mẫu ${MODEL.shoulder}°)`));
+    if (state.elbow !== MODEL.elbow) diffs.push(UX.t(`Elbow: ${state.elbow}° (${fmtInt(state.elbow - MODEL.elbow)}° from model ${MODEL.elbow}°)`, `Khuỷu: ${state.elbow}° (lệch ${fmtInt(state.elbow - MODEL.elbow)}° so với mẫu ${MODEL.elbow}°)`));
+    if (state.hand !== MODEL.hand) diffs.push(UX.t(`Wrist: ${state.hand}° (${fmtInt(state.hand - MODEL.hand)}° from model ${MODEL.hand}°)`, `Cổ tay: ${state.hand}° (lệch ${fmtInt(state.hand - MODEL.hand)}° so với mẫu ${MODEL.hand}°)`));
+    if (state.ox !== 0 || state.oy !== 0) diffs.push(UX.t(`Shoulder pivot: (${shOx}, ${shOy}) (shifted by ${fmtInt(state.ox)}, ${fmtInt(state.oy)} from 186, 176)`, `Tâm vai: (${shOx}; ${shOy}) (lệch ${fmtInt(state.ox)}; ${fmtInt(state.oy)} so với 186; 176)`));
+    if (!state.nested) diffs.push(UX.t('Tree mode: flat siblings (model uses nested groups)', 'Cấu trúc: nhóm rời nhau (mẫu dùng cây lồng nhau)'));
+
+    const diffBox = UX.$('#diff-box');
+    diffBox.classList.toggle('luu-y', diffs.length > 0);
+    if (!diffs.length) {
+      diffBox.innerHTML = UX.t('Matches the model on every setting.', 'Đang khớp mẫu ở mọi thông số.');
+    } else {
+      diffBox.innerHTML =
+        `<strong>${UX.t(`Differs from model (${diffs.length}):`, `Đang lệch mẫu (${diffs.length} chỗ):`)}</strong>` +
+        `<ul class="diff-list">${diffs.map((d) => `<li>${d}</li>`).join('')}</ul>`;
+    }
+  };
+
+  [
+    [slTorso, 'torso'],
+    [slShoulder, 'shoulder'],
+    [slElbow, 'elbow'],
+    [slHand, 'hand'],
+    [slOx, 'ox'],
+    [slOy, 'oy'],
+  ].forEach(([el, key]) => {
+    el.addEventListener('input', () => {
+      state[key] = Number(el.value);
+      applyRig();
+    });
+  });
+
+  UX.$('#btn-nest').addEventListener('click', () => { state.nested = !state.nested; applyRig(); });
+  UX.$('#btn-guides').addEventListener('click', () => { state.guides = !state.guides; applyRig(); });
+  UX.$('#btn-center-bug').addEventListener('click', () => {
+    state.ox = 0; state.oy = 24;
+    slOx.value = '0'; slOy.value = '24';
+    applyRig();
+  });
+  UX.$('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    slTorso.value = String(MODEL.torso);
+    slShoulder.value = String(MODEL.shoulder);
+    slElbow.value = String(MODEL.elbow);
+    slHand.value = String(MODEL.hand);
+    slOx.value = '0';
+    slOy.value = '0';
+    applyRig();
+  });
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(UX.$('#live-css').textContent);
+      const b = UX.$('#btn-copy');
+      b.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { b.textContent = UX.t('Copy CSS', 'Chép CSS'); }, 1400);
+    } catch {}
+  });
+
+  /* ---------- 2. BUG HUNT ---------- */
+  const BUGS = {
+    1: {
+      en: ['Detached upper arm (wrong shoulder pivot)', 'Rotating around the center of the upper arm pulls the shoulder end 24.9 units out of the torso socket.', 'Set transform-box: view-box and transform-origin: 186px 176px on #shoulder.'],
+      vi: ['Cánh tay trên rời khỏi vai', 'Xoay quanh giữa cánh tay kéo đầu vai trượt khỏi hốc thân tới 24,9 đơn vị.', 'Đặt transform-box: view-box và transform-origin: 186px 176px cho #shoulder.'],
+    },
+    2: {
+      en: ['Stranded forearm (missing parent nesting)', '#elbow sits as a flat sibling outside #shoulder, so lifting the upper arm leaves the forearm behind.', 'Move <g id="elbow"> inside <g id="shoulder">.'],
+      vi: ['Cẳng tay bị bỏ lại phía dưới', '#elbow nằm ngang hàng bên ngoài #shoulder nên khi vai nâng lên, cẳng tay đứng yên một chỗ.', 'Chuyển thẻ <g id="elbow"> vào bên trong <g id="shoulder">.'],
+    },
+    3: {
+      en: ['Detached hand (pivot at fingertip and unnested)', '#hand is unnested and pivots at the tip (186, 286) instead of the wrist pin (186, 266), pulling both the palm and its wrist rivet away from the forearm.', 'Nest <g id="hand"> inside #elbow and set transform-origin: 186px 266px.'],
+      vi: ['Bàn tay lệch khỏi cổ tay', '#hand vừa nằm rời vừa đặt tâm xoay ở đầu ngón tay (186; 286) nên kéo cả bàn tay lẫn chốt cổ tay lệch khỏi đầu cẳng tay.', 'Lồng <g id="hand"> vào trong #elbow và đặt transform-origin: 186px 266px.'],
+    },
+    4: {
+      en: ['Head left behind when torso tilts', '#head was placed outside #torso, so the chest leans while the head stays upright and breaks the neck.', 'Keep <g id="head"> inside <g id="torso"> so it tilts with the body.'],
+      vi: ['Đầu không nghiêng theo thân', '#head bị để bên ngoài #torso nên khi thân nghiêng, đầu vẫn đứng thẳng làm gãy cổ.', 'Giữ <g id="head"> bên trong <g id="torso"> để đầu nghiêng cùng thân.'],
+    },
+    5: {
+      en: ['Torso sliding off the legs (wrong waist pivot)', '#torso rotates around the center of the chest instead of the waist pin, pushing the hips sideways off the legs.', 'Set transform-origin: 136px 248px on #torso so it hinges right on the waist pin.'],
+      vi: ['Hông trượt khỏi hai chân', '#torso xoay quanh giữa ngực thay vì chốt eo nên đáy thân văng lệch khỏi hai chân.', 'Đặt transform-origin: 136px 248px cho #torso để thân nghiêng đúng trên chốt eo.'],
+    },
+    6: {
+      en: ['Tilting ground shadow (wrongly grouped inside #torso)', 'The floor shadow was tucked inside #torso, so it lifts off the ground whenever the body leans.', 'Keep #ground-shadow outside #torso so the floor stays flat.'],
+      vi: ['Bóng mặt đất nghiêng lơ lửng', 'Bóng đất bị nhét nhầm vào trong #torso nên khi thân nghiêng, cả bóng mặt đất cũng nghiêng lên trời.', 'Đặt #ground-shadow bên ngoài #torso để bóng nằm yên trên sàn.'],
+    },
+    7: {
+      en: ['Cramped text block and low contrast', 'Tight line height and spacing squeeze the text block, and pale grey body text (#8b948f on white) reaches only 3.12:1 contrast, failing AA.', 'Increase line height and paragraph gaps, and darken the text color to reach at least 4.5:1 contrast.'],
+      vi: ['Khối chữ chật và tương phản yếu', 'Khoảng cách dòng và đoạn bị bó sát, còn chữ xám nhạt (#8b948f trên nền trắng) chỉ đạt 3,12 lần tương phản, chưa đạt AA.', 'Tăng chiều cao dòng, nới khoảng cách đoạn và chọn màu chữ đậm hơn để đạt từ 4,5 lần trở lên.'],
+    },
+  };
+
+  const found = new Set();
+  let lastBug = null;
+
+  const renderBugs = () => {
+    UX.$('#bug-score').textContent = UX.t(`Found: ${found.size}/7`, `Đã tìm thấy: ${found.size}/7`);
+    UX.$$('[data-xau] [data-loi]').forEach((el) => {
+      const id = Number(el.dataset.loi);
+      const info = BUGS[id][UX.lang];
+      el.setAttribute('aria-label', found.has(id) ? info[0] : UX.t(`Inspect part ${id}`, `Kiểm tra phần ${id}`));
+      el.classList.toggle('loi-da-tim', found.has(id));
+    });
+    const fb = UX.$('#bug-feedback');
+    if (lastBug) {
+      const [title, why, fix] = BUGS[lastBug][UX.lang];
+      fb.hidden = false;
+      fb.className = 'ket';
+      fb.innerHTML = `<strong>${title}</strong><br>${why} ${fix}`;
+    } else {
+      fb.hidden = true;
+    }
+    const list = UX.$('#bug-found-list');
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [title, why, fix] = BUGS[id][UX.lang];
+      return `<div class="bug-item"><strong>#${id} ${title}:</strong> ${why} ${fix}</div>`;
+    }).join('');
+  };
+
+  const pickBug = (el) => {
+    const id = Number(el.dataset.loi);
+    el.classList.remove('loi-goi-y');
+    found.add(id);
+    lastBug = id;
+    renderBugs();
+  };
+
+  UX.$$('[data-xau] [data-loi]').forEach((el) => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); pickBug(el); });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pickBug(el); }
+    });
+  });
+
+  UX.$('#btn-hint').addEventListener('click', () => {
+    UX.$$('[data-xau] .loi-goi-y').forEach((el) => el.classList.remove('loi-goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const target = UX.$(`[data-xau] [data-loi="${i}"]`);
+        if (target) {
+          target.classList.add('loi-goi-y');
+          const fb = UX.$('#bug-feedback');
+          fb.hidden = false;
+          fb.className = 'ket luu-y';
+          fb.textContent = UX.t(
+            'A highlighted part has a mistake. Look closely at where it connects or sits.',
+            'Một vùng vừa được đánh dấu có lỗi. Nhìn kỹ chỗ nó nối với phần bên cạnh hoặc khoảng trống quanh nó.'
+          );
+        }
+        return;
+      }
+    }
+  });
+
+  UX.$('#btn-reset-bugs').addEventListener('click', () => {
+    found.clear();
+    lastBug = null;
+    UX.$$('[data-xau] .loi-goi-y').forEach((el) => el.classList.remove('loi-goi-y'));
+    renderBugs();
+  });
+
+  /* ---------- 3. SELF-GRADER & OVERLAY ---------- */
+  const FALLBACK_GOOD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kibi</title><style>
+:root{--bg:#f6f5f0;--surface:#ffffff;--stage:#efeee7;--line:#dfddd4;--ink:#1b2420;--muted:#535f59;--shell:#3e7365;--shell-light:#528c7d;--metal:#5d706a;--joint:#2d443d;--pin:#eef2ef;--visor:#15201d;--visor-hi:#2b423c;--eye:#7ef2cb;--mouth:#58d4ac;--catchlight:#ffffff;--signal:#eb9834;--panel:#1f332e;--ground-shadow:rgba(21,32,29,.14);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121617;--surface:#192022;--stage:#13191b;--line:#2d383b;--ink:#eaf0ed;--muted:#a1aea8;--shell:#4f8f7e;--shell-light:#64a896;--metal:#728780;--joint:#273b35;--pin:#e8f0ec;--visor:#0e1614;--visor-hi:#233832;--eye:#86f7d1;--mouth:#62dbb4;--catchlight:#ffffff;--signal:#f4ad52;--panel:#1a2c27;--ground-shadow:rgba(0,0,0,.45);color-scheme:dark}}
+.ground-shadow{fill:var(--ground-shadow)}.shell{fill:var(--shell)}.shell-light{fill:var(--shell-light)}.metal{fill:var(--metal)}.joint{fill:var(--joint)}.pin{fill:var(--pin)}.visor{fill:var(--visor)}.visor-hi{fill:var(--visor-hi)}.eye{fill:var(--eye)}.mouth{fill:var(--mouth)}.catchlight{fill:var(--catchlight)}.signal{fill:var(--signal)}.panel{fill:var(--panel)}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);color:var(--ink);font:400 16px/1.6 system-ui,sans-serif}
+.card{width:100%;max-width:760px;display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:32px;align-items:center;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.stage{display:grid;place-items:center;padding:16px;background:var(--stage);border-radius:12px}.rig{display:block;width:100%;max-width:288px;height:auto}
+h1{margin:0 0 12px;font-size:clamp(26px,4vw,32px);line-height:1.2;font-weight:680}.desc{margin:0 0 20px;color:var(--muted);max-width:36ch}.trait{margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;max-width:36ch}
+#shoulder{transform-box:view-box;transform-origin:186px 176px;transform:rotate(-64deg)}
+#elbow{transform-box:view-box;transform-origin:186px 224px;transform:rotate(-76deg)}
+#hand{transform-box:view-box;transform-origin:186px 266px;transform:rotate(-22deg)}
+#torso{transform-box:view-box;transform-origin:136px 248px;transform:rotate(-7deg)}
+</style></head><body><main class="card"><div class="stage"><svg class="rig" viewBox="0 0 320 320" width="320" height="320">
+<ellipse id="ground-shadow" cx="136" cy="296" rx="68" ry="8" class="ground-shadow"/>
+<g id="legs"><rect x="108" y="250" width="20" height="36" rx="10" class="metal"/><rect x="144" y="250" width="20" height="36" rx="10" class="metal"/><rect x="100" y="274" width="32" height="16" rx="8" class="metal"/><rect x="140" y="274" width="32" height="16" rx="8" class="metal"/></g>
+<g id="torso"><rect x="92" y="156" width="88" height="92" rx="22" class="shell"/><g id="chest-panel"><rect x="110" y="182" width="52" height="28" rx="8" class="panel"/><circle cx="125" cy="196" r="5" class="eye"/><rect x="137" y="193" width="17" height="6" rx="3" class="signal"/></g><rect id="neck" x="124" y="142" width="24" height="18" rx="6" class="metal"/><g id="head"><rect x="133" y="48" width="6" height="16" rx="3" class="metal"/><circle cx="136" cy="42" r="7" class="signal"/><rect x="80" y="62" width="112" height="84" rx="24" class="shell"/><rect x="94" y="76" width="84" height="56" rx="10" class="visor"/><rect x="102" y="82" width="24" height="4" rx="2" class="visor-hi"/><circle cx="136" cy="116" r="8" class="mouth"/><circle cx="136" cy="110" r="10" class="visor"/><circle cx="116" cy="102" r="9" class="eye"/><circle cx="113" cy="99" r="2.8" class="catchlight"/><circle cx="156" cy="102" r="9" class="eye"/><circle cx="153" cy="99" r="2.8" class="catchlight"/></g><g id="arm-left"><rect x="77" y="167" width="18" height="66" rx="9" class="shell"/><circle cx="86" cy="236" r="9" class="metal"/><circle cx="86" cy="176" r="10" class="joint"/><circle cx="86" cy="176" r="4" class="pin"/></g>
+<g id="shoulder"><rect x="177" y="167" width="18" height="66" rx="9" class="shell"/><circle cx="186" cy="176" r="10" class="joint"/><circle cx="186" cy="176" r="4" class="pin"/><g id="elbow"><rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/><circle cx="186" cy="224" r="9" class="joint"/><circle cx="186" cy="224" r="3.5" class="pin"/><g id="hand"><rect x="175" y="258" width="22" height="28" rx="10" class="signal"/><rect x="193" y="264" width="10" height="16" rx="5" class="signal"/><circle cx="186" cy="266" r="7" class="joint"/><circle cx="186" cy="266" r="2.8" class="pin"/></g></g></g>
+</g><g id="waist-pin"><circle cx="136" cy="248" r="9" class="joint"/><circle cx="136" cy="248" r="3.5" class="pin"/></g></svg></div>
+<section class="info"><h1>Kibi bản khung</h1><p class="desc">Bản mẫu ghép từ các khối hình cơ bản để thử dáng vẫy tay trước khi vẽ hoàn chỉnh.</p><p class="trait">Mỗi đoạn tay gắn chặt vào chốt tròn của nó, nên khi thân hơi nghiêng, cả cánh tay vẫn đi theo liền mạch.</p></section></main></body></html>`;
+
+  const FALLBACK_BAD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kibi</title><style>
+:root{--bg:#f6f5f0;--surface:#ffffff;--stage:#efeee7;--line:#dfddd4;--ink:#1b2420;--muted:#8b948f;--shell:#3e7365;--shell-light:#528c7d;--metal:#5d706a;--joint:#2d443d;--pin:#eef2ef;--visor:#15201d;--visor-hi:#2b423c;--eye:#7ef2cb;--mouth:#58d4ac;--catchlight:#ffffff;--signal:#eb9834;--panel:#1f332e;--ground-shadow:rgba(21,32,29,.14)}
+.ground-shadow{fill:var(--ground-shadow)}.shell{fill:var(--shell)}.shell-light{fill:var(--shell-light)}.metal{fill:var(--metal)}.joint{fill:var(--joint)}.pin{fill:var(--pin)}.visor{fill:var(--visor)}.visor-hi{fill:var(--visor-hi)}.eye{fill:var(--eye)}.mouth{fill:var(--mouth)}.catchlight{fill:var(--catchlight)}.signal{fill:var(--signal)}.panel{fill:var(--panel)}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:var(--bg);color:var(--ink);font:400 16px/1.6 system-ui,sans-serif}
+.card{width:100%;max-width:760px;display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:32px;align-items:center;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.stage{display:grid;place-items:center;padding:16px;background:var(--stage);border-radius:12px}.rig{display:block;width:100%;max-width:288px;height:auto}
+h1{margin:0 0 4px;font-size:26px}.desc{margin:0 0 6px;color:var(--muted);font-size:14px}.trait{margin:0;color:var(--muted);font-size:13px}
+#torso{transform-box:fill-box;transform-origin:center;transform:rotate(-14deg)}
+#shoulder{transform-box:fill-box;transform-origin:center;transform:rotate(-64deg)}
+#elbow{transform-box:view-box;transform-origin:186px 224px;transform:rotate(-42deg)}
+#hand{transform-box:view-box;transform-origin:186px 286px;transform:rotate(-44deg)}
+</style></head><body><main class="card"><div class="stage"><svg class="rig" viewBox="0 0 320 320" width="320" height="320">
+<g id="legs"><rect x="108" y="250" width="20" height="36" rx="10" class="metal"/><rect x="144" y="250" width="20" height="36" rx="10" class="metal"/><rect x="100" y="274" width="32" height="16" rx="8" class="metal"/><rect x="140" y="274" width="32" height="16" rx="8" class="metal"/></g>
+<g id="torso"><ellipse id="ground-shadow" cx="136" cy="296" rx="68" ry="8" class="ground-shadow"/><rect x="92" y="156" width="88" height="92" rx="22" class="shell"/><rect x="110" y="182" width="52" height="28" rx="8" class="panel"/><circle cx="125" cy="196" r="5" class="eye"/><rect x="137" y="193" width="17" height="6" rx="3" class="signal"/><rect x="124" y="142" width="24" height="18" rx="6" class="metal"/><rect x="77" y="167" width="18" height="66" rx="9" class="shell"/><circle cx="86" cy="236" r="9" class="metal"/><circle cx="86" cy="176" r="10" class="joint"/><circle cx="86" cy="176" r="4" class="pin"/></g>
+<g id="head"><rect x="133" y="48" width="6" height="16" rx="3" class="metal"/><circle cx="136" cy="42" r="7" class="signal"/><rect x="80" y="62" width="112" height="84" rx="24" class="shell"/><rect x="94" y="76" width="84" height="56" rx="10" class="visor"/><rect x="102" y="82" width="24" height="4" rx="2" class="visor-hi"/><circle cx="136" cy="116" r="8" class="mouth"/><circle cx="136" cy="110" r="10" class="visor"/><circle cx="116" cy="102" r="9" class="eye"/><circle cx="113" cy="99" r="2.8" class="catchlight"/><circle cx="156" cy="102" r="9" class="eye"/><circle cx="153" cy="99" r="2.8" class="catchlight"/></g>
+<g id="shoulder"><rect x="177" y="167" width="18" height="66" rx="9" class="shell"/><circle cx="186" cy="176" r="10" class="joint"/><circle cx="186" cy="176" r="4" class="pin"/></g>
+<g id="elbow"><rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/><circle cx="186" cy="224" r="9" class="joint"/><circle cx="186" cy="224" r="3.5" class="pin"/></g>
+<g id="hand"><rect x="175" y="258" width="22" height="28" rx="10" class="signal"/><rect x="193" y="264" width="10" height="16" rx="5" class="signal"/><circle cx="186" cy="266" r="7" class="joint"/><circle cx="186" cy="266" r="2.8" class="pin"/></g>
+<g id="waist-pin"><circle cx="136" cy="248" r="9" class="joint"/><circle cx="136" cy="248" r="3.5" class="pin"/></g></svg></div>
+<section class="info"><h1>Kibi bản khung</h1><p class="desc">Bản mẫu ghép từ các khối hình cơ bản để thử dáng vẫy tay trước khi vẽ hoàn chỉnh.</p><p class="trait">Mỗi đoạn tay gắn chặt vào chốt tròn của nó, nên khi thân hơi nghiêng, cả cánh tay vẫn đi theo liền mạch.</p></section></main></body></html>`;
+
+  const loadSample = async (file, fallback) => {
+    try {
+      const res = await fetch(`${SLUG}/${file}`);
+      if (res.ok) return await res.text();
+    } catch {}
+    return fallback;
+  };
+
+  const colorCtx = (() => {
+    const c = document.createElement('canvas');
+    c.width = 1;
+    c.height = 1;
+    return c.getContext('2d', { willReadFrequently: true });
+  })();
+
+  const parseRgba = (s) => {
+    const m = String(s).match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[\s,/]+([\d.]+))?/);
+    if (m) return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 1 : Number(m[4])];
+    if (colorCtx) {
+      colorCtx.clearRect(0, 0, 1, 1);
+      colorCtx.fillStyle = 'rgba(0, 0, 0, 0)';
+      colorCtx.fillStyle = String(s);
+      colorCtx.fillRect(0, 0, 1, 1);
+      const d = colorCtx.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2], d[3] / 255];
+    }
+    return [0, 0, 0, 1];
+  };
+  const parseRgb = (s) => parseRgba(s).slice(0, 3);
+  const relLum = ([r, g, b]) => {
+    const t = [r, g, b].map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2];
+  };
+  const contrastRgb = (a, b) => {
+    const la = relLum(a), lb = relLum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+
+  let lastResults = null;
+
+  const mapPt = (svg, el, [x, y]) => {
+    const rootM = svg.getScreenCTM();
+    const elM = el.getScreenCTM();
+    if (!rootM || !elM) return [NaN, NaN];
+    const m = rootM.inverse().multiply(elM);
+    return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f];
+  };
+
+  const relAngle = (parentEl, childEl) => {
+    const pm = parentEl.getScreenCTM();
+    const cm = childEl.getScreenCTM();
+    if (!pm || !cm) return NaN;
+    const m = pm.inverse().multiply(cm);
+    return (Math.atan2(m.b, m.a) * 180) / Math.PI;
+  };
+
+  const measureDoc = (doc, raw) => {
+    const svg = doc.querySelector('svg');
+    const torso = doc.querySelector('#torso');
+    const shoulder = doc.querySelector('#shoulder');
+    const elbow = doc.querySelector('#elbow');
+    const hand = doc.querySelector('#hand');
+    const legs = doc.querySelector('#legs');
+    const shadow = doc.querySelector('#ground-shadow');
+    const head = doc.querySelector('#head');
+
+    const res = [];
+    if (!svg || !torso || !shoulder || !elbow || !hand) {
+      res.push({
+        ok: false,
+        en: ['Required SVG groups missing', 'Found fewer than the 4 required groups (#torso, #shoulder, #elbow, #hand).', 'Keep the IDs from bat-dau.html intact.'],
+        vi: ['Thiếu nhóm SVG bắt buộc', 'Không tìm thấy đủ bốn nhóm #torso, #shoulder, #elbow, #hand.', 'Giữ nguyên các thuộc tính id từ bat-dau.html.'],
+      });
+      return res;
+    }
+
+    // 1. Hierarchy check
+    const treeOk =
+      torso.contains(shoulder) &&
+      shoulder.contains(elbow) &&
+      elbow.contains(hand) &&
+      (!head || torso.contains(head)) &&
+      (!legs || !torso.contains(legs)) &&
+      (!shadow || !torso.contains(shadow));
+    res.push({
+      ok: treeOk,
+      en: [
+        '1. Group tree nesting (#torso > #shoulder > #elbow > #hand)',
+        treeOk ? 'Measured: shoulder inside torso, elbow inside shoulder, hand inside elbow; legs and shadow stay outside torso.' : 'Measured: at least one group is unnested or legs/shadow were placed inside #torso.',
+        treeOk ? 'Tree structure matches the rig.' : 'Move #shoulder (containing #elbow and #hand) and #head inside #torso, and keep #legs and #ground-shadow outside.',
+      ],
+      vi: [
+        '1. Cây nhóm lồng nhau (#torso → #shoulder → #elbow → #hand)',
+        treeOk ? 'Đo được: vai nằm trong thân, khuỷu trong vai, tay trong khuỷu; chân và bóng đất nằm ngoài thân.' : 'Đo được: có ít nhất một nhóm bị để rời hoặc bóng đất/chân bị nhét vào trong #torso.',
+        treeOk ? 'Cây cha con đúng cấu trúc.' : 'Lồng #shoulder → #elbow → #hand và #head vào trong #torso; giữ #legs và #ground-shadow ở ngoài.',
+      ],
+    });
+
+    // 2. Shoulder angle and pin gap
+    const shDeg = relAngle(torso, shoulder);
+    const shA = mapPt(svg, torso, PINS.shoulder);
+    const shB = mapPt(svg, shoulder, PINS.shoulder);
+    const shGap = Math.hypot(shA[0] - shB[0], shA[1] - shB[1]);
+    const shOk = shDeg >= -105 && shDeg <= -20 && shGap <= 3;
+    res.push({
+      ok: shOk,
+      en: [
+        '2. Shoulder rotation and pivot (Step 1)',
+        `Measured: angle ${fmt(shDeg)}°, shoulder pin gap ${fmt(shGap)} units (target: -105° to -20°, gap ≤ 3).`,
+        shOk ? 'Upper arm lifts cleanly around its pin.' : 'Check #shoulder: use transform-box: view-box, transform-origin: 186px 176px, and rotate between -105deg and -20deg.',
+      ],
+      vi: [
+        '2. Góc nâng và chốt khớp vai (Bước 1)',
+        `Đo được: góc ${fmt(shDeg)}°, độ hở chốt vai ${fmt(shGap)} đơn vị (cần từ -105° tới -20°, độ hở không quá 3).`,
+        shOk ? 'Cánh tay trên xoay gọn quanh chốt vai.' : 'Kiểm tra #shoulder: cần transform-box: view-box, transform-origin: 186px 176px và góc từ -105deg tới -20deg.',
+      ],
+    });
+
+    // 3. Elbow angle and pin gap
+    const elDeg = relAngle(shoulder, elbow);
+    const elA = mapPt(svg, shoulder, PINS.elbow);
+    const elB = mapPt(svg, elbow, PINS.elbow);
+    const elGap = Math.hypot(elA[0] - elB[0], elA[1] - elB[1]);
+    const elOk = elDeg >= -110 && elDeg <= -20 && elGap <= 3;
+    res.push({
+      ok: elOk,
+      en: [
+        '3. Elbow bend and pivot (Step 3)',
+        `Measured: angle ${fmt(elDeg)}°, elbow pin gap ${fmt(elGap)} units (target: -110° to -20°, gap ≤ 3).`,
+        elOk ? 'Forearm bends cleanly around the elbow pin.' : 'Check #elbow: set transform-origin: 186px 224px and rotate between -110deg and -20deg.',
+      ],
+      vi: [
+        '3. Góc gập và chốt khuỷu tay (Bước 3)',
+        `Đo được: góc ${fmt(elDeg)}°, độ hở chốt khuỷu ${fmt(elGap)} đơn vị (cần từ -110° tới -20°, độ hở không quá 3).`,
+        elOk ? 'Cẳng tay gập khít trên chốt khuỷu.' : 'Kiểm tra #elbow: cần transform-origin: 186px 224px và góc từ -110deg tới -20deg.',
+      ],
+    });
+
+    // 4. Wrist angle and pin gap
+    const haDeg = relAngle(elbow, hand);
+    const haA = mapPt(svg, elbow, PINS.wrist);
+    const haB = mapPt(svg, hand, PINS.wrist);
+    const haGap = Math.hypot(haA[0] - haB[0], haA[1] - haB[1]);
+    const haOk = Math.abs(haDeg) >= 8 && Math.abs(haDeg) <= 45 && haGap <= 3;
+    res.push({
+      ok: haOk,
+      en: [
+        '4. Wrist tilt and pivot (Step 4)',
+        `Measured: angle ${fmt(haDeg)}°, wrist pin gap ${fmt(haGap)} units (target: 8° to 45° either way, gap ≤ 3).`,
+        haOk ? 'Hand stays locked to the wrist pin.' : 'Check #hand: set transform-origin: 186px 266px and rotate between 8deg and 45deg in either direction.',
+      ],
+      vi: [
+        '4. Góc nghiêng và chốt cổ tay (Bước 4)',
+        `Đo được: góc ${fmt(haDeg)}°, độ hở chốt cổ tay ${fmt(haGap)} đơn vị (cần nghiêng từ 8° tới 45° theo một trong hai chiều, độ hở không quá 3).`,
+        haOk ? 'Bàn tay xoay ăn khít vào chốt cổ tay.' : 'Kiểm tra #hand: cần transform-origin: 186px 266px và góc từ 8deg tới 45deg (âm hoặc dương).',
+      ],
+    });
+
+    // 5. Torso lean and planted legs
+    const toDeg = relAngle(svg, torso);
+    const toPt = mapPt(svg, torso, PINS.waist);
+    const toGap = Math.hypot(toPt[0] - PINS.waist[0], toPt[1] - PINS.waist[1]);
+    const legDeg = legs ? Math.abs(relAngle(svg, legs)) : 0;
+    const toOk = Math.abs(toDeg) >= 3 && Math.abs(toDeg) <= 18 && toGap <= 3 && legDeg <= 1;
+    res.push({
+      ok: toOk,
+      en: [
+        '5. Torso lean around waist with planted feet (Step 5)',
+        `Measured: torso ${fmt(toDeg)}°, waist gap ${fmt(toGap)} units, legs ${fmt(legDeg)}° (target: torso 3° to 18°, gap ≤ 3, legs 0°).`,
+        toOk ? 'Upper body leans around the waist while feet stay grounded.' : 'Check #torso: set transform-origin: 136px 248px and rotate between 3deg and 18deg, leaving #legs unrotated.',
+      ],
+      vi: [
+        '5. Thân nghiêng từ eo, hai chân đứng yên (Bước 5)',
+        `Đo được: thân nghiêng ${fmt(toDeg)}°, độ hở chốt eo ${fmt(toGap)} đơn vị, chân ${fmt(legDeg)}° (cần thân nghiêng 3° tới 18°, hở không quá 3, chân 0°).`,
+        toOk ? 'Phần thân trên nghiêng mượt quanh eo mà hai chân vẫn bám sàn.' : 'Kiểm tra #torso: cần transform-origin: 136px 248px và góc từ 3deg tới 18deg, không xoay #legs.',
+      ],
+    });
+
+    // 6. Framing inside viewBox
+    const svgRect = svg.getBoundingClientRect();
+    const handRect = hand.getBoundingClientRect();
+    const inside =
+      handRect.width > 0 &&
+      handRect.left >= svgRect.left - 8 &&
+      handRect.right <= svgRect.right + 8 &&
+      handRect.top >= svgRect.top - 8 &&
+      handRect.bottom <= svgRect.bottom + 8;
+    res.push({
+      ok: inside,
+      en: [
+        '6. Waving hand stays inside the 320×320 viewBox',
+        inside ? 'Measured: hand sits cleanly inside the SVG frame.' : 'Measured: hand clips outside the SVG frame (often caused by a missing pivot or extreme angle).',
+        inside ? 'Framing is safe on desktop and mobile.' : 'Check transform-origin on #shoulder, #elbow and #hand so the arm stays inside the canvas.',
+      ],
+      vi: [
+        '6. Bàn tay nằm gọn trong khung 320×320',
+        inside ? 'Đo được: bàn tay nằm gọn bên trong khung SVG.' : 'Đo được: bàn tay bị tràn hoặc văng ra ngoài khung SVG (thường do quên tâm xoay hoặc góc quá lớn).',
+        inside ? 'Bố cục gọn gàng ở cả điện thoại lẫn máy tính.' : 'Kiểm tra lại transform-origin ở #shoulder, #elbow, #hand để tay không văng khỏi khung.',
+      ],
+    });
+
+    // 7. Dark mode and text contrast
+    const hasDark = /prefers-color-scheme:\s*dark/i.test(raw);
+    const card = doc.querySelector('.card') || doc.body;
+    const desc = doc.querySelector('.desc') || doc.querySelector('p');
+    const h1 = doc.querySelector('h1');
+    const win = doc.defaultView;
+    let bg = parseRgba(win.getComputedStyle(card).backgroundColor);
+    if (bg[3] < 0.1 && card !== doc.body) bg = parseRgba(win.getComputedStyle(doc.body).backgroundColor);
+    const bgRgb = bg[3] < 0.1 ? [255, 255, 255] : bg.slice(0, 3);
+    const descCr = desc ? contrastRgb(parseRgb(win.getComputedStyle(desc).color), bgRgb) : 0;
+    const h1Cr = h1 ? contrastRgb(parseRgb(win.getComputedStyle(h1).color), bgRgb) : 0;
+    const themeOk = hasDark && descCr >= 4.5 && h1Cr >= 4.5;
+    res.push({
+      ok: themeOk,
+      en: [
+        '7. Dark theme support and AA text contrast',
+        `Measured: dark media query ${hasDark ? 'present' : 'missing'}, heading contrast ${fmt(h1Cr, 2)}:1, body contrast ${fmt(descCr, 2)}:1 (target: dark theme + ≥ 4.5:1).`,
+        themeOk ? 'Card reads cleanly in both themes.' : 'Keep the @media (prefers-color-scheme: dark) block and use text colors with at least 4.5:1 contrast on the card.',
+      ],
+      vi: [
+        '7. Hỗ trợ nền tối và độ tương phản chữ đạt AA',
+        `Đo được: nền tối ${hasDark ? 'có' : 'thiếu'}, tương phản tiêu đề ${fmt(h1Cr, 2)} lần, chữ mô tả ${fmt(descCr, 2)} lần (cần có nền tối và chữ từ 4,5 lần trở lên).`,
+        themeOk ? 'Thẻ đọc rõ ở cả hai nền sáng tối.' : 'Giữ khối @media (prefers-color-scheme: dark) và chọn màu chữ đạt tối thiểu 4,5 lần trên nền thẻ.',
+      ],
+    });
+
+    return res;
+  };
+
+  const renderGrade = () => {
+    const sum = UX.$('#grade-summary');
+    const list = UX.$('#grade-list');
+    if (!lastResults) return;
+    const passCount = lastResults.filter((r) => r.ok).length;
+    const total = lastResults.length;
+    sum.hidden = false;
+    sum.className = passCount === total ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passCount}/${total} checks.`,
+      `Đạt ${passCount}/${total} tiêu chí.`
+    );
+    list.innerHTML = lastResults.map((r) => {
+      const [title, measured, advice] = r[UX.lang];
+      const badge = r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt');
+      return `<div class="grade-row${r.ok ? '' : ' fail'}"><strong>[${badge}] ${title}</strong><span>${measured}</span><span class="phu">${advice}</span></div>`;
+    }).join('');
+  };
+
+  const runGrade = () => {
+    const raw = UX.$('#user-code').value.trim();
+    if (!raw) return;
+    const gf = UX.$('#grade-frame');
+    const ov = UX.$('#ov-user');
+    ov.srcdoc = raw;
+    gf.onload = () => {
+      try {
+        lastResults = measureDoc(gf.contentDocument, raw);
+        renderGrade();
+      } catch (err) {
+        const sum = UX.$('#grade-summary');
+        sum.hidden = false;
+        sum.className = 'ket hong';
+        sum.textContent = UX.t('Could not inspect the pasted HTML.', 'Không đọc được mã HTML vừa dán.');
+      }
+    };
+    gf.srcdoc = raw;
+  };
+
+  UX.$('#btn-grade').addEventListener('click', runGrade);
+  UX.$('#btn-paste-good').addEventListener('click', async () => {
+    UX.$('#user-code').value = await loadSample('loi-giai.html', FALLBACK_GOOD);
+    runGrade();
+  });
+  UX.$('#btn-paste-bad').addEventListener('click', async () => {
+    UX.$('#user-code').value = await loadSample('xau.html', FALLBACK_BAD);
+    runGrade();
+  });
+
+  const slOp = UX.$('#sl-opacity');
+  const updateOp = () => {
+    const v = Number(slOp.value);
+    UX.$('#ov-user').style.opacity = String(v / 100);
+    UX.$('#v-opacity').textContent = `${v}%`;
+  };
+  slOp.addEventListener('input', updateOp);
+
+  // Fallback for model overlay if opened from file:// without folder next to mo-phong.html
+  fetch(`${SLUG}/mau.html`).then((r) => {
+    if (!r.ok) UX.$('#ov-model').srcdoc = FALLBACK_GOOD;
+  }).catch(() => {
+    UX.$('#ov-model').srcdoc = FALLBACK_GOOD;
+  });
+
+  const refreshAll = () => {
+    applyRig();
+    renderBugs();
+    renderGrade();
+    updateOp();
+  };
+
+  UX.khiDoiTieng(refreshAll);
+  addEventListener('DOMContentLoaded', refreshAll);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibi — Phiên bản xấu (7 lỗi để tìm)</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --muted: #56615b;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --pupil: #10241f;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .pupil { fill: var(--pupil); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+  }
+
+  .robot {
+    display: block;
+    width: 100%;
+    max-width: 288px;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .desc {
+    margin: 0 0 10px;
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  .notes {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+
+  .note-row {
+    padding: 6px 10px;
+    background: #f3f2ec;
+    border-radius: 8px;
+    color: var(--ink);
+  }
+
+  .actions {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+  }
+
+  /* Flaw 7: Tiny 28px buttons with faint text below AA contrast */
+  button {
+    font: inherit;
+    font-size: 13px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 20px;
+    border: 1px solid #e1e1da;
+    background: #ffffff;
+    color: #9ba39e;
+    cursor: pointer;
+  }
+
+  .status {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage">
+      <svg id="kibi" class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Kibi phiên bản có lỗi ở mắt">
+        <defs>
+          <clipPath id="clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+          <clipPath id="clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+          <clipPath id="clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+          <clipPath id="clip-arm-left"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+          <clipPath id="clip-arm-right"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+        </defs>
+
+        <ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+        <g id="legs">
+          <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+          <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+          <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+          <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+        </g>
+        <g id="arms">
+          <g id="arm-left" transform="rotate(10 108 198)">
+            <circle cx="108" cy="198" r="9" class="metal-lit"/>
+            <g clip-path="url(#clip-arm-left)">
+              <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+              <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+            </g>
+            <circle cx="96" cy="242" r="8" class="metal-lit"/>
+          </g>
+          <g id="arm-right" transform="rotate(-38 212 198)">
+            <circle cx="212" cy="198" r="9" class="metal-shade"/>
+            <g clip-path="url(#clip-arm-right)">
+              <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+              <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+            </g>
+            <circle cx="224" cy="242" r="8" class="metal-shade"/>
+          </g>
+        </g>
+        <g id="torso" clip-path="url(#clip-torso)">
+          <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+          <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+        </g>
+        <g id="chest-panel">
+          <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+          <circle cx="144" cy="213" r="7" class="eye"/>
+          <circle cx="142" cy="211" r="2" class="catchlight"/>
+          <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+          <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+        </g>
+        <rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+        <g id="ears">
+          <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+          <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+        </g>
+        <g id="antenna">
+          <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+          <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+          <g clip-path="url(#clip-bulb)">
+            <circle cx="160" cy="32" r="9" class="signal-shade"/>
+            <circle cx="157" cy="29" r="9" class="signal-lit"/>
+          </g>
+          <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+        </g>
+        <g id="head" clip-path="url(#clip-head)">
+          <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+          <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+        </g>
+
+        <g id="face">
+          <rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+          <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+          <g id="mouth">
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+          </g>
+          <g id="eyes">
+            <!-- Flaw 1: Unclamped pupil straddles outside the mint eye socket onto the visor -->
+            <g id="eye-left" data-loi="1">
+              <g class="eye-lid">
+                <circle cx="136" cy="110" r="12" class="eye"/>
+                <g class="pupil-group" transform="translate(10 -6)">
+                  <circle cx="136" cy="110" r="5" class="pupil"/>
+                </g>
+              </g>
+              <!-- Flaw 3: Catchlight left outside pupil-group so it stays frozen behind -->
+              <circle cx="132" cy="106" r="2.5" class="catchlight" data-loi="3"/>
+            </g>
+            <!-- Flaw 2: Right eyelid scales around SVG (0, 0) instead of (184, 110), jumping upward -->
+            <g id="eye-right" data-loi="2">
+              <g class="eye-lid" transform="scale(1 0.78)">
+                <circle cx="184" cy="110" r="12" class="eye"/>
+                <g class="pupil-group" transform="translate(4 -3)">
+                  <circle cx="184" cy="110" r="5" class="pupil"/>
+                  <circle cx="182" cy="108" r="1.8" class="catchlight"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <circle id="pointer-dot" cx="264" cy="72" r="4.5" class="signal-lit"/>
+      </svg>
+    </div>
+
+    <section class="info">
+      <h1>Kibi</h1>
+      <p class="desc">Rê con trỏ quanh màn hình để thử chuyển động mắt của Kibi.</p>
+      <div class="notes">
+        <div class="note-row" data-loi="4">Theo con trỏ: <span id="track-readout">(264; 72)</span></div>
+        <div class="note-row" data-loi="5">Nhịp chớp: <span id="blink-readout">0 lần</span></div>
+        <div class="note-row" data-loi="6" id="eye-status">Trạng thái: <span id="status-readout">đang chạy (0 nhịp)</span></div>
+      </div>
+      <div class="actions" data-loi="7">
+        <button id="replay" type="button">Chạy lại</button>
+        <button id="blink-btn" type="button">Chớp mắt</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const svg = document.getElementById('kibi');
+    const pupils = [...svg.querySelectorAll('.pupil-group')];
+    const lids = [...svg.querySelectorAll('.eye-lid')];
+    const blinkBtn = document.getElementById('blink-btn');
+    const trackOut = document.getElementById('track-readout');
+    const blinkOut = document.getElementById('blink-readout');
+    const statusOut = document.getElementById('status-readout');
+    const centers = [{ x: 136, y: 110 }, { x: 184, y: 110 }];
+    let blinking = false;
+    let blinkCount = 0;
+
+    // Flaw 1 + 4: No clamping and no lerp, snaps straight to pointer offset
+    window.addEventListener('pointermove', (e) => {
+      const r = svg.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * 320;
+      const py = ((e.clientY - r.top) / r.height) * 320;
+      trackOut.textContent = `(${Math.round(px)}; ${Math.round(py)})`;
+      pupils.forEach((el, i) => {
+        const dx = (px - centers[i].x) * 0.25;
+        const dy = (py - centers[i].y) * 0.25;
+        el.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+      });
+    });
+
+    // Flaw 2 + 5 + 6: Fixed 1000ms interval, wrong pivot around (0, 0), never pauses when hidden
+    function badBlink() {
+      blinking = true;
+      blinkCount++;
+      blinkOut.textContent = `${blinkCount} lần`;
+      statusOut.textContent = `đang chạy (${blinkCount} nhịp)`;
+      lids.forEach((lid) => lid.setAttribute('transform', 'scale(1 0.15)'));
+      setTimeout(() => {
+        blinking = false;
+        lids.forEach((lid) => lid.setAttribute('transform', 'scale(1 1)'));
+      }, 150);
+    }
+
+    blinkBtn.addEventListener('click', badBlink);
+    setInterval(badBlink, 1000);
+    function spinForever() {
+      requestAnimationFrame(spinForever);
+    }
+    requestAnimationFrame(spinForever);
+  </script>
+</body>
+</html>

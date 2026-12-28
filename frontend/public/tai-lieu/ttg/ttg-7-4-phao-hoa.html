@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.4 — Pháo hoa: phòng thử tương tác</title>
+<meta name="tieu-de-en" content="7.4 — Fireworks: interactive lab">
+<meta name="tieu-de-vi" content="7.4 — Pháo hoa: phòng thử tương tác">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .lab-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+  .sky-frame {
+    border-radius: var(--bo);
+    overflow: hidden;
+    border: 1px solid var(--ke);
+    background: #090e1a;
+  }
+  .sky-frame canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    cursor: crosshair;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+  .toolbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+  }
+  .knobs {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    margin-bottom: var(--s4);
+  }
+  .knob {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .knob-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    align-items: baseline;
+  }
+  .knob-head .so { color: var(--chu); }
+  .seg {
+    display: flex;
+    gap: var(--s2);
+    flex-wrap: wrap;
+  }
+  .seg button { flex: 1 1 110px; }
+  .code-box pre {
+    font-size: 13px;
+    line-height: 1.5;
+    max-height: 290px;
+    margin-bottom: var(--s2);
+  }
+  .code-box pre code { font-size: 1em; }
+  .diff-list {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: 0 0 var(--s3);
+    padding-left: 18px;
+  }
+  .diff-list li { margin-bottom: 2px; }
+  .meta-line {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: 0 0 var(--s3);
+  }
+
+  /* Section 2: Ugly version inspection */
+  .xau-wrap {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s3);
+    background: #141720;
+    color: #d8dce6;
+    margin-bottom: var(--s3);
+  }
+  .xau-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .xau-bar strong { font-size: 16px; color: #e2e6f0; }
+  .xau-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .xau-hit {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .xau-hit:hover { border-color: transparent; }
+  .xau-tiny-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 12px;
+    line-height: 1;
+    border-radius: 4px;
+    border: 1px solid #30374a;
+    background: #222735;
+    color: #676d7c;
+  }
+  .xau-auto {
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #3a1f28;
+    color: #f3a6ba;
+    border: 1px solid #6b3042;
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
+  .xau-stage {
+    position: relative;
+    border: 2px solid #2b3245;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #07090f;
+  }
+  #xau-sky {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    cursor: pointer;
+  }
+  .xau-zone {
+    position: absolute;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background: transparent;
+    padding: 0;
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+  }
+  .xau-zone:hover { border-color: rgba(255, 224, 130, 0.55); }
+  .xau-z1 { left: 2%; top: 10%; width: 31%; height: 64%; }
+  .xau-z2 { left: 34%; top: 10%; width: 32%; height: 64%; }
+  .xau-z3 { left: 67%; top: 10%; width: 31%; height: 64%; }
+  .xau-badge-hit {
+    position: absolute;
+    right: 8px;
+    top: 2px;
+  }
+  .xau-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 12px;
+    line-height: 1.2;
+    border-radius: 4px;
+    background: rgba(15, 18, 28, 0.88);
+    border: 1px solid #444d63;
+    color: #f2c97d;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-xau] .goi-y {
+    outline: 3px dashed #ffd166 !important;
+    outline-offset: 2px;
+  }
+  [data-xau] .xau-hit.goi-y {
+    outline: none !important;
+  }
+  [data-xau] .xau-hit.goi-y > span {
+    outline: 3px dashed #ffd166 !important;
+    outline-offset: 2px;
+  }
+  [data-xau] .da-tim {
+    border-color: #6fd0ae !important;
+  }
+  [data-xau] .xau-hit.da-tim > span {
+    border-color: #6fd0ae !important;
+  }
+  .flaw-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+  .flaw-list li {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3);
+    font-size: var(--c1);
+  }
+
+  /* Section 3: Self-grader */
+  textarea.code-in {
+    width: 100%;
+    min-height: 210px;
+    padding: var(--s3);
+    border-radius: var(--bo);
+    border: 1px solid var(--ke);
+    background: var(--ma);
+    color: var(--chu);
+    font: 400 13px/1.45 var(--mono);
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+  .grade-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s4);
+    display: grid;
+    gap: var(--s2);
+  }
+  .grade-item {
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    font-size: var(--c1);
+    background: var(--nhan-nen);
+  }
+  .grade-item.fail { background: var(--canh-nen); }
+  .grade-item strong { display: block; margin-bottom: 2px; }
+  .overlay-box {
+    position: relative;
+    border-radius: var(--bo);
+    overflow: hidden;
+    border: 1px solid var(--ke);
+    background: #090e1a;
+    aspect-ratio: 920 / 520;
+    margin-bottom: var(--s3);
+  }
+  .overlay-box canvas,
+  .overlay-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .hidden-frame {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 920px;
+    height: 620px;
+    border: 0;
+    opacity: 0.001;
+    pointer-events: none;
+    z-index: -1;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-7-4-phao-hoa">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>7.4 Fireworks lab</span>
+    <span data-vi>7.4 Phòng thử pháo hoa</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Tune the physics and light blending, spot the seven bugs in the broken version, then paste your own file to grade it inside a sandbox.</span>
+    <span data-vi>Kéo các thông số vật lý và pha sáng, tìm bảy lỗi trên bản xấu, rồi dán tệp của bạn để máy chạy thử và chấm trong hộp cát.</span>
+  </p>
+
+  <!-- SECTION 1: TRY THE KNOBS -->
+  <section class="san" aria-labelledby="sec-try">
+    <h2 id="sec-try">
+      <span data-en>1. Tune the model</span>
+      <span data-vi>1. Kéo thử các thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Drag any control to redraw the scene immediately. Click the sky or press Replay to watch it run live.</span>
+      <span data-vi>Kéo bất kỳ thanh nào để hình đổi ngay. Bấm lên bầu trời hoặc nút Chạy lại để xem hoạt hình chạy thật.</span>
+    </p>
+
+    <div class="knobs">
+      <label class="knob">
+        <span class="knob-head">
+          <span><span data-en>Gravity</span><span data-vi>Trọng lực</span></span>
+          <span class="so" id="v-gravity">320</span>
+        </span>
+        <input id="k-gravity" type="range" min="0" max="640" step="20" value="320">
+      </label>
+
+      <label class="knob">
+        <span class="knob-head">
+          <span><span data-en>Sparks per burst</span><span data-vi>Số tia mỗi quả</span></span>
+          <span class="so" id="v-sparks">84</span>
+        </span>
+        <input id="k-sparks" type="range" min="24" max="140" step="4" value="84">
+      </label>
+
+      <label class="knob">
+        <span class="knob-head">
+          <span><span data-en>Air drag</span><span data-vi>Lực cản không khí</span></span>
+          <span class="so" id="v-drag">0,982</span>
+        </span>
+        <input id="k-drag" type="range" min="0.940" max="1.000" step="0.002" value="0.982">
+      </label>
+
+      <label class="knob">
+        <span class="knob-head">
+          <span><span data-en>Trail veil alpha</span><span data-vi>Độ đục lớp phủ vệt</span></span>
+          <span class="so" id="v-trail">0,16</span>
+        </span>
+        <input id="k-trail" type="range" min="0.04" max="1.00" step="0.02" value="0.16">
+      </label>
+
+      <label class="knob">
+        <span class="knob-head">
+          <span><span data-en>Spark cap</span><span data-vi>Trần số hạt</span></span>
+          <span class="so" id="v-cap">260</span>
+        </span>
+        <input id="k-cap" type="range" min="80" max="800" step="20" value="260">
+      </label>
+
+      <div class="knob">
+        <span class="knob-head">
+          <span><span data-en>Blend mode</span><span data-vi>Chế độ pha màu</span></span>
+          <span class="so" id="v-blend">lighter</span>
+        </span>
+        <div class="seg" role="group" aria-label="Blend mode">
+          <button id="b-lighter" type="button" aria-pressed="true">lighter</button>
+          <button id="b-normal" type="button" aria-pressed="false">source-over</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <div>
+        <div class="sky-frame">
+          <canvas id="lab-sky" aria-label="Bầu trời pháo hoa tương tác"></canvas>
+        </div>
+        <div class="toolbar">
+          <button id="lab-replay" class="chinh" type="button">
+            <span data-en>Replay</span>
+            <span data-vi>Chạy lại</span>
+          </button>
+          <button id="lab-toggle" type="button">
+            <span data-en>Play</span>
+            <span data-vi>Tiếp tục</span>
+          </button>
+          <button id="lab-fire" type="button">
+            <span data-en>Launch shell</span>
+            <span data-vi>Bắn một quả</span>
+          </button>
+          <button id="lab-reset" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+        </div>
+        <p class="meta-line" id="lab-metrics"></p>
+      </div>
+
+      <div class="code-box">
+        <p class="meta-line" id="diff-summary"></p>
+        <ul class="diff-list" id="diff-list"></ul>
+        <pre><code id="live-code"></code></pre>
+        <div class="toolbar">
+          <button id="copy-code" type="button">
+            <span data-en>Copy lines</span>
+            <span data-vi>Chép các dòng này</span>
+          </button>
+          <a href="ttg-7-4-phao-hoa/mau.html" target="_blank" rel="noopener">
+            <span data-en>Open full model</span>
+            <span data-vi>Mở tệp mẫu</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SPOT THE 7 FLAWS -->
+  <section class="san" aria-labelledby="sec-ugly">
+    <h2 id="sec-ugly">
+      <span data-en>2. Spot the 7 flaws</span>
+      <span data-vi>2. Tìm 7 lỗi trên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>There are seven flaws in the preview below. Click directly on any area that looks wrong.</span>
+      <span data-vi>Có bảy lỗi trong khung bên dưới, bạn bấm vào chỗ thấy sai.</span>
+    </p>
+
+    <div class="toolbar">
+      <span class="ket" id="flaw-counter" style="margin:0"></span>
+      <button id="flaw-hint" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="flaw-reset" type="button">
+        <span data-en>Reset</span>
+        <span data-vi>Làm lại</span>
+      </button>
+      <a href="ttg-7-4-phao-hoa/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open standalone ugly file</span>
+        <span data-vi>Mở tệp bản xấu</span>
+      </a>
+    </div>
+
+    <div class="xau-wrap" data-xau id="xau-root">
+      <div class="xau-bar">
+        <strong>Đêm pháo hoa ven sông</strong>
+        <div class="xau-right">
+          <button type="button" class="xau-hit" data-loi="6"><span class="xau-tiny-btn">Bắn lại</span></button>
+          <button type="button" class="xau-hit" data-loi="7"><span class="xau-auto">Tự bắn liên tục</span></button>
+        </div>
+      </div>
+      <div class="xau-stage">
+        <canvas id="xau-sky" width="300" height="150" tabindex="0" role="button" data-loi="5" aria-label="Vùng bầu trời bị nhoè"></canvas>
+        <button type="button" class="xau-zone xau-z1" data-loi="1" aria-label="Cụm pháo bên trái"></button>
+        <button type="button" class="xau-zone xau-z2" data-loi="2" aria-label="Cụm pháo chính giữa"></button>
+        <button type="button" class="xau-zone xau-z3" data-loi="3" aria-label="Cụm pháo bên phải"></button>
+        <button type="button" class="xau-hit xau-badge-hit" data-loi="4"><span class="xau-badge" id="xau-badge">1.128 hạt</span></button>
+      </div>
+    </div>
+
+    <div class="ket" id="flaw-feedback" hidden></div>
+    <ul class="flaw-list" id="flaw-found"></ul>
+  </section>
+
+  <!-- SECTION 3: SELF-GRADER + OVERLAY -->
+  <section class="san" aria-labelledby="sec-grade">
+    <h2 id="sec-grade">
+      <span data-en>3. Grade your code and overlay</span>
+      <span data-vi>3. Tự chấm và chồng hình</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. The grader runs your script inside an isolated sandbox iframe, simulates clicks and frames, measures pixels and draw calls, and sends results back with postMessage.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn vào ô dưới. Máy chấm chạy mã trong iframe hộp cát độc lập, tự bấm bắn thử, đo điểm ảnh cùng lệnh vẽ rồi gửi kết quả về qua postMessage.</span>
+    </p>
+
+    <textarea id="code-in" class="code-in" spellcheck="false" aria-label="Mã HTML để chấm"></textarea>
+
+    <div class="toolbar">
+      <button id="run-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="paste-solution" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="paste-ugly" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+      <a href="ttg-7-4-phao-hoa/loi-giai.html" target="_blank" rel="noopener">
+        <span data-en>Open model solution</span>
+        <span data-vi>Mở tệp lời giải</span>
+      </a>
+    </div>
+
+    <div class="ket" id="grade-summary" hidden></div>
+    <ul class="grade-list" id="grade-list"></ul>
+
+    <h3>
+      <span data-en>Visual overlay: your build over the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên bản mẫu</span>
+    </h3>
+    <label class="knob" style="max-width:340px;margin-bottom:12px">
+      <span class="knob-head">
+        <span><span data-en>Your build opacity</span><span data-vi>Độ rõ bản của bạn</span></span>
+        <span class="so" id="v-overlay">50%</span>
+      </span>
+      <input id="k-overlay" type="range" min="0" max="100" step="5" value="50">
+    </label>
+    <div class="overlay-box">
+      <canvas id="overlay-model" width="920" height="520" aria-label="Hình chuẩn của mẫu"></canvas>
+      <img id="overlay-user" alt="" style="opacity:0.5" hidden>
+    </div>
+    <p class="phu" id="overlay-note">
+      <span data-en>Run the grader to capture a frame from your file and slide opacity to compare bloom heights, trail lengths, and glow.</span>
+      <span data-vi>Bấm Chấm bài để chụp một khung từ tệp của bạn, rồi kéo độ rõ để so độ cao nổ, độ dài vệt và độ sáng lõi.</span>
+    </p>
+
+    <iframe id="grade-frame" class="hidden-frame" sandbox="allow-scripts" title="Hộp cát chấm bài"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const MODEL = {
+    gravity: 320,
+    sparks: 84,
+    drag: 0.982,
+    trail: 0.16,
+    cap: 260,
+    blend: 'lighter'
+  };
+  const state = { ...MODEL };
+  const PALETTE = [38, 12, 182, 332, 48];
+  const SHOW = [
+    [0, 0.20, 0.34], [16, 0.78, 0.30], [30, 0.50, 0.24], [44, 0.33, 0.30],
+    [52, 0.66, 0.28], [78, 0.42, 0.28], [94, 0.60, 0.34], [106, 0.26, 0.38]
+  ];
+  const SNAPSHOT_FRAME = 118;
+  const FIXED_DT = 1 / 60;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fmtNum = (n, d = 0) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d, maximumFractionDigits: d
+  }).format(n);
+
+  /* Shared Fireworks engine for Section 1 and Model Overlay */
+  function createShow(canvas, getCfg) {
+    const ctx = canvas.getContext('2d');
+    const rockets = [];
+    const sparks = [];
+    let w = 920, h = 520, seed = 4207, frame = 0, rafId = 0, running = false, lastT = 0, lastDrawMs = 0;
+
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    const stars = Array.from({ length: 40 }, () => ({ x: rand(), y: rand() * 0.72, r: 0.6 + rand() * 1.1, a: 0.22 + rand() * 0.4 }));
+
+    function resize(fixedW, fixedH) {
+      if (fixedW && fixedH) {
+        w = fixedW; h = fixedH;
+        canvas.width = w; canvas.height = h;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(300, Math.round(rect.width || 600));
+      h = Math.max(200, Math.round(rect.height || 375));
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawBackdrop() {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#090e1a';
+      ctx.fillRect(0, 0, w, h);
+      for (const s of stars) {
+        ctx.fillStyle = `rgba(226, 234, 255, ${s.a})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawHorizon() {
+      const baseY = h - 28;
+      ctx.fillStyle = '#060a13';
+      ctx.fillRect(0, baseY, w, 28);
+      ctx.fillStyle = '#0d1527';
+      const towers = [
+        [0.03, 20, 18], [0.09, 34, 14], [0.15, 18, 24], [0.24, 25, 15],
+        [0.36, 15, 20], [0.61, 22, 16], [0.70, 38, 15], [0.77, 24, 18],
+        [0.86, 28, 15], [0.92, 18, 18]
+      ];
+      for (const [rx, th, tw] of towers) ctx.fillRect(rx * w, baseY - th, tw, th);
+      ctx.fillStyle = 'rgba(130, 165, 220, 0.14)';
+      ctx.fillRect(0, baseY, w, 1);
+    }
+
+    function launch(x, targetY) {
+      const hue = PALETTE[Math.floor(rand() * PALETTE.length)];
+      rockets.push({ x, y: h - 28, vx: (rand() - 0.5) * 32, vy: -520 * (h / 520), targetY, hue });
+    }
+
+    function burst(x, y, hue, cfg) {
+      const scale = h / 520;
+      for (let i = 0; i < cfg.sparks; i++) {
+        const angle = (Math.PI * 2 * i) / cfg.sparks + (rand() - 0.5) * 0.14;
+        const speed = (75 + rand() * 195) * scale;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          hue: hue + (rand() - 0.5) * 24,
+          radius: (1.6 + rand() * 1.4) * Math.max(0.8, scale),
+          life: 1,
+          decay: 0.55 + rand() * 0.45
+        });
+      }
+    }
+
+    function stepOnce(dt) {
+      const cfg = getCfg();
+      const t0 = performance.now();
+      const scale = h / 520;
+      for (const [at, rx, ry] of SHOW) {
+        if (frame === at) launch(rx * w, ry * h);
+      }
+      if (running && frame > SNAPSHOT_FRAME && frame % 72 === 0) {
+        launch((0.18 + rand() * 0.64) * w, (0.20 + rand() * 0.22) * h);
+      }
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.vy += cfg.gravity * scale * dt;
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+        if (r.y <= r.targetY || r.vy >= 0) {
+          burst(r.x, r.y, r.hue, cfg);
+          rockets.splice(i, 1);
+        }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.vx *= cfg.drag;
+        s.vy = s.vy * cfg.drag + cfg.gravity * 0.68 * scale * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.life -= s.decay * dt;
+        if (s.life <= 0) sparks.splice(i, 1);
+      }
+      if (sparks.length > cfg.cap) {
+        sparks.splice(0, sparks.length - cfg.cap);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = `rgba(9, 14, 26, ${cfg.trail})`;
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = cfg.blend;
+      for (const r of rockets) {
+        ctx.fillStyle = `hsla(${r.hue}, 96%, 72%, 0.28)`;
+        ctx.beginPath(); ctx.arc(r.x, r.y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `hsl(${r.hue}, 96%, 84%)`;
+        ctx.beginPath(); ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const s of sparks) {
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.fillStyle = `hsl(${s.hue}, 94%, 64%)`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius * (0.4 + 0.6 * s.life), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      drawHorizon();
+      frame++;
+      lastDrawMs = performance.now() - t0;
+    }
+
+    function reset() {
+      rockets.length = 0; sparks.length = 0; seed = 4207; frame = 0;
+      drawBackdrop();
+    }
+    function stop() {
+      running = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+    function snapshot() {
+      stop(); reset();
+      for (let i = 0; i < SNAPSHOT_FRAME; i++) stepOnce(FIXED_DT);
+    }
+    function play(fromStart, onTick) {
+      if (reducedMotion) { snapshot(); if (onTick) onTick(); return false; }
+      if (fromStart) reset();
+      if (!running) {
+        running = true;
+        lastT = performance.now();
+        const tick = (now) => {
+          if (!running) return;
+          const dt = Math.min((now - lastT) / 1000, 0.05);
+          lastT = now;
+          stepOnce(dt || FIXED_DT);
+          if (onTick) onTick();
+          rafId = requestAnimationFrame(tick);
+        };
+        rafId = requestAnimationFrame(tick);
+      }
+      return true;
+    }
+
+    return {
+      resize, snapshot, play, stop, launch,
+      isRunning: () => running,
+      getStats: () => ({ sparks: sparks.length, rockets: rockets.length, drawMs: lastDrawMs }),
+      getSize: () => ({ w, h })
+    };
+  }
+
+  /* Wire Section 1 */
+  const labCanvas = UX.$('#lab-sky');
+  const lab = createShow(labCanvas, () => state);
+  const modelCanvas = UX.$('#overlay-model');
+  const modelShow = createShow(modelCanvas, () => MODEL);
+
+  const kGravity = UX.$('#k-gravity');
+  const kSparks = UX.$('#k-sparks');
+  const kDrag = UX.$('#k-drag');
+  const kTrail = UX.$('#k-trail');
+  const kCap = UX.$('#k-cap');
+  const bLighter = UX.$('#b-lighter');
+  const bNormal = UX.$('#b-normal');
+  const labToggle = UX.$('#lab-toggle');
+
+  function updateToggleText() {
+    const r = lab.isRunning();
+    labToggle.textContent = r ? UX.t('Pause', 'Tạm dừng') : UX.t('Play', 'Tiếp tục');
+  }
+
+  function updateLabUI() {
+    UX.$('#v-gravity').textContent = fmtNum(state.gravity, 0);
+    UX.$('#v-sparks').textContent = fmtNum(state.sparks, 0);
+    UX.$('#v-drag').textContent = fmtNum(state.drag, 3);
+    UX.$('#v-trail').textContent = fmtNum(state.trail, 2);
+    UX.$('#v-cap').textContent = fmtNum(state.cap, 0);
+    UX.$('#v-blend').textContent = state.blend;
+    bLighter.setAttribute('aria-pressed', String(state.blend === 'lighter'));
+    bNormal.setAttribute('aria-pressed', String(state.blend === 'source-over'));
+
+    UX.$('#live-code').textContent = [
+      `const GRAVITY = ${state.gravity};`,
+      `const SPARKS_PER_BURST = ${state.sparks};`,
+      `const DRAG = ${state.drag.toFixed(3)};`,
+      `const TRAIL_ALPHA = ${state.trail.toFixed(2)};`,
+      `const MAX_SPARKS = ${state.cap};`,
+      `ctx.globalCompositeOperation = '${state.blend}';`
+    ].join('\n');
+
+    const diffs = [];
+    const pushDiff = (name, cur, def, dec) => {
+      const d = cur - def;
+      if (Math.abs(d) > 1e-6) {
+        const sign = d > 0 ? '+' : '';
+        diffs.push(`${name}: ${fmtNum(cur, dec)} (${sign}${fmtNum(d, dec)} ${UX.t('vs model', 'so với mẫu')})`);
+      }
+    };
+    pushDiff('GRAVITY', state.gravity, MODEL.gravity, 0);
+    pushDiff('SPARKS_PER_BURST', state.sparks, MODEL.sparks, 0);
+    pushDiff('DRAG', state.drag, MODEL.drag, 3);
+    pushDiff('TRAIL_ALPHA', state.trail, MODEL.trail, 2);
+    pushDiff('MAX_SPARKS', state.cap, MODEL.cap, 0);
+    if (state.blend !== MODEL.blend) {
+      diffs.push(`globalCompositeOperation: '${state.blend}' (${UX.t("model uses 'lighter'", "mẫu dùng 'lighter'")})`);
+    }
+    const diffList = UX.$('#diff-list');
+    const diffSummary = UX.$('#diff-summary');
+    if (diffs.length === 0) {
+      diffSummary.textContent = UX.t('All 6 settings match the model.', 'Cả 6 thông số đang khớp đúng bản mẫu.');
+      diffList.innerHTML = '';
+    } else {
+      diffSummary.textContent = UX.t(
+        `${diffs.length} setting(s) differ from the model:`,
+        `Có ${diffs.length} thông số đang lệch mẫu:`
+      );
+      diffList.innerHTML = diffs.map((x) => `<li>${x}</li>`).join('');
+    }
+    updateMetrics();
+    updateToggleText();
+  }
+
+  function updateMetrics() {
+    const st = lab.getStats();
+    UX.$('#lab-metrics').textContent = UX.t(
+      `Active sparks: ${fmtNum(st.sparks)} / ${fmtNum(state.cap)} · Last frame: ${fmtNum(st.drawMs, 2)} ms (measured with performance.now(), depends on your machine).`,
+      `Số tia đang sáng: ${fmtNum(st.sparks)} / ${fmtNum(state.cap)} · Khung vừa vẽ: ${fmtNum(st.drawMs, 2)} ms (đo bằng performance.now(), phụ thuộc máy của bạn).`
+    );
+  }
+
+  function onKnobChange() {
+    state.gravity = Number(kGravity.value);
+    state.sparks = Number(kSparks.value);
+    state.drag = Number(kDrag.value);
+    state.trail = Number(kTrail.value);
+    state.cap = Number(kCap.value);
+    if (!lab.isRunning()) lab.snapshot();
+    updateLabUI();
+  }
+
+  [kGravity, kSparks, kDrag, kTrail, kCap].forEach((el) => el.addEventListener('input', onKnobChange));
+  bLighter.addEventListener('click', () => { state.blend = 'lighter'; if (!lab.isRunning()) lab.snapshot(); updateLabUI(); });
+  bNormal.addEventListener('click', () => { state.blend = 'source-over'; if (!lab.isRunning()) lab.snapshot(); updateLabUI(); });
+
+  UX.$('#lab-replay').addEventListener('click', () => { lab.play(true, updateMetrics); updateToggleText(); });
+  labToggle.addEventListener('click', () => {
+    if (lab.isRunning()) lab.stop(); else lab.play(false, updateMetrics);
+    updateToggleText();
+  });
+  UX.$('#lab-fire').addEventListener('click', () => {
+    const { w, h } = lab.getSize();
+    lab.launch((0.2 + Math.random() * 0.6) * w, (0.2 + Math.random() * 0.22) * h);
+    if (!lab.isRunning()) lab.play(false, updateMetrics);
+    updateToggleText();
+  });
+  labCanvas.addEventListener('pointerdown', (e) => {
+    const rect = labCanvas.getBoundingClientRect();
+    const { h } = lab.getSize();
+    lab.launch(e.clientX - rect.left, Math.min(Math.max(e.clientY - rect.top, 40), h - 80));
+    if (!lab.isRunning()) lab.play(false, updateMetrics);
+    updateToggleText();
+  });
+  UX.$('#lab-reset').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    kGravity.value = MODEL.gravity;
+    kSparks.value = MODEL.sparks;
+    kDrag.value = MODEL.drag;
+    kTrail.value = MODEL.trail;
+    kCap.value = MODEL.cap;
+    if (!lab.isRunning()) lab.snapshot();
+    updateLabUI();
+  });
+  UX.$('#copy-code').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(UX.$('#live-code').textContent); } catch {}
+  });
+
+  /* Section 2: Ugly version interactive preview & 7 flaws */
+  const FLAWS = {
+    1: {
+      en: ['No light trails (full clearRect)', 'Wiping the canvas completely each frame turns glowing arcs into dry scattered dots.', 'Cover the sky with a semi-transparent fillRect (alpha around 0.16) instead of clearRect.'],
+      vi: ['Không có vệt sáng (xoá trắng bằng clearRect)', 'Xoá sạch toàn bộ canvas mỗi khung biến chùm tia mượt thành những chấm rời khô cứng.', 'Phủ lớp màu nền mờ (độ đục quanh 0,16) bằng fillRect thay vì clearRect.']
+    },
+    2: {
+      en: ['Flat muddy core (source-over blend)', 'Stacking opaque circles hides older sparks instead of adding light, leaving the center flat.', "Switch globalCompositeOperation to 'lighter' while drawing sparks, then restore 'source-over'."],
+      vi: ['Lõi pháo phẳng và xỉn (chế độ source-over)', 'Vẽ đè kiểu thường làm hạt sau che hạt trước nên tâm vụ nổ không bừng sáng lên được.', "Đổi globalCompositeOperation sang 'lighter' khi vẽ tia sáng rồi trả về 'source-over'."]
+    },
+    3: {
+      en: ['Zero gravity on sparks', 'Embers shoot out along stiff straight spokes instead of curving downward naturally.', 'Add gravity times dt to each spark vertical speed every frame.'],
+      vi: ['Thiếu trọng lực lên tia sáng', 'Các tia bay thẳng tắp như nan hoa xe đạp thay vì cong võng xuống theo trọng lực.', 'Cộng thêm trọng lực nhân dt vào vận tốc dọc của từng tia sau mỗi khung.']
+    },
+    4: {
+      en: ['No particle cap', 'Rapid clicks pile up over a thousand sparks with no ceiling, choking frame rate on modest laptops.', 'Enforce a MAX_SPARKS cap and splice out the oldest sparks when the array exceeds it.'],
+      vi: ['Không giới hạn số hạt', 'Bấm liên tiếp làm số hạt vọt lên hơn một nghìn không phanh, khiến máy yếu giật khung hình.', 'Đặt trần MAX_SPARKS và cắt bớt những hạt cũ nhất ở đầu mảng khi vượt ngưỡng.']
+    },
+    5: {
+      en: ['Blurry low-DPI stretched canvas', 'CSS stretches a tiny 300x150 buffer across the full width, turning round sparks into fuzzy ovals.', 'Match canvas.width and canvas.height to its display box multiplied by devicePixelRatio.'],
+      vi: ['Canvas bị kéo giãn nhoè nét', 'CSS kéo bộ đệm mặc định 300x150 ra hết bề ngang nên chấm tròn bị bẹp thành hình bầu dục mờ.', 'Đặt canvas.width và canvas.height theo kích thước hiển thị nhân với devicePixelRatio.']
+    },
+    6: {
+      en: ['Tiny low-contrast button', 'The 26 px button fails the 44 px touch target and its dark-grey label fails AA contrast.', 'Give buttons at least 44 px height and a clear contrast ratio on both themes.'],
+      vi: ['Nút bấm quá nhỏ và mờ tương phản', 'Nút chỉ cao 26 px khó bấm trên điện thoại, còn chữ xám trên nền tối không đạt chuẩn AA.', 'Giữ nút cao tối thiểu 44 px và chọn màu chữ đạt tương phản rõ.']
+    },
+    7: {
+      en: ['No Pause control or reduced-motion guard', 'Auto-firing non-stop with no stop control drains battery in background tabs and ignores reduced-motion users.', 'Add a Pause button, pause on visibilitychange, and keep a still frame for prefers-reduced-motion.'],
+      vi: ['Không có nút dừng và bỏ qua giảm chuyển động', 'Tự bắn liên tục không cho tắt sẽ tốn pin khi chuyển tab và gây khó chịu cho người dễ chóng mặt.', 'Thêm nút Tạm dừng, dừng vòng lặp ở visibilitychange và tôn trọng prefers-reduced-motion.']
+    }
+  };
+
+  function drawXauCanvas() {
+    const c = UX.$('#xau-sky');
+    const cx = c.getContext('2d');
+    const badge = UX.$('#xau-badge');
+    const badSparks = [];
+    let s = 91;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+
+    const spawnZone = (zone, x, y, hue, count) => {
+      for (let i = 0; i < count; i++) {
+        const a = zone === 3
+          ? (Math.PI * 2 * (i % 14)) / 14
+          : (Math.PI * 2 * i) / count + (rnd() - 0.5) * 0.12;
+        const sp = zone === 3 ? 22 + (i % 5) * 14 : 24 + rnd() * 58;
+        badSparks.push({
+          zone, x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          hue: hue + (rnd() - 0.5) * 16,
+          r: zone === 2 ? 2.1 : 1.7,
+          life: 1,
+          decay: 0.16 + rnd() * 0.10
+        });
+      }
+    };
+
+    for (let i = 0; i < 860; i++) {
+      const zone = (i % 3) + 1;
+      const xMin = (zone - 1) * 100 + 6;
+      badSparks.push({
+        zone,
+        x: xMin + rnd() * 88,
+        y: 16 + rnd() * 116,
+        vx: (rnd() - 0.5) * 14,
+        vy: (rnd() - 0.5) * 14,
+        hue: zone === 1 ? 40 : zone === 2 ? 10 : 192,
+        r: 1.0,
+        life: 0.35 + rnd() * 0.55,
+        decay: 0.04 + rnd() * 0.05
+      });
+    }
+    spawnZone(1, 50, 48, 40, 88);
+    spawnZone(2, 150, 48, 10, 96);
+    spawnZone(3, 250, 56, 192, 84);
+
+    cx.globalCompositeOperation = 'source-over';
+    cx.fillStyle = '#07090f';
+    cx.fillRect(0, 0, 300, 150);
+
+    const dt = 1 / 60;
+    for (let f = 0; f < 22; f++) {
+      for (let i = badSparks.length - 1; i >= 0; i--) {
+        const p = badSparks[i];
+        p.vx *= 0.982;
+        p.vy = p.zone === 3 ? p.vy * 0.982 : p.vy * 0.982 + 78 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) badSparks.splice(i, 1);
+      }
+      cx.globalCompositeOperation = 'source-over';
+      cx.globalAlpha = 1;
+      cx.clearRect(0, 0, 100, 150);
+      cx.fillStyle = '#07090f';
+      cx.fillRect(0, 0, 100, 150);
+      cx.fillStyle = 'rgba(7, 9, 15, 0.16)';
+      cx.fillRect(100, 0, 200, 150);
+
+      cx.globalCompositeOperation = 'lighter';
+      for (const p of badSparks) {
+        if (p.zone === 2) continue;
+        cx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        cx.fillStyle = `hsl(${p.hue}, 92%, 62%)`;
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill();
+      }
+      cx.globalCompositeOperation = 'source-over';
+      for (const p of badSparks) {
+        if (p.zone !== 2) continue;
+        cx.globalAlpha = Math.max(0, Math.min(1, p.life));
+        cx.fillStyle = `hsl(${p.hue}, 68%, 48%)`;
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+    if (badge) {
+      badge.textContent = fmtNum(badSparks.length) + ' ' + UX.t('sparks', 'hạt');
+    }
+  }
+
+  const found = new Set();
+  const xauRoot = UX.$('#xau-root');
+  const flawCounter = UX.$('#flaw-counter');
+  const flawFeedback = UX.$('#flaw-feedback');
+  const flawFound = UX.$('#flaw-found');
+
+  function renderFlaws() {
+    flawCounter.textContent = UX.t(`Found ${found.size} / 7 flaws`, `Đã tìm thấy ${found.size} / 7 lỗi`);
+    flawFound.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [name, why, fix] = FLAWS[id][UX.lang === 'vi' ? 'vi' : 'en'];
+      return `<li><strong>#${id} · ${name}</strong><br>${why} ${fix}</li>`;
+    }).join('');
+  }
+
+  function pickFlaw(id) {
+    if (!FLAWS[id]) return;
+    UX.$$('.goi-y', xauRoot).forEach((el) => el.classList.remove('goi-y'));
+    found.add(id);
+    const el = xauRoot.querySelector(`[data-loi="${id}"]`);
+    if (el) el.classList.add('da-tim');
+    const [name, why, fix] = FLAWS[id][UX.lang === 'vi' ? 'vi' : 'en'];
+    flawFeedback.hidden = false;
+    flawFeedback.textContent = `#${id} — ${name}: ${why} ${fix}`;
+    renderFlaws();
+  }
+
+  xauRoot.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-loi]');
+    if (t) pickFlaw(Number(t.dataset.loi));
+  });
+  xauRoot.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const t = e.target.closest('[data-loi]');
+      if (t) { e.preventDefault(); pickFlaw(Number(t.dataset.loi)); }
+    }
+  });
+  UX.$('#flaw-hint').addEventListener('click', () => {
+    UX.$$('.goi-y', xauRoot).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = xauRoot.querySelector(`[data-loi="${i}"]`);
+        if (el) el.classList.add('goi-y');
+        break;
+      }
+    }
+  });
+  UX.$('#flaw-reset').addEventListener('click', () => {
+    found.clear();
+    UX.$$('.goi-y, .da-tim', xauRoot).forEach((el) => el.classList.remove('goi-y', 'da-tim'));
+    flawFeedback.hidden = true;
+    renderFlaws();
+  });
+
+  /* Section 3: Sandboxed iframe self-grader (allow-scripts ONLY, postMessage + timeout) */
+  const gradeFrame = UX.$('#grade-frame');
+  const codeIn = UX.$('#code-in');
+  const gradeSummary = UX.$('#grade-summary');
+  const gradeList = UX.$('#grade-list');
+  const overlayUser = UX.$('#overlay-user');
+  const kOverlay = UX.$('#k-overlay');
+  let activeToken = '';
+  let gradeTimer = 0;
+
+  kOverlay.addEventListener('input', () => {
+    const pct = Number(kOverlay.value);
+    UX.$('#v-overlay').textContent = pct + '%';
+    overlayUser.style.opacity = String(pct / 100);
+  });
+
+  function buildHarness(token) {
+    return `<script>
+(function(){
+  const TOKEN = ${JSON.stringify(token)};
+  window.requestAnimationFrame = function(cb) {
+    return setTimeout(() => cb(performance.now()), 16);
+  };
+  window.cancelAnimationFrame = function(id) {
+    clearTimeout(id);
+  };
+
+  const P = CanvasRenderingContext2D.prototype;
+  const origFillRect = P.fillRect;
+  const origClearRect = P.clearRect;
+  const origArc = P.arc;
+  const origFill = P.fill;
+  const origDocAdd = Document.prototype.addEventListener;
+  const origWinAdd = Window.prototype.addEventListener;
+  const origMatch = window.matchMedia ? window.matchMedia.bind(window) : null;
+
+  const stats = {
+    veilAlphas: [],
+    clearRects: 0,
+    usedLighter: false,
+    lighterDuringArc: false,
+    badBlendOnVeil: false,
+    restoredNormalOnVeil: false,
+    hasVisibility: false,
+    checkedReduced: false,
+    frameArcs: [],
+    curFrameArcs: 0,
+    curArcs: [],
+    segments: [[]],
+    spamPeakArcs: 0,
+    spamMode: false,
+    drawTimes: []
+  };
+
+  function parseAlpha(style) {
+    if (typeof style !== 'string') return 1;
+    const m = style.match(/(?:rgba|hsla)\\([^,]+,[^,]+,[^,]+,\\s*([0-9.]+)\\s*\\)/i) ||
+              style.match(/(?:rgb|hsl)\\([^/]+\\/\\s*([0-9.]+)(%?)\\s*\\)/i);
+    if (m) {
+      const v = parseFloat(m[1]);
+      return m[2] === '%' ? v / 100 : v;
+    }
+    const hex8 = style.trim().match(/^#[0-9a-f]{6}([0-9a-f]{2})$/i);
+    if (hex8) return parseInt(hex8[1], 16) / 255;
+    return 1;
+  }
+
+  function flushFrame() {
+    if (stats.curFrameArcs > 0) {
+      stats.frameArcs.push(stats.curFrameArcs);
+      if (stats.spamMode && stats.curFrameArcs > stats.spamPeakArcs) {
+        stats.spamPeakArcs = stats.curFrameArcs;
+      }
+      if (!stats.spamMode) {
+        const seg = stats.segments[stats.segments.length - 1];
+        if (seg.length < 240) seg.push(stats.curArcs);
+      }
+      stats.curFrameArcs = 0;
+      stats.curArcs = [];
+    }
+  }
+
+  function analyzeSegment(frames) {
+    let rocketStart = -1;
+    for (let i = 0; i < frames.length; i++) {
+      if (frames[i].length >= 1 && frames[i].length <= 24) { rocketStart = i; break; }
+    }
+    if (rocketStart < 0) return { climbPx: 0, rocketSlowed: false, droopPx: 0 };
+    const preBurst = [];
+    let firstBurstIdx = -1;
+    let prevMinY = Infinity;
+    for (let i = rocketStart; i < frames.length; i++) {
+      const f = frames[i];
+      if (f.length >= 36) { firstBurstIdx = i; break; }
+      if (f.length >= 1) {
+        const curMinY = Math.min(...f.map((p) => p.y));
+        if (preBurst.length > 0 && curMinY > prevMinY + 30) {
+          for (let j = i; j < frames.length; j++) {
+            if (frames[j].length >= 36) { firstBurstIdx = j; break; }
+          }
+          break;
+        }
+        prevMinY = Math.min(prevMinY, curMinY);
+        preBurst.push(curMinY);
+      }
+    }
+    const climbPx = preBurst.length >= 2 ? preBurst[0] - Math.min(...preBurst) : 0;
+    let rocketSlowed = false;
+    if (preBurst.length >= 10) {
+      const k = Math.min(6, Math.floor(preBurst.length / 3));
+      const earlyDrop = preBurst[0] - preBurst[k];
+      const lateDrop = preBurst[preBurst.length - 1 - k] - preBurst[preBurst.length - 1];
+      rocketSlowed = earlyDrop > 10 && lateDrop < earlyDrop * 0.97;
+    }
+    let droopPx = 0;
+    if (firstBurstIdx >= 0) {
+      const med = (arr) => {
+        const s = arr.slice().sort((a, b) => a - b);
+        return s[Math.floor(s.length / 2)];
+      };
+      const f0 = frames[firstBurstIdx];
+      const cx = med(f0.map((p) => p.x));
+      const cyList = [];
+      for (let j = 0; j < 35 && firstBurstIdx + j < frames.length; j++) {
+        const near = frames[firstBurstIdx + j].filter((p) => Math.abs(p.x - cx) < 160 && p.r < 6);
+        if (near.length < 20) break;
+        cyList.push(med(near.map((p) => p.y)));
+      }
+      if (cyList.length >= 10) droopPx = cyList[cyList.length - 1] - cyList[0];
+    }
+    return { climbPx, rocketSlowed, droopPx };
+  }
+
+  Document.prototype.addEventListener = function(type, fn, opts) {
+    if (type === 'visibilitychange') stats.hasVisibility = true;
+    return origDocAdd.call(this, type, fn, opts);
+  };
+  Window.prototype.addEventListener = function(type, fn, opts) {
+    if (type === 'visibilitychange') stats.hasVisibility = true;
+    return origWinAdd.call(this, type, fn, opts);
+  };
+  if (origMatch) {
+    window.matchMedia = function(q) {
+      if (typeof q === 'string' && q.includes('prefers-reduced-motion')) stats.checkedReduced = true;
+      return origMatch(q);
+    };
+  }
+
+  P.clearRect = function(x, y, w, h) {
+    const cw = this.canvas.clientWidth || this.canvas.width || 300;
+    if (w >= cw * 0.7) {
+      stats.clearRects++;
+      flushFrame();
+    }
+    return origClearRect.call(this, x, y, w, h);
+  };
+  P.fillRect = function(x, y, w, h) {
+    const cw = this.canvas.clientWidth || this.canvas.width || 300;
+    const ch = this.canvas.clientHeight || this.canvas.height || 150;
+    if (w >= cw * 0.7 && h >= ch * 0.7) {
+      const ga = typeof this.globalAlpha === 'number' ? this.globalAlpha : 1;
+      const a = parseAlpha(this.fillStyle) * ga;
+      if (a > 0 && a < 0.99) {
+        stats.veilAlphas.push(a);
+        if (this.globalCompositeOperation === 'lighter') stats.badBlendOnVeil = true;
+        else if (this.globalCompositeOperation === 'source-over') stats.restoredNormalOnVeil = true;
+      }
+      flushFrame();
+    }
+    return origFillRect.call(this, x, y, w, h);
+  };
+  P.arc = function(x, y, r) {
+    stats.curFrameArcs++;
+    if (!stats.spamMode && stats.curArcs.length < 600) {
+      stats.curArcs.push({ x, y, r });
+    }
+    if (this.globalCompositeOperation === 'lighter') {
+      stats.usedLighter = true;
+      stats.lighterDuringArc = true;
+    }
+    return origArc.apply(this, arguments);
+  };
+  P.fill = function() {
+    if (this.globalCompositeOperation === 'lighter') stats.usedLighter = true;
+    return origFill.apply(this, arguments);
+  };
+
+  function sampleCanvas(c) {
+    const cx = c.getContext('2d');
+    const w = c.width, h = c.height;
+    if (!w || !h) return { darkRatio: 0, brightPx: 0, corePx: 0, trailPx: 0, hues: 0, hash: 0 };
+    const data = cx.getImageData(0, 0, w, h).data;
+    const step = Math.max(1, Math.floor((w * h) / 24000));
+    let total = 0, dark = 0, bright = 0, core = 0, trail = 0, hash = 0;
+    const hueBuckets = new Set();
+    for (let i = 0; i < data.length; i += 4 * step) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const maxC = Math.max(r, g, b);
+      const minC = Math.min(r, g, b);
+      total++;
+      if (maxC < 42) dark++;
+      if (maxC >= 165) {
+        bright++;
+        if (maxC - minC > 35) {
+          const dom = r >= g && r >= b ? (g > 130 ? 1 : 2) : (g >= b ? 3 : 4);
+          hueBuckets.add(dom);
+        }
+      }
+      if (maxC >= 242 && (r + g + b) >= 560) core++;
+      if (maxC >= 45 && maxC < 155) trail++;
+      hash = (hash * 31 + r + g * 3 + b * 7) >>> 0;
+    }
+    return {
+      darkRatio: total ? dark / total : 0,
+      brightPx: bright,
+      corePx: core,
+      trailPx: trail,
+      hues: hueBuckets.size,
+      hash
+    };
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      try {
+        const c = document.getElementById('sky') || document.querySelector('canvas');
+        if (!c) {
+          parent.postMessage({ type: 'ttg-7-4-grade', token: TOKEN, error: 'no-canvas' }, '*');
+          return;
+        }
+        flushFrame();
+        const rect = c.getBoundingClientRect();
+        const snap1 = sampleCanvas(c);
+        let dataUrl = '';
+        try { dataUrl = c.toDataURL('image/png'); } catch {}
+        const initPeakArcs = Math.max(stats.curFrameArcs, ...stats.frameArcs, 0);
+
+        const tStart = performance.now();
+        stats.segments.push([]);
+        const replay = document.getElementById('replay');
+        if (replay) replay.click();
+
+        setTimeout(() => {
+          flushFrame();
+          const snap2 = sampleCanvas(c);
+          stats.spamMode = true;
+          const r2 = c.getBoundingClientRect();
+          const clickY = r2.top + Math.max(48, r2.height - 115);
+          for (let k = 0; k < 24; k++) {
+            const clickX = r2.left + r2.width * (0.12 + (k % 8) * 0.11);
+            c.dispatchEvent(new PointerEvent('pointerdown', {
+              bubbles: true, clientX: clickX, clientY: clickY
+            }));
+          }
+          setTimeout(() => {
+            flushFrame();
+            const snap3 = sampleCanvas(c);
+            const spamPeak = Math.max(stats.spamPeakArcs, stats.curFrameArcs);
+            const elapsed = performance.now() - tStart;
+            const avgVeil = stats.veilAlphas.length
+              ? stats.veilAlphas.reduce((a, b) => a + b, 0) / stats.veilAlphas.length
+              : null;
+            let bestSeg = null;
+            let sparkDroopPx = 0;
+            for (const seg of stats.segments) {
+              const res = analyzeSegment(seg);
+              if (!bestSeg || res.climbPx > bestSeg.climbPx) bestSeg = res;
+              if (res.droopPx > sparkDroopPx) sparkDroopPx = res.droopPx;
+            }
+            const rocketClimbPx = bestSeg ? bestSeg.climbPx : 0;
+            const rocketSlowed = bestSeg ? bestSeg.rocketSlowed : false;
+            parent.postMessage({
+              type: 'ttg-7-4-grade',
+              token: TOKEN,
+              canvasW: c.width,
+              canvasH: c.height,
+              clientW: Math.round(rect.width),
+              clientH: Math.round(rect.height),
+              snap1,
+              snap2,
+              snap3,
+              initPeakArcs,
+              framesDrawn: stats.frameArcs.length,
+              spamPeak,
+              avgVeil,
+              veilCount: stats.veilAlphas.length,
+              clearRects: stats.clearRects,
+              usedLighter: stats.usedLighter,
+              lighterDuringArc: stats.lighterDuringArc,
+              badBlendOnVeil: stats.badBlendOnVeil,
+              restoredNormalOnVeil: stats.restoredNormalOnVeil,
+              hasVisibility: stats.hasVisibility,
+              checkedReduced: stats.checkedReduced,
+              rocketClimbPx,
+              rocketSlowed,
+              sparkDroopPx,
+              elapsedMs: elapsed,
+              dataUrl
+            }, '*');
+          }, 640);
+        }, 360);
+      } catch (err) {
+        parent.postMessage({ type: 'ttg-7-4-grade', token: TOKEN, error: String(err.message || err) }, '*');
+      }
+    }, 160);
+  });
+})();
+<\/script>`;
+  }
+
+  function injectHarness(html, token) {
+    const h = buildHarness(token);
+    if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => m + '\n' + h);
+    if (/<html[^>]*>/i.test(html)) return html.replace(/<html[^>]*>/i, (m) => m + '\n<head>' + h + '</head>');
+    return h + '\n' + html;
+  }
+
+  function evaluateGrade(d) {
+    const aspectBuf = d.canvasH ? d.canvasW / d.canvasH : 0;
+    const aspectCss = d.clientH ? d.clientW / d.clientH : 0;
+    const aspectRatioOk = aspectBuf > 0 && aspectCss > 0 && Math.abs(aspectBuf - aspectCss) / aspectCss < 0.22;
+    const sharpOk = d.canvasW >= 500 && d.canvasH >= 260 && aspectRatioOk && d.snap1.darkRatio >= 0.45;
+    const animatedOk = (d.snap1.hash !== d.snap2.hash || d.snap2.hash !== d.snap3.hash || (d.framesDrawn || 0) >= 20) &&
+                       (d.snap1.brightPx >= 10 || d.snap3.brightPx >= 10) &&
+                       (d.rocketClimbPx || 0) >= 60 && Boolean(d.rocketSlowed);
+    const burstOk = Math.max(d.initPeakArcs, d.spamPeak) >= 36 &&
+                    Math.max(d.snap1.hues, d.snap3.hues) >= 1 &&
+                    Math.max(d.snap1.brightPx, d.snap3.brightPx) >= 25 &&
+                    (d.sparkDroopPx || 0) >= 6;
+    const avgVeilRounded = d.avgVeil === null ? null : Math.round(d.avgVeil * 100) / 100;
+    const veilOk = avgVeilRounded !== null && avgVeilRounded >= 0.06 && avgVeilRounded <= 0.35 &&
+                   d.veilCount >= 4 && Math.max(d.snap1.trailPx, d.snap3.trailPx) >= 15;
+    const blendOk = d.usedLighter && d.lighterDuringArc && !d.badBlendOnVeil &&
+                    (d.restoredNormalOnVeil || d.veilCount === 0) &&
+                    Math.max(d.snap1.corePx, d.snap3.corePx) >= 5;
+    const capOk = d.spamPeak > 0 && d.spamPeak <= 560;
+    const guardOk = d.checkedReduced && d.hasVisibility;
+
+    return [
+      {
+        ok: sharpOk,
+        en: [
+          'Sharp high-DPI dark canvas',
+          `Measured ${d.canvasW}x${d.canvasH} buffer (${Math.round(d.snap1.darkRatio * 100)}% dark sky). Need >= 500x260 matching CSS aspect ratio.`,
+          'Match canvas.width and canvas.height to its displayed size multiplied by devicePixelRatio.'
+        ],
+        vi: [
+          'Khung Canvas sắc nét trên nền đêm',
+          `Đo được bộ đệm ${d.canvasW}x${d.canvasH} (${Math.round(d.snap1.darkRatio * 100)}% nền đêm). Cần từ 500x260 trở lên và đúng tỉ lệ hiển thị.`,
+          'Gán canvas.width và canvas.height theo kích thước hiển thị nhân devicePixelRatio.'
+        ]
+      },
+      {
+        ok: animatedOk,
+        en: [
+          'Step 1 — Rockets climb and slow under gravity',
+          `Measured ${fmtNum(d.rocketClimbPx || 0, 0)} px upward climb (${d.rocketSlowed ? 'slowed by gravity' : 'no deceleration'}) and ${d.snap1.hash !== d.snap2.hash || d.snap2.hash !== d.snap3.hash ? 'live frame changes' : 'frozen static pixels'}. Need >= 60 px climb with gravity.`,
+          'Implement launchRocket and updateRockets with upward velocity, gravity, and r.y += r.vy * dt.'
+        ],
+        vi: [
+          'Bước 1 — Quả pháo bay lên và chậm dần vì trọng lực',
+          `Đo được quả pháo lên ${fmtNum(d.rocketClimbPx || 0, 0)} px (${d.rocketSlowed ? 'có chậm dần' : 'chưa chậm dần'}) và ${d.snap1.hash !== d.snap2.hash || d.snap2.hash !== d.snap3.hash ? 'khung hình đổi thật khi chạy' : 'khung hình đứng yên không đổi'}. Cần lên ít nhất 60 px và chịu trọng lực.`,
+          'Kiểm tra lại launchRocket và updateRockets với vận tốc bay lên, trọng lực và dòng r.y += r.vy * dt.'
+        ]
+      },
+      {
+        ok: burstOk,
+        en: [
+          'Step 2 — Radial spark burst that falls and fades',
+          `Measured peak ${fmtNum(Math.max(d.initPeakArcs, d.spamPeak))} drawn circles/frame and ${fmtNum(d.sparkDroopPx || 0, 1)} px downward droop. Need >= 36 sparks and >= 6 px droop.`,
+          'Emit a radial ring of sparks with cos/sin, drag, gravity, and fading life.'
+        ],
+        vi: [
+          'Bước 2 — Nổ thành chùm tia có màu và rơi cong xuống',
+          `Đo được tối đa ${fmtNum(Math.max(d.initPeakArcs, d.spamPeak))} vòng tròn mỗi khung và chùm tia rơi xuống ${fmtNum(d.sparkDroopPx || 0, 1)} px. Cần ít nhất 36 tia và độ rũ từ 6 px trở lên.`,
+          'Kiểm tra burst, updateSparks và drawSparks với cos/sin, lực cản, trọng lực và giảm độ sáng.'
+        ]
+      },
+      {
+        ok: veilOk,
+        en: [
+          'Step 3 — Light trails via translucent sky veil',
+          `Measured ${avgVeilRounded === null ? 'no translucent veil (full wipe)' : 'average veil alpha ' + fmtNum(avgVeilRounded, 2)} and ${Math.max(d.snap1.trailPx, d.snap3.trailPx)} trail pixels. Need alpha in 0.06–0.35.`,
+          'Replace full clear with a semi-transparent rgba(9, 14, 26, 0.16) fillRect in fadeSky.'
+        ],
+        vi: [
+          'Bước 3 — Vệt sáng bằng lớp phủ nền mờ',
+          `Đo được ${avgVeilRounded === null ? 'không có lớp phủ mờ (xoá sạch nền)' : 'độ đục lớp phủ trung bình ' + fmtNum(avgVeilRounded, 2)} và ${Math.max(d.snap1.trailPx, d.snap3.trailPx)} điểm vệt sáng. Cần độ đục trong khoảng 0,06–0,35.`,
+          'Dùng fillRect với màu nền mờ rgba(9, 14, 26, 0.16) trong fadeSky thay cho xoá sạch.'
+        ]
+      },
+      {
+        ok: blendOk,
+        en: [
+          'Step 4 — Additive light blending and clean reset',
+          `Lighter mode: ${d.usedLighter ? 'yes' : 'no'}, sky veil reset: ${!d.badBlendOnVeil ? 'clean' : 'leaked lighter'}, hot core pixels: ${d.snap1.corePx}.`,
+          "Set globalCompositeOperation = 'lighter' for lights and restore 'source-over' right after."
+        ],
+        vi: [
+          'Bước 4 — Pha màu cộng sáng và trả về source-over',
+          `Chế độ lighter: ${d.usedLighter ? 'có' : 'chưa'}, trả về source-over khi phủ trời: ${!d.badBlendOnVeil ? 'đúng' : 'bị lọt lighter'}, điểm lõi trắng sáng: ${d.snap1.corePx}.`,
+          "Đặt globalCompositeOperation = 'lighter' khi vẽ tia sáng và trả lại 'source-over' ngay sau đó."
+        ]
+      },
+      {
+        ok: capOk,
+        en: [
+          'Step 5 — Particle cap holds under 24 rapid clicks',
+          `Measured peak ${fmtNum(d.spamPeak)} drawn shapes/frame during rapid clicks (stress run took ${fmtNum(d.elapsedMs, 0)} ms, machine-dependent). Need <= 560.`,
+          'Trim oldest sparks in trimSparks when sparks.length exceeds MAX_SPARKS (120–500).'
+        ],
+        vi: [
+          'Bước 5 — Trần số hạt giữ vững sau 24 lần bắn dồn dập',
+          `Đo được tối đa ${fmtNum(d.spamPeak)} hình vẽ mỗi khung khi bắn dồn dập (cả phép đo tốn ${fmtNum(d.elapsedMs, 0)} ms, phụ thuộc máy). Cần tối đa 560.`,
+          'Cắt bớt hạt cũ ở đầu mảng trong trimSparks khi sparks.length vượt MAX_SPARKS (120–500).'
+        ]
+      },
+      {
+        ok: guardOk,
+        en: [
+          'Respects prefers-reduced-motion and hidden tabs',
+          `prefers-reduced-motion check: ${d.checkedReduced ? 'yes' : 'no'} · visibilitychange listener: ${d.hasVisibility ? 'yes' : 'no'}.`,
+          'Check matchMedia("(prefers-reduced-motion: reduce)") and pause the loop on visibilitychange.'
+        ],
+        vi: [
+          'Tôn trọng giảm chuyển động và dừng khi ẩn tab',
+          `Kiểm tra prefers-reduced-motion: ${d.checkedReduced ? 'có' : 'chưa'} · nghe sự kiện visibilitychange: ${d.hasVisibility ? 'có' : 'chưa'}.`,
+          'Đọc matchMedia("(prefers-reduced-motion: reduce)") và dừng vòng lặp trong visibilitychange.'
+        ]
+      }
+    ];
+  }
+
+  let lastGradeData = null;
+
+  function renderGradeResult(d) {
+    lastGradeData = d;
+    const rows = evaluateGrade(d);
+    const passed = rows.filter((r) => r.ok).length;
+    gradeSummary.hidden = false;
+    gradeSummary.className = passed === rows.length ? 'ket' : 'ket hong';
+    gradeSummary.textContent = UX.t(
+      `Passed ${passed} / ${rows.length} checks.`,
+      `Đạt ${passed} / ${rows.length} tiêu chí.`
+    );
+    gradeList.innerHTML = rows.map((r) => {
+      const [title, detail, fix] = r[UX.lang === 'vi' ? 'vi' : 'en'];
+      const mark = r.ok ? '✓' : '✗';
+      return `<li class="grade-item ${r.ok ? '' : 'fail'}"><strong>${mark} ${title}</strong>${detail}${r.ok ? '' : ' ' + fix}</li>`;
+    }).join('');
+    if (d.dataUrl) {
+      overlayUser.src = d.dataUrl;
+      overlayUser.hidden = false;
+      overlayUser.style.opacity = String(Number(kOverlay.value) / 100);
+    }
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== gradeFrame.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg-7-4-grade' || e.data.token !== activeToken) return;
+    clearTimeout(gradeTimer);
+    if (e.data.error) {
+      gradeSummary.hidden = false;
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t(
+        `Could not grade: ${e.data.error}`,
+        `Không chấm được: ${e.data.error}`
+      );
+      gradeList.innerHTML = '';
+      return;
+    }
+    renderGradeResult(e.data);
+  });
+
+  function runGrade() {
+    const src = codeIn.value.trim();
+    if (!src) {
+      gradeSummary.hidden = false;
+      gradeSummary.className = 'ket luu-y';
+      gradeSummary.textContent = UX.t('Paste your HTML code first.', 'Bạn hãy dán mã HTML của mình vào ô trên trước.');
+      return;
+    }
+    clearTimeout(gradeTimer);
+    activeToken = 't-' + Math.random().toString(36).slice(2);
+    gradeSummary.hidden = false;
+    gradeSummary.className = 'ket luu-y';
+    gradeSummary.textContent = UX.t('Running your fireworks in sandbox (~1 s)…', 'Đang chạy thử pháo hoa trong hộp cát (chừng 1 giây)…');
+    gradeList.innerHTML = '';
+    gradeFrame.srcdoc = injectHarness(src, activeToken);
+    gradeTimer = setTimeout(() => {
+      activeToken = '';
+      gradeFrame.srcdoc = '<!doctype html><html><body></body></html>';
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = UX.t(
+        'Timed out after 4.5 seconds. Check for an infinite loop or a script error.',
+        'Quá 4,5 giây không thấy phản hồi. Hãy kiểm tra xem mã có vòng lặp treo hay lỗi cú pháp không.'
+      );
+    }, 4500);
+  }
+
+  UX.$('#run-grade').addEventListener('click', runGrade);
+
+  const FALLBACK_SOLUTION = `<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pháo hoa</title>
+<style>body{margin:0;background:#0e1318}#sky{display:block;width:920px;height:520px}</style></head>
+<body><button id="replay" type="button">Chạy lại</button><canvas id="sky"></canvas><script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d'),replayBtn=document.getElementById('replay');
+const PALETTE=[38,12,182,332,48],SHOW=[[0,.2,.34],[16,.78,.3],[30,.5,.24],[44,.33,.3],[52,.66,.28],[78,.42,.28],[94,.6,.34],[106,.26,.38]];
+const GRAVITY=320,SPARKS_PER_BURST=84,DRAG=0.982,TRAIL_ALPHA=0.16,MAX_SPARKS=260;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rockets=[],sparks=[];let width=920,height=520,seed=4207,frame=0,rafId=0,running=false,lastTime=0;
+function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+function resize(){width=920;height=520;canvas.width=width;canvas.height=height;}
+function launchRocket(x,targetY){rockets.push({x,y:height-34,vx:(rand()-0.5)*36,vy:-520,targetY,hue:PALETTE[Math.floor(rand()*PALETTE.length)]});}
+function burst(x,y,hue){for(let i=0;i<SPARKS_PER_BURST;i++){const a=(Math.PI*2*i)/SPARKS_PER_BURST+(rand()-0.5)*0.14,sp=75+rand()*195;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,hue:hue+(rand()-0.5)*24,radius:1.6+rand()*1.4,life:1,decay:0.55+rand()*0.45});}}
+function step(dt){for(const[at,rx,ry]of SHOW)if(frame===at)launchRocket(rx*width,ry*height);for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.vy+=GRAVITY*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;if(r.y<=r.targetY||r.vy>=0){burst(r.x,r.y,r.hue);rockets.splice(i,1);}}for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.vx*=DRAG;s.vy=s.vy*DRAG+GRAVITY*0.68*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=s.decay*dt;if(s.life<=0)sparks.splice(i,1);}if(sparks.length>MAX_SPARKS)sparks.splice(0,sparks.length-MAX_SPARKS);ctx.fillStyle='rgba(9, 14, 26, '+TRAIL_ALPHA+')';ctx.fillRect(0,0,width,height);ctx.globalCompositeOperation='lighter';for(const r of rockets){ctx.fillStyle='hsl('+r.hue+',96%,84%)';ctx.beginPath();ctx.arc(r.x,r.y,2.8,0,Math.PI*2);ctx.fill();}for(const s of sparks){ctx.globalAlpha=Math.max(0,s.life);ctx.fillStyle='hsl('+s.hue+',94%,64%)';ctx.beginPath();ctx.arc(s.x,s.y,s.radius*(0.4+0.6*s.life),0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';frame++;}
+function snap(){rockets.length=0;sparks.length=0;seed=4207;frame=0;ctx.fillStyle='#090e1a';ctx.fillRect(0,0,width,height);for(let i=0;i<118;i++)step(1/60);}
+function loop(now){if(!running)return;const dt=Math.min((now-lastTime)/1000,0.05);lastTime=now;step(dt||1/60);rafId=requestAnimationFrame(loop);}
+resize();snap();
+replayBtn.addEventListener('click',()=>{if(reducedMotion){snap();return;}rockets.length=0;sparks.length=0;seed=4207;frame=0;running=true;lastTime=performance.now();rafId=requestAnimationFrame(loop);});
+canvas.addEventListener('pointerdown',(e)=>{const r=canvas.getBoundingClientRect();launchRocket(e.clientX-r.left,Math.min(Math.max(e.clientY-r.top,48),height-110));if(!running&&!reducedMotion){running=true;lastTime=performance.now();rafId=requestAnimationFrame(loop);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){running=false;cancelAnimationFrame(rafId);}});
+<\/script></body></html>`;
+
+  const FALLBACK_UGLY = `<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bản xấu</title>
+<style>#sky{width:100%;height:460px;display:block}</style></head>
+<body><button id="replay" type="button">Bắn lại</button><canvas id="sky" width="300" height="150"></canvas><script>
+const c=document.getElementById('sky'),ctx=c.getContext('2d'),sparks=[];let seed=91;
+function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
+function add(zone,cx,cy,hue,n){for(let i=0;i<n;i++){const a=zone===3?(Math.PI*2*(i%14))/14:(Math.PI*2*i)/n,sp=zone===3?22+(i%5)*14:24+rand()*58;sparks.push({zone,x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,hue,r:1.8,life:1,decay:0.18});}}
+for(let i=0;i<860;i++){const z=(i%3)+1;sparks.push({zone:z,x:(z-1)*100+6+rand()*88,y:16+rand()*116,vx:0,vy:0,hue:z===1?40:z===2?10:192,r:1,life:0.6,decay:0.04});}
+add(1,50,48,40,88);add(2,150,48,10,96);add(3,250,56,192,84);
+function step(dt){for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.vx*=0.982;s.vy=s.zone===3?s.vy*0.982:s.vy*0.982+78*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=s.decay*dt;if(s.life<=0)sparks.splice(i,1);}ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,100,150);ctx.fillStyle='#07090f';ctx.fillRect(0,0,100,150);ctx.fillStyle='rgba(7,9,15,0.16)';ctx.fillRect(100,0,200,150);ctx.globalCompositeOperation='lighter';for(const s of sparks){if(s.zone===2)continue;ctx.fillStyle='hsl('+s.hue+',92%,62%)';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}ctx.globalCompositeOperation='source-over';for(const s of sparks){if(s.zone!==2)continue;ctx.fillStyle='hsl('+s.hue+',68%,48%)';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}}
+for(let f=0;f<22;f++)step(1/60);
+setInterval(()=>add(1,50,46,40,110),950);
+function loop(){step(1/60);requestAnimationFrame(loop);}requestAnimationFrame(loop);
+c.addEventListener('pointerdown',(e)=>{const r=c.getBoundingClientRect();add(1,((e.clientX-r.left)/r.width)*300,((e.clientY-r.top)/r.height)*150,40,140);});
+<\/script></body></html>`;
+
+  async function loadSample(url, fallback) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const txt = await res.text();
+        if (txt.includes('<canvas')) return txt;
+      }
+    } catch {}
+    return fallback;
+  }
+
+  UX.$('#paste-solution').addEventListener('click', async () => {
+    codeIn.value = await loadSample('ttg-7-4-phao-hoa/loi-giai.html', FALLBACK_SOLUTION);
+    runGrade();
+  });
+  UX.$('#paste-ugly').addEventListener('click', async () => {
+    codeIn.value = await loadSample('ttg-7-4-phao-hoa/xau.html', FALLBACK_UGLY);
+    runGrade();
+  });
+
+  /* Init & lifecycle */
+  function initAll() {
+    lab.resize();
+    lab.snapshot();
+    modelShow.resize(920, 520);
+    modelShow.snapshot();
+    drawXauCanvas();
+    updateLabUI();
+    renderFlaws();
+  }
+
+  UX.khiDoiTieng(() => {
+    updateLabUI();
+    drawXauCanvas();
+    renderFlaws();
+    if (lastGradeData) renderGradeResult(lastGradeData);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && lab.isRunning()) {
+      lab.stop();
+      updateToggleText();
+    }
+  });
+  window.addEventListener('resize', () => {
+    const was = lab.isRunning();
+    lab.resize();
+    if (!was) lab.snapshot();
+  });
+  window.addEventListener('pagehide', () => {
+    lab.stop();
+    clearTimeout(gradeTimer);
+  });
+
+  initAll();
+})();
+</script>
+</body>
+</html>

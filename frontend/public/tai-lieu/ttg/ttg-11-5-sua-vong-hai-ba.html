@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng — 11.5 Sửa vòng hai, vòng ba</title>
+<meta name="tieu-de-en" content="Interactive lab — 11.5 Round two, round three">
+<meta name="tieu-de-vi" content="Mô phỏng — 11.5 Sửa vòng hai, vòng ba">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .mo-dau { margin-bottom: var(--s4); }
+  .keo-luoi { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; }
+  @media (max-width: 820px) { .keo-luoi { grid-template-columns: 1fr; } }
+
+  .so-hai { display: grid; gap: var(--s4); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  @media (max-width: 560px) { .so-hai { grid-template-columns: 1fr; } }
+  .cot-demo { display: flex; flex-direction: column; gap: 8px; }
+  .cot-nhan { font-size: var(--c1); font-weight: 600; color: var(--phu); }
+
+  /* Preview cards inside Part 1 */
+  .pv-card {
+    background: var(--mat);
+    border: 2px solid #7c8798;
+    border-radius: 20px;
+    padding: 6px;
+    color: var(--chu);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .pv-cover {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #dbeafe;
+    color: #1d4ed8;
+    aspect-ratio: 16 / 10;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pv-cover { background: #1e3a5f; color: #93c5fd; }
+  }
+  .pv-cover svg { display: block; width: 100%; height: 100%; }
+  .pv-body { padding: 6px 4px 4px; display: flex; flex-direction: column; flex: 1; }
+  .pv-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .pv-tag { padding: 2px 8px; border-radius: 6px; background: #ffedd5; color: #9a3412; }
+  @media (prefers-color-scheme: dark) {
+    .pv-tag { background: #431407; color: #fdba74; }
+  }
+  .pv-title { margin: 0 0 4px; font-size: 16px; line-height: 1.2; font-weight: 600; }
+  .pv-desc { margin: 0 0 6px; font-size: 15px; line-height: 1.28; font-weight: 500; }
+  .pv-foot { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
+  .pv-count { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pv-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 32px; padding: 4px 10px; border-radius: 4px;
+    background: #2563eb; color: #ffffff; font-size: 13px; font-weight: 600; text-decoration: none;
+  }
+
+  /* Tunable Round 4 preview */
+  .pv-card.pv-r4 {
+    border: var(--t-bw, 1px) solid var(--ke);
+    padding: var(--t-pad, 12px);
+    gap: 12px;
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+  .pv-r4 .pv-cover {
+    border-radius: var(--t-rin, 8px);
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+  .pv-r4 .pv-body { padding: 4px 8px 8px; gap: 10px; }
+  .pv-r4 .pv-meta, .pv-r4 .pv-count { font-size: 12px; font-weight: 500; margin: 0; }
+  .pv-r4 .pv-tag { background: var(--nhan-nen); color: var(--nhan); }
+  .pv-r4 .pv-date, .pv-r4 .pv-desc, .pv-r4 .pv-count { color: var(--phu); }
+  .pv-r4 .pv-title { margin: 0; font-size: var(--t-tsize, 19px); line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; }
+  .pv-r4 .pv-desc { margin: 0; font-size: 14px; line-height: var(--t-lh, 1.6); font-weight: 400; }
+  .pv-r4 .pv-foot { margin-top: auto; padding-top: 12px; justify-content: space-between; }
+  .pv-r4 .pv-btn { background: var(--nhan); color: var(--mat); min-height: var(--t-btnh, 44px); padding: 0 16px; border-radius: 10px; }
+
+  .thanh-keo { display: grid; gap: var(--s3); }
+  .muc-keo { display: grid; gap: 2px; font-size: var(--c1); }
+  .muc-keo-dau { display: flex; justify-content: space-between; gap: var(--s2); color: var(--phu); }
+  .muc-keo-dau .so { color: var(--chu); }
+  .lech-tag { font-size: 12px; color: var(--vang); font-weight: 600; }
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin: var(--s3) 0; }
+  .css-hop { margin-top: var(--s3); }
+  .css-hop pre { max-height: 220px; font-size: 13px; }
+
+  /* Part 2: Spot the 7 bugs */
+  .xau-dau { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: space-between; align-items: center; margin-bottom: var(--s3); }
+  [data-xau] {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s3);
+    background: var(--nen);
+    margin-bottom: var(--s3);
+    overflow-x: auto;
+  }
+  [data-xau] [data-loi] { cursor: pointer; position: relative; }
+  [data-xau] [data-loi]:focus-visible { outline: 3px solid var(--nhan); outline-offset: 2px; }
+  [data-xau] [data-loi].da-tim { outline: 3px solid var(--nhan); outline-offset: 2px; }
+  [data-xau] [data-loi].goi-y { outline: 3px dashed var(--canh); outline-offset: 3px; }
+  .ds-loi { display: grid; gap: var(--s2); margin-top: var(--s3); }
+
+  /* Part 3: Self-grader + overlay */
+  textarea.o-ma {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--s3);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    resize: vertical;
+  }
+  .khung-an { position: absolute; left: -9999px; top: 0; width: 1120px; height: 900px; border: 0; visibility: hidden; }
+  .bang-cham { display: grid; gap: var(--s2); margin: var(--s3) 0; }
+  .chong-khung {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1120 / 760;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--nen);
+  }
+  .chong-lop {
+    position: absolute;
+    inset: 0;
+    transform-origin: top left;
+    width: 1120px;
+    height: 760px;
+  }
+  .chong-lop iframe { width: 1120px; height: 760px; border: 0; display: block; pointer-events: none; }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-11-5-sua-vong-hai-ba"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>11.5 — Round two, round three</span><span data-vi>11.5 — Sửa vòng hai, vòng ba</span></h1>
+<p class="phu mo-dau">
+  <span data-en>Tune each revision pass live, hunt seven classic over-polishing bugs, then grade your own HTML and CSS against the model.</span>
+  <span data-vi>Kéo thử từng thông số qua các vòng sửa, tìm bảy lỗi quen thuộc, rồi tự chấm mã HTML và CSS của bạn với mẫu.</span>
+</p>
+
+<!-- PART 1: TRY SLIDERS -->
+<section class="san" aria-labelledby="td-keo">
+  <h2 id="td-keo"><span data-en>1. Tune the final round</span><span data-vi>1. Kéo thử thông số Vòng 4</span></h2>
+  <p class="phu">
+    <span data-en>Compare last night's locked Round 1 draft on the left with your Round 4 adjustments on the right.</span>
+    <span data-vi>Bên trái giữ nguyên Vòng 1 để làm mốc; kéo các thanh bên phải để thấy từng vòng đổi cảm giác ra sao.</span>
+  </p>
+
+  <div class="keo-luoi">
+    <div>
+      <div class="so-hai">
+        <div class="cot-demo">
+          <span class="cot-nhan"><span data-en>01 · Last night's draft (fixed)</span><span data-vi>01 · Bản nháp tối qua (cố định)</span></span>
+          <article class="pv-card">
+            <div class="pv-cover" aria-hidden="true">
+              <svg viewBox="0 0 240 150" width="240" height="150" xmlns="http://www.w3.org/2000/svg">
+                <rect x="34" y="18" width="172" height="114" rx="8" fill="var(--mat)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                <path d="M168 18h20v30l-10-7-10 7V18z" fill="currentColor" fill-opacity="0.9"/>
+                <rect x="52" y="38" width="84" height="8" rx="4" fill="currentColor" fill-opacity="0.82"/>
+                <rect x="52" y="56" width="128" height="6" rx="3" fill="currentColor" fill-opacity="0.24"/>
+                <rect x="52" y="70" width="108" height="6" rx="3" fill="currentColor" fill-opacity="0.24"/>
+                <rect x="52" y="88" width="136" height="28" rx="6" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="52" y="88" width="4" height="28" rx="2" fill="currentColor"/>
+                <rect x="64" y="96" width="96" height="5" rx="2.5" fill="currentColor" fill-opacity="0.45"/>
+                <rect x="64" y="106" width="70" height="5" rx="2.5" fill="currentColor" fill-opacity="0.3"/>
+              </svg>
+            </div>
+            <div class="pv-body">
+              <div class="pv-meta"><span class="pv-tag">Sổ đọc sách</span><span class="pv-date">14/03</span></div>
+              <h3 class="pv-title">Ghi chú đọc sách cho nhóm bốn người</h3>
+              <p class="pv-desc">Lưu đoạn trích hay theo từng chương, gắn thẻ môn học và xuất trang in gọn trong hai phút.</p>
+              <div class="pv-foot"><span class="pv-count">12 ghi chép</span><a class="pv-btn" href="#td-keo">Xem sổ</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cot-demo">
+          <span class="cot-nhan"><span data-en>04 · Round 4 (live)</span><span data-vi>04 · Vòng 4 (đang kéo)</span></span>
+          <article class="pv-card pv-r4" id="pv-r4">
+            <div class="pv-cover" aria-hidden="true">
+              <svg viewBox="0 0 240 150" width="240" height="150" xmlns="http://www.w3.org/2000/svg">
+                <rect x="34" y="18" width="172" height="114" rx="8" fill="var(--mat)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                <path d="M168 18h20v30l-10-7-10 7V18z" fill="currentColor" fill-opacity="0.9"/>
+                <rect x="52" y="38" width="84" height="8" rx="4" fill="currentColor" fill-opacity="0.82"/>
+                <rect x="52" y="56" width="128" height="6" rx="3" fill="currentColor" fill-opacity="0.24"/>
+                <rect x="52" y="70" width="108" height="6" rx="3" fill="currentColor" fill-opacity="0.24"/>
+                <rect x="52" y="88" width="136" height="28" rx="6" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="52" y="88" width="4" height="28" rx="2" fill="currentColor"/>
+                <rect x="64" y="96" width="96" height="5" rx="2.5" fill="currentColor" fill-opacity="0.45"/>
+                <rect x="64" y="106" width="70" height="5" rx="2.5" fill="currentColor" fill-opacity="0.3"/>
+              </svg>
+            </div>
+            <div class="pv-body">
+              <div class="pv-meta"><span class="pv-tag">Sổ đọc sách</span><span class="pv-date">14/03</span></div>
+              <h3 class="pv-title">Ghi chú đọc sách cho nhóm bốn người</h3>
+              <p class="pv-desc">Lưu đoạn trích hay theo từng chương, gắn thẻ môn học và xuất trang in gọn trong hai phút.</p>
+              <div class="pv-foot"><span class="pv-count">12 ghi chép</span><a class="pv-btn" href="#td-keo">Xem sổ</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="tom-tat-lech" class="ket" style="margin-top:var(--s3)"></div>
+    </div>
+
+    <div>
+      <div class="thanh-keo">
+        <label class="muc-keo">
+          <span class="muc-keo-dau">
+            <span><span data-en>Card outer padding (Round 2)</span><span data-vi>Đệm vỏ thẻ (Vòng 2)</span></span>
+            <span><span class="so" id="v-pad">12 px</span> <span class="lech-tag" id="d-pad"></span></span>
+          </span>
+          <input id="s-pad" type="range" min="4" max="24" step="1" value="12">
+        </label>
+
+        <label class="muc-keo">
+          <span class="muc-keo-dau">
+            <span><span data-en>Inner cover radius (Round 4, outer 20 px)</span><span data-vi>Bo góc ảnh trong (Vòng 4, vỏ 20 px)</span></span>
+            <span><span class="so" id="v-rin">8 px</span> <span class="lech-tag" id="d-rin"></span></span>
+          </span>
+          <input id="s-rin" type="range" min="0" max="20" step="1" value="8">
+        </label>
+
+        <label class="muc-keo">
+          <span class="muc-keo-dau">
+            <span><span data-en>Title font size (Round 3)</span><span data-vi>Cỡ chữ tiêu đề (Vòng 3)</span></span>
+            <span><span class="so" id="v-tsize">19 px</span> <span class="lech-tag" id="d-tsize"></span></span>
+          </span>
+          <input id="s-tsize" type="range" min="15" max="24" step="1" value="19">
+        </label>
+
+        <label class="muc-keo">
+          <span class="muc-keo-dau">
+            <span><span data-en>Body line height (Round 3)</span><span data-vi>Giãn dòng thân bài (Vòng 3)</span></span>
+            <span><span class="so" id="v-lh">1,60</span> <span class="lech-tag" id="d-lh"></span></span>
+          </span>
+          <input id="s-lh" type="range" min="1.15" max="1.9" step="0.05" value="1.6">
+        </label>
+
+        <label class="muc-keo">
+          <span class="muc-keo-dau">
+            <span><span data-en>Card border width (Round 4)</span><span data-vi>Độ dày viền thẻ (Vòng 4)</span></span>
+            <span><span class="so" id="v-bw">1 px</span> <span class="lech-tag" id="d-bw"></span></span>
+          </span>
+          <input id="s-bw" type="range" min="0" max="3" step="1" value="1">
+        </label>
+
+        <label class="muc-keo">
+          <span class="muc-keo-dau">
+            <span><span data-en>Button min height (Round 4)</span><span data-vi>Chiều cao nút (Vòng 4)</span></span>
+            <span><span class="so" id="v-btnh">44 px</span> <span class="lech-tag" id="d-btnh"></span></span>
+          </span>
+          <input id="s-btnh" type="range" min="28" max="56" step="2" value="44">
+        </label>
+      </div>
+
+      <div class="hang-nut">
+        <button id="nut-ve-mau" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+        <button id="nut-chep" type="button" class="chinh"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+        <span id="tb-chep" class="phu" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="css-hop">
+        <pre><code id="ma-keo"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2: SPOT THE 7 BUGS -->
+<section class="san" aria-labelledby="td-loi">
+  <h2 id="td-loi"><span data-en>2. Spot seven bugs in the ugly board</span><span data-vi>2. Tìm bảy lỗi trong phiên bản xấu</span></h2>
+  <div class="xau-dau">
+    <p class="phu" style="margin:0">
+      <span data-en>Click directly on anything that breaks layout, typography, colour restraint, or tap comfort across Rounds 2 to 4.</span>
+      <span data-vi>Bấm trực tiếp vào phần tử bị hỏng ở Vòng 2, Vòng 3 và Vòng 4. Đếm đủ bảy lỗi.</span>
+    </p>
+    <div class="hang-nut" style="margin:0">
+      <span class="so" id="dem-loi">0 / 7</span>
+      <button id="nut-goi-y" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <button id="nut-lam-lai-loi" type="button"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+    </div>
+  </div>
+
+  <div id="khu-xau" data-xau></div>
+  <div id="chi-tiet-loi" class="ket luu-y" aria-live="polite"></div>
+  <div id="ds-loi" class="ds-loi"></div>
+</section>
+
+<!-- PART 3: SELF-GRADER + OVERLAY -->
+<section class="san" aria-labelledby="td-cham">
+  <h2 id="td-cham"><span data-en>3. Grade your code and compare overlay</span><span data-vi>3. Tự chấm mã của bạn và chồng hình so với mẫu</span></h2>
+  <p class="phu">
+    <span data-en>Paste your complete HTML file (starter plus your CSS from Steps 1 to 5). The grader renders it safely with scripts disabled and measures the real layout.</span>
+    <span data-vi>Dán trọn tệp HTML của bạn (tệp bắt đầu cộng CSS từ Bước 1 tới Bước 5). Máy dựng trong khung cách ly không chạy script và đo trực tiếp bằng trình duyệt.</span>
+  </p>
+
+  <label for="o-ma" class="phu" style="display:block;margin-bottom:var(--s2)">
+    <span data-en>Your HTML + CSS</span><span data-vi>Mã HTML và CSS của bạn</span>
+  </label>
+  <textarea id="o-ma" class="o-ma" spellcheck="false"></textarea>
+
+  <div class="hang-nut">
+    <button id="nut-cham" type="button" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button id="nut-dan-mau" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="nut-dan-xau" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    <span id="tong-diem" class="so" aria-live="polite"></span>
+  </div>
+
+  <iframe id="khung-cham" class="khung-an" sandbox="allow-same-origin" title="Grader sandbox"></iframe>
+  <div id="bang-cham" class="bang-cham" aria-live="polite"></div>
+
+  <h3><span data-en>Overlay comparison</span><span data-vi>Chồng hình lên bản mẫu</span></h3>
+  <div class="dieu-khien">
+    <label>
+      <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="v-mo">50%</span></span>
+      <input id="s-mo" type="range" min="0" max="100" step="5" value="50">
+    </label>
+  </div>
+  <div class="chong-khung" id="chong-khung">
+    <div class="chong-lop" id="lop-mau"><iframe id="anh-mau" src="ttg-11-5-sua-vong-hai-ba/mau.html" sandbox="allow-same-origin" title="Model comparison"></iframe></div>
+    <div class="chong-lop" id="lop-minh" style="opacity:0.5"><iframe id="anh-minh" sandbox="allow-same-origin" title="Your submission"></iframe></div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-11-5-sua-vong-hai-ba';
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- PART 1: SLIDERS ---------- */
+  const MAU = { pad: 12, rin: 8, tsize: 19, lh: 1.6, bw: 1, btnh: 44 };
+  const sl = {
+    pad: UX.$('#s-pad'),
+    rin: UX.$('#s-rin'),
+    tsize: UX.$('#s-tsize'),
+    lh: UX.$('#s-lh'),
+    bw: UX.$('#s-bw'),
+    btnh: UX.$('#s-btnh')
+  };
+  const pv = UX.$('#pv-r4');
+
+  function kheGoc(outer, pad, inner) {
+    return pad * Math.SQRT2 - (outer - inner) * (Math.SQRT2 - 1);
+  }
+
+  function veKeo() {
+    const pad = Number(sl.pad.value);
+    const rin = Number(sl.rin.value);
+    const tsize = Number(sl.tsize.value);
+    const lh = Number(sl.lh.value);
+    const bw = Number(sl.bw.value);
+    const btnh = Number(sl.btnh.value);
+
+    pv.style.setProperty('--t-pad', pad + 'px');
+    pv.style.setProperty('--t-rin', rin + 'px');
+    pv.style.setProperty('--t-tsize', tsize + 'px');
+    pv.style.setProperty('--t-lh', String(lh));
+    pv.style.setProperty('--t-bw', bw + 'px');
+    pv.style.setProperty('--t-btnh', btnh + 'px');
+
+    UX.$('#v-pad').textContent = fmt(pad) + ' px';
+    UX.$('#v-rin').textContent = fmt(rin) + ' px';
+    UX.$('#v-tsize').textContent = fmt(tsize) + ' px';
+    UX.$('#v-lh').textContent = fmt(lh, 2);
+    UX.$('#v-bw').textContent = fmt(bw) + ' px';
+    UX.$('#v-btnh').textContent = fmt(btnh) + ' px';
+
+    const lechList = [];
+    const danhDau = (id, val, target, unit, dec, enName, viName) => {
+      const diff = Number((val - target).toFixed(2));
+      const el = UX.$('#d-' + id);
+      if (diff === 0) {
+        el.textContent = '';
+      } else {
+        const dau = diff > 0 ? '+' : '';
+        const text = dau + fmt(diff, dec) + (unit ? ' ' + unit : '');
+        el.textContent = '(' + text + ')';
+        lechList.push(UX.t(enName, viName) + ' ' + text);
+      }
+    };
+
+    danhDau('pad', pad, MAU.pad, 'px', 0, 'padding', 'đệm');
+    danhDau('rin', rin, MAU.rin, 'px', 0, 'inner radius', 'bo góc ảnh');
+    danhDau('tsize', tsize, MAU.tsize, 'px', 0, 'title size', 'cỡ tiêu đề');
+    danhDau('lh', lh, MAU.lh, '', 2, 'line-height', 'giãn dòng');
+    danhDau('bw', bw, MAU.bw, 'px', 0, 'border', 'viền');
+    danhDau('btnh', btnh, MAU.btnh, 'px', 0, 'button height', 'cao nút');
+
+    const idealRin = Math.max(0, 20 - pad);
+    const diag = kheGoc(20, pad, rin);
+    const box = UX.$('#tom-tat-lech');
+    const gocMsg = UX.t(
+      `Diagonal corner gap: ${fmt(diag, 2)} px (side strip is ${fmt(pad)} px; concentric inner radius = ${fmt(idealRin)} px).`,
+      `Khe góc chéo hiện tại: ${fmt(diag, 2)} px (dải đệm cạnh là ${fmt(pad)} px; bo góc đồng tâm cần ${fmt(idealRin)} px).`
+    );
+
+    if (lechList.length === 0) {
+      box.className = 'ket';
+      box.textContent = UX.t('Matches the model exactly. ', 'Đang khớp hoàn toàn với bản mẫu. ') + gocMsg;
+    } else {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t('Off model: ', 'Đang lệch mẫu: ') + lechList.join(', ') + '. ' + gocMsg;
+    }
+
+    UX.$('#ma-keo').textContent =
+`.r2 {
+  padding: ${pad}px;
+}
+.r3 .card-title {
+  font-size: ${tsize}px;
+}
+.r3 .card-desc {
+  line-height: ${lh.toFixed(2)};
+}
+.r4 {
+  border: ${bw}px solid var(--line);
+}
+.r4 .card-cover {
+  border-radius: ${rin}px;
+}
+.r4 .card-btn {
+  min-height: ${btnh}px;
+}`;
+  }
+
+  Object.values(sl).forEach((el) => el.addEventListener('input', veKeo));
+  UX.$('#nut-ve-mau').addEventListener('click', () => {
+    Object.entries(MAU).forEach(([k, v]) => { sl[k].value = String(v); });
+    veKeo();
+  });
+  UX.$('#nut-chep').addEventListener('click', async () => {
+    const txt = UX.$('#ma-keo').textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      UX.$('#tb-chep').textContent = UX.t('Copied.', 'Đã chép.');
+    } catch {
+      UX.$('#tb-chep').textContent = UX.t('Select the code box to copy.', 'Hãy bôi đen khối mã để chép.');
+    }
+    setTimeout(() => { UX.$('#tb-chep').textContent = ''; }, 2000);
+  });
+
+  /* ---------- PART 2: SPOT 7 BUGS ---------- */
+  const LOI = {
+    '1': {
+      en: ['Round 2 footer not pinned', 'The layout pass promises alignment, yet the footer hugs the text on the left and leaves empty space on the right.', 'Add flex: 1 on .r2 and .card-body, then margin-top: auto and justify-content: space-between on .card-foot.'],
+      vi: ['Chân thẻ Vòng 2 chưa ghim đáy', 'Vòng 2 sửa bố cục nhưng chân thẻ vẫn tụ lại bên trái, không căn thẳng đáy với các thẻ cùng hàng.', 'Đặt flex: 1 cho .r2 và .card-body, rồi dùng margin-top: auto cùng justify-content: space-between cho .card-foot.']
+    },
+    '2': {
+      en: ['Flat title size in Round 3', 'At 16 px against 15 px body text, the title blends into the paragraph and loses reading hierarchy.', 'Raise .r3 .card-title to 19 px with font-weight: 700 so the eye lands there first.'] ,
+      vi: ['Tiêu đề Vòng 3 gần bằng chữ thân bài', 'Tiêu đề 16 px đặt cạnh thân bài 15 px khiến hai tầng chữ lẫn vào nhau, mắt không biết đọc đâu trước.', 'Tăng .r3 .card-title lên 19 px với font-weight: 700 để tách hẳn tầng đọc đầu tiên.']
+    },
+    '3': {
+      en: ['Crushed body line-height in Round 3', 'At 1.15 line-height, Vietnamese diacritics nearly collide between lines and slow down reading.', 'Give .r3 .card-desc a 14 px size and 1.6 line-height for comfortable breathing room.'] ,
+      vi: ['Giãn dòng thân bài Vòng 3 quá chật', 'Giãn dòng 1,15 khiến dấu tiếng Việt hàng dưới suýt chạm chân chữ hàng trên, đọc vài câu đã mỏi.', 'Hạ thân bài xuống 14 px và mở line-height lên 1.6 cho từng dòng dễ thở.']
+    },
+    '4': {
+      en: ['Equal inner and outer corners in Round 4', 'Setting the cover to 20 px inside a 20 px card makes the diagonal corner gap swell noticeably.', 'Subtract the outer padding from the outer radius (20 minus 12 gives 8 px) so both arcs stay concentric.'] ,
+      vi: ['Bo góc ảnh Vòng 4 bằng đúng bo góc vỏ', 'Cùng bo 20 px ở cả vỏ lẫn ảnh khiến khe trắng ở bốn góc cua phình to ra trông như ảnh bị lỏng.', 'Lấy bán kính ngoài trừ khoảng đệm (20 trừ 12 còn 8 px) để hai đường cong chạy đồng tâm.']
+    },
+    '5': {
+      en: ['Clashing orange tag in Round 4', 'A loud orange pill fights with the green button and steals attention away from the card title.', 'Pull the tag into the same accent family using --accent-soft and --tag-ink.'] ,
+      vi: ['Nhãn phụ Vòng 4 dùng màu cam chọi', 'Miếng nhãn cam gắt giành mắt mạnh hơn cả tiêu đề và chọi trực tiếp với nút màu xanh.', 'Kéo nhãn về cùng họ màu nhấn bằng --accent-soft và --tag-ink để bảng màu yên lại.']
+    },
+    '6': {
+      en: ['Tiny button with focus ring removed', 'A 28 px button is awkward to tap on a phone, and outline: none leaves keyboard users blind on Tab.', 'Set min-height: 44px and add a clear :focus-visible outline with offset.'] ,
+      vi: ['Nút Vòng 4 quá nhỏ và xoá vòng tiêu điểm', 'Chiều cao 28 px rất khó bấm trên điện thoại, còn outline: none làm người dùng phím Tab mất dấu.', 'Đặt min-height: 44px và thêm vòng :focus-visible rõ ràng có outline-offset.']
+    },
+    '7': {
+      en: ['Over-polished card shell: heavy shadow and tight padding', 'A dark 34 px shadow, thick 2 px border, and 5 px padding make the final card look heavy and cramped.', 'Drop to a 1 px neutral border, a soft two-layer shadow token, and 12 px outer padding.'] ,
+      vi: ['Vỏ thẻ Vòng 4 sửa quá tay: bóng dày và đệm sát mép', 'Bóng đen đậm 34 px, viền dày 2 px cùng đệm 5 px khiến thẻ cuối trông nặng nề và chật chội.', 'Hạ viền còn 1 px màu trung tính, dùng bóng nhẹ hai lớp và giữ đệm ngoài 12 px.']
+    }
+  };
+
+  const daTim = new Set();
+  let dangChonLoi = null;
+  let cachedXauHtml = '';
+  let cachedLgHtml = '';
+
+  function scopeCss(css, prefix) {
+    return css.replace(/(^|\{|\})\s*([^{}@;]+)\{/g, (m, br, sel) => {
+      const t = sel.trim();
+      if (!t || t.startsWith('@')) return m;
+      const out = t.split(',').map((s) => {
+        const x = s.trim();
+        if (!x || x === ':root' || x === 'body' || x === 'html') return prefix;
+        return prefix + ' ' + x;
+      }).join(', ');
+      return br + '\n' + out + ' {';
+    });
+  }
+
+  function ganSuKienXau() {
+    const khu = UX.$('#khu-xau');
+    UX.$$('[data-loi]', khu).forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      const chon = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = el.getAttribute('data-loi');
+        daTim.add(id);
+        dangChonLoi = id;
+        el.classList.remove('goi-y');
+        el.classList.add('da-tim');
+        veLoi();
+      };
+      el.addEventListener('click', chon);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') chon(e);
+      });
+    });
+  }
+
+  function veLoi() {
+    UX.$('#dem-loi').textContent = `${daTim.size} / 7`;
+    const box = UX.$('#chi-tiet-loi');
+    if (!dangChonLoi) {
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(
+        'Click any flawed detail inside Rounds 2, 3, or 4 above. Use Hint if you get stuck.',
+        'Bấm vào một chi tiết thấy sai ở Vòng 2, Vòng 3 hoặc Vòng 4 phía trên. Bấm Gợi ý nếu cần khoanh vùng.'
+      );
+    } else {
+      const info = LOI[dangChonLoi][UX.lang];
+      box.className = 'ket';
+      box.innerHTML = `<strong>#${dangChonLoi} · ${info[0]}</strong><br>${info[1]}<br>${UX.t('Fix: ', 'Cách sửa: ')}${info[2]}`;
+    }
+
+    const ds = UX.$('#ds-loi');
+    ds.innerHTML = '';
+    [...daTim].sort().forEach((id) => {
+      const info = LOI[id][UX.lang];
+      const d = document.createElement('div');
+      d.className = 'ket';
+      d.style.margin = '0';
+      d.innerHTML = `<strong>#${id} · ${info[0]}</strong> — ${info[2]}`;
+      ds.appendChild(d);
+    });
+  }
+
+  async function napXau() {
+    try {
+      const res = await fetch(`${SLUG}/xau.html`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      cachedXauHtml = await res.text();
+      const doc = new DOMParser().parseFromString(cachedXauHtml, 'text/html');
+      const styleText = doc.querySelector('style')?.textContent || '';
+      const mainHtml = doc.querySelector('main')?.innerHTML || '';
+      const st = document.createElement('style');
+      st.textContent = scopeCss(styleText, '[data-xau]');
+      const khu = UX.$('#khu-xau');
+      khu.innerHTML = '';
+      khu.appendChild(st);
+      const wrap = document.createElement('div');
+      wrap.innerHTML = mainHtml;
+      khu.appendChild(wrap);
+      ganSuKienXau();
+    } catch {
+      UX.$('#khu-xau').innerHTML = `<p class="phu">${UX.t(
+        'Open this lab from a local server to load the interactive ugly board from ' + SLUG + '/xau.html.',
+        'Mở trang mô phỏng qua máy chủ cục bộ để nạp bảng xấu từ ' + SLUG + '/xau.html.'
+      )}</p>`;
+    }
+  }
+
+  UX.$('#nut-goi-y').addEventListener('click', () => {
+    const khu = UX.$('#khu-xau');
+    UX.$$('.goi-y', khu).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!daTim.has(String(i))) {
+        const el = khu.querySelector(`[data-loi="${i}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        break;
+      }
+    }
+  });
+
+  UX.$('#nut-lam-lai-loi').addEventListener('click', () => {
+    daTim.clear();
+    dangChonLoi = null;
+    UX.$$('[data-loi]', UX.$('#khu-xau')).forEach((el) => {
+      el.classList.remove('da-tim', 'goi-y');
+    });
+    veLoi();
+  });
+
+  /* ---------- PART 3: SELF-GRADER ---------- */
+  function rgbToLum(rgb) {
+    const m = rgb.match(/\d+(\.\d+)?/g);
+    if (!m || m.length < 3) return null;
+    const [r, g, b] = m.slice(0, 3).map((x) => {
+      const v = Number(x) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRgb(fg, bg) {
+    const l1 = rgbToLum(fg), l2 = rgbToLum(bg);
+    if (l1 === null || l2 === null) return 0;
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  let lastResults = null;
+
+  function renderResults() {
+    const box = UX.$('#bang-cham');
+    const diem = UX.$('#tong-diem');
+    if (!lastResults) {
+      box.innerHTML = '';
+      diem.textContent = '';
+      return;
+    }
+    const okCount = lastResults.filter((r) => r.ok).length;
+    diem.textContent = UX.t(`${okCount} / ${lastResults.length} passed`, `Đạt ${okCount} / ${lastResults.length} tiêu chí`);
+    box.innerHTML = '';
+    lastResults.forEach((r) => {
+      const div = document.createElement('div');
+      div.className = r.ok ? 'ket' : 'ket hong';
+      div.style.margin = '0';
+      const title = UX.t(r.enTitle, r.viTitle);
+      const detail = UX.t(r.enDetail, r.viDetail);
+      const fix = UX.t(r.enFix, r.viFix);
+      div.innerHTML = `<strong>${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')} · ${title}</strong><br>${detail}${r.ok ? '' : '<br>' + fix}`;
+      box.appendChild(div);
+    });
+  }
+
+  function chamMa() {
+    const code = UX.$('#o-ma').value.trim();
+    if (!code) return;
+    const ifr = UX.$('#khung-cham');
+    UX.$('#anh-minh').srcdoc = code;
+    ifr.onload = () => {
+      const doc = ifr.contentDocument;
+      const win = ifr.contentWindow;
+      if (!doc || !win) return;
+      const cs = (el) => (el ? win.getComputedStyle(el) : null);
+      const rect = (el) => (el ? el.getBoundingClientRect() : null);
+
+      const board = doc.querySelector('.board');
+      const r1 = doc.querySelector('.r1');
+      const r2 = doc.querySelector('.r2:not(.r3)');
+      const r3 = doc.querySelector('.r3:not(.r4)');
+      const r4 = doc.querySelector('.r4');
+      const stopBar = doc.querySelector('.stop-bar');
+      const stopList = doc.querySelector('.stop-list');
+      const rawCss = [...doc.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+
+      const res = [];
+
+      // 1. Step 1: Side-by-side comparison board
+      const bCs = cs(board);
+      const bGap = bCs ? parseFloat(bCs.columnGap || bCs.gap) || 0 : 0;
+      const rr1 = rect(r1), rr4 = rect(r4);
+      const sameRow = rr1 && rr4 && Math.abs(rr1.top - rr4.top) <= 6 && rr4.left > rr1.right - 2;
+      const ok1 = Boolean(bCs && bCs.display === 'grid' && sameRow && bGap >= 12 && bGap <= 28);
+      res.push({
+        ok: ok1,
+        enTitle: 'Step 1: Four rounds side by side',
+        viTitle: 'Bước 1: Bốn vòng nằm cạnh nhau',
+        enDetail: `Measured display: ${bCs ? bCs.display : 'missing'}, gap: ${fmt(bGap)} px, same horizontal row: ${sameRow ? 'yes' : 'no'}. Needed: grid, gap 12–28 px, all cards on one row.`,
+        viDetail: `Đo được display: ${bCs ? bCs.display : 'thiếu'}, khoảng cách: ${fmt(bGap)} px, cùng hàng ngang: ${sameRow ? 'có' : 'không'}. Cần: grid, gap từ 12 tới 28 px, bốn thẻ nằm cùng hàng.`,
+        enFix: 'Fix .board with display: grid, grid-template-columns, gap (12–28 px), and align-items: stretch.',
+        viFix: 'Sửa trong .board: đặt display: grid, chia cột ngang, gap trong khoảng 12 tới 28 px và align-items: stretch.'
+      });
+
+      // 2. Step 2: Round 2 padding + aligned footers
+      const p1 = r1 ? parseFloat(cs(r1).paddingLeft) || 0 : 0;
+      const p2 = r2 ? parseFloat(cs(r2).paddingLeft) || 0 : 0;
+      const f2 = r2 ? r2.querySelector('.card-foot') : null;
+      const f4 = r4 ? r4.querySelector('.card-foot') : null;
+      const rf2 = rect(f2), rf4 = rect(f4);
+      const footDiff = rf2 && rf4 ? Math.abs(rf2.bottom - rf4.bottom) : 999;
+      const f2Justify = f2 ? cs(f2).justifyContent : '';
+      const ok2 = p2 >= 10 && p2 <= 24 && (p2 - p1) >= 4 && footDiff <= 3 && f2Justify === 'space-between';
+      res.push({
+        ok: ok2,
+        enTitle: 'Step 2: Round 2 breathing room and pinned footer',
+        viTitle: 'Bước 2: Vòng 2 mở khoảng thở và ghim chân thẻ',
+        enDetail: `Measured Round 2 padding: ${fmt(p2)} px (Round 1: ${fmt(p1)} px), footer vertical offset vs Round 4: ${fmt(footDiff, 1)} px, footer justify: ${f2Justify || 'missing'}. Needed: padding 10–24 px (at least 4 px above Round 1), footers level within 3 px, space-between.`,
+        viDetail: `Đo được đệm Vòng 2: ${fmt(p2)} px (Vòng 1: ${fmt(p1)} px), lệch đáy chân thẻ so với Vòng 4: ${fmt(footDiff, 1)} px, căn chân thẻ: ${f2Justify || 'thiếu'}. Cần: đệm 10 tới 24 px (lớn hơn Vòng 1 ít nhất 4 px), đáy chân thẻ lệch không quá 3 px, căn space-between.`,
+        enFix: 'Fix .r2 padding (10–24 px), flex: 1 on .r2 and .r2 .card-body, and margin-top: auto with justify-content: space-between on .r2 .card-foot.',
+        viFix: 'Sửa .r2 padding (10 tới 24 px), thêm flex: 1 cho .r2 và .r2 .card-body, rồi margin-top: auto cùng justify-content: space-between cho .r2 .card-foot.'
+      });
+
+      // 3. Step 3: Round 3 typography hierarchy
+      const t3 = r3 ? cs(r3.querySelector('.card-title')) : null;
+      const d3 = r3 ? cs(r3.querySelector('.card-desc')) : null;
+      const m3 = r3 ? cs(r3.querySelector('.card-meta')) : null;
+      const ts3 = t3 ? parseFloat(t3.fontSize) : 0;
+      const ds3 = d3 ? parseFloat(d3.fontSize) : 0;
+      const lh3 = d3 && ds3 ? parseFloat(d3.lineHeight) / ds3 : 0;
+      const ms3 = m3 ? parseFloat(m3.fontSize) : 99;
+      const ok3 = ts3 >= 18 && ts3 <= 26 && (ts3 - ds3) >= 3 && lh3 >= 1.45 && lh3 <= 1.85 && ms3 <= 13;
+      res.push({
+        ok: ok3,
+        enTitle: 'Step 3: Round 3 typography hierarchy',
+        viTitle: 'Bước 3: Vòng 3 tách rõ thứ bậc chữ',
+        enDetail: `Measured title: ${fmt(ts3)} px, body: ${fmt(ds3)} px (line-height ${fmt(lh3, 2)}), meta: ${fmt(ms3)} px. Needed: title 18–26 px and at least 3 px larger than body, body line-height 1.45–1.85, meta 13 px or smaller.`,
+        viDetail: `Đo được tiêu đề: ${fmt(ts3)} px, thân bài: ${fmt(ds3)} px (giãn dòng ${fmt(lh3, 2)}), chữ phụ: ${fmt(ms3)} px. Cần: tiêu đề 18 tới 26 px và lớn hơn thân ít nhất 3 px, giãn dòng 1,45 tới 1,85, chữ phụ tối đa 13 px.`,
+        enFix: 'Fix .r3 .card-title font-size, .r3 .card-desc font-size and line-height, and .r3 .card-meta font-size.',
+        viFix: 'Sửa cỡ chữ .r3 .card-title, cỡ và giãn dòng .r3 .card-desc, cùng cỡ chữ .r3 .card-meta.'
+      });
+
+      // 4. Step 4a: Concentric corners in Round 4
+      const c4 = cs(r4);
+      const cov4 = r4 ? cs(r4.querySelector('.card-cover')) : null;
+      const rOut = c4 ? parseFloat(c4.borderTopLeftRadius) || 0 : 0;
+      const pad4 = c4 ? parseFloat(c4.paddingLeft) || 0 : 0;
+      const rIn = cov4 ? parseFloat(cov4.borderTopLeftRadius) || 0 : 0;
+      const idealIn = Math.max(0, rOut - pad4);
+      const ok4 = rOut >= 8 && rOut > rIn && Math.abs(rIn - idealIn) <= 2;
+      res.push({
+        ok: ok4,
+        enTitle: 'Step 4: Concentric inner and outer corners',
+        viTitle: 'Bước 4: Bo góc ảnh đồng tâm với vỏ thẻ',
+        enDetail: `Measured outer radius: ${fmt(rOut)} px, padding: ${fmt(pad4)} px, inner cover radius: ${fmt(rIn)} px. Needed: inner radius near outer minus padding (${fmt(idealIn)} px, within 2 px).`,
+        viDetail: `Đo được bo vỏ ngoài: ${fmt(rOut)} px, đệm: ${fmt(pad4)} px, bo ảnh trong: ${fmt(rIn)} px. Cần: bo trong khớp ngoài trừ đệm (khoảng ${fmt(idealIn)} px, sai số tối đa 2 px).`,
+        enFix: 'Set .r4 .card-cover border-radius to outer radius minus .r4 padding.',
+        viFix: 'Đặt border-radius của .r4 .card-cover bằng bán kính vỏ ngoài trừ khoảng đệm của .r4.'
+      });
+
+      // 5. Step 4b: Colour restraint, calm border, AA contrast
+      const bw4 = c4 ? parseFloat(c4.borderTopWidth) || 0 : 99;
+      const btn1 = r1 ? cs(r1.querySelector('.card-btn')) : null;
+      const btn4 = r4 ? cs(r4.querySelector('.card-btn')) : null;
+      const title4 = r4 ? cs(r4.querySelector('.card-title')) : null;
+      const desc4 = r4 ? cs(r4.querySelector('.card-desc')) : null;
+      const btnChanged = Boolean(btn1 && btn4 && btn4.backgroundColor !== btn1.backgroundColor);
+      const mutedBody = Boolean(title4 && desc4 && desc4.color !== title4.color);
+      const btnRatio = btn4 ? contrastRgb(btn4.color, btn4.backgroundColor) : 0;
+      const ok5 = bw4 <= 1.5 && btnChanged && mutedBody && btnRatio >= 4.5;
+      res.push({
+        ok: ok5,
+        enTitle: 'Step 4: Calm border, restrained palette, and AA button contrast',
+        viTitle: 'Bước 4: Hạ viền, gom bảng màu và tương phản nút đạt AA',
+        enDetail: `Measured border: ${fmt(bw4, 1)} px, accent switched from draft: ${btnChanged ? 'yes' : 'no'}, body muted below title: ${mutedBody ? 'yes' : 'no'}, button contrast: ${fmt(btnRatio, 2)}:1. Needed: border 1.5 px or thinner, new accent, muted body, contrast at least 4.5:1.`,
+        viDetail: `Đo được viền: ${fmt(bw4, 1)} px, đã đổi màu nhấn khỏi bản nháp: ${btnChanged ? 'có' : 'không'}, thân bài đã hạ tông so với tiêu đề: ${mutedBody ? 'có' : 'không'}, tương phản nút: ${fmt(btnRatio, 2)} lần. Cần: viền tối đa 1,5 px, đổi màu nhấn, hạ màu chữ phụ và tương phản nút từ 4,5 lần trở lên.`,
+        enFix: 'Set .r4 border to 1px solid var(--line), mute .r4 .card-desc color, and style .r4 .card-btn with an AA-passing accent pair.',
+        viFix: 'Đặt viền .r4 thành 1px solid var(--line), hạ màu .r4 .card-desc và chọn cặp màu nền/chữ cho .r4 .card-btn đạt tương phản từ 4,5 lần.'
+      });
+
+      // 6. Step 4c: Tap target height
+      const btn4Rect = r4 ? rect(r4.querySelector('.card-btn')) : null;
+      const btnH = btn4Rect ? btn4Rect.height : 0;
+      const ok6 = btnH >= 44;
+      res.push({
+        ok: ok6,
+        enTitle: 'Step 4: Comfortable tap target on Round 4 button',
+        viTitle: 'Bước 4: Nút bấm Vòng 4 đủ cao để chạm thoải mái',
+        enDetail: `Measured .r4 .card-btn height: ${fmt(btnH, 1)} px. Needed: at least 44 px.`,
+        viDetail: `Đo được chiều cao .r4 .card-btn: ${fmt(btnH, 1)} px. Cần: tối thiểu 44 px.`,
+        enFix: 'Set min-height: 44px on .r4 .card-btn.',
+        viFix: 'Thêm min-height: 44px cho .r4 .card-btn.'
+      });
+
+      // 7. Step 5: Interactive states + reduced motion + stopping bar
+      const hasHover = /\.r4[^\{]*:hover/.test(rawCss);
+      const hasFocus = /:focus-visible[\s\S]*?outline\s*:\s*(?!none|0\b)/i.test(rawCss);
+      const hasReduced = /prefers-reduced-motion/.test(rawCss);
+      const sbCs = cs(stopBar);
+      const slCs = cs(stopList);
+      const sbPad = sbCs ? parseFloat(sbCs.paddingTop) || 0 : 0;
+      const slGrid = Boolean(slCs && (slCs.display === 'grid' || slCs.display === 'flex'));
+      const ok7 = hasHover && hasFocus && hasReduced && sbPad >= 14 && slGrid;
+      res.push({
+        ok: ok7,
+        enTitle: 'Step 5: Hover, keyboard focus, reduced motion, and stopping bar',
+        viTitle: 'Bước 5: Trạng thái rê, vòng phím Tab, giảm chuyển động và thanh dừng lại',
+        enDetail: `Detected hover: ${hasHover ? 'yes' : 'no'}, visible focus-visible: ${hasFocus ? 'yes' : 'no'}, reduced-motion guard: ${hasReduced ? 'yes' : 'no'}, stop-bar padding: ${fmt(sbPad)} px, stop-list layout: ${slCs ? slCs.display : 'missing'}.`,
+        viDetail: `Kiểm tra rê chuột: ${hasHover ? 'có' : 'không'}, vòng :focus-visible rõ: ${hasFocus ? 'có' : 'không'}, bảo vệ prefers-reduced-motion: ${hasReduced ? 'có' : 'không'}, đệm thanh dừng lại: ${fmt(sbPad)} px, bố cục danh sách dừng: ${slCs ? slCs.display : 'thiếu'}.`,
+        enFix: 'Add .r4:hover, .r4 .card-btn:focus-visible with a visible outline, @media (prefers-reduced-motion: reduce), and grid layout on .stop-list inside .stop-bar.',
+        viFix: 'Thêm luật .r4:hover, .r4 .card-btn:focus-visible có outline rõ, khối @media (prefers-reduced-motion: reduce), đệm cho .stop-bar và display: grid cho .stop-list.'
+      });
+
+      lastResults = res;
+      renderResults();
+    };
+    ifr.srcdoc = code;
+  }
+
+  UX.$('#nut-cham').addEventListener('click', chamMa);
+
+  UX.$('#nut-dan-mau').addEventListener('click', async () => {
+    try {
+      if (!cachedLgHtml) {
+        const res = await fetch(`${SLUG}/loi-giai.html`);
+        if (res.ok) cachedLgHtml = await res.text();
+      }
+      if (cachedLgHtml) {
+        UX.$('#o-ma').value = cachedLgHtml;
+        chamMa();
+      }
+    } catch {}
+  });
+
+  UX.$('#nut-dan-xau').addEventListener('click', async () => {
+    try {
+      if (!cachedXauHtml) {
+        const res = await fetch(`${SLUG}/xau.html`);
+        if (res.ok) cachedXauHtml = await res.text();
+      }
+      if (cachedXauHtml) {
+        UX.$('#o-ma').value = cachedXauHtml;
+        chamMa();
+      }
+    } catch {}
+  });
+
+  /* Overlay opacity & responsive scaling */
+  const sMo = UX.$('#s-mo');
+  sMo.addEventListener('input', () => {
+    const v = Number(sMo.value);
+    UX.$('#v-mo').textContent = v + '%';
+    UX.$('#lop-minh').style.opacity = String(v / 100);
+  });
+
+  function coChongHinh() {
+    const box = UX.$('#chong-khung');
+    const scale = box.clientWidth / 1120;
+    UX.$('#lop-mau').style.transform = `scale(${scale})`;
+    UX.$('#lop-minh').style.transform = `scale(${scale})`;
+  }
+  addEventListener('resize', coChongHinh);
+
+  UX.khiDoiTieng(() => {
+    veKeo();
+    veLoi();
+    renderResults();
+  });
+
+  addEventListener('DOMContentLoaded', () => {
+    veKeo();
+    veLoi();
+    napXau();
+    coChongHinh();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<span class="eyebrow">Chương 9 · Bài 9.4</span>
+<h2>Blender căn bản: dựng một căn nhà nhỏ</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có một căn nhà nhỏ do chính tay bạn dựng trong Blender từ một khối hộp, nắm chắc năm phím tay cốt lõi và giải thích được từng quyết định về tỷ lệ, vật liệu, ánh sáng lẫn ống kính.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/mau.html" target="_blank" rel="noopener">mẫu căn nhà hoàn chỉnh</a>, xem cả cảnh chiều lẫn cảnh tối, rồi ghi nhanh ba con số bạn đoán bằng mắt ra giấy để cuối bài mình so lại.</p>
+<ol>
+<li>Chỉ tính phần tường mặt tiền phía dưới mái tam giác, bề rộng mặt tiền gấp mấy lần chiều cao tường?</li>
+<li>Mỗi đầu mái đang trùm ra ngoài bức tường đầu hồi khoảng bao nhiêu centimet?</li>
+<li>Hai cạnh đứng ở góc nhà gần như song song. Máy ảnh đang đặt tiêu cự khoảng bao nhiêu milimet?</li>
+</ol>
+
+<h3>Mổ ngôi nhà thành năm lớp</h3>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1 · Tường</span><span class="lz-t">Khối nhà trên sàn</span><span class="lz-d">Kéo khối hộp thành thân tường và nhấc đáy lên mặt đất.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2 · Mái</span><span class="lz-t">Chóp hồi và mái dốc</span><span class="lz-d">Cắt đôi đỉnh tường kéo thành tam giác rồi lợp hai tấm mái.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3 · Chi tiết</span><span class="lz-t">Cửa, ống khói và sân</span><span class="lz-d">Thêm khối nhỏ quen cỡ người để tạo thước đo và gắn xuống cỏ.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 4 · Bề mặt</span><span class="lz-t">Vật liệu và vát mép</span><span class="lz-d">Tô màu mờ dịu và bo nhẹ góc vuông để cạnh bắt sáng mềm.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 5 · Ánh sáng</span><span class="lz-t">Nắng, trời và máy ảnh</span><span class="lz-d">Đặt nắng ấm cùng nền trời xanh dịu rồi căn khung hình.</span></div>
+</div>
+<p>Bạn lưu <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/bat-dau.html" target="_blank" rel="noopener">tệp bàn làm việc bắt đầu</a> về mở cạnh Blender; trong đó có sơ đồ ba trục, năm phím tắt, bảng màu mẫu và đoạn <code>cham.py</code> chấm bài.</p>
+
+<h3>Bước 1: dựng khối tường và đặt đáy chạm mặt đất</h3>
+<p>Blender luôn đặt tâm khối hộp mới tại gốc toạ độ nên nửa dưới bị chìm dưới mặt sàn. Giống như cắm que tăm vào giữa viên xốp rồi đặt lên bàn, bạn phải nhấc que tăm lên thì đáy viên xốp mới đứng gọn trên mặt bàn.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-1.webp" width="960" height="720" loading="lazy" alt="Khối hộp màu xám đã được kéo rộng làm tường nhà và đặt đáy sát mặt đất trong Blender"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bấm <code>Shift + A</code> thêm khối hộp (<code>Cube</code>), sửa <code>Size</code> ở bảng góc trái dưới từ <code>2 m</code> thành <code>1 m</code>, đặt tên <code>Walls</code>, rồi dùng phím co giãn <code>S</code> kèm từng trục <code>X</code>, <code>Y</code>, <code>Z</code> để kéo thành khối tường rộng hơn chiều sâu. Bấm <code>Ctrl + A</code> chọn <code>Scale</code> (đưa tỷ lệ về một để vát mép không bị méo), rồi bấm <code>G</code> theo trục đứng đưa đáy khối lên mặt đất.</p>
+<pre><code>S  X  ___   Enter   # bề rộng mặt tiền (mét)
+S  Y  ___   Enter   # chiều sâu (mét)
+S  Z  ___   Enter   # chiều cao tường (mét)
+Ctrl + A  &gt;  Scale
+G  ___  ___ Enter   # nhấc khối dọc trục đứng chạm sàn</code></pre>
+<p><strong>Đúng rồi khi:</strong> nhìn chính diện, đáy khối nằm khít trên trục đỏ <code>X</code> không tụt xuống sàn, và bảng thuộc tính <code>N</code> hiện Scale cả ba trục đều bằng 1.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Tâm khối ở mặt sàn thì phần chìm chiếm mấy phần chiều cao, và trục nào hướng lên trời?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mặt tiền rộng hơn chiều sâu, tường thấp hơn cả hai; hãy xem tâm khối nằm đâu so với chiều cao tường.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Gõ <code>S X 4</code>, <code>S Y 3</code>, <code>S Z 2.2</code>, <code>Ctrl + A &gt; Scale</code>, rồi <code>G Z 1.1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code class="language-python">def step_1():
+    box('Walls', (4, 3, 2.2), (0, 0, 1.1))</code></pre><p>Hàm <code>box</code> kéo khối 1 m thành 4 × 3 × 2,2 m và đặt tâm ở Z = 1,1 m để đáy nằm mốc 0.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bấm <code>G Z -1.1</code> đưa tâm về <code>0</code>; nửa dưới tường tụt ngay xuống dưới sàn. Xem xong nhấn <code>Ctrl + Z</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên Apply Scale sau khi bấm S.</strong> Lúc này mắt chưa thấy sai, nhưng sang Bước 4 mép vát sẽ bẹp ở cạnh dài và phình ở cạnh ngắn. Luôn bấm <code>Ctrl + A</code> chọn <code>Scale</code> sau khi co giãn.</p></div>
+
+<h3>Bước 2: kéo đỉnh hồi và lợp hai tấm mái dốc</h3>
+<p>Khối hộp phẳng đỉnh nhìn vẫn giống thùng hàng chứ chưa ra nhà. Hãy tưởng tượng bạn gấp đôi tờ bìa cứng để kéo chóp lều lên, rồi đội thêm chiếc mũ rộng vành che mưa cho tường. Ta bấm <code>Tab</code> sang chế độ sửa lưới và dùng cắt vòng cạnh <code>Ctrl + R</code> (Loop Cut) để tạo sống nóc trước khi lợp mái.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-2.webp" width="960" height="720" loading="lazy" alt="Khối tường đã có hai đầu hồi tam giác nhọn cùng hai tấm mái dốc và thanh nóc trùm ra ngoài mép tường"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Chọn <code>Walls</code>, bấm <code>Tab</code> rồi <code>Ctrl + R</code> cắt đôi cạnh trục <code>Y</code>, bấm chuột phải để vết cắt nằm đúng giữa. Bấm phím <code>2</code>, chọn riêng cạnh giữa ở mặt trên rồi dùng <code>G</code> kéo lên thành chóp. Bấm <code>Tab</code> thoát ra, dựng <code>Roof front</code> và <code>Roof back</code> rộng hơn tường theo trục <code>X</code>, xoay bằng <code>R</code> rồi đặt thêm <code>Roof ridge</code>.</p>
+<pre><code>Tab  &gt;  Ctrl + R    # cắt đôi đỉnh tường theo trục Y
+G  Z  ___   Enter   # nâng cạnh đỉnh thành chóp hồi (mét)
+Tab                 # quay về Object Mode
+S  X  ___   Enter   # bề rộng tấm mái (mét)
+R  ___  ___ Enter   # xoay tấm mái trước quanh trục ngang (độ)</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai đầu tường thành tam giác cân, hai tấm mái ôm sát sườn và trùm dư ra ngoài tường, còn thanh nóc che kín sống đỉnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ tâm nóc ra mép tường bằng nửa chiều sâu; nâng đỉnh bằng khoảng đó thì mái nghiêng thế nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nâng chóp cân với nửa chiều sâu tường, kéo mái rộng hơn hai đầu hồi và xoay quanh trục sống nóc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Nâng đỉnh bằng <code>G Z 1.5</code>, kéo mái rộng <code>4.7</code> m, xoay mái trước <code>R X 45</code> và mái sau <code>R X -45</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code class="language-python">def step_2():
+    walls = bpy.data.objects['Walls']
+    bm = bmesh.new()
+    bm.from_mesh(walls.data)
+    cut = [e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) &lt; 0.01 and abs(e.verts[0].co.y - e.verts[1].co.y) &gt; 1]
+    bmesh.ops.subdivide_edges(bm, edges=cut, cuts=1)
+    for v in bm.verts:
+        if abs(v.co.y) &lt; 0.01 and v.co.z &gt; 1:
+            v.co.z += 1.5
+    bm.to_mesh(walls.data)
+    bm.free()
+    slope = math.atan2(1.5, 1.5)
+    for name, side in (('Roof front', -1), ('Roof back', 1)):
+        half = math.hypot(1.5, 1.5) + 0.4
+        middle = half / 2
+        box(name, (4.7, half, 0.16), (0, side * (middle * math.cos(slope) - 0.02), 3.7 - middle * math.sin(slope) + 0.09), (-side * slope, 0, 0))
+    box('Roof ridge', (4.8, 0.3, 0.3), (0, 0, 3.75), (slope, 0, 0))</code></pre><p>Hàm <code>bmesh</code> chia đôi cạnh đỉnh và nâng 1,5 m tạo mái dốc 45 độ, còn tấm mái 4,7 m tạo vành che rõ hai đầu hồi.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> co bề rộng hai tấm mái về đúng <code>4</code> m bằng tường; mái cụt sát vách khiến thanh nóc thò trơ hai đầu. Xem xong trả lại <code>4.7</code> m.</p>
+
+<h3>Bước 3: thêm cửa, cửa sổ, ống khói và bãi cỏ cây</h3>
+<p>Thiếu chi tiết quen cỡ người thì mắt không phân biệt được nhà thật hay hộp diêm. Cũng như đặt một chiếc ghế gỗ trước bức tường trắng, vài khối nhỏ như cửa, ống khói và cây bám đất cho cả cảnh một thước đo rõ ràng.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-3.webp" width="960" height="720" loading="lazy" alt="Căn nhà xám đã có cửa chính, bậc thềm, hai cửa sổ có bậu, ống khói và bãi cỏ tròn với hai cây cùng một bụi cây"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Thêm <code>Door</code>, <code>Step</code>, <code>Window 1</code>, <code>Window 2</code>, <code>Sill 1</code>, <code>Sill 2</code> và <code>Chimney</code> bằng <code>Shift + A</code>, nhích mặt tiền ra trước theo trục <code>Y</code>. Đặt đĩa cỏ <code>Ground</code> dày 0,2 m ngang mốc 0, rồi thêm hai cây và bụi tròn <code>Leaves 3</code>.</p>
+<pre><code>S  X  0.8   S  Y  0.12   S  Z  ___   # chiều cao cửa Door (mét)
+G  Z  ___                             # nâng tâm cửa chạm đất
+S  X  0.45  S  Y  0.45   S  Z  ___   # chiều cao ống khói Chimney (mét)
+G  Z  ___                             # tâm đĩa đất Ground dày 0.2 m</code></pre>
+<p><strong>Đúng rồi khi:</strong> giữa đỉnh cửa và mép mái còn khoảng tường thoáng, ống khói nhô ngắn trên nóc, còn cây và bụi tròn bám chặt vào đĩa cỏ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cửa cao sát mép mái thì mặt tiền ra sao, và đĩa dày 0,2 m muốn mặt trên ở 0 thì tâm nằm đâu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chừa khoảng tường thoáng trên cửa, để ống khói nhô nhẹ qua mái và hạ tâm đĩa nền xuống dưới mốc sàn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Cửa cao <code>1.5</code> m với <code>G Z 0.75</code>, ống khói cao <code>1.3</code> m tâm tại <code>3.5</code> m, còn đĩa đất hạ <code>G Z -0.1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code class="language-python">def step_3():
+    box('Door', (0.8, 0.12, 1.5), (-0.9, -1.52, 0.75))
+    box('Step', (1.2, 0.5, 0.12), (-0.9, -1.75, 0.06))
+    for i, x in enumerate((0.45, 1.35)):
+        box(f'Window {i + 1}', (0.62, 0.1, 0.72), (x, -1.52, 1.25))
+        box(f'Sill {i + 1}', (0.78, 0.2, 0.07), (x, -1.56, 0.86))
+    box('Chimney', (0.45, 0.45, 1.3), (1.2, 0.55, 3.5))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=4.2, depth=0.2, location=(0, 0, -0.1))
+    bpy.context.object.name = 'Ground'
+    for i, (x, y, h) in enumerate(((-2.9, -1.3, 2.1), (3.0, 0.9, 1.8), (2.75, -1.6, 0.9))):
+        if h &gt; 1:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.12, depth=h * 0.5, location=(x, y, h * 0.25))
+            bpy.context.object.name = f'Trunk {i + 1}'
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=h * 0.38, location=(x, y, h * 0.72 if h &gt; 1 else h * 0.3))
+        bpy.context.object.name = f'Leaves {i + 1}'</code></pre><p>Các chi tiết nhô nhẹ trước tường tạo bóng tách lớp rõ, còn <code>Leaves 3</code> đặt tâm thấp hơn bán kính nên không bao giờ hở đất.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> nâng bụi cây <code>Leaves 3</code> bằng <code>G Z 0.5</code>; bụi lập tức tách khỏi bóng đổ và mất trọng lượng. Xem xong hoàn tác.</p>
+
+<h3>Bước 4: gán vật liệu mờ và vát nhẹ mép khối</h3>
+<p>Hết Bước 3 căn nhà vẫn xám đều với các góc sắc như dao. Hãy so cái chén sứ tráng men với viên gạch đất nung mài tròn mép: mặt bóng loé như nhựa, còn mặt hơi nhám kèm mép vát nhỏ giữ ánh sáng dịu giống đồ thật. Mình dùng vật liệu chuẩn <code>Principled BSDF</code> (bảng pha màu và độ nhám vật lý) cùng bộ vát cạnh <code>Bevel</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-4.webp" width="960" height="720" loading="lazy" alt="Căn nhà đã được tô màu tường kem, mái đất nung, cửa xanh rêu, cửa sổ vàng ấm và bãi cỏ dịu cùng mép cạnh vát mềm"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong <code>Material Properties</code>, gán màu từ tệp bắt đầu cho từng nhóm khối và nâng <code>Roughness</code> cho mờ dịu, riêng <code>Window</code> thêm <code>Emission Strength</code>. Trong <code>Modifiers</code>, gắn <code>Bevel</code> cho các khối nhà và bật <code>Shade Smooth</code> cho cây.</p>
+<pre><code>Roughness:         ___      # 0 là gương bóng, 1 là phấn mờ
+Emission Strength: ___      # chỉ đặt riêng cho Window
+Bevel Width:       ___ m    # mép vát nhỏ cho khối nhà
+Bevel Segments:    ___      # số lát chia cho mép tròn</code></pre>
+<p><strong>Đúng rồi khi:</strong> ở chế độ <code>Material Preview</code>, mái và cỏ dịu màu không loé nhựa, hai cửa sổ ấm nhẹ và mép nhà bắt một viền sáng mảnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Sơn tường và ngói gần gương hay phấn mờ trên thang 0 tới 1, và mép vát nên cỡ ngón tay hay bàn tay?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Kéo độ nhám về phía mờ ấm, giữ kính ửng vàng nhẹ và vát mép thật mảnh để góc bắt sáng mềm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>Roughness: 0.75</code>, cửa sổ thêm <code>Emission Strength: 0.35</code>, và gắn Bevel với <code>Width: 0.03</code> m, <code>Segments: 3</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code class="language-python">def step_4():
+    for kind, code in COLOURS.items():
+        m = bpy.data.materials.new(kind)
+        m.use_nodes = True
+        shader = m.node_tree.nodes['Principled BSDF']
+        shader.inputs['Base Color'].default_value = linear(code)
+        shader.inputs['Roughness'].default_value = 0.75
+        if kind == 'Window':
+            shader.inputs['Emission Color'].default_value = linear(code)
+            shader.inputs['Emission Strength'].default_value = 0.35
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.name.split(' ')[0] == kind:
+                o.data.materials.append(m)
+                if kind not in ('Ground', 'Leaves', 'Trunk'):
+                    b = o.modifiers.new('Soft edge', 'BEVEL')
+                    b.width = 0.03
+                    b.segments = 3
+                else:
+                    for p in o.data.polygons:
+                        p.use_smooth = kind != 'Ground'</code></pre><p>Hàm <code>linear</code> đổi mã màu sang không gian tuyến tính để trộn ánh sáng đúng, còn bỏ Bevel ở cỏ và cây giữ lưới gọn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> kéo <code>Roughness</code> xuống <code>0.1</code>; tường và mái loé sáng trắng ngay như đồ chơi nhựa. Xem xong trả lại <code>0.75</code>.</p>
+
+<h3>Bước 5: đặt ánh nắng, ánh trời và máy ảnh</h3>
+<p>Cùng một căn nhà, chỉ đổi đèn và máy ảnh là cảm xúc đổi hẳn. Hãy tưởng tượng bạn chụp mô hình gỗ ngoài trời bằng ống kính chân dung: mặt trời là đèn chính, vòm trời xanh hắt sáng dịu vào vùng tối (như Bài 9.3), còn đứng lùi ra xa giữ các cạnh tường đứng thẳng.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-4-blender-can-ban/buoc-5.webp" width="960" height="720" loading="lazy" alt="Căn nhà nhỏ hoàn chỉnh dưới nắng chiều ấm từ góc trái trên, bóng đổ mềm có sắc xanh trời và khung hình thẳng gọn"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Thêm đèn <code>Sun</code> (tia nắng song song) chiếu từ góc trái trên với <code>Strength</code> vừa và <code>Angle</code> mở nhẹ. Trong <code>World Properties</code>, tô trời xanh nhạt kèm <code>Strength</code> vừa đủ, rồi đặt <code>Camera</code> ở góc trước phải và chỉnh <code>Focal Length</code> cho tường đứng thẳng.</p>
+<pre><code>Sun Strength:   ___        # cường độ nắng chiều
+Sun Angle:      ___ deg    # độ rộng đĩa nắng làm mềm bóng
+World Strength: ___        # ánh trời xanh lấp vùng tối
+Focal Length:   ___ mm     # tiêu cự ống kính máy ảnh</code></pre>
+<p><strong>Đúng rồi khi:</strong> ở chế độ <code>Rendered</code> hoặc <code>F12</code>, mặt tiền sáng ấm, vách phải ngả xám xanh dịu thay vì đen đặc, và các cạnh tường đứng thẳng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao bóng nhà ngoài trời luôn hơi xanh thay vì đen, và lùi xa phóng to có làm tường bớt nghiêng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ nắng vừa sức với đĩa hơi mở, nền trời yếu hơn nắng để còn chiều sâu, và chọn tiêu cự chân dung.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt Sun <code>Strength: 3.2</code>, <code>Angle: 6 deg</code>, World <code>Strength: 0.55</code>, và Camera <code>Focal Length: 85 mm</code> với góc cúi <code>66.5</code> độ.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code class="language-python">def step_5():
+    sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
+    sun.data.energy = 3.2
+    sun.data.angle = math.radians(6)
+    sun.data.color = (1, 0.93, 0.82)
+    sun.rotation_euler = (math.radians(48), 0, math.radians(-38))
+    world = bpy.data.worlds.new('Sky')
+    world.use_nodes = True
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.62, 0.74, 0.95, 1)
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.55
+    bpy.context.scene.world = world
+    eye = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera'))
+    eye.data.lens = 85
+    eye.location = (13.5, -17.5, 10.5)
+    eye.rotation_euler = (math.radians(66.5), 0, math.radians(37.6))
+    for o in (sun, eye):
+        bpy.context.scene.collection.objects.link(o)
+    bpy.context.scene.camera = eye</code></pre><p>Nắng ấm gặp nền trời xanh giữ bóng sạch màu, còn ống kính 85 mm đặt xa gần 24 m giảm hẳn độ nghiêng phối cảnh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ nền trời về <code>0</code> và giảm tiêu cự xuống <code>24 mm</code> rồi tiến lại gần; vách tối đen đặc ngay và tường đổ nghiêng. Xem xong trả lại số cũ.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng Bài 9.4</span><span class="lc-sub">Kéo thử bảy thông số hình khối, vật liệu, nắng và ống kính</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-9-4-blender-can-ban.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Đối chiếu ba câu đoán đầu bài nhé: tường rộng 4 m trên cao 2,2 m nên rộng gấp 1,82 lần; mỗi đầu mái đua ra 35 cm (do tấm mái rộng 4,7 m); còn máy ảnh dùng tiêu cự 85 mm giữ các cạnh đứng thẳng thớm.</p>
+<table>
+<thead><tr><th>Bộ phận</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td><code>Walls</code></td><td>4,0 × 3,0 × 2,2 m</td><td>Dáng ngang vững chãi, tâm Z = 1,1 m chạm mốc sàn</td></tr>
+<tr><td><code>Roof</code></td><td>Đỉnh +1,5 m, rộng 4,7 m</td><td>Dốc 45 độ gọn mắt, đua mỗi đầu hồi 0,35 m</td></tr>
+<tr><td>Cửa và ống khói</td><td>Cửa 1,5 m, ống khói +0,3 m</td><td>Cửa chiếm 68% tường tạo khoảng thở, ống khói vừa tầm</td></tr>
+<tr><td>Vật liệu và mép</td><td><code>Roughness</code> 0,75, <code>Bevel</code> 0,03 m</td><td>Tránh bóng nhựa và giúp góc cạnh bắt sáng mềm</td></tr>
+<tr><td>Đèn và ống kính</td><td>Nắng 3,2 (6 độ), trời 0,55, lens 85 mm</td><td>Bóng có sắc xanh trời và đường đứng không đổ méo</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Tỷ lệ rộng trên cao của tường mặt tiền: 1,82 lần (4,0 m chia 2,2 m).
+Độ dốc hai mái so với mặt ngang: 45 độ.
+Độ đua mái mỗi bên đầu hồi: 0,35 m (tấm mái rộng 4,7 m trên tường 4,0 m).
+Chiều cao cửa so với bức tường mặt tiền: 68,2% (1,5 m trên 2,2 m).
+Đầu ống khói nhô cao hơn đỉnh tấm mái: 0,30 m.
+Tổng số khối trong cảnh: 17 khối, dùng 10 vật liệu và vát mép 11 khối nhà.
+Máy ảnh đứng cách tâm nhà 23,86 m với tiêu cự 85 mm và góc cúi 66,5 độ.</div></details>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng ống kính góc rộng đặt sát nhà hoặc tắt nền trời.</strong> Góc rộng đặt sát làm tường nghiêng đổ, còn tắt nền trời làm mặt tối đen đặc. Hãy giữ nền trời quanh 0,55 và tiêu cự trong vùng 50 tới 120 mm.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, soi đủ bảy lỗi thật trong 5 phút rồi kiểm tra trực tiếp trên trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary><ol>
+<li>Mái không trùm hai đầu hồi: mái bằng tường làm thanh nóc thò ra.</li>
+<li>Ống khói cao vọt khỏi khung: ống khói quá dài đâm ra mép trên.</li>
+<li>Cửa to gần bằng tường: cửa sát mái khiến mặt tiền ngộp thở.</li>
+<li>Bụi cây lơ lửng: bụi đặt cao trên Z nên tách khỏi bóng.</li>
+<li>Bóng đen đặc và nắng gắt: nắng gắt và thiếu ánh trời làm mặt tối đen.</li>
+<li>Màu mái và cỏ quá chói: đỏ rực và xanh dạ quang chọi nhau.</li>
+<li>Máy ảnh góc rộng bị nghiêng: tiêu cự ngắn đặt lệch làm tường đổ nghiêng.</li>
+</ol></details>
+
+<h3>Tự chấm căn nhà của bạn</h3>
+<p>Chạy <code>cham.py</code> trong thẻ <code>Scripting</code>, dòng <code>HOUSE</code> được chép sẵn vào bộ nhớ tạm, bạn chỉ việc dán vào <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để chấm 7 tiêu chí và kéo thanh chồng hình. Đạt xong, mở <a href="/tai-lieu/ttg/ttg-9-4-blender-can-ban/loi-giai.html" target="_blank" rel="noopener">trang lời giải</a> đối chiếu <code>nha.py</code>. Bạn giữ tệp <code>.blend</code> này lại cho Bài 9.5 và Bài 9.6.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Bài làm chính (30–45 phút, không dùng AI): dựng phiên bản nhà của riêng bạn</strong></p>
+<p>Từ tệp vừa qua bài, bạn đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt đủ 7/7 trên máy chấm.</p>
+<ul>
+<li><strong>Tên cần giữ:</strong> <code>Walls</code>, từ hai khối <code>Roof</code>, <code>Door</code>, từ một <code>Window</code>, và bụi cây đứng riêng bám đất (đáy tối đa 0,15 m).</li>
+<li><strong>Khoảng đạt chuẩn:</strong> tường rộng 2,5–6 m, sâu 2–5 m, đáy −0,05..0,05 m; mái rộng hơn tường từ 0,3 m; cửa cao 1,1–1,85 m; ống khói nhô 0,05–0,85 m; từ 8 khối, 4 vật liệu, 3 <code>Bevel</code>; nắng 1,5–6, ống kính 50–120 mm, góc cúi 45–80 độ.</li>
+<li><strong>Phần tự do:</strong> bảng màu, độ dốc mái, vị trí cửa và số cửa sổ (ví dụ tường 4,6 m, mái 5,3 m, cửa 1,65 m, ống kính 100 mm vẫn đạt 7/7).</li>
+</ul>
+<p><strong>Đạt khi:</strong> dòng <code>HOUSE</code> mới đạt 7/7, bạn có ảnh <code>F12</code> ngay ngắn và hoàn thành nhật ký bên dưới.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+<li>Mình đã đổi những gì so với mẫu?</li>
+<li>Vì sao mình chọn hướng đó?</li>
+<li>Mình đã bỏ chi tiết nào để khung hình gọn hơn?</li>
+</ol>
+<p>Ví dụ ba dòng:</p>
+<ol>
+<li>Mình mở rộng tường lên 4,6 m kèm mái 5,3 m, dời cửa sang phải và đổi sang tường cát ấm với mái xanh than.</li>
+<li>Theo mắt mình, nhà dài ngang yên ả hơn và mái sẫm giúp hai ô cửa sổ vàng nổi bật hơn.</li>
+<li>Mình bỏ cây phía sau để mảng bóng trên cỏ giữ khoảng trống sạch sẽ.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn chỉnh ánh sáng và máy ảnh trong Blender thế nào để hình 3D hoà vào giao diện web nhẹ nhàng?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Ban đầu ống kính góc rộng đặt sát nhà và đèn nắng mạnh làm tường đổ nghiêng còn bóng đen đặc. Mình hạ nắng về 3,2 với góc 6 độ, thêm nền trời xanh 0,55 cho bóng có sắc và lùi sang tiêu cự 85 mm. Đánh đổi là ít kịch tính hơn góc rộng, nhưng theo mắt mình tường thẳng cùng độ nhám 0,75 và vát mép 3 cm hợp với trang web hơn, mình đã kiểm bằng ảnh so cạnh nhau."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "A wide lens up close and a harsh sun tilted the walls and turned shadows black. I softened the sun to 3.2 at 6 degrees, added a 0.55 blue sky fill, and stepped back to 85 mm. You trade wide-angle drama, yet to my eye upright walls, 0.75 roughness, and a 3 cm bevel fit a calm UI."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Origin (tâm vật thể)</span><span class="v">Điểm chuẩn mà Blender dùng khi xoay, co giãn hoặc đặt khối.</span></div>
+  <div class="kv"><span class="k">Apply Scale (áp dụng tỷ lệ)</span><span class="v">Đặt tỷ lệ các trục về 1 để bộ vát mép không bị kéo lệch.</span></div>
+  <div class="kv"><span class="k">Loop Cut (cắt vòng cạnh)</span><span class="v">Chèn vòng cạnh mới quanh khối trong chế độ sửa để kéo chóp mái.</span></div>
+  <div class="kv"><span class="k">Principled BSDF</span><span class="v">Nút vật liệu chuẩn chỉnh màu, độ nhám và phát sáng cùng một bảng.</span></div>
+  <div class="kv"><span class="k">Bevel (vát mép)</span><span class="v">Bộ điều chỉnh bo tròn góc vuông sắc để cạnh bắt sáng mềm.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Năm phím tay <code>G</code>, <code>R</code>, <code>S</code>, <code>Tab</code>, <code>Ctrl + R</code> cùng <code>Ctrl + A &gt; Scale</code> dựng trọn hình khối nhà.</li>
+<li>Độ nhám mờ 0,75 đi cùng vát mép 0,03 m bỏ ngay vẻ nhựa sắc cạnh.</li>
+<li>Nắng ấm góc mềm, nền trời xanh nhẹ và ống kính 85 mm giữ bóng sạch màu và tường đứng thẳng.</li>
+</ul>
+
+<a class="link-card" href="https://docs.blender.org/manual/en/latest/scene_layout/object/editing/transform/introduction.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Blender Manual — Transform (docs.blender.org)</span><span class="lc-sub">Tài liệu chính thức về di chuyển, xoay, co giãn và áp dụng tỷ lệ</span></span>
+</a>
+<a class="link-card" href="https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Blender Manual — Principled BSDF (docs.blender.org)</span><span class="lc-sub">Tài liệu chính thức về Base Color, Roughness và Emission</span></span>
+</a>

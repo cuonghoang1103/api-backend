@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản xấu — Xưởng gỗ Mộc An</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f6f3ec;
+    color: #1e231f;
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+    gap: 36px;
+    align-items: center;
+  }
+
+  .brand {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #b4573b;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.18;
+    font-weight: 700;
+  }
+
+  /* Error 5: low-contrast body text */
+  .desc {
+    margin: 0 0 16px;
+    color: #a6aba3;
+    max-width: 44ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+
+  /* Error 6: cramped primary button below 44px touch target */
+  .btn-primary {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    background: #2f6b66;
+    color: #ffffff;
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid #d0cbc0;
+    border-radius: 14px;
+    color: #1e231f;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  /* Error 7: heavy black shadow and noisy box around a minor footnote */
+  .foot-note {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: #3f463f;
+    background: #ffffff;
+    border: 2px solid #2f6b66;
+    padding: 5px 8px;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.36);
+  }
+
+  .scene-wrap {
+    margin: 0;
+  }
+
+  /* Error 1: wrong aspect ratio (16/9) with cover cropping top of roof and grass rim */
+  .scene {
+    position: relative;
+    max-width: 580px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #eef2e8;
+    border: 1px solid #ddd8cc;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .layer-ground {
+    z-index: 1;
+  }
+
+  /* Error 2: wrong layer order places trees in front of the terracotta roof */
+  .layer-trees {
+    z-index: 4;
+  }
+
+  /* Error 3: oversized shift exposes the dark cutout on lop-nen under the walls */
+  .layer-house {
+    z-index: 2;
+    transform: translate(26px, -24px);
+  }
+
+  /* Non-overlapping regions so the bug hunt can point to each compositing defect */
+  .hit-tree {
+    position: absolute;
+    left: 11%;
+    top: 22%;
+    width: 20%;
+    height: 36%;
+    z-index: 5;
+  }
+
+  .hit-footprint {
+    position: absolute;
+    left: 28%;
+    top: 56%;
+    width: 42%;
+    height: 28%;
+    z-index: 5;
+  }
+
+  /* Error 4: faking dark mode by dimming the daytime image with CSS filter */
+  .night-peek {
+    margin: 14px 0 0;
+    padding: 8px 14px 8px 8px;
+    max-width: 580px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #192026;
+    color: #edf0eb;
+    border: 1px solid #2d3842;
+    border-radius: 16px;
+  }
+
+  .night-peek img {
+    display: block;
+    width: 104px;
+    height: 78px;
+    border-radius: 16px;
+    background: #1d262b;
+    object-fit: cover;
+    flex-shrink: 0;
+    filter: brightness(0.42) saturate(0.75);
+  }
+
+  .night-peek figcaption {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .night-peek span {
+    color: #a6b1ab;
+  }
+
+  @media (max-width: 820px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 28px 18px 40px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="hero">
+    <section class="copy">
+      <p class="brand">Xưởng gỗ Mộc An · Đà Lạt</p>
+      <h1>Nhà vườn bốn mươi mét vuông, dựng sẵn trong xưởng</h1>
+      <p class="desc" data-loi="5">Khung gỗ thông sấy, mái ngói đất nung và hai ô cửa sổ hướng đông. Đặt xuống nền cỏ là có chỗ đọc sách và nghỉ cuối tuần.</p>
+      <div class="actions">
+        <a class="btn-primary" href="#mat-bang" data-loi="6">Xem bản vẽ mặt bằng</a>
+        <a class="btn-ghost" href="#tham-xuong">Ghé xưởng xem mẫu</a>
+      </div>
+      <p class="foot-note" data-loi="7">Bàn giao trong sáu tuần · Bảo hành kết cấu năm năm.</p>
+    </section>
+
+    <div class="scene-wrap">
+      <div class="scene" data-loi="1">
+        <picture class="layer layer-ground">
+          <img src="../nha/lop-nen-sang.webp" alt="">
+        </picture>
+        <picture class="layer layer-trees">
+          <img src="../nha/lop-cay-sang.webp" alt="">
+        </picture>
+        <picture class="layer layer-house">
+          <img src="../nha/lop-nha-sang.webp" alt="Căn nhà gỗ mái ngói đỏ có cửa xanh và hai ô cửa sổ vàng">
+        </picture>
+        <span class="hit-tree" data-loi="2" aria-label="Vùng tán cây chồng lên góc mái"></span>
+        <span class="hit-footprint" data-loi="3" aria-label="Vùng mảng tối hở dưới chân nhà"></span>
+      </div>
+
+      <figure class="night-peek" data-loi="4">
+        <img src="../nha/canh-sang.webp" alt="Ngôi nhà gỗ vào buổi tối">
+        <figcaption>
+          <strong>Ánh sáng buổi tối</strong>
+          <span>Đèn vàng trong nhà hắt ấm xuống bậu cửa và khoảng sân cỏ trước hiên.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

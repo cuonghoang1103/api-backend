@@ -43,6 +43,74 @@
   "en": "Spot the default habits that make interfaces look machine-made — nested boxes, purple-blue gradients, heavy shadows, and scattered icons — and rebuild a real page in twenty minutes with one focal point, fewer boxes, and deliberate details.",
   "vi": "Nhận ra những thói quen mặc định khiến giao diện trông như máy làm như hộp lồng hộp, chuyển màu tím xanh, bóng dày và biểu tượng rải khắp, rồi tự tay dựng lại một trang mẫu trong hai mươi phút với một ý chính, ít hộp và chi tiết có lý do."
  },
+ "ttg-10-1-token-rieng": {
+  "en": "Build a complete design token system in CSS custom properties named by role rather than colour, covering type, spacing, concentric corners, shadows, and motion, then flip the entire page to a second visual style without editing a single component rule.",
+  "vi": "Tự tay dựng bộ token thiết kế bằng biến CSS đặt tên theo vai trò thay vì tên màu, phủ đủ chữ, khoảng cách, bo góc đồng tâm, bóng đổ và nhịp chuyển động, rồi đổi toàn bộ phong cách trang chỉ bằng một khối token."
+ },
+ "ttg-10-2-tach-component": {
+  "en": "Split a workshop card interface into small React components by job, design a clear prop surface, isolate a pointer spotlight effect inside a custom hook, and clean up listeners and frames on unmount.",
+  "vi": "Tách giao diện thẻ xưởng thủ công thành các component React theo việc, giữ danh sách thuộc tính gọn rõ, gom hiệu ứng ánh sáng theo con trỏ vào hook riêng và dọn sạch bộ nghe khi gỡ khỏi trang."
+ },
+ "ttg-10-3-trang-thai-ban-phim": {
+  "en": "Build a React document shelf where every control works by keyboard, keeps a clear focus ring, traps and returns focus inside a native dialog, and announces state changes to screen readers.",
+  "vi": "Tự tay hoàn thiện bảng tài liệu bằng React sao cho mọi nút đều đi tới được bằng Tab, vòng chọn vừa đẹp vừa rõ, hộp thoại giữ rồi trả đúng tiêu điểm và trình đọc màn hình nghe rõ mọi thay đổi."
+ },
+ "ttg-10-4-sang-toi-viet-anh": {
+  "en": "Turn a single reading screen into a dual-theme, bilingual Vietnamese and English interface using semantic tokens, a no-flash head script, elastic layouts for longer text, and theme-aware SVG artwork.",
+  "vi": "Biến một màn hình đọc sách thành giao diện sáng tối và song ngữ Việt Anh bằng bảng biến ngữ nghĩa, đoạn script chặn nháy trắng trong head, bố cục chịu chữ dài và hình SVG đổi theo nền."
+ },
+ "ttg-10-5-kiem-anh-chup": {
+  "en": "Build a self-contained Canvas pixel-diff tool that freezes motion, checks four viewport-and-theme captures against baselines, filters rendering noise with thresholds, and reports exact diff coordinates.",
+  "vi": "Tự tay dựng công cụ so ảnh chụp bằng Canvas biết đóng băng chuyển động, kiểm tự động hai cỡ màn hình trên hai nền sáng tối, lọc nhiễu bằng ngưỡng lệch và đọc báo cáo vùng lệch."
+ },
+ "ttg-10-6-tai-lieu": {
+  "en": "Build a reusable single-component documentation page for the Lesson 2.1 button, complete with Do and Don't rules, a live synced playground, a decision rationale log, and a versioned changelog.",
+  "vi": "Dựng trang tài liệu dùng lại được cho thành phần nút bấm của Bài 2.1, gồm cặp Nên dùng và Đừng dùng, ví dụ chạy được đồng bộ mã, nhật ký lý do thiết kế và lịch sử thay đổi theo phiên bản."
+ },
+ "ttg-11-1-gom-so-mau": {
+  "en": "Sort your swatch book into what fits your eye and what belongs to other jobs, measure the shared range underneath, and lock your taste into three adjectives and three never-rules.",
+  "vi": "Xếp sổ mẫu thành nhóm hợp mắt và nhóm đối chiếu, đo ra dải số đo chung của những gì bạn thích, rồi chốt gu của riêng mình bằng ba tính từ và ba điều không."
+ },
+ "ttg-11-2-nam-luat": {
+  "en": "Turn vague taste into five testable design rules with clear exceptions, apply them to a real personal page, and verify every promise with real measurements.",
+  "vi": "Biến cảm giác về gu thành năm luật thiết kế đo được kèm ngoại lệ ghi rõ, áp thẳng lên một trang cá nhân thật rồi kiểm lại bằng số đo."
+ },
+ "ttg-11-3-ba-phong-cach": {
+  "en": "Keep one HTML structure intact and turn it into three distinct styles (calm, playful, formal) by swapping CSS tokens first and adding targeted shape and motion tweaks last.",
+  "vi": "Giữ nguyên một khung HTML rồi biến nó thành ba phong cách khác hẳn nhau (tĩnh lặng, vui nhộn, trang trọng) bằng cách thay bộ token trước và tinh chỉnh hình khối, nhịp chuyển động sau cùng."
+ },
+ "ttg-11-4-gop-y": {
+  "en": "Build a structured design feedback board with numbered pins, a three-part critique layout, and decision triage so you can ask focused questions, separate taste from real problems, and choose what to edit next.",
+  "vi": "Tự dựng trang nhận góp ý thiết kế có ghim đánh số, cột nhận xét ba phần và phân loại quyết định để biết cách hỏi câu cụ thể, tách gu cá nhân khỏi vấn đề thật, rồi chọn đúng thứ cần sửa."
+ },
+ "ttg-11-5-sua-vong-hai-ba": {
+  "en": "Build a four-round comparison board for one card where each pass fixes a single topic: layout, typography, colour, and interactive polish. Learn to step back overnight, spot what changed at a glance, and recognise when to stop.",
+  "vi": "Dựng bảng so bốn vòng sửa của cùng một thẻ, mỗi vòng chỉ đụng đúng một chủ đề: bố cục, chữ, màu và chi tiết. Tập để qua đêm rồi nhìn lại, nhận ra khác biệt từ xa và biết lúc nào nên dừng."
+ },
+ "ttg-12-1-trang-ca-nhan": {
+  "en": "Build a complete personal portfolio site from a blank file by sketching first, locking five design rules into tokens, building at 390px before desktop, and grading your own work honestly without AI.",
+  "vi": "Tự dựng trọn một trang cá nhân từ tệp trống bằng cách phác giấy, chốt năm luật thành token, làm đẹp ở 390px trước khi mở rộng sang máy tính và tự chấm không nhờ AI."
+ },
+ "ttg-12-2-nhat-ky": {
+  "en": "Build a clean design journal page with kept and discarded snapshots, small named commits, and interview evidence you can show on screen.",
+  "vi": "Dựng trang nhật ký thiết kế có ảnh bản chọn và bản bỏ đi, commit nhỏ đặt tên rõ và dòng bằng chứng sẵn sàng mở khi phỏng vấn."
+ },
+ "ttg-12-3-nhan-vat-rieng": {
+  "en": "Design an original SVG companion for your personal site starting from three personality traits, three clear states, and one restrained gesture, then dock it cleanly so it never blocks your content.",
+  "vi": "Tự thiết kế một nhân vật SVG riêng cho trang cá nhân từ tính cách, ba trạng thái và một cử chỉ chừng mực, rồi đặt vào trang sao cho không bao giờ che chữ hay làm phiền người đọc."
+ },
+ "ttg-12-4-do-muot-tro-nang": {
+  "en": "Measure scroll smoothness under CPU throttling, audit keyboard reach, screen-reader landmarks, and WCAG AA contrast in light and dark themes, and build a worst-first before-and-after report table for your final project.",
+  "vi": "Đo độ mượt khi cuộn trên máy giả lập yếu, kiểm tra bàn phím, trình đọc màn hình và tương phản hai nền sáng tối, rồi dựng bảng số trước và sau để sửa thứ tệ nhất trước."
+ },
+ "ttg-12-5-noi-hai-phut": {
+  "en": "Build a two-minute interview talk sheet that divides your story into problem, decision, trade-off, and measured result, pairs each beat with a design journal link and short English cue, and lets you rehearse against a clock.",
+  "vi": "Tự dựng trang kịch bản nói hai phút chia rõ vấn đề, quyết định, đánh đổi và kết quả đo, gắn sẵn liên kết mở đúng trang nhật ký, ghép câu tiếng Anh ngắn gọn và tập nói với đồng hồ."
+ },
+ "ttg-12-6-ai-lam-a": {
+  "en": "Build a clean, verifiable interview proof sheet that separates hand-built work from AI-assisted work, pairs real commits with design notes, and prepares you for a calm five-minute live edit.",
+  "vi": "Dựng một trang bằng chứng phỏng vấn rõ ràng: tách phần tự tay với phần có AI, ghép lịch sử commit cùng nhật ký thiết kế, và luyện quy trình sửa trực tiếp trong năm phút."
+ },
  "ttg-2-1-mot-cai-nut": {
   "en": "Rebuild one primary button pixel for pixel: measure padding, radius, border, layered shadow, and all six interactive states, then test your code against an automatic grader.",
   "vi": "Dựng lại một nút hành động chính cho giống từng điểm ảnh: đo khoảng đệm, bo góc, viền, bóng nhiều lớp và đủ sáu trạng thái, rồi tự chấm bằng máy đo thật."
@@ -120,39 +188,147 @@
   "vi": "Học cách gỡ bớt chuyển động thay vì thêm cho nhiều: soát một hộp việc hằng ngày qua bốn câu hỏi, rút ngắn thao tác lặp trăm lần mỗi ngày, thu gọn quãng trượt để người dễ chóng mặt không mệt, và dựng rào prefers-reduced-motion ở cả CSS lẫn JavaScript."
  },
  "ttg-5-1-mot-khung-hinh": {
-  "en": "Learn how the browser turns code into one screen frame across JavaScript, style, layout, paint, and composite, why 60 and 120 Hz screens enforce strict millisecond budgets, and how the compositor thread keeps scrolling smooth until main-thread work gets in the way.",
-  "vi": "Hiểu trình duyệt vẽ một khung hình qua năm bước JS, style, layout, paint và composite, vì sao màn 60 và 120 Hz đặt ra ngân sách mili giây chặt chẽ, và cơ chế luồng hợp thành giúp trang cuộn êm khi JS bận cùng những trường hợp làm hỏng điều đó."
+  "en": "Build a two-lane track comparing left and transform under a 45 ms main-thread block, trace the five stages inside one browser frame, and learn why 60 Hz and 120 Hz screens enforce strict millisecond budgets that make a single dropped frame stand out.",
+  "vi": "Tự tay dựng đường ray hai làn so sánh left với transform khi luồng chính bị chặn 45 ms, đọc ra năm bước trình duyệt vẽ một khung hình, và hiểu ngân sách mili giây ở 60 Hz với 120 Hz cùng lý do mắt nhận ra ngay một khung rớt."
  },
  "ttg-5-2-re-va-dat": {
-  "en": "Learn why animating transform and opacity stays smooth while left, height, box-shadow, and backdrop-filter drop frames, how to manage compositor layer memory with will-change, and how to limit rendering work with contain and content-visibility.",
-  "vi": "Hiểu vì sao động transform và opacity thường mượt còn left, height, box-shadow hay backdrop-filter dễ gây khựng, cách kiểm soát bộ nhớ lớp bằng will-change, và cách khoanh vùng công việc hiển thị bằng contain và content-visibility."
+  "en": "Refactor a real workspace page with a sidebar drawer, progress bar, text accordion, and hover-shadow cards from left, width, height, and box-shadow to transform and opacity, while scoping will-change and respecting prefers-reduced-motion.",
+  "vi": "Sửa một trang làm việc có thanh bên, thanh tiến trình, khung mở chữ và thẻ nổi bóng từ left, width, height, box-shadow sang transform và opacity mà nhìn vẫn y như cũ, đồng thời dùng will-change đúng lúc rồi gỡ và tôn trọng prefers-reduced-motion."
  },
  "ttg-5-3-raf-dong-ho": {
-  "en": "Replace jittery setInterval loops with requestAnimationFrame, step motion by clamped elapsed time so 120 Hz screens never run at double speed, batch DOM reads before writes, and coordinate multiple effects on one shared clock that pauses off-screen.",
-  "vi": "Thay vòng lặp setInterval giật cục bằng requestAnimationFrame, tính bước chạy theo thời gian trôi qua có chặn trần để màn 120 Hz không chạy nhanh gấp đôi, gom đọc trước ghi, và gom nhiều hiệu ứng vào một đồng hồ chung tự dừng khi khuất màn hình."
+  "en": "Build a smooth studio news ticker and room rhythm strip by replacing setInterval with requestAnimationFrame, stepping by clamped elapsed time, batching DOM reads before writes, sharing one clock, and pausing when hidden or off-screen.",
+  "vi": "Tự tay dựng thanh chữ chạy và dải nhịp phòng xưởng mượt mà: chuyển từ setInterval sang requestAnimationFrame, tính bước chạy theo thời gian trôi qua có chặn trần, đọc hết trước khi ghi, gom hai hiệu ứng về một đồng hồ chung và tự dừng khi tab ẩn hay khuất màn hình."
  },
  "ttg-5-4-do-performance": {
-  "en": "Measure UI smoothness before touching code: record scroll traces in DevTools Performance, use Rendering overlays, test 4x/6x CPU throttling and software rendering, write a 20-line slow-frame counter, and diagnose INP.",
-  "vi": "Đo độ mượt trước khi sửa code: ghi lượt cuộn bằng tab Performance, dùng các lớp kiểm ở tab Rendering, thử CPU chậm 4 và 6 lần lẫn tắt tăng tốc phần cứng, tự viết bộ đếm khung chậm 20 dòng và đọc INP."
+  "en": "Build a compact corner smoothness meter with requestAnimationFrame, then pair it with the Performance panel, Rendering overlays, 4x CPU throttling, and software rendering to isolate real scroll and click jank.",
+  "vi": "Tự dựng bảng đo độ mượt gọn nhẹ gắn góc trang bằng requestAnimationFrame, rồi kết hợp với tab Performance, lớp phủ Rendering, giả lập CPU chậm 4 lần và vẽ phần mềm để bắt đúng thủ phạm làm trang giật."
  },
  "ttg-5-5-ca-that-lop-mo": {
-  "en": "Walk through two real scroll-stutter incidents from cuongthai.com: a sticky blurred navbar that broke software-rendered machines and a 600-element pixel village that froze scrolling for 324 ms. Learn how to isolate suspects with measurements and pick a fast, high-contrast replacement.",
-  "vi": "Đi qua hai ca cuộn giật có thật trên cuongthai.com: thanh menu mờ dính đầu trang làm máy không card đồ hoạ giật mạnh và làng pixel 600 phần tử làm kẹt cuộn 324 ms. Học cách giấu từng nghi phạm để đo và chọn phương án thay thế vừa mượt vừa đủ tương phản."
+  "en": "Rebuild the sticky frosted-glass header from a real cuongthai.com scroll-stutter incident, see why it recalculates on every scroll frame, and replace it with three lighter designs that keep WCAG AA text contrast on every machine.",
+  "vi": "Dựng lại thanh menu kính mờ dính đầu trang từ ca cuộn giật có thật trên cuongthai.com, thấy vì sao mỗi khung phải tính lại, rồi thay bằng ba cách nhẹ hơn mà vẫn đẹp và chữ vẫn đạt chuẩn AA trên mọi máy."
  },
  "ttg-5-6-dieu-tiet": {
-  "en": "Build a four-tier quality governor that adapts effects from real frame measurements instead of hardware guesses, detects software renderers, handles prefers-reduced-motion cleanly, and always lets user preference win.",
-  "vi": "Xây bộ điều tiết bốn nấc hạ hiệu ứng theo số đo khung hình thật thay vì đoán cấu hình, nhận ra máy vẽ bằng phần mềm, xử lý prefers-reduced-motion bằng mờ dần và luôn để lựa chọn của người dùng thắng."
+  "en": "Build an editorial page with a four-tier quality governor that steps down from real frame measurements, upgrades slowly with a locked floor, swaps reduced motion to a calm fade, and always lets user preference win.",
+  "vi": "Tự tay dựng trang tạp chí có bộ điều tiết bốn nấc hạ hiệu ứng khi đo thấy giật, nâng chậm kèm sàn khoá, đổi giảm chuyển động sang mờ dần dịu mắt và luôn để lựa chọn của người dùng thắng."
  },
  "ttg-5-7-chuyen-dong-co-nghia": {
-  "en": "Design purposeful UI motion using concrete durations (100 to 300 ms), directional easing curves, capped stagger choreography, sub-100 ms feedback, and a ready-to-use CSS motion token table.",
-  "vi": "Thiết kế chuyển động giao diện có mục đích với thời lượng cụ thể (100 tới 300 ms), đường cong theo hướng vào/ra, thứ tự xuất hiện có giới hạn, phản hồi dưới 100 ms và bảng token chuyển động dùng ngay."
+  "en": "Build a confirmation dialog and a 12-card order list with purposeful motion: distance-matched durations, ease-out enters with faster ease-in exits, capped stagger, sub-100 ms press feedback, and CSS motion tokens.",
+  "vi": "Tự tay dựng hộp thoại xác nhận và danh sách 12 thẻ sách có chuyển động đúng nghĩa: thời lượng theo quãng đường, vào chậm dần còn ra nhanh hơn, xuất hiện lần lượt có trần, phản hồi bấm dưới 100 ms và gom thành bộ biến CSS."
  },
  "ttg-5-8-lab-giat-thanh-muot": {
-  "en": "Diagnose and repair a real page with five common smoothness bugs, logging before-and-after measurements one fix at a time. Finish with a pre-PR checklist and ready-to-use English phrasing for reporting performance wins.",
-  "vi": "Chẩn đoán và sửa một trang có năm lỗi giật phổ biến ngoài đời thật, ghi bảng số đo trước và sau theo từng bước sửa. Chốt bài bằng phiếu tự kiểm trước khi mở pull request và câu tiếng Anh trình bày kết quả đo ở chỗ làm."
+  "en": "Repair a real course-catalog page with five smoothness bugs one fix at a time using the measure, isolate, patch, and re-measure loop. Finish with a smooth page that keeps its visual craft and a before-and-after measurement table ready for pull requests.",
+  "vi": "Sửa từng lỗi một trong năm lỗi giật thật trên một trang danh mục khoá học theo vòng đo, cô lập, sửa và đo lại. Cuối bài bạn có một trang chạy mượt mà vẫn gọn đẹp cùng bảng số đo trước và sau để đính kèm khi gửi mã."
+ },
+ "ttg-6-1-he-toa-do": {
+  "en": "Build a crisp geometric Kibi portrait badge from scratch using an SVG coordinate grid, viewBox scaling, all six basic SVG shapes, and consistent stroke and fill styling.",
+  "vi": "Tự tay dựng huy hiệu chân dung Kibi bằng hệ toạ độ SVG, khung viewBox co giãn sắc nét, đủ sáu hình cơ bản và bộ nét viền đồng đều."
+ },
+ "ttg-6-2-duong-path": {
+  "en": "Read M, L, Q, A, and C path commands like turn-by-turn directions, pull Bézier handles without kinks, and hand-code a stoneware sprout character from a paper grid.",
+  "vi": "Đọc các lệnh M, L, Q, A, C như lời chỉ đường, kéo tay cầm Bézier sao cho nét nối mượt không gãy khúc và tự tay dựng nhân vật chậu mầm từ giấy kẻ ô."
+ },
+ "ttg-6-3-nhom-khop-xoay": {
+  "en": "Build an articulated SVG waving arm by nesting torso, shoulder, elbow and hand groups and placing every rotation pivot at its joint pin.",
+  "vi": "Gom thân, vai, khuỷu và bàn tay thành cây nhóm SVG và đặt đúng tâm xoay tại từng chốt khớp để cánh tay cử động liền mạch, không rời vai."
  },
  "ttg-6-4-ve-robot": {
   "en": "Build a friendly SVG robot from rounded rectangles and circles: block out the silhouette first, tune head-to-body and eye proportions, shade with two flat tones from one light source, and spot seven real beginner flaws.",
   "vi": "Tự vẽ một con robot SVG có tính cách chỉ từ hình tròn và hình chữ nhật: phác khối trước chi tiết sau, chỉnh tỉ lệ đầu thân mắt, đổ bóng hai sắc độ từ một hướng sáng, và tự tìm bảy lỗi thật trên bản xấu."
+ },
+ "ttg-6-5-mat-chop-nhin": {
+  "en": "Give Kibi living SVG eyes that clamp pupils cleanly inside each socket, trail the pointer with linear interpolation, and blink on irregular seeded intervals. Pause automatically on hidden tabs, honor prefers-reduced-motion, and verify your build in a sandboxed grader.",
+  "vi": "Thổi hồn vào đôi mắt SVG của Kibi: giới hạn con ngươi gọn trong tròng mắt, nhìn trễ một nhịp theo con trỏ và chớp không đều bằng hạt giống cố định. Dừng sạch khi ẩn thẻ, tôn trọng chế độ giảm chuyển động và tự chấm bằng khung cô lập."
+ },
+ "ttg-6-6-tay-mem": {
+  "en": "Replace Kibi's stiff straight arms with soft quadratic Bezier curves that bend from the hand position, keep both elbows outside the torso in every pose, and wave smoothly on replay.",
+  "vi": "Thay đôi tay thẳng cứng của Kibi bằng đường cong Bézier bậc hai uốn theo vị trí bàn tay, giữ khuỷu tay gập đúng chiều ở mọi tư thế và vẫy chào mượt mà khi bấm chạy lại."
+ },
+ "ttg-6-7-doi-bieu-cam": {
+  "en": "Drive Kibi's mouth and eyebrows from eight numbers, blend smoothly across happy, sad, surprised, and thinking poses, and retarget mid-flight without jumping.",
+  "vi": "Điều khiển miệng và đôi mày của Kibi từ tám con số, trộn mượt giữa bốn nét mặt vui, buồn, ngạc nhiên, nghĩ, và đổi ý giữa chừng không bị giật."
+ },
+ "ttg-6-8-gon-va-tro-nang": {
+  "en": "Clean up Kibi's inline SVG by trimming decimals, merging paths, and reusing repeated parts with <use>, then wire theme-aware colors and screen-reader roles so the drawing stays light, sharp, and understood by everyone.",
+  "vi": "Dọn gọn bản vẽ SVG của Kibi bằng cách bớt số lẻ, gộp đường path và dùng lại chi tiết lặp qua thẻ use, rồi nối màu theo nền sáng tối và gắn tên trợ năng để hình vừa nhẹ vừa dễ hiểu với mọi người."
+ },
+ "ttg-7-1-vong-lap-ve": {
+  "en": "Build a crisp night-sky Canvas loop from scratch: clear, update with frame-rate-independent delta time, scale for HiDPI displays, measure frame cost with performance.now(), and know when Canvas beats SVG.",
+  "vi": "Tự tay dựng vòng lặp Canvas bầu trời đêm sắc nét: xoá, tính vị trí theo bước thời gian độc lập tần số màn hình, làm nét cho màn hình mật độ cao, đo bằng performance.now() và phân biệt khi nào dùng Canvas thay vì SVG."
+ },
+ "ttg-7-2-tuyet": {
+  "en": "Build a layered winter snowfall on pure HTML Canvas: represent each particle as numbers, separate far and near depth tiers, add sine-wave wind sway, recycle off-screen flakes, and measure frame speed with performance.now().",
+  "vi": "Tự tay dựng cảnh tuyết rơi nhiều lớp bằng Canvas thuần: biểu diễn mỗi hạt bằng vài con số, tách lớp xa gần, lắc theo gió bằng hàm sin, tái dùng hạt rơi khỏi màn và đo thời gian vẽ bằng performance.now()."
+ },
+ "ttg-7-3-trong-luc-gio": {
+  "en": "Build a pure Canvas wind chamber where particles fall under gravity, bend smoothly with shifting wind, settle at a terminal speed through air drag, and show live force arrows so you can see why every arc curves the way it does.",
+  "vi": "Tự dựng một buồng gió bằng Canvas thuần, nơi các hạt rơi theo trọng lực, uốn cong êm khi gió đổi hướng, đạt tốc độ giới hạn nhờ lực cản và hiện rõ mũi tên lực để nhìn thấy lý do của từng đường bay."
+ },
+ "ttg-7-4-phao-hoa": {
+  "en": "Build pure Canvas fireworks from scratch: rising shells, radial bursts with gravity and drag, translucent light trails, additive blending, and a particle cap that keeps frames smooth.",
+  "vi": "Tự tay dựng màn pháo hoa bằng Canvas thuần: quả pháo bay lên, nổ thành chùm tia rơi và tàn, tạo vệt sáng bằng lớp phủ mờ, pha màu cộng sáng và đặt trần số hạt để giữ khung hình mượt."
+ },
+ "ttg-7-5-va-cham": {
+  "en": "Build a tactile ceramic marble tray in pure Canvas 2D: detect circle collisions without unnecessary square roots, separate overlaps, bounce with energy loss, and drag or throw marbles with Pointer Events.",
+  "vi": "Tự tay dựng khay bi gốm bằng Canvas thuần: tính khoảng cách giữa hai hình tròn, tách chồng lấn để bi không chui vào nhau, nảy có mất năng lượng, và chạm, kéo, ném bằng Pointer Events."
+ },
+ "ttg-7-6-nghin-hat": {
+  "en": "Build a smooth 2,000-particle Canvas field in plain JavaScript by measuring math versus drawing first, stamping a pre-rendered sprite, finding neighbors with a spatial grid, and trimming particle count on slower devices.",
+  "vi": "Tự tay dựng đàn 2.000 hạt mượt bằng Canvas thuần: đo riêng thời gian tính với vẽ trước, vẽ sẵn một hạt rồi dán lại, chia ô tìm hàng xóm gần, và tự giảm số hạt khi máy yếu."
+ },
+ "ttg-7-7-don-dep": {
+  "en": "Build a calm HTML5 Canvas paper-lantern scene that pauses when hidden or scrolled off-screen, cancels its animation loop, removes every listener, and frees its pixel buffer when you leave the page.",
+  "vi": "Tự tay dựng một khung cảnh đèn giấy trên Canvas thuần biết tự nghỉ khi ẩn tab hoặc khuất màn hình, huỷ vòng lặp, gỡ sạch bộ nghe và trả bộ nhớ đệm mỗi khi rời trang."
+ },
+ "ttg-8-1-bang-trang-thai": {
+  "en": "Give robot Kibi a calm, believable temperament using a three-sentence character contract, a declarative state table, priority rules for colliding events, and seeded idle life that pauses when hidden.",
+  "vi": "Tạo tính cách điềm tĩnh và nhất quán cho robot Kibi bằng ba câu quy ước, bảng trạng thái rõ ràng, luật ưu tiên khi nhiều sự kiện cùng tới và nhịp sống lúc rảnh biết tự dừng khi ẩn tab."
+ },
+ "ttg-8-2-trong-loi-cho-thang": {
+  "en": "Build a four-state note sync dashboard with Kibi that handles empty, waiting, error, and winning moments calmly, honestly, and without overdoing the celebration.",
+  "vi": "Tự tay dựng bảng bốn khoảnh khắc đồng bộ ghi chú cùng robot Kibi: dẫn tay lúc trống, nói thật còn bao lâu lúc chờ, bình tĩnh chỉ đường lúc lỗi và ăn mừng vừa đủ lúc thắng."
+ },
+ "ttg-8-3-am-thanh-nho": {
+  "en": "Synthesize quiet, short interface cues with the Web Audio API without external audio files, unlock sound only after a user gesture, and ship an accessible off switch that remembers the user's choice.",
+  "vi": "Tạo tiếng phản hồi nhỏ và ngắn bằng Web Audio mà không cần tệp âm thanh ngoài, chỉ mở tiếng sau khi người dùng chạm, kèm nút tắt rõ ràng biết nhớ lựa chọn của người dùng."
+ },
+ "ttg-8-4-loi-van": {
+  "en": "Define a product's voice in five anchor sentences, turn vague buttons into clear verbs, write error messages that guide instead of blaming, and test every line by reading it aloud on a real before-and-after interface page.",
+  "vi": "Giữ giọng sản phẩm bằng năm câu mẫu, biến nút mơ hồ thành động từ rõ ràng, viết báo lỗi chỉ đường thay vì đổ lỗi, và kiểm từng câu bằng cách đọc to trên một trang đối chiếu trước–sau."
+ },
+ "ttg-8-5-mua-ngay-le": {
+  "en": "Build a seasonal holiday layer for Tet, Mid-Autumn, and Christmas that stays separate from content, switches cleanly by date schedule and user toggle, and tears down without a trace off-season.",
+  "vi": "Dựng lớp trang trí theo mùa cho Tết, Trung thu và Giáng sinh tách hẳn khỏi nội dung, bật tắt theo lịch ngày lẫn ý người dùng và gỡ sạch không dấu vết khi hết mùa."
+ },
+ "ttg-8-6-dung-lam-phien": {
+  "en": "Build a polite reading and note workspace with Kibi that tapers greetings by visit count, stays quiet while you type or scroll, and turns off every flourish with one switch.",
+  "vi": "Tự tay dựng góc đọc và ghi chú cùng Kibi biết giảm nhịp chào theo số lần ghé, tự im khi bạn đang gõ hay cuộn, và tắt gọn mọi hiệu ứng chỉ bằng một nút."
+ },
+ "ttg-9-1-3d-bang-css": {
+  "en": "Build real CSS 3D depth with perspective, a two-sided flip card, a six-faced box, and a capped pointer tilt without any 3D library.",
+  "vi": "Tự dựng chiều sâu 3D bằng CSS thuần: khoảng cách mắt perspective, thẻ lật hai mặt, khối hộp sáu mặt và hiệu ứng nghiêng theo con trỏ có giới hạn."
+ },
+ "ttg-9-2-thi-sai": {
+  "en": "Build a layered mountain parallax hero with CSS custom properties and minimal JavaScript, driven smoothly by both scroll and pointer movement while keeping amplitudes gentle and respecting prefers-reduced-motion.",
+  "vi": "Tự tay dựng khung cảnh nhiều lớp có hiệu ứng thị sai theo cuộn trang và con trỏ bằng biến CSS cùng ít JavaScript, giữ biên độ nhẹ tay và tôn trọng prefers-reduced-motion."
+ },
+ "ttg-9-3-anh-sang-bong": {
+  "en": "Light three ceramic forms on a studio shelf using key, fill, and rim light, tight contact shadows, tinted cast shadows, and one consistent light direction.",
+  "vi": "Chiếu sáng ba dáng gốm trên kệ xưởng bằng ba nguồn sáng cơ bản, bóng tiếp xúc giúp vật đứng xuống đất, bóng pha màu thay vì đen đặc, và một hướng sáng thống nhất."
+ },
+ "ttg-9-4-blender-can-ban": {
+  "en": "Build a calm miniature house in Blender from a single cube using five core hand moves, matte materials, a gentle bevel, warm sun and sky fill, and an 85 mm lens.",
+  "vi": "Tự tay dựng một căn nhà nhỏ trong Blender từ đúng một khối hộp bằng năm nhóm thao tác cơ bản, vật liệu mờ, vát mép nhẹ, ánh nắng kết hợp ánh trời và ống kính 85 mm."
+ },
+ "ttg-9-5-xuat-anh-nhieu-lop": {
+  "en": "Turn transparent Blender layer renders into a crisp, lightweight web hero using CSS stacking, subtle depth shifts that hide contact shadows, and bandwidth-saving light/dark swaps with picture.",
+  "vi": "Biến các lớp ảnh xuất nền trong suốt từ Blender thành khung trình diễn nhẹ và sắc nét trên web bằng CSS: khoá tỉ lệ, ghép đúng thứ tự lớp, đổi bản sáng tối không tải thừa và tạo chiều sâu vừa tay."
+ },
+ "ttg-9-6-three-js": {
+  "en": "Build a clean Three.js viewer for a Blender house model with natural framing, two-light shadows, smooth orbit damping, and proper GPU memory cleanup.",
+  "vi": "Tự dựng khung xem Three.js cho mô hình căn nhà từ Blender với góc máy tự nhiên, hai nguồn đèn đổ bóng mềm, kéo xoay có quán tính và dọn sạch bộ nhớ GPU."
+ },
+ "ttg-9-7-anh-hay-3d-that": {
+  "en": "Compare pre-rendered images and real-time 3D by real download size, battery cost, visual quality, and effort. Build an image-first product showcase that checks device capability and loads Three.js only after the user asks.",
+  "vi": "So ảnh dựng sẵn với 3D thật qua cỡ tải, pin, chất lượng và công sức đo được. Tự tay dựng trang giới thiệu ưu tiên ảnh dựng sẵn, kiểm tra máy yếu và chỉ tải Three.js sau khi người dùng bấm."
  }
 }

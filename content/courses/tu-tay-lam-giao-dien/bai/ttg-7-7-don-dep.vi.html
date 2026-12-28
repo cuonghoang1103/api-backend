@@ -1,0 +1,492 @@
+<span class="eyebrow">Chương 7 · Bài 7.7</span>
+<h2>Dọn dẹp khi rời trang</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một tệp HTML tự tay gõ chạy cảnh đèn giấy trên Canvas thuần. Cảnh tự nghỉ khi cuộn khuất hay đổi thẻ, huỷ vòng lặp, gỡ bộ nghe và trả bộ đệm ảnh lúc rời trang.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-7-don-dep/mau.html" target="_blank" rel="noopener">bản mẫu Xưởng Gốm Mây</a>, bấm <code>Chạy lại</code>, cuộn xuống cuối rồi qua <code>Lịch xưởng</code>. Ghi đoán của bạn cho ba câu sau, cuối bài mình so:</p>
+<ol>
+  <li>Khung 920 nhân 340 ở mật độ 2 lần chiếm mấy megabyte đệm ảnh, và không chặn ở 3 lần thì phình gấp mấy lần?</li>
+  <li>Cuộn khuất mặt hồ năm phút ở nhịp 60 khung mỗi giây mà quên nghỉ thì máy vẽ thừa mấy nghìn khung?</li>
+  <li>Ở nhịp 60 khung mỗi giây, mỗi khung có tối đa bao nhiêu mili giây để vẽ, và bản mẫu dùng cỡ mấy phần trăm quỹ đó?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Khung cảnh được tách thành bốn lớp việc rõ ràng:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Mặt sân</span><span class="lz-t">bầu trời, mặt nước và đèn</span><span class="lz-d">Lớp này lau khung cũ, dời từng đèn theo gió rồi vẽ lại.</span></div>
+  <div class="lz-layer"><span class="lz-k">Nhịp chạy</span><span class="lz-t">một đồng hồ duy nhất</span><span class="lz-d">Lớp này giữ mã khung để dừng ngay và đo thời gian vẽ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Tầm nhìn</span><span class="lz-t">nghỉ khi không ai xem</span><span class="lz-d">Lớp này dừng vẽ mỗi khi bạn cuộn khuất hoặc đổi thẻ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Thu dọn</span><span class="lz-t">trả tài nguyên lúc rời</span><span class="lz-d">Lớp này gỡ bộ nghe, trả bộ đệm và giữ khung tĩnh khi giảm chuyển động.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-7-don-dep/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Trang dùng phông hệ thống, có sẵn màu sáng tối, hàm ngẫu nhiên và hàm trạng thái.</p>
+
+<h3>Bước 1: vẽ khung đèn giấy đầu tiên và bước trôi của hạt</h3>
+<p>Khung tối trong tệp bắt đầu đang trống. Xong bước này, bốn mươi tám đèn giấy hiện ra đứng yên, sẵn sàng bước từng nhịp và vòng lại mép bằng phép chia lấy dư, như đèn kéo quân hết vòng lại hiện ra.</p>
+<p>Đèn đầu tiên bắt đầu ở ngang 120 và cao 200. Mỗi giây nó bay sang phải 18 điểm ảnh và lên trên 12 điểm ảnh. Với bước dài 0,016 giây, mỗi khung đèn nhích sang phải và lên trên chưa tới nửa điểm ảnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-1.webp" width="1040" height="690" loading="lazy" alt="Khung tối hiện bốn mươi tám đèn giấy ánh vàng đứng yên trên mặt hồ phẳng cùng trạng thái khung đầu tiên"></p>
+<p><strong>Bạn thử trước</strong> chừng tám phút. Gọi <code>clearRect</code> để lau khung cũ trước khi vẽ lượt mới. Trong vòng lặp, kết hợp <code>hat.vx</code> với <code>dt</code> để dời hạt sang phải. Làm tương tự với <code>hat.vy</code> cho chiều dọc, rồi gọi <code>veMotKhung</code> cho khung mở đầu đứng yên.</p>
+<pre><code>function veMotKhung(dt) {
+  ctx.___(0, 0, rong, cao);
+  veNenDem();
+  for (const hat of danhSachHat) {
+    hat.x = (hat.x + ___ + rong) % rong;
+    hat.y = (hat.y + ___ + cao) % cao;
+    veMotDen(hat);
+  }
+}
+veMotKhung(___);
+capNhatTrangThai({ nhip: 'khung-dau' });</code></pre>
+<p><strong>Đúng rồi khi:</strong> khung tối đầy lên với bốn mươi tám đốm đèn đứng yên và dòng trạng thái báo đã vẽ khung đầu tiên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao cần lau sạch khung cũ trước khi vẽ lớp nền và đèn mới? Muốn khung mở đầu chưa dịch chỗ thì bước thời gian truyền vào bằng mấy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi phương thức lau hình chữ nhật ngay đầu hàm trên <code>ctx</code>. Mỗi hạt có vận tốc hai trục và hàm nhận số giây trôi qua; nghĩ xem quãng đường tính từ hai thứ đó thế nào.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>clearRect</code>, <code>hat.vx * dt</code>, <code>hat.vy * dt</code> và <code>0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: draw one frame and wrap every lantern smoothly */
+function veMotKhung(dt) {
+  ctx.clearRect(0, 0, rong, cao);
+  veNenDem();
+  for (const hat of danhSachHat) {
+    hat.x = (hat.x + hat.vx * dt + rong) % rong;
+    hat.y = (hat.y + hat.vy * dt + cao) % cao;
+    veMotDen(hat);
+  }
+}
+veMotKhung(0);
+capNhatTrangThai({ nhip: 'khung-dau' });</code></pre><p>Cộng thêm kích thước trước khi chia lấy dư giúp toạ độ không bị âm khi đèn vượt mép trên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bỏ tạm dòng lau khung bạn vừa điền và <code>veNenDem()</code> rồi chạy <code>for (let i = 0; i &lt; 300; i++) veMotKhung(0.016)</code> trong Console. Đèn sẽ kéo thành vệt dài vì khung cũ không bị xoá. Xem xong trả lại hai dòng đó.</p>
+
+<h3>Bước 2: giữ mã khung để chặn chồng vòng và huỷ đúng lúc</h3>
+<p>Xong bước này, bấm <code>Chạy lại</code> thì đèn trôi, bấm <code>Tạm dừng</code> thì đứng ngay. Mỗi lần hẹn khung mới, trình duyệt trả về một mã giống phiếu báo thức ở khách sạn. Quên huỷ thì chuông reo mãi; đặt thêm mà không kiểm tra thì hai chuông cùng reo, bắt máy vẽ trùng khung tốn công gấp đôi.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-2.webp" width="1040" height="690" loading="lazy" alt="Đàn đèn ở khung mẫu hai mươi bốn kèm số mili giây đo thật và mục kiểm đầu bật xanh"></p>
+<p><strong>Bạn thử trước</strong> chừng tám phút. Dùng <code>requestAnimationFrame</code> để hẹn khung kế tiếp và <code>cancelAnimationFrame</code> để huỷ khung đang chờ. Trong <code>batDauVongLap</code>, kiểm tra <code>maKhung</code> để chặn sớm khi vòng lặp đã chạy.</p>
+<pre><code>let maKhung = 0;
+let mocTruoc = 0;
+let dangChay = false;
+
+function henKhung() {
+  maKhung = ___(vongVe);
+}
+
+function dungVongLap() {
+  ___(maKhung);
+  maKhung = 0;
+}
+
+function vongVe(thoiDiem) {
+  const dt = mocTruoc ? Math.min((thoiDiem - mocTruoc) / 1000, 0.05) : 0.016;
+  mocTruoc = thoiDiem;
+  const batDauDo = performance.now();
+  veMotKhung(dt);
+  capNhatDoKhung(performance.now() - batDauDo);
+  if (dangChay) henKhung();
+}
+
+function batDauVongLap() {
+  if (___) return;
+  dangChay = true;
+  mocTruoc = 0;
+  henKhung();
+  capNhatTrangThai({ nhip: 'chay', muc1: true });
+}
+
+function khiBamChay() {
+  muonChay = !muonChay;
+  if (muonChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    capNhatTrangThai({ nhip: 'tam-dung', muc1: true });
+  }
+}
+
+tuaKhungMau(24, veMotKhung);
+capNhatTrangThai({ nhip: 'san-sang', muc1: true });
+nutChay.addEventListener('click', khiBamChay);</code></pre>
+<div class="callout"><p><strong>Mượn trước:</strong> <code>Math.min(..., 0.05)</code> chặn bước thời gian sau lúc máy ngủ (Bài 7.1). Cặp <code>performance.now()</code> bấm giờ vẽ từng khung theo máy của bạn (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>).</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm <code>Chạy lại</code> thì đèn trôi và số mili giây đổi liên tục; bấm <code>Tạm dừng</code> thì đèn đứng yên ngay không lỗi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Huỷ khung mà quên xoá biến lưu mã thì lần sau dòng chặn sẽ nghĩ gì? Trong hai lệnh khung hình, lệnh nào nhận vào <code>vongVe</code> và lệnh nào nhận <code>maKhung</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hàm hẹn cần truyền tên hàm vẽ để trình duyệt gọi ở khung sau, còn hàm huỷ cần đúng mã số đã lưu. Trong hàm bắt đầu, kiểm tra biến lưu mã khung trước khi đặt lịch mới.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống là <code>requestAnimationFrame</code>, <code>cancelAnimationFrame</code> và <code>maKhung</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: store the frame id so we can cancel and avoid double loops */
+let maKhung = 0;
+let mocTruoc = 0;
+let dangChay = false;
+
+function henKhung() {
+  maKhung = requestAnimationFrame(vongVe);
+}
+
+function dungVongLap() {
+  cancelAnimationFrame(maKhung);
+  maKhung = 0;
+}
+
+function vongVe(thoiDiem) {
+  const dt = mocTruoc ? Math.min((thoiDiem - mocTruoc) / 1000, 0.05) : 0.016; /* cap dt so returning from a pause never teleports lanterns */
+  mocTruoc = thoiDiem;
+  const batDauDo = performance.now();
+  veMotKhung(dt);
+  capNhatDoKhung(performance.now() - batDauDo);
+  if (dangChay) henKhung();
+}
+
+function batDauVongLap() {
+  if (maKhung) return; /* guard prevents two overlapping loops */
+  dangChay = true;
+  mocTruoc = 0;
+  henKhung();
+  capNhatTrangThai({ nhip: 'chay', muc1: true });
+}
+
+function khiBamChay() {
+  muonChay = !muonChay;
+  if (muonChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    capNhatTrangThai({ nhip: 'tam-dung', muc1: true });
+  }
+}
+
+tuaKhungMau(24, veMotKhung);
+capNhatTrangThai({ nhip: 'san-sang', muc1: true });
+nutChay.addEventListener('click', khiBamChay);</code></pre><p>Đặt tên riêng cho <code>khiBamChay</code> để Bước 4 gỡ đúng bộ nghe này khi rời trang.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> rào dòng chặn ở đầu <code>batDauVongLap</code>, bấm <code>Chạy lại</code> rồi gọi <code>batDauVongLap()</code> hai lần trong Console. Đèn vẫn bay như cũ vì các lượt cùng khung có <code>dt</code> bằng 0, nhưng máy đang vẽ trùng ba lần. Đổi tạm <code>veMotKhung(dt)</code> thành <code>veMotKhung(0.016)</code>, đèn sẽ lao nhanh gấp ba. Xong trả lại như cũ.</p>
+
+<h3>Bước 3: tự nghỉ khi khung cảnh cuộn khuất màn hình</h3>
+<p>Khi thẻ vẫn mở mà bạn cuộn xuống đọc chữ bên dưới, vòng lặp vẫn vẽ thầm và ăn pin. Mình lắp cho mặt hồ chiếc đèn hành lang cảm biến: còn thấy trong màn hình thì sáng, cuộn khuất là tự tắt. Tùy chọn <code>threshold</code> là tỉ lệ khung còn thấy, từ 0 đến 1.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-3.webp" width="1040" height="690" loading="lazy" alt="Phiếu kiểm bật xanh hai trên bốn mục sau khi gắn bộ quan sát khung nhìn và sự kiện đổi thẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng tám phút. Tạo một <code>IntersectionObserver</code> để theo dõi khung vẽ và gọi <code>observe</code> để bắt đầu quan sát. Trong hàm gọi lại, đọc cờ <code>isIntersecting</code> của mục đầu và chọn một ngưỡng <code>threshold</code> thật nhỏ.</p>
+<pre><code>let trongKhungNhin = true;
+const SU_KIEN_TAB = 'visibilitychange';
+
+function dongBoChay() {
+  const nenChay = muonChay && !document.hidden && trongKhungNhin;
+  if (nenChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    if (muonChay) {
+      capNhatTrangThai({ nhip: 'nghi', muc2: true });
+    }
+  }
+}
+
+function khiDoiTab() {
+  dongBoChay();
+}
+
+const theoDoiKhung = new ___(
+  (cacMuc) => {
+    trongKhungNhin = cacMuc[0].___;
+    dongBoChay();
+  },
+  { threshold: ___ }
+);
+
+document.addEventListener(SU_KIEN_TAB, khiDoiTab);
+theoDoiKhung.___(canvas);
+capNhatTrangThai({ muc2: true });</code></pre>
+<div class="callout"><p><strong>Mượn lại từ Bài 6.5:</strong> <code>visibilitychange</code> và <code>document.hidden</code> đã điền sẵn để dừng cảnh khi người dùng đổi thẻ.</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm <code>Chạy lại</code> rồi cuộn chậm cho mặt hồ gần khuất mép trên: chấm trạng thái ngả màu hổ phách báo nghỉ, cuộn lên đèn tự trôi tiếp.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đặt ngưỡng bằng 1 trên màn hình ngắn thì chuyện gì xảy ra khi mép mặt hồ bị che? Trong hai tên <code>IntersectionObserver</code> và <code>observe</code>, tên nào đi sau <code>new</code> và tên nào gắn lên phần tử?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khởi tạo bộ quan sát với <code>new</code>, đọc cờ giao cắt ngay trên mục đầu của mảng trả về, rồi gắn nó lên <code>canvas</code>. Chọn một tỉ lệ hiển thị thật nhỏ để không nghỉ nhầm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>IntersectionObserver</code>, <code>isIntersecting</code>, <code>0.05</code> và <code>observe</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: pause automatically when tab is hidden or stage scrolls off-screen */
+let trongKhungNhin = true;
+const SU_KIEN_TAB = 'visibilitychange';
+
+function dongBoChay() {
+  const nenChay = muonChay && !document.hidden && trongKhungNhin;
+  if (nenChay) {
+    batDauVongLap();
+  } else {
+    dangChay = false;
+    dungVongLap();
+    if (muonChay) {
+      capNhatTrangThai({ nhip: 'nghi', muc2: true });
+    }
+  }
+}
+
+function khiDoiTab() {
+  dongBoChay();
+}
+
+const theoDoiKhung = new IntersectionObserver(
+  (cacMuc) => {
+    trongKhungNhin = cacMuc[0].isIntersecting;
+    dongBoChay();
+  },
+  { threshold: 0.05 } /* 5% visibility avoids false pauses on short mobile screens */
+);
+
+document.addEventListener(SU_KIEN_TAB, khiDoiTab);
+theoDoiKhung.observe(canvas);
+capNhatTrangThai({ muc2: true });</code></pre><p>Quan sát trực tiếp <code>canvas</code> giúp thanh trạng thái bên dưới vẫn nằm trong màn hình đúng lúc đèn chuyển sang nghỉ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi ngưỡng bạn vừa điền thành 1, bấm <code>Chạy lại</code> rồi kéo thấp cửa sổ cho đáy mặt hồ chạm mép dưới. Đèn đứng khựng ngay trước mắt bạn. Xem xong trả về ngưỡng cũ.</p>
+
+<h3>Bước 4: dọn sạch khi rời cảnh để trả bộ nghe và bộ nhớ</h3>
+<p>Rời khung Canvas giống đóng cửa xưởng gốm cuối ngày: tắt bàn xoay, huỷ lịch giao đất và lau mặt bàn. Ta huỷ khung, gỡ bộ nghe và ngắt observer. Sau đó ta thu Canvas lại để trả bộ đệm. Khi người xem bấm Quay lại, cảnh được dựng lại. Xem thêm <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Bài 15.4</a> hoặc <a href="/courses/react/learn?lessonSlug=rx-4-1-use-effect">Bài 4.1 về React effect</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-4.webp" width="1040" height="690" loading="lazy" alt="Phiếu kiểm hiện ba trên bốn mục bật xanh sau khi nối hàm dọn dẹp khi rời cảnh"></p>
+<p><strong>Bạn thử trước</strong> chừng tám phút. Trong <code>goNghe</code>, dùng <code>removeEventListener</code> để gỡ bộ nghe khi rời cảnh. Trong <code>donDep</code>, gọi <code>disconnect</code> để ngắt bộ quan sát, rồi thu kích thước khung vẽ về mức trình duyệt trả bộ đệm.</p>
+<pre><code>const SU_KIEN_ROI = 'pagehide';
+
+function khiDoiCo() {
+  dinhCoCanvas();
+  veMotKhung(0);
+}
+
+function goNghe(dich, ten, ham) {
+  dich.___(ten, ham);
+}
+
+window.addEventListener('resize', khiDoiCo);
+
+function donDep() {
+  if (daDon) return;
+  daDon = true;
+  muonChay = false;
+  dangChay = false;
+  dungVongLap();
+  goNghe(document, SU_KIEN_TAB, khiDoiTab);
+  goNghe(window, 'resize', khiDoiCo);
+  goNghe(window, SU_KIEN_ROI, donDep);
+  goNghe(nutChay, 'click', khiBamChay);
+  theoDoiKhung.___();
+  cacHamDonThem.splice(0).forEach((fn) => fn());
+  canvas.width = canvas.height = ___;
+  danhSachHat.length = 0;
+  capNhatTrangThai({ nhip: 'da-don', muc3: true });
+}
+
+window.addEventListener(SU_KIEN_ROI, donDep);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) khoiPhucCanh();
+});
+ganChuyenTrang(donDep, khoiPhucCanh);
+capNhatTrangThai({ muc3: true });</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.2:</strong> <code>pagehide</code> gọi hàm dọn khi rời trang, còn <code>pageshow</code> dựng lại cảnh khi quay lui; các hàm <code>cacHamDonThem</code>, <code>cacHamGanThem</code>, <code>ganChuyenTrang</code> và <code>khoiPhucCanh</code> do tệp bắt đầu lo sẵn để gom việc dọn và gắn lại.</p></div>
+<p><strong>Đúng rồi khi:</strong> bấm <code>Lịch xưởng</code> thấy dòng báo trả bộ đệm và <code>canvas.width</code> trong Console không còn giữ cỡ cũ; quay lại <code>Trang trưng bày</code> rồi bấm <code>Chạy lại</code>, đèn trôi mượt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đặt cỡ <code>canvas</code> thế nào để trình duyệt không giữ điểm ảnh nào nữa? Vì sao vẫn cần ngắt bộ quan sát dù đã huỷ vòng vẽ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi phương thức gỡ sự kiện trên <code>dich</code> với đúng tên và hàm, gọi lệnh ngắt trên <code>theoDoiKhung</code>, rồi chọn kích thước nhỏ nhất không chứa điểm ảnh nào cho bộ đệm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống là <code>removeEventListener</code>, <code>disconnect</code> và <code>0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: clean up frame, listeners, observer, and pixel buffer when leaving */
+const SU_KIEN_ROI = 'pagehide';
+
+function khiDoiCo() {
+  dinhCoCanvas();
+  veMotKhung(0);
+}
+
+function goNghe(dich, ten, ham) {
+  dich.removeEventListener(ten, ham);
+}
+
+window.addEventListener('resize', khiDoiCo);
+
+function donDep() {
+  if (daDon) return;
+  daDon = true;
+  muonChay = false;
+  dangChay = false;
+  dungVongLap();
+  goNghe(document, SU_KIEN_TAB, khiDoiTab);
+  goNghe(window, 'resize', khiDoiCo);
+  goNghe(window, SU_KIEN_ROI, donDep);
+  goNghe(nutChay, 'click', khiBamChay);
+  theoDoiKhung.disconnect();
+  cacHamDonThem.splice(0).forEach((fn) => fn());
+  canvas.width = canvas.height = 0; /* releasing the 2D backing store frees bitmap memory immediately */
+  danhSachHat.length = 0;
+  capNhatTrangThai({ nhip: 'da-don', muc3: true });
+}
+
+window.addEventListener(SU_KIEN_ROI, donDep);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) khoiPhucCanh();
+});
+ganChuyenTrang(donDep, khoiPhucCanh);
+capNhatTrangThai({ muc3: true });</code></pre><p>Cờ <code>daDon</code> bảo vệ khi gọi dọn nhiều lần, còn <code>pageshow</code> kiểm <code>e.persisted</code> để dựng lại cảnh sau khi quay lui.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thay <code>khiDoiTab</code> trong <code>goNghe(document, SU_KIEN_TAB, khiDoiTab)</code> bằng <code>() =&gt; dongBoChay()</code>, bấm <code>Lịch xưởng</code> rồi gõ <code>getEventListeners(document).visibilitychange</code> ở Console của Chrome DevTools. Bộ nghe cũ vẫn sót vì hai hàm khác nhau. Xong trả lại <code>khiDoiTab</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: truyền hàm ẩn danh khi gắn hoặc gỡ sự kiện.</strong> Gắn hàm ẩn danh sẽ chồng thêm bộ nghe mỗi lần quay lại, còn gỡ bằng hàm ẩn danh thì bộ nghe cũ nằm sót. Hãy đặt tên riêng và truyền đúng tên hàm đó ở cả hai nơi.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: ẩn Canvas bằng <code>display: none</code> mà quên dọn.</strong> Thẻ biến mất nhưng vòng lặp, bộ nghe và bộ đệm ảnh vẫn chiếm RAM. Luôn chạy hàm dọn trước khi ẩn.</p></div>
+
+<h3>Bước 5: tôn trọng giảm chuyển động và hoàn tất phiếu kiểm</h3>
+<p>Cửa kiểm cuối hỏi ý người dùng về chuyển động, giống nhạc công thấy biển yên tĩnh thì giữ một hợp âm êm thay vì rời sân khấu. Hình dưới chụp lúc bật giảm chuyển động; ở máy thường bạn thấy nút <code>Chạy lại</code> và 4/4 mục. Xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-7-don-dep/buoc-5.webp" width="1040" height="690" loading="lazy" alt="Cả bốn mục trên phiếu kiểm bật xanh bốn trên bốn cùng nút khoá giữ khung tĩnh khi bật giảm chuyển động"></p>
+<p><strong>Bạn thử trước</strong> chừng tám phút. Gọi <code>matchMedia</code> để truy vấn quy tắc giảm chuyển động và lưu sự kiện <code>change</code> để biết lúc người dùng đổi cài đặt. Trong <code>apDungGiamDong</code>, đọc cờ <code>matches</code> để giữ khung tĩnh khi bật và mở lại khi tắt.</p>
+<pre><code>const truyVanGiamDong = window.___('(___)');
+const SU_KIEN_MEDIA = '___';
+
+function apDungGiamDong() {
+  const giam = truyVanGiamDong.___;
+  nutChay.disabled = giam;
+  if (giam) {
+    muonChay = false;
+    dangChay = false;
+    dungVongLap();
+    veMotKhung(0);
+    capNhatTrangThai({ nhip: 'giam-dong', muc4: true });
+  } else {
+    capNhatTrangThai({ nhip: 'san-sang', muc4: true });
+  }
+}
+
+function ganGiamDong() {
+  truyVanGiamDong.addEventListener(SU_KIEN_MEDIA, apDungGiamDong);
+  cacHamDonThem.push(() => goNghe(truyVanGiamDong, SU_KIEN_MEDIA, apDungGiamDong));
+  apDungGiamDong();
+}
+
+cacHamGanThem.push(ganGiamDong);
+ganGiamDong();</code></pre>
+<p><strong>Đúng rồi khi:</strong> phiếu hiện 4/4 mục, giả lập giảm chuyển động trong DevTools khoá nút thành <code>Đang giữ khung tĩnh</code>, và tắt giả lập thì nút mở lại <code>Chạy lại</code>.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Quy tắc nào trong <code>@media</code> của CSS hỏi xem người dùng muốn giảm chuyển động? Khi cài đặt đó bật thì cờ <code>matches</code> trả về đúng hay sai?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi hàm truy vấn media trên <code>window</code> với quy tắc giảm chuyển động của CSS, nghe sự kiện đổi trên kết quả trả về và đọc cờ khớp để khoá hoặc mở nút chạy.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>matchMedia</code>, <code>prefers-reduced-motion: reduce</code>, <code>change</code> và <code>matches</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: respect prefers-reduced-motion and clean up its listener too */
+const truyVanGiamDong = window.matchMedia('(prefers-reduced-motion: reduce)');
+const SU_KIEN_MEDIA = 'change';
+
+function apDungGiamDong() {
+  const giam = truyVanGiamDong.matches;
+  nutChay.disabled = giam;
+  if (giam) {
+    muonChay = false;
+    dangChay = false;
+    dungVongLap();
+    veMotKhung(0);
+    capNhatTrangThai({ nhip: 'giam-dong', muc4: true });
+  } else {
+    capNhatTrangThai({ nhip: 'san-sang', muc4: true });
+  }
+}
+
+function ganGiamDong() {
+  truyVanGiamDong.addEventListener(SU_KIEN_MEDIA, apDungGiamDong);
+  cacHamDonThem.push(() => goNghe(truyVanGiamDong, SU_KIEN_MEDIA, apDungGiamDong));
+  apDungGiamDong();
+}
+
+cacHamGanThem.push(ganGiamDong);
+ganGiamDong();</code></pre><p>Dùng lại <code>goNghe</code> trong danh sách dọn chung giúp rời cảnh là gỡ sạch cả bộ nghe của <code>matchMedia</code>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thay <code>veMotKhung(0)</code> trong nhánh <code>if (giam)</code> bằng <code>ctx.clearRect(0, 0, rong, cao)</code> rồi bật giảm chuyển động. Người đọc sẽ thấy khung đen rỗng như bị lỗi. Xong trả lại <code>veMotKhung(0)</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-7-7-don-dep.html?lang=vi">Mở phòng thử vòng đời và dọn dẹp Canvas</a></span>
+    <span class="lc-sub">Kéo thông số, bật tắt dọn dẹp để xem rò rỉ, tìm bảy lỗi và chạy máy chấm.</span>
+  </span>
+</div>
+<p>So lại ba câu đoán ở đầu bài:</p>
+<ol>
+  <li>Khung 920 nhân 340 ở mức 2 lần giữ 4,77 MB, lên 3 lần phình thành 10,74 MB (gấp 2,25 lần).</li>
+  <li>Cuộn khuất năm phút ở 60 khung mỗi giây tạo ra 18.000 khung thừa và 864.000 lượt tính hạt.</li>
+  <li>Ở 60 khung mỗi giây, mỗi khung có tối đa 16,7 ms; bốn mươi tám đèn chỉ tốn 0,1 đến 0,4 ms, dưới ba phần trăm quỹ đó.</li>
+</ol>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo của mẫu</th><th>Vì sao chọn số này</th></tr></thead>
+  <tbody>
+    <tr><td>Chặn mật độ ảnh</td><td><code>Math.min(dpr, 2)</code></td><td>Giữ nét trên màn hình mật độ cao mà tránh phình bộ đệm gấp 2,25 lần.</td></tr>
+    <tr><td>Bo góc trong khung</td><td><code>7 px</code>, lấy bo ngoài 20 trừ 1 px viền và 12 px đệm</td><td>Giữ khe chéo ở góc bằng đúng khe cạnh 13 px.</td></tr>
+    <tr><td>Ngưỡng khuất</td><td><code>threshold: 0,05</code></td><td>Nghỉ khi mặt hồ gần khuất hẳn, tránh đứng sớm trên màn ngắn.</td></tr>
+    <tr><td>Trả bộ đệm khi rời</td><td><code>width = height = 0</code></td><td>Trả ngay 4,77 MB thay vì chờ trình duyệt tự thu gom rác.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Hạt mẫu bắt đầu ở (120, 200) với vận tốc ngang 18 px mỗi giây và lên trên 12 px mỗi giây:
+Khung 1: x bằng 120,29 px, y bằng 199,81 px
+Khung 2: x bằng 120,58 px, y bằng 199,62 px
+Khung 3: x bằng 120,86 px, y bằng 199,42 px
+Bộ đệm ảnh của sân khấu 920 nhân 340 ở mật độ 1 lần: 1,19 MB
+Bộ đệm ảnh 920 nhân 340 ở mật độ 2 lần (màn hình nét): 4,77 MB
+Bộ đệm ảnh 920 nhân 340 nếu không chặn ở mật độ 3 lần: 10,74 MB
+Bộ đệm ảnh trên màn 390 px (khung 336 nhân 250) ở mật độ 2 lần và 3 lần: 1,28 MB và 2,88 MB
+Bộ đệm ảnh sau khi đặt chiều rộng và chiều cao về 0: 0 KB
+Quên dừng một vòng lặp sau 5 phút cuộn khuất (thẻ vẫn mở, 60 khung mỗi giây): 18 000 khung thừa và 864 000 lượt tính hạt
+Chồng ba vòng lặp khi cuộn khuất suốt 5 phút do quên huỷ lúc quay lại: 54 000 khung thừa và 2 592 000 lượt tính hạt
+Tương phản chữ chính nền sáng: 16,40 lần, đạt chuẩn AAA
+Tương phản chữ phụ nền sáng: 6,94 lần, đạt chuẩn AA
+Tương phản chữ nút chính nền sáng: 6,20 lần, đạt chuẩn AA
+Tương phản chữ chính nền tối: 13,67 lần, đạt chuẩn AAA
+Tương phản chữ trạng thái của bản xấu: 2,14 lần, trượt chuẩn AA</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-7-don-dep/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, bấm <code>Chạy lại</code> rồi <code>Lịch xưởng</code> để tìm bảy lỗi trong năm phút trước khi mở đáp án.</p>
+<details><summary>Mở sau khi đã tìm: đáp án bảy lỗi</summary>
+<ol>
+  <li>Lỗi 1: bộ đệm 300 nhân 150 kéo giãn thiếu mật độ ảnh làm đèn mờ méo.</li>
+  <li>Lỗi 2: bấm chạy lại gọi chồng <code>requestAnimationFrame</code> không huỷ vòng cũ; bước cố định làm đèn lao nhanh dần và tốn công gấp bội.</li>
+  <li>Lỗi 3: bo góc trong bằng bo ngoài 18 px làm khe góc phình rộng kèm bóng dày (đúng là 7 px sau khi trừ viền và đệm).</li>
+  <li>Lỗi 4: nút chuyển mục chỉ cao 26 px dưới mức 44 px và viền xanh chói lệch tông.</li>
+  <li>Lỗi 5: chữ trạng thái xám nhạt đạt tương phản 2,14 lần, trượt chuẩn AA và sát mép.</li>
+  <li>Lỗi 6: hộp lồng có viền trái dày, bộ đếm khung vẫn tăng đều khi cuộn khuất hoặc bật giảm chuyển động.</li>
+  <li>Lỗi 7: bấm <code>Lịch xưởng</code> chỉ ẩn bằng <code>display: none</code> nên bộ đệm vẫn là 300 nhân 150 và bộ đếm khung vẫn chạy tiếp.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-7-don-dep.html?lang=vi">trang mô phỏng</a>, dán tệp vào mục 3, thử hai khổ 1280 px và 390 px rồi chồng hình với mẫu. Xong mở <a href="/tai-lieu/ttg/ttg-7-7-don-dep/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30 đến 45 phút, không dùng AI): dựng thế giới hạt của riêng bạn</strong></p>
+<p>Từ tệp vừa làm, đổi ít nhất ba quyết định theo gu riêng (như đom đóm hay tuyết đêm) rồi chấm lại. Khi đổi số hạt, sửa hằng <code>SO_HAT</code> và cập nhật <code>aria-label</code> của <code>&lt;canvas&gt;</code>. Giữ sáu <code>id</code> là <code>san-khau</code>, <code>nut-chay</code>, <code>tab-canh</code>, <code>tab-lich</code>, <code>trang-thai-chu</code> và <code>do-ms</code>. Bản tự sửa của bạn cần giữ các giới hạn sau để qua máy chấm:</p>
+<ul>
+  <li>Khung vẽ cần có ít nhất ba sắc độ màu khác nhau.</li>
+  <li>Mức chặn mật độ điểm ảnh nằm từ 1,5 đến 3.</li>
+  <li>Thời gian vẽ một khung trong <code>requestAnimationFrame</code> cần dưới 16,7 ms.</li>
+  <li>Ngưỡng nghỉ của bạn nằm từ 0 đến 0,40.</li>
+  <li>Mọi nút cao ít nhất 44 px, chữ trạng thái đạt tương phản từ 4,5 lần và trang không tràn ngang.</li>
+</ul>
+<p><strong>Đạt khi:</strong> tệp qua 8 trên 8 tiêu chí ở cả hai khổ 390 px và 1280 px (kiểm thêm nền sáng tối trong DevTools), kèm ba dòng <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+  <li>Bạn giữ và đổi gì về màu, số hạt, vận tốc hay ngưỡng nghỉ?</li>
+  <li>Vì sao các lựa chọn đó khớp cảm giác bạn muốn kể?</li>
+  <li>Bạn bỏ chi tiết nào vì rối mắt hay làm chậm khung hình?</li>
+</ol>
+<details><summary>Ví dụ ba dòng của một sinh viên</summary>
+<ol>
+  <li>Mình đổi <code>SO_HAT</code> sang 64 đom đóm xanh ấm kèm <code>aria-label</code> mới, giảm gió ngang xuống 10 px mỗi giây và đặt ngưỡng 0,10.</li>
+  <li>Theo mắt mình gió chậm giống vườn đêm sau mưa, còn ngưỡng 0,10 vẫn êm trên điện thoại hẹp.</li>
+  <li>Mình bỏ <code>shadowBlur</code> sau khi đo bằng <code>performance.now()</code> thấy chậm khung và quay lại hai vòng tròn mờ.</li>
+</ol>
+</details>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Đặt khung Canvas lên trang nhiều tuyến đường thì bạn làm gì để tránh ăn pin và rò rỉ bộ nhớ?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Ẩn Canvas bằng CSS không dừng vòng lặp hay trả bộ đệm. Mình cho cảnh tự nghỉ qua <code>IntersectionObserver</code> ngưỡng 0,05 và <code>visibilitychange</code>. Khi rời cảnh hay <code>pagehide</code>, hàm <code>donDep</code> huỷ khung, gỡ bộ nghe đúng tên, ngắt observer và thu cỡ Canvas về 0 để trả ngay 4,77 MB."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Hiding a Canvas never stops its loop or pixel buffer. I pause playback with an <code>IntersectionObserver</code> at 0.05 and <code>visibilitychange</code>, then cancel the frame, remove named listeners, disconnect the observer, and zero Canvas size on leave and <code>pagehide</code>, freeing 4.77 MB."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">cancelAnimationFrame</span><span class="v">Huỷ khung đã đặt lịch bằng đúng mã số trả về.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">Sự kiện báo khi người dùng đổi thẻ hoặc thu nhỏ cửa sổ.</span></div>
+  <div class="kv"><span class="k">IntersectionObserver</span><span class="v">Bộ quan sát báo phần tử vào hay ra khỏi khung nhìn.</span></div>
+  <div class="kv"><span class="k">backing store</span><span class="v">Vùng nhớ điểm ảnh của Canvas, trả ngay khi đặt cỡ về 0.</span></div>
+  <div class="kv"><span class="k">pagehide</span><span class="v">Sự kiện báo lúc rời trang để kịp chạy hàm dọn dẹp.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Cài đặt hạn chế chuyển động, cần giữ khung tĩnh êm.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Lưu mã <code>requestAnimationFrame</code>, chặn gọi chồng và huỷ bằng <code>cancelAnimationFrame</code>.</li>
+  <li>Gộp <code>IntersectionObserver</code> trên <code>canvas</code> với <code>document.hidden</code> để tự nghỉ khi khuất mắt.</li>
+  <li>Khi rời trang, huỷ khung, gỡ bộ nghe đúng tên, ngắt observer, đặt cỡ Canvas về 0 và tôn trọng giảm chuyển động.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Window cancelAnimationFrame()</span><span class="lc-sub">Tài liệu chính thức tại developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Intersection Observer API</span><span class="lc-sub">Tài liệu chính thức tại developer.mozilla.org</span></span>
+</a>

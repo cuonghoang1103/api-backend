@@ -1,0 +1,399 @@
+<span class="eyebrow">Chương 12 · Bài 12.5</span>
+<h2>Nói về giao diện của mình trong hai phút</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một trang kịch bản nói hai phút gồm bốn chặng có ngân sách giây, liên kết mở trang nhật ký, câu tiếng Anh ngắn và đồng hồ tập nói.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/mau.html" target="_blank" rel="noopener">trang kịch bản mẫu</a> của sinh viên hư cấu Lê Hoài Nam ở cả nền sáng lẫn tối, rồi ghi lại ba phỏng đoán bằng mắt để cuối bài so:</p>
+<ol>
+  <li>Ở mỗi thẻ chặng, cột trái chiếm khoảng bao nhiêu phần bề rộng toàn thẻ?</li>
+  <li>Phần lời tiếng Việt dài khoảng bao nhiêu từ, và nên nói nhanh hay chậm hơn nhịp thường để kịp mở nhật ký?</li>
+  <li>Sang nền tối, liên kết nhật ký đổi màu thế nào và có còn đủ tương phản không?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành từng lớp</h3>
+<p>Trang mẫu chia thành bốn lớp, mỗi lớp giữ một việc rõ ràng:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Đầu trang và dải giờ</span><span class="lz-t">neo dự án và nhịp giây</span><span class="lz-d">Nêu mục giao diện cần nói và chia bốn ô thời gian theo giây.</span></div>
+  <div class="lz-layer"><span class="lz-k">Cột nhãn và nhật ký</span><span class="lz-t">mở đúng trang bằng chứng</span><span class="lz-d">Giữ mốc giờ, tên chặng và liên kết mở thẳng trang nhật ký.</span></div>
+  <div class="lz-layer"><span class="lz-k">Cột lời song ngữ</span><span class="lz-t">tách lời Việt khỏi câu Anh</span><span class="lz-d">Đặt câu tiếng Việt ở trên và câu tiếng Anh ngắn trên nền dịu ở dưới.</span></div>
+  <div class="lz-layer"><span class="lz-k">Khung tập nói</span><span class="lz-t">bấm giờ và nghe lại</span><span class="lz-d">Chứa đồng hồ hai phút, nút điều khiển và ba ô kiểm sau khi thu âm.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành <code>noi-hai-phut.html</code>. Tệp đã có sẵn HTML, hình SVG, biến màu sáng tối, khung nền cùng trạng thái rê và đồng hồ; bạn viết CSS dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: chia ngân sách 120 giây và tách bốn chặng</h3>
+<p>Theo kinh nghiệm luyện phỏng vấn, người mới hay kể bối cảnh quá lâu rồi nói vội kết quả đo. Xong bước này, bốn ô thời gian xếp thành hàng ngang đúng tỉ lệ giây và khe giữa các chặng rộng gấp đôi. Dải giờ giống lịch tàu bốn ga: nhìn độ dài từng chặng là biết ga nào dừng lâu hơn.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-1.webp" width="1040" height="688" loading="lazy" alt="Bốn ô thời gian xếp một hàng ngang theo đúng tỉ lệ giây và hai chặng đầu có khe tách rộng hơn"></p>
+<p><strong>Bạn thử trước</strong> 6 phút. Trên <code>.pace-bar</code>, dùng <code>grid-template-columns</code> chia bốn ô theo giây và thêm <code>gap</code> mảnh. Trên <code>.beat-list</code>, đặt <code>gap</code> để tách bốn chặng (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4</a> nếu cần ôn <code>fr</code>).</p>
+<pre><code>.pace-bar {
+  display: grid;
+  grid-template-columns: ___;
+  gap: ___;
+  margin-bottom: 24px;
+}
+
+.pace-seg {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.beat-list {
+  display: grid;
+  gap: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bốn ô giờ nằm chung một hàng ngang với ô Quyết định rộng hẳn hơn ô Vấn đề, và khe giữa các chặng bên dưới rộng gấp đôi tệp bắt đầu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Làm sao dùng thẳng bốn con số giây có sẵn làm tỉ lệ cột trong Grid mà không cần đổi ra phần trăm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ xem bốn con số nào trên trang nên quyết định tỉ lệ từng cột, kèm một khe mảnh giữa các ô giờ và một khe thuộc thang 4 và 8 cho danh sách chặng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.pace-bar</code> điền <code>grid-template-columns: 25fr 35fr 30fr 30fr</code> và <code>gap: 4px</code>; trên <code>.beat-list</code> điền <code>gap: 16px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>/* Step 1: proportional 120-second pace bar and beat list */
+.pace-bar {
+  display: grid;
+  grid-template-columns: 25fr 35fr 30fr 30fr; /* seconds per beat: 25 + 35 + 30 + 30 = 120 */
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.pace-seg {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.beat-list {
+  display: grid;
+  gap: 16px;
+}</code></pre>
+<p>Đưa thẳng số giây vào <code>fr</code> giữ tổng đúng 120 phần để mắt đọc ra ngay nhịp cả bài nói.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi bốn cột thành <code>1fr 1fr 1fr 1fr</code>. Bốn ô lập tức rộng hệt nhau dù thời lượng lệch nhau, làm mất dấu nhắc nhịp. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: tách cột nhãn và liên kết mở nhật ký đúng trang</h3>
+<p>Tìm ảnh bản cũ giữa nhiều tab rất dễ làm đứt mạch nói. Xong bước này, mỗi chặng thành thẻ hai cột có liên kết nhật ký đứng thẳng bên trái. Nó giống bốn miếng giấy đánh dấu ở mép sổ: đặt <code>nhat-ky.html</code> cùng thư mục (hoặc đổi <code>href</code>), bấm là mở đúng mục ở tab mới.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-2.webp" width="1040" height="668" loading="lazy" alt="Hai thẻ chặng đầu có viền mảnh với cột trái chứa tên chặng và liên kết mở nhật ký, cột phải chứa lời nói"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Trên <code>.beat</code>, đặt <code>padding</code> cho thoáng viền, rồi dùng <code>grid-template-columns</code> và <code>gap</code> đặt cột nhãn cố định cạnh cột lời. Trên <code>.journal-link</code>, đặt <code>min-height</code> thoải mái theo <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-2-thiet-ke-a11y">Bài 7.2</a> (mã ngắn trên liên kết là mã commit ghi dấu lần lưu Git).</p>
+<pre><code>.beat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: ___;
+  display: grid;
+  grid-template-columns: ___;
+  gap: ___;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .beat {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.journal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: ___;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> các chặng nằm trong thẻ sáng có viền mảnh, cột trái xếp thẳng các liên kết nhật ký cao dễ bấm, còn lời nói nằm bên phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cột trái cần rộng khoảng bao nhiêu để nhãn liên kết nhật ký đứng trọn một dòng, và chiều cao vùng bấm thoải mái ở mức nâng cao AAA của WCAG 2.2 (cao hơn mức tối thiểu AA 24px) là bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt đệm trong và khe giữa hai cột bằng nhau cho cân, cho cột trái bề rộng cố định vừa nhãn liên kết còn cột phải lấy phần còn lại, và giữ chiều cao vùng chạm thoải mái cho liên kết.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.beat</code> điền <code>padding: 20px</code>, <code>grid-template-columns: 200px 1fr</code> và <code>gap: 20px</code>; trên <code>.journal-link</code> điền <code>min-height: 44px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>/* Step 2: two-column beat card and journal jump chip */
+.beat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 200px 1fr; /* fixed cue-label rail beside flexible spoken script */
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .beat {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.journal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px; /* comfortable tap target while presenting */
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}</code></pre>
+<p>Cột trái 200px giữ bốn liên kết thẳng hàng, chiều cao 44px đạt mức thoải mái AAA (cao hơn mức tối thiểu AA 24px của WCAG 2.2), và dưới 720px thẻ tự gập về một cột.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>200px 1fr</code> thành <code>1fr</code> ở màn rộng. Bốn liên kết rơi chung cột với văn bản, làm trang dài và khó quét hơn. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: giữ độ rộng dòng và tách câu tiếng Anh ngắn</h3>
+<p>Nếu tiếng Việt và tiếng Anh nằm chung nền trắng, mắt bạn dễ mất nhịp khi đổi ngôn ngữ. Xong bước này, lời tiếng Việt thoáng dòng và ngắn gọn hơn, còn câu tiếng Anh nằm trên dải nền dịu bên dưới. Cách tách này giống phụ đề song ngữ dưới khuôn nhạc: dòng trên giữ mạch nói, dải mờ ở dưới giúp bạn nhảy sang tiếng Anh ngay.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-3.webp" width="1040" height="690" loading="lazy" alt="Hai thẻ chặng đầu với lời tiếng Việt ngắn dòng thoáng hơn ở trên và câu tiếng Anh nằm trong dải nền dịu phía dưới"></p>
+<p><strong>Bạn thử trước</strong> 7 phút. Trên <code>.cue-vi</code>, nới <code>line-height</code> từ mức <code>1.4</code> và chặn <code>max-width</code> cho dòng gọn. Trên <code>.cue-en</code>, đặt <code>background</code> bằng biến nền phụ, thêm <code>padding</code> và đặt cùng <code>max-width</code> cho thẳng mép.</p>
+<pre><code>.cue-vi {
+  font-size: 16px;
+  line-height: ___;
+  max-width: ___;
+  margin: 0 0 12px;
+}
+
+.cue-en {
+  background: ___;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: ___;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: ___;
+  margin: 0;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> đoạn tiếng Việt thoáng dòng hơn mức <code>1.4</code> trước đó, dòng ngắn lại không chạm mép thẻ, và câu tiếng Anh nằm trong dải nền dịu riêng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một dòng chữ dễ đọc thường dài quanh bao nhiêu ký tự, và đầu tệp có sẵn biến nền nào dịu hơn nền thẻ chính?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nâng giãn dòng lên mức thoáng cho đoạn có dấu tiếng Việt và chặn độ rộng cả hai khối quanh sáu mươi lăm ký tự. Dải tiếng Anh gọi biến nền phụ kèm đệm ngang nhỉnh hơn đệm dọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.cue-vi</code> điền <code>line-height: 1.6</code> và <code>max-width: 560px</code>; trên <code>.cue-en</code> điền <code>background: var(--surface-soft)</code>, <code>padding: 12px 14px</code> và <code>max-width: 560px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>/* Step 3: readable Vietnamese measure and shaded English strip */
+.cue-vi {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 560px; /* roughly 62–68 characters per line for calm reading */
+  margin: 0 0 12px;
+}
+
+.cue-en {
+  background: var(--surface-soft);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 560px;
+  margin: 0;
+}</code></pre>
+<p>Chặn độ rộng ở 560px giữ mỗi dòng quanh 65 ký tự, còn lớp nền phụ tách câu tiếng Anh sạch sẽ mà không cần vẽ thêm viền.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đặt <code>background: transparent</code> và <code>padding: 0</code> cho <code>.cue-en</code>. Dù vẫn cách nhau 12px và giữ chữ xám 15px, đoạn tiếng Anh mất dải tách vùng nên trông như dòng chú thích phụ. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: dịch nguyên văn câu dài sang tiếng Anh.</strong> Đọc to từng câu: nếu phải lấy hơi hai lần là quá dài, hãy rút thành một hai câu ngắn dùng động từ thẳng như switched, dropped, rose.</p>
+</div>
+
+<h3>Bước 4: dựng đồng hồ tập nói và ánh sáng theo chặng đang chạy</h3>
+<p>Không bấm giờ nói thật thì vào phỏng vấn rất dễ kéo lố sang phút thứ ba. Xong bước này, khung tập nói có đồng hồ lớn dễ liếc và chặng đang nói tự sáng đồng bộ trên cả thanh giờ lẫn khung thẻ. Nó giống đèn sân khấu dịu chiếu đúng người đang nói.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/buoc-4.webp" width="1040" height="1510" loading="lazy" alt="Trọn trang kịch bản hoàn chỉnh: ô và thẻ chặng một sáng màu nhấn, liên kết nhật ký đầu ở trạng thái rê chuột và khung tập nói có đồng hồ 02:00 cỡ lớn cùng ba ô kiểm"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Đặt <code>font-size</code> cho <code>.timer-clock</code> để liếc rõ từ xa và đặt <code>min-height</code> cho cặp nút. Dùng màu nhấn cho <code>background</code> của <code>.pace-seg.is-active</code> và <code>border-color</code> của <code>.beat.is-active</code>. Sau cùng, vẽ <code>outline</code> trên <code>:focus-visible</code> cho phím Tab.</p>
+<pre><code>.timer-clock {
+  font-family: var(--mono);
+  font-size: ___;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 96px;
+}
+
+.btn-primary,
+.btn-ghost {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: ___;
+  padding: 0 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pace-seg.is-active {
+  background: ___;
+  color: var(--on-accent);
+}
+
+.beat.is-active {
+  border-color: ___;
+  box-shadow: 0 2px 10px rgba(27, 31, 29, 0.08);
+}
+
+:focus-visible {
+  outline: ___;
+  outline-offset: 2px;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước trong bước này:</strong> <code>font: inherit</code> giúp nút dùng chung phông với trang, còn <code>tabular-nums</code> giữ các chữ số đều ngang để đồng hồ khỏi rung. Khung tập nói, trạng thái rê và <code>prefers-reduced-motion</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>) đã có sẵn trong tệp bắt đầu.</p></div>
+<p><strong>Đúng rồi khi:</strong> đồng hồ <code>02:00</code> to rõ cạnh hai nút, ô và thẻ Chặng 1 sáng màu nhấn, bấm <strong>Bắt đầu 2 phút</strong>, sau 25 giây khung sáng sang Chặng 2, và phím Tab hiện vòng tiêu điểm màu nhấn dày hơn mặc định.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đồng hồ cần lớn gấp khoảng mấy lần chữ thân bài để liếc từ xa, và biến màu nào ở đầu tệp dùng để đánh dấu chặng đang nói?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn cỡ chữ đồng hồ đủ lớn để đọc từ xa và giữ chiều cao vùng bấm thoải mái cho cặp nút. Nghĩ tới màu nhấn trong bảng biến khi tô nền ô đang chạy, viền thẻ đang chạy và vòng tiêu điểm phím.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>.timer-clock</code> là <code>font-size: 28px</code>, <code>.btn-primary, .btn-ghost</code> là <code>min-height: 44px</code>, <code>.pace-seg.is-active</code> là <code>background: var(--accent)</code>, <code>.beat.is-active</code> là <code>border-color: var(--accent)</code> và <code>:focus-visible</code> là <code>outline: 3px solid var(--accent)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>/* Step 4: rehearsal clock, button target size, active beat highlight, and focus ring */
+.timer-clock {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums; /* keep digits steady even if switched to a sans-serif font */
+  min-width: 96px;
+}
+
+.btn-primary,
+.btn-ghost {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pace-seg.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.beat.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(27, 31, 29, 0.08);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre>
+<p>Phông đơn cách vốn đã giữ chữ số đều ngang, còn <code>tabular-nums</code> bảo đảm đồng hồ vẫn đứng yên nếu bạn đổi sang phông thường; biến <code>--on-accent</code> giữ chữ trên ô đang chạy rõ ở cả sáng lẫn tối.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>.timer-clock</code> xuống <code>15px</code> và gõ cứng <code>color: #ffffff</code> cho <code>.pace-seg.is-active</code> ở nền tối. Đồng hồ chìm vào dòng trạng thái và chữ trắng trên nền sáng kém rõ. Xem xong thì trả lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 12.5 để kéo thử, tìm lỗi và tự chấm</a></span>
+    <span class="lc-sub">Kéo bảy thông số và xem độ lệch so với mẫu.</span>
+  </span>
+</div>
+<p>Đối chiếu ba câu đoán đầu bài (số chi tiết nằm trong mục Số đo cho người tò mò bên dưới):</p>
+<ol>
+  <li><strong>Cột trái thẻ chặng:</strong> cố định ở <code>200px</code>, chiếm gần một phần tư bề rộng thẻ để bốn liên kết luôn thẳng hàng dọc.</li>
+  <li><strong>Độ dài kịch bản:</strong> phần tiếng Việt dưới hai trăm từ để bạn nói khoan thai và kịp mở bốn trang nhật ký.</li>
+  <li><strong>Liên kết nhật ký:</strong> sang nền tối, màu đổi từ đất nung đậm trên kem ấm sang đất nung sáng trên nâu sẫm để vẫn đạt chuẩn AA 4,5 lần.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần trên trang</th><th>Số đo ở mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Thanh giờ <code>.pace-bar</code></td><td><code>25fr 35fr 30fr 30fr</code>, khe <code>4px</code></td><td>Hiện đúng tỉ lệ 120 giây để thấy ngay chặng dài nhất.</td></tr>
+    <tr><td>Thẻ chặng và nhật ký</td><td>Cột <code>200px</code>, đệm <code>20px</code>, liên kết nhật ký cao <code>44px</code></td><td>Thẳng hàng bốn mã nhật ký và đạt vùng bấm thoải mái AAA.</td></tr>
+    <tr><td>Cặp lời <code>.cue-vi</code>, <code>.cue-en</code></td><td>Rộng tối đa <code>560px</code>, giãn dòng <code>1,6</code></td><td>Giữ dòng gọn quanh 65 ký tự và tách tiếng Anh bằng nền dịu.</td></tr>
+    <tr><td>Đồng hồ và nút tập</td><td>Đồng hồ <code>28px</code> <code>tabular-nums</code>, nút <code>44px</code></td><td>Đọc rõ từ xa và giữ số đều kể cả khi đổi phông thường.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Tổng thời lượng bốn chặng: 120 giây (25 + 35 + 30 + 30 giây), tỉ lệ chặng dài nhất so với ngắn nhất là 1,40 lần.
+Độ dài kịch bản mẫu: 171 từ tiếng Việt (tốc độ 85,5 từ mỗi phút) và 106 từ tiếng Anh (tốc độ 53,0 từ mỗi phút), chừa khoảng dừng mở nhật ký.
+Tương phản thẻ mở nhật ký trên nền sáng: 6,36 lần, trên nền tối: 6,19 lần (đều vượt chuẩn AA 4,5 lần).
+Tương phản dải câu tiếng Anh trên nền sáng: 5,60 lần; riêng bản xấu có 7 lỗi và thẻ nhật ký tụt còn 2,33 lần.</div>
+</details>
+
+<div class="pitfall co-tieu-de">
+  <p><strong>Bẫy: chỉ đọc thầm thay vì thu âm nói thật.</strong> Theo kinh nghiệm tập nói, mắt đọc thầm luôn nhanh hơn miệng nói thành tiếng nên bài tưởng ngắn dễ kéo lố giờ. Hãy bấm đồng hồ, ghi âm điện thoại và nghe lại để bắt chỗ hụt hơi hay từ thừa.</p>
+</div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc bấm trên trang mô phỏng) và tìm đủ bảy lỗi thật trong năm phút.</p>
+<details><summary>Mở khi đã tự tìm: đáp án bảy lỗi</summary>
+<ol>
+  <li><strong>Lỗi 1:</strong> thanh giờ chia đều <code>1fr</code> làm mất tỉ lệ 25, 35, 30, 30 giây.</li>
+  <li><strong>Lỗi 2:</strong> khe bốn chặng bằng 0 và đệm 8px làm thẻ dính sát nhau.</li>
+  <li><strong>Lỗi 3:</strong> dồn nhãn và lời nói chung một cột dọc làm mắt khó quét.</li>
+  <li><strong>Lỗi 4:</strong> liên kết nhật ký cao 26px và chữ xám nhạt tụt dưới chuẩn tương phản AA.</li>
+  <li><strong>Lỗi 5:</strong> câu tiếng Anh lẫn nền trắng và bỏ giới hạn bề rộng dòng.</li>
+  <li><strong>Lỗi 6:</strong> bóng đen dày 28px và đồng hồ 16px bỏ số bảng khó liếc nhanh.</li>
+  <li><strong>Lỗi 7:</strong> nút cao 30px, tắt vòng tiêu điểm phím và thiếu dấu chặng đang nói.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 12.5</a>, dán <code>noi-hai-phut.html</code> vào mục 3 và bấm Chấm bài. Soi mép bằng khung chồng hình rồi mới mở <a href="/tai-lieu/ttg/ttg-12-5-noi-hai-phut/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự làm không AI): kịch bản hai phút của riêng bạn</strong></p>
+  <p>Thay chuyện của Lê Hoài Nam bằng <strong>một quyết định giao diện thật</strong> từ trang cá nhân, sửa <code>href</code> sang nhật ký Bài 12.2, viết bốn câu tiếng Anh ngắn và đổi ít nhất ba quyết định thị giác mà vẫn qua máy chấm:</p>
+  <ul>
+    <li><strong>Giữ lớp:</strong> giữ đúng các lớp <code>.pace-bar</code>, <code>.pace-seg</code>, <code>.beat-list</code>, <code>.beat</code>, <code>.beat-meta</code>, <code>.beat-body</code>, <code>.journal-link</code>, <code>.cue-vi</code>, <code>.cue-en</code>, <code>.timer-clock</code>, <code>.btn-primary</code>, <code>.is-active</code> để máy chấm đo được.</li>
+    <li><strong>Khoảng máy chấm nhận:</strong> Bạn cứ đổi theo ý mình; khi cần biết máy chấm cho phép xê dịch tới đâu thì mở mục dưới đây.</li>
+    <li><strong>Gợi ý đổi vẫn đạt:</strong> bạn có thể đổi nhịp sang <code>20fr 40fr 30fr 30fr</code> (sửa cả chữ giây, <code>data-sec</code>, mốc <code>.beat-step</code> và mảng <code>spans</code>, <code>names</code> trong script), tăng khe chặng lên <code>24px</code>, và đổi hai khối <code>:root</code> sang xanh rêu (sáng <code>#0f6e56</code> trên <code>#e2f1ea</code>; tối <code>#6fd0ae</code> trên <code>#17382f</code>).</li>
+  </ul>
+  <details><summary>Khoảng máy chấm nhận</summary>
+    <ul>
+      <li>Thanh giờ xếp một hàng, ô rộng nhất lớn hơn ô hẹp nhất từ <code>1,15</code> lần.</li>
+      <li>Khe giữa bốn chặng nằm từ <code>12px</code> tới <code>28px</code>.</li>
+      <li>Thẻ chặng chia hai cột: cột nhãn rộng <code>160px</code> tới <code>260px</code>, đệm thẻ <code>16px</code> tới <code>32px</code>.</li>
+      <li>Liên kết nhật ký và nút chính cao từ <code>44px</code>; chữ liên kết đạt tương phản từ <code>4,5</code> lần.</li>
+      <li>Khối <code>.cue-vi</code> đặt <code>max-width</code> tối đa <code>600px</code> cùng giãn dòng <code>1,45</code> tới <code>1,8</code>; dải <code>.cue-en</code> tách nền khác thẻ và đệm trái từ <code>10px</code>.</li>
+      <li>Đồng hồ <code>.timer-clock</code> to từ <code>22px</code> và bật <code>tabular-nums</code>.</li>
+      <li>Chặng đang nói đổi dáng ở cả thẻ lẫn thanh giờ, trang có <code>:focus-visible</code> và không tràn ngang ở <code>390px</code> lẫn <code>1280px</code>.</li>
+    </ul>
+  </details>
+  <p><strong>Đạt khi:</strong> qua 8 trên 8 tiêu chí, và bạn đã thu âm một lượt tiếng Việt trong 1 phút 50 giây tới 2 phút 05 giây cùng một lượt tiếng Anh ngắn dưới 1 phút.</p>
+  <p><strong>Nhật ký thiết kế (ba dòng):</strong></p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba quyết định bạn đổi.</li>
+    <li><strong>Vì sao:</strong> chúng giúp mắt quét hoặc nhịp nói tốt hơn chỗ nào.</li>
+    <li><strong>Bỏ gì:</strong> chi tiết bạn cắt sau khi nghe lại bản thu.</li>
+  </ol>
+  <p><em>Ví dụ thật:</em> (1) Đổi nhịp sang 20, 40, 30, 30 giây, tăng khe chặng lên 24px và đổi màu nhấn xanh rêu khớp trang cá nhân. (2) Chặng Quyết định kể hai lần sửa thanh đầu trang nên thêm 5 giây giúp khỏi nói gấp. (3) Cắt bớt câu giải thích ở lời Việt chặng 3 và rút gọn câu Anh chặng 4 sau khi bản thu lố sang 2 phút 18 giây.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Trong hai phút, bạn hãy kể một quyết định giao diện trên trang cá nhân và cách bạn kiểm chứng nó."</p>
+<p><strong>Trả lời mẫu (nhân vật hư cấu Lê Hoài Nam; hãy thay bằng số thật, nêu điều kiện đo và chỉ nhận tự gõ phần bạn viết):</strong> "Bản đầu ở 390px xếp ba thẻ một hàng nên tên dự án gãy bốn dòng và chữ phụ nền tối tụt tương phản còn 3,1 lần, như nhật ký ngày 4. Mình chuyển xuống một cột, nâng sáng chữ phụ và dùng một màu nhấn đất nung. Đánh đổi là bỏ ảnh bìa lớn ở điện thoại, theo mắt mình thì đỡ rối hơn. Đo lại tương phản đạt 5,4 lần, hết cuộn ngang và cuộn trên máy giả lập chậm bốn lần giữ 8,2 ms; phần này mình tự gõ theo từng commit."</p>
+<p><strong>Bản tiếng Anh (25 giây):</strong> "At 390px, three cards sat in one row, wrapping titles onto four lines and dropping dark-mode contrast to 3.1. Here is day four in my journal. I switched to one column, lightened captions, and used one accent, dropping large covers for clarity. Re-measuring hit 5.4 contrast, zero overflow, and 8.2ms scroll frames under 4x CPU throttling."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">four-beat arc</span><span class="v">khung bốn chặng: trình tự vấn đề, quyết định, đánh đổi và kết quả đo.</span></div>
+  <div class="kv"><span class="k">time budget</span><span class="v">ngân sách thời gian: số giây ấn định cho từng chặng để trọn bài vừa hai phút.</span></div>
+  <div class="kv"><span class="k">trade-off</span><span class="v">đánh đổi: thứ bạn chủ động bỏ để đổi lấy ưu tiên quan trọng hơn.</span></div>
+  <div class="kv"><span class="k">anchor link</span><span class="v">liên kết neo: đường dẫn gắn dấu thăng mở thẳng đúng trang nhật ký.</span></div>
+  <div class="kv"><span class="k">tabular-nums</span><span class="v">chữ số dạng bảng: các số rộng bằng nhau để đồng hồ không rung ngay cả ở phông thường.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chia bài nói hai phút thành bốn chặng có ngân sách giây: vấn đề, quyết định, đánh đổi và kết quả đo.</li>
+  <li>Gắn liên kết neo tới trang nhật ký cùng câu tiếng Anh ngắn để chuyển ngôn ngữ không khựng.</li>
+  <li>Luôn bấm đồng hồ, nói thành tiếng và nghe lại bản thu; xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-4-portfolio">Bài 11.4 về portfolio</a> để ghép vào hồ sơ.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — font-variant-numeric</span><span class="lc-sub">Tài liệu về chữ số dạng bảng cho đồng hồ đếm ngược.</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 (w3.org) — Contrast (Minimum)</span><span class="lc-sub">Chuẩn tương phản tối thiểu 4,5 lần ở nền sáng và tối.</span></span>
+</a>

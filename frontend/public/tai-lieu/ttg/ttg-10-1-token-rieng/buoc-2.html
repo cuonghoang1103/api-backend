@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x880">
+<title>Sổ Mộc — Bước 2</title>
+<link rel="stylesheet" href="../phong/phong.css">
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skin-switch {
+  display: inline-flex;
+  align-items: center;
+}
+
+.skin-btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  min-height: 44px;
+}
+
+.intro {
+  max-width: 60ch;
+}
+
+.intro h1,
+.intro p,
+.card-title,
+.card-desc,
+.card-meta {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid transparent;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.card-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-link {
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.foot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Step 1: Role-based colour tokens */
+:root {
+  color-scheme: light;
+  --bg-page: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ece9e0;
+  --ink-primary: #1c221f;
+  --ink-muted: #555f5a;
+  --border-subtle: #dedad0;
+  --accent: #1b5e4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ea;
+  --danger: #9e351c;
+  --danger-soft: #fbe9e3;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--ink-primary);
+}
+
+.brand,
+.nav-links a,
+.skin-btn,
+.btn-ghost {
+  color: var(--ink-primary);
+}
+
+.brand-mark,
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lead-copy,
+.card-desc,
+.card-meta,
+.foot-bar {
+  color: var(--ink-muted);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-cover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-warn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.card-link {
+  color: var(--accent);
+}
+
+.foot-bar {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Step 2: Typography and spacing scale */
+:root {
+  --font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 19px;
+  --text-xl: clamp(26px, 3.2vw, 34px);
+  /* 4px base rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+body {
+  font: 400 var(--text-base) / 1.6 var(--font-body);
+}
+
+.page {
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.topbar {
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.brand {
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.nav-links {
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.lead-copy {
+  margin-bottom: var(--space-5);
+}
+
+.actions {
+  gap: var(--space-3);
+}
+
+.btn {
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.notes {
+  /* Outer gap wider than inner card padding */
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.card {
+  padding: var(--space-2);
+}
+
+.card-body {
+  padding: var(--space-4) var(--space-2) var(--space-2);
+  gap: var(--space-3);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.card-desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.tag {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.card-meta,
+.card-link,
+.foot-bar {
+  font-size: var(--text-sm);
+}
+
+.foot-bar {
+  padding-top: var(--space-4);
+  gap: var(--space-2) var(--space-4);
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 3.5h4.2c1 0 1.3.4 1.3 1.2v8.1c0-.6-.5-1-1.3-1H2.5V3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.5 3.5H9.3c-1 0-1.3.4-1.3 1.2v8.1c0-.6.5-1 1.3-1h4.2V3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Sổ Mộc</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#ghi-chep">Ghi chép</a>
+        <a href="#tu-sach">Tủ sách</a>
+      </nav>
+      <div class="skin-switch" role="group" aria-label="Chọn phong cách">
+        <button class="skin-btn" type="button" data-set-skin="studio" aria-pressed="true">Mộc</button>
+        <button class="skin-btn" type="button" data-set-skin="editorial" aria-pressed="false">Tạp chí</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Không gian đọc chậm cho buổi tối yên</h1>
+        <p class="lead-copy">Mọi ghi chép đọc sách và bản phác ý tưởng của tuần này nằm gọn trên cùng một mặt bàn, giữ nhịp chữ và khoảng thở ổn định từ đầu tới cuối.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button">Tạo ghi chép mới</button>
+          <a class="btn btn-ghost" href="#ghi-chep">Xem bản nháp</a>
+        </div>
+      </section>
+
+      <section class="notes" id="ghi-chep" aria-label="Danh sách ghi chép">
+        <article class="card">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 320 180" fill="none">
+              <rect width="320" height="180" fill="var(--bg-subtle, #ece9e0)"/>
+              <polygon points="48,180 142,26 244,26 156,180" fill="var(--accent-soft, #e3f0ea)"/>
+              <rect x="64" y="42" width="128" height="96" rx="4" fill="var(--bg-surface, #ffffff)" stroke="var(--border-subtle, #dedad0)" stroke-width="2"/>
+              <line x1="84" y1="68" x2="156" y2="68" stroke="var(--ink-muted, #555f5a)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="84" y1="84" x2="170" y2="84" stroke="var(--border-subtle, #dedad0)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="84" y1="100" x2="146" y2="100" stroke="var(--border-subtle, #dedad0)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="228" cy="64" r="24" fill="var(--accent, #1b5e4b)"/>
+              <circle cx="228" cy="64" r="34" stroke="var(--accent, #1b5e4b)" stroke-opacity="0.24" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="tag">Thị giác</span>
+            </div>
+            <h2 class="card-title">Ghi chép ánh sáng ban mai</h2>
+            <p class="card-desc">Ghi lại cách ánh sáng đổi qua cửa sổ hướng đông để chọn sắc nền ấm cho màn hình đọc.</p>
+            <div class="card-foot">
+              <span class="card-meta">4 trên 6 chương · 67%</span>
+              <a class="card-link" href="#chuong-4">Đọc tiếp</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 320 180" fill="none">
+              <rect width="320" height="180" fill="var(--bg-subtle, #ece9e0)"/>
+              <rect x="52" y="30" width="106" height="120" rx="3" fill="var(--bg-surface, #ffffff)" stroke="var(--border-subtle, #dedad0)" stroke-width="2"/>
+              <rect x="162" y="30" width="106" height="120" rx="3" fill="var(--bg-surface, #ffffff)" stroke="var(--border-subtle, #dedad0)" stroke-width="2"/>
+              <line x1="70" y1="56" x2="138" y2="56" stroke="var(--ink-muted, #555f5a)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="70" y1="74" x2="130" y2="74" stroke="var(--border-subtle, #dedad0)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="70" y1="92" x2="140" y2="92" stroke="var(--border-subtle, #dedad0)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="180" y1="56" x2="244" y2="56" stroke="var(--border-subtle, #dedad0)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="180" y1="74" x2="236" y2="74" stroke="var(--border-subtle, #dedad0)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M222 30h18v44l-9-8-9 8V30Z" fill="var(--accent, #1b5e4b)"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="tag">Chữ nghĩa</span>
+            </div>
+            <h2 class="card-title">Nhịp thở của một trang viết ngắn và cách giữ mắt không mỏi</h2>
+            <p class="card-desc">Thử độ dài dòng 60 ký tự và khoảng trống giữa các đoạn.</p>
+            <div class="card-foot">
+              <span class="card-meta">3 trên 4 phần · 75%</span>
+              <a class="card-link" href="#phan-3">Đọc tiếp</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-cover" aria-hidden="true">
+            <svg viewBox="0 0 320 180" fill="none">
+              <rect width="320" height="180" fill="var(--bg-subtle, #ece9e0)"/>
+              <rect x="54" y="42" width="76" height="96" rx="4" fill="var(--bg-surface, #ffffff)" stroke="var(--border-subtle, #dedad0)" stroke-width="2"/>
+              <rect x="64" y="52" width="56" height="44" rx="2" fill="var(--accent-soft, #e3f0ea)"/>
+              <rect x="122" y="34" width="76" height="96" rx="4" fill="var(--bg-surface, #ffffff)" stroke="var(--border-subtle, #dedad0)" stroke-width="2"/>
+              <rect x="132" y="44" width="56" height="44" rx="2" fill="var(--accent, #1b5e4b)"/>
+              <rect x="190" y="48" width="76" height="96" rx="4" fill="var(--bg-surface, #ffffff)" stroke="var(--border-subtle, #dedad0)" stroke-width="2"/>
+              <rect x="200" y="58" width="56" height="44" rx="2" fill="var(--danger, #9e351c)"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="tag tag-warn">Cần soát</span>
+            </div>
+            <h2 class="card-title">Bảng màu buổi chiều</h2>
+            <p class="card-desc">So độ tương phản của chữ phụ trên cả hai nền giấy sáng và bảng tối trước khi chốt bản cuối.</p>
+            <div class="card-foot">
+              <span class="card-meta">5 trên 8 mẫu · 63%</span>
+              <a class="card-link" href="#mau-5">Mở bản soát</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot-bar">
+      <span>Sổ Mộc · Bản lưu cục bộ lúc 21:14</span>
+      <span>Minh Khuê · 3 ghi chép đang mở</span>
+    </footer>
+  </div>
+</body>
+</html>

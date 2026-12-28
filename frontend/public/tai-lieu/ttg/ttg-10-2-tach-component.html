@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.2 — Tách thành component React · Trang mô phỏng</title>
+<meta name="tieu-de-en" content="10.2 — Splitting into React components · Interactive lab">
+<meta name="tieu-de-vi" content="10.2 — Tách thành component React · Trang mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .muc-bar { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s4); }
+  .muc-bar a, .btn-link {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4);
+    border: 1px solid var(--ke); border-radius: 8px; background: var(--mat);
+    color: var(--chu); text-decoration: none; font-size: var(--c1); font-weight: 550;
+  }
+  .muc-bar a:hover, .btn-link:hover { border-color: var(--nhan); }
+
+  .khung-keo { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+  .dieu-khien-luoi { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); margin: 0 0 var(--s3); }
+  .dieu-khien-luoi label { display: grid; gap: 4px; font-size: var(--c1); color: var(--phu); }
+  .dong-so { display: flex; justify-content: space-between; gap: var(--s2); }
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s3); }
+
+  .san-xem {
+    position: relative; padding: var(--s4); border: 1px solid var(--ke); border-radius: var(--bo);
+    background: var(--nen); min-height: 290px; display: grid; place-items: center;
+  }
+  .the-thu {
+    position: relative; width: 100%; max-width: 390px;
+    padding: var(--p-pad, 8px); border-radius: var(--p-out, 16px);
+    border: 1px solid var(--ke); background: var(--mat); overflow: hidden;
+    transform: perspective(900px) rotateX(var(--p-rx, 0deg)) rotateY(var(--p-ry, 0deg));
+    will-change: transform;
+  }
+  .den-thu {
+    position: absolute; left: 0; top: 0; width: var(--p-spot, 320px); height: var(--p-spot, 320px);
+    border-radius: 999px; pointer-events: none; background: var(--nhan); opacity: 0.14;
+    filter: blur(48px); transform: translate(var(--p-x, 20px), var(--p-y, -40px));
+  }
+  .anh-thu {
+    position: relative; aspect-ratio: 12 / 5; border-radius: var(--p-in, 8px);
+    background: var(--ma); overflow: hidden;
+  }
+  .anh-thu svg { display: block; width: 100%; height: 100%; }
+  .than-thu { position: relative; padding: 14px 10px 8px; }
+  .nhan-hang { display: flex; gap: 6px; margin-bottom: 8px; }
+  .nhan-thu {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px;
+    background: var(--ma); color: var(--phu); font-weight: 550;
+  }
+  .nhan-thu.nhan-chinh { background: var(--nhan-nen); color: var(--nhan); }
+  .the-thu h3 { margin: 0 0 6px; font-size: 17px; }
+  .the-thu p { margin: 0 0 12px; font-size: 14px; color: var(--phu); }
+  .chan-thu { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .chi-so-nghe {
+    margin-top: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4);
+    font-size: var(--c1); color: var(--phu);
+  }
+  .lech-box { font-size: var(--c1); margin: 0 0 var(--s3); }
+  .ma-hop { position: relative; }
+  .ma-hop pre { margin: 0; font-size: 13px; line-height: 1.5; max-height: 280px; }
+  .ma-dau { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+
+  /* Section 2: Ugly specimen wrapped in [data-xau] */
+  .xau-san { padding: var(--s4); border: 1px solid var(--ke); border-radius: var(--bo); background: var(--nen); }
+  .xau-thanh { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; }
+  .xau-nut-nho {
+    display: inline-flex; align-items: center; height: 28px; min-height: 28px; padding: 0 10px;
+    border-radius: 6px; border: 1px solid var(--ke); background: var(--mat); color: var(--chu); font-size: 13px;
+  }
+  .xau-ro-ri {
+    margin-left: auto; padding: 4px 10px; border-radius: 6px; background: var(--canh-nen);
+    color: var(--canh); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .xau-luoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .xau-the {
+    position: relative; padding: 8px; border-radius: 16px; border: 1px solid var(--ke);
+    background: var(--mat); overflow: hidden;
+  }
+  .xau-the-choi { padding: 3px; border: 2px solid #0284c7; background: #e8f5fc; color: #16212a; }
+  .xau-the-nang { box-shadow: 0 18px 34px rgba(0, 0, 0, 0.38); transform: perspective(600px) rotateX(9deg) rotateY(-10deg); }
+  .xau-anh { height: 112px; border-radius: 8px; background: var(--ma); overflow: hidden; }
+  .xau-anh-sai { height: 78px; border-radius: 16px; }
+  .xau-anh svg { display: block; width: 100%; height: 100%; }
+  .xau-than { padding: 10px 8px 8px; }
+  .xau-hop-long { border: 1px solid var(--ke); border-radius: 10px; padding: 8px; margin-bottom: 8px; background: var(--nen); }
+  .xau-chan-loi { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding-bottom: 34px; }
+  .xau-san [data-loi] { cursor: pointer; transition: outline-color 140ms ease; }
+  .xau-san [data-loi]:hover { outline: 2px dashed var(--nhan); outline-offset: 2px; }
+  .xau-san [data-loi].da-tim { outline: 2px solid var(--nhan); outline-offset: 2px; }
+  .xau-san [data-loi].goi-y { outline: 3px dashed var(--canh); outline-offset: 3px; }
+
+  /* Section 3: Self-grader + Overlay */
+  textarea.o-ma {
+    width: 100%; min-height: 220px; padding: var(--s3); border: 1px solid var(--ke);
+    border-radius: 8px; background: var(--mat); color: var(--chu);
+    font: 400 13px/1.5 var(--mono); resize: vertical; margin: 0 0 var(--s3);
+  }
+  .tieu-chi { display: grid; gap: var(--s2); margin: var(--s3) 0; }
+  .muc-cham {
+    padding: var(--s3) var(--s4); border-radius: 8px; background: var(--ma);
+    border: 1px solid var(--ke); font-size: var(--c1);
+  }
+  .muc-cham.dat { background: var(--nhan-nen); border-color: var(--nhan); }
+  .muc-cham.truot { background: var(--canh-nen); border-color: var(--canh); }
+  .chong-khung {
+    position: relative; width: 100%; height: 540px; border: 1px solid var(--ke);
+    border-radius: var(--bo); overflow: hidden; background: var(--mat);
+  }
+  .chong-khung iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+  }
+  .an-iframe { position: absolute; width: 920px; height: 960px; left: -9999px; top: 0; border: 0; }
+
+  @media (max-width: 780px) {
+    .khung-keo, .xau-luoi { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-10-2-tach-component">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>10.2 — Splitting into React components</span>
+    <span data-vi>10.2 — Tách thành component React</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Tune the spotlight hook and card geometry, hunt seven real component bugs, then grade your own React file inside a sandboxed frame.</span>
+    <span data-vi>Kéo thử các thông số của hook ánh sáng và vỏ thẻ, tìm bảy lỗi thường gặp khi tách component, rồi dán tệp React của bạn để tự chấm và chồng hình với mẫu.</span>
+  </p>
+
+  <nav class="muc-bar" aria-label="Sections">
+    <a href="#keo-thu"><span data-en>1. Try the controls</span><span data-vi>1. Kéo thử</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot 7 bugs</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Self-grade &amp; overlay</span><span data-vi>3. Tự chấm &amp; chồng hình</span></a>
+  </nav>
+
+  <!-- SECTION 1: KEO THU -->
+  <section id="keo-thu" class="san">
+    <h2>
+      <span data-en>1. Tune the hook and card props</span>
+      <span data-vi>1. Kéo thử thông số hook và vỏ thẻ</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Move your pointer over the preview card after adjusting any slider. Toggle unmount with cleanup on or off to see active listeners behave.</span>
+      <span data-vi>Chỉnh thanh kéo rồi rê con trỏ trên thẻ xem trước. Bấm gỡ thẻ khi bật hoặc tắt dọn dẹp để xem số bộ nghe đổi ra sao.</span>
+    </p>
+
+    <div class="khung-keo">
+      <div>
+        <div class="dieu-khien-luoi">
+          <label>
+            <span class="dong-so">
+              <span><span data-en>Max tilt</span><span data-vi>Góc nghiêng tối đa</span></span>
+              <span class="so" id="v-tilt">4°</span>
+            </span>
+            <input id="r-tilt" type="range" min="0" max="16" step="1" value="4">
+          </label>
+          <label>
+            <span class="dong-so">
+              <span><span data-en>Spotlight size</span><span data-vi>Cỡ vùng sáng</span></span>
+              <span class="so" id="v-spot">320 px</span>
+            </span>
+            <input id="r-spot" type="range" min="160" max="480" step="20" value="320">
+          </label>
+          <label>
+            <span class="dong-so">
+              <span><span data-en>Smoothing (lerp)</span><span data-vi>Độ mượt bám trỏ</span></span>
+              <span class="so" id="v-lerp">0,16</span>
+            </span>
+            <input id="r-lerp" type="range" min="0.06" max="0.40" step="0.02" value="0.16">
+          </label>
+          <label>
+            <span class="dong-so">
+              <span><span data-en>Outer radius</span><span data-vi>Bo góc vỏ thẻ</span></span>
+              <span class="so" id="v-out">16 px</span>
+            </span>
+            <input id="r-out" type="range" min="8" max="24" step="2" value="16">
+          </label>
+          <label>
+            <span class="dong-so">
+              <span><span data-en>Card padding</span><span data-vi>Đệm quanh ảnh</span></span>
+              <span class="so" id="v-pad">8 px</span>
+            </span>
+            <input id="r-pad" type="range" min="4" max="16" step="2" value="8">
+          </label>
+        </div>
+
+        <div class="hang-nut">
+          <button id="b-giam" type="button" aria-pressed="false">
+            <span data-en>Reduced motion: off</span>
+            <span data-vi>Giảm chuyển động: tắt</span>
+          </button>
+          <button id="b-don" type="button" aria-pressed="true">
+            <span data-en>Cleanup on unmount: on</span>
+            <span data-vi>Dọn khi gỡ: bật</span>
+          </button>
+          <button id="b-go" type="button" aria-pressed="false">
+            <span data-en>Unmount card</span>
+            <span data-vi>Gỡ thẻ khỏi trang</span>
+          </button>
+          <button id="b-chay-lai" type="button">
+            <span data-en>Replay sweep</span>
+            <span data-vi>Chạy lại ánh sáng</span>
+          </button>
+          <button id="b-ve-mau" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+        </div>
+
+        <div id="lech-mau" class="ket lech-box"></div>
+
+        <div class="ma-hop">
+          <div class="ma-dau">
+            <strong>
+              <span data-en>Active hook &amp; CSS lines</span>
+              <span data-vi>Các dòng hook và CSS đang áp dụng</span>
+            </strong>
+            <button id="b-chep" type="button">
+              <span data-en>Copy lines</span>
+              <span data-vi>Chép mã</span>
+            </button>
+          </div>
+          <pre><code id="ma-xem"></code></pre>
+        </div>
+      </div>
+
+      <div>
+        <div class="san-xem" id="san-xem">
+          <article class="the-thu" id="the-thu">
+            <div class="den-thu" id="den-thu" aria-hidden="true"></div>
+            <div class="anh-thu">
+              <svg viewBox="0 0 360 150" aria-hidden="true">
+                <ellipse cx="180" cy="122" rx="88" ry="14" fill="var(--ke)" />
+                <path d="M136 118 C130 86 144 62 148 48 L212 48 C216 62 230 86 224 118 Z" fill="var(--nhan)" opacity="0.85" />
+                <ellipse cx="180" cy="48" rx="32" ry="7" fill="var(--mat)" stroke="var(--nhan)" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div class="than-thu">
+              <div class="nhan-hang">
+                <span class="nhan-thu nhan-chinh"><span data-en>Pottery</span><span data-vi>Gốm</span></span>
+                <span class="nhan-thu"><span data-en>2 hours</span><span data-vi>2 giờ</span></span>
+              </div>
+              <h3>
+                <span data-en>Wheel-thrown stoneware for beginners</span>
+                <span data-vi>Bàn xoay gốm mộc cho người mới</span>
+              </h3>
+              <p>
+                <span data-en>Centre raw clay and shape a small cup to bring home after firing.</span>
+                <span data-vi>Làm quen cách định tâm đất sét và kéo một chiếc tách nhỏ mang về sau khi nung.</span>
+              </p>
+              <div class="chan-thu">
+                <span class="phu"><span data-en>Host: Minh Khoi</span><span data-vi>Hướng dẫn: Minh Khôi</span></span>
+                <button id="b-giu-thu" type="button" class="chinh" aria-pressed="true">
+                  <span data-en>Spot saved</span>
+                  <span data-vi>Đã giữ chỗ</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <p id="thong-bao-go" class="phu" hidden>
+            <span data-en>Card unmounted. Click "Mount card" to attach it again.</span>
+            <span data-vi>Thẻ đã gỡ khỏi trang. Bấm "Gắn lại thẻ" để kiểm tra bộ nghe.</span>
+          </p>
+        </div>
+
+        <div class="chi-so-nghe">
+          <span>
+            <span data-en>Computed inner radius:</span>
+            <span data-vi>Bo góc ảnh tính ra:</span>
+            <strong class="so" id="o-in-r">8 px</strong>
+          </span>
+          <span>
+            <span data-en>Active listeners:</span>
+            <span data-vi>Bộ nghe đang sống:</span>
+            <strong class="so" id="o-nghe">3</strong>
+          </span>
+          <span>
+            <span data-en>Mount cycles:</span>
+            <span data-vi>Số lần gắn thẻ:</span>
+            <strong class="so" id="o-gan">1</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TIM LOI -->
+  <section id="tim-loi" class="san">
+    <h2>
+      <span data-en>2. Spot seven real component mistakes</span>
+      <span data-vi>2. Tìm bảy lỗi thật trong phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click any area below that looks inconsistent, cramped, or leaks state. You can also inspect the standalone ugly file.</span>
+      <span data-vi>Bấm trực tiếp vào chỗ bạn thấy lệch, lồng hộp, chọi màu hoặc rò rỉ bộ nghe. Bạn cũng có thể mở tệp bản xấu riêng để soi mã.</span>
+    </p>
+
+    <div class="hang-nut">
+      <span class="ket" id="dem-loi" style="margin:0">0/7</span>
+      <button id="b-goi-y" type="button">
+        <span data-en>Hint (highlight one)</span>
+        <span data-vi>Gợi ý một lỗi</span>
+      </button>
+      <button id="b-lam-lai-loi" type="button">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+      <a class="btn-link" href="ttg-10-2-tach-component/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open ugly file</span>
+        <span data-vi>Mở tệp bản xấu</span>
+      </a>
+    </div>
+
+    <div id="giai-thich-loi" class="ket" hidden></div>
+
+    <div class="xau-san" data-xau>
+      <div class="xau-thanh">
+        <div data-loi="3" tabindex="0" role="button" aria-label="Toolbar filter buttons">
+          <span class="xau-nut-nho">Tất cả</span>
+          <span class="xau-nut-nho">Gốm</span>
+          <span class="xau-nut-nho">Giấy</span>
+          <span class="xau-nut-nho">In ấn</span>
+        </div>
+        <span class="xau-ro-ri" data-loi="7" tabindex="0" role="button" aria-label="Leaked listener counter">
+          Bộ nghe chưa gỡ: 12
+        </span>
+      </div>
+
+      <div class="xau-luoi">
+        <article class="xau-the xau-the-choi" data-loi="1" tabindex="0" role="button" aria-label="Card 1 with clashing inline styles">
+          <div class="xau-anh">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <ellipse cx="180" cy="122" rx="88" ry="14" fill="#cbd5e1" />
+              <path d="M136 118 C130 86 144 62 148 48 L212 48 C216 62 230 86 224 118 Z" fill="#0284c7" />
+            </svg>
+          </div>
+          <div class="xau-than">
+            <span class="nhan-thu" style="background:#0284c7;color:#fff">Gốm</span>
+            <h3 style="margin:6px 0">Bàn xoay gốm mộc cho người mới</h3>
+            <p style="margin:0 0 8px;font-size:13px">Thẻ nhận 14 prop màu sắc và đệm riêng nên lệch hẳn khỏi các thẻ còn lại.</p>
+          </div>
+        </article>
+
+        <article class="xau-the">
+          <div class="xau-anh">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <rect x="112" y="24" width="136" height="102" rx="6" fill="var(--mat)" stroke="var(--ke)" stroke-width="2" />
+              <rect x="112" y="24" width="22" height="102" rx="4" fill="var(--nhan)" />
+            </svg>
+          </div>
+          <div class="xau-than">
+            <div class="xau-hop-long" data-loi="2" tabindex="0" role="button" aria-label="Nested bordered box inside card">
+              <span class="nhan-thu">Giấy</span>
+              <h3 style="margin:6px 0">Đóng gáy sách khâu chỉ bốn lỗ</h3>
+              <p style="margin:0;font-size:13px" class="phu">Tách khung chữ thành một thẻ có viền riêng lồng trong vỏ thẻ.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="xau-the xau-the-nang" data-loi="6" tabindex="0" role="button" aria-label="Card with heavy shadow and extreme tilt">
+          <div class="xau-anh xau-anh-sai" data-loi="4" tabindex="0" role="button" aria-label="Mismatched image height and equal inner radius">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <rect x="92" y="34" width="38" height="82" rx="6" fill="var(--nhan)" opacity="0.4" />
+              <rect x="142" y="34" width="38" height="82" rx="6" fill="var(--nhan)" opacity="0.7" />
+              <rect x="192" y="34" width="38" height="82" rx="6" fill="var(--nhan)" />
+            </svg>
+          </div>
+          <div class="xau-than">
+            <span class="nhan-thu">Gốm</span>
+            <h3 style="margin:6px 0">Pha men tro và thử mẫu màu nung</h3>
+            <p style="margin:0;font-size:13px" class="phu">Ảnh thấp hơn thẻ bên, bo góc trong 16 px bằng góc ngoài, bóng đen dày và nghiêng gắt.</p>
+          </div>
+        </article>
+
+        <article class="xau-the">
+          <div class="xau-anh">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <rect x="104" y="28" width="152" height="94" rx="8" fill="var(--mat)" stroke="var(--nhan)" stroke-width="2.5" />
+              <path d="M128 102 Q162 52 192 84 T236 56" fill="none" stroke="var(--nhan)" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="xau-than">
+            <span class="nhan-thu">In ấn</span>
+            <h3 style="margin:6px 0">Khắc mộc bản in thiệp giấy dó</h3>
+            <div class="xau-chan-loi" data-loi="5" tabindex="0" role="button" aria-label="Floating card footer">
+              <span class="phu" style="font-size:13px">Thu Hà</span>
+              <span class="xau-nut-nho">Giữ chỗ</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TU CHAM & CHONG HINH -->
+  <section id="tu-cham" class="san">
+    <h2>
+      <span data-en>3. Grade your React file and compare with the model</span>
+      <span data-vi>3. Tự chấm tệp React của bạn và chồng hình với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with CSS and JSX). The grader runs it inside a sandboxed iframe with scripts only, injects live DOM and listener checks, and times out safely if a loop hangs.</span>
+      <span data-vi>Dán trọn tệp HTML của bạn (gồm CSS và JSX). Máy chấm chạy mã trong iframe cách ly chỉ cho chạy script, đo thật DOM và số bộ nghe khi gỡ thẻ, rồi gửi kết quả về qua postMessage.</span>
+    </p>
+
+    <div class="hang-nut">
+      <button id="b-cham" type="button" class="chinh">
+        <span data-en>Run grader</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="b-dan-mau" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="b-dan-xau" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <textarea id="o-ma" class="o-ma" spellcheck="false" aria-label="Paste your HTML and JSX file here" placeholder="<!doctype html>..."></textarea>
+
+    <div id="tom-tat-cham" class="ket" hidden></div>
+    <div id="ds-cham" class="tieu-chi"></div>
+
+    <iframe id="cham-frame" class="an-iframe" sandbox="allow-scripts" title="Self-grader sandbox"></iframe>
+
+    <h3>
+      <span data-en>Overlay comparison against the model</span>
+      <span data-vi>Chồng hình bản của bạn lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span class="dong-so">
+          <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span></span>
+          <span class="so" id="v-mo">50%</span>
+        </span>
+        <input id="r-mo" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="chong-khung">
+      <iframe id="khung-mau" src="ttg-10-2-tach-component/mau.html" title="Model reference"></iframe>
+      <iframe id="khung-ban" sandbox="allow-scripts" title="Your rendered page" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- Section 1: Live hook & geometry playground ---------- */
+  const MODEL = { tilt: 4, spot: 320, lerp: 0.16, out: 16, pad: 8 };
+  const state = {
+    ...MODEL,
+    reduced: false,
+    cleanup: true,
+    mounted: true,
+    listeners: 3,
+    mounts: 1,
+    saved: true
+  };
+
+  const card = $('#the-thu');
+  const disc = $('#den-thu');
+  let cur = { x: 24, y: 22, rx: 0, ry: 0 };
+  let tgt = { x: 24, y: 22, rx: 0, ry: 0 };
+  let rafId = 0;
+
+  function applyCardVars() {
+    const inR = Math.max(0, state.out - state.pad);
+    card.style.setProperty('--p-out', state.out + 'px');
+    card.style.setProperty('--p-pad', state.pad + 'px');
+    card.style.setProperty('--p-in', inR + 'px');
+    card.style.setProperty('--p-spot', state.spot + 'px');
+    $('#o-in-r').textContent = inR + ' px';
+  }
+
+  function paintSpot() {
+    const w = card.clientWidth || 360;
+    const h = card.clientHeight || 260;
+    const dx = (cur.x / 100) * w - state.spot / 2;
+    const dy = (cur.y / 100) * h - state.spot / 2;
+    disc.style.setProperty('--p-x', dx.toFixed(1) + 'px');
+    disc.style.setProperty('--p-y', dy.toFixed(1) + 'px');
+    card.style.setProperty('--p-rx', (state.reduced ? 0 : cur.rx).toFixed(2) + 'deg');
+    card.style.setProperty('--p-ry', (state.reduced ? 0 : cur.ry).toFixed(2) + 'deg');
+  }
+
+  function stepSpot() {
+    cur.x += (tgt.x - cur.x) * state.lerp;
+    cur.y += (tgt.y - cur.y) * state.lerp;
+    cur.rx += (tgt.rx - cur.rx) * state.lerp;
+    cur.ry += (tgt.ry - cur.ry) * state.lerp;
+    paintSpot();
+    const done = Math.abs(tgt.x - cur.x) < 0.08 && Math.abs(tgt.rx - cur.rx) < 0.04;
+    rafId = done ? 0 : requestAnimationFrame(stepSpot);
+  }
+
+  function kickSpot() {
+    if (document.hidden || !state.mounted) return;
+    if (state.reduced) {
+      cur = { ...tgt };
+      paintSpot();
+      return;
+    }
+    if (!rafId) rafId = requestAnimationFrame(stepSpot);
+  }
+
+  card.addEventListener('pointermove', (e) => {
+    if (!state.mounted) return;
+    const r = card.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    tgt.x = px * 100;
+    tgt.y = py * 100;
+    tgt.rx = state.reduced ? 0 : (0.5 - py) * state.tilt * 2;
+    tgt.ry = state.reduced ? 0 : (px - 0.5) * state.tilt * 2;
+    kickSpot();
+  });
+
+  card.addEventListener('pointerleave', () => {
+    tgt = { x: 24, y: 22, rx: 0, ry: 0 };
+    kickSpot();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  });
+
+  function renderControls() {
+    const inR = Math.max(0, state.out - state.pad);
+    $('#v-tilt').textContent = state.tilt + '°';
+    $('#v-spot').textContent = state.spot + ' px';
+    $('#v-lerp').textContent = fmt(state.lerp, 2);
+    $('#v-out').textContent = state.out + ' px';
+    $('#v-pad').textContent = state.pad + ' px';
+    $('#o-nghe').textContent = String(state.listeners);
+    $('#o-gan').textContent = String(state.mounts);
+
+    $('#b-giam').setAttribute('aria-pressed', String(state.reduced));
+    $('#b-giam').textContent = state.reduced
+      ? UX.t('Reduced motion: on', 'Giảm chuyển động: bật')
+      : UX.t('Reduced motion: off', 'Giảm chuyển động: tắt');
+
+    $('#b-don').setAttribute('aria-pressed', String(state.cleanup));
+    $('#b-don').textContent = state.cleanup
+      ? UX.t('Cleanup on unmount: on', 'Dọn khi gỡ: bật')
+      : UX.t('Cleanup on unmount: off', 'Dọn khi gỡ: tắt');
+
+    $('#b-go').setAttribute('aria-pressed', String(!state.mounted));
+    $('#b-go').textContent = state.mounted
+      ? UX.t('Unmount card', 'Gỡ thẻ khỏi trang')
+      : UX.t('Mount card again', 'Gắn lại thẻ');
+
+    card.hidden = !state.mounted;
+    $('#thong-bao-go').hidden = state.mounted;
+
+    const diffs = [];
+    if (state.tilt !== MODEL.tilt) {
+      const d = state.tilt - MODEL.tilt;
+      diffs.push(UX.t(`maxTilt ${d > 0 ? '+' : ''}${d}°`, `góc nghiêng ${d > 0 ? '+' : ''}${d}°`));
+    }
+    if (state.spot !== MODEL.spot) {
+      const d = state.spot - MODEL.spot;
+      diffs.push(UX.t(`spotlight ${d > 0 ? '+' : ''}${d} px`, `vùng sáng ${d > 0 ? '+' : ''}${d} px`));
+    }
+    if (Math.abs(state.lerp - MODEL.lerp) > 0.001) {
+      const d = state.lerp - MODEL.lerp;
+      diffs.push(UX.t(`lerp ${d > 0 ? '+' : ''}${fmt(d, 2)}`, `độ mượt ${d > 0 ? '+' : ''}${fmt(d, 2)}`));
+    }
+    if (state.out !== MODEL.out) {
+      const d = state.out - MODEL.out;
+      diffs.push(UX.t(`outer radius ${d > 0 ? '+' : ''}${d} px`, `bo vỏ ${d > 0 ? '+' : ''}${d} px`));
+    }
+    if (state.pad !== MODEL.pad) {
+      const d = state.pad - MODEL.pad;
+      diffs.push(UX.t(`padding ${d > 0 ? '+' : ''}${d} px`, `đệm thẻ ${d > 0 ? '+' : ''}${d} px`));
+    }
+    if (!state.cleanup) {
+      diffs.push(UX.t('cleanup disabled (listeners leak on remount)', 'tắt dọn dẹp (bộ nghe tăng dần mỗi lần gắn lại)'));
+    }
+
+    const lech = $('#lech-mau');
+    if (diffs.length === 0) {
+      lech.className = 'ket lech-box';
+      lech.textContent = UX.t('Matches the model settings exactly.', 'Đang khớp đúng với mọi thông số của mẫu.');
+    } else {
+      lech.className = 'ket luu-y lech-box';
+      lech.textContent = UX.t('Differs from model: ', 'Đang lệch mẫu: ') + diffs.join(' · ');
+    }
+
+    $('#ma-xem').textContent = [
+      `/* CSS tokens */`,
+      `--radius-card: ${state.out}px;`,
+      `--pad-card: ${state.pad}px;`,
+      `--radius-inner: ${inR}px;`,
+      `/* useSpotlight hook */`,
+      `const maxTilt = ${state.tilt};`,
+      `const lerp = ${state.lerp.toFixed(2)};`,
+      `const spotSize = ${state.spot};`,
+      state.cleanup
+        ? `return () => { cancelAnimationFrame(rafId); el.removeEventListener('pointermove', onMove); };`
+        : `/* Missing cleanup: listeners remain attached after unmount */`
+    ].join('\n');
+
+    applyCardVars();
+    paintSpot();
+  }
+
+  $('#r-tilt').addEventListener('input', (e) => { state.tilt = Number(e.target.value); renderControls(); });
+  $('#r-spot').addEventListener('input', (e) => { state.spot = Number(e.target.value); renderControls(); });
+  $('#r-lerp').addEventListener('input', (e) => { state.lerp = Number(e.target.value); renderControls(); });
+  $('#r-out').addEventListener('input', (e) => { state.out = Number(e.target.value); renderControls(); });
+  $('#r-pad').addEventListener('input', (e) => { state.pad = Number(e.target.value); renderControls(); });
+
+  $('#b-giam').addEventListener('click', () => { state.reduced = !state.reduced; renderControls(); });
+  $('#b-don').addEventListener('click', () => { state.cleanup = !state.cleanup; renderControls(); });
+  $('#b-go').addEventListener('click', () => {
+    if (state.mounted) {
+      state.mounted = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (state.cleanup) state.listeners = Math.max(0, state.listeners - 3);
+    } else {
+      state.mounted = true;
+      state.mounts += 1;
+      state.listeners += 3;
+    }
+    renderControls();
+  });
+  $('#b-chay-lai').addEventListener('click', () => {
+    if (!state.mounted) return;
+    cur = { x: 8, y: 14, rx: 0, ry: 0 };
+    tgt = { x: 24, y: 22, rx: 0, ry: 0 };
+    paintSpot();
+    kickSpot();
+  });
+  $('#b-ve-mau').addEventListener('click', () => {
+    Object.assign(state, MODEL, { reduced: false, cleanup: true, mounted: true, listeners: 3, mounts: 1 });
+    $('#r-tilt').value = String(MODEL.tilt);
+    $('#r-spot').value = String(MODEL.spot);
+    $('#r-lerp').value = String(MODEL.lerp);
+    $('#r-out').value = String(MODEL.out);
+    $('#r-pad').value = String(MODEL.pad);
+    renderControls();
+  });
+  $('#b-chep').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#ma-xem').textContent);
+      $('#b-chep').textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { $('#b-chep').textContent = UX.t('Copy lines', 'Chép mã'); }, 1200);
+    } catch {}
+  });
+  $('#b-giu-thu').addEventListener('click', () => {
+    state.saved = !state.saved;
+    const b = $('#b-giu-thu');
+    b.setAttribute('aria-pressed', String(state.saved));
+    b.className = state.saved ? 'chinh' : '';
+    b.textContent = state.saved ? UX.t('Spot saved', 'Đã giữ chỗ') : UX.t('Save spot', 'Giữ chỗ');
+  });
+
+  /* ---------- Section 2: Spot 7 bugs ---------- */
+  const BUGS = {
+    '1': {
+      en: ['Style-prop bloat on one card', 'Passing 14 ad-hoc colour and padding props broke visual consistency and crushed the border to 3 px.', 'Keep styling inside semantic tokens and expose only role props like tone and variant.'],
+      vi: ['Nhồi quá nhiều prop kiểu dáng lên một thẻ', 'Truyền tới 14 prop màu và đệm riêng làm thẻ này chọi màu xanh gắt và bóp viền còn 3 px.', 'Gói giao diện vào bộ biến màu chung, component chỉ nhận prop theo vai trò như tone và variant.']
+    },
+    '2': {
+      en: ['Card-inside-card from splitting by shape', 'Wrapping the text block in its own bordered component adds visual noise and wastes space.', 'Split components by job (Tag, ActionButton, WorkshopCard), not by drawing a box around every rectangle.'],
+      vi: ['Thẻ lồng thẻ vì cắt theo hình', 'Bọc riêng cụm chữ trong một khung có viền tạo hai lớp viền thừa và rối mắt.', 'Cắt component theo việc (Tag, ActionButton, WorkshopCard), không bọc khung quanh từng ô chữ nhật.']
+    },
+    '3': {
+      en: ['Cramped 28 px filter buttons without active state', 'Without a shared ActionButton, the filter controls shrunk below 44 px and show no selected state.', 'Reuse ActionButton with min-height 44 px, active styling, and aria-pressed.'] ,
+      vi: ['Nút lọc cao 28 px và thiếu trạng thái đang chọn', 'Không dùng chung ActionButton khiến nút bé hơn vùng bấm 44 px và không biết đang lọc mục nào.', 'Dùng chung ActionButton với chiều cao tối thiểu 44 px, kiểu đang chọn và aria-pressed.']
+    },
+    '4': {
+      en: ['Uneven artwork height and equal inner radius', 'A shorter 78 px image breaks the row line, and a 16 px inner radius inside a 16 px card makes the corner gap bulge.', 'Lock aspect-ratio to 12 / 5 and set inner radius to outer minus padding (8 px).'] ,
+      vi: ['Ảnh cao thấp lệch nhau và bo góc trong bằng góc ngoài', 'Ảnh thấp hơn hàng bên làm lưới khập khiễng, còn góc trong 16 px bằng góc vỏ 16 px khiến khe chéo bị phình.', 'Khoá cùng tỉ lệ ảnh 12 / 5 và đặt góc trong bằng góc vỏ trừ đệm (8 px).']
+    },
+    '5': {
+      en: ['Floating footer action button', 'Without a flex column and margin-top: auto, shorter descriptions leave the footer stranded mid-card.', 'Give the card body flex: 1 in column direction and push .card-foot down with margin-top: auto.'] ,
+      vi: ['Chân thẻ lơ lửng không thẳng hàng đáy', 'Thiếu cột flex và margin-top: auto khiến thẻ ít chữ có nút bấm tụt lên giữa thẻ.', 'Đặt thân thẻ thành cột flex có flex: 1 và đẩy .card-foot xuống đáy bằng margin-top: auto.']
+    },
+    '6': {
+      en: ['Heavy black shadow and unbounded 16° tilt', 'Wiring raw pointer math directly into the card without a cap tilts it too far and muddies the surface.', 'Move pointer math into useSpotlight, cap maxTilt at 4°, and check prefers-reduced-motion.'] ,
+      vi: ['Bóng đen dày bết và nghiêng quá tay', 'Gắn thẳng phép tính con trỏ không giới hạn làm thẻ lật gắt tới 16° kèm bóng đen nặng nề.', 'Đưa hiệu ứng vào hook useSpotlight, khoá góc nghiêng ở 4° và tôn trọng prefers-reduced-motion.']
+    },
+    '7': {
+      en: ['Leaked listeners after unmounting cards', 'Forgetting the cleanup return inside useEffect leaves old pointermove listeners alive every time filters change.', 'Return a cleanup function from useEffect that cancels requestAnimationFrame and removes every listener.'] ,
+      vi: ['Rò rỉ bộ nghe khi gỡ thẻ khỏi trang', 'Quên trả về hàm dọn trong useEffect khiến mỗi lần đổi bộ lọc lại chất thêm bộ nghe cũ không tắt.', 'Trả về hàm dọn trong useEffect để huỷ requestAnimationFrame và gỡ sạch mọi listener.']
+    }
+  };
+
+  const found = new Set();
+  let lastBug = null;
+
+  function renderBugStatus() {
+    $('#dem-loi').textContent = `${found.size}/7`;
+    const box = $('#giai-thich-loi');
+    if (!lastBug) { box.hidden = true; return; }
+    const info = BUGS[lastBug][UX.lang === 'vi' ? 'vi' : 'en'];
+    box.hidden = false;
+    box.className = 'ket';
+    box.innerHTML = `<strong>#${lastBug} — ${info[0]}</strong><br>${info[1]}<br><em>${UX.t('Fix: ', 'Cách sửa: ')}${info[2]}</em>`;
+  }
+
+  function pickBug(el) {
+    const id = el.getAttribute('data-loi');
+    if (!id || !BUGS[id]) return;
+    found.add(id);
+    lastBug = id;
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    renderBugStatus();
+  }
+
+  $('.xau-san').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-loi]');
+    if (t) pickBug(t);
+  });
+  $('.xau-san').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const t = e.target.closest('[data-loi]');
+      if (t) { e.preventDefault(); pickBug(t); }
+    }
+  });
+  $('#b-goi-y').addEventListener('click', () => {
+    $$('.xau-san [data-loi]').forEach((el) => el.classList.remove('goi-y'));
+    const next = ['1', '2', '3', '4', '5', '6', '7'].find((id) => !found.has(id));
+    if (!next) return;
+    const el = $(`.xau-san [data-loi="${next}"]`);
+    if (el) { el.classList.add('goi-y'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  });
+  $('#b-lam-lai-loi').addEventListener('click', () => {
+    found.clear();
+    lastBug = null;
+    $$('.xau-san [data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderBugStatus();
+  });
+
+  /* ---------- Section 3: Sandboxed self-grader (allow-scripts only + postMessage) ---------- */
+  const gradeFrame = $('#cham-frame');
+  const overlayFrame = $('#khung-ban');
+  let activeToken = '';
+  let timeoutId = 0;
+
+  function buildSandboxedDoc(rawHtml, token, withProbe) {
+    const baseHref = new URL('./', location.href).href;
+    let doc = rawHtml.trim();
+    if (!/<html/i.test(doc)) {
+      doc = `<!doctype html><html lang="vi"><head><meta charset="utf-8"></head><body><div id="root"></div>${doc}</body></html>`;
+    }
+    /* Rewrite starter/solution relative path ../react/react-hoc.js to simulation's relative react/react-hoc.js */
+    doc = doc.replace(/src=["'](?:\.\.\/)+react\/react-hoc\.js["']/gi, 'src="react/react-hoc.js"');
+    if (!/react-hoc\.js/i.test(doc)) {
+      doc = doc.replace(/<\/body>/i, '<script src="react/react-hoc.js"><\/script></body>');
+    }
+
+    const baseTag = `<base href="${baseHref}">`;
+    const spyScript = withProbe ? `<script>
+(function(){
+  window.__ttgSpy = { added: [], removed: [], rafCount: 0, cancelCount: 0, visAdd: 0, visRem: 0 };
+  const origAdd = EventTarget.prototype.addEventListener;
+  const origRem = EventTarget.prototype.removeEventListener;
+  /* React keeps its own delegated listeners on the root for the whole page life; only the learner's count */
+  const mine = (t) => !(t && t.id === 'root') && t !== document;
+  EventTarget.prototype.addEventListener = function(type, fn, opts) {
+    if (mine(this) && (type === 'pointermove' || type === 'pointerleave')) window.__ttgSpy.added.push(type);
+    if (type === 'visibilitychange') window.__ttgSpy.visAdd++;
+    return origAdd.call(this, type, fn, opts);
+  };
+  EventTarget.prototype.removeEventListener = function(type, fn, opts) {
+    if (mine(this) && (type === 'pointermove' || type === 'pointerleave')) window.__ttgSpy.removed.push(type);
+    if (type === 'visibilitychange') window.__ttgSpy.visRem++;
+    return origRem.call(this, type, fn, opts);
+  };
+  /* The grading frame sits off-screen, where browsers may pause rAF, so a 16 ms timer stands in */
+  window.requestAnimationFrame = function(cb) { window.__ttgSpy.rafCount++; return setTimeout(function(){ cb(performance.now()); }, 16); };
+  window.cancelAnimationFrame = function(id) { window.__ttgSpy.cancelCount++; clearTimeout(id); };
+})();
+<\/script>` : '';
+
+    const probeScript = withProbe ? `<script>
+(function(){
+  const TOKEN = ${JSON.stringify(token)};
+  function parseRgb(str) {
+    const m = String(str).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [0, 0, 0];
+  }
+  function lum(rgb) {
+    const a = rgb.map(function(v){ const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function ratio(c1, c2) {
+    const l1 = lum(parseRgb(c1)), l2 = lum(parseRgb(c2));
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function wait(ms) { return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  async function measure() {
+    const jsxNode = document.querySelector('script[type="text/jsx"]');
+    const src = jsxNode ? jsxNode.textContent : '';
+    const cssText = Array.from(document.querySelectorAll('style')).map(function(s){ return s.textContent; }).join('\\n');
+
+    let tries = 0;
+    while (tries < 30 && !document.querySelector('#root *')) {
+      await wait(50);
+      tries++;
+    }
+    await wait(120);
+
+    const spy = window.__ttgSpy;
+    const checks = [];
+
+    /* 1. Step 1: Tag & ActionButton primitives */
+    const tags = document.querySelectorAll('.tag');
+    const btns = Array.from(document.querySelectorAll('.btn'));
+    const minBtnH = btns.length ? Math.min.apply(null, btns.map(function(b){ return b.getBoundingClientRect().height; })) : 0;
+    const activeBtn = document.querySelector('.btn[aria-pressed="true"]');
+    const idleBtn = document.querySelector('.btn[aria-pressed="false"]');
+    const distinctActive = !!(activeBtn && idleBtn && getComputedStyle(activeBtn).backgroundColor !== getComputedStyle(idleBtn).backgroundColor);
+    checks.push({
+      id: 'primitives',
+      ok: tags.length >= 4 && btns.length >= 4 && minBtnH >= 43.5 && distinctActive,
+      en: 'Tag & ActionButton primitives: ' + tags.length + ' tags, min button height ' + minBtnH.toFixed(0) + ' px (need >= 44 px and distinct aria-pressed="true" state).',
+      vi: 'Mảnh Tag & ActionButton: ' + tags.length + ' nhãn, nút thấp nhất ' + minBtnH.toFixed(0) + ' px (cần >= 44 px và nút đang chọn có aria-pressed="true" nổi màu khác).'
+    });
+
+    /* 2. Step 2: WorkshopCard small props & concentric geometry */
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const cardPropMatch = src.match(/function\\s+WorkshopCard\\s*\\(\\s*\\{([^}]*)\\}/);
+    const propCount = cardPropMatch ? cardPropMatch[1].split(',').map(function(s){ return s.trim(); }).filter(Boolean).length : 99;
+    let artRatioOk = false, radiusOk = false, outerR = 0, innerR = 0;
+    if (cards.length >= 4) {
+      const art = cards[0].querySelector('.card-art');
+      if (art) {
+        const ar = art.getBoundingClientRect();
+        const r = ar.height > 0 ? ar.width / ar.height : 0;
+        artRatioOk = r >= 1.7 && r <= 2.6;
+        outerR = parseFloat(getComputedStyle(cards[0]).borderTopLeftRadius) || 0;
+        innerR = parseFloat(getComputedStyle(art).borderTopLeftRadius) || 0;
+        radiusOk = outerR >= 10 && outerR <= 24 && innerR <= outerR - 4;
+      }
+    }
+    checks.push({
+      id: 'card-props',
+      ok: cards.length === 4 && propCount <= 6 && artRatioOk && radiusOk,
+      en: 'WorkshopCard & props: ' + cards.length + ' cards, ' + (propCount === 99 ? 'missing WorkshopCard' : propCount + ' props (need <= 6)') + ', outer/inner radius ' + outerR + '/' + innerR + ' px.',
+      vi: 'WorkshopCard & prop gọn: ' + cards.length + ' thẻ, ' + (propCount === 99 ? 'chưa thấy hàm WorkshopCard' : propCount + ' thuộc tính (cần <= 6)') + ', bo góc vỏ/ảnh ' + outerR + '/' + innerR + ' px.'
+    });
+
+    /* 3. Step 2: Aligned footers + interactive save toggle */
+    let footAligned = false, saveToggled = false;
+    if (cards.length >= 2) {
+      const f0 = cards[0].querySelector('.card-foot');
+      const f1 = cards[1].querySelector('.card-foot');
+      if (f0 && f1) {
+        footAligned = Math.abs(f0.getBoundingClientRect().bottom - f1.getBoundingClientRect().bottom) <= 3;
+      }
+      const saveBtn = cards[1].querySelector('.card-foot button');
+      if (saveBtn) {
+        const before = saveBtn.getAttribute('aria-pressed');
+        saveBtn.click();
+        await wait(60);
+        const after = saveBtn.getAttribute('aria-pressed');
+        saveToggled = before !== null && after !== before;
+        saveBtn.click();
+        await wait(40);
+      }
+    }
+    checks.push({
+      id: 'card-align',
+      ok: footAligned && saveToggled,
+      en: 'Bottom alignment & save button: row footers ' + (footAligned ? 'aligned within 3 px' : 'uneven') + ', save toggle ' + (saveToggled ? 'updates aria-pressed' : 'did not change').concat('.'),
+      vi: 'Đáy nút thẳng hàng & nút giữ chỗ: đáy hai thẻ ' + (footAligned ? 'lệch <= 3 px' : 'còn lệch') + ', bấm giữ chỗ ' + (saveToggled ? 'đổi aria-pressed đúng' : 'chưa đổi trạng thái') + '.'
+    });
+
+    /* 4. Step 3: Custom hook useSpotlight updates CSS variables */
+    const hasHook = /function\\s+useSpotlight\\s*\\(/.test(src);
+    let mxUpdated = false, maxTiltVal = 0;
+    if (cards.length > 0) {
+      const box = cards[0].getBoundingClientRect();
+      cards[0].dispatchEvent(new PointerEvent('pointermove', {
+        bubbles: true, clientX: box.left + box.width * 0.85, clientY: box.top + box.height * 0.15
+      }));
+      await wait(260);
+      const mx = parseFloat(cards[0].style.getPropertyValue('--mx'));
+      const rx = Math.abs(parseFloat(cards[0].style.getPropertyValue('--rx')) || 0);
+      const ry = Math.abs(parseFloat(cards[0].style.getPropertyValue('--ry')) || 0);
+      mxUpdated = !Number.isNaN(mx) && mx > 55;
+      maxTiltVal = Math.max(rx, ry);
+    }
+    checks.push({
+      id: 'hook-spot',
+      ok: hasHook && mxUpdated,
+      en: 'Custom hook useSpotlight: ' + (hasHook ? 'found' : 'missing') + ', pointer move ' + (mxUpdated ? 'updates --mx/--my' : 'did not move spotlight') + '.',
+      vi: 'Hook riêng useSpotlight: ' + (hasHook ? 'đã tách riêng' : 'chưa tách hàm useSpotlight') + ', rê chuột ' + (mxUpdated ? 'cập nhật --mx/--my đúng' : 'chưa kéo vùng sáng') + '.'
+    });
+
+    /* 5. Step 3: Bounded tilt & prefers-reduced-motion */
+    const hasReduced = /prefers-reduced-motion/.test(src) && /prefers-reduced-motion/.test(cssText);
+    const sysReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tiltMatch = src.match(/maxTilt\\s*=\\s*([\\d.]+)/);
+    const codeTilt = tiltMatch ? parseFloat(tiltMatch[1]) : maxTiltVal;
+    const tiltBounded = sysReduced ? (codeTilt >= 1 && codeTilt <= 8 && maxTiltVal === 0) : (maxTiltVal > 0.1 && maxTiltVal <= 8.5);
+    checks.push({
+      id: 'tilt-reduced',
+      ok: hasReduced && tiltBounded,
+      en: 'Tilt cap & reduced motion: measured tilt ' + maxTiltVal.toFixed(1) + '° (need 0.2°–8°), prefers-reduced-motion ' + (hasReduced ? 'checked in JS and CSS' : 'missing') + '.',
+      vi: 'Giới hạn nghiêng & giảm chuyển động: góc đo được ' + maxTiltVal.toFixed(1).replace('.', ',') + '° (cần 0,2°–8°), prefers-reduced-motion ' + (hasReduced ? 'có đủ trong JS và CSS' : 'còn thiếu') + '.'
+    });
+
+    /* 6. Step 4: FilterBar filters categories and includes replay/hide controls */
+    const hasFilterBar = /function\\s+FilterBar\\s*\\(/.test(src);
+    const allBtns = Array.from(document.querySelectorAll('.toolbar button'));
+    const gomBtn = allBtns.find(function(b){ return b.textContent.trim() === 'Gốm'; });
+    const tatCaBtn = allBtns.find(function(b){ return b.textContent.trim() === 'Tất cả'; });
+    const replayBtn = allBtns.find(function(b){ return /Chạy lại/i.test(b.textContent); });
+    const hideBtn = allBtns.find(function(b){ return /Ẩn danh sách/i.test(b.textContent); });
+    let filteredCount = 4;
+    if (gomBtn && tatCaBtn) {
+      gomBtn.click();
+      await wait(80);
+      filteredCount = document.querySelectorAll('.card').length;
+      tatCaBtn.click();
+      await wait(80);
+    }
+    checks.push({
+      id: 'filter-bar',
+      ok: hasFilterBar && filteredCount === 2 && !!replayBtn && !!hideBtn,
+      en: 'FilterBar controls: category filter shows ' + filteredCount + ' pottery cards (need 2), replay ' + (replayBtn ? 'present' : 'missing') + ', hide toggle ' + (hideBtn ? 'present' : 'missing') + '.',
+      vi: 'Thanh FilterBar: lọc Gốm còn ' + filteredCount + ' thẻ (cần 2), nút Chạy lại ' + (replayBtn ? 'đã có' : 'thiếu') + ', nút Ẩn danh sách ' + (hideBtn ? 'đã có' : 'thiếu') + '.'
+    });
+
+    /* 7. Step 4: Cleanup on unmount removes listeners & cancels RAF */
+    const addedBefore = spy.added.length;
+    const removedBefore = spy.removed.length;
+    let cardsAfterHide = 4;
+    if (hideBtn) {
+      hideBtn.click();
+      await wait(100);
+      cardsAfterHide = document.querySelectorAll('.card').length;
+    }
+    const activeAfterHide = spy.added.length - spy.removed.length;
+    const cleanupRan = cardsAfterHide === 0 && spy.removed.length > removedBefore && activeAfterHide === 0 && spy.cancelCount > 0;
+    const showBtn = Array.from(document.querySelectorAll('.toolbar button')).find(function(b){ return /Hiện danh sách/i.test(b.textContent); });
+    if (showBtn) { showBtn.click(); await wait(80); }
+    checks.push({
+      id: 'cleanup',
+      ok: cleanupRan,
+      en: 'Unmount cleanup: after hiding cards, ' + cardsAfterHide + ' cards left, ' + activeAfterHide + ' active pointer listeners left (need 0), cancelAnimationFrame called ' + spy.cancelCount + ' times.',
+      vi: 'Dọn dẹp khi gỡ thẻ: sau khi ẩn còn ' + cardsAfterHide + ' thẻ, còn ' + activeAfterHide + ' bộ nghe trỏ chưa gỡ (cần 0), đã gọi cancelAnimationFrame ' + spy.cancelCount + ' lần.'
+    });
+
+    /* 8. Step 4: Hidden-tab pause + AA contrast + no overflow */
+    let cTitle = 0;
+    const titleEl = document.querySelector('.card-title');
+    const cardEl = document.querySelector('.card');
+    if (titleEl && cardEl) {
+      cTitle = ratio(getComputedStyle(titleEl).color, getComputedStyle(cardEl).backgroundColor);
+    }
+    const noOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+    const hasVisPause = spy.visAdd > 0 && /removeEventListener\\(['"]visibilitychange['"]/.test(src);
+    checks.push({
+      id: 'vis-contrast',
+      ok: hasVisPause && cTitle >= 4.5 && noOverflow,
+      en: 'Hidden-tab pause & contrast: visibilitychange ' + (hasVisPause ? 'attached with cleanup' : 'missing') + ', title contrast ' + cTitle.toFixed(2) + ':1 (need >= 4.5), overflow ' + (noOverflow ? 'none' : 'detected') + '.',
+      vi: 'Dừng khi tab ẩn & tương phản: visibilitychange ' + (hasVisPause ? 'đã gắn và có gỡ' : 'còn thiếu') + ', tương phản tiêu đề ' + cTitle.toFixed(2).replace('.', ',') + ' lần (cần >= 4,5), tràn ngang ' + (noOverflow ? 'không có' : 'bị tràn') + '.'
+    });
+
+    window.parent.postMessage({ type: 'ttg-grade', token: TOKEN, checks: checks }, '*');
+  }
+
+  window.addEventListener('error', function(err) {
+    window.parent.postMessage({ type: 'ttg-error', token: TOKEN, message: String(err.message || err) }, '*');
+  });
+  setTimeout(measure, 180);
+})();
+<\/script>` : '';
+
+    return doc
+      .replace(/<head[^>]*>/i, (m) => `${m}\n${baseTag}\n${spyScript}`)
+      .replace(/<\/body>/i, `${probeScript}\n</body>`);
+  }
+
+  function renderGradeResults(checks, errMsg) {
+    const sum = $('#tom-tat-cham');
+    const list = $('#ds-cham');
+    sum.hidden = false;
+    list.innerHTML = '';
+    if (errMsg) {
+      sum.className = 'ket hong';
+      sum.textContent = errMsg;
+      return;
+    }
+    const passed = checks.filter((c) => c.ok).length;
+    sum.className = passed === checks.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Result: ${passed}/${checks.length} criteria passed.`,
+      `Kết quả: đạt ${passed}/${checks.length} tiêu chí.`
+    );
+    checks.forEach((c) => {
+      const div = document.createElement('div');
+      div.className = 'muc-cham ' + (c.ok ? 'dat' : 'truot');
+      const tag = c.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Cần sửa');
+      div.innerHTML = `<strong>${tag}</strong> — ${UX.lang === 'vi' ? c.vi : c.en}`;
+      list.appendChild(div);
+    });
+  }
+
+  let lastChecks = null;
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    if (!event.data || event.data.token !== activeToken) return;
+    clearTimeout(timeoutId);
+    if (event.data.type === 'ttg-error') {
+      lastChecks = null;
+      renderGradeResults([], UX.t('Runtime error in pasted code: ', 'Lỗi khi chạy mã bạn dán: ') + event.data.message);
+      return;
+    }
+    if (event.data.type === 'ttg-grade') {
+      lastChecks = event.data.checks;
+      renderGradeResults(lastChecks, '');
+    }
+  });
+
+  function runGrade() {
+    const code = $('#o-ma').value.trim();
+    if (!code) {
+      renderGradeResults([], UX.t('Paste your HTML file before grading.', 'Hãy dán tệp HTML của bạn trước khi bấm chấm.'));
+      return;
+    }
+    clearTimeout(timeoutId);
+    activeToken = 't-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    gradeFrame.srcdoc = buildSandboxedDoc(code, activeToken, true);
+    overlayFrame.srcdoc = buildSandboxedDoc(code, '', false);
+
+    timeoutId = setTimeout(() => {
+      activeToken = '';
+      gradeFrame.srcdoc = '';
+      renderGradeResults([], UX.t(
+        'Timed out after 4.5 seconds. Check for an infinite loop or a JSX syntax error.',
+        'Hết giờ sau 4,5 giây. Kiểm tra xem mã có vòng lặp treo hoặc lỗi cú pháp JSX không.'
+      ));
+    }, 4500);
+  }
+
+  async function loadSample(relPath) {
+    try {
+      const res = await fetch(relPath);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      $('#o-ma').value = await res.text();
+      runGrade();
+    } catch {
+      renderGradeResults([], UX.t(
+        `Could not auto-fetch ${relPath}. Open it in another tab, copy its source, and paste here.`,
+        `Không tự nạp được ${relPath} khi mở trực tiếp từ ổ đĩa. Hãy mở tệp đó ở tab khác, chép mã rồi dán vào ô này.`
+      ));
+    }
+  }
+
+  $('#b-cham').addEventListener('click', runGrade);
+  $('#b-dan-mau').addEventListener('click', () => loadSample('ttg-10-2-tach-component/loi-giai.html'));
+  $('#b-dan-xau').addEventListener('click', () => loadSample('ttg-10-2-tach-component/xau.html'));
+
+  $('#r-mo').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-mo').textContent = v + '%';
+    overlayFrame.style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    renderControls();
+    renderBugStatus();
+    if (lastChecks) renderGradeResults(lastChecks, '');
+  });
+
+  renderControls();
+  renderBugStatus();
+})();
+</script>
+</body>
+</html>

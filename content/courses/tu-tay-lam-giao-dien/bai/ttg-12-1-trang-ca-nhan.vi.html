@@ -1,0 +1,833 @@
+<span class="eyebrow">Chương 12 · Bài 12.1</span>
+<h2>Trang cá nhân từ tệp trống</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một trang cá nhân tự tay gõ bằng HTML và CSS thuần, chạy gọn ở 390 điểm ảnh lẫn máy tính trên hai nền sáng tối. Bạn cũng đi trọn bốn mốc dự án cuối từ 390 trước mà không nhờ AI viết hộ.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Hãy mở <a href="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/mau.html" target="_blank" rel="noopener">trang cá nhân mẫu</a> của Phạm Khánh An. Đây là hồ sơ hư cấu để làm mốc chất lượng; cuối bài bạn sẽ dựng trang riêng của mình.</p>
+<p>Kéo cửa sổ từ rộng về hẹp rồi đoán bằng mắt ba câu sau, ghi ra giấy để cuối bài so lại:</p>
+<ol>
+  <li>Trên màn rộng, cột nội dung chính dừng ở khoảng bao nhiêu điểm ảnh?</li>
+  <li>Ở máy tính, cột ảnh dự án bên trái rộng cỡ nào và giữ tỉ lệ mấy phần mấy?</li>
+  <li>Chữ phụ màu xám trên nền giấy sáng đạt tương phản khoảng gấp mấy lần?</li>
+</ol>
+
+<h3>Đề bài, bốn mốc và bóc tách trang mẫu</h3>
+<p>Trang gói gọn trong một tệp gồm bốn phần: giới thiệu, ba dự án, cách làm việc và liên hệ. Trước khi viết mã, bạn phác giấy khung một cột 390 điểm ảnh rồi chốt năm luật như Bài 11.2: một màu nhấn cho điểm neo và nút chính, hai phông đối lập, khoảng cách theo thang bội số 8, ngăn khối bằng đường kẻ mảnh, và giữ tương phản AA hai nền cùng vùng chạm thoải mái.</p>
+<p>Bốn mốc dự án gồm: đặt token như Bài 10.1, tự gõ trọn bản 390 không dùng AI, mở sang máy tính kiểm hai nền với bàn phím, rồi thay bằng sản phẩm thật cho Bài 12.2 và Bài 12.5.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Vỏ</span><span class="lz-t">Khung một cột và thang khoảng cách</span><span class="lz-d">Chừa lề điện thoại, chặn bề rộng màn lớn và ngăn các phần bằng đường kẻ mảnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Chữ</span><span class="lz-t">Thanh đầu trang và hai phông</span><span class="lz-d">Tách tiêu đề khỏi thân bài, chặn độ dài dòng và giữ liên kết dễ chạm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Nút</span><span class="lz-t">Nút chính phụ và trạng thái</span><span class="lz-d">Phân rõ vai hai nút và hiện phản hồi khi rê, bấm hay đi bằng phím Tab.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Dự án</span><span class="lz-t">Ảnh đồng tỉ lệ và nhịp gần xa</span><span class="lz-d">Khoá ba ảnh cùng tỉ lệ và giữ khe trong chật hơn khe ngoài.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5 · Rộng</span><span class="lz-t">Mở hai cột trên máy tính</span><span class="lz-d">Đổi dự án và giới thiệu sang hai cột khi màn hình đủ chỗ.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và <a href="/tai-lieu/ttg/phong.zip" target="_blank" rel="noopener">gói phông chữ</a>, giải nén đặt thư mục <code>phong</code> cạnh thư mục bài. Tệp có sẵn HTML, ba hình SVG, biến màu sáng tối và dòng <code>/* Your code starts here */</code>. Mỗi bước có mục Phần chép sẵn chứa CSS nền, còn bạn tự gõ các dòng trống; cần ôn lưới thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4 Nền tảng Web</a>.</p>
+
+<h3>Bước 1: Đặt token khoảng cách và vỏ một cột ở 390</h3>
+<p>Tệp bắt đầu còn dán chữ sát mép. Ta đưa thang bội số 8 vào token, tức biến CSS đặt tên theo vai, rồi dựng vỏ một cột ở 390 như kẻ lề vở trước khi viết.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/buoc-1.webp" width="390" height="2910" loading="lazy" alt="Trang ở cỡ điện thoại đã có lề hai bên thoáng và đường kẻ mảnh ngăn các phần"></p>
+<p><strong>Bạn thử trước</strong> 7 phút. Điền <code>--s-2</code> cho lề ngang di động và <code>--page-max</code> chặn bề rộng màn lớn. Sau đó đặt <code>margin-inline</code> trên <code>.page</code> để căn giữa và điền <code>padding-block</code> cho ba phần lớn.</p>
+<pre><code>:root {
+  --s-2: ___;
+  --page-max: ___;
+}
+
+.page {
+  margin-inline: ___;
+}
+
+.hero,
+.section,
+.site-foot {
+  padding-block: ___;
+}</code></pre>
+<details><summary>Phần chép sẵn</summary>
+<pre><code>:root {
+  --s-1: 8px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 72px;
+  --radius: 10px;
+}
+
+.page {
+  max-width: var(--page-max);
+  padding-inline: var(--s-2);
+}
+
+.hero,
+.section,
+.site-foot {
+  border-top: 1px solid var(--line);
+}</code></pre>
+</details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-2-box-model">Bài 3.2</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Bài 12.4 Nền tảng Web</a>:</strong> đuôi <code>-inline</code> đặt hai cạnh trái phải, <code>-block</code> đặt trên dưới, còn tên bắt đầu bằng <code>--</code> trong <code>:root</code> là biến CSS.</p></div>
+<p><strong>Đúng rồi khi:</strong> ở 390, chữ rời hai mép và đường kẻ mảnh tách các phần thoáng trên dưới.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bậc nào trên thang 8 làm lề điện thoại? Trên màn rộng, khung dừng ở đâu và làm sao nó nằm giữa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lề ngang cần đủ để ngón cái không che chữ và nên là một bội số của 8. Chiều rộng tối đa vừa hai cột kèm lề ngang tự chia đều, còn đệm dọc lấy bậc thoáng hơn hẳn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn giá trị là <code>--s-2: 16px</code>, <code>--page-max: 920px</code>, <code>margin-inline: auto</code> và <code>padding-block: var(--s-5)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>/* Step 1: spacing tokens and 390px single-column shell */
+:root {
+  --s-1: 8px;
+  --s-2: 16px;       /* mobile side margin for a 390px viewport */
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;       /* vertical section rhythm on small screens */
+  --s-6: 72px;       /* wider vertical rhythm on desktop */
+  --radius: 10px;
+  --page-max: 920px; /* prevents wide screens from stretching rows */
+}
+
+.page {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--s-2);
+}
+
+.hero,
+.section,
+.site-foot {
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
+}</code></pre>
+<p>Chốt thang khoảng cách sớm giúp các bước sau chỉ gọi biến thay vì đoán số lẻ.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--s-2</code> thành <code>4px</code> ở 390. Chữ cạ sát mép rất chật dù cỡ chữ không đổi. Xem xong trả lại 16.</p>
+
+<h3>Bước 2: Thứ bậc hai phông và thanh đầu trang</h3>
+<p>Tiêu đề vẫn trùng phông thân và các mục điều hướng còn dính nhau. Bước này tách hai phông như trang mở chương sách in: tiêu đề có chân gọn chắc, đoạn dẫn không chân vừa tầm mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/buoc-2.webp" width="390" height="2920" loading="lazy" alt="Thanh đầu trang gọn gàng phía trên tiêu đề phông có chân có cụm từ in nghiêng màu gạch nung"></p>
+<p><strong>Bạn thử trước</strong> 10 phút. Điền <code>min-height</code> để liên kết đủ cao cho ngón tay và đặt <code>font-family</code> cho nhóm tiêu đề. Sau đó siết <code>line-height</code> trên <code>.hero-title</code> để các dòng tiêu đề gắn thành một khối.</p>
+<pre><code>.brand,
+.site-nav a,
+.proj-link,
+.contact-mail {
+  min-height: ___;
+}
+
+.brand,
+.hero-title,
+.sec-title,
+.proj-title,
+.contact-mail {
+  font-family: ___;
+}
+
+.hero-title {
+  font-size: clamp(32px, 5.5vw, 52px);
+  line-height: ___;
+  max-width: 18ch;
+}</code></pre>
+<details><summary>Phần chép sẵn</summary>
+<pre><code>.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  padding-block: var(--s-2);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.brand,
+.site-nav a,
+.proj-link,
+.contact-mail {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand,
+.site-nav a {
+  text-decoration: none;
+}
+
+.brand,
+.hero-title,
+.sec-title,
+.proj-title,
+.contact-mail {
+  font-weight: 500;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.site-nav a {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.role {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: var(--s-2);
+}
+
+.hero-title {
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s-3);
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 54ch;
+  margin-bottom: var(--s-4);
+}</code></pre>
+</details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>clamp(32px, 5.5vw, 52px)</code> giữ cỡ chữ trong khoảng sàn trần, với <code>5.5vw</code> là 5,5% bề rộng cửa sổ; <code>ch</code> đo bề rộng số 0 để chặn độ dài dòng.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh đầu trang thẳng hàng dễ bấm, tiêu đề sang phông có chân kèm cụm màu gạch nung và đoạn dẫn ngắt dòng gọn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chiều cao nào giúp ngón tay bấm ít nhầm, và tiêu đề lớn nên giãn dòng chật hay thoáng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Vùng bấm theo mốc cảm ứng quen thuộc. Nhóm tiêu đề hãy xem tệp bắt đầu đã đặt tên cho những giọng chữ nào, và giữ dòng tiêu đề sát nhau hơn chữ thân.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba dòng là <code>min-height: 44px</code>, <code>font-family: var(--font-display)</code> và <code>line-height: 1.12</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>/* Step 2: top bar and two-font editorial hierarchy */
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  padding-block: var(--s-2);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.brand,
+.site-nav a,
+.proj-link,
+.contact-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* reliable finger tap target */
+}
+
+.brand,
+.site-nav a {
+  text-decoration: none;
+}
+
+.brand,
+.hero-title,
+.sec-title,
+.proj-title,
+.contact-mail {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.site-nav a {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.role {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: var(--s-2);
+}
+
+.hero-title {
+  font-size: clamp(32px, 5.5vw, 52px);
+  line-height: 1.12; /* tight leading keeps display headlines unified */
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin-bottom: var(--s-3);
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-lead {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 54ch; /* keeps lines short enough to scan comfortably */
+  margin-bottom: var(--s-4);
+}</code></pre>
+<p>Gom năm lớp tiêu đề vào chung một khai báo phông giúp giọng chữ thống nhất suốt trang.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>line-height</code> của <code>.hero-title</code> thành <code>1.65</code>. Các dòng tiêu đề rời nhau hơn nửa chiều cao chữ, mất cảm giác một khối. Xem xong trả về <code>1.12</code>.</p>
+
+<h3>Bước 3: Hai nút hành động và trạng thái rê, nhấn, phím</h3>
+<p>Hai lời mời dưới đoạn dẫn vẫn là liên kết mờ. Ta tạo nút chính nổi bật cạnh nút phụ trầm hơn, như lối vào xưởng có cửa chính sơn gạch nung và cửa phụ gỗ mộc viền mảnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/buoc-3.webp" width="390" height="2940" loading="lazy" alt="Nút chính nền gạch nung đứng cạnh nút phụ nền trong đang rê chuột với viền tối rõ và bằng nhau chiều cao"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Đặt <code>border-radius</code> trên <code>.btn</code> cho góc nút gọn, điền <code>background</code> cho <code>.btn-primary</code> và <code>.btn-ghost</code> để tách vai, rồi điền <code>outline-offset</code> trong <code>a:focus-visible</code>.</p>
+<pre><code>.btn {
+  border-radius: ___;
+}
+
+.btn-primary {
+  background: ___;
+}
+
+.btn-ghost {
+  background: ___;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: ___;
+}</code></pre>
+<details><summary>Phần chép sẵn</summary>
+<pre><code>.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.btn-primary {
+  color: var(--on-accent);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 19px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.site-nav a:hover,
+.proj-link:hover,
+.contact-mail:hover {
+  color: var(--ink);
+}</code></pre>
+</details>
+<p><strong>Đúng rồi khi:</strong> nút chính nổi trên nền gạch nung, nút phụ bằng chiều cao với viền mảnh, và bấm Tab hiện vòng chọn tách nhẹ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Làm sao mắt nhận ra ngay nút chính, và vòng chọn phím nên dính viền hay tách nhẹ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bo góc nút chỉ cong nhẹ cho đồng nhịp trang chứ đừng vo tròn như viên thuốc. Nghĩ xem nút nào đáng kéo mắt, nút kia cần che nền trang tới đâu, còn vòng chọn phím nên lùi ra khỏi viền nút một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn dòng là <code>border-radius: 8px</code>, <code>background: var(--accent)</code>, <code>background: transparent</code> và <code>outline-offset: 3px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>/* Step 3: action buttons and interactive states */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px; /* yields 46px height at 15px text */
+  border: 0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 19px; /* matches primary 46px height with 1px border */
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.site-nav a:hover,
+.proj-link:hover,
+.contact-mail:hover {
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px; /* separates focus ring from button edge */
+}</code></pre>
+<p>Giảm đệm nút phụ 1 điểm ảnh để bù viền giúp hai nút bằng khít 46 điểm ảnh.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.btn-ghost</code> sang <code>background: var(--accent)</code> và <code>color: var(--on-accent)</code>. Hai nút nặng ngang nhau nên mắt phải khựng lại chọn. Xem xong trả lại <code>transparent</code> và <code>var(--ink)</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: xoá vòng tiêu điểm bằng <code>outline: none</code>.</strong> Người dùng bàn phím sẽ mất dấu khi bấm Tab. Hãy dùng <code>:focus-visible</code> để vòng chỉ hiện lúc đi bằng phím.</p></div>
+
+<h3>Bước 4: Ba dự án đồng tỉ lệ, nguyên tắc và chân trang</h3>
+<p>Hình dự án cao thấp khác nhau và dính sát chữ. Ta ngăn bằng đường kẻ mảnh và khoá ba ảnh đồng tỉ lệ, như ba bức tranh cùng cỡ khung treo dọc tường có khe chú thích chật hơn khoảng tường giữa hai bức.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/buoc-4.webp" width="390" height="3180" loading="lazy" alt="Cả ba dự án trên điện thoại với ba khung hình cao bằng nhau, bo góc đều và đường kẻ mảnh tách từng mục"></p>
+<p><strong>Bạn thử trước</strong> 10 phút. Chọn <code>gap</code> cho <code>.project, .principles</code> nhỏ hơn khe giữa các dự án. Trên <code>.proj-thumb</code>, điền <code>aspect-ratio</code> cho ba khung đồng tỉ lệ, mượn <code>border-radius</code> từ Bước 1 và đặt <code>overflow</code> cắt mép thừa.</p>
+<pre><code>.project,
+.principles {
+  display: grid;
+  gap: ___;
+}
+
+.proj-thumb {
+  aspect-ratio: ___;
+  border-radius: ___;
+  overflow: ___;
+}</code></pre>
+<details><summary>Phần chép sẵn</summary>
+<pre><code>.sec-head {
+  margin-bottom: var(--s-4);
+}
+
+.sec-title {
+  font-size: clamp(24px, 3.5vw, 32px);
+  line-height: 1.2;
+  margin-bottom: var(--s-1);
+}
+
+.sec-note,
+.proj-desc,
+.about-copy,
+.principle dd,
+.foot-note {
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 52ch;
+}
+
+.project-list,
+.about-grid {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.project {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.project:first-child,
+.principle:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.proj-thumb {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.proj-body {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+}
+
+.proj-meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.proj-title {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.proj-link,
+.contact-mail {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  justify-self: start;
+}
+
+.proj-link {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.about-copy {
+  margin-top: var(--s-2);
+}
+
+.principle {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+
+.principle dt {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.site-foot {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.contact-mail {
+  font-size: clamp(22px, 3.2vw, 30px);
+}
+
+.foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding-top: var(--s-2);
+}</code></pre>
+</details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.3:</strong> <code>font-variant-numeric: tabular-nums</code> giữ mọi chữ số bằng bề rộng để 01, 02, 03 thẳng hàng.</p></div>
+<p><strong>Đúng rồi khi:</strong> cả ba ảnh dự án cao bằng nhau ở 390, bốn góc bo không lòi SVG và chữ gom rõ vào hình của nó.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khe bên trong một dự án nên nhỏ hơn hay lớn hơn khe ngăn hai dự án? Khung bo tròn cần gì để hình vuông bên trong không lòi góc?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khe trong phải nhỏ hơn khe ngoài để mắt gom đúng chữ vào hình. Khung hình lấy tỉ lệ ngang hơi cao hơn màn video một chút; xem Bước 1 đã đặt sẵn gì cho góc, và hình vuông trong khung cong thì chuyện gì xảy ra.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn dòng là <code>gap: var(--s-3)</code>, <code>aspect-ratio: 16 / 10</code>, <code>border-radius: var(--radius)</code> và <code>overflow: hidden</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>/* Step 4: project rows, working principles, and footer at 390px */
+.sec-head {
+  margin-bottom: var(--s-4);
+}
+
+.sec-title {
+  font-size: clamp(24px, 3.5vw, 32px);
+  line-height: 1.2;
+  margin-bottom: var(--s-1);
+}
+
+.sec-note,
+.proj-desc,
+.about-copy,
+.principle dd,
+.foot-note {
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 52ch;
+}
+
+.project-list,
+.about-grid {
+  display: grid;
+  gap: var(--s-4); /* outer spacing between blocks stays wider than inner spacing */
+}
+
+.project,
+.principles {
+  display: grid;
+  gap: var(--s-3); /* inner spacing stays tighter than outer spacing */
+}
+
+.project {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.project:first-child,
+.principle:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.proj-thumb {
+  aspect-ratio: 16 / 10; /* locks every preview frame to the same proportion */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.proj-body {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+}
+
+.proj-meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.proj-title {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.proj-link,
+.contact-mail {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  justify-self: start;
+}
+
+.proj-link {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.about-copy {
+  margin-top: var(--s-2);
+}
+
+.principle {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+
+.principle dt {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.site-foot {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.contact-mail {
+  font-size: clamp(22px, 3.2vw, 30px);
+}
+
+.foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding-top: var(--s-2);
+}</code></pre>
+<p>Khe trong 24 và khe ngoài 32 cộng đường kẻ mảnh nhóm nội dung gọn gàng mà không cần thẻ bọc ngoài.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>aspect-ratio</code> trên <code>.proj-thumb</code> thành <code>auto</code> ở 390. Ảnh thứ hai thấp đi khoảng 45 điểm ảnh, còn ảnh thứ ba cao thêm khoảng 90 điểm ảnh. Xem xong trả về tỉ lệ ban đầu.</p>
+
+<h3>Bước 5: Mở rộng sang máy tính bằng một điểm ngắt</h3>
+<p>Bản 390 đã gọn, nhưng lên màn rộng thì ảnh dự án quá to. Ta thêm một điểm ngắt để mở hai cột, như mở cánh thứ hai của chiếc bàn gấp khi có khách.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/buoc-5.webp" width="1120" height="2390" loading="lazy" alt="Trang cá nhân ở màn rộng với cột ảnh dự án bên trái cố định và chữ bên phải thẳng hàng"></p>
+<p><strong>Bạn thử trước</strong> 8 phút. Điền <code>min-width</code> cho <code>@media</code> và nâng <code>padding-block</code> lên bậc thoáng nhất. Tiếp theo điền bề rộng cột ảnh cho <code>.project</code> và tỉ lệ cột phải cho <code>.about-grid</code> trong <code>grid-template-columns</code>.</p>
+<pre><code>@media (min-width: ___) {
+  .hero,
+  .section,
+  .site-foot {
+    padding-block: ___;
+  }
+
+  .project {
+    grid-template-columns: ___ 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr ___;
+  }
+}</code></pre>
+<details><summary>Phần chép sẵn</summary>
+<pre><code>/* Paste these four rules inside your @media block */
+.page {
+  padding-inline: var(--s-4);
+}
+
+.project {
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.about-grid {
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.foot-meta {
+  justify-content: space-between;
+}
+
+/* Place outside the width breakpoint */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}</code></pre>
+</details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.7 và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>:</strong> <code>prefers-reduced-motion: reduce</code> tắt chuyển động nút khi người dùng tắt hoạt ảnh trên máy.</p></div>
+<p><strong>Đúng rồi khi:</strong> kéo rộng trên 800, ba dự án chia hai cột với tiêu đề thẳng trục, còn về 390 thì thu một cột không tràn ngang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ bề rộng nào thì ảnh và chữ đứng cạnh nhau mà dòng chữ không bị bóp hẹp? Đệm dọc màn rộng nên đẩy lên bậc nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Điểm ngắt nằm quanh ngưỡng máy tính bảng dọc để điện thoại luôn giữ một cột. Đệm dọc mở thoáng hơn bản điện thoại cho cân lề mới, cột ảnh giữ cỡ cố định vừa mắt và cột nguyên tắc nhỉnh hơn cột trái một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn phần là <code>min-width: 760px</code>, <code>padding-block: var(--s-6)</code>, <code>grid-template-columns: 280px 1fr</code> và <code>grid-template-columns: 1fr 1.15fr</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>/* Step 5: expand cleanly from 390px to desktop at one breakpoint */
+@media (min-width: 760px) {
+  .page {
+    padding-inline: var(--s-4);
+  }
+
+  .hero,
+  .section,
+  .site-foot {
+    padding-block: var(--s-6);
+  }
+
+  .project {
+    grid-template-columns: 280px 1fr; /* fixed thumbnail column aligns every project title */
+    gap: var(--s-4);
+    align-items: start;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: var(--s-5);
+    align-items: start;
+  }
+
+  .foot-meta {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}</code></pre>
+<p>Khoá cột ảnh ở 280 điểm ảnh giúp cả ba hình cao đúng 175 điểm ảnh và mọi tiêu đề bên phải thẳng trục.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>min-width</code> xuống <code>360px</code> ở 390. Cột ảnh cùng khe hở chiếm 312 trên 326 điểm ảnh bề rộng ruột. Cột chữ chỉ còn 14 điểm ảnh nên vỡ từng từ và đẩy trang tràn ngang. Xem xong trả về 760.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dựng màn rộng trước rồi co về điện thoại.</strong> Lưới cố định dễ tràn ngang ở 390. Làm một cột ở 390 trước rồi mở ở 760 giúp bản di động gọn từ gốc.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng: kéo thử, tìm lỗi và tự chấm</span>
+    <span class="lc-sub">Đổi khung 390 và 960, kéo token và chấm bài bằng số đo thật</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>So ba câu đoán đầu bài: khung <code>.page</code> dừng ở 920 điểm ảnh, phần chữ nhìn thấy rộng 856 điểm ảnh do trừ hai đệm 32; cột ảnh trên máy tính rộng 280 điểm ảnh tỉ lệ 16 trên 10; chữ phụ nền sáng đạt tương phản 6,61 lần.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Khung <code>.page</code></td><td><code>920px</code>, đệm <code>16px</code> / <code>32px</code></td><td>Gọn trên màn rộng và chữ không sát mép ở 390.</td></tr>
+    <tr><td>Dòng tiêu đề</td><td><code>1.12</code></td><td>Chữ lớn cần giãn dòng chặt để thành một cụm.</td></tr>
+    <tr><td>Vùng bấm</td><td><code>44px</code> / <code>46px</code></td><td>Ngón cái chạm chính xác trên điện thoại.</td></tr>
+    <tr><td>Ảnh và điểm ngắt</td><td><code>16 / 10</code>, <code>760px</code></td><td>Khung gọn ở 390 và mở hai cột sạch trên máy tính.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Nền sáng, chữ chính trên nền trang: 15,60 lần, đạt chuẩn AA.
+Nền sáng, chữ phụ trên nền trang: 6,61 lần, đạt chuẩn AA.
+Nền sáng, màu nhấn trên nền trang: 5,78 lần, đạt chuẩn AA.
+Nền sáng, chữ trắng trên nút chính: 6,30 lần, đạt chuẩn AA.
+Nền tối, chữ chính trên nền trang: 15,11 lần, đạt chuẩn AA.
+Nền tối, chữ phụ trên nền trang: 7,66 lần, đạt chuẩn AA.
+Nền tối, màu nhấn trên nền trang và nút chính: 7,26 lần, đạt chuẩn AA.
+Bản xấu, liên kết thư trên nền sáng: 1,88 lần, trượt chuẩn AA vì dưới ngưỡng 4,5 lần.
+Khung nội dung ở màn 390 px trừ hai lề 16 px còn 358 px; ảnh bìa tỉ lệ 16 trên 10 cao đúng 223,8 px.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> hoặc bấm tìm trong trang mô phỏng. Dành 5 phút tự tìm bảy lỗi trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary>
+<ol>
+  <li>Lỗi 1: liên kết điều hướng chỉ cao 22 điểm ảnh và dính sát nhau.</li>
+  <li>Lỗi 2: tiêu đề dùng phông thân cùng chiều cao dòng 1,65 làm chữ rời rạc.</li>
+  <li>Lỗi 3: đoạn dẫn bỏ <code>max-width</code> nên dòng chạy suốt màn hình.</li>
+  <li>Lỗi 4: cả hai nút tô đậm kèm bóng đen dày, tranh nhau sự chú ý.</li>
+  <li>Lỗi 5: ba khung ảnh cao thấp tuỳ tiện và bo góc trong 20 bằng góc ngoài.</li>
+  <li>Lỗi 6: khe trong 38 lớn hơn khe ngoài 8 kèm hộp viền dày gây nhầm nhóm.</li>
+  <li>Lỗi 7: liên kết thư ở đáy trang chỉ đạt tương phản 1,88 lần và sát mép.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán trọn tệp của bạn vào mục Tự chấm của <a href="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan.html?lang=vi#tu-cham" target="_blank" rel="noopener">trang mô phỏng</a> để đo ở 390 và 1280 điểm ảnh rồi kéo thanh chồng hình. Mở <a href="/tai-lieu/ttg/ttg-12-1-trang-ca-nhan/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> sau cùng để so từng dòng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (35–45 phút, tự tay hoàn toàn, không dùng AI)</strong></p>
+  <p>Thay toàn bộ nội dung bằng tên, ba dự án thật, ba SVG tự vẽ và thư của bạn, rồi đổi ít nhất ba quyết định. Giữ các lớp <code>.page</code>, <code>.section</code>, <code>.site-nav</code>, <code>.hero-title</code>, <code>.hero-lead</code>, <code>.hero-actions</code>, <code>.btn-primary</code>, <code>.btn-ghost</code>, <code>.project-list</code>, <code>.project</code>, <code>.proj-thumb</code>, <code>.proj-body</code> và <code>.contact-mail</code>.</p>
+  <p>Bạn đổi thoải mái, miễn là giữ mấy khoảng sau. Khung trang rộng từ 760 đến 1100 điểm ảnh. Lề hai bên ít nhất 12, còn đệm trên dưới mỗi phần ít nhất 24. Chiều cao dòng của tiêu đề lớn nằm từ 1,06 đến 1,30. Đoạn dẫn rộng tối đa 640 điểm ảnh. Khung ảnh dự án giữ tỉ lệ từ 4 trên 3 đến 16 trên 9. Khe trong mỗi dự án từ 12 điểm ảnh trở lên và nhỏ hơn khe ngoài. Màu nhấn cần đạt tương phản từ 4,5 lần ở cả hai nền. Chẳng hạn, nền sáng dùng xanh rừng <code>#1b5e4b</code> kèm màu rê <code>#144739</code> (7,01 lần trên <code>#f7f5f0</code>), còn nền tối chọn <code>#5ec9a7</code> kèm <code>#7ad8ba</code>.</p>
+  <p><strong>Đạt khi:</strong> tệp chạy ngoại tuyến gọn ở 390 và 1280, đủ tương phản hai nền và đạt 7/7 trên máy chấm.</p>
+</div>
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng cho Bài 12.2:</p>
+<ol>
+  <li>Bạn đã đổi gì so với mẫu?</li>
+  <li>Vì sao lựa chọn đó hợp trang của bạn?</li>
+  <li>Bạn đã thử thứ gì rồi bỏ đi?</li>
+</ol>
+<p>Ví dụ thật: <em>(1) Mình đổi màu nhấn sang xanh rừng, ảnh 4 trên 3 và cột 860 điểm ảnh. (2) Theo mắt mình xanh trầm và cột gọn hợp dự án công cụ học hơn. (3) Mình thử bọc thẻ đổ bóng quanh từng dự án nhưng thấy nặng, bỏ đi giữ lại đường kẻ mảnh.</em></p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Sao bạn dựng bản 390 trước thay vì máy tính trước?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Lưới nhiều cột dễ tràn ngang khi ép xuống 390. Mình đặt token trước, dựng một cột 390 với vùng bấm từ 44 điểm ảnh rồi mở hai cột ở 760. Đánh đổi là phải duy trì thêm một điểm ngắt và kiểm cả hai cỡ màn hình, nhưng bản di động không tràn ngang, chữ phụ đạt tương phản 6,61 lần ở nền sáng và 7,66 lần ở nền tối, và mình tự gõ toàn bộ CSS nên sửa trực tiếp được ngay."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Desktop grids easily overflow at 390 px. I set tokens, built a 390 px column with 44 px targets, then added one 760 px breakpoint. Testing two sizes takes extra care, yet mobile stays clean and I can tweak my hand-coded CSS live."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">mobile-first</span><span class="v">ưu tiên di động: dựng màn nhỏ trước rồi mở rộng.</span></div>
+  <div class="kv"><span class="k">design token</span><span class="v">biến thiết kế đặt tên theo vai cho màu và khoảng cách.</span></div>
+  <div class="kv"><span class="k">breakpoint</span><span class="v">điểm ngắt nơi bố cục đổi sang cấu trúc mới.</span></div>
+  <div class="kv"><span class="k">measure</span><span class="v">độ dài dòng theo ký tự, giữ vừa tầm mắt.</span></div>
+  <div class="kv"><span class="k">touch target</span><span class="v">kích thước bấm thực tế trên màn cảm ứng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Giữ đề bài gọn bốn phần, bốn mốc và không dùng AI ở phần chấm điểm.</li>
+  <li>Phác giấy, chốt năm luật thành token, dựng 390 trước rồi mở hai cột ở 760.</li>
+  <li>Giữ vùng bấm từ 44 điểm ảnh, khoá tỉ lệ ảnh, ngăn bằng đường kẻ mảnh và kiểm hai nền.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Responsive design (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về bố cục đáp ứng và ưu tiên di động</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1: Contrast Minimum (w3.org)</span><span class="lc-sub">Chuẩn tương phản màu chữ mức AA</span></span>
+</a>

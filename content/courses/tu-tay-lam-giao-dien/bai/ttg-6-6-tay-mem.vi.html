@@ -1,0 +1,381 @@
+<span class="eyebrow">Chương 6 · Bài 6.6</span>
+<h2>Tay mềm cho Kibi bằng đường cong Bézier</h2>
+<p class="lead">Học xong bài này, bạn có trang HTML tự gõ nơi Kibi từ Bài 6.4 đổi tư thế và vẫy chào bằng đôi tay uốn mềm, khuỷu luôn gập đúng chiều sau nhiều lần chỉnh sửa.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/mau.html" target="_blank" rel="noopener">bản mẫu Kibi tay mềm</a>, bấm các nút tư thế rồi đoán bằng mắt theo khung <code>viewBox</code> 320 đơn vị:</p>
+<ol>
+  <li>Ống tay đậm rộng mấy đơn vị <code>viewBox</code> và dải sáng trên trái mảnh hơn bao nhiêu?</li>
+  <li>Khi vẫy chào, giữa cánh tay cong lệch bao nhiêu đơn vị và tầm với tối đa dài khoảng bao nhiêu?</li>
+  <li>Lúc Nghỉ tay, tâm khuỷu nhô ngoài mép thân bao nhiêu đơn vị và mỗi lượt Chạy lại lắc mấy nhịp?</li>
+</ol>
+<p>Ghi lại ra giấy, cuối bài mình cùng đối chiếu ở mục So với mẫu.</p>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Đôi tay của Kibi gồm bốn lớp làm từng việc riêng:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Vỏ ống tay</span><span class="lz-t">Hai nét chồng nhau</span><span class="lz-d">Nét bóng dày ghép nét sáng mảnh dịch lên trên trái, bo tròn hai đầu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Đường cong</span><span class="lz-t">Uốn bằng một điểm khuỷu</span><span class="lz-d">Hàm chặn bàn tay trong tầm với rồi kéo trung điểm uốn cong mềm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Hai bên</span><span class="lz-t">Đảo dấu ngang cho hai tay</span><span class="lz-d">Hai tay dùng chung hàm nhưng ngược dấu để khuỷu luôn mở ra ngoài.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Nhịp vẫy</span><span class="lz-t">Đứng yên, động khi bấm</span><span class="lz-d">Trang đứng yên ở khung đẹp, vẫy khi bấm, tôn trọng giảm chuyển động và dừng khi tab ẩn.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành <code>tay-mem.html</code>. Tệp đã có sẵn Kibi, bộ màu sáng tối, bốn nút bấm cùng toạ độ hai vai và ba tư thế.</p>
+
+<h3>Bước 1: biến que thẳng thành ống tay men sứ</h3>
+<p>Hai tay trong tệp bắt đầu còn mỏng và cụt đầu. Xong bước này, đôi tay sẽ dày khớp vai và có vệt sáng trên trái như đoạn ống sứ cạnh cửa sổ: nét dưới tạo thân tối, nét mảnh dịch lên trên trái tạo vệt nắng. Hình dạng hai đầu nét vẽ trong SVG gọi là đầu nét (line cap).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-1.webp" width="840" height="460" loading="lazy" alt="Kibi với hai ống tay dày tròn hai sắc độ nhưng vẫn thẳng đơ như que"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút dưới dòng chú thích trong <code>&lt;style&gt;</code>. Trên <code>.arm-shade</code>, điền <code>stroke-width</code> khớp đường kính khớp vai và <code>stroke-linecap</code> để bo tròn đầu nét. Trên <code>.arm-lit</code>, chọn <code>stroke-width</code> mảnh hơn, đặt cùng <code>stroke-linecap</code> và thêm <code>transform</code> dịch nhẹ lên trên trái.</p>
+<pre><code>.arm-shade {
+  fill: none;
+  stroke: var(--shell-shade);
+  stroke-width: ___;
+  stroke-linecap: ___;
+}
+
+.arm-lit {
+  fill: none;
+  stroke: var(--shell-lit);
+  stroke-width: ___;
+  stroke-linecap: ___;
+  transform: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai cánh tay dày khớp vòng vai, đầu nét tròn mịn và mép trên trái mỗi tay sáng rõ hơn mép dưới phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thẻ <code>&lt;circle&gt;</code> khớp vai có bán kính bao nhiêu? Khi dịch nét sáng lên trên trái, nó phải mảnh hơn bao nhiêu để không tràn mép?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt nét bóng dày bằng đường kính khớp vai và bo tròn đầu cả hai lớp. Chọn nét sáng mảnh hơn rõ rệt để chừa dải bóng dưới phải, rồi tịnh tiến nhẹ sang trái và lên trên.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Nét bóng dùng <code>stroke-width: 18</code> và <code>stroke-linecap: round</code>; nét sáng dùng <code>stroke-width: 13</code>, <code>stroke-linecap: round</code> và <code>transform: translate(-1.5px, -1.5px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: Thick rounded two-tone arm tubes matching Kibi's top-left light */
+  .arm-shade {
+    fill: none;
+    stroke: var(--shell-shade);
+    stroke-width: 18;           /* Matches the 9-unit shoulder joint radius in viewBox */
+    stroke-linecap: round;
+  }
+
+  .arm-lit {
+    fill: none;
+    stroke: var(--shell-lit);
+    stroke-width: 13;           /* 6.5 radius + 2.12 diagonal shift stays inside the 9-unit shade */
+    stroke-linecap: round;
+    transform: translate(-1.5px, -1.5px);
+  }</code></pre><p>Bán kính nét sáng cộng độ dịch chéo vẫn nhỏ hơn bán kính nét bóng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>round</code> ở <code>.arm-shade</code> thành <code>butt</code> rồi phóng to vào cổ tay. Viền tròn sau bàn tay biến mất, còn hai mẩu góc vuông rất nhỏ thò ra hai bên. Xem xong bạn trả lại <code>round</code>.</p>
+
+<h3>Bước 2: chặn tầm với và uốn tay phải bằng đường cong Bézier</h3>
+<p>Ống tay đã đẹp nhưng vẫn thẳng đơ. Xong bước này, tay phải uốn mềm như sợi dây thun nối vai với bàn tay: vươn hết tầm thì căng thẳng, còn càng thu gần vai thì giữa dây càng chùng và võng sâu hơn. Việc giữ bàn tay không vượt quá chiều dài cánh tay gọi là chặn tầm với (reach clamping), kết hợp với lệnh đường cong <code>Q</code> của Bài 6.2.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-2.webp" width="840" height="460" loading="lazy" alt="Tay phải đang vẫy của Kibi đã uốn cong mềm ở khuỷu còn tay trái vẫn thẳng"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút dưới dòng chú thích trong <code>&lt;script&gt;</code>. Đặt <code>MAX_REACH</code> ngắn hơn chiều cao thân Kibi một chút. Trong <code>clampHand</code>, giữ nguyên đích khi còn trong tầm và thu bàn tay về <code>MAX_REACH</code> khi vượt tầm. Trong <code>drawArm</code>, gọi <code>clampHand</code>, ghép chuỗi <code>d</code> bằng lệnh cong bậc hai, rồi cập nhật <code>d</code> cho hai lớp ống và <code>cx</code>, <code>cy</code> cho bàn tay.</p>
+<pre><code>const MAX_REACH = ___;
+
+function clampHand(shoulder, target) {
+  const dx = target.x - shoulder.x;
+  const dy = target.y - shoulder.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  if (___) return { x: target.x, y: target.y, dist };
+  /* Return { x, y, dist } pulled back to MAX_REACH */
+  return ___;
+}
+
+function drawArm(key, target) {
+  const arm = ARMS[key];
+  const hand = ___;
+  const midX = (arm.shoulder.x + hand.x) / 2;
+  const midY = (arm.shoulder.y + hand.y) / 2;
+  const bend = Math.sqrt(MAX_REACH * MAX_REACH - hand.dist * hand.dist) * 0.72;
+  const cx = midX + arm.side * 0.8 * bend;
+  const cy = midY + 0.6 * bend;
+  const d = ___;
+  /* Update d on arm.shade and arm.lit, and cx/cy on arm.hand */
+  ___
+}
+
+drawArm('right', POSES.wave.right);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.3:</strong> <code>Math.hypot</code> đo khoảng cách vai tới đích để tính độ chùng <code>bend</code>. Cặp hướng <code>(0.8, 0.6)</code> kéo khuỷu ra ngoài và hơi xuống mà không đổi độ dài kéo.</p></div>
+<p><strong>Đúng rồi khi:</strong> tay phải Kibi cong mềm với khuỷu hạ xuống bên phải, bàn tay bám khít đầu ống, còn tay trái vẫn thẳng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thân Kibi trong <code>#torso</code> cao bao nhiêu đơn vị? Khi đích vượt tầm, bạn chia <code>dx</code> và <code>dy</code> cho độ dài nào để lấy hướng dài bằng một?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn tầm với ngắn hơn chiều cao thân, rồi so khoảng cách hiện tại với tầm với đó. Khi vượt tầm, cộng vào toạ độ vai hướng đã chuẩn hoá nhân tầm với tối đa. Trong hàm vẽ, gọi hàm chặn tầm, nối ba điểm bằng lệnh cong bậc hai rồi cập nhật hai lớp ống và bàn tay.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Sáu chỗ trống gồm <code>74</code>, <code>dist &lt;= MAX_REACH</code>, đối tượng <code>{ x: shoulder.x + (dx / dist) * MAX_REACH, y: shoulder.y + (dy / dist) * MAX_REACH, dist: MAX_REACH }</code>, lệnh gọi <code>clampHand(arm.shoulder, target)</code>, chuỗi <code>`M ${arm.shoulder.x} ${arm.shoulder.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${hand.x.toFixed(1)} ${hand.y.toFixed(1)}`</code> và bốn dòng <code>setAttribute</code> cho <code>arm.shade</code>, <code>arm.lit</code>, <code>arm.hand</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: Clamp hand reach and curve the arm with a quadratic Bezier */
+  const MAX_REACH = 74;
+
+  function clampHand(shoulder, target) {
+    const dx = target.x - shoulder.x;
+    const dy = target.y - shoulder.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    if (dist &lt;= MAX_REACH) return { x: target.x, y: target.y, dist };
+    return {
+      x: shoulder.x + (dx / dist) * MAX_REACH,
+      y: shoulder.y + (dy / dist) * MAX_REACH,
+      dist: MAX_REACH
+    };
+  }
+
+  function drawArm(key, target) {
+    const arm = ARMS[key];
+    const hand = clampHand(arm.shoulder, target);
+    const midX = (arm.shoulder.x + hand.x) / 2;
+    const midY = (arm.shoulder.y + hand.y) / 2;
+    /* More slack means deeper elbow bend; reaches 0 when fully stretched */
+    const bend = Math.sqrt(MAX_REACH * MAX_REACH - hand.dist * hand.dist) * 0.72;
+    /* Unit vector (0.8, 0.6) pulls the elbow outward and downward so it never enters the torso */
+    const cx = midX + arm.side * 0.8 * bend;
+    const cy = midY + 0.6 * bend;
+    const d = `M ${arm.shoulder.x} ${arm.shoulder.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${hand.x.toFixed(1)} ${hand.y.toFixed(1)}`;
+    arm.shade.setAttribute('d', d);
+    arm.lit.setAttribute('d', d);
+    arm.hand.setAttribute('cx', hand.x.toFixed(1));
+    arm.hand.setAttribute('cy', hand.y.toFixed(1));
+  }
+
+  drawArm('right', POSES.wave.right);</code></pre><p>Hàm <code>clampHand</code> giữ bàn tay trong tầm để phép căn tính độ võng không bao giờ nhận số âm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi dấu <code>&lt;=</code> trong <code>clampHand</code> thành <code>&gt;=</code> rồi tải lại trang. Tay phải bị ép duỗi thẳng đơ hết tầm, mất sạch độ cong ở khuỷu và đẩy bàn tay trượt xa hơn lên trên phải. Xem xong bạn trả lại <code>&lt;=</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt khuỷu theo đường vuông góc.</strong> Hướng vuông góc ổn khi vẫy cao, nhưng khi hạ tay nghỉ thì khuỷu quay vào trong và lún sau thân. Hướng kéo cố định ra ngoài tránh hẳn lỗi này.</p></div>
+
+<h3>Bước 3: soi gương cho tay trái và gắn nút đổi tư thế</h3>
+<p>Tay trái vẫn cứng và các nút chưa chạy. Xong bước này, hai tay cong ra ngoài như cặp dấu ngoặc đơn ôm lấy thân nhờ dấu <code>side</code> ngược nhau. Cách gắn sự kiện bấm dựa trên <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5 khoá Nền tảng web</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-3.webp" width="840" height="460" loading="lazy" alt="Cả hai tay Kibi đều uốn cong mềm ra ngoài và nút Vẫy chào đang sáng màu"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút dưới Bước 2. Truyền toạ độ trái phải của tư thế vào <code>drawArm</code>, lắng nghe sự kiện chuột trên từng nút rồi gọi hàm đổi tư thế khi bấm và khi mở trang.</p>
+<pre><code>function setPose(name) {
+  const pose = POSES[name];
+  if (!pose) return;
+  activePose = name;
+  drawArm('left', ___);
+  drawArm('right', ___);
+  poseButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(btn.dataset.pose === name));
+  });
+}
+
+poseButtons.forEach((btn) =&gt; {
+  btn.addEventListener('___', () =&gt; ___(btn.dataset.pose));
+});
+
+___('wave');</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> <code>aria-pressed</code> báo cho trình đọc màn hình biết nút nào đang bật và giúp CSS tô màu nút đang chọn.</p></div>
+<p><strong>Đúng rồi khi:</strong> tay trái cong nhẹ ra ngoài hông, nút Vẫy chào đổi sang nền màu nhấn, và bấm Nghỉ tay hay Giơ hai tay đều giữ hai khuỷu ngoài thân.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong bảng <code>POSES</code>, toạ độ hai tay mang hai khoá tên gì? Sự kiện DOM khi nhấn chuột gọi là gì và cần gọi hàm nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Truyền hai nhánh trái phải của tư thế vào <code>drawArm</code>. Sau đó nghe sự kiện nhấn trên nút, gọi hàm đổi tư thế rồi gọi thêm ở dòng cuối.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống lần lượt là <code>pose.left</code>, <code>pose.right</code>, <code>click</code>, <code>setPose</code> và <code>setPose</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: Mirror both arms and switch poses cleanly */
+  function setPose(name) {
+    const pose = POSES[name];
+    if (!pose) return;
+    activePose = name;
+    drawArm('left', pose.left);
+    drawArm('right', pose.right);
+    poseButtons.forEach((btn) =&gt; {
+      btn.setAttribute('aria-pressed', String(btn.dataset.pose === name));
+    });
+  }
+
+  poseButtons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; setPose(btn.dataset.pose));
+  });
+
+  setPose('wave');</code></pre><p>Dấu <code>side</code> ngược nhau giúp một hàm vẽ duy nhất uốn đúng chiều cả hai tay.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>side: -1</code> của tay trái thành <code>side: 1</code> rồi bấm Nghỉ tay. Khuỷu trái thụt ra sau thân, gần như bị thân che mất. Xem xong bạn trả lại <code>-1</code>.</p>
+
+<h3>Bước 4: vẫy chào bằng sóng sin khi bấm Chạy lại</h3>
+<p>Ba tư thế đã ổn nhưng nút Chạy lại chưa chạy. Xong bước này, trang mở yên kèm hai cung vàng cam, còn bấm Chạy lại thì tay vẫy như con lắc mở rộng giữa nhịp rồi dừng êm. Bạn sẽ tự ghép phần kiểm tra giảm chuyển động (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>) và phần dừng vẫy khi tab ẩn (Bài 6.5) vào vòng khung hình (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>) cùng nhịp sóng sin.</p>
+<p>Hàm <code>Math.sin</code> đi từ <code>0</code> lên <code>1</code> rồi về <code>0</code> sau nửa vòng <code>Math.PI</code>, và lắc trọn một nhịp sau <code>2 * Math.PI</code>. Nhân sóng lắc với nửa vòng sóng bọc ngoài giúp hai đầu nhịp êm hẳn.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-4.webp" width="840" height="460" loading="lazy" alt="Kibi ở khung mở đầu đang vẫy chào với hai cung tròn màu vàng cam cạnh bàn tay phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút dưới Bước 3. Trong <code>waveTarget</code>, tính <code>swing</code> bằng tích của sóng lắc và nửa vòng sóng bọc ngoài. Trong <code>stopWave</code>, huỷ <code>waveFrame</code> đang chạy rồi đặt lại về không. Trong <code>playWave</code>, thêm nhánh thoát sớm cho <code>reducedMotion</code> và viết vòng <code>tick</code> cập nhật khung cho tới khi hết nhịp. Cuối cùng, gắn sự kiện cho <code>poseButtons</code>, <code>replayBtn</code> và lúc tab bị ẩn.</p>
+<pre><code>const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let waveFrame = 0;
+
+function waveTarget(progress) {
+  const swing = ___;
+  return {
+    x: 254 + swing * 12,
+    y: 158 - Math.abs(swing) * 6
+  };
+}
+
+function showWaveFrame(progress) {
+  drawArm('right', waveTarget(progress));
+  waveArcs.classList.add('is-visible');
+}
+
+function stopWave() {
+  /* Cancel waveFrame if active and reset it to 0 */
+  ___
+}
+
+function playWave() {
+  stopWave();
+  setPose('wave');
+  /* Stay on frame 0 and return early if reducedMotion.matches */
+  ___
+  const duration = 1400;
+  const start = performance.now();
+  /* Write tick(now) to advance progress and schedule the next frame */
+  ___
+}
+
+/* Wire poseButtons, replayBtn, and visibilitychange */
+___
+window.addEventListener('pagehide', stopWave);
+showWaveFrame(0);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.7:</strong> <code>pagehide</code> chạy khi người dùng rời trang để huỷ khung hình còn treo.</p></div>
+<p><strong>Đúng rồi khi:</strong> tải lại trang thấy hai cung vàng cam, bấm Chạy lại thì tay vẫy mềm rồi dừng gọn không nhảy khung, còn bấm Nghỉ tay thì hai cung ẩn đi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một nhịp lắc trọn cần <code>2 * Math.PI</code>, vậy để khớp bản mẫu bạn cần nhân <code>Math.PI</code> với mấy? Cặp hàm nào hẹn và huỷ khung hình kế tiếp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhân đôi số nhịp bạn đếm được cho sóng bên trong, rồi nhân thêm nửa vòng sóng pi. Trong hàm dừng, huỷ mã khung khác không rồi đặt về không. Trong hàm chạy, thoát sớm nếu bật giảm chuyển động; trong vòng khung, dừng khi đổi tư thế, tính tiến độ theo biến thời lượng và tiếp tục hẹn khi chưa chạm một. Cuối cùng nghe sự kiện nhấn hai nhóm nút và lúc tab ẩn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống là <code>Math.sin(progress * Math.PI * 4) * Math.sin(progress * Math.PI)</code>, <code>if (waveFrame) { cancelAnimationFrame(waveFrame); waveFrame = 0; }</code>, <code>if (reducedMotion.matches) { showWaveFrame(0); return; }</code>, vòng <code>tick</code> tính <code>Math.min(1, (now - start) / duration)</code> cùng <code>requestAnimationFrame(tick)</code>, và ba trình nghe cho <code>poseButtons</code>, <code>replayBtn</code>, <code>visibilitychange</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: Calm opening wave frame, Replay button, reduced motion, and cleanup */
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let waveFrame = 0;
+
+  function waveTarget(progress) {
+    /* Two smooth oscillations wrapped in a half-sine envelope so velocity starts and ends at 0 */
+    const swing = Math.sin(progress * Math.PI * 4) * Math.sin(progress * Math.PI);
+    return {
+      x: 254 + swing * 12,
+      y: 158 - Math.abs(swing) * 6
+    };
+  }
+
+  function showWaveFrame(progress) {
+    drawArm('right', waveTarget(progress));
+    waveArcs.classList.add('is-visible');
+  }
+
+  function stopWave() {
+    if (waveFrame) {
+      cancelAnimationFrame(waveFrame);
+      waveFrame = 0;
+    }
+  }
+
+  function playWave() {
+    stopWave();
+    setPose('wave');
+    if (reducedMotion.matches) {
+      showWaveFrame(0);
+      return;
+    }
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now) {
+      if (activePose !== 'wave') {
+        waveFrame = 0;
+        return;
+      }
+      const progress = Math.min(1, (now - start) / duration);
+      showWaveFrame(progress);
+      if (progress &lt; 1) {
+        waveFrame = requestAnimationFrame(tick);
+      } else {
+        waveFrame = 0;
+        showWaveFrame(0);
+      }
+    }
+    waveFrame = requestAnimationFrame(tick);
+  }
+
+  poseButtons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; {
+      stopWave();
+      waveArcs.classList.toggle('is-visible', btn.dataset.pose === 'wave');
+    });
+  });
+
+  replayBtn.addEventListener('click', playWave);
+  document.addEventListener('visibilitychange', () =&gt; {
+    if (document.hidden) stopWave();
+  });
+  window.addEventListener('pagehide', stopWave);
+  showWaveFrame(0);</code></pre><p>Dùng chung khung <code>progress = 0</code> cho lúc mở trang, đầu và cuối nhịp giúp bàn tay không bị nhảy vị trí.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>* Math.sin(progress * Math.PI)</code> trong <code>waveTarget</code> rồi bấm Chạy lại. Nhịp đầu và nhịp cuối vung rộng bằng nhịp giữa, tay khởi động và dừng đột ngột. Xem xong bạn trả lại phép nhân đó.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: bỏ chặn tầm với hoặc quên đồng bộ bàn tay.</strong> Nếu đích vượt tầm mà thiếu <code>clampHand</code>, phép căn nhận số âm và trả về <code>NaN</code> làm mất cả tay. Nếu quên cập nhật <code>cx</code>, <code>cy</code> thì bàn tay trôi khỏi ống.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-6-6-tay-mem.html?lang=vi" target="_blank" rel="noopener">Mở phòng mô phỏng Bài 6.6: kéo thử tay mềm Kibi</a></span>
+    <span class="lc-sub">Kéo bàn tay, bật điểm điều khiển Q và thử công thức khuỷu vuông góc</span>
+  </span>
+</div>
+<p>Đáp án theo <code>viewBox</code>: ống bóng rộng 18 đơn vị, lớp sáng mảnh hơn 5 đơn vị. Khi vẫy, giữa tay phồng 16,3 đơn vị với tầm với 74 đơn vị. Lúc Nghỉ tay, khuỷu phải cách thân 21,3 đơn vị và Chạy lại lắc trọn hai nhịp.</p>
+<p>Thử các cách trong phòng mô phỏng sẽ thấy vì sao đôi tay cần nhiều lần chỉnh: thanh thẳng thì cứng, còn công thức vuông góc kéo khuỷu nghỉ lún 12,6 đơn vị vào thân. Cách sạch ở mọi tư thế là kéo khuỷu theo một hướng cố định, chặn tầm với, rồi thêm nét sáng.</p>
+<table>
+  <thead>
+    <tr><th>Phần tử</th><th>Số đo mẫu</th><th>Vì sao chọn</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nét bóng <code>.arm-shade</code></td><td>18 đơn vị, đầu tròn</td><td>Khớp bán kính vai 9 đơn vị nên nối liền mạch.</td></tr>
+    <tr><td>Nét sáng <code>.arm-lit</code></td><td>13 đơn vị, dịch (-1,5; -1,5)</td><td>Biên xa nhất 8,62 đơn vị, gọn trong bán kính 9.</td></tr>
+    <tr><td>Tầm với <code>MAX_REACH</code></td><td>74 đơn vị</td><td>Cân với thân cao 80 đơn vị và tránh căn âm.</td></tr>
+    <tr><td>Hệ số võng và hướng</td><td>0,72 và (±0,8; 0,6)</td><td>Giữ khuỷu nghỉ ngoài thân hơn 21 đơn vị.</td></tr>
+    <tr><td>Nhịp vẫy chào</td><td>1.400 ms, hai nhịp</td><td>Đủ chậm để thấy tay uốn mềm.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Nét sáng 13 đơn vị dịch (-1,5; -1,5): biên xa nhất 8,62 đơn vị, vẫn nằm gọn trong bán kính 9 đơn vị của nét bóng.
+Khung mở đầu và kết thúc khi vẫy (tiến độ 0) tại (254; 158): khoảng cách vai tới bàn tay 58,0 đơn vị, độ kéo khuỷu 33,1 đơn vị, điểm điều khiển Q ở (259,5; 197,9), độ cong giữa đường 16,3 đơn vị, chiều dài đường cong 68,7 đơn vị.
+Đỉnh vẫy rộng nhất (tiến độ 0,625): bàn tay ở (265,1; 152,5), điểm điều khiển Q ở (252,5; 185,7), độ cong giữa đường 8,5 đơn vị.
+Tay phải nghỉ ở (224; 248) dùng vuông góc ngây thơ: tâm khuỷu lún sâu 12,6 đơn vị vào trong thân (x = 199,4 so với mép thân 212).
+Cùng tư thế nghỉ đó dùng hướng (0,8; 0,6): tâm khuỷu nằm ngoài mép thân 21,3 đơn vị (x = 233,3), chiều dài đường cong 62,1 đơn vị.
+Tay trái nghỉ ở (92; 248): vuông góc ngây thơ lấn vào thân 9,9 đơn vị, còn hướng (-0,8; 0,6) giữ khuỷu cách mép trái 23,0 đơn vị về phía ngoài.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/xau.html" target="_blank" rel="noopener">bản Kibi xấu</a> hoặc phần Tìm lỗi trong phòng mô phỏng, tìm đủ 7 lỗi trong 5 phút rồi mới mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary><ol>
+  <li>Lỗi 1: tay phải thẳng đơ vượt tầm với, một màu bệt và đầu cắt vuông.</li>
+  <li>Lỗi 2: khuỷu tay trái gập ngược đâm thẳng vào ngực Kibi.</li>
+  <li>Lỗi 3: bàn tay phải gõ toạ độ rời nên trôi tách khỏi đầu ống tay.</li>
+  <li>Lỗi 4: hai vạch vẫy màu đỏ dày cộp phá bảng màu của Kibi.</li>
+  <li>Lỗi 5: khung vẽ đổ bóng đen quá đậm làm nền Kibi bẩn và nặng nề.</li>
+  <li>Lỗi 6: hàng nút nhỏ cao khoảng 29 px, dính sát, thiếu nút Chạy lại và không rõ nút đang bật.</li>
+  <li>Lỗi 7: chữ mô tả quá nhạt trên nền trắng nên trượt tương phản AA.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình lên mẫu</h3>
+<p>Vào Mục 3 của <a href="/tai-lieu/ttg/ttg-6-6-tay-mem.html?lang=vi" target="_blank" rel="noopener">phòng mô phỏng</a>, dán trọn tệp <code>tay-mem.html</code> để máy chấm và chồng hình lên mẫu. Khi đạt 7/7, bạn mở <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30–45 phút, không dùng AI):</strong> đổi ít nhất ba quyết định mà vẫn qua đủ bảy tiêu chí. Giữ nguyên các <code>id</code> của Kibi (<code>#arm-left</code>, <code>#arm-left-shade</code>, <code>#arm-left-lit</code>, <code>#hand-left</code>, <code>#arm-right</code>, <code>#arm-right-shade</code>, <code>#arm-right-lit</code>, <code>#hand-right</code>, <code>#wave-arcs</code>, <code>#torso</code>, <code>#head</code>, <code>#btn-replay</code>), hàm <code>drawArm</code> và nút <code>data-pose</code>.</p>
+  <ul>
+    <li>Đổi <code>.arm-shade</code> từ 14 tới 24 đơn vị; đặt <code>.arm-lit</code> từ 9 tới 18 đơn vị và mảnh hơn nét bóng ít nhất 5 đơn vị.</li>
+    <li>Chỉnh hệ số võng trong khoảng 0,55 tới 0,95 và thời lượng vẫy từ 1.000 tới 2.000 ms.</li>
+    <li>Đổi bảng màu vỏ và màu nhấn, giữ lớp sáng khác lớp bóng và chữ đạt tương phản ở cả hai nền.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> Kibi gọn ở cả 390 px lẫn 1280 px, đạt trọn 7/7 trên máy chấm và có <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba thay đổi kèm con số cụ thể.</li>
+    <li><strong>Vì sao:</strong> mắt bạn thấy hợp tính cách Kibi ở đâu.</li>
+    <li><strong>Bỏ gì:</strong> một phương án đã thử rồi bỏ.</li>
+  </ol>
+  <p>Ví dụ nhật ký: mình chọn ống tay 20 đơn vị với nét sáng 14 đơn vị, hệ số võng 0,85 và vỏ xanh lam trầm. Theo mắt mình, tay mập và cong sâu làm Kibi hiền như đồ chơi gỗ. Mình thử vẫy 600 ms nhưng trông vội nên chỉnh thành 1.600 ms.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn uốn tay bằng đường cong Bézier bậc hai theo bàn tay, và bạn tránh lỗi gập khuỷu thế nào?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mỗi khung hình mình chỉ cần một toạ độ bàn tay rồi tính lại điểm điều khiển Q, điểm cuối và hình tròn bàn tay. Khi thử công thức vuông góc trong phòng mô phỏng, lúc nghỉ khuỷu lún hơn 12 đơn vị vào thân, nên mình chuyển sang chặn tầm 74 đơn vị kèm hướng kéo cố định ra ngoài và xuống dưới."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Each frame takes one hand target and recomputes the Q control point, endpoint, and hand circle. Testing a perpendicular formula in the lab pulled the resting elbow 12 units into the torso, so I used a 74-unit clamp with a fixed outward-downward pull."</p>
+
+<h3>🗂 Thuật ngữ cốt lõi</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">quadratic Bézier (Q)</span><span class="v">Đường cong SVG bậc hai dùng một điểm điều khiển ở giữa.</span></div>
+  <div class="kv"><span class="k">stroke-linecap: round</span><span class="v">Bo tròn hai đầu nét vẽ để ống tay nối êm vào khớp tròn.</span></div>
+  <div class="kv"><span class="k">reach clamping</span><span class="v">Chặn khoảng cách vai tới bàn tay không vượt chiều dài tay.</span></div>
+  <div class="kv"><span class="k">unit vector</span><span class="v">Cặp hướng dài bằng một như (0,8; 0,6) để định hướng khuỷu.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Truy vấn kiểm tra người dùng có bật giảm chuyển động không.</span></div>
+</div>
+
+<h3>📌 Tóm tắt nhanh</h3>
+<ul>
+  <li>Chồng nét sáng mảnh dịch nhẹ lên nét bóng bo tròn tạo ống tay hai sắc độ không cần mặt nạ cắt.</li>
+  <li>Uốn tay bằng đường cong <code>Q</code> kèm chặn tầm với và hướng kéo cố định ra ngoài xuống dưới tránh gập vào thân.</li>
+  <li>Hoạt hình nhân vật nên đứng yên ở khung mở đầu, chạy khi bấm, tôn trọng giảm chuyển động và dừng khi tab ẩn.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · SVG Paths</span><span class="lc-sub">developer.mozilla.org · Lệnh M, L và đường cong bậc hai Q</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · requestAnimationFrame</span><span class="lc-sub">developer.mozilla.org · Chạy hoạt hình theo nhịp màn hình và huỷ sạch</span></span>
+</a>

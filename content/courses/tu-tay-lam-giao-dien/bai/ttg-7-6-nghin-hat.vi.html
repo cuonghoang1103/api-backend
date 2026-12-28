@@ -1,0 +1,429 @@
+<span class="eyebrow">Chương 7 · Bài 7.6</span>
+<h2>Hàng nghìn hạt mà vẫn mượt</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một tệp HTML thuần chạy mượt hai nghìn hạt sáng nối tơ bằng Canvas, không thư viện. Bạn sẽ tự đo hiệu năng, tối ưu vẽ bằng mẫu dán, chia ô tìm hàng xóm, và tự giảm hạt khi máy yếu.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/mau.html" target="_blank" rel="noopener">bản mẫu Đàn hạt mặt hồ</a> ở thẻ mới, bấm <strong>Chạy</strong> và rê con trỏ qua lại nửa phút. Ghi ba câu đoán này ra giấy để cuối bài so lại.</p>
+<ol>
+<li>Ô vuông chứa cả quầng mờ quanh một hạt rộng cỡ bao nhiêu (12 px, 18 px hay 26 px) để đàn vẫn tách bạch?</li>
+<li>Trên khung máy tính, cách tìm hàng xóm theo vùng cắt số phép đo xuống cỡ mấy lần so với so từng cặp: 5 lần, 20 lần hay gần 80 lần?</li>
+<li>Một khung hình 60 lần mỗi giây có 16,7 ms. Bản mẫu bắt đầu giảm hạt từ ngưỡng nào: sát 16 ms, khoảng 12 ms hay sớm từ 5 ms?</li>
+</ol>
+
+<h3>Mổ mặt hồ thành bốn lớp</h3>
+<p>Mỗi khung hình đi qua bốn lớp việc riêng, giúp bạn thấy ngay lớp nào chậm.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Di chuyển và bấm giờ</span><span class="lz-d">Hạt trôi theo dòng, dạt quanh con trỏ, và đồng hồ tách riêng tính với vẽ.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Mẫu hạt vẽ sẵn</span><span class="lz-d">Một hạt có quầng mờ được vẽ sẵn trên canvas phụ rồi dán lên khung chính.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Hàng xóm và sợi tơ</span><span class="lz-d">Các hạt gần nhau đẩy nhẹ cho khỏi chồng đè và nối nhau bằng sợi mảnh.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Tự điều tiết tải</span><span class="lz-d">Khi máy yếu tụt khung hình, lớp này tự giảm số hạt rồi nâng lại lúc rảnh.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu bat-dau.html</a> về máy và mở bằng trình duyệt. Trong đó có sẵn giao diện sáng tối, khung vẽ nét (Bài 7.1), hạt giống ngẫu nhiên 76, hàm di chuyển <code>stepMotion</code> (Bài 7.2 tới 7.5), hàm vẽ chấm phẳng <code>drawRaw</code> và hàm vẽ tơ <code>drawLinks</code>. Bạn gõ Bước 1 dưới <code>/* Your code starts here */</code>, còn các bước sau gõ nối tiếp ngay trên <code>resetWorld();</code>.</p>
+
+<h3>Bước 1: đo riêng thời gian tính và vẽ</h3>
+<p>Giống huấn luyện viên bấm giờ chia chặng cho đội chạy tiếp sức (lúc xuất phát, trao gậy và về đích), mình tách phần tính khỏi phần ra lệnh vẽ bằng <code>performance.now()</code>. Trong hàm di chuyển có sẵn, mỗi khung vận tốc nhân 0,985 rồi cộng vào vị trí để hạt trôi êm. Xong bước này, bạn thấy ngay phần nào chậm hơn trên máy mình, và số mili giây sẽ tuỳ từng máy.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-1.webp" width="1040" height="640" loading="lazy" alt="Mặt hồ hiện hai nghìn chấm tròn phẳng màu xanh lục và hai số đo tính, vẽ bên dưới"></p>
+<p><strong>Bạn thử trước</strong> trong 10 phút. Trong <code>measureFrame</code>, bạn dùng đồng hồ mili giây (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>) lấy ba mốc <code>t0</code>, <code>t1</code>, <code>t2</code> quanh hai chặng tính và vẽ, rồi điền hai phép trừ cho <code>curSim</code> và <code>curDraw</code>. Lưu ý rằng ô Vẽ chỉ đo lúc JavaScript ra lệnh, chưa gồm khâu trình duyệt tô điểm ảnh.</p>
+<pre><code>function measureFrame() {
+  const t0 = ___;
+  if (pipeline.motion) pipeline.motion(activeCount);
+  if (pipeline.neighbors) pipeline.neighbors(activeCount);
+  const t1 = ___;
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0, 0, W, H);
+  if (pipeline.drawLinks) pipeline.drawLinks();
+  if (pipeline.draw) pipeline.draw(activeCount);
+  const t2 = ___;
+
+  const curSim = ___;
+  const curDraw = ___;
+  simMs = simMs ? simMs * 0.85 + curSim * 0.15 : curSim;
+  drawMs = drawMs ? drawMs * 0.85 + curDraw * 0.15 : curDraw;
+  elCount.textContent = fmtNum(activeCount);
+  elSim.textContent = fmtMs(simMs);
+  elDraw.textContent = fmtMs(drawMs);
+  if (pipeline.adapt) pipeline.adapt(simMs + drawMs);
+}
+
+pipeline.frame = measureFrame;</code></pre>
+<p><strong>Đúng rồi khi:</strong> mặt hồ phủ kín chấm nhỏ, ba ô số liệu hiện số thật, và bấm Chạy thì cả đàn trôi dịu trên mặt hồ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để tách riêng thời lượng hai việc chạy nối tiếp, bạn cần ghi mấy thời điểm, và độ dài mỗi chặng quan hệ thế nào với hai mốc đầu cuối?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đọc đồng hồ độ phân giải cao ở đúng ba thời điểm chuyển chặng, rồi tìm độ chênh giữa mốc sau và mốc trước của từng phần.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>performance.now()</code> cho <code>t0</code>, <code>t1</code>, <code>t2</code>; rồi <code>const curSim = t1 - t0;</code> và <code>const curDraw = t2 - t1;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>function measureFrame() {
+  const t0 = performance.now();
+  if (pipeline.motion) pipeline.motion(activeCount);
+  if (pipeline.neighbors) pipeline.neighbors(activeCount);
+  const t1 = performance.now();
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0, 0, W, H);
+  if (pipeline.drawLinks) pipeline.drawLinks();
+  if (pipeline.draw) pipeline.draw(activeCount);
+  const t2 = performance.now();
+
+  const curSim = t1 - t0;
+  const curDraw = t2 - t1;
+  simMs = simMs ? simMs * 0.85 + curSim * 0.15 : curSim;
+  drawMs = drawMs ? drawMs * 0.85 + curDraw * 0.15 : curDraw;
+  elCount.textContent = fmtNum(activeCount);
+  elSim.textContent = fmtMs(simMs);
+  elDraw.textContent = fmtMs(drawMs);
+  if (pipeline.adapt) pipeline.adapt(simMs + drawMs);
+}
+
+pipeline.frame = measureFrame;</code></pre><p>Đồng hồ tách đôi ở đúng ranh giới giữa tính và vẽ giúp mọi tối ưu ở ba bước sau đều có số đo thật để kiểm chứng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> dời dòng <code>const t1 = performance.now();</code> xuống ngay trên dòng <code>const t2 = performance.now();</code> rồi bấm Chạy. Ô Vẽ sẽ về gần 0 ms còn ô Tính gánh luôn cả phần thời gian vẽ; xem xong thì dời <code>t1</code> về lại ngay trên <code>ctx.fillStyle = palette.bg;</code>.</p>
+
+<h3>Bước 2: vẽ sẵn một hạt phát sáng rồi dán lại</h3>
+<p>Dựng mới dải màu tỏa tròn cho hai nghìn hạt mỗi khung hình rất tốn công. Thay vì nặn và tô từng chiếc bánh mỗi giây, bạn khắc một con dấu gỗ rồi đóng lên giấy: đó là mẫu vẽ sẵn, tiếng Anh là offscreen sprite. Xong bước này, từng hạt có lõi sáng và quầng mờ hai sắc mà thời gian ra lệnh vẽ vẫn nhẹ.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-2.webp" width="1040" height="640" loading="lazy" alt="Hai nghìn hạt trên mặt hồ đã có lõi sáng và quầng mờ dịu với hai sắc xanh lục và đồng ấm"></p>
+<p><strong>Bạn thử trước</strong> trong 10 phút. Bạn chọn bề rộng <code>SPRITE_SIZE</code> là số chẵn từ 12 đến 28 px và tính khoảng tâm <code>SPRITE_HALF</code>. Trong <code>makeSprite</code>, bạn tạo canvas phụ <code>off</code> vuông cạnh đó, lấy ngữ cảnh <code>sctx</code>, điền bán kính ngoài rồi tô kín bằng dải màu. Cuối cùng, bạn viết vòng lặp trong <code>drawStamped</code> để chọn con dấu ấm hay mát và dán bằng <code>ctx.drawImage</code> vào đúng tâm hạt.</p>
+<pre><code>const SPRITE_SIZE = ___;
+const SPRITE_HALF = ___;
+
+function makeSprite(coreColor, haloColor) {
+  // Create offscreen canvas off sized SPRITE_SIZE by SPRITE_SIZE and get 2D context sctx
+  ___
+  const g = sctx.createRadialGradient(
+    SPRITE_HALF, SPRITE_HALF, 0,
+    SPRITE_HALF, SPRITE_HALF, ___
+  );
+  g.addColorStop(0, coreColor);
+  g.addColorStop(0.28, haloColor);
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  // Fill off with gradient g and return off
+  ___
+}
+
+let spriteCool = makeSprite(palette.core, palette.halo);
+let spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+
+function drawStamped(count) {
+  // Loop 0 to count - 1, pick spriteWarm or spriteCool, stamp centered on (p.x, p.y)
+  ___
+}
+
+pipeline.draw = drawStamped;
+pipeline.onPalette = () =&gt; {
+  spriteCool = makeSprite(palette.core, palette.halo);
+  spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+};</code></pre>
+<div class="callout"><p><strong>Mượn trước (hàm tô màu của Canvas 2D):</strong> <code>createRadialGradient</code> dựng dải màu tỏa tròn từ tâm ra mép, còn <code>addColorStop</code> đặt mốc màu ở tâm, quầng giữa và mép trong suốt.</p></div>
+<p><strong>Đúng rồi khi:</strong> các chấm phẳng đổi thành đốm sáng có quầng mờ xen sắc đồng ấm, và thời gian Vẽ vẫn giữ mức thấp.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Tâm ô vuông cách mép bao xa? Vì <code>drawImage</code> nhận góc trên trái, bạn cần dịch toạ độ hạt về hướng nào để dấu nằm giữa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ xem tâm ô vuông cách mép bao nhiêu theo cạnh ô, và quầng sáng cần tắt trước khi chạm mép nào. Trong <code>makeSprite</code>, bạn cần một thẻ canvas phụ trong bộ nhớ cỡ vuông rồi tô kín bằng dải màu. Trong <code>drawStamped</code>, xem dấu bị lệch hướng nào nếu dán thẳng vào toạ độ hạt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bản mẫu chọn <code>SPRITE_SIZE = 18</code>, <code>SPRITE_HALF = SPRITE_SIZE / 2</code>. Tạo bằng <code>document.createElement('canvas')</code>, bán kính ngoài <code>SPRITE_HALF</code>, tô bằng <code>sctx.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE)</code> rồi <code>return off</code>. Dán bằng <code>ctx.drawImage(img, p.x - SPRITE_HALF, p.y - SPRITE_HALF)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>const SPRITE_SIZE = 18;
+const SPRITE_HALF = SPRITE_SIZE / 2;
+
+function makeSprite(coreColor, haloColor) {
+  const off = document.createElement('canvas');
+  off.width = SPRITE_SIZE;
+  off.height = SPRITE_SIZE;
+  const sctx = off.getContext('2d');
+  const g = sctx.createRadialGradient(
+    SPRITE_HALF, SPRITE_HALF, 0,
+    SPRITE_HALF, SPRITE_HALF, SPRITE_HALF
+  );
+  g.addColorStop(0, coreColor);
+  g.addColorStop(0.28, haloColor);
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  sctx.fillStyle = g;
+  sctx.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+  return off;
+}
+
+let spriteCool = makeSprite(palette.core, palette.halo);
+let spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+
+function drawStamped(count) {
+  for (let i = 0; i &lt; count; i++) {
+    const p = particles[i];
+    const img = p.warm ? spriteWarm : spriteCool;
+    ctx.drawImage(img, p.x - SPRITE_HALF, p.y - SPRITE_HALF);
+  }
+}
+
+pipeline.draw = drawStamped;
+pipeline.onPalette = () =&gt; {
+  spriteCool = makeSprite(palette.core, palette.halo);
+  spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+};</code></pre><p>Mỗi khung hình chỉ sao chép ảnh đã vẽ sẵn thay vì tạo lại hai nghìn dải màu. Khi đổi nền sáng tối, <code>pipeline.onPalette</code> tự dựng lại con dấu đúng màu.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> gọi <code>makeSprite</code> ngay trong vòng lặp <code>drawStamped</code> rồi bấm Chạy. Mặt hồ vẫn hiện hai nghìn đốm sáng như cũ, nhưng ô Vẽ tăng vọt và đàn hạt giật rõ vì mỗi khung phải dựng mới hai nghìn canvas phụ. Xem xong thì trả lại hai con dấu vẽ sẵn.</p>
+
+<h3>Bước 3: chia ô để tìm hàng xóm gần nhau</h3>
+<p>Hai hạt gần nhau sẽ nối sợi mảnh, còn hai hạt sát dưới 12 px sẽ đẩy nhau ra từ từ. So mọi cặp trong hai nghìn hạt tốn gần hai triệu phép kiểm mỗi khung. Thay vì hỏi cả sân vận động, bạn kẻ sân thành ô vuông rồi chỉ xem ô mình đứng và tám ô sát cạnh: đó là lưới không gian, tiếng Anh là spatial grid.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-3.webp" width="1040" height="640" loading="lazy" alt="Các hạt phát sáng gần nhau đã nối với nhau bằng sợi mảnh và tản đều hơn"></p>
+<p><strong>Bạn thử trước</strong> trong 12 phút. Bạn chọn tầm nối <code>LINK_DIST</code> từ 18 đến 30 px và cạnh ô <code>CELL</code> không nhỏ hơn nó. Trong <code>stepNeighbors</code>, bạn đổi toạ độ hạt ra <code>p.col</code>, <code>p.row</code> rồi xếp vào mảng <code>grid</code>. Sau đó, bạn quét chín ô quanh từng hạt, tính <code>distSq</code> để lọc hạt xa, đẩy nhẹ dưới <code>SEP_DIST</code> và ghi tối đa hai sợi vào <code>linkCoords</code>.</p>
+<pre><code>const CELL = ___;
+const LINK_DIST = ___;
+const LINK_SQ = LINK_DIST * LINK_DIST;
+const SEP_DIST = 12;
+let grid = [];
+let gridCols = 0;
+let gridRows = 0;
+
+function ensureGrid() {
+  const cols = Math.ceil(W / CELL);
+  const rows = Math.ceil(H / CELL);
+  if (cols !== gridCols || rows !== gridRows) {
+    gridCols = cols;
+    gridRows = rows;
+    grid = Array.from({ length: cols * rows }, () =&gt; []);
+  }
+  for (let i = 0; i &lt; grid.length; i++) {
+    grid[i].length = 0;
+  }
+}
+
+function stepNeighbors(count) {
+  ensureGrid();
+  linkCoords.length = 0;
+  // 1. Put each particle index into its grid cell using p.col and p.row
+  ___
+
+  // 2. For each particle a, scan the 3x3 cells around (a.col, a.row):
+  //    skip j &lt;= i, compare distSq with LINK_SQ, push apart below SEP_DIST (0.015),
+  //    and push up to 2 line segments into linkCoords
+  ___
+}
+
+pipeline.neighbors = stepNeighbors;
+pipeline.drawLinks = drawLinks;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">bài 15.4 khoá Nền tảng web</a>:</strong> dòng <code>grid[i].length = 0</code> dùng lại mảng ô cũ thay vì tạo mảng mới mỗi khung để tránh tạo rác bộ nhớ.</p></div>
+<p><strong>Đúng rồi khi:</strong> các hạt gần nhau có sợi mảnh nối thành cụm nhỏ, chỗ tụ sát tự giãn nhẹ, và thời gian Tính vẫn gọn vài mili giây.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Làm sao đổi toạ độ điểm ảnh sang số thứ tự cột khi mỗi ô rộng bằng nhau? Vì sao ta bỏ qua cặp đã xét và so bình phương khoảng cách trước khi lấy căn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ cạnh ô không nhỏ hơn tầm nối. Nghĩ tới cách đánh số đoạn đều nhau để quy toạ độ sang chỉ số ô, rồi quét chín ô quanh hạt, bỏ qua cặp trùng và dùng Pythagoras để lọc trước khi đẩy nhẹ hay nối sợi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bản mẫu chọn <code>CELL = 24</code>, <code>LINK_DIST = 22</code>. Xếp ô bằng <code>Math.floor(p.x / CELL)</code> và <code>Math.floor(p.y / CELL)</code>. Quét <code>dr</code>, <code>dc</code> từ <code>-1</code> tới <code>1</code>, lọc <code>if (j &lt;= i) continue</code>, tính <code>dx * dx + dy * dy</code>, đẩy <code>(SEP_DIST - dist) * 0.015</code> và đẩy tối đa 2 đoạn vào <code>linkCoords</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>const CELL = 24;
+const LINK_DIST = 22;
+const LINK_SQ = LINK_DIST * LINK_DIST;
+const SEP_DIST = 12;
+let grid = [];
+let gridCols = 0;
+let gridRows = 0;
+
+function ensureGrid() {
+  const cols = Math.ceil(W / CELL);
+  const rows = Math.ceil(H / CELL);
+  if (cols !== gridCols || rows !== gridRows) {
+    gridCols = cols;
+    gridRows = rows;
+    grid = Array.from({ length: cols * rows }, () =&gt; []);
+  }
+  for (let i = 0; i &lt; grid.length; i++) {
+    grid[i].length = 0;
+  }
+}
+
+function stepNeighbors(count) {
+  ensureGrid();
+  linkCoords.length = 0;
+  for (let i = 0; i &lt; count; i++) {
+    const p = particles[i];
+    p.col = Math.min(gridCols - 1, Math.max(0, Math.floor(p.x / CELL)));
+    p.row = Math.min(gridRows - 1, Math.max(0, Math.floor(p.y / CELL)));
+    grid[p.row * gridCols + p.col].push(i);
+  }
+
+  for (let i = 0; i &lt; count; i++) {
+    const a = particles[i];
+    let links = 0;
+
+    for (let dr = -1; dr &lt;= 1; dr++) {
+      const nr = a.row + dr;
+      if (nr &lt; 0 || nr &gt;= gridRows) continue;
+      for (let dc = -1; dc &lt;= 1; dc++) {
+        const nc = a.col + dc;
+        if (nc &lt; 0 || nc &gt;= gridCols) continue;
+        const bucket = grid[nr * gridCols + nc];
+        for (let k = 0; k &lt; bucket.length; k++) {
+          const j = bucket[k];
+          if (j &lt;= i) continue;
+          const b = particles[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq &gt; LINK_SQ || distSq === 0) continue;
+          const dist = Math.sqrt(distSq);
+          if (dist &lt; SEP_DIST) {
+            const push = (SEP_DIST - dist) * 0.015;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            a.vx -= nx * push;
+            a.vy -= ny * push;
+            b.vx += nx * push;
+            b.vy += ny * push;
+          }
+          if (links &lt; 2) {
+            linkCoords.push(a.x, a.y, b.x, b.y);
+            links++;
+          }
+        }
+      }
+    }
+  }
+}
+
+pipeline.neighbors = stepNeighbors;
+pipeline.drawLinks = drawLinks;</code></pre><p>Dòng <code>if (j &lt;= i) continue</code> giúp mỗi cặp chỉ kiểm một lần, còn hàm <code>drawLinks</code> có sẵn gom tất cả đoạn nối vào một lần <code>ctx.stroke()</code> để vẽ rất nhanh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tạm <code>CELL</code> xuống <code>10</code> (nhỏ hơn tầm nối bạn vừa chọn). Khi chạy, sợi nối sẽ chớp tắt mỗi lúc hạt qua mép ô vì vùng 3 × 3 không phủ hết tầm nối; xem xong trả lại giá trị cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: ô lưới nhỏ hơn tầm tìm.</strong> Hạt cách nhau hai ô vẫn trong tầm nối nhưng bị vùng chín ô bỏ sót, khiến sợi tơ chớp tắt dọc mép ô. Luôn giữ cạnh ô lớn hơn hoặc bằng tầm tìm.</p></div>
+
+<h3>Bước 4: tự giảm số hạt khi máy yếu</h3>
+<p>Giống người chạy bộ thấy thở dốc thì chậm lại và khoẻ hẳn một lúc mới dám tăng tốc, vòng vẽ theo dõi <code>workMs</code> rồi tự giảm <code>activeCount</code> khi quá ngưỡng. Vùng đệm giữa ngưỡng hạ và tăng (hysteresis) ngăn số hạt dao động liên tục.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-4.webp" width="1040" height="640" loading="lazy" alt="Bản hoàn chỉnh có thanh tải khung hình màu xanh lục kèm phần trăm ngân sách và nhãn Mức đầy đủ"></p>
+<p><strong>Bạn thử trước</strong> trong 10 phút. Bạn chọn ngưỡng cao <code>HIGH_MS</code> dưới 16,7 ms và một ngưỡng nhẹ <code>LOW_MS</code> thấp hơn nó (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>). Trong <code>adaptBudget</code>, bạn dùng <code>slowFrames</code> để hạ <code>activeCount</code> sau 12 khung chậm và dùng <code>fastFrames</code> để tăng nhẹ sau 45 khung rảnh. Cuối cùng, bạn điền mẫu số để tính phần trăm tải <code>pct</code>.</p>
+<pre><code>const FRAME_BUDGET = 16.7;
+const HIGH_MS = ___;
+const LOW_MS = ___;
+
+function adaptBudget(workMs) {
+  // If workMs &gt; HIGH_MS: increment slowFrames, reset fastFrames; at 12 frames trim activeCount (floor MIN_COUNT)
+  // Else if workMs &lt; LOW_MS: increment fastFrames, reset slowFrames; at 45 frames raise activeCount (cap MAX_COUNT)
+  // Else: reset both counters
+  ___
+
+  const pct = Math.min(100, (workMs / ___) * 100);
+  elMeter.style.width = Math.max(4, Math.round(pct)) + '%';
+  elMeter.dataset.state = workMs &gt; HIGH_MS ? 'warn' : 'ok';
+  elMode.textContent = activeCount &lt; MAX_COUNT
+    ? 'Mức nhẹ (' + Math.round(pct) + ' %)'
+    : 'Mức đầy đủ (' + Math.round(pct) + ' %)';
+}
+
+pipeline.adapt = adaptBudget;</code></pre>
+<p><strong>Đúng rồi khi:</strong> thanh Tải khung hình hiện dải màu xanh kèm dòng <code>Mức đầy đủ</code> và phần trăm thật trên máy bạn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao ta không đợi chạm 16,7 ms mới giảm hạt? Nếu vừa nhẹ một khung bạn đã bơm số hạt lên ngay thì điều gì sẽ xảy ra?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trình duyệt còn cần phần dư trong 16,7 ms để tô điểm ảnh, nên hai ngưỡng cần cách nhau một khoảng. Tách nhánh vượt ngưỡng cao và dưới ngưỡng nhẹ với bộ đếm riêng để chỉ đổi <code>activeCount</code> sau nhiều khung liên tiếp. Phần trăm tải so <code>workMs</code> với hằng ngân sách ở đầu khối.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bản mẫu chọn <code>HIGH_MS = 12</code>, <code>LOW_MS = 6</code> và mẫu số <code>FRAME_BUDGET</code>. Đủ <code>slowFrames &gt;= 12</code> thì hạ <code>Math.max(MIN_COUNT, Math.round(activeCount * 0.85))</code>; đủ <code>fastFrames &gt;= 45</code> thì nâng <code>Math.min(MAX_COUNT, Math.round(activeCount * 1.08))</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>const FRAME_BUDGET = 16.7;
+const HIGH_MS = 12;
+const LOW_MS = 6;
+
+function adaptBudget(workMs) {
+  if (workMs &gt; HIGH_MS) {
+    slowFrames++;
+    fastFrames = 0;
+    if (slowFrames &gt;= 12) {
+      activeCount = Math.max(MIN_COUNT, Math.round(activeCount * 0.85));
+      slowFrames = 0;
+    }
+  } else if (workMs &lt; LOW_MS) {
+    fastFrames++;
+    slowFrames = 0;
+    if (fastFrames &gt;= 45) {
+      activeCount = Math.min(MAX_COUNT, Math.round(activeCount * 1.08));
+      fastFrames = 0;
+    }
+  } else {
+    slowFrames = 0;
+    fastFrames = 0;
+  }
+
+  const pct = Math.min(100, (workMs / FRAME_BUDGET) * 100);
+  elMeter.style.width = Math.max(4, Math.round(pct)) + '%';
+  elMeter.dataset.state = workMs &gt; HIGH_MS ? 'warn' : 'ok';
+  elMode.textContent = activeCount &lt; MAX_COUNT
+    ? 'Mức nhẹ (' + Math.round(pct) + ' %)'
+    : 'Mức đầy đủ (' + Math.round(pct) + ' %)';
+}
+
+pipeline.adapt = adaptBudget;</code></pre><p>Hạ nhanh sau 12 khung chậm nhưng chờ 45 khung nhẹ mới tăng lại 8 % giúp cảnh ổn định. Xem thêm cách chia nấc theo máy ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đặt tạm <code>HIGH_MS = 1</code> (khi <code>LOW_MS</code> vẫn cao hơn) rồi bấm Chạy vài giây. Thanh tải chuyển nâu hổ phách, số hạt tụt nhanh rồi nhảy lên xuống quanh một mức thấp hơn nhiều vì ngưỡng tăng đang cao hơn ngưỡng hạ; xem xong trả lại ngưỡng cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt hai ngưỡng sát nhau mà không đếm khung.</strong> Vừa hạ đã tăng lại ngay khung sau làm đàn hạt nhấp nháy liên tục. Luôn giữ vùng đệm và đếm đủ số khung liên tiếp.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng Bài 7.6</span><span class="lc-sub">Kéo thử thông số, tắt bật con dấu và lưới ô, tìm 7 lỗi và tự chấm mã</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-7-6-nghin-hat.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>So ba câu đoán đầu bài: con dấu rộng 18 px; trên khung máy tính rộng khoảng 916 px, lưới ô cắt số phép kiểm từ gần hai triệu xuống chừng 25 nghìn (ít hơn khoảng 80 lần, còn khung hẹp thì khác); ngưỡng hạ tải là 12 ms.</p>
+<table>
+<thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td>Con dấu (<code>SPRITE_SIZE</code>)</td><td>18 × 18 px</td><td>Đủ cho quầng êm mà hạt vẫn tách rõ.</td></tr>
+<tr><td>Ô lưới và tầm nối</td><td>24 px và 22 px</td><td>Ô lớn hơn tầm nối để chín ô không bỏ sót, cắt chừng 80 lần phép kiểm trên máy tính.</td></tr>
+<tr><td>Đẩy tách (<code>SEP_DIST</code>)</td><td>12 px, hệ số 0,015</td><td>Chỉ đẩy khi hạt sát nhau, giữ đàn thở tự nhiên.</td></tr>
+<tr><td>Ngưỡng hạ tải</td><td>12 ms / 6 ms</td><td>Ngưỡng này chừa chỗ cho trình duyệt; mỗi lần hạ bớt 15 % và không xuống dưới 300 hạt.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Quét mọi cặp với 2 000 hạt: 1 999 000 phép kiểm mỗi khung hình
+Khung máy tính 916 nhân 420 px (lưới 39 nhân 18 ô, mỗi ô 24 px): 24 647 phép kiểm, ít hơn 81,1 lần
+Khung điện thoại 334 nhân 320 px (lưới 14 nhân 14 ô, mỗi ô 24 px): 85 168 phép kiểm, ít hơn 23,5 lần
+Số sợi nối ở khung mở đầu máy tính (giới hạn 2 sợi mỗi hạt): 3 189 sợi
+Một hạt trôi với lực cản 0,985 (bỏ qua dòng chảy và con trỏ): khung 1 (120,59; 79,70), khung 2 (121,17; 79,41), khung 3 (121,75; 79,13)
+Hai hạt cách nhau 8 px đẩy nhẹ ra: khung 1 cách 8,12 px, khung 2 cách 8,35 px, khung 3 cách 8,68 px
+Bốn bậc tự giảm 15 % khi vượt ngưỡng 12 ms: 2 000 xuống 1 700 xuống 1 445 xuống 1 228 xuống 1 044 hạt (sàn 300 hạt)
+Tương phản nền sáng: chữ chính 16,25 lần, chữ phụ 7,29 lần, nút nhấn 6,20 lần
+Tương phản nền tối: chữ chính 14,66 lần, chữ phụ 6,98 lần, nút nhấn 9,69 lần</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/xau.html" target="_blank" rel="noopener">bản chưa sửa xau.html</a> và tự tìm đủ 7 lỗi trong năm phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi cần sửa</summary>
+<ol>
+<li>Tiêu đề và mô tả cùng cỡ nhạt màu, đệm ngang chỉ khoảng 12 px nên thiếu điểm neo.</li>
+<li>Hai nút chỉ cao 28 px và bỏ vòng tiêu điểm bằng <code>outline: none</code>.</li>
+<li>Canvas cố định 380 × 170 kéo giãn thiếu <code>devicePixelRatio</code> nên hạt mờ, và méo rõ trên màn hình hẹp.</li>
+<li>Vòng vẽ tạo mới <code>createRadialGradient</code> hai nghìn lần mỗi khung thay vì dán mẫu sẵn.</li>
+<li>Tìm hàng xóm quét mọi cặp bằng <code>Math.hypot</code> thay vì chia ô lưới.</li>
+<li>Khoá cứng 2.000 hạt dù quá 16,7 ms và thiếu <code>tabular-nums</code> làm số rung ngang.</li>
+<li>Thẻ lồng thẻ bóng dày, bo góc trong bằng ngoài 16 px, chữ hồng thiếu tương phản.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và so với lời giải</h3>
+<p>Dán trọn tệp của bạn vào mục 3 của <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để chấm trong hộp cát và chồng hình lên mẫu. Khi đạt đủ 7 tiêu chí, bạn so với <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu loi-giai.html</a>. Cách dọn dẹp vòng lặp khi gỡ trang sẽ học ở Bài 7.7.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Bài thực hành (30–45 phút, tự tay làm không dùng AI): thế giới hạt riêng</strong></p>
+<p>Giữ tám <code>id</code> máy chấm đọc (<code>#pond</code>, <code>#btn-toggle</code>, <code>#btn-reset</code>, <code>#stat-count</code>, <code>#stat-sim</code>, <code>#stat-draw</code>, <code>#stat-mode</code>, <code>#meter-fill</code>; tên lớp CSS đổi tự do), rồi đổi ít nhất ba quyết định:</p>
+<ul>
+<li>Đổi bảng màu sáng tối theo gu riêng, miễn là chữ chính và chữ phụ vẫn đạt tương phản từ 4,5 lần trở lên.</li>
+<li>Đổi cỡ con dấu trong khoảng 14 đến 26 px, vẫn vẽ sẵn rồi dán bằng <code>drawImage</code> thay vì dựng gradient trong vòng lặp.</li>
+<li>Đổi số hạt hoặc tầm nối, giữ cạnh ô không nhỏ hơn tầm nối, miễn là đàn vẫn đủ sợi và phần tính vẫn nhanh.</li>
+</ul>
+<p><strong>Đạt khi:</strong> bản của bạn qua đủ 7 tiêu chí của máy chấm, dừng lại khi ẩn thẻ và hiển thị rõ nét trên cả hai nền sáng tối.</p>
+<p>Viết ba dòng <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+<li>Bạn đã chọn đổi gì?</li>
+<li>Vì sao bạn chọn vậy?</li>
+<li>Bạn đã thử rồi bỏ ý tưởng nào?</li>
+</ol>
+<p>Ví dụ: (1) Mình đổi sang xanh mực trên giấy ngà, hạ còn 1.600 hạt với tầm nối 26 px và ô 28 px. (2) Theo mắt mình, đàn thưa giúp sợi rõ hơn mà tính vẫn quanh 1,4 ms. (3) Mình thử giữ vệt mờ nhưng trên nền sáng bị xám bẩn nên bỏ.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Cảnh Canvas hai nghìn hạt mượt trên máy bạn nhưng giật trên điện thoại, bạn xử lý sao?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Mình đo trước bằng <code>performance.now()</code> để tách tính với vẽ, rồi thử trên điện thoại thật và xem khoảng cách giữa các khung vì <code>performance.now()</code> quanh lệnh vẽ không thấy hết chi phí tô điểm ảnh. Nếu vẽ chậm, mình dán hạt vẽ sẵn bằng <code>drawImage</code>; nếu tìm hàng xóm chậm, mình chia ô lưới lớn hơn bán kính tìm. Cuối cùng mình tự giảm 15 % số hạt khi vượt 12 ms để giảm tải cho máy yếu."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I measure first with <code>performance.now()</code>, and test on a real phone checking frame intervals because JS draw timing misses painting cost. I stamp a pre-rendered sprite, use a spatial grid for neighbors, and trim 15 percent of particles above 12 ms."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">performance.now()</span><span class="v">Đồng hồ mili giây độ chính xác cao đo từng chặng mã.</span></div>
+  <div class="kv"><span class="k">offscreen sprite</span><span class="v">Mẫu vẽ sẵn trên canvas phụ rồi dán bằng <code>drawImage</code>.</span></div>
+  <div class="kv"><span class="k">spatial grid</span><span class="v">Lưới ô vuông giúp mỗi hạt chỉ kiểm chín ô quanh mình.</span></div>
+  <div class="kv"><span class="k">adaptive budget</span><span class="v">Cơ chế tự giảm hoặc tăng số hạt theo thời gian khung hình.</span></div>
+  <div class="kv"><span class="k">hysteresis</span><span class="v">Vùng đệm giữa ngưỡng giảm và tăng để số hạt không nhấp nháy.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đo riêng tính và vẽ bằng <code>performance.now()</code>, và nhớ rằng lệnh JS chưa gồm khâu trình duyệt tô điểm ảnh.</li>
+  <li>Vẽ sẵn một hạt rồi dán bằng <code>drawImage</code> thay vì dựng gradient trong vòng lặp.</li>
+  <li>Dùng lưới ô lớn hơn tầm tìm hàng xóm và tự giảm hạt có vùng đệm khi máy yếu.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Optimizing canvas</span><span class="lc-sub">developer.mozilla.org · Hướng dẫn vẽ sẵn lên canvas phụ và giảm lệnh vẽ</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener">
+  <span class="lc-ico">⏱</span>
+  <span class="lc-body"><span class="lc-title">MDN: Performance.now()</span><span class="lc-sub">developer.mozilla.org · Tài liệu chuẩn về đồng hồ đo mili giây độ phân giải cao</span></span>
+</a>

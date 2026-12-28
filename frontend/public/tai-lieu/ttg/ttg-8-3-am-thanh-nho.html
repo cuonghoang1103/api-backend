@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.3 — Âm thanh nhỏ, có nút tắt</title>
+<meta name="tieu-de-en" content="8.3 — Small sounds, with an off switch">
+<meta name="tieu-de-vi" content="8.3 — Âm thanh nhỏ, có nút tắt">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .khung-hinh{background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);display:grid;gap:var(--s3)}
+  .bieu-do{display:block;width:100%;height:auto;max-height:176px}
+  .truc{stroke:var(--ke);stroke-width:1.25}
+  .tran{stroke:var(--vang);stroke-width:1.25;stroke-dasharray:5 4}
+  .duong-bao{fill:none;stroke:var(--nhan);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .duong-bao.vuot{stroke:var(--canh)}
+  .chu-truc{fill:var(--phu);font:500 12px var(--font)}
+  .chu-tran{fill:var(--vang);font:600 12px var(--font)}
+  .hang-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+  .hang-nut a{display:inline-flex;align-items:center;min-height:44px}
+  .lech-ds{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none;font-size:var(--c1)}
+  .lech-ds li{padding:4px 10px;border-radius:999px;background:var(--vang-nen);color:var(--vang)}
+  .lech-ds li.khop{background:var(--nhan-nen);color:var(--nhan)}
+  .ma-hop{display:grid;gap:var(--s2);align-content:start}
+  .ma-hop pre{margin:0;max-height:280px;font-size:13px;line-height:1.5}
+  .ma-hop pre code{font-size:13px}
+  .bo-dieu-khien{display:grid;gap:var(--s3) var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:0 0 var(--s4)}
+  .bo-dieu-khien label{display:grid;gap:var(--s1);font-size:var(--c1);color:var(--phu)}
+  .bo-dieu-khien .nhan-so{display:flex;justify-content:space-between;gap:var(--s2);color:var(--chu);font-weight:560}
+  .kibi-nho{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--c1);color:var(--phu)}
+  .den-nho{width:10px;height:10px;border-radius:999px;background:var(--ke);transition:transform 160ms ease,background-color 160ms ease}
+  .den-nho.sang{background:var(--nhan);transform:scale(1.35)}
+  /* Phần tìm 7 lỗi: đặt riêng trong [data-xau] */
+  .xau-bo-tri{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+  @media (max-width:780px){.xau-bo-tri{grid-template-columns:1fr}}
+  [data-xau]{background:#ecece8;color:#222;border:1px solid var(--ke);border-radius:var(--bo);padding:14px}
+  [data-xau] .the-xau{background:#fff;border:2px solid #c5c5c5;border-radius:16px;padding:12px;display:grid;gap:10px;box-shadow:0 12px 24px rgba(0,0,0,.22)}
+  [data-xau] .dau-xau{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  [data-xau] .ten-xau{display:flex;align-items:center;gap:10px}
+  [data-xau] .kibi-xau{width:50px;height:50px;border-radius:16px;background:#e2e6e4;display:grid;place-items:center;flex:0 0 50px}
+  [data-xau] .nut-xau-boc,[data-xau] .nut-xau-boc:hover{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:0;border:none;border-radius:6px;background:transparent;box-shadow:none;display:grid;place-items:center}
+  [data-xau] .nut-xau{width:26px;height:26px;border:1px solid #ccc;border-radius:4px;background:#f5f5f5;color:#888;display:grid;place-items:center}
+  [data-xau] .bang-tu-phat{padding:6px 10px;border-radius:16px;background:#fff3cd;border:1px solid #e0c168;color:#6b5005;font-size:13px}
+  [data-xau] .viec-xau{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+  [data-xau] .viec-xau li{padding:6px 8px;border:1px solid #dcdcdc;border-radius:16px}
+  [data-xau] .song-xau{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#f0f0f0;border:1px solid #ccc;border-radius:16px;font-size:13px;color:#555}
+  [data-xau] .chan-xau{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #d8d8d8;font-size:13px}
+  [data-xau] .nut-luu-xau{min-height:44px;padding:0 14px;border:none;border-radius:6px;background:#148063;color:#fff;font-weight:600}
+  [data-xau] [data-loi]{cursor:pointer;position:relative;transition:outline-color 140ms ease}
+  [data-xau] [data-loi]:hover{outline:2px dashed var(--nhan);outline-offset:2px}
+  [data-xau] [data-loi].da-tim{outline:2px solid var(--nhan);outline-offset:2px}
+  [data-xau] [data-loi].goi-y{outline:3px solid var(--canh);outline-offset:3px}
+  .ds-loi{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none;font-size:var(--c1)}
+  .ds-loi li{padding:var(--s2) var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen)}
+  .ds-loi li strong{display:block;color:var(--chu);margin-bottom:2px}
+  /* Tự chấm và chồng hình */
+  textarea.o-ma{width:100%;min-height:200px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical}
+  .bang-cham{display:grid;gap:var(--s2);margin:var(--s3) 0 0;padding:0;list-style:none}
+  .bang-cham li{padding:var(--s3);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+  .bang-cham li.truot{background:var(--canh-nen)}
+  .bang-cham li strong{display:block;margin-bottom:2px}
+  .chong-khung{position:relative;width:100%;height:560px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--nen)}
+  .chong-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .khung-do-an{position:absolute;width:680px;height:620px;left:-9999px;top:0;border:0;visibility:hidden}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-8-3-am-thanh-nho"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>8.3 — Small sounds, with an off switch</span><span data-vi>8.3 — Âm thanh nhỏ, có nút tắt</span></h1>
+<p class="phu"><span data-en>Tune a synthesized Web Audio cue by ear and eye, hunt seven real audio-UX flaws, and run a silent self-check on your own code.</span><span data-vi>Kéo thử đường bao âm thanh bằng mắt và tai, tìm bảy lỗi âm thanh giao diện hay gặp, rồi tự chấm mã của mình trong khung im lặng.</span></p>
+
+<!-- Phần 1: Kéo thử -->
+<section class="san" aria-labelledby="t-keo">
+  <h2 id="t-keo"><span data-en>1. Tune the cue live</span><span data-vi>1. Kéo thử thông số âm thanh</span></h2>
+  <p class="phu"><span data-en>Dragging updates the envelope graph and code immediately. Sound only plays when you press Play cue.</span><span data-vi>Kéo thanh trượt là đường bao và đoạn mã đổi ngay. Âm thanh chỉ phát khi bạn bấm Nghe thử.</span></p>
+
+  <div class="bo-dieu-khien">
+    <label>
+      <span class="nhan-so"><span><span data-en>First pitch</span><span data-vi>Nốt đầu</span></span><span class="so" id="v-f1">520 Hz</span></span>
+      <input id="r-f1" type="range" min="220" max="900" step="10" value="520">
+    </label>
+    <label>
+      <span class="nhan-so"><span><span data-en>Second pitch</span><span data-vi>Nốt hai</span></span><span class="so" id="v-f2">660 Hz</span></span>
+      <input id="r-f2" type="range" min="220" max="1100" step="10" value="660">
+    </label>
+    <label>
+      <span class="nhan-so"><span><span data-en>Duration</span><span data-vi>Độ dài</span></span><span class="so" id="v-dur">110 ms</span></span>
+      <input id="r-dur" type="range" min="30" max="400" step="10" value="110">
+    </label>
+    <label>
+      <span class="nhan-so"><span><span data-en>Peak gain</span><span data-vi>Âm lượng đỉnh</span></span><span class="so" id="v-vol">0,06</span></span>
+      <input id="r-vol" type="range" min="0.01" max="0.30" step="0.01" value="0.06">
+    </label>
+    <label>
+      <span class="nhan-so"><span><span data-en>Attack</span><span data-vi>Mở tiếng</span></span><span class="so" id="v-att">8 ms</span></span>
+      <input id="r-att" type="range" min="1" max="40" step="1" value="8">
+    </label>
+    <label>
+      <span><span data-en>Waveform</span><span data-vi>Dạng sóng</span></span>
+      <select id="s-wave">
+        <option value="sine">sine</option>
+        <option value="triangle">triangle</option>
+        <option value="square">square</option>
+        <option value="sawtooth">sawtooth</option>
+      </select>
+    </label>
+    <label>
+      <span><span data-en>Fade-out tail</span><span data-vi>Đuôi tắt âm</span></span>
+      <select id="s-decay">
+        <option value="exponential" data-vi-opt="Tắt dần theo hàm mũ" data-en-opt="Exponential fade-out">Tắt dần theo hàm mũ</option>
+        <option value="abrupt" data-vi-opt="Cắt ngang đột ngột" data-en-opt="Abrupt cutoff">Cắt ngang đột ngột</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="hai">
+    <div class="khung-hinh">
+      <svg id="lab-svg" class="bieu-do" viewBox="0 0 420 164" width="420" height="164" role="img" aria-label="Biểu đồ đường bao âm lượng theo thời gian">
+        <line x1="36" y1="132" x2="404" y2="132" class="truc"/>
+        <line x1="36" y1="20" x2="36" y2="132" class="truc"/>
+        <line id="line-cap" x1="36" y1="102" x2="404" y2="102" class="tran"/>
+        <text id="lbl-cap" x="400" y="96" text-anchor="end" class="chu-tran">0,08</text>
+        <text x="30" y="135" text-anchor="end" class="chu-truc">0</text>
+        <text id="lbl-max" x="30" y="25" text-anchor="end" class="chu-truc">0,30</text>
+        <text id="lbl-t0" x="36" y="150" class="chu-truc">0 ms</text>
+        <text id="lbl-t1" x="404" y="150" text-anchor="end" class="chu-truc">110 ms</text>
+        <path id="lab-path" class="duong-bao" d="M36 132 L404 132"/>
+      </svg>
+
+      <div class="hang-nut">
+        <button id="btn-play" class="chinh" type="button"><span data-en>Play cue</span><span data-vi>Nghe thử</span></button>
+        <button id="btn-mute" type="button" aria-pressed="true"><span id="btn-mute-txt">Âm thanh: Bật</span></button>
+        <button id="btn-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+        <span class="kibi-nho"><span id="lab-dot" class="den-nho" aria-hidden="true"></span><span id="lab-stat">Sẵn sàng</span></span>
+      </div>
+
+      <ul id="diff-list" class="lech-ds" aria-live="polite"></ul>
+    </div>
+
+    <div class="ma-hop">
+      <div class="hang-nut">
+        <button id="btn-copy" type="button"><span data-en>Copy code</span><span data-vi>Chép đoạn mã</span></button>
+        <span id="copy-msg" class="phu" aria-live="polite"></span>
+      </div>
+      <pre><code id="live-code"></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Phần 2: Tìm 7 lỗi -->
+<section class="san" aria-labelledby="t-loi">
+  <h2 id="t-loi"><span data-en>2. Spot the 7 flaws</span><span data-vi>2. Tìm 7 lỗi trên bản xấu</span></h2>
+  <p class="phu"><span data-en>Click any area that breaks quiet, polite audio UX. Found:</span><span data-vi>Bấm vào từng chỗ sai trên giao diện xấu bên dưới. Đã tìm thấy:</span> <strong class="so" id="dem-loi">0 / 7</strong>.</p>
+  <div class="hang-nut" style="margin-bottom:var(--s3)">
+    <button id="btn-hint" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button id="btn-reset-loi" type="button"><span data-en>Reset hunt</span><span data-vi>Làm lại</span></button>
+    <a href="ttg-8-3-am-thanh-nho/xau.html" target="_blank" rel="noopener"><span data-en>Open full ugly page</span><span data-vi>Mở trang bản xấu đầy đủ</span></a>
+  </div>
+
+  <div class="xau-bo-tri">
+    <div data-xau id="vung-xau">
+      <div class="the-xau">
+        <div class="dau-xau">
+          <div class="ten-xau">
+            <div class="kibi-xau" data-loi="6" tabindex="0" role="button">
+              <svg viewBox="64 16 192 164" width="42" height="42" aria-hidden="true">
+                <rect x="88" y="60" width="144" height="104" rx="30" fill="#3e7365"/>
+                <rect x="104" y="76" width="112" height="72" rx="14" fill="#15201d"/>
+                <circle cx="136" cy="110" r="12" fill="#7ef2cb"/>
+                <circle cx="184" cy="110" r="12" fill="#7ef2cb"/>
+                <circle cx="160" cy="32" r="9" fill="#eb9834"/>
+              </svg>
+            </div>
+            <div>
+              <strong><span data-en>Today’s checklist</span><span data-vi>Phiếu việc hôm nay</span></strong>
+              <div style="font-size:12px;color:#777"><span data-en>Four morning tasks</span><span data-vi>Bốn mục buổi sáng</span></div>
+            </div>
+          </div>
+          <button type="button" class="nut-xau-boc" data-loi="2" aria-label="Sound">
+            <span class="nut-xau" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14"><path d="M3 7.5h3.5L11 4v12l-4.5-3.5H3z" fill="currentColor"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="bang-tu-phat" data-loi="1" tabindex="0" role="button">
+          <span data-en>Audio status: Engine started on page load.</span>
+          <span data-vi>Trạng thái âm thanh: Đã khởi chạy khi mở trang.</span>
+        </div>
+
+        <ul class="viec-xau">
+          <li data-loi="3" tabindex="0" role="button"><span data-en>☑ Review morning notes and pick three priorities</span><span data-vi>☑ Đọc lại ghi chú sáng nay và khoanh ba việc cần làm trước</span></li>
+          <li><span data-en>☑ Sketch card layout on graph paper</span><span data-vi>☑ Phác bố cục khung thẻ trên giấy kẻ ô</span></li>
+          <li><span data-en>☐ Check spacing below the header</span><span data-vi>☐ Chỉnh khoảng cách dưới thanh tiêu đề</span></li>
+        </ul>
+
+        <div class="song-xau" data-loi="4" tabindex="0" role="button">
+          <span><span data-en>Audio signal</span><span data-vi>Tín hiệu âm thanh</span></span>
+          <svg viewBox="0 0 90 22" width="90" height="22" aria-hidden="true"><path d="M4 19 L4 4 L84 4 L84 19" fill="none" stroke="#c0392b" stroke-width="2"/></svg>
+        </div>
+
+        <div class="chan-xau">
+          <span data-loi="7" tabindex="0" role="button" style="color:#777"><span data-en>Sound resets to default each session.</span><span data-vi>Mặc định bật tiếng cho mỗi phiên.</span></span>
+          <button type="button" class="nut-luu-xau" data-loi="5"><span data-en>Save draft</span><span data-vi>Lưu nháp</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p id="loi-huong-dan" class="phu"><span data-en>Select any flawed block on the left to inspect why it hurts usability and how to fix it.</span><span data-vi>Bấm vào bất kỳ khối nào có vấn đề ở bên trái để xem tên lỗi, vì sao xấu và cách sửa.</span></p>
+      <ul id="ds-loi" class="ds-loi" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- Phần 3: Tự chấm & Chồng hình -->
+<section class="san" aria-labelledby="t-cham">
+  <h2 id="t-cham"><span data-en>3. Silent self-check &amp; visual overlay</span><span data-vi>3. Tự chấm im lặng &amp; chồng hình</span></h2>
+  <p class="phu"><span data-en>Paste your complete HTML file below. The grader runs in an isolated sandboxed iframe with a silent AudioContext spy so it never plays noise out loud, and stops automatically after 3.5 s if a loop hangs.</span><span data-vi>Dán trọn tệp HTML của bạn vào ô dưới. Máy chấm chạy trong iframe cô lập với bộ nghe Web Audio im lặng nên không phát tiếng ra loa, và tự ngắt sau 3,5 giây nếu có vòng lặp treo.</span></p>
+
+  <div class="hang-nut" style="margin-bottom:var(--s2)">
+    <button id="btn-grade" class="chinh" type="button"><span data-en>Run self-check</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-load-good" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="btn-load-bad" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    <a href="ttg-8-3-am-thanh-nho/mau.html" target="_blank" rel="noopener"><span data-en>Open model page</span><span data-vi>Mở trang mẫu</span></a>
+  </div>
+
+  <label for="user-code" class="phu" style="display:block;margin-bottom:var(--s1)"><span data-en>Your HTML + CSS + JS file</span><span data-vi>Mã HTML + CSS + JS của bạn</span></label>
+  <textarea id="user-code" class="o-ma" spellcheck="false" placeholder="&lt;!doctype html&gt;..."></textarea>
+
+  <div id="grade-summary" class="ket" hidden aria-live="polite"></div>
+  <ul id="grade-list" class="bang-cham" aria-live="polite"></ul>
+  <iframe id="grader-frame" class="khung-do-an" sandbox="allow-scripts" title="Silent grader sandbox"></iframe>
+
+  <h3><span data-en>Visual overlay against the model</span><span data-vi>Chồng hình so với mẫu</span></h3>
+  <div class="dieu-khien">
+    <label>
+      <span><span data-en>Your build opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span id="ov-val" class="so">50%</span></span>
+      <input id="ov-range" type="range" min="0" max="100" step="5" value="50">
+    </label>
+  </div>
+  <div class="chong-khung">
+    <iframe id="ov-model" src="ttg-8-3-am-thanh-nho/mau.html" title="Model page"></iframe>
+    <iframe id="ov-user" sandbox="allow-scripts" title="Your page overlay" style="opacity:0.5"></iframe>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+  const MODEL = { f1: 520, f2: 660, dur: 110, vol: 0.06, att: 8, wave: 'sine', decay: 'exponential' };
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- Phần 1: Kéo thử Web Audio ---------- */
+  let labCtx = null;
+  let labMuted = false;
+  let dotTimer = null;
+
+  const rF1 = $('#r-f1'), rF2 = $('#r-f2'), rDur = $('#r-dur'), rVol = $('#r-vol'), rAtt = $('#r-att');
+  const sWave = $('#s-wave'), sDecay = $('#s-decay');
+  const vF1 = $('#v-f1'), vF2 = $('#v-f2'), vDur = $('#v-dur'), vVol = $('#v-vol'), vAtt = $('#v-att');
+  const labPath = $('#lab-path'), lblCap = $('#lbl-cap'), lblMax = $('#lbl-max'), lblT1 = $('#lbl-t1');
+  const diffList = $('#diff-list'), liveCode = $('#live-code');
+  const btnPlay = $('#btn-play'), btnMute = $('#btn-mute'), btnMuteTxt = $('#btn-mute-txt');
+  const btnReset = $('#btn-reset'), btnCopy = $('#btn-copy'), copyMsg = $('#copy-msg');
+  const labDot = $('#lab-dot'), labStat = $('#lab-stat');
+
+  function getParams() {
+    return {
+      f1: Number(rF1.value),
+      f2: Number(rF2.value),
+      dur: Number(rDur.value),
+      vol: Number(rVol.value),
+      att: Number(rAtt.value),
+      wave: sWave.value,
+      decay: sDecay.value
+    };
+  }
+
+  function getTwoNotes(p) {
+    const dur1 = Math.max(20, Math.round(p.dur * (70 / 110)));
+    const dur2 = p.dur;
+    const vol1 = Number((p.vol * (0.055 / 0.06)).toFixed(3));
+    const vol2 = Number((p.vol * (0.065 / 0.06)).toFixed(3));
+    return [
+      { freq: p.f1, durMs: dur1, vol: vol1, delay: 0 },
+      { freq: p.f2, durMs: dur2, vol: vol2, delay: 0.055 }
+    ];
+  }
+
+  function ensureLabAudio() {
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    if (!labCtx) labCtx = new Ctor();
+    if (labCtx.state === 'suspended') labCtx.resume();
+    return labCtx;
+  }
+
+  function playLabNote(freq, durMs, vol, attMs, wave, decay, delaySec) {
+    const ctx = ensureLabAudio();
+    if (!ctx) return;
+    const start = ctx.currentTime + delaySec;
+    const durSec = durMs / 1000;
+    const attSec = Math.min(attMs / 1000, durSec * 0.45);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(freq, start);
+    if (decay === 'exponential') {
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(vol, start + attSec);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + durSec);
+    } else {
+      gain.gain.setValueAtTime(vol, start);
+    }
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + durSec + 0.01);
+  }
+
+  function syncMuteUI() {
+    const on = !labMuted;
+    btnMute.setAttribute('aria-pressed', String(on));
+    btnMuteTxt.textContent = on ? t('Sound: On', 'Âm thanh: Bật') : t('Sound: Off', 'Âm thanh: Tắt');
+    labStat.textContent = on ? t('Ready', 'Sẵn sàng') : t('Muted', 'Đang tắt tiếng');
+  }
+
+  function drawStudio() {
+    const p = getParams();
+    vF1.textContent = `${p.f1} Hz`;
+    vF2.textContent = `${p.f2} Hz`;
+    vDur.textContent = `${p.dur} ms`;
+    vVol.textContent = fmt(p.vol, 2);
+    vAtt.textContent = `${p.att} ms`;
+    lblCap.textContent = `${t('Quiet cap', 'Ngưỡng nhẹ')} ${fmt(0.08, 2)}`;
+    lblMax.textContent = fmt(0.30, 2);
+    lblT1.textContent = `${p.dur} ms`;
+
+    $$('#s-decay option').forEach((opt) => {
+      opt.textContent = window.UX.lang === 'vi' ? opt.dataset.viOpt : opt.dataset.enOpt;
+    });
+
+    const yOf = (g) => 132 - (g / 0.30) * 110;
+    const capY = yOf(0.08).toFixed(1);
+    $('#line-cap').setAttribute('y1', capY);
+    $('#line-cap').setAttribute('y2', capY);
+    lblCap.setAttribute('y', (Number(capY) - 6).toFixed(1));
+
+    const pts = [];
+    const attFrac = Math.min(p.att / p.dur, 0.45);
+    for (let i = 0; i <= 48; i++) {
+      const u = i / 48;
+      const x = (36 + u * 368).toFixed(1);
+      let g;
+      if (p.decay === 'abrupt') {
+        g = u === 0 || u === 1 ? 0 : p.vol;
+      } else if (u < attFrac) {
+        g = 0.001 + (p.vol - 0.001) * (u / Math.max(attFrac, 0.001));
+      } else {
+        const k = (u - attFrac) / Math.max(1 - attFrac, 0.001);
+        g = p.vol * Math.pow(0.001 / p.vol, k);
+      }
+      pts.push(`${i === 0 ? 'M' : 'L'}${x} ${yOf(g).toFixed(1)}`);
+    }
+    labPath.setAttribute('d', pts.join(' '));
+    labPath.classList.toggle('vuot', p.vol > 0.08 || p.decay === 'abrupt');
+
+    const diffs = [];
+    const sign = (d, dec = 0, unit = '') => `${d > 0 ? '+' : ''}${fmt(d, dec)}${unit}`;
+    if (p.f1 !== MODEL.f1) diffs.push(`${t('First pitch', 'Nốt đầu')}: ${sign(p.f1 - MODEL.f1, 0, ' Hz')}`);
+    if (p.f2 !== MODEL.f2) diffs.push(`${t('Second pitch', 'Nốt hai')}: ${sign(p.f2 - MODEL.f2, 0, ' Hz')}`);
+    if (p.dur !== MODEL.dur) diffs.push(`${t('Duration', 'Độ dài')}: ${sign(p.dur - MODEL.dur, 0, ' ms')}`);
+    if (Math.abs(p.vol - MODEL.vol) > 0.001) diffs.push(`${t('Gain', 'Âm lượng')}: ${sign(p.vol - MODEL.vol, 2)}`);
+    if (p.att !== MODEL.att) diffs.push(`${t('Attack', 'Mở tiếng')}: ${sign(p.att - MODEL.att, 0, ' ms')}`);
+    if (p.wave !== MODEL.wave) diffs.push(`${t('Wave', 'Sóng')}: ${p.wave} (${t('model', 'mẫu')}: sine)`);
+    if (p.decay !== MODEL.decay) diffs.push(`${t('Tail', 'Đuôi')}: ${t('abrupt cutoff', 'cắt ngang')}`);
+
+    diffList.innerHTML = diffs.length
+      ? diffs.map((d) => `<li>${d}</li>`).join('')
+      : `<li class="khop">${t('Matches model settings', 'Khớp hoàn toàn với mẫu')}</li>`;
+
+    const [n1, n2] = getTwoNotes(p);
+    const fmtSec = (ms) => (ms / 1000).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+    const attS = fmtSec(p.att);
+    const tailLines = p.decay === 'exponential'
+      ? `  gain.gain.setValueAtTime(0.001, start);\n  gain.gain.linearRampToValueAtTime(vol, start + ${attS});\n  gain.gain.exponentialRampToValueAtTime(0.001, start + dur);`
+      : `  gain.gain.setValueAtTime(vol, start); /* abrupt stop */`;
+
+    liveCode.textContent =
+`function playNote(ctx, freq, dur, vol, delay) {
+  const start = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = '${p.wave}';
+  osc.frequency.setValueAtTime(freq, start);
+${tailLines}
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start + dur + 0.01);
+}
+
+playNote(ctx, ${n1.freq}, ${fmtSec(n1.durMs)}, ${n1.vol}, 0);
+playNote(ctx, ${n2.freq}, ${fmtSec(n2.durMs)}, ${n2.vol}, 0.055);`;
+  }
+
+  [rF1, rF2, rDur, rVol, rAtt, sWave, sDecay].forEach((el) => el.addEventListener('input', drawStudio));
+
+  btnPlay.addEventListener('click', () => {
+    const p = getParams();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      labDot.classList.add('sang');
+      clearTimeout(dotTimer);
+      dotTimer = setTimeout(() => labDot.classList.remove('sang'), 220);
+    }
+    if (labMuted) {
+      labStat.textContent = t('Muted (visual pulse only)', 'Đang tắt tiếng (chỉ nháy đèn)');
+      return;
+    }
+    const [n1, n2] = getTwoNotes(p);
+    playLabNote(n1.freq, n1.durMs, n1.vol, p.att, p.wave, p.decay, n1.delay);
+    playLabNote(n2.freq, n2.durMs, n2.vol, p.att, p.wave, p.decay, n2.delay);
+    labStat.textContent = t(`Played ${p.f1} → ${p.f2} Hz`, `Vừa phát ${p.f1} → ${p.f2} Hz`);
+  });
+
+  btnMute.addEventListener('click', () => {
+    labMuted = !labMuted;
+    syncMuteUI();
+  });
+
+  btnReset.addEventListener('click', () => {
+    rF1.value = MODEL.f1; rF2.value = MODEL.f2; rDur.value = MODEL.dur;
+    rVol.value = MODEL.vol; rAtt.value = MODEL.att; sWave.value = MODEL.wave; sDecay.value = MODEL.decay;
+    drawStudio();
+  });
+
+  btnCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(liveCode.textContent);
+      copyMsg.textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { copyMsg.textContent = ''; }, 1600);
+    } catch {
+      copyMsg.textContent = t('Select and copy manually', 'Hãy bôi đen và chép tay');
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && labCtx && labCtx.state === 'running') labCtx.suspend();
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (labCtx && labCtx.state !== 'closed') {
+      labCtx.close();
+      labCtx = null;
+    }
+  });
+
+  /* ---------- Phần 2: Tìm 7 lỗi ---------- */
+  const FLAWS = {
+    1: {
+      vi: ['1. Tạo AudioContext ngay lúc mở trang', 'Trình duyệt chặn tự phát khi chưa có thao tác, còn bật sẵn ngữ cảnh làm tốn tài nguyên ngay khi tải.', 'Chỉ tạo AudioContext trong hàm gọi từ sự kiện bấm của người dùng.'],
+      en: ['1. Creates AudioContext immediately on page load', 'Browsers block autoplay before a user gesture, and opening the engine on load wastes resources.', 'Create AudioContext lazily inside a click handler after a user gesture.']
+    },
+    2: {
+      vi: ['2. Nút tắt quá nhỏ (26 px), thiếu chữ và thiếu aria-pressed', 'Người dùng khó bấm trên điện thoại và không biết âm thanh đang bật hay tắt.', 'Dùng nút cao tối thiểu 44 px, kèm nhãn chữ rõ ràng và thuộc tính aria-pressed.'],
+      en: ['2. Tiny 26 px icon-only mute button without aria-pressed', 'Hard to tap on touch screens and unclear whether sound is on or off.', 'Give the toggle at least 44 px height, a visible text label, and aria-pressed.']
+    },
+    3: {
+      vi: ['3. Âm lượng 0,45 quá to và kéo dài 450 ms', 'Mỗi lần tích việc kêu vang như chuông báo, nghe rất mệt sau vài cú bấm.', 'Giữ đỉnh âm lượng dưới 0,08 và độ dài khoảng 70–120 ms.'],
+      en: ['3. Loud 0.45 gain and 450 ms duration', 'Every checkbox click sounds like an alarm and grows tiring within seconds.', 'Cap peak gain at 0.08 or less and keep each note around 70–120 ms.']
+    },
+    4: {
+      vi: ['4. Dùng sóng vuông gắt và cắt ngang không giảm âm', 'Sóng vuông nhiều hài âm chói, cắt đột ngột ở stop() còn phát tiếng cạch ở loa.', 'Đổi sang sóng sine và giảm gain bằng exponentialRampToValueAtTime xuống 0,001.'],
+      en: ['4. Harsh square wave with an abrupt cutoff', 'Square waves buzz harshly and stopping mid-cycle creates an audible speaker click.', 'Use a sine wave and ramp gain down to 0.001 with exponentialRampToValueAtTime.']
+    },
+    5: {
+      vi: ['5. Mọi nút phát cùng một tiếng 440 Hz và nút Lưu bỏ qua trạng thái tắt tiếng', 'Tai không phân biệt được tích xong với lưu nháp, lại vẫn kêu khi đã tắt tiếng.', 'Đặt bảng tần số riêng cho từng hành động và kiểm tra soundEnabled trước khi phát.'],
+      en: ['5. Monotone 440 Hz beep everywhere and Save ignores mute', 'Users cannot tell check-off from save, and muting fails to silence the Save button.', 'Map distinct short cues per action and guard playCue with if (!soundEnabled) return.']
+    },
+    6: {
+      vi: ['6. Tắt tiếng mất phản hồi hình, còn khi bật tiếng lại rung mạnh bỏ qua prefers-reduced-motion', 'Người tắt tiếng mất hẳn tín hiệu xác nhận, còn lúc đang bật tiếng Kibi rung mạnh mỗi lần tích gây khó chịu cho người nhạy chuyển động.', 'Luôn hiện phản hồi thị giác nhẹ ngay cả khi tắt tiếng và kiểm tra prefers-reduced-motion.'],
+      en: ['6. No visual feedback when muted and aggressive shake while unmuted ignoring prefers-reduced-motion', 'Muted users get zero confirmation while unmuted clicks shake Kibi hard even when reduced motion is enabled.', 'Always show calm visual feedback even when muted and respect prefers-reduced-motion.']
+    },
+    7: {
+      vi: ['7. Không nhớ lựa chọn tắt tiếng và không dừng khi ẩn tab', 'Tải lại trang là tiếng tự bật lại, buộc người dùng phải tắt đi tắt lại.', 'Lưu lựa chọn vào localStorage (bọc try/catch) và gọi suspend() khi visibilitychange ẩn tab.'],
+      en: ['7. Does not remember mute preference or suspend when hidden', 'Reloading resets sound back to on, forcing users to mute again every visit.', 'Persist the choice in localStorage inside try/catch and suspend AudioContext on visibilitychange.']
+    }
+  };
+
+  const found = new Set();
+  const demLoi = $('#dem-loi'), dsLoi = $('#ds-loi'), vungXau = $('#vung-xau');
+
+  function renderFlaws() {
+    demLoi.textContent = `${found.size} / 7`;
+    const lang = window.UX.lang === 'vi' ? 'vi' : 'en';
+    dsLoi.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [ten, viSao, sua] = FLAWS[id][lang];
+      return `<li><strong>${ten}</strong><span>${viSao} <em>${sua}</em></span></li>`;
+    }).join('');
+  }
+
+  function pickFlaw(el) {
+    const id = Number(el.dataset.loi);
+    if (!id) return;
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    found.add(id);
+    renderFlaws();
+  }
+
+  $$('[data-loi]', vungXau).forEach((el) => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); pickFlaw(el); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickFlaw(el); } });
+  });
+
+  $('#btn-hint').addEventListener('click', () => {
+    $$('[data-loi]', vungXau).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const target = $(`[data-loi="${i}"]`, vungXau);
+        if (target) { target.classList.add('goi-y'); target.focus(); }
+        break;
+      }
+    }
+  });
+
+  $('#btn-reset-loi').addEventListener('click', () => {
+    found.clear();
+    $$('[data-loi]', vungXau).forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderFlaws();
+  });
+
+  /* ---------- Phần 3: Tự chấm im lặng qua sandbox="allow-scripts" + postMessage ---------- */
+  const userCode = $('#user-code');
+  const graderFrame = $('#grader-frame');
+  const gradeSummary = $('#grade-summary');
+  const gradeList = $('#grade-list');
+  const ovUser = $('#ov-user'), ovRange = $('#ov-range'), ovVal = $('#ov-val');
+  let activeToken = null;
+  let activePhase = 1;
+  let activeRawHtml = '';
+  let phase1Result = null;
+  let gradeTimeout = null;
+  let lastResult = null;
+
+  async function fetchFirst(urls) {
+    for (const u of urls) {
+      try {
+        const res = await fetch(u);
+        if (res.ok) return await res.text();
+      } catch {}
+    }
+    return null;
+  }
+
+  $('#btn-load-good').addEventListener('click', async () => {
+    const txt = await fetchFirst(['ttg-8-3-am-thanh-nho/loi-giai.html', 'tep/loi-giai.html']);
+    if (txt) { userCode.value = txt; runGrader(); }
+  });
+
+  $('#btn-load-bad').addEventListener('click', async () => {
+    const txt = await fetchFirst(['ttg-8-3-am-thanh-nho/xau.html', 'tep/xau.html']);
+    if (txt) { userCode.value = txt; runGrader(); }
+  });
+
+  function buildHarnessSrcdoc(rawHtml, token, phase, preStorage) {
+    const preScript = `<script>
+(function(){
+  var spy = window.__TTG83_SPY__ = {
+    createdCount: 0,
+    createdOnLoad: false,
+    suspendedCount: 0,
+    tones: [],
+    storageWrites: 0,
+    storageReads: 0,
+    storageMap: ${JSON.stringify(preStorage || {})},
+    errors: []
+  };
+  var mockStorage = {
+    getItem: function(k){ spy.storageReads++; return Object.prototype.hasOwnProperty.call(spy.storageMap, k) ? spy.storageMap[k] : null; },
+    setItem: function(k, v){ spy.storageWrites++; spy.storageMap[String(k)] = String(v); },
+    removeItem: function(k){ delete spy.storageMap[String(k)]; },
+    clear: function(){ spy.storageMap = {}; }
+  };
+  try { Object.defineProperty(window, 'localStorage', { value: mockStorage, configurable: true }); } catch(e){}
+
+  function makeParam(initial, onSet, onRamp) {
+    var cur = initial;
+    return {
+      get value(){ return cur; },
+      set value(v){ cur = Number(v); if (onSet) onSet(cur); },
+      setValueAtTime: function(v){ cur = Number(v); if (onSet) onSet(cur); return this; },
+      linearRampToValueAtTime: function(v){ cur = Number(v); if (onSet) onSet(cur); if (onRamp) onRamp(cur); return this; },
+      exponentialRampToValueAtTime: function(v){ cur = Number(v); if (onSet) onSet(cur); if (onRamp) onRamp(cur); return this; },
+      setTargetAtTime: function(v){ cur = Number(v); if (onSet) onSet(cur); if (onRamp) onRamp(cur); return this; },
+      setValueCurveAtTime: function(arr){
+        if (arr && arr.length) {
+          for (var i = 0; i < arr.length; i++) {
+            cur = Number(arr[i]);
+            if (onSet) onSet(cur);
+          }
+          if (onRamp) onRamp(cur);
+        }
+        return this;
+      },
+      cancelScheduledValues: function(){ return this; },
+      cancelAndHoldAtTime: function(){ return this; }
+    };
+  }
+
+  function linkOscToGain(src, dest) {
+    if (!dest) return;
+    if (src.__oscRec) {
+      if (dest.__rec) src.__oscRec.gainRec = dest.__rec;
+      if (dest.__sources) {
+        dest.__sources.push(src.__oscRec);
+        if (dest.__downGain) src.__oscRec.gainRec = dest.__downGain;
+      }
+    } else if (src.__sources) {
+      if (dest.__rec) {
+        src.__downGain = dest.__rec;
+        src.__sources.forEach(function(r){ r.gainRec = dest.__rec; });
+      } else if (dest.__sources) {
+        src.__sources.forEach(function(r){ dest.__sources.push(r); });
+      }
+    }
+  }
+
+  function makePassNode(extra) {
+    var node = Object.assign({
+      __sources: [],
+      __downGain: null,
+      connect: function(dest){ linkOscToGain(this, dest); return dest; },
+      disconnect: function(){}
+    }, extra || {});
+    return node;
+  }
+
+  function SilentAudioContext(){
+    spy.createdCount++;
+    this.state = 'running';
+    this.currentTime = 0;
+    this.sampleRate = 44100;
+    this.destination = { maxChannelCount: 2 };
+    var self = this;
+    this.resume = function(){ self.state = 'running'; return Promise.resolve(); };
+    this.suspend = function(){ self.state = 'suspended'; spy.suspendedCount++; return Promise.resolve(); };
+    this.close = function(){ self.state = 'closed'; return Promise.resolve(); };
+    this.createOscillator = function(){
+      var rec = { type: 'sine', freqs: [], startTime: null, stopTime: null, gainRec: null };
+      spy.tones.push(rec);
+      var osc = {
+        __oscRec: rec,
+        get type(){ return rec.type; },
+        set type(v){ rec.type = v; },
+        frequency: makeParam(440, function(v){ rec.freqs.push(v); }),
+        detune: makeParam(0),
+        onended: null,
+        connect: function(dest){ linkOscToGain(osc, dest); return dest; },
+        disconnect: function(){},
+        start: function(t){ rec.startTime = typeof t === 'number' ? t : self.currentTime; },
+        stop: function(t){ rec.stopTime = typeof t === 'number' ? t : self.currentTime; }
+      };
+      return osc;
+    };
+    this.createGain = function(){
+      var gRec = { peak: 0, ramps: [], minEnd: null };
+      var gainNode = {
+        __rec: gRec,
+        gain: makeParam(
+          1,
+          function(v){ if (v > gRec.peak) gRec.peak = v; },
+          function(v){ gRec.ramps.push(v); gRec.minEnd = gRec.minEnd === null ? v : Math.min(gRec.minEnd, v); }
+        ),
+        connect: function(dest){ return dest; },
+        disconnect: function(){}
+      };
+      return gainNode;
+    };
+    this.createBiquadFilter = function(){
+      return makePassNode({ type: 'lowpass', frequency: makeParam(350), Q: makeParam(1), gain: makeParam(0), detune: makeParam(0) });
+    };
+    this.createDynamicsCompressor = function(){
+      return makePassNode({ threshold: makeParam(-24), knee: makeParam(30), ratio: makeParam(12), attack: makeParam(0.003), release: makeParam(0.25) });
+    };
+    this.createStereoPanner = function(){
+      return makePassNode({ pan: makeParam(0) });
+    };
+    this.createDelay = function(){
+      return makePassNode({ delayTime: makeParam(0) });
+    };
+    this.createAnalyser = function(){
+      return makePassNode({ fftSize: 2048, frequencyBinCount: 1024, getByteFrequencyData: function(){}, getByteTimeDomainData: function(){} });
+    };
+    this.createWaveShaper = function(){
+      return makePassNode({ curve: null, oversample: 'none' });
+    };
+    this.createChannelMerger = function(){ return makePassNode(); };
+    this.createChannelSplitter = function(){ return makePassNode(); };
+    this.createBuffer = function(ch, len, sr){
+      var data = new Float32Array(len || 1);
+      return { numberOfChannels: ch || 1, length: len || 1, sampleRate: sr || 44100, getChannelData: function(){ return data; } };
+    };
+    this.createBufferSource = function(){
+      return makePassNode({ buffer: null, loop: false, playbackRate: makeParam(1), start: function(){}, stop: function(){} });
+    };
+  }
+  window.AudioContext = SilentAudioContext;
+  window.webkitAudioContext = SilentAudioContext;
+  window.addEventListener('error', function(ev){ spy.errors.push(String(ev.message || 'error')); });
+})();
+<\/script>`;
+
+    const postScript = phase === 1 ? `<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var spy = window.__TTG83_SPY__;
+    spy.createdOnLoad = spy.createdCount > 0;
+    var toggle = document.getElementById('sound-toggle');
+    var toggleRect = toggle ? toggle.getBoundingClientRect() : null;
+    var initPressed = toggle ? toggle.getAttribute('aria-pressed') : null;
+    var firstBox = document.querySelector('.task-check, input[type="checkbox"]');
+    var saveBtn = document.getElementById('save-btn');
+    var kibiStage = document.getElementById('kibi-stage');
+    var cueStrip = document.getElementById('cue-strip');
+    var cueStatus = document.getElementById('cue-status');
+    var getActiveChip = function(){
+      var el = document.querySelector('.cue-chip.is-active');
+      return el ? (el.dataset.cue || el.textContent) : '';
+    };
+    if (firstBox) {
+      firstBox.checked = !firstBox.checked;
+      firstBox.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (saveBtn) saveBtn.click();
+    var tonesUnmuted = spy.tones.slice();
+    var createdAfterClick = spy.createdCount > 0;
+
+    setTimeout(function(){
+      var flippedPressed = null;
+      var writesBefore = spy.storageWrites;
+      if (toggle) {
+        toggle.click();
+        flippedPressed = toggle.getAttribute('aria-pressed');
+      }
+      var writesAfter = spy.storageWrites - writesBefore;
+      var kibiClassBefore = kibiStage ? kibiStage.className : '';
+      var kibiStyleBefore = kibiStage ? (kibiStage.getAttribute('style') || '') : '';
+      var statusBefore = cueStatus ? cueStatus.textContent : '';
+      var modeBefore = cueStrip ? (cueStrip.dataset.mode || '') : '';
+      var chipBefore = getActiveChip();
+      var countBeforeMutedAct = spy.tones.length;
+      if (firstBox) {
+        firstBox.checked = !firstBox.checked;
+        firstBox.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      var kibiChanged = kibiStage ? (kibiStage.className !== kibiClassBefore || (kibiStage.getAttribute('style') || '') !== kibiStyleBefore) : false;
+      var stripChanged = (cueStatus && cueStatus.textContent !== statusBefore) || (cueStrip && (cueStrip.dataset.mode || '') !== modeBefore) || (getActiveChip() !== chipBefore);
+      var visualCueWhileMuted = !!(kibiChanged || stripChanged);
+      if (saveBtn) saveBtn.click();
+      var tonesWhileMuted = spy.tones.length - countBeforeMutedAct;
+      var suspBefore = spy.suspendedCount;
+      try {
+        Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+        document.dispatchEvent(new Event('visibilitychange'));
+      } catch(e){}
+      var suspendedOnHide = spy.suspendedCount > suspBefore;
+
+      var maxGain = 0, maxDur = 0, minDur = 999, hasFadeOut = false;
+      var freqSet = {}, waveSet = {};
+      tonesUnmuted.forEach(function(tn){
+        waveSet[tn.type] = true;
+        tn.freqs.forEach(function(f){ freqSet[Math.round(f)] = true; });
+        if (tn.startTime !== null && tn.stopTime !== null) {
+          var d = tn.stopTime - tn.startTime;
+          if (d > maxDur) maxDur = d;
+          if (d < minDur) minDur = d;
+        }
+        if (tn.gainRec) {
+          if (tn.gainRec.peak > maxGain) maxGain = tn.gainRec.peak;
+          if (tn.gainRec.minEnd !== null && tn.gainRec.minEnd <= 0.005) hasFadeOut = true;
+        }
+      });
+      parent.postMessage({
+        type: 'ttg83-grade',
+        phase: 1,
+        token: ${JSON.stringify(token)},
+        result: {
+          createdOnLoad: spy.createdOnLoad,
+          createdAfterClick: createdAfterClick,
+          tonesCount: tonesUnmuted.length,
+          maxGain: maxGain,
+          maxDur: maxDur,
+          minDur: minDur === 999 ? 0 : minDur,
+          hasFadeOut: hasFadeOut,
+          waves: Object.keys(waveSet),
+          distinctFreqs: Object.keys(freqSet).length,
+          visualCueWhileMuted: visualCueWhileMuted,
+          toggleHeight: toggleRect ? Math.round(toggleRect.height) : 0,
+          initPressed: initPressed,
+          flippedPressed: flippedPressed,
+          tonesWhileMuted: tonesWhileMuted,
+          storageWrites: writesAfter,
+          storageMap: spy.storageMap,
+          suspendedOnHide: suspendedOnHide,
+          errors: spy.errors
+        }
+      }, '*');
+    }, 260);
+  }, 100);
+});
+<\/script>` : `<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var spy = window.__TTG83_SPY__;
+    var toggle = document.getElementById('sound-toggle');
+    var firstBox = document.querySelector('.task-check, input[type="checkbox"]');
+    var reloadedPressed = toggle ? toggle.getAttribute('aria-pressed') : null;
+    var tonesBefore = spy.tones.length;
+    if (firstBox) {
+      firstBox.checked = !firstBox.checked;
+      firstBox.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    var tonesAfterReload = spy.tones.length - tonesBefore;
+    parent.postMessage({
+      type: 'ttg83-grade',
+      phase: 2,
+      token: ${JSON.stringify(token)},
+      result: {
+        reloadedPressed: reloadedPressed,
+        tonesAfterReload: tonesAfterReload,
+        storageReads: spy.storageReads,
+        restoredMuted: reloadedPressed === 'false' && tonesAfterReload === 0 && spy.storageReads > 0,
+        errors: spy.errors
+      }
+    }, '*');
+  }, 80);
+});
+<\/script>`;
+
+    let doc = rawHtml;
+    if (/<head[^>]*>/i.test(doc)) {
+      doc = doc.replace(/<head[^>]*>/i, (m) => m + preScript);
+    } else {
+      doc = preScript + doc;
+    }
+    if (/<\/body>/i.test(doc)) {
+      doc = doc.replace(/<\/body>/i, postScript + '</body>');
+    } else {
+      doc = doc + postScript;
+    }
+    return doc;
+  }
+
+  function renderGrade(r) {
+    lastResult = r;
+    if (!r) return;
+    if (r.timeout) {
+      gradeSummary.hidden = false;
+      gradeSummary.className = 'ket hong';
+      gradeSummary.textContent = t('Timed out after 3.5 s — check for an infinite loop in your script.', 'Hết giờ sau 3,5 giây — hãy kiểm tra xem mã có vòng lặp vô hạn không.');
+      gradeList.innerHTML = '';
+      return;
+    }
+    const softWave = r.waves.length > 0 && r.waves.every((w) => w === 'sine' || w === 'triangle');
+    const pressedOk = r.initPressed !== null && r.flippedPressed !== null && r.initPressed !== r.flippedPressed;
+    const checks = [
+      {
+        ok: !r.createdOnLoad && r.createdAfterClick,
+        name: t('1. Lazy AudioContext after user click (Step 1)', '1. Chỉ tạo AudioContext sau khi bấm (Bước 1)'),
+        detail: t(
+          `Measured: created on load = ${r.createdOnLoad}, after click = ${r.createdAfterClick}. Target: false then true. Fix in ensureAudio().`,
+          `Đo được: tạo lúc mở trang = ${r.createdOnLoad ? 'có' : 'không'}, sau khi bấm = ${r.createdAfterClick ? 'có' : 'không'}. Cần: không rồi mới có. Sửa ở ensureAudio().`
+        )
+      },
+      {
+        ok: r.maxGain >= 0.01 && r.maxGain <= 0.12,
+        name: t('2. Quiet peak volume (Step 2)', '2. Âm lượng đỉnh đủ nhỏ (Bước 2)'),
+        detail: t(
+          `Measured peak gain: ${fmt(r.maxGain, 3)}. Target: 0.01 to 0.12 (model 0.06, cap 0.08). Fix in playTone().`,
+          `Đo được đỉnh gain: ${fmt(r.maxGain, 3)}. Cần: từ 0,01 tới 0,12 (mẫu 0,06, trần 0,08). Sửa ở playTone().`
+        )
+      },
+      {
+        ok: r.maxDur >= 0.03 && r.maxDur <= 0.26,
+        name: t('3. Short cue duration (Step 2)', '3. Độ dài tiếng đủ ngắn (Bước 2)'),
+        detail: t(
+          `Measured longest note: ${Math.round(r.maxDur * 1000)} ms. Target: 30–260 ms total (note duration 30–250 ms, model 70–120 ms). Fix osc.stop() in playTone().`,
+          `Đo được nốt dài nhất: ${Math.round(r.maxDur * 1000)} ms. Cần: 30–260 ms (độ dài nốt 30–250 ms, mẫu 70–120 ms). Sửa osc.stop() trong playTone().`
+        )
+      },
+      {
+        ok: r.hasFadeOut && softWave,
+        name: t('4. Smooth fade-out & gentle wave (Step 2)', '4. Tắt dần mượt và dạng sóng êm (Bước 2)'),
+        detail: t(
+          `Measured: fade-out ramp = ${r.hasFadeOut}, wave = ${r.waves.join(', ') || 'none'}. Target: ramp to ≤ 0.005 with sine or triangle. Fix in playTone().`,
+          `Đo được: đuôi tắt dần = ${r.hasFadeOut ? 'có' : 'không'}, dạng sóng = ${r.waves.join(', ') || 'chưa có'}. Cần: giảm về ≤ 0,005 và sóng sine hoặc triangle.`
+        )
+      },
+      {
+        ok: r.toggleHeight >= 44 && pressedOk,
+        name: t('5. Accessible off switch ≥ 44 px with aria-pressed (Step 3)', '5. Nút tắt cao ≥ 44 px và đổi aria-pressed (Bước 3)'),
+        detail: t(
+          `Measured #sound-toggle: height ${r.toggleHeight} px, aria-pressed ${r.initPressed} → ${r.flippedPressed}. Target: ≥ 44 px and flips on click.`,
+          `Đo được #sound-toggle: cao ${r.toggleHeight} px, aria-pressed ${r.initPressed} → ${r.flippedPressed}. Cần: cao ≥ 44 px và đảo trạng thái khi bấm.`
+        )
+      },
+      {
+        ok: r.tonesCount > 0 && r.tonesWhileMuted === 0,
+        name: t('6. Muting silences every action (Step 3)', '6. Tắt tiếng là im hoàn toàn mọi nút (Bước 3)'),
+        detail: t(
+          `Measured tones while muted: ${r.tonesWhileMuted}. Target: 0. Check if (!soundEnabled) return inside playCue().`,
+          `Đo được số nốt phát khi đang tắt tiếng: ${r.tonesWhileMuted}. Cần: 0. Kiểm tra dòng if (!soundEnabled) return trong playCue().`
+        )
+      },
+      {
+        ok: r.distinctFreqs >= 2 && r.visualCueWhileMuted,
+        name: t('7. Distinct pitches & visual cue while muted (Step 4)', '7. Phân biệt cao độ và giữ phản hồi hình khi tắt tiếng (Bước 4)'),
+        detail: t(
+          `Measured: distinct pitches = ${r.distinctFreqs}, visual cue while muted = ${r.visualCueWhileMuted}. Target: ≥ 2 pitches and true (call showVisualCue before the mute guard).`,
+          `Đo được: số cao độ khác nhau = ${r.distinctFreqs}, phản hồi hình khi tắt tiếng = ${r.visualCueWhileMuted ? 'có' : 'không'}. Cần: ≥ 2 cao độ và có phản hồi hình (gọi showVisualCue trước nhánh tắt tiếng).`
+        )
+      },
+      {
+        ok: r.storageWrites > 0 && r.restoredMuted && r.suspendedOnHide,
+        name: t('8. Remembers mute on reload & suspends on hidden tab (Step 5)', '8. Nhớ trạng thái tắt sau khi tải lại và tạm dừng khi ẩn tab (Bước 5)'),
+        detail: t(
+          `Measured: storage writes = ${r.storageWrites}, reloaded aria-pressed = ${r.reloadedPressed} (${r.tonesAfterReload} tones), suspend on hidden = ${r.suspendedOnHide}. Target: ≥ 1 write, "false" with 0 tones, and true. Fix Step 5.`,
+          `Đo được: ghi localStorage = ${r.storageWrites}, tải lại với 'false' ra aria-pressed = ${r.reloadedPressed} (${r.tonesAfterReload} nốt), tạm dừng khi ẩn tab = ${r.suspendedOnHide ? 'có' : 'không'}. Cần: ≥ 1 lần ghi, giữ "false" không kêu và có tạm dừng.`
+        )
+      }
+    ];
+
+    const passed = checks.filter((c) => c.ok).length;
+    gradeSummary.hidden = false;
+    gradeSummary.className = passed === checks.length ? 'ket' : 'ket hong';
+    gradeSummary.textContent = t(
+      `Passed ${passed} of ${checks.length} checks.${r.errors.length ? ' Script error: ' + r.errors[0] : ''}`,
+      `Đạt ${passed} trên ${checks.length} tiêu chí.${r.errors.length ? ' Lỗi script: ' + r.errors[0] : ''}`
+    );
+    gradeList.innerHTML = checks.map((c) =>
+      `<li class="${c.ok ? '' : 'truot'}"><strong>${c.ok ? '✓' : '✗'} ${c.name}</strong><span>${c.detail}</span></li>`
+    ).join('');
+  }
+
+  function runGrader() {
+    const raw = userCode.value.trim();
+    if (!raw) {
+      gradeSummary.hidden = false;
+      gradeSummary.className = 'ket luu-y';
+      gradeSummary.textContent = t('Paste your HTML file above before running the check.', 'Hãy dán tệp HTML của bạn vào ô trên trước khi chấm.');
+      return;
+    }
+    clearTimeout(gradeTimeout);
+    activeToken = 't' + Date.now() + Math.random().toString(36).slice(2);
+    activePhase = 1;
+    activeRawHtml = raw;
+    phase1Result = null;
+    graderFrame.srcdoc = buildHarnessSrcdoc(raw, activeToken, 1, {});
+    ovUser.srcdoc = raw;
+    gradeTimeout = setTimeout(() => {
+      activeToken = null;
+      graderFrame.srcdoc = '';
+      renderGrade({ timeout: true });
+    }, 3500);
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== graderFrame.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg83-grade' || e.data.token !== activeToken) return;
+    if (e.data.phase === 1 && activePhase === 1) {
+      phase1Result = e.data.result;
+      activePhase = 2;
+      const savedKeys = Object.keys(phase1Result.storageMap || {});
+      const preStore = savedKeys.length ? phase1Result.storageMap : { 'kibi-sound-enabled': 'false' };
+      graderFrame.srcdoc = buildHarnessSrcdoc(activeRawHtml, activeToken, 2, preStore);
+      return;
+    }
+    if (e.data.phase === 2 && activePhase === 2) {
+      clearTimeout(gradeTimeout);
+      activeToken = null;
+      const p2 = e.data.result;
+      const merged = Object.assign({}, phase1Result, {
+        reloadedPressed: p2.reloadedPressed,
+        tonesAfterReload: p2.tonesAfterReload,
+        restoredMuted: p2.restoredMuted,
+        errors: (phase1Result.errors || []).concat(p2.errors || [])
+      });
+      renderGrade(merged);
+    }
+  });
+
+  $('#btn-grade').addEventListener('click', runGrader);
+  ovRange.addEventListener('input', () => {
+    ovVal.textContent = `${ovRange.value}%`;
+    ovUser.style.opacity = String(Number(ovRange.value) / 100);
+  });
+
+  khiDoiTieng(() => {
+    drawStudio();
+    syncMuteUI();
+    renderFlaws();
+    if (lastResult) renderGrade(lastResult);
+  });
+
+  drawStudio();
+  syncMuteUI();
+  renderFlaws();
+})();
+</script>
+</body></html>

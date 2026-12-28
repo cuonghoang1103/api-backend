@@ -1,0 +1,382 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.5</span>
+<h2>Rendering layers for the web</h2>
+<p class="lead">By the end of this lesson, you will assemble three transparent WebP layers rendered in Blender into a crisp, lightweight hero showcase. It swaps to glowing night windows without extra downloads and shifts gently for depth on hover, right before we explore real-time 3D in Lesson 9.6.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading further, open the <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/mau.html" target="_blank" rel="noopener">finished model</a> in your browser. Hover over the wooden house, narrow the window to phone width and try dark mode if you can. Write down your guesses for these three questions on paper so we can check them at the end.</p>
+<ol>
+  <li>About how wide is the house frame at its desktop maximum, and what width-to-height ratio does it hold?</li>
+  <li>Look where the left roof corner meets the green tree crown: is the house layer in front of the trees layer, or are the trees in front of the house?</li>
+  <li>Roughly how many kilobytes do the three light WebP layers weigh together, and how many pixels does each layer shift on hover?</li>
+</ol>
+<p>Skip DevTools for now. You will check every guess against real measured numbers in Compare with the model.</p>
+
+<h3>Break the model into layers and grab the starter</h3>
+<p>Starting from the house you built in Lesson 9.4, we turn on a transparent background in Blender (Film Transparent) and render each group of objects from the exact same camera. Because every render shares one frame, stacking them in CSS locks them together pixel for pixel.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Stage frame</span><span class="lz-t">Rounded ratio box</span><span class="lz-d">Reserves space before images arrive and clips anything spilling past the corners.</span></div>
+  <div class="lz-layer"><span class="lz-k">Ground layer</span><span class="lz-t">Grass disc and shadows</span><span class="lz-d">Holds cast sunlight shadows plus dark unlit patches right under the walls and tree trunks.</span></div>
+  <div class="lz-layer"><span class="lz-k">Trees layer</span><span class="lz-t">Two trees and front bush</span><span class="lz-d">Exported on transparency so the foliage can drift independently from ground and house.</span></div>
+  <div class="lz-layer"><span class="lz-k">House layer</span><span class="lz-t">Walls, roof and windows</span><span class="lz-d">Isolated on transparency, paired with an evening render whose windows glow warm yellow.</span></div>
+</div>
+<p>Now open the <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it in its own folder. Then download <a href="/tai-lieu/ttg/nha/nha.zip">the house images</a> and unzip them so the <code>nha</code> folder sits next to that folder. It already holds the studio copy, buttons, light and dark colour tokens, responsive grid and the three unstyled layer tags. You will write your own rules right below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Lock the frame ratio and display size</h3>
+<p>Open the starter file and you will see three huge images stacked in a tall column pushing the page down. After this step, the stage collapses into a neat rounded frame locked to Blender's aspect ratio while keeping high-DPI art crisp.</p>
+<p>Think of printing a sharp photo onto a postcard half as wide as the source file. Keeping the display width at or below half the raw pixel width gives high-density screens two real pixels per CSS pixel. Each exported layer is 1200 by 900 pixels, so your cap should keep density above two times.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-1.webp" width="1120" height="620" loading="lazy" alt="A rounded sage stage showing only the grass disc layer with a dark rectangular footprint in the centre"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.scene</code>, set <code>max-width</code> to keep density above two times and <code>aspect-ratio</code> to match the 1200 by 900 renders. Add <code>overflow</code> to clip anything past the rounded edge, then pick an <code>object-fit</code> value on <code>.layer img</code> that keeps the entire image visible inside the box.</p>
+<pre><code class="language-css">.scene {
+  max-width: ___;
+  width: 100%;
+  aspect-ratio: ___;
+  border-radius: 20px;
+  overflow: ___;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the tall column disappears into one rounded box showing only the first grass disc and the dark rectangular patch where the house walls sit.</p>
+<details><summary>Hint 1: a question back</summary><p>With 1200-pixel-wide renders, what width cap keeps pixel density above two times? And what simple ratio does 1200 to 900 reduce to?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about how many source pixels a high-density screen needs per CSS pixel to pick a sensible width cap, simplify the frame ratio to match the render, clip overflow at the edges and fit the whole artwork without cropping.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four values are <code>max-width: 580px</code>, <code>aspect-ratio: 4 / 3</code>, <code>overflow: hidden</code> and <code>object-fit: contain</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code class="language-css">.scene {
+  max-width: 580px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}</code></pre>
+<p>Capping width at 580 keeps 1200-pixel artwork above 2x sharpness, while <code>aspect-ratio</code> reserves layout space before images load.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>aspect-ratio</code> to <code>1 / 1</code> and <code>object-fit</code> to <code>cover</code>. Both sides of the grass disc immediately get sliced off inside a square box. Switch them back once you see it.</p>
+
+<h3>Step 2: Stack the three transparent layers pixel-for-pixel</h3>
+<p>Right now the trees and house still sit below the ground layer and get clipped by <code>overflow: hidden</code>. After this step, all three transparent sheets lock onto the exact same rectangle and rebuild the complete house.</p>
+<p>This works like stacking acetate sheets in hand-drawn animation (called cel layering): every sheet shares the same size and pins to all four corners, while sheet order decides what overlaps what. For a quick refresher on positioning and stacking, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking" target="_blank" rel="noopener">Web Foundations 12.1</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-2.webp" width="1120" height="620" loading="lazy" alt="All three transparent layers aligned into the complete daytime wooden house diorama"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Set <code>position</code> on <code>.scene</code> as the anchor, then set <code>position</code> and the four-edge shorthand <code>inset</code> on <code>.layer</code> so every sheet fills the frame cleanly. Check the left roof corner against the left tree in the model and fill in the two missing <code>z-index</code> numbers.</p>
+<pre><code class="language-css">.scene {
+  position: ___;
+}
+
+.layer {
+  position: ___;
+  inset: ___;
+  pointer-events: none;
+}
+
+.layer-ground {
+  z-index: 1;
+}
+
+.layer-trees {
+  z-index: ___;
+}
+
+.layer-house {
+  z-index: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> the house and trees appear together covering the dark ground footprint completely, and the left roof eave meets the tree just like the model.</p>
+<details><summary>Hint 1: a question back</summary><p>From the camera angle in the model, is the left roof corner or the left tree closer to your eye? Does the closer layer need a higher or lower stacking number?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Turn the stage into the coordinate anchor so every child layer covers all four sides together, then order trees and house by which silhouette sits closer to the camera in the model.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>position: relative</code>, <code>position: absolute</code>, <code>inset: 0</code>, then <code>z-index: 2</code> for <code>.layer-trees</code> and <code>z-index: 3</code> for <code>.layer-house</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code class="language-css">.scene {
+  position: relative;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layer-ground {
+  z-index: 1;
+}
+
+.layer-trees {
+  z-index: 2;
+}
+
+.layer-house {
+  z-index: 3;
+}</code></pre>
+<p>Because the front roof corner sits closer to the Blender camera than the left tree, giving the house <code>z-index: 3</code> keeps the overlap accurate.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> raise <code>z-index</code> on <code>.layer-ground</code> to <code>4</code> and reload. The solid grass disc immediately buries the lower walls and tree trunks, leaving only the roof and treetops poking up behind it. Change it back to <code>1</code> afterward.</p>
+
+<h3>Step 3: Swap light and dark renders without extra downloads</h3>
+<p>Switch your device to dark mode right now and the page turns dark while the house stays brightly lit in daylight. After this step, all three layers switch automatically to glowing evening renders without downloading unused files, paired with a compact evening preview card below.</p>
+<p>The <code>&lt;picture&gt;</code> element acts like a seasonal wardrobe: in warm weather you pull out one light shirt instead of packing winter coats and hiding them in a corner. Using <code>&lt;picture&gt;</code> with media-matched <code>&lt;source&gt;</code> tags lets the browser download only the active theme. Since the static thumbnail below never moves, one flattened <code>canh-toi.webp</code> keeps it extra light.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-3.webp" width="1120" height="640" loading="lazy" alt="Daytime layered house above a compact dark preview strip showing warm glowing evening windows"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Inside <code>&lt;div class="scene-wrap"&gt;</code> in your HTML, add a <code>&lt;source&gt;</code> at the top of each <code>&lt;picture&gt;</code> with <code>srcset</code> pointing to its dark layer file and <code>media</code> checking for dark mode. Directly below <code>.scene</code>, add the <code>&lt;figure class="night-peek"&gt;</code> block (its CSS is already in the starter file).</p>
+<pre><code class="language-html">&lt;div class="scene" tabindex="0" aria-label="Mô hình nhà gỗ ba lớp trên nền cỏ"&gt;
+  &lt;picture class="layer layer-ground"&gt;
+    &lt;source srcset="___" media="___"&gt;
+    &lt;img src="../nha/lop-nen-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-trees"&gt;
+    &lt;source srcset="___" media="___"&gt;
+    &lt;img src="../nha/lop-cay-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-house"&gt;
+    &lt;source srcset="___" media="___"&gt;
+    &lt;img src="../nha/lop-nha-sang.webp" width="1200" height="900" alt="Căn nhà gỗ mái ngói đỏ có cửa xanh và hai ô cửa sổ vàng" decoding="async"&gt;
+  &lt;/picture&gt;
+&lt;/div&gt;
+
+&lt;figure class="night-peek"&gt;
+  &lt;img src="../nha/canh-toi.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Ngôi nhà gỗ vào buổi tối với ánh đèn vàng ấm qua hai ô cửa sổ"&gt;
+  &lt;figcaption&gt;
+    &lt;strong&gt;Ánh sáng buổi tối&lt;/strong&gt;
+    &lt;span&gt;Đèn vàng trong nhà hắt ấm xuống bậu cửa và khoảng sân cỏ trước hiên.&lt;/span&gt;
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+<p><strong>You got it when:</strong> the dark evening preview card appears beneath the stage, and emulating dark mode in DevTools switches all three main layers to the glowing night renders.</p>
+<details><summary>Hint 1: a question back</summary><p>All three daytime files share the same suffix before the extension; what suffix marks their dark versions in the same folder? And which media query in the starter CSS checks for dark mode?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep each folder and layer prefix from the image right below, changing only the daytime suffix to the nighttime one. For <code>media</code>, wrap the dark colour-scheme feature in parentheses.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The paths are <code>srcset="../nha/lop-nen-toi.webp"</code>, <code>srcset="../nha/lop-cay-toi.webp"</code> and <code>srcset="../nha/lop-nha-toi.webp"</code>, all with <code>media="(prefers-color-scheme: dark)"</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code class="language-html">&lt;div class="scene" tabindex="0" aria-label="Mô hình nhà gỗ ba lớp trên nền cỏ"&gt;
+  &lt;picture class="layer layer-ground"&gt;
+    &lt;source srcset="../nha/lop-nen-toi.webp" media="(prefers-color-scheme: dark)"&gt;
+    &lt;img src="../nha/lop-nen-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-trees"&gt;
+    &lt;source srcset="../nha/lop-cay-toi.webp" media="(prefers-color-scheme: dark)"&gt;
+    &lt;img src="../nha/lop-cay-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-house"&gt;
+    &lt;source srcset="../nha/lop-nha-toi.webp" media="(prefers-color-scheme: dark)"&gt;
+    &lt;img src="../nha/lop-nha-sang.webp" width="1200" height="900" alt="Căn nhà gỗ mái ngói đỏ có cửa xanh và hai ô cửa sổ vàng" decoding="async"&gt;
+  &lt;/picture&gt;
+&lt;/div&gt;
+
+&lt;figure class="night-peek"&gt;
+  &lt;img src="../nha/canh-toi.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Ngôi nhà gỗ vào buổi tối với ánh đèn vàng ấm qua hai ô cửa sổ"&gt;
+  &lt;figcaption&gt;
+    &lt;strong&gt;Ánh sáng buổi tối&lt;/strong&gt;
+    &lt;span&gt;Đèn vàng trong nhà hắt ấm xuống bậu cửa và khoảng sân cỏ trước hiên.&lt;/span&gt;
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+<p>The browser checks <code>media</code> before making a request, so unused theme layers are never downloaded.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> switch the <code>.night-peek</code> image to <code>../nha/canh-sang.webp</code> and apply <code>filter: brightness(0.42)</code> in DevTools. The walls turn muddy grey and the windows go dark. Undo both changes afterward.</p>
+
+<h3>Step 4: Shift each layer gently and respect reduced motion</h3>
+<p>The diorama is crisp and theme-aware, yet hovering still feels flat. After this step, hovering or tabbing onto the stage separates the layers gently for depth while staying completely still whenever reduced motion is enabled.</p>
+<p>Think of tilting your head slightly in front of an architectural scale model: the base drifts slightly back while the house and trees glide slightly forward (the parallax rule from Lesson 9.2). Because <code>lop-nen</code> has pitch-black unlit footprints baked under the house walls and tree trunks where light could not reach, every layer can only move a few pixels; push further and that black cutout immediately peeks out.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-4.webp" width="1120" height="640" loading="lazy" alt="Hovered stage with a terracotta border highlight and subtle multi-layer depth separation"></p>
+<p><strong>Try it first</strong> for about 7 minutes. The smooth <code>transition</code> lines are ready for you (review transition syntax in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">Web Foundations 12.2</a>). Fill in small horizontal and vertical shifts inside <code>transform: translate(...)</code> for each layer on <code>:hover</code> and <code>:focus-visible</code>, then complete the reduced-motion <code>@media</code> block and reset <code>transform</code> inside it.</p>
+<pre><code class="language-css">.scene {
+  transition: border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.scene:hover,
+.scene:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--hover-shadow);
+  outline: none;
+}
+
+.scene:focus-visible {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent);
+}
+
+.layer {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene:hover .layer-ground,
+.scene:focus-visible .layer-ground {
+  transform: translate(___);
+}
+
+.scene:hover .layer-trees,
+.scene:focus-visible .layer-trees {
+  transform: translate(___);
+}
+
+.scene:hover .layer-house,
+.scene:focus-visible .layer-house {
+  transform: translate(___);
+}
+
+@media (___) {
+  .scene,
+  .layer {
+    transition: none;
+  }
+
+  .scene:hover .layer,
+  .scene:focus-visible .layer {
+    transform: ___;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> hovering or tabbing onto the stage highlights its terracotta border and separates the layers smoothly with no black strip under the walls, while reduced motion keeps every layer still.</p>
+<details><summary>Hint 1: a question back</summary><p>If the house slides too far from the ground layer, what shows up under the walls? And which value removes a transform completely when reduced motion is active?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep each shift to just a few pixels: nudge the ground slightly down-left, nudge the house up-right and move the trees a touch further than the house. Close with the system reduced-motion media feature and cancel the layer transforms.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>translate(-2px, 1px)</code> for ground, <code>translate(4px, -3px)</code> for trees, <code>translate(2px, -2px)</code> for house, plus <code>@media (prefers-reduced-motion: reduce)</code> and <code>transform: none</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code class="language-css">.scene {
+  transition: border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.scene:hover,
+.scene:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--hover-shadow);
+  outline: none;
+}
+
+.scene:focus-visible {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent);
+}
+
+.layer {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene:hover .layer-ground,
+.scene:focus-visible .layer-ground {
+  transform: translate(-2px, 1px);
+}
+
+.scene:hover .layer-trees,
+.scene:focus-visible .layer-trees {
+  transform: translate(4px, -3px);
+}
+
+.scene:hover .layer-house,
+.scene:focus-visible .layer-house {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .layer {
+    transition: none;
+  }
+
+  .scene:hover .layer,
+  .scene:focus-visible .layer {
+    transform: none;
+  }
+}</code></pre>
+<p>The house stays within roughly five pixels of the ground so the baked cutout remains covered, and reduced motion honours Lesson 4.7.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> increase <code>.layer-house</code> to <code>translate(26px, -24px)</code> and hover the stage. The walls slide off their base and expose the solid black footprint baked into <code>lop-nen</code>. Restore the small shift once you see it.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: shifting layers too far over baked contact shadows.</strong> Dark strips or black holes appear beneath walls on hover because the ground pass was rendered while objects blocked light. Fix it by keeping house-to-ground travel under ten pixels.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: hiding light and dark images with CSS <code>display: none</code>.</strong> The screen looks fine, yet DevTools Network shows the browser still downloads all six files (84.7 KB). Fix it by switching sources inside <code>&lt;picture&gt;</code>.</p></div>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Open the Lesson 9.5 interactive lab</span><span class="lc-sub">Pull the sliders, hunt 7 bugs and auto-grade your code</span></span>
+  <span class="lc-cta">Open lab</span>
+</a>
+<p>Check your three guesses from the start of the lesson. The stage caps at 580 pixels wide with a 4 by 3 ratio. The house sits in front of the trees (<code>z-index: 3</code> over <code>2</code>) so the left roof corner overlaps the rear tree naturally. All three light WebP layers total 46.5 KB (1.76 times the 26.4 KB flat image), and hover shifts stay between 2 and 4 pixels per layer.</p>
+<table>
+  <thead><tr><th>Part</th><th>Value</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td><code>.scene</code> frame</td><td><code>max-width: 580px</code>, <code>4 / 3</code></td><td>Holds 2.07x density on high-DPI screens with zero cropping</td></tr>
+    <tr><td>Layer order</td><td>ground 1, trees 2, house 3</td><td>Keeps the left roof corner in front of the tree like Blender</td></tr>
+    <tr><td>WebP budget</td><td>46.5 KB light · 38.2 KB dark</td><td>Over four times lighter than the 190.9 KB 3D model file</td></tr>
+    <tr><td><code>&lt;picture&gt;</code> swap</td><td>Saves 38.2 to 46.5 KB</td><td>Downloads only the active light or dark theme layers</td></tr>
+    <tr><td>Hover shift</td><td>2 to 4 px per layer</td><td>Adds depth while keeping the dark ground cutout hidden</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Layer WebP dimensions: 1200 by 900 pixels, with alpha transparency.
+Pixel density at 580 px max stage width: 2.07x (above 2x for sharp high-density screens).
+Three light layers: ground 16.7 KB, trees 10.3 KB, house 19.4 KB, total 46.5 KB.
+Three dark layers: ground 13.5 KB, trees 9.1 KB, house 15.6 KB, total 38.2 KB.
+Single flattened scene: light 26.4 KB, dark 21.0 KB (three light layers cost 1.76x as much).
+Loading both themes at once costs 84.7 KB; using picture saves 38.2 KB in light mode and 46.5 KB in dark mode.
+Original 3D model (nha.glb): 190.9 KB, which is 4.10x heavier than all three light layers combined.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/xau.html" target="_blank" rel="noopener">the ugly version</a> (or play in the interactive lab) and try to spot all seven real mistakes within five minutes before opening the answers.</p>
+<details><summary>Answers: all 7 mistakes</summary>
+<ol>
+  <li>Forcing <code>.scene</code> to 16 by 9 with <code>object-fit: cover</code> slices off the chimney top and lower grass rim.</li>
+  <li>Setting <code>z-index: 4</code> on trees pushes the left green crown in front of the terracotta roof corner.</li>
+  <li>Translating the house 26 and -24 pixels at rest exposes the black footprint baked into the ground pass.</li>
+  <li>Dimming the daytime image with <code>filter: brightness(0.42)</code> makes walls muddy and leaves windows dark.</li>
+  <li>The description ink is pale grey on cream, failing readable contrast.</li>
+  <li>The primary button has cramped padding under 32 pixels tall and mismatched sharp corners.</li>
+  <li>Boxing the warranty note with a thick border and dark shadow steals focus from the primary button.</li>
+</ol>
+</details>
+
+<h3>Grade your code and overlay it</h3>
+<p>Open the Auto-Grader in the <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop.html?lang=en" target="_blank" rel="noopener">Lesson 9.5 interactive lab</a>, paste your file to check all seven real measurements and slide the overlay opacity over the model. Once every check passes, compare your code with the <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/loi-giai.html" target="_blank" rel="noopener">model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (30 to 45 minutes, by hand without AI)</strong></p>
+  <p>Keep the hooks the grader inspects (<code>.scene</code> with <code>tabindex="0"</code>, three <code>&lt;picture&gt;</code> layers <code>.layer-ground</code>, <code>.layer-trees</code> and <code>.layer-house</code> with dark <code>&lt;source&gt;</code> tags, <code>width</code> and <code>height</code> on images, and <code>@media (prefers-reduced-motion: reduce)</code>) and change at least three decisions to make it yours:</p>
+  <ul>
+    <li><strong>Stage size and corners:</strong> the grader accepts widths between 320 and 640 pixels at 4 by 3; for example, tighten <code>max-width</code> to <code>500px</code> and set <code>border-radius</code> to <code>12px</code>.</li>
+    <li><strong>Parallax direction:</strong> keep every layer shift at or below 10 pixels and house-to-ground travel at or below 12 pixels; for example, drift left with ground <code>translate(2px, 1px)</code>, house <code>translate(-2px, -2px)</code> and trees <code>translate(-4px, -3px)</code>.</li>
+    <li><strong>Palette, copy and pacing:</strong> rewrite the studio text, pick an AA-compliant colour scheme and tune <code>transition</code> duration to <code>420ms</code>.</li>
+  </ul>
+  <p><strong>Done when:</strong> your page passes 7/7 checks in the grader, looks clean at 390 and 1280 pixels wide, swaps themes cleanly and hides the dark ground cutout on hover.</p>
+</div>
+<p>When finished, write a three-line <strong>design journal</strong> entry:</p>
+<ol>
+  <li>Which decisions did you change?</li>
+  <li>Why did those choices fit your page?</li>
+  <li>Which option did you test and discard?</li>
+</ol>
+<p>Example entry: 1. I narrowed the stage to 500 pixels, reversed the hover drift left and darkened the button to deep pine. 2. To my eye, a tighter stage balances the text better and a left drift feels like stepping toward the porch. 3. I tried a 14-pixel house shift, then dropped it immediately when the black cutout showed under the wall.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why export three transparent WebP layers and stack them in CSS instead of loading a 3D model in Three.js or using one flat image?"</p>
+<p><strong>30-second answer:</strong> "One flat render is tiny at 26 KB but feels static, while real-time 3D costs 191 KB for the model alone plus a WebGL engine and battery on slower phones. Layering three transparent WebP passes in CSS weighs 46.5 KB for light mode, skips dark theme bytes through picture and shifts each layer only a few pixels so the baked ground cutout stays hidden. In my experience, when users do not need 360-degree orbiting, layered renders strike the best balance of feel and speed."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">transparent render</span><span class="v">a 3D pass saved without a backdrop so separate layers can stack on the web.</span></div>
+  <div class="kv"><span class="k">alpha channel</span><span class="v">per-pixel opacity data stored inside WebP or PNG files.</span></div>
+  <div class="kv"><span class="k">pixel density (2x)</span><span class="v">ratio of raw image pixels to CSS display width for sharp high-DPI rendering.</span></div>
+  <div class="kv"><span class="k">picture element</span><span class="v">HTML wrapper that picks one image source by media query without downloading unused themes.</span></div>
+  <div class="kv"><span class="k">baked shadow</span><span class="v">contact shadows and dark unlit footprints permanently rendered onto a ground pass.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Export transparent WebP passes from one locked Blender camera at 1200 × 900, and cap the CSS stage near half that width to preserve 2x sharpness.</li>
+  <li>Stack layers with <code>position: relative</code>, <code>position: absolute; inset: 0</code> and <code>z-index</code> ordered by camera distance.</li>
+  <li>Use <code>&lt;picture&gt;</code> for theme switching without wasted bytes, keep hover shifts to a few pixels so the ground cutout stays covered and disable motion under <code>prefers-reduced-motion: reduce</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: The Picture element</span><span class="lc-sub">developer.mozilla.org · Theme-aware image switching without wasted downloads</span></span>
+</a>
+<a class="link-card" href="https://web.dev/articles/serve-images-webp" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">web.dev: Use WebP images</span><span class="lc-sub">web.dev · Compressing transparent renders cleanly for the web</span></span>
+</a>

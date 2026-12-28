@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="960x660">
+<title>Sổ học Mộc — Bước 5</title>
+<style>
+  /* Base light and dark tokens for ordinary days */
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --muted: #525d57;
+    --accent: #0f6e56;
+    --accent-soft: #e3f2ec;
+    --on-accent: #ffffff;
+    --season-border: #dfddd4;
+    /* Kibi palette from Lesson 6.4 */
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #13191b;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a1aea8;
+      --accent: #6fd0ae;
+      --accent-soft: #17382f;
+      --on-accent: #121617;
+      --season-border: #2d383b;
+      --shell-lit: #529482;
+      --shell-shade: #346457;
+      --metal-lit: #768a83;
+      --metal-shade: #51625c;
+      --visor: #0e1614;
+      --visor-hi: #233832;
+      --eye: #86f7d1;
+      --mouth: #62dbb4;
+      --catchlight: #ffffff;
+      --signal-lit: #f4ad52;
+      --signal-shade: #c97f26;
+      --panel: #1a2c27;
+      --ground-shadow: rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    padding: 20px 16px 32px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  /* Top bar with brand and holiday controls */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 680;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .date-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  input[type="date"],
+  .pill-btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 560;
+    min-height: 44px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .pill-btn {
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .pill-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .pill-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .pill-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Main greeting card */
+  .hero-card {
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition: border-color 200ms ease;
+  }
+
+  .season-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .season-corner {
+    position: absolute;
+    pointer-events: none;
+    width: 220px;
+    height: 140px;
+  }
+
+  .motif-tet,
+  .motif-midautumn,
+  .motif-xmas,
+  .prop-tet,
+  .prop-midautumn,
+  .prop-xmas {
+    display: none;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 224px;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .season-note {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 30px;
+    margin: 0 0 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .season-note[hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3.6vw, 31px);
+    line-height: 1.22;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .lead-copy {
+    margin: 0 0 20px;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+  }
+
+  .cta-btn {
+    font: inherit;
+    font-weight: 620;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+    cursor: pointer;
+    transition: opacity 150ms ease, background-color 200ms ease;
+  }
+
+  .cta-btn:hover {
+    opacity: 0.92;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+    font-weight: 560;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .kibi-stage {
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: var(--stage);
+    border-radius: 12px;
+    transition: background-color 200ms ease;
+  }
+
+  .robot {
+    display: block;
+    width: 100%;
+    max-width: 196px;
+    height: auto;
+  }
+
+  /* Kibi SVG role classes */
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  /* Study plan list below hero */
+  .task-list {
+    padding: 18px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .task-list h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 650;
+  }
+
+  .tasks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tasks li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tasks li:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+
+  .task-status {
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .task-status.is-now {
+    color: var(--accent);
+    font-weight: 620;
+  }
+
+  @media (max-width: 720px) {
+    .hero-card {
+      padding: 20px;
+    }
+
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .kibi-stage {
+      order: -1;
+    }
+
+    .robot {
+      max-width: 168px;
+    }
+
+    .tasks li {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Step 1: Isolate the decoration layer from layout and pointer events */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .season-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Step 2: Thin seasonal tokens that keep AA contrast in light and dark themes */
+  .shell[data-season="tet"] {
+    --accent: #b33124;
+    --accent-soft: #fdebe7;
+    --season-border: #e6b8ad;
+  }
+
+  .shell[data-season="midautumn"] {
+    --accent: #8f4e08;
+    --accent-soft: #fbf0dc;
+    --season-border: #e3c28d;
+  }
+
+  .shell[data-season="xmas"] {
+    --accent: #1b6946;
+    --accent-soft: #e4f3ec;
+    --season-border: #b3d6c5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .shell[data-season="midautumn"] {
+      --accent: #f0b95b;
+      --accent-soft: #362916;
+      --season-border: #695027;
+    }
+
+    .shell[data-season="xmas"] {
+      --accent: #73d1a4;
+      --accent-soft: #173327;
+      --season-border: #2c5e47;
+    }
+
+    .shell[data-season="tet"] {
+      --accent: #f29485;
+      --accent-soft: #3a1f1c;
+      --season-border: #6b3831;
+    }
+  }
+
+  .shell[data-season]:not([data-season="none"]) .hero-card {
+    border-color: var(--season-border);
+  }
+
+  /* Step 3: Anchor corner art above the stage and reveal only the active holiday details */
+  .season-corner {
+    top: 0;
+    right: 0;
+    z-index: 2;
+    opacity: 0.92;
+  }
+
+  .shell[data-season="tet"] .motif-tet,
+  .shell[data-season="tet"] .prop-tet,
+  .shell[data-season="midautumn"] .motif-midautumn,
+  .shell[data-season="midautumn"] .prop-midautumn,
+  .shell[data-season="xmas"] .motif-xmas,
+  .shell[data-season="xmas"] .prop-xmas {
+    display: block;
+  }
+
+  .shell[data-season]:not([data-season="none"]) .kibi-stage {
+    background: var(--accent-soft);
+  }
+</style>
+</head>
+<body>
+  <main class="shell" id="app" data-season="midautumn">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M5.5 8.2L7.3 10L10.8 6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Sổ học Mộc</span>
+      </div>
+
+      <div class="controls" role="group" aria-label="Tuỳ chọn ngày và lớp trang trí">
+        <label class="date-field" for="sim-date">
+          <span>Ngày</span>
+          <input id="sim-date" type="date" value="2026-02-17">
+        </label>
+        <button type="button" class="pill-btn" data-date="2026-02-17" aria-pressed="false">Tết</button>
+        <button type="button" class="pill-btn" data-date="2026-09-25" aria-pressed="false">Trung thu</button>
+        <button type="button" class="pill-btn" data-date="2026-12-24" aria-pressed="false">Giáng sinh</button>
+        <button type="button" class="pill-btn" data-date="2026-05-15" aria-pressed="false">Thường</button>
+        <button type="button" class="pill-btn" id="decor-toggle" aria-pressed="true">Trang trí: Bật</button>
+        <button type="button" class="pill-btn" id="replay-btn" disabled>Chạy lại</button>
+      </div>
+    </header>
+
+    <section class="hero-card" aria-labelledby="greeting-title">
+      <div class="season-layer" id="season-layer" aria-hidden="true">
+        <canvas id="season-canvas" class="season-canvas" width="600" height="160"></canvas>
+      </div>
+
+      <svg class="season-corner" aria-hidden="true" viewBox="0 0 220 140" fill="none">
+        <g class="motif-tet">
+          <path d="M222 10 C190 18, 162 32, 134 54 M174 28 C164 18, 154 12, 144 8 M156 40 C152 50, 144 58, 134 64" stroke="#7c4f33" stroke-width="2.8" stroke-linecap="round"/>
+          <g transform="translate(198 18)">
+            <circle cx="0" cy="-5" r="3.8" fill="#ebba42"/><circle cx="4.8" cy="-1.5" r="3.8" fill="#ebba42"/><circle cx="3" cy="4" r="3.8" fill="#ebba42"/><circle cx="-3" cy="4" r="3.8" fill="#ebba42"/><circle cx="-4.8" cy="-1.5" r="3.8" fill="#ebba42"/><circle cx="0" cy="0" r="2.1" fill="#b33124"/>
+          </g>
+          <g transform="translate(166 30)">
+            <circle cx="0" cy="-5.8" r="4.3" fill="#e6a825"/><circle cx="5.5" cy="-1.8" r="4.3" fill="#e6a825"/><circle cx="3.4" cy="4.6" r="4.3" fill="#e6a825"/><circle cx="-3.4" cy="4.6" r="4.3" fill="#e6a825"/><circle cx="-5.5" cy="-1.8" r="4.3" fill="#e6a825"/><circle cx="0" cy="0" r="2.4" fill="#b33124"/>
+          </g>
+          <g transform="translate(140 50)">
+            <circle cx="0" cy="-4.4" r="3.3" fill="#e6a825"/><circle cx="4.2" cy="-1.4" r="3.3" fill="#e6a825"/><circle cx="2.6" cy="3.5" r="3.3" fill="#e6a825"/><circle cx="-2.6" cy="3.5" r="3.3" fill="#e6a825"/><circle cx="-4.2" cy="-1.4" r="3.3" fill="#e6a825"/><circle cx="0" cy="0" r="1.9" fill="#b33124"/>
+          </g>
+          <circle cx="146" cy="10" r="3" fill="#d96b59"/>
+          <circle cx="136" cy="64" r="2.6" fill="#e6a825"/>
+        </g>
+
+        <g class="motif-midautumn">
+          <path d="M114 26 H162 C169 26 172 19 165 16 C161 9 149 8 142 15 C135 12 125 15 123 21 H114 Z" fill="#e3c28d" opacity="0.52"/>
+          <line x1="196" y1="0" x2="196" y2="20" stroke="#8f4e08" stroke-width="1.5"/>
+          <rect x="186" y="20" width="20" height="26" rx="10" fill="#d9822b"/>
+          <rect x="190" y="17" width="12" height="4" rx="1.5" fill="#7c4208"/>
+          <rect x="190" y="45" width="12" height="4" rx="1.5" fill="#7c4208"/>
+          <line x1="196" y1="49" x2="196" y2="58" stroke="#b33124" stroke-width="1.8"/>
+          <line x1="166" y1="0" x2="166" y2="32" stroke="#8f4e08" stroke-width="1.4"/>
+          <rect x="158" y="32" width="16" height="20" rx="8" fill="#e8a638"/>
+          <rect x="161" y="30" width="10" height="3" rx="1" fill="#7c4208"/>
+          <rect x="161" y="51" width="10" height="3" rx="1" fill="#7c4208"/>
+          <line x1="166" y1="54" x2="166" y2="62" stroke="#b33124" stroke-width="1.6"/>
+        </g>
+
+        <g class="motif-xmas">
+          <path d="M222 8 C192 18, 166 30, 138 46" stroke="#2c5e47" stroke-width="3" stroke-linecap="round"/>
+          <path d="M204 14 L196 3 M204 14 L214 23 M186 22 L178 10 M186 22 L196 33 M168 30 L160 18 M168 30 L178 42 M152 39 L144 27 M152 39 L161 50" stroke="#1b6946" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="186" cy="20" r="4" fill="#b8332a"/>
+          <circle cx="194" cy="26" r="3.6" fill="#b8332a"/>
+          <circle cx="164" cy="34" r="3.4" fill="#b8332a"/>
+        </g>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p id="season-note" class="season-note" hidden></p>
+          <h1 id="greeting-title">Chào buổi tối, Minh Anh</h1>
+          <p class="lead-copy">Tuần này bạn đã xong 4 trên 6 bài thực hành (67 %). Còn hai bài nhỏ về trạng thái nút và bảng màu tối.</p>
+          <div class="actions">
+            <button type="button" class="cta-btn" id="continue-btn">Tiếp tục bài đang học</button>
+            <a class="text-link" href="#plan">Xem lịch tuần này</a>
+          </div>
+        </div>
+
+        <div class="kibi-stage">
+          <svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc">
+            <title id="robot-title">Kibi — robot đồng hành</title>
+            <desc id="robot-desc">Robot Kibi màu xanh ngọc đứng chào với tay phải đưa nhẹ ra, kèm phụ kiện nhỏ khi tới ngày lễ.</desc>
+
+            <defs>
+              <clipPath id="clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="clip-arm-left"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="clip-arm-right"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+
+            <g class="prop-midautumn" aria-hidden="true">
+              <circle cx="84" cy="76" r="38" fill="#f2cf78" opacity="0.45"/>
+              <circle cx="84" cy="76" r="29" fill="#f7e3a8" opacity="0.55"/>
+            </g>
+
+            <ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+
+            <g id="legs">
+              <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            </g>
+
+            <g id="arms">
+              <g id="arm-left" transform="rotate(10 108 198)">
+                <circle cx="108" cy="198" r="9" class="metal-lit"/>
+                <g clip-path="url(#clip-arm-left)">
+                  <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="96" cy="242" r="8" class="metal-lit"/>
+              </g>
+              <g id="arm-right" transform="rotate(-38 212 198)">
+                <circle cx="212" cy="198" r="9" class="metal-shade"/>
+                <g clip-path="url(#clip-arm-right)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="metal-shade"/>
+              </g>
+            </g>
+
+            <g id="torso" clip-path="url(#clip-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+            </g>
+
+            <g id="chest-panel">
+              <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+              <circle cx="144" cy="213" r="7" class="eye"/>
+              <circle cx="142" cy="211" r="2" class="catchlight"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+            </g>
+
+            <rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+
+            <g id="ears">
+              <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+              <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+            </g>
+
+            <g id="antenna">
+              <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+              <g clip-path="url(#clip-bulb)">
+                <circle cx="160" cy="32" r="9" class="signal-shade"/>
+                <circle cx="157" cy="29" r="9" class="signal-lit"/>
+              </g>
+              <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+            </g>
+
+            <g id="head" clip-path="url(#clip-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+            </g>
+
+            <g id="face">
+              <rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+              <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+              <g id="mouth">
+                <circle cx="160" cy="127" r="10" class="mouth"/>
+                <circle cx="160" cy="120" r="13" class="visor"/>
+              </g>
+              <g id="eyes">
+                <circle cx="136" cy="110" r="12" class="eye"/>
+                <circle cx="132" cy="106" r="4" class="catchlight"/>
+                <circle cx="184" cy="110" r="12" class="eye"/>
+                <circle cx="180" cy="106" r="4" class="catchlight"/>
+              </g>
+            </g>
+
+            <g id="kibi-props" aria-hidden="true">
+              <g class="prop-tet">
+                <g transform="translate(258 206) rotate(-18)">
+                  <rect x="-15" y="-22" width="30" height="42" rx="5" fill="#b8332a"/>
+                  <path d="M-15 -12 Q0 -2 15 -12" fill="none" stroke="#f2c45a" stroke-width="2.2"/>
+                  <circle cx="0" cy="-6" r="4.2" fill="#f2c45a"/>
+                </g>
+                <g transform="translate(182 54)">
+                  <circle cx="0" cy="-5" r="4" fill="#e6a825"/><circle cx="4.8" cy="-1.5" r="4" fill="#e6a825"/><circle cx="3" cy="4" r="4" fill="#e6a825"/><circle cx="-3" cy="4" r="4" fill="#e6a825"/><circle cx="-4.8" cy="-1.5" r="4" fill="#e6a825"/><circle cx="0" cy="0" r="2.2" fill="#b8332a"/>
+                </g>
+              </g>
+
+              <g class="prop-midautumn">
+                <line x1="248" y1="224" x2="274" y2="202" stroke="#7c4208" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="274" y1="202" x2="274" y2="224" stroke="#8f4e08" stroke-width="1.6"/>
+                <g transform="translate(274 244)">
+                  <polygon points="0,-18 5,-6 18,-6 8,3 11,16 0,8 -11,16 -8,3 -18,-6 -5,-6" fill="#e8a638" stroke="#b33124" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="0" cy="0" r="4.5" fill="#fff5d6"/>
+                  <line x1="0" y1="16" x2="0" y2="26" stroke="#b33124" stroke-width="2"/>
+                </g>
+              </g>
+
+              <g class="prop-xmas">
+                <g transform="translate(122 62) rotate(-18)">
+                  <path d="M-34 8 C-30 -24, 30 -24, 34 8 Z" fill="#b8332a"/>
+                  <rect x="-38" y="4" width="76" height="12" rx="6" fill="#f4efe6"/>
+                  <circle cx="0" cy="-18" r="8" fill="#f4efe6"/>
+                </g>
+                <rect x="134" y="160" width="52" height="15" rx="7" fill="#1b6946"/>
+                <rect x="142" y="165" width="36" height="4" rx="2" fill="#f4efe6" opacity="0.85"/>
+                <rect x="172" y="170" width="12" height="24" rx="5" fill="#1b6946"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="task-list" id="plan" aria-labelledby="plan-title">
+      <h2 id="plan-title">Kế hoạch tuần này</h2>
+      <ul class="tasks">
+        <li>
+          <span>Hoàn thiện trạng thái phím Tab cho thanh điều hướng</span>
+          <span class="task-status">Đã xong</span>
+        </li>
+        <li>
+          <span>Kiểm tương phản bảng màu tối</span>
+          <span class="task-status is-now">Đang làm</span>
+        </li>
+        <li>
+          <span>Ghi ba dòng nhật ký thiết kế sau khi chỉnh khoảng cách thẻ khoá học</span>
+          <span class="task-status">Chưa mở</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    /* Starter refs, holiday schedule table, and canvas drawing helpers */
+    const app = document.getElementById('app');
+    const dateInput = document.getElementById('sim-date');
+    const toggleBtn = document.getElementById('decor-toggle');
+    const replayBtn = document.getElementById('replay-btn');
+    const seasonNote = document.getElementById('season-note');
+    const canvas = document.getElementById('season-canvas');
+    const presetBtns = document.querySelectorAll('[data-date]');
+    const STORAGE_KEY = 'moc.decor.pref';
+    const ANIM_MS = 5000;
+    const PARTICLE_SEED = 805;
+    const PARTICLE_COUNT = 16;
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let activeSeason = 'none';
+    let animEnd = 0;
+    let lastTick = 0;
+
+    /* 2026 holiday windows (lunar dates like Tet and Mid-Autumn shift each year) */
+    const SEASON_WINDOWS = [
+      { id: 'tet', start: '02-10', end: '02-24', note: 'Chúc Minh Anh năm mới vững tay nghề.' },
+      { id: 'midautumn', start: '09-18', end: '09-28', note: 'Đêm rằm sáng trăng, học gọn rồi nghỉ nhé.' },
+      { id: 'xmas', start: '12-18', end: '12-26', note: 'Giáng sinh an lành, giữ nhịp học đều nhé.' }
+    ];
+
+    function mulberry32(seed) {
+      let t = seed >>> 0;
+      return () => {
+        t += 0x6d2b79f5;
+        let r = Math.imul(t ^ (t >>> 15), 1 | t);
+        r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+        return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function getCanvasBox() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      return { w: Math.max(1, rect.width), h: Math.max(1, rect.height) };
+    }
+
+    function sizeCanvas() {
+      const { w, h } = getCanvasBox();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w, h };
+    }
+
+    function createParticleSet(w, h, seed, count) {
+      const rand = mulberry32(seed);
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        list.push({
+          x: w * (0.28 + rand() * 0.68),
+          y: h * (0.08 + rand() * 0.84),
+          size: 3.6 + rand() * 3.4,
+          vy: 14 + rand() * 18,
+          vx: -8 + rand() * 16,
+          phase: rand() * Math.PI * 2,
+          alpha: 0.48 + rand() * 0.28
+        });
+      }
+      return list;
+    }
+
+    function advanceParticles(list, dt, now, w, h) {
+      for (const p of list) {
+        p.y += p.vy * dt;
+        p.x += (p.vx + Math.sin(now / 900 + p.phase) * 10) * dt;
+        p.phase += dt * 0.9;
+        if (p.y > h + 10) {
+          p.y = -8;
+          p.x = w * (0.28 + ((p.phase * 13) % 1) * 0.68);
+        }
+      }
+    }
+
+    function paintParticles(context, list, season, w, h) {
+      context.clearRect(0, 0, w, h);
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      for (const p of list) {
+        context.save();
+        context.translate(p.x, p.y);
+        context.rotate(p.phase);
+        context.globalAlpha = p.alpha;
+        if (season === 'tet') {
+          context.fillStyle = p.size > 5 ? '#e6a825' : '#df7a6b';
+          context.beginPath();
+          context.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+          context.fill();
+        } else if (season === 'midautumn') {
+          context.fillStyle = p.size > 5 ? '#e8a638' : '#f2cf78';
+          context.beginPath();
+          context.arc(0, 0, p.size * 0.54, 0, Math.PI * 2);
+          context.fill();
+        } else if (season === 'xmas') {
+          context.fillStyle = dark ? '#c8e6da' : '#7cb89f';
+          context.beginPath();
+          context.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.restore();
+      }
+    }
+
+    function renderSeasonUI(active, enabled) {
+      app.dataset.season = active;
+      const info = SEASON_WINDOWS.find((w) => w.id === active);
+      seasonNote.textContent = info ? info.note : '';
+      seasonNote.hidden = !info;
+      toggleBtn.setAttribute('aria-pressed', String(enabled));
+      toggleBtn.textContent = enabled ? 'Trang trí: Bật' : 'Trang trí: Tắt';
+      presetBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.date === dateInput.value));
+      });
+      app.dispatchEvent(new CustomEvent('seasonchange', { detail: { season: active } }));
+    }
+
+    function wireSeasonControls(onChange, onToggle) {
+      dateInput.addEventListener('change', onChange);
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          dateInput.value = btn.dataset.date;
+          onChange();
+        });
+      });
+      toggleBtn.addEventListener('click', onToggle);
+      onChange();
+    }
+
+    function renderStill(season) {
+      activeSeason = season;
+      const { w, h } = sizeCanvas();
+      particles = createParticleSet(w, h, PARTICLE_SEED, PARTICLE_COUNT);
+      paintParticles(ctx, particles, season, w, h);
+    }
+
+    function runBurst(setRaf, onStop) {
+      onStop();
+      lastTick = performance.now();
+      animEnd = lastTick + ANIM_MS;
+      function step(now) {
+        if (document.hidden || activeSeason === 'none' || now >= animEnd) {
+          onStop();
+          return;
+        }
+        const dt = Math.min((now - lastTick) / 1000, 0.05);
+        lastTick = now;
+        const { w, h } = getCanvasBox();
+        advanceParticles(particles, dt, now, w, h);
+        paintParticles(ctx, particles, activeSeason, w, h);
+        setRaf(requestAnimationFrame(step));
+      }
+      setRaf(requestAnimationFrame(step));
+    }
+
+    function wireSeasonParticles(onMount, onReplay) {
+      window.addEventListener('resize', () => {
+        if (activeSeason !== 'none') renderStill(activeSeason);
+      });
+      replayBtn.addEventListener('click', () => {
+        if (activeSeason === 'none') return;
+        renderStill(activeSeason);
+        onReplay();
+      });
+      app.addEventListener('seasonchange', (e) => onMount(e.detail.season));
+      onMount(app.dataset.season);
+    }
+
+    /* Step 4: Resolve holiday by date and let user preference override */
+    function resolveSeason(isoDate) {
+      const mmdd = String(isoDate || "").slice(5, 10);
+      const hit = SEASON_WINDOWS.find((w) => mmdd >= w.start && mmdd <= w.end);
+      return hit ? hit.id : "none";
+    }
+
+    const readPref = () => { try { return localStorage.getItem(STORAGE_KEY) !== "off"; } catch { return true; } };
+    const savePref = (on) => { try { localStorage.setItem(STORAGE_KEY, on ? "on" : "off"); } catch {} };
+    let decorEnabled = readPref();
+
+    function applySeason() {
+      const byDate = resolveSeason(dateInput.value);
+      const active = decorEnabled ? byDate : "none";
+      renderSeasonUI(active, decorEnabled);
+    }
+
+    wireSeasonControls(applySeason, () => {
+      decorEnabled = !decorEnabled;
+      savePref(decorEnabled);
+      applySeason();
+    });
+
+    /* Step 5: Mount seeded particles, respect reduced motion, and tear down cleanly */
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafId = 0;
+    const onVisibility = () => { if (document.hidden) stopLoop(); };
+
+    function stopLoop() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    function teardownSeason() {
+      stopLoop();
+      activeSeason = "none";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.removeEventListener("visibilitychange", onVisibility);
+      replayBtn.disabled = true;
+    }
+
+    function mountSeason(season) {
+      teardownSeason();
+      if (season === "none") return;
+      renderStill(season);
+      replayBtn.disabled = false;
+      document.addEventListener("visibilitychange", onVisibility);
+    }
+
+    wireSeasonParticles(mountSeason, () => {
+      if (reducedMotion.matches) return;
+      runBurst((id) => { rafId = id; }, stopLoop);
+    });
+  </script>
+</body>
+</html>

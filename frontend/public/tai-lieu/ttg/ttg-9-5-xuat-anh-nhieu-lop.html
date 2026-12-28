@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.5 — Xuất ảnh, dựng cảnh nhiều lớp</title>
+<meta name="tieu-de-en" content="9.5 — Rendering layers for the web · Interactive lab">
+<meta name="tieu-de-vi" content="9.5 — Xuất ảnh, dựng cảnh nhiều lớp · Mô phỏng">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .lab-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+
+  .stage-box {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #eef2e8;
+    border: 1px solid var(--ke);
+    margin: 0 auto var(--s3);
+  }
+
+  .stage-box.dark-stage {
+    background: #1c252b;
+    border-color: #2f3b46;
+  }
+
+  .stage-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stage-layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: 0 0 var(--s3);
+  }
+
+  .stat-row strong {
+    color: var(--chu);
+  }
+
+  .ctrl-grid {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    margin: 0 0 var(--s4);
+  }
+
+  .ctrl-grid label {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s3);
+  }
+
+  .diff-list {
+    margin: 0 0 var(--s3);
+    padding-left: 20px;
+    font-size: var(--c1);
+  }
+
+  .diff-list li {
+    margin: 0 0 4px;
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    margin: 0 0 var(--s2);
+  }
+
+  .code-head h3 {
+    margin: 0;
+  }
+
+  /* Section 2: Bug hunt ([data-xau] isolates intentional bad styles) */
+  [data-xau] {
+    background: #f6f3ec;
+    color: #1e231f;
+    border: 1px solid var(--ke);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin: 0 0 var(--s4);
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  [data-xau] .x-brand {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #b4573b;
+  }
+
+  [data-xau] .x-title {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: #1e231f;
+  }
+
+  [data-xau] .x-desc {
+    margin: 0 0 14px;
+    color: #a6aba3;
+    max-width: 44ch;
+  }
+
+  [data-xau] .x-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+
+  [data-xau] .x-btn {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #2f6b66;
+    color: #ffffff;
+    border: 0;
+    min-height: 0;
+  }
+
+  [data-xau] .x-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid #d0cbc0;
+    border-radius: 14px;
+    color: #1e231f;
+    font-size: 14px;
+    background: transparent;
+  }
+
+  [data-xau] .x-foot {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: #3f463f;
+    background: #ffffff;
+    border: 2px solid #2f6b66;
+    padding: 5px 8px;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.36);
+  }
+
+  [data-xau] .x-scene {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #eef2e8;
+    border: 1px solid #ddd8cc;
+  }
+
+  [data-xau] .x-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  [data-xau] .x-layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-xau] .x-ground { z-index: 1; }
+  [data-xau] .x-trees { z-index: 4; }
+  [data-xau] .x-house { z-index: 2; transform: translate(26px, -24px); }
+
+  [data-xau] .x-hit-tree {
+    position: absolute;
+    left: 11%;
+    top: 22%;
+    width: 20%;
+    height: 36%;
+    z-index: 5;
+  }
+
+  [data-xau] .x-hit-foot {
+    position: absolute;
+    left: 28%;
+    top: 56%;
+    width: 42%;
+    height: 28%;
+    z-index: 5;
+  }
+
+  [data-xau] .x-night {
+    margin: 12px 0 0;
+    padding: 8px 14px 8px 8px;
+    max-width: 540px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #192026;
+    color: #edf0eb;
+    border: 1px solid #2d3842;
+    border-radius: 16px;
+  }
+
+  [data-xau] .x-night img {
+    display: block;
+    width: 96px;
+    height: 72px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    filter: brightness(0.42) saturate(0.75);
+  }
+
+  [data-xau] .x-night figcaption {
+    display: grid;
+    gap: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  [data-xau] .x-night span { color: #a6b1ab; }
+
+  [data-xau] [data-loi] {
+    cursor: pointer;
+  }
+
+  [data-xau] [data-loi].da-tim {
+    outline: 3px solid #0f6e56;
+    outline-offset: 2px;
+  }
+
+  [data-xau] [data-loi].goi-y {
+    outline: 3px dashed #a33b1f;
+    outline-offset: 3px;
+  }
+
+  .loi-cards {
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .loi-item {
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    background: var(--nen);
+    font-size: var(--c1);
+  }
+
+  /* Section 3: Grader & overlay */
+  textarea.ma-dan {
+    width: 100%;
+    min-height: 210px;
+    font: 400 13px/1.5 var(--mono);
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    color: var(--chu);
+    margin: 0 0 var(--s3);
+    resize: vertical;
+  }
+
+  .cham-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s4);
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .cham-list li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .cham-list li.truot {
+    background: var(--canh-nen);
+  }
+
+  .chong-wrap {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border: 1px solid var(--ke);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .chong-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  #khung-cham {
+    position: absolute;
+    width: 1080px;
+    height: 700px;
+    left: -9999px;
+    top: 0;
+    border: 0;
+    visibility: hidden;
+  }
+
+  @media (max-width: 820px) {
+    .lab-grid,
+    [data-xau] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chong-wrap {
+      height: 540px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-9-5-xuat-anh-nhieu-lop"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>9.5 — Rendering layers for the web</span>
+    <span data-vi>9.5 — Xuất ảnh, dựng cảnh nhiều lớp</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the layer shifts, aspect ratio, width and theme to see how transparent WebP renders lock together and where the dark ground footprint peeks out.</span>
+    <span data-vi>Kéo thử độ dịch lớp, tỉ lệ khung, bề rộng và chế độ sáng tối để thấy ba lớp WebP trong suốt khớp với nhau thế nào và dịch quá bao nhiêu thì lộ mảng tối dưới chân nhà.</span>
+  </p>
+
+  <!-- SECTION 1: KEO THU -->
+  <section class="san" id="keo-thu">
+    <h2>
+      <span data-en>1. Pull the controls</span>
+      <span data-vi>1. Kéo thử từng thông số</span>
+    </h2>
+
+    <div class="btn-row">
+      <button type="button" id="btn-sang" aria-pressed="true"><span data-en>Light layers (46.5 KB)</span><span data-vi>Bản sáng (46,5 KB)</span></button>
+      <button type="button" id="btn-toi" aria-pressed="false"><span data-en>Dark layers (38.2 KB)</span><span data-vi>Bản tối (38,2 KB)</span></button>
+      <button type="button" id="btn-ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+    </div>
+
+    <div class="lab-grid">
+      <div>
+        <div class="stage-box" id="stage">
+          <div class="stage-layer" id="l-ground" style="z-index:1"><img id="img-ground" src="nha/lop-nen-sang.webp" width="1200" height="900" alt=""></div>
+          <div class="stage-layer" id="l-trees" style="z-index:2"><img id="img-trees" src="nha/lop-cay-sang.webp" width="1200" height="900" alt=""></div>
+          <div class="stage-layer" id="l-house" style="z-index:3"><img id="img-house" src="nha/lop-nha-sang.webp" width="1200" height="900" alt="Căn nhà gỗ ba lớp"></div>
+        </div>
+
+        <div class="stat-row" id="stat-row"></div>
+        <div class="ket" id="canh-bao-lop"></div>
+
+        <div class="ctrl-grid">
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Stage max-width</span><span data-vi>Bề rộng tối đa khung</span></span>
+              <span class="so" id="v-width">580 px</span>
+            </span>
+            <input type="range" id="r-width" min="320" max="760" step="10" value="580">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Ground shift X</span><span data-vi>Dịch ngang lớp nền</span></span>
+              <span class="so" id="v-gx">-2 px</span>
+            </span>
+            <input type="range" id="r-gx" min="-20" max="20" step="1" value="-2">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>House shift X</span><span data-vi>Dịch ngang lớp nhà</span></span>
+              <span class="so" id="v-hx">2 px</span>
+            </span>
+            <input type="range" id="r-hx" min="-30" max="30" step="1" value="2">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>House shift Y</span><span data-vi>Dịch dọc lớp nhà</span></span>
+              <span class="so" id="v-hy">-2 px</span>
+            </span>
+            <input type="range" id="r-hy" min="-30" max="16" step="1" value="-2">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Trees shift X</span><span data-vi>Dịch ngang lớp cây</span></span>
+              <span class="so" id="v-tx">4 px</span>
+            </span>
+            <input type="range" id="r-tx" min="-24" max="24" step="1" value="4">
+          </label>
+
+          <label>
+            <span><span data-en>Aspect ratio</span><span data-vi>Tỉ lệ khung</span></span>
+            <select id="s-ratio">
+              <option value="4 / 3" selected>4 / 3</option>
+              <option value="16 / 9">16 / 9</option>
+              <option value="1 / 1">1 / 1</option>
+            </select>
+          </label>
+
+          <label>
+            <span><span data-en>Image fit</span><span data-vi>Cách lấp khung (object-fit)</span></span>
+            <select id="s-fit">
+              <option value="contain" selected>contain</option>
+              <option value="cover">cover</option>
+            </select>
+          </label>
+
+          <label>
+            <span><span data-en>Layer order (z-index)</span><span data-vi>Thứ tự lớp (z-index)</span></span>
+            <select id="s-order">
+              <option value="ok">ground 1 · trees 2 · house 3</option>
+              <option value="trees-top">ground 1 · house 2 · trees 3</option>
+              <option value="ground-top">trees 1 · house 2 · ground 3</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="code-head">
+          <h3><span data-en>CSS being changed</span><span data-vi>Những dòng CSS đang đổi</span></h3>
+          <button type="button" id="btn-chep"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+        </div>
+        <pre><code id="css-ra"></code></pre>
+
+        <h3><span data-en>Compared with the model</span><span data-vi>So với số đo mẫu</span></h3>
+        <div id="lech-mau"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TIM LOI -->
+  <section class="san" id="tim-loi">
+    <h2>
+      <span data-en>2. Spot the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi trong bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on the broken parts in the ugly page below. Use Hint if you want the next unfound area outlined without giving away the answer.</span>
+      <span data-vi>Bấm trực tiếp vào từng chỗ thấy sai trong bản xấu bên dưới. Dùng nút Gợi ý để khoanh vùng một lỗi chưa tìm ra mà chưa lộ tên lỗi.</span>
+    </p>
+
+    <div class="btn-row" style="align-items:center">
+      <strong id="dem-loi"></strong>
+      <button type="button" id="btn-goi-y"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <button type="button" id="btn-lam-lai-loi"><span data-en>Reset hunt</span><span data-vi>Tìm lại</span></button>
+    </div>
+
+    <div data-xau id="ban-xau">
+      <div>
+        <p class="x-brand">Xưởng gỗ Mộc An · Đà Lạt</p>
+        <p class="x-title">Nhà vườn bốn mươi mét vuông, dựng sẵn trong xưởng</p>
+        <p class="x-desc" data-loi="5" tabindex="0" role="button">Khung gỗ thông sấy, mái ngói đất nung và hai ô cửa sổ hướng đông. Đặt xuống nền cỏ là có chỗ đọc sách và nghỉ cuối tuần.</p>
+        <div class="x-actions">
+          <span class="x-btn" data-loi="6" tabindex="0" role="button">Xem bản vẽ mặt bằng</span>
+          <span class="x-ghost">Ghé xưởng xem mẫu</span>
+        </div>
+        <p class="x-foot" data-loi="7" tabindex="0" role="button">Bàn giao trong sáu tuần · Bảo hành kết cấu năm năm.</p>
+      </div>
+
+      <div>
+        <div class="x-scene" data-loi="1" tabindex="0" role="button">
+          <div class="x-layer x-ground"><img src="nha/lop-nen-sang.webp" alt=""></div>
+          <div class="x-layer x-trees"><img src="nha/lop-cay-sang.webp" alt=""></div>
+          <div class="x-layer x-house"><img src="nha/lop-nha-sang.webp" alt="Bản xấu ngôi nhà ba lớp"></div>
+          <span class="x-hit-tree" data-loi="2" tabindex="0" role="button" aria-label="Tán cây trái che mái"></span>
+          <span class="x-hit-foot" data-loi="3" tabindex="0" role="button" aria-label="Mảng đen hở dưới chân nhà"></span>
+        </div>
+
+        <figure class="x-night" data-loi="4" tabindex="0" role="button">
+          <img src="nha/canh-sang.webp" alt="Ảnh ban ngày bị làm tối bằng filter">
+          <figcaption>
+            <strong>Ánh sáng buổi tối</strong>
+            <span>Đèn vàng trong nhà hắt ấm xuống bậu cửa và khoảng sân cỏ trước hiên.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="loi-cards" id="ket-qua-loi"></div>
+  </section>
+
+  <!-- SECTION 3: TU CHAM -->
+  <section class="san" id="tu-cham">
+    <h2>
+      <span data-en>3. Grade your code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with style tags) below. It renders inside a sandboxed iframe with scripts disabled, then measures layout, stacking order, picture dark sources, hover shifts and reduced-motion rules.</span>
+      <span data-vi>Dán trọn tệp HTML của bạn (gồm cả phần style) vào ô dưới. Trang sẽ dựng mã trong iframe không chạy script, đo thật tỉ lệ khung, thứ tự lớp, thẻ picture cho bản tối, độ dịch khi rê chuột và quy tắc giảm chuyển động.</span>
+    </p>
+
+    <div class="btn-row">
+      <button type="button" class="chinh" id="btn-cham"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="btn-dan-mau"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="btn-dan-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <label for="o-ma" class="phu" style="display:block;margin-bottom:6px">
+      <span data-en>Your HTML + CSS</span><span data-vi>Mã HTML + CSS của bạn</span>
+    </label>
+    <textarea id="o-ma" class="ma-dan" spellcheck="false"></textarea>
+
+    <div id="tong-diem"></div>
+    <ul class="cham-list" id="ds-cham"></ul>
+
+    <h3><span data-en>Overlay on the model</span><span data-vi>Chồng bản của bạn lên mẫu</span></h3>
+    <div class="dieu-khien">
+      <label style="min-width:240px">
+        <span class="ctrl-head">
+          <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span></span>
+          <span class="so" id="v-mo">50%</span>
+        </span>
+        <input type="range" id="r-mo" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="chong-wrap">
+      <iframe id="khung-mau" src="ttg-9-5-xuat-anh-nhieu-lop/mau.html" title="Model"></iframe>
+      <iframe id="khung-chong" sandbox="allow-same-origin" title="Student overlay" style="opacity:0.5"></iframe>
+    </div>
+    <iframe id="khung-cham" sandbox="allow-same-origin" title="Measurement frame"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-9-5-xuat-anh-nhieu-lop';
+  const $ = UX.$;
+  const $$ = UX.$$;
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- 1. Interactive Layer Lab ---------- */
+  const MODEL = { theme: 'sang', width: 580, gx: -2, hx: 2, hy: -2, tx: 4, ratio: '4 / 3', fit: 'contain', order: 'ok' };
+  const state = { ...MODEL };
+
+  const stage = $('#stage');
+  const lGround = $('#l-ground');
+  const lTrees = $('#l-trees');
+  const lHouse = $('#l-house');
+  const imgGround = $('#img-ground');
+  const imgTrees = $('#img-trees');
+  const imgHouse = $('#img-house');
+
+  function setTheme(t) {
+    state.theme = t;
+    $('#btn-sang').setAttribute('aria-pressed', String(t === 'sang'));
+    $('#btn-toi').setAttribute('aria-pressed', String(t === 'toi'));
+    stage.classList.toggle('dark-stage', t === 'toi');
+    imgGround.src = `nha/lop-nen-${t}.webp`;
+    imgTrees.src = `nha/lop-cay-${t}.webp`;
+    imgHouse.src = `nha/lop-nha-${t}.webp`;
+    renderLab();
+  }
+
+  function renderLab() {
+    stage.style.maxWidth = state.width + 'px';
+    stage.style.aspectRatio = state.ratio;
+    [imgGround, imgTrees, imgHouse].forEach((im) => { im.style.objectFit = state.fit; });
+
+    const zMap = state.order === 'ok'
+      ? { g: 1, t: 2, h: 3 }
+      : state.order === 'trees-top'
+        ? { g: 1, h: 2, t: 3 }
+        : { t: 1, h: 2, g: 3 };
+    lGround.style.zIndex = zMap.g;
+    lTrees.style.zIndex = zMap.t;
+    lHouse.style.zIndex = zMap.h;
+
+    lGround.style.transform = `translate(${state.gx}px, 1px)`;
+    lTrees.style.transform = `translate(${state.tx}px, -3px)`;
+    lHouse.style.transform = `translate(${state.hx}px, ${state.hy}px)`;
+
+    $('#v-width').textContent = state.width + ' px';
+    $('#v-gx').textContent = state.gx + ' px';
+    $('#v-hx').textContent = state.hx + ' px';
+    $('#v-hy').textContent = state.hy + ' px';
+    $('#v-tx').textContent = state.tx + ' px';
+
+    const density = 1200 / state.width;
+    const activeKb = state.theme === 'sang' ? 46.5 : 38.2;
+    const savedKb = state.theme === 'sang' ? 38.2 : 46.5;
+    $('#stat-row').innerHTML = UX.t(
+      `<span>Density: <strong>${fmt(density, 2)}x</strong> (1200 / ${state.width})</span><span>Active 3 layers: <strong>${fmt(activeKb, 1)} KB</strong></span><span>Skipped by &lt;picture&gt;: <strong>${fmt(savedKb, 1)} KB</strong></span>`,
+      `<span>Mật độ ảnh: <strong>${fmt(density, 2)} lần</strong> (1200 / ${state.width})</span><span>Đang tải 3 lớp: <strong>${fmt(activeKb, 1)} KB</strong></span><span>Tiết kiệm nhờ &lt;picture&gt;: <strong>${fmt(savedKb, 1)} KB</strong></span>`
+    );
+
+    const relHouse = Math.hypot(state.hx - state.gx, state.hy - 1);
+    const warnEl = $('#canh-bao-lop');
+    if (state.order !== 'ok') {
+      warnEl.className = 'ket hong';
+      warnEl.textContent = state.order === 'trees-top'
+        ? UX.t('Wrong z-index: the left green tree now sits in front of the terracotta roof corner.', 'Sai z-index: tán cây xanh bên trái đang đè lên trước góc mái ngói đỏ.')
+        : UX.t('Wrong z-index: the opaque grass disc buries the lower half of the house and tree trunks.', 'Sai z-index: thảm cỏ đặc đang che mất nửa dưới căn nhà và gốc cây.');
+    } else if (relHouse > 10) {
+      warnEl.className = 'ket hong';
+      warnEl.textContent = UX.t(
+        `House moved ${fmt(relHouse, 1)} px from ground: the dark footprint on lop-nen is now peeking out under the walls. Keep relative shift under 10 px.`,
+        `Nhà đang lệch khỏi nền ${fmt(relHouse, 1)} px: mảng tối trên lớp lop-nen đã lộ ra dưới chân tường. Hãy giữ mức lệch dưới 10 px.`
+      );
+    } else if (state.ratio !== '4 / 3' && state.fit === 'cover') {
+      warnEl.className = 'ket luu-y';
+      warnEl.textContent = UX.t('Aspect ratio no longer matches the 4:3 render and cover is slicing off the roof or trees.', 'Tỉ lệ khung không còn khớp ảnh 4:3 và cover đang cắt mất mái nhà hoặc tán cây.');
+    } else if (density < 2) {
+      warnEl.className = 'ket luu-y';
+      warnEl.textContent = UX.t(`Density dropped to ${fmt(density, 2)}x (below 2x for sharp high-DPI displays). Keep max-width at 600 px or less.`, `Mật độ điểm ảnh tụt xuống ${fmt(density, 2)} lần (dưới ngưỡng 2 lần cho màn hình nét cao). Nên giữ tối đa 600 px.`);
+    } else {
+      warnEl.className = 'ket';
+      warnEl.textContent = UX.t(
+        `Clean alignment: ${fmt(density, 2)}x sharpness, house shifted ${fmt(relHouse, 1)} px from ground so the dark footprint stays hidden.`,
+        `Khớp gọn: độ nét đạt ${fmt(density, 2)} lần, nhà chỉ lệch nền ${fmt(relHouse, 1)} px nên vùng tối dưới chân tường vẫn kín.`
+      );
+    }
+
+    const css = `.scene {
+  position: relative;
+  max-width: ${state.width}px;
+  aspect-ratio: ${state.ratio};
+  overflow: hidden;
+}
+.layer img {
+  object-fit: ${state.fit};
+}
+.layer-ground { z-index: ${zMap.g}; }
+.layer-trees  { z-index: ${zMap.t}; }
+.layer-house  { z-index: ${zMap.h}; }
+.scene:hover .layer-ground { transform: translate(${state.gx}px, 1px); }
+.scene:hover .layer-trees  { transform: translate(${state.tx}px, -3px); }
+.scene:hover .layer-house  { transform: translate(${state.hx}px, ${state.hy}px); }`;
+    $('#css-ra').textContent = css;
+
+    const diffs = [];
+    if (state.width !== MODEL.width) diffs.push(UX.t(`max-width: ${state.width}px (${state.width > MODEL.width ? '+' : ''}${state.width - MODEL.width}px vs model 580px)`, `max-width: ${state.width}px (lệch mẫu 580px là ${state.width > MODEL.width ? '+' : ''}${state.width - MODEL.width}px)`));
+    if (state.ratio !== MODEL.ratio) diffs.push(UX.t(`aspect-ratio: ${state.ratio} (model: 4 / 3)`, `aspect-ratio: ${state.ratio} (mẫu là 4 / 3)`));
+    if (state.fit !== MODEL.fit) diffs.push(UX.t(`object-fit: ${state.fit} (model: contain)`, `object-fit: ${state.fit} (mẫu là contain)`));
+    if (state.order !== MODEL.order) diffs.push(UX.t(`z-index order changed (model: ground 1, trees 2, house 3)`, `thứ tự z-index lệch mẫu (mẫu: nền 1, cây 2, nhà 3)`));
+    if (state.gx !== MODEL.gx) diffs.push(UX.t(`ground X: ${state.gx}px (${state.gx - MODEL.gx >= 0 ? '+' : ''}${state.gx - MODEL.gx}px vs model -2px)`, `dịch ngang nền: ${state.gx}px (lệch mẫu -2px là ${state.gx - MODEL.gx >= 0 ? '+' : ''}${state.gx - MODEL.gx}px)`));
+    if (state.hx !== MODEL.hx) diffs.push(UX.t(`house X: ${state.hx}px (${state.hx - MODEL.hx >= 0 ? '+' : ''}${state.hx - MODEL.hx}px vs model 2px)`, `dịch ngang nhà: ${state.hx}px (lệch mẫu 2px là ${state.hx - MODEL.hx >= 0 ? '+' : ''}${state.hx - MODEL.hx}px)`));
+    if (state.hy !== MODEL.hy) diffs.push(UX.t(`house Y: ${state.hy}px (${state.hy - MODEL.hy >= 0 ? '+' : ''}${state.hy - MODEL.hy}px vs model -2px)`, `dịch dọc nhà: ${state.hy}px (lệch mẫu -2px là ${state.hy - MODEL.hy >= 0 ? '+' : ''}${state.hy - MODEL.hy}px)`));
+    if (state.tx !== MODEL.tx) diffs.push(UX.t(`trees X: ${state.tx}px (${state.tx - MODEL.tx >= 0 ? '+' : ''}${state.tx - MODEL.tx}px vs model 4px)`, `dịch ngang cây: ${state.tx}px (lệch mẫu 4px là ${state.tx - MODEL.tx >= 0 ? '+' : ''}${state.tx - MODEL.tx}px)`));
+
+    const lechEl = $('#lech-mau');
+    if (!diffs.length) {
+      lechEl.innerHTML = `<p class="ket">${UX.t('Every control matches the model values.', 'Mọi thông số đang khớp đúng với bản mẫu.')}</p>`;
+    } else {
+      lechEl.innerHTML = `<ul class="diff-list">${diffs.map((d) => `<li>${d}</li>`).join('')}</ul>`;
+    }
+  }
+
+  $('#btn-sang').addEventListener('click', () => setTheme('sang'));
+  $('#btn-toi').addEventListener('click', () => setTheme('toi'));
+  $('#btn-ve-mau').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    $('#r-width').value = MODEL.width;
+    $('#r-gx').value = MODEL.gx;
+    $('#r-hx').value = MODEL.hx;
+    $('#r-hy').value = MODEL.hy;
+    $('#r-tx').value = MODEL.tx;
+    $('#s-ratio').value = MODEL.ratio;
+    $('#s-fit').value = MODEL.fit;
+    $('#s-order').value = MODEL.order;
+    setTheme('sang');
+  });
+
+  $('#r-width').addEventListener('input', (e) => { state.width = +e.target.value; renderLab(); });
+  $('#r-gx').addEventListener('input', (e) => { state.gx = +e.target.value; renderLab(); });
+  $('#r-hx').addEventListener('input', (e) => { state.hx = +e.target.value; renderLab(); });
+  $('#r-hy').addEventListener('input', (e) => { state.hy = +e.target.value; renderLab(); });
+  $('#r-tx').addEventListener('input', (e) => { state.tx = +e.target.value; renderLab(); });
+  $('#s-ratio').addEventListener('change', (e) => { state.ratio = e.target.value; renderLab(); });
+  $('#s-fit').addEventListener('change', (e) => { state.fit = e.target.value; renderLab(); });
+  $('#s-order').addEventListener('change', (e) => { state.order = e.target.value; renderLab(); });
+
+  $('#btn-chep').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#css-ra').textContent); } catch {}
+    const b = $('#btn-chep');
+    const old = b.textContent;
+    b.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { b.textContent = old; }, 1200);
+  });
+
+  /* ---------- 2. Bug Hunt (7 errors) ---------- */
+  const LOI = {
+    1: {
+      ten: ['Cropped 16:9 stage', 'Khung ép tỉ lệ 16:9 làm cắt hình'],
+      viSao: ['The renders are 1200x900 (4:3), so forcing 16:9 with object-fit: cover slices off the chimney and grass rim.', 'Ảnh xuất từ Blender có tỉ lệ 4:3, nên ép khung 16:9 kèm object-fit: cover sẽ xén mất ống khói và mép thảm cỏ.'],
+      sua: ['Set aspect-ratio: 4 / 3 on .scene and object-fit: contain on .layer img.', 'Đổi .scene sang aspect-ratio: 4 / 3 và .layer img sang object-fit: contain.']
+    },
+    2: {
+      ten: ['Wrong z-index order', 'Ngược thứ tự lớp (z-index)'],
+      viSao: ['Putting the trees layer above the house lets the left tree crown cover the terracotta roof corner, breaking 3D perspective.', 'Đặt lớp cây cao hơn lớp nhà khiến tán cây bên trái đè lên góc mái ngói, phá chiều sâu của góc máy.'],
+      sua: ['Set z-index to 1 for ground, 2 for trees, and 3 for house.', 'Đặt z-index lần lượt là 1 cho nền, 2 cho cây và 3 cho nhà.']
+    },
+    3: {
+      ten: ['Oversized shift exposes dark cutout', 'Dịch lớp quá tay làm lộ mảng tối trên nền'],
+      viSao: ['Shifting the house by 26px and -24px uncovers the pitch-black unlit footprint baked into lop-nen underneath the walls.', 'Dịch lớp nhà tới 26px và -24px kéo tường rời khỏi đế, phơi rõ mảng đen đặc trên lớp lop-nen nơi ánh sáng không lọt tới.'],
+      sua: ['Keep layer positions at 0 at rest and shift only 2 to 5 pixels on hover.', 'Giữ lớp nằm yên ở 0 khi nghỉ và chỉ dịch từ 2 tới 5 px khi rê chuột.']
+    },
+    4: {
+      ten: ['Fake dark mode with CSS filter', 'Giả bản tối bằng bộ lọc brightness trên ảnh ban ngày'],
+      viSao: ['Dimming canh-sang.webp with filter: brightness(0.42) makes the walls muddy grey and leaves the windows completely dark.', 'Hạ độ sáng của canh-sang.webp bằng filter: brightness(0.42) làm tường xám xịt và hai ô cửa sổ tắt ngóm không phát sáng.'],
+      sua: ['Swap to the real dark-rendered canh-toi.webp (and -toi layers via <picture>).', 'Đổi sang ảnh canh-toi.webp đã xuất riêng ánh đèn đêm (và dùng thẻ picture cho ba lớp chính).']
+    },
+    5: {
+      ten: ['Low-contrast body copy', 'Chữ mô tả quá nhạt, thiếu tương phản'],
+      viSao: ['Pale grey text (#a6aba3) on warm cream (#f6f3ec) falls far below AA readability.', 'Chữ xám nhạt (#a6aba3) trên nền kem (#f6f3ec) có tương phản quá thấp, rất khó đọc.'],
+      sua: ['Use a darker muted ink such as #555c54 that clears AA contrast on the page background.', 'Dùng màu chữ phụ đậm hơn như #555c54 để đạt chuẩn tương phản AA trên nền trang.']
+    },
+    6: {
+      ten: ['Cramped primary button', 'Nút chính chật và quá thấp'],
+      viSao: ['4px vertical padding makes the button shorter than 32px, squeezing the label and making phone taps error-prone.', 'Đệm dọc chỉ 4px làm nút thấp hơn 32px, chữ sát mép và khó chạm bằng ngón tay trên điện thoại.'],
+      sua: ['Give the button min-height: 44px, comfortable padding (10px 20px), and a matching 10px radius.', 'Đặt min-height: 44px, đệm thoáng 10px 20px và bo góc 10px đồng nhịp với khung.']
+    },
+    7: {
+      ten: ['Heavy shadow box on a minor note', 'Đóng hộp và đổ bóng đen dày cho dòng chú thích phụ'],
+      viSao: ['A thick dark shadow and 2px border around a warranty line visually overpower the real action button above it.', 'Viền dày 2px và bóng đen đậm quanh dòng bảo hành kéo mắt xuống dưới, lấn át cả nút bấm chính phía trên.'],
+      sua: ['Remove the box and shadow; separate the footnote quietly with a thin top border.', 'Bỏ hộp và bóng dày, chỉ ngăn dòng chú thích bằng một đường kẻ mảnh phía trên.']
+    }
+  };
+
+  const found = new Set();
+  function renderLoi() {
+    $('#dem-loi').textContent = UX.t(`Found ${found.size}/7 mistakes`, `Đã tìm ${found.size}/7 lỗi`);
+    const box = $('#ket-qua-loi');
+    if (!found.size) {
+      box.innerHTML = `<p class="phu">${UX.t('No mistakes found yet. Click on something that looks wrong above.', 'Chưa chọn lỗi nào. Bấm vào chỗ bạn thấy lệch hoặc xấu ở khung trên.')}</p>`;
+      return;
+    }
+    const idx = UX.lang === 'vi' ? 1 : 0;
+    box.innerHTML = [...found].sort((a, b) => a - b).map((n) => {
+      const it = LOI[n];
+      return `<div class="loi-item"><strong>#${n} · ${it.ten[idx]}</strong><p>${it.viSao[idx]}</p><p><em>${UX.t('Fix:', 'Cách sửa:')}</em> ${it.sua[idx]}</p></div>`;
+    }).join('');
+  }
+
+  function pickLoi(el) {
+    const id = Number(el.dataset.loi);
+    if (!id) return;
+    found.add(id);
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    renderLoi();
+  }
+
+  $$('[data-xau] [data-loi]').forEach((el) => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); pickLoi(el); });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pickLoi(el); }
+    });
+  });
+
+  $('#btn-goi-y').addEventListener('click', () => {
+    $$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = $(`[data-xau] [data-loi="${i}"]`);
+        if (el) { el.classList.add('goi-y'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+        break;
+      }
+    }
+  });
+
+  $('#btn-lam-lai-loi').addEventListener('click', () => {
+    found.clear();
+    $$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderLoi();
+  });
+
+  /* ---------- 3. Grader & Overlay ---------- */
+  const FALLBACK_GOOD = `<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xưởng gỗ Mộc An</title>
+<style>
+  :root { --bg:#f6f3ec; --stage-bg:#eef2e8; --ink:#1e231f; --muted:#555c54; --line:#ddd8cc; --accent:#b4573b; --btn-bg:#2f6b66; --btn-ink:#fff; --night-card:#192026; --night-ink:#edf0eb; --night-muted:#a6b1ab; --night-line:#2d3842; --hover-shadow:0 14px 30px rgba(30,35,31,.09); color-scheme:light; }
+  @media (prefers-color-scheme:dark){ :root { --bg:#13171b; --stage-bg:#1c252b; --ink:#eceee9; --muted:#a7b1ac; --line:#2b343e; --accent:#e08264; --btn-bg:#5fb0a8; --btn-ink:#0f1716; --hover-shadow:0 16px 34px rgba(0,0,0,.36); color-scheme:dark; } }
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 system-ui,sans-serif}
+  .hero{max-width:1080px;margin:0 auto;padding:40px 24px 48px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.15fr);gap:40px;align-items:center}
+  .brand{margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent)} h1{margin:0 0 16px;font-size:clamp(28px,3.6vw,40px);line-height:1.16}
+  .desc{margin:0 0 24px;color:var(--muted);max-width:44ch} .actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+  .btn-primary,.btn-ghost{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none}
+  .btn-primary{background:var(--btn-bg);color:var(--btn-ink)} .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .foot-note{margin:0;font-size:14px;color:var(--muted);padding-top:16px;border-top:1px solid var(--line)}
+  .night-peek{margin:14px 0 0;padding:8px 14px 8px 8px;max-width:580px;display:flex;align-items:center;gap:14px;background:var(--night-card);color:var(--night-ink);border:1px solid var(--night-line);border-radius:16px}
+  .night-peek img{display:block;width:104px;height:78px;border-radius:8px;background:#1d262b;object-fit:contain;flex-shrink:0}
+  .night-peek figcaption{display:grid;gap:2px;font-size:14px;line-height:1.45} .night-peek span{color:var(--night-muted)}
+  .scene{max-width:580px;width:100%;aspect-ratio:4 / 3;border-radius:20px;overflow:hidden;background:var(--stage-bg);border:1px solid var(--line);position:relative;transition:border-color 320ms ease,box-shadow 320ms ease}
+  .scene:hover,.scene:focus-visible{border-color:var(--accent);box-shadow:var(--hover-shadow);outline:none}
+  .layer{position:absolute;inset:0;pointer-events:none;transition:transform 320ms cubic-bezier(0.22,1,0.36,1)}
+  .layer img{display:block;width:100%;height:100%;object-fit:contain}
+  .layer-ground{z-index:1} .layer-trees{z-index:2} .layer-house{z-index:3}
+  .scene:hover .layer-ground,.scene:focus-visible .layer-ground{transform:translate(-2px,1px)}
+  .scene:hover .layer-trees,.scene:focus-visible .layer-trees{transform:translate(4px,-3px)}
+  .scene:hover .layer-house,.scene:focus-visible .layer-house{transform:translate(2px,-2px)}
+  @media (prefers-reduced-motion:reduce){.scene,.layer{transition:none}.scene:hover .layer,.scene:focus-visible .layer{transform:none}}
+</style></head>
+<body><main class="hero">
+  <section class="copy">
+    <p class="brand">Xưởng gỗ Mộc An · Đà Lạt</p>
+    <h1>Nhà vườn bốn mươi mét vuông, dựng sẵn trong xưởng</h1>
+    <p class="desc">Khung gỗ thông sấy, mái ngói đất nung và hai ô cửa sổ hướng đông. Đặt xuống nền cỏ là có chỗ đọc sách và nghỉ cuối tuần.</p>
+    <div class="actions"><a class="btn-primary" href="#mat-bang">Xem bản vẽ mặt bằng</a><a class="btn-ghost" href="#tham-xuong">Ghé xưởng xem mẫu</a></div>
+    <p class="foot-note">Bàn giao trong sáu tuần · Bảo hành kết cấu năm năm.</p>
+  </section>
+  <div class="scene-wrap">
+    <div class="scene" tabindex="0" aria-label="Mô hình nhà gỗ ba lớp trên nền cỏ">
+      <picture class="layer layer-ground"><source srcset="../nha/lop-nen-toi.webp" media="(prefers-color-scheme: dark)"><img src="../nha/lop-nen-sang.webp" width="1200" height="900" alt="" decoding="async"></picture>
+      <picture class="layer layer-trees"><source srcset="../nha/lop-cay-toi.webp" media="(prefers-color-scheme: dark)"><img src="../nha/lop-cay-sang.webp" width="1200" height="900" alt="" decoding="async"></picture>
+      <picture class="layer layer-house"><source srcset="../nha/lop-nha-toi.webp" media="(prefers-color-scheme: dark)"><img src="../nha/lop-nha-sang.webp" width="1200" height="900" alt="Căn nhà gỗ mái ngói đỏ có cửa xanh và hai ô cửa sổ vàng" decoding="async"></picture>
+    </div>
+    <figure class="night-peek"><img src="../nha/canh-toi.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Ngôi nhà gỗ vào buổi tối"><figcaption><strong>Ánh sáng buổi tối</strong><span>Đèn vàng trong nhà hắt ấm xuống bậu cửa và khoảng sân cỏ trước hiên.</span></figcaption></figure>
+  </div>
+</main></body></html>`;
+
+  const FALLBACK_BAD = `<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+  body{margin:0;background:#f6f3ec;font:400 16px/1.6 system-ui,sans-serif}
+  .scene{position:relative;max-width:580px;width:100%;aspect-ratio:16 / 9;overflow:hidden;background:#eef2e8}
+  .layer{position:absolute;inset:0;pointer-events:none} .layer img{display:block;width:100%;height:100%;object-fit:cover}
+  .layer-ground{z-index:1} .layer-trees{z-index:4} .layer-house{z-index:2;transform:translate(26px,-24px)}
+  .night-peek img{width:104px;height:78px;filter:brightness(0.42)}
+</style></head><body><div class="scene">
+  <picture class="layer layer-ground"><img src="../nha/lop-nen-sang.webp" alt=""></picture>
+  <picture class="layer layer-trees"><img src="../nha/lop-cay-sang.webp" alt=""></picture>
+  <picture class="layer layer-house"><img src="../nha/lop-nha-sang.webp" alt="Nhà gỗ"></picture>
+</div><figure class="night-peek"><img src="../nha/canh-sang.webp" alt="Tối"></figure></body></html>`;
+
+  async function loadSample(file, fallback) {
+    try {
+      const r = await fetch(`${SLUG}/${file}`);
+      if (r.ok) return await r.text();
+    } catch {}
+    return fallback;
+  }
+
+  function withBase(html) {
+    const clean = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    const base = `<base href="${new URL(`${SLUG}/`, location.href).href}">`;
+    if (/<head[^>]*>/i.test(clean)) return clean.replace(/<head[^>]*>/i, (m) => m + base);
+    return `<!doctype html><html><head>${base}</head><body>${clean}</body></html>`;
+  }
+
+  function parseTranslate(val) {
+    if (!val || val === 'none') return null;
+    const m = val.match(/translate(?:3d)?\(\s*([+-]?\d*\.?\d+)(?:px)?(?:\s*,\s*([+-]?\d*\.?\d+)(?:px)?)?/i);
+    if (!m) return null;
+    return { x: parseFloat(m[1]), y: m[2] !== undefined ? parseFloat(m[2]) : 0 };
+  }
+
+  function parseMatrix(t) {
+    if (!t || t === 'none') return { x: 0, y: 0 };
+    const m = t.match(/matrix\(([^)]+)\)/);
+    if (!m) return { x: 0, y: 0 };
+    const p = m[1].split(',').map(Number);
+    return { x: p[4] || 0, y: p[5] || 0 };
+  }
+
+  let lastResults = null;
+
+  function renderGrade() {
+    if (!lastResults) return;
+    const passCount = lastResults.filter((x) => x.ok).length;
+    const tot = lastResults.length;
+    $('#tong-diem').innerHTML = `<p class="ket ${passCount === tot ? '' : 'hong'}"><strong>${UX.t(`Passed ${passCount} / ${tot} checks`, `Đạt ${passCount} / ${tot} tiêu chí`)}</strong></p>`;
+    $('#ds-cham').innerHTML = lastResults.map((r) => {
+      const idx = UX.lang === 'vi' ? 1 : 0;
+      return `<li class="${r.ok ? '' : 'truot'}"><strong>${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')} · ${r.ten[idx]}</strong><br>${r.do[idx]}</li>`;
+    }).join('');
+  }
+
+  function gradeDoc(doc, win) {
+    const res = [];
+    const scene = doc.querySelector('.scene');
+    const g = doc.querySelector('.layer-ground');
+    const t = doc.querySelector('.layer-trees');
+    const h = doc.querySelector('.layer-house');
+    const layers = [g, t, h].filter(Boolean);
+
+    // 1. Stage 4:3, max-width <= 640px, overflow hidden, object-fit contain
+    if (!scene) {
+      res.push({
+        ok: false,
+        ten: ['4:3 frame and crisp width (Step 1)', 'Khung 4:3 và cỡ hiển thị sắc nét (Bước 1)'],
+        do: ['Missing .scene container.', 'Không tìm thấy khung .scene trong HTML.']
+      });
+    } else {
+      const sr = scene.getBoundingClientRect();
+      const sc = win.getComputedStyle(scene);
+      const ratio = sr.height > 0 ? sr.width / sr.height : 0;
+      const imgs = layers.map((el) => el.querySelector('img')).filter(Boolean);
+      const allContain = imgs.length === 3 && imgs.every((im) => win.getComputedStyle(im).objectFit === 'contain');
+      const ok = ratio >= 1.28 && ratio <= 1.38 && sr.width >= 320 && sr.width <= 640 && sc.overflow === 'hidden' && allContain;
+      res.push({
+        ok,
+        ten: ['4:3 frame and crisp width (Step 1)', 'Khung 4:3 và cỡ hiển thị sắc nét (Bước 1)'],
+        do: [
+          `Measured ratio ${ratio.toFixed(2)} (need 1.28–1.38 for 4/3), width ${Math.round(sr.width)}px (need 320–640px), overflow: ${sc.overflow}, contain on all 3 images: ${allContain ? 'yes' : 'no'}.`,
+          `Đo được tỉ lệ ${ratio.toFixed(2).replace('.', ',')} (cần 1,28–1,38 cho 4/3), rộng ${Math.round(sr.width)}px (cần 320–640px), overflow: ${sc.overflow}, cả 3 ảnh dùng contain: ${allContain ? 'có' : 'chưa'}.`
+        ]
+      });
+    }
+
+    // 2. Intrinsic width/height attributes on all 3 layers (no CLS)
+    const layerImgs = layers.map((el) => el.querySelector('img')).filter(Boolean);
+    const dimOk = layerImgs.length === 3 && layerImgs.every((im) => Number(im.getAttribute('width')) >= 900 && Number(im.getAttribute('height')) >= 675);
+    res.push({
+      ok: dimOk,
+      ten: ['Intrinsic image dimensions set (Step 1)', 'Khai báo kích thước gốc tránh nhảy khung (Bước 1)'],
+      do: [
+        `Found ${layerImgs.filter((im) => im.getAttribute('width') && im.getAttribute('height')).length}/3 layer images with width and height attributes (expected 1200 and 900 on each <img>).`,
+        `Đo được ${layerImgs.filter((im) => im.getAttribute('width') && im.getAttribute('height')).length}/3 ảnh lớp có đủ thuộc tính width và height (cần 1200 và 900 trên mỗi thẻ img).`
+      ]
+    });
+
+    // 3. Exact pixel stacking (position: relative + absolute + inset: 0)
+    if (!scene || layers.length < 3) {
+      res.push({
+        ok: false,
+        ten: ['Pixel-locked layer stack (Step 2)', 'Chồng ba lớp khớp từng điểm ảnh (Bước 2)'],
+        do: ['Need .scene with .layer-ground, .layer-trees and .layer-house inside.', 'Cần đủ .scene và ba lớp .layer-ground, .layer-trees, .layer-house bên trong.']
+      });
+    } else {
+      const sr = scene.getBoundingClientRect();
+      const sc = win.getComputedStyle(scene);
+      const maxDrift = Math.max(...layers.map((el) => {
+        const r = el.getBoundingClientRect();
+        return Math.max(Math.abs(r.left - sr.left), Math.abs(r.top - sr.top), Math.abs(r.width - sr.width), Math.abs(r.height - sr.height));
+      }));
+      const allAbs = layers.every((el) => win.getComputedStyle(el).position === 'absolute');
+      const ok = sc.position === 'relative' && allAbs && maxDrift <= 2;
+      res.push({
+        ok,
+        ten: ['Pixel-locked layer stack (Step 2)', 'Chồng ba lớp khớp từng điểm ảnh (Bước 2)'],
+        do: [
+          `Measured .scene position: ${sc.position}, all layers absolute: ${allAbs ? 'yes' : 'no'}, max box drift: ${maxDrift.toFixed(1)}px (need <= 2px; check position: relative on .scene and inset: 0 on .layer).`,
+          `Đo được .scene có position: ${sc.position}, ba lớp absolute: ${allAbs ? 'có' : 'chưa'}, lệch khung lớn nhất: ${maxDrift.toFixed(1).replace('.', ',')}px (cần <= 2px; kiểm tra position: relative trên .scene và inset: 0 trên .layer).`
+        ]
+      });
+    }
+
+    // 4. Correct z-index order (ground < trees < house)
+    const zg = g ? parseInt(win.getComputedStyle(g).zIndex, 10) : NaN;
+    const zt = t ? parseInt(win.getComputedStyle(t).zIndex, 10) : NaN;
+    const zh = h ? parseInt(win.getComputedStyle(h).zIndex, 10) : NaN;
+    const zOk = Number.isFinite(zg) && Number.isFinite(zt) && Number.isFinite(zh) && zg < zt && zt < zh;
+    res.push({
+      ok: zOk,
+      ten: ['Depth z-index order (Step 2)', 'Thứ tự chiều sâu z-index (Bước 2)'],
+      do: [
+        `Measured z-index: ground ${Number.isFinite(zg) ? zg : 'auto'}, trees ${Number.isFinite(zt) ? zt : 'auto'}, house ${Number.isFinite(zh) ? zh : 'auto'} (need ground < trees < house so the roof stays in front of the left tree).`,
+        `Đo được z-index: nền ${Number.isFinite(zg) ? zg : 'auto'}, cây ${Number.isFinite(zt) ? zt : 'auto'}, nhà ${Number.isFinite(zh) ? zh : 'auto'} (cần nền < cây < nhà để góc mái ngói nằm trước tán cây trái).`
+      ]
+    });
+
+    // 5. Light/dark <picture> dark sources + clean night preview
+    const darkSources = layers.filter((el) => {
+      if (el.tagName !== 'PICTURE') return false;
+      const src = el.querySelector('source');
+      return src && /prefers-color-scheme:\s*dark/i.test(src.getAttribute('media') || '') && /-toi\.webp/i.test(src.getAttribute('srcset') || '');
+    }).length;
+    const nightImg = doc.querySelector('.night-peek img');
+    const nightFilter = nightImg ? win.getComputedStyle(nightImg).filter : 'none';
+    const nightClean = !nightImg || (nightFilter === 'none' && /canh-toi\.webp/i.test(nightImg.getAttribute('src') || ''));
+    const picOk = darkSources === 3 && nightClean;
+    res.push({
+      ok: picOk,
+      ten: ['Dark theme via <picture>, no fake filter (Step 3)', 'Bản tối dùng <picture>, không dùng filter giả (Bước 3)'],
+      do: [
+        `Found ${darkSources}/3 <picture> layers with <source media="(prefers-color-scheme: dark)" srcset="...-toi.webp">. Night preview clean: ${nightClean ? 'yes' : 'no (avoid brightness filter or daytime image)'}.`,
+        `Tìm thấy ${darkSources}/3 lớp <picture> có <source media="(prefers-color-scheme: dark)" srcset="...-toi.webp">. Ô xem bản đêm sạch: ${nightClean ? 'có' : 'chưa (đừng dùng filter làm tối ảnh ban ngày)'}.`
+      ]
+    });
+
+    // 6. Subtle hover shift (<= 10px each, <= 12px relative, 0px at rest) + transition
+    const shifts = { ground: null, trees: null, house: null };
+    let hasReducedRule = false;
+    let hasLayerTransitionRule = false;
+    for (const sheet of [...doc.styleSheets]) {
+      let rules;
+      try { rules = [...sheet.cssRules]; } catch { continue; }
+      for (const rule of rules) {
+        if (rule.type === 1) {
+          if (/\.layer\b/.test(rule.selectorText) && !/:hover/.test(rule.selectorText) && (rule.style.transition || rule.style.transitionProperty)) {
+            if (/transform|all/i.test(rule.style.transition || rule.style.transitionProperty)) hasLayerTransitionRule = true;
+          }
+          if (/:hover|:focus-visible/.test(rule.selectorText)) {
+            const tr = parseTranslate(rule.style.transform);
+            if (tr) {
+              if (/\.layer-ground\b/.test(rule.selectorText)) shifts.ground = tr;
+              if (/\.layer-trees\b/.test(rule.selectorText)) shifts.trees = tr;
+              if (/\.layer-house\b/.test(rule.selectorText)) shifts.house = tr;
+            }
+          }
+        }
+        if (rule.type === 4 && /prefers-reduced-motion:\s*reduce/i.test(rule.conditionText || rule.media?.mediaText || '')) {
+          for (const sub of [...rule.cssRules]) {
+            if (sub.style && (sub.style.transform === 'none' || /none/.test(sub.style.transition || ''))) {
+              hasReducedRule = true;
+            }
+          }
+        }
+      }
+    }
+    const restMax = layers.length ? Math.max(...layers.map((el) => {
+      const m = parseMatrix(win.getComputedStyle(el).transform);
+      return Math.hypot(m.x, m.y);
+    })) : 0;
+    const definedShifts = Object.values(shifts).filter(Boolean);
+    const maxShift = definedShifts.length ? Math.max(...definedShifts.map((s) => Math.hypot(s.x, s.y))) : 0;
+    const relGH = shifts.ground && shifts.house ? Math.hypot(shifts.house.x - shifts.ground.x, shifts.house.y - shifts.ground.y) : maxShift;
+    const hasTrans = hasLayerTransitionRule || (layers.length === 3 && layers.every((el) => win.getComputedStyle(el).transitionProperty.includes('transform') && win.getComputedStyle(el).transitionDuration !== '0s'));
+    const shiftOk = restMax <= 0.5 && definedShifts.length >= 2 && maxShift > 0.5 && maxShift <= 10 && relGH <= 12 && hasTrans;
+    res.push({
+      ok: shiftOk,
+      ten: ['Gentle hover shift keeps footprint hidden (Step 4)', 'Dịch lớp vừa tay khi rê chuột, giấu kín mảng tối (Bước 4)'],
+      do: [
+        `At rest drift: ${restMax.toFixed(1)}px (need 0px). Hover shifts found: ${definedShifts.length}/3, max shift ${maxShift.toFixed(1)}px (need 1–10px), house-to-ground ${relGH.toFixed(1)}px (need <= 12px), smooth transition: ${hasTrans ? 'yes' : 'no'}.`,
+        `Độ lệch khi nghỉ: ${restMax.toFixed(1).replace('.', ',')}px (cần 0px). Tìm thấy ${definedShifts.length}/3 lớp dịch khi rê, lớn nhất ${maxShift.toFixed(1).replace('.', ',')}px (cần 1–10px), nhà lệch nền ${relGH.toFixed(1).replace('.', ',')}px (cần <= 12px), có transition mượt: ${hasTrans ? 'có' : 'chưa'}.`
+      ]
+    });
+
+    // 7. Reduced motion + keyboard focusable scene
+    const tabOk = scene && scene.getAttribute('tabindex') === '0';
+    const a11yOk = Boolean(tabOk && hasReducedRule);
+    res.push({
+      ok: a11yOk,
+      ten: ['Keyboard focus and prefers-reduced-motion (Step 4)', 'Hỗ trợ bàn phím và prefers-reduced-motion (Bước 4)'],
+      do: [
+        `Scene focusable (tabindex="0"): ${tabOk ? 'yes' : 'no'}. @media (prefers-reduced-motion: reduce) disables layer motion: ${hasReducedRule ? 'yes' : 'no'}.`,
+        `Khung .scene nhận tiêu điểm bàn phím (tabindex="0"): ${tabOk ? 'có' : 'chưa'}. Khối @media (prefers-reduced-motion: reduce) tắt chuyển động lớp: ${hasReducedRule ? 'có' : 'chưa'}.`
+      ]
+    });
+
+    lastResults = res;
+    renderGrade();
+  }
+
+  function runGrade() {
+    const raw = $('#o-ma').value.trim();
+    if (!raw) return;
+    const docHtml = withBase(raw);
+    const frame = $('#khung-cham');
+    const overlay = $('#khung-chong');
+    frame.onload = () => {
+      try { gradeDoc(frame.contentDocument, frame.contentWindow); } catch {}
+    };
+    frame.srcdoc = docHtml;
+    overlay.srcdoc = docHtml;
+  }
+
+  $('#btn-cham').addEventListener('click', runGrade);
+  $('#btn-dan-mau').addEventListener('click', async () => {
+    $('#o-ma').value = await loadSample('loi-giai.html', FALLBACK_GOOD);
+    runGrade();
+  });
+  $('#btn-dan-xau').addEventListener('click', async () => {
+    $('#o-ma').value = await loadSample('xau.html', FALLBACK_BAD);
+    runGrade();
+  });
+  $('#r-mo').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-mo').textContent = v + '%';
+    $('#khung-chong').style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => { renderLab(); renderLoi(); renderGrade(); });
+  renderLab();
+  renderLoi();
+})();
+</script>
+</body></html>

@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x720">
+<title>Đơn đặt sách #M-408 — Bước 2</title>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --surface-soft: #efece3;
+    --ink: #1b201e;
+    --muted: #58615c;
+    --line: #dcd8cd;
+    --accent: #0f6e56;
+    --accent-hover: #0b5945;
+    --accent-soft: #e3f1eb;
+    --warn: #a33b1f;
+    --warn-soft: #fae8e2;
+    --shadow: 0 18px 44px rgba(24, 30, 27, 0.16);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131716;
+      --surface: #1b211f;
+      --surface-soft: #232b28;
+      --ink: #ecf0ed;
+      --muted: #a1aba5;
+      --line: #313b37;
+      --accent: #6fd0ae;
+      --accent-hover: #86dcbd;
+      --accent-soft: #17382e;
+      --warn: #f19e88;
+      --warn-soft: #3d221b;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--font);
+  }
+
+  .page {
+    max-width: 1072px;
+    margin: 0 auto;
+    padding: 24px 20px 36px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+
+  .brand h1 {
+    margin: 0 0 4px;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 14px/1 var(--font);
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  /* Live rhythm inspector strip (reads your own CSS automatically) */
+  .rhythm-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .rhythm-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .rhythm-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .meter {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .meter.is-ready {
+    border-color: var(--accent);
+  }
+
+  .meter.is-warn {
+    border-color: var(--warn);
+  }
+
+  .meter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .meter-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meter.is-ready .meter-tag {
+    color: var(--accent);
+  }
+
+  .meter.is-warn .meter-tag {
+    color: var(--warn);
+  }
+
+  .meter-body {
+    flex: 1;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .meter-note {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-family: var(--mono);
+  }
+
+  .bar-track {
+    height: 7px;
+    border-radius: 99px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+  }
+
+  .bar-fill.is-exit {
+    background: var(--muted);
+  }
+
+  .film-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    align-items: end;
+    height: 62px;
+    padding: 6px 5px 4px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+  }
+
+  .film-row.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .film-cell {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+  }
+
+  .film-box {
+    width: 100%;
+    height: 16px;
+    border-radius: 5px;
+    background: var(--accent);
+  }
+
+  .film-btn {
+    width: 100%;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--accent);
+  }
+
+  .film-time {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gantt {
+    display: grid;
+    gap: 2px;
+    padding: 4px 5px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+  }
+
+  .gantt-row {
+    position: relative;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--line);
+  }
+
+  .gantt-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 99px;
+    background: var(--accent);
+  }
+
+  .gantt-bar.over {
+    background: var(--warn);
+  }
+
+  .rm-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .rm-box {
+    padding: 6px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .rm-box strong {
+    display: block;
+    color: var(--ink);
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  /* High-frequency filter bar: intentionally 0 ms instant switch */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font: 600 13px/1 var(--font);
+    cursor: pointer;
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+
+  .chip:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* 12-card book order grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .cover {
+    flex: 0 0 34px;
+    height: 44px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .card-body {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .card-author {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .card-meta {
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-qty {
+    color: var(--muted);
+  }
+
+  .card-price {
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  /* Confirmation dialog shell (no motion rules yet) */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(18, 24, 21, 0.46);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .overlay[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .dialog {
+    width: min(440px, 100%);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+  }
+
+  .overlay[data-open="true"] .dialog {
+    opacity: 1;
+  }
+
+  .dialog h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.25;
+    font-weight: 680;
+  }
+
+  .dialog p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .summary-list {
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    list-style: none;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .summary-list strong {
+    color: var(--ink);
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Your code starts here */
+
+  /* Step 1: motion tokens */
+  :root {
+    --dur-instant: 90ms;   /* under 100 ms so clicks feel immediate */
+    --dur-base: 220ms;     /* medium dialog and card entrance */
+    --dur-exit-base: 160ms; /* ~73% of enter so closing feels brisk */
+    --ease-out: cubic-bezier(0, 0, 0.2, 1); /* fast start, soft brake */
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);  /* accelerates cleanly away */
+  }
+
+  /* Step 2: sub-100 ms button press feedback */
+  .btn {
+    transition: transform var(--dur-instant) var(--ease-out);
+  }
+
+  .btn:active {
+    transform: scale(0.98); /* subtle 2% press avoids sluggish sink */
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Đơn đặt sách #M-408</h1>
+      <p>Tiệm Sách Mộc · 12 đầu sách (13 cuốn) · Tổng 1.850.000 đ</p>
+    </div>
+    <div class="actions">
+      <span id="order-status" class="status-pill" aria-live="polite">Chờ xác nhận</span>
+      <button id="btn-replay" class="btn" type="button">Chạy lại danh sách</button>
+      <button id="btn-open" class="btn btn-primary" type="button">Xác nhận đơn</button>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Lọc theo nhóm sách">
+    <button class="chip" type="button" data-cat="all" aria-pressed="true">Tất cả (12)</button>
+    <button class="chip" type="button" data-cat="thiet-ke" aria-pressed="false">Thiết kế (4)</button>
+    <button class="chip" type="button" data-cat="van-hoc" aria-pressed="false">Văn học (4)</button>
+    <button class="chip" type="button" data-cat="thu-cong" aria-pressed="false">Thủ công (4)</button>
+  </div>
+
+  <section id="card-grid" class="grid" aria-label="Danh sách 12 đầu sách">
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 0">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#d9e8e1"/><rect x="6" y="8" width="22" height="5" rx="2" fill="#0f6e56"/><rect x="6" y="17" width="14" height="3" rx="1.5" fill="#5e8c7b"/><circle cx="23" cy="33" r="5" fill="#0f6e56" opacity="0.35"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Sổ tay vẽ ký hoạ phố cũ</h2>
+        <p class="card-author">Minh Khôi</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">145.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 1">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e8e2d5"/><rect x="6" y="8" width="18" height="4" rx="2" fill="#5b4d37"/><rect x="6" y="16" width="22" height="16" rx="3" fill="#b7a487"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Chữ in và khoảng thở</h2>
+        <p class="card-author">Thu Hà</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">180.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="thu-cong" style="--i: 2">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#efe2d8"/><circle cx="17" cy="20" r="9" fill="#b86b43"/><rect x="8" y="33" width="18" height="3" rx="1.5" fill="#825037"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Màu của giấy dó</h2>
+        <p class="card-author">Quốc Bảo</p>
+        <div class="card-meta"><span class="card-qty">2 cuốn</span><span class="card-price">240.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="thu-cong" style="--i: 3">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#dde5ea"/><rect x="7" y="10" width="20" height="20" rx="10" fill="#4f6d7a"/><rect x="9" y="34" width="16" height="3" rx="1.5" fill="#77909c"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Ghi chép từ xưởng gốm</h2>
+        <p class="card-author">Lan Phương</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">135.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 4">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e3e8df"/><rect x="7" y="8" width="8" height="28" rx="2" fill="#466353"/><rect x="19" y="15" width="8" height="21" rx="2" fill="#89a392"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Nhịp điệu trong kiến trúc nhà ống</h2>
+        <p class="card-author">Hoàng Nam</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">210.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="van-hoc" style="--i: 5">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e5e1eb"/><path d="M7 30 L17 12 L27 30 Z" fill="#6b5c82"/><rect x="9" y="34" width="16" height="3" rx="1.5" fill="#9a8cad"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Tản văn mùa mưa cao nguyên</h2>
+        <p class="card-author">Khánh Linh</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">95.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="van-hoc" style="--i: 6">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e6eadc"/><path d="M6 12 H28 M6 22 H22 M6 32 H26" stroke="#536b47" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Bản đồ những con hẻm nhỏ</h2>
+        <p class="card-author">Gia Huy</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">165.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="thu-cong" style="--i: 7">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#ece3d7"/><rect x="6" y="10" width="10" height="10" rx="2" fill="#8f6841"/><rect x="18" y="22" width="10" height="10" rx="2" fill="#c09a6b"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Một trăm kiểu ghép gỗ mộc</h2>
+        <p class="card-author">Đức Anh</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">190.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="thiet-ke" style="--i: 8">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#f0ebd8"/><circle cx="17" cy="18" r="8" fill="#c79a2b"/><rect x="8" y="31" width="18" height="4" rx="2" fill="#9c7a26"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Ánh sáng tự nhiên cho phòng đọc</h2>
+        <p class="card-author">Thảo Vy</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">155.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="van-hoc" style="--i: 9">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#e8dfe0"/><rect x="7" y="11" width="20" height="14" rx="2" fill="#8a565d"/><rect x="7" y="29" width="14" height="3" rx="1.5" fill="#b0848a"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Những lá thư gửi người đóng sách</h2>
+        <p class="card-author">Bảo Ngọc</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">110.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="thu-cong" style="--i: 10">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#dbe7e5"/><path d="M17 9 C23 18 24 26 17 34 C10 26 11 18 17 9 Z" fill="#2f6f6a"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Cách pha mực thảo mộc</h2>
+        <p class="card-author">Tấn Phát</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">125.000 đ</span></div>
+      </div>
+    </article>
+
+    <article class="card is-in" data-cat="van-hoc" style="--i: 11">
+      <svg class="cover" viewBox="0 0 34 44" aria-hidden="true"><rect width="34" height="44" rx="5" fill="#eae4dc"/><rect x="8" y="13" width="18" height="14" rx="4" fill="#6f5846"/><rect x="10" y="31" width="14" height="3" rx="1.5" fill="#9c8674"/></svg>
+      <div class="card-body">
+        <h2 class="card-title">Nhật ký tiệm cà phê cuối ngõ</h2>
+        <p class="card-author">Mỹ Duyên</p>
+        <div class="card-meta"><span class="card-qty">1 cuốn</span><span class="card-price">100.000 đ</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="rhythm-strip" aria-label="Dải nhịp đọc từ CSS của bạn">
+    <div id="m-tokens" class="meter">
+      <div class="meter-head"><span>1. Bộ biến nhịp</span><span id="t-tokens" class="meter-tag">Chưa có</span></div>
+      <div id="b-tokens" class="meter-body"></div>
+      <div id="n-tokens" class="meter-note">Đọc từ :root</div>
+    </div>
+    <div id="m-press" class="meter">
+      <div class="meter-head"><span>2. Phản hồi bấm</span><span id="t-press" class="meter-tag">Chưa có</span></div>
+      <div id="b-press" class="meter-body"></div>
+      <div id="n-press" class="meter-note">Đọc từ .btn</div>
+    </div>
+    <div id="m-dialog" class="meter">
+      <div class="meter-head"><span>3. Hộp thoại (5 khung)</span><span id="t-dialog" class="meter-tag">Chưa có</span></div>
+      <div id="b-dialog" class="meter-body"></div>
+      <div id="n-dialog" class="meter-note">Đọc từ .dialog</div>
+    </div>
+    <div id="m-cards" class="meter">
+      <div class="meter-head"><span>4. Nhịp 12 thẻ</span><span id="t-cards" class="meter-tag">Chưa có</span></div>
+      <div id="b-cards" class="meter-body"></div>
+      <div id="n-cards" class="meter-note">Đọc từ .card</div>
+    </div>
+    <div id="m-reduced" class="meter">
+      <div class="meter-head"><span>5. Giảm chuyển động</span><span id="t-reduced" class="meter-tag">Chưa có</span></div>
+      <div id="b-reduced" class="meter-body"></div>
+      <div id="n-reduced" class="meter-note">Đọc luật @media</div>
+    </div>
+  </section>
+</main>
+
+<div id="dialog-overlay" class="overlay" data-open="false" aria-hidden="true" inert>
+  <div id="confirm-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Xác nhận đơn đặt sách #M-408</h2>
+    <p>Đơn sẽ được gói giấy kraft tại chi nhánh Quận 3 và giao trong chiều nay.</p>
+    <ul class="summary-list">
+      <li><span>Số lượng</span><strong>12 đầu sách (13 cuốn)</strong></li>
+      <li><span>Giao tới</span><strong>42 đường Lê Lợi, phường Bến Nghé</strong></li>
+      <li><span>Tổng thanh toán</span><strong>1.850.000 đ</strong></li>
+    </ul>
+    <div class="dialog-actions">
+      <button id="btn-close" class="btn" type="button">Quay lại</button>
+      <button id="btn-confirm" class="btn btn-primary" type="button">Chốt đơn ngay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const overlay = document.getElementById('dialog-overlay');
+  const dialog = document.getElementById('confirm-dialog');
+  const btnOpen = document.getElementById('btn-open');
+  const btnClose = document.getElementById('btn-close');
+  const btnConfirm = document.getElementById('btn-confirm');
+  const btnReplay = document.getElementById('btn-replay');
+  const statusPill = document.getElementById('order-status');
+  const cards = [...document.querySelectorAll('.card')];
+  const chips = [...document.querySelectorAll('.chip')];
+
+  function setDialogOpen(open) {
+    overlay.dataset.open = String(open);
+    overlay.setAttribute('aria-hidden', String(!open));
+    overlay.inert = !open;
+    if (open) {
+      btnClose.focus();
+    } else {
+      btnOpen.focus();
+    }
+  }
+
+  btnOpen.addEventListener('click', () => setDialogOpen(true));
+  btnClose.addEventListener('click', () => setDialogOpen(false));
+  btnConfirm.addEventListener('click', () => {
+    statusPill.textContent = 'Đã xác nhận đơn #M-408';
+    setDialogOpen(false);
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) setDialogOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.dataset.open === 'true') setDialogOpen(false);
+  });
+
+  btnReplay.addEventListener('click', () => {
+    cards.forEach((c) => {
+      c.style.transition = 'none';
+      c.classList.remove('is-in');
+    });
+    void document.body.offsetWidth;
+    cards.forEach((c) => {
+      c.style.transition = '';
+    });
+    void document.body.offsetWidth;
+    requestAnimationFrame(() => {
+      cards.forEach((c) => c.classList.add('is-in'));
+    });
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.cat;
+      chips.forEach((b) => b.setAttribute('aria-pressed', String(b === chip)));
+      let idx = 0;
+      cards.forEach((card) => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.hidden = !show;
+        if (show) {
+          card.style.setProperty('--i', String(idx));
+          idx += 1;
+        }
+      });
+    });
+  });
+
+  /* Helper: read your live CSS to render the 5 visual rhythm meters */
+  function parseMs(val) {
+    if (!val) return 0;
+    const first = String(val).split(',')[0].trim();
+    if (first.endsWith('ms')) return parseFloat(first) || 0;
+    if (first.endsWith('s')) return Math.round((parseFloat(first) || 0) * 1000);
+    return 0;
+  }
+
+  function parseBezier(str) {
+    const s = String(str || '').split(/,(?![^(]*\))/)[0].trim();
+    const m = s.match(/cubic-bezier\(\s*([\d.-]+)\s*,\s*([\d.-]+)\s*,\s*([\d.-]+)\s*,\s*([\d.-]+)\s*\)/);
+    if (m) return [+m[1], +m[2], +m[3], +m[4]];
+    if (s === 'linear') return [0, 0, 1, 1];
+    if (s === 'ease-out') return [0, 0, 0.58, 1];
+    if (s === 'ease-in') return [0.42, 0, 1, 1];
+    if (s === 'ease-in-out') return [0.42, 0, 0.58, 1];
+    return [0.25, 0.1, 0.25, 1];
+  }
+
+  function evalBezier(x, pts) {
+    const [x1, y1, x2, y2] = pts;
+    const c = (t, a, b) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t;
+    const d = (t, a, b) => 3 * (1 - t) * (1 - t) * a + 6 * (1 - t) * t * (b - a) + 3 * t * t * (1 - b);
+    let t = x;
+    for (let i = 0; i < 10; i++) {
+      const err = c(t, x1, x2) - x;
+      const df = d(t, x1, x2);
+      if (Math.abs(err) < 1e-5 || Math.abs(df) < 1e-5) break;
+      t = Math.max(0, Math.min(1, t - err / df));
+    }
+    return c(t, y1, y2);
+  }
+
+  function findReducedRule() {
+    let out = '';
+    for (const sheet of document.styleSheets) {
+      let rules;
+      try { rules = sheet.cssRules; } catch { continue; }
+      for (const r of rules) {
+        if (r.type === 4 && /prefers-reduced-motion\s*:\s*reduce/.test(r.conditionText || r.media.mediaText)) {
+          out += r.cssText + ' ';
+        }
+      }
+    }
+    return out.trim();
+  }
+
+  function readNormalRootVars() {
+    const vars = {};
+    for (const sheet of document.styleSheets) {
+      let rules;
+      try { rules = sheet.cssRules; } catch { continue; }
+      for (const r of rules) {
+        if (r.type === 1 && r.selectorText && /:root\b/.test(r.selectorText)) {
+          for (let i = 0; i < r.style.length; i++) {
+            const name = r.style[i];
+            if (name.startsWith('--')) vars[name] = r.style.getPropertyValue(name).trim();
+          }
+        }
+      }
+    }
+    return vars;
+  }
+
+  function resolveVar(val, el, rootVars) {
+    return String(val || '').replace(/var\(\s*(--[a-zA-Z0-9_-]+)\s*(?:,[^)]*)?\)/g, (_, k) => {
+      if (rootVars && rootVars[k]) return rootVars[k];
+      return getComputedStyle(el).getPropertyValue(k).trim();
+    });
+  }
+
+  function findActiveScale(el, rootVars) {
+    let found = { raw: '', num: 0 };
+    for (const sheet of document.styleSheets) {
+      let rules;
+      try { rules = sheet.cssRules; } catch { continue; }
+      for (const r of rules) {
+        if (r.type !== 1 || !r.selectorText || !/:active\b/.test(r.selectorText)) continue;
+        const parts = r.selectorText.split(',');
+        const matched = parts.some((sel) => {
+          if (!/:active\b/.test(sel)) return false;
+          const base = sel.replace(/:active\b/g, '').trim() || '*';
+          try { return el.matches(base); } catch { return false; }
+        });
+        if (!matched) continue;
+        const tf = resolveVar(r.style.transform, el, rootVars);
+        const sc = resolveVar(r.style.scale, el, rootVars);
+        const mTf = tf.match(/scale(?:3d|X|Y)?\(\s*([\d.]+)/);
+        const mSc = sc.match(/^([\d.]+)/);
+        if (mTf) found = { raw: `scale(${mTf[1]})`, num: parseFloat(mTf[1]) };
+        else if (mSc) found = { raw: `scale(${mSc[1]})`, num: parseFloat(mSc[1]) };
+      }
+    }
+    return found;
+  }
+
+  function renderInspector() {
+    const isReducedNow = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const normalVars = readNormalRootVars();
+    const appliedKeys = [];
+
+    if (isReducedNow) {
+      for (const [k, v] of Object.entries(normalVars)) {
+        document.documentElement.style.setProperty(k, v);
+        appliedKeys.push(k);
+      }
+    }
+
+    try {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const dInst = parseMs(rootStyle.getPropertyValue('--dur-instant'));
+      const dBase = parseMs(rootStyle.getPropertyValue('--dur-base'));
+      const dExit = parseMs(rootStyle.getPropertyValue('--dur-exit-base'));
+      const eOut = rootStyle.getPropertyValue('--ease-out').trim();
+      const eIn = rootStyle.getPropertyValue('--ease-in').trim();
+
+      /* Meter 1: Motion tokens (shapes & status only, no numeric spoilers) */
+      const m1 = document.getElementById('m-tokens');
+      const b1 = document.getElementById('b-tokens');
+      if (dBase > 0 && dExit > 0 && eOut && eIn) {
+        const qOut = evalBezier(0.25, parseBezier(eOut));
+        const qIn = evalBezier(0.25, parseBezier(eIn));
+        const ok1 = dInst > 0 && dInst <= 100 && dExit < dBase && qOut >= 0.35 && qIn <= 0.22;
+        m1.className = 'meter ' + (ok1 ? 'is-ready' : 'is-warn');
+        document.getElementById('t-tokens').textContent = ok1 ? 'Đủ biến' : (dExit >= dBase ? 'Ra chậm' : 'Lệch nhịp');
+        const maxD = Math.max(300, dBase, dExit, dInst);
+        b1.innerHTML =
+          `<div class="bar-row"><span>Bấm</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, dInst / maxD * 100)}%"></div></div></div>` +
+          `<div class="bar-row"><span>Ra</span><div class="bar-track"><div class="bar-fill is-exit" style="width:${Math.min(100, dExit / maxD * 100)}%"></div></div></div>` +
+          `<div class="bar-row"><span>Vào</span><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, dBase / maxD * 100)}%"></div></div></div>`;
+        document.getElementById('n-tokens').textContent = (qOut >= 0.35 && qIn <= 0.22)
+          ? 'Vào nhanh đầu · ra tăng tốc'
+          : 'Đường cong chưa đúng chiều';
+      } else {
+        m1.className = 'meter';
+        document.getElementById('t-tokens').textContent = 'Chưa có';
+        b1.innerHTML = '<div class="bar-row"><span>Bấm</span><div class="bar-track"></div></div><div class="bar-row"><span>Ra</span><div class="bar-track"></div></div><div class="bar-row"><span>Vào</span><div class="bar-track"></div></div>';
+        document.getElementById('n-tokens').textContent = 'Đọc từ :root';
+      }
+
+      /* Meter 2: Button press */
+      const m2 = document.getElementById('m-press');
+      const b2 = document.getElementById('b-press');
+      const btnDur = parseMs(getComputedStyle(btnOpen).transitionDuration);
+      const act = findActiveScale(btnOpen, normalVars);
+      if (btnDur > 0 && act.raw) {
+        const ok2 = btnDur <= 100 && act.num >= 0.94 && act.num <= 0.99;
+        m2.className = 'meter ' + (ok2 ? 'is-ready' : 'is-warn');
+        document.getElementById('t-press').textContent = ok2 ? 'Tức thì' : (btnDur > 100 ? 'Quá chậm' : 'Lún sâu');
+        b2.innerHTML = '<div class="film-row cols-3">' +
+          '<div class="film-cell"><div class="film-btn"></div><span class="film-time">tĩnh</span></div>' +
+          `<div class="film-cell"><div class="film-btn" style="transform:${act.raw};opacity:0.85"></div><span class="film-time">bấm</span></div>` +
+          '<div class="film-cell"><div class="film-btn"></div><span class="film-time">thả</span></div>' +
+          '</div>';
+        document.getElementById('n-press').textContent = ok2
+          ? 'Lún nhẹ · phản hồi nhanh'
+          : (btnDur > 100 ? 'Vượt ngưỡng tức thì' : 'Thu quá sâu khi bấm');
+      } else {
+        m2.className = 'meter';
+        document.getElementById('t-press').textContent = 'Chưa có';
+        b2.innerHTML = '<div class="film-row cols-3"><div class="film-cell"><div class="film-btn" style="opacity:0.25"></div><span class="film-time">tĩnh</span></div><div class="film-cell"><div class="film-btn" style="opacity:0.25"></div><span class="film-time">bấm</span></div><div class="film-cell"><div class="film-btn" style="opacity:0.25"></div><span class="film-time">thả</span></div></div>';
+        document.getElementById('n-press').textContent = 'Đọc từ .btn';
+      }
+
+      /* Meter 3: Dialog 5-frame filmstrip */
+      const m3 = document.getElementById('m-dialog');
+      const b3 = document.getElementById('b-dialog');
+      const exitDur = parseMs(getComputedStyle(dialog).transitionDuration);
+      overlay.dataset.open = 'true';
+      const enterStyle = getComputedStyle(dialog);
+      const enterDur = parseMs(enterStyle.transitionDuration);
+      const enterCurve = parseBezier(enterStyle.transitionTimingFunction);
+      overlay.dataset.open = 'false';
+      if (enterDur > 0) {
+        const enterQ25 = evalBezier(0.25, enterCurve);
+        const ok3 = enterDur >= 160 && enterDur <= 280 && exitDur > 0 && exitDur < enterDur && enterQ25 >= 0.35;
+        m3.className = 'meter ' + (ok3 ? 'is-ready' : 'is-warn');
+        document.getElementById('t-dialog').textContent = ok3 ? 'Đạt nhịp' : 'Lệch nhịp';
+        const steps = [0, 0.25, 0.5, 0.75, 1];
+        b3.innerHTML = '<div class="film-row">' + steps.map((f, idx) => {
+          const y = evalBezier(f, enterCurve);
+          const lift = Math.round(y * 22);
+          const op = (0.2 + y * 0.8).toFixed(2);
+          return `<div class="film-cell"><div class="film-box" style="transform:translateY(-${lift}px);opacity:${op}"></div><span class="film-time">${idx + 1}</span></div>`;
+        }).join('') + '</div>';
+        document.getElementById('n-dialog').textContent = ok3
+          ? 'Vào êm · pha ra ngắn hơn'
+          : (enterQ25 < 0.35 ? 'Pha vào bị khựng đầu' : 'Pha ra chưa ngắn hơn pha vào');
+      } else {
+        m3.className = 'meter';
+        document.getElementById('t-dialog').textContent = 'Chưa có';
+        b3.innerHTML = '<div class="film-row">' + [1, 2, 3, 4, 5].map((n) => `<div class="film-cell"><div class="film-box" style="opacity:0.2"></div><span class="film-time">${n}</span></div>`).join('') + '</div>';
+        document.getElementById('n-dialog').textContent = 'Đọc từ .dialog';
+      }
+
+      /* Meter 4: 12-card stagger timeline */
+      const m4 = document.getElementById('m-cards');
+      const b4 = document.getElementById('b-cards');
+      const cardDurs = cards.map((c) => parseMs(getComputedStyle(c).transitionDuration));
+      const cardDelays = cards.map((c) => parseMs(getComputedStyle(c).transitionDelay));
+      const maxEnd = Math.max(...cards.map((_, i) => cardDurs[i] + cardDelays[i]));
+      if (cardDurs[0] > 0) {
+        const ok4 = maxEnd <= 420 && cardDelays[1] > 0;
+        m4.className = 'meter ' + (ok4 ? 'is-ready' : 'is-warn');
+        document.getElementById('t-cards').textContent = ok4 ? 'Có trần' : 'Kéo dài';
+        const scaleMax = Math.max(420, maxEnd);
+        b4.innerHTML = '<div class="gantt">' + cards.map((_, i) => {
+          const left = (cardDelays[i] / scaleMax * 100).toFixed(1);
+          const width = (cardDurs[i] / scaleMax * 100).toFixed(1);
+          const over = (cardDelays[i] + cardDurs[i]) > 420 ? ' over' : '';
+          return `<div class="gantt-row"><div class="gantt-bar${over}" style="left:${left}%;width:${width}%"></div></div>`;
+        }).join('') + '</div>';
+        document.getElementById('n-cards').textContent = ok4
+          ? 'Đạt trần nhịp · dừng gọn'
+          : 'Chưa chặn trần · kéo dài';
+      } else {
+        m4.className = 'meter';
+        document.getElementById('t-cards').textContent = 'Chưa có';
+        b4.innerHTML = '<div class="gantt">' + cards.map(() => '<div class="gantt-row"></div>').join('') + '</div>';
+        document.getElementById('n-cards').textContent = 'Đọc từ .card';
+      }
+    } finally {
+      for (const k of appliedKeys) {
+        document.documentElement.style.removeProperty(k);
+      }
+    }
+
+    /* Meter 5: Reduced motion */
+    const m5 = document.getElementById('m-reduced');
+    const b5 = document.getElementById('b-reduced');
+    const rmText = findReducedRule();
+    const hasZeroMove = /--move-y\s*:\s*0(px)?\b/.test(rmText);
+    const hasZeroStagger = /--stagger-step\s*:\s*0(ms|s)?\b/.test(rmText);
+    const hasZeroInst = /--dur-instant\s*:\s*0(ms|s)?\b/.test(rmText);
+    const hasUnitScale = /--scale-from\s*:\s*1(\.0+)?\b/.test(rmText);
+    const hasFade = /--dur-base\s*:\s*[1-9]\d*(ms|s)\b/.test(rmText);
+    if (rmText && hasZeroMove && hasZeroStagger && hasZeroInst && hasUnitScale) {
+      m5.className = 'meter is-ready';
+      document.getElementById('t-reduced').textContent = isReducedNow ? 'Đang bật' : 'Đủ luật';
+      b5.innerHTML = `<div class="rm-pair"><div class="rm-box"><strong>Bình thường</strong>Trượt + mờ dần</div><div class="rm-box"><strong>Giảm động</strong>Bỏ trượt · ${hasFade ? 'giữ mờ' : 'tắt hết'}</div></div>`;
+      document.getElementById('n-reduced').textContent = isReducedNow
+        ? 'Đang chạy chế độ giảm động'
+        : 'Đã khử trượt và lệch nhịp';
+    } else {
+      m5.className = 'meter';
+      document.getElementById('t-reduced').textContent = rmText ? 'Thiếu biến' : 'Chưa có';
+      b5.innerHTML = `<div class="rm-pair"><div class="rm-box"><strong>Bình thường</strong>Đang chạy</div><div class="rm-box"><strong>Giảm động</strong>${rmText ? 'Còn trượt hoặc lệch' : 'Chưa có @media'}</div></div>`;
+      document.getElementById('n-reduced').textContent = 'Đọc luật @media';
+    }
+  }
+
+  renderInspector();
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.addEventListener) mq.addEventListener('change', renderInspector);
+  }
+})();
+</script>
+</body>
+</html>

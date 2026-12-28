@@ -1389,7 +1389,8 @@ ${iconLines}
     }
   }
 
-  function cleanup() {
+  function cleanup(event) {
+    if (event.persisted) return; // the Back button may bring this page back as it was
     clearTimeout(playTimer);
     clearTimeout(gradeTimeout);
     window.removeEventListener('message', onMessage);

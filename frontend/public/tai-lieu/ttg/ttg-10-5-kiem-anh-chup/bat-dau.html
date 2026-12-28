@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm ảnh chụp · Sổ Học Nắng</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-2: #efede7;
+    --line: #dcd9cf;
+    --ink: #1a1f1d;
+    --muted: #535c58;
+    --accent: #0e6655;
+    --accent-bg: #e3f1ec;
+    --warn: #8a5300;
+    --warn-bg: #fbf0d9;
+    --fail: #b42318;
+    --fail-bg: #fdebe8;
+    --radius-lg: 14px;
+    --radius-sm: 8px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #1a2022;
+      --surface-2: #232b2e;
+      --line: #303a3e;
+      --ink: #edf1ef;
+      --muted: #a2ada8;
+      --accent: #5ec9a7;
+      --accent-bg: #16352d;
+      --warn: #ebb95c;
+      --warn-bg: #362a14;
+      --fail: #f4897b;
+      --fail-bg: #3c201d;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--font);
+  }
+
+  .app {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 20px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 650;
+  }
+
+  .brand p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .capture-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: 13px;
+    font-weight: 560;
+  }
+
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse-live 1.1s ease-in-out infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.25;
+      transform: scale(1.45);
+    }
+  }
+
+  .btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    padding: 0 14px;
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+  }
+
+  .btn:focus-visible,
+  .case-btn:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+  }
+
+  .matrix-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .matrix-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 620;
+  }
+
+  .matrix-summary {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .matrix {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .case-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-height: 68px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .case-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .case-btn[aria-current="true"] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .case-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .case-stat {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .shot figcaption {
+    font-size: 13px;
+    font-weight: 560;
+    color: var(--muted);
+  }
+
+  .shot canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .control {
+    display: grid;
+    gap: 4px;
+    min-width: 190px;
+    flex: 1 1 200px;
+  }
+
+  .control-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .control-top strong {
+    font-family: var(--mono);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .control input[type="range"] {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+
+  .report {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding-top: 14px;
+    font-size: 14px;
+  }
+
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 620;
+    font-size: 13px;
+  }
+
+  .report-metric {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .report-box {
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 780px) {
+    .matrix {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stage {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Your code starts here */
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Kiểm ảnh chụp · Sổ Học Nắng</h1>
+      <p>Bản dựng #214 so với ảnh chuẩn trên hai cỡ màn hình và hai nền</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="capture-pill" class="capture-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="capture-text">Chuyển động đang chạy</span>
+      </span>
+      <button id="btn-freeze" class="btn" type="button" aria-pressed="false">Đóng băng chuyển động</button>
+      <button id="btn-rerun" class="btn" type="button">Chạy lại</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="matrix-title">
+    <div class="matrix-head">
+      <h2 id="matrix-title">Bốn trường hợp chụp tự động</h2>
+      <p id="matrix-summary" class="matrix-summary">Chưa chạy kiểm ảnh</p>
+    </div>
+    <div id="matrix" class="matrix">
+      <button class="case-btn" type="button" data-case="0" aria-current="true">
+        <span class="case-name">390px · Nền sáng</span>
+        <span class="case-stat">Chưa đo</span>
+      </button>
+      <button class="case-btn" type="button" data-case="1">
+        <span class="case-name">390px · Nền tối</span>
+        <span class="case-stat">Chưa đo</span>
+      </button>
+      <button class="case-btn" type="button" data-case="2">
+        <span class="case-name">1280px · Nền sáng</span>
+        <span class="case-stat">Chưa đo</span>
+      </button>
+      <button class="case-btn" type="button" data-case="3">
+        <span class="case-name">1280px · Nền tối</span>
+        <span class="case-stat">Chưa đo</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Khu vực so ảnh">
+    <div class="stage">
+      <figure class="shot">
+        <figcaption>Ảnh chuẩn</figcaption>
+        <canvas id="cv-base" width="320" height="200"></canvas>
+      </figure>
+      <figure class="shot">
+        <figcaption>Ảnh mới</figcaption>
+        <canvas id="cv-curr" width="320" height="200"></canvas>
+      </figure>
+      <figure class="shot">
+        <figcaption>Bản đồ lệch</figcaption>
+        <canvas id="cv-diff" width="320" height="200"></canvas>
+      </figure>
+    </div>
+
+    <div class="controls">
+      <label class="control" for="range-tol">
+        <span class="control-top">
+          <span>Ngưỡng kênh màu</span>
+          <strong id="val-tol">18</strong>
+        </span>
+        <input id="range-tol" type="range" min="0" max="60" step="1" value="18">
+      </label>
+      <label class="control" for="range-ratio">
+        <span class="control-top">
+          <span>Ngưỡng tỉ lệ lệch</span>
+          <strong id="val-ratio">0,5%</strong>
+        </span>
+        <input id="range-ratio" type="range" min="0" max="5" step="0.1" value="0.5">
+      </label>
+    </div>
+
+    <div id="report" class="report" aria-live="polite">
+      <span id="rep-verdict" class="verdict">Chờ đo</span>
+      <span id="rep-pixels" class="report-metric">0 / 64.000 điểm ảnh (0,00%)</span>
+      <span id="rep-box" class="report-box">Chưa có vùng lệch</span>
+    </div>
+  </section>
+</main>
+
+<script>
+  const W = 320;
+  const H = 200;
+
+  function toDataSvg(inner) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">' + inner + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function mobileScene(opts) {
+    return [
+      '<rect width="320" height="200" fill="' + opts.backdrop + '"/>',
+      '<rect x="84" y="8" width="152" height="184" rx="12" fill="' + opts.cardBg + '" stroke="' + opts.frameStroke + '" stroke-width="1"/>',
+      '<circle cx="102" cy="24" r="5" fill="' + opts.accent + '"/>',
+      '<rect x="114" y="21" width="56" height="6" rx="3" fill="' + opts.ink + '"/>',
+      '<rect x="206" y="21" width="16" height="2" fill="' + opts.muted + '"/>',
+      '<rect x="206" y="26" width="16" height="2" fill="' + opts.muted + '"/>',
+      '<rect x="85" y="38" width="150" height="1" fill="' + opts.line + '"/>',
+      '<rect x="96" y="48" width="128" height="76" rx="8" fill="' + opts.innerBg + '" stroke="' + opts.line + '" stroke-width="1"/>',
+      '<rect x="106" y="58" width="52" height="12" rx="6" fill="' + opts.tagBg + '"/>',
+      '<rect x="114" y="62" width="36" height="4" rx="2" fill="' + opts.tagInk + '"/>',
+      '<rect x="106" y="78" width="96" height="7" rx="3" fill="' + opts.ink + '"/>',
+      '<rect x="106" y="91" width="74" height="5" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="106" y="106" width="108" height="6" rx="3" fill="' + opts.track + '"/>',
+      '<rect x="106" y="106" width="' + opts.progressW + '" height="6" rx="3" fill="' + opts.accent + '"/>',
+      '<rect x="102" y="' + opts.btnY + '" width="116" height="24" rx="6" fill="' + opts.btnBg + '"/>',
+      '<rect x="136" y="' + (opts.btnY + 9) + '" width="48" height="6" rx="3" fill="' + opts.btnInk + '"/>'
+    ].join('');
+  }
+
+  function desktopScene(opts) {
+    return [
+      '<rect width="320" height="200" fill="' + opts.backdrop + '"/>',
+      '<rect x="12" y="10" width="296" height="180" rx="8" fill="' + opts.cardBg + '" stroke="' + opts.line + '" stroke-width="1"/>',
+      '<rect x="13" y="11" width="294" height="26" fill="' + opts.topBg + '"/>',
+      '<rect x="13" y="37" width="294" height="1" fill="' + opts.line + '"/>',
+      '<circle cx="28" cy="24" r="5" fill="' + opts.accent + '"/>',
+      '<rect x="40" y="21" width="48" height="6" rx="3" fill="' + opts.ink + '"/>',
+      '<rect x="114" y="22" width="28" height="4" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="150" y="22" width="28" height="4" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="250" y="17" width="44" height="14" rx="5" fill="' + opts.accent + '"/>',
+      '<rect x="13" y="38" width="68" height="151" fill="' + opts.sideBg + '"/>',
+      '<rect x="81" y="38" width="1" height="151" fill="' + opts.line + '"/>',
+      '<rect x="24" y="52" width="44" height="6" rx="3" fill="' + opts.accent + '"/>',
+      '<rect x="24" y="68" width="38" height="5" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="24" y="82" width="42" height="5" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="24" y="96" width="32" height="5" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="94" y="50" width="84" height="8" rx="3" fill="' + opts.ink + '"/>',
+      '<rect x="' + opts.dotX + '" y="52" width="6" height="6" rx="3" fill="' + opts.accent + '"/>',
+      '<rect x="94" y="68" width="96" height="106" rx="8" fill="' + opts.innerBg + '" stroke="' + opts.line + '" stroke-width="1"/>',
+      '<rect x="104" y="78" width="76" height="36" rx="5" fill="' + opts.thumbBg + '"/>',
+      '<rect x="104" y="124" width="64" height="6" rx="3" fill="' + opts.ink + '"/>',
+      '<rect x="104" y="136" width="52" height="5" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="104" y="152" width="76" height="6" rx="3" fill="' + opts.track + '"/>',
+      '<rect x="104" y="152" width="54" height="6" rx="3" fill="' + opts.accent + '"/>',
+      '<rect x="200" y="68" width="96" height="106" rx="8" fill="' + opts.innerBg + '" stroke="' + opts.line + '" stroke-width="1"/>',
+      '<rect x="210" y="78" width="76" height="36" rx="5" fill="' + opts.thumbBg + '"/>',
+      '<rect x="210" y="124" width="58" height="6" rx="3" fill="' + opts.ink + '"/>',
+      '<rect x="210" y="136" width="48" height="5" rx="2" fill="' + opts.muted + '"/>',
+      '<rect x="210" y="152" width="76" height="6" rx="3" fill="' + opts.track + '"/>',
+      '<rect x="210" y="152" width="38" height="6" rx="3" fill="' + opts.accent + '"/>'
+    ].join('');
+  }
+
+  const LIGHT_MOB = {
+    backdrop: '#eeece4', cardBg: '#ffffff', frameStroke: '#d4d0c5', line: '#e5e2d8',
+    innerBg: '#f7f6f2', ink: '#1a1f1d', muted: '#6a736e', accent: '#0e6655',
+    tagBg: '#e3f1ec', tagInk: '#0e6655', track: '#dfdcd2', progressW: 74,
+    btnY: 140, btnBg: '#0e6655', btnInk: '#ffffff'
+  };
+
+  const DARK_MOB = {
+    backdrop: '#131719', cardBg: '#1c2225', frameStroke: '#303a3e', line: '#2c3539',
+    innerBg: '#232b2e', ink: '#e8eeec', muted: '#95a19b', accent: '#5ec9a7',
+    tagBg: '#16352d', tagInk: '#5ec9a7', track: '#323d42', progressW: 74,
+    btnY: 140, btnBg: '#5ec9a7', btnInk: '#121617'
+  };
+
+  const LIGHT_DESK = {
+    backdrop: '#eeece4', cardBg: '#ffffff', topBg: '#f7f6f2', sideBg: '#faf9f5',
+    innerBg: '#f7f6f2', thumbBg: '#e3f1ec', line: '#dfdcd2', ink: '#1a1f1d',
+    muted: '#6a736e', accent: '#0e6655', track: '#dfdcd2', dotX: 186
+  };
+
+  const DARK_DESK = {
+    backdrop: '#131719', cardBg: '#1c2225', topBg: '#20282b', sideBg: '#181e20',
+    innerBg: '#232b2e', thumbBg: '#16352d', line: '#303a3e', ink: '#e8eeec',
+    muted: '#95a19b', accent: '#5ec9a7', track: '#323d42', dotX: 186
+  };
+
+  const CASES = [
+    {
+      name: '390px · Nền sáng',
+      baseSvg: toDataSvg(mobileScene(LIGHT_MOB)),
+      currSvg: toDataSvg(mobileScene(Object.assign({}, LIGHT_MOB, { btnY: 148 })))
+    },
+    {
+      name: '390px · Nền tối',
+      baseSvg: toDataSvg(mobileScene(DARK_MOB)),
+      currSvg: toDataSvg(mobileScene(Object.assign({}, DARK_MOB, { tagBg: '#e3f1ec', btnBg: '#e3f1ec', btnInk: '#ffffff' })))
+    },
+    {
+      name: '1280px · Nền sáng',
+      baseSvg: toDataSvg(desktopScene(LIGHT_DESK)),
+      currSvg: toDataSvg(desktopScene(Object.assign({}, LIGHT_DESK, { sideBg: '#f5f4f0', dotX: 189 })))
+    },
+    {
+      name: '1280px · Nền tối',
+      baseSvg: toDataSvg(desktopScene(DARK_DESK)),
+      currSvg: toDataSvg(desktopScene(DARK_DESK))
+    }
+  ];
+
+  function loadSvg(dataUrl) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  }
+
+  const cvBase = document.getElementById('cv-base');
+  const cvCurr = document.getElementById('cv-curr');
+  const cvDiff = document.getElementById('cv-diff');
+  const ctxBase = cvBase.getContext('2d', { willReadFrequently: true });
+  const ctxCurr = cvCurr.getContext('2d', { willReadFrequently: true });
+  const ctxDiff = cvDiff.getContext('2d');
+
+  const btnFreeze = document.getElementById('btn-freeze');
+  const btnRerun = document.getElementById('btn-rerun');
+  const captureText = document.getElementById('capture-text');
+  const matrixSummary = document.getElementById('matrix-summary');
+  const caseButtons = Array.from(document.querySelectorAll('.case-btn'));
+  const tolInput = document.getElementById('range-tol');
+  const ratioInput = document.getElementById('range-ratio');
+  const valTol = document.getElementById('val-tol');
+  const valRatio = document.getElementById('val-ratio');
+  const repVerdict = document.getElementById('rep-verdict');
+  const repPixels = document.getElementById('rep-pixels');
+  const repBox = document.getElementById('rep-box');
+
+  const fmtInt = new Intl.NumberFormat('vi-VN');
+  const fmtPct = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtOne = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  let activeIndex = 0;
+
+  // Your code starts here
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    if (typeof setFreeze === 'function') setFreeze(true);
+    if (typeof runMatrix === 'function') return runMatrix();
+    if (typeof drawPair === 'function') {
+      const pair = await drawPair(CASES[activeIndex]);
+      if (typeof diffPixels === 'function') {
+        const res = diffPixels(pair.base, pair.curr, Number(tolInput.value));
+        if (typeof renderReport === 'function') renderReport(res, Number(ratioInput.value));
+      }
+    }
+  });
+</script>
+</body>
+</html>

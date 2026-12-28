@@ -1,0 +1,403 @@
+<span class="eyebrow">Chương 6 · Bài 6.1</span>
+<h2>Hệ toạ độ và viewBox: tự tay vẽ huy hiệu Kibi</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng huy hiệu Kibi, bước đệm tới con robot đầy đủ ở Bài 6.4. Bạn sẽ nắm lưới <code>viewBox</code>, đủ sáu hình cơ bản và cách dùng màu tô cùng nét viền.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/mau.html" target="_blank" rel="noopener">bản mẫu Huy hiệu Kibi</a> ở tab riêng rồi thử co kéo cửa sổ. Chưa mở DevTools, bạn đoán bằng mắt ba câu rồi ghi lại, cuối bài mình so:</p>
+<ol>
+  <li>Huy hiệu Kibi chiếm khoảng bao nhiêu phần chiều ngang ô nền bên trái?</li>
+  <li>Cả huy hiệu ghép từ bao nhiêu hình SVG riêng lẻ?</li>
+  <li>Khoảng trống giữa hai mắt rộng bằng mấy lần bề rộng một mắt?</li>
+</ol>
+
+<h3>Mổ huy hiệu thành sáu lớp</h3>
+<p>Mình tách chân dung này thành sáu lớp xếp chồng:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Khung lưới và đầu</span><span class="lz-d">Mở tờ giấy kẻ ô vuông rồi đưa đầu vào giữa.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Cổ, tai và kính</span><span class="lz-d">Đặt cổ, tai sau đầu và mặt kính lên trước.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Mắt, đèn và bóng</span><span class="lz-d">Vẽ hình tròn và bầu dục từ tâm, bán kính.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Vệt sáng và cần</span><span class="lz-d">Nối đoạn thẳng chỉ hiện lên nhờ nét vẽ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Cổ áo, miệng và sóng</span><span class="lz-d">Nối chuỗi điểm thành đa giác và đường hở.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 6</span><span class="lz-t">Viền và đầu nét</span><span class="lz-d">Chạy viền đều và làm mềm góc gãy.</span></div>
+</div>
+<p>Lưu <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> thành <code>kibi-badge.html</code> rồi mở bằng trình duyệt. Tệp đã có sẵn thẻ, biến màu sáng tối (như <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Bài 12.4</a>) và khối đầu <code>#head</code> nằm sát mép trái.</p>
+
+<h3>Bước 1: Đặt tờ giấy kẻ ô <code>viewBox</code> và đưa đầu vào giữa</h3>
+<p>Hãy xem <code>viewBox</code> như tờ giấy kẻ ô có gốc <code>(0, 0)</code> ở trên trái, trục <code>x</code> sang phải và <code>y</code> xuống dưới. Bốn số của nó chọn vùng lưới chiếu vào ô CSS. Xong bước này, khối đầu xanh ngọc đứng cân giữa ô nền và tự co giãn sắc nét.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-1.webp" width="840" height="400" loading="lazy" alt="Thẻ huy hiệu Kibi sau Bước 1 có khối đầu chữ nhật bo góc màu xanh ngọc nằm cân giữa ô nền"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Đặt <code>viewBox</code> thành lưới vuông 240 đơn vị, rồi sửa mép trái <code>x</code> của <code>#head</code> (rộng 128) cho cân giữa. Ở CSS, đặt <code>max-width</code> cho <code>.badge</code> ngang cỡ lưới và điền <code>fill</code> cho <code>.shell</code>.</p>
+<pre><code class="language-html">&lt;svg id="kibi-badge" class="badge" viewBox="___" role="img" aria-labelledby="badge-title badge-desc"&gt;
+  &lt;title id="badge-title"&gt;Huy hiệu Kibi&lt;/title&gt;
+  &lt;desc id="badge-desc"&gt;Chân dung hình học của robot Kibi với ăng-ten, mặt kính, đôi mắt sáng và cổ áo mang sóng tín hiệu.&lt;/desc&gt;
+
+  &lt;rect id="head" x="___" y="62" width="128" height="96" rx="28" class="shell"/&gt;</code></pre>
+<pre><code class="language-css">.badge {
+  display: block;
+  width: 100%;
+  max-width: ___;
+  height: auto;
+}
+
+@media (max-width: 680px) {
+  .badge {
+    max-width: 208px;
+  }
+}
+
+.shell {
+  fill: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 6.8 và 2.2:</strong> <code>role="img"</code>, <code>aria-labelledby</code>, <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code> phục vụ trình đọc màn hình (Bài 6.8), còn <code>rx="28"</code> bo góc giống <code>border-radius</code> (Bài 2.2).</p></div>
+<p><strong>Đúng rồi khi:</strong> đầu xanh ngọc đứng giữa ô nền và co từ 240px xuống 208px dưới mốc 680px.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Lưới rộng 240 và đầu rộng 128 thì còn thừa bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt <code>viewBox</code> tại gốc với hai cạnh bằng nhau, chia đều phần thừa cho <code>x</code>, giữ <code>max-width</code> ngang lưới và tra biến màu vỏ ở <code>:root</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>viewBox="0 0 240 240"</code>, <code>x="56"</code>, <code>max-width: 240px;</code>, <code>fill: var(--shell);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code class="language-html">&lt;svg id="kibi-badge" class="badge" viewBox="0 0 240 240" role="img" aria-labelledby="badge-title badge-desc"&gt;
+  &lt;title id="badge-title"&gt;Huy hiệu Kibi&lt;/title&gt;
+  &lt;desc id="badge-desc"&gt;Chân dung hình học của robot Kibi với ăng-ten, mặt kính, đôi mắt sáng và cổ áo mang sóng tín hiệu.&lt;/desc&gt;
+
+  &lt;rect id="head" x="56" y="62" width="128" height="96" rx="28" class="shell"/&gt;</code></pre>
+<pre><code class="language-css">.badge {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+@media (max-width: 680px) {
+  .badge {
+    max-width: 208px;
+  }
+}
+
+.shell {
+  fill: var(--shell);
+}</code></pre>
+<p>Mép trái 56 đặt tâm đầu vào trục 120, còn <code>viewBox</code> giữ hình nét khi co giãn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>viewBox</code> thành <code>0 0 120 120</code>. Khung nhìn thu về góc trên trái làm đầu phóng gấp đôi và bị cắt mép phải lẫn đáy. Xem xong trả lại <code>0 0 240 240</code>.</p>
+
+<h3>Bước 2: Xếp cổ, tai và mặt kính theo thứ tự vẽ</h3>
+<p>SVG không có <code>z-index</code> mà xếp lớp như giấy cắt dán trên bàn: thẻ viết trước nằm dưới, thẻ viết sau phủ lên trên. Xong bước này, Kibi có cổ, hai tai lồng gọn sau vỏ đầu và mặt kính tối nằm phủ lên phía trước.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-2.webp" width="840" height="400" loading="lazy" alt="Huy hiệu Kibi sau Bước 2 có cổ kim loại, hai tai nằm sau vỏ đầu và mặt kính tối đặt phía trước"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Dán ba thẻ đầu ngay <em>trước</em> <code>#head</code> và <code>#visor</code> ngay <em>sau</em> <code>#head</code>. Tính <code>x</code> của <code>#ear-right</code> cho cân tai trái và của <code>#visor</code> cho nằm giữa đầu. Sau đó điền <code>fill</code> cho <code>.metal</code> và <code>.visor</code>.</p>
+<pre><code class="language-html">&lt;rect id="neck" x="104" y="154" width="32" height="18" rx="4" class="metal"/&gt;
+&lt;rect id="ear-left" x="42" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+&lt;rect id="ear-right" x="___" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+
+&lt;rect id="visor" x="___" y="76" width="100" height="68" rx="14" class="visor"/&gt;</code></pre>
+<pre><code class="language-css">.metal {
+  fill: ___;
+}
+
+.visor {
+  fill: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.2:</strong> mặt kính lùi vào 14 đơn vị quanh đầu nên đặt sẵn <code>rx="14"</code> (28 trừ 14) để góc trong cong đồng tâm với góc ngoài.</p></div>
+<p><strong>Đúng rồi khi:</strong> cổ lộ ra dưới cằm, hai tai cân hai bên với mép trong chìm sau đầu, và mặt kính nằm giữa mặt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi lật hình chữ nhật rộng 16 qua trục 120, bạn nhớ trừ bề rộng chưa? Mặt kính rộng 100 cách mỗi mép lưới bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lật tai phải qua trục giữa (nhớ <code>&lt;rect&gt;</code> tính từ mép trái), chia đều phần thừa cho <code>x</code> mặt kính và tra biến màu ở <code>:root</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>x="182"</code>, <code>x="70"</code>, <code>fill: var(--metal);</code>, <code>fill: var(--visor);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code class="language-html">&lt;rect id="neck" x="104" y="154" width="32" height="18" rx="4" class="metal"/&gt;
+&lt;rect id="ear-left" x="42" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+&lt;rect id="ear-right" x="182" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+
+&lt;rect id="visor" x="70" y="76" width="100" height="68" rx="14" class="visor"/&gt;</code></pre>
+<pre><code class="language-css">.metal {
+  fill: var(--metal);
+}
+
+.visor {
+  fill: var(--visor);
+}</code></pre>
+<p>Hai tai đứng trước <code>#head</code> nên đầu che gọn 2 đơn vị mép ghép, còn <code>#visor</code> đứng sau để nổi lên trên.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> chuyển hai thẻ tai xuống <em>sau</em> <code>#head</code>. Một dải xám mảnh chừng 2px đè lên vỏ xanh thay vì chìm vào sau. Xem xong đưa lại trước <code>#head</code>.</p>
+
+<h3>Bước 3: Vẽ mắt, bóng đèn và bóng đáy từ tâm và bán kính</h3>
+<p>Hình tròn <code>&lt;circle&gt;</code> như cắm mũi compa ở tâm <code>(cx, cy)</code> quay bán kính <code>r</code>, còn ép dẹt nó theo hai bán kính <code>rx</code> và <code>ry</code> thì ra hình bầu dục <code>&lt;ellipse&gt;</code>. Xong bước này, Kibi có đôi mắt sáng kèm chấm lấp lánh, bóng đèn cam trên đỉnh và vệt bóng bên dưới.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-3.webp" width="840" height="400" loading="lazy" alt="Huy hiệu Kibi sau Bước 3 có thêm đôi mắt sáng, chấm lấp lánh, bóng đèn cam trên đỉnh và bóng bầu dục bên dưới"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Dán <code>#ground-shadow</code> trước <code>#neck</code> và sáu thẻ tròn ngay <em>sau</em> <code>#visor</code>. Đặt <code>cx</code> bóng đáy vào trục giữa và lật <code>cx</code> của <code>#eye-right</code> qua trục. Chọn bán kính <code>r</code> đều cho hai mắt và tìm <code>cy</code> của <code>#antenna-bulb</code> từ <code>#bulb-dot</code>. Ở CSS, điền <code>fill</code> cho <code>.signal</code>.</p>
+<pre><code class="language-html">&lt;ellipse id="ground-shadow" cx="___" cy="212" rx="64" ry="8" class="shadow"/&gt;
+
+&lt;circle id="eye-left" cx="98" cy="106" r="___" class="eye"/&gt;
+&lt;circle id="eye-left-dot" cx="94" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="eye-right" cx="___" cy="106" r="___" class="eye"/&gt;
+&lt;circle id="eye-right-dot" cx="138" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="antenna-bulb" cx="120" cy="___" r="10" class="signal"/&gt;
+&lt;circle id="bulb-dot" cx="117" cy="25" r="3" class="catchlight"/&gt;</code></pre>
+<pre><code class="language-css">.shadow {
+  fill: var(--shadow);
+}
+
+.eye {
+  fill: var(--eye);
+}
+
+.signal {
+  fill: ___;
+}
+
+.catchlight {
+  fill: var(--catchlight);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai mắt cân trong kính, bóng đèn nằm giữa phía trên đầu và vệt bóng nằm giữa bên dưới.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chấm <code>#bulb-dot</code> ở <code>(117, 25)</code> lệch trái 3 đơn vị so với tâm 120. Nếu nó cũng lệch lên 3 đơn vị thì <code>cy</code> bóng đèn nằm ở đâu, và hai mắt trong kính cao 68 cần bán kính cỡ nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt bóng đáy vào trục giữa rồi lật mắt phải qua trục. Chọn cùng bán kính <code>r</code> vừa vặn cho hai mắt, suy <code>cy</code> bóng đèn từ độ lệch của <code>#bulb-dot</code> và tra biến tín hiệu ở <code>:root</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>cx="120"</code>, <code>r="11"</code> cho hai mắt, <code>cx="142"</code>, <code>cy="28"</code>, <code>fill: var(--signal);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code class="language-html">&lt;ellipse id="ground-shadow" cx="120" cy="212" rx="64" ry="8" class="shadow"/&gt;
+
+&lt;circle id="eye-left" cx="98" cy="106" r="11" class="eye"/&gt;
+&lt;circle id="eye-left-dot" cx="94" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="eye-right" cx="142" cy="106" r="11" class="eye"/&gt;
+&lt;circle id="eye-right-dot" cx="138" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="antenna-bulb" cx="120" cy="28" r="10" class="signal"/&gt;
+&lt;circle id="bulb-dot" cx="117" cy="25" r="3" class="catchlight"/&gt;</code></pre>
+<pre><code class="language-css">.shadow {
+  fill: var(--shadow);
+}
+
+.eye {
+  fill: var(--eye);
+}
+
+.signal {
+  fill: var(--signal);
+}
+
+.catchlight {
+  fill: var(--catchlight);
+}</code></pre>
+<p>Tâm <code>cx</code> đối xứng quanh 120 giữ hai mắt cân, còn <code>#ground-shadow</code> đứng trên cùng để nằm dưới cổ áo.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>ry="8"</code> của <code>#ground-shadow</code> thành <code>64</code> bằng <code>rx</code>. Vệt bóng phình thành hình tròn trồi lên sau cằm và bị cắt đáy ở mép dưới <code>viewBox</code>. Xem xong trả lại <code>8</code>.</p>
+
+<h3>Bước 4: Nối vệt sáng và cần ăng-ten bằng <code>&lt;line&gt;</code></h3>
+<p>Đoạn thẳng <code>&lt;line&gt;</code> như sợi chỉ căng giữa hai chiếc đinh <code>(x1, y1)</code> và <code>(x2, y2)</code>. Nó không có lòng để tô nên chỉ hiện khi bạn vẽ nét <code>stroke</code>. Xong bước này, mặt kính có vệt sáng ngang và cần ăng-ten nối khít đầu với bóng đèn.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-4.webp" width="840" height="400" loading="lazy" alt="Huy hiệu Kibi sau Bước 4 có thêm vệt sáng ngang trên mặt kính và cần ăng-ten nối đầu với bóng đèn"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Dán hai thẻ sau <code>#bulb-dot</code>. Điền <code>y2</code> của <code>#visor-glint</code> cho vệt sáng nằm ngang. Điền <code>y1</code> và <code>y2</code> của <code>#antenna-stem</code> để nối đỉnh đầu lên đáy bóng đèn, rồi đặt màu <code>stroke</code> cho <code>.stem</code>.</p>
+<pre><code class="language-html">&lt;line id="visor-glint" x1="80" y1="85" x2="104" y2="___" class="glint"/&gt;
+&lt;line id="antenna-stem" x1="120" y1="___" x2="120" y2="___" class="stem"/&gt;</code></pre>
+<pre><code class="language-css">.glint {
+  stroke: var(--visor-hi);
+  stroke-width: 4;
+}
+
+.stem {
+  stroke: ___;
+  stroke-width: 4;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> vệt sáng chạy ngang góc trên trái kính và cần ăng-ten nối kín từ đầu lên bóng đèn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đoạn nằm ngang thì hai đầu <code>y</code> so với nhau thế nào? Mép đáy của một hình tròn nằm cách tâm bao xa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ hai đầu vệt sáng cùng độ cao, nối cần ăng-ten từ mép trên của đầu tới mép đáy của bóng đèn, rồi lấy biến viền ở <code>:root</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>y2="85"</code>, <code>y1="62"</code>, <code>y2="38"</code>, <code>stroke: var(--outline);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code class="language-html">&lt;line id="visor-glint" x1="80" y1="85" x2="104" y2="85" class="glint"/&gt;
+&lt;line id="antenna-stem" x1="120" y1="62" x2="120" y2="38" class="stem"/&gt;</code></pre>
+<pre><code class="language-css">.glint {
+  stroke: var(--visor-hi);
+  stroke-width: 4;
+}
+
+.stem {
+  stroke: var(--outline);
+  stroke-width: 4;
+}</code></pre>
+<p>Tâm bóng 28 cộng bán kính 10 bằng 38 để chạm đầu cần. Đầu kia đặt ở 62 chạm đúng đỉnh đầu.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>stroke</code> của <code>.stem</code>. Cần ăng-ten biến mất để bóng đèn lơ lửng vì <code>&lt;line&gt;</code> không có lòng để tô. Xem xong khôi phục lại.</p>
+
+<h3>Bước 5: Nối danh sách điểm bằng <code>&lt;polygon&gt;</code> và <code>&lt;polyline&gt;</code></h3>
+<p>Hai thẻ này như đóng đinh theo danh sách <code>points</code> rồi căng dây qua từng điểm: <code>&lt;polygon&gt;</code> tự khép vòng về đinh đầu, còn <code>&lt;polyline&gt;</code> để hở hai đầu nhưng vẫn tự tô đen nếu bạn không tắt tô. Xong bước này, Kibi có cổ áo hình thang, biết cười, cổ áo có nhịp sóng, và bạn đã dùng đủ sáu hình cơ bản.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-5.webp" width="840" height="400" loading="lazy" alt="Huy hiệu Kibi sau Bước 5 có thêm cổ áo hình thang, nụ cười trong kính và sóng tín hiệu gấp khúc"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Dán ba thẻ vào cuối <code>&lt;svg&gt;</code> sau <code>#antenna-stem</code>. Lật hai điểm <code>x</code> bên trái của <code>#collar</code> và <code>#mouth</code> sang phải trục giữa. Ở CSS, tắt <code>fill</code> cho cả <code>.mouth</code> và <code>.wave</code>.</p>
+<pre><code class="language-html">&lt;polygon id="collar" points="72,202 86,168 ___,168 ___,202" class="shell"/&gt;
+&lt;polyline id="mouth" points="106,126 114,132 ___,132 ___,126" class="mouth"/&gt;
+&lt;polyline id="signal-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" class="wave"/&gt;</code></pre>
+<pre><code class="language-css">.mouth {
+  fill: ___;
+  stroke: var(--mouth);
+  stroke-width: 4;
+}
+
+.wave {
+  fill: ___;
+  stroke: var(--eye);
+  stroke-width: 3.5;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cổ áo hình thang phủ gọn đáy cổ, còn nụ cười và nhịp sóng hiện thành hai nét mảnh sạch mảng đen.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Các điểm trái của cổ áo và miệng cách trục 120 bao nhiêu? Giá trị nào của <code>fill</code> tắt tô nền?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lật từng cặp điểm từ trong ra ngoài qua trục giữa cho cổ áo lẫn miệng, rồi tắt tô nền ở hai lớp đường hở.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>points="72,202 86,168 154,168 168,202"</code>, <code>points="106,126 114,132 126,132 134,126"</code> và <code>fill: none;</code> cho hai lớp.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code class="language-html">&lt;polygon id="collar" points="72,202 86,168 154,168 168,202" class="shell"/&gt;
+&lt;polyline id="mouth" points="106,126 114,132 126,132 134,126" class="mouth"/&gt;
+&lt;polyline id="signal-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" class="wave"/&gt;</code></pre>
+<pre><code class="language-css">.mouth {
+  fill: none;
+  stroke: var(--mouth);
+  stroke-width: 4;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--eye);
+  stroke-width: 3.5;
+}</code></pre>
+<p>Cổ áo đứng sau <code>#neck</code> nên che gọn đáy cổ, còn <code>fill: none</code> giữ đường hở sạch mảng đen.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>fill: none;</code> của <code>.wave</code>. Các tam giác đen lập tức đổ kín dưới nhịp sóng cổ áo. Xem xong đặt lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên <code>fill: none</code> trên đường hở.</strong> Mọi <code>&lt;polyline&gt;</code> hay <code>&lt;path&gt;</code> hở đều tự tô đen nếu thiếu <code>fill: none;</code>.</p></div>
+
+<h3>Bước 6: Nét viền nhất quán và bo đầu nét, góc nối</h3>
+<p>Nét vẽ SVG như cây bút lông đi giữa đường biên: nửa mực vào trong, nửa ra ngoài, còn ngòi bút quyết định đầu nét (<code>stroke-linecap</code>) và góc gặp nhau (<code>stroke-linejoin</code>). Xong bước này, huy hiệu nổi viền đậm đều và mọi góc nhọn dịu lại.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-6.webp" width="840" height="400" loading="lazy" alt="Huy hiệu Kibi hoàn chỉnh sau Bước 6 có viền tối đều quanh các khối chính và mọi đầu nét, góc nối đều bo tròn"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Thêm hai luật CSS vào cuối <code>&lt;style&gt;</code>. Ở luật đầu, đặt màu <code>stroke</code> tối và cỡ <code>stroke-width</code> ngang cần ăng-ten. Sau đó chỉnh <code>stroke-linejoin</code> cho các khối, rồi chỉnh <code>stroke-linecap</code> và <code>stroke-linejoin</code> cho bốn đường hở.</p>
+<pre><code class="language-css">.shell,
+.metal,
+.signal {
+  stroke: ___;
+  stroke-width: ___;
+  stroke-linejoin: ___;
+}
+
+.glint,
+.stem,
+.mouth,
+.wave {
+  stroke-linecap: ___;
+  stroke-linejoin: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> các khối chính nổi viền đều, vệt sáng tròn hai đầu và đỉnh sóng hết chĩa nhọn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đầu nét phẳng và chỗ gãy nhọn ở Bước 5 khác gì bốn góc của khối đầu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Luật đầu dùng lại màu viền tối và cỡ nét cần ăng-ten. Ba chỗ trống còn lại dùng chung một từ khoá của <code>stroke-linecap</code> và <code>stroke-linejoin</code> hợp với khối đầu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>stroke: var(--outline);</code>, <code>stroke-width: 4;</code>, <code>stroke-linejoin: round;</code> ở luật đầu; <code>stroke-linecap: round;</code>, <code>stroke-linejoin: round;</code> ở luật sau.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 6</summary>
+<pre><code class="language-css">.shell,
+.metal,
+.signal {
+  stroke: var(--outline);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.glint,
+.stem,
+.mouth,
+.wave {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}</code></pre>
+<p>Nét dày 4 chia 2 đơn vị mỗi phía, tách rõ từng khối ở hai nền mà vẫn giữ lòng tai thoáng.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>stroke-width: 4</code> thành <code>16</code> và đổi <code>stroke-linejoin</code> ở luật đầu thành <code>miter</code>. Viền ăn 8 đơn vị mỗi phía nuốt sạch lòng tai, hai góc cổ áo chĩa nhọn. Xem xong trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: vẽ sát mép <code>viewBox</code> khi có viền.</strong> Nửa nét tràn ra ngoài làm cạnh ở <code>x = 0</code> bị cắt, nên luôn chừa lề ít nhất nửa nét lớn nhất.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng 6.1: kéo thử lưới, viewBox và nét viền</span>
+    <span class="lc-sub">Kéo thanh trượt để thấy viewBox dịch, phóng to và độ lệch so với mẫu.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-1-he-toa-do.html?lang=vi">Mở mô phỏng</a>
+</div>
+<p>Đối chiếu ba câu đoán đầu bài với số đo thật:</p>
+<ol>
+  <li><strong>Bề rộng ô nền:</strong> huy hiệu rộng 160px trong ô 288px trên máy tính (hơn một nửa), chiếm hai phần ba lưới <code>viewBox</code>.</li>
+  <li><strong>Số hình SVG:</strong> 17 phần tử thuộc đủ sáu hình cơ bản (năm <code>rect</code>, sáu <code>circle</code>, một <code>ellipse</code>, hai <code>line</code>, một <code>polygon</code>, hai <code>polyline</code>).</li>
+  <li><strong>Khe giữa hai mắt:</strong> mép trong cách nhau 22 đơn vị, bằng đúng đường kính một mắt.</li>
+</ol>
+<table>
+  <thead><tr><th>Bộ phận</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td><code>viewBox</code></td><td><code>0 0 240 240</code></td><td>Tâm 120 chẵn, chừa 40 đơn vị hai bên để viền không bị cắt.</td></tr>
+    <tr><td>Đầu và kính</td><td><code>rx="28"</code> và <code>rx="14"</code></td><td>Kính lùi 14 đơn vị nên góc 14 giữ hai đường cong đồng tâm.</td></tr>
+    <tr><td>Đôi mắt</td><td><code>cx="98"</code>, <code>142</code>, <code>r="11"</code></td><td>Đối xứng trục 120, khe giữa rộng bằng một mắt cho mặt thoáng.</td></tr>
+    <tr><td>Nét viền</td><td><code>stroke-width: 4</code>, <code>round</code></td><td>Theo mắt mình, cỡ 4 rõ ở 240px lẫn 208px mà vẫn chừa 12 đơn vị lòng tai.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Trục giữa của khung viewBox 240 × 240: x = 120, độ lệch tâm khối đầu: 0 đơn vị
+Mặt kính lùi đều 14 đơn vị quanh vỏ đầu, góc bo trong 14 (đúng bằng 28 trừ 14, tức 14)
+Hai tai đối xứng trục x = 120: tai trái từ 42 đến 58, tai phải từ 182 đến 198
+Cổ áo bốn đỉnh đối xứng: đáy rộng 96, đỉnh rộng 68, cao 34 đơn vị
+Hai mắt đặt ở x = 98 và x = 142, khe trống giữa hai mép mắt là 22 đơn vị (đúng bằng đường kính một mắt)
+Cần ăng-ten nối từ y = 62 lên y = 38, chạm đáy bóng đèn (tâm 28 cộng bán kính 10)
+Đường sóng tín hiệu trên cổ áo gồm 6 điểm, tổng chiều dài 67,6 đơn vị
+Nét viền dày 4 đơn vị chia nửa trong nửa ngoài (2 đơn vị mỗi bên): lòng tai còn 12 đơn vị, tăng nét lên 16 thì lòng tai còn 0 đơn vị
+Khung bao toàn hình tính cả viền và bóng: rộng 160 (từ 40 đến 200), cao 204 (từ 16 đến 220)
+Tương phản chữ chính trên nền thẻ: 15,91 lần ở nền sáng, 14,31 lần ở nền tối
+Tương phản chữ phụ trên nền thẻ: 6,86 lần ở nền sáng, 7,19 lần ở nền tối
+Tương phản mắt sáng trên mặt kính: 12,30 lần ở nền sáng, 14,20 lần ở nền tối
+Tương phản sóng tín hiệu trên cổ áo: 4,71 lần ở nền sáng, 3,98 lần ở nền tối</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/xau.html" target="_blank" rel="noopener">bản xấu</a> hoặc sang Mục 2 mô phỏng, tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi trên phiên bản xấu</summary>
+<ol>
+  <li><strong>Lỗi 1:</strong> <code>viewBox="0 0 192 204"</code> cắt tai phải và bóng đáy.</li>
+  <li><strong>Lỗi 2:</strong> <code>#ear-left</code> sau <code>#head</code> khiến mép tai đè lên đầu.</li>
+  <li><strong>Lỗi 3:</strong> <code>#visor</code> dùng <code>rx="28"</code> làm bốn góc phình dày.</li>
+  <li><strong>Lỗi 4:</strong> <code>#eye-right</code> ở <code>cx="152"</code> phá đối xứng trục 120.</li>
+  <li><strong>Lỗi 5:</strong> <code>#antenna-stem</code> từ 53 tới 43 hở hai đầu.</li>
+  <li><strong>Lỗi 6:</strong> <code>#signal-wave</code> quên <code>fill: none;</code> nên đổ tam giác đen.</li>
+  <li><strong>Lỗi 7:</strong> <code>#collar</code> dùng <code>stroke-width: 11</code> và <code>miter</code> làm viền nặng, góc nhọn.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào Mục 3 của <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do.html?lang=vi">trang mô phỏng 6.1</a>, dán tệp rồi bấm <strong>Chấm bài</strong> để đo 8 tiêu chí thật và chồng hình lên mẫu. Xong thì so thêm với <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30–45 phút, không dùng AI): chế lại huy hiệu theo gu riêng mà vẫn đạt máy chấm.</strong></p>
+<p>Giữ nguyên mọi <code>id</code> hình sẵn có, giữ <code>viewBox="0 0 240 240"</code> và giữ cổ, hai tai đứng trước <code>#head</code>. Tự đổi ít nhất <strong>ba quyết định</strong>:</p>
+<ul>
+  <li><strong>Bảng màu (tự do):</strong> đổi biến sáng tối theo gu riêng và tránh tô đen mặc định.</li>
+  <li><strong>Nét viền:</strong> chọn <code>stroke-width</code> từ 2 tới 6 đơn vị, giữ <code>round</code> và giữ viền đầu với cổ áo lệch không quá 1,5 đơn vị.</li>
+  <li><strong>Bo góc và biểu cảm:</strong> thử đầu <code>rx="18"</code> với kính <code>rx="4"</code>, hoặc <code>rx="34"</code> với <code>rx="20"</code>. Bạn có thể sửa <code>points</code> miệng hay sóng (giữ <code>fill: none</code>), dịch mắt sang <code>94</code> và <code>146</code> (dời chấm sáng sang <code>90</code> và <code>142</code>), và đặt <code>max-width</code> từ <code>160px</code> tới <code>260px</code>.</li>
+</ul>
+<p><strong>Đạt khi:</strong> máy chấm đạt 8 trên 8 tiêu chí, sắc nét ở hai nền và không tràn ngang ở 390px.</p>
+</div>
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Mình chọn đổi gì?</li>
+  <li>Vì sao mình chọn thế?</li>
+  <li>Mình đã thử rồi bỏ gì?</li>
+</ol>
+<p>Ví dụ: 1. Mình đổi vỏ sang xanh đá <code>#315773</code>, hạ viền còn <code>2.5</code> và thu góc đầu còn <code>18</code>, kính còn <code>4</code>. 2. Mình muốn huy hiệu gọn cho trang ghi chép kỹ thuật. 3. Mình thử viền <code>6</code> nhưng tai nặng nên bỏ.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn dựng huy hiệu bằng SVG kèm <code>viewBox</code> thay vì PNG?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "PNG bắt mình xuất nhiều cỡ và không đổi theo nền tối. Với SVG kèm <code>viewBox</code>, mình vẽ trên lưới riêng rồi CSS lo cỡ hiển thị, luôn nét và ăn biến màu ngay. Hình phức tạp sẽ nặng DOM, nhưng huy hiệu 17 hình này chưa tới 2 KB."</p>
+<p><strong>Short English version:</strong> "PNGs need multiple exports and ignore dark tokens. Inline SVG with a <code>viewBox</code> scales cleanly via CSS and inherits theme colors. Complex art bloats the DOM, yet this 17-shape badge stays under two kilobytes."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">coordinate system</span><span class="v">hệ toạ độ gốc (0, 0) ở trên trái, x sang phải, y xuống dưới.</span></div>
+  <div class="kv"><span class="k">viewBox</span><span class="v">bốn số chọn vùng lưới chiếu lên màn hình.</span></div>
+  <div class="kv"><span class="k">paint order</span><span class="v">thứ tự vẽ từ trên xuống dưới trong mã SVG.</span></div>
+  <div class="kv"><span class="k">fill / stroke</span><span class="v">màu tô lòng hình và nét dọc đường biên.</span></div>
+  <div class="kv"><span class="k">linecap / linejoin</span><span class="v">kiểu bo đầu nét hở và góc nối hai đoạn.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Gốc SVG ở trên trái; <code>viewBox</code> chọn vùng lưới, CSS quyết định cỡ hiển thị.</li>
+  <li>Sáu hình cơ bản đủ dựng huy hiệu trước khi học <code>path</code> ở Bài 6.2.</li>
+  <li>SVG vẽ theo thứ tự thẻ, nét chia hai phía biên và đường hở luôn cần <code>fill: none</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — SVG Basic Shapes</span><span class="lc-sub">developer.mozilla.org · Tài liệu chính thức về sáu hình cơ bản</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — SVG viewBox attribute</span><span class="lc-sub">developer.mozilla.org · Đặc tả bốn tham số của viewBox</span></span>
+</a>

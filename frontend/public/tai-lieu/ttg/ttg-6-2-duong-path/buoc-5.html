@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="860x440">
+<title>Mầm Gốm — Bước 5</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee6;
+    --line: #dedcd2;
+    --ink: #1b2420;
+    --muted: #525e58;
+    --pot: #efe6d5;
+    --pot-rim: #e1d3ba;
+    --leaf: #3f7d65;
+    --leaf-shade: #2d5f4c;
+    --sun: #f3ddb0;
+    --sun-line: #b8751e;
+    --stroke: #22302b;
+    --eye: #22302b;
+    --catchlight: #ffffff;
+    --ground-shadow: rgba(34, 48, 43, 0.14);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #131a1c;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a3b0aa;
+      --pot: #2b3532;
+      --pot-rim: #212a27;
+      --leaf: #56a88a;
+      --leaf-shade: #3c7d65;
+      --sun: #30291c;
+      --sun-line: #e3a349;
+      --stroke: #d7e3dd;
+      --eye: #82e6c3;
+      --catchlight: #ffffff;
+      --ground-shadow: rgba(0, 0, 0, 0.42);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+  }
+
+  .artwork {
+    display: block;
+    width: 100%;
+    max-width: 288px;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .desc {
+    margin: 0 0 20px;
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  .note {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+    max-width: 36ch;
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .artwork {
+      max-width: 248px;
+    }
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .pot-fill { fill: var(--pot); }
+  .pot-rim { fill: var(--pot-rim); }
+  .leaf-fill { fill: var(--leaf); }
+  .leaf-shade { fill: var(--leaf-shade); }
+  .sun-fill { fill: var(--sun); }
+  .eye { fill: var(--eye); }
+  .catchlight { fill: var(--catchlight); }
+  .line-only { fill: none; }
+
+  .ink-stroke {
+    stroke: var(--stroke);
+    stroke-width: 4;
+  }
+
+  .halo-stroke {
+    stroke: var(--sun-line);
+    stroke-width: 4;
+  }
+
+  .ink-stroke,
+  .halo-stroke {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #stem {
+    stroke-width: 4.5;
+  }
+
+  #smile {
+    stroke-width: 3.5;
+  }
+
+  .halo-stroke {
+    stroke-width: 2;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage">
+      <svg id="scene" class="artwork" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="art-title art-desc">
+        <title id="art-title">Mầm Gốm — chậu mầm cạnh cửa sổ</title>
+        <desc id="art-desc">Một chậu gốm nhỏ có khuôn mặt đang cười, phía trên là hai chiếc lá vươn ra từ thân cây uốn cong trước vòm nắng sớm.</desc>
+
+        <ellipse id="ground-shadow" cx="160" cy="274" rx="64" ry="8" class="ground-shadow"/>
+
+        <g id="backdrop">
+          <path id="sun-arc" class="sun-fill" d="M 88 164 A 72 72 0 0 1 232 164 Z"/>
+          <path id="sun-halo" class="line-only halo-stroke" d="M 76 164 A 84 84 0 0 1 244 164"/>
+        </g>
+
+        <g id="sprout-stem">
+          <path id="stem" class="line-only ink-stroke" d="M 160 164 C 160 148, 142 146, 152 130 C 162 114, 168 106, 160 96"/>
+        </g>
+
+        <g id="pot-group">
+          <path id="pot-body" class="pot-fill ink-stroke" d="M 106 184 L 214 184 L 198 268 L 122 268 Z"/>
+          <path id="pot-rim" class="pot-rim ink-stroke" d="M 96 164 L 224 164 L 220 184 L 100 184 Z"/>
+        </g>
+
+        <g id="sprout-leaves">
+          <path id="leaf-left" class="leaf-fill ink-stroke" d="M 160 96 Q 128 96 96 64 Q 132 60 160 96 Z"/>
+          <path id="leaf-right" class="leaf-shade ink-stroke" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/>
+        </g>
+
+        <g id="face">
+          <circle cx="142" cy="218" r="5.5" class="eye"/>
+          <circle cx="140" cy="216" r="1.8" class="catchlight"/>
+          <circle cx="178" cy="218" r="5.5" class="eye"/>
+          <circle cx="176" cy="216" r="1.8" class="catchlight"/>
+          <path id="smile" class="line-only ink-stroke" d="M 146 232 Q 160 244 174 232"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="info">
+      <h1>Mầm Gốm</h1>
+      <p class="desc">Một chậu mầm nhỏ đặt cạnh cửa sổ xưởng, đón nắng sáng mỗi khi bạn mở bàn làm việc.</p>
+      <p class="note">Tính cách: điềm tĩnh và chậm rãi, chỉ nghiêng thân một chút về phía ánh nắng rồi đứng yên nghe bạn gõ từng dòng mã.</p>
+    </section>
+  </main>
+</body>
+</html>

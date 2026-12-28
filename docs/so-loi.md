@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web (khoá Tự tay làm giao diện) — Bấm Quay lại thì trang mẫu bài 4.1 chết nút (TTGQUAYLAI2912)
+- **Triệu chứng:** ở bài 4.1, mở trang mẫu hoặc trang lời giải, rời đi rồi bấm Quay lại: cả sáu nút không phản ứng. Trong lúc soát 44 bài mới trước khi phát hành còn gặp vài máy chấm chấm trượt chính lời giải mẫu (12.4, 9.2).
+- **Nguyên nhân:** trang gỡ bộ nghe ở `pagehide` nhưng không gắn lại khi trình duyệt khôi phục trang từ bộ nhớ (bfcache). Máy chấm: hàm duyệt CSS bỏ sót luật nằm trong nhóm, và khung chấm nằm ngoài màn hình bị trình duyệt cho ngủ.
+- **Cách sửa (commit cùng mục này):** gắn lại ở `pageshow`; máy chấm duyệt đủ luật lồng nhau và đặt khung trong vùng nhìn thấy. Đưa đủ 83 bài, gồm bản có máy chấm của chương 5.
+- **Ảnh hưởng:** chỉ tệp nội dung và trang tĩnh của khoá này; slug và tiến độ học giữ nguyên.
+- **Bài học:** máy chấm nào cũng phải thử cả hai chiều: lời giải mẫu phải qua hết, bản xấu phải trượt. Trang có gỡ bộ nghe ở `pagehide` thì phải thử nút Quay lại.
+
 ### 29/12/2026 — Khu ngoại ngữ — học hai thứ tiếng thì "Đổi mục tiêu" chỉ hỏi một tiếng (DOITIENG2912)
 - **Triệu chứng:** người học cả tiếng Anh lẫn tiếng Nhật, lần gần nhất học tiếng Nhật. Bấm "Đổi mục tiêu" ở sảnh chỉ thấy các khoá tiếng Nhật; muốn sang Giao tiếp tiếng Anh phải vào phòng IELTS trước rồi mới đổi khoá được.
 - **Nguyên nhân:** hộp "Bạn muốn học gì?" nhận cố định thứ tiếng đang học gần nhất, không có chỗ đổi. Các ca thử lần trước chỉ có người học một thứ tiếng.

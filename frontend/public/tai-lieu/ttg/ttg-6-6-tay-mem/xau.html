@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibi — Bản xấu có 7 lỗi</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  /* Bug 5: Heavy muddy drop shadow weighs down the inner stage */
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  .robot {
+    display: block;
+    width: 100%;
+    max-width: 288px;
+    height: auto;
+  }
+
+  /* Bug 1: Straight overstretched arm with flat single color and blunt butt cap */
+  .arm-bad-right {
+    fill: none;
+    stroke: var(--shell-shade);
+    stroke-width: 18;
+    stroke-linecap: butt;
+  }
+
+  /* Bug 2: Left arm bends inward into the torso with flat single color */
+  .arm-bad-left {
+    fill: none;
+    stroke: var(--shell-shade);
+    stroke-width: 18;
+    stroke-linecap: round;
+  }
+
+  /* Bug 4: Clashing neon-red thick zig-zag motion marks */
+  .wave-bad {
+    fill: none;
+    stroke: #e11d48;
+    stroke-width: 5.5;
+    stroke-linecap: butt;
+  }
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.2;
+    font-weight: 680;
+  }
+
+  /* Bug 7: Faint low-contrast description text (2.22:1) cramped against heading */
+  .desc {
+    margin: 0 0 12px;
+    color: #a8b0ac;
+    line-height: 1.25;
+    max-width: 36ch;
+  }
+
+  .note {
+    margin: 0 0 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    max-width: 36ch;
+  }
+
+  /* Bug 6: Cramped tiny buttons (~29px tall, below 44px) with no active pose state */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  .actions button {
+    font: inherit;
+    font-size: 13px;
+    min-height: 26px;
+    padding: 3px 7px;
+    border: 1px solid #c9c7be;
+    border-radius: 4px;
+    background: #f3f2ec;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .robot {
+      max-width: 248px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage" data-loi="5">
+      <svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc">
+        <title id="robot-title">Kibi — phiên bản có bảy lỗi</title>
+        <desc id="robot-desc">Con robot Kibi mắc bảy lỗi thường gặp khi dựng tay mềm bằng SVG.</desc>
+
+        <defs>
+          <clipPath id="clip-head">
+            <rect x="88" y="60" width="144" height="104" rx="30"/>
+          </clipPath>
+          <clipPath id="clip-torso">
+            <rect x="108" y="174" width="104" height="80" rx="24"/>
+          </clipPath>
+          <clipPath id="clip-bulb">
+            <circle cx="160" cy="32" r="9"/>
+          </clipPath>
+        </defs>
+
+        <ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+
+        <g id="legs">
+          <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+          <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+          <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+          <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+        </g>
+
+        <g id="torso" clip-path="url(#clip-torso)">
+          <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+          <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+        </g>
+
+        <g id="chest-panel">
+          <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+          <circle cx="144" cy="213" r="7" class="eye"/>
+          <circle cx="142" cy="211" r="2" class="catchlight"/>
+          <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+          <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+        </g>
+
+        <!-- Arms placed above torso so the inward-bent left elbow visibly slices into the green chest -->
+        <g id="arms">
+          <g id="arm-left">
+            <circle cx="108" cy="198" r="9" class="metal-lit"/>
+            <!-- Bug 2: Naive perpendicular bends the left elbow inward across Kibi's torso -->
+            <path id="arm-left-shade" class="arm-bad-left" data-loi="2" d="M 108 198 Q 146 230 92 248"/>
+            <circle id="hand-left" cx="92" cy="248" r="8" class="metal-lit"/>
+          </g>
+          <g id="arm-right">
+            <circle cx="212" cy="198" r="9" class="metal-shade"/>
+            <!-- Bug 1: Straight line, overstretched past reach, flat color, blunt cap -->
+            <path id="arm-right-shade" class="arm-bad-right" data-loi="1" d="M 212 198 L 274 140"/>
+            <!-- Bug 3: Hand circle hardcoded away from the path endpoint -->
+            <circle id="hand-right" cx="288" cy="128" r="8" class="metal-shade" data-loi="3"/>
+            <!-- Bug 4: Heavy clashing red lines instead of subtle warm arcs -->
+            <g id="wave-arcs" class="wave-bad" data-loi="4" aria-hidden="true">
+              <path d="M 278 106 L 302 114"/>
+              <path d="M 284 120 L 308 128"/>
+            </g>
+          </g>
+        </g>
+
+        <rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+
+        <g id="ears">
+          <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+          <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+        </g>
+
+        <g id="antenna">
+          <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+          <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+          <g clip-path="url(#clip-bulb)">
+            <circle cx="160" cy="32" r="9" class="signal-shade"/>
+            <circle cx="157" cy="29" r="9" class="signal-lit"/>
+          </g>
+          <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+        </g>
+
+        <g id="head" clip-path="url(#clip-head)">
+          <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+          <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+        </g>
+
+        <g id="face">
+          <rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+          <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+          <g id="mouth">
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+          </g>
+          <g id="eyes">
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="132" cy="106" r="4" class="catchlight"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+            <circle cx="180" cy="106" r="4" class="catchlight"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <section class="info">
+      <h1>Kibi</h1>
+      <p class="desc" data-loi="7">Một con robot đồng hành biết vẫy chào bằng đôi tay uốn mềm thay vì hai thanh thẳng cứng.</p>
+      <p class="note">Chọn một tư thế bên dưới để xem Kibi đổi tay.</p>
+      <div class="actions" data-loi="6" role="group" aria-label="Tư thế tay của Kibi">
+        <button type="button" data-pose="wave">Vẫy chào</button>
+        <button type="button" data-pose="rest">Nghỉ tay</button>
+        <button type="button" data-pose="cheer">Giơ hai tay</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

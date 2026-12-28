@@ -1,0 +1,449 @@
+<span class="eyebrow">Chương 8 · Bài 8.1</span>
+<h2>Nhân vật có tính cách: bảng trạng thái</h2>
+<p class="lead">Học xong bài này, bạn sẽ có một tệp HTML chạy thẳng với robot Kibi biết phản ứng theo ba câu tính cách, bảng trạng thái, luật phân xử và nhịp sống lúc rảnh.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi gõ mã, bạn mở <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/mau.html" target="_blank" rel="noopener">trang mẫu của Kibi</a>, bấm thử các nút rồi thả chuột yên vài giây. Hãy ghi ba câu đoán sau ra giấy để cuối bài so lại:</p>
+<ol>
+  <li>Khi Kibi chuyển sang chú ý rồi ăn mừng, đầu nghiêng mấy độ và tay phải nâng tới góc nào?</li>
+  <li>Khi gửi ba sự kiện cùng lúc rồi bấm ngay rê lại gần, cảnh báo giữ sân mấy giây trước khi nhường chỗ?</li>
+  <li>Khi về bình tĩnh, Kibi đợi ít nhất mấy giây mới cử động, và con ngươi liếc khoảng mấy điểm ảnh?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Một nhân vật trên giao diện đứng trên bốn lớp ăn khớp với nhau:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Khung tính cách</span><span class="lz-d">Ba câu chốt bản sắc, phản ứng và giới hạn cho mọi cử động.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Bảng trạng thái</span><span class="lz-d">Bảng tra cứu nối sự kiện với trạng thái đích thay cho chuỗi điều kiện.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Luật phân xử</span><span class="lz-d">Bậc ưu tiên và khoảng giữ ghép chung để chuyện gấp không bị rê chuột xoá mất.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Nhịp khi rảnh</span><span class="lz-d">Vài cử chỉ nhỏ khi rảnh, tự dừng khi ẩn tab và bật giảm chuyển động.</span></div>
+</div>
+<p>Giờ bạn lưu <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Tệp đã có bố cục, bảng màu, hình SVG Kibi, phần nối nút bấm và các hàm vẽ; bốn lớp trên đang để trống cho bạn tự viết.</p>
+
+<h3>Bước 1: chốt tính cách bằng ba câu và khóa dáng Kibi</h3>
+<p>Ghi vài tính từ như thân thiện hay dễ thương sẽ không chỉ ra đầu Kibi nên nghiêng mấy độ. Mình thay nó bằng quy ước ba câu, giống tờ mô tả nhân vật đạo diễn trao cho diễn viên trước buổi tập để họ biết mình là ai, xử lý chuyện ra sao và tuyệt đối không làm gì.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-1.webp" width="1040" height="780" loading="lazy" alt="Trang Kibi sau bước 1 với ba câu tính cách hiện rõ ở cột phải và nhân vật đứng yên bên trái"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong CSS tại <code>/* Your CSS starts here */</code>, <code>transform</code> xoay nhẹ đầu lúc chú ý và nâng tay phải dưới ngang vai lúc ăn mừng (góc âm nâng tay lên vì khớp ở vai). Thuộc tính <code>fill</code> đổi màu bóng đèn khi báo lỗi.</p>
+<pre><code>  /* Step 1: Restrained poses that match Kibi's calm three-sentence temperament */
+  [data-state="greet"] #head-group {
+    transform: rotate(___);
+  }
+
+  [data-state="celebrate"] #arm-right {
+    transform: rotate(___);
+  }
+
+  [data-state="alert"] #antenna-bulb {
+    fill: ___;
+  }</code></pre>
+<p>Tiếp theo, dán đoạn JS dưới tại <code>/* Your JS starts here */</code> và viết nốt câu giới hạn:</p>
+<pre><code>    /* Step 1: Three-sentence temperament contract */
+    const TEMPERAMENT = [
+      { role: 'Bản sắc', text: 'Kibi là người bạn điềm tĩnh, luôn giữ nhịp chậm và rõ ràng.' },
+      { role: 'Phản ứng', text: 'Khi có lỗi, Kibi dừng lại giữ bình tĩnh xử lý trước rồi mới ăn mừng chuyện nhỏ.' },
+      { role: 'Giới hạn', text: '___' }
+    ];
+
+    paintTemperament(TEMPERAMENT);</code></pre>
+<p><strong>Đúng rồi khi:</strong> cột phải hiện đủ ba câu; khi đổi <code>data-state</code> trên <code>#kibi-stage</code> trong DevTools, ở <code>greet</code> đầu nghiêng nhẹ sang phải, ở <code>celebrate</code> tay phải nâng dưới ngang vai và ở <code>alert</code> bóng đèn sẫm sang cam đất.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với nhân vật điềm tĩnh, đầu nên nghiêng nhẹ hay ngả hẳn sang bên? Tay vẫy muốn cao hơn lúc chào nhưng dưới ngang vai thì góc âm mở thêm bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn góc dương thật nhỏ cho đầu và góc âm rộng hơn góc chào nhưng dưới ngang vai cho tay. Với bóng đèn, tìm biến màu báo lỗi ở đầu tệp; câu ba nêu điều Kibi tránh làm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform: rotate(5deg);</code>, <code>transform: rotate(-58deg);</code>, <code>fill: var(--alert);</code> và <code>'Kibi không nhảy tưng bừng, không chớp đèn gắt và không cắt ngang lúc bạn đang tập trung.'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>  [data-state="greet"] #head-group {
+    transform: rotate(5deg); /* Small 5deg tilt feels curious without tipping over */
+  }
+
+  [data-state="celebrate"] #arm-right {
+    transform: rotate(-58deg); /* Stops below shoulder line so the wave stays calm */
+  }
+
+  [data-state="alert"] #antenna-bulb {
+    fill: var(--alert);
+  }</code></pre>
+<pre><code>    const TEMPERAMENT = [
+      { role: 'Bản sắc', text: 'Kibi là người bạn điềm tĩnh, luôn giữ nhịp chậm và rõ ràng.' },
+      { role: 'Phản ứng', text: 'Khi có lỗi, Kibi dừng lại giữ bình tĩnh xử lý trước rồi mới ăn mừng chuyện nhỏ.' },
+      { role: 'Giới hạn', text: 'Kibi không nhảy tưng bừng, không chớp đèn gắt và không cắt ngang lúc bạn đang tập trung.' }
+    ];
+
+    paintTemperament(TEMPERAMENT);</code></pre>
+<p>Câu giới hạn quyết định góc đầu vừa phải và cánh tay dừng dưới ngang vai.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc đầu lúc chú ý thành <code>22deg</code> rồi bật <code>data-state="greet"</code> trong DevTools. Đầu Kibi nghiêng hẳn sang phải gấp hơn bốn lần bình thường, mất hết vẻ điềm tĩnh. Xem xong trả lại số cũ.</p>
+
+<h3>Bước 2: dựng bảng trạng thái nối sự kiện với phản ứng</h3>
+<p>Nhét năm khối <code>if</code> rời rạc vào từng nút sẽ rất nhanh rối khi thêm trạng thái mới. Mình gom mọi phản ứng thành một bảng trạng thái (state table), giống bảng giờ tàu ở nhà ga: tra sự kiện vừa tới là biết ngay Kibi bước sang trạng thái nào.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-2.webp" width="1040" height="820" loading="lazy" alt="Trang Kibi sau bước 2 với bảng năm trạng thái hiện đủ ở cột phải và dòng Chú ý sáng nền"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán khung JS dưới nối sau Bước 1. Trong <code>TRANSITIONS</code>, bạn nối <code>load</code> và <code>fail</code> tới đúng khóa của <code>STATES</code> để Kibi đổi mặt đúng lúc. Trong <code>applyState</code>, bạn kiểm tra <code>next</code> có trong <code>STATES</code> không để bỏ qua khóa lạ, rồi truyền mục tra được vào <code>paintSpeech</code>.</p>
+<pre><code>    /* Step 2: Declarative state definitions and event-to-state transition table */
+    const STATES = {
+      idle: { label: 'Bình tĩnh', line: 'Đang ở đây, khi nào cần cứ gọi.' },
+      greet: { label: 'Chú ý', line: 'Chào bạn, mình đang nghe đây.' },
+      busy: { label: 'Đang tập trung', line: 'Đang xử lý, chờ mình một nhịp.' },
+      celebrate: { label: 'Ăn mừng', line: 'Xong rồi, nhẹ nhàng mà chắc.' },
+      alert: { label: 'Cần xử lý', line: 'Có chỗ chưa ổn, kiểm tra lại nhé.' }
+    };
+
+    const TRANSITIONS = {
+      reset: 'idle',
+      hover: 'greet',
+      load: ___,
+      win: 'celebrate',
+      fail: ___
+    };
+
+    resolveNext = (events) => TRANSITIONS[events[events.length - 1]] || currentState;
+
+    function applyState(next) {
+      if (!___) return;
+      currentState = next;
+      stage.dataset.state = next;
+      paintSpeech(___);
+      stateBoard.querySelectorAll('[data-row]').forEach((row) => {
+        row.classList.toggle('is-active', row.dataset.row === next);
+      });
+    }
+
+    paintBoard(STATES);
+    trigger(['hover']);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5 (Web Foundations)</a>:</strong> <code>dataset</code> giúp JavaScript đọc và ghi thẳng các thuộc tính <code>data-*</code> trên thẻ HTML, còn <code>classList.toggle</code> bật tắt một lớp CSS theo điều kiện.</p></div>
+<p><strong>Đúng rồi khi:</strong> bảng hiện đủ năm dòng với dòng <code>Chú ý</code> sáng nền, Kibi nghiêng nhẹ đầu khi vừa mở trang và bốn nút sự kiện đổi mặt Kibi ngay khi bấm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khóa nào trong <code>STATES</code> ứng với lúc đang tải và lúc gặp lỗi? Nếu <code>applyState</code> nhận một tên trạng thái không có trong bảng, bạn cần kiểm tra điều gì trước khi cập nhật lời thoại?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tra năm khóa của <code>STATES</code> cho <code>load</code> và <code>fail</code>. Trong <code>applyState</code>, cả câu lệnh chặn đầu hàm lẫn tham số của <code>paintSpeech</code> đều lấy cùng một mục tra cứu theo khóa <code>next</code> trong <code>STATES</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>load: 'busy',</code> và <code>fail: 'alert'</code>. Trong <code>applyState</code>, điền <code>STATES[next]</code> vào cả hai chỗ trống: <code>if (!STATES[next]) return;</code> và <code>paintSpeech(STATES[next]);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>    const STATES = {
+      idle: { label: 'Bình tĩnh', line: 'Đang ở đây, khi nào cần cứ gọi.' },
+      greet: { label: 'Chú ý', line: 'Chào bạn, mình đang nghe đây.' },
+      busy: { label: 'Đang tập trung', line: 'Đang xử lý, chờ mình một nhịp.' },
+      celebrate: { label: 'Ăn mừng', line: 'Xong rồi, nhẹ nhàng mà chắc.' },
+      alert: { label: 'Cần xử lý', line: 'Có chỗ chưa ổn, kiểm tra lại nhé.' }
+    };
+
+    const TRANSITIONS = {
+      reset: 'idle',
+      hover: 'greet',
+      load: 'busy',
+      win: 'celebrate',
+      fail: 'alert'
+    };
+
+    resolveNext = (events) => TRANSITIONS[events[events.length - 1]] || currentState;
+
+    function applyState(next) {
+      if (!STATES[next]) return;
+      currentState = next;
+      stage.dataset.state = next;
+      paintSpeech(STATES[next]);
+      stateBoard.querySelectorAll('[data-row]').forEach((row) => {
+        row.classList.toggle('is-active', row.dataset.row === next);
+      });
+    }
+
+    paintBoard(STATES);
+    trigger(['hover']);</code></pre>
+<p>Gom mọi trạng thái và đường chuyển vào hai bảng dữ liệu giúp bạn sửa hành vi Kibi tại một chỗ duy nhất.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>fail: 'alert'</code> thành <code>fail: 'alrt'</code> rồi bấm <code>Gặp lỗi</code>. Vì <code>STATES['alrt']</code> không tồn tại nên <code>applyState</code> dừng sớm và Kibi không phản ứng. Xem xong nhớ sửa lại.</p>
+
+<h3>Bước 3: đặt luật phân xử khi nhiều chuyện cùng tới</h3>
+<p>Khi người dùng rê chuột qua Kibi đúng lúc máy chủ báo lỗi, sự kiện nhẹ đến sau sẽ nuốt mất cảnh báo nếu thiếu một <strong>luật phân xử</strong>. Luật này giống bàn tiếp nhận phòng khám: ca sốt cao vừa được xếp trước lượt khám thường, vừa giữ phòng đủ lâu để khám xong.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-3.webp" width="1040" height="820" loading="lazy" alt="Trang Kibi sau bước 3 với các chấm mức ưu tiên trên bảng, dòng nhật ký phân xử và Kibi ở dáng ăn mừng"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán khung JS dưới nối sau Bước 2 (<code>holdUntil</code> đã có sẵn trong tệp bắt đầu). Bạn điền bậc ưu tiên và thời lượng giữ của <code>alert</code> vào <code>PRIORITY</code> và <code>HOLD_MS</code> để cảnh báo đứng đầu và đủ lâu để đọc. Trong <code>pickWithPriority</code>, bạn viết điều kiện <code>if</code> giữ <code>currentState</code> khi còn hạn <code>holdUntil</code> và <code>winner</code> yếu hơn, rồi cập nhật <code>holdUntil</code> từ <code>now</code> và <code>HOLD_MS</code>.</p>
+<pre><code>    /* Step 3: Arbitration rule combining priority ranks and hold windows */
+    const PRIORITY = {
+      idle: 0,
+      greet: 1,
+      celebrate: 2,
+      busy: 3,
+      alert: ___
+    };
+
+    const HOLD_MS = {
+      idle: 0,
+      greet: 1200,
+      celebrate: 1800,
+      busy: 2000,
+      alert: ___
+    };
+
+    function pickWithPriority(events) {
+      const now = Date.now();
+      const candidates = events.map((ev) => TRANSITIONS[ev]).filter(Boolean);
+      if (!candidates.length) return currentState;
+      const winner = candidates.reduce((best, st) =>
+        PRIORITY[st] &gt; PRIORITY[best] ? st : best
+      );
+      if (___) {
+        paintLog(events, STATES[currentState].label, 'đang giữ trạng thái ưu tiên cao hơn');
+        return currentState;
+      }
+      holdUntil = ___;
+      paintLog(events, STATES[winner].label, events.length &gt; 1 ? 'ưu tiên cao nhất thắng' : 'đổi trạng thái');
+      return winner;
+    }
+
+    paintPriorities(PRIORITY);
+    resolveNext = pickWithPriority;
+    trigger(['win', 'hover']);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects">Bài 4.4 (Web Foundations)</a>:</strong> phương thức <code>reduce</code> duyệt qua mảng để gộp nhiều phần tử thành một kết quả duy nhất.</p></div>
+<p><strong>Đúng rồi khi:</strong> mỗi dòng bảng có chấm ưu tiên, nhật ký ghi rõ <code>Ăn mừng</code> thắng <code>Rê lại gần</code>, và bấm <code>Gửi 3 sự kiện cùng lúc</code> rồi bấm ngay <code>Rê lại gần</code> thì Kibi vẫn giữ <code>Cần xử lý</code>.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cảnh báo đứng ở bậc nào và cần giữ lâu hơn hay ngắn hơn lúc đang tải? Khi sự kiện nhẹ chen vào lúc còn hạn giữ, hai điều kiện nào phải cùng đúng để Kibi giữ nguyên trạng thái cũ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt cảnh báo ở bậc cao nhất và giữ lâu hơn lúc đang tải. Trong câu lệnh <code>if</code>, kiểm tra đồng thời <code>now</code> còn nhỏ hơn hạn giữ và bậc của <code>winner</code> thấp hơn bậc đang chạy; bên dưới cộng thời lượng giữ của <code>winner</code> vào <code>now</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>alert: 4</code> và <code>alert: 2400</code>. Trong <code>pickWithPriority</code>, điền điều kiện <code>now &lt; holdUntil &amp;&amp; PRIORITY[winner] &lt; PRIORITY[currentState]</code> và gán <code>holdUntil = now + HOLD_MS[winner];</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>    const PRIORITY = {
+      idle: 0,
+      greet: 1,
+      celebrate: 2,
+      busy: 3,
+      alert: 4
+    };
+
+    const HOLD_MS = {
+      idle: 0,
+      greet: 1200,
+      celebrate: 1800,
+      busy: 2000,
+      alert: 2400 /* Holds long enough to be read before a casual hover can overwrite it */
+    };
+
+    function pickWithPriority(events) {
+      const now = Date.now();
+      const candidates = events.map((ev) => TRANSITIONS[ev]).filter(Boolean);
+      if (!candidates.length) return currentState;
+      const winner = candidates.reduce((best, st) =>
+        PRIORITY[st] &gt; PRIORITY[best] ? st : best
+      );
+      if (now &lt; holdUntil &amp;&amp; PRIORITY[winner] &lt; PRIORITY[currentState]) {
+        paintLog(events, STATES[currentState].label, 'đang giữ trạng thái ưu tiên cao hơn');
+        return currentState;
+      }
+      holdUntil = now + HOLD_MS[winner];
+      paintLog(events, STATES[winner].label, events.length &gt; 1 ? 'ưu tiên cao nhất thắng' : 'đổi trạng thái');
+      return winner;
+    }
+
+    paintPriorities(PRIORITY);
+    resolveNext = pickWithPriority;
+    trigger(['win', 'hover']);</code></pre>
+<p>Một luật phân xử gom cả bậc ưu tiên lẫn khoảng giữ đảm bảo câu tính cách thứ hai luôn đúng dù sự kiện tới theo thứ tự nào.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>HOLD_MS.alert</code> thành <code>0</code>, bấm <code>Gửi 3 sự kiện cùng lúc</code> rồi bấm ngay <code>Rê lại gần</code>. Vì <code>holdUntil</code> hết hạn ngay lập tức nên cảnh báo mất liền và Kibi chuyển sang chú ý. Xem xong trả lại số cũ.</p>
+
+<h3>Bước 4: tạo nhịp sống khi rảnh</h3>
+<p>Nhịp rảnh tốt giống người bạn ngồi đọc sách chung bàn: lâu lâu khẽ chớp mắt hay liếc nhẹ cho không gian bớt trống, còn khi bạn rời đi hoặc dặn giữ yên thì đứng im hoàn toàn.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-4.webp" width="1040" height="820" loading="lazy" alt="Trang Kibi hoàn chỉnh sau bước 4 với dải ba cử chỉ nhịp rảnh hiện dưới sân khấu và nhãn Chớp mắt sáng sẵn"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán CSS sau nối tiếp Bước 1 để khép mí mắt <code>#eyelids</code> khi chớp và dịch ngang <code>#pupils</code> thật nhỏ khi liếc:</p>
+<pre><code>  /* Step 4: Subtle idle micro-motions using transform only */
+  [data-idle="blink"] #eyelids {
+    transform: scaleY(___);
+  }
+
+  [data-idle="glance"] #pupils {
+    transform: translateX(___);
+  }</code></pre>
+<p>Rồi dán khung JS sau nối tiếp Bước 3 (phần hẹn giờ và dọn dẹp đã điền sẵn). Bạn đặt độ trễ <code>IDLE_DELAY_MS</code> đủ thưa để Kibi không bồn chồn. Trong <code>scheduleNextIdle</code>, bạn dùng <code>rng()</code> chọn một cử chỉ trong <code>IDLE_CUES</code> cho <code>pick</code>, rồi gán mã vào <code>stage.dataset.idle</code> và gọi <code>paintIdleStrip</code> để tô sáng nhãn đang chạy.</p>
+<pre><code>    /* Step 4: Calm idle loop with reduced-motion guard, hidden-tab pause and cleanup */
+    const IDLE_CUES = [
+      { id: 'blink', label: 'Chớp mắt', ms: 160 },
+      { id: 'glance', label: 'Liếc nhẹ', ms: 900 },
+      { id: 'nod', label: 'Gật nhẹ', ms: 700 }
+    ];
+
+    const IDLE_DELAY_MS = ___;
+
+    function scheduleNextIdle() {
+      stopIdleTimers();
+      if (!loopRunning || document.hidden || motionQuery.matches) return;
+      const wait = IDLE_DELAY_MS + Math.round(rng() * 1400);
+      idleTimer = setTimeout(() => {
+        if (currentState !== 'idle' || document.hidden || motionQuery.matches) return;
+        const pick = ___;
+        /* Set stage.dataset.idle and call paintIdleStrip for the chosen cue */
+        ___
+        cueTimer = setTimeout(() => {
+          stage.dataset.idle = '';
+          paintIdleStrip(IDLE_CUES, '', 'Nhịp rảnh: đang thở đều');
+          scheduleNextIdle();
+        }, pick.ms);
+      }, wait);
+    }
+
+    const { onVisibilityChange, onMotionChange, replayDemo } = setupIdleHelpers(IDLE_CUES, scheduleNextIdle);
+
+    function cleanup(event) {
+      loopRunning = false;
+      stopIdleTimers();
+      if (event && event.persisted) return;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener('change', onMotionChange);
+      replayBtn.removeEventListener('click', replayDemo);
+    }
+
+    motionQuery.addEventListener('change', onMotionChange);
+    replayBtn.addEventListener('click', replayDemo);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', cleanup);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-5-1-event-loop">Bài 5.1</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-13-4-mocking-ci">Bài 13.4</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Bài 15.4 (Web Foundations)</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>:</strong> <code>setTimeout</code> hẹn chạy mã sau vài mili giây. <code>window.matchMedia</code> đọc cài đặt giảm chuyển động. <code>visibilitychange</code> báo khi tab ẩn hiện; <code>pagehide</code> cùng <code>event.persisted</code> dừng timer khi rời trang nhưng giữ bộ nghe nếu trang vào bộ nhớ đệm. Hạt giống <code>SEED = 81</code> cho <code>rng()</code> giúp Chạy lại luôn ra cùng một dãy nhịp.</p></div>
+<p><strong>Đúng rồi khi:</strong> hộp nhịp rảnh hiện ba nhãn với nhãn đầu sáng sẵn; bấm <code>Chạy lại</code>, Kibi ăn mừng rồi về bình tĩnh và vài giây sau thì liếc mắt; chuyển tab sẽ tạm dừng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mí mắt cần co giãn dọc bằng mấy để che kín mắt, và con ngươi dịch bao nhiêu để không chạm viền kính? Giữa hai cử chỉ rảnh, Kibi nên nghỉ vài giây hay nửa giây, và bạn lấy chỉ số ngẫu nhiên từ mảng cử chỉ thế nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mí mắt đang thu về không nên khi chớp cần mở trọn trục dọc, con ngươi dịch một khoảng nhỏ và độ trễ nền vài giây. Trong <code>scheduleNextIdle</code>, nhân <code>rng()</code> với độ dài mảng <code>IDLE_CUES</code> rồi làm tròn xuống để chọn <code>pick</code>, sau đó gán mã cử chỉ vào <code>stage.dataset.idle</code> và gọi <code>paintIdleStrip</code> theo đúng mẫu hai dòng đặt lại ngay bên dưới.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>scaleY(1)</code>, <code>translateX(3px)</code> và <code>IDLE_DELAY_MS = 3200</code>. Trong <code>scheduleNextIdle</code>, viết <code>const pick = IDLE_CUES[Math.floor(rng() * IDLE_CUES.length)];</code>, rồi viết <code>stage.dataset.idle = pick.id;</code> và <code>paintIdleStrip(IDLE_CUES, pick.id, `Nhịp rảnh: ${pick.label}`);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>  [data-idle="blink"] #eyelids {
+    transform: scaleY(1);
+  }
+
+  [data-idle="glance"] #pupils {
+    transform: translateX(3px); /* 3px stays well inside the visor frame */
+  }</code></pre>
+<pre><code>    const IDLE_CUES = [
+      { id: 'blink', label: 'Chớp mắt', ms: 160 },
+      { id: 'glance', label: 'Liếc nhẹ', ms: 900 },
+      { id: 'nod', label: 'Gật nhẹ', ms: 700 }
+    ];
+
+    const IDLE_DELAY_MS = 3200; /* Long enough to feel calm, never fidgety */
+
+    function scheduleNextIdle() {
+      stopIdleTimers();
+      if (!loopRunning || document.hidden || motionQuery.matches) return;
+      const wait = IDLE_DELAY_MS + Math.round(rng() * 1400);
+      idleTimer = setTimeout(() => {
+        if (currentState !== 'idle' || document.hidden || motionQuery.matches) return;
+        const pick = IDLE_CUES[Math.floor(rng() * IDLE_CUES.length)];
+        stage.dataset.idle = pick.id;
+        paintIdleStrip(IDLE_CUES, pick.id, `Nhịp rảnh: ${pick.label}`);
+        cueTimer = setTimeout(() => {
+          stage.dataset.idle = '';
+          paintIdleStrip(IDLE_CUES, '', 'Nhịp rảnh: đang thở đều');
+          scheduleNextIdle();
+        }, pick.ms);
+      }, wait);
+    }
+
+    const { onVisibilityChange, onMotionChange, replayDemo } = setupIdleHelpers(IDLE_CUES, scheduleNextIdle);
+
+    function cleanup(event) {
+      loopRunning = false;
+      stopIdleTimers();
+      if (event && event.persisted) return;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener('change', onMotionChange);
+      replayBtn.removeEventListener('click', replayDemo);
+    }
+
+    motionQuery.addEventListener('change', onMotionChange);
+    replayBtn.addEventListener('click', replayDemo);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', cleanup);</code></pre>
+<p>Mọi cử chỉ rảnh chỉ động <code>transform</code> (rẻ như <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>) và dừng sạch khi tab ẩn hoặc giảm chuyển động.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> giảm <code>IDLE_DELAY_MS</code> xuống <code>400</code> rồi bấm <code>Chạy lại</code>. Sau khoảng 2 giây về bình tĩnh, Kibi sẽ chớp, liếc và gật mỗi chưa đầy hai giây khiến mắt bạn rất mỏi khi đọc cột phải. Xem xong nhớ trả lại số ban đầu.</p>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng 8.1</span><span class="lc-sub">Kéo thử 6 thông số của Kibi, săn 7 lỗi bản xấu và chạy máy chấm tự động</span></span>
+</a>
+<p>Đáp án cho ba câu đoán đầu bài:</p>
+<ul>
+  <li>Lúc chú ý, đầu Kibi nghiêng <code>5°</code> và sang ăn mừng, tay phải nâng tới <code>-58°</code>.</li>
+  <li>Trạng thái <code>Cần xử lý</code> ở bậc 4 và giữ sân <code>2,4 giây</code>.</li>
+  <li>Khi về bình tĩnh, Kibi đợi ít nhất <code>3,2 giây</code>, còn con ngươi liếc <code>3 đơn vị SVG</code> (khoảng <code>2 px</code>).</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nghiêng đầu / tay vẫy</td><td><code>5deg</code> / <code>-58deg</code></td><td>Đủ rõ để mắt đọc thái độ mà vẫn giữ vẻ điềm tĩnh.</td></tr>
+    <tr><td>Giữ trạng thái lỗi</td><td><code>2400 ms</code></td><td>Đủ lâu để đọc cảnh báo mà không bị rê chuột xoá mất.</td></tr>
+    <tr><td>Độ trễ nhịp rảnh</td><td><code>3200 ms</code></td><td>Theo kinh nghiệm, nghỉ trên ba giây giúp nhân vật có hồn mà không gây phiền.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Tương phản chữ chính trên nền sáng: 15,91 lần, đạt chuẩn AAA.
+Tương phản chữ phụ trên nền sân khấu sáng: 5,73 lần, đạt chuẩn AA.
+Tương phản cảnh báo trên nền cảnh báo sáng: 4,70 lần, đạt chuẩn AA.
+Tương phản chữ chính trên nền tối: 14,31 lần; cảnh báo nền tối: 7,12 lần.
+Tương phản nút ở bản xấu: 2,54 lần, dưới ngưỡng AA 4,50 lần.
+Kiểm tra 3 thứ tự khác nhau của cụm lỗi + rê + thắng: cả 3 đều giữ Cần xử lý.
+Chuỗi 4 nhịp rảnh đầu tiên sau khi bấm Chạy lại với hạt giống 81: Liếc nhẹ, Liếc nhẹ, Chớp mắt, Gật nhẹ.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: để sự kiện đến sau ghi đè trạng thái gấp.</strong> Cảnh báo lỗi vừa hiện đã biến thành nụ cười chỉ vì chuột lướt qua. Cách sửa là dùng luật phân xử có bậc ưu tiên và khoảng giữ ngắn.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên dừng bộ đếm nhịp rảnh khi tab ẩn.</strong> Dù trình duyệt có bóp chậm timer ở tab nền, bộ đếm vẫn thức dậy làm tốn pin. Hãy huỷ timer khi <code>visibilitychange</code> báo tab ẩn và dừng hẳn ở <code>pagehide</code>.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/xau.html" target="_blank" rel="noopener">phiên bản xấu của Kibi</a> (hoặc mục Tìm lỗi trên trang mô phỏng) và tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án.</p>
+<details>
+  <summary>Đáp án 7 lỗi trong phiên bản xấu</summary>
+  <ol>
+    <li><strong>Lỗi 1:</strong> Khối tính cách chỉ liệt kê tính từ mơ hồ và chữ sát mép, không đặt giới hạn hành vi.</li>
+    <li><strong>Lỗi 2:</strong> Bóng đổ đen dày lồng hai lớp ở vỏ thẻ và sân khấu khiến bố cục nặng nề thay vì tách nền bằng viền mảnh.</li>
+    <li><strong>Lỗi 3:</strong> Đầu nghiêng 22 độ, tay vung -88 độ và bóng đèn đỏ gắt làm vỡ tính điềm tĩnh.</li>
+    <li><strong>Lỗi 4:</strong> Bảng trạng thái thiếu đang tải lẫn cần xử lý và không có mức ưu tiên.</li>
+    <li><strong>Lỗi 5:</strong> Nhật ký cho thấy sự kiện rê chuột đến sau đã ghi đè mất cảnh báo lỗi.</li>
+    <li><strong>Lỗi 6:</strong> Nút chỉ cao 28 px, chữ xám nhạt trượt tương phản AA và mất vòng chọn bàn phím.</li>
+    <li><strong>Lỗi 7:</strong> Nhịp rảnh rung mỗi 0,4 giây, chạy cả lúc ẩn tab và phớt lờ giảm chuyển động.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình với mẫu</h3>
+<p>Dán trọn tệp HTML bạn tự gõ vào mục 3 của <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai.html?lang=vi#sec-cham" target="_blank" rel="noopener">trang mô phỏng 8.1</a> để chấm 7 tiêu chí và chồng hình với mẫu. Đạt hết rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (35 phút, tự tay không dùng AI): biến Kibi thành nhân vật của bạn</strong></p>
+  <p>Hãy đổi hình dáng trong SVG (đầu, tai, ăng-ten), đổi màu và viết lại ba câu tính cách. Để đạt 7/7 tiêu chí, bạn giữ nguyên các id <code>#kibi-stage</code>, <code>#head-group</code>, <code>#arm-right</code>, <code>#antenna-bulb</code>, <code>#pupils</code>, <code>#eyelids</code>, <code>#temperament-list</code>, <code>#state-board</code>, <code>#event-log</code>, <code>#idle-strip</code>, <code>#replay-btn</code>, <code>#trigger-wrap</code> cùng <code>data-event</code>, <code>data-burst</code>, <code>data-cue</code> và năm tên trạng thái.</p>
+  <ul>
+    <li>Giữ chữ đạt chuẩn AA ở cả hai nền, bóng đèn đổi màu khi báo lỗi và mỗi câu tính cách dài trên 18 ký tự kèm một câu giới hạn (câu giới hạn cần có chữ <em>không</em> hoặc <em>đừng</em>).</li>
+    <li>Chỉnh góc đầu chú ý từ <code>2deg</code> tới <code>12deg</code>, tay ăn mừng từ <code>-85deg</code> tới <code>-30deg</code> và <code>HOLD_MS.alert</code> từ <code>1200</code> tới <code>4000</code> ms.</li>
+    <li>Giữ bo góc vỏ ngoài lớn hơn sân khấu, nút từ <code>44px</code> và <code>IDLE_DELAY_MS</code> từ <code>2400</code> tới <code>5000</code> ms.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> qua 7/7 tiêu chí ở nền sáng tối tại 390 px và 1280 px, kèm nhật ký thiết kế ba dòng:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba thay đổi cụ thể bạn vừa chốt.</li>
+    <li><strong>Vì sao:</strong> lý do hợp bối cảnh của bạn.</li>
+    <li><strong>Bỏ gì:</strong> một thứ bạn thử rồi bỏ.</li>
+  </ol>
+  <p><em>Ví dụ:</em> (1) Đổi đầu tròn, tai nhỏ, màu xanh đá và giữ lỗi 3 giây. (2) Đặt cạnh lịch nộp bài nên cần gọn và giữ cảnh báo lâu hơn. (3) Bỏ nhịp gật 1,5 giây vì thấy bồn chồn.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn tổ chức trạng thái nhân vật tương tác thế nào để nhiều sự kiện tới cùng lúc không bị loạn?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Mình tránh viết điều kiện rời rạc vì sự kiện sau sẽ đè mất cảnh báo. Thay vào đó, mình chốt ba câu tính cách và gom mọi phản ứng vào một bảng trạng thái có bậc ưu tiên lẫn khoảng giữ ngắn. Đánh đổi là cú rê chuột lúc đang giữ lỗi bị bỏ qua, nhưng theo mắt mình đọc rõ lỗi quan trọng hơn. Mình kiểm bằng cách gửi ba sự kiện cùng lúc rồi bấm rê ngay để chắc cảnh báo vẫn còn."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I use a three-sentence temperament contract and one state table with priorities and hold windows, trading ignored hovers during alerts for readable errors."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">temperament contract</span><span class="v">Quy ước ba câu chốt bản sắc, cách phản ứng và giới hạn của nhân vật.</span></div>
+  <div class="kv"><span class="k">state table</span><span class="v">Bảng tra cứu nối sự kiện với trạng thái đích thay cho chuỗi điều kiện.</span></div>
+  <div class="kv"><span class="k">priority ranking</span><span class="v">Bậc số trong luật phân xử chọn trạng thái gấp nhất khi nhiều sự kiện cùng tới.</span></div>
+  <div class="kv"><span class="k">hold window</span><span class="v">Khoảng giữ ngắn bảo vệ cảnh báo khỏi sự kiện nhẹ đến sau.</span></div>
+  <div class="kv"><span class="k">seeded PRNG</span><span class="v">Bộ sinh số từ hạt giống cố định giúp nhịp rảnh lặp lại được khi kiểm thử.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Ba câu tính cách làm thước đo cho mọi góc xoay và màu sắc của nhân vật.</li>
+  <li>Bảng trạng thái đi cùng luật phân xử ngăn cú rê chuột xoá mất cảnh báo lỗi.</li>
+  <li>Nhịp rảnh nên thưa, chỉ động <code>transform</code>, tôn trọng giảm chuyển động và dừng khi ẩn tab.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Page Visibility API và sự kiện visibilitychange</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Truy vấn prefers-reduced-motion trong CSS và matchMedia</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations 4.5</span><span class="lc-sub">DOM và sự kiện: làm trang biết phản hồi</span></span>
+</a>

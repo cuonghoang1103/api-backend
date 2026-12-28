@@ -1,0 +1,244 @@
+<span class="eyebrow">Chương 6 · Bài 6.2</span>
+<h2>Đường path và đường cong Bézier vẽ tay</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự gõ trọn một tệp HTML vẽ nhân vật Mầm Gốm bằng thẻ <code>&lt;path&gt;</code> cho cả nền sáng và nền tối. Bạn sẽ đọc được <code>M</code>, <code>L</code>, <code>Q</code>, <code>A</code>, <code>C</code> như lời chỉ đường, uốn cong không gãy khúc và giải thích được từng con số khi phỏng vấn trước khi dựng robot Kibi ở Bài 6.4.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-6-2-duong-path/mau.html" target="_blank" rel="noopener">bản mẫu Mầm Gốm</a> ở cỡ thật, ngắm một phút mà chưa mở mã nguồn rồi ghi ba câu đoán ra giấy để cuối bài so:</p>
+<ol>
+<li>Mép dưới của vành nhô ra khỏi thành chậu mỗi bên khoảng mấy đơn vị?</li>
+<li>Đáy cung cười võng xuống thấp hơn hai khoé miệng khoảng mấy đơn vị?</li>
+<li>Vòng hào quang nền mảnh bằng một nửa, một phần ba, hay gần ngang viền chính?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Mầm Gốm xếp bốn lớp từ sau ra trước trong khung <code>viewBox</code> của Bài 6.1, nên thứ tự thẻ quyết định phần nào nằm trên.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Nền nắng</span><span class="lz-t">hai cung tròn phía sau</span><span class="lz-d">Vòm màu ấm và vòng nét mảnh làm nền sau tán lá.</span></div>
+  <div class="lz-layer"><span class="lz-k">Thân mầm</span><span class="lz-t">nhánh cong chữ S</span><span class="lz-d">Nằm sau vành chậu để gốc thân mọc gọn từ miệng chậu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Chậu và mặt</span><span class="lz-t">khối thang cùng mắt cười</span><span class="lz-d">Đứng trên bóng đổ và giữ khuôn mặt ở lớp trên cùng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Nét hoàn thiện</span><span class="lz-t">đầu nét và độ dày</span><span class="lz-d">Vài dòng CSS bo đầu nét và hạ nét nền.</span></div>
+</div>
+<p>Bạn chép <a href="/tai-lieu/ttg/ttg-6-2-duong-path/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy rồi mở song song với trình soạn mã. Tệp có sẵn khung thẻ, màu sáng tối, bóng đổ và hai chấm mắt.</p>
+
+<h3>Bước 1: dựng thân và vành chậu bằng M, L, Z</h3>
+<p>Bạn phác chậu lên giấy kẻ ô 320×320 có trục <code>x = 160</code> rồi đọc từng cặp góc. Chuỗi <code>d</code> giống lời chỉ đường cho người đi bộ: <code>M</code> là đứng vào đây, <code>L</code> là đi thẳng tới góc kia, <code>Z</code> là quay về chỗ xuất phát. Xong bước này, bạn sẽ thấy chiếc chậu gốm khép kín quanh hai con mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-1.webp" width="860" height="440" loading="lazy" alt="Thân và vành chậu gốm đã khép kín quanh hai con mắt, phía trên vẫn trống"></p>
+<p><strong>Bạn thử trước</strong> trong 6 phút. Dán hai thẻ này vào <code>&lt;g id="pot-group"&gt;</code> rồi điền tiếp các toạ độ trong thuộc tính <code>d</code>. Hai chỗ đầu đặt hoành độ bên phải thân chậu đối xứng qua trục 160. Hai chỗ sau đặt hai góc dưới của vành sao cho vành thu nhẹ từ mép trên và nhô đều hai bên.</p>
+<pre><code>&lt;path id="pot-body" class="pot-fill ink-stroke" d="M 106 184 L ___ 184 L ___ 268 L 122 268 Z"/&gt;
+&lt;path id="pot-rim" class="pot-rim ink-stroke" d="M 96 164 L 224 164 L ___ 184 L ___ 184 Z"/&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> thân chậu đủ bốn cạnh viền và hai mắt nằm cân giữa. Vành chậu nhô đều ra hai bên.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ trục dọc 160 sang hai góc trái thân chậu cách bao nhiêu để lấy đối xứng sang phải? Hai chân vành nên đứng đâu để nhô đều hai bên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đo khoảng cách từ mỗi điểm bên trái thân chậu tới trục 160 rồi cộng đúng khoảng đó sang bên phải. Hai góc dưới vành thu nhẹ từ mép trên nhưng vẫn rộng đều hơn miệng thân.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>214</code> và <code>198</code> cho bên phải thân chậu; hai hoành độ đáy vành là <code>220</code> và <code>100</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>          &lt;path id="pot-body" class="pot-fill ink-stroke" d="M 106 184 L 214 184 L 198 268 L 122 268 Z"/&gt;
+          &lt;path id="pot-rim" class="pot-rim ink-stroke" d="M 96 164 L 224 164 L 220 184 L 100 184 Z"/&gt;</code></pre>
+<p>Mọi cặp điểm đều đối xứng qua trục 160 nên chậu đứng cân, còn <code>Z</code> giúp viền chạy trọn bốn cạnh.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> xoá chữ <code>Z</code> ở cuối <code>#pot-body</code>. Màu nền vẫn tô kín nhưng cạnh viền trái biến mất ngay. Xem xong thì gõ lại <code>Z</code>.</p>
+
+<h3>Bước 2: kéo đường cong một tay cầm bằng Q</h3>
+<p>Đường cong Bézier bậc hai <code>Q</code> giống như căng dây thun giữa hai đinh rồi dùng một ngón tay kéo lệch sang bên: dây uốn mềm về phía ngón tay mà không chạm vào nó. Xong bước này, chậu sẽ có nụ cười êm và hai chiếc lá xanh.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-2.webp" width="860" height="440" loading="lazy" alt="Chậu gốm đã có nụ cười cong nhẹ cùng hai chiếc lá xanh phía trên, chưa có thân nối"></p>
+<p><strong>Bạn thử trước</strong> trong 8 phút. Dán hai lá vào <code>&lt;g id="sprout-leaves"&gt;</code> và nụ cười vào cuối <code>&lt;g id="face"&gt;</code> rồi điền nốt thuộc tính <code>d</code>. Hai chỗ đầu đặt hoành độ điểm kéo cho hai chiếc lá. Hai chỗ cuối đặt toạ độ x và y của điểm kéo nụ cười.</p>
+<pre><code>&lt;path id="leaf-left" class="leaf-fill ink-stroke" d="M 160 96 Q 128 96 96 64 Q ___ 60 160 96 Z"/&gt;
+&lt;path id="leaf-right" class="leaf-shade ink-stroke" d="M 160 96 Q 186 58 226 58 Q ___ 92 160 96 Z"/&gt;
+
+&lt;path id="smile" class="line-only ink-stroke" d="M 146 232 Q ___ ___ 174 232"/&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> một đường cong mềm hiện ngay dưới hai mắt tạo nụ cười và hai chiếc lá gặp nhau gọn gàng trên chậu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Điểm kéo nằm trên trục nào để miệng cân? Muốn cung võng xuống thì tung độ lớn hơn hay nhỏ hơn khoé?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hai hoành độ lá nằm gần khoảng giữa mỗi chiếc lá, còn điểm kéo miệng đặt cân ngang trên trục giữa và thấp hơn khoé miệng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>132</code> cho lá trái, <code>196</code> cho lá phải, cùng <code>160</code> và <code>244</code> cho nụ cười.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>          &lt;path id="leaf-left" class="leaf-fill ink-stroke" d="M 160 96 Q 128 96 96 64 Q 132 60 160 96 Z"/&gt;
+          &lt;path id="leaf-right" class="leaf-shade ink-stroke" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/&gt;
+
+          &lt;path id="smile" class="line-only ink-stroke" d="M 146 232 Q 160 244 174 232"/&gt;</code></pre>
+<p>Hai cung <code>Q</code> úp vào nhau tạo dáng lá thon gọn, còn điểm kéo nụ cười kéo nhẹ xuống giữ vẻ hiền hoà.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tung độ kéo của <code>#smile</code> thành <code>220</code>. Miệng cong ngược thành hình mếu ngay dưới hai mắt. Xem xong thì trả lại số bạn đã điền.</p>
+
+<h3>Bước 3: vẽ vòm nắng tròn đều bằng cung A</h3>
+<p>Lệnh cung <code>A</code> giống uốn một thanh nẹp tròn có bán kính cho trước từ đinh này sang đinh kia rồi chọn hướng cong. Xong bước này, vòm nắng và vòng hào quang sẽ mọc lên sau tán lá.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-3.webp" width="860" height="440" loading="lazy" alt="Vòm nắng màu ấm và vòng cung đồng tâm phía ngoài đã mọc lên sau chậu và hai lá"></p>
+<p><strong>Bạn thử trước</strong> trong 7 phút. Dán hai thẻ vào <code>&lt;g id="backdrop"&gt;</code> rồi điền vào thuộc tính <code>d</code>. Ở mỗi dòng, hai chỗ đầu là hai bán kính bằng nhau của nửa vòng tròn. Chỗ thứ ba là cờ <code>sweep-flag</code> quyết định cung quay lên trên hay úp xuống dưới.</p>
+<pre><code>&lt;path id="sun-arc" class="sun-fill" d="M 88 164 A ___ ___ 0 0 ___ 232 164 Z"/&gt;
+&lt;path id="sun-halo" class="line-only halo-stroke" d="M 76 164 A ___ ___ 0 0 ___ 244 164"/&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước:</strong> trong cặp <code>0 0</code> của lệnh <code>A</code>, số đầu là góc xoay hình elip và số sau là cờ chọn cung ngắn.</p></div>
+<p><strong>Đúng rồi khi:</strong> vòm màu ấm nhô tròn đều trên vành chậu sau hai lá và một vòng cung đồng tâm ôm gọn bên ngoài.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khoảng cách từ 88 tới 232 hay từ 76 tới 244 là đường kính, vậy bán kính bằng mấy phần? Cờ hướng quay chỉ nhận 0 hoặc 1, số nào uốn cung lên trên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Với nửa đường tròn, hai bán kính bằng nhau và suy từ khoảng cách hai đầu mút của từng cung. Hai cung cùng mọc lên trên nên dùng chung một cờ hướng quay.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Vòm nắng điền <code>72</code>, <code>72</code> và cờ <code>1</code>; vòng hào quang điền <code>84</code>, <code>84</code> và cờ <code>1</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>          &lt;path id="sun-arc" class="sun-fill" d="M 88 164 A 72 72 0 0 1 232 164 Z"/&gt;
+          &lt;path id="sun-halo" class="line-only halo-stroke" d="M 76 164 A 84 84 0 0 1 244 164"/&gt;</code></pre>
+<p>Hai cung chung tâm ngay miệng chậu nên chừa dải thở đều nhau, còn nhóm <code>#backdrop</code> tự đặt chúng ra nền sau.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi cờ <code>sweep-flag</code> ở <code>#sun-arc</code> thành <code>0</code>. Vòm nắng lập tức lật ngược xuống sau thân chậu thay vì mọc lên. Xem xong thì trả lại giá trị bạn đã điền.</p>
+
+<h3>Bước 4: uốn thân cây chữ S không gãy khúc bằng C</h3>
+<p>Đường cong bậc ba <code>C</code> có hai tay cầm riêng cho hai đầu. Nối hai đoạn <code>C</code> giống hai khúc cua trên cầu: hướng rời khúc trước phải thẳng hàng với hướng vào khúc sau, lệch là gãy ngay. Xong bước này, thân cây nối êm miệng chậu với gốc lá.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-4.webp" width="860" height="440" loading="lazy" alt="Thân cây hình chữ S mềm mại đã nối từ miệng chậu lên đúng gốc hai chiếc lá"></p>
+<p><strong>Bạn thử trước</strong> trong 8 phút. Dán thẻ thân cây vào <code>&lt;g id="sprout-stem"&gt;</code> rồi điền tiếp vào thuộc tính <code>d</code>. Hai chỗ đầu đặt điểm nối giữa thân. Hai chỗ sau đặt tay cầm đầu đoạn hai đối xứng với <code>142 146</code> qua điểm nối đó.</p>
+<pre><code>&lt;path id="stem" class="line-only ink-stroke" d="M 160 164 C 160 148, 142 146, ___ ___ C ___ ___, 168 106, 160 96"/&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> thân chữ S nối liền chính giữa miệng chậu lên chạc lá, đoạn giữa trước vòm nắng lượn trơn không gãy góc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ <code>(142, 146)</code> tới điểm nối, bạn bước sang phải và lên bao nhiêu? Tay cầm ra phải bước tiếp hướng nào để thẳng hàng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn điểm nối giữa thân hơi lệch trái, rồi đặt tay cầm đầu đoạn sau thẳng hàng đối diện với tay cầm vào qua đúng điểm nối đó.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền điểm nối <code>152</code> và <code>130</code>, tay cầm sau <code>162</code> và <code>114</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>          &lt;path id="stem" class="line-only ink-stroke" d="M 160 164 C 160 148, 142 146, 152 130 C 162 114, 168 106, 160 96"/&gt;</code></pre>
+<p>Bước dịch từ <code>(142, 146)</code> tới <code>(152, 130)</code> là cộng 10 và trừ 16; lặp lại bước đó ra <code>(162, 114)</code> nên hai đoạn nối mượt hoàn toàn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tay cầm đầu đoạn hai thành <code>134 118</code>. Thân cây lập tức bẻ gập thành khuỷu nhọn ngay giữa vòm nắng. Xem xong thì trả lại cặp số bạn đã điền.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt tay cầm tuỳ hứng khi nối hai đoạn C.</strong> Hai tay cầm quanh điểm nối mà lệch đường thẳng thì mắt thấy ngay vết gãy. Bạn hãy tính tay cầm ra đối xứng với tay cầm vào qua đúng điểm nối.</p></div>
+
+<h3>Bước 5: làm mềm đầu nét và góc nối bằng CSS</h3>
+<p>Ở Bước 4, chóp lá còn gai nhọn và hai đầu miệng cắt phẳng. Chỉnh nét bằng CSS giống đổi sang bút ngòi tròn để bỏ gai nhọn và bo êm đầu miệng.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-2-duong-path/buoc-5.webp" width="860" height="440" loading="lazy" alt="Bản hoàn chỉnh Mầm Gốm với đầu nét bo tròn, mũi lá mềm mại và vòng nắng mảnh nhẹ"></p>
+<p><strong>Bạn thử trước</strong> trong 5 phút. Dán bốn luật này dưới <code>/* Your code starts here */</code>. Hai chỗ trống là <code>stroke-linecap</code> để bo đầu nét hở và <code>stroke-linejoin</code> để bo góc nối. Ba luật <code>stroke-width</code> của thân, miệng và vòng hào quang đã được cho sẵn để phân bậc độ dày.</p>
+<pre><code>.ink-stroke,
+.halo-stroke {
+  stroke-linecap: ___;
+  stroke-linejoin: ___;
+}
+
+#stem {
+  stroke-width: 4.5;
+}
+
+#smile {
+  stroke-width: 3.5;
+}
+
+.halo-stroke {
+  stroke-width: 2;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> gai nhọn ở chóp lá biến mất, hai đầu miệng bo tròn và vòng hào quang mảnh nhẹ lùi ra sau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Giữa đầu nét cắt phẳng, vuông và bo tròn, kiểu nào hợp nét vẽ tay và bỏ được gai nhọn ở chóp lá?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hai thuộc tính đầu nét và góc nối nhận chung một tên giá trị giúp làm mềm mọi đầu hở và góc nhọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>round</code> cho cả <code>stroke-linecap</code> lẫn <code>stroke-linejoin</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>  .ink-stroke,
+  .halo-stroke {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #stem {
+    stroke-width: 4.5;
+  }
+
+  #smile {
+    stroke-width: 3.5;
+  }
+
+  .halo-stroke {
+    stroke-width: 2;
+  }</code></pre>
+<p>Bo tròn bỏ hẳn mũi gai ở chóp lá, còn ba bậc độ dày giúp nhân vật nổi trước vòng sáng nền.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>stroke-linejoin</code> thành <code>miter</code> và <code>stroke-linecap</code> thành <code>butt</code>. Góc nhọn <code>miter</code> làm chóp lá phóng gai, còn đầu phẳng <code>butt</code> cắt cụt hai đầu miệng. Xem xong thì trả về giá trị bạn đã điền.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên chữ Z ở hình đã tô màu.</strong> Thiếu <code>Z</code> trình duyệt vẫn tô kín màu nền nên bạn rất dễ bỏ sót cạnh cuối bị mất viền.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng kéo tay cầm Bézier</span>
+    <span class="lc-sub">Kéo điểm điều khiển, xem góc gãy thân và tự chấm bài.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-2-duong-path.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ mình so ba câu đoán. Đáy vành rộng 120 còn miệng thân 108 nên vành nhô 6 đơn vị mỗi bên. Điểm kéo cười thấp hơn khoé 12 đơn vị nên đáy cung võng 6 đơn vị. Vòng hào quang dày 2 đơn vị, bằng đúng một nửa viền chính.</p>
+<table>
+<thead><tr><th>Bộ phận</th><th>Số đo chuẩn</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td>Thân chậu <code>#pot-body</code></td><td>Miệng 108, đáy 76, cao 84</td><td>Vát nhẹ hai bên cho dáng gốm đứng vững.</td></tr>
+<tr><td>Vành chậu <code>#pot-rim</code></td><td>Miệng 128, đáy 120, cao 20</td><td>Nhô đều hai bên để tách rõ cổ chậu.</td></tr>
+<tr><td>Nụ cười <code>#smile</code></td><td>Rộng 28, kéo (160, 244)</td><td>Hẹp hơn khoảng hai mắt để mặt giữ vẻ hiền.</td></tr>
+<tr><td>Vòm nắng và hào quang</td><td>Bán kính 72 và 84, <code>sweep</code> 1</td><td>Chung tâm miệng chậu để chừa dải thở đều.</td></tr>
+<tr><td>Điểm nối thân <code>#stem</code></td><td>Nối (152, 130), tay cầm (162, 114)</td><td>Hai tay cầm đối xứng để góc gãy bằng 0.</td></tr>
+<tr><td>Phân bậc độ dày nét</td><td>Thân 4,5 · viền 4 · miệng 3,5 · hào quang 2</td><td>Nhân vật nổi trước còn vòng sáng lùi sau.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Thân chậu đối xứng quanh trục dọc x bằng 160: miệng rộng 108 đơn vị, đáy rộng 76 đơn vị, cao 84 đơn vị.
+Nụ cười dùng một điểm kéo tại (160, 244), nên đáy cung cong rơi đúng xuống y bằng 238, võng nhẹ 6 đơn vị so với khoé miệng.
+Đầu lá trái mở góc 51,3 độ: nếu để góc nhọn kiểu miter với nét dày 4, mũi nhọn phóng ra 4,6 đơn vị thay vì bo gọn ở bán kính 2 đơn vị.
+Vòm nắng bán kính 72 và vòng hào quang đồng tâm bán kính 84, cách nhau đều 12 đơn vị quanh tâm (160, 164).
+Độ lệch góc tại điểm nối thân cây ở bản chuẩn là 0,0 độ (hai tay cầm thẳng hàng), còn ở bản lỗi gãy tới 88,3 độ.
+Độ tương phản nét viền trên thân chậu đạt 11,11 lần ở nền sáng và 9,60 lần ở nền tối.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-6-2-duong-path/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> trong 5 phút để tìm 7 lỗi path, hoặc bấm ở mục 2 trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary>
+<ol>
+<li><code>#pot-body</code> thiếu <code>Z</code> làm cạnh trái mất viền và chân đáy lệch trục.</li>
+<li><code>#pot-rim</code> sát mép trái nhưng thò dài sang phải với góc <code>miter</code> nhọn.</li>
+<li><code>#smile</code> vẽ bằng đoạn thẳng <code>L</code> gấp chữ V và đầu <code>butt</code> cắt phẳng.</li>
+<li><code>#leaf-left</code> kéo tay cầm quá sâu làm bụng lá xệ, lá mất dáng thon.</li>
+<li><code>#sun-arc</code> đặt <code>sweep-flag</code> bằng 0 khiến vòm nắng lật úp xuống sau chậu.</li>
+<li><code>#stem</code> đặt lệch tay cầm ra tại điểm nối làm thân gãy gần vuông góc.</li>
+<li><code>#sun-halo</code> dùng nét tối dày 5 với đầu cắt ngang nên tranh chỗ với lá.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán trọn tệp vào mục 3 của <a href="/tai-lieu/ttg/ttg-6-2-duong-path.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> để đo 7 tiêu chí và chồng hình lên mẫu. Sau cùng, mở <a href="/tai-lieu/ttg/ttg-6-2-duong-path/loi-giai.html" target="_blank" rel="noopener">lời giải chuẩn</a> để xem chú thích.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (30–45 phút, tự gõ không dùng AI)</strong></p>
+<p>Từ Mầm Gốm vừa dựng, bạn đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt 7/7 tiêu chí. Giữ các <code>id</code>: <code>#pot-body</code>, <code>#pot-rim</code>, <code>#smile</code>, <code>#leaf-left</code>, <code>#leaf-right</code>, <code>#sun-arc</code>, <code>#sun-halo</code> và <code>#stem</code>.</p>
+<p>Máy chấm chấp nhận:</p>
+<ul>
+<li>Thân và vành chậu đóng bằng <code>Z</code>, tâm ngang từ 154 đến 166 và vành rộng hơn thân.</li>
+<li>Nụ cười dùng lệnh <code>Q</code> và đáy cung võng từ 2 đến 12 đơn vị.</li>
+<li>Mỗi lá gồm hai cung <code>Q</code> đóng kín, rộng ít nhất 32 và cao ít nhất 18, riêng lá trái cao không quá 60.</li>
+<li>Đỉnh vòm nắng và vòng ngoài nằm phía trên vạch 140, tức <code>y</code> nhỏ hơn 140, và vòng ngoài rộng hơn ít nhất 8 đơn vị.</li>
+<li>Thân cây có ít nhất hai đoạn <code>C</code> cao từ 45 trở lên, góc gãy tại điểm nối tối đa 8 độ.</li>
+<li>Giữ đầu nét và góc nối là <code>round</code>.</li>
+<li>Viền chính dày từ 3 đến 6, còn thân dày hơn viền và tối đa 7.</li>
+<li>Miệng cười mảnh hơn viền chính và dày ít nhất 1,5.</li>
+<li>Vòng hào quang dày từ 1 đến 3 và mảnh hơn viền ít nhất 1 đơn vị.</li>
+</ul>
+<p>Khi đổi bán kính vòm sang <code>r</code>, bạn dời hai đầu mút sang <code>160−r</code> và <code>160+r</code>. Màu sáng tối bạn đổi tự do.</p>
+<p><strong>Đạt khi:</strong> tệp đạt 7/7 tiêu chí, không tràn ngang ở 390 và 1280 trên cả hai nền, kèm ba dòng <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+<li>Bạn đã đổi ba quyết định nào?</li>
+<li>Vì sao bạn chọn từng thay đổi đó?</li>
+<li>Bạn đã thử gì rồi bỏ đi?</li>
+</ol>
+<p>Ví dụ: 1) Mình hạ điểm cười xuống 250, sửa vòm thành <code>M 100 164 A 60 60 0 0 1 220 164 Z</code>, vòng ngoài thành <code>M 86 164 A 74 74 0 0 1 234 164</code> và đổi màu chậu sang đất nung nhạt. 2) Vòm gọn giúp hai lá nổi cao hơn. 3) Mình thử nghiêng thân thêm 20 đơn vị nhưng mất cân nên bỏ.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> Khi ghép hai đoạn <code>C</code> bằng tay trong SVG, làm sao bạn tránh gãy khúc?</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> Chỗ nối gãy khi hai tay cầm lệch hướng. Mình giữ chúng thẳng hàng bằng cách lấy đối xứng tay cầm vào qua điểm nối. Đổi lại chỉ tốn vài giây tính toạ độ nhưng mã SVG gọn sạch. Trên thân Mầm Gốm, đẩy lệch tay cầm làm góc gãy lên 88 độ, đối xứng lại thì về 0.</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> A kink happens when handles leave a join off-axis. I mirror the incoming handle across the join so both align. That takes seconds and keeps the SVG clean; on my stem, shifting a handle raised the bend to 88 degrees, and mirroring it back returned it to 0.</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">path data (d)</span><span class="v">chuỗi lệnh mô tả bước nhấc bút, kẻ thẳng và uốn cong.</span></div>
+  <div class="kv"><span class="k">quadratic Bézier (Q)</span><span class="v">đường cong bậc hai dùng một điểm kéo.</span></div>
+  <div class="kv"><span class="k">cubic Bézier (C)</span><span class="v">đường cong bậc ba dùng hai tay cầm độc lập.</span></div>
+  <div class="kv"><span class="k">elliptical arc (A)</span><span class="v">cung tròn hoặc elip xác định bởi bán kính, hai cờ và điểm đích.</span></div>
+  <div class="kv"><span class="k">collinear handles</span><span class="v">hai tay cầm thẳng hàng qua điểm nối giúp đường cong nối mượt.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đọc chuỗi <code>d</code> như lời chỉ đường: <code>M</code> đặt bút, <code>L</code> kẻ thẳng, <code>Z</code> đóng kín, <code>Q</code> một tay cầm, <code>A</code> quay cung, <code>C</code> hai tay cầm.</li>
+  <li>Muốn hai đoạn <code>C</code> không gãy khúc, hãy lấy đối xứng tay cầm vào qua điểm nối.</li>
+  <li>Dùng <code>round</code> cho đầu nét và góc nối để bỏ gai nhọn ở chóp lá.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — SVG Paths</span><span class="lc-sub">Hướng dẫn M, L, Q, C, A tại developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/SVG2/paths.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C SVG 2 — Paths Specification</span><span class="lc-sub">Đặc tả chuỗi path tại w3.org</span></span>
+</a>

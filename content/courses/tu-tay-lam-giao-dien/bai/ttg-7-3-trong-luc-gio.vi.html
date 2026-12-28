@@ -1,0 +1,233 @@
+<span class="eyebrow">Chương 7 · Bài 7.3</span>
+<h2>Trọng lực và gió</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có một buồng gió chạy bằng Canvas thuần, không dùng thư viện. Hai mươi bốn hạt rơi theo trọng lực, uốn mềm khi gió đổi chiều, giữ tốc độ nhờ lực cản và hiện rõ ba mũi tên lực ngay trên hạt.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/mau.html" target="_blank" rel="noopener">trang mẫu Buồng gió chiều</a> và quan sát hai phút. Bấm <strong>Chạy</strong> rồi <strong>Chạy lại</strong>, sau đó ghi ba câu đoán ra giấy để tới mục So với mẫu mình cùng đối chiếu:</p>
+<ol>
+  <li>Ở khung đang dừng, mũi tên màu gạch hướng xuống dài gấp khoảng mấy lần bề ngang hạt đánh dấu, và đầu mũi tên đã chạm vạch sàn chưa?</li>
+  <li>Khi bạn bấm <strong>Chạy</strong> và đếm nhẩm, khoảng mấy giây thì thanh gió góc trên phải đổi chiều một lần?</li>
+  <li>Trong lúc hạt rơi xuống, mũi tên lực cản màu vàng nâu có lúc nào dài vượt hẳn mũi tên trọng lực không?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Trang mẫu chia thành ba lớp việc rõ ràng để phần khung nền không trộn lẫn với phần vật lý.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Khung sân và đàn hạt</span><span class="lz-t">Khung nền, thanh gió và 24 hạt</span><span class="lz-d">Lớp này vẽ nền sáng tối, thanh báo gió và hai mươi bốn hạt sinh từ hạt giống cố định kèm vệt bay.</span></div>
+  <div class="lz-layer"><span class="lz-k">Vật lý mỗi khung</span><span class="lz-t">Bốn hàm tính lực và dịch vị trí</span><span class="lz-d">Đây là phần bạn tự tay gõ gồm trọng lực, gió đổi êm, lực cản và phép cộng vận tốc.</span></div>
+  <div class="lz-layer"><span class="lz-k">Mũi tên và bảo vệ</span><span class="lz-t">Ba mũi tên lực và vòng lặp tử tế</span><span class="lz-d">Mũi tên vẽ ngay trên hạt đánh dấu, còn vòng lặp tôn trọng giảm chuyển động, dừng khi tab ẩn và dọn khi rời trang.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a>, lưu thành tệp HTML rồi mở bằng trình duyệt. Phần khung, màu sáng tối, chỉnh nét Canvas từ Bài 7.1, hàm <code>drawArrow</code> và các nút đã sẵn; bạn gõ bốn bước dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: trọng lực bằng hai phép cộng</h3>
+<p>Giống như thả một viên bi khỏi mép bàn, trọng lực không dịch thẳng viên bi xuống. Mỗi nhịp, trọng lực cộng thêm một chút vào tốc độ rơi; lượng cộng thêm đó gọi là gia tốc (acceleration). Tốc độ sau khi cộng gọi là vận tốc (velocity), và chính nó đẩy viên bi xuống. Chưa tới mười dòng mã sẽ kéo cả đàn hạt rơi cong xuống sân. Thử nhẩm với trọng lực ví dụ <code>300</code> ở 60 khung mỗi giây, từ cao độ <code>72</code> và vận tốc dọc <code>0</code>: qua ba khung đầu, vận tốc tăng lên <code>5</code>, <code>10</code>, <code>15</code> còn cao độ xuống <code>72,08</code>, <code>72,25</code>, <code>72,50</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-1.webp" width="960" height="620" loading="lazy" alt="Hai mươi bốn hạt rơi cong xuống dưới và sang phải, chưa có gió đổi chiều hay mũi tên lực"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong mã dưới đây, <code>p</code> là một hạt có toạ độ <code>p.x</code>, <code>p.y</code> và vận tốc <code>p.vx</code>, <code>p.vy</code>; còn <code>dt</code> là số giây từ khung trước, bằng <code>1/60</code> ở 60 khung mỗi giây. Bạn đặt <code>GRAVITY</code> cho sức kéo xuống mỗi giây. Hàm <code>applyGravity</code> làm hạt rơi nhanh dần, còn <code>moveParticle</code> dịch hạt theo vận tốc trên cả hai trục.</p>
+<pre><code>const GRAVITY = ___;
+
+function applyGravity(p, dt) {
+  p.vy += ___ * dt;
+}
+
+function moveParticle(p, dt) {
+  p.x += ___ * dt;
+  p.y += ___ * dt;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tải lại trang, hai mươi bốn hạt không còn đứng im ở mép trên mà đã đổ cong xuống phía vạch sàn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao mình nhân với <code>dt</code> trước khi cộng, và trục tung Canvas tăng khi đi xuống hay đi lên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hãy nghĩ theo đơn vị và chiều trục: trục tung đi xuống nên sức kéo là số dương vừa phải, còn gia tốc cần nhân với bước thời gian mới thành lượng tốc độ cộng thêm. Với vị trí, độ dời trên mỗi trục chỉ phụ thuộc vào tốc độ của riêng trục đó trong khoảng một khung.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>const GRAVITY = 240;</code>, viết <code>p.vy += GRAVITY * dt;</code>, rồi viết <code>p.x += p.vx * dt;</code> và <code>p.y += p.vy * dt;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: gravity adds to velocity, velocity adds to position */
+const GRAVITY = 240; /* px/s^2 downward pull */
+
+function applyGravity(p, dt) {
+  p.vy += GRAVITY * dt;
+}
+
+function moveParticle(p, dt) {
+  p.x += p.vx * dt;
+  p.y += p.vy * dt;
+}</code></pre><p>Hai phép cộng nối tiếp tạo quán tính tự nhiên, còn nhân <code>dt</code> giúp tốc độ rơi đều nhau trên mọi màn hình.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>GRAVITY</code> thành <code>0</code> rồi tải lại. Mọi đường cong lập tức biến thành những đoạn thẳng, mỗi đoạn nghiêng một kiểu vì vận tốc dọc đứng nguyên; xem xong trả lại <code>240</code>.</p>
+
+<h3>Bước 2: gió đổi dần, không giật</h3>
+<p>Hãy nghĩ tới tay lái con thuyền nặng: khi đổi hướng, mũi thuyền không giật phắt mà mỗi nhịp khép bớt một phần khoảng chênh còn lại, gọi là làm mượt tiệm cận (exponential easing). Nhờ vậy gió đổi chiều êm thay vì giật cục. Tệp bắt đầu đảo <code>windTarget</code> giữa <code>180</code> và <code>-150</code>; với hệ số ví dụ <code>3</code> (khép 5% mỗi khung), gió từ <code>0</code> hướng về <code>180</code> tăng qua <code>9</code>, <code>17,55</code> rồi <code>25,67</code> trong ba khung đầu.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-2.webp" width="960" height="620" loading="lazy" alt="Các hạt rơi sâu gần đáy khung với vệt bay nghiêng chéo sang phải nhiều hơn hẳn Bước 1 và thanh gió góc trên phải lệch trái"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút ngay dưới Bước 1. Bạn đặt <code>WIND_EASE</code> cho tốc độ gió đuổi theo hướng mới. Hàm <code>updateWind</code> đưa <code>wind</code> tiến dần về <code>windTarget</code>, còn <code>applyWind</code> đẩy hạt trôi theo phương ngang.</p>
+<pre><code>const WIND_EASE = ___;
+
+function updateWind(dt) {
+  wind += (___ - ___) * WIND_EASE * dt;
+}
+
+function applyWind(p, dt) {
+  p.vx += ___ * dt;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thanh gió góc trên phải lệch rõ sang trái thay vì đứng ở giữa, và vệt bay nghiêng chéo sang phải nhiều hơn hẳn Bước 1.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để biết còn cách đích bao xa và nên tăng hay giảm, bạn lấy số nào trừ số nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn một hệ số dương vừa phải để cú đổi chiều diễn ra êm mắt. Để bước chỉnh luôn đi đúng chiều bất kể đích lớn hay nhỏ hơn hiện tại, hãy nghĩ xem khoảng cách còn lại tới đích tính theo chiều nào, rồi xét xem luồng gió tác động lên trục vận tốc nào của hạt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>const WIND_EASE = 2.4;</code>, viết <code>wind += (windTarget - wind) * WIND_EASE * dt;</code> và <code>p.vx += wind * dt;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: wind eases toward its target instead of snapping */
+const WIND_EASE = 2.4; /* closes 4% of the gap per 60 Hz frame */
+
+function updateWind(dt) {
+  wind += (windTarget - wind) * WIND_EASE * dt;
+}
+
+function applyWind(p, dt) {
+  p.vx += wind * dt;
+}</code></pre><p>Mỗi khung gió tiến thêm một phần nhỏ khoảng chênh nên càng gần đích càng dịu, tạo cảm giác luồng gió có trọng lượng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> sửa thân <code>updateWind</code> thành <code>wind = windTarget;</code> rồi tải lại. Thanh gió góc trên phải dài gần gấp đôi về sát mép trái và bật thẳng sang đầu kia khi bấm <strong>Chạy</strong>, còn hạt mẫu dừng lệch phải thêm gần năm mươi điểm ảnh; xem xong trả lại công thức cũ.</p>
+
+<h3>Bước 3: lực cản ghìm vận tốc</h3>
+<p>Giống như lội trong bể nước ngang hông, bạn đi chậm thì nước ít giữ nhưng chạy nhanh thì nước đẩy ngược càng mạnh. Lực cản không khí (air drag) mạnh dần theo tốc độ và ngược chiều bay, nên tốc độ rơi không tăng mãi nữa. Thử nhẩm với hệ số cản ví dụ <code>3</code> (giảm 5% mỗi khung) khi trọng lực cộng thêm <code>4</code> mỗi khung: từ vận tốc dọc <code>0</code>, ba khung đầu đạt <code>3,80</code>, <code>7,41</code> rồi <code>10,84</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-3.webp" width="960" height="620" loading="lazy" alt="Đàn hạt trôi cao ở giữa buồng gió với vệt cong gọn gàng, chưa có mũi tên lực"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút ngay dưới Bước 2. Bạn đặt <code>DRAG</code> cho độ dày không khí. Hàm <code>applyDrag</code> hãm vận tốc trên cả hai trục để hạt đi càng nhanh càng bị ghìm mạnh.</p>
+<pre><code>const DRAG = ___;
+
+function applyDrag(p, dt) {
+  p.vx -= ___ * DRAG * dt;
+  p.vy -= ___ * DRAG * dt;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> so với Bước 2, cả đàn hạt lơ lửng cao giữa khung thay vì dồn sát vạch sàn, và hạt đánh dấu dừng quanh tầm giữa.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi hạt bay sang trái nên <code>p.vx</code> âm, trừ đi một phần của chính <code>p.vx</code> sẽ kéo vận tốc về gần không hay làm nó âm thêm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn một hệ số dương nhỏ để hạt rơi nhẹ như mảnh giấy. Mỗi dòng đã có sẵn dấu trừ, nên hãy nghĩ đại lượng nào trên từng trục quyết định lực cản mạnh hay yếu mà vẫn hãm đúng chiều khi hạt đổi hướng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>const DRAG = 1.5;</code>, rồi viết <code>p.vx -= p.vx * DRAG * dt;</code> và <code>p.vy -= p.vy * DRAG * dt;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: air drag pushes opposite to velocity */
+const DRAG = 1.5; /* 60 Hz discrete cap = (240 / 1.5) * (1 - 1.5 / 60) = 156 px/s (160 continuous) */
+
+function applyDrag(p, dt) {
+  p.vx -= p.vx * DRAG * dt;
+  p.vy -= p.vy * DRAG * dt;
+}</code></pre><p>Trừ một số âm thành cộng nên hai dòng này hãm đúng mọi hướng bay, biến cú rơi nặng thành cảm giác hạt nhẹ trôi.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>DRAG</code> thành <code>6</code> rồi tải lại. Hạt đánh dấu gần như mắc lại ở nửa trên khung như chìm trong mật ong; xem xong trả về <code>1.5</code>.</p>
+
+<h3>Bước 4: vẽ mũi tên lực ngay trên hạt</h3>
+<p>Mỗi lực là một cặp số ngang và dọc gọi là véc-tơ lực (force vector), giống như lời chỉ đường sang ngang mấy bước rồi xuống mấy bước. Vì gia tốc khác đơn vị với điểm ảnh trên màn hình, ta nhân mọi lực với <code>FORCE_SCALE</code> để phơi bày cuộc kéo co vô hình ngay trên hạt đánh dấu.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/buoc-4.webp" width="960" height="620" loading="lazy" alt="Ba mũi tên màu gạch, xanh ngọc và vàng nâu có đầu mũi tên toả ra từ hạt đánh dấu ở giữa khung"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút ngay dưới Bước 3. Bạn đặt <code>FORCE_SCALE</code> để thu gọn độ dài mũi tên. Hàm <code>drawArrow</code> đã có sẵn trong tệp bắt đầu; hàm <code>drawForceArrows</code> gọi nó ba lần trên hạt đánh dấu cho trọng lực, gió và lực cản. Bạn sẽ cần <code>GRAVITY</code>, <code>wind</code>, <code>p.vx</code>, <code>p.vy</code> và <code>DRAG</code>; hai tham số <code>fx</code>, <code>fy</code> là phần ngang và phần dọc của lực.</p>
+<pre><code>const FORCE_SCALE = ___;
+
+function drawForceArrows(ctx, p) {
+  drawArrow(ctx, p.x, p.y, 0, ___, colors.gravity, 'Trọng lực');
+  drawArrow(ctx, p.x, p.y, ___, 0, colors.wind, 'Gió');
+  drawArrow(ctx, p.x, p.y, ___, ___, colors.drag, 'Lực cản');
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.5:</strong> Trong hàm <code>drawArrow</code> ở tệp bắt đầu, <code>Math.hypot(dx, dy)</code> tính độ dài để bỏ qua mũi tên quá ngắn, còn <code>Math.atan2(dy, dx)</code> trả về góc hướng bay để xoay đầu mũi tên.</p></div>
+<p><strong>Đúng rồi khi:</strong> từ hạt đánh dấu mọc ra ba mũi tên mang nhãn Trọng lực, Gió và Lực cản theo ba hướng rõ rệt, bấm nút <strong>Mũi tên lực</strong> thì ẩn hiện ngay.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trọng lực chỉ kéo dọc, gió chỉ đẩy ngang, còn lực cản ngược chiều cả hai trục; dấu trừ nằm ở lời gọi nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn tỉ lệ nhỏ hơn một để mũi tên cân đối với sân vẽ. Nhìn thứ tự tham số <code>fx</code> và <code>fy</code> của <code>drawArrow</code>: xét xem mỗi lực chỉ tác động theo trục nào hay cả hai trục, và nhớ rằng lực cản luôn ngược chiều với vận tốc mà bạn đã hãm ở Bước 3.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>const FORCE_SCALE = 0.42;</code>, sau đó truyền <code>GRAVITY</code>, <code>wind</code>, và <code>-p.vx * DRAG, -p.vy * DRAG</code> vào ba lệnh <code>drawArrow</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: draw scaled force arrows on the tracked particle */
+const FORCE_SCALE = 0.42; /* scales acceleration into canvas pixels */
+
+function drawForceArrows(ctx, p) {
+  drawArrow(ctx, p.x, p.y, 0, GRAVITY, colors.gravity, 'Trọng lực');
+  drawArrow(ctx, p.x, p.y, wind, 0, colors.wind, 'Gió');
+  drawArrow(ctx, p.x, p.y, -p.vx * DRAG, -p.vy * DRAG, colors.drag, 'Lực cản');
+}</code></pre><p>Vẽ mũi tên lực ngay trên Canvas giúp bạn thấy lỗi vật lý trong vài giây thay vì dò từng dòng số trong Console.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>FORCE_SCALE</code> thành <code>1</code> rồi tải lại. Mũi tên trọng lực dài hơn gấp đôi và vượt khỏi mép dưới khung; xem xong trả lại <code>0.42</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 7.3 để kéo thử thông số</a></span>
+    <span class="lc-sub">Kéo trọng lực, độ êm gió, lực cản, tỉ lệ mũi tên và khung dừng để thấy đường bay đổi ngay.</span>
+  </span>
+</div>
+<p>Giờ mình so ba câu đoán. Câu 1: mũi tên trọng lực dài <code>100,8</code> điểm ảnh, gấp gần tám lần đường kính <code>13</code> điểm ảnh của hạt và dừng phía trên vạch sàn. Câu 2: đích gió đảo chiều mỗi <code>1</code> giây. Câu 3: mũi tên lực cản không dài vượt hẳn trọng lực khi hạt rơi từ yên. Khi lực cản cân bằng với trọng lực, tốc độ rơi dừng ở mức ổn định gọi là vận tốc giới hạn (terminal velocity); trong mã 60 khung này mức đó khoảng <code>156</code> px/s (<code>160</code> theo công thức liên tục), còn tổng lực cản chỉ nhỉnh hơn trọng lực vài điểm ảnh nhờ gió ngang.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>GRAVITY</code></td><td>240 px/s²</td><td>Chia 60 khung ra đúng 4 px/s mỗi khung, dễ nhẩm và rơi êm.</td></tr>
+    <tr><td><code>WIND_EASE</code></td><td>2,4</td><td>Mỗi khung khép 4% khoảng lệch, đủ mềm mà không trễ quá lâu.</td></tr>
+    <tr><td><code>DRAG</code></td><td>1,5</td><td>Giữ tốc độ rơi dừng quanh 156 px/s để đàn hạt gọn giữa khung ở khung 96.</td></tr>
+    <tr><td><code>FORCE_SCALE</code></td><td>0,42</td><td>Thu mũi tên trọng lực còn 100,8 px để cả ba mũi tên nằm gọn trong sân.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Hạt mẫu ở khung 1 (chỉ trọng lực): vy tăng thành 4,0 px/s, y thành 72,07 px.
+Hạt mẫu ở khung 2 (chỉ trọng lực): vy tăng thành 8,0 px/s, y thành 72,20 px.
+Hạt mẫu ở khung 3 (chỉ trọng lực): vy tăng thành 12,0 px/s, y thành 72,40 px.
+Gió đổi dần qua 3 khung đầu (đích 180): 7,20, rồi 14,11, rồi 20,75 px/s².
+Hạt mẫu ở khung 96 khi chưa có lực cản: y bằng 382,4 px, tốc độ rơi vy lên tới 384,0 px/s.
+Hạt mẫu ở khung 96 khi có lực cản 1,5: y chỉ ở 229,1 px (cao hơn 153,3 px), vy còn 142,3 px/s và tiến gần mức trần 60 khung 156 px/s (160 px/s theo công thức liên tục).
+Độ dài ba mũi tên lực ở khung 96 (tỉ lệ 0,42): trọng lực 100,8 px, gió 33,9 px, lực cản 91,3 px.
+Thời gian tính vật lý: dưới 5 ms cho 24 hạt qua 96 khung hình (đo thật bằng performance.now(), con số cụ thể phụ thuộc từng máy).</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên chặn trần <code>dt</code> khi chuyển tab.</strong> Nếu không kẹp <code>dt</code> bằng <code>Math.min(raw, 0.05)</code>, khi quay lại tab sau vài giây bước thời gian lớn sẽ bắn văng cả đàn hạt; kết hợp dừng vòng lặp ở <code>visibilitychange</code> giúp cảnh đứng yên gọn gàng, bạn có thể xem thêm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: để <code>DRAG * dt</code> lớn hơn một.</strong> Khi tích đó vượt một, phép trừ lực cản làm vận tốc đảo dấu qua mỗi khung; nếu vượt hai thì biên độ mới lớn dần rồi văng mất. Luôn kẹp <code>dt</code> nhỏ và giữ <code>DRAG</code> vừa phải.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/xau.html" target="_blank" rel="noopener">phiên bản xấu</a>, hẹn năm phút và tìm bảy lỗi, hoặc bấm trực tiếp ở mục 2 của trang mô phỏng.</p>
+<details><summary>Mở sau khi đã tìm: bảy lỗi trong bản xấu</summary>
+<ol>
+  <li>Canvas giữ bộ đệm 300x150 rồi bị CSS kéo giãn lệch tỉ lệ làm hạt tròn méo thành bầu dục mờ.</li>
+  <li>Gió gán thẳng bằng đích trong một khung làm thanh gió góc trên phải bật giật kịch mép thay vì đổi êm.</li>
+  <li>Thiếu lực cản nên hạt tăng tốc mãi và rơi dồn xuống sát sàn.</li>
+  <li>Mũi tên vẽ nguyên giá trị gia tốc, mất đầu mũi tên và thiếu mũi tên lực cản.</li>
+  <li>Nút bấm chỉ cao 26px, dính sát 3px, thiếu trạng thái bật và xoá vòng tiêu điểm.</li>
+  <li>Khung thẻ mang bóng dày nặng và bo góc trong ngoài cùng 18px làm phình khe góc.</li>
+  <li>Chú giải dùng màu chọi mất tương phản, dán sát mép và bỏ qua giảm chuyển động.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục 3 trên <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán tệp của bạn và bấm <strong>Chấm bài</strong> để đo bảy tiêu chí trong khung cách ly có giờ hết hạn. Kéo thanh chồng hình lên mẫu, sau cùng mở <a href="/tai-lieu/ttg/ttg-7-3-trong-luc-gio/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài thực hành chính (30–45 phút, tự tay gõ không dùng AI)</strong></p>
+  <p>Từ bản vừa đạt, bạn hãy đổi ít nhất ba quyết định theo gu riêng (màu sáng tối đạt AA, cỡ hạt, vệt bay hoặc thông số vật lý) mà vẫn qua đủ bảy tiêu chí:</p>
+  <ul>
+    <li>Giữ <code>id="world"</code>, sáu tên hàm vật lý và mũi tên, nút cao từ 44px và ba lớp bảo vệ <code>prefers-reduced-motion</code>, <code>visibilitychange</code>, <code>cancelAnimationFrame</code>.</li>
+    <li>Chỉnh tự do <code>GRAVITY</code> từ <code>140</code> tới <code>440</code>, <code>WIND_EASE</code> từ <code>0,8</code> tới <code>6,0</code>, <code>DRAG</code> từ <code>0,6</code> tới <code>3,5</code> và <code>FORCE_SCALE</code> từ <code>0,25</code> tới <code>0,75</code>.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> trang đẹp ở nền sáng tối, gọn ở 390px và 1280px, đạt 7/7 trên máy chấm và có nhật ký ba dòng bên dưới.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Bạn chọn thông số và không khí nào?</li>
+  <li>Vì sao bộ số đó hợp với mắt bạn?</li>
+  <li>Bạn đã thử gì rồi quyết định bỏ?</li>
+</ol>
+<p>Ví dụ ba dòng:</p>
+<ol>
+  <li>Mình chọn cảnh tro bếp nhẹ với <code>GRAVITY = 160</code>, <code>DRAG = 2,2</code>, <code>WIND_EASE = 1,4</code> trên nền giấy ấm.</li>
+  <li>Vận tốc trần ở sáu mươi khung còn khoảng 70 điểm ảnh mỗi giây nên hạt trôi lâu hơn, còn gió đổi chậm giúp đường cong dịu theo mắt mình.</li>
+  <li>Mình từng kéo vệt đuôi lên 140 khung nhưng thấy rối mắt nên cắt lại còn 64 khung.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn cộng lực từng khung kèm làm mượt gió và lực cản thay vì vẽ đường cong cố định?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Đường cong cố định sẽ giật khi gió đổi hướng giữa chừng. Mình cộng ba lực mỗi khung: trọng lực kéo xuống, gió khép dần khoảng lệch để xoay êm và lực cản theo vận tốc để giữ tốc độ trần. Vì phụ thuộc bước thời gian, mình kẹp <code>dt</code> ở năm mươi mili giây, dừng khi tab ẩn hay bật giảm chuyển động và vẽ ba mũi tên lực để kiểm chứng bằng mắt."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "A fixed curve snaps when wind shifts mid-flight. I integrate gravity, eased wind, and velocity drag each frame, clamp <code>dt</code> to fifty milliseconds, pause on hidden tabs, and draw live force arrows to verify each force visually."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">velocity</span><span class="v">vận tốc: số điểm ảnh hạt đi được mỗi giây theo trục ngang và dọc.</span></div>
+  <div class="kv"><span class="k">acceleration</span><span class="v">gia tốc: lượng thay đổi của vận tốc trong mỗi giây khi chịu lực.</span></div>
+  <div class="kv"><span class="k">exponential easing</span><span class="v">làm mượt tiệm cận: mỗi khung khép một phần nhỏ khoảng lệch để tiến về đích êm.</span></div>
+  <div class="kv"><span class="k">air drag</span><span class="v">lực cản không khí: lực đẩy ngược chiều bay và mạnh dần theo vận tốc.</span></div>
+  <div class="kv"><span class="k">terminal velocity</span><span class="v">vận tốc giới hạn: tốc độ ổn định khi lực cản cân bằng với trọng lực.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Hai phép cộng nhân <code>dt</code> tạo chuyển động rơi có gia tốc đều nhau trên mọi màn hình.</li>
+  <li>Làm mượt gió theo khoảng lệch giúp hướng gió đổi mềm thay vì giật cục.</li>
+  <li>Lực cản tỉ lệ với vận tốc tạo tốc độ trần tự nhiên, còn mũi tên lực giúp bắt lỗi bằng mắt.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: CanvasRenderingContext2D</span><span class="lc-sub">developer.mozilla.org · Tài liệu chuẩn cho các lệnh vẽ Canvas 2D.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener">
+  <span class="lc-ico">⏱</span>
+  <span class="lc-body"><span class="lc-title">MDN: performance.now()</span><span class="lc-sub">developer.mozilla.org · Đồng hồ chính xác để đo thời gian tính khung hình.</span></span>
+</a>

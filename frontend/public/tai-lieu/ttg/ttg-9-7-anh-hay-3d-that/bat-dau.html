@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhà Gió Đồi — Bộ mô hình gỗ lắp ghép 1:48</title>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --stage-bg: #efece3;
+    --stage-day: #efece3;
+    --stage-night: #182026;
+    --ink: #1c221e;
+    --muted: #505953;
+    --line: #ddd9ce;
+    --accent: #185e4c;
+    --accent-hover: #124a3b;
+    --accent-ink: #ffffff;
+    --ok-dot: #1f7a5a;
+    --warn-dot: #a66308;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121719;
+      --surface: #1b2226;
+      --stage-bg: #182026;
+      --stage-day: #efece3;
+      --stage-night: #182026;
+      --ink: #edf0ec;
+      --muted: #a6b0aa;
+      --line: #2d373d;
+      --accent: #6bc9a8;
+      --accent-hover: #82d6b9;
+      --accent-ink: #101715;
+      --ok-dot: #6bc9a8;
+      --warn-dot: #e6b45a;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--font);
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 24px 48px;
+  }
+
+  .maker {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .desc {
+    margin: 0 0 20px;
+    max-width: 44ch;
+    color: var(--muted);
+  }
+
+  .price {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .spec {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .buy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .buy:hover {
+    background: var(--accent-hover);
+  }
+
+  .buy:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .ready-hint {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 820px) {
+    .page {
+      padding: 20px 16px 36px;
+    }
+  }
+
+  /* Your code starts here */
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div class="copy">
+      <p class="maker">Xưởng Gió Đồi · Tỉ lệ 1:48</p>
+      <h1>Nhà Gió Đồi</h1>
+      <p class="desc">Bộ mô hình gỗ thông cắt laser gồm 118 mảnh khớp mộng, lắp tay gọn trong hai buổi chiều mà không cần keo. Có sẵn mạch đèn ấm cho hai ô cửa sổ.</p>
+      <p class="price">480.000 đ <span class="spec">· 118 mảnh gỗ thông · 24 × 18 cm</span></p>
+      <div class="actions">
+        <a class="buy" href="#dat-hang">Đặt bộ lắp ghép</a>
+        <span class="ready-hint">Giao trong 3 ngày · Không cần keo</span>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="stage" id="stage" data-mood="sang">
+        <img class="poster-img" id="poster-img" src="../nha/canh-sang.webp" width="1200" height="900" fetchpriority="high" decoding="async" alt="Mô hình nhà gỗ Nhà Gió Đồi dưới ánh sáng ban ngày">
+        <div class="canvas-slot" id="canvas-slot" hidden></div>
+        <!-- Step 2 controls go here -->
+      </div>
+      <!-- Step 3 device bar goes here -->
+      <div class="device-row" id="device-row"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const PHOTOS = {
+  sang: '../nha/canh-sang.webp',
+  toi: '../nha/canh-toi.webp'
+};
+
+// Boilerplate 3D house viewer (covered in Lesson 9.6): builds scene, lights,
+// OrbitControls, GLB loader with a simple box-house fallback for file://.
+function createHouseViewer(THREE, stage, canvasSlot, onFallback) {
+  const w = stage.clientWidth;
+  const h = stage.clientHeight;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h);
+  canvasSlot.textContent = '';
+  canvasSlot.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
+  camera.position.set(4.8, 3.6, 5.8);
+
+  const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.1);
+  keyLight.position.set(5, 8, 6);
+  scene.add(new THREE.AmbientLight(0xdce6f2, 1.1), keyLight);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = false;
+  controls.target.set(0, 0.8, 0);
+  controls.update();
+
+  const fallback = new THREE.Group();
+  const addPart = (geo, color, x, y, z, ry) => {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.78 }));
+    m.position.set(x, y, z);
+    if (ry) m.rotation.y = ry;
+    fallback.add(m);
+  };
+  addPart(new THREE.CylinderGeometry(2.3, 2.3, 0.16, 36), 0x8ea971, 0, -0.08, 0);
+  addPart(new THREE.BoxGeometry(2.1, 1.25, 1.5), 0xf0e8d4, 0, 0.62, 0);
+  addPart(new THREE.ConeGeometry(1.75, 1.05, 4), 0xc45e46, 0, 1.75, 0, Math.PI / 4);
+  addPart(new THREE.BoxGeometry(0.42, 0.78, 0.08), 0x26635b, -0.52, 0.4, 0.75);
+  addPart(new THREE.BoxGeometry(0.38, 0.46, 0.08), 0xf8d86c, 0.2, 0.65, 0.75);
+  addPart(new THREE.BoxGeometry(0.38, 0.46, 0.08), 0xf8d86c, 0.68, 0.65, 0.75);
+  addPart(new THREE.CylinderGeometry(0.08, 0.1, 0.6, 12), 0x5c4230, 1.55, 0.3, 0.25);
+  addPart(new THREE.SphereGeometry(0.42, 16, 12), 0x4f7f52, 1.55, 0.88, 0.25);
+  scene.add(fallback);
+
+  const renderOnce = () => renderer.render(scene, camera);
+  let alive = true;
+
+  if (location.protocol !== 'file:' && THREE.GLTFLoader) {
+    new THREE.GLTFLoader().load(
+      '../nha/nha.glb',
+      (gltf) => {
+        if (!alive) return;
+        scene.remove(fallback);
+        gltf.scene.scale.setScalar(0.55); // the Blender house is bigger than the box house
+        scene.add(gltf.scene);
+        renderOnce();
+      },
+      undefined,
+      () => { if (alive && onFallback) onFallback(); }
+    );
+  } else if (onFallback) {
+    onFallback();
+  }
+
+  return {
+    controls,
+    renderOnce,
+    resize() {
+      const nw = stage.clientWidth;
+      const nh = stage.clientHeight;
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+      renderOnce();
+    },
+    dispose() {
+      alive = false;
+      controls.dispose();
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          const list = Array.isArray(obj.material) ? obj.material : [obj.material];
+          list.forEach((mat) => mat.dispose());
+        }
+      });
+      renderer.dispose();
+    }
+  };
+}
+
+// Your script starts here
+</script>
+</body>
+</html>

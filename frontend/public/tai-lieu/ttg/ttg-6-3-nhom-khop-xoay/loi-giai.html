@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibi bản khung — Lời giải khớp xoay</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --muted: #535f59;
+    --shell: #3e7365;
+    --shell-light: #528c7d;
+    --metal: #5d706a;
+    --joint: #2d443d;
+    --pin: #eef2ef;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal: #eb9834;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #13191b;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a1aea8;
+      --shell: #4f8f7e;
+      --shell-light: #64a896;
+      --metal: #728780;
+      --joint: #273b35;
+      --pin: #e8f0ec;
+      --visor: #0e1614;
+      --visor-hi: #233832;
+      --eye: #86f7d1;
+      --mouth: #62dbb4;
+      --catchlight: #ffffff;
+      --signal: #f4ad52;
+      --panel: #1a2c27;
+      --ground-shadow: rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell { fill: var(--shell); }
+  .shell-light { fill: var(--shell-light); }
+  .metal { fill: var(--metal); }
+  .joint { fill: var(--joint); }
+  .pin { fill: var(--pin); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal { fill: var(--signal); }
+  .panel { fill: var(--panel); }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+  }
+
+  .rig {
+    display: block;
+    width: 100%;
+    max-width: 288px;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .desc {
+    margin: 0 0 20px;
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  .trait {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+    max-width: 36ch;
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .rig {
+      max-width: 248px;
+    }
+  }
+
+  /* Step 1: Anchor the shoulder pivot on the viewBox grid (186, 176) and lift the upper arm */
+  #shoulder {
+    transform-box: view-box;
+    transform-origin: 186px 176px;
+    transform: rotate(-64deg);
+  }
+
+  /* Step 3: Bend the elbow around its rest-pose pin (186, 224) inside the shoulder's rotated frame */
+  #elbow {
+    transform-box: view-box;
+    transform-origin: 186px 224px;
+    transform: rotate(-76deg);
+  }
+
+  /* Step 4: Tilt the wrist around its pin (186, 266) so the hand greets almost upright (-169deg total) */
+  #hand {
+    transform-box: view-box;
+    transform-origin: 186px 266px;
+    transform: rotate(-22deg);
+  }
+
+  /* Step 5: Lean the torso gently from the waist pin (136, 248); head and waving arm ride along */
+  #torso {
+    transform-box: view-box;
+    transform-origin: 136px 248px;
+    transform: rotate(-7deg);
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage">
+      <svg class="rig" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="rig-title rig-desc">
+        <title id="rig-title">Kibi bản khung — khớp tay vẫy chào</title>
+        <desc id="rig-desc">Bản khung robot dựng từ hình tròn và chữ nhật bo góc, có chốt tròn ở eo, vai, khuỷu và cổ tay.</desc>
+
+        <!-- Static floor shadow and legs stay outside #torso so they remain planted -->
+        <ellipse id="ground-shadow" cx="136" cy="296" rx="68" ry="8" class="ground-shadow"/>
+
+        <g id="legs">
+          <rect x="108" y="250" width="20" height="36" rx="10" class="metal"/>
+          <rect x="144" y="250" width="20" height="36" rx="10" class="metal"/>
+          <rect x="100" y="274" width="32" height="16" rx="8" class="metal"/>
+          <rect x="140" y="274" width="32" height="16" rx="8" class="metal"/>
+        </g>
+
+        <!-- Root moving group: tilting #torso carries head, left arm and the entire right-arm chain -->
+        <g id="torso">
+          <rect x="92" y="156" width="88" height="92" rx="22" class="shell"/>
+
+          <g id="chest-panel">
+            <rect x="110" y="182" width="52" height="28" rx="8" class="panel"/>
+            <circle cx="125" cy="196" r="5" class="eye"/>
+            <rect x="137" y="193" width="17" height="6" rx="3" class="signal"/>
+          </g>
+
+          <rect id="neck" x="124" y="142" width="24" height="18" rx="6" class="metal"/>
+
+          <g id="head">
+            <rect x="133" y="48" width="6" height="16" rx="3" class="metal"/>
+            <circle cx="136" cy="42" r="7" class="signal"/>
+            <rect x="80" y="62" width="112" height="84" rx="24" class="shell"/>
+            <rect x="94" y="76" width="84" height="56" rx="10" class="visor"/>
+            <rect x="102" y="82" width="24" height="4" rx="2" class="visor-hi"/>
+            <circle cx="136" cy="116" r="8" class="mouth"/>
+            <circle cx="136" cy="110" r="10" class="visor"/>
+            <circle cx="116" cy="102" r="9" class="eye"/>
+            <circle cx="113" cy="99" r="2.8" class="catchlight"/>
+            <circle cx="156" cy="102" r="9" class="eye"/>
+            <circle cx="153" cy="99" r="2.8" class="catchlight"/>
+          </g>
+
+          <g id="arm-left">
+            <rect x="77" y="167" width="18" height="66" rx="9" class="shell"/>
+            <circle cx="86" cy="236" r="9" class="metal"/>
+            <circle cx="86" cy="176" r="10" class="joint"/>
+            <circle cx="86" cy="176" r="4" class="pin"/>
+          </g>
+
+          <!-- Step 2: Nest shoulder, elbow and hand inside torso so children follow their parent -->
+          <g id="shoulder">
+            <rect x="177" y="167" width="18" height="66" rx="9" class="shell"/>
+            <circle cx="186" cy="176" r="10" class="joint"/>
+            <circle cx="186" cy="176" r="4" class="pin"/>
+            <g id="elbow">
+              <rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/>
+              <circle cx="186" cy="224" r="9" class="joint"/>
+              <circle cx="186" cy="224" r="3.5" class="pin"/>
+              <g id="hand">
+                <rect x="175" y="258" width="22" height="28" rx="10" class="signal"/>
+                <rect x="193" y="264" width="10" height="16" rx="5" class="signal"/>
+                <circle cx="186" cy="266" r="7" class="joint"/>
+                <circle cx="186" cy="266" r="2.8" class="pin"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- Waist rivet sits above the seam to mark the (136, 248) pivot -->
+        <g id="waist-pin">
+          <circle cx="136" cy="248" r="9" class="joint"/>
+          <circle cx="136" cy="248" r="3.5" class="pin"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="info">
+      <h1>Kibi bản khung</h1>
+      <p class="desc">Bản mẫu ghép từ các khối hình cơ bản để thử dáng vẫy tay trước khi vẽ hoàn chỉnh.</p>
+      <p class="trait">Mỗi đoạn tay gắn chặt vào chốt tròn của nó, nên khi thân hơi nghiêng, cả cánh tay vẫn đi theo liền mạch.</p>
+    </section>
+  </main>
+</body>
+</html>

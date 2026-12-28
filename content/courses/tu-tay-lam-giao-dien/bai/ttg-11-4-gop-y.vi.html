@@ -1,0 +1,518 @@
+<span class="eyebrow">Chương 11 · Bài 11.4</span>
+<h2>Nhận và cho góp ý</h2>
+<p class="lead">Xong bài này, bạn có một trang nhận góp ý do chính tay mình gõ: khung câu hỏi ở trên cùng, bốn chiếc ghim đánh số trên bản phác, và cột nhận xét chia ba phần. Bạn cũng biết cách hỏi để nhận được góp ý dùng được, rồi chọn việc cần sửa trước khi mở mã.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-11-4-gop-y/mau.html" target="_blank" rel="noopener">trang mẫu</a> trên màn hình rộng và nhìn trong hai phút. Đừng mở DevTools vội. Bạn đoán ba câu sau rồi ghi lại, cuối bài mình so:</p>
+<ol>
+  <li>Cột bản phác rộng gấp mấy lần cột góp ý, và khe giữa hai cột chừng bao nhiêu điểm ảnh?</li>
+  <li>Mỗi chiếc ghim tròn có đường kính chừng bao nhiêu điểm ảnh?</li>
+  <li>Trong thẻ góp ý, cột nhãn bên trái rộng chừng bao nhiêu điểm ảnh, và chữ cách mép thẻ bao xa?</li>
+</ol>
+
+<h3>Mổ mẫu thành năm lớp</h3>
+<p>Khi nhờ bạn cùng lớp xem bài, ta hay hỏi “Trang này đẹp không?”. Câu đó thường chỉ kéo về lời khen xã giao hoặc lời chê theo gu. Trang mẫu dẫn người góp ý đi qua năm lớp để tránh chuyện đó.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Khung hỏi</span><span class="lz-t">Mục tiêu và câu hỏi cụ thể</span><span class="lz-d">Khung này nói trang phục vụ ai, xin góp ý điều gì, và phần nào chưa sửa ở vòng này.</span></div>
+  <div class="lz-layer"><span class="lz-k">Hai cột</span><span class="lz-t">Hình đứng cạnh lời</span><span class="lz-d">Người xem đối chiếu bản phác với nhận xét mà không phải cuộn lên xuống.</span></div>
+  <div class="lz-layer"><span class="lz-k">Ghim số</span><span class="lz-t">Chỉ đúng chỗ đang bàn</span><span class="lz-d">Mỗi số đứng ngay trên chi tiết được nhắc tới, nên không ai phải nói “cái khúc trên trên”.</span></div>
+  <div class="lz-layer"><span class="lz-k">Ba hàng</span><span class="lz-t">Tách ý kiến khỏi vấn đề</span><span class="lz-d">Mỗi thẻ trả lời ba câu: thấy gì, ảnh hưởng gì, thử gì.</span></div>
+  <div class="lz-layer"><span class="lz-k">Phân loại</span><span class="lz-t">Ghi lại, chọn, rồi mới sửa</span><span class="lz-d">Nhãn ở góc thẻ cho biết việc nào sửa ngay, việc nào để sau, việc nào giữ nguyên.</span></div>
+</div>
+<p>Bây giờ bạn mở <a href="/tai-lieu/ttg/ttg-11-4-gop-y/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Trong đó có sẵn khung HTML, bốn lời góp ý hư cấu, bản phác trang đầu “Sổ Đọc Tối” vẽ bằng SVG, bộ biến màu sáng tối và toạ độ của bốn chiếc ghim. Bạn gõ CSS dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Khung hỏi và bố cục hai cột</h3>
+<p>Trong tệp bắt đầu, câu hỏi nằm rời trên nền, còn bản phác và góp ý xếp dọc nên bạn phải cuộn mới đối chiếu được. Bước này gom câu hỏi vào một khung sáng, rồi đặt hình cạnh lời. Nó giống tờ phiếu khám bệnh: đầu tờ ghi rõ đang đau chỗ nào, còn tấm phim được kẹp ngay cạnh phần ghi chú.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-1.webp" width="1120" height="660" loading="lazy" alt="Trang nhận góp ý có khung mục tiêu nền sáng ở đầu trang, bản phác nằm bên trái và danh sách góp ý nằm bên phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.brief-bar</code>, <code>padding</code> đẩy chữ khỏi mép và <code>border-radius</code> bo góc khung. Trên <code>.workspace</code>, <code>grid-template-columns</code> chia bề rộng hai cột và <code>gap</code> tạo khe ở giữa.</p>
+<pre><code>.brief-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: ___;
+  padding: ___;
+  margin-bottom: 24px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: ___;
+  gap: ___;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .brief-bar,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> câu hỏi nằm gọn trong một khung sáng, bản phác đứng cạnh cột góp ý, và hai cột tự xếp dọc khi bạn thu hẹp cửa sổ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chữ trong bản phác đã nhỏ sẵn. Vậy hai cột có nên rộng bằng nhau không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cho cột bản phác nhỉnh hơn cột góp ý một chút, và cho đệm ngang của khung rộng hơn đệm dọc. Các khoảng còn lại lấy trong thang nhịp ở Bài 1.2.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.brief-bar</code> điền <code>border-radius: 12px</code> và <code>padding: 20px 24px</code>. Trên <code>.workspace</code> điền <code>grid-template-columns: 1.15fr 1fr</code> và <code>gap: 24px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>  .brief-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .brief-bar,
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre>
+<p>Khung hỏi nằm trên cùng để ai góp ý cũng đọc mục tiêu trước. Cột bản phác rộng hơn một chút nên chữ nhỏ trong hình vẫn đọc được.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi cột của <code>.workspace</code> thành <code>1fr 2fr</code>. Bản phác co lại tới mức khó đọc chữ bên trong, còn cột góp ý thì trải dài. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: Ghim số đúng chỗ trên bản phác</h3>
+<p>Bốn số 1, 2, 3, 4 đang nằm thành liên kết chữ dưới tấm hình. Bước này đưa chúng lên đúng bốn điểm cần bàn. Giống như cắm đinh lên bản đồ treo tường: bạn phải đo từ mép tấm bản đồ, và mũi đinh phải nằm đúng tâm chấm cần chỉ.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-2.webp" width="1120" height="660" loading="lazy" alt="Bốn chấm tròn đánh số từ 1 tới 4 nằm trên bản phác, mỗi chấm ở một chi tiết đang được góp ý"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.canvas-stage</code>, <code>position</code> biến khung hình thành gốc toạ độ, còn <code>border-radius</code> dùng lại góc của khung hỏi. Trên <code>.pin</code>, <code>position</code> cho ghim nhận toạ độ và <code>transform</code> kéo tâm ghim về đúng điểm. <code>width</code> và <code>height</code> quyết định ghim to cỡ nào. Bạn có thể ôn <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">bài 12.1 khoá Nền tảng web</a>.</p>
+<pre><code>.canvas-stage {
+  position: ___;
+  border: 1px solid var(--line);
+  border-radius: ___;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.pin {
+  position: ___;
+  width: ___;
+  height: ___;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: ___;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 2px var(--surface), 0 2px 6px rgba(0, 0, 0, 0.22);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> dãy số dưới hình biến mất, và bốn chấm tròn đứng trên thanh đầu trang, cụm nút, thẻ trích dẫn và hàng thẻ sách.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi đặt một hộp vào toạ độ phần trăm, trình duyệt đặt góc trên bên trái hay đặt tâm của hộp vào điểm đó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khung hình cần kiểu định vị giữ được các con ở trong nó, còn ghim cần kiểu định vị tách khỏi dòng chữ. Ghim phải đủ to để đọc số mà không che hình. Sau đó nghĩ xem nên kéo ghim lùi lại bao nhiêu phần kích thước của chính nó, theo cả hai chiều.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.canvas-stage</code> điền <code>position: relative</code> và <code>border-radius: 12px</code>. Trên <code>.pin</code> điền <code>position: absolute</code>, <code>width: 30px</code>, <code>height: 30px</code> và <code>transform: translate(-50%, -50%)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>  .canvas-stage {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .pin {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 0 2px var(--surface), 0 2px 6px rgba(0, 0, 0, 0.22);
+  }</code></pre>
+<p>Toạ độ tính bằng phần trăm nên hình co hay giãn thì ghim vẫn ở đúng chỗ. Vòng sáng quanh ghim tách nó khỏi các nút xanh bên dưới.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>transform</code> trên <code>.pin</code>. Cả bốn ghim trượt sang phải và xuống dưới 15px, đúng nửa đường kính, nên ghim số 1 không còn nằm trọn trên thanh đầu trang. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: hỏi “đẹp không” rồi sửa theo mọi ý kiến.</strong> Dấu hiệu là góp ý mâu thuẫn nhau: người đòi nền trắng, người đòi nền tối. Hãy ghi mục tiêu và câu hỏi cụ thể trước, và cho phép mình giữ nguyên những ý chỉ thuộc về gu.</p></div>
+
+<h3>Bước 3: Tách mỗi góp ý thành ba hàng</h3>
+<p>Cột góp ý vẫn là một dải chữ dài, khó biết đâu là điều nhìn thấy và đâu là hậu quả. Bước này đóng mỗi lời vào một thẻ ba hàng: Thấy gì, Ảnh hưởng gì, Thử gì. Nó giống phiếu nhận sửa xe: thợ không ghi “xe chạy kỳ kỳ”, mà ghi triệu chứng, hậu quả, rồi cách xử lý.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-3.webp" width="1120" height="820" loading="lazy" alt="Cột góp ý đã thành các thẻ riêng, mỗi thẻ có ba hàng Thấy gì, Ảnh hưởng gì và Thử gì thẳng theo cột nhãn bên trái"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Trên <code>.note-card</code>, <code>padding</code> đẩy chữ khỏi mép, còn <code>border-radius</code> giữ cùng góc với hai khung trước. Trên <code>.triad-row</code>, <code>grid-template-columns</code> tạo cột nhãn cố định và <code>border-top</code> kẻ vạch giữa các hàng. Cuối cùng, <code>margin</code> trên thẻ <code>dd</code> xoá phần thụt lề có sẵn của trình duyệt.</p>
+<pre><code>.notes-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: ___;
+  padding: ___;
+}
+
+.triad {
+  margin: 12px 0 0;
+}
+
+.triad-row {
+  display: grid;
+  grid-template-columns: ___;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: ___;
+}
+
+.triad-row:last-child {
+  padding-bottom: 0;
+}
+
+.triad-row dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.triad-row dd {
+  margin: ___;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .triad-row {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4 khoá Nền tảng web</a>:</strong> <code>minmax(0, 1fr)</code> cho cột chữ lấy hết phần còn lại mà vẫn co được trên màn hình hẹp.</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn lời góp ý thành bốn thẻ, ba nhãn thẳng một cột bên trái, và phần chữ không còn thụt lề.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong ba nhãn, nhãn nào dài nhất? Nếu cột nhãn hẹp hơn nhãn đó thì chuyện gì xảy ra?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cột nhãn chỉ cần vừa nhãn dài nhất trên một dòng, còn lại nhường cho chữ. Đệm thẻ nhỏ hơn đệm khung hỏi một chút. Vạch kẻ dùng màu đường kẻ có trong bộ biến. Phần thụt lề thì bỏ hẳn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.note-card</code> điền <code>border-radius: 12px</code> và <code>padding: 16px 18px</code>. Trên <code>.triad-row</code> điền <code>grid-template-columns: 108px minmax(0, 1fr)</code> và <code>border-top: 1px solid var(--line)</code>. Trên <code>.triad-row dd</code> điền <code>margin: 0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>  .notes-panel {
+    display: grid;
+    gap: 14px;
+  }
+
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .triad {
+    margin: 12px 0 0;
+  }
+
+  .triad-row {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .triad-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .triad-row dt {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .triad-row dd {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 520px) {
+    .triad-row {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre>
+<p>Khi phải điền hàng Ảnh hưởng gì, một câu chê chung chung sẽ lộ ra là chưa có lý do.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi cột của <code>.triad-row</code> thành <code>1fr 1fr</code>. Nhãn ngắn mà chiếm nửa thẻ, nên phần chữ bên phải gãy thêm dòng và cột góp ý dài ra. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: Phân loại trước khi sửa</h3>
+<p>Nghe xong bốn góp ý, ta dễ lao vào sửa cả bốn, kể cả ý chỉ thuộc về gu. Bước này biến ba chữ “Chọn sửa”, “Để vòng sau”, “Giữ nguyên” thành nhãn màu ở góc thẻ. Giống như chia thư vào ba khay: khay làm ngay, khay tuần sau, và khay đã trả lời là không, có ghi lý do.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-4.webp" width="1120" height="920" loading="lazy" alt="Mỗi thẻ góp ý có một nhãn viên thuốc sát mép phải với ba tông màu khác nhau, thẻ số 3 có nền trầm hơn"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.decision</code>, <code>margin-left</code> đẩy nhãn sang phải và <code>border-radius</code> bo nhãn thành viên thuốc. Nhãn “Chọn sửa” cần một <code>background</code> dịu, còn thẻ “Giữ nguyên” cần <code>background</code> lùi nhẹ.</p>
+<pre><code>.note-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.decision {
+  margin-left: ___;
+  padding: 4px 10px;
+  border-radius: ___;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-quyet-dinh="sua"] .decision {
+  background: ___;
+  color: var(--accent);
+}
+
+[data-quyet-dinh="sau"] .decision {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+[data-quyet-dinh="giu"] {
+  background: ___;
+}
+
+[data-quyet-dinh="giu"] .decision {
+  background: var(--neutral-soft);
+  color: var(--neutral-tag);
+}
+
+[data-quyet-dinh="giu"] .note-num {
+  background: var(--neutral-tag);
+  color: var(--surface);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba loại nhãn nằm sát mép phải với ba tông màu, và thẻ số 3 có nền trầm hơn mà chữ vẫn rõ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong một hàng flex, lề bên trái phải nhận giá trị nào để nuốt hết khoảng trống còn thừa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhớ lại cách đẩy nút sang phải ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">bài 3.3 khoá Nền tảng web</a>. Viên thuốc cần bán kính lớn hơn hẳn chiều cao nhãn. Hai màu nền đều có sẵn trong bộ biến: một biến là bản dịu của màu nhấn, một biến là bề mặt trầm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.decision</code> điền <code>margin-left: auto</code> và <code>border-radius: 999px</code>. Điền <code>background: var(--accent-soft)</code> cho nhãn chọn sửa và <code>background: var(--surface-soft)</code> cho thẻ giữ nguyên.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>  .note-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .decision {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  [data-quyet-dinh="sua"] .decision {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  [data-quyet-dinh="sau"] .decision {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  [data-quyet-dinh="giu"] {
+    background: var(--surface-soft);
+  }
+
+  [data-quyet-dinh="giu"] .decision {
+    background: var(--neutral-soft);
+    color: var(--neutral-tag);
+  }
+
+  [data-quyet-dinh="giu"] .note-num {
+    background: var(--neutral-tag);
+    color: var(--surface);
+  }</code></pre>
+<p>Thẻ giữ nguyên đổi nền chứ không giảm độ rõ, vì lý do từ chối cũng cần đọc lại được.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thay <code>background</code> của thẻ “Giữ nguyên” bằng <code>opacity: 0.35</code>. Cả thẻ số 3 nhạt đi, và phần lý do trở nên khó đọc. Xem xong thì trả lại.</p>
+
+<h3>Bước 5: Nối ghim với thẻ</h3>
+<p>Mắt người xem vẫn phải dò số từ hình sang cột chữ. Xong bước này, rê chuột lên ghim nào thì thẻ cùng số sáng viền, và bấm ghim thì trang nhảy tới thẻ đó. Giống như một tay chỉ vào bản in, tay kia tô bút dạ quang đúng dòng ghi chú ở lề.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-4-gop-y/buoc-5.webp" width="1120" height="920" loading="lazy" alt="Ghim số 1 đang được rê chuột nên to hơn và có quầng sáng, thẻ góp ý số 1 bên phải nổi viền màu nhấn"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Khi rê, <code>transform</code> phóng ghim to nhẹ mà không làm nó lệch chỗ. Với người dùng phím Tab, <code>outline</code> vẽ vòng tiêu điểm. Trên thẻ, <code>scroll-margin-top</code> chừa khoảng trống phía trên khi trang nhảy tới, còn <code>border-color</code> làm sáng viền.</p>
+<pre><code>.pin {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.pin:hover,
+.pin:focus-visible {
+  transform: ___;
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 4px 10px rgba(0, 0, 0, 0.24);
+}
+
+.pin:focus-visible {
+  outline: ___;
+  outline-offset: 3px;
+}
+
+.note-card {
+  scroll-margin-top: ___;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.note-card:target,
+.workspace:has(.pin-1:hover) #gop-y-1,
+.workspace:has(.pin-2:hover) #gop-y-2,
+.workspace:has(.pin-3:hover) #gop-y-3,
+.workspace:has(.pin-4:hover) #gop-y-4 {
+  border-color: ___;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin,
+  .note-card {
+    transition: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, ôn bộ chọn ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-1-css-basics">bài 3.1 khoá Nền tảng web</a>:</strong> <code>:target</code> khớp với thẻ có <code>id</code> trùng phần sau dấu <code>#</code> trên thanh địa chỉ. Còn <code>:has()</code> cho khung cha biết ghim nào bên trong đang được rê.</p></div>
+<p><strong>Đúng rồi khi:</strong> rê lên ghim số 1 thì ghim to ra tại chỗ và thẻ số 1 sáng viền. Bấm Tab thì từng ghim có vòng rõ. Bấm ghim số 4 thì trang nhảy tới thẻ số 4.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu lúc rê bạn viết một <code>transform</code> mới, dòng ở Bước 2 còn tác dụng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ lại phần kéo tâm rồi nối thêm phần phóng to nhẹ trong cùng một dòng. Vòng tiêu điểm và viền thẻ đều lấy màu nhấn. Khoảng chừa phía trên chỉ cần đủ để mép thẻ không dính mép cửa sổ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform: translate(-50%, -50%) scale(1.15)</code>, <code>outline: 3px solid var(--accent)</code>, <code>scroll-margin-top: 20px</code> và <code>border-color: var(--accent)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>  .pin {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .pin:hover,
+  .pin:focus-visible {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px var(--accent-soft), 0 4px 10px rgba(0, 0, 0, 0.24);
+  }
+
+  .pin:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .note-card {
+    scroll-margin-top: 20px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .note-card:target,
+  .workspace:has(.pin-1:hover) #gop-y-1,
+  .workspace:has(.pin-2:hover) #gop-y-2,
+  .workspace:has(.pin-3:hover) #gop-y-3,
+  .workspace:has(.pin-4:hover) #gop-y-4 {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin,
+    .note-card {
+      transition: none;
+    }
+  }</code></pre>
+<p>Liên kết <code>#gop-y-1</code> cùng <code>:target</code> giúp trang chạy được bằng chuột lẫn bàn phím mà không cần JavaScript. Đoạn cuối tắt chuyển động cho người đã chọn giảm chuyển động.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> khi rê chỉ để lại <code>scale(1.15)</code>. Ghim không phóng tại chỗ mà nhảy chéo xuống góc phải 15px. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: dòng <code>transform</code> sau xoá dòng trước.</strong> Dấu hiệu là phần tử nhảy đi chỗ khác khi rê chuột. Hãy viết lại đủ các hàm trong cùng một dòng, hoặc phóng to bằng thuộc tính <code>scale</code> riêng.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng của bài</span>
+    <span class="lc-sub">Kéo tỉ lệ cột, cỡ ghim, cột nhãn và đệm thẻ để thấy trang đổi ngay.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-4-gop-y.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ bạn lấy ba câu đoán ra so. Cột bản phác rộng gấp <strong>1,15 lần</strong> cột góp ý, và khe giữa là <strong>24px</strong>. Ghim có đường kính <strong>30px</strong>. Cột nhãn rộng <strong>108px</strong>, còn đệm thẻ là <strong>16px</strong> trên dưới và 18px hai bên.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Hai cột</td><td><code>1.15fr 1fr</code>, khe 24px</td><td>Chữ nhỏ trong bản phác vẫn đọc được.</td></tr>
+    <tr><td>Ghim</td><td>30px, kéo lùi một nửa</td><td>Đủ to để đọc số, và tâm ghim rơi đúng điểm.</td></tr>
+    <tr><td>Cột nhãn</td><td>108px</td><td>Vừa nhãn dài nhất “Ảnh hưởng gì” trên một dòng.</td></tr>
+    <tr><td>Thẻ góp ý</td><td>Đệm 16px và 18px, bo 12px</td><td>Cùng góc với khung hỏi và khung hình.</td></tr>
+    <tr><td>Thẻ giữ nguyên</td><td>Đổi nền, không giảm độ rõ</td><td>Chữ vẫn đạt tương phản 13,95 lần.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Nền sáng, chữ chính trên thẻ: 16,47 lần, đạt mức AAA
+Nền sáng, chữ phụ trên thẻ: 6,71 lần, đạt mức AA
+Nền sáng, chữ trên thẻ giữ nguyên: 13,95 lần, giữ rõ thay vì giảm độ mờ
+Nền sáng, nhãn chọn sửa / để vòng sau / giữ nguyên: 6,90 / 6,93 / 7,14 lần, đều đạt AA
+Nền tối, chữ phụ trên thẻ: 7,31 lần; nhãn chọn sửa: 7,05 lần, đều đạt AA
+Bản xấu, đoạn gộp màu xám trên nền trắng: 2,57 lần, dưới ngưỡng 4,5 lần
+Ghim đường kính 30 px nếu quên căn tâm sẽ lệch 15 px mỗi chiều, tức 21,2 px theo đường chéo
+Phân loại góp ý trên trang mẫu: 4 mục gồm 2 chọn sửa (50%), 1 để vòng sau (25%) và 1 giữ nguyên (25%)</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-11-4-gop-y/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tìm bảy lỗi trong năm phút. Có lỗi về cách dàn trang, có lỗi về cách hỏi.</p>
+<details>
+  <summary>Mở sau khi tự tìm: bảy lỗi trên bản xấu</summary>
+<ol>
+  <li>Khung hỏi chỉ có “đẹp không”, lại tô chuyển màu tím chói hơn cả bản phác.</li>
+  <li>Hai cột chia 1 trên 2,2 và khe chỉ 4px nên bản phác bị ép nhỏ.</li>
+  <li>Ghim quên kéo tâm nên trượt khỏi điểm cần chỉ, và ô vuông 18px thì quá chật.</li>
+  <li>Thẻ số 1 có đệm 6px nên chữ sát mép, kèm bóng đen dày.</li>
+  <li>Thẻ số 2 gộp thành một đoạn không tách ba hàng, chữ xám chỉ đạt tương phản 2,57 lần.</li>
+  <li>Mọi nhãn đều màu đỏ, còn thẻ giữ nguyên giảm độ rõ xuống 0,42 nên khó đọc.</li>
+  <li>Dòng tổng ghi 4 góp ý, nhưng cộng từng loại lại ra 5.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Bạn mở phần 3 của <a href="/tai-lieu/ttg/ttg-11-4-gop-y.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán trọn tệp của mình rồi bấm Chấm bài. Máy đo tám tiêu chí và chỉ chỗ cần sửa. Kéo thanh độ rõ để chồng bản của bạn lên mẫu, sau cùng mới mở <a href="/tai-lieu/ttg/ttg-11-4-gop-y/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30–45 phút, không dùng AI)</strong></p>
+  <p>Bạn thay bản phác bằng trang đầu của mình ở Bài 2.5, viết lại ba câu hỏi, rồi đưa cho ít nhất hai người xem. Đổi ít nhất ba quyết định theo năm luật ở Bài 11.2 mà vẫn đạt 8 trên 8:</p>
+<ul>
+  <li><strong>Cần giữ:</strong> mọi tên lớp có trong tệp bắt đầu và ba giá trị của <code>data-quyet-dinh</code>. Mỗi ghim có <code>href</code> trỏ đúng <code>id</code> của thẻ.</li>
+  <li><strong>Khoảng máy cho qua:</strong> cột bản phác gấp 0,95 tới 1,45 lần cột góp ý, khe 16–36px. Ghim 26–38px. Đệm khung hỏi và đệm thẻ 14–32px, bo góc 6–20px. Cột nhãn 84–140px.</li>
+  <li><strong>Tự do đổi:</strong> bảng màu, phông chữ và mọi lời góp ý. Ví dụ: ghim 34px, khe 32px và góc bo 8px vẫn qua.</li>
+</ul>
+  <p><strong>Đạt khi:</strong> trang đạt 8 trên 8, không tràn ngang ở 390px, và có ít nhất một góp ý bạn giữ nguyên kèm lý do bám vào mục tiêu.</p>
+</div>
+<p>Rồi bạn ghi ba dòng <strong>nhật ký thiết kế</strong>, ví dụ:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> “Mình chọn sửa hai góp ý: bớt liên kết trên thanh đầu trang và làm đậm đoạn mô tả.”</li>
+  <li><strong>Vì sao:</strong> “Mục tiêu là người mới thấy nút dùng thử ngay, mà hai chỗ này đang kéo mắt đi nơi khác.”</li>
+  <li><strong>Bỏ gì:</strong> “Mình không đổi nền kem sang trắng, vì đó là gu của bạn góp ý và không cản mục tiêu.”</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> “Khi nhận một góp ý mà bạn không đồng ý, bạn làm gì?”</p>
+<p><strong>Trả lời trong 30 giây:</strong> “Mình chưa cãi vội. Mình hỏi lại: bạn đang nhìn chỗ nào, và nó cản người dùng làm việc gì? Sau đó mình ghi hết ra và chia ba nhóm: sửa ngay, để vòng sau, hoặc giữ nguyên kèm lý do. Có lần một bạn khuyên mình đổi nền kem sang trắng. Theo mắt mình, nền ấm hợp với trang đọc buổi tối hơn nên mình giữ, và ghi lý do lại. Cách này chậm hơn sửa ngay một chút, nhưng mình đỡ phải sửa qua sửa lại.”</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> “I don't argue right away. I ask what they noticed and what it stops the user from doing. Then I sort every note into fix now, next round, or keep, and I write down the reason. It takes a bit longer, but I stop going back and forth.”</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design critique</span><span class="v">buổi góp ý thiết kế: xem sản phẩm theo mục tiêu đã nêu, không khen chê theo gu.</span></div>
+  <div class="kv"><span class="k">triage</span><span class="v">phân loại: chia góp ý thành sửa ngay, để sau hoặc giữ nguyên.</span></div>
+  <div class="kv"><span class="k">anchor pin</span><span class="v">ghim neo: chấm đánh số chỉ đúng vị trí đang bàn.</span></div>
+  <div class="kv"><span class="k">scope</span><span class="v">phạm vi: phần nào sửa và phần nào chưa sửa ở vòng này.</span></div>
+  <div class="kv"><span class="k"><code>:target</code></span><span class="v">bộ chọn CSS khớp với phần tử mà liên kết <code>#</code> vừa trỏ tới.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đừng hỏi “đẹp không”. Hãy nêu mục tiêu và hai, ba câu hỏi cụ thể.</li>
+  <li>Tách góp ý thành thấy gì, ảnh hưởng gì, thử gì để phân biệt vấn đề thật với gu riêng.</li>
+  <li>Ghi lại và phân loại xong rồi mới mở mã. Phần sửa từng vòng nằm ở Bài 11.5.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:target" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: :target</span><span class="lc-sub">developer.mozilla.org · Cách làm nổi phần tử mà liên kết trỏ tới</span></span>
+</a>
+<a class="link-card" href="https://www.nngroup.com/articles/design-critiques/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Nielsen Norman Group: Design Critiques</span><span class="lc-sub">nngroup.com · Cách tổ chức buổi góp ý bám theo mục tiêu</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-4-4-prototype" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI cho lập trình viên: Prototype tương tác</span><span class="lc-sub">Chia sẻ bản thử để lấy góp ý sớm</span></span>
+</a>

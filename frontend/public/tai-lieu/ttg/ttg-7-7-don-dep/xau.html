@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xưởng Gốm Mây — Phiên bản xấu</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #eef1f5;
+    color: #202428;
+    font: 400 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .trang {
+    max-width: 986px;
+    margin: 0 auto;
+    padding: 12px 10px 48px;
+  }
+
+  .dau-trang {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ten-xuong {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .phu-de {
+    margin: 0;
+    font-size: 13px;
+    color: #4a535e;
+  }
+
+  /* Mistake 4: cramped buttons below 44px with clashing neon colors */
+  .thanh-chuyen {
+    display: flex;
+    gap: 4px;
+  }
+
+  .thanh-chuyen button {
+    font: inherit;
+    font-size: 12px;
+    padding: 3px 7px;
+    min-height: 26px;
+    border-radius: 3px;
+    border: 2px solid #00a8ff;
+    background: #dff6ff;
+    color: #0057b8;
+    cursor: pointer;
+  }
+
+  /* Mistake 3: inner radius equals outer radius (swollen corner gap) + muddy heavy shadow */
+  .khung-canh {
+    background: #ffffff;
+    border: 1px solid #cfd6df;
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 18px 42px rgba(10, 20, 40, 0.36);
+  }
+
+  .vung-canvas {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #101824;
+  }
+
+  /* Mistake 1: low-res 300x150 canvas stretched wide without DPR scaling */
+  #san-khau {
+    display: block;
+    width: 100%;
+    height: 340px;
+  }
+
+  /* Mistake 5: low contrast status text sticking right to the bottom edge */
+  .chan-canh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0 0;
+    background: #e9edf2;
+    color: #9ba4b0;
+    font-size: 13px;
+  }
+
+  /* Mistake 2: button starts overlapping loops without cancelling the old frame */
+  #nut-chay {
+    font: inherit;
+    font-size: 13px;
+    min-height: 28px;
+    padding: 2px 10px;
+    border: none;
+    border-radius: 4px;
+    background: #b8320d;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  /* Mistake 6: nested box with thick colored left border, ignoring off-screen & reduced motion */
+  .phieu-kiem {
+    background: #ffffff;
+    border: 1px solid #d7dde6;
+    border-left: 6px solid #7c3aed;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 18px;
+  }
+
+  .phieu-kiem-con {
+    background: #f5f7fb;
+    border: 1px solid #d7dde6;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #4a535e;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mistake 7: leaving the page only hides the panel while buffer and loops keep running */
+  .trang-lich {
+    background: #fff7ed;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #202428;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trang-lich p {
+    margin: 6px 0 0;
+  }
+
+  .an {
+    display: none;
+  }
+</style>
+</head>
+<body>
+<main class="trang">
+  <header class="dau-trang">
+    <div>
+      <h1 class="ten-xuong">Xưởng Gốm Mây</h1>
+      <p class="phu-de">Đèn giấy chiều trên mặt hồ sân sau</p>
+    </div>
+    <nav class="thanh-chuyen" data-loi="4" aria-label="Chọn khu vực">
+      <button id="tab-canh" type="button">Trang trưng bày</button>
+      <button id="tab-lich" type="button">Lịch xưởng</button>
+    </nav>
+  </header>
+
+  <section id="khu-canh">
+    <div class="khung-canh" id="khung-canh" data-loi="3">
+      <div class="vung-canvas">
+        <canvas id="san-khau" width="300" height="150" data-loi="1" aria-label="Khung cảnh đèn giấy bị mờ kéo giãn"></canvas>
+      </div>
+      <div class="chan-canh" data-loi="5">
+        <span id="trang-thai-chu">Chưa chạy · chưa đo khung</span>
+        <button id="nut-chay" type="button" data-loi="2">Chạy lại</button>
+      </div>
+    </div>
+
+    <aside class="phieu-kiem" data-loi="6">
+      <div class="phieu-kiem-con">
+        <strong>Nhật ký vẽ nền:</strong> đã vẽ <span id="dem-khung-xau">1</span> khung · <span id="ghi-chu-nhip">bấm Chạy lại rồi cuộn xuống để xem bộ đếm</span>
+      </div>
+    </aside>
+
+    <div class="trang-lich" id="khu-lich" data-loi="7">
+      <strong>Lịch mở cửa xưởng tuần này</strong>
+      <p>Thứ Ba và Thứ Năm mở lớp tách trà mộc. Khi bấm Lịch xưởng: bộ đệm sân khấu còn <span id="dem-bo-dem-xau">300 × 150</span> · khung đã vẽ: <span id="dem-khung-lich">1</span>.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const canvas = document.getElementById('san-khau');
+const ctx = canvas.getContext('2d');
+const nutChay = document.getElementById('nut-chay');
+const tabLich = document.getElementById('tab-lich');
+const tabCanh = document.getElementById('tab-canh');
+const khungCanh = document.getElementById('khung-canh');
+const trangThaiChu = document.getElementById('trang-thai-chu');
+const demKhungEl = document.getElementById('dem-khung-xau');
+const demKhungLichEl = document.getElementById('dem-khung-lich');
+const demBoDemEl = document.getElementById('dem-bo-dem-xau');
+const ghiChuNhipEl = document.getElementById('ghi-chu-nhip');
+
+let soVongChong = 0;
+let tongKhung = 0;
+const hat = [];
+for (let i = 0; i < 48; i++) {
+  hat.push({
+    x: (i * 37) % 300,
+    y: (i * 23) % 110,
+    vx: 18,
+    vy: -12,
+    r: 3 + (i % 3)
+  });
+}
+
+function veXau() {
+  tongKhung++;
+  ctx.fillStyle = '#131d28';
+  ctx.fillRect(0, 0, 300, 150);
+  for (const h of hat) {
+    h.x = (h.x + h.vx * 0.016 + 300) % 300;
+    h.y = (h.y + h.vy * 0.016 + 150) % 150;
+    ctx.fillStyle = '#f3c16e';
+    ctx.beginPath();
+    ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  demKhungEl.textContent = String(tongKhung);
+  demKhungLichEl.textContent = String(tongKhung);
+  demBoDemEl.textContent = canvas.width + ' × ' + canvas.height;
+}
+
+veXau();
+
+/* Intentional bug: never stores or cancels the frame id */
+function chayChong() {
+  veXau();
+  requestAnimationFrame(chayChong);
+}
+
+nutChay.addEventListener('click', () => {
+  soVongChong++;
+  trangThaiChu.textContent = 'Đang chạy ' + soVongChong + ' vòng lặp chồng nhau';
+  ghiChuNhipEl.textContent = 'bộ đếm vẫn tăng đều dù cuộn khuất hay bật giảm chuyển động';
+  requestAnimationFrame(chayChong);
+});
+
+/* Intentional bug: hides the canvas without calling any cleanup */
+tabLich.addEventListener('click', () => {
+  khungCanh.classList.add('an');
+});
+
+tabCanh.addEventListener('click', () => {
+  khungCanh.classList.remove('an');
+});
+</script>
+</body>
+</html>

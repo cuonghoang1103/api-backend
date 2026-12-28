@@ -1,0 +1,453 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.5</span>
+<h2>Seasons and holidays</h2>
+<p class="lead">By the end of this lesson, you will build the So hoc Moc greeting page with Kibi switching cleanly across Tet, Mid-Autumn, and Christmas, yielding to user control and tearing down cleanly off-season.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/mau.html" target="_blank" rel="noopener">Seasons and holidays model</a> in your browser, try each holiday button, flip the toggle, and test dark mode. Keep DevTools closed and jot down three guesses to compare later:</p>
+<ol>
+  <li>Roughly how many days out of 365 do Tet, Mid-Autumn, and Christmas cover combined?</li>
+  <li>Do the Tet petals start at the left edge or leave a clear band, and roughly what percent of the card width stays clear?</li>
+  <li>Across all three holidays in light and dark themes, roughly how high is the lowest contrast pair on buttons or greeting pills?</li>
+</ol>
+
+<h3>Splitting the model into layers</h3>
+<p>A calm holiday UI comes from keeping the everyday workspace strictly separated from festive decorations:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Content base</span><span class="lz-t">The everyday workspace stays put</span><span class="lz-d">The greeting, main button, task list, and Kibi keep the same geometry every season.</span></div>
+  <div class="lz-layer"><span class="lz-k">Decoration layer</span><span class="lz-t">A clear sheet placed on its own</span><span class="lz-d">Holds the particle canvas and corner art without taking layout space or blocking clicks.</span></div>
+  <div class="lz-layer"><span class="lz-k">Root season tag</span><span class="lz-t">One attribute shifts the whole holiday</span><span class="lz-d">Changing one attribute on the outer shell swaps accents, corner art, and Kibi's props together.</span></div>
+  <div class="lz-layer"><span class="lz-k">Schedule and cleanup</span><span class="lz-t">Driven by the date field, clean on exit</span><span class="lz-d">User opt-out overrides the date field, and off-season dates clear particles and loops completely.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/bat-dau.html" target="_blank" rel="noopener">starter file</a> and open it in your browser. It includes the page shell, Kibi from Lesson 6.4 with three hidden prop groups, the 2026 holiday table, and UI and canvas helpers; all seasonal CSS and logic are left blank for you to write.</p>
+
+<h3>Step 1: separate the decoration layer from content</h3>
+<p>In the starter file, an empty gap above the greeting pushes text and Kibi downward because the decoration layer sits inside document flow. Think of this step like laying a thin clear glass sheet over a notebook page: the words underneath stay still while clicks pass straight through the glass. The <code>#season-layer</code> element already carries <code>aria-hidden="true"</code> so screen readers skip purely decorative artwork.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-1.webp" width="960" height="660" loading="lazy" alt="Compact everyday jade greeting card with no large gap pushing the heading down and plain Kibi on the right"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.hero-card</code>, use <code>overflow</code> to clip corner art along the rounded edge. On <code>.season-layer</code>, set <code>position</code> to leave flow and <code>z-index</code> to sit behind text. Add <code>pointer-events</code> so clicks pass through, then lift <code>z-index</code> on <code>.hero-content</code> one level up.</p>
+<pre><code>.hero-card {
+  position: relative;
+  overflow: ___;
+}
+
+.season-layer {
+  position: ___;
+  inset: 0;
+  z-index: ___;
+  pointer-events: ___;
+}
+
+.hero-content {
+  position: relative;
+  z-index: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Lesson 12.1</a>:</strong> <code>inset: 0</code> sets all four edges to zero so the overlay matches its parent box.</p></div>
+<p><strong>You got it when:</strong> the large empty gap above the greeting disappears, leaving only a small reserved band for the holiday note, and the heading and Kibi sit cleanly at the top of the card.</p>
+<details><summary>Hint 1: a question back</summary><p>While the decorative glass sheet stays in document flow, why does it push text down, and once it covers the card, what lets clicks pass through?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick the keyword that clips overflow, the positioning mode that leaves flow, two adjacent stacking levels so text stays on top, and the value that lets clicks pass through.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>hidden</code>, <code>absolute</code>, <code>0</code>, <code>none</code>, and <code>1</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: Isolate the decoration layer from layout and pointer events */
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .season-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }</code></pre><p>Placing decorations underneath and disabling pointer hits keeps both layout and buttons safe.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.season-layer</code> to <code>z-index: 5</code> and <code>pointer-events: auto</code>. You can no longer click the main button or select text. Undo it afterward.</p>
+
+<h3>Step 2: thin seasonal tokens for light and dark themes</h3>
+<p>Flooding a card in bright holiday red strains the eyes. A calmer approach works like swapping a desk lamp shade: the neutral walls stay put while only a few accent variables change for buttons, soft pills, and the border. Once this step works, the card shifts to match the season attribute already set on the shell.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-2.webp" width="960" height="660" loading="lazy" alt="Greeting card shifted to warm Mid-Autumn amber button, link, and border while Kibi remains plain"></p>
+<p><strong>Try it first</strong> for about 6 minutes. The starter HTML sets <code>data-season="midautumn"</code> on <code>.shell</code> so you see results immediately. Fill in the three holiday names inside the light-mode <code>[data-season="..."]</code> selectors (the dark-mode block is provided). In the final rule, assign the border variable to <code>border-color</code> on <code>.hero-card</code>.</p>
+<pre><code>.shell[data-season="___"] {
+  --accent: #b33124;
+  --accent-soft: #fdebe7;
+  --season-border: #e6b8ad;
+}
+
+.shell[data-season="___"] {
+  --accent: #8f4e08;
+  --accent-soft: #fbf0dc;
+  --season-border: #e3c28d;
+}
+
+.shell[data-season="___"] {
+  --accent: #1b6946;
+  --accent-soft: #e4f3ec;
+  --season-border: #b3d6c5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shell[data-season="midautumn"] {
+    --accent: #f0b95b;
+    --accent-soft: #362916;
+    --season-border: #695027;
+  }
+
+  .shell[data-season="xmas"] {
+    --accent: #73d1a4;
+    --accent-soft: #173327;
+    --season-border: #2c5e47;
+  }
+
+  .shell[data-season="tet"] {
+    --accent: #f29485;
+    --accent-soft: #3a1f1c;
+    --season-border: #6b3831;
+  }
+}
+
+.shell[data-season]:not([data-season="none"]) .hero-card {
+  border-color: var(___);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Lesson 12.4</a>:</strong> the block inside <code>@media (prefers-color-scheme: dark)</code> lifts accent lightness on dark themes.</p></div>
+<p><strong>You got it when:</strong> the button, link, and card border turn warm amber while the card surface stays clean white.</p>
+<details><summary>Hint 1: a question back</summary><p>Which holiday in the starter table matches vermilion red, warm amber, and deep pine green?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the vermilion, amber, and pine palettes to the ids listed in <code>SEASON_WINDOWS</code>. In the final rule, pass the border custom property declared above.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three light-mode seasons are <code>tet</code>, <code>midautumn</code>, and <code>xmas</code>; the last blank is <code>--season-border</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: Thin seasonal tokens that keep AA contrast in light and dark themes */
+  .shell[data-season="tet"] {
+    --accent: #b33124;
+    --accent-soft: #fdebe7;
+    --season-border: #e6b8ad;
+  }
+
+  .shell[data-season="midautumn"] {
+    --accent: #8f4e08;
+    --accent-soft: #fbf0dc;
+    --season-border: #e3c28d;
+  }
+
+  .shell[data-season="xmas"] {
+    --accent: #1b6946;
+    --accent-soft: #e4f3ec;
+    --season-border: #b3d6c5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .shell[data-season="midautumn"] {
+      --accent: #f0b95b;
+      --accent-soft: #362916;
+      --season-border: #695027;
+    }
+
+    .shell[data-season="xmas"] {
+      --accent: #73d1a4;
+      --accent-soft: #173327;
+      --season-border: #2c5e47;
+    }
+
+    .shell[data-season="tet"] {
+      --accent: #f29485;
+      --accent-soft: #3a1f1c;
+      --season-border: #6b3831;
+    }
+  }
+
+  .shell[data-season]:not([data-season="none"]) .hero-card {
+    border-color: var(--season-border);
+  }</code></pre><p>Overriding three semantic tokens shifts the whole interface cleanly without restyling each control.</p></details>
+<p><strong>Now break it on purpose:</strong> change light-mode <code>midautumn</code> accent to bright yellow <code>#f3cf18</code>. The white button label becomes hard to read. Restore deep amber afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: putting bright holiday yellow behind white button text.</strong> Bright gold looks lively on petals, yet fails contrast on labels. Check both themes as in Lesson 1.5 and save bright yellow for decorative art.</p></div>
+
+<h3>Step 3: specific details for Tet, Mid-Autumn, and Christmas</h3>
+<p>Tet carries apricot blossoms and a red envelope, Mid-Autumn brings a full moon and star lantern, and Christmas adds a pine sprig and knit beanie. Picture a closed wardrobe holding three outfits where only one hanger comes out for the active <code>data-season</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-3.webp" width="960" height="660" loading="lazy" alt="Mid-Autumn cloud and two lanterns hang clearly at top right above Kibi's stage while Kibi holds a star lantern under a full moon"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Pin <code>.season-corner</code> to the top-right corner with <code>top</code> and <code>right</code>, and raise <code>z-index</code> above <code>.hero-content</code> so Kibi's stage never covers the lanterns. Next, set <code>display</code> to reveal only the active holiday details, and set <code>background</code> on <code>.kibi-stage</code> to the soft surface token.</p>
+<pre><code>.season-corner {
+  top: ___;
+  right: ___;
+  z-index: ___;
+  opacity: 0.92;
+}
+
+.shell[data-season="tet"] .motif-tet,
+.shell[data-season="tet"] .prop-tet,
+.shell[data-season="midautumn"] .motif-midautumn,
+.shell[data-season="midautumn"] .prop-midautumn,
+.shell[data-season="xmas"] .motif-xmas,
+.shell[data-season="xmas"] .prop-xmas {
+  display: ___;
+}
+
+.shell[data-season]:not([data-season="none"]) .kibi-stage {
+  background: var(___);
+}</code></pre>
+<p><strong>You got it when:</strong> the cloud and both lanterns appear completely uncovered at top right, Kibi holds the star lantern under the full moon, and Kibi's stage turns warm cream.</p>
+<details><summary>Hint 1: a question back</summary><p>Why did the starter stylesheet hide all six <code>.motif-*</code> and <code>.prop-*</code> groups first, and why does the corner SVG need a higher stacking level than Kibi's stage?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about which edge offsets pin the art flush to the top-right corner, and pick the next stacking level above content. Reveal the hidden SVG groups with the standard visible display mode, and reuse the soft tint variable from Step 2 on Kibi's stage.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>0</code>, <code>0</code>, <code>2</code>, <code>block</code>, and <code>--accent-soft</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: Anchor corner art above the stage and reveal only the active holiday details */
+  .season-corner {
+    top: 0;
+    right: 0;
+    z-index: 2;
+    opacity: 0.92;
+  }
+
+  .shell[data-season="tet"] .motif-tet,
+  .shell[data-season="tet"] .prop-tet,
+  .shell[data-season="midautumn"] .motif-midautumn,
+  .shell[data-season="midautumn"] .prop-midautumn,
+  .shell[data-season="xmas"] .motif-xmas,
+  .shell[data-season="xmas"] .prop-xmas {
+    display: block;
+  }
+
+  .shell[data-season]:not([data-season="none"]) .kibi-stage {
+    background: var(--accent-soft);
+  }</code></pre><p>Hiding all groups by default prevents prop collisions, and lifting the corner SVG above Kibi's stage keeps the lanterns unobstructed.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>.shell[data-season="xmas"]</code> before <code>.prop-xmas</code>. The Christmas beanie and scarf appear on Kibi in every season, including Mid-Autumn. Restore it afterward.</p>
+
+<h3>Step 4: schedule by date and yield to user preference</h3>
+<p>Picture a porch light on an evening timer: the timer is handy, yet flipping the indoor wall switch off must always win. Seasonal UI follows the same rule, letting the user's toggle decide last. Once this step works, the page reads the simulated date input preset to <code>2026-02-17</code>, switches to Tet, and lets you turn decorations off completely.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-4.webp" width="960" height="660" loading="lazy" alt="Page reads Feb 17 as Tet with vermilion accent, New Year greeting, apricot branch at top right, and Kibi holding a red envelope"></p>
+<p><strong>Try it first</strong> for about 9 minutes at the JavaScript marker. In <code>resolveSeason</code>, use <code>slice</code> to read month and day from <code>YYYY-MM-DD</code>, then check whether that string falls between <code>w.start</code> and <code>w.end</code>. In <code>readPref</code> and <code>savePref</code>, share the same short string for the disabled state in <code>localStorage</code>. In <code>applySeason</code>, write a conditional expression so the disabled toggle overrides the calendar, and inside the toggle handler flip the enabled flag before saving.</p>
+<pre><code>function resolveSeason(isoDate) {
+  const mmdd = String(isoDate || "").slice(___);
+  const hit = SEASON_WINDOWS.find((w) =&gt; ___);
+  return hit ? hit.id : "none";
+}
+
+const readPref = () =&gt; { try { return localStorage.getItem(STORAGE_KEY) !== "___"; } catch { return true; } };
+const savePref = (on) =&gt; { try { localStorage.setItem(STORAGE_KEY, on ? "on" : "___"); } catch {} };
+let decorEnabled = readPref();
+
+function applySeason() {
+  const byDate = resolveSeason(dateInput.value);
+  const active = ___;
+  renderSeasonUI(active, decorEnabled);
+}
+
+wireSeasonControls(applySeason, () =&gt; {
+  decorEnabled = ___;
+  savePref(decorEnabled);
+  applySeason();
+});</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Lesson 4.5</a>:</strong> the starter helper <code>renderSeasonUI</code> calls <code>CustomEvent("seasonchange", ...)</code> so the particle layer stays decoupled from date logic.</p></div>
+<p><strong>You got it when:</strong> reloading switches the card to Tet with the New Year pill, highlights the Tet button, and clicking the toggle clears all holiday styling immediately.</p>
+<details><summary>Hint 1: a question back</summary><p>In <code>"2026-02-17"</code>, which indices hold month and day, and why does <code>readPref</code> check not-disabled instead of checking for enabled?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Count zero-based past the year and first hyphen for the slice bounds, then compare the month-day string against each holiday window's start and end. Use the exact opposite word of enabled in both storage helpers, write a ternary in <code>applySeason</code> where the toggle overrides the calendar, and negate the flag inside the toggle handler.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>5, 10</code>, <code>mmdd &gt;= w.start &amp;&amp; mmdd &lt;= w.end</code>, <code>off</code> (in both preference functions), <code>decorEnabled ? byDate : "none"</code>, and <code>!decorEnabled</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>    /* Step 4: Resolve holiday by date and let user preference override */
+    function resolveSeason(isoDate) {
+      const mmdd = String(isoDate || "").slice(5, 10);
+      const hit = SEASON_WINDOWS.find((w) =&gt; mmdd &gt;= w.start &amp;&amp; mmdd &lt;= w.end);
+      return hit ? hit.id : "none";
+    }
+
+    const readPref = () =&gt; { try { return localStorage.getItem(STORAGE_KEY) !== "off"; } catch { return true; } };
+    const savePref = (on) =&gt; { try { localStorage.setItem(STORAGE_KEY, on ? "on" : "off"); } catch {} };
+    let decorEnabled = readPref();
+
+    function applySeason() {
+      const byDate = resolveSeason(dateInput.value);
+      const active = decorEnabled ? byDate : "none";
+      renderSeasonUI(active, decorEnabled);
+    }
+
+    wireSeasonControls(applySeason, () =&gt; {
+      decorEnabled = !decorEnabled;
+      savePref(decorEnabled);
+      applySeason();
+    });</code></pre><p>Comparing <code>MM-DD</code> strings stays simple for this 2026 schedule (since Tet and Mid-Autumn follow the lunar calendar, you update those dates or key the table by year for 2027 onward), and <code>localStorage</code> remembers opt-out across reloads.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>applySeason</code> to <code>const active = byDate;</code>. Clicking the toggle flips its label while Tet refuses to leave. Restore it afterward.</p>
+
+<h3>Step 5: seeded particles and clean off-season teardown</h3>
+<p>Picture a snow globe on your desk: when set down, the pieces rest in one balanced still frame; they drift only when shaken, and at season's end you pack the globe away leaving nothing on the desk. Passing a fixed seed (a starting number for the random helper) makes every load render the same calm frame.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/buoc-5.webp" width="960" height="660" loading="lazy" alt="Tet card with gentle apricot petals scattered on the canvas layer and the Replay button enabled"></p>
+<p><strong>Try it first</strong> for about 9 minutes right below Step 4. In <code>stopLoop</code>, cancel the queued frame stored in <code>rafId</code>. In <code>teardownSeason</code>, wipe the full <code>canvas</code>, remove the same tab-visibility event name you register in <code>mountSeason</code>, and lock <code>replayBtn.disabled</code> off-season. Inside the replay handler, check the match property on <code>reducedMotion</code> before starting motion.</p>
+<pre><code>const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let rafId = 0;
+const onVisibility = () =&gt; { if (document.hidden) stopLoop(); };
+
+function stopLoop() {
+  if (rafId) { ___; rafId = 0; }
+}
+
+function teardownSeason() {
+  stopLoop();
+  activeSeason = "none";
+  ctx.___(0, 0, canvas.width, canvas.height);
+  document.removeEventListener("___", onVisibility);
+  replayBtn.disabled = ___;
+}
+
+function mountSeason(season) {
+  teardownSeason();
+  if (season === "none") return;
+  renderStill(season);
+  replayBtn.disabled = false;
+  document.addEventListener("___", onVisibility);
+}
+
+wireSeasonParticles(mountSeason, () =&gt; {
+  if (reducedMotion.___) return;
+  runBurst((id) =&gt; { rafId = id; }, stopLoop);
+});</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>:</strong> <code>window.matchMedia("(prefers-reduced-motion: reduce)")</code> checks whether the system requests reduced motion.</p></div>
+<p><strong>You got it when:</strong> Tet draws calm petals across the card backdrop, Replay animates them briefly, and Ordinary day wipes the canvas blank with Replay disabled.</p>
+<details><summary>Hint 1: a question back</summary><p>If you switch from Tet to May 15 and hide the greeting without clearing the <code>canvas</code>, what stays on the card?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Call the cancel counterpart to <code>requestAnimationFrame</code> and use the 2D rectangle-clearing method. Pass the same document tab-visibility event name in both add and remove calls, disable the Replay button off-season, and read the media query match flag.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>cancelAnimationFrame(rafId)</code>, <code>clearRect</code>, <code>visibilitychange</code> (in both listeners), <code>true</code>, and <code>matches</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>    /* Step 5: Mount seeded particles, respect reduced motion, and tear down cleanly */
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let rafId = 0;
+    const onVisibility = () =&gt; { if (document.hidden) stopLoop(); };
+
+    function stopLoop() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    }
+
+    function teardownSeason() {
+      stopLoop();
+      activeSeason = "none";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.removeEventListener("visibilitychange", onVisibility);
+      replayBtn.disabled = true;
+    }
+
+    function mountSeason(season) {
+      teardownSeason();
+      if (season === "none") return;
+      renderStill(season);
+      replayBtn.disabled = false;
+      document.addEventListener("visibilitychange", onVisibility);
+    }
+
+    wireSeasonParticles(mountSeason, () =&gt; {
+      if (reducedMotion.matches) return;
+      runBurst((id) =&gt; { rafId = id; }, stopLoop);
+    });</code></pre><p>A fixed seed gives a repeatable opening frame, and <code>teardownSeason</code> centralizes cleanup just like Lesson 7.7.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>ctx.clearRect(...)</code> inside <code>teardownSeason</code> and switch to Ordinary day. Jade returns, yet the petals stay frozen on the card. Restore it afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: forgetting manual cleanup without an end date.</strong> Many sites turn Christmas snow on by hand and still show snow in March. Explicit date windows with automatic teardown return the page to normal as soon as the holiday ends.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le.html?lang=en" target="_blank" rel="noopener">Open the 8.5 interactive lab</a></span>
+    <span class="lc-sub">Tune particle settings, spot 7 defects, and run the self-grader</span>
+  </span>
+</div>
+<p>Check your three opening guesses against the table below: over 90% of the year stays ordinary, the left side stays clear for the title, and every button and greeting pill passes WCAG AA across all three holidays.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Part</th>
+      <th>Model value</th>
+      <th>Why this value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Holiday windows per year</td>
+      <td>35 of 365 days</td>
+      <td>Keeps seasonal touches rare and warm instead of fatiguing regular users.</td>
+    </tr>
+    <tr>
+      <td>Particles and left margin</td>
+      <td>16 pieces, 28% clear left</td>
+      <td>Frames Kibi softly while keeping the title clean; to my eye more feels noisy.</td>
+    </tr>
+    <tr>
+      <td>Lowest holiday contrast</td>
+      <td>5.39:1 (light), 6.71:1 (dark)</td>
+      <td>Every button and greeting pill passes WCAG AA across both themes.</td>
+    </tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Ordinary day (light): button label contrast 6.20:1, greeting pill contrast 5.37:1, both meet AA.
+Tet (light): button label contrast 6.21:1, greeting pill contrast 5.39:1, both meet AA.
+Mid-Autumn (light): button label contrast 6.44:1, greeting pill contrast 5.70:1, both meet AA.
+Christmas (light): button label contrast 6.65:1, greeting pill contrast 5.81:1, both meet AA.
+Ordinary day (dark): button label contrast 9.81:1, greeting pill contrast 6.88:1, both meet AA.
+Tet (dark): button label contrast 8.11:1, greeting pill contrast 6.71:1, both meet AA.
+Mid-Autumn (dark): button label contrast 10.23:1, greeting pill contrast 7.94:1, both meet AA.
+Christmas (dark): button label contrast 9.88:1, greeting pill contrast 7.40:1, both meet AA.
+Fixed particle budget is 16 pieces at seed 805, and the three holiday windows cover 35 days per year (Tet 15 days, Mid-Autumn 11 days, Christmas 9 days).</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/xau.html" target="_blank" rel="noopener">ugly version</a> and find all 7 mistakes within 5 minutes before checking the answers.</p>
+<details>
+  <summary>Answers: the 7 defects</summary>
+  <ol>
+    <li>The overlay sits at <code>z-index: 4</code> without <code>pointer-events: none</code> or <code>aria-hidden</code>, blocking clicks.</li>
+    <li>A holiday banner sits inside content flow, pushing the heading down.</li>
+    <li>Bright yellow greeting text on pale cream drops to about 1.5:1 contrast.</li>
+    <li>Heavy pink card tint, loud red border, and thick red drop shadow muddy readability.</li>
+    <li>All three holiday props appear together on Kibi because styles are not scoped to <code>data-season</code>.</li>
+    <li>The decoration toggle is locked disabled, leaving no opt-out.</li>
+    <li>May 15 still shows the red dashed border, Tet badge, and leftover canvas dots.</li>
+  </ol>
+</details>
+
+<h3>Grade your work and overlay it</h3>
+<p>Paste your HTML file into the Self-grader of the <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le.html?lang=en#tu-cham" target="_blank" rel="noopener">interactive lab</a> to check all 7 criteria and compare overlays. Only after grading and fixing your file should you check the <a href="/tai-lieu/ttg/ttg-8-5-mua-ngay-le/loi-giai.html" target="_blank" rel="noopener">model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (30 to 45 minutes, without AI writing the code)</strong></p>
+  <p>Keep the identifiers the grader checks (<code>#app</code>, <code>#sim-date</code>, <code>#decor-toggle</code>, <code>#replay-btn</code>, <code>#season-note</code>, <code>#season-layer</code>, <code>#season-canvas</code>, <code>#continue-btn</code>, <code>.hero-card</code>, <code>.hero-content</code>, <code>.season-corner</code>, <code>.cta-btn</code>, and <code>.motif-*</code>, <code>.prop-*</code>) and customize at least three decisions:</p>
+  <ul>
+    <li>Pick three distinct holiday accents (for example <code>#9c2c24</code>, <code>#2c477a</code>, <code>#1f5c43</code>) with contrast at least 4.5:1.</li>
+    <li>You can adjust the top padding of <code>.hero-card</code> between 11 and 47px; adding the 1px border keeps it inside the grader's 12 to 48px range. You can also tune the corner artwork opacity, as long as it stays anchored at <code>top: 0</code> and <code>right: 0</code> above Kibi's stage.</li>
+    <li>You can change the particle count (from 8 to 28), the random seed, or the holiday greetings. After your changes, Feb 17, Sep 25, and Dec 24 must still map to the right holidays, and May 15 must clear the canvas completely to 0 pixels.</li>
+  </ul>
+  <p><strong>Done when:</strong> your custom file passes 7 of 7 checks in the self-grader, reads clearly in both themes, and includes the three-line design journal.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you change?</li>
+  <li>Why did you make those choices?</li>
+  <li>What did you try and drop?</li>
+</ol>
+<p>Example: "1. I switched Mid-Autumn to deep indigo and lowered particles to 10. 2. To my eye indigo frames Kibi's moon more calmly than brown while keeping button contrast above 7:1. 3. I tried scattering petals behind the title, saw the heading get noisy, and kept the clear left margin."</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How would you add Tet and Christmas touches to a main product without annoying users or leaving stale code behind?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "I isolate holiday visuals in a <code>pointer-events: none</code>, <code>aria-hidden</code> overlay, reserve height for the greeting pill so the layout shifts by 0px, and drive thin accent tokens from one <code>data-season</code> attribute. The trade-off is a quieter festive feel instead of a full repaint, yet the lowest contrast across all three holidays still measures 5.39:1, a <code>localStorage</code> toggle overrides dates, and switching to an ordinary day clears the canvas to 0 pixels."</p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">decoration layer</span><span class="v">An isolated layer outside document flow so toggling art never shifts layout.</span></div>
+  <div class="kv"><span class="k">pointer-events: none</span><span class="v">A CSS rule letting clicks pass straight through an overlay to buttons below.</span></div>
+  <div class="kv"><span class="k">scoped tokens</span><span class="v">Color variables overridden under one seasonal attribute instead of per component.</span></div>
+  <div class="kv"><span class="k">user override</span><span class="v">A stored opt-out switch that always takes priority over calendar dates.</span></div>
+  <div class="kv"><span class="k">clean teardown</span><span class="v">One cleanup routine stopping frames, removing listeners, and wiping the canvas off-season.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Isolate seasonal art with absolute positioning, <code>pointer-events: none</code>, and <code>aria-hidden="true"</code>.</li>
+  <li>Give Tet, Mid-Autumn, and Christmas thin AA-checked tokens and distinct props scoped to <code>data-season</code>.</li>
+  <li>Let user opt-out and <code>prefers-reduced-motion</code> override automatic calendar dates.</li>
+  <li>Always pair seasonal effects with one teardown that cancels frames, drops listeners, and clears the canvas.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/pointer-events" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — pointer-events</span><span class="lc-sub">developer.mozilla.org · Letting clicks pass through an overlay</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org · Respecting reduced-motion preferences</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.1 — Contrast (Minimum)</span><span class="lc-sub">w3.org · WCAG AA contrast standard on both themes</span></span>
+</a>

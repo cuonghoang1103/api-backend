@@ -1,0 +1,654 @@
+<span class="eyebrow">Chương 12 · Bài 12.2</span>
+<h2>Nhật ký thiết kế có ảnh và commit nhỏ</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có một trang nhật ký thiết kế do chính tay bạn dựng bằng HTML và CSS thuần. Mỗi buổi lưu đủ bốn thứ: ảnh bản chọn cạnh bản bỏ đi, commit nhỏ đặt tên rõ, lý do quyết định và câu gợi nhớ mở ra khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/mau.html" target="_blank" rel="noopener">trang nhật ký mẫu</a> của sinh viên hư cấu Trần Minh Khôi để xem mức chất lượng. Đừng mở DevTools vội; hãy đoán bằng mắt ba câu sau rồi ghi lại để cuối bài so:</p>
+<ol>
+  <li>Ở màn máy tính, cột trái rộng cỡ bao nhiêu điểm ảnh, và thẻ bên phải rộng gấp mấy lần nó?</li>
+  <li>Ảnh bản bỏ đi hạ độ rõ xuống cỡ mấy phần trăm, và góc khung ảnh nhỏ hơn góc thẻ ngoài mấy điểm ảnh?</li>
+  <li>Khi cuộn, cột trái dừng cách mép trên bao nhiêu điểm ảnh, và nút mở đoạn CSS đổi cao bao nhiêu?</li>
+</ol>
+
+<h3>Mổ trang nhật ký thành bốn lớp</h3>
+<p>Nhật ký thiết kế cần quét nhanh như bảng đối chiếu. Ta tách mẫu thành bốn lớp:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Khung buổi</span><span class="lz-t">Tách mốc ngày với thẻ</span><span class="lz-d">Cột trái giữ ngày và commit, thẻ phải chia rõ lý do chọn và bỏ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Cặp ảnh</span><span class="lz-t">Bản chọn cạnh bản bỏ</span><span class="lz-d">Hai khung nằm ngang hàng để mắt thấy ngay bản giữ và bản loại.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Thẻ commit</span><span class="lz-t">Gắn dấu vết Git</span><span class="lz-d">Mã băm và tên commit nằm trong hộp riêng, bám theo khi cuộn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Chân bằng chứng</span><span class="lz-t">Mở ngay khi phỏng vấn</span><span class="lz-d">Dải tóm ý nằm cuối thẻ kèm nút mở nhanh vài dòng CSS đã sửa.</span></div>
+</div>
+<p>Bạn có thể ôn <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4 CSS Grid</a> trước khi làm. Mở <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành <code>nhat-ky.html</code>; trong đó đã có sẵn dữ liệu mẫu, hình SVG, bộ màu sáng tối và dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: dựng khung buổi hai cột và khối lý do</h3>
+<p>Hiện ngày tháng, ảnh và ghi chép dồn chung một cột nên các buổi dính liền nhau. Giống sổ trực tàu chừa lề trái cho ngày giờ và trang phải chia sẵn dòng mục, tách khung buổi giúp bạn quét hết một buổi trong vài giây.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-1.webp" width="1120" height="1396" loading="lazy" alt="Trang nhật ký đã tách cột trái hẹp, vỏ thẻ trắng bên phải và khối lý do thẳng hàng"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Trên <code>.timeline</code>, điền <code>gap</code> để tách các buổi. Trên <code>.entry</code>, dùng <code>grid-template-columns</code> để chia cột trái hẹp và cột thẻ rộng. Với <code>.entry-card</code>, điền <code>border-radius</code> và <code>padding</code>. Trên <code>.decision-log dd</code>, chỉnh <code>line-height</code> cho thoáng dấu Việt.</p>
+<pre><code>.timeline {
+  display: grid;
+  gap: ___;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: ___;
+  gap: 24px;
+  align-items: start;
+}
+
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: ___;
+  padding: ___;
+  min-width: 0;
+}
+
+.decision-log dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: ___;
+  color: var(--ink);
+  max-width: 62ch;
+}</code></pre>
+<details><summary>Phần CSS phụ cho sẵn của bước 1</summary><pre><code>.decision-log {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px 20px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.decision-log dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .decision-log {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .decision-log dd + dt {
+    margin-top: 10px;
+  }
+}</code></pre></details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Bài 3.3 Flexbox</a>:</strong> <code>min-width: 0</code> cho phép cột thẻ co lại khi gặp dòng mã dài. Đơn vị <code>ch</code> đo bề rộng theo chữ số không để dòng chữ không kéo quá dài.</p></div>
+<p><strong>Đúng rồi khi:</strong> mỗi buổi nằm trong thẻ viền mảnh bên phải cạnh cột trái hẹp, còn khối lý do dưới ảnh chia hai cột thẳng hàng và thoáng dấu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khoảng cách giữa hai buổi nên lớn hơn hay nhỏ hơn đệm bên trong một thẻ? Cột trái chỉ giữ ngày ngắn và commit thì có cần rộng bằng nửa màn hình không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>So khoảng cách giữa các buổi với đệm trong thẻ sao cho từng buổi gom thành nhóm rõ. Cho cột trái bề rộng cố định gọn rồi nhường phần dư cho thẻ. Bo góc thẻ nên dịu hơn đệm bên trong, còn chiều cao dòng đủ thoáng để dấu tiếng Việt không chạm nhau.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>gap: 32px</code>, <code>grid-template-columns: 200px 1fr</code>, <code>border-radius: 16px</code>, <code>padding: 24px</code> và <code>line-height: 1.6</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Two-column session timeline, card shell, and decision log */
+.timeline {
+  display: grid;
+  gap: 32px; /* clear visual break between work sessions */
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 200px 1fr; /* narrow rail for session metadata, wide column for evidence */
+  gap: 24px;
+  align-items: start;
+}
+
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0; /* stops wide code diffs from overflowing the grid track */
+}
+
+.decision-log {
+  display: grid;
+  grid-template-columns: 150px 1fr; /* aligns labels vertically for quick scanning */
+  gap: 12px 20px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.decision-log dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.decision-log dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6; /* breathing room for stacked Vietnamese diacritics */
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .decision-log {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .decision-log dd + dt {
+    margin-top: 10px;
+  }
+}</code></pre><p>Khoảng cách ngoài lớn hơn đệm trong giúp từng buổi tách thành khối rõ, còn dòng thoáng giữ chữ nhiều dấu dễ đọc.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>grid-template-columns</code> trên <code>.entry</code> thành <code>1fr 1fr</code> và hạ <code>line-height</code> xuống <code>1.15</code>. Cột ngày phình gần nửa trang còn dấu chữ chạm sát nhau. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: đặt ảnh bản chọn cạnh bản bỏ đi</h3>
+<p>Hai bức ảnh hiện đang xếp chồng to tướng và chưa có khung nào. Giống thợ may ghim mảnh tay áo đạt chuẩn cạnh mảnh cắt lỗi rồi gạch nhẹ dấu loại, ta đặt hai ảnh ngang hàng và làm dịu bản bỏ đi.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-2.webp" width="1120" height="896" loading="lazy" alt="Cặp ảnh bản chọn và bản bỏ đi đã đặt ngang hàng với khung viền và nhãn khác biệt"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dùng <code>grid-template-columns</code> trên <code>.shots</code> để chia hai ảnh đều nhau. Tính <code>border-radius</code> cho <code>.shot</code> từ góc ảnh trong, đệm và viền 1 điểm ảnh của khung. Sau đó chỉnh <code>border</code> trên <code>.shot-dropped</code> và <code>opacity</code> trên <code>.shot-dropped svg, .shot-dropped img</code> để bản bỏ đi dịu xuống mà chú thích vẫn rõ.</p>
+<pre><code>.shots {
+  display: grid;
+  grid-template-columns: ___;
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+.shot {
+  margin: 0;
+  padding: 6px;
+  border-radius: ___;
+  background: var(--bg);
+}
+
+.shot-dropped {
+  border: ___;
+}
+
+.shot-dropped svg,
+.shot-dropped img {
+  opacity: ___;
+}</code></pre>
+<details><summary>Phần CSS phụ cho sẵn của bước 2</summary><pre><code>.shot-kept {
+  border: 1px solid var(--line);
+}
+
+.shot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 4px 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.shot-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.shot-kept .shot-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.shot-dropped .shot-badge {
+  background: var(--drop-soft);
+  color: var(--drop);
+}
+
+@media (max-width: 560px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}</code></pre></details>
+<p><strong>Đúng rồi khi:</strong> hai hình nằm ngang hàng, khe bo góc đều, bản chọn có viền liền nhãn xanh còn bản bỏ mang viền nét đứt và ảnh dịu hơn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bán kính khung ngoài phải tính qua những lớp nào để ôm song song góc ảnh trong? Nếu giảm độ rõ lên cả thẻ <code>figure</code> thay vì riêng ảnh, chữ chú thích sẽ ra sao?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chia cặp ảnh thành hai cột đều nhau. Tính góc khung ngoài sao cho ôm song song góc ảnh trong qua cả lớp đệm và viền. Với bản bỏ đi, chọn kiểu viền không liền nét và hạ độ rõ ảnh vừa đủ để vẫn thấy lỗi cũ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>grid-template-columns: 1fr 1fr</code>, <code>border-radius: 11px</code>, <code>border: 1px dashed var(--line)</code> và <code>opacity: 0.78</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Kept screenshot beside discarded draft */
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* immediate side-by-side comparison */
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+.shot {
+  margin: 0;
+  padding: 6px; /* 11px outer radius = 4px inner radius + 6px padding + 1px border */
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.shot-kept {
+  border: 1px solid var(--line);
+}
+
+.shot-dropped {
+  border: 1px dashed var(--line); /* dashed edge signals a discarded draft */
+}
+
+.shot-dropped svg,
+.shot-dropped img {
+  opacity: 0.78; /* softens the rejected preview while keeping caption text at full contrast */
+}
+
+.shot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 4px 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.shot-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.shot-kept .shot-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.shot-dropped .shot-badge {
+  background: var(--drop-soft);
+  color: var(--drop);
+}
+
+@media (max-width: 560px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}</code></pre><p>Hạ độ rõ riêng trên thẻ SVG giữ chữ chú thích đạt đủ tương phản ở cả hai nền sáng tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> giảm <code>opacity</code> của <code>.shot-dropped svg, .shot-dropped img</code> xuống <code>0.25</code>. Khung minh hoạ cũ nhạt hẳn, các khối xám gần như chìm vào nền, phải nhìn kỹ mới thấy. Xem xong nhớ trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ giữ bản đẹp cuối cùng rồi xoá bản nháp hỏng.</strong> Thiếu phương án bị loại, người phỏng vấn khó thấy quá trình bạn sửa. Hãy chụp ngay một tấm lúc bố cục còn lệch rồi mới chỉnh.</p></div>
+
+<h3>Bước 3: tạo thẻ commit nhỏ và ghim cột trái</h3>
+<p>Cột trái hiện vẫn là chữ thường và trôi khuất khi bạn cuộn buổi dài. Giống nhãn gáy hồ sơ gồm mã tra cứu và tên ngắn, khối commit cần dáng dữ liệu kỹ thuật và bám nhẹ theo mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-3.webp" width="1120" height="896" loading="lazy" alt="Cột trái đã có nhãn chủ đề bo tròn và hộp commit dùng phông chữ đều chiều rộng"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.entry-meta</code>, dùng <code>position</code> và <code>top</code> để cột trái ghim cách mép trên khi cuộn. Trên <code>.commit</code>, đặt <code>font-family</code> tách biệt với văn xuôi. Trên <code>.commit-msg</code>, thêm <code>overflow-wrap</code> để chuỗi dài không xé cột hẹp.</p>
+<pre><code>.entry-meta {
+  display: grid;
+  gap: 8px;
+  position: ___;
+  top: ___;
+}
+
+.commit {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: ___;
+}
+
+.commit-msg {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: ___;
+}</code></pre>
+<details><summary>Phần CSS phụ cho sẵn của bước 3</summary><pre><code>.session-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.commit-hash {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .entry-meta {
+    position: static;
+  }
+}</code></pre></details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.3:</strong> <code>font-variant-numeric: tabular-nums</code> giữ các chữ số rộng đều nhau để mốc ngày xếp thẳng cột.</p></div>
+<p><strong>Đúng rồi khi:</strong> nhãn chủ đề nằm trong viên màu nhạt, hộp commit dùng phông đơn cách và cột trái trượt theo thẻ khi cuộn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Kiểu định vị nào vừa nằm đúng chỗ ban đầu vừa dính vào mép trên lúc cuộn qua? Họ phông nào cho mọi ký tự rộng ngang nhau như trong cửa sổ dòng lệnh?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng kiểu định vị bám theo cuộn với khoảng thoáng nhỏ cách mép trên. Cho hộp commit dùng phông đều chiều rộng để tách khỏi văn xuôi, và bật ngắt dòng cho chuỗi dài.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>position: sticky</code>, <code>top: 24px</code>, <code>font-family: var(--mono)</code> và <code>overflow-wrap: anywhere</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Small commit chip and sticky session rail */
+.entry-meta {
+  display: grid;
+  gap: 8px;
+  position: sticky;
+  top: 24px; /* keeps session date and commit visible while reading the card */
+}
+
+.session-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.commit {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono); /* marks commit hash and message as git metadata */
+}
+
+.commit-hash {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.commit-msg {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere; /* wraps long paths cleanly inside the 200px rail */
+}
+
+@media (max-width: 720px) {
+  .entry-meta {
+    position: static;
+  }
+}</code></pre><p>Hộp phông đơn cách tách ngay dấu vết Git khỏi lời kể chuyện, còn trả về <code>static</code> trên điện thoại giúp cột ngày không che lên ảnh.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>overflow-wrap: anywhere</code> rồi đổi tên commit đầu thành <code>heroSuaBoCucTrangCaNhanTrenManNho</code>. Hộp commit và dòng chữ đâm tràn sang đè lên thẻ buổi bên phải. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: gom cả tuần vào một commit tên "update ui".</strong> Commit chạm hàng trăm dòng không chứng minh được bạn hiểu từng lựa chọn. Chốt xong một sửa đổi nhỏ, bạn hãy commit ngay với tên rõ.</p></div>
+
+<h3>Bước 4: gắn dải phỏng vấn và nút mở diff</h3>
+<p>Nhật ký phát huy khi câu gợi nhớ nổi nhẹ ở cuối thẻ và nút mở diff (bảng so dòng cũ mang dấu − với dòng mới mang dấu +) mở gọn bằng chuột lẫn phím Tab. Giống tờ giấy nhớ dán cuối trang, kèm bản gốc kẹp phía sau để ai hỏi thì lật ra, bước này hoàn thiện chân thẻ.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-4.webp" width="1120" height="944" loading="lazy" alt="Dải gợi nhớ phỏng vấn nền xanh dịu ở cuối thẻ kèm nút xem dòng CSS đang ở trạng thái rê chuột"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Điền <code>padding</code> trên <code>.proof</code> để câu gợi nhớ thoáng đều trong nền nhạt. Đặt <code>min-height</code> trên <code>.commit-diff summary</code> để vùng bấm vừa đầu ngón tay. Cuối cùng điền <code>outline</code> và <code>outline-offset</code> trong <code>:focus-visible</code> để vòng tiêu điểm nổi rõ và tách khỏi viền nút.</p>
+<pre><code>.proof {
+  margin: 18px 0 0;
+  padding: ___;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.commit-diff summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: ___;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.commit-diff summary:focus-visible {
+  outline: ___;
+  outline-offset: ___;
+}</code></pre>
+<details><summary>Phần CSS phụ cho sẵn của bước 4</summary><pre><code>.proof-label {
+  color: var(--accent);
+  font-weight: 650;
+  margin-right: 6px;
+}
+
+.commit-diff {
+  margin-top: 12px;
+}
+
+.commit-diff summary:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.commit-diff pre {
+  margin: 10px 0 0;
+  padding: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commit-diff summary {
+    transition: none;
+  }
+}</code></pre></details>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 Chuyển cảnh khoá Nền tảng Web</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6 Điều tiết theo máy</a>:</strong> <code>transition</code> giúp màu viền và màu nền của nút đổi mượt khi bạn rê chuột. Luật <code>prefers-reduced-motion</code> tắt hiệu ứng chuyển đó cho người bật chế độ giảm chuyển động trên máy.</p></div>
+<p><strong>Đúng rồi khi:</strong> câu gợi nhớ nằm trong dải xanh dịu, nút xem diff cao thoáng dễ bấm, đổi màu viền khi rê chuột và hiện vòng viền tách cạnh khi bấm Tab.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chiều cao nào giúp ngón tay không bấm hụt nút trên điện thoại? Vòng tiêu điểm dính sát cạnh nút hay chừa khe nhỏ bên ngoài thì mắt dễ thấy hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn đệm dọc và ngang cho dải phỏng vấn đủ thoáng mà không quá dày. So chiều cao nút diff với đầu ngón tay trên màn chạm. Vòng tiêu điểm nên đủ dày và tách khỏi viền nút một khe nhỏ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>padding: 12px 14px</code>, <code>min-height: 44px</code>, <code>outline: 3px solid var(--accent)</code> và <code>outline-offset: 2px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Interview proof strip and accessible commit diff toggle */
+.proof {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.proof-label {
+  color: var(--accent);
+  font-weight: 650;
+  margin-right: 6px;
+}
+
+.commit-diff {
+  margin-top: 12px;
+}
+
+.commit-diff summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* comfortable 44px touch target (WCAG 2.2 AAA; AA minimum is 24px) */
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.commit-diff summary:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.commit-diff summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.commit-diff pre {
+  margin: 10px 0 0;
+  padding: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commit-diff summary {
+    transition: none;
+  }
+}</code></pre><p>Thẻ <code>details</code> mở ngay bằng chứng CSS mà không cần JavaScript, còn vòng tiêu điểm rõ giúp bạn tự tin bấm Tab khi trình bày.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>outline</code> thành <code>outline: none</code> rồi bấm phím Tab từ đầu trang. Bạn sẽ mất dấu, không biết mình đang đứng ở buổi nào. Xem xong thì trả lại ngay.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-12-2-nhat-ky.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 12.2: kéo thử, tìm lỗi và tự chấm</a></span>
+    <span class="lc-sub">Kéo sáu thông số thật, săn 7 lỗi và dán mã của bạn vào khung tự chấm.</span>
+  </span>
+</div>
+<p>Giờ mình so ba câu đoán đầu bài với số đo thật:</p>
+<ol>
+  <li>Cột trái rộng 200 điểm ảnh, thẻ bên phải rộng 716 điểm ảnh (gấp khoảng 3,6 lần).</li>
+  <li>Ảnh bản bỏ đi giữ độ rõ 78 phần trăm (<code>0.78</code>), còn góc khung ảnh nhỏ hơn góc thẻ ngoài 5 điểm ảnh.</li>
+  <li>Cột trái dừng cách mép trên 24 điểm ảnh khi cuộn, và nút mở diff cao 44 điểm ảnh.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cột trái và thẻ buổi</td><td><code>200px 1fr</code>, khe cột <code>24px</code>, khoảng cách giữa các buổi <code>32px</code></td><td>Gọn cho ngày và commit, khoảng cách buổi lớn hơn đệm trong để gom nhóm rõ.</td></tr>
+    <tr><td>Bo góc thẻ, khung, ảnh</td><td><code>16px</code>, <code>11px</code>, <code>4px</code></td><td>Góc ảnh <code>4px</code> cộng đệm <code>6px</code> và viền <code>1px</code> ra đúng <code>11px</code> đồng tâm.</td></tr>
+    <tr><td>Bản bỏ đi</td><td>Viền nét đứt, độ mờ <code>0.78</code></td><td>Dịu hơn bản chọn nhưng vẫn đọc rõ lỗi cũ và chú thích.</td></tr>
+    <tr><td>Cột ghim và nút diff</td><td>Cách trên <code>24px</code>, cao <code>44px</code></td><td>Bám êm khi cuộn; WCAG 2.2 mức AA đòi tối thiểu 24×24px, còn 44px là mức AAA cho ngón tay dễ bấm.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Nền sáng, chữ chính trên thẻ trắng: 16,85 lần, đạt mức AA và AAA
+Nền sáng, chữ phụ trên thẻ trắng: 7,00 lần, đạt mức AA
+Nền sáng, nhãn Bản chọn trên nền xanh nhạt: 6,97 lần, đạt mức AA
+Nền sáng, nhãn Bản bỏ đi trên nền đỏ đất nhạt: 6,77 lần, đạt mức AA
+Nền tối, chữ phụ trên thẻ tối: 7,40 lần, đạt mức AA và AAA
+Nền tối, nhãn Bản chọn trên nền xanh tối: 7,54 lần, đạt mức AA
+Nền tối, nhãn Bản bỏ đi trên nền đỏ đất tối: 7,27 lần, đạt mức AA
+Ở màn 1280px, cột trái rộng 200 px, thẻ nhật ký rộng 716 px và mỗi khung ảnh rộng 325 px
+Góc bo khung ảnh 11 px trừ viền 1 px và đệm 6 px bằng đúng 4 px của ảnh bên trong</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm đủ 7 lỗi trong năm phút trước khi mở đáp án.</p>
+<details>
+  <summary>Mở sau 5 phút: đáp án 7 lỗi</summary>
+  <ol>
+    <li>Chia <code>1fr 1fr</code> làm cột ngày chiếm nửa trang, ép cặp ảnh co hẹp.</li>
+    <li>Tên commit "update ui final v2" viết bằng phông thường nên lẫn vào văn xuôi.</li>
+    <li>Bản bỏ đi dùng viền liền, độ rõ 100 phần trăm và nhãn xanh y hệt bản chọn.</li>
+    <li>Đệm thẻ chỉ 8 điểm ảnh làm chữ sát mép, kèm bóng đổ đen dày.</li>
+    <li>Chiều cao dòng 1,15 khiến dấu tiếng Việt chạm nhau và bỏ giới hạn độ dài dòng.</li>
+    <li>Dải phỏng vấn dùng nền xanh chói với chữ nhạt, thiếu tương phản và át tiêu đề.</li>
+    <li>Nút mở diff tắt vòng tiêu điểm bàn phím bằng <code>outline: none</code> (lỗi chính) và chỉ cao khoảng 24 điểm ảnh, sát sàn AA nên dễ bấm hụt.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình với mẫu</h3>
+<p>Vào mục 3 của <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 12.2</a> để chấm mã và kéo thanh chồng hình soi độ lệch. Sửa xong bạn mới mở <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự tay làm không dùng AI)</strong></p>
+  <p>Thay ba buổi của Trần Minh Khôi bằng chuyện thật từ trang cá nhân ở Bài 12.1 và đổi ít nhất ba quyết định thẩm mỹ theo gu riêng. Ở mỗi buổi, chụp một ảnh lúc còn lỗi bằng DevTools hoặc phím chụp màn hình, sửa xong chụp tấm thứ hai, rồi lưu bằng <code>git add</code> và <code>git commit -m "hero: ..."</code> (ôn lệnh ở <a href="/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow">Bài 10.3 Quy trình Git</a>). Bạn dùng ảnh <code>&lt;img&gt;</code> hay SVG tự vẽ đều được.</p>
+  <p>Giữ nguyên các lớp khung (<code>.timeline</code>, <code>.entry</code>, <code>.entry-meta</code>, <code>.entry-card</code>, <code>.shots</code>, <code>.shot-kept</code>, <code>.shot-dropped</code>, <code>.commit</code>, <code>.commit-hash</code>, <code>.commit-msg</code>, <code>.decision-log</code>, <code>.proof</code>, <code>.commit-diff</code>) để máy chấm đọc đúng cấu trúc, còn màu sắc, phông chữ, câu chuyện và hình ảnh thì bạn đổi theo gu riêng.</p>
+  <details>
+    <summary>Máy chấm đo những gì</summary>
+    <ol>
+      <li>Cột trái nằm cạnh thẻ và rộng 150 đến 260 điểm ảnh, còn hai buổi cách nhau 20 đến 48 điểm ảnh.</li>
+      <li>Thẻ buổi có viền ít nhất 1 điểm ảnh, đệm trên 16 đến 36 điểm ảnh và góc bo 8 đến 24 điểm ảnh.</li>
+      <li>Cặp ảnh đặt ngang hàng, khung ảnh bo từ 4 điểm ảnh nhưng nhỏ hơn thẻ ngoài. Bản bỏ đi có viền nét đứt và ảnh bên trong mờ 0,55 đến 0,88.</li>
+      <li>Cột trái ghim bằng <code>position: sticky</code> với <code>top</code> khác <code>auto</code>. Hộp commit có đệm trên từ 8 điểm ảnh, dùng phông đơn cách và ngắt được chuỗi dài.</li>
+      <li>Khối lý do chia hai cột, ô <code>dd</code> rộng tối đa 640 điểm ảnh với chiều cao dòng 1,45 đến 1,85.</li>
+      <li>Dải phỏng vấn có nền riêng và đệm trên từ 10 điểm ảnh. Nút diff cao từ 44 điểm ảnh, có vòng <code>:focus-visible</code> rõ và <code>outline-offset</code> dương.</li>
+      <li>Trang không tràn ngang và có ít nhất hai buổi đủ mã commit, cặp ảnh, khối lý do và dải phỏng vấn.</li>
+    </ol>
+  </details>
+  <p><strong>Đạt khi:</strong> có ít nhất hai buổi thật đủ ảnh, mã commit, lý do và dải phỏng vấn, đạt đủ 7 tiêu chí ở mục 3 của trang mô phỏng. Sau đó tự mở trang ở 390 và 1280, cả nền sáng lẫn tối, kiểm không tràn ngang và chữ đọc rõ.</p>
+</div>
+<p>Làm xong, viết ba dòng <strong>nhật ký thiết kế</strong> cho chính trang này:</p>
+<ol>
+  <li>Bạn đã đổi những gì so với mẫu?</li>
+  <li>Vì sao lựa chọn đó hợp dự án của bạn?</li>
+  <li>Bạn đã bỏ phương án nào sau khi thử?</li>
+</ol>
+<p>Ví dụ của bạn hư cấu Lê Hải Yến cho trang sổ món ăn:</p>
+<ol>
+  <li>Mình đổi màu nhấn sang nâu quế, thu cột trái còn 180 điểm ảnh và tăng đệm thẻ lên 28 điểm ảnh.</li>
+  <li>Theo mắt mình, sắc nâu hợp ảnh món ăn hơn và cột trái hẹp giúp hai hình rộng thêm.</li>
+  <li>Mình bỏ cách xếp hai ảnh chồng dọc vì trên máy tính phải cuộn mới so được.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Sao em giữ cả mấy bản nháp xấu và chia commit nhỏ vậy? Có phải AI làm sẵn rồi em chép lại không?"</p>
+<p><strong>Trả lời trong 30 giây</strong> (thay ngoặc vuông bằng chuyện và mã commit thật của bạn, đừng chép chuyện của Khôi): "Em [không dùng AI / có dùng AI cho phần ...], phần bố cục và màu sắc em tự quyết rồi ghi từng buổi. Lúc đầu [kể bản lỗi của bạn], nên em chụp lại, sửa về [phương án chọn] rồi lưu thành commit riêng. Em có thể mở ngay diff commit <code>[mã commit của bạn]</code> hoặc sửa trực tiếp tại đây."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I [built this without AI / used AI for ...], and made the layout choices myself. My first [rough draft] failed on mobile, so I logged it, switched to [kept fix], and saved its commit. I can open the diff or edit it live here."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design journal</span><span class="v">nhật ký thiết kế lưu ảnh trước sau, quyết định và lý do qua từng buổi.</span></div>
+  <div class="kv"><span class="k">atomic commit</span><span class="v">commit nhỏ, mỗi lần lưu chỉ giải quyết đúng một thay đổi rõ ràng.</span></div>
+  <div class="kv"><span class="k">discarded draft</span><span class="v">bản bỏ đi, phương án từng thử nhưng bị loại kèm lý do.</span></div>
+  <div class="kv"><span class="k">diff</span><span class="v">bảng so dòng cũ mang dấu trừ với dòng mới mang dấu cộng trong commit.</span></div>
+  <div class="kv"><span class="k">position: sticky</span><span class="v">định vị dính giữ cột bám theo mép trên khi cuộn qua khối dài.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Mỗi buổi lưu đủ bốn thứ: ảnh bản chọn, bản bỏ đi, commit nhỏ đặt tên rõ và lý do ngắn.</li>
+  <li>Đặt bản chọn cạnh bản bỏ đi với viền và độ rõ khác biệt giúp người xem hiểu ngay.</li>
+  <li>Commit nhỏ kèm nút mở diff là bằng chứng cụ thể nhất khi phỏng vấn.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — CSS Grid Layout</span><span class="lc-sub">developer.mozilla.org · Tài liệu chính thức về bố cục lưới hai chiều</span></span>
+</a>
+<a class="link-card" href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Pro Git — Recording Changes to the Repository</span><span class="lc-sub">git-scm.com · Cách tạo commit nhỏ với thông điệp rõ ràng</span></span>
+</a>

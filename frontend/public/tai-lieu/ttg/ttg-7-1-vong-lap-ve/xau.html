@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đài quan sát quỹ đạo (bản có lỗi)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: #eceef2;
+  color: #1f252c;
+  font: 400 15px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 18px 14px;
+}
+.panel {
+  width: min(100%, 880px);
+  background: #ffffff;
+  border: 2px solid #cfd4dc;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.32);
+}
+.panel-head {
+  margin: 0 0 6px;
+  padding: 0 2px;
+}
+.panel-head h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+.sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+.stage {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #132030;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.btn-run {
+  font: 600 12px/1 inherit;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 16px;
+  background: #18b86b;
+  color: #ffffff;
+  cursor: pointer;
+  outline: none;
+}
+.btn-reset {
+  font: 500 12px/1 inherit;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #aeb5bf;
+  border-radius: 0;
+  background: #f4f5f7;
+  color: #363d47;
+  cursor: pointer;
+}
+.telemetry {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.metric {
+  display: grid;
+  gap: 1px;
+}
+.metric dt {
+  font-size: 11px;
+  color: #9ba3ae;
+}
+.metric dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.bad-status {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.faint-ms {
+  color: #adb5bd;
+}
+</style>
+</head>
+<body>
+<main class="panel">
+  <header class="panel-head" data-loi="7">
+    <h1>Đài quan sát quỹ đạo</h1>
+    <p class="sub">Các điểm sáng trôi qua khung ngắm (bản chưa chỉnh chu).</p>
+  </header>
+  <div class="stage" data-loi="1">
+    <canvas id="sky" width="300" height="150" aria-label="Bầu trời đêm bị mờ và nhoè vệt"></canvas>
+  </div>
+  <footer class="bar">
+    <div class="actions">
+      <button id="btn-toggle" class="btn-run" type="button" data-loi="4">Tạm dừng</button>
+      <button id="btn-replay" class="btn-reset" type="button" data-loi="5">Chạy lại</button>
+    </div>
+    <dl class="telemetry">
+      <div class="metric" data-loi="6">
+        <dt>Trạng thái</dt>
+        <dd><span class="bad-status" id="out-state">Tự chạy (bỏ qua cài đặt máy)</span></dd>
+      </div>
+      <div class="metric" data-loi="2">
+        <dt>Bước di chuyển</dt>
+        <dd id="out-step">+1,2 px / khung</dd>
+      </div>
+      <div class="metric" data-loi="3">
+        <dt>Hiệu năng</dt>
+        <dd class="faint-ms" id="out-ms">60 FPS cố định</dd>
+      </div>
+    </dl>
+  </footer>
+</main>
+<script>
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+const btnToggle = document.getElementById('btn-toggle');
+const btnReplay = document.getElementById('btn-replay');
+
+let seed = 71024;
+function rand() {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+const bodies = [
+  { x: 40, y: 54, r: 3.6, vx: 1.2, color: '#7be0be' },
+  { x: 165, y: 96, r: 3.1, vx: 0.8, color: '#f0c46c' }
+];
+for (let i = 0; i < 26; i++) {
+  bodies.push({
+    x: rand() * 300,
+    y: 12 + rand() * 126,
+    r: 1.3 + rand() * 1.1,
+    vx: 0.4 + rand() * 0.7,
+    color: i < 8 ? '#9ec2e0' : '#f4f1e6'
+  });
+}
+
+// Paint background once, then never clearRect on later frames
+ctx.fillStyle = '#132030';
+ctx.fillRect(0, 0, 300, 150);
+ctx.strokeStyle = 'rgba(186, 210, 232, 0.22)';
+ctx.beginPath();
+ctx.arc(150, 75, 62, 0, Math.PI * 2);
+ctx.stroke();
+
+function stepFixed() {
+  // Intentional bugs: no DPR resize, no clearRect, fixed px per frame, no dt clamp
+  for (const b of bodies) {
+    b.x += b.vx;
+    if (b.x > 304) b.x = -4;
+    ctx.fillStyle = b.color;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+// Pre-smear 18 frames so the missing clearRect bug is visible right away
+for (let i = 0; i < 18; i++) stepFixed();
+
+// Intentional bug: auto-runs immediately, ignoring prefers-reduced-motion and hidden tabs
+let running = true;
+function loop() {
+  if (!running) return;
+  stepFixed();
+  requestAnimationFrame(loop);
+}
+loop();
+
+btnToggle.addEventListener('click', () => {
+  running = !running;
+  btnToggle.textContent = running ? 'Tạm dừng' : 'Chạy';
+  if (running) loop();
+});
+btnReplay.addEventListener('click', () => {
+  // Intentional bug: replay does not reset coordinates or clear canvas
+  stepFixed();
+});
+</script>
+</body>
+</html>

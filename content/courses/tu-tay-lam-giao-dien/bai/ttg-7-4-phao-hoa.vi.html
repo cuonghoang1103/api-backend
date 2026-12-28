@@ -1,0 +1,311 @@
+<span class="eyebrow">Chương 7 · Bài 7.4</span>
+<h2>Pháo hoa</h2>
+<p class="lead">Học xong bài này, bạn có một tệp HTML đứng riêng vẽ pháo hoa ven sông bằng Canvas thuần: quả pháo bay lên, nổ thành chùm tia rơi và tàn, kéo vệt sáng, bừng lõi trắng và giữ khung hình mượt.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-7-4-phao-hoa/mau.html" target="_blank" rel="noopener">trang mẫu pháo hoa</a> trong tab mới, bấm Chạy lại rồi bấm thêm vài lần lên bầu trời. Ghi ba câu đoán ra giấy, tới cuối bài mình mới so:</p>
+<ol>
+  <li>Quả pháo bay chừng mấy giây thì nở, và mỗi bông tách ra bao nhiêu tia?</li>
+  <li>Đuôi sáng của mỗi tia mờ gần hết sau chừng bao nhiêu khung hình?</li>
+  <li>Khi bấm nhanh mười lần lên trời, chương trình giữ tối đa khoảng bao nhiêu tia cùng lúc?</li>
+</ol>
+
+<h3>Bóc cảnh đêm thành năm lớp việc</h3>
+<p>Cảnh pháo hoa nhìn rực rỡ nhưng thật ra chỉ gồm năm việc chạy nối tiếp trong mỗi nhịp của vòng lặp vẽ ở Bài 7.1:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Bầu trời và bờ sông</span><span class="lz-d">Giữ nền đêm tối và vẽ lại đường chân trời sắc nét ở mép dưới.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Quả pháo bay lên</span><span class="lz-d">Đẩy quả pháo từ mép sông lên cao cho tới khi chậm lại ở đỉnh.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Chùm tia rơi và tàn</span><span class="lz-d">Tách quả pháo thành vòng tia chậm dần, rũ xuống rồi mờ tắt.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Vệt sáng và pha màu</span><span class="lz-d">Giữ lại dấu vết khung cũ và làm chỗ tia chồng nhau bừng sáng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Bộ giữ trần số hạt</span><span class="lz-d">Chặn tổng số tia đang sống để đợt bắn dồn không làm chậm máy.</span></div>
+</div>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-7-4-phao-hoa/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp này đã lo sẵn khung sáng tối, phần vẽ chấm pháo và hàm phóng pháo, cùng đoạn dừng khi ẩn tab hay giảm chuyển động. Lúc này bạn mới chỉ thấy sao phía trên bờ sông. Hãy viết mã của bạn dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: bắn quả pháo bay lên trời</h3>
+<p>Hãy tưởng tượng bạn tung một viên sỏi sáng thẳng lên trời: rời tay nó vút nhanh, rồi trọng lực rút dần đà bay cho tới khi khựng ở đỉnh. Ở 60 Hz, <code>dt</code> là khoảng thời gian giữa hai khung, cỡ 1/60 giây. Giả sử viên sỏi đang ở độ cao 400 với vận tốc âm 300 và trọng lực 300. Sau khung đầu, vận tốc là âm 295 và độ cao là 395,1. Qua khung hai, hai số đó thành âm 290 và 390,3, rồi khung ba thành âm 285 và 385,5.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-4-phao-hoa/buoc-1.webp" width="960" height="660" loading="lazy" alt="Ba chấm sáng pháo hoa đang bay lên ở ba độ cao khác nhau trên nền trời đêm có sao"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Đặt hằng số <code>GRAVITY</code> cho lực kéo xuống mỗi giây. Trong <code>updateRockets</code>, cộng lực kéo vào <code>r.vy</code> để làm chậm đà bay, cộng vận tốc dọc vào <code>r.y</code> để dịch chấm sáng đi, rồi kiểm tra khi <code>r.y</code> chạm mục tiêu <code>r.targetY</code> hoặc vận tốc đổi chiều thì cho nổ và xoá khỏi mảng.</p>
+<pre><code>/* Step 1: launch and lift rockets */
+const GRAVITY = ___;
+
+function updateRockets(dt) {
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.vy += ___ * dt;
+    r.x += r.vx * dt;
+    r.y += ___ * dt;
+    if (r.y &lt;= ___ || r.vy >= 0) {
+      if (typeof burst === 'function') burst(r.x, r.y, r.hue);
+      rockets.splice(i, 1);
+    }
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> trời đêm hiện ba chấm sáng có quầng nhỏ đang leo ở ba độ cao khác nhau, và bấm Chạy lại thì chúng vút từ bờ sông lên rồi biến mất ở đỉnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên Canvas trục dọc tăng xuống dưới hay lên trên? Muốn vận tốc âm chậm dần, bạn cộng số dương hay số âm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Trọng lực là số dương cỡ vài trăm. Mỗi khung có hai thứ thay đổi, thứ nào làm thứ nào đổi? Điều kiện dừng so độ cao hiện tại với đích đã gán cho quả pháo.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>const GRAVITY = 320;</code>, <code>r.vy += GRAVITY * dt;</code>, <code>r.y += r.vy * dt;</code> và <code>r.y &lt;= r.targetY || r.vy >= 0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: launch and lift rockets */
+const GRAVITY = 320;
+
+function updateRockets(dt) {
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.vy += GRAVITY * dt;
+    r.x += r.vx * dt;
+    r.y += r.vy * dt;
+    if (r.y &lt;= r.targetY || r.vy >= 0) {
+      if (typeof burst === 'function') burst(r.x, r.y, r.hue);
+      rockets.splice(i, 1);
+    }
+  }
+}</code></pre><p>Duyệt ngược từ cuối mảng giúp lệnh <code>splice</code> không bỏ sót phần tử đứng kế tiếp, còn <code>typeof burst === 'function'</code> chỉ gọi hàm nổ khi bạn đã viết Bước 2.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>GRAVITY</code> thành <code>1500</code> rồi bấm Chạy lại. Quả pháo chỉ lên được chừng một phần năm trời rồi tắt vì hết đà trước khi tới đích. Xem xong thì trả về <code>320</code>.</p>
+
+<h3>Bước 2: nổ thành chùm tia, rơi xuống và tàn dần</h3>
+<p>Hãy hình dung chiếc ô than hồng bật mở giữa đêm: mỗi tia bắn ra theo một nan tròn, bị không khí níu chậm như lực cản ở Bài 7.3, rồi rũ xuống và tắt. Giả sử một tia bắt đầu với tốc độ ngang 100 và tốc độ dọc âm 60. Mỗi khung, lực cản giữ 90% tốc độ, trọng lực cộng thêm 3 và độ sáng giảm 0,01. Sau khung đầu, tốc độ ngang còn 90, tốc độ dọc còn âm 51 và độ sáng còn 0,99. Đến khung hai, ba số này thành 81, âm 42,9 và 0,98, rồi khung ba còn 72,9, âm 35,6 và 0,97.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-4-phao-hoa/buoc-2.webp" width="960" height="660" loading="lazy" alt="Năm cụm chấm màu tròn bung nở ở các giai đoạn khác nhau cùng ba chấm bay lên, chưa có vệt sáng"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Đặt số tia mỗi vụ nổ ở <code>SPARKS_PER_BURST</code> và lực cản ở <code>DRAG</code>. Trong <code>burst</code>, dùng <code>Math.cos</code> và <code>Math.sin</code> để đổi góc tròn <code>angle</code> thành vận tốc ngang và dọc cho vòng tia tròn đều. Trong <code>updateSparks</code>, trừ <code>s.life</code> theo tốc độ tàn của tia nhân <code>dt</code>.</p>
+<pre><code>/* Step 2: burst into sparks that fall and fade */
+const SPARKS_PER_BURST = ___;
+const DRAG = ___;
+
+function burst(x, y, hue) {
+  for (let i = 0; i &lt; SPARKS_PER_BURST; i++) {
+    const angle = (Math.PI * 2 * i) / SPARKS_PER_BURST + (rand() - 0.5) * 0.14;
+    const speed = 75 + rand() * 195;
+    sparks.push({
+      x,
+      y,
+      vx: ___ * speed,
+      vy: ___ * speed,
+      hue: hue + (rand() - 0.5) * 24,
+      radius: 1.6 + rand() * 1.4,
+      life: 1,
+      decay: 0.55 + rand() * 0.45
+    });
+  }
+}
+
+function updateSparks(dt) {
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.vx *= DRAG;
+    s.vy = s.vy * DRAG + GRAVITY * 0.68 * dt;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life -= ___ * dt;
+    if (s.life &lt;= 0) sparks.splice(i, 1);
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.6:</strong> <code>ctx.globalAlpha</code> chỉnh độ rõ nét vẽ từ 0 tới 1 để tia mờ dần. Chuỗi <code>hsl(…)</code> chọn màu theo góc màu, độ rực và độ sáng để xoay sắc pháo bằng một số.</p></div>
+<p><strong>Đúng rồi khi:</strong> các quả pháo bung thành bông chấm tròn nhiều màu nở ra, rũ nhẹ rồi mờ dần. Lúc này mọi tia vẫn là chấm rời chưa có đuôi sáng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên vòng tròn lượng giác, hàm nào cho trục ngang và hàm nào cho trục dọc? Hệ số lực cản phải nhỏ hơn 1 hay lớn hơn 1 để tia chậm dần?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn số tia đủ dày thành vòng tròn và hệ số lực cản nhỏ hơn 1 rất sát 1. Truyền góc vào hai hàm lượng giác, rồi dùng tốc độ tàn của từng hạt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>const SPARKS_PER_BURST = 84;</code>, <code>const DRAG = 0.982;</code>, <code>vx: Math.cos(angle) * speed</code>, <code>vy: Math.sin(angle) * speed</code> và <code>s.life -= s.decay * dt;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: burst into sparks that fall and fade */
+const SPARKS_PER_BURST = 84;
+const DRAG = 0.982;
+
+function burst(x, y, hue) {
+  for (let i = 0; i &lt; SPARKS_PER_BURST; i++) {
+    const angle = (Math.PI * 2 * i) / SPARKS_PER_BURST + (rand() - 0.5) * 0.14;
+    const speed = 75 + rand() * 195;
+    sparks.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      hue: hue + (rand() - 0.5) * 24,
+      radius: 1.6 + rand() * 1.4,
+      life: 1,
+      decay: 0.55 + rand() * 0.45
+    });
+  }
+}
+
+function updateSparks(dt) {
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.vx *= DRAG;
+    s.vy = s.vy * DRAG + GRAVITY * 0.68 * dt;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life -= s.decay * dt;
+    if (s.life &lt;= 0) sparks.splice(i, 1);
+  }
+}</code></pre><p>Tia chỉ chịu 68% trọng lực của vỏ pháo nên lơ lửng mềm hơn, và hàm vẽ trong tệp bắt đầu thu nhỏ bán kính theo <code>s.life</code> để chấm tắt gọn. <code>DRAG</code> hãm theo từng khung nên màn 120 Hz hãm nhanh hơn; muốn mọi màn như nhau, nhân với <code>Math.pow(DRAG, dt * 60)</code>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>Math.sin</code> thành <code>Math.cos</code> rồi bấm Chạy lại, chùm tia sẽ bẹp thành một đường chéo thay vì vòng tròn. Thử thêm đổi <code>DRAG</code> thành <code>0.9</code>, mỗi bông co lại thành một cục nhỏ giữa trời. Xem xong thì trả cả hai lại như cũ.</p>
+
+<h3>Bước 3: tạo vệt sáng bằng cách không xoá hẳn trời</h3>
+<p>Thay vì lưu hàng chục toạ độ cũ, ta phủ lên trời một tấm màn đêm hơi trong suốt, như đặt từng tờ giấy can sẫm lên tranh phấn sau mỗi nhịp. Nếu mỗi tờ che 20% ánh sáng cũ, một chấm giảm từ 100% xuống 80% ở khung một, 64% ở khung hai và 51,2% ở khung ba.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-4-phao-hoa/buoc-3.webp" width="960" height="660" loading="lazy" alt="Các quả pháo kéo đuôi sáng dọc và các bông nổ vẽ vệt cong mịn trên trời đêm"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Đặt độ đục lớp phủ ở <code>TRAIL_ALPHA</code>. Trong <code>fadeSky</code>, ghép biến đó vào <code>ctx.fillStyle</code> rồi dùng <code>ctx.fillRect</code> phủ kín chiều rộng và chiều cao của Canvas.</p>
+<pre><code>/* Step 3: light trails by translucent sky veil */
+const TRAIL_ALPHA = ___;
+
+function fadeSky() {
+  ctx.fillStyle = `rgba(9, 14, 26, ${___})`;
+  ctx.fillRect(0, 0, ___, ___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mỗi chấm leo lên kéo theo đuôi sao băng dựng đứng và các tia trong bông pháo tạo thành vệt cong mịn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu độ đục bằng 1 thì hình chữ nhật có xoá sạch khung cũ không? Muốn giữ lại đuôi dài thì số này phải gần 0 hay gần 1?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn số thập phân nhỏ gần 0, ghép vào màu phủ rồi vẽ theo hai biến kích thước Canvas.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>const TRAIL_ALPHA = 0.16;</code>, <code>rgba(9, 14, 26, ${TRAIL_ALPHA})</code> và <code>ctx.fillRect(0, 0, width, height);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: light trails by translucent sky veil */
+const TRAIL_ALPHA = 0.16;
+
+function fadeSky() {
+  ctx.fillStyle = `rgba(9, 14, 26, ${TRAIL_ALPHA})`;
+  ctx.fillRect(0, 0, width, height);
+}</code></pre><p>Hàm <code>drawHorizon</code> luôn vẽ sau cùng nên đường chân trời vẫn sắc nét trong khi bầu trời lưu vệt sáng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>TRAIL_ALPHA</code> lên <code>0.85</code>. Lớp phủ dày xoá khung cũ ngay lập tức nên đuôi pháo co ngắn thành chấm cụt. Xem xong thì trả về <code>0.16</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: lớp phủ quá mỏng để lại vệt bóng ma.</strong> Mỗi kênh màu chỉ lưu số nguyên từ 0 tới 255, nên đặt <code>TRAIL_ALPHA</code> thấp cỡ 0,02 làm phép làm tròn kẹt ở màu xám mờ không tan hết. Hãy giữ lớp phủ trên nền tối trong khoảng 0,08 tới 0,25.</p></div>
+
+<h3>Bước 4: pha màu cộng sáng cho lõi pháo rực lên</h3>
+<p>Chế độ vẽ mặc định để nét sau che nét trước nên tâm bông pháo trông phẳng. Ánh sáng thật giống hai chiếc đèn pin rọi trùng lên tường tối, chỗ chồng nhau bừng trắng lên; đó là pha màu cộng sáng (additive blending). Hai tia vàng RGB (250, 185, 76) cộng thành (255, 255, 152), và ba tia chạm (255, 255, 228).</p>
+<p><img src="/tai-lieu/ttg/ttg-7-4-phao-hoa/buoc-4.webp" width="960" height="660" loading="lazy" alt="Các bông pháo có lõi trắng ấm rực rỡ và các vệt cắt nhau sáng bừng nhờ cộng sáng"></p>
+<p><strong>Bạn thử trước</strong> chừng 4 phút. Trong hàm <code>drawWithBlend</code>, bật chế độ cộng sáng trên <code>ctx.globalCompositeOperation</code> trước khi gọi <code>paintLights()</code>, rồi trả nó về chế độ vẽ đè bình thường ngay sau đó.</p>
+<pre><code>/* Step 4: additive blending for glowing cores */
+function drawWithBlend(paintLights) {
+  ctx.globalCompositeOperation = ___;
+  paintLights();
+  ctx.globalCompositeOperation = ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> lõi hai bông pháo mới nổ bừng trắng vàng chói mắt và chỗ hai vệt cắt nhau sáng rõ hơn tia đơn lẻ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu bạn bật cộng sáng rồi quên tắt, điều gì xảy ra khi khung sau gọi <code>fadeSky()</code> để phủ màu trời tối?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng tên chuỗi chuẩn của Canvas: một từ ngắn nghĩa là cộng cho sáng hơn, rồi tên mặc định hai từ nối gạch ngang cho kiểu vẽ đè.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dòng đầu là <code>ctx.globalCompositeOperation = 'lighter';</code> và dòng sau là <code>ctx.globalCompositeOperation = 'source-over';</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: additive blending for glowing cores */
+function drawWithBlend(paintLights) {
+  ctx.globalCompositeOperation = 'lighter';
+  paintLights();
+  ctx.globalCompositeOperation = 'source-over';
+}</code></pre><p>Cộng thẳng kênh màu cho cảm giác chói sáng mà không tốn chi phí làm mờ nặng như <code>shadowBlur</code>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng trả về <code>'source-over'</code> rồi tải lại trang. Lớp phủ trời bị cộng sáng dồn lên nên cả trời chuyển xanh lơ chói, bờ sông trắng toát, ngay khi trang mở. Xem xong thì thêm lại dòng đó.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên trả <code>globalCompositeOperation</code> về mặc định.</strong> Mọi lệnh vẽ đứng sau sẽ bị cộng sáng theo, làm nền đêm bạc phếch rất nhanh. Luôn cặp đôi lệnh đổi chế độ với lệnh trả về.</p></div>
+
+<h3>Bước 5: đặt trần số hạt để giữ khung hình mượt</h3>
+<p>Ở 60 Hz, trình duyệt chỉ có 16,7 ms mỗi khung như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>, nên mảng <code>sparks</code> phình to sẽ làm máy yếu giật. Hãy nghĩ tới một ban công có sức chứa cố định: khi khách mới tới mà đã đủ chỗ, người tới sớm nhất bước ra để sàn không quá tải.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-4-phao-hoa/buoc-5.webp" width="960" height="660" loading="lazy" alt="Cảnh pháo hoa gọn sáng với cụm tia cũ bên trái nhường chỗ cho các bông mới nhờ trần số hạt"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Đặt trần số hạt ở <code>MAX_SPARKS</code>. Trong <code>trimSparks</code>, tính số hạt vượt trần ở biến <code>excess</code>, và khi số này dương thì dùng <code>sparks.splice</code> cắt đúng ngần ấy hạt cũ nhất ở đầu mảng.</p>
+<pre><code>/* Step 5: cap total sparks to protect the frame rate */
+const MAX_SPARKS = ___;
+
+function trimSparks() {
+  const excess = sparks.length - ___;
+  if (excess > 0) {
+    sparks.splice(___, ___);
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cụm tia cũ mờ nhất bên trái biến mất gọn để nhường chỗ cho ba bông mới, và bấm nhanh mười lần liền pháo vẫn mượt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì tia mới luôn thêm vào cuối mảng bằng <code>push</code>, những tia già nhất đang nằm ở đầu mảng hay cuối mảng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn trần đủ giữ vài bông sáng cùng lúc. Phần thừa là chênh lệch giữa cái đang có và cái được phép; hạt già nhất nằm ở đâu?</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>const MAX_SPARKS = 260;</code>, <code>const excess = sparks.length - MAX_SPARKS;</code> và <code>sparks.splice(0, excess);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: cap total sparks to protect the frame rate */
+const MAX_SPARKS = 260;
+
+function trimSparks() {
+  const excess = sparks.length - MAX_SPARKS;
+  if (excess > 0) {
+    sparks.splice(0, excess);
+  }
+}</code></pre><p>Cắt ở đầu mảng luôn bỏ hạt mờ nhất trước nên mắt hầu như không thấy khựng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>0</code> trong <code>splice</code> thành <code>MAX_SPARKS</code> rồi bấm nhanh nhiều lần. Chương trình lại vứt hạt mới nhất, nên các cú bấm lúc trời đông nổ thành khoảng không. Xem xong thì trả lại <code>0</code>.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-7-4-phao-hoa.html?lang=vi">Mở phòng thử tương tác 7.4</a></span>
+    <span class="lc-sub">Kéo sáu thông số, xem lệch mẫu, tìm 7 lỗi và tự chấm tệp của bạn</span>
+  </span>
+</div>
+<p>Đáp án ba câu đoán đầu bài: quả pháo leo chừng một giây rồi bung 84 tia, đuôi tan gần hết sau 20 khung hình, và trần 260 hạt giữ mười cú bấm mượt.</p>
+<table>
+  <thead>
+    <tr><th>Thành phần</th><th>Số đo mẫu</th><th>Vì sao chọn số này</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>GRAVITY</code></td><td><code>320</code> px/s²</td><td>Kéo vận tốc đầu âm 520 chậm lại kịp nở sau một giây.</td></tr>
+    <tr><td><code>SPARKS_PER_BURST</code></td><td><code>84</code> tia</td><td>Đủ dày thành vòng tròn; theo mắt mình dưới 50 hơi thưa.</td></tr>
+    <tr><td><code>DRAG</code></td><td><code>0,982</code></td><td>Hãm đà văng thành dáng bông mềm thay vì bay thẳng.</td></tr>
+    <tr><td><code>TRAIL_ALPHA</code></td><td><code>0,16</code></td><td>Giữ 84% ánh sáng mỗi khung, vệt mượt không bóng ma.</td></tr>
+    <tr><td>Pha màu</td><td><code>lighter</code></td><td>Cộng kênh màu ở lõi nổ mà không cần <code>shadowBlur</code>.</td></tr>
+    <tr><td><code>MAX_SPARKS</code></td><td><code>260</code> hạt</td><td>Giữ chừng ba bông sáng cùng lúc và chặn số hạt phải vẽ.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Quả pháo bay lên (từ y = 486, vy = -520): khung 1: vy = -514,7, y = 477,4; khung 2: vy = -509,3, y = 468,9; khung 3: vy = -504,0, y = 460,5.
+Một tia sau khi nổ (từ x = 460, y = 150, vx = 140, vy = -90, tàn 0,72/giây): khung 1: x = 462,3, y = 148,6, độ sáng = 98,8%; khung 2: x = 464,5, y = 147,3, độ sáng = 97,6%; khung 3: x = 466,8, y = 146,0, độ sáng = 96,4%.
+Độ sáng vệt với lớp phủ 0,16: sau 1 khung còn 84,0%, sau 3 khung còn 59,3%, sau 10 khung còn 17,5%, sau 20 khung còn 3,1%.
+Cộng sáng hai tia vàng trùng nhau ra RGB (255, 255, 152), ba tia trùng nhau ra RGB (255, 255, 228).
+Bắn 10 quả liên tiếp: không trần lên tới 840 hạt, đặt trần 260 hạt giảm 69,0% lượng tính mỗi khung.
+Đo thật bằng performance.now() qua một nghìn khung ở trần 260 hạt: phần tính nằm gọn dưới ngân sách 16,7 ms mỗi khung (con số cụ thể phụ thuộc máy).</div>
+<p>Phòng thử ở trên cũng đo thời gian vẽ thật bằng <code>performance.now()</code> trên máy bạn; số đo thực tế luôn phụ thuộc phần cứng.</p>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-7-4-phao-hoa/xau.html" target="_blank" rel="noopener">bản xấu</a> trong 5 phút và tìm bảy lỗi thật trước khi xem đáp án dưới đây.</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary>
+<ol>
+  <li>Cụm trái mất vệt sáng vì dùng <code>clearRect</code> xoá sạch Canvas mỗi khung.</li>
+  <li>Cụm giữa phẳng xỉn vì vẽ bằng <code>source-over</code> thay cho cộng sáng <code>lighter</code>.</li>
+  <li>Cụm phải toả thẳng cứng vì thiếu trọng lực kéo tia cong xuống.</li>
+  <li>Số hạt vượt một nghìn không có trần <code>MAX_SPARKS</code> nên dễ giật máy yếu.</li>
+  <li>Nền trời mờ nhoè vì không nhân kích thước bộ đệm với <code>devicePixelRatio</code>.</li>
+  <li>Nút Bắn lại cao 26 px và chữ xám mờ, trượt cả vùng bấm 44 px lẫn chuẩn AA.</li>
+  <li>Nhãn Tự bắn liên tục thiếu nút Tạm dừng, bỏ qua giảm chuyển động và tab ẩn.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục 3 của <a href="/tai-lieu/ttg/ttg-7-4-phao-hoa.html?lang=vi">phòng thử tương tác</a> để chấm mã và chồng hình lên mẫu, rồi mới đối chiếu <a href="/tai-lieu/ttg/ttg-7-4-phao-hoa/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, tự tay làm không dùng AI)</strong></p>
+  <p>Hãy đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt đủ 7 tiêu chí của máy chấm. Giữ nguyên <code>&lt;canvas id="sky"&gt;</code> và <code>#replay</code>; giữ <code>TRAIL_ALPHA</code> trong 0,06–0,35, <code>MAX_SPARKS</code> trong 120–500 và <code>SPARKS_PER_BURST</code> trong 40–130. Bạn tự do chỉnh <code>PALETTE</code>, <code>GRAVITY</code> (160–560) và <code>DRAG</code> (0,95–0,992). Ví dụ pháo liễu vàng ấm: <code>PALETTE = [42, 34, 48]</code>, <code>TRAIL_ALPHA = 0.09</code>, <code>GRAVITY = 420</code> và <code>MAX_SPARKS = 340</code>.</p>
+  <p><strong>Đạt khi:</strong> tệp qua đủ 7 tiêu chí trong phòng thử, bấm nhanh 24 lần vẫn mượt và dừng đúng khi ẩn tab hay giảm chuyển động.</p>
+</div>
+<p>Xong việc, ghi <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Chọn gì?</li>
+  <li>Vì sao chọn?</li>
+  <li>Bỏ phương án nào?</li>
+</ol>
+<p>Ví dụ một bản ghi thật:</p>
+<ol>
+  <li>Mình thu bảng màu về ba sắc vàng đồng, hạ lớp phủ xuống 0,09 và tăng trọng lực lên 420.</li>
+  <li>Theo mắt mình, một tông vàng dịu hơn kiểu nhiều màu và đuôi dài khoe rõ đường cong rơi.</li>
+  <li>Mình thử lớp phủ 0,03 nhưng bỏ vì nền trời bị ám vệt xám mờ.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Làm sao bạn vẽ vệt sáng pháo hoa mượt trên Canvas mà không nặng máy?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Lưu mảng toạ độ hay bật <code>shadowBlur</code> làm chi phí vẽ tăng nhanh. Mình phủ nền độ đục 0,16 mỗi khung thay cho <code>clearRect</code>, bật <code>lighter</code> cho lõi sáng rồi trả về <code>source-over</code>, và chặn trần 260 hạt cắt hạt cũ nhất. Đánh đổi là phải vẽ lại chân trời sau cùng. Mình mới đo phần cập nhật vị trí của 260 hạt bằng Node, chưa đo phần vẽ trên trình duyệt."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I paint a 0.16 alpha backdrop instead of trail arrays, use lighter blending then reset to source-over, and cap sparks at 260. So far I only timed updating 260 particles in Node, not browser drawing."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">globalCompositeOperation</span><span class="v">chế độ trộn màu giữa hình mới vẽ và nền Canvas cũ.</span></div>
+  <div class="kv"><span class="k">lighter</span><span class="v">cộng sáng từng kênh RGB chồng nhau tới trần 255.</span></div>
+  <div class="kv"><span class="k">source-over</span><span class="v">vẽ đè mặc định: hình mới che lên lớp cũ.</span></div>
+  <div class="kv"><span class="k">drag</span><span class="v">lực cản nhân vận tốc với số dưới 1 mỗi khung.</span></div>
+  <div class="kv"><span class="k">particle cap</span><span class="v">trần số hạt chặn lượng hạt phải tính và vẽ mỗi khung.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Quả pháo bay lên rồi chậm dần vì trọng lực, sau đó bung vòng tia dùng <code>cos</code>, <code>sin</code>, lực cản và giảm độ sáng.</li>
+  <li>Phủ nền mờ bằng <code>fillRect</code> thay cho <code>clearRect</code> tạo vệt sáng không tốn bộ nhớ.</li>
+  <li>Bật <code>lighter</code> cho lõi bừng trắng, nhưng luôn trả lại <code>source-over</code> trước khi phủ nền.</li>
+  <li>Đặt trần <code>MAX_SPARKS</code> cắt hạt cũ nhất giữ tốc độ mượt khi bấm liên tục (xem thêm Bài 7.6).</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: globalCompositeOperation</span><span class="lc-sub">Tài liệu chính thức trên developer.mozilla.org</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Optimizing canvas</span><span class="lc-sub">Hướng dẫn tối ưu Canvas 2D trên developer.mozilla.org</span></span>
+</a>

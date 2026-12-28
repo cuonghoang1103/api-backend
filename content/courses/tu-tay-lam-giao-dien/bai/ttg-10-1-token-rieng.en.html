@@ -1,0 +1,906 @@
+<span class="eyebrow">Chapter 10 · Lesson 10.1</span>
+<h2>Your own tokens</h2>
+<p class="lead">By the end of this lesson, you will have a standalone reading workspace called So Moc that you typed by hand. Every colour, font, gap, corner, shadow, and motion speed reads from one token block, so a single click flips the whole page into a print magazine with zero component edits.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/mau.html" target="_blank" rel="noopener">So Moc model page</a> and spend two minutes looking closely. Hover across the cards and toggle between Studio and Editorial in the top right.</p>
+<ol>
+  <li>Roughly what contrast ratio does the muted lead paragraph reach against the light Studio page (3:1, 6:1, or 10:1)?</li>
+  <li>Between the light Studio primary button and light Editorial primary button, which has higher contrast, and do both pass AAA?</li>
+  <li>In Studio dark mode, does muted text reach higher or lower contrast than in light mode, and by roughly how much?</li>
+</ol>
+<p>Write down your three guesses now so we can compare them against measured numbers at the end.</p>
+
+<h3>Taking the model apart into five token layers</h3>
+<p>The page feels cohesive because every element obeys five shared layers stacked below.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Role colours</span><span class="lz-t">named by job</span><span class="lz-d">Page, card surface, primary ink, muted ink, borders, and accent all carry role names.</span></div>
+  <div class="lz-layer"><span class="lz-k">Type and spacing</span><span class="lz-t">one shared ladder</span><span class="lz-d">Font families, four text steps, and six spacing notches keep one steady reading rhythm.</span></div>
+  <div class="lz-layer"><span class="lz-k">Corners and shadows</span><span class="lz-t">matched geometry</span><span class="lz-d">Concentric card and cover curves plus two gentle shadow layers share one light source.</span></div>
+  <div class="lz-layer"><span class="lz-k">Motion rhythm</span><span class="lz-t">crisp and respectful</span><span class="lz-d">Fast feedback for clicks, smooth lift for cards, focus rings, and instant reduced motion.</span></div>
+  <div class="lz-layer"><span class="lz-k">Style switch</span><span class="lz-t">one block for all</span><span class="lz-d">Overriding root variables turns the entire page into a new personality at once.</span></div>
+</div>
+<p>Save the <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/bat-dau.html" target="_blank" rel="noopener">starter file bat-dau.html</a> locally, then download <a href="/tai-lieu/ttg/phong.zip" target="_blank" rel="noopener">the font pack phong.zip</a>, unzip it, and place the <code>phong</code> folder beside your lesson folder. The starter includes the HTML, three inline SVGs, and the layout skeleton (refresh Grid or CSS variables in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>), leaving tokens blank below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: name colours by role, not by hue</h3>
+<p>Naming a variable <code>--green</code> breaks the moment you rebrand. Treat colour variables like light switches labelled by room ("kitchen", "desk") instead of "warm bulb", so swapping a bulb never makes the label wrong. After this step, the raw page gains warm paper, crisp cards, and one shared accent.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-1.webp" width="1120" height="680" loading="lazy" alt="So Moc page after Step 1 showing warm stone paper, white cards, and pine green accent"></p>
+<p><strong>Try it first</strong> for about 7 minutes, following the role-naming habit from <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">Tailwind CSS 5.3</a>. On <code>body</code>, wire page canvas to <code>background</code> and primary ink to <code>color</code>. On the logo and primary button, pair accent in <code>background</code> with its matching ink in <code>color</code>. On <code>.card</code>, wire surface to <code>background</code> and divider to <code>border</code>.</p>
+<pre><code>/* Step 1: Role-based colour tokens */
+:root {
+  color-scheme: light;
+  --bg-page: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ece9e0;
+  --ink-primary: #1c221f;
+  --ink-muted: #555f5a;
+  --border-subtle: #dedad0;
+  --accent: #1b5e4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ea;
+  --danger: #9e351c;
+  --danger-soft: #fbe9e3;
+}
+
+body {
+  background: var(___);
+  color: var(___);
+}
+
+.brand,
+.nav-links a,
+.skin-btn,
+.btn-ghost {
+  color: var(--ink-primary);
+}
+
+.brand-mark,
+.btn-primary {
+  background: var(___);
+  color: var(___);
+}
+
+.lead-copy,
+.card-desc,
+.card-meta,
+.foot-bar {
+  color: var(--ink-muted);
+}
+
+.card {
+  background: var(___);
+  border: 1px solid var(___);
+}
+
+.card-cover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-warn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.card-link {
+  color: var(--accent);
+}
+
+.foot-bar {
+  border-top: 1px solid var(--border-subtle);
+}</code></pre>
+<p><strong>You got it when:</strong> the page shifts to warm paper, cards stand out cleanly with thin borders, and the logo plus primary button share one pine green accent.</p>
+<details><summary>Hint 1: a question back</summary><p>Do the page canvas and a card share one layer? Should button text read general ink or the ink paired with the accent?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Read the variables in <code>:root</code> and match each blank to its job: page canvas, main ink, accent pair, card surface, and border.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>--bg-page</code>, <code>--ink-primary</code> on <code>body</code>; <code>--accent</code>, <code>--accent-ink</code> on primary button; <code>--bg-surface</code>, <code>--border-subtle</code> on <code>.card</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Role-based colour tokens */
+:root {
+  color-scheme: light;
+  --bg-page: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ece9e0;
+  --ink-primary: #1c221f;
+  --ink-muted: #555f5a;
+  --border-subtle: #dedad0;
+  --accent: #1b5e4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ea;
+  --danger: #9e351c;
+  --danger-soft: #fbe9e3;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--ink-primary);
+}
+
+.brand,
+.nav-links a,
+.skin-btn,
+.btn-ghost {
+  color: var(--ink-primary);
+}
+
+.brand-mark,
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lead-copy,
+.card-desc,
+.card-meta,
+.foot-bar {
+  color: var(--ink-muted);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-cover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-warn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.card-link {
+  color: var(--accent);
+}
+
+.foot-bar {
+  border-top: 1px solid var(--border-subtle);
+}</code></pre><p>Every surface and inline SVG reads role tokens, so one edit at the root keeps the whole page in sync.</p></details>
+<div class="pitfall co-tieu-de"><p><strong>Trap: naming variables by hue such as <code>--green</code> or <code>--white</code>.</strong> In dark mode, <code>--white</code> ends up holding dark charcoal and confuses anyone reading it. Always name by screen role.</p></div>
+<p><strong>Now break it on purpose:</strong> change <code>--accent</code> to <code>#2452a6</code> and reload. Logo, button, tags, links, and SVG all turn blue together without touching any component rule. Restore <code>#1b5e4b</code>.</p>
+
+<h3>Step 2: typography and spacing on one shared scale</h3>
+<p>Blocks still sit cramped edge to edge. Picture a spacing scale like a bookcase with peg holes drilled every 4 pixels: shelves click into clean notches instead of odd guesswork. After this step, type hierarchy becomes clear and cards breathe evenly.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-2.webp" width="1120" height="880" loading="lazy" alt="So Moc page after Step 2 with clear Be Vietnam Pro hierarchy and open lanes between cards"></p>
+<p><strong>Try it first</strong> for about 7 minutes using the 4-pixel rhythm from Lesson 1.2. Fill in <code>--space-2</code>, <code>--space-4</code>, and <code>--space-5</code> in <code>:root</code>. On <code>.notes</code>, set <code>gap</code> wider than inner card padding; on <code>.card-body</code>, pick the top notch in <code>padding</code> to separate copy from the cover.</p>
+<pre><code>/* Step 2: Typography and spacing scale */
+:root {
+  --font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 19px;
+  --text-xl: clamp(26px, 3.2vw, 34px);
+  /* 4px base rhythm */
+  --space-1: 4px;
+  --space-2: ___;
+  --space-3: 12px;
+  --space-4: ___;
+  --space-5: ___;
+  --space-6: 32px;
+}
+
+body {
+  font: 400 var(--text-base) / 1.6 var(--font-body);
+}
+
+.page {
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.topbar {
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.brand {
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.nav-links {
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.lead-copy {
+  margin-bottom: var(--space-5);
+}
+
+.actions {
+  gap: var(--space-3);
+}
+
+.btn {
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.notes {
+  /* Outer gap wider than inner card padding */
+  gap: var(___);
+  margin-bottom: var(--space-6);
+}
+
+.card {
+  padding: var(--space-2);
+}
+
+.card-body {
+  padding: var(___) var(--space-2) var(--space-2);
+  gap: var(--space-3);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.card-desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.tag {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.card-meta,
+.card-link,
+.foot-bar {
+  font-size: var(--text-sm);
+}
+
+.foot-bar {
+  padding-top: var(--space-4);
+  gap: var(--space-2) var(--space-4);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>clamp(26px, 3.2vw, 34px)</code> scales the hero heading with viewport width (<code>vw</code>) while locking it inside safe bounds.</p></div>
+<p><strong>You got it when:</strong> the three cards separate with clear lanes, text pulls away from borders, and headings step down cleanly.</p>
+<details><summary>Hint 1: a question back</summary><p>If step one is 4 and step three is 12, which multiples of 4 are missing? Should outer spacing be wider or narrower than inner padding?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Every notch climbs by multiples of 4; pick the larger notch for the outer grid gap and a medium notch for card body top padding.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>--space-2: 8px;</code>, <code>--space-4: 16px;</code>, <code>--space-5: 24px;</code>; grid uses <code>gap: var(--space-5);</code> and card body uses <code>padding: var(--space-4) var(--space-2) var(--space-2);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Typography and spacing scale */
+:root {
+  --font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 19px;
+  --text-xl: clamp(26px, 3.2vw, 34px);
+  /* 4px base rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+body {
+  font: 400 var(--text-base) / 1.6 var(--font-body);
+}
+
+.page {
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.topbar {
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.brand {
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.nav-links {
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.lead-copy {
+  margin-bottom: var(--space-5);
+}
+
+.actions {
+  gap: var(--space-3);
+}
+
+.btn {
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.notes {
+  /* Outer gap wider than inner card padding */
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.card {
+  padding: var(--space-2);
+}
+
+.card-body {
+  padding: var(--space-4) var(--space-2) var(--space-2);
+  gap: var(--space-3);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.card-desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.tag {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.card-meta,
+.card-link,
+.foot-bar {
+  font-size: var(--text-sm);
+}
+
+.foot-bar {
+  padding-top: var(--space-4);
+  gap: var(--space-2) var(--space-4);
+}</code></pre><p>Horizontal card padding totals 16 pixels, staying narrower than the 24-pixel grid gap so cards read cleanly apart.</p></details>
+
+<h3>Step 3: concentric corners and layered shadows</h3>
+<p>Every box is still square and flat. Picture framing a photo inside a white paper mat: both curves must share one centre so the margin stays even around every bend, while overhead light casts a crisp crease plus a soft spread (Lesson 3.1). After this step, corners flow smoothly and cards lift gently.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-3.webp" width="1120" height="880" loading="lazy" alt="So Moc page after Step 3 with concentric rounded corners and subtle layered shadows"></p>
+<p><strong>Try it first</strong> for about 5 minutes. In <code>:root</code>, compute <code>--radius-md</code> as outer radius minus card padding, and give <code>--radius-pill</code> a large value for capsules. On <code>.card</code>, wire outer corner to <code>border-radius</code> and resting shadow to <code>box-shadow</code>; on <code>.card-cover</code>, wire inner corner to <code>border-radius</code>.</p>
+<pre><code>/* Step 3: Concentric corners and layered shadows */
+:root {
+  --radius-sm: 6px;
+  /* Concentric inner corner */
+  --radius-md: ___;
+  --radius-lg: 16px;
+  --radius-pill: ___;
+  /* Contact shadow plus soft ambient diffuse shadow */
+  --shadow-sm: 0 1px 2px rgba(28, 34, 31, 0.06), 0 4px 12px rgba(28, 34, 31, 0.05);
+  --shadow-md: 0 2px 6px rgba(28, 34, 31, 0.08), 0 12px 24px rgba(28, 34, 31, 0.09);
+}
+
+.brand-mark {
+  border-radius: var(--radius-sm);
+}
+
+.card {
+  border-radius: var(___);
+  box-shadow: var(___);
+}
+
+.card-cover {
+  border-radius: var(___);
+}
+
+.btn {
+  border-radius: var(--radius-md);
+}
+
+.tag {
+  border-radius: var(--radius-pill);
+}</code></pre>
+<p><strong>You got it when:</strong> card shells round smoothly, the white strip around every cover bend stays even, tags turn into pills, and cards float lightly.</p>
+<details><summary>Hint 1: a question back</summary><p>If the outer card rounds by 16 pixels around 8 pixels of padding, what inner radius shares the exact same centre?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Parallel bends must share one centre, so think about the padding sitting between shell and cover; capsule pills need a radius far larger than the tag's own height, then wire corners and resting shadow.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>--radius-md: 8px;</code>, <code>--radius-pill: 999px;</code>; <code>.card</code> uses <code>var(--radius-lg)</code> and <code>var(--shadow-sm)</code>; <code>.card-cover</code> uses <code>var(--radius-md)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Concentric corners and layered shadows */
+:root {
+  --radius-sm: 6px;
+  /* Concentric inner radius: outer 16px minus card padding 8px */
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  /* Contact shadow plus soft ambient diffuse shadow */
+  --shadow-sm: 0 1px 2px rgba(28, 34, 31, 0.06), 0 4px 12px rgba(28, 34, 31, 0.05);
+  --shadow-md: 0 2px 6px rgba(28, 34, 31, 0.08), 0 12px 24px rgba(28, 34, 31, 0.09);
+}
+
+.brand-mark {
+  border-radius: var(--radius-sm);
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-cover {
+  border-radius: var(--radius-md);
+}
+
+.btn {
+  border-radius: var(--radius-md);
+}
+
+.tag {
+  border-radius: var(--radius-pill);
+}</code></pre><p>16 minus 8 leaves 8 pixels, keeping both curves concentric and the white margin completely even.</p></details>
+<p><strong>Now break it on purpose:</strong> set <code>--radius-md</code> to <code>16px</code>. Watch the white strip bulge wider along the diagonal bend, making the cover look detached. Return it to <code>8px</code>.</p>
+
+<h3>Step 4: motion rhythm and interactive states</h3>
+<p>Hovering cards or pressing Tab gives zero response yet. Think of motion tokens like hinges and switches in one house: switches click right away while doors glide at one calm pace. After this step, cards lift smoothly on hover and keyboard focus stands out.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-4.webp" width="1120" height="880" loading="lazy" alt="So Moc page after Step 4 showing the first card lifted on hover with deeper shadow and green border"></p>
+<p><strong>Try it first</strong> for about 5 minutes (refresh <code>transition</code> in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>; easing in Lesson 4.2). In <code>:root</code>, pick a brisk duration for <code>--dur-fast</code> and a calm duration for <code>--dur-base</code>. In <code>.card:hover</code>, fill in a slight upward lift in <code>translateY</code> and the deeper shadow in <code>box-shadow</code>.</p>
+<pre><code>/* Step 4: Motion rhythm and interactive states */
+:root {
+  --dur-fast: ___;
+  --dur-base: ___;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}
+
+.card {
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(___);
+  box-shadow: var(___);
+  border-color: var(--accent);
+}
+
+.btn,
+.skin-btn,
+.nav-links a,
+.card-link {
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.92);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.nav-links a:hover,
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre>
+<p><strong>You got it when:</strong> hovering a card lifts it with a deeper shadow and green border, pressing a button nudges it down, and Tab highlights every control.</p>
+<details><summary>Hint 1: a question back</summary><p>To lift a card upward, is <code>translateY</code> negative or positive? Should button feedback finish faster or slower than card hover?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a brisk duration under a fifth of a second for clicks, slightly longer for card lifts, a tiny upward nudge of a couple of pixels, and the deeper shadow from Step 3.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--dur-fast: 120ms;</code>, <code>--dur-base: 220ms;</code>; in <code>.card:hover</code> use <code>translateY(-2px)</code> and <code>var(--shadow-md)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Motion rhythm and interactive states */
+:root {
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}
+
+.card {
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.btn,
+.skin-btn,
+.nav-links a,
+.card-link {
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.92);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.nav-links a:hover,
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre><p>Zeroing those two duration tokens inside <code>prefers-reduced-motion</code> disables transitions across the whole page at once.</p></details>
+
+<h3>Step 5: switch the entire style from one token block</h3>
+<p>Changing the whole look now works like swapping stage lighting gels without moving a single chair: override the root variables once and toggle that attribute with a tiny script. After this step, the segmented switcher sits cleanly up top and one click flips the page into Editorial print.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-5.webp" width="1120" height="880" loading="lazy" alt="Completed So Moc page after Step 5 with styled segmented style switcher in the top bar"></p>
+<p><strong>Try it first</strong> for about 7 minutes: append the CSS at the end of <code>&lt;style&gt;</code> and place the JavaScript in <code>&lt;script&gt;</code> before <code>&lt;/body&gt;</code>. On the Editorial <code>:root</code> selector, fill in the <code>data-*</code> attribute name plus crisp print corners for <code>--radius-md</code> and <code>--radius-lg</code>. In JavaScript, fill in the matching <code>dataset</code> key and the comparison in <code>aria-pressed</code>.</p>
+<pre><code>/* Step 5: Switch the entire style from one token block */
+.skin-switch {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1);
+  gap: var(--space-1);
+}
+
+.skin-btn {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.skin-btn[aria-pressed="true"] {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+:root[___="editorial"] {
+  --font-display: 'Newsreader', ui-serif, Georgia, serif;
+  --bg-page: #f8f4eb;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #efe8da;
+  --ink-primary: #221b17;
+  --ink-muted: #63564c;
+  --border-subtle: #d8cdbc;
+  --accent: #98361c;
+  --accent-ink: #fffdf9;
+  --accent-soft: #f6e6df;
+  --danger: #8f2424;
+  --danger-soft: #f9e3e3;
+  --radius-sm: 2px;
+  --radius-md: ___;
+  --radius-lg: ___;
+  --radius-pill: 2px;
+  --shadow-sm: 0 1px 0 rgba(34, 27, 23, 0.08);
+  --shadow-md: 0 4px 0 rgba(34, 27, 23, 0.14);
+  --dur-fast: 80ms;
+  --dur-base: 140ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-page: #141816;
+    --bg-surface: #1d2320;
+    --bg-subtle: #262e2a;
+    --ink-primary: #ecefe9;
+    --ink-muted: #a3aea8;
+    --border-subtle: #313b36;
+    --accent: #6ec9a8;
+    --accent-ink: #11221c;
+    --accent-soft: #1b352c;
+    --danger: #f09a84;
+    --danger-soft: #3c221b;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  :root[data-skin="editorial"] {
+    --bg-page: #191512;
+    --bg-surface: #231d19;
+    --bg-subtle: #2e2620;
+    --ink-primary: #f3ece2;
+    --ink-muted: #b5a799;
+    --border-subtle: #3f352d;
+    --accent: #e88c6c;
+    --accent-ink: #21130e;
+    --accent-soft: #3b241c;
+    --danger: #f29292;
+    --danger-soft: #3d2020;
+    --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 4px 0 rgba(0, 0, 0, 0.6);
+  }
+}</code></pre>
+<pre><code>const buttons = document.querySelectorAll('[data-set-skin]');
+
+function setSkin(skin) {
+  if (skin === 'studio') {
+    delete document.documentElement.dataset.skin;
+  } else {
+    document.documentElement.dataset.___ = skin;
+  }
+  buttons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(___));
+  });
+}
+
+buttons.forEach((btn) => {
+  btn.addEventListener('click', () => setSkin(btn.dataset.setSkin));
+});</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.4:</strong> the <code>@media (prefers-color-scheme: dark)</code> block overrides the exact same colour and shadow tokens in dark mode.</p></div>
+<p><strong>You got it when:</strong> the switcher highlights the active pill, and clicking Editorial turns headings to Newsreader serif, tightens corners, and switches buttons to terracotta.</p>
+<details><summary>Hint 1: a question back</summary><p>Which key on <code>dataset</code> does the <code>if</code> branch delete? How is the matching HTML attribute written?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The root data attribute must pair cleanly with the key set on JavaScript's <code>dataset</code>; print editorial favours very tight corners, and <code>aria-pressed</code> compares each button against the selected skin.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Write <code>:root[data-skin="editorial"]</code>, <code>--radius-md: 2px;</code>, <code>--radius-lg: 4px;</code>; in JavaScript use <code>dataset.skin</code> and <code>btn.dataset.setSkin === skin</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: Switch the entire style from one token block */
+.skin-switch {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1);
+  gap: var(--space-1);
+}
+
+.skin-btn {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.skin-btn[aria-pressed="true"] {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+:root[data-skin="editorial"] {
+  --font-display: 'Newsreader', ui-serif, Georgia, serif;
+  --bg-page: #f8f4eb;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #efe8da;
+  --ink-primary: #221b17;
+  --ink-muted: #63564c;
+  --border-subtle: #d8cdbc;
+  --accent: #98361c;
+  --accent-ink: #fffdf9;
+  --accent-soft: #f6e6df;
+  --danger: #8f2424;
+  --danger-soft: #f9e3e3;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 2px;
+  --shadow-sm: 0 1px 0 rgba(34, 27, 23, 0.08);
+  --shadow-md: 0 4px 0 rgba(34, 27, 23, 0.14);
+  --dur-fast: 80ms;
+  --dur-base: 140ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-page: #141816;
+    --bg-surface: #1d2320;
+    --bg-subtle: #262e2a;
+    --ink-primary: #ecefe9;
+    --ink-muted: #a3aea8;
+    --border-subtle: #313b36;
+    --accent: #6ec9a8;
+    --accent-ink: #11221c;
+    --accent-soft: #1b352c;
+    --danger: #f09a84;
+    --danger-soft: #3c221b;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  :root[data-skin="editorial"] {
+    --bg-page: #191512;
+    --bg-surface: #231d19;
+    --bg-subtle: #2e2620;
+    --ink-primary: #f3ece2;
+    --ink-muted: #b5a799;
+    --border-subtle: #3f352d;
+    --accent: #e88c6c;
+    --accent-ink: #21130e;
+    --accent-soft: #3b241c;
+    --danger: #f29292;
+    --danger-soft: #3d2020;
+    --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 4px 0 rgba(0, 0, 0, 0.6);
+  }
+}</code></pre><pre><code>const buttons = document.querySelectorAll('[data-set-skin]');
+
+function setSkin(skin) {
+  if (skin === 'studio') {
+    delete document.documentElement.dataset.skin;
+  } else {
+    document.documentElement.dataset.skin = skin;
+  }
+  buttons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setSkin === skin));
+  });
+}
+
+buttons.forEach((btn) => {
+  btn.addEventListener('click', () => setSkin(btn.dataset.setSkin));
+});</code></pre><p>In a real product, you lift this block into one shared <code>tokens.css</code> file for the whole app.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove <code>delete document.documentElement.dataset.skin;</code>, click Editorial, then click Studio. The Studio button lights up, yet the page stays stuck in Editorial until you put that line back.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: hardcoding one quick override on a component.</strong> Typing <code>background: #ffffff</code> onto one card looks fine in light mode, then glares white in dark mode. Always test both skins and dark mode after any change.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Lesson 10.1 interactive lab: pull tokens, spot bugs, and self-grade</span>
+    <span class="lc-sub">Drag live token sliders and paste your file to run automatic measurements</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-10-1-token-rieng.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Answers to your three opening guesses:</p>
+<ol>
+  <li>The muted lead paragraph reaches <strong>5.97:1</strong> against the light page, well above AA.</li>
+  <li>The Studio light button hits <strong>7.64:1</strong>, slightly above Editorial light at <strong>7.18:1</strong>; both pass AAA.</li>
+  <li>In Studio dark mode, muted text hits <strong>7.83:1</strong>, which is <strong>1.86</strong> higher than light mode so light copy stays crisp on dark paper.</li>
+</ol>
+<table>
+  <thead><tr><th>Part</th><th>Model value</th><th>Why this number</th></tr></thead>
+  <tbody>
+    <tr><td>Page and accent</td><td><code>#f5f3ee</code> · <code>#1b5e4b</code></td><td>Separates white cards cleanly and keeps primary buttons at 7.64:1.</td></tr>
+    <tr><td>Spacing ladder</td><td>4 to 32 px</td><td>Keeps the 24 px outer gap wider than 16 px card padding.</td></tr>
+    <tr><td>Card and cover</td><td>16 px · 8 px</td><td>16 minus 8 leaves 8 px, keeping the corner band evenly 8.0 px.</td></tr>
+    <tr><td>Shadows and motion</td><td>2 layers · 120 and 220 ms</td><td>Gentle lift, snappy clicks, and smooth hovers.</td></tr>
+    <tr><td>Editorial block</td><td>4 and 2 px · Newsreader</td><td>Flips the entire look from one root override block.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Primary text on card surface (Studio light): 16.18:1, passes AAA
+Muted text on page background (Studio light): 5.97:1, passes AA
+Button text on primary accent (Studio light): 7.64:1, passes AAA
+Warning text on soft warning tint (Studio light): 6.00:1, passes AA
+Muted text on page background (Studio dark): 7.83:1, passes AAA
+Button text on primary accent (Studio dark): 8.34:1, passes AAA
+Muted text on page background (Editorial light): 6.45:1, passes AA
+Button text on primary accent (Editorial light): 7.18:1, passes AAA
+Muted text on page background (Editorial dark): 7.74:1, passes AAA
+Diagonal corner gap with 8 px inner radius: 8.0 px, matching the 8 px straight side
+Diagonal corner gap if inner matches outer (16 px): bulges to 11.3 px
+Diagonal corner gap if inner stays square (0 px): pinches to 4.7 px</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/xau.html" target="_blank" rel="noopener">the ugly version xau.html</a> or Part 2 of the lab, and spend 5 minutes finding all 7 hardcoded bugs before opening the answers.</p>
+<details><summary>Answers for the 7 bugs</summary>
+<ol>
+  <li><strong>Competing button accent:</strong> hardcodes bright blue against pine green, needing <code>var(--accent)</code>.</li>
+  <li><strong>Low-contrast lead copy:</strong> hits only 2.05:1 instead of reading <code>var(--ink-muted)</code>.</li>
+  <li><strong>Cramped card grid:</strong> <code>gap: 6px</code> is narrower than inner card padding, jamming cards together.</li>
+  <li><strong>Equal inner and outer corners:</strong> 16 px around 8 px padding bulges the corner gap to 11.3 px.</li>
+  <li><strong>Text touching border:</strong> card two zeroes horizontal padding so copy rubs the edge.</li>
+  <li><strong>Heavy black shadow:</strong> card three uses a 36% smudge that clashes with its siblings.</li>
+  <li><strong>Broken style switcher:</strong> shrinks to 26 px, strips focus rings, and cards ignore clicks.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay</h3>
+<p>Open Part 3 of the lab, paste your file to run all 8 computed checks and slide the overlay against the model, then compare with <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/loi-giai.html" target="_blank" rel="noopener">the model solution loi-giai.html</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (30 to 45 minutes, no AI): restyle the tokens to your taste</strong></p>
+  <p>From your working file, change at least <strong>three token decisions</strong> to your own taste while still passing 8/8 on the grader. Keep <code>.notes</code>, <code>.card</code>, <code>.card-cover</code>, <code>.card-body</code>, <code>.card-title</code>, <code>.lead-copy</code>, <code>.btn-primary</code>, and both <code>[data-set-skin]</code> buttons.</p>
+  <p>Main grader ranges: all five role variables in <code>:root</code> with no hue-named variables; primary contrast at least 7:1 and muted plus button at least 4.5:1; <code>.notes</code> gap 16 to 40 px and at least total horizontal card padding (minimum 12 px); card radius 4 to 24 px with cover within 2 px of outer minus padding; max shadow alpha 0.22; base motion 120 to 350 ms; Editorial changes at least three traits on click. Try deep indigo accent (<code>#1f4378</code>), 20 px card corners with 12 px cover corners, and 180 ms hover. Then write a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> the three token decisions you changed.</li>
+    <li><strong>Why:</strong> how they improved legibility or feel.</li>
+    <li><strong>What I cut:</strong> one idea you tested and removed.</li>
+  </ol>
+  <p><em>Example:</em> (1) Chose deep indigo accent, 20 px card corners with 12 px cover corners, and 180 ms hover. (2) Indigo kept button contrast over 8:1, and 20 minus 8 kept the inner band even. (3) Cut a stronger shadow because light cards looked muddy.</p>
+  <p><strong>Done when:</strong> you score 8/8 in the grader, switch smoothly between skins, keep zero horizontal overflow at 390 px, and have your three-line journal ready.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why put colours and spacing into role-based CSS variables instead of naming them <code>--green</code>?"</p>
+<p><strong>30-second spoken answer:</strong> "Hardcoding values or naming them <code>--green</code> feels quicker at first, until dark mode or a rebrand forces you to hunt across every file. I put one role-based token block in <code>:root</code> for colour, type, spacing, corners, shadows, and motion. It takes ten extra minutes upfront, yet on my So Moc workspace it let me flip between two skins and dark mode with zero component edits while keeping every text pair above AA contrast."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design token</span><span class="v">a shared variable storing one colour, type, spacing, corner, shadow, or motion decision.</span></div>
+  <div class="kv"><span class="k">semantic token</span><span class="v">a variable named by visual role instead of a raw hue.</span></div>
+  <div class="kv"><span class="k">custom property</span><span class="v">a native CSS variable starting with <code>--</code> and read via <code>var()</code>.</span></div>
+  <div class="kv"><span class="k">concentric radius</span><span class="v">inner radius equal to outer radius minus padding so both curves share one centre.</span></div>
+  <div class="kv"><span class="k">theme override</span><span class="v">redefining root tokens under a selector like <code>data-skin</code> without editing components.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Name tokens by visual role (<code>--bg-surface</code>, <code>--accent</code>) so names stay true across skins and dark mode.</li>
+  <li>Keep colour, type, spacing, corners, shadows, and motion in one shared token file.</li>
+  <li>When components read only tokens, switching an entire product's look takes one override block.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Using CSS custom properties</span><span class="lc-sub">developer.mozilla.org · Official reference on CSS variables and inheritance</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI for Developers: Lesson 6.2 Design tokens</span><span class="lc-sub">Primitive, semantic, and component token tiers</span></span>
+  <span class="lc-cta">Open lesson</span>
+</a>

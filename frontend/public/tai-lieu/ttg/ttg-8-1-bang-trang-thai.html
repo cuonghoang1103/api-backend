@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8.1 — Phòng thử tính cách và bảng trạng thái</title>
+<meta name="tieu-de-en" content="8.1 — Temperament and State Table Lab">
+<meta name="tieu-de-vi" content="8.1 — Phòng thử tính cách và bảng trạng thái">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .lab-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lab-grid > *,
+  [data-xau] > * {
+    min-width: 0;
+  }
+
+  .lab-grid pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .stage-box {
+    display: grid;
+    gap: var(--s3);
+    padding: var(--s4);
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    justify-items: center;
+    min-width: 0;
+  }
+
+  .stage-box[data-state="alert"] {
+    border-color: var(--canh);
+  }
+
+  .kibi-svg {
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+  }
+
+  .k-shadow { fill: rgba(21, 32, 29, 0.14); }
+  .k-shell-lit { fill: #3e7365; }
+  .k-shell-shade { fill: #2a5247; }
+  .k-metal-lit { fill: #667872; }
+  .k-metal-shade { fill: #485752; }
+  .k-visor { fill: #15201d; }
+  .k-visor-hi { fill: #2b423c; }
+  .k-eye { fill: #7ef2cb; }
+  .k-mouth { fill: #58d4ac; }
+  .k-catch { fill: #ffffff; }
+  .k-sig-lit { fill: #eb9834; }
+  .k-sig-shade { fill: #c27419; }
+  .k-panel { fill: #1f332e; }
+
+  @media (prefers-color-scheme: dark) {
+    .k-shadow { fill: rgba(0, 0, 0, 0.45); }
+    .k-shell-lit { fill: #529482; }
+    .k-shell-shade { fill: #346457; }
+    .k-metal-lit { fill: #768a83; }
+    .k-metal-shade { fill: #51625c; }
+  }
+
+  #sim-head {
+    transform-origin: 160px 168px;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #sim-arm-l {
+    transform-origin: 108px 198px;
+    transform: rotate(10deg);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #sim-arm-r {
+    transform-origin: 212px 198px;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #sim-pupils {
+    transition: transform 220ms ease, opacity 160ms ease;
+  }
+
+  #sim-lids {
+    transform-origin: 160px 110px;
+    transform: scaleY(0);
+    transition: transform 90ms ease;
+  }
+
+  #sim-eyes-happy,
+  #sim-mouth-happy,
+  #sim-mouth-busy,
+  #sim-mouth-alert {
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  #sim-mouth-calm {
+    opacity: 1;
+    transition: opacity 160ms ease;
+  }
+
+  [data-state="celebrate"] #sim-pupils,
+  [data-state="celebrate"] #sim-mouth-calm,
+  [data-state="busy"] #sim-mouth-calm,
+  [data-state="alert"] #sim-mouth-calm {
+    opacity: 0;
+  }
+
+  [data-state="celebrate"] #sim-eyes-happy,
+  [data-state="celebrate"] #sim-mouth-happy,
+  [data-state="busy"] #sim-mouth-busy,
+  [data-state="alert"] #sim-mouth-alert {
+    opacity: 1;
+  }
+
+  [data-state="alert"] #sim-bulb,
+  [data-state="alert"] #sim-chest-dot {
+    fill: var(--canh);
+  }
+
+  [data-idle="blink"] #sim-lids { transform: scaleY(1); }
+  [data-idle="glance"] #sim-pupils { transform: translateX(3px); }
+
+  .sim-caption {
+    width: 100%;
+    padding: var(--s3);
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    font-size: var(--c1);
+  }
+
+  .sim-caption strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+  }
+
+  .btn-row button {
+    font-size: var(--c1);
+    padding: 0 var(--s3);
+  }
+
+  .ctrl-grid {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    margin-bottom: var(--s4);
+  }
+
+  .ctrl-grid label {
+    display: grid;
+    gap: 2px;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .ctrl-grid input,
+  .ctrl-grid select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ctrl-head {
+    min-width: 0;
+  }
+
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--chu);
+  }
+
+  .diff-list {
+    margin: 0 0 var(--s3);
+    padding-left: 18px;
+    font-size: var(--c1);
+  }
+
+  .code-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+    align-items: center;
+  }
+
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--mat);
+    color: var(--chu);
+    text-decoration: none;
+    font-size: var(--c1);
+  }
+
+  .btn-link:hover {
+    border-color: var(--nhan);
+  }
+
+  /* Spot-the-bugs interactive ugly preview */
+  [data-xau] {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    padding: 18px;
+    background: #ffffff;
+    color: #22252a;
+    border-radius: 20px;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
+    margin-bottom: var(--s4);
+  }
+
+  [data-xau] [data-loi] {
+    position: relative;
+    cursor: pointer;
+    transition: outline-color 140ms ease;
+  }
+
+  [data-xau] [data-loi]:hover {
+    outline: 2px dashed #0f6e56;
+    outline-offset: 2px;
+  }
+
+  [data-xau] [data-loi].is-hint {
+    outline: 3px solid #8a5a00;
+    outline-offset: 3px;
+  }
+
+  [data-xau] [data-loi].is-found {
+    outline: 3px solid #0f6e56;
+    outline-offset: 2px;
+  }
+
+  .xau-stage {
+    padding: 10px;
+    background: #e5e8ec;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+
+  .xau-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .xau-btns span {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 7px;
+    border: 1px solid #d7dce2;
+    border-radius: 4px;
+    background: #eceff2;
+    color: #8f98a1;
+    font-size: 12px;
+  }
+
+  .xau-btns span:nth-child(2) {
+    margin-left: 14px;
+  }
+
+  .xau-btns span:last-child {
+    background: #ff1e56;
+    color: #ffd1dc;
+    border-color: #ff1e56;
+  }
+
+  .xau-idle {
+    margin-top: 8px;
+    padding: 6px 8px;
+    background: #fff0f4;
+    border: 2px solid #ff1e56;
+    border-radius: 14px;
+    font-size: 12px;
+    color: #9f1239;
+  }
+
+  .xau-temp {
+    padding: 5px 6px;
+    background: #eef4ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .xau-board {
+    list-style: none;
+    margin: 8px 0;
+    padding: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .xau-board li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 8px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .xau-board li:last-child { border-bottom: 0; }
+
+  .xau-log {
+    padding: 6px 8px;
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #713f12;
+  }
+
+  /* Grader & Overlay */
+  textarea.code-in {
+    width: 100%;
+    min-height: 210px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--ma);
+    color: var(--chu);
+    font: 400 13px/1.45 var(--mono);
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+
+  .grade-list {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .grade-item {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .grade-item.fail {
+    background: var(--canh-nen);
+  }
+
+  .grade-item strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 620px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .hidden-frame {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 1040px;
+    height: 780px;
+    border: 0;
+  }
+
+  @media (max-width: 780px) {
+    .lab-grid,
+    [data-xau] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .overlay-wrap {
+      height: 520px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-8-1-bang-trang-thai"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>8.1 — Temperament and State Table Lab</span>
+    <span data-vi>8.1 — Phòng thử tính cách và bảng trạng thái</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust Kibi's pose limits, hold times and collision rule, hunt seven bugs in the ugly version, then run the sandboxed grader on your own file.</span>
+    <span data-vi>Kéo thử góc cử động, thời gian giữ trạng thái và luật phân xử của Kibi, săn bảy lỗi ở bản xấu, rồi tự chấm tệp bạn vừa gõ.</span>
+  </p>
+
+  <!-- Section 1: Try the sliders -->
+  <section class="san" id="sec-thu">
+    <h2>
+      <span data-en>1. Pull the controls and watch Kibi change</span>
+      <span data-vi>1. Kéo thử thông số và xem Kibi đổi ngay</span>
+    </h2>
+    <div class="lab-grid">
+      <div>
+        <div class="stage-box" id="sim-stage" data-state="greet">
+          <svg class="kibi-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Kibi">
+            <defs>
+              <clipPath id="s-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="s-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="s-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="s-arml"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="s-armr"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="k-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="k-metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="k-metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="k-metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="k-metal-shade"/>
+            </g>
+            <g>
+              <g id="sim-arm-l">
+                <circle cx="108" cy="198" r="9" class="k-metal-lit"/>
+                <g clip-path="url(#s-arml)">
+                  <rect x="86" y="188" width="20" height="52" rx="10" class="k-shell-shade"/>
+                  <rect x="82" y="184" width="20" height="52" rx="10" class="k-shell-lit"/>
+                </g>
+                <circle cx="96" cy="242" r="8" class="k-metal-lit"/>
+              </g>
+              <g id="sim-arm-r">
+                <circle cx="212" cy="198" r="9" class="k-metal-shade"/>
+                <g clip-path="url(#s-armr)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="k-shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="k-shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="k-metal-shade"/>
+              </g>
+            </g>
+            <g clip-path="url(#s-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="k-shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="k-panel"/>
+              <circle id="sim-chest-dot" cx="144" cy="213" r="7" class="k-eye"/>
+              <circle cx="142" cy="211" r="2" class="k-catch"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="k-sig-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="k-mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="k-metal-shade"/>
+            <g id="sim-head">
+              <rect x="76" y="96" width="14" height="32" rx="7" class="k-metal-lit"/>
+              <rect x="230" y="96" width="14" height="32" rx="7" class="k-metal-shade"/>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="k-metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="k-metal-shade"/>
+              <g clip-path="url(#s-bulb)">
+                <circle cx="160" cy="32" r="9" class="k-sig-shade"/>
+                <circle id="sim-bulb" cx="157" cy="29" r="9" class="k-sig-lit"/>
+              </g>
+              <circle cx="157" cy="29" r="2.5" class="k-catch"/>
+              <g clip-path="url(#s-head)">
+                <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-shade"/>
+                <rect x="76" y="50" width="144" height="104" rx="30" class="k-shell-lit"/>
+              </g>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <rect x="112" y="82" width="28" height="4" rx="2" class="k-visor-hi"/>
+              <g id="sim-mouth-calm">
+                <circle cx="160" cy="127" r="10" class="k-mouth"/>
+                <circle cx="160" cy="120" r="13" class="k-visor"/>
+              </g>
+              <g id="sim-mouth-happy"><path d="M145 125 Q160 139 175 125" fill="none" stroke="#58d4ac" stroke-width="4.5" stroke-linecap="round"/></g>
+              <g id="sim-mouth-busy"><rect x="149" y="128" width="22" height="4" rx="2" class="k-mouth"/></g>
+              <g id="sim-mouth-alert"><path d="M149 134 Q160 125 171 134" fill="none" stroke="#d96b27" stroke-width="4" stroke-linecap="round"/></g>
+              <g id="sim-pupils">
+                <circle cx="136" cy="110" r="12" class="k-eye"/>
+                <circle cx="132" cy="106" r="4" class="k-catch"/>
+                <circle cx="184" cy="110" r="12" class="k-eye"/>
+                <circle cx="180" cy="106" r="4" class="k-catch"/>
+              </g>
+              <g id="sim-lids">
+                <rect x="122" y="96" width="28" height="28" rx="6" class="k-visor"/>
+                <rect x="170" y="96" width="28" height="28" rx="6" class="k-visor"/>
+              </g>
+              <g id="sim-eyes-happy">
+                <path d="M126 112 Q136 100 146 112" fill="none" stroke="#7ef2cb" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M174 112 Q184 100 194 112" fill="none" stroke="#7ef2cb" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="sim-caption" aria-live="polite">
+            <strong id="sim-state-title"></strong>
+            <span id="sim-state-note"></span>
+          </div>
+
+          <div class="btn-row" id="sim-actions">
+            <button type="button" data-ev="hover"><span data-en>Greet</span><span data-vi>Chú ý</span></button>
+            <button type="button" data-ev="win"><span data-en>Celebrate</span><span data-vi>Ăn mừng</span></button>
+            <button type="button" data-ev="load"><span data-en>Busy</span><span data-vi>Đang tải</span></button>
+            <button type="button" data-ev="fail"><span data-en>Alert</span><span data-vi>Gặp lỗi</span></button>
+            <button type="button" class="chinh" id="sim-burst"><span data-en>Send 3 events at once</span><span data-vi>Gửi 3 sự kiện cùng lúc</span></button>
+            <button type="button" id="sim-idle-btn"><span data-en>Play idle cue</span><span data-vi>Thử nhịp rảnh</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ctrl-grid">
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Greet head tilt</span><span data-vi>Góc nghiêng đầu khi chú ý</span></span>
+              <span class="so" id="val-tilt"></span>
+            </span>
+            <input type="range" id="in-tilt" min="0" max="20" step="1" value="5">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Celebrate arm angle</span><span data-vi>Góc vẫy tay ăn mừng</span></span>
+              <span class="so" id="val-arm"></span>
+            </span>
+            <input type="range" id="in-arm" min="-85" max="-20" step="1" value="-58">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Alert hold time</span><span data-vi>Giữ trạng thái lỗi</span></span>
+              <span class="so" id="val-alert-hold"></span>
+            </span>
+            <input type="range" id="in-alert-hold" min="400" max="4000" step="200" value="2400">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Celebrate hold time</span><span data-vi>Giữ trạng thái ăn mừng</span></span>
+              <span class="so" id="val-win-hold"></span>
+            </span>
+            <input type="range" id="in-win-hold" min="400" max="3600" step="200" value="1800">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Idle start delay</span><span data-vi>Độ trễ vào nhịp rảnh</span></span>
+              <span class="so" id="val-idle"></span>
+            </span>
+            <input type="range" id="in-idle" min="600" max="6000" step="200" value="3200">
+          </label>
+
+          <label>
+            <span class="ctrl-head">
+              <span><span data-en>Collision rule</span><span data-vi>Luật khi đụng độ</span></span>
+            </span>
+            <select id="in-rule">
+              <option value="priority" data-en-opt="Highest priority wins (model)" data-vi-opt="Ưu tiên cao nhất thắng (mẫu)">Ưu tiên cao nhất thắng (mẫu)</option>
+              <option value="last" data-en-opt="Last event overwrites" data-vi-opt="Sự kiện đến sau ghi đè">Sự kiện đến sau ghi đè</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="diff-box" class="ket"></div>
+
+        <div class="code-bar">
+          <button type="button" id="btn-reset"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+          <button type="button" id="btn-copy"><span data-en>Copy code</span><span data-vi>Chép mã</span></button>
+          <a class="btn-link" href="ttg-8-1-bang-trang-thai/mau.html" target="_blank" rel="noopener"><span data-en>Open model page</span><span data-vi>Mở trang mẫu</span></a>
+        </div>
+        <pre><code id="live-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Find the 7 bugs -->
+  <section class="san" id="sec-loi">
+    <h2>
+      <span data-en>2. Find all 7 bugs in the ugly version</span>
+      <span data-vi>2. Tìm đủ 7 lỗi trong phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click any area below that breaks Kibi's temperament, state table, or visual craft. You can also open the full ugly page in a new tab.</span>
+      <span data-vi>Bấm vào từng vùng bên dưới đang phá vỡ tính cách, bảng trạng thái hoặc bố cục của Kibi. Bạn cũng có thể mở thẳng trang bản xấu.</span>
+    </p>
+    <div class="code-bar">
+      <span class="ket" id="bug-count" style="margin:0;display:inline-flex;align-items:center"></span>
+      <button type="button" id="btn-bad-idle"><span data-en>Preview ugly idle shake</span><span data-vi>Chạy thử nhịp rảnh bản xấu</span></button>
+      <button type="button" id="btn-hint"><span data-en>Hint (outline one)</span><span data-vi>Gợi ý (khoanh một vùng)</span></button>
+      <button type="button" id="btn-bug-reset"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+      <a class="btn-link" href="ttg-8-1-bang-trang-thai/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly page</span><span data-vi>Mở trang bản xấu</span></a>
+    </div>
+
+    <div data-xau id="xau-preview">
+      <div>
+        <div class="xau-stage" data-loi="2" tabindex="0" role="button" aria-label="Khung sân khấu bản xấu">
+          <div data-loi="3" tabindex="0" role="button" aria-label="Tư thế Kibi bản xấu">
+            <svg width="160" height="160" viewBox="0 0 320 320" aria-hidden="true">
+              <ellipse cx="160" cy="292" rx="64" ry="8" fill="rgba(0,0,0,0.25)"/>
+              <rect x="128" y="246" width="20" height="36" rx="10" fill="#667872"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" fill="#485752"/>
+              <g transform="rotate(34 108 198)"><rect x="86" y="188" width="20" height="52" rx="10" fill="#3e7365"/></g>
+              <g transform="rotate(-88 212 198)"><rect x="214" y="188" width="20" height="52" rx="10" fill="#3e7365"/></g>
+              <rect x="108" y="174" width="104" height="80" rx="24" fill="#3e7365"/>
+              <g id="xau-head" transform="rotate(22 160 168)">
+                <rect x="157" y="40" width="6" height="16" rx="3" fill="#485752"/>
+                <circle cx="160" cy="32" r="9" fill="#ff1e56"/>
+                <rect x="88" y="60" width="144" height="104" rx="30" fill="#3e7365"/>
+                <rect x="104" y="76" width="112" height="72" rx="14" fill="#15201d"/>
+                <circle cx="136" cy="110" r="12" fill="#7ef2cb"/>
+                <circle cx="184" cy="110" r="12" fill="#7ef2cb"/>
+                <path d="M142 124 Q160 144 178 124" fill="none" stroke="#58d4ac" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div style="font-size:13px;color:#3b82f6;font-weight:700">Vui vẻ — Hihi chào bạn nhé!!!</div>
+        </div>
+
+        <div class="xau-btns" data-loi="6" tabindex="0" role="button" aria-label="Hàng nút bản xấu">
+          <span>Rê chuột</span>
+          <span>Thắng</span>
+          <span>Lỗi</span>
+          <span>3 sự kiện</span>
+        </div>
+
+        <div class="xau-idle" id="xau-idle-box" data-loi="7" tabindex="0" role="button" aria-label="Khối nhịp rảnh bản xấu">
+          <strong>Nhịp rảnh:</strong> <span id="xau-idle-status">0,4 giây / lần (bấm nút Chạy thử ở trên để xem)</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-weight:700;margin-bottom:4px">Tính cách</div>
+        <div class="xau-temp" data-loi="1" tabindex="0" role="button" aria-label="Khối tính cách bản xấu">
+          Thân thiện, dễ thương, thông minh, vui nhộn, năng động.
+        </div>
+
+        <div style="font-weight:700;margin:10px 0 4px">Bảng trạng thái</div>
+        <ul class="xau-board" data-loi="4" tabindex="0" role="button" aria-label="Bảng trạng thái bản xấu">
+          <li><span>Bình tĩnh</span><span>Đứng yên</span></li>
+          <li style="background:#dbeafe"><span>Vui vẻ</span><span>Cười lớn</span></li>
+          <li><span>Ăn mừng</span><span>Nhảy lên</span></li>
+        </ul>
+
+        <div style="font-weight:700;margin:10px 0 4px">Nhật ký sự kiện</div>
+        <div class="xau-log" data-loi="5" tabindex="0" role="button" aria-label="Nhật ký bản xấu">
+          Gặp lỗi + Rê chuột cùng tới → chuyển sang Vui vẻ.
+        </div>
+      </div>
+    </div>
+
+    <div id="bug-feedback" class="ket" aria-live="polite"></div>
+  </section>
+
+  <!-- Section 3: Sandboxed self-grader and overlay -->
+  <section class="san" id="sec-cham">
+    <h2>
+      <span data-en>3. Grade your file and overlay against the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình so với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete single-file HTML below. It runs inside an isolated sandboxed iframe (scripts only, no same-origin access) with a 4.5-second timeout, then reports real measurements via postMessage.</span>
+      <span data-vi>Dán trọn tệp HTML bạn tự gõ vào ô dưới đây. Máy chấm chạy mã trong khung cát biệt lập (chỉ cho script, không cùng nguồn) có giới hạn 4,5 giây rồi gửi số đo thật ra ngoài bằng postMessage.</span>
+    </p>
+
+    <textarea id="code-input" class="code-in" aria-label="HTML code input"></textarea>
+
+    <div class="code-bar">
+      <button type="button" class="chinh" id="btn-grade"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="btn-paste-sol"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="btn-paste-bad"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    </div>
+
+    <div id="grade-summary" class="ket" aria-live="polite"></div>
+    <div id="grade-results" class="grade-list"></div>
+
+    <h3>
+      <span data-en>Visual overlay: your file on top of the model</span>
+      <span data-vi>Chồng hình: bản của bạn đặt lên trên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="min-width:240px">
+        <span><span data-en>Your layer opacity:</span><span data-vi>Độ rõ bản của bạn:</span> <span class="so" id="val-op">50%</span></span>
+        <input type="range" id="in-op" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="overlay-wrap">
+      <iframe id="overlay-model" src="ttg-8-1-bang-trang-thai/mau.html" title="Model preview"></iframe>
+      <iframe id="overlay-user" sandbox="allow-scripts" title="Student preview" style="opacity:0.5"></iframe>
+    </div>
+
+    <iframe id="grade-frame" class="hidden-frame" sandbox="allow-scripts" title="Sandboxed grader"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---- Section 1: Interactive Sliders ---- */
+  const MODEL = { tilt: 5, arm: -58, alertHold: 2400, winHold: 1800, idle: 3200, rule: 'priority' };
+  const SIM_STATES = {
+    idle: { en: 'Calm', vi: 'Bình tĩnh', p: 0, noteEn: 'Waiting quietly for an event.', noteVi: 'Đang ở đây, khi nào cần cứ gọi.' },
+    greet: { en: 'Greet', vi: 'Chú ý', p: 1, noteEn: 'Tilts slightly and lifts right hand.', noteVi: 'Chào bạn, mình đang nghe đây.' },
+    celebrate: { en: 'Celebrate', vi: 'Ăn mừng', p: 2, noteEn: 'Warm smile and a calm wave.', noteVi: 'Xong rồi, nhẹ nhàng mà chắc.' },
+    busy: { en: 'Busy', vi: 'Đang tập trung', p: 3, noteEn: 'Steady gaze while work runs.', noteVi: 'Đang xử lý, chờ mình một nhịp.' },
+    alert: { en: 'Alert', vi: 'Cần xử lý', p: 4, noteEn: 'Stops waving and flags the issue calmly.', noteVi: 'Có chỗ chưa ổn, kiểm tra lại nhé.' }
+  };
+  const SIM_MAP = { hover: 'greet', win: 'celebrate', load: 'busy', fail: 'alert' };
+
+  const simStage = $('#sim-stage');
+  const simHead = $('#sim-head');
+  const simArmR = $('#sim-arm-r');
+  const inTilt = $('#in-tilt');
+  const inArm = $('#in-arm');
+  const inAlertHold = $('#in-alert-hold');
+  const inWinHold = $('#in-win-hold');
+  const inIdle = $('#in-idle');
+  const inRule = $('#in-rule');
+
+  let simState = 'greet';
+  let simHoldUntil = 0;
+  let simLastMsg = null;
+  let simIdleTimer = null;
+  let simIdleWaitTimer = null;
+  let simIdleWaiting = false;
+
+  const getVals = () => ({
+    tilt: +inTilt.value,
+    arm: +inArm.value,
+    alertHold: +inAlertHold.value,
+    winHold: +inWinHold.value,
+    idle: +inIdle.value,
+    rule: inRule.value
+  });
+
+  function applySimPose() {
+    const v = getVals();
+    simStage.dataset.state = simState;
+    if (simState === 'greet') {
+      simHead.style.transform = `rotate(${v.tilt}deg)`;
+      simArmR.style.transform = 'rotate(-42deg)';
+    } else if (simState === 'celebrate') {
+      simHead.style.transform = 'rotate(-4deg)';
+      simArmR.style.transform = `rotate(${v.arm}deg)`;
+    } else if (simState === 'busy') {
+      simHead.style.transform = 'rotate(0deg)';
+      simArmR.style.transform = 'rotate(-12deg)';
+    } else if (simState === 'alert') {
+      simHead.style.transform = 'rotate(0deg)';
+      simArmR.style.transform = 'rotate(-8deg)';
+    } else {
+      simHead.style.transform = 'rotate(0deg)';
+      simArmR.style.transform = 'rotate(-20deg)';
+    }
+  }
+
+  function renderSim() {
+    const v = getVals();
+    $('#val-tilt').textContent = `${fmt(v.tilt)}°`;
+    $('#val-arm').textContent = `${fmt(v.arm)}°`;
+    $('#val-alert-hold').textContent = `${fmt(v.alertHold / 1000, 1)} s`;
+    $('#val-win-hold').textContent = `${fmt(v.winHold / 1000, 1)} s`;
+    $('#val-idle').textContent = `${fmt(v.idle / 1000, 1)} s`;
+
+    [...inRule.options].forEach((o) => {
+      o.textContent = UX.lang === 'vi' ? o.dataset.viOpt : o.dataset.enOpt;
+    });
+
+    const info = SIM_STATES[simState];
+    $('#sim-state-title').textContent = UX.t(info.en, info.vi);
+    $('#sim-state-note').textContent = simLastMsg ? UX.t(simLastMsg.en, simLastMsg.vi) : UX.t(info.noteEn, info.noteVi);
+
+    applySimPose();
+
+    const diffs = [];
+    if (v.tilt !== MODEL.tilt) {
+      const d = v.tilt - MODEL.tilt;
+      diffs.push(UX.t(
+        `Greet head tilt: ${d > 0 ? '+' : ''}${d}° from model (${MODEL.tilt}°)`,
+        `Góc nghiêng đầu: lệch ${d > 0 ? '+' : ''}${d}° so với mẫu (${MODEL.tilt}°)`
+      ));
+    }
+    if (v.arm !== MODEL.arm) {
+      const d = v.arm - MODEL.arm;
+      diffs.push(UX.t(
+        `Celebrate arm: ${d > 0 ? '+' : ''}${d}° from model (${MODEL.arm}°)`,
+        `Góc vẫy tay ăn mừng: lệch ${d > 0 ? '+' : ''}${d}° so với mẫu (${MODEL.arm}°)`
+      ));
+    }
+    if (v.alertHold !== MODEL.alertHold) {
+      const d = (v.alertHold - MODEL.alertHold) / 1000;
+      diffs.push(UX.t(
+        `Alert hold: ${d > 0 ? '+' : ''}${fmt(d, 1)} s from model (${fmt(MODEL.alertHold / 1000, 1)} s)`,
+        `Giữ trạng thái lỗi: lệch ${d > 0 ? '+' : ''}${fmt(d, 1)} giây so với mẫu (${fmt(MODEL.alertHold / 1000, 1)} giây)`
+      ));
+    }
+    if (v.winHold !== MODEL.winHold) {
+      const d = (v.winHold - MODEL.winHold) / 1000;
+      diffs.push(UX.t(
+        `Celebrate hold: ${d > 0 ? '+' : ''}${fmt(d, 1)} s from model (${fmt(MODEL.winHold / 1000, 1)} s)`,
+        `Giữ trạng thái ăn mừng: lệch ${d > 0 ? '+' : ''}${fmt(d, 1)} giây so với mẫu (${fmt(MODEL.winHold / 1000, 1)} giây)`
+      ));
+    }
+    if (v.idle !== MODEL.idle) {
+      const d = (v.idle - MODEL.idle) / 1000;
+      diffs.push(UX.t(
+        `Idle delay: ${d > 0 ? '+' : ''}${fmt(d, 1)} s from model (${fmt(MODEL.idle / 1000, 1)} s)`,
+        `Độ trễ nhịp rảnh: lệch ${d > 0 ? '+' : ''}${fmt(d, 1)} giây so với mẫu (${fmt(MODEL.idle / 1000, 1)} giây)`
+      ));
+    }
+    if (v.rule !== MODEL.rule) {
+      diffs.push(UX.t(
+        'Collision rule: switched to last-event-wins (alert can be overwritten)',
+        'Luật đụng độ: đang để sự kiện sau ghi đè (lỗi có thể bị xoá mất)'
+      ));
+    }
+
+    const diffBox = $('#diff-box');
+    if (!diffs.length) {
+      diffBox.className = 'ket';
+      diffBox.textContent = UX.t('All 6 settings match the model.', 'Cả 6 thông số đang khớp mẫu.');
+    } else {
+      diffBox.className = 'ket luu-y';
+      diffBox.innerHTML = `<strong>${UX.t('Difference from model:', 'Đang lệch mẫu:')}</strong><ul class="diff-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+
+    const ruleLine = v.rule === 'priority'
+      ? 'const winner = candidates.reduce((best, st) => PRIORITY[st] > PRIORITY[best] ? st : best);'
+      : 'const winner = candidates[candidates.length - 1]; /* last event overwrites */';
+
+    $('#live-code').textContent =
+`[data-state="greet"] #head-group { transform: rotate(${v.tilt}deg); }
+[data-state="celebrate"] #arm-right { transform: rotate(${v.arm}deg); }
+
+const HOLD_MS = { idle: 0, greet: 1200, celebrate: ${v.winHold}, busy: 2000, alert: ${v.alertHold} };
+const IDLE_DELAY_MS = ${v.idle};
+${ruleLine}`;
+  }
+
+  function stopSimIdle() {
+    clearTimeout(simIdleWaitTimer);
+    clearTimeout(simIdleTimer);
+    simIdleWaiting = false;
+    simStage.dataset.idle = '';
+  }
+
+  function scheduleSimIdleDemo() {
+    stopSimIdle();
+    const v = getVals();
+    simState = 'idle';
+    simHoldUntil = 0;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      simLastMsg = { en: 'Reduced motion is active, so idle animation stays still.', vi: 'Cài đặt giảm chuyển động đang bật nên Kibi giữ tĩnh.' };
+      renderSim();
+      return;
+    }
+    simIdleWaiting = true;
+    simLastMsg = {
+      en: `Settled in calm — waiting ${fmt(v.idle / 1000, 1)} s before the idle cue fires...`,
+      vi: `Đang ở Bình tĩnh — đợi đúng ${fmt(v.idle / 1000, 1)} giây trước khi chạy nhịp rảnh...`
+    };
+    renderSim();
+    simIdleWaitTimer = setTimeout(() => {
+      simIdleWaiting = false;
+      if (document.hidden) return;
+      simLastMsg = {
+        en: `Idle cue fired after ${fmt(v.idle / 1000, 1)} s (blink then glance).`,
+        vi: `Nhịp rảnh vừa chạy sau ${fmt(v.idle / 1000, 1)} giây (chớp mắt rồi liếc nhẹ).`
+      };
+      renderSim();
+      simStage.dataset.idle = 'blink';
+      simIdleTimer = setTimeout(() => {
+        simStage.dataset.idle = 'glance';
+        simIdleTimer = setTimeout(() => { simStage.dataset.idle = ''; }, 700);
+      }, 180);
+    }, v.idle);
+  }
+
+  function simDispatch(events) {
+    stopSimIdle();
+    const v = getVals();
+    const now = Date.now();
+    const list = events.map((e) => SIM_MAP[e]).filter(Boolean);
+    if (!list.length) return;
+    if (v.rule === 'last') {
+      simState = list[list.length - 1];
+      simHoldUntil = 0;
+      simLastMsg = events.length > 1
+        ? { en: 'Last event won — alert was overwritten by celebrate.', vi: 'Sự kiện cuối cùng tự thắng — cảnh báo lỗi vừa bị ghi đè.' }
+        : null;
+    } else {
+      const winner = list.reduce((a, b) => (SIM_STATES[b].p > SIM_STATES[a].p ? b : a));
+      if (now < simHoldUntil && SIM_STATES[winner].p < SIM_STATES[simState].p) {
+        simLastMsg = {
+          en: `Ignored "${SIM_STATES[winner].en}" while holding "${SIM_STATES[simState].en}".`,
+          vi: `Bỏ qua "${SIM_STATES[winner].vi}" vì đang giữ "${SIM_STATES[simState].vi}".`
+        };
+      } else {
+        simState = winner;
+        const holdMs = winner === 'alert' ? v.alertHold : winner === 'celebrate' ? v.winHold : winner === 'busy' ? 2000 : 1200;
+        simHoldUntil = now + holdMs;
+        simLastMsg = events.length > 1
+          ? { en: `Priority kept "${SIM_STATES[winner].en}" (${fmt(holdMs / 1000, 1)} s hold).`, vi: `Luật ưu tiên giữ "${SIM_STATES[winner].vi}" (giữ ${fmt(holdMs / 1000, 1)} giây).` }
+          : null;
+      }
+    }
+    renderSim();
+  }
+
+  [inTilt, inArm, inAlertHold, inWinHold, inRule].forEach((el) => el.addEventListener('input', renderSim));
+  inIdle.addEventListener('input', () => {
+    if (simIdleWaiting) scheduleSimIdleDemo();
+    else renderSim();
+  });
+  $('#sim-actions').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.ev) simDispatch([btn.dataset.ev]);
+  });
+  $('#sim-burst').addEventListener('click', () => { simHoldUntil = 0; simDispatch(['fail', 'hover', 'win']); });
+  $('#sim-idle-btn').addEventListener('click', scheduleSimIdleDemo);
+
+  $('#btn-reset').addEventListener('click', () => {
+    stopSimIdle();
+    inTilt.value = MODEL.tilt;
+    inArm.value = MODEL.arm;
+    inAlertHold.value = MODEL.alertHold;
+    inWinHold.value = MODEL.winHold;
+    inIdle.value = MODEL.idle;
+    inRule.value = MODEL.rule;
+    simState = 'greet';
+    simHoldUntil = 0;
+    simLastMsg = null;
+    renderSim();
+  });
+
+  $('#btn-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#live-code').textContent); } catch {}
+    const btn = $('#btn-copy');
+    const old = btn.innerHTML;
+    btn.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btn.innerHTML = old; }, 1200);
+  });
+
+  /* ---- Section 2: Spot the 7 bugs ---- */
+  const BUGS = {
+    1: {
+      en: ['Vague adjectives instead of three temperament sentences', 'Words like "friendly, cute, smart" give zero rule for how Kibi behaves under pressure or what it must avoid.', 'Write three concrete sentences: identity, reaction under pressure, and one clear boundary of what Kibi never does.'],
+      vi: ['Tính cách viết bằng tính từ mơ hồ', 'Chuỗi từ "thân thiện, dễ thương, năng động" không đặt ra quy tắc nào khi gặp lỗi hay giới hạn cử động.', 'Viết đúng ba câu cụ thể: bản sắc, cách phản ứng khi có chuyện, và một giới hạn Kibi không bao giờ làm.']
+    },
+    2: {
+      en: ['Heavy stacked black shadows on both card and stage', 'Both the outer card and inner stage cast thick dark drop shadows, making the frame heavy and muddy instead of calmly layered.', 'Remove the heavy black shadows and separate the outer card and inner stage cleanly with crisp 1 px borders.'],
+      vi: ['Bóng đổ đen dày lồng hai lớp giữa vỏ thẻ và sân khấu', 'Cả vỏ thẻ lẫn khung sân khấu đều đổ bóng đen đậm làm bố cục nặng nề và đục thay vì tách lớp nhẹ nhàng.', 'Bỏ bóng đen dày ở cả hai lớp và tách vỏ thẻ với sân khấu bằng viền mảnh 1 px gọn gàng.']
+    },
+    3: {
+      en: ['Over-exaggerated pose that breaks a calm temperament', 'Tilting the head 22° and swinging the arm to -88° with a harsh neon-red bulb feels frantic instead of steady.', 'Keep head tilts near 4°–6°, keep the wave below shoulder height (-58°), and use a warm amber alert token instead of neon red.'] ,
+      vi: ['Dáng nghiêng quá lố, phá vỡ tính điềm tĩnh', 'Đầu nghiêng 22°, tay vung tận -88° kèm bóng đèn đỏ chói khiến Kibi trông hoảng loạn thay vì điềm tĩnh.', 'Giữ góc nghiêng đầu quanh 4°–6°, dừng tay dưới ngang vai (-58°) và dùng màu hổ phách dịu cho cảnh báo.']
+    },
+    4: {
+      en: ['Missing error and busy states, with no priority rank', 'Only listing calm and happy states leaves the character blind whenever a form fails or a request is loading.', 'Include all five states (idle, greet, busy, celebrate, alert) and attach a clear numeric priority rank to each row.'] ,
+      vi: ['Thiếu trạng thái lỗi, đang tải và không có mức ưu tiên', 'Chỉ liệt kê vài trạng thái vui khiến nhân vật không biết phản ứng ra sao khi trang báo lỗi hoặc đang tải.', 'Khai báo đủ năm trạng thái (bình tĩnh, chú ý, đang tập trung, ăn mừng, cần xử lý) kèm thứ tự ưu tiên rõ ràng.']
+    },
+    5: {
+      en: ['Last event overwrites an urgent error', 'When an error and a hover arrive together, blindly taking the last event makes Kibi smile right over a failure.', 'Resolve batches by highest priority first and hold urgent states briefly so casual hovers cannot erase them.'] ,
+      vi: ['Sự kiện đến sau ghi đè trạng thái lỗi quan trọng', 'Khi lỗi và rê chuột cùng tới, lấy bừa sự kiện cuối làm Kibi cười tươi ngay lúc người dùng gặp sự cố.', 'Chọn trạng thái có mức ưu tiên cao nhất trong cụm sự kiện và giữ nó một khoảng ngắn trước khi nhường chỗ.']
+    },
+    6: {
+      en: ['Cramped low-contrast buttons with uneven margins', '28 px tall buttons fail the 44 px touch target, pale gray text on light gray fails WCAG AA contrast, and focus outlines are removed.', 'Give buttons at least 44 px height, consistent grid gap, AA-compliant text contrast, and a visible :focus-visible outline.'] ,
+      vi: ['Nút bấm chật, tương phản thấp và mất vòng chọn bàn phím', 'Nút cao 28 px nhỏ hơn vùng bấm 44 px, chữ xám nhạt trên nền xám trượt chuẩn AA (2,54 lần), và bị tắt hẳn viền focus.', 'Đặt chiều cao nút tối thiểu 44 px, khoảng cách đều bằng grid gap, chữ đạt tương phản AA và giữ vòng :focus-visible.']
+    },
+    7: {
+      en: ['Hyperactive idle loop ignoring hidden tabs and reduced motion', 'Shaking every 0.4 seconds distracts readers, keeps burning battery in background tabs, and ignores prefers-reduced-motion.', 'Wait at least 3 seconds between subtle cues, pause timers on visibilitychange, clean up on pagehide, and stop when reduced motion is enabled.'] ,
+      vi: ['Nhịp rảnh quá dày, chạy ngầm khi ẩn tab và bỏ qua giảm chuyển động', 'Rung mỗi 0,4 giây làm người đọc mất tập trung, tốn pin khi chuyển tab và phớt lờ cài đặt giảm chuyển động.', 'Đợi ít nhất 3 giây giữa các cử chỉ nhỏ, dừng timer khi ẩn tab (visibilitychange), dọn khi pagehide và tôn trọng prefers-reduced-motion.']
+    }
+  };
+
+  const found = new Set();
+  let lastBug = null;
+
+  function renderBugs() {
+    $('#bug-count').textContent = UX.t(`Found ${found.size} / 7 bugs`, `Đã tìm thấy ${found.size} / 7 lỗi`);
+    const fb = $('#bug-feedback');
+    if (!lastBug) {
+      fb.className = 'ket';
+      fb.textContent = UX.t('Click any suspect part inside the card above to inspect it.', 'Bấm vào một phần bạn thấy bất ổn trong khung trên để kiểm tra.');
+      return;
+    }
+    const [title, why, fix] = BUGS[lastBug][UX.lang === 'vi' ? 'vi' : 'en'];
+    fb.className = found.size === 7 ? 'ket' : 'ket luu-y';
+    fb.innerHTML = `<strong>#${lastBug} — ${title}</strong><p style="margin:4px 0">${why}</p><p style="margin:0"><strong>${UX.t('Fix:', 'Cách sửa:')}</strong> ${fix}</p>`;
+  }
+
+  function pickBug(el) {
+    const id = Number(el.dataset.loi);
+    if (!BUGS[id]) return;
+    found.add(id);
+    el.classList.remove('is-hint');
+    el.classList.add('is-found');
+    lastBug = id;
+    renderBugs();
+  }
+
+  $('#xau-preview').addEventListener('click', (e) => {
+    const target = e.target.closest('[data-loi]');
+    if (target) { e.stopPropagation(); pickBug(target); }
+  });
+  $('#xau-preview').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const target = e.target.closest('[data-loi]');
+      if (target) { e.preventDefault(); e.stopPropagation(); pickBug(target); }
+    }
+  });
+
+  $('#btn-hint').addEventListener('click', () => {
+    UX.$$('#xau-preview [data-loi]').forEach((el) => el.classList.remove('is-hint'));
+    const next = [1, 2, 3, 4, 5, 6, 7].find((n) => !found.has(n));
+    if (!next) return;
+    const el = $(`#xau-preview [data-loi="${next}"]`);
+    if (el) { el.classList.add('is-hint'); el.scrollIntoView({ block: 'nearest' }); }
+  });
+
+  let badIdleTimer = null;
+  let badIdleTick = 0;
+  function stopBadIdle() {
+    clearInterval(badIdleTimer);
+    badIdleTimer = null;
+    const head = $('#xau-head');
+    const box = $('#xau-idle-box');
+    const st = $('#xau-idle-status');
+    if (head) head.setAttribute('transform', 'rotate(22 160 168)');
+    if (box) box.style.transform = '';
+    if (st) st.textContent = '0,4 giây / lần (bấm nút Chạy thử ở trên để xem)';
+  }
+
+  $('#btn-bad-idle').addEventListener('click', () => {
+    if (badIdleTimer) { stopBadIdle(); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const fb = $('#bug-feedback');
+      fb.className = 'ket luu-y';
+      fb.textContent = UX.t('Reduced motion is enabled, so the ugly shake preview stays still.', 'Cài đặt giảm chuyển động đang bật nên phần xem thử rung được giữ tĩnh.');
+      return;
+    }
+    badIdleTick = 0;
+    const head = $('#xau-head');
+    const box = $('#xau-idle-box');
+    const st = $('#xau-idle-status');
+    badIdleTimer = setInterval(() => {
+      badIdleTick += 1;
+      const deg = badIdleTick % 2 ? 26 : 19;
+      if (head) head.setAttribute('transform', `rotate(${deg} 160 168)`);
+      if (box) box.style.transform = badIdleTick % 2 ? 'translateX(2px)' : 'translateX(-2px)';
+      if (st) st.textContent = `Đang rung nhịp #${badIdleTick} · 0,4 giây / lần`;
+    }, 400);
+  });
+
+  $('#btn-bug-reset').addEventListener('click', () => {
+    stopBadIdle();
+    found.clear();
+    lastBug = null;
+    UX.$$('#xau-preview [data-loi]').forEach((el) => el.classList.remove('is-found', 'is-hint'));
+    renderBugs();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopSimIdle(); stopBadIdle(); }
+  });
+  window.addEventListener('pagehide', () => { stopSimIdle(); stopBadIdle(); });
+
+  /* ---- Section 3: Sandboxed Grader (allow-scripts ONLY, postMessage + event.source + timeout) ---- */
+  const gradeFrame = $('#grade-frame');
+  const overlayUser = $('#overlay-user');
+  const codeInput = $('#code-input');
+  let activeRunId = null;
+  let gradeTimeout = null;
+  let lastGrade = null;
+
+  async function loadSample(name) {
+    const paths = [`ttg-8-1-bang-trang-thai/${name}.html`, `tep/${name}.html`];
+    for (const p of paths) {
+      try {
+        const res = await fetch(p);
+        if (res.ok) return await res.text();
+      } catch {}
+    }
+    return '';
+  }
+
+  function buildProbeHtml(rawHtml, runId) {
+    const clockShim = `<script>(function(){
+      var s=0,dn=Date.now.bind(Date),pn=performance.now.bind(performance);
+      Date.now=function(){return dn()+s;};
+      performance.now=function(){return pn()+s;};
+      window.__ttgAdvance=function(ms){s+=ms;};
+      var hiddenVal=false;
+      try{
+        Object.defineProperty(document,'hidden',{configurable:true,get:function(){return hiddenVal;}});
+        Object.defineProperty(document,'visibilityState',{configurable:true,get:function(){return hiddenVal?'hidden':'visible';}});
+      }catch(e){}
+      window.__ttgSetHidden=function(v){hiddenVal=!!v;};
+      var origMM=window.matchMedia?window.matchMedia.bind(window):null;
+      window.matchMedia=function(q){
+        if(/prefers-reduced-motion/i.test(q)){
+          return {matches:false,media:q,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){}};
+        }
+        return origMM?origMM(q):{matches:false,media:q,addEventListener:function(){},removeEventListener:function(){}};
+      };
+      var origSetTO=window.setTimeout.bind(window),origClearTO=window.clearTimeout.bind(window);
+      var origSetInt=window.setInterval.bind(window),origClearInt=window.clearInterval.bind(window);
+      var timers=new Map(),intervals=new Set();
+      window.setTimeout=function(fn,ms){
+        var args=Array.prototype.slice.call(arguments,2),id;
+        id=origSetTO(function(){timers.delete(id);if(typeof fn==='function')fn.apply(window,args);},ms);
+        timers.set(id,{fn:fn,ms:Number(ms)||0,args:args});
+        return id;
+      };
+      window.clearTimeout=function(id){timers.delete(id);return origClearTO(id);};
+      window.setInterval=function(){var id=origSetInt.apply(window,arguments);intervals.add(id);return id;};
+      window.clearInterval=function(id){intervals.delete(id);return origClearInt(id);};
+      window.__ttgTimers=timers;
+      window.__ttgIntervals=intervals;
+      window.__ttgFlushTimeouts=function(){
+        Array.from(timers.entries()).forEach(function(pair){
+          if(!timers.has(pair[0]))return;
+          origClearTO(pair[0]);
+          timers.delete(pair[0]);
+          if(typeof pair[1].fn==='function')pair[1].fn.apply(window,pair[1].args);
+        });
+      };
+      var origDocAdd=Document.prototype.addEventListener,origDocRem=Document.prototype.removeEventListener;
+      var origWinAdd=Window.prototype.addEventListener,origWinRem=Window.prototype.removeEventListener;
+      var listeners={vis:0,pagehide:0};
+      Document.prototype.addEventListener=function(t){if(t==='visibilitychange')listeners.vis++;return origDocAdd.apply(this,arguments);};
+      Document.prototype.removeEventListener=function(t){if(t==='visibilitychange'&&listeners.vis>0)listeners.vis--;return origDocRem.apply(this,arguments);};
+      Window.prototype.addEventListener=function(t){if(t==='pagehide')listeners.pagehide++;return origWinAdd.apply(this,arguments);};
+      Window.prototype.removeEventListener=function(t){if(t==='pagehide'&&listeners.pagehide>0)listeners.pagehide--;return origWinRem.apply(this,arguments);};
+      window.__ttgListeners=listeners;
+    })();<\/script>`;
+    const probe = `<script>(function(){
+      var runId = ${JSON.stringify(runId)};
+      function parseAngleToken(val) {
+        if (!val || val === 'none') return 0;
+        var m = String(val).match(/(-?[\\d.]+)\\s*(deg|rad|grad|turn)/i);
+        if (!m) return 0;
+        var n = parseFloat(m[1]), u = m[2].toLowerCase();
+        if (u === 'rad') return n * 180 / Math.PI;
+        if (u === 'grad') return n * 0.9;
+        if (u === 'turn') return n * 360;
+        return n;
+      }
+      function getRotDeg(el) {
+        if (!el) return 0;
+        var cs = getComputedStyle(el);
+        var deg = parseAngleToken(cs.rotate);
+        var tr = cs.transform;
+        if (tr && tr !== 'none') {
+          var m = tr.match(/matrix\\(([^)]+)\\)/);
+          if (m) {
+            var p = m[1].split(',').map(Number);
+            deg += Math.atan2(p[1], p[0]) * 180 / Math.PI;
+          }
+        }
+        return deg;
+      }
+      function getTx(el) {
+        if (!el) return 0;
+        var cs = getComputedStyle(el);
+        var tx = 0;
+        if (cs.translate && cs.translate !== 'none') {
+          var tm = String(cs.translate).match(/(-?[\\d.]+)/);
+          if (tm) tx += parseFloat(tm[1]);
+        }
+        var tr = cs.transform;
+        if (tr && tr !== 'none') {
+          var m = tr.match(/matrix\\(([^)]+)\\)/);
+          if (m) tx += parseFloat(m[1].split(',')[4]) || 0;
+        }
+        return tx;
+      }
+      function getSy(el) {
+        if (!el) return 1;
+        var cs = getComputedStyle(el);
+        var sy = 1;
+        if (cs.scale && cs.scale !== 'none') {
+          var parts = String(cs.scale).trim().split(/\\s+/).map(Number);
+          if (parts.length === 1 && !isNaN(parts[0])) sy *= parts[0];
+          else if (parts.length >= 2 && !isNaN(parts[1])) sy *= parts[1];
+        }
+        var tr = cs.transform;
+        if (tr && tr !== 'none') {
+          var m = tr.match(/matrix\\(([^)]+)\\)/);
+          if (m) {
+            var p = m[1].split(',').map(Number);
+            sy *= Math.hypot(p[2], p[3]);
+          }
+        }
+        return sy;
+      }
+      function runTests() {
+        var instant = document.createElement('style');
+        instant.id = '__ttg_instant';
+        instant.textContent = '*{transition-duration:0s!important;animation-duration:0s!important;}';
+        document.head.appendChild(instant);
+        var checks = [];
+        try {
+          var srcText = Array.from(document.querySelectorAll('script')).map(function(s){return s.textContent;}).join('\\n');
+          var cssText = Array.from(document.querySelectorAll('style')).filter(function(s){return s.id!=='__ttg_instant';}).map(function(s){return s.textContent;}).join('\\n');
+
+          /* 1. Temperament 3 sentences + boundary */
+          var tItems = Array.from(document.querySelectorAll('#temperament-list li')).map(function(li){return li.textContent.trim();}).filter(function(t){return t.length>=18;});
+          var hasLimit = tItems.some(function(t){return /không|chẳng|chớ|đừng|never|avoid|\\bnot\\b|n['’]t\\b|refuse/i.test(t);});
+          checks.push({
+            id: 'temperament',
+            pass: tItems.length >= 3 && hasLimit,
+            measured: tItems.length + ' / ' + (hasLimit ? 'yes' : 'no'),
+            nums: [tItems.length, hasLimit ? 1 : 0]
+          });
+
+          /* 2. Step 1 poses: greet head tilt, celebrate arm lift, alert bulb color shift */
+          var stage = document.getElementById('kibi-stage');
+          var head = document.getElementById('head-group');
+          var armRight = document.getElementById('arm-right');
+          var bulb = document.getElementById('antenna-bulb');
+          if (window.__ttgAdvance) window.__ttgAdvance(5000);
+          var hoverBtn = document.querySelector('[data-event="hover"]');
+          var winBtn = document.querySelector('[data-event="win"]');
+          var failBtn = document.querySelector('[data-event="fail"]');
+          if (stage) stage.dataset.state = 'idle';
+          var baseBulb = bulb ? getComputedStyle(bulb).fill : '';
+          if (hoverBtn) hoverBtn.click();
+          if (stage && stage.dataset.state !== 'greet') stage.dataset.state = 'greet';
+          var headAngle = Math.abs(getRotDeg(head));
+          if (window.__ttgAdvance) window.__ttgAdvance(5000);
+          if (winBtn) winBtn.click();
+          if (stage && stage.dataset.state !== 'celebrate') stage.dataset.state = 'celebrate';
+          var armAngle = getRotDeg(armRight);
+          if (window.__ttgAdvance) window.__ttgAdvance(5000);
+          if (failBtn) failBtn.click();
+          if (stage && stage.dataset.state !== 'alert') stage.dataset.state = 'alert';
+          var alertBulb = bulb ? getComputedStyle(bulb).fill : '';
+          var headOk = headAngle >= 2 && headAngle <= 12;
+          var armOk = armAngle <= -30 && armAngle >= -85;
+          var bulbOk = Boolean(bulb && baseBulb && alertBulb && alertBulb !== baseBulb);
+          checks.push({
+            id: 'pose',
+            pass: headOk && armOk && bulbOk,
+            measured: headAngle.toFixed(1) + ' / ' + armAngle.toFixed(1) + ' / ' + (bulbOk ? 'ok' : 'same'),
+            nums: [Number(headAngle.toFixed(1)), Number(armAngle.toFixed(1)), bulbOk ? 1 : 0]
+          });
+
+          /* 3. State board >= 5 rows & live switching >= 4 states */
+          var rows = document.querySelectorAll('#state-board li').length;
+          var seen = new Set();
+          ['hover', 'win', 'load', 'fail'].forEach(function(ev) {
+            if (window.__ttgAdvance) window.__ttgAdvance(5000);
+            var b = document.querySelector('[data-event="' + ev + '"]');
+            if (b) { b.click(); if (stage && stage.dataset.state) seen.add(stage.dataset.state); }
+          });
+          checks.push({
+            id: 'board',
+            pass: rows >= 5 && seen.size >= 4,
+            measured: rows + ' / ' + seen.size,
+            nums: [rows, seen.size]
+          });
+
+          /* 4. Priority collision burst resolves to alert & logs decision */
+          if (window.__ttgAdvance) window.__ttgAdvance(5000);
+          var burstBtn = document.querySelector('[data-burst]');
+          if (burstBtn) burstBtn.click();
+          var burstState = stage ? (stage.dataset.state || '') : '';
+          var logEl = document.getElementById('event-log');
+          var logLen = logEl ? logEl.textContent.trim().length : 0;
+          checks.push({
+            id: 'priority',
+            pass: burstState === 'alert' && logLen >= 10,
+            measured: burstState || 'none',
+            nums: [logLen]
+          });
+
+          /* 5. Hold window protects alert from immediate hover, then releases after 5s */
+          if (hoverBtn) hoverBtn.click();
+          var heldState = stage ? (stage.dataset.state || '') : '';
+          if (window.__ttgAdvance) window.__ttgAdvance(5000);
+          if (hoverBtn) hoverBtn.click();
+          var afterHoldState = stage ? (stage.dataset.state || '') : '';
+          checks.push({
+            id: 'hold',
+            pass: burstState === 'alert' && heldState === 'alert' && afterHoldState === 'greet',
+            measured: heldState + ' -> ' + afterHoldState,
+            nums: []
+          });
+
+          /* 6. Idle cues, idle CSS micro-motions, replay, reduced-motion, hidden-tab pause & pagehide cleanup */
+          var cuesCount = document.querySelectorAll('#idle-strip .idle-chip, #idle-strip [data-cue]').length;
+          var pupils = document.getElementById('pupils');
+          var eyelids = document.getElementById('eyelids');
+          var glanceOk = false, blinkOk = false;
+          if (stage) {
+            stage.dataset.state = 'idle';
+            stage.dataset.idle = '';
+            var baseTx = getTx(pupils);
+            var baseSy = getSy(eyelids);
+            stage.dataset.idle = 'glance';
+            var dTx = Math.abs(getTx(pupils) - baseTx);
+            glanceOk = dTx >= 0.5 && dTx <= 12;
+            stage.dataset.idle = 'blink';
+            var dSy = Math.abs(getSy(eyelids) - baseSy);
+            blinkOk = dSy >= 0.5;
+            stage.dataset.idle = '';
+          }
+          var idleCssOk = glanceOk && blinkOk;
+          var hasRm = /prefers-reduced-motion/.test(cssText) || /prefers-reduced-motion/.test(srcText);
+          var replay = document.getElementById('replay-btn');
+          var replayOk = false, pausedOnVis = false, hiddenGuardOk = false, cleanOk = false;
+          var hadVis = window.__ttgListeners ? window.__ttgListeners.vis > 0 : false;
+          var hadPagehide = window.__ttgListeners ? window.__ttgListeners.pagehide > 0 : false;
+          if (replay) {
+            window.__ttgSetHidden(false);
+            replay.click();
+            replayOk = true;
+            /* Hide tab and fire visibilitychange -> timers must stop */
+            window.__ttgSetHidden(true);
+            document.dispatchEvent(new Event('visibilitychange'));
+            pausedOnVis = hadVis && window.__ttgTimers.size === 0 && window.__ttgIntervals.size === 0;
+            /* Trigger while hidden, flush return-to-idle -> scheduleNextIdle must check document.hidden */
+            replay.click();
+            window.__ttgFlushTimeouts();
+            hiddenGuardOk = window.__ttgTimers.size === 0 && window.__ttgIntervals.size === 0;
+            /* Become visible -> timers resume; then pagehide (persisted:false) -> timers & vis listener cleared */
+            window.__ttgSetHidden(false);
+            document.dispatchEvent(new Event('visibilitychange'));
+            var phEv;
+            try { phEv = new PageTransitionEvent('pagehide', { persisted: false }); }
+            catch (e) { phEv = new Event('pagehide'); }
+            window.dispatchEvent(phEv);
+            cleanOk = hadPagehide && window.__ttgTimers.size === 0 && window.__ttgIntervals.size === 0 && window.__ttgListeners.vis === 0;
+          }
+          checks.push({
+            id: 'idle',
+            pass: cuesCount >= 2 && replayOk && idleCssOk && hasRm && pausedOnVis && hiddenGuardOk && cleanOk,
+            measured: cuesCount + ' cues',
+            nums: [cuesCount, idleCssOk ? 1 : 0, hasRm ? 1 : 0, (pausedOnVis && hiddenGuardOk) ? 1 : 0, cleanOk ? 1 : 0]
+          });
+
+          /* 7. Craft: button >= 40px, nested corner radius, zero horizontal overflow */
+          var btns = Array.from(document.querySelectorAll('#trigger-wrap button'));
+          var minH = btns.length ? Math.min.apply(null, btns.map(function(b){return b.getBoundingClientRect().height;})) : 0;
+          var shell = document.querySelector('.desk');
+          if (!shell && stage) {
+            var curEl = stage.parentElement;
+            while (curEl && curEl !== document.body && curEl !== document.documentElement) {
+              if ((parseFloat(getComputedStyle(curEl).borderTopLeftRadius) || 0) > 0) shell = curEl;
+              curEl = curEl.parentElement;
+            }
+            if (!shell) shell = stage.closest('main, article, section') || stage.parentElement;
+          }
+          if (!shell) shell = document.querySelector('main');
+          var outR = shell ? parseFloat(getComputedStyle(shell).borderTopLeftRadius) || 0 : 0;
+          var inR = stage ? parseFloat(getComputedStyle(stage).borderTopLeftRadius) || 0 : 0;
+          var noOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+          checks.push({
+            id: 'craft',
+            pass: minH >= 40 && outR > inR && noOverflow,
+            measured: Math.round(minH) + 'px / ' + Math.round(outR) + 'px>' + Math.round(inR) + 'px',
+            nums: [Math.round(minH), Math.round(outR), Math.round(inR), noOverflow ? 1 : 0]
+          });
+        } catch (err) {
+          checks.push({ id: 'runtime', pass: false, measured: String(err.message || err), nums: [] });
+        } finally {
+          if (instant.parentNode) instant.parentNode.removeChild(instant);
+        }
+        window.parent.postMessage({ type: 'ttg-8-1-grade', runId: runId, checks: checks }, '*');
+      }
+      if (document.readyState === 'complete') setTimeout(runTests, 60);
+      else window.addEventListener('load', function(){ setTimeout(runTests, 60); });
+    })();<\/script>`;
+
+    let out = rawHtml;
+    if (/<head[^>]*>/i.test(out)) out = out.replace(/<head[^>]*>/i, '$&' + clockShim);
+    else out = clockShim + out;
+    if (/<\/body>/i.test(out)) out = out.replace(/<\/body>/i, probe + '</body>');
+    else out += probe;
+    return out;
+  }
+
+  function describeCheck(c) {
+    const vi = UX.lang === 'vi';
+    const d = {
+      temperament: vi
+        ? [`Bước 1 — Tính cách ba câu`, `Đo được ${c.nums[0]} câu đạt độ dài, ${c.nums[1] ? 'có' : 'thiếu'} câu giới hạn (như "không", "chẳng", "đừng"). Cần ít nhất 3 câu và có ít nhất 1 câu giới hạn. Sửa mảng TEMPERAMENT.`]
+        : [`Step 1 — Three-sentence temperament`, `Measured ${c.nums[0]} sentences, boundary rule: ${c.nums[1] ? 'present' : 'missing'}. Need at least 3 sentences and one clear boundary ("never", "does not", "avoid"). Edit TEMPERAMENT.`],
+      pose: vi
+        ? [`Bước 1 — Dáng chú ý, tay ăn mừng và bóng đèn cảnh báo`, `Đầu lúc chú ý: ${fmt(c.nums[0], 1)}° (cần 2°–12°); tay phải lúc ăn mừng: ${fmt(c.nums[1], 1)}° (cần -85° đến -30°); bóng đèn ăng-ten đổi màu khi báo lỗi: ${c.nums[2] ? 'có' : 'chưa'}. Sửa các luật CSS Bước 1.`]
+        : [`Step 1 — Greet tilt, celebrate arm and alert bulb`, `Greet head tilt: ${fmt(c.nums[0], 1)}° (need 2°–12°); celebrate right arm: ${fmt(c.nums[1], 1)}° (need -85° to -30°); alert antenna bulb color shift: ${c.nums[2] ? 'yes' : 'no'}. Edit the Step 1 CSS rules.`],
+      board: vi
+        ? [`Bước 2 — Bảng trạng thái và chuyển đổi`, `Đo được ${c.nums[0]} dòng bảng và ${c.nums[1]} trạng thái đổi thật khi bấm nút. Cần tối thiểu 5 dòng và 4 trạng thái hoạt động. Kiểm tra STATES, TRANSITIONS và applyState.`]
+        : [`Step 2 — State board and live switching`, `Measured ${c.nums[0]} board rows and ${c.nums[1]} working states on click. Need at least 5 rows and 4 live states. Check STATES, TRANSITIONS and applyState.`],
+      priority: vi
+        ? [`Bước 3 — Ưu tiên khi nhiều sự kiện cùng tới`, `Khi gửi cụm 3 sự kiện, trạng thái nhận được là "${c.measured}" và nhật ký dài ${c.nums[0]} ký tự. Cần giữ "alert" và ghi rõ nhật ký. Kiểm tra PRIORITY và pickWithPriority.`]
+        : [`Step 3 — Priority resolves collisions`, `On a 3-event burst, resolved state was "${c.measured}" with log length ${c.nums[0]}. Need "alert" and a non-empty log. Check PRIORITY and pickWithPriority.`],
+      hold: vi
+        ? [`Bước 3 — Thời gian giữ trạng thái quan trọng`, `Kết quả thử bấm rê ngay sau lỗi rồi đợi 5 giây: ${c.measured}. Cần giữ "alert" ngay lập tức rồi nhả về "greet" sau khi hết giờ giữ. Kiểm tra HOLD_MS và holdUntil.`]
+        : [`Step 3 — Hold window protects alert`, `Immediate hover after alert then after 5 s: ${c.measured}. Need "alert -> greet". Check HOLD_MS and holdUntil.`],
+      idle: vi
+        ? [`Bước 4 — Nhịp rảnh, cử chỉ CSS và tự dừng an toàn`, `Đo được ${c.nums[0]} nhãn nhịp rảnh; CSS chớp/liếc: ${c.nums[1] ? 'có' : 'thiếu'}; giảm chuyển động: ${c.nums[2] ? 'có' : 'thiếu'}; dừng khi tab ẩn: ${c.nums[3] ? 'đạt' : 'chưa'}; dọn ở pagehide: ${c.nums[4] ? 'đạt' : 'chưa'}.`]
+        : [`Step 4 — Idle cues, CSS motion and lifecycle guards`, `Measured ${c.nums[0]} idle chips; blink/glance CSS: ${c.nums[1] ? 'yes' : 'missing'}; reduced motion: ${c.nums[2] ? 'yes' : 'missing'}; hidden-tab pause: ${c.nums[3] ? 'pass' : 'fail'}; pagehide cleanup: ${c.nums[4] ? 'pass' : 'fail'}.`],
+      craft: vi
+        ? [`Hoàn thiện — Vùng bấm, bo góc lồng và không tràn ngang`, `Nút thấp nhất ${c.nums[0]} px (cần >= 40 px), bo góc vỏ ${c.nums[1]} px so với sân khấu ${c.nums[2]} px (cần vỏ > sân khấu), tràn ngang: ${c.nums[3] ? 'không' : 'có'}.`]
+        : [`Craft — Touch target, nested radii and overflow`, `Shortest button ${c.nums[0]} px (need >= 40 px), outer radius ${c.nums[1]} px vs stage ${c.nums[2]} px (need outer > inner), horizontal overflow: ${c.nums[3] ? 'none' : 'detected'}.`],
+      runtime: vi
+        ? [`Lỗi chạy mã`, c.measured]
+        : [`Runtime error`, c.measured]
+    };
+    return d[c.id] || [c.id, c.measured];
+  }
+
+  function renderGrade() {
+    const sum = $('#grade-summary');
+    const list = $('#grade-results');
+    if (!lastGrade) {
+      sum.className = 'ket';
+      sum.textContent = UX.t('Paste your HTML file and press "Grade my code" to measure all 7 criteria.', 'Dán tệp HTML của bạn rồi bấm "Chấm bài" để đo cả 7 tiêu chí.');
+      list.innerHTML = '';
+      return;
+    }
+    if (lastGrade.timeout) {
+      sum.className = 'ket hong';
+      sum.textContent = UX.t('Timed out after 4.5 seconds — check your script for an infinite loop.', 'Hết giờ sau 4,5 giây — kiểm tra xem mã JS có vòng lặp vô hạn không.');
+      list.innerHTML = '';
+      return;
+    }
+    const passed = lastGrade.checks.filter((x) => x.pass).length;
+    const total = lastGrade.checks.length;
+    sum.className = passed === total ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(`Passed ${passed} / ${total} checks.`, `Đạt ${passed} / ${total} tiêu chí.`);
+    list.innerHTML = lastGrade.checks.map((c) => {
+      const [title, detail] = describeCheck(c);
+      const tag = c.pass ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Cần sửa');
+      return `<div class="grade-item${c.pass ? '' : ' fail'}"><strong>[${tag}] ${title}</strong><span>${detail}</span></div>`;
+    }).join('');
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    const data = event.data;
+    if (!data || data.type !== 'ttg-8-1-grade' || data.runId !== activeRunId) return;
+    clearTimeout(gradeTimeout);
+    activeRunId = null;
+    lastGrade = { timeout: false, checks: data.checks };
+    renderGrade();
+  });
+
+  function runGrader() {
+    const html = codeInput.value.trim();
+    if (!html) return;
+    clearTimeout(gradeTimeout);
+    activeRunId = Math.random().toString(36).slice(2) + Date.now();
+    $('#grade-summary').className = 'ket luu-y';
+    $('#grade-summary').textContent = UX.t('Running inside sandbox...', 'Đang chạy đo trong khung cát...');
+    overlayUser.srcdoc = html;
+    gradeFrame.srcdoc = buildProbeHtml(html, activeRunId);
+    gradeTimeout = setTimeout(() => {
+      activeRunId = null;
+      gradeFrame.srcdoc = '';
+      lastGrade = { timeout: true, checks: [] };
+      renderGrade();
+    }, 4500);
+  }
+
+  $('#btn-grade').addEventListener('click', runGrader);
+  $('#btn-paste-sol').addEventListener('click', async () => {
+    const html = await loadSample('loi-giai');
+    if (html) { codeInput.value = html; runGrader(); }
+  });
+  $('#btn-paste-bad').addEventListener('click', async () => {
+    const html = await loadSample('xau');
+    if (html) { codeInput.value = html; runGrader(); }
+  });
+
+  $('#in-op').addEventListener('input', () => {
+    const v = +$('#in-op').value;
+    $('#val-op').textContent = `${v}%`;
+    overlayUser.style.opacity = String(v / 100);
+  });
+
+  function renderAll() {
+    renderSim();
+    renderBugs();
+    renderGrade();
+  }
+
+  UX.khiDoiTieng(renderAll);
+  addEventListener('DOMContentLoaded', renderAll);
+})();
+</script>
+</body>
+</html>

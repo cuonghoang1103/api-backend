@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x700">
+<meta name="cat" content="1">
+<title>Sổ mẫu đã nhóm — Bước 2</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface-muted: #efece4;
+    --ink: #1c211e;
+    --ink-soft: #5a625c;
+    --line: #dfdbd1;
+    --accent: #8c3b20;
+    --accent-soft: #f6e8e2;
+    --avoid: #7c2d2d;
+    --avoid-soft: #f8ebeb;
+    --track: #e5e1d8;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151816;
+      --surface: #1e2320;
+      --surface-muted: #262c28;
+      --ink: #ecefe9;
+      --ink-soft: #a7b0a9;
+      --line: #333b36;
+      --accent: #e59272;
+      --accent-soft: #3b241b;
+      --avoid: #e58d8d;
+      --avoid-soft: #382020;
+      --track: #323935;
+      color-scheme: dark;
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--font);
+  }
+  .page {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 20px 56px;
+  }
+  .page-head h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 3.6vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 680;
+  }
+  .lead {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 0 0 14px;
+  }
+  .group-head h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 640;
+  }
+  .group-count {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .swatch-thumb {
+    background: var(--surface-muted);
+  }
+  .swatch-thumb svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .swatch-name {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 640;
+  }
+  .swatch-kind {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .swatch-note {
+    margin: 2px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .ranges {
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .ranges-intro {
+    margin: 0;
+    max-width: 64ch;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .range-label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .r-pad { --start: 44%; --span: 22%; --dot-a: 22%; --dot-b: 89%; }
+  .r-rad { --start: 25%; --span: 17%; --dot-a: 92%; --dot-b: 8%; }
+  .r-ratio { --start: 32%; --span: 16%; --dot-a: 64%; --dot-b: 88%; }
+  .r-accent { --start: 20%; --span: 10%; --dot-a: 75%; --dot-b: 50%; }
+  .range-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-bar {
+    width: 24px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--ink-soft);
+  }
+
+  /* Step 1: arrange liked swatches into an even grid with flat cards */
+  .group {
+    margin-top: 32px;
+  }
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .swatch-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+  }
+
+  /* Step 2: step back the contrast group so both tastes separate at a glance */
+  .group-contrast {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+  .swatch-grid-contrast {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+  .swatch-contrast {
+    flex-direction: row;
+    align-items: center;
+    background: var(--surface-muted);
+    border-style: dashed;
+  }
+  .swatch-contrast .swatch-thumb {
+    flex: 0 0 180px;
+    opacity: 0.78;
+  }
+  @media (max-width: 560px) {
+    .swatch-contrast {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .swatch-contrast .swatch-thumb {
+      flex: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <h1>Sổ mẫu đã nhóm</h1>
+    <p class="lead">Sáu mẫu giao diện chụp lại trong hai tháng, chia làm hai nhóm để đọc ra gu riêng của mình.</p>
+  </header>
+
+  <section class="group group-keep" aria-labelledby="keep-title">
+    <div class="group-head">
+      <h2 id="keep-title">Nhóm hợp mắt</h2>
+      <span class="group-count">4 mẫu</span>
+    </div>
+    <div class="swatch-grid">
+      <article class="swatch">
+        <div class="swatch-thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Mẫu giao diện Sổ Đọc Hiên Nhà">
+            <rect width="320" height="180" fill="#f9f7f2"/>
+            <rect x="24" y="18" width="58" height="7" rx="3.5" fill="#1d221f"/>
+            <rect x="236" y="19" width="24" height="5" rx="2.5" fill="#9ca39d"/>
+            <rect x="268" y="19" width="28" height="5" rx="2.5" fill="#9ca39d"/>
+            <line x1="24" y1="36" x2="296" y2="36" stroke="#e4e0d6"/>
+            <rect x="24" y="50" width="132" height="11" rx="4" fill="#1d221f"/>
+            <rect x="24" y="68" width="196" height="6" rx="3" fill="#777f79"/>
+            <rect x="24" y="88" width="128" height="72" rx="8" fill="#ffffff" stroke="#e4e0d6"/>
+            <rect x="36" y="102" width="18" height="4" rx="2" fill="#8c3b20"/>
+            <rect x="36" y="114" width="88" height="7" rx="3" fill="#1d221f"/>
+            <rect x="36" y="128" width="102" height="5" rx="2.5" fill="#8a918b"/>
+            <rect x="36" y="139" width="76" height="5" rx="2.5" fill="#8a918b"/>
+            <rect x="168" y="88" width="128" height="72" rx="8" fill="#ffffff" stroke="#e4e0d6"/>
+            <rect x="180" y="102" width="18" height="4" rx="2" fill="#8c3b20"/>
+            <rect x="180" y="114" width="94" height="7" rx="3" fill="#1d221f"/>
+            <rect x="180" y="128" width="98" height="5" rx="2.5" fill="#8a918b"/>
+            <rect x="180" y="139" width="68" height="5" rx="2.5" fill="#8a918b"/>
+          </svg>
+        </div>
+        <div class="swatch-body">
+          <h3 class="swatch-name">Sổ Đọc Hiên Nhà</h3>
+          <p class="swatch-kind">Trang ghi chú sách</p>
+          <p class="swatch-note">Nền ngả giấy nhẹ, lề rộng và đường kẻ mảnh nên đọc buổi tối không mỏi mắt.</p>
+        </div>
+      </article>
+
+      <article class="swatch">
+        <div class="swatch-thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Mẫu giao diện Lịch Xưởng Gốm">
+            <rect width="320" height="180" fill="#f7f4ec"/>
+            <rect x="24" y="20" width="64" height="7" rx="3.5" fill="#212522"/>
+            <rect x="244" y="16" width="52" height="16" rx="6" fill="#8c3b20"/>
+            <rect x="24" y="48" width="146" height="12" rx="4" fill="#212522"/>
+            <rect x="24" y="67" width="120" height="6" rx="3" fill="#7c827d"/>
+            <rect x="24" y="88" width="272" height="72" rx="8" fill="#ffffff" stroke="#e2ddd1"/>
+            <rect x="38" y="102" width="68" height="44" rx="6" fill="#f4efe6"/>
+            <rect x="48" y="114" width="38" height="6" rx="3" fill="#212522"/>
+            <rect x="48" y="126" width="26" height="5" rx="2.5" fill="#8c3b20"/>
+            <rect x="118" y="102" width="68" height="44" rx="6" fill="#f9f7f2" stroke="#e2ddd1"/>
+            <rect x="128" y="114" width="38" height="6" rx="3" fill="#212522"/>
+            <rect x="128" y="126" width="32" height="5" rx="2.5" fill="#8e948f"/>
+            <rect x="198" y="102" width="84" height="44" rx="6" fill="#f9f7f2" stroke="#e2ddd1"/>
+            <rect x="208" y="114" width="46" height="6" rx="3" fill="#212522"/>
+            <rect x="208" y="126" width="34" height="5" rx="2.5" fill="#8e948f"/>
+          </svg>
+        </div>
+        <div class="swatch-body">
+          <h3 class="swatch-name">Lịch Xưởng Gốm</h3>
+          <p class="swatch-kind">Trang đặt lịch thủ công</p>
+          <p class="swatch-note">Cả màn chỉ một màu đất nung cho nút đặt chỗ và giờ còn trống.</p>
+        </div>
+      </article>
+
+      <article class="swatch">
+        <div class="swatch-thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Mẫu giao diện Bếp Mùa Mưa">
+            <rect width="320" height="180" fill="#faf8f3"/>
+            <rect x="24" y="22" width="118" height="12" rx="4" fill="#1e2320"/>
+            <rect x="24" y="42" width="142" height="5" rx="2.5" fill="#858c86"/>
+            <rect x="24" y="64" width="118" height="92" rx="8" fill="#e9e2d4"/>
+            <circle cx="83" cy="108" r="24" fill="#d7cab4"/>
+            <circle cx="83" cy="108" r="14" fill="#8c3b20" opacity="0.28"/>
+            <rect x="164" y="68" width="76" height="7" rx="3" fill="#1e2320"/>
+            <rect x="164" y="84" width="132" height="5" rx="2.5" fill="#7c847e"/>
+            <rect x="164" y="96" width="120" height="5" rx="2.5" fill="#7c847e"/>
+            <rect x="164" y="108" width="106" height="5" rx="2.5" fill="#7c847e"/>
+            <rect x="164" y="130" width="64" height="18" rx="6" fill="#f3e6e0"/>
+            <rect x="176" y="137" width="40" height="4" rx="2" fill="#8c3b20"/>
+          </svg>
+        </div>
+        <div class="swatch-body">
+          <h3 class="swatch-name">Bếp Mùa Mưa</h3>
+          <p class="swatch-kind">Sổ công thức gia đình</p>
+          <p class="swatch-note">Không bóng đổ nặng, các phần tách nhau chủ yếu bằng khoảng trống thoáng.</p>
+        </div>
+      </article>
+
+      <article class="swatch">
+        <div class="swatch-thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Mẫu giao diện Trạm Đạp Xe Sáng">
+            <rect width="320" height="180" fill="#f6f5f0"/>
+            <rect x="24" y="20" width="90" height="14" rx="4" fill="#1c211e"/>
+            <rect x="24" y="40" width="56" height="5" rx="2.5" fill="#848b86"/>
+            <rect x="24" y="58" width="272" height="100" rx="8" fill="#ffffff" stroke="#e2dfd6"/>
+            <rect x="44" y="114" width="22" height="30" rx="4" fill="#d9d5cb"/>
+            <rect x="80" y="98" width="22" height="46" rx="4" fill="#d9d5cb"/>
+            <rect x="116" y="82" width="22" height="62" rx="4" fill="#8c3b20"/>
+            <rect x="152" y="104" width="22" height="40" rx="4" fill="#d9d5cb"/>
+            <rect x="188" y="92" width="22" height="52" rx="4" fill="#d9d5cb"/>
+            <rect x="224" y="110" width="22" height="34" rx="4" fill="#d9d5cb"/>
+            <rect x="260" y="120" width="16" height="24" rx="4" fill="#d9d5cb"/>
+          </svg>
+        </div>
+        <div class="swatch-body">
+          <h3 class="swatch-name">Trạm Đạp Xe Sáng</h3>
+          <p class="swatch-kind">Nhật ký quãng đường</p>
+          <p class="swatch-note">Số liệu rõ hàng, cột cao nhất mới tô màu nhấn, thông tin phụ lùi nhẹ.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="group group-contrast" aria-labelledby="contrast-title">
+    <div class="group-head">
+      <h2 id="contrast-title">Nhóm đẹp nhưng khác gu</h2>
+      <span class="group-count">2 mẫu đối chiếu</span>
+    </div>
+    <div class="swatch-grid swatch-grid-contrast">
+      <article class="swatch swatch-contrast">
+        <div class="swatch-thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Mẫu giao diện Xưởng Nhãn Dán Kẹo">
+            <rect width="320" height="180" fill="#fff5cc"/>
+            <rect x="18" y="18" width="112" height="24" rx="12" fill="#e84855" stroke="#1f1b24" stroke-width="2"/>
+            <rect x="224" y="18" width="78" height="24" rx="12" fill="#2b59c3" stroke="#1f1b24" stroke-width="2"/>
+            <rect x="18" y="56" width="134" height="104" rx="20" fill="#ffffff" stroke="#1f1b24" stroke-width="2"/>
+            <circle cx="85" cy="96" r="24" fill="#2ec4b6" stroke="#1f1b24" stroke-width="2"/>
+            <rect x="38" y="132" width="94" height="12" rx="6" fill="#1f1b24"/>
+            <rect x="168" y="56" width="134" height="104" rx="20" fill="#ffd166" stroke="#1f1b24" stroke-width="2"/>
+            <rect x="188" y="78" width="94" height="14" rx="7" fill="#1f1b24"/>
+            <rect x="188" y="102" width="74" height="8" rx="4" fill="#4a4453"/>
+            <rect x="188" y="124" width="84" height="20" rx="10" fill="#e84855" stroke="#1f1b24" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="swatch-body">
+          <h3 class="swatch-name">Xưởng Nhãn Dán Kẹo</h3>
+          <p class="swatch-kind">Cửa hàng quà lưu niệm</p>
+          <p class="swatch-note">Rất hợp bán đồ vui tươi với góc tròn lớn và nhiều màu rực, nhưng sẽ mỏi nếu dùng cho trang đọc dài.</p>
+        </div>
+      </article>
+
+      <article class="swatch swatch-contrast">
+        <div class="swatch-thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Mẫu giao diện Sân Khấu Đêm Xanh">
+            <rect width="320" height="180" fill="#0f131c"/>
+            <rect x="18" y="18" width="60" height="8" rx="1" fill="#38bdf8"/>
+            <rect x="242" y="16" width="60" height="14" rx="2" fill="#f59e0b"/>
+            <rect x="18" y="42" width="284" height="28" rx="2" fill="#f8fafc"/>
+            <rect x="18" y="78" width="212" height="22" rx="2" fill="#38bdf8"/>
+            <rect x="18" y="114" width="136" height="46" rx="2" fill="#1b2333" stroke="#38bdf8"/>
+            <rect x="30" y="128" width="84" height="8" rx="1" fill="#f8fafc"/>
+            <rect x="30" y="142" width="54" height="6" rx="1" fill="#94a3b8"/>
+            <rect x="166" y="114" width="136" height="46" rx="2" fill="#1b2333" stroke="#f59e0b"/>
+            <rect x="178" y="128" width="90" height="8" rx="1" fill="#f8fafc"/>
+            <rect x="178" y="142" width="62" height="6" rx="1" fill="#94a3b8"/>
+          </svg>
+        </div>
+        <div class="swatch-body">
+          <h3 class="swatch-name">Sân Khấu Đêm Xanh</h3>
+          <p class="swatch-kind">Trang bán vé đêm nhạc</p>
+          <p class="swatch-note">Hợp sự kiện ban đêm nhờ chữ khổng lồ và góc vuông sắc, nhưng nhịp quá gấp so với sản phẩm tĩnh lặng.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ranges" aria-labelledby="ranges-title">
+    <div class="group-head">
+      <h2 id="ranges-title">Dải số đo chung của nhóm hợp mắt</h2>
+      <span class="group-count">Đo từ 4 mẫu</span>
+    </div>
+    <p class="ranges-intro">Mỗi thanh là một thước đo từ hẹp tới rộng. Dải tô đậm cho thấy khoảng bốn mẫu hợp mắt gặp nhau; hai chấm rỗng là vị trí của hai mẫu khác gu.</p>
+    <div class="range-list">
+      <div class="range-row r-pad">
+        <span class="range-label">Khoảng đệm thẻ</span>
+        <div class="range-track" aria-hidden="true">
+          <span class="range-band"></span>
+          <span class="range-dot dot-a"></span>
+          <span class="range-dot dot-b"></span>
+        </div>
+        <span class="range-value">16–24 px</span>
+      </div>
+
+      <div class="range-row r-rad">
+        <span class="range-label">Độ bo góc khung</span>
+        <div class="range-track" aria-hidden="true">
+          <span class="range-band"></span>
+          <span class="range-dot dot-a"></span>
+          <span class="range-dot dot-b"></span>
+        </div>
+        <span class="range-value">6–10 px</span>
+      </div>
+
+      <div class="range-row r-ratio">
+        <span class="range-label">Tỉ lệ tiêu đề / chữ thường</span>
+        <div class="range-track" aria-hidden="true">
+          <span class="range-band"></span>
+          <span class="range-dot dot-a"></span>
+          <span class="range-dot dot-b"></span>
+        </div>
+        <span class="range-value">1,8–2,2×</span>
+      </div>
+
+      <div class="range-row r-accent">
+        <span class="range-label">Số màu nhấn mỗi màn</span>
+        <div class="range-track" aria-hidden="true">
+          <span class="range-band"></span>
+          <span class="range-dot dot-a"></span>
+          <span class="range-dot dot-b"></span>
+        </div>
+        <span class="range-value">1 màu</span>
+      </div>
+    </div>
+    <div class="range-legend">
+      <span class="legend-item"><span class="legend-bar" aria-hidden="true"></span>Vùng tụ của nhóm hợp mắt</span>
+      <span class="legend-item"><span class="legend-dot" aria-hidden="true"></span>Vị trí hai mẫu khác gu</span>
+    </div>
+  </section>
+
+  <section class="manifesto" aria-labelledby="manifesto-title">
+    <div class="group-head">
+      <h2 id="manifesto-title">Gọi tên gu bằng lời</h2>
+      <span class="group-count">3 chọn · 3 không</span>
+    </div>
+    <div class="manifesto-grid">
+      <!-- Step 4: paste the two boxes for your 3 adjectives and 3 never-rules here -->
+    </div>
+  </section>
+</main>
+</body>
+</html>

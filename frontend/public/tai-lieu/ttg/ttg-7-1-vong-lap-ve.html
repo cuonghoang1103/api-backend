@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.1 — Vòng lặp vẽ · Mô phỏng</title>
+<meta name="tieu-de-en" content="7.1 — The drawing loop · Interactive lab">
+<meta name="tieu-de-vi" content="7.1 — Vòng lặp vẽ · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.pg-grid { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+.pg-grid > * { min-width: 0; }
+@media (max-width: 820px) { .pg-grid { grid-template-columns: minmax(0, 1fr); } }
+.pg-grid pre { max-width: 100%; overflow-x: auto; }
+.pg-stage { width: 100%; min-width: 0; aspect-ratio: 2 / 1; background: #132030; border-radius: var(--bo); overflow: hidden; border: 1px solid var(--ke); position: relative; }
+.pg-stage canvas, .pg-stage svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.pg-stage [hidden] { display: none; }
+.pg-meta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s3) 0; font-size: var(--c1); }
+.pg-meta span { color: var(--phu); }
+.pg-meta strong { color: var(--chu); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.ctrl-grid { display: grid; gap: var(--s3) var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin: var(--s4) 0; }
+.ctrl-grid label { display: grid; gap: 2px; min-width: 0; font-size: var(--c1); color: var(--phu); }
+.ctrl-grid input[type="range"] { width: 100%; min-width: 0; }
+.ctrl-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+.ctrl-head .so { color: var(--chu); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0; }
+.code-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.code-bar h3 { margin: 0; font-size: var(--c2); }
+.diff-list { margin: 0; padding-left: 18px; font-size: var(--c1); }
+.diff-list li { margin: 2px 0; }
+.xau-wrap { margin: var(--s4) 0; }
+[data-xau] { background: #ffffff; color: #1f252c; border: 2px solid #cfd4dc; border-radius: 22px; padding: 14px; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24); }
+[data-xau] .xh { margin: 0 0 6px; padding: 2px 4px; }
+[data-xau] .xh h3 { margin: 0; font-size: 20px; color: #1f252c; }
+[data-xau] .xh p { margin: 2px 0 0; font-size: 13px; color: #6b7280; }
+[data-xau] .xs { width: 100%; min-width: 0; aspect-ratio: 2 / 1; border-radius: 10px; overflow: hidden; background: #132030; position: relative; }
+[data-xau] canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+[data-xau] .xb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; }
+[data-xau] .xa { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+[data-xau] .xbtn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: inherit; box-shadow: none; }
+[data-xau] .xbtn:hover { background: transparent; border-color: transparent; }
+[data-xau] .xrun { display: inline-flex; align-items: center; font-family: inherit; font-weight: 600; font-size: 12px; line-height: 1; height: 28px; padding: 0 10px; border: 0; border-radius: 16px; background: #18b86b; color: #fff; }
+[data-xau] .xrst { display: inline-flex; align-items: center; font-family: inherit; font-weight: 500; font-size: 12px; line-height: 1; height: 28px; padding: 0 10px; border: 1px solid #aeb5bf; border-radius: 0; background: #f4f5f7; color: #363d47; }
+[data-xau] .xt { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0; font-size: 13px; }
+[data-xau] .xm { display: grid; gap: 1px; padding: 4px 6px; border-radius: 6px; min-height: 44px; align-content: center; }
+[data-xau] .xm span { font-size: 12px; color: #9ba3ae; }
+[data-xau] .xbad { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+[data-xau] .xfaint { color: #adb5bd; font-weight: 600; }
+[data-xau] [data-loi] { cursor: pointer; position: relative; transition: outline-color .15s; }
+[data-xau] [data-loi]:hover { outline: 2px dashed #0f6e56; outline-offset: 2px; }
+[data-xau] [data-loi].da-tim { outline: 3px solid #0f6e56; outline-offset: 2px; }
+[data-xau] [data-loi].goi-y { outline: 3px solid #a33b1f; outline-offset: 3px; }
+.loi-log { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); }
+.loi-log li { background: var(--ma); border-radius: 8px; padding: var(--s2) var(--s3); font-size: var(--c1); }
+textarea.code-in { width: 100%; min-height: 220px; font: 400 13px/1.5 var(--mono); padding: var(--s3); border: 1px solid var(--ke); border-radius: var(--bo); background: var(--mat); color: var(--chu); resize: vertical; }
+.grade-list { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s2); }
+.grade-item { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); font-size: var(--c1); background: var(--mat); }
+.grade-item.ok { background: var(--nhan-nen); border-color: var(--nhan); }
+.grade-item.no { background: var(--canh-nen); border-color: var(--canh); }
+.grade-title { font-weight: 650; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin-bottom: 4px; }
+.grade-meta { color: var(--phu); margin: 0; }
+.overlay-box { position: relative; width: 100%; height: 520px; border: 1px solid var(--ke); border-radius: var(--bo); overflow: hidden; background: var(--mat); margin-top: var(--s3); }
+@media (max-width: 520px) { .overlay-box { height: 420px; } }
+.overlay-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sr-frame { display: block; width: 100%; height: 460px; border: 1px solid var(--ke); border-radius: var(--bo); background: var(--mat); margin-top: var(--s3); }
+.sr-frame[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-7-1-vong-lap-ve">
+    <span data-en>Back to the lesson</span>
+    <span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>7.1 — The drawing loop</span>
+  <span data-vi>7.1 — Vòng lặp vẽ</span>
+</h1>
+<p class="phu">
+  <span data-en>Test HiDPI scaling, delta time, frame clamping, and Canvas vs SVG on your own machine, hunt seven real bugs, and run the sandboxed grader on your code.</span>
+  <span data-vi>Thử mật độ điểm ảnh, bước thời gian, trần kẹp khung và so Canvas với SVG ngay trên máy bạn, tìm bảy lỗi thật, rồi chạy máy chấm trên mã của bạn.</span>
+</p>
+
+<!-- Section 1: Playground -->
+<section class="san" aria-labelledby="h-play">
+  <h2 id="h-play">
+    <span data-en>1. Pull the sliders</span>
+    <span data-vi>1. Kéo thử thông số</span>
+  </h2>
+  <div class="pg-grid">
+    <div>
+      <div class="pg-stage">
+        <canvas id="pg-canvas" width="600" height="300" aria-label="Canvas simulation"></canvas>
+        <svg id="pg-svg" viewBox="0 0 600 300" hidden aria-label="SVG simulation"></svg>
+      </div>
+      <div class="pg-meta">
+        <div><span data-en>Frame draw:</span><span data-vi>Vẽ khung:</span><strong id="m-ms">—</strong></div>
+        <div><span data-en>Backing pixels:</span><span data-vi>Điểm ảnh đệm:</span><strong id="m-px">—</strong></div>
+        <div><span data-en>DOM nodes:</span><span data-vi>Thẻ DOM:</span><strong id="m-nodes">1</strong></div>
+        <div><span data-en>Clock:</span><span data-vi>Đồng hồ:</span><strong id="m-time">—</strong></div>
+      </div>
+      <p class="phu" style="font-size:13px">
+        <span data-en>Frame time is measured live with performance.now() and depends on your machine and browser. Motion only runs after you press Run.</span>
+        <span data-vi>Thời gian vẽ được đo thật bằng performance.now() và phụ thuộc vào máy lẫn trình duyệt của bạn. Hình chỉ chạy khi bạn bấm Chạy.</span>
+      </p>
+      <div class="btn-row">
+        <button id="pg-toggle" class="chinh" type="button"><span data-en>Run</span><span data-vi>Chạy</span></button>
+        <button id="pg-replay" type="button"><span data-en>Replay</span><span data-vi>Chạy lại</span></button>
+        <button id="pg-tabjump" type="button"><span data-en>Simulate 3 s stall</span><span data-vi>Giả lập khựng 3 giây</span></button>
+        <button id="pg-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+      </div>
+      <div class="btn-row">
+        <button id="tg-clear" type="button" aria-pressed="true"><span data-en>clearRect: ON</span><span data-vi>Xoá khung cũ: BẬT</span></button>
+        <button id="tg-dt" type="button" aria-pressed="true"><span data-en>Use delta time dt: ON</span><span data-vi>Dùng bước thời gian dt: BẬT</span></button>
+        <button id="tg-cap" type="button" aria-pressed="true"><span data-en>Clamp dt: ON</span><span data-vi>Kẹp trần dt: BẬT</span></button>
+        <button id="tg-mode" type="button" aria-pressed="false"><span data-en>Renderer: Canvas</span><span data-vi>Bộ vẽ: Canvas</span></button>
+      </div>
+      <div class="ctrl-grid">
+        <label>
+          <span class="ctrl-head"><span data-en>Stars count</span><span data-vi>Số điểm sáng</span><span class="so" id="v-count">28</span></span>
+          <input id="sl-count" type="range" min="10" max="400" step="2" value="28">
+        </label>
+        <label>
+          <span class="ctrl-head"><span data-en>Simulated DPR</span><span data-vi>Mật độ điểm ảnh</span><span class="so" id="v-dpr">2,0x</span></span>
+          <input id="sl-dpr" type="range" min="0.25" max="2" step="0.25" value="2">
+        </label>
+        <label>
+          <span class="ctrl-head"><span data-en>Beacon speed</span><span data-vi>Tốc độ trôi</span><span class="so" id="v-speed">36 px/s</span></span>
+          <input id="sl-speed" type="range" min="10" max="120" step="2" value="36">
+        </label>
+        <label>
+          <span class="ctrl-head"><span data-en>Screen refresh</span><span data-vi>Tần số màn hình</span><span class="so" id="v-hz">60 Hz</span></span>
+          <input id="sl-hz" type="range" min="30" max="120" step="30" value="60">
+        </label>
+        <label>
+          <span class="ctrl-head"><span data-en>Max dt cap</span><span data-vi>Trần kẹp dt</span><span class="so" id="v-cap">50 ms</span></span>
+          <input id="sl-cap" type="range" min="20" max="200" step="10" value="50">
+        </label>
+      </div>
+    </div>
+    <div>
+      <div class="code-bar">
+        <h3><span data-en>Live code affected</span><span data-vi>Mã đang thay đổi</span></h3>
+        <button id="pg-copy" type="button"><span data-en>Copy</span><span data-vi>Chép mã</span></button>
+      </div>
+      <pre><code id="pg-code"></code></pre>
+      <div id="pg-diff" class="ket"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Spot the 7 bugs -->
+<section class="san" aria-labelledby="h-bugs">
+  <h2 id="h-bugs">
+    <span data-en>2. Find the seven mistakes</span>
+    <span data-vi>2. Tìm bảy lỗi trong bản xấu</span>
+  </h2>
+  <p>
+    <span data-en>Click each faulty part of the broken observatory below. You can also open the standalone file: <a href="ttg-7-1-vong-lap-ve/xau.html" target="_blank" rel="noopener">xau.html</a>.</span>
+    <span data-vi>Bấm trực tiếp vào chỗ bạn thấy sai trên đài quan sát bị lỗi bên dưới. Bạn cũng có thể mở tệp riêng: <a href="ttg-7-1-vong-lap-ve/xau.html" target="_blank" rel="noopener">xau.html</a>.</span>
+  </p>
+  <div class="btn-row" style="align-items:center">
+    <strong class="so" id="bug-score">0 / 7</strong>
+    <button id="bug-hint" type="button"><span data-en>Hint (highlight area)</span><span data-vi>Gợi ý (khoanh vùng)</span></button>
+    <button id="bug-reset" type="button"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+  </div>
+  <div id="bug-feedback" class="ket" hidden></div>
+
+  <div class="xau-wrap">
+    <div data-xau>
+      <div class="xh" data-loi="7" tabindex="0" role="button">
+        <h3>Đài quan sát quỹ đạo</h3>
+        <p>Các điểm sáng trôi qua khung ngắm (bản có lỗi).</p>
+      </div>
+      <div class="xs" data-loi="1" tabindex="0" role="button">
+        <canvas id="xau-canvas" width="300" height="150" aria-label="Broken blurry smeared canvas"></canvas>
+      </div>
+      <div class="xb">
+        <div class="xa">
+          <button type="button" class="xbtn" data-loi="4"><span class="xrun">Tạm dừng</span></button>
+          <button type="button" class="xbtn" data-loi="5"><span class="xrst">Chạy lại</span></button>
+        </div>
+        <div class="xt">
+          <div class="xm" data-loi="6" tabindex="0" role="button">
+            <span>Trạng thái</span>
+            <div class="xbad">Tự chạy (bỏ qua cài đặt máy)</div>
+          </div>
+          <div class="xm" data-loi="2" tabindex="0" role="button">
+            <span>Bước di chuyển</span>
+            <div><strong>+1,2 px / khung</strong></div>
+          </div>
+          <div class="xm" data-loi="3" tabindex="0" role="button">
+            <span>Hiệu năng</span>
+            <div class="xfaint">60 FPS cố định</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul id="bug-list" class="loi-log"></ul>
+</section>
+
+<!-- Section 3: Sandboxed self-grader & overlay -->
+<section class="san" aria-labelledby="h-grade">
+  <h2 id="h-grade">
+    <span data-en>3. Self-check and visual overlay</span>
+    <span data-vi>3. Tự chấm mã và chồng hình</span>
+  </h2>
+  <p>
+    <span data-en>Paste your complete HTML file below. It runs inside a script-only sandboxed iframe without same-origin access, measures real runtime behavior for half a second, and stops automatically if a loop hangs. Model files: <a href="ttg-7-1-vong-lap-ve/mau.html" target="_blank" rel="noopener">mau.html</a> · <a href="ttg-7-1-vong-lap-ve/loi-giai.html" target="_blank" rel="noopener">loi-giai.html</a>.</span>
+    <span data-vi>Dán toàn bộ tệp HTML của bạn vào ô dưới đây. Mã chạy trong khung cô lập chỉ cho chạy script (không có quyền truy cập trang ngoài), đo hành vi thật trong nửa giây và tự ngắt nếu vòng lặp bị treo. Tệp đối chiếu: <a href="ttg-7-1-vong-lap-ve/mau.html" target="_blank" rel="noopener">mau.html</a> · <a href="ttg-7-1-vong-lap-ve/loi-giai.html" target="_blank" rel="noopener">loi-giai.html</a>.</span>
+  </p>
+  <label for="code-in" class="phu" style="display:block;font-size:14px;margin-bottom:6px">
+    <span data-en>Your HTML file (including CSS and JavaScript):</span>
+    <span data-vi>Mã HTML đầy đủ của bạn (gồm CSS và JavaScript):</span>
+  </label>
+  <textarea id="code-in" class="code-in" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+  <div class="btn-row">
+    <button id="btn-grade" class="chinh" type="button"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-load-sol" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="btn-load-bad" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+  <div id="grade-summary" class="ket" hidden></div>
+  <iframe id="grade-frame" class="sr-frame" sandbox="allow-scripts" hidden title="Sandboxed grader runner"></iframe>
+  <ul id="grade-list" class="grade-list"></ul>
+
+  <h3>
+    <span data-en>Overlay on top of the model</span>
+    <span data-vi>Chồng hình lên mẫu</span>
+  </h3>
+  <div class="dieu-khien">
+    <label>
+      <span class="ctrl-head"><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span><span class="so" id="v-op">50%</span></span>
+      <input id="sl-opacity" type="range" min="0" max="100" step="5" value="50">
+    </label>
+  </div>
+  <div class="overlay-box">
+    <iframe id="ov-model" src="ttg-7-1-vong-lap-ve/mau.html" title="Model reference"></iframe>
+    <iframe id="ov-user" sandbox="allow-scripts" style="opacity:0.5" title="Your pasted page"></iframe>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t } = window.UX;
+  const nf = (n, d = 0) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  }).format(n);
+
+  const MODEL = { count: 28, dpr: 2, speed: 36, hz: 60, cap: 50, clampDt: true, clear: true, useDt: true, mode: 'canvas' };
+  const state = { ...MODEL, running: false, elapsed: 1.5, lastNow: 0, rafId: 0, acc: 0, bodies: [] };
+  const motionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const pgCanvas = $('#pg-canvas');
+  const pgCtx = pgCanvas.getContext('2d');
+  const pgSvg = $('#pg-svg');
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildBodies(w, h) {
+    const rand = mulberry32(71024);
+    const list = [
+      { x: Math.min(120, w * 0.22), y: h * 0.36, r: 4.2, ratio: 1, alpha: 1, kind: 'teal' },
+      { x: w * 0.56, y: h * 0.64, r: 3.6, ratio: 24 / 36, alpha: 1, kind: 'gold' }
+    ];
+    for (let i = 2; i < state.count; i++) {
+      list.push({
+        x: rand() * w,
+        y: 14 + rand() * Math.max(30, h - 28),
+        r: 1.2 + rand() * 1.3,
+        ratio: (10 + rand() * 18) / 36,
+        alpha: 0.45 + rand() * 0.5,
+        kind: i % 3 === 0 ? 'soft' : 'star'
+      });
+    }
+    return list;
+  }
+
+  let cssW = 540;
+  let cssH = 270;
+
+  function sizePlayground() {
+    const rect = pgCanvas.parentElement.getBoundingClientRect();
+    cssW = Math.max(240, Math.round(rect.width));
+    cssH = Math.max(120, Math.round(rect.height));
+    pgCanvas.width = Math.max(1, Math.round(cssW * state.dpr));
+    pgCanvas.height = Math.max(1, Math.round(cssH * state.dpr));
+    pgCtx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    pgSvg.setAttribute('viewBox', `0 0 ${cssW} ${cssH}`);
+  }
+
+  function resetBodies(advanceSec) {
+    sizePlayground();
+    state.bodies = buildBodies(cssW, cssH);
+    state.elapsed = 0;
+    if (advanceSec > 0) stepBodies(advanceSec);
+  }
+
+  function stepBodies(dt) {
+    state.elapsed += dt;
+    for (const b of state.bodies) {
+      const vx = state.speed * b.ratio;
+      b.x += state.useDt ? vx * dt : (vx / 60);
+      if (b.x > cssW + b.r) b.x = -b.r;
+    }
+  }
+
+  const colorOf = (kind) =>
+    kind === 'teal' ? '#7be0be' :
+    kind === 'gold' ? '#f0c46c' :
+    kind === 'soft' ? '#9ec2e0' : '#f4f1e6';
+
+  function drawCanvasScene(forceClear) {
+    if (state.clear || forceClear) {
+      pgCtx.clearRect(0, 0, cssW, cssH);
+      pgCtx.fillStyle = '#132030';
+      pgCtx.fillRect(0, 0, cssW, cssH);
+      const cx = Math.round(cssW * 0.5) + 0.5;
+      const cy = Math.round(cssH * 0.5) + 0.5;
+      pgCtx.strokeStyle = 'rgba(186, 210, 232, 0.14)';
+      pgCtx.lineWidth = 1;
+      pgCtx.beginPath();
+      for (const f of [0.25, 0.5, 0.75]) {
+        const x = Math.round(cssW * f) + 0.5;
+        pgCtx.moveTo(x, 0);
+        pgCtx.lineTo(x, cssH);
+      }
+      pgCtx.moveTo(0, cy);
+      pgCtx.lineTo(cssW, cy);
+      pgCtx.stroke();
+      pgCtx.strokeStyle = 'rgba(186, 210, 232, 0.24)';
+      for (const f of [0.24, 0.42]) {
+        pgCtx.beginPath();
+        pgCtx.arc(cx, cy, Math.min(cssW, cssH) * f, 0, Math.PI * 2);
+        pgCtx.stroke();
+      }
+    }
+    for (const b of state.bodies) {
+      const col = colorOf(b.kind);
+      pgCtx.save();
+      pgCtx.globalAlpha = b.alpha;
+      if (b.kind === 'teal' || b.kind === 'gold') {
+        pgCtx.strokeStyle = col;
+        pgCtx.lineWidth = 1;
+        pgCtx.globalAlpha = 0.38;
+        pgCtx.beginPath();
+        pgCtx.moveTo(b.x - state.speed * b.ratio * 0.6, b.y);
+        pgCtx.lineTo(b.x - b.r - 4, b.y);
+        pgCtx.stroke();
+        pgCtx.beginPath();
+        pgCtx.arc(b.x, b.y, b.r + 5, 0, Math.PI * 2);
+        pgCtx.stroke();
+        pgCtx.globalAlpha = 1;
+      }
+      pgCtx.fillStyle = col;
+      pgCtx.beginPath();
+      pgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      pgCtx.fill();
+      pgCtx.restore();
+    }
+  }
+
+  let svgDots = [];
+  function buildSvgBackdrop() {
+    const NS = 'http://www.w3.org/2000/svg';
+    pgSvg.textContent = '';
+    const el = (tag, attrs) => {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      return n;
+    };
+    pgSvg.appendChild(el('rect', { x: 0, y: 0, width: cssW, height: cssH, fill: '#132030' }));
+    for (const f of [0.25, 0.5, 0.75]) {
+      pgSvg.appendChild(el('line', { x1: cssW * f, y1: 0, x2: cssW * f, y2: cssH, stroke: 'rgba(186,210,232,0.14)', 'stroke-width': 1 }));
+    }
+    pgSvg.appendChild(el('line', { x1: 0, y1: cssH * 0.5, x2: cssW, y2: cssH * 0.5, stroke: 'rgba(186,210,232,0.14)', 'stroke-width': 1 }));
+    for (const f of [0.24, 0.42]) {
+      pgSvg.appendChild(el('circle', { cx: cssW * 0.5, cy: cssH * 0.5, r: Math.min(cssW, cssH) * f, fill: 'none', stroke: 'rgba(186,210,232,0.24)', 'stroke-width': 1 }));
+    }
+    svgDots = state.bodies.map((b) => {
+      const c = el('circle', { cx: b.x.toFixed(1), cy: b.y.toFixed(1), r: b.r.toFixed(1), fill: colorOf(b.kind), opacity: b.alpha.toFixed(2) });
+      pgSvg.appendChild(c);
+      return c;
+    });
+  }
+
+  function drawSvgScene() {
+    if (svgDots.length !== state.bodies.length) buildSvgBackdrop();
+    for (let i = 0; i < state.bodies.length; i++) {
+      svgDots[i].setAttribute('cx', state.bodies[i].x.toFixed(1));
+      svgDots[i].setAttribute('cy', state.bodies[i].y.toFixed(1));
+    }
+  }
+
+  function renderPlayground(forceClear = false) {
+    const t0 = performance.now();
+    if (state.mode === 'canvas') {
+      pgCanvas.hidden = false;
+      pgSvg.hidden = true;
+      drawCanvasScene(forceClear);
+    } else {
+      pgCanvas.hidden = true;
+      pgSvg.hidden = false;
+      drawSvgScene();
+    }
+    const ms = performance.now() - t0;
+    $('#m-ms').textContent = nf(ms, 2) + ' ms';
+    $('#m-px').textContent = state.mode === 'canvas' ? nf(pgCanvas.width * pgCanvas.height) : t('Vector', 'Véc-tơ');
+    $('#m-nodes').textContent = state.mode === 'canvas' ? '1' : nf(state.bodies.length + 7);
+    $('#m-time').textContent = nf(state.elapsed, 2) + ' s';
+  }
+
+  function updateCodeAndDiff() {
+    $('#v-count').textContent = nf(state.count);
+    $('#v-dpr').textContent = nf(state.dpr, 2) + 'x';
+    $('#v-speed').textContent = nf(state.speed) + ' px/s';
+    $('#v-hz').textContent = nf(state.hz) + ' Hz';
+    $('#v-cap').textContent = state.clampDt ? nf(state.cap) + ' ms' : t('Uncapped', 'Không kẹp');
+    $('#sl-cap').disabled = !state.clampDt;
+
+    const capSec = (state.cap / 1000).toFixed(2);
+    const dtLine = state.clampDt
+      ? `const dt = Math.min((now - lastTime) / 1000, ${capSec});`
+      : `const dt = (now - lastTime) / 1000; // uncapped — stalls teleport stars!`;
+    const clearLine = state.clear ? 'ctx.clearRect(0, 0, width, height);' : '// clearRect omitted — trails smear!';
+    const moveLine = state.useDt
+      ? `b.x += b.vx * dt; // ${state.speed} px/s at ${state.hz} Hz`
+      : `b.x += ${(state.speed / 60).toFixed(2)}; // fixed px/frame — ${state.hz / 60}x speed at ${state.hz} Hz`;
+
+    $('#pg-code').textContent =
+`const count = ${state.count}; // ${state.mode.toUpperCase()}
+const dpr = ${state.dpr.toFixed(2)};
+canvas.width = Math.round(width * dpr);
+canvas.height = Math.round(height * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+function tick(now) {
+  ${dtLine}
+  ${clearLine}
+  ${moveLine}
+}`;
+
+    const diffs = [];
+    if (state.count !== MODEL.count) {
+      const d = state.count - MODEL.count;
+      diffs.push(t(`Stars: ${nf(state.count)} (${d > 0 ? '+' : ''}${nf(d)} from model ${MODEL.count})`, `Số điểm sáng: ${nf(state.count)} (lệch ${d > 0 ? '+' : ''}${nf(d)} so với mẫu ${MODEL.count})`));
+    }
+    if (state.dpr !== MODEL.dpr) {
+      const d = state.dpr - MODEL.dpr;
+      diffs.push(t(`DPR: ${nf(state.dpr, 2)}x (${d > 0 ? '+' : ''}${nf(d, 2)}x from model 2.00x)`, `Mật độ điểm ảnh: ${nf(state.dpr, 2)}x (lệch ${d > 0 ? '+' : ''}${nf(d, 2)}x so với mẫu 2,00x)`));
+    }
+    if (state.speed !== MODEL.speed) {
+      const d = state.speed - MODEL.speed;
+      diffs.push(t(`Speed: ${nf(state.speed)} px/s (${d > 0 ? '+' : ''}${nf(d)} from model 36 px/s)`, `Tốc độ: ${nf(state.speed)} px/s (lệch ${d > 0 ? '+' : ''}${nf(d)} so với mẫu 36 px/s)`));
+    }
+    if (state.hz !== MODEL.hz) {
+      diffs.push(t(`Simulated refresh: ${nf(state.hz)} Hz (model baseline 60 Hz)`, `Tần số mô phỏng: ${nf(state.hz)} Hz (mốc mẫu 60 Hz)`));
+    }
+    if (!state.clampDt) {
+      diffs.push(t('dt clamp is OFF (a 3 s stall teleports dots far ahead)', 'Đã tắt kẹp trần dt (khựng 3 giây làm điểm sáng nhảy vọt)'));
+    } else if (state.cap !== MODEL.cap) {
+      const d = state.cap - MODEL.cap;
+      diffs.push(t(`dt cap: ${nf(state.cap)} ms (${d > 0 ? '+' : ''}${nf(d)} ms from model 50 ms)`, `Trần kẹp dt: ${nf(state.cap)} ms (lệch ${d > 0 ? '+' : ''}${nf(d)} ms so với mẫu 50 ms)`));
+    }
+    if (!state.clear) diffs.push(t('clearRect is OFF (old frames smear)', 'Đã tắt clearRect (khung cũ bị nhoè vệt)'));
+    if (!state.useDt) diffs.push(t('Delta time dt is OFF (speed depends on Hz)', 'Đã tắt dt (tốc độ bị lệ thuộc tần số màn hình)'));
+    if (state.mode !== 'canvas') diffs.push(t('Renderer switched to SVG DOM nodes', 'Đang vẽ bằng thẻ DOM của SVG thay vì Canvas'));
+
+    const box = $('#pg-diff');
+    if (!diffs.length) {
+      box.className = 'ket';
+      box.textContent = t('Matches every model value.', 'Đang khớp hoàn toàn với mẫu.');
+    } else {
+      box.className = 'ket luu-y';
+      const head = t(`Differs from model (${diffs.length}):`, `Đang lệch mẫu (${diffs.length} mục):`);
+      box.innerHTML = `<strong>${head}</strong><ul class="diff-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+
+    $('#tg-clear').setAttribute('aria-pressed', String(state.clear));
+    $('#tg-clear').textContent = state.clear ? t('clearRect: ON', 'Xoá khung cũ: BẬT') : t('clearRect: OFF', 'Xoá khung cũ: TẮT');
+    $('#tg-dt').setAttribute('aria-pressed', String(state.useDt));
+    $('#tg-dt').textContent = state.useDt ? t('Use delta time dt: ON', 'Dùng bước thời gian dt: BẬT') : t('Use delta time dt: OFF', 'Dùng bước thời gian dt: TẮT');
+    $('#tg-cap').setAttribute('aria-pressed', String(state.clampDt));
+    $('#tg-cap').textContent = state.clampDt ? t('Clamp dt: ON', 'Kẹp trần dt: BẬT') : t('Clamp dt: OFF', 'Kẹp trần dt: TẮT');
+    $('#tg-mode').setAttribute('aria-pressed', String(state.mode === 'svg'));
+    $('#tg-mode').textContent = state.mode === 'canvas' ? t('Renderer: Canvas', 'Bộ vẽ: Canvas') : t('Renderer: SVG', 'Bộ vẽ: SVG');
+    $('#pg-toggle').textContent = state.running ? t('Pause', 'Tạm dừng') : t('Run', 'Chạy');
+  }
+
+  function stopPg() {
+    state.running = false;
+    cancelAnimationFrame(state.rafId);
+    updateCodeAndDiff();
+  }
+
+  function tickPg(now) {
+    if (!state.running) return;
+    const raw = state.lastNow ? (now - state.lastNow) / 1000 : 1 / 60;
+    state.lastNow = now;
+    const clamped = state.clampDt ? Math.min(raw, state.cap / 1000) : raw;
+    const stepDur = 1 / state.hz;
+    state.acc += clamped;
+    let stepped = false;
+    let guard = 0;
+    while (state.acc >= stepDur && guard < 8) {
+      stepBodies(stepDur);
+      state.acc -= stepDur;
+      stepped = true;
+      guard++;
+    }
+    if (stepped) renderPlayground(false);
+    state.rafId = requestAnimationFrame(tickPg);
+  }
+
+  function startPg() {
+    if (motionMQ.matches) {
+      stepBodies(0.1);
+      renderPlayground(true);
+      return;
+    }
+    if (state.running) return;
+    state.running = true;
+    state.lastNow = 0;
+    state.acc = 0;
+    updateCodeAndDiff();
+    state.rafId = requestAnimationFrame(tickPg);
+  }
+
+  $('#sl-count').addEventListener('input', (e) => {
+    state.count = Number(e.target.value);
+    resetBodies(state.elapsed);
+    svgDots = [];
+    renderPlayground(true);
+    updateCodeAndDiff();
+  });
+  $('#sl-dpr').addEventListener('input', (e) => {
+    state.dpr = Number(e.target.value);
+    sizePlayground();
+    renderPlayground(true);
+    updateCodeAndDiff();
+  });
+  $('#sl-speed').addEventListener('input', (e) => {
+    state.speed = Number(e.target.value);
+    renderPlayground(true);
+    updateCodeAndDiff();
+  });
+  $('#sl-hz').addEventListener('input', (e) => {
+    state.hz = Number(e.target.value);
+    updateCodeAndDiff();
+  });
+  $('#sl-cap').addEventListener('input', (e) => {
+    state.cap = Number(e.target.value);
+    updateCodeAndDiff();
+  });
+  $('#tg-clear').addEventListener('click', () => {
+    state.clear = !state.clear;
+    if (state.clear) renderPlayground(true);
+    updateCodeAndDiff();
+  });
+  $('#tg-dt').addEventListener('click', () => {
+    state.useDt = !state.useDt;
+    updateCodeAndDiff();
+  });
+  $('#tg-cap').addEventListener('click', () => {
+    state.clampDt = !state.clampDt;
+    updateCodeAndDiff();
+  });
+  $('#tg-mode').addEventListener('click', () => {
+    state.mode = state.mode === 'canvas' ? 'svg' : 'canvas';
+    svgDots = [];
+    renderPlayground(true);
+    updateCodeAndDiff();
+  });
+  $('#pg-toggle').addEventListener('click', () => (state.running ? stopPg() : startPg()));
+  $('#pg-replay').addEventListener('click', () => {
+    stopPg();
+    resetBodies(0);
+    renderPlayground(true);
+    startPg();
+  });
+  $('#pg-tabjump').addEventListener('click', () => {
+    const jump = state.clampDt ? Math.min(3, state.cap / 1000) : 3;
+    stepBodies(jump);
+    renderPlayground(false);
+    updateCodeAndDiff();
+  });
+  $('#pg-reset').addEventListener('click', () => {
+    stopPg();
+    Object.assign(state, MODEL);
+    $('#sl-count').value = MODEL.count;
+    $('#sl-dpr').value = MODEL.dpr;
+    $('#sl-speed').value = MODEL.speed;
+    $('#sl-hz').value = MODEL.hz;
+    $('#sl-cap').value = MODEL.cap;
+    svgDots = [];
+    resetBodies(1.5);
+    renderPlayground(true);
+    updateCodeAndDiff();
+  });
+  $('#pg-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#pg-code').textContent);
+      $('#pg-copy').textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { $('#pg-copy').textContent = t('Copy', 'Chép mã'); }, 1200);
+    } catch {}
+  });
+
+  // Section 2: Ugly version canvas & 7-bug hunt
+  let uglyRaf = 0;
+  function drawUglyCanvas() {
+    const c = $('#xau-canvas');
+    const g = c.getContext('2d');
+    let list = [];
+    function initUgly() {
+      const rand = mulberry32(71024);
+      list = [
+        { x: 40, y: 54, r: 3.6, vx: 1.2, col: '#7be0be' },
+        { x: 165, y: 96, r: 3.1, vx: 0.8, col: '#f0c46c' }
+      ];
+      for (let i = 0; i < 26; i++) {
+        list.push({ x: rand() * 300, y: 12 + rand() * 126, r: 1.3 + rand() * 1.1, vx: 0.4 + rand() * 0.7, col: i < 8 ? '#9ec2e0' : '#f4f1e6' });
+      }
+      g.fillStyle = '#132030';
+      g.fillRect(0, 0, 300, 150);
+      g.strokeStyle = 'rgba(186,210,232,0.22)';
+      g.beginPath();
+      g.arc(150, 75, 62, 0, Math.PI * 2);
+      g.stroke();
+    }
+    function stepUgly() {
+      for (const b of list) {
+        b.x += b.vx;
+        if (b.x > 304) b.x = -4;
+        g.fillStyle = b.col;
+        g.beginPath();
+        g.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    initUgly();
+    for (let f = 0; f < 18; f++) stepUgly();
+    let frameCount = 18;
+    function tickUgly() {
+      if (motionMQ.matches || document.hidden) { uglyRaf = 0; return; }
+      if (frameCount >= 220) { initUgly(); frameCount = 0; }
+      stepUgly();
+      frameCount++;
+      uglyRaf = requestAnimationFrame(tickUgly);
+    }
+    if (!motionMQ.matches) uglyRaf = requestAnimationFrame(tickUgly);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(uglyRaf); uglyRaf = 0; }
+      else if (!motionMQ.matches && !uglyRaf) uglyRaf = requestAnimationFrame(tickUgly);
+    });
+  }
+
+  const BUGS = {
+    1: {
+      en: ['Stretched 300×150 bitmap and missing clearRect', 'Stretching the default bitmap blurs thin lines, and skipping clearRect smears every star into a streak.', 'Resize canvas.width/height by DPR, call setTransform(dpr, 0, 0, dpr, 0, 0), and clearRect before each draw.'],
+      vi: ['Khung 300×150 bị kéo giãn và quên clearRect', 'Kéo giãn lưới mặc định làm nét mờ nhoè, còn bỏ clearRect khiến sao kéo thành vệt dài.', 'Nhân width và height với DPR, gọi setTransform(dpr, 0, 0, dpr, 0, 0) và xoá bằng clearRect trước mỗi khung.']
+    },
+    2: {
+      en: ['Fixed pixels per frame instead of delta time', 'Adding +1.2 px every frame makes a 120 Hz display run twice as fast as a 60 Hz display.', 'Multiply velocity by clamped elapsed seconds: b.x += b.vx * dt.'] ,
+      vi: ['Cộng điểm ảnh cố định mỗi khung thay vì nhân dt', 'Cộng +1,2 px mỗi khung khiến màn 120 Hz chạy nhanh gấp đôi màn 60 Hz.', 'Nhân vận tốc với số giây đã trôi được kẹp trần: b.x += b.vx * dt.']
+    },
+    3: {
+      en: ['Fake fixed FPS and low-contrast readout', 'Printing a hardcoded 60 FPS hides real frame cost, and light grey #adb5bd on white fails AA contrast.', 'Measure each frame with performance.now() and darken muted labels to pass 4.5:1 contrast.'],
+      vi: ['Ghi cứng 60 FPS và chữ phụ quá nhạt', 'Ghi sẵn 60 FPS không đo thật thời gian vẽ, còn màu #adb5bd trên nền trắng trượt chuẩn tương phản AA.', 'Đo từng khung bằng performance.now() và dùng chữ phụ đủ đậm đạt ít nhất 4,5:1.']
+    },
+    4: {
+      en: ['Tiny 28px button with outline removed', 'A 28px tall button is hard to tap on phones, and outline: none hides keyboard focus.', 'Give every control at least min-height: 44px and a clear :focus-visible outline.'] ,
+      vi: ['Nút cao 28px và bị gỡ vòng tiêu điểm', 'Nút quá nhỏ khó bấm trên điện thoại, còn outline: none làm người dùng phím Tab mất dấu.', 'Đặt min-height ít nhất 44px và thêm vòng :focus-visible rõ nét.']
+    },
+    5: {
+      en: ['Cramped Replay button with mismatched radius and no reset', 'A 2px gap with square corners next to a pill button breaks visual rhythm, and clicking it never resets the seed.', 'Give buttons an 8px gap, matching 8px corners, and reset elapsed time and bodies on Replay.'] ,
+      vi: ['Nút Chạy lại đặt sát rạt, bo góc lệch và không đặt lại', 'Khe 2px với góc vuông cạnh nút bo tròn làm lạc nhịp, và bấm vào không đưa cảnh về ban đầu.', 'Dùng khe 8px, bo góc đồng bộ 8px, và đặt lại thời gian lẫn vị trí hạt khi bấm Chạy lại.']
+    },
+    6: {
+      en: ['Auto-running while ignoring prefers-reduced-motion and hidden tabs', 'Looping nonstop drains battery in background tabs and bothers visitors who prefer reduced motion.', 'Start on a calm frame, check prefers-reduced-motion, and pause on visibilitychange.'] ,
+      vi: ['Tự chạy bất chấp giảm chuyển động và tab ẩn', 'Vòng lặp chạy ngầm đốt pin khi ẩn tab và gây khó chịu cho người bật giảm chuyển động.', 'Dừng ở khung tĩnh khi mới mở, đọc prefers-reduced-motion và dừng khi visibilitychange báo tab ẩn.']
+    },
+    7: {
+      en: ['Heavy drop shadow, thick border, and cramped header', 'A 44px dark shadow makes the card feel heavy, the 2px border looks clunky, and tight header margins crowd the sky box.', 'Use a clean 1px border without heavy shadows and give the header comfortable breathing room above the canvas.'] ,
+      vi: ['Bóng đổ dày, viền thẻ thô và tiêu đề dính sát khung trời', 'Bóng dày 44px làm thẻ nặng nề, viền 2px thô và phần tiêu đề sát rạt vào khung bầu trời.', 'Dùng viền mảnh 1px không đổ bóng dày và chừa khoảng thở rộng giữa tiêu đề với khung vẽ.']
+    }
+  };
+
+  const foundBugs = new Set();
+  function renderBugState() {
+    $('#bug-score').textContent = `${foundBugs.size} / 7`;
+    const ul = $('#bug-list');
+    ul.innerHTML = [...foundBugs].sort((a, b) => a - b).map((id) => {
+      const [name, why, fix] = BUGS[id][UX.lang === 'vi' ? 'vi' : 'en'];
+      return `<li><strong>#${id} — ${name}:</strong> ${why} <em>${t('Fix:', 'Sửa:')}</em> ${fix}</li>`;
+    }).join('');
+  }
+
+  $$('[data-xau] [data-loi]').forEach((el) => {
+    const pick = (e) => {
+      e.stopPropagation();
+      const id = Number(el.dataset.loi);
+      el.classList.remove('goi-y');
+      el.classList.add('da-tim');
+      foundBugs.add(id);
+      const [name, why, fix] = BUGS[id][UX.lang === 'vi' ? 'vi' : 'en'];
+      const fb = $('#bug-feedback');
+      fb.hidden = false;
+      fb.className = 'ket';
+      fb.innerHTML = `<strong>${t('Found bug', 'Tìm ra lỗi')} #${id}: ${name}</strong><br>${why} ${fix}`;
+      renderBugState();
+    };
+    el.addEventListener('click', pick);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+  });
+
+  $('#bug-hint').addEventListener('click', () => {
+    $$('[data-xau] .goi-y').forEach((n) => n.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!foundBugs.has(i)) {
+        const el = $(`[data-xau] [data-loi="${i}"]`);
+        if (el) { el.classList.add('goi-y'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        break;
+      }
+    }
+  });
+
+  $('#bug-reset').addEventListener('click', () => {
+    foundBugs.clear();
+    $$('[data-xau] [data-loi]').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    $('#bug-feedback').hidden = true;
+    renderBugState();
+  });
+
+  // Section 3: Sandboxed self-grader (sandbox="allow-scripts", NO allow-same-origin)
+  const gradeFrame = $('#grade-frame');
+  const ovUser = $('#ov-user');
+  let activeRunId = '';
+  let gradeTimer = 0;
+
+  function buildProbeHead() {
+    return `<script>
+(function(){
+  const S = window.__TTG_PROBE = {
+    raf: 0, caf: 0, perf: 0, clear: 0, fillRect: 0, setTransform: 0, maxScale: 1,
+    reducedMotion: false, vis: false, cleanup: false, errors: []
+  };
+  let synthMode = false;
+  let synthCb = null;
+  let muteDraw = false;
+  window.__TTG_SET_SYNTH = (on) => { synthMode = on; if (!on) synthCb = null; };
+  window.__TTG_TAKE_CB = () => { const f = synthCb; synthCb = null; return f; };
+  window.__TTG_MUTE_DRAW = (on) => { muteDraw = on; };
+  window.addEventListener('error', (e) => S.errors.push(String(e.message || e)));
+  const oRaf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = function(cb){
+    if (synthMode) { synthCb = cb; return 99999; }
+    S.raf++;
+    return oRaf(cb);
+  };
+  const oCaf = window.cancelAnimationFrame.bind(window);
+  window.cancelAnimationFrame = function(id){ S.caf++; return oCaf(id); };
+  const oPerf = performance.now.bind(performance);
+  performance.now = function(){ S.perf++; return oPerf(); };
+  const oMM = window.matchMedia.bind(window);
+  window.matchMedia = function(q){
+    if (/prefers-reduced-motion/i.test(String(q))) {
+      S.reducedMotion = true;
+      return {
+        matches: false,
+        media: String(q),
+        onchange: null,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+        dispatchEvent() { return false; }
+      };
+    }
+    return oMM(q);
+  };
+  const oDocAdd = document.addEventListener.bind(document);
+  document.addEventListener = function(ev, fn, opt){
+    if (ev === 'visibilitychange') S.vis = true;
+    if (ev === 'pagehide' || ev === 'beforeunload') S.cleanup = true;
+    return oDocAdd(ev, fn, opt);
+  };
+  const oWinAdd = window.addEventListener.bind(window);
+  window.addEventListener = function(ev, fn, opt){
+    if (ev === 'visibilitychange') S.vis = true;
+    if (ev === 'pagehide' || ev === 'beforeunload') S.cleanup = true;
+    return oWinAdd(ev, fn, opt);
+  };
+  const P = CanvasRenderingContext2D.prototype;
+  const oClear = P.clearRect;
+  P.clearRect = function(){
+    if (muteDraw) return;
+    if (!synthMode) S.clear++;
+    return oClear.apply(this, arguments);
+  };
+  const oFill = P.fillRect;
+  P.fillRect = function(){
+    if (muteDraw) return;
+    if (!synthMode) S.fillRect++;
+    return oFill.apply(this, arguments);
+  };
+  for (const fn of ['arc', 'stroke', 'fill', 'moveTo', 'lineTo', 'beginPath']) {
+    const orig = P[fn];
+    P[fn] = function(){ if (muteDraw) return; return orig.apply(this, arguments); };
+  }
+  const oSetT = P.setTransform;
+  P.setTransform = function(a){
+    S.setTransform++;
+    const sc = typeof a === 'number' ? a : (a && a.a) || 1;
+    if (sc > S.maxScale) S.maxScale = sc;
+    return oSetT.apply(this, arguments);
+  };
+  const oScale = P.scale;
+  P.scale = function(x){
+    S.setTransform++;
+    if (typeof x === 'number' && x > S.maxScale) S.maxScale = x;
+    return oScale.apply(this, arguments);
+  };
+})();
+<\/script>`;
+  }
+
+  function buildProbeTail(runId) {
+    return `<script>
+(function(){
+  const RUN = ${JSON.stringify(runId)};
+  function sample(c){
+    try {
+      const g = c.getContext('2d');
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      const step = Math.max(4, Math.floor(d.length / 4 / 2400) * 4);
+      const colors = new Set();
+      let opaque = 0;
+      let total = 0;
+      const sig = [];
+      for (let i = 0; i < d.length; i += step) {
+        total++;
+        if (d[i+3] >= 240) opaque++;
+        const k = (d[i] >> 3) + ',' + (d[i+1] >> 3) + ',' + (d[i+2] >> 3);
+        colors.add(k);
+        sig.push(d[i], d[i+1], d[i+2]);
+      }
+      return { colors: colors.size, opaqueRatio: total ? opaque / total : 0, sig };
+    } catch (e) {
+      return { colors: 0, opaqueRatio: 0, sig: [], err: String(e) };
+    }
+  }
+  function sigDiff(a, b){
+    let n = 0;
+    const len = Math.min(a.sig.length, b.sig.length);
+    for (let i = 0; i < len; i++) {
+      if (Math.abs(a.sig[i] - b.sig[i]) > 10) n++;
+    }
+    return n;
+  }
+  function runSynthChecks(c, btnReplay, btnToggle){
+    const out = { dtOk: false, clampOk: false, wrapOk: false, moveDiff: 0, rateDiff: 0, stallDiff: 0, wrapMoveDiff: 0 };
+    if (!c || !btnReplay || btnReplay.disabled) return out;
+    function resetStart(){
+      window.__TTG_SET_SYNTH(true);
+      btnReplay.click();
+      return window.__TTG_TAKE_CB();
+    }
+    function stepMany(cb0, times){
+      let cb = cb0;
+      for (const ts of times) {
+        if (!cb) break;
+        cb(ts);
+        cb = window.__TTG_TAKE_CB();
+      }
+      return cb;
+    }
+    try {
+      // 1. 60 Hz vs 120 Hz over identical 0.5 s elapsed duration
+      let cb = resetStart();
+      if (!cb) return out;
+      const s0 = sample(c);
+      const t60 = [1000];
+      for (let i = 1; i <= 30; i++) t60.push(1000 + i * (1000 / 60));
+      stepMany(cb, t60);
+      const s60 = sample(c);
+
+      cb = resetStart();
+      const t120 = [1000];
+      for (let i = 1; i <= 60; i++) t120.push(1000 + i * (1000 / 120));
+      stepMany(cb, t120);
+      const s120 = sample(c);
+
+      out.moveDiff = sigDiff(s0, s60);
+      out.rateDiff = sigDiff(s60, s120);
+      out.dtOk = out.moveDiff > 0 && out.rateDiff <= Math.max(6, out.moveDiff * 0.25);
+
+      // 2. Clamp dt check: 250 ms jump vs 10,000 ms (10 s) jump should match if dt is clamped <= 0.25 s
+      cb = resetStart();
+      stepMany(cb, [1000, 1250]);
+      const s250 = sample(c);
+
+      cb = resetStart();
+      stepMany(cb, [1000, 11000]);
+      const s10s = sample(c);
+
+      out.stallDiff = sigDiff(s250, s10s);
+      out.clampOk = out.moveDiff > 0 && out.stallDiff <= Math.max(6, out.moveDiff * 0.15);
+
+      // 3. Wrap-around check: fast-forward 120 s (2400 steps x 50 ms), then verify dots still move over 0.5 s
+      cb = resetStart();
+      if (cb) {
+        cb(1000);
+        cb = window.__TTG_TAKE_CB();
+        window.__TTG_MUTE_DRAW(true);
+        let ts = 1000;
+        for (let i = 0; i < 2400 && cb; i++) {
+          ts += 50;
+          cb(ts);
+          cb = window.__TTG_TAKE_CB();
+        }
+        window.__TTG_MUTE_DRAW(false);
+        if (cb) { ts += 50; cb(ts); cb = window.__TTG_TAKE_CB(); }
+        const s120s = sample(c);
+        for (let i = 0; i < 10 && cb; i++) {
+          ts += 50;
+          cb(ts);
+          cb = window.__TTG_TAKE_CB();
+        }
+        const s120_5s = sample(c);
+        out.wrapMoveDiff = sigDiff(s120s, s120_5s);
+        out.wrapOk = out.wrapMoveDiff > 0;
+      }
+    } catch (e) {
+      if (window.__TTG_PROBE) window.__TTG_PROBE.errors.push(String(e));
+    } finally {
+      window.__TTG_MUTE_DRAW(false);
+      window.__TTG_SET_SYNTH(false);
+      if (btnToggle && !btnToggle.disabled && /dừng|pause/i.test(btnToggle.textContent)) btnToggle.click();
+    }
+    return out;
+  }
+  function finish(){
+    const S = window.__TTG_PROBE || {};
+    if (typeof document.onvisibilitychange === 'function' || typeof window.onvisibilitychange === 'function') S.vis = true;
+    if (typeof window.onpagehide === 'function' || typeof window.onbeforeunload === 'function') S.cleanup = true;
+    const c = document.querySelector('canvas');
+    const rect = c ? c.getBoundingClientRect() : { width: 0, height: 0 };
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const s1 = c ? sample(c) : { colors: 0, opaqueRatio: 0, sig: [] };
+    const btnToggle = document.querySelector('#btn-toggle, button');
+    const btnReplay = document.querySelector('#btn-replay');
+    const rafBefore = S.raf;
+    const clearBefore = S.clear;
+    if (btnReplay && !btnReplay.disabled) btnReplay.click();
+    else if (btnToggle && !btnToggle.disabled) btnToggle.click();
+
+    setTimeout(() => {
+      const s2 = c ? sample(c) : { colors: 0, opaqueRatio: 0, sig: [] };
+      const diff = sigDiff(s1, s2);
+      const rafDelta = S.raf - rafBefore;
+      const clearDelta = S.clear - clearBefore;
+      if (btnToggle && !btnToggle.disabled) btnToggle.click();
+      setTimeout(() => {
+        const synth = runSynthChecks(c, btnReplay, btnToggle);
+        const btns = [...document.querySelectorAll('button')];
+        const minBtn = btns.length ? Math.min(...btns.map((b) => b.getBoundingClientRect().height)) : 0;
+        const overflow = document.documentElement.scrollWidth - window.innerWidth;
+        const msEl = document.querySelector('#out-ms');
+        const msText = msEl ? msEl.textContent.trim() : '';
+        const hasRealMs = /\\d+[.,]\\d+\\s*ms/i.test(msText);
+        parent.postMessage({
+          type: 'ttg-7-1-grade',
+          runId: RUN,
+          data: {
+            hasCanvas: !!c,
+            cw: c ? c.width : 0,
+            ch: c ? c.height : 0,
+            rw: Math.round(rect.width),
+            rh: Math.round(rect.height),
+            dpr,
+            colors: s1.colors,
+            opaqueBg: s1.opaqueRatio >= 0.9,
+            fillRect: S.fillRect,
+            diff,
+            dtOk: synth.dtOk,
+            clampOk: synth.clampOk,
+            wrapOk: synth.wrapOk,
+            rateDiff: synth.rateDiff,
+            stallDiff: synth.stallDiff,
+            wrapMoveDiff: synth.wrapMoveDiff,
+            rafDelta,
+            clearTotal: S.clear,
+            clearDelta,
+            setTransform: S.setTransform,
+            perf: S.perf,
+            hasRealMs,
+            msText,
+            caf: S.caf,
+            reducedMotion: S.reducedMotion,
+            vis: S.vis,
+            cleanup: S.cleanup,
+            minBtn: Math.round(minBtn),
+            overflow: Math.round(overflow),
+            errors: S.errors.slice(0, 3)
+          }
+        }, '*');
+      }, 120);
+    }, 520);
+  }
+  window.addEventListener('load', () => setTimeout(finish, 80));
+})();
+<\/script>`;
+  }
+
+  function injectProbes(html, runId) {
+    let out = html;
+    const headTag = /<head[^>]*>/i;
+    if (headTag.test(out)) out = out.replace(headTag, (m) => m + '\n' + buildProbeHead());
+    else out = buildProbeHead() + '\n' + out;
+    const bodyClose = /<\/body>/i;
+    if (bodyClose.test(out)) out = out.replace(bodyClose, buildProbeTail(runId) + '\n</body>');
+    else out = out + '\n' + buildProbeTail(runId);
+    return out;
+  }
+
+  function evaluateReport(d) {
+    const expectW = Math.round(d.rw * d.dpr);
+    const expectH = Math.round(d.rh * d.dpr);
+    const hidpiOk = d.hasCanvas && !(d.cw === 300 && d.ch === 150) && Math.abs(d.cw - expectW) <= 8 && Math.abs(d.ch - expectH) <= 8 && d.setTransform >= 1;
+    return [
+      {
+        ok: d.hasCanvas && d.colors >= 2 && d.clearTotal >= 1 && d.fillRect >= 1 && d.opaqueBg,
+        name: t('Step 1: Draw onto Canvas, clear old pixels, and paint sky', 'Bước 1: Vẽ lên Canvas, gọi clearRect và tô nền trời'),
+        got: t(`${d.colors} color buckets, clearRect ${d.clearTotal}×, fillRect ${d.fillRect}×, sky ${d.opaqueBg ? 'opaque' : 'transparent'}`, `${d.colors} nhóm màu, clearRect ${d.clearTotal} lần, fillRect ${d.fillRect} lần, nền ${d.opaqueBg ? 'đã tô kín' : 'trong suốt'}`),
+        need: t('At least 2 colors, clearRect ≥ 1, fillRect ≥ 1, and opaque sky', 'Ít nhất 2 nhóm màu, clearRect ≥ 1, fillRect ≥ 1 và nền trời tô kín'),
+        fix: t('Get the 2d context, call clearRect, set fillStyle to p.sky, call fillRect, and draw every body.', 'Lấy ngữ cảnh 2d, gọi clearRect, đặt fillStyle bằng p.sky, gọi fillRect rồi vẽ từng hạt.')
+      },
+      {
+        ok: hidpiOk,
+        name: t('Step 2: Crisp HiDPI backing store', 'Bước 2: Canvas nét theo mật độ điểm ảnh'),
+        got: t(`bitmap ${d.cw}×${d.ch} for CSS ${d.rw}×${d.rh} at ${nf(d.dpr, 1)}x, setTransform ${d.setTransform}×`, `lưới ảnh ${d.cw}×${d.ch} cho hộp ${d.rw}×${d.rh} ở ${nf(d.dpr, 1)}x, setTransform ${d.setTransform} lần`),
+        need: t(`approx ${expectW}×${expectH} and setTransform ≥ 1`, `xấp xỉ ${expectW}×${expectH} và setTransform ≥ 1`),
+        fix: t('Multiply rect width/height by capped devicePixelRatio and call ctx.setTransform(dpr, 0, 0, dpr, 0, 0).', 'Nhân kích thước hộp với devicePixelRatio (kẹp tối đa 2) rồi gọi ctx.setTransform(dpr, 0, 0, dpr, 0, 0).')
+      },
+      {
+        ok: d.diff > 0 && d.clearDelta >= 2 && d.dtOk && d.clampOk && d.wrapOk,
+        name: t('Step 3: Frame-rate-independent dt, stall clamp, and wrap-around', 'Bước 3: Chuyển động theo dt đều ở 60/120 Hz, kẹp khựng và bao biên'),
+        got: t(`60 vs 120 Hz: ${d.dtOk ? 'match' : 'drift'}, 10 s stall clamp: ${d.clampOk ? 'ok' : 'jumped'}, wrap after 120 s: ${d.wrapOk ? 'ok' : 'empty'}, clearRect ${d.clearDelta}×`, `60/120 Hz: ${d.dtOk ? 'khớp' : 'lệch'}, kẹp khựng 10 s: ${d.clampOk ? 'đạt' : 'nhảy vọt'}, bao biên sau 120 s: ${d.wrapOk ? 'đạt' : 'mất sao'}, clearRect ${d.clearDelta} lần`),
+        need: t('60/120 Hz match, 10 s stall clamped, dots keep wrapping, and clearRect ≥ 2', 'Khớp 60/120 Hz, kẹp khựng 10 s, giữ bao biên và clearRect ≥ 2'),
+        fix: t('Update b.x += b.vx * dt with wrap-around (width + b.r to -b.r), clamp dt at 0.05 s, and clearRect each frame.', 'Cập nhật b.x += b.vx * dt kèm bao biên (width + b.r về -b.r), kẹp dt ở 0,05 s và gọi clearRect mỗi khung.')
+      },
+      {
+        ok: d.rafDelta >= 4 && d.caf >= 1,
+        name: t('Step 4: requestAnimationFrame loop and clean pause', 'Bước 4: Vòng lặp requestAnimationFrame và dừng gọn'),
+        got: t(`${d.rafDelta} rAF calls in 0.5 s, cancelAnimationFrame ${d.caf}×`, `${d.rafDelta} lần gọi rAF trong 0,5 giây, cancelAnimationFrame ${d.caf} lần`),
+        need: t('At least 4 rAF frames and cancelAnimationFrame ≥ 1 on pause', 'Ít nhất 4 khung rAF và gọi cancelAnimationFrame ≥ 1 khi dừng'),
+        fix: t('Schedule frames with requestAnimationFrame(tick) and stop with cancelAnimationFrame(rafId).', 'Lên lịch khung bằng requestAnimationFrame(tick) và huỷ bằng cancelAnimationFrame(rafId).')
+      },
+      {
+        ok: d.perf >= 2 && d.hasRealMs,
+        name: t('Step 5: Real frame timing with performance.now()', 'Bước 5: Đo thật bằng performance.now()'),
+        got: t(`performance.now() ${d.perf}×, #out-ms = "${d.msText || '—'}"`, `performance.now() ${d.perf} lần, #out-ms = "${d.msText || '—'}"`),
+        need: t('performance.now() ≥ 2 and #out-ms shows real ms', 'performance.now() ≥ 2 và #out-ms hiện số ms thật'),
+        fix: t('Measure before and after update + drawFrame with performance.now() and write the result to #out-ms.', 'Đo trước và sau khi tính cộng vẽ bằng performance.now() rồi in ra #out-ms.')
+      },
+      {
+        ok: d.reducedMotion && d.vis && d.cleanup,
+        name: t('Step 6: Reduced motion, hidden tab pause, and cleanup', 'Bước 6: Tôn trọng giảm chuyển động, tab ẩn và dọn dẹp'),
+        got: t(`reduced-motion: ${d.reducedMotion ? 'yes' : 'no'}, visibilitychange: ${d.vis ? 'yes' : 'no'}, pagehide: ${d.cleanup ? 'yes' : 'no'}`, `giảm chuyển động: ${d.reducedMotion ? 'có' : 'chưa'}, tab ẩn: ${d.vis ? 'có' : 'chưa'}, dọn khi rời trang: ${d.cleanup ? 'có' : 'chưa'}`),
+        need: t('All three guards active', 'Đủ cả ba lớp bảo vệ'),
+        fix: t('Check matchMedia("(prefers-reduced-motion: reduce)"), pause on visibilitychange, and clean up on pagehide.', 'Kiểm tra matchMedia("(prefers-reduced-motion: reduce)"), dừng ở visibilitychange và dọn ở pagehide.')
+      },
+      {
+        ok: d.minBtn >= 44 && d.overflow <= 1,
+        name: t('Controls ≥ 44px and zero horizontal overflow', 'Nút bấm đủ 44px và không tràn ngang'),
+        got: t(`shortest button ${d.minBtn}px, horizontal overflow ${d.overflow}px`, `nút thấp nhất ${d.minBtn}px, tràn ngang ${d.overflow}px`),
+        need: t('Buttons ≥ 44px tall and overflow ≤ 1px', 'Nút cao tối thiểu 44px và tràn ngang ≤ 1px'),
+        fix: t('Keep min-height: 44px on buttons and width: min(100%, 880px) on the panel.', 'Giữ min-height: 44px cho nút và width: min(100%, 880px) cho khung chính.')
+      }
+    ];
+  }
+
+  let lastReport = null;
+  function renderGradeResults() {
+    if (!lastReport) return;
+    const checks = evaluateReport(lastReport);
+    const passed = checks.filter((c) => c.ok).length;
+    const sum = $('#grade-summary');
+    sum.hidden = false;
+    sum.className = passed === checks.length ? 'ket' : 'ket hong';
+    sum.textContent = passed === checks.length
+      ? t(`Passed ${passed} / ${checks.length} checks.`, `Đạt đủ ${passed} / ${checks.length} tiêu chí.`)
+      : t(`Passed ${passed} / ${checks.length} checks. Fix the red items below and run again.`, `Đạt ${passed} / ${checks.length} tiêu chí. Xem mục đỏ bên dưới để sửa rồi chấm lại.`);
+
+    $('#grade-list').innerHTML = checks.map((c) => `
+      <li class="grade-item ${c.ok ? 'ok' : 'no'}">
+        <div class="grade-title"><span>${c.name}</span><span>${c.ok ? t('Pass', 'Đạt') : t('Needs fix', 'Chưa đạt')}</span></div>
+        <p class="grade-meta"><strong>${t('Measured:', 'Đo được:')}</strong> ${c.got} · <strong>${t('Target:', 'Cần:')}</strong> ${c.need}</p>
+        ${c.ok ? '' : `<p class="grade-meta"><strong>${t('How to fix:', 'Sửa ở đâu:')}</strong> ${c.fix}</p>`}
+      </li>`).join('');
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== gradeFrame.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg-7-1-grade' || e.data.runId !== activeRunId) return;
+    clearTimeout(gradeTimer);
+    lastReport = e.data.data;
+    renderGradeResults();
+    gradeFrame.removeAttribute('srcdoc');
+    gradeFrame.hidden = true;
+  });
+
+  function runGrader() {
+    const code = $('#code-in').value.trim();
+    if (!code) return;
+    clearTimeout(gradeTimer);
+    const runId = 'run-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+    activeRunId = runId;
+    const sum = $('#grade-summary');
+    sum.hidden = false;
+    sum.className = 'ket luu-y';
+    sum.textContent = t('Running your code in the sandbox for ~0.6 s…', 'Đang chạy mã của bạn trong khung cô lập khoảng 0,6 giây…');
+    $('#grade-list').innerHTML = '';
+    ovUser.srcdoc = code;
+    gradeFrame.hidden = false;
+    void gradeFrame.offsetHeight;
+    requestAnimationFrame(() => {
+      if (activeRunId !== runId) return;
+      gradeFrame.srcdoc = injectProbes(code, runId);
+    });
+    gradeTimer = setTimeout(() => {
+      activeRunId = '';
+      gradeFrame.removeAttribute('srcdoc');
+      gradeFrame.hidden = true;
+      sum.className = 'ket hong';
+      sum.textContent = t('Timed out after 4.5 seconds. Check for an infinite loop or a syntax error.', 'Hết giờ sau 4,5 giây. Kiểm tra xem vòng lặp có bị treo hoặc lỗi cú pháp không.');
+    }, 4500);
+  }
+
+  async function loadSample(relPath) {
+    try {
+      const res = await fetch(relPath);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      $('#code-in').value = await res.text();
+      runGrader();
+    } catch {
+      const sum = $('#grade-summary');
+      sum.hidden = false;
+      sum.className = 'ket luu-y';
+      sum.textContent = t(`Could not fetch ${relPath} over file://. Open the file in a tab, copy its source, and paste it above.`, `Trình duyệt chặn tải ${relPath} qua file://. Hãy mở tệp trong thẻ mới, chép mã nguồn rồi dán vào ô trên.`);
+    }
+  }
+
+  $('#btn-grade').addEventListener('click', runGrader);
+  $('#btn-load-sol').addEventListener('click', () => loadSample('ttg-7-1-vong-lap-ve/loi-giai.html'));
+  $('#btn-load-bad').addEventListener('click', () => loadSample('ttg-7-1-vong-lap-ve/xau.html'));
+  $('#sl-opacity').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    ovUser.style.opacity = String(v / 100);
+    $('#v-op').textContent = v + '%';
+  });
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPg(); });
+  window.addEventListener('resize', () => { sizePlayground(); svgDots = []; renderPlayground(true); });
+  window.addEventListener('pagehide', () => { stopPg(); cancelAnimationFrame(uglyRaf); clearTimeout(gradeTimer); });
+
+  UX.khiDoiTieng(() => {
+    updateCodeAndDiff();
+    renderPlayground(false);
+    renderBugState();
+    renderGradeResults();
+  });
+
+  resetBodies(1.5);
+  renderPlayground(true);
+  updateCodeAndDiff();
+  drawUglyCanvas();
+  renderBugState();
+})();
+</script>
+</body>
+</html>

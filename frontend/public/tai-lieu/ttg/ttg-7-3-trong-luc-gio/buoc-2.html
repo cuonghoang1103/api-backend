@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="960x620">
+<title>Buồng gió chiều — Bước 2</title>
+<style>
+  :root {
+    --bg: #f5f3ec;
+    --surface: #fffefb;
+    --canvas-bg: #faf8f2;
+    --ink: #1b2220;
+    --muted: #58625e;
+    --line: #dedbd0;
+    --accent: #0f6e56;
+    --accent-soft: #e2f1ea;
+    --gravity: #b84a27;
+    --wind: #0f766e;
+    --drag: #9a6700;
+    --seed-a: #47524e;
+    --seed-b: #747d78;
+    --seed-c: #969285;
+    --grid: rgba(27, 34, 32, 0.07);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111517;
+      --surface: #171d20;
+      --canvas-bg: #141a1d;
+      --ink: #edf1ef;
+      --muted: #9ea8a3;
+      --line: #2a3338;
+      --accent: #6fd0ae;
+      --accent-soft: #17382f;
+      --gravity: #f08a66;
+      --wind: #5cd6c8;
+      --drag: #eab340;
+      --seed-a: #adb8b3;
+      --seed-b: #7d8984;
+      --seed-c: #989386;
+      --grid: rgba(237, 241, 239, 0.07);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 23px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  .wrap {
+    max-width: 914px;
+    margin: 0 auto;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 24px);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .sub {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bar button {
+    font: 500 14px/1 inherit;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .bar button:hover {
+    border-color: var(--accent);
+  }
+  .bar button[aria-pressed="true"],
+  .bar button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--surface);
+    font-weight: 600;
+  }
+  .bar button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 900 / 460;
+    border-radius: 8px;
+    background: var(--canvas-bg);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+  }
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-g { background: var(--gravity); }
+  .dot-w { background: var(--wind); }
+  .dot-d { background: var(--drag); }
+  .status {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div>
+      <h1>Buồng gió chiều</h1>
+      <p class="sub">Hạt giấy và sỏi nhỏ rơi qua một khoảng sân có gió.</p>
+    </div>
+    <div class="bar">
+      <button id="btn-play" class="primary" type="button">Chạy</button>
+      <button id="btn-replay" type="button">Chạy lại</button>
+      <button id="btn-arrows" type="button" aria-pressed="true">Mũi tên lực</button>
+    </div>
+  </header>
+  <section class="stage">
+    <canvas id="world" width="900" height="460" aria-label="Cảnh các hạt rơi dưới tác động của trọng lực và gió"></canvas>
+  </section>
+  <footer class="meta">
+    <div class="legend">
+      <span class="key"><span class="dot dot-g"></span>Trọng lực</span>
+      <span class="key"><span class="dot dot-w"></span>Gió</span>
+      <span class="key"><span class="dot dot-d"></span>Lực cản</span>
+    </div>
+    <span id="status" class="status">Khung mẫu đang dừng</span>
+  </footer>
+</main>
+<script>
+const W = 900;
+const H = 460;
+const GROUND_Y = 416;
+const FIXED_DT = 1 / 60;
+const HERO_FRAMES = 96;
+const SEED = 7302;
+
+const canvas = document.getElementById('world');
+const ctx = canvas.getContext('2d');
+const btnPlay = document.getElementById('btn-play');
+const btnReplay = document.getElementById('btn-replay');
+const btnArrows = document.getElementById('btn-arrows');
+const statusEl = document.getElementById('status');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let colors = readColors();
+let particles = [];
+let simTime = 0;
+let wind = 0;
+let windTarget = 180;
+let showArrows = true;
+let running = false;
+let rafId = 0;
+let lastTs = 0;
+
+function readColors() {
+  const s = getComputedStyle(document.documentElement);
+  return {
+    bg: s.getPropertyValue('--canvas-bg').trim(),
+    ink: s.getPropertyValue('--ink').trim(),
+    muted: s.getPropertyValue('--muted').trim(),
+    line: s.getPropertyValue('--line').trim(),
+    grid: s.getPropertyValue('--grid').trim(),
+    gravity: s.getPropertyValue('--gravity').trim(),
+    wind: s.getPropertyValue('--wind').trim(),
+    drag: s.getPropertyValue('--drag').trim(),
+    seedA: s.getPropertyValue('--seed-a').trim(),
+    seedB: s.getPropertyValue('--seed-b').trim(),
+    seedC: s.getPropertyValue('--seed-c').trim()
+  };
+}
+
+function setupCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function labelFontSize(basePx) {
+  const cssW = canvas.getBoundingClientRect().width || W;
+  const scale = Math.min(1, cssW / W);
+  return Math.round(Math.min(34, basePx / Math.max(scale, 0.32)));
+}
+
+/* Fixed-seed generator so screenshots and replays match */
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function resetWorld() {
+  const rand = makeRng(SEED);
+  const tones = [colors.seedA, colors.seedB, colors.seedC];
+  simTime = 0;
+  wind = 0;
+  windTarget = 180;
+  particles = [{
+    x: 300,
+    y: 72,
+    vx: 60,
+    vy: 0,
+    r: 6.5,
+    tone: colors.ink,
+    tracked: true,
+    rest: 0,
+    trail: [[300, 72]]
+  }];
+  for (let i = 1; i < 24; i++) {
+    const x = 110 + rand() * 640;
+    const y = 34 + rand() * 88;
+    const vx = 24 + rand() * 64;
+    const vy = -10 + rand() * 26;
+    const r = 3.2 + rand() * 2.8;
+    particles.push({
+      x,
+      y,
+      vx,
+      vy,
+      r,
+      tone: tones[i % tones.length],
+      tracked: false,
+      rest: 0,
+      trail: [[x, y]]
+    });
+  }
+}
+
+function simulateStep(dt) {
+  simTime += dt;
+  windTarget = Math.floor(simTime / 1.0) % 2 === 0 ? 180 : -150;
+  if (typeof updateWind === 'function') updateWind(dt);
+  for (const p of particles) {
+    if (typeof applyGravity === 'function') applyGravity(p, dt);
+    if (typeof applyWind === 'function') applyWind(p, dt);
+    if (typeof applyDrag === 'function') applyDrag(p, dt);
+    if (typeof moveParticle === 'function') moveParticle(p, dt);
+    if (p.y > GROUND_Y - p.r) {
+      p.y = GROUND_Y - p.r;
+      p.vy = 0;
+      p.vx *= 0.86;
+      p.rest += dt;
+      if (p.rest > 0.85 && running) {
+        p.x = 120 + ((p.x * 1.37) % 640);
+        p.y = 32;
+        p.vx = 48;
+        p.vy = 0;
+        p.rest = 0;
+        p.trail = [[p.x, p.y]];
+      }
+    }
+    if (p.x < 14) p.x = W - 14;
+    if (p.x > W - 14) p.x = 14;
+    p.trail.push([p.x, p.y]);
+    if (p.trail.length > 72) p.trail.shift();
+  }
+}
+
+function drawBackdrop() {
+  ctx.fillStyle = colors.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = colors.grid;
+  ctx.lineWidth = 1;
+  for (const y of [100, 200, 300]) {
+    ctx.beginPath();
+    ctx.moveTo(28, y + 0.5);
+    ctx.lineTo(W - 28, y + 0.5);
+    ctx.stroke();
+  }
+
+  /* Ground line with quiet ticks */
+  ctx.strokeStyle = colors.line;
+  ctx.beginPath();
+  ctx.moveTo(28, GROUND_Y + 0.5);
+  ctx.lineTo(W - 28, GROUND_Y + 0.5);
+  for (let x = 60; x <= W - 60; x += 60) {
+    ctx.moveTo(x + 0.5, GROUND_Y);
+    ctx.lineTo(x + 0.5, GROUND_Y + 7);
+  }
+  ctx.stroke();
+
+  /* Top-right wind bar */
+  const windFont = labelFontSize(11);
+  const cx = W - Math.max(96, Math.round(windFont * 3.6));
+  const cy = 34;
+  ctx.strokeStyle = colors.line;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 56, cy);
+  ctx.lineTo(cx + 56, cy);
+  ctx.moveTo(cx, cy - 6);
+  ctx.lineTo(cx, cy + 6);
+  ctx.stroke();
+
+  const bar = Math.max(-54, Math.min(54, wind * 0.3));
+  if (Math.abs(bar) > 1) {
+    ctx.strokeStyle = colors.wind;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + bar, cy);
+    ctx.stroke();
+  }
+  ctx.fillStyle = colors.muted;
+  ctx.font = `500 ${windFont}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('Gió hiện tại', cx, cy + 9 + windFont);
+}
+
+function drawArrow(ctx, x, y, fx, fy, color, label) {
+  const dx = fx * FORCE_SCALE;
+  const dy = fy * FORCE_SCALE;
+  if (Math.hypot(dx, dy) < 4) return;
+  const tx = x + dx;
+  const ty = y + dy;
+  const angle = Math.atan2(dy, dx);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(tx, ty);
+  ctx.moveTo(tx, ty);
+  ctx.lineTo(tx - 9 * Math.cos(angle - 0.45), ty - 9 * Math.sin(angle - 0.45));
+  ctx.moveTo(tx, ty);
+  ctx.lineTo(tx - 9 * Math.cos(angle + 0.45), ty - 9 * Math.sin(angle + 0.45));
+  ctx.stroke();
+  ctx.font = `600 ${labelFontSize(12)}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = dx < -8 ? 'right' : 'left';
+  ctx.fillText(label, tx + (dx < -8 ? -8 : 8), ty + (dy > 20 ? 4 : dy < -20 ? -4 : 0));
+  ctx.restore();
+}
+
+function render() {
+  drawBackdrop();
+  for (const p of particles) {
+    if (p.trail.length > 1) {
+      ctx.save();
+      ctx.strokeStyle = p.tone;
+      ctx.globalAlpha = p.tracked ? 0.42 : 0.18;
+      ctx.lineWidth = p.tracked ? 2 : 1.3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p.trail[0][0], p.trail[0][1]);
+      for (let i = 1; i < p.trail.length; i++) {
+        const dx = Math.abs(p.trail[i][0] - p.trail[i - 1][0]);
+        if (dx > 120) ctx.moveTo(p.trail[i][0], p.trail[i][1]);
+        else ctx.lineTo(p.trail[i][0], p.trail[i][1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.fillStyle = p.tone;
+    ctx.globalAlpha = p.tracked ? 1 : 0.78;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+    if (p.tracked) {
+      ctx.strokeStyle = colors.ink;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r + 5.5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  if (showArrows && typeof drawForceArrows === 'function') {
+    drawForceArrows(ctx, particles[0]);
+  }
+}
+
+function stopLoop() {
+  running = false;
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  btnPlay.textContent = 'Chạy';
+}
+
+function frame(ts) {
+  if (!running) return;
+  const raw = lastTs ? (ts - lastTs) / 1000 : FIXED_DT;
+  lastTs = ts;
+  const dt = Math.min(raw, 0.05);
+  simulateStep(dt);
+  render();
+  rafId = requestAnimationFrame(frame);
+}
+
+function startLoop() {
+  if (reducedMotion.matches) {
+    simulateStep(FIXED_DT * 6);
+    render();
+    statusEl.textContent = 'Giảm chuyển động đang bật, nhích từng bước';
+    return;
+  }
+  if (running) return;
+  running = true;
+  lastTs = 0;
+  btnPlay.textContent = 'Tạm dừng';
+  statusEl.textContent = 'Đang chạy';
+  rafId = requestAnimationFrame(frame);
+}
+
+function showHeroFrame() {
+  stopLoop();
+  resetWorld();
+  for (let i = 0; i < HERO_FRAMES; i++) simulateStep(FIXED_DT);
+  render();
+  statusEl.textContent = 'Khung mẫu đang dừng';
+}
+
+btnPlay.addEventListener('click', () => {
+  if (running) {
+    stopLoop();
+    statusEl.textContent = 'Đã tạm dừng';
+  } else {
+    startLoop();
+  }
+});
+
+btnReplay.addEventListener('click', () => {
+  stopLoop();
+  resetWorld();
+  render();
+  if (reducedMotion.matches) {
+    for (let i = 0; i < HERO_FRAMES; i++) simulateStep(FIXED_DT);
+    render();
+    statusEl.textContent = 'Giảm chuyển động đang bật, dừng ở khung mẫu';
+  } else {
+    startLoop();
+  }
+});
+
+btnArrows.addEventListener('click', () => {
+  showArrows = !showArrows;
+  btnArrows.setAttribute('aria-pressed', String(showArrows));
+  render();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && running) {
+    stopLoop();
+    statusEl.textContent = 'Tự dừng khi chuyển tab';
+  }
+});
+
+window.addEventListener('pagehide', stopLoop);
+window.addEventListener('resize', render);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  colors = readColors();
+  for (let i = 0; i < particles.length; i++) {
+    const tones = [colors.seedA, colors.seedB, colors.seedC];
+    particles[i].tone = i === 0 ? colors.ink : tones[i % tones.length];
+  }
+  render();
+});
+
+/* Step 1: gravity adds to velocity, velocity adds to position */
+const GRAVITY = 240; /* px/s^2 downward pull */
+
+function applyGravity(p, dt) {
+  p.vy += GRAVITY * dt;
+}
+
+function moveParticle(p, dt) {
+  p.x += p.vx * dt;
+  p.y += p.vy * dt;
+}
+
+/* Step 2: wind eases toward its target instead of snapping */
+const WIND_EASE = 2.4; /* closes 4% of the gap per 60 Hz frame */
+
+function updateWind(dt) {
+  wind += (windTarget - wind) * WIND_EASE * dt;
+}
+
+function applyWind(p, dt) {
+  p.vx += wind * dt;
+}
+
+setupCanvas();
+showHeroFrame();
+</script>
+</body>
+</html>

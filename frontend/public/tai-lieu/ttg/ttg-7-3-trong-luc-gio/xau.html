@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buồng gió chiều — Phiên bản xấu</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px 16px;
+    background: #eef1f5;
+    color: #20242c;
+    font: 400 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap {
+    max-width: 914px;
+    margin: 0 auto;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 2px 0 0;
+    color: #9ba3b0;
+    font-size: 13px;
+  }
+  /* Mistake 5: tiny cramped buttons under 44px with no clear active state or focus ring */
+  .bar {
+    display: flex;
+    gap: 3px;
+  }
+  .bar button {
+    font: 500 11px/1 inherit;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 3px;
+    border: 1px solid #c9cfd8;
+    background: #ffffff;
+    color: #4b5563;
+    cursor: pointer;
+    outline: none;
+  }
+  /* Mistake 6: thick muddy shadow and identical inner/outer border radius */
+  .stage {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.34);
+  }
+  /* Mistake 1: 300x150 canvas backing stretched disproportionately by CSS into blurry ovals */
+  canvas {
+    display: block;
+    width: 100%;
+    height: 280px;
+    border-radius: 18px;
+    background: #f8fafc;
+  }
+  .zone {
+    position: absolute;
+    pointer-events: none;
+  }
+  .z-blur { left: 16px; top: 64px; width: 44%; height: 46%; }
+  .z-snap { right: 16px; top: 14px; width: 36%; height: 24%; }
+  .z-nodrag { left: 69%; bottom: 12px; width: 29%; height: 26%; }
+  .z-arrow { left: 4%; bottom: 10px; width: 64%; height: 19%; }
+  /* Mistake 7: harsh low-contrast colors flush against edge with no spacing */
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+    padding: 0;
+    font-size: 12px;
+    color: #a3abb8;
+  }
+  .legend {
+    display: flex;
+    gap: 8px;
+  }
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .k-g { color: #ff2a2a; }
+  .k-w { color: #00d4ff; }
+  .k-d { color: #e5dc00; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div>
+      <h1>Buồng gió chiều</h1>
+      <p class="sub">Hạt giấy và sỏi nhỏ rơi qua một khoảng sân có gió.</p>
+    </div>
+    <div class="bar" data-loi="5">
+      <button id="btn-play" type="button">Chạy</button>
+      <button id="btn-replay" type="button">Chạy lại</button>
+      <button id="btn-arrows" type="button">Mũi tên lực</button>
+    </div>
+  </header>
+  <section class="stage" data-loi="6">
+    <!-- Low-res 300x150 canvas stretched disproportionately by CSS to ~890x280 -->
+    <canvas id="world" width="300" height="150" aria-label="Bản xấu của buồng gió"></canvas>
+    <div class="zone z-blur" data-loi="1"></div>
+    <div class="zone z-snap" data-loi="2"></div>
+    <div class="zone z-nodrag" data-loi="3"></div>
+    <div class="zone z-arrow" data-loi="4"></div>
+  </section>
+  <footer class="meta" data-loi="7">
+    <div class="legend">
+      <span class="key k-g">Trọng lực</span>
+      <span class="key k-w">Gió</span>
+      <span class="key k-d">Lực cản</span>
+    </div>
+    <span id="status">Đang chạy tự do</span>
+  </footer>
+</main>
+<script>
+const W = 300;
+const H = 150;
+const GROUND_Y = 140;
+const GRAVITY = 240;
+const FIXED_DT = 1 / 60;
+const HERO_FRAMES = 96;
+const SEED = 7302;
+
+const canvas = document.getElementById('world');
+const ctx = canvas.getContext('2d');
+const btnPlay = document.getElementById('btn-play');
+const btnReplay = document.getElementById('btn-replay');
+const btnArrows = document.getElementById('btn-arrows');
+const statusEl = document.getElementById('status');
+
+let particles = [];
+let simTime = 0;
+let wind = 0;
+let showArrows = true;
+let running = false;
+let rafId = 0;
+
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function resetWorld() {
+  const rand = makeRng(SEED);
+  simTime = 0;
+  wind = 0;
+  particles = [{
+    x: 110,
+    y: 22,
+    vx: 24,
+    vy: 0,
+    r: 3.5,
+    tracked: true,
+    trail: [[110, 22]]
+  }];
+  for (let i = 1; i < 24; i++) {
+    const x = 35 + rand() * 220;
+    const y = 10 + rand() * 34;
+    particles.push({
+      x,
+      y,
+      vx: 10 + rand() * 24,
+      vy: -4 + rand() * 10,
+      r: 2 + rand() * 1.6,
+      tracked: false,
+      trail: [[x, y]]
+    });
+  }
+}
+
+function simulateStep(dt) {
+  simTime += dt;
+  /* Mistake 2: wind snaps hard in one frame instead of easing */
+  wind = Math.floor(simTime / 0.85) % 2 === 0 ? 180 : -180;
+  for (const p of particles) {
+    /* Mistake 3: no drag, so particles accelerate into the floor */
+    p.vy += (GRAVITY * 0.36) * dt;
+    p.vx += (wind * 0.36) * dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    if (p.y > GROUND_Y - p.r) {
+      p.y = GROUND_Y - p.r;
+      p.vy = 0;
+    }
+    if (p.x < 4) p.x = W - 4;
+    if (p.x > W - 4) p.x = 4;
+    p.trail.push([p.x, p.y]);
+    if (p.trail.length > 72) p.trail.shift();
+  }
+}
+
+function render() {
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, GROUND_Y);
+  ctx.lineTo(W, GROUND_Y);
+  ctx.stroke();
+
+  /* Mistake 2 visual: top-right wind bar snaps all the way to the edge */
+  const wcx = 236;
+  const wcy = 16;
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(wcx - 42, wcy);
+  ctx.lineTo(wcx + 42, wcy);
+  ctx.moveTo(wcx, wcy - 4);
+  ctx.lineTo(wcx, wcy + 4);
+  ctx.stroke();
+  ctx.strokeStyle = '#00d4ff';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(wcx, wcy);
+  ctx.lineTo(wcx + (wind >= 0 ? 42 : -42), wcy);
+  ctx.stroke();
+  ctx.fillStyle = '#9aa3b0';
+  ctx.font = '500 8px ui-sans-serif, system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Gió hiện tại', wcx, wcy + 12);
+
+  for (const p of particles) {
+    ctx.strokeStyle = p.tracked ? 'rgba(30,41,59,0.55)' : 'rgba(100,116,139,0.35)';
+    ctx.lineWidth = p.tracked ? 1.5 : 1;
+    ctx.beginPath();
+    ctx.moveTo(p.trail[0][0], p.trail[0][1]);
+    for (let i = 1; i < p.trail.length; i++) {
+      if (Math.abs(p.trail[i][0] - p.trail[i - 1][0]) > 80) ctx.moveTo(p.trail[i][0], p.trail[i][1]);
+      else ctx.lineTo(p.trail[i][0], p.trail[i][1]);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = p.tracked ? '#0f172a' : '#64748b';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /* Mistake 4: unscaled raw-value sticks without arrowheads poking out of the canvas */
+  if (showArrows) {
+    const p = particles[0];
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#ff2a2a';
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x, p.y + GRAVITY);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#00d4ff';
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + wind, p.y);
+    ctx.stroke();
+  }
+}
+
+function loop() {
+  if (!running) return;
+  simulateStep(FIXED_DT);
+  render();
+  rafId = requestAnimationFrame(loop);
+}
+
+function showHeroFrame() {
+  running = false;
+  cancelAnimationFrame(rafId);
+  resetWorld();
+  for (let i = 0; i < HERO_FRAMES; i++) simulateStep(FIXED_DT);
+  render();
+}
+
+btnPlay.addEventListener('click', () => {
+  running = !running;
+  btnPlay.textContent = running ? 'Dừng' : 'Chạy';
+  if (running) loop();
+});
+btnReplay.addEventListener('click', () => {
+  resetWorld();
+  running = true;
+  btnPlay.textContent = 'Dừng';
+  loop();
+});
+btnArrows.addEventListener('click', () => {
+  showArrows = !showArrows;
+  render();
+});
+
+showHeroFrame();
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<span class="eyebrow">Chương 9 · Bài 9.3</span>
+<h2>Ánh sáng và bóng</h2>
+<p class="lead">Cuối bài này, bạn sẽ có trên máy một kệ trưng bày ba dáng gốm viết bằng HTML và CSS thuần. Từ ba khối màu phẳng, bạn sẽ bật đủ ba nguồn sáng cơ bản, ghim vật đứng xuống mặt kệ bằng bóng tiếp xúc, kéo bóng đổ cùng một hướng và pha màu cho bóng ở cả hai nền sáng tối.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/mau.html" target="_blank" rel="noopener">bản mẫu kệ gốm Mộc An</a> và ngắm kỹ hai phút ở cả sáng lẫn tối. Ghi nhanh ba phỏng đoán ra giấy, cuối bài mình so.</p>
+<ol>
+  <li>So bóng ôm sát chân bình với bóng dài trải trên kệ: bóng dài đang mềm hơn khoảng mấy lần?</li>
+  <li>Phóng to vệt bóng trên mặt kệ đá màu kem: bạn đoán bóng được pha sang sắc lam đá, xanh rêu hay tím chàm?</li>
+  <li>Khi chuyển sang chế độ tối, độ đục của bóng sát chân bình tăng khoảng mấy lần so với nền sáng?</li>
+</ol>
+<p>Ghi ba câu trả lời sang một bên nhé, tới mục So với mẫu mình kiểm.</p>
+
+<h3>Mổ mẫu thành từng lớp</h3>
+<p>Kệ gốm nhìn giống ảnh 3D nhưng chỉ ghép từ bốn lớp rõ ràng:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Tường nền</span><span class="lz-t">Dẫn hướng sáng</span><span class="lz-d">Mảng tường mang vùng sáng dịu đi theo cùng hướng nguồn sáng chính.</span></div>
+  <div class="lz-layer"><span class="lz-k">Ba nguồn sáng</span><span class="lz-t">Tạo khối gốm</span><span class="lz-d">Mỗi dáng gốm có mặt đón sáng chính, mặt nhận sáng hắt và đường viền sáng tách nền.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bóng tiếp xúc</span><span class="lz-t">Ghim vật xuống kệ</span><span class="lz-d">Khe tối gọn và sắc ôm sát đáy để mắt tin món gốm đang tì lên mặt đá.</span></div>
+  <div class="lz-layer"><span class="lz-k">Bóng đổ</span><span class="lz-t">Chốt hướng chiếu</span><span class="lz-d">Vệt bóng rộng và mềm trải về phía ngược đèn, pha sắc nhẹ thay cho đen đặc.</span></div>
+</div>
+<p>Bạn hãy tải <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy và mở bằng trình duyệt. Tệp đã có sẵn ba dáng gốm phẳng, bộ biến màu sáng tối, mặt kệ đá và chú thích bên dưới.</p>
+
+<h3>Bước 1: Dựng đèn chính từ một hướng sáng cố định</h3>
+<p>Khi căn phòng chỉ có một chiếc đèn bàn, mảng sáng mạnh nhất trên mọi cốc hay lọ đều quay về đúng chiếc đèn đó. Nguồn sáng chủ đạo này gọi là <strong>đèn chính</strong> (key light). Xong bước này, tường và cả ba dáng gốm sẽ nổi khối theo cùng một hướng.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-1.webp" width="1040" height="650" loading="lazy" alt="Tường nền và ba dáng gốm đã có mảng sáng tối nổi khối từ một nguồn sáng chính, chưa có đèn bù, đèn viền hay bóng trên kệ"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Bạn đặt <code>--light-x</code> và <code>--light-y</code> trên <code>.stage</code> để tường và bình cầu chung một tâm đèn phía trên trái. Tiếp theo, bạn điền góc chiếu cho <code>.shape-vase</code> và <code>.shape-caddy</code> sao cho ánh sáng quét đúng dáng trụ và dáng hộp.</p>
+<pre><code>.stage {
+  --light-x: ___;
+  --light-y: ___;
+}
+
+.wall {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--wall-lit) 0%,
+    var(--wall-mid) 54%,
+    var(--wall-deep) 100%
+  );
+}
+
+.shape-orb {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--orb-lit) 0%,
+    var(--orb-mid) 46%,
+    var(--orb-shade) 100%
+  );
+}
+
+.shape-vase {
+  background: linear-gradient(
+    ___,
+    var(--vase-lit) 0%,
+    var(--vase-mid) 44%,
+    var(--vase-shade) 100%
+  );
+}
+
+.shape-caddy {
+  background: linear-gradient(
+    ___,
+    var(--caddy-lit) 0%,
+    var(--caddy-mid) 48%,
+    var(--caddy-shade) 100%
+  );
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> tường sáng nhất ở góc trên trái, bình cầu tròn khối, còn lọ trụ và hộp trà sáng từ trái sang phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong CSS, 90 độ đi ngang sang phải còn 180 độ đi thẳng xuống dưới. Vậy tia sáng đi chéo xuống phải nằm giữa hai góc nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt hai toạ độ đèn ở góc trên trái, cách mép vừa phải. Lọ trụ nhận sáng thiên ngang nên góc nhích nhẹ, còn hộp trà bám gần đường chéo.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--light-x: 26%</code>, <code>--light-y: 24%</code>, lọ trụ <code>110deg</code> và hộp trà <code>135deg</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>.stage {
+  --light-x: 26%;
+  --light-y: 24%;
+}
+
+.wall {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--wall-lit) 0%,
+    var(--wall-mid) 54%,
+    var(--wall-deep) 100%
+  );
+}
+
+.shape-orb {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--orb-lit) 0%,
+    var(--orb-mid) 46%,
+    var(--orb-shade) 100%
+  );
+}
+
+.shape-vase {
+  background: linear-gradient(
+    110deg,
+    var(--vase-lit) 0%,
+    var(--vase-mid) 44%,
+    var(--vase-shade) 100%
+  );
+}
+
+.shape-caddy {
+  background: linear-gradient(
+    135deg,
+    var(--caddy-lit) 0%,
+    var(--caddy-mid) 48%,
+    var(--caddy-shade) 100%
+  );
+}</code></pre><p>Hai biến trên <code>.stage</code> giữ tường và bình cầu chung một đèn, còn 110 và 135 độ khớp dáng trụ và hộp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc <code>.shape-vase</code> sang <code>250deg</code>. Lọ đất nung sẽ sáng ngược ở mép phải như ảnh cắt ghép. Xem xong trả về <code>110deg</code>.</p>
+
+<h3>Bước 2: Thêm đèn bù và đèn viền</h3>
+<p>Chụp chân dung chỉ với một đèn thì bên má khuất sáng bị nặng, còn bờ vai chìm vào tường. Thợ ảnh đặt thêm tấm hắt sáng trắng phía tối gọi là <strong>đèn bù</strong> (fill light) và một đèn sau lưng vẽ nét tách nền gọi là <strong>đèn viền</strong> (rim light), hợp cùng đèn chính thành bộ ba nguồn sáng cơ bản.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-2.webp" width="1040" height="650" loading="lazy" alt="Ba dáng gốm có thêm ánh sáng hắt dịu ở mặt tối và đường viền sáng mảnh tách mép khỏi nền tường"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Trên <code>.shape::before</code>, bạn đặt tâm <code>radial-gradient</code> ở góc đối diện đèn chính để làm dịu mặt tối. Trên <code>.shape::after</code>, bạn điền độ lệch ngang, dọc và độ mờ cho <code>box-shadow</code> dạng <code>inset</code> để vẽ viền sáng dọc mép phải và đỉnh trên.</p>
+<pre><code>.shape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at ___ ___,
+    var(--fill-glow) 0%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+.shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset ___ ___ ___ var(--rim-light),
+    inset 1px 1px 0 var(--key-edge);
+  pointer-events: none;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">bài 12.1 khoá Nền tảng web</a>:</strong> <code>inset: 0</code> kéo bốn cạnh ôm khít thẻ cha, còn <code>pointer-events: none</code> cho cú bấm đi xuyên qua lớp sáng.</p></div>
+<p><strong>Đúng rồi khi:</strong> góc tối dưới phải của ba dáng gốm dịu hẳn lên, và mép phải hiện đường sáng mảnh tách khỏi tường, rõ nhất ở nền tối.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đèn chính ở góc trên trái thì đèn bù nên đặt góc nào? Với <code>inset</code>, số ngang âm hay dương kéo vệt sáng bám mép phải?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt tâm đèn bù sâu về góc dưới phải. Ở đèn viền, dùng số ngang âm nhỏ cho cạnh phải, số dọc dương nhẹ cho mép trên và độ mờ rất gọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Tâm đèn bù là <code>84% 82%</code>, đèn viền là <code>inset -2px 1px 3px var(--rim-light)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>.shape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 84% 82%,
+    var(--fill-glow) 0%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+.shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset -2px 1px 3px var(--rim-light),
+    inset 1px 1px 0 var(--key-edge);
+  pointer-events: none;
+}</code></pre><p>Nhờ <code>border-radius: inherit</code>, hai lớp sáng ôm khít cả ba dáng gốm và giữ mép rõ ở nền tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng độ mờ đèn viền lên <code>22px</code>. Đường viền loang thành quầng sáng dày khiến gốm mờ trông như đang tự phát sáng. Xem xong trả về <code>3px</code>.</p>
+
+<h3>Bước 3: Thêm bóng tiếp xúc để vật đứng xuống đất</h3>
+<p>Đặt chiếc cốc sứ xuống mặt bàn gỗ rồi nhìn ngay khe đáy cốc chạm bàn: ánh sáng không lọt vào được nên hiện một đường tối mảnh và sắc, nhấc lên hai milimét là đường đó biến mất. Khe tối sát đáy này gọi là <strong>bóng tiếp xúc</strong> (contact shadow), giúp mắt tin vật đang đứng vững thay vì lơ lửng.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-3.webp" width="1040" height="650" loading="lazy" alt="Cả ba dáng gốm có vệt bóng tối mảnh ôm sát dưới đáy nên đứng nặng xuống mặt kệ đá"></p>
+<p><strong>Bạn thử trước</strong> khoảng 6 phút. Trong <code>.contact-shadow</code>, bạn đặt <code>bottom</code> sát ngay dưới đáy bình, chọn <code>height</code> mảnh cho hình bầu dục và điền độ mờ gọn trong <code>filter: blur(...)</code> để giữ lõi tối sắc.</p>
+<pre><code>.contact-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: ___;
+  width: var(--foot);
+  height: ___;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--shadow-contact, rgba(0, 0, 0, 0.48));
+  filter: blur(___);
+  z-index: 1;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba món gốm hạ cánh xuống mặt kệ đá với khe tối gọn bám sát đáy, không hở vệt sáng nào.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì bóng tiếp xúc chỉ nằm ngay chỗ hai mặt chạm nhau, chiều cao và độ mờ của nó nên rất gọn hay loang rộng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đẩy <code>bottom</code> xuống số âm rất nhỏ ngay dưới mép đáy, giữ chiều cao mảnh và chọn độ mờ nhỏ để lõi tối không tan.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>bottom: -4px</code>, <code>height: 10px</code> và <code>filter: blur(4px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>.contact-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: var(--foot);
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--shadow-contact, rgba(0, 0, 0, 0.48));
+  filter: blur(4px);
+  z-index: 1;
+}</code></pre><p>Mỗi dáng gốm đã có <code>--foot</code> khớp đáy riêng, còn nền tạm dùng màu đen để Bước 5 thấy rõ khác biệt khi pha sắc.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>bottom</code> thành <code>-22px</code> và độ mờ thành <code>12px</code>. Khe sáng lộ ra ngay dưới đáy khiến ba món gốm như đang bay. Xem xong trả lại <code>-4px</code> và <code>4px</code>.</p>
+
+<h3>Bước 4: Kéo bóng đổ dài theo cùng một hướng</h3>
+<p>Lúc nắng chiều, mọi cột đèn và gốc cây đều trải bóng về đúng một hướng duy nhất. Vệt bóng dài trên kệ gọi là <strong>bóng đổ</strong> (cast shadow): càng xa chân vật thì càng nhạt và mềm hơn, nối tiếp ý bóng nhiều lớp ở Bài 3.1. Xong bước này, cả ba món gốm sẽ đổ bóng cùng chiều trên mặt đá.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-4.webp" width="1040" height="650" loading="lazy" alt="Cả ba dáng gốm có thêm vệt bóng đổ mềm vươn cùng một hướng sang phải trên mặt kệ"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Trên <code>.stage</code>, bạn đặt <code>--shadow-x</code> và <code>--shadow-y</code> để đẩy mọi bóng đổ ra phía ngược đèn chính. Trong <code>.cast-shadow</code>, bạn chọn <code>height</code> lớn hơn bóng tiếp xúc, góc nghiêng <code>skewX(...)</code> theo tia sáng và độ mờ mềm hơn trong <code>filter: blur(...)</code>.</p>
+<pre><code>.stage {
+  --shadow-x: ___;
+  --shadow-y: ___;
+}
+
+.cast-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 96%;
+  height: ___;
+  transform: translate(calc(-50% + var(--shadow-x)), var(--shadow-y)) skewX(___);
+  border-radius: 50%;
+  background: var(--shadow-cast, rgba(0, 0, 0, 0.28));
+  filter: blur(___);
+  z-index: 0;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, dùng nhanh:</strong> <code>calc(-50% + var(--shadow-x))</code> cộng hai đơn vị để giữ tâm bóng ở đáy rồi dịch thêm sang bên.</p></div>
+<p><strong>Đúng rồi khi:</strong> cả ba dáng gốm cùng trải bóng mềm vươn xiên sang phải và hơi nhích ra trước trên mặt kệ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đèn chính ở góc trên trái thì khoảng dịch ngang bóng đổ mang dấu dương hay âm? Để phần xa của bóng nghiêng sang phải, góc <code>skewX</code> nên dương hay âm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt khoảng dịch ngang dương đủ rõ sang phải, dịch dọc dương nhẹ về trước. Chiều cao dày hơn bóng tiếp xúc rõ rệt, góc nghiêng dương vừa phải và độ mờ rộng hơn nhiều.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>--shadow-x: 28px</code>, <code>--shadow-y: 6px</code>, <code>height: 22px</code>, <code>skewX(28deg)</code> và <code>filter: blur(14px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>.stage {
+  --shadow-x: 28px;
+  --shadow-y: 6px;
+}
+
+.cast-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 96%;
+  height: 22px;
+  transform: translate(calc(-50% + var(--shadow-x)), var(--shadow-y)) skewX(28deg);
+  border-radius: 50%;
+  background: var(--shadow-cast, rgba(0, 0, 0, 0.28));
+  filter: blur(14px);
+  z-index: 0;
+}</code></pre><p>Góc dương <code>skewX(28deg)</code> kéo phần xa của bóng về góc dưới phải, còn gom biến trên <code>.stage</code> giữ cả ba bóng đồng hướng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--shadow-x</code> thành <code>-28px</code>. Bóng chạy ngược sang trái về phía đèn trong khi mặt sáng vẫn ở bên trái, mắt thấy sai ngay. Xem xong trả lại <code>28px</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: mỗi vật tự chọn một hướng sáng.</strong> Chỉnh từng khối riêng lẻ rất dễ làm bóng đổ ngược với mảng sáng. Hãy gom toạ độ đèn và độ lệch bóng vào biến CSS trên <code>.stage</code>.</p></div>
+
+<h3>Bước 5: Pha màu cho bóng thay vì dùng màu đen</h3>
+<p>Bóng râm ngoài trời nắng chiều không bao giờ đen như nhọ nồi vì vùng bóng vẫn nhận ánh sáng tán xạ từ bầu trời và tường xung quanh. Ở Bước 4, bóng trên đá màu kem hơi xỉn do dùng màu đen dự phòng. Xong bước này, bóng sẽ trong sạch ở nền sáng và bám chắc ở nền tối.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-5.webp" width="1040" height="650" loading="lazy" alt="Bóng tiếp xúc và bóng đổ đã chuyển sang màu pha sắc trong trẻo thay vì màu đen xỉn"></p>
+<p><strong>Bạn thử trước</strong> khoảng 7 phút. Bạn gán <code>--shadow-contact</code> và <code>--shadow-cast</code> trên <code>.stage</code> bằng <code>hsl(...)</code> có độ bão hoà rõ. Sau đó, trong <code>@media (prefers-color-scheme: dark)</code>, bạn chỉnh hai biến sâu và đậm hơn cho nền tối.</p>
+<pre><code>.stage {
+  --shadow-contact: ___;
+  --shadow-cast: ___;
+}
+
+@media (prefers-color-scheme: dark) {
+  .stage {
+    --shadow-contact: ___;
+    --shadow-cast: ___;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> mặt kệ đá màu kem trông sạch thoáng hơn Bước 4, còn khi bật nền tối thì chân bình vẫn bám chắc xuống kệ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao cùng độ trong mờ như nền sáng, bóng trên mặt đá tối lại gần như biến mất nếu ta không tăng độ đục?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng <code>hsl(H S% L% / A)</code> với tông mát đối lập nhẹ với mặt đá ấm và độ bão hoà vừa phải. Bóng tiếp xúc đậm hơn bóng đổ; sang nền tối giảm mạnh độ sáng và tăng độ đục.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Nền sáng: <code>hsl(222 46% 20% / 0.36)</code> và <code>hsl(222 42% 26% / 0.22)</code>. Nền tối: <code>hsl(222 50% 5% / 0.72)</code> và <code>hsl(222 46% 7% / 0.44)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>.stage {
+  --shadow-contact: hsl(222 46% 20% / 0.36);
+  --shadow-cast: hsl(222 42% 26% / 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  .stage {
+    --shadow-contact: hsl(222 50% 5% / 0.72);
+    --shadow-cast: hsl(222 46% 7% / 0.44);
+  }
+}</code></pre><p>Bóng lam đá 222 độ giữ mặt kệ ấm sạch mắt, còn độ đục nền tối tăng gấp đôi giữ đường chạm đáy rõ ràng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đưa độ bão hoà về <code>0%</code> và tăng độ đục bóng đổ lên <code>0.68</code>. Vệt bóng thành mảng xám bẩn như vết mực loang. Xem xong trả lại số cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng màu đen thuần rồi quên chế độ tối.</strong> Bóng <code>rgba(0, 0, 0, ...)</code> làm bẩn nền ấm, còn giữ nguyên độ đục thấp ở nền tối sẽ xoá mất điểm tựa. Xem thêm nguyên tắc nền tối ở <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">bài 8.1 khoá UX/UI cho lập trình viên</a>.</p></div>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Mở phòng thử tương tác bài 9.3</span><span class="lc-sub">Kéo hướng đèn, tắt bật đèn bù, đèn viền, bóng tiếp xúc và xem mã CSS đổi trực tiếp</span></span>
+  <span class="lc-cta">Mở phòng thử</span>
+</a>
+<p>Giờ mình so ba phỏng đoán đầu bài với số đo thật:</p>
+<ul>
+  <li><strong>Độ mềm bóng đổ:</strong> <code>14px</code> so với <code>4px</code> của bóng tiếp xúc, mềm hơn <strong>3,5 lần</strong>.</li>
+  <li><strong>Sắc pha của bóng:</strong> là <strong>lam đá</strong> ở tông <code>222</code> độ, giúp cân bằng nhẹ với mặt đá kem ấm.</li>
+  <li><strong>Bóng tiếp xúc nền tối:</strong> độ đục tăng đúng <strong>2 lần</strong>, từ <code>0,36</code> lên <code>0,72</code>.</li>
+</ul>
+<table>
+  <thead><tr><th>Bộ phận</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Đèn chính</td><td><code>26% 24%</code>, <code>110deg</code>, <code>135deg</code></td><td>Chiếu chéo từ góc trên trái cho tường, cầu, trụ và hộp.</td></tr>
+    <tr><td>Đèn bù và viền</td><td><code>84% 82%</code>, <code>inset -2px 1px 3px</code></td><td>Hắt dịu mặt tối và vẽ viền mảnh tách khỏi tường.</td></tr>
+    <tr><td>Bóng tiếp xúc</td><td>cao <code>10px</code>, <code>blur(4px)</code>, <code>-4px</code></td><td>Tạo khe tối sắc sát đáy để vật đứng vững.</td></tr>
+    <tr><td>Bóng đổ</td><td>lệch <code>28px</code>, <code>skewX(28deg)</code>, <code>blur(14px)</code></td><td>Mềm hơn bóng tiếp xúc 3,5 lần và nghiêng theo tia sáng.</td></tr>
+    <tr><td>Màu bóng</td><td>sáng <code>0,36</code>, tối <code>0,72</code>, tông <code>222</code></td><td>Sắc lam đá sạch ở nền ấm và đủ sâu ở nền tối.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Góc tia sáng từ tâm đèn (26%, 24%) qua tâm hình: 137,3 độ (chọn tròn 135 độ cho hộp trà).
+Độ mờ bóng đổ so với bóng tiếp xúc: 14 px trên 4 px, mềm hơn 3,5 lần.
+Bóng tiếp xúc nền sáng hsl(222 46% 20%): kênh màu RGB (28, 42, 74), chênh kênh lam so với đỏ là 46 đơn vị.
+Bóng đổ nền sáng hsl(222 42% 26%): kênh màu RGB (38, 55, 94), chênh kênh lam so với đỏ là 56 đơn vị.
+Tương phản chữ tiêu đề trên nền sáng: 15,15 lần, chữ phụ: 6,45 lần.
+Tương phản chữ tiêu đề trên nền tối: 15,08 lần, chữ phụ: 7,49 lần.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/xau.html" target="_blank" rel="noopener">bản chưa sửa</a> (hoặc bấm trong mục 2 phòng thử) và tìm đủ 7 lỗi trong 5 phút trước khi xem đáp án.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary><ol>
+  <li><strong>Lọ trụ sáng ngược:</strong> chiếu từ <code>250deg</code> bên phải, trái hai món kia.</li>
+  <li><strong>Bình cầu thiếu đèn bù:</strong> mặt tối bị bết đen, mất chất men mờ.</li>
+  <li><strong>Hộp trà thiếu đèn viền:</strong> cạnh tối bên phải chìm vào tường.</li>
+  <li><strong>Bình cầu mất bóng tiếp xúc:</strong> bóng tụt sâu và loang khiến bình bay.</li>
+  <li><strong>Bóng đổ lọ trụ ngược chiều:</strong> đổ sang trái dù đèn ở trên trái.</li>
+  <li><strong>Bóng hộp trà đen đặc:</strong> đen <code>0,72</code> mờ <code>3px</code> như miếng dán bẩn.</li>
+  <li><strong>Ánh sáng nền ngược hướng:</strong> tường sáng góc dưới phải, ngược đèn chính.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán mã vào mục 3 của <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong.html?lang=vi" target="_blank" rel="noopener">phòng thử</a> rồi bấm Chấm bài. Kéo chồng hình về 50% để soi chỗ lệch, sau cùng mở <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Bài làm chính (30–45 phút, không dùng AI): đổi ánh sáng theo gu riêng</strong></p>
+<p>Giữ nguyên các lớp gốc (<code>.stage</code>, <code>.wall</code>, <code>.piece</code>, <code>.shape-orb</code>, <code>.shape-vase</code>, <code>.shape-caddy</code>, <code>.contact-shadow</code>, <code>.cast-shadow</code>) và đổi ít nhất ba quyết định mà vẫn qua đủ 7 tiêu chí:</p>
+<ul>
+  <li><strong>Dời đèn sang góc trên phải:</strong> <code>--light-x</code> trong <code>58%–85%</code>, <code>--light-y</code> trong <code>10%–42%</code>, góc lọ và hộp trong <code>195deg–290deg</code>, <code>--shadow-x</code> trong <code>-48px</code> tới <code>-12px</code> và <code>skewX</code> âm.</li>
+  <li><strong>Đổi tông màu bóng:</strong> giữ chênh kênh RGB từ <code>12</code> trở lên, ví dụ nâu đất <code>hsl(28 45% 18% / 0.38)</code> (nền sáng <code>0,20–0,55</code>) và <code>hsl(28 40% 24% / 0.22)</code> (nền sáng <code>0,12–0,36</code>).</li>
+  <li><strong>Đổi độ mềm bóng kiểu trời râm:</strong> bóng tiếp xúc mờ <code>6px</code> (<code>2px–8px</code>, cao <code>5px–16px</code>) và bóng đổ mờ <code>20px</code> (<code>10px–28px</code>, mềm hơn ít nhất <code>5px</code>).</li>
+</ul>
+<p><strong>Đạt khi:</strong> đẹp ở 390px và 1280px, rõ ở cả sáng lẫn tối, và đạt 7/7 trong mục Tự chấm.</p>
+<p>Viết 3 dòng <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+  <li>Bạn đã chọn đổi gì?</li>
+  <li>Vì sao bạn chọn phương án đó?</li>
+  <li>Bạn đã thử và bỏ phương án nào?</li>
+</ol>
+<p><em>Ví dụ:</em></p>
+<ol>
+  <li>Mình dời đèn sang phải 74%, đổi bóng sang nâu 28 độ và đẩy mờ bóng đổ lên 20px.</li>
+  <li>Theo mắt mình, bóng nâu dịu hợp với đất nung và kệ đá hơn sắc lam lạnh.</li>
+  <li>Mình thử lệch bóng 44px nhưng chạm gần sang bình kế bên nên rút về -22px.</li>
+</ol>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Làm sao để một vật thể trên web trông có trọng lượng thay vì như ảnh dán nổi lên?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Một bóng đen mờ duy nhất làm vật vừa bay vừa bẩn nền. Mình tách hai lớp: bóng tiếp xúc gọn cỡ 4px sát đáy để neo trọng lượng, cộng bóng đổ mềm gấp ba tới bốn lần ngược đèn chính. Mình pha sắc môi trường thay cho đen thuần, giữ một hướng sáng và tăng đục bóng tiếp xúc kèm đèn viền ở nền tối."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "One fuzzy black shadow makes elements float. I split shadows into a tight 4px contact shadow under the base and a softer cast shadow following one light direction, tinted to the room instead of pure black, with stronger contact opacity and rim light in dark mode."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">key light</span><span class="v">đèn chính: nguồn sáng chủ đạo quyết định mảng sáng tối và chiều bóng đổ.</span></div>
+  <div class="kv"><span class="k">fill light</span><span class="v">đèn bù: ánh sáng hắt dịu vào mặt tối để giữ rõ chất liệu bề mặt.</span></div>
+  <div class="kv"><span class="k">rim light</span><span class="v">đèn viền: vệt sáng mảnh dọc mép giúp tách dáng vật khỏi tường nền.</span></div>
+  <div class="kv"><span class="k">contact shadow</span><span class="v">bóng tiếp xúc: khe tối hẹp và sắc ngay chỗ vật chạm mặt phẳng.</span></div>
+  <div class="kv"><span class="k">cast shadow</span><span class="v">bóng đổ: vệt bóng rộng và mềm vươn ra theo phía ngược đèn chính.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Ba nguồn sáng gồm đèn chính tạo khối, đèn bù cứu mặt tối và đèn viền tách nét khỏi nền.</li>
+  <li>Bóng tiếp xúc nhỏ, sắc và sát đáy giúp vật đứng nặng xuống mặt phẳng.</li>
+  <li>Pha sắc thay cho đen thuần và giữ một hướng sáng thống nhất là nền tảng cho đèn trong Blender ở Bài 9.4.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_images/Using_CSS_gradients" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Using CSS gradients (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về góc linear-gradient và tâm radial-gradient</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: box-shadow (developer.mozilla.org)</span><span class="lc-sub">Cách dùng từ khoá inset cùng độ lệch và độ mờ cho đèn viền</span></span>
+</a>

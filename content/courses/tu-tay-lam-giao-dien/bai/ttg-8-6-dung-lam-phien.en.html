@@ -1,0 +1,507 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.6</span>
+<h2>Not being annoying</h2>
+<p class="lead">By the end of this lesson, you will build May Trang Reader by hand with Kibi, tapering greetings by visit count, staying quiet while you type or scroll, and silencing every flourish with one switch.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/mau.html" target="_blank" rel="noopener">model page</a> in a new tab without DevTools. Try the controls, type a few words, and write down three guesses to check at the end:</p>
+<ol>
+  <li>When you click Visit 1 and Replay, how many beats does Kibi wave before resting?</li>
+  <li>From Visit 1 to Visit 10, roughly what percentage smaller does Kibi get?</li>
+  <li>When you type and pause, how much does the companion dim, and how many seconds pass before it returns?</li>
+</ol>
+
+<h3>Breaking the model into four layers</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Before and after pair</span><span class="lz-d">The left card keeps a loud tenth-visit welcome on screen so you can compare it directly against your right card.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Visit-aware companion bar</span><span class="lz-d">Kibi and the greeting step down as visits add up instead of repeating day one forever.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Typing and reading guard</span><span class="lz-d">The reading box and textarea tell the page when you are focused so decoration steps back.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Master switch and system guards</span><span class="lz-d">One toggle silences everything, remembers your choice, and honors OS motion settings and hidden tabs.</span></div>
+</div>
+<p>Save the <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/bat-dau.html" target="_blank" rel="noopener">starter file</a> locally. It includes light and dark tokens, Kibi (Lesson 6.4), the Before card, the reading and note box, the Replay button, and a soft chime helper (Lesson 8.3).</p>
+
+<h3>Step 1: Tuck Kibi to the side and cap the wave</h3>
+<p>In the starter file, Kibi sits in a loud amber box and waves forever. Endless motion beside text feels like someone waving nonstop next to your study desk: within seconds your eyes tire out. After this step, Kibi sits neatly on the left of a calm strip and waves only a few beats before resting.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-1.webp" width="1120" height="740" loading="lazy" alt="May Trang Reader after Step 1: the After card companion is now a compact horizontal soft-green strip above the reading box"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Turn <code>.companion</code> into a horizontal Flexbox row (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations Lesson 3.3</a>), then swap <code>background</code> and <code>border-color</code> to the soft accent token pair. On <code>.kibi-mini</code>, shrink <code>width</code> and lock <code>flex</code> so the robot never squishes. On <code>#kibi-wave-pivot</code>, slow <code>animation-duration</code> and cap <code>animation-iteration-count</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations Lesson 12.2</a>).</p>
+<pre><code>.companion {
+  /* horizontal flex row, vertically centered, left-aligned, compact gap and padding */
+  ___
+  background: ___;
+  border-color: ___;
+}
+
+.kibi-mini {
+  /* compact width and prevent flex shrinking */
+  ___
+}
+
+#workspace[data-tier="full"] #kibi-wave-pivot {
+  animation-duration: ___;
+  animation-iteration-count: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Web Foundations Lesson 4.5</a>:</strong> <code>data-tier</code> marks the card's state in HTML so CSS can target each tier.</p></div>
+<p><strong>You got it when:</strong> the After companion turns into a neat horizontal soft-green bar about three lines tall, and Kibi's right arm waves briefly then stops still.</p>
+<details><summary>Hint 1: a question back</summary><p>Which pair of soft accent tokens calms the amber box? How many gentle waves say hello without getting old?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use Flexbox for a vertically centered row, pick the soft accent fill and border tokens, size Kibi neatly without shrinking, and slow the wave with a small repeat count.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>display: flex</code>, <code>align-items: center</code>, <code>gap: 12px</code>, <code>text-align: left</code>, <code>padding: 12px 14px</code>, <code>var(--accent-soft)</code>, and <code>var(--accent-line)</code>; Kibi takes <code>56px</code> and <code>flex: none</code>; the wave uses <code>0.9s</code> and <code>2</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Tuck Kibi into a compact row and cap the welcome wave at two beats */
+.companion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.kibi-mini {
+  width: 56px;
+  flex: none;
+}
+
+#workspace[data-tier="full"] #kibi-wave-pivot {
+  animation-duration: 0.9s;
+  animation-iteration-count: 2;
+}</code></pre><p>At 56 px, Kibi's smile stays clear without crowding the passage, and two 0.9 s beats welcome you then settle quietly.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>animation-iteration-count</code> to <code>infinite</code> and read the passage below. Your peripheral vision keeps pulling upward to the moving arm. Switch it back to the number you chose.</p>
+
+<h3>Step 2: Decay as visits add up</h3>
+<p>A neighborhood coffee shop explains the menu on day one, nods briefly on visit three, and quietly sets down your usual cup by visit ten. Interfaces benefit from the same progressive decay. After this step, switching between Visit 1, Visit 4, and Visit 10 trims Kibi down into a quiet single line.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-2.webp" width="1120" height="740" loading="lazy" alt="May Trang Reader after Step 2: the After card opens on Visit 10 with a slim neutral companion bar opposite the loud Before card"></p>
+<p><strong>Try it first</strong> for about 10 minutes. On the later tiers, hide <code>.greet-tip</code> with <code>display</code> and halt <code>#kibi-wave-pivot</code> with <code>animation</code>. On the <code>minimal</code> tier, slim the bar with a transparent background and shrink <code>width</code> on <code>.kibi-mini</code>. In JavaScript, write <code>tierForVisit</code> and <code>applyVisit</code>, then wire the visit buttons.</p>
+<pre><code>#workspace[data-tier="short"] .greet-tip,
+#workspace[data-tier="minimal"] .greet-tip {
+  display: ___;
+}
+
+#workspace[data-tier="short"] #kibi-wave-pivot,
+#workspace[data-tier="minimal"] #kibi-wave-pivot {
+  animation: ___;
+}
+
+#workspace[data-tier="minimal"] .companion {
+  /* slim padding, clear tinted background, and use the neutral border */
+  ___
+}
+
+#workspace[data-tier="minimal"] .kibi-mini {
+  width: ___;
+}
+
+#workspace[data-tier="minimal"] .greet-title {
+  color: var(--muted);
+  font-weight: 500;
+}</code></pre>
+<pre><code>function tierForVisit(count) {
+  /* return 'full', 'short', or 'minimal' based on count */
+  ___
+}
+
+function applyVisit(count) {
+  /* set workspace.dataset.tier, update greetTitle/greetTip from GREETINGS[tier], and sync aria-pressed */
+  ___
+}
+
+/* attach click listeners to each button in visitButtons, then call applyVisit for the default visit */</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 5.1 and 10.3:</strong> <code>workspace.dataset.tier</code> reads and writes the HTML <code>data-tier</code> attribute from JavaScript, and <code>aria-pressed</code> tells screen readers whether a toggle button is pressed.</p></div>
+<p><strong>You got it when:</strong> the page opens on Visit 10 with a slim, untinted companion strip and no tip, and clicking Visit 1, Visit 4, and Visit 10 steps smoothly down three tiers.</p>
+<details><summary>Hint 1: a question back</summary><p>By visit ten, when the user already knows the screen, does Kibi still need a tinted banner behind it? After how many visits is a returning reader familiar enough for the quietest bar?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Hide the tip and stop the wave on later tiers, trim padding and clear the fill on the minimal bar, and shrink Kibi below visit one. In JS, map counts to three tier strings, read copy from <code>GREETINGS</code>, sync <code>aria-pressed</code>, and start on visit ten.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>none</code>, <code>none</code>, <code>padding: 8px 12px</code>, <code>background: transparent</code>, <code>border-color: var(--line)</code>, and <code>36px</code>. In JS, return <code>'full'</code> for <code>count &lt;= 1</code>, <code>'short'</code> for <code>count &lt;= 4</code>, else <code>'minimal'</code>; set <code>dataset.tier</code>, swap copy, wire <code>visitButtons</code> clicks, and call <code>applyVisit(10)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Strip the tip on repeat visits and tuck Kibi into a quiet bar from visit 5 */
+#workspace[data-tier="short"] .greet-tip,
+#workspace[data-tier="minimal"] .greet-tip {
+  display: none;
+}
+
+#workspace[data-tier="short"] #kibi-wave-pivot,
+#workspace[data-tier="minimal"] #kibi-wave-pivot {
+  animation: none;
+}
+
+#workspace[data-tier="minimal"] .companion {
+  padding: 8px 12px;
+  background: transparent;
+  border-color: var(--line);
+}
+
+#workspace[data-tier="minimal"] .kibi-mini {
+  width: 36px;
+}
+
+#workspace[data-tier="minimal"] .greet-title {
+  color: var(--muted);
+  font-weight: 500;
+}</code></pre>
+<pre><code>/* Step 2: Map visit count to a quieter tier and wire the visit buttons */
+function tierForVisit(count) {
+  if (count &lt;= 1) return 'full';
+  if (count &lt;= 4) return 'short';
+  return 'minimal';
+}
+
+function applyVisit(count) {
+  const tier = tierForVisit(count);
+  workspace.dataset.tier = tier;
+  greetTitle.textContent = GREETINGS[tier].title;
+  greetTip.textContent = GREETINGS[tier].tip;
+  visitButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.visit) === count));
+  });
+}
+
+visitButtons.forEach((btn) =&gt; {
+  btn.addEventListener('click', () =&gt; applyVisit(Number(btn.dataset.visit)));
+});
+
+applyVisit(10);</code></pre><p>Three clear tiers keep day one friendly while letting returning users jump straight into notes from visit five onward.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>background</code> on the <code>minimal</code> tier to <code>var(--accent-soft)</code> and select Visit 10. The strip lights up in green again, pulling your eye back from the passage. Restore your original value afterward.</p>
+
+<h3>Step 3: Stay quiet while typing or reading</h3>
+<p>Think of a study partner who goes silent the moment your pen touches paper and waits a beat after you pause before speaking again. Holding back until activity settles is called a debounce. After this step, typing in the note box or scrolling the passage immediately dims Kibi and halts motion.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-3.webp" width="1120" height="740" loading="lazy" alt="May Trang Reader after Step 3: while typing on Visit 1, the Kibi companion bar dims and the typing status pill highlights at the bottom of the After card"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Under <code>data-busy="true"</code>, lower <code>opacity</code> with a smooth <code>transition</code> on <code>.companion</code> so layout never shifts, and stop <code>animation</code> on <code>#kibi-wave-pivot</code>. In JavaScript, set the idle wait in milliseconds on <code>BUSY_HOLD_MS</code> and write <code>setBusy</code> to toggle the attribute and pill text. Finally, write <code>cancelBusy</code> and <code>markBusy</code> using <code>clearTimeout</code> and <code>setTimeout</code>, then wire typing events on <code>noteInput</code>.</p>
+<pre><code>#workspace[data-busy="true"] .companion {
+  /* lower opacity with a smooth transition */
+  ___
+}
+
+#workspace[data-busy="true"] #kibi-wave-pivot {
+  animation: ___;
+}
+
+.guard-pill {
+  display: inline-flex;
+}</code></pre>
+<pre><code>const BUSY_HOLD_MS = ___;
+let busyTimer = 0;
+
+function setBusy(isBusy) {
+  /* set workspace.dataset.busy and update guardPill text */
+  ___
+}
+
+function cancelBusy() {
+  /* cancel the pending timer and call setBusy(false) */
+  ___
+}
+
+function markBusy() {
+  /* call setBusy(true), clear the old timer, and schedule setBusy(false) after BUSY_HOLD_MS */
+  ___
+}
+
+readingBox.addEventListener('scroll', markBusy, { passive: true });
+/* wire focus and input to markBusy, blur to cancelBusy on noteInput, then call setBusy(false) */</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 5.5:</strong> passing <code>{ passive: true }</code> tells the browser this scroll listener will not block scrolling, keeping scroll smooth.</p></div>
+<p><strong>You got it when:</strong> switching to Visit 1 and typing in the note box immediately dims the Kibi bar, stops its wave, and highlights the bottom status pill until a calm pause after you stop.</p>
+<details><summary>Hint 1: a question back</summary><p>If you forget to cancel the previous timer on each new keystroke, what happens to the companion mid-sentence?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a low opacity with a smooth transition and zero height shift, stop the wave while busy, and choose a pause that avoids blinking between words. In JS, <code>cancelBusy</code> clears <code>busyTimer</code> and <code>markBusy</code> resets the timer on each keystroke.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>opacity: 0.35</code>, <code>transition: opacity 220ms ease</code>, <code>animation: none</code>, and <code>BUSY_HOLD_MS = 1800</code>. Call <code>clearTimeout(busyTimer)</code> in both <code>cancelBusy</code> and <code>markBusy</code>, schedule <code>setTimeout(() =&gt; setBusy(false), BUSY_HOLD_MS)</code>, attach <code>focus</code>, <code>input</code>, and <code>blur</code>, then call <code>setBusy(false)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Dim the companion while the user types or scrolls, and show a calm status pill */
+#workspace[data-busy="true"] .companion {
+  opacity: 0.35;
+  transition: opacity 220ms ease;
+}
+
+#workspace[data-busy="true"] #kibi-wave-pivot {
+  animation: none;
+}
+
+.guard-pill {
+  display: inline-flex;
+}</code></pre>
+<pre><code>/* Step 3: Enter busy mode on focus, input, or scroll, then wait 1.8s after activity stops */
+const BUSY_HOLD_MS = 1800;
+let busyTimer = 0;
+
+function setBusy(isBusy) {
+  workspace.dataset.busy = String(isBusy);
+  guardPill.textContent = isBusy ? 'Đang gõ · Kibi giữ yên' : 'Tự im khi gõ hoặc cuộn';
+}
+
+function cancelBusy() {
+  clearTimeout(busyTimer);
+  setBusy(false);
+}
+
+function markBusy() {
+  setBusy(true);
+  clearTimeout(busyTimer);
+  busyTimer = setTimeout(() =&gt; setBusy(false), BUSY_HOLD_MS);
+}
+
+noteInput.addEventListener('focus', markBusy);
+noteInput.addEventListener('input', markBusy);
+readingBox.addEventListener('scroll', markBusy, { passive: true });
+noteInput.addEventListener('blur', cancelBusy);
+
+setBusy(false);</code></pre><p>Dimming to 0.35 keeps box height constant so the textarea never shifts, and 1.8 s prevents blinking between words.</p></details>
+<p><strong>Now break it on purpose:</strong> lower <code>BUSY_HOLD_MS</code> to <code>150</code> and type slowly. The companion flashes bright and dim between every keystroke. Restore the value you entered.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: hiding the companion with <code>display: none</code> while typing.</strong> Removing the bar above the textarea the moment you click shifts the whole editor upward under your pointer. Only dim while busy; save <code>display: none</code> for the explicit off switch.</p></div>
+
+<h3>Step 4: One master switch that remembers</h3>
+<p>Build it like a bedroom master switch: one flick shuts every decorative lamp and chime off at once and stays off tomorrow. After this step, the top-right button becomes a touch-friendly pill switch that hides Kibi, mutes the save chime, and persists across reloads.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-4.webp" width="1120" height="740" loading="lazy" alt="May Trang Reader after Step 4: the top-right quiet switch is styled as a rounded pill button with a status dot"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Style <code>.quiet-btn</code> as a rounded pill with a comfortable tap <code>min-height</code>, then switch its fill and text to the accent palette when <code>aria-pressed="true"</code>. When <code>data-quiet="true"</code>, remove <code>.companion</code> from layout with <code>display</code>. In JavaScript, write <code>applyQuiet</code> to toggle attributes, update label copy, and save in <code>localStorage</code> (a built-in browser key-value store, Lesson 8.3), then wire the switch, mute Save when quiet, and restore the saved choice on load.</p>
+<pre><code>.quiet-btn {
+  /* rounded pill switch, comfortable min-height, border, surface colors, and clear font */
+  ___
+}
+
+.quiet-btn[aria-pressed="true"] {
+  /* switch to accent fill and ink when active */
+  ___
+}
+
+#workspace[data-quiet="true"] .companion {
+  display: ___;
+}</code></pre>
+<pre><code>const QUIET_KEY = 'maytrang.quiet';
+
+function applyQuiet(isQuiet) {
+  /* set workspace.dataset.quiet, aria-pressed, quietLabel text, and save to localStorage in try/catch */
+  ___
+}
+
+quietBtn.addEventListener('click', () =&gt; {
+  /* flip the current quiet state and call applyQuiet */
+  ___
+});
+
+saveBtn.addEventListener('click', () =&gt; {
+  /* call playSoftChime() only when quiet mode is off */
+  ___
+});
+
+/* on load: read QUIET_KEY from localStorage inside try/catch, then call applyQuiet */</code></pre>
+<p><strong>You got it when:</strong> the top-right button becomes a rounded pill with a dot; clicking it flips to the accent color, hides the companion, mutes the save chime, and survives a reload.</p>
+<details><summary>Hint 1: a question back</summary><p>What comfortable tap-target height in pixels does WCAG AAA (2.5.5) recommend (while AA 2.5.8 only requires 24 px)? Which pair of verbs writes and reads a keyed entry in browser storage?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Lay out the dot and label in a single inline row with full pill corners matching the starter button height, switch to accent tokens when active, and hide the companion when quiet. In JS, wrap <code>localStorage</code> in <code>try/catch</code> and return early before <code>playSoftChime()</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>CSS: <code>.quiet-btn</code> uses <code>min-height: 44px</code>, <code>padding: 0 16px</code>, and <code>border-radius: 999px</code>; active uses <code>var(--accent)</code> and <code>var(--accent-ink)</code>; hide companion with <code>display: none</code>. JS: use <code>localStorage.setItem</code>, <code>localStorage.getItem</code>, and guard <code>workspace.dataset.quiet === 'true'</code> before <code>playSoftChime()</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Style the single master quiet switch and hide decorative companion UI when active */
+.quiet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.quiet-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+#workspace[data-quiet="true"] .companion {
+  display: none;
+}</code></pre>
+<pre><code>/* Step 4: Wire one master switch that silences companion UI and optional click sound, and persists choice */
+const QUIET_KEY = 'maytrang.quiet';
+
+function applyQuiet(isQuiet) {
+  workspace.dataset.quiet = String(isQuiet);
+  quietBtn.setAttribute('aria-pressed', String(isQuiet));
+  quietLabel.textContent = isQuiet ? 'Đang yên tĩnh' : 'Tắt hết hiệu ứng';
+  try {
+    localStorage.setItem(QUIET_KEY, isQuiet ? '1' : '0');
+  } catch {}
+}
+
+quietBtn.addEventListener('click', () =&gt; {
+  const next = workspace.dataset.quiet !== 'true';
+  applyQuiet(next);
+});
+
+saveBtn.addEventListener('click', () =&gt; {
+  if (workspace.dataset.quiet === 'true') return;
+  playSoftChime();
+});
+
+let savedQuiet = false;
+try {
+  savedQuiet = localStorage.getItem(QUIET_KEY) === '1';
+} catch {}
+applyQuiet(savedQuiet);</code></pre><p>One <code>data-quiet</code> flag drives both visuals and audio, and <code>localStorage</code> ensures users ask for silence once.</p></details>
+<p><strong>Now break it on purpose:</strong> remove the <code>data-quiet</code> check in the Save listener, turn quiet mode on, and click Save. Hearing a chime when the switch says Quiet breaks trust right away. Put the check back.</p>
+
+<h3>Step 5: Respect reduced motion and hidden tabs</h3>
+<p>Think of a hotel guest who already told the front desk "no room music": the music is off the moment they walk in, with no need to ask twice. Your page should honor the OS reduced-motion setting the same way (Lesson 4.7 and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>) and pause motion whenever you switch to another tab.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/buoc-5.webp" width="1120" height="740" loading="lazy" alt="May Trang Reader after Step 5: the active motion and open-tab status pill appears beside the auto-quiet pill at the bottom of the After card"></p>
+<p><strong>Try it first</strong> for about 8 minutes. In CSS, set <code>animation-play-state</code> under <code>data-paused="true"</code> to freeze the wave, then fill in the reduced-motion feature and rules inside <code>@media</code>. In JavaScript, pass that same feature into <code>matchMedia</code>, write <code>syncEnv</code>, and fill in the visibility event on <code>document</code>.</p>
+<pre><code>.env-pill {
+  display: inline-flex;
+}
+
+#workspace[data-paused="true"] #kibi-wave-pivot {
+  animation-play-state: ___;
+}
+
+@media (___: reduce) {
+  #kibi-wave-pivot,
+  #before-wave-pivot,
+  .before-dot {
+    /* stop animations completely and collapse transition duration */
+    ___
+  }
+}</code></pre>
+<pre><code>const motionQuery = matchMedia('(___: reduce)');
+
+function syncEnv() {
+  /* read document.hidden, update data-paused, call cancelBusy() if hidden, and set envPill text */
+  ___
+}
+
+document.addEventListener('___', syncEnv);
+window.addEventListener('pagehide', cancelBusy);
+/* attach change on motionQuery and call syncEnv() on load */</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a> and Lesson 7.7:</strong> <code>matchMedia(…)</code> lets JavaScript check whether a CSS <code>@media</code> query matches and listen when it changes. The <code>pagehide</code> event fires on exit so you can cancel pending timers without breaking the back-forward cache (bfcache).</p></div>
+<p><strong>You got it when:</strong> a second status pill appears at the bottom of the After card showing active motion and open-tab status, and emulating reduced motion in DevTools Rendering stops both Kibi's wave and the blinking dot on the Before card.</p>
+<details><summary>Hint 1: a question back</summary><p>When you switch to another tab, why should both the wave animation and the busy timer stop?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Find the play state that freezes an animation, the <code>@media</code> feature for reduced motion, how <code>syncEnv</code> syncs <code>document.hidden</code> with pill text, and the event fired when a tab hides or returns.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>paused</code>, <code>prefers-reduced-motion</code>, <code>animation: none !important</code>, and <code>transition-duration: 0.01ms !important</code>. Inside <code>syncEnv</code>, set <code>data-paused</code>, call <code>cancelBusy()</code> when hidden, and update <code>envPill</code>; listen for <code>'visibilitychange'</code>, <code>change</code> on <code>motionQuery</code>, and call <code>syncEnv()</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: Respect system reduced-motion preference and pause motion when the tab is hidden */
+.env-pill {
+  display: inline-flex;
+}
+
+#workspace[data-paused="true"] #kibi-wave-pivot {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #kibi-wave-pivot,
+  #before-wave-pivot,
+  .before-dot {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre>
+<pre><code>/* Step 5: Sync reduced-motion preference, pause on hidden tab, and cancel timers on exit */
+const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+
+function syncEnv() {
+  const hidden = document.hidden;
+  workspace.dataset.paused = String(hidden);
+  if (hidden) cancelBusy();
+  envPill.textContent = motionQuery.matches
+    ? 'Hệ thống: giảm chuyển động'
+    : hidden
+      ? 'Tab ẩn · đã tạm dừng'
+      : 'Chuyển động nhẹ · tab đang mở';
+}
+
+document.addEventListener('visibilitychange', syncEnv);
+motionQuery.addEventListener('change', syncEnv);
+window.addEventListener('pagehide', cancelBusy);
+
+syncEnv();</code></pre><p>Calling <code>cancelBusy()</code> when hidden prevents getting stuck in busy mode, and cancelling only the timer on <code>pagehide</code> keeps listeners alive when the page returns from the back-forward cache.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove <code>.before-dot</code> from your reduced-motion CSS rule and turn on reduced-motion emulation in DevTools Rendering. Kibi's arm stops moving, yet the red dot on the Before card keeps blinking beside the text. Put the selector back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: calling <code>localStorage</code> without <code>try/catch</code>.</strong> In a sandboxed iframe or when a user blocks storage, reading or writing <code>localStorage</code> directly throws a security error and halts the script below it.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Interactive lab 8.6 — Pull the numbers, spot 7 flaws, self-check</span><span class="lc-sub">Adjust wave beats, decay cutoffs, and typing opacity while watching the code update</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Compare your three guesses against the real numbers:</p>
+<ol>
+  <li>On Visit 1, Kibi waves for 2 beats at 0.9 seconds each, then rests.</li>
+  <li>By Visit 10, Kibi shrinks from 56 to 36 px (35.7% narrower) on a transparent bar.</li>
+  <li>While typing, the companion drops to 35% opacity and waits 1.8 seconds before returning.</li>
+</ol>
+<table>
+  <thead><tr><th>Part</th><th>Value</th><th>Why this value</th></tr></thead>
+  <tbody>
+    <tr><td>Visit 1</td><td>56 px · 2 beats (0.9 s)</td><td>To my eye, clear smile and finished before you begin reading.</td></tr>
+    <tr><td>Visit 5+</td><td>36 px · transparent</td><td>35.7% narrower with no tinted box so focus lands on the text.</td></tr>
+    <tr><td>Typing guard</td><td>0.35 · 1.8 s hold</td><td>Dims out of focus without shifting layout or flickering between words.</td></tr>
+    <tr><td>Master switch</td><td>Min 44 px tall</td><td>Meets the comfortable WCAG AAA (2.5.5) tap target height across both 390 px and 1280 px viewports.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Body ink on card surface (light): 15.91:1 (meets AAA)
+Muted ink on card surface (light): 6.86:1 (meets AA)
+Active quiet switch contrast (light): 6.20:1 (meets AA)
+Body ink on card surface (dark): 14.31:1 (meets AAA)
+Active quiet switch contrast (dark): 9.32:1 (meets AAA)
+Kibi width drops from 56 px to 36 px by visit 10 (35.7% smaller)
+First-visit wave lasts 1.8 s (2 beats); visit 10 wave lasts 0 s
+Typing opacity: 35%; idle hold after last keystroke: 1.8 s</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/xau.html" target="_blank" rel="noopener">ugly version</a> (or Section 2 in the lab) and take 5 minutes to spot all 7 annoying flaws.</p>
+<details>
+  <summary>All 7 flaws</summary>
+  <ol>
+    <li>Kibi waves forever on visit 10, tugging peripheral vision away from the text.</li>
+    <li>The long day-one welcome and onboarding tip never decay by visit 10.</li>
+    <li>A floating tip covers the top of the note box right when you want to write.</li>
+    <li>The mute control is buried as a tiny 22 px grey button at the bottom corner.</li>
+    <li>Four separate checkboxes force users to silence each flourish one by one.</li>
+    <li>A blinking red badge shouts fake urgency and ignores reduced-motion settings.</li>
+    <li>The reading box has cramped padding and weak grey-on-grey text contrast.</li>
+  </ol>
+</details>
+
+<h3>Grade your work and overlay on the model</h3>
+<p>Open Section 3 of the <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien.html?lang=en#tu-cham" target="_blank" rel="noopener">interactive lab</a>, paste your full HTML file, and run the grader to check seven real behaviors silently and overlay on the model. Once you hit 7 of 7, compare with the <a href="/tai-lieu/ttg/ttg-8-6-dung-lam-phien/loi-giai.html" target="_blank" rel="noopener">model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, by hand with no AI)</strong></p>
+  <p>Customize your finished workspace with at least three intentional changes while still passing the grader. Keep the starter IDs and classes so the grader measures the right elements.</p>
+  <ul>
+    <li>Rewrite the passage, greetings, and accent palette around your own fictional topic while keeping active switch contrast at AA in light and dark modes.</li>
+    <li>Tune the calm bounds inside the grader ranges: Visit 1 Kibi 44–68 px, wave beats 1–4, minimal Kibi 24–42 px (and smaller than Visit 1), typing opacity 0.15–0.55, master switch height at least 44 px.</li>
+  </ul>
+  <p><strong>Done when:</strong> your custom file passes all 7 grader checks, shows zero horizontal overflow at 390 px, and includes your three-line design journal.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong> (what you chose, why, and what you cut). Example:</p>
+<ol>
+  <li>I rebuilt it as a chord notebook, cut the visit-one wave to 1 beat, and lowered typing opacity to 0.25.</li>
+  <li>To my eye, one short wave is enough hello, and 0.25 keeps the bar from distracting while writing chords.</li>
+  <li>I trimmed the visit-four greeting to two plain words so returning feels crisp.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "You want to add a friendly mascot for personality, but your manager worries repeat users will hate it after two weeks. How would you control it in code?"</p>
+<p><strong>Model answer (30 seconds):</strong> "The problem is rarely the mascot; it is repeating day-one excitement on visit ten. I decay the companion across three visit tiers so by visit five it settles into a quiet, transparent strip. Whenever the user types or scrolls, I dim it to 0.35 opacity and wait 1.8 seconds before restoring it so the layout never shifts. The trade-off is less playfulness for regular users; to my eye it interrupts work less, though I have not measured it with users yet. Finally, I ship one 44 px master quiet switch saved in localStorage, honor prefers-reduced-motion, and pause animations when the tab is hidden."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">progressive decay</span><span class="v">Stepping down greetings and motion as visits add up so familiar screens stay calm.</span></div>
+  <div class="kv"><span class="k">debounce</span><span class="v">Waiting for a short idle gap after typing or scrolling before restoring background UI.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">A CSS and JavaScript query reading the OS setting to cut motion.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">A document event fired whenever a browser tab is hidden or shown again.</span></div>
+  <div class="kv"><span class="k">pagehide</span><span class="v">A window event on exit used to cancel pending timers without breaking the back-forward cache.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Keep the character modest, cap the first-visit wave, and decay across three visit tiers.</li>
+  <li>Dim and freeze decorative UI while typing or scrolling without shifting layout height.</li>
+  <li>Provide one 44 px master quiet switch with persistence, respect reduced motion, and pause hidden tabs.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — prefers-reduced-motion</span><span class="lc-sub">Official reference for respecting OS reduced-motion preferences</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org) — Page Visibility API</span><span class="lc-sub">Official reference for document.hidden and visibilitychange</span></span>
+</a>

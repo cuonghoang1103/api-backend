@@ -1,0 +1,402 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.1</span>
+<h2>Coordinates and viewBox: drawing the Kibi badge</h2>
+<p class="lead">By the end of this lesson, you will hand-code Kibi's geometric portrait badge, a stepping stone toward the full robot in Lesson 6.4. You will learn <code>viewBox</code> graph paper, all six basic shapes, and how fill and stroke work.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/mau.html" target="_blank" rel="noopener">the Kibi badge model</a> in another tab and resize the window. Keep DevTools closed, jot down three guesses by eye, and check them at the end:</p>
+<ol>
+  <li>Roughly what fraction of the stage box width on the left does the Kibi badge occupy?</li>
+  <li>How many individual SVG shapes build this entire badge?</li>
+  <li>How many eye widths fit inside the empty gap between the two eyes?</li>
+</ol>
+
+<h3>Breaking the badge into six layers</h3>
+<p>Let us split the portrait into six stacked layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Grid and head</span><span class="lz-d">Open a square grid and center the head.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Neck, ears, and visor</span><span class="lz-d">Tuck neck and ears behind the head and visor in front.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Eyes, bulb, and shadow</span><span class="lz-d">Draw circles and an oval from centers and radii.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Glint and stem</span><span class="lz-d">Connect straight segments shown only via strokes.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5</span><span class="lz-t">Collar, smile, and wave</span><span class="lz-d">Join point lists into a polygon and open lines.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 6</span><span class="lz-t">Outlines and caps</span><span class="lz-d">Trace one consistent outline and soften corners.</span></div>
+</div>
+<p>Save <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/bat-dau.html" target="_blank" rel="noopener">the starter file</a> as <code>kibi-badge.html</code> and open it in your browser. It already holds the card layout, color tokens (following <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Lesson 12.4</a>), and a <code>#head</code> block parked on the left edge.</p>
+
+<h3>Step 1: Set up <code>viewBox</code> graph paper and center the head</h3>
+<p>Treat <code>viewBox</code> as graph paper with <code>(0, 0)</code> at top-left, <code>x</code> growing right, and <code>y</code> growing down. Its four numbers frame the grid projected into your CSS box. After this step, Kibi's teal head sits centered in the stage and scales crisply.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-1.webp" width="840" height="400" loading="lazy" alt="Kibi badge card after Step 1 showing one rounded teal head rectangle centered inside the stage"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Give <code>&lt;svg&gt;</code> a square 240-unit <code>viewBox</code>, then shift left edge <code>x</code> on <code>#head</code> (128 wide) to center it. In CSS, cap <code>.badge</code> with <code>max-width</code> matching the grid and fill <code>.shell</code>.</p>
+<pre><code class="language-html">&lt;svg id="kibi-badge" class="badge" viewBox="___" role="img" aria-labelledby="badge-title badge-desc"&gt;
+  &lt;title id="badge-title"&gt;Huy hiệu Kibi&lt;/title&gt;
+  &lt;desc id="badge-desc"&gt;Chân dung hình học của robot Kibi với ăng-ten, mặt kính, đôi mắt sáng và cổ áo mang sóng tín hiệu.&lt;/desc&gt;
+
+  &lt;rect id="head" x="___" y="62" width="128" height="96" rx="28" class="shell"/&gt;</code></pre>
+<pre><code class="language-css">.badge {
+  display: block;
+  width: 100%;
+  max-width: ___;
+  height: auto;
+}
+
+@media (max-width: 680px) {
+  .badge {
+    max-width: 208px;
+  }
+}
+
+.shell {
+  fill: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 6.8 and 2.2:</strong> <code>role="img"</code>, <code>aria-labelledby</code>, <code>&lt;title&gt;</code>, and <code>&lt;desc&gt;</code> serve screen readers (Lesson 6.8), while <code>rx="28"</code> rounds corners like <code>border-radius</code> (Lesson 2.2).</p></div>
+<p><strong>You got it when:</strong> the teal head sits centered in the stage and shrinks cleanly from 240px to 208px below 680px.</p>
+<details><summary>Hint 1: a question back</summary><p>With a 240-unit grid and a 128-unit head, how much width is left over to split evenly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Anchor <code>viewBox</code> at the origin with equal sides, split the leftover width for <code>x</code>, match <code>max-width</code> to the grid, and grab the shell token from <code>:root</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>viewBox="0 0 240 240"</code>, <code>x="56"</code>, <code>max-width: 240px;</code>, <code>fill: var(--shell);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code class="language-html">&lt;svg id="kibi-badge" class="badge" viewBox="0 0 240 240" role="img" aria-labelledby="badge-title badge-desc"&gt;
+  &lt;title id="badge-title"&gt;Huy hiệu Kibi&lt;/title&gt;
+  &lt;desc id="badge-desc"&gt;Chân dung hình học của robot Kibi với ăng-ten, mặt kính, đôi mắt sáng và cổ áo mang sóng tín hiệu.&lt;/desc&gt;
+
+  &lt;rect id="head" x="56" y="62" width="128" height="96" rx="28" class="shell"/&gt;</code></pre>
+<pre><code class="language-css">.badge {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+@media (max-width: 680px) {
+  .badge {
+    max-width: 208px;
+  }
+}
+
+.shell {
+  fill: var(--shell);
+}</code></pre>
+<p>Starting at 56 locks the head center on <code>x = 120</code>, while <code>viewBox</code> handles sharp scaling.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>viewBox</code> to <code>0 0 120 120</code>. Your camera zooms into the top-left quarter, doubling the head and clipping its right and bottom edges. Switch back to <code>0 0 240 240</code>.</p>
+
+<h3>Step 2: Stack the neck, ears, and visor in paint order</h3>
+<p>SVG has no <code>z-index</code> and layers like paper cutouts on a desk: earlier tags stay underneath while later tags paint on top. After this step, Kibi has a neck, two ears tucked behind the head, and a dark visor resting in front.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-2.webp" width="840" height="400" loading="lazy" alt="Kibi badge after Step 2 showing the metal neck, both ears tucked behind the head, and the dark visor in front"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Paste the first three tags right <em>before</em> <code>#head</code>, and paste <code>#visor</code> right <em>after</em> <code>#head</code>. Mirror <code>x</code> on <code>#ear-right</code> across the axis and center <code>x</code> on <code>#visor</code>. In CSS, fill <code>.metal</code> and <code>.visor</code>.</p>
+<pre><code class="language-html">&lt;rect id="neck" x="104" y="154" width="32" height="18" rx="4" class="metal"/&gt;
+&lt;rect id="ear-left" x="42" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+&lt;rect id="ear-right" x="___" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+
+&lt;rect id="visor" x="___" y="76" width="100" height="68" rx="14" class="visor"/&gt;</code></pre>
+<pre><code class="language-css">.metal {
+  fill: ___;
+}
+
+.visor {
+  fill: ___;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.2:</strong> the visor sits 14 units inside the head, so <code>rx="14"</code> (28 minus 14) is set to keep inner corners concentric with the outer shell.</p></div>
+<p><strong>You got it when:</strong> the neck peeks below the chin, both ears mirror cleanly behind the head, and the dark visor sits centered on the face.</p>
+<details><summary>Hint 1: a question back</summary><p>When mirroring a 16-unit rectangle across 120, did you subtract its width first? How much margin surrounds a 100-unit visor?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Mirror the right ear across the axis (remembering <code>&lt;rect&gt;</code> starts at its left edge), split the leftover width for the visor's <code>x</code>, and grab the metal and visor tokens from <code>:root</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>x="182"</code>, <code>x="70"</code>, <code>fill: var(--metal);</code>, <code>fill: var(--visor);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code class="language-html">&lt;rect id="neck" x="104" y="154" width="32" height="18" rx="4" class="metal"/&gt;
+&lt;rect id="ear-left" x="42" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+&lt;rect id="ear-right" x="182" y="96" width="16" height="36" rx="8" class="metal"/&gt;
+
+&lt;rect id="visor" x="70" y="76" width="100" height="68" rx="14" class="visor"/&gt;</code></pre>
+<pre><code class="language-css">.metal {
+  fill: var(--metal);
+}
+
+.visor {
+  fill: var(--visor);
+}</code></pre>
+<p>Both ears precede <code>#head</code> so the shell hides their 2-unit seams, while <code>#visor</code> comes after to paint on top.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> move both ear tags <em>below</em> <code>#head</code>. A thin gray sliver about 2px wide overlaps the teal shell instead of tucking behind it. Move them back above <code>#head</code>.</p>
+
+<h3>Step 3: Draw eyes, bulb, and shadow from center and radius</h3>
+<p>A <code>&lt;circle&gt;</code> works like pinning a compass at center <code>(cx, cy)</code> with one radius <code>r</code>, while squashing it with separate <code>rx</code> and <code>ry</code> radii creates an <code>&lt;ellipse&gt;</code>. After this step, Kibi gains glowing eyes with catchlights, an amber bulb on top, and an oval shadow below.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-3.webp" width="840" height="400" loading="lazy" alt="Kibi badge after Step 3 showing glowing mint eyes with catchlights, an amber antenna bulb, and an oval shadow below"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Paste <code>#ground-shadow</code> before <code>#neck</code> and the six circles right <em>after</em> <code>#visor</code>. Center <code>cx</code> on the shadow and mirror <code>cx</code> on <code>#eye-right</code>. Pick one radius <code>r</code> for both eyes and find <code>cy</code> on <code>#antenna-bulb</code> from <code>#bulb-dot</code>. In CSS, fill <code>.signal</code>.</p>
+<pre><code class="language-html">&lt;ellipse id="ground-shadow" cx="___" cy="212" rx="64" ry="8" class="shadow"/&gt;
+
+&lt;circle id="eye-left" cx="98" cy="106" r="___" class="eye"/&gt;
+&lt;circle id="eye-left-dot" cx="94" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="eye-right" cx="___" cy="106" r="___" class="eye"/&gt;
+&lt;circle id="eye-right-dot" cx="138" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="antenna-bulb" cx="120" cy="___" r="10" class="signal"/&gt;
+&lt;circle id="bulb-dot" cx="117" cy="25" r="3" class="catchlight"/&gt;</code></pre>
+<pre><code class="language-css">.shadow {
+  fill: var(--shadow);
+}
+
+.eye {
+  fill: var(--eye);
+}
+
+.signal {
+  fill: ___;
+}
+
+.catchlight {
+  fill: var(--catchlight);
+}</code></pre>
+<p><strong>You got it when:</strong> two bright eyes balance inside the visor, the amber bulb sits centered above the head, and the oval shadow rests underneath.</p>
+<details><summary>Hint 1: a question back</summary><p>The dot <code>#bulb-dot</code> at <code>(117, 25)</code> sits 3 units left of 120. If it also sits 3 units above the bulb center, where is <code>cy</code>, and what eye radius stays bright yet roomy in the 68-unit visor?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Center the shadow on the axis and mirror the right eye across it. Pick one balanced radius <code>r</code> for both eyes, deduce the bulb's <code>cy</code> from <code>#bulb-dot</code>'s offset, and grab the signal token from <code>:root</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>cx="120"</code>, <code>r="11"</code> on both eyes, <code>cx="142"</code>, <code>cy="28"</code>, <code>fill: var(--signal);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code class="language-html">&lt;ellipse id="ground-shadow" cx="120" cy="212" rx="64" ry="8" class="shadow"/&gt;
+
+&lt;circle id="eye-left" cx="98" cy="106" r="11" class="eye"/&gt;
+&lt;circle id="eye-left-dot" cx="94" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="eye-right" cx="142" cy="106" r="11" class="eye"/&gt;
+&lt;circle id="eye-right-dot" cx="138" cy="102" r="3.5" class="catchlight"/&gt;
+&lt;circle id="antenna-bulb" cx="120" cy="28" r="10" class="signal"/&gt;
+&lt;circle id="bulb-dot" cx="117" cy="25" r="3" class="catchlight"/&gt;</code></pre>
+<pre><code class="language-css">.shadow {
+  fill: var(--shadow);
+}
+
+.eye {
+  fill: var(--eye);
+}
+
+.signal {
+  fill: var(--signal);
+}
+
+.catchlight {
+  fill: var(--catchlight);
+}</code></pre>
+<p>Mirroring <code>cx</code> across 120 balances the eyes, and placing <code>#ground-shadow</code> first keeps it beneath the collar.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>ry="8"</code> on <code>#ground-shadow</code> to <code>64</code> to match <code>rx</code>. The flat shadow swells into a giant circle rising behind the chin and getting clipped at the bottom of the <code>viewBox</code>. Restore <code>8</code>.</p>
+
+<h3>Step 4: Connect the glint and antenna stem with <code>&lt;line&gt;</code></h3>
+<p>A <code>&lt;line&gt;</code> is like stretching a thread between two pins at <code>(x1, y1)</code> and <code>(x2, y2)</code>. It has no interior area to fill, so only <code>stroke</code> makes it visible. After this step, the visor gains a horizontal glint and the stem links head and bulb cleanly.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-4.webp" width="840" height="400" loading="lazy" alt="Kibi badge after Step 4 showing a horizontal glint across the visor and an antenna stem connecting head and bulb"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Paste both tags after <code>#bulb-dot</code>. Set <code>y2</code> on <code>#visor-glint</code> so it stays level. Fill <code>y1</code> and <code>y2</code> on <code>#antenna-stem</code> from head top to bulb bottom, and set <code>stroke</code> on <code>.stem</code>.</p>
+<pre><code class="language-html">&lt;line id="visor-glint" x1="80" y1="85" x2="104" y2="___" class="glint"/&gt;
+&lt;line id="antenna-stem" x1="120" y1="___" x2="120" y2="___" class="stem"/&gt;</code></pre>
+<pre><code class="language-css">.glint {
+  stroke: var(--visor-hi);
+  stroke-width: 4;
+}
+
+.stem {
+  stroke: ___;
+  stroke-width: 4;
+}</code></pre>
+<p><strong>You got it when:</strong> the visor highlight runs flat near the top-left of the visor and the stem links head top to bulb bottom cleanly.</p>
+<details><summary>Hint 1: a question back</summary><p>For a flat line, how do its two <code>y</code> endpoints compare? How far below its center does a circle's bottom edge sit?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep both ends of the glint at the same height, span the stem from the head's top edge to the bulb's bottom edge, and grab the outline token from <code>:root</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>y2="85"</code>, <code>y1="62"</code>, <code>y2="38"</code>, <code>stroke: var(--outline);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code class="language-html">&lt;line id="visor-glint" x1="80" y1="85" x2="104" y2="85" class="glint"/&gt;
+&lt;line id="antenna-stem" x1="120" y1="62" x2="120" y2="38" class="stem"/&gt;</code></pre>
+<pre><code class="language-css">.glint {
+  stroke: var(--visor-hi);
+  stroke-width: 4;
+}
+
+.stem {
+  stroke: var(--outline);
+  stroke-width: 4;
+}</code></pre>
+<p>Bulb center 28 plus radius 10 equals 38 to meet the stem top. The bottom end sits at 62 on the head top.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> delete <code>stroke</code> from <code>.stem</code>. The stem vanishes and leaves the bulb floating because a <code>&lt;line&gt;</code> cannot show <code>fill</code>. Restore it afterward.</p>
+
+<h3>Step 5: Join coordinate lists with <code>&lt;polygon&gt;</code> and <code>&lt;polyline&gt;</code></h3>
+<p>Both elements work like hammering pins at each pair in <code>points</code> and looping string around them: <code>&lt;polygon&gt;</code> closes back to the first pin, while <code>&lt;polyline&gt;</code> leaves both ends open yet still fills black unless you disable fill. After this step, Kibi gets a trapezoid collar, a smile, and a collar wave, completing all six basic shapes.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-5.webp" width="840" height="400" loading="lazy" alt="Kibi badge after Step 5 showing a trapezoid collar, a mint smile inside the visor, and a zig-zag wave across the collar"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Paste these three tags at the bottom of <code>&lt;svg&gt;</code> after <code>#antenna-stem</code>. Mirror the two left <code>x</code> values on <code>#collar</code> and <code>#mouth</code> across the axis. In CSS, disable <code>fill</code> on <code>.mouth</code> and <code>.wave</code>.</p>
+<pre><code class="language-html">&lt;polygon id="collar" points="72,202 86,168 ___,168 ___,202" class="shell"/&gt;
+&lt;polyline id="mouth" points="106,126 114,132 ___,132 ___,126" class="mouth"/&gt;
+&lt;polyline id="signal-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" class="wave"/&gt;</code></pre>
+<pre><code class="language-css">.mouth {
+  fill: ___;
+  stroke: var(--mouth);
+  stroke-width: 4;
+}
+
+.wave {
+  fill: ___;
+  stroke: var(--eye);
+  stroke-width: 3.5;
+}</code></pre>
+<p><strong>You got it when:</strong> the trapezoid collar covers the neck base neatly, and both smile and wave render as crisp lines with no black triangles.</p>
+<details><summary>Hint 1: a question back</summary><p>How far left of 120 do the left points of the collar and mouth sit? Which keyword turns off <code>fill</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Mirror each left coordinate from inner to outer across the center axis on collar and mouth, then disable interior fill on both open classes.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>points="72,202 86,168 154,168 168,202"</code>, <code>points="106,126 114,132 126,132 134,126"</code>, and <code>fill: none;</code> on both classes.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary>
+<pre><code class="language-html">&lt;polygon id="collar" points="72,202 86,168 154,168 168,202" class="shell"/&gt;
+&lt;polyline id="mouth" points="106,126 114,132 126,132 134,126" class="mouth"/&gt;
+&lt;polyline id="signal-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" class="wave"/&gt;</code></pre>
+<pre><code class="language-css">.mouth {
+  fill: none;
+  stroke: var(--mouth);
+  stroke-width: 4;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--eye);
+  stroke-width: 3.5;
+}</code></pre>
+<p>Placing <code>#collar</code> after <code>#neck</code> tucks the seam cleanly, while <code>fill: none</code> keeps open shapes clear of black wedges.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> delete <code>fill: none;</code> from <code>.wave</code>. Solid black triangles immediately flood underneath the zig-zag on the collar. Put <code>fill: none;</code> back.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: forgetting <code>fill: none</code> on open shapes.</strong> Every <code>&lt;polyline&gt;</code> or open <code>&lt;path&gt;</code> defaults to solid black fill unless you add <code>fill: none;</code>.</p></div>
+
+<h3>Step 6: Add consistent outlines and rounded caps and joins</h3>
+<p>Think of an SVG stroke like a felt-tip marker centered on the boundary: half the ink goes inward, half outward, and the tip sets open ends (<code>stroke-linecap</code>) and corners (<code>stroke-linejoin</code>). After this step, crisp outlines unify the badge and soften every spike.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-1-he-toa-do/buoc-6.webp" width="840" height="400" loading="lazy" alt="Finished Kibi badge after Step 6 with consistent dark outlines on all main blocks and rounded caps and joins on open strokes"></p>
+<p><strong>Try it first</strong> for about 5 minutes. Append these two CSS rules at the end of <code>&lt;style&gt;</code>. On the first rule, set the dark <code>stroke</code> token and match <code>stroke-width</code> to the stem. Then soften <code>stroke-linejoin</code> on the blocks, and soften <code>stroke-linecap</code> and <code>stroke-linejoin</code> on all four open strokes.</p>
+<pre><code class="language-css">.shell,
+.metal,
+.signal {
+  stroke: ___;
+  stroke-width: ___;
+  stroke-linejoin: ___;
+}
+
+.glint,
+.stem,
+.mouth,
+.wave {
+  stroke-linecap: ___;
+  stroke-linejoin: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> dark lines cleanly separate the main blocks, the visor glint rounds off, and the wave spikes turn smooth.</p>
+<details><summary>Hint 1: a question back</summary><p>How do the flat stroke ends and sharp bends in Step 5 contrast with the corners of the head?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The first rule reuses the dark outline token and stem thickness. The remaining three blanks share one keyword from <code>stroke-linecap</code> and <code>stroke-linejoin</code> matching the head.</p></details>
+<details><summary>Hint 3: the exact line</summary><p><code>stroke: var(--outline);</code>, <code>stroke-width: 4;</code>, <code>stroke-linejoin: round;</code> in the first rule; <code>stroke-linecap: round;</code>, <code>stroke-linejoin: round;</code> in the second.</p></details>
+<details><summary>Open after you have tried: full code for step 6</summary>
+<pre><code class="language-css">.shell,
+.metal,
+.signal {
+  stroke: var(--outline);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.glint,
+.stem,
+.mouth,
+.wave {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}</code></pre>
+<p>A 4-unit stroke puts 2 units on each side, separating parts cleanly without crowding the ears.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>stroke-width: 4</code> to <code>16</code> and switch the first rule's <code>stroke-linejoin</code> to <code>miter</code>. Eight units of inward ink swallow the ear fill while collar corners shoot into spikes. Restore <code>4</code> and <code>round</code>.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: placing stroked edges right on the <code>viewBox</code> border.</strong> Half the stroke extends outward so an edge at <code>x = 0</code> gets sliced, so always leave at least half your thickest stroke as margin.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Open Simulator 6.1: drag the grid, viewBox, and strokes</span>
+    <span class="lc-sub">Slide viewBox and stroke controls live to watch panning, zooming, and diffs against the model.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-6-1-he-toa-do.html?lang=en">Open simulator</a>
+</div>
+<p>Check your three opening guesses against the model's real numbers:</p>
+<ol>
+  <li><strong>Stage width:</strong> Kibi spans 160px inside the 288px desktop stage box (just over half) and covers two-thirds of its <code>viewBox</code>.</li>
+  <li><strong>Shape count:</strong> 17 elements across all six basic primitives (five <code>rect</code>, six <code>circle</code>, one <code>ellipse</code>, two <code>line</code>, one <code>polygon</code>, two <code>polyline</code>).</li>
+  <li><strong>Eye gap:</strong> inner eye edges sit 22 units apart, matching one full eye diameter.</li>
+</ol>
+<table>
+  <thead><tr><th>Part</th><th>Model value</th><th>Why that number</th></tr></thead>
+  <tbody>
+    <tr><td><code>viewBox</code></td><td><code>0 0 240 240</code></td><td>Center axis at 120 with 40 units of side margin so strokes never clip.</td></tr>
+    <tr><td>Head &amp; visor</td><td><code>rx="28"</code> and <code>rx="14"</code></td><td>Visor insets 14 units all around so radius 14 keeps curves concentric.</td></tr>
+    <tr><td>Eyes</td><td><code>cx="98"</code>, <code>142</code>, <code>r="11"</code></td><td>Mirrored across 120 with one full eye diameter of breathing room.</td></tr>
+    <tr><td>Outlines</td><td><code>stroke-width: 4</code>, <code>round</code></td><td>To my eye, 4 stays crisp at 240px and 208px while leaving 12 units inside each ear.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Center axis of the 240 × 240 viewBox: x = 120, head horizontal offset: 0 units
+Visor inset is 14 units on all sides, inner corner radius 14 (28 minus 14 equals 14)
+Ears mirror across x = 120: left ear spans 42 to 58, right ear spans 182 to 198
+Collar trapezoid symmetry: bottom width 96, top width 68, height 34 units
+Eyes sit at x = 98 and x = 142, leaving a 22-unit gap between inner edges (one full eye diameter)
+Antenna stem runs from y = 62 to y = 38, meeting the bulb bottom (cy 28 plus radius 10)
+Collar signal polyline has 6 points with a total length of 67.6 units
+A 4-unit stroke splits half inside and half outside (2 units per side): ear interior stays 12 units wide, whereas a 16-unit stroke leaves 0 units
+Full badge bounds including strokes and shadow: 160 wide (40 to 200) by 204 tall (16 to 220)
+Body heading contrast on card surface: 15.91:1 in light mode, 14.31:1 in dark mode
+Muted text contrast on card surface: 6.86:1 in light mode, 7.19:1 in dark mode
+Bright eye contrast on visor: 12.30:1 in light mode, 14.20:1 in dark mode
+Signal wave contrast on collar: 4.71:1 in light mode, 3.98:1 in dark mode</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/xau.html" target="_blank" rel="noopener">the ugly version</a> or switch to Section 2 of the simulator, and spend 5 minutes finding all seven flaws before peeking below.</p>
+<details><summary>Answers: the 7 flaws in the ugly version</summary>
+<ol>
+  <li><strong>Flaw 1:</strong> <code>viewBox="0 0 192 204"</code> slices the right ear and shadow.</li>
+  <li><strong>Flaw 2:</strong> <code>#ear-left</code> after <code>#head</code> paints its edge over the head.</li>
+  <li><strong>Flaw 3:</strong> <code>#visor</code> uses <code>rx="28"</code>, making the four corners bulge.</li>
+  <li><strong>Flaw 4:</strong> <code>#eye-right</code> at <code>cx="152"</code> breaks symmetry across 120.</li>
+  <li><strong>Flaw 5:</strong> <code>#antenna-stem</code> from 53 to 43 leaves gaps at both ends.</li>
+  <li><strong>Flaw 6:</strong> <code>#signal-wave</code> omits <code>fill: none;</code>, adding black triangles.</li>
+  <li><strong>Flaw 7:</strong> <code>#collar</code> uses <code>stroke-width: 11</code> and <code>miter</code>, spiking corners.</li>
+</ol>
+</details>
+
+<h3>Self-check and overlay</h3>
+<p>Open Section 3 of <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do.html?lang=en">Simulator 6.1</a>, paste your file, and click <strong>Grade my code</strong> to run 8 geometry checks and overlay your badge on the model. Afterward, compare with <a href="/tai-lieu/ttg/ttg-6-1-he-toa-do/loi-giai.html" target="_blank" rel="noopener">the solution file</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (30–45 minutes, no AI): customize the badge to your own taste while passing every check.</strong></p>
+<p>Keep all existing shape <code>id</code> attributes intact, keep <code>viewBox="0 0 240 240"</code>, and keep the neck and ears before <code>#head</code>. Change at least <strong>three decisions</strong>:</p>
+<ul>
+  <li><strong>Color palette (free):</strong> craft your own light and dark tokens and avoid default black fills.</li>
+  <li><strong>Stroke weight:</strong> choose <code>stroke-width</code> between 2 and 6 units, keep <code>round</code> caps and joins, and keep head and collar strokes within 1.5 units.</li>
+  <li><strong>Corners and expression:</strong> try head <code>rx="18"</code> with visor <code>rx="4"</code>, or <code>rx="34"</code> with <code>rx="20"</code>. You can reshape <code>points</code> on mouth or wave (keeping <code>fill: none</code>), mirror eyes to <code>94</code> and <code>146</code> (moving catchlights to <code>90</code> and <code>142</code>), and set <code>.badge</code> <code>max-width</code> between <code>160px</code> and <code>260px</code>.</li>
+</ul>
+<p><strong>Done when:</strong> the simulator scores 8 out of 8 checks, both themes stay sharp, and 390px has zero horizontal overflow.</p>
+</div>
+<p>Record a three-line <strong>design journal</strong> entry:</p>
+<ol>
+  <li>What did you choose to change?</li>
+  <li>Why did you choose it?</li>
+  <li>What did you try and drop?</li>
+</ol>
+<p>A real example: 1. I changed the shell to slate blue <code>#315773</code>, thinned outlines to <code>2.5</code>, and tightened head radius to <code>18</code> with a <code>4</code> visor. 2. I wanted a crisper technical notebook feel that stayed friendly. 3. I tried a thick <code>6</code> outline, but the ears felt heavy so I dropped it.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why draw a badge as inline SVG with a <code>viewBox</code> instead of exporting a PNG?"</p>
+<p><strong>30-second spoken answer:</strong> "A PNG forces multiple exports and ignores dark mode. Inline SVG with a <code>viewBox</code> separates my grid from CSS pixels, so it stays sharp at any size and inherits theme tokens. Complex art bloats the DOM, but this 17-shape badge stays under two kilobytes."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">coordinate system</span><span class="v">SVG grid with origin (0, 0) at top-left, x right and y down.</span></div>
+  <div class="kv"><span class="k">viewBox</span><span class="v">Four numbers mapping the drawing grid to the CSS box.</span></div>
+  <div class="kv"><span class="k">paint order</span><span class="v">Top-to-bottom markup stacking where later shapes paint over earlier ones.</span></div>
+  <div class="kv"><span class="k">fill / stroke</span><span class="v">Interior shape color versus the outline centered on the boundary.</span></div>
+  <div class="kv"><span class="k">linecap / linejoin</span><span class="v">Controls how open line ends finish and how meeting segments bend.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>SVG starts at <code>(0, 0)</code> in the top-left; <code>viewBox</code> frames the grid while CSS sets rendered size.</li>
+  <li>Six basic primitives are enough for clean emblems before you learn <code>path</code> in Lesson 6.2.</li>
+  <li>SVG paints in markup order, strokes split half in and half out, and open shapes need <code>fill: none</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Basic_shapes" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — SVG Basic Shapes</span><span class="lc-sub">developer.mozilla.org · Official guide to all six basic SVG primitives</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — SVG viewBox attribute</span><span class="lc-sub">developer.mozilla.org · Full reference for the four viewBox parameters</span></span>
+</a>

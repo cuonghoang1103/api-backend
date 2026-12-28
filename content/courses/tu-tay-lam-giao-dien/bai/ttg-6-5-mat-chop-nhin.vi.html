@@ -1,0 +1,547 @@
+<span class="eyebrow">Chương 6 · Bài 6.5</span>
+<h2>Mắt chớp và nhìn theo con trỏ</h2>
+<p class="lead">Ở Bài 6.4 bạn đã vẽ xong Kibi từ hình tròn và chữ nhật bo góc, nhưng đôi mắt vẫn đứng yên. Xong bài này, Kibi sẽ liếc theo con trỏ mượt mà, chớp không đều và tự nghỉ khi bạn ẩn thẻ hay bật giảm chuyển động.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/mau.html" target="_blank" rel="noopener">bản mẫu Kibi</a>, rê chuột ra bốn góc rồi nhìn đôi mắt nửa phút. Bạn ghi nhanh ba câu đoán ra giấy, cuối bài mình so.</p>
+<ol>
+<li>Khi Kibi liếc hết cỡ ra góc, con ngươi sẫm còn chừa lại khoảng bao nhiêu đơn vị viền sáng quanh mép tròng?</li>
+<li>Vẩy nhanh con trỏ từ trái sang phải màn hình: mắt Kibi mất khoảng bao nhiêu phần mười giây để lướt gần tới đích?</li>
+<li>Ngồi yên nhìn nửa phút: khoảng chờ ngắn nhất và dài nhất giữa hai lần chớp thường là bao nhiêu giây, và một cái chớp dài chừng bao nhiêu mili giây?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Đôi mắt được dựng sẵn tâm ở gốc cục bộ theo Bài 6.3, rồi thêm bốn lớp việc bên dưới.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1 · Hàng rào</span><span class="lz-t">Giữ con ngươi gọn trong tròng sáng</span><span class="lz-d">Mỗi khi con trỏ đổi chỗ, ta đo khoảng cách từ tâm mắt rồi co ngắn lại nếu vượt vòng cho phép.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2 · Độ trễ</span><span class="lz-t">Nhìn đuổi theo thay vì nhảy cóc</span><span class="lz-d">Mỗi khung hình kéo con ngươi đi thêm một phần quãng đường còn lại để ánh mắt có quán tính nhẹ.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3 · Nhịp chớp</span><span class="lz-t">Chớp không đều từ hạt giống cố định</span><span class="lz-d">Khoảng chờ đổi ngẫu nhiên kèm thi thoảng một nhịp chớp kép, và lúc nhắm nhanh hơn lúc mở.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 4 · Nghỉ và dọn</span><span class="lz-t">Dừng khi ẩn thẻ và rời trang</span><span class="lz-d">Trang nghe sự kiện ẩn thẻ, tuỳ chọn giảm chuyển động và rời trang để huỷ vòng lặp sạch sẽ.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy rồi mở trên trình duyệt. Tệp đã có sẵn Kibi của Bài 6.4, bảng màu sáng tối, hàm <code>clientToSvg</code> và bộ sinh <code>makeRandom</code>.</p>
+
+<h3>Bước 1: giới hạn con ngươi trong tròng mắt</h3>
+<p>Xong bước này, hai con ngươi sẽ xoay về phía chấm cam và dừng gọn trong tròng sáng dù bạn rê chuột ra tận góc cửa sổ. Hãy hình dung con ngươi như viên bi trong chiếc chén cạn: bạn nghiêng mạnh tới đâu, viên bi vẫn tựa vào vành chén chứ không bay ra ngoài. Phép giữ độ dài trong vòng tròn này gọi là chặn khoảng cách (clamping).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-1.webp" width="860" height="440" loading="lazy" alt="Hai con ngươi của Kibi quay lên góc trên phải hướng về chấm cam và dừng gọn bên trong tròng xanh"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn đặt <code>MAX_OFFSET</code> cho quãng dịch tối đa của con ngươi. Trong <code>clampOffset</code>, bạn dùng <code>Math.hypot</code> lấy khoảng cách tới con trỏ, tính tỉ lệ <code>ratio</code> khi vượt ngưỡng rồi nhân vào <code>dx</code> và <code>dy</code>.</p>
+<pre><code>const pupils = Array.from(svg.querySelectorAll('.pupil-group'));
+const MAX_OFFSET = ___;
+
+function clampOffset(dx, dy, maxDist) {
+  const dist = ___;
+  if (dist &lt;= maxDist || dist === 0) return { x: dx, y: dy };
+  const ratio = ___;
+  return { x: ___, y: ___ };
+}
+
+function updateGoals(point) {
+  EYE_CENTERS.forEach((eye, i) =&gt; {
+    goals[i] = clampOffset(point.x - eye.x, point.y - eye.y, MAX_OFFSET);
+  });
+}
+
+function renderPupils(offsets) {
+  pupils.forEach((el, i) =&gt; {
+    el.setAttribute('transform', `translate(${offsets[i].x.toFixed(2)} ${offsets[i].y.toFixed(2)})`);
+  });
+}
+
+function handlePointerMove(e) {
+  const pt = clientToSvg(e.clientX, e.clientY);
+  moveDot(pt);
+  updateGoals(pt);
+  if (!loopActive) renderPupils(goals);
+}
+
+updateGoals(START_TARGET);
+current[0] = { x: goals[0].x, y: goals[0].y };
+current[1] = { x: goals[1].x, y: goals[1].y };
+renderPupils(current);
+window.addEventListener('pointermove', handlePointerMove);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5 (Web Foundations)</a>:</strong> <code>window.addEventListener('pointermove', …)</code> chạy hàm mỗi khi con trỏ đổi vị trí.</p></div>
+<p><strong>Đúng rồi khi:</strong> tải trang lên là hai con ngươi nhìn về chấm cam, và rê chuột ra mép cửa sổ thì chúng vẫn nằm gọn trong tròng sáng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một đoạn thẳng dài gấp nhiều lần mức cho phép mà vẫn cần giữ nguyên hướng thì bạn phải nhân hai trục với tỉ lệ nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ xem điểm xa nhất mà con ngươi còn nằm trọn phụ thuộc những kích thước nào của mắt, và làm sao rút ngắn một đoạn thẳng mà không làm đổi hướng của nó.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>MAX_OFFSET = 5</code>, <code>dist = Math.hypot(dx, dy)</code>, <code>ratio = maxDist / dist</code> và trả về <code>{ x: dx * ratio, y: dy * ratio }</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>    /* Step 1: Clamp each pupil inside the socket with a 2px glowing rim */
+    const pupils = Array.from(svg.querySelectorAll('.pupil-group'));
+    const MAX_OFFSET = 5; // 12 socket radius - 5 pupil radius - 2 rim margin
+
+    function clampOffset(dx, dy, maxDist) {
+      const dist = Math.hypot(dx, dy);
+      if (dist &lt;= maxDist || dist === 0) return { x: dx, y: dy };
+      const ratio = maxDist / dist;
+      return { x: dx * ratio, y: dy * ratio };
+    }
+
+    function updateGoals(point) {
+      EYE_CENTERS.forEach((eye, i) =&gt; {
+        goals[i] = clampOffset(point.x - eye.x, point.y - eye.y, MAX_OFFSET);
+      });
+    }
+
+    function renderPupils(offsets) {
+      pupils.forEach((el, i) =&gt; {
+        el.setAttribute('transform', `translate(${offsets[i].x.toFixed(2)} ${offsets[i].y.toFixed(2)})`);
+      });
+    }
+
+    function handlePointerMove(e) {
+      const pt = clientToSvg(e.clientX, e.clientY);
+      moveDot(pt);
+      updateGoals(pt);
+      if (!loopActive) renderPupils(goals);
+    }
+
+    updateGoals(START_TARGET);
+    current[0] = { x: goals[0].x, y: goals[0].y };
+    current[1] = { x: goals[1].x, y: goals[1].y };
+    renderPupils(current);
+    window.addEventListener('pointermove', handlePointerMove);</code></pre><p>Mỗi mắt tự đo hướng từ tâm riêng nên khi chuột sát mũi Kibi, hai con ngươi hơi hội tụ tự nhiên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>maxDist / dist</code> thành <code>1</code>. Rê vào vùng kính tối quanh mắt, con ngươi sẫm chìm vào nền kính nên chỉ còn chấm sáng. Rê ra góc cửa sổ thì con ngươi biến mất hẳn, để lại tròng mắt trống trơn. Xem xong bạn sửa lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chia cho không khi chuột trùng tâm mắt.</strong> Thiếu <code>dist === 0</code>, con trỏ dừng đúng tâm mắt sẽ sinh <code>NaN</code> làm hỏng <code>transform</code> khiến con ngươi biến mất.</p></div>
+
+<h3>Bước 2: nhìn trễ một nhịp bằng nội suy tuyến tính</h3>
+<p>Xong bước này, nút Chạy lại sáng đậm và mỗi lần bạn vẩy chuột, đôi mắt Kibi sẽ lướt đuổi theo mượt mà rồi dừng êm thay vì giật theo tay. Khi một người bạn ngoái nhìn bạn, ánh mắt họ đi nhanh lúc đầu rồi dịu dần lúc tới nơi. Cách kéo vị trí hiện tại về đích theo một phần khoảng cách còn lại gọi là nội suy tuyến tính (linear interpolation, hay lerp).</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-2.webp" width="860" height="440" loading="lazy" alt="Nút Chạy lại sáng đậm, sẵn sàng phát lại cú lướt mắt mượt theo con trỏ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Vòng lặp <code>requestAnimationFrame</code> nối tiếp <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>. Bạn điền tốc độ <code>FOLLOW_SPEED</code>, hệ số <code>factor</code> dùng <code>dt</code> cho sẵn, rồi cộng phần tiến vào <code>current[i].x</code> và <code>current[i].y</code>.</p>
+<pre><code>const lids = Array.from(svg.querySelectorAll('.eye-lid'));
+const FOLLOW_SPEED = ___;
+let rafId = 0;
+let lastTime = 0;
+
+function stepFrame(now) {
+  const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+  lastTime = now;
+  const factor = Math.min(1, ___);
+
+  for (let i = 0; i &lt; current.length; i++) {
+    current[i].x += ___;
+    current[i].y += ___;
+  }
+  renderPupils(current);
+
+  const scaleY = blinkScale(now);
+  lids.forEach((lid) =&gt; {
+    lid.setAttribute('transform', `scale(1 ${scaleY.toFixed(3)})`);
+  });
+
+  if (loopActive) rafId = requestAnimationFrame(stepFrame);
+}
+
+function startLoop() {
+  if (loopActive) return;
+  loopActive = true;
+  lastTime = 0;
+  rafId = requestAnimationFrame(stepFrame);
+}
+
+function stopLoop() {
+  loopActive = false;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+  lastTime = 0;
+}
+
+function replayGaze() {
+  moveDot(START_TARGET);
+  updateGoals(START_TARGET);
+  if (!allowMotion) {
+    renderPupils(goals);
+    return;
+  }
+  current[0] = { x: -4.5, y: 1.8 };
+  current[1] = { x: -4.5, y: 1.8 };
+  renderPupils(current);
+  if (!loopActive) startLoop();
+}
+
+replayBtn.disabled = false;
+replayBtn.addEventListener('click', replayGaze);
+startLoop();</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.1:</strong> bước thời gian <code>dt</code> đo số giây giữa hai khung hình và chặn mức tăng đột biến để mắt lướt đều trên mọi màn hình.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút Chạy lại sáng đậm; bấm vào đó hoặc vẩy chuột, đôi mắt lướt theo chậm hơn một nhịp rồi dừng êm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao mỗi khung hình đi thêm một tỉ lệ cố định của quãng đường còn lại lại khiến mắt tự chậm dần khi tới gần đích?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn một tốc độ vừa phải theo giây để mắt đuổi kịp trong vài phần mười giây. Nghĩ xem khung hình đến muộn thì bước đi trong khung đó phải dài hay ngắn hơn, và phần đường còn lại của mỗi trục tính từ đâu đến đâu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>FOLLOW_SPEED = 8</code>, <code>FOLLOW_SPEED * dt</code> và cộng <code>(goals[i].x - current[i].x) * factor</code> cùng <code>(goals[i].y - current[i].y) * factor</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>    /* Step 2: Ease pupils toward the goal one beat behind the pointer */
+    const lids = Array.from(svg.querySelectorAll('.eye-lid'));
+    const FOLLOW_SPEED = 8; // reaches 95% of the gap in about 350ms at 60fps
+    let rafId = 0;
+    let lastTime = 0;
+
+    function stepFrame(now) {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const factor = Math.min(1, FOLLOW_SPEED * dt);
+
+      for (let i = 0; i &lt; current.length; i++) {
+        current[i].x += (goals[i].x - current[i].x) * factor;
+        current[i].y += (goals[i].y - current[i].y) * factor;
+      }
+      renderPupils(current);
+
+      const scaleY = blinkScale(now);
+      lids.forEach((lid) =&gt; {
+        lid.setAttribute('transform', `scale(1 ${scaleY.toFixed(3)})`);
+      });
+
+      if (loopActive) rafId = requestAnimationFrame(stepFrame);
+    }
+
+    function startLoop() {
+      if (loopActive) return;
+      loopActive = true;
+      lastTime = 0;
+      rafId = requestAnimationFrame(stepFrame);
+    }
+
+    function stopLoop() {
+      loopActive = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastTime = 0;
+    }
+
+    function replayGaze() {
+      moveDot(START_TARGET);
+      updateGoals(START_TARGET);
+      if (!allowMotion) {
+        renderPupils(goals);
+        return;
+      }
+      current[0] = { x: -4.5, y: 1.8 };
+      current[1] = { x: -4.5, y: 1.8 };
+      renderPupils(current);
+      if (!loopActive) startLoop();
+    }
+
+    replayBtn.disabled = false;
+    replayBtn.addEventListener('click', replayGaze);
+    startLoop();</code></pre><p>Dùng chung một đồng hồ khung hình chỉ đổi <code>transform</code> giúp trình duyệt vẽ nhẹ như <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>FOLLOW_SPEED</code> lên <code>60</code> thì mắt giật cứng như cũ; hạ xuống <code>1</code> thì con ngươi trôi lề mề như buồn ngủ. Xem xong bạn trả lại.</p>
+
+<h3>Bước 3: chớp mắt không đều mới giống sống</h3>
+<p>Xong bước này, nút Chớp mắt bấm được để khép mí tại chỗ, còn lúc đứng yên mắt tự chớp theo những quãng dài ngắn khác nhau. Hãy hình dung chiếc hộp nhạc: gai trên trục đặt chỗ thưa chỗ dày nên tiếng ngân không đều, nhưng cứ quay lại từ đầu là nghe đúng bản cũ. Con số khởi đầu giữ vai trò đó gọi là hạt giống (seed), giúp chuỗi chớp lặp lại y hệt khi bạn bấm Chạy lại.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-3.webp" width="860" height="440" loading="lazy" alt="Cả hai nút Chạy lại và Chớp mắt đều sáng, Kibi sẵn sàng chớp không đều"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn điền thời lượng nhắm <code>BLINK_CLOSE</code>, mở <code>BLINK_OPEN</code> và hai mốc chờ <code>MIN_BLINK_GAP</code>, <code>MAX_BLINK_GAP</code> theo mili giây. Trong <code>nextBlinkDelay</code>, hàm <code>rand()</code> trả về số từ 0 đến dưới 1 từ hạt giống cố định; bạn dùng nó tính <code>gap</code> giữa hai mốc.</p>
+<pre><code>const BLINK_CLOSE = ___;
+const BLINK_OPEN = ___;
+const MIN_OPEN = 0.08;
+const MIN_BLINK_GAP = ___;
+const MAX_BLINK_GAP = ___;
+const DOUBLE_CHANCE = 0.22;
+const DOUBLE_GAP = 260;
+
+let rand = makeRandom(SEED);
+let blinkStart = -1;
+let blinkTimer = 0;
+let doubleArmed = false;
+
+blinkScale = (now) =&gt; {
+  if (blinkStart &lt; 0) return 1;
+  const elapsed = Math.max(0, now - blinkStart);
+  if (elapsed &lt; BLINK_CLOSE) {
+    return 1 - (1 - MIN_OPEN) * (elapsed / BLINK_CLOSE);
+  }
+  if (elapsed &lt; BLINK_CLOSE + BLINK_OPEN) {
+    return MIN_OPEN + (1 - MIN_OPEN) * ((elapsed - BLINK_CLOSE) / BLINK_OPEN);
+  }
+  blinkStart = -1;
+  return 1;
+};
+
+function triggerBlink() {
+  if (!allowMotion) return;
+  blinkStart = performance.now();
+}
+
+function nextBlinkDelay() {
+  if (doubleArmed) {
+    doubleArmed = false;
+    return DOUBLE_GAP;
+  }
+  const gap = ___;
+  doubleArmed = rand() &lt; DOUBLE_CHANCE;
+  return Math.round(gap);
+}
+
+function scheduleBlink() {
+  clearTimeout(blinkTimer);
+  blinkTimer = setTimeout(() =&gt; {
+    triggerBlink();
+    if (loopActive) scheduleBlink();
+  }, nextBlinkDelay());
+}
+
+function stopBlinks() {
+  clearTimeout(blinkTimer);
+  blinkTimer = 0;
+  blinkStart = -1;
+}
+
+blinkBtn.disabled = false;
+blinkBtn.addEventListener('click', triggerBlink);
+replayBtn.addEventListener('click', () =&gt; {
+  rand = makeRandom(SEED);
+  doubleArmed = false;
+  triggerBlink();
+  if (loopActive) scheduleBlink();
+});
+scheduleBlink();</code></pre>
+<p><strong>Đúng rồi khi:</strong> bấm Chớp mắt thì hai mắt khép gọn thành vệt sáng mảnh rồi mở ra, còn đứng yên thì Kibi chớp theo quãng dài ngắn khác nhau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao ta nối từng lệnh <code>setTimeout</code> nối tiếp nhau thay vì dùng một <code>setInterval</code> cố định?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thời lượng khép nên nhanh hơn lúc mở một chút, còn hai mốc chờ chớp cách nhau vài giây tính bằng mili giây. Hãy nghĩ cách dịch và kéo giãn một số từ 0 đến dưới 1 sao cho nó rơi gọn giữa hai mốc chờ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>BLINK_CLOSE = 70</code>, <code>BLINK_OPEN = 110</code>, <code>MIN_BLINK_GAP = 2200</code>, <code>MAX_BLINK_GAP = 5400</code> và <code>gap = MIN_BLINK_GAP + rand() * (MAX_BLINK_GAP - MIN_BLINK_GAP)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>    /* Step 3: Irregular seeded blinks with faster close (70ms) than open (110ms) */
+    const BLINK_CLOSE = 70;
+    const BLINK_OPEN = 110;
+    const MIN_OPEN = 0.08; // leaves a crisp 1.92-unit glowing slit when closed
+    const MIN_BLINK_GAP = 2200;
+    const MAX_BLINK_GAP = 5400;
+    const DOUBLE_CHANCE = 0.22;
+    const DOUBLE_GAP = 260;
+
+    let rand = makeRandom(SEED);
+    let blinkStart = -1;
+    let blinkTimer = 0;
+    let doubleArmed = false;
+
+    blinkScale = (now) =&gt; {
+      if (blinkStart &lt; 0) return 1;
+      const elapsed = Math.max(0, now - blinkStart);
+      if (elapsed &lt; BLINK_CLOSE) {
+        return 1 - (1 - MIN_OPEN) * (elapsed / BLINK_CLOSE);
+      }
+      if (elapsed &lt; BLINK_CLOSE + BLINK_OPEN) {
+        return MIN_OPEN + (1 - MIN_OPEN) * ((elapsed - BLINK_CLOSE) / BLINK_OPEN);
+      }
+      blinkStart = -1;
+      return 1;
+    };
+
+    function triggerBlink() {
+      if (!allowMotion) return;
+      blinkStart = performance.now();
+    }
+
+    function nextBlinkDelay() {
+      if (doubleArmed) {
+        doubleArmed = false;
+        return DOUBLE_GAP;
+      }
+      const gap = MIN_BLINK_GAP + rand() * (MAX_BLINK_GAP - MIN_BLINK_GAP);
+      doubleArmed = rand() &lt; DOUBLE_CHANCE;
+      return Math.round(gap);
+    }
+
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      blinkTimer = setTimeout(() =&gt; {
+        triggerBlink();
+        if (loopActive) scheduleBlink();
+      }, nextBlinkDelay());
+    }
+
+    function stopBlinks() {
+      clearTimeout(blinkTimer);
+      blinkTimer = 0;
+      blinkStart = -1;
+    }
+
+    blinkBtn.disabled = false;
+    blinkBtn.addEventListener('click', triggerBlink);
+    replayBtn.addEventListener('click', () =&gt; {
+      rand = makeRandom(SEED);
+      doubleArmed = false;
+      triggerBlink();
+      if (loopActive) scheduleBlink();
+    });
+    scheduleBlink();</code></pre><p>Hạt giống cố định giúp chuỗi chớp vừa tự nhiên vừa tái lập đúng khi kiểm thử.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thêm tạm <code>return 1000;</code> ở đầu <code>nextBlinkDelay</code> rồi xem mười giây: mắt lập tức chớp đều đặn đúng mỗi giây một lần, mất hẳn vẻ tự nhiên. Thử xong bạn xoá đi.</p>
+
+<h3>Bước 4: dừng khi ẩn thẻ, giảm chuyển động và dọn dẹp</h3>
+<p>Xong bước này, dòng trạng thái bật chấm xanh "Đang dõi theo con trỏ", Kibi tự nghỉ khi ẩn thẻ hay bật giảm chuyển động và dọn bộ nghe lúc rời trang. Trình duyệt tự ngưng khung hình ở thẻ ẩn nhưng hẹn giờ chớp vẫn chạy ngầm, nên ta chủ động dừng cả hai. Hãy coi hoạt hình như chiếc quạt trong phòng: rời phòng thì tắt quạt, trả phòng thì rút phích cắm.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-4.webp" width="860" height="440" loading="lazy" alt="Dòng trạng thái dưới hai nút bật chấm xanh hiển thị Đang dõi theo con trỏ"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Phần đọc giảm chuyển động và dọn lúc rời trang đã cho sẵn. Trong <code>syncMotionState</code>, bạn điền cờ trên <code>document</code> để biết thẻ có đang ẩn không, rồi điền cùng một tên sự kiện ẩn hiện thẻ vào cả <code>removeEventListener</code> và <code>addEventListener</code>.</p>
+<pre><code>const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function pauseAll(message) {
+  allowMotion = false;
+  stopLoop();
+  stopBlinks();
+  lids.forEach((lid) =&gt; lid.setAttribute('transform', 'scale(1 1)'));
+  setStatus(message, false);
+}
+
+function syncMotionState() {
+  if (___) {
+    pauseAll('Đã tạm nghỉ khi ẩn thẻ');
+    return;
+  }
+  if (reducedMotion.matches) {
+    pauseAll('Chế độ giảm chuyển động');
+    renderPupils(goals);
+    return;
+  }
+  allowMotion = true;
+  startLoop();
+  scheduleBlink();
+  setStatus('Đang dõi theo con trỏ', true);
+}
+
+function destroy() {
+  stopLoop();
+  stopBlinks();
+  window.removeEventListener('pointermove', handlePointerMove);
+  document.removeEventListener(___, syncMotionState);
+  reducedMotion.removeEventListener('change', syncMotionState);
+}
+
+document.addEventListener(___, syncMotionState);
+reducedMotion.addEventListener('change', syncMotionState);
+window.addEventListener('pagehide', (e) =&gt; {
+  if (!e.persisted) destroy();
+});
+syncMotionState();</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.7 và Bài 10.4:</strong> <code>window.matchMedia('(prefers-reduced-motion: reduce)')</code> nối tiếp <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>, đọc truy vấn giảm chuyển động trong JavaScript và báo khớp qua <code>.matches</code>. Sự kiện <code>'pagehide'</code> nối tiếp <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Bài 15.4</a>, chạy lúc rời trang để dọn bộ nghe. Cờ <code>e.persisted</code> cho biết trang đang được giữ cho nút Quay lại nên ta chưa dọn.</p></div>
+<p><strong>Đúng rồi khi:</strong> dòng trạng thái bật chấm xanh; mở DevTools, vào bảng Rendering rồi bật giả lập giảm chuyển động thì Kibi ngừng chớp ngay và đổi chữ trạng thái.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao khi thẻ bị ẩn ta phải huỷ cả vòng lặp khung hình lẫn bộ hẹn giờ chớp mắt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhìn vào thuộc tính trên <code>document</code> cho biết thẻ đang khuất, và sự kiện trình duyệt phát khi thẻ ẩn hay hiện; bạn gỡ đúng sự kiện đó trong <code>destroy</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>document.hidden</code> vào điều kiện đầu, rồi điền <code>'visibilitychange'</code> vào cả <code>removeEventListener</code> và <code>addEventListener</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>    /* Step 4: Pause on hidden tab, respect prefers-reduced-motion, clean up on exit */
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function pauseAll(message) {
+      allowMotion = false;
+      stopLoop();
+      stopBlinks();
+      lids.forEach((lid) =&gt; lid.setAttribute('transform', 'scale(1 1)'));
+      setStatus(message, false);
+    }
+
+    function syncMotionState() {
+      if (document.hidden) {
+        pauseAll('Đã tạm nghỉ khi ẩn thẻ');
+        return;
+      }
+      if (reducedMotion.matches) {
+        pauseAll('Chế độ giảm chuyển động');
+        renderPupils(goals);
+        return;
+      }
+      allowMotion = true;
+      startLoop();
+      scheduleBlink();
+      setStatus('Đang dõi theo con trỏ', true);
+    }
+
+    function destroy() {
+      stopLoop();
+      stopBlinks();
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('visibilitychange', syncMotionState);
+      reducedMotion.removeEventListener('change', syncMotionState);
+    }
+
+    document.addEventListener('visibilitychange', syncMotionState);
+    reducedMotion.addEventListener('change', syncMotionState);
+    window.addEventListener('pagehide', (e) =&gt; {
+      if (!e.persisted) destroy();
+    });
+    syncMotionState();</code></pre><p>Hàm <code>pauseAll</code> mở mí mắt tròn lại để Kibi không bị kẹt nửa chừng khi tạm dừng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> khoá tạm điều kiện <code>document.hidden</code>, thêm <code>console.count('chớp')</code> vào <code>triggerBlink</code>, sang thẻ khác chừng 20 giây rồi quay lại: số đếm đã tăng thêm dù trình duyệt đã ngưng khung hình. Xong bạn gỡ log và bật lại điều kiện.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên đặt <code>lastTime = 0</code> khi quay lại thẻ.</strong> Không xoá mốc thời gian cũ và không chặn <code>dt</code> khiến khung đầu sau khi quay lại nhảy vọt làm giật con ngươi.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng Bài 6.5</a></span>
+    <span class="lc-sub">Kéo thử sáu thông số mắt, giả lập ẩn thẻ, tìm bảy lỗi và chạy máy tự chấm</span>
+  </span>
+</div>
+<p>Mở ba câu đoán lúc đầu ra so nhé. Khi liếc hết cỡ, mắt vẫn chừa đúng 2 đơn vị viền sáng nhờ giới hạn 5. Vẩy chuột ngang ở tốc độ 8 cần chừng 0,35 giây để mắt lướt gần tới đích. Khoảng chờ giữa hai lần chớp thường trải từ 2,2 tới 5,4 giây. Một cái chớp trọn vẹn dài 180 ms, với chi tiết nhắm mở và chớp kép ở bảng dưới.</p>
+<table>
+<thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td>Giới hạn dịch</td><td><code>MAX_OFFSET = 5</code></td><td>Lấy tròng 12 trừ con ngươi 5 trừ 2 đơn vị viền để con ngươi tách rõ khỏi kính tối.</td></tr>
+<tr><td>Tốc độ đuổi</td><td><code>FOLLOW_SPEED = 8</code></td><td>Đạt 95% đích sau khoảng 350 ms ở 60 khung mỗi giây, êm mà không ì.</td></tr>
+<tr><td>Trần bước thời gian</td><td><code>dt &lt;= 0.05</code> giây</td><td>Chặn đột biến lúc rớt khung để hệ số pha trộn luôn dưới 1.</td></tr>
+<tr><td>Thời lượng chớp</td><td>Nhắm <code>70 ms</code>, mở <code>110 ms</code></td><td>Theo kinh nghiệm hoạt hình, nhắm nhanh hơn mở cho cảm giác tự nhiên hơn.</td></tr>
+<tr><td>Khoảng chờ chớp</td><td><code>2200–5400 ms</code>, kép <code>260 ms</code></td><td>Tránh nhịp máy móc, hạt giống 6501 giúp tái lập đúng khi kiểm thử.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Giới hạn dịch con ngươi: bán kính tròng 12 trừ con ngươi 5 trừ viền sáng 2 còn 5 đơn vị SVG.
+Mắt trái nhìn điểm (264; 72): khoảng cách gốc 133,52, sau khi chặn còn (+4,79; -1,42), độ dài đúng 5,00.
+Mắt phải nhìn điểm (264; 72): khoảng cách gốc 88,57, sau khi chặn còn (+4,52; -2,15), độ dài đúng 5,00.
+Độ trễ nhìn ở 60 khung hình mỗi giây: mỗi khung rút ngắn 13,3% khoảng cách còn lại, đạt 50% sau 5 khung (83 ms) và 95% sau 21 khung (350 ms).
+Sáu khoảng chờ chớp đầu tiên từ hạt giống 6501: 4,62 giây, 2,55 giây, 2,46 giây, 3,85 giây, 4,33 giây, 0,26 giây.
+Một cái chớp dài 180 ms: nhắm 70 ms, mở 110 ms, vệt mắt khép cao 1,92 đơn vị SVG.
+Tương phản con ngươi trên tròng sáng: 11,94 lần ở nền sáng và 14,05 lần ở nền tối.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> trong năm phút để tự tìm bảy lỗi, hoặc bấm trực tiếp từng chỗ sai ở mục 2 trên trang mô phỏng trước khi mở đáp án.</p>
+<details><summary>Đáp án 7 lỗi của phiên bản xấu</summary><ol>
+<li>Lỗi 1 (<code>data-loi="1"</code>): con ngươi mắt trái không bị chặn nên trượt ra khỏi tròng xanh.</li>
+<li>Lỗi 2 (<code>data-loi="2"</code>): mí mắt phải co quanh gốc khung vẽ nên bị kéo lệch lên sát kính.</li>
+<li>Lỗi 3 (<code>data-loi="3"</code>): chấm sáng nằm ngoài nhóm con ngươi nên đứng chết chỗ cũ.</li>
+<li>Lỗi 4 (<code>data-loi="4"</code>): mắt nhảy thẳng không nội suy nên giật theo rung tay.</li>
+<li>Lỗi 5 (<code>data-loi="5"</code>): chớp dùng <code>setInterval</code> cố định mỗi giây như đèn xi-nhan.</li>
+<li>Lỗi 6 (<code>data-loi="6"</code>): vòng lặp không dừng khi ẩn thẻ và bỏ qua <code>prefers-reduced-motion</code>.</li>
+<li>Lỗi 7 (<code>data-loi="7"</code>): nút cao có 28 điểm ảnh với chữ xám mờ dưới ngưỡng AA.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Bạn dán tệp HTML tự gõ vào mục 3 trên trang mô phỏng rồi bấm Chấm bài. Bạn thử Dán lời giải mẫu và Dán bản xấu, kéo thanh chồng hình, cuối cùng mới mở <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/loi-giai.html" target="_blank" rel="noopener">lời giải</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30–45 phút, không dùng AI):</strong> Từ bản vừa dựng, bạn đổi ít nhất ba quyết định trên đôi mắt Kibi theo gu riêng mà vẫn qua đủ 7 tiêu chí của máy chấm.</p>
+<p>Bạn giữ nguyên các định danh <code>#kibi</code>, <code>#eyes</code>, <code>#eye-left</code>, <code>#eye-right</code>, <code>#replay</code>, <code>#blink-btn</code> cùng các lớp <code>.eye</code>, <code>.eye-lid</code>, <code>.pupil-group</code>, <code>.pupil</code>, <code>.catchlight</code>, và vẫn hẹn chớp bằng <code>setTimeout</code> nối tiếp thay vì <code>setInterval</code>. Một bộ đổi đạt chuẩn là đặt con ngươi <code>r="6"</code>, <code>MAX_OFFSET = 4</code>, <code>FOLLOW_SPEED = 5</code> và khoảng chờ chớp thường từ <code>3000</code> đến <code>6500 ms</code>.</p>
+<details><summary>Khoảng số máy chấm cho qua</summary>
+<p>Máy chấm nhận tròng có bán kính từ 10 đến 14, còn con ngươi từ 3,5 đến 7,5 và phải nhỏ hơn tròng ít nhất 2. Khi bạn quét con trỏ, con ngươi cần dịch ít nhất 2 px mà vẫn nằm gọn trong tròng.</p>
+<p>Lúc vẩy chuột, mắt không được nhảy tức thì quá 72%. Sau hai khung hình, mắt cần tiến được từ 3% đến 80% quãng đường, chẳng hạn với <code>FOLLOW_SPEED</code> từ 4 đến 16.</p>
+<p>Các khoảng chờ lấy mẫu cần chênh ít nhất 250 ms và có mốc từ 1200 đến 9000 ms. Cả hai nút bấm đều cần cao từ 44 px trở lên.</p>
+</details>
+<p>Viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+<li>Chọn gì: ba quyết định bạn đổi cùng số đo.</li>
+<li>Vì sao: cảm giác mỗi lựa chọn tạo ra theo mắt bạn.</li>
+<li>Bỏ gì: một thử nghiệm bạn cắt vì trông giả.</li>
+</ol>
+<p><strong>Ví dụ:</strong> 1. Mình đặt con ngươi 6, tốc độ 5 và chờ chớp 3 đến 6,5 giây. 2. Theo mắt mình, nhịp nhìn chậm hợp trang đọc dài. 3. Mình bỏ chớp kép 60% vì trông giật, hạ còn 15%.</p>
+<p><strong>Đạt khi:</strong> qua đủ 7 tiêu chí, gọn ở hai nền sáng tối và đủ nhật ký ba dòng.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn làm mắt nhân vật SVG nhìn theo chuột và chớp tự nhiên thế nào, và xử lý hiệu năng với khả năng tiếp cận ra sao?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Khó nhất là con ngươi văng khỏi tròng, giật theo chuột và hẹn giờ chớp vẫn chạy ngầm ở thẻ ẩn. Mình đặt mỗi mắt về gốc riêng và chặn vector bằng <code>Math.hypot</code>. Mình dùng <code>setTimeout</code> nối tiếp hẹn lúc chớp, còn một vòng <code>requestAnimationFrame</code> vẽ cả ánh nhìn nội suy lẫn mí mắt. Đánh đổi là mắt trễ hơn chuột một nhịp nhưng theo mắt mình trông dịu hơn. Mình dừng sạch ở <code>visibilitychange</code>, kiểm <code>prefers-reduced-motion</code> và dọn ở <code>pagehide</code> khi trang không vào bộ nhớ đệm."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I centered each eye at its origin and clamped the pupil with <code>Math.hypot</code>. Chained <code>setTimeout</code> schedules irregular blinks while one <code>requestAnimationFrame</code> loop renders both interpolated gaze and eyelids. I pause on <code>visibilitychange</code>, respect <code>prefers-reduced-motion</code>, and clean up on non-cached <code>pagehide</code>."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">clamping (chặn khoảng)</span><span class="v">Giữ một độ dài hay con số nằm gọn trong ngưỡng tối đa.</span></div>
+  <div class="kv"><span class="k">linear interpolation (nội suy tuyến tính)</span><span class="v">Kéo dần giá trị hiện tại về đích theo một tỉ lệ nhỏ mỗi khung hình.</span></div>
+  <div class="kv"><span class="k">delta time (bước thời gian)</span><span class="v">Khoảng thời gian giữa hai khung hình liên tiếp giúp tốc độ đều nhau.</span></div>
+  <div class="kv"><span class="k">seeded PRNG (ngẫu nhiên có hạt giống)</span><span class="v">Bộ sinh lặp lại cùng một chuỗi giả ngẫu nhiên từ cùng một hạt giống.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">Sự kiện báo ngay khi người dùng ẩn hoặc quay lại thẻ hiện tại.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Chặn con ngươi bằng <code>Math.hypot</code> để luôn chừa viền sáng, không quên chặn chia cho không.</li>
+<li><code>setTimeout</code> nối tiếp hẹn lúc chớp không đều, còn một vòng <code>requestAnimationFrame</code> có trần <code>dt</code> vẽ cả ánh nhìn nội suy lẫn mí mắt.</li>
+<li>Dừng sạch khi ẩn thẻ, tôn trọng <code>prefers-reduced-motion</code> và gỡ bộ nghe ở <code>pagehide</code>; Bài 6.6 sẽ uốn mềm cánh tay Kibi.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — Page Visibility API (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về document.hidden và visibilitychange</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — Window.requestAnimationFrame (developer.mozilla.org)</span><span class="lc-sub">Đồng bộ vòng lặp hoạt hình với tần số quét màn hình</span></span>
+</a>

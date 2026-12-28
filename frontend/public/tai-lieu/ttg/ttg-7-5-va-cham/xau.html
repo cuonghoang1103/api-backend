@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="960x610">
+<title>Khay bi gốm</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f4f4;
+    color: #222;
+    font: 400 15px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 8px;
+  }
+  .shell {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #a6a39b;
+  }
+  .actions {
+    display: flex;
+    gap: 2px;
+  }
+  .btn {
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 3px;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: #222;
+    font: 500 12px/1 inherit;
+    cursor: pointer;
+  }
+  .btn.primary {
+    background: #d9462f;
+    border-color: #d9462f;
+    color: #fff;
+  }
+  .tray-frame {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.36);
+  }
+  .stage {
+    position: relative;
+  }
+  #tray {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border-radius: 20px;
+    background: #e9e4db;
+  }
+  .loi-zone {
+    position: absolute;
+    pointer-events: none;
+  }
+  .zone-aspect { left: 6%; top: 10%; width: 22%; height: 28%; }
+  .zone-overlap { left: 34%; top: 36%; width: 24%; height: 30%; }
+  .zone-wall { right: 0%; top: 44%; width: 12%; height: 26%; }
+  .zone-energy { left: 64%; top: 10%; width: 24%; height: 26%; }
+  .touch-bar {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #a8a49c;
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <h1>Khay bi gốm</h1>
+        <p class="sub">Chạm, kéo rồi thả một viên bi để ném qua khay.</p>
+      </div>
+      <div class="actions" data-loi="1">
+        <button class="btn" id="btn-play" type="button">Chạy</button>
+        <button class="btn primary" id="btn-replay" type="button">Chạy lại</button>
+      </div>
+    </header>
+    <div class="tray-frame" data-loi="2">
+      <div class="stage">
+        <canvas id="tray" width="420" height="300" aria-label="Khay bi gốm phiên bản lỗi"></canvas>
+        <div class="loi-zone zone-aspect" data-loi="3"></div>
+        <div class="loi-zone zone-overlap" data-loi="4"></div>
+        <div class="loi-zone zone-wall" data-loi="5"></div>
+        <div class="loi-zone zone-energy" data-loi="6"></div>
+      </div>
+      <p class="touch-bar" data-loi="7">Kéo thử một viên bi trên khay.</p>
+    </div>
+  </main>
+<script>
+  const canvas = document.getElementById('tray');
+  const ctx = canvas.getContext('2d');
+  const btnPlay = document.getElementById('btn-play');
+  const btnReplay = document.getElementById('btn-replay');
+
+  const W = 420;
+  const H = 300;
+  const WALL_BOUNCE = 1.14;
+  const COLORS = ['#c85a3a', '#4c7c6b', '#c98c32', '#2e526b', '#5d646b', '#b84835', '#6e7d47'];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const tray = { width: W, height: H, marbles: [] };
+  let running = false;
+  let rafId = 0;
+
+  function makeBadMarbles() {
+    return [
+      { x: 66,  y: 66,  r: 22, vx: 95,   vy: 42,  colorIdx: 0 },
+      { x: 186, y: 146, r: 22, vx: 110,  vy: -25, colorIdx: 1 },
+      { x: 204, y: 152, r: 20, vx: -95,  vy: 30,  colorIdx: 2 },
+      { x: 416, y: 168, r: 22, vx: 120,  vy: -20, colorIdx: 3 },
+      { x: 318, y: 66,  r: 19, vx: -290, vy: 135, colorIdx: 5 },
+      { x: 118, y: 228, r: 18, vx: 80,   vy: -90, colorIdx: 4 },
+      { x: 268, y: 232, r: 21, vx: -75,  vy: -65, colorIdx: 6 },
+      { x: 156, y: 74,  r: 16, vx: 65,   vy: 70,  colorIdx: 2 },
+      { x: 342, y: 248, r: 17, vx: -60,  vy: -55, colorIdx: 0 }
+    ];
+  }
+
+  function simulateStep(dt) {
+    for (const b of tray.marbles) {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.x < 0) {
+        b.x = 0;
+        b.vx = Math.abs(b.vx) * WALL_BOUNCE;
+      } else if (b.x > W) {
+        b.x = W;
+        b.vx = -Math.abs(b.vx) * WALL_BOUNCE;
+      }
+      if (b.y < 0) {
+        b.y = 0;
+        b.vy = Math.abs(b.vy) * WALL_BOUNCE;
+      } else if (b.y > H) {
+        b.y = H;
+        b.vy = -Math.abs(b.vy) * WALL_BOUNCE;
+      }
+    }
+  }
+
+  function render() {
+    ctx.fillStyle = '#e9e4db';
+    ctx.fillRect(0, 0, W, H);
+    const fast = tray.marbles[4];
+    if (fast) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(184, 72, 53, 0.35)';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(fast.x, fast.y);
+      ctx.lineTo(fast.x - fast.vx * 0.14, fast.y - fast.vy * 0.14);
+      ctx.stroke();
+      ctx.restore();
+    }
+    for (const b of tray.marbles) {
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS[b.colorIdx % COLORS.length];
+      ctx.fill();
+    }
+  }
+
+  function tick() {
+    if (!running) return;
+    simulateStep(1 / 60);
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setRunning(on) {
+    if (on && reducedMotion.matches) on = false;
+    running = on;
+    btnPlay.textContent = running ? 'Tạm dừng' : 'Chạy';
+    if (running) rafId = requestAnimationFrame(tick);
+    else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  function reset(autoRun) {
+    setRunning(false);
+    tray.marbles = makeBadMarbles();
+    render();
+    if (autoRun) setRunning(true);
+  }
+
+  btnPlay.addEventListener('click', () => setRunning(!running));
+  btnReplay.addEventListener('click', () => reset(true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) setRunning(false); });
+  window.addEventListener('pagehide', () => setRunning(false));
+
+  tray.step = simulateStep;
+  tray.reset = reset;
+  tray.render = render;
+  window.TRAY = tray;
+
+  reset(false);
+</script>
+</body>
+</html>

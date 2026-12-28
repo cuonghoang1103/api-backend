@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.1 — Hệ toạ độ và viewBox</title>
+<meta name="tieu-de-en" content="6.1 — Coordinates and viewBox">
+<meta name="tieu-de-vi" content="6.1 — Hệ toạ độ và viewBox">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  :root {
+    --stage-bg: #efeee7;
+    --k-shell: #35685b;
+    --k-outline: #182b26;
+    --k-metal: #72857e;
+    --k-visor: #15201d;
+    --k-visor-hi: #3a5c53;
+    --k-eye: #7ef2cb;
+    --k-mouth: #58d4ac;
+    --k-signal: #eb9834;
+    --k-dot: #ffffff;
+    --k-shadow: rgba(24, 43, 38, 0.14);
+    --grid-line: rgba(24, 43, 38, 0.14);
+    --grid-axis: rgba(163, 59, 31, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --stage-bg: #20292c;
+      --k-shell: #3d7868;
+      --k-outline: #0e1815;
+      --k-metal: #7c9189;
+      --k-visor: #0e1614;
+      --k-visor-hi: #2d4c43;
+      --k-eye: #86f7d1;
+      --k-mouth: #62dbb4;
+      --k-signal: #f4ad52;
+      --k-dot: #ffffff;
+      --k-shadow: rgba(0, 0, 0, 0.42);
+      --grid-line: rgba(233, 236, 234, 0.14);
+      --grid-axis: rgba(242, 160, 138, 0.65);
+    }
+  }
+
+  .mo-dau {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--s4);
+  }
+  .nhom-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+  }
+  .san-trinh {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .san-trinh {
+      grid-template-columns: 1fr;
+    }
+  }
+  .khung-hinh {
+    display: grid;
+    place-items: center;
+    min-height: 316px;
+    padding: var(--s4);
+    background: var(--stage-bg);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+  }
+  .khung-hinh svg {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    border: 1px dashed var(--ke);
+    background: var(--mat);
+    border-radius: 8px;
+  }
+  .bang-keo {
+    display: grid;
+    gap: var(--s3);
+  }
+  .dong-keo {
+    display: grid;
+    gap: var(--s1);
+  }
+  .nhan-keo {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s3);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+  .lech-tag {
+    color: var(--canh);
+    font-weight: 600;
+  }
+  .khop-tag {
+    color: var(--nhan);
+    font-weight: 600;
+  }
+  .ma-truc-tiep {
+    margin-top: var(--s4);
+  }
+  .ma-dau {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+  .ma-truc-tiep pre {
+    margin-bottom: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .loi-khung {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .loi-khung {
+      grid-template-columns: 1fr;
+    }
+  }
+  .loi-san {
+    display: grid;
+    place-items: center;
+    padding: var(--s4);
+    background: var(--stage-bg);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+  }
+  [data-xau] svg {
+    display: block;
+    width: 100%;
+    max-width: 248px;
+    height: auto;
+    cursor: pointer;
+  }
+  [data-xau] [data-loi]:focus-visible {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+  .vung-goi-y {
+    fill: none;
+    stroke: var(--canh);
+    stroke-width: 3;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+  }
+  .vung-tim-thay {
+    fill: none;
+    stroke: var(--nhan);
+    stroke-width: 2.5;
+    pointer-events: none;
+  }
+  .danh-sach-loi {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .danh-sach-loi li {
+    padding: var(--s3) var(--s4);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    font-size: var(--c1);
+  }
+  .danh-sach-loi li.da-tim {
+    background: var(--nhan-nen);
+    border-color: var(--nhan);
+  }
+  .danh-sach-loi strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  textarea.o-ma {
+    width: 100%;
+    min-height: 220px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--nen);
+    color: var(--chu);
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .cham-luoi {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    margin-top: var(--s4);
+  }
+  @media (max-width: 820px) {
+    .cham-luoi {
+      grid-template-columns: 1fr;
+    }
+  }
+  .tieu-chi {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tieu-chi li {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    font-size: var(--c1);
+  }
+  .tieu-chi li.dat {
+    background: var(--nhan-nen);
+    border-color: var(--nhan);
+  }
+  .tieu-chi li.truot {
+    background: var(--canh-nen);
+    border-color: var(--canh);
+  }
+  .chong-khung {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    max-width: 100%;
+    margin: 0 auto var(--s3);
+    background: var(--stage-bg);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+  }
+  .chong-khung iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  .chong-lop-tren {
+    pointer-events: none;
+  }
+  .link-tep {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s2);
+    font-size: var(--c1);
+  }
+  .link-tep a {
+    color: var(--nhan);
+  }
+  .an-iframe {
+    position: absolute;
+    width: 820px;
+    height: 440px;
+    left: -9999px;
+    top: 0;
+    border: 0;
+    visibility: hidden;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-6-1-he-toa-do">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>6.1 — Coordinates and viewBox</span>
+    <span data-vi>6.1 — Hệ toạ độ và viewBox</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the coordinate window and stroke controls, hunt down seven real SVG bugs, then paste your own file to measure and overlay against the model.</span>
+    <span data-vi>Kéo thử khung toạ độ và nét vẽ, tìm bảy lỗi SVG thật trên bản xấu, rồi dán tệp bạn tự gõ để máy đo và chồng lên mẫu.</span>
+  </p>
+  <div class="link-tep">
+    <a href="ttg-6-1-he-toa-do/mau.html" target="_blank" rel="noopener"><span data-en>Open model file</span><span data-vi>Mở tệp mẫu</span></a>
+    <a href="ttg-6-1-he-toa-do/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter file</span><span data-vi>Mở tệp bắt đầu</span></a>
+    <a href="ttg-6-1-he-toa-do/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly file</span><span data-vi>Mở bản xấu</span></a>
+    <a href="ttg-6-1-he-toa-do/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution file</span><span data-vi>Mở lời giải</span></a>
+  </div>
+
+  <!-- Phần 1: Kéo thử -->
+  <section class="san" aria-labelledby="tieu-de-keo">
+    <div class="mo-dau">
+      <h2 id="tieu-de-keo">
+        <span data-en>1. Try the numbers</span>
+        <span data-vi>1. Kéo thử</span>
+      </h2>
+      <div class="nhom-nut">
+        <button id="nut-luoi" type="button" aria-pressed="true">
+          <span data-en>Grid on</span>
+          <span data-vi>Hiện lưới toạ độ</span>
+        </button>
+        <button id="nut-ve-mau" type="button">
+          <span data-en>Reset to model</span>
+          <span data-vi>Về mẫu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="san-trinh">
+      <div>
+        <div class="khung-hinh">
+          <svg id="svg-keo" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Kibi badge preview">
+            <g id="lop-luoi"></g>
+            <ellipse id="k-shadow" cx="120" cy="212" rx="64" ry="8" fill="var(--k-shadow)"/>
+            <rect id="k-neck" x="104" y="154" width="32" height="18" rx="4" fill="var(--k-metal)"/>
+            <polygon id="k-collar" points="72,202 86,168 154,168 168,202" fill="var(--k-shell)"/>
+            <rect id="k-ear-l" x="42" y="96" width="16" height="36" rx="8" fill="var(--k-metal)"/>
+            <rect id="k-ear-r" x="182" y="96" width="16" height="36" rx="8" fill="var(--k-metal)"/>
+            <rect id="k-head" x="56" y="62" width="128" height="96" rx="28" fill="var(--k-shell)"/>
+            <rect id="k-visor" x="70" y="76" width="100" height="68" rx="14" fill="var(--k-visor)"/>
+            <line id="k-glint" x1="80" y1="85" x2="104" y2="85" stroke="var(--k-visor-hi)" stroke-width="4"/>
+            <circle cx="98" cy="106" r="11" fill="var(--k-eye)"/>
+            <circle cx="94" cy="102" r="3.5" fill="var(--k-dot)"/>
+            <circle cx="142" cy="106" r="11" fill="var(--k-eye)"/>
+            <circle cx="138" cy="102" r="3.5" fill="var(--k-dot)"/>
+            <line id="k-stem" x1="120" y1="62" x2="120" y2="38" stroke="var(--k-outline)" stroke-width="4"/>
+            <circle id="k-bulb" cx="120" cy="28" r="10" fill="var(--k-signal)"/>
+            <circle cx="117" cy="25" r="3" fill="var(--k-dot)"/>
+            <polyline id="k-mouth" points="106,126 114,132 126,132 134,126" fill="none" stroke="var(--k-mouth)" stroke-width="4"/>
+            <polyline id="k-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" fill="none" stroke="var(--k-eye)" stroke-width="3.5"/>
+          </svg>
+        </div>
+        <div id="tom-tat-lech" class="ket" style="margin-top: var(--s3);"></div>
+      </div>
+
+      <div class="bang-keo">
+        <div class="dong-keo">
+          <div class="nhan-keo">
+            <label for="r-minx"><span data-en>viewBox minX (pan left / right)</span><span data-vi>viewBox minX (dịch trái / phải)</span></label>
+            <span id="v-minx" class="so">0</span>
+          </div>
+          <input id="r-minx" type="range" min="-40" max="80" step="2" value="0">
+        </div>
+
+        <div class="dong-keo">
+          <div class="nhan-keo">
+            <label for="r-miny"><span data-en>viewBox minY (pan up / down)</span><span data-vi>viewBox minY (dịch lên / xuống)</span></label>
+            <span id="v-miny" class="so">0</span>
+          </div>
+          <input id="r-miny" type="range" min="-40" max="80" step="2" value="0">
+        </div>
+
+        <div class="dong-keo">
+          <div class="nhan-keo">
+            <label for="r-vbw"><span data-en>viewBox width &amp; height (zoom)</span><span data-vi>viewBox rộng &amp; cao (phóng to / thu nhỏ)</span></label>
+            <span id="v-vbw" class="so">240</span>
+          </div>
+          <input id="r-vbw" type="range" min="120" max="340" step="4" value="240">
+        </div>
+
+        <div class="dong-keo">
+          <div class="nhan-keo">
+            <label for="r-cssw"><span data-en>Rendered CSS width (px)</span><span data-vi>Bề rộng hiển thị CSS (px)</span></label>
+            <span id="v-cssw" class="so">240</span>
+          </div>
+          <input id="r-cssw" type="range" min="120" max="300" step="4" value="240">
+        </div>
+
+        <div class="dong-keo">
+          <div class="nhan-keo">
+            <label for="r-sw"><span data-en>Outline stroke-width</span><span data-vi>Độ dày nét viền stroke-width</span></label>
+            <span id="v-sw" class="so">4</span>
+          </div>
+          <input id="r-sw" type="range" min="0" max="16" step="1" value="4">
+        </div>
+
+        <div class="dong-keo">
+          <div class="nhan-keo">
+            <label for="r-rx"><span data-en>Visor corner radius rx</span><span data-vi>Bo góc mặt kính rx</span></label>
+            <span id="v-rx" class="so">14</span>
+          </div>
+          <input id="r-rx" type="range" min="0" max="30" step="1" value="14">
+        </div>
+
+        <div class="nhom-nut">
+          <button id="nut-cap" type="button" aria-pressed="true">
+            <span data-en>Caps &amp; joins: round</span>
+            <span data-vi>Đầu &amp; góc nét: round</span>
+          </button>
+          <button id="nut-fill" type="button" aria-pressed="true">
+            <span data-en>Polyline fill: none</span>
+            <span data-vi>Tô đường gấp khúc: none</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ma-truc-tiep">
+      <div class="ma-dau">
+        <span class="phu">
+          <span data-en>Live SVG &amp; CSS lines</span>
+          <span data-vi>Các dòng SVG và CSS đang thay đổi</span>
+        </span>
+        <button id="nut-chep" type="button">
+          <span data-en>Copy code</span>
+          <span data-vi>Chép mã</span>
+        </button>
+      </div>
+      <pre><code id="ma-dang-doi"></code></pre>
+    </div>
+  </section>
+
+  <!-- Phần 2: Tìm lỗi -->
+  <section class="san" aria-labelledby="tieu-de-loi">
+    <div class="mo-dau">
+      <h2 id="tieu-de-loi">
+        <span data-en>2. Spot the 7 flaws</span>
+        <span data-vi>2. Tìm 7 lỗi trên bản xấu</span>
+      </h2>
+      <div class="nhom-nut">
+        <span id="dem-loi" class="so">0 / 7</span>
+        <button id="nut-goi-y" type="button">
+          <span data-en>Hint</span>
+          <span data-vi>Gợi ý</span>
+        </button>
+        <button id="nut-lam-lai-loi" type="button">
+          <span data-en>Reset</span>
+          <span data-vi>Làm lại</span>
+        </button>
+      </div>
+    </div>
+    <p class="phu">
+      <span data-en>Click any part of the ugly badge (or the clipped right or bottom edge) that looks off. Use Tab and Enter if you prefer the keyboard.</span>
+      <span data-vi>Bấm trực tiếp vào bộ phận bị lỗi trên huy hiệu xấu (hoặc mép phải, mép đáy bị cắt). Bạn cũng có thể di chuyển bằng phím Tab rồi bấm Enter.</span>
+    </p>
+
+    <div class="loi-khung">
+      <div class="loi-san" data-xau>
+        <svg id="svg-xau" viewBox="0 0 192 204" width="240" height="240" role="group" aria-label="Ugly Kibi badge with 7 flaws">
+          <rect x="0" y="190" width="192" height="14" fill="transparent" data-loi="1"/>
+          <ellipse cx="120" cy="212" rx="64" ry="8" fill="var(--k-shadow)"/>
+          <rect x="104" y="154" width="32" height="18" rx="4" fill="var(--k-metal)" stroke="var(--k-outline)" stroke-width="4" stroke-linejoin="round"/>
+          <polygon id="x-collar" points="72,202 86,168 154,168 168,202" fill="var(--k-shell)" stroke="var(--k-outline)" stroke-width="11" stroke-linejoin="miter" data-loi="7" tabindex="0"/>
+          <rect x="182" y="96" width="16" height="36" rx="8" fill="var(--k-metal)" stroke="var(--k-outline)" stroke-width="4" stroke-linejoin="round" data-loi="1"/>
+          <rect x="56" y="62" width="128" height="96" rx="28" fill="var(--k-shell)" stroke="var(--k-outline)" stroke-width="4" stroke-linejoin="round"/>
+          <rect id="x-ear-l" x="42" y="96" width="16" height="36" rx="8" fill="var(--k-metal)" stroke="var(--k-outline)" stroke-width="4" stroke-linejoin="round" data-loi="2" tabindex="0"/>
+          <rect id="x-visor" x="70" y="76" width="100" height="68" rx="28" fill="var(--k-visor)" data-loi="3" tabindex="0"/>
+          <line x1="80" y1="85" x2="104" y2="85" stroke="var(--k-visor-hi)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="98" cy="106" r="11" fill="var(--k-eye)"/>
+          <circle cx="94" cy="102" r="3.5" fill="var(--k-dot)"/>
+          <circle id="x-eye-r" cx="152" cy="106" r="11" fill="var(--k-eye)" data-loi="4" tabindex="0"/>
+          <circle cx="148" cy="102" r="3.5" fill="var(--k-dot)" pointer-events="none"/>
+          <line x1="120" y1="53" x2="120" y2="43" stroke="var(--k-outline)" stroke-width="4" stroke-linecap="round" pointer-events="none"/>
+          <line id="x-stem-hit" x1="120" y1="62" x2="120" y2="36" stroke="transparent" stroke-width="26" data-loi="5" tabindex="0"/>
+          <circle cx="120" cy="28" r="10" fill="var(--k-signal)" stroke="var(--k-outline)" stroke-width="4"/>
+          <circle cx="117" cy="25" r="3" fill="var(--k-dot)"/>
+          <polyline points="106,126 114,132 126,132 134,126" fill="none" stroke="var(--k-mouth)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline id="x-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" fill="#000000" stroke="var(--k-eye)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" data-loi="6" tabindex="0"/>
+          <g id="x-clip-edge" data-loi="1" tabindex="0" aria-label="Clipped right edge and sliced right ear">
+            <rect x="184" y="0" width="8" height="204" fill="transparent"/>
+            <rect x="176" y="0" width="16" height="60" fill="transparent"/>
+            <rect x="176" y="160" width="16" height="44" fill="transparent"/>
+            <rect x="181" y="92" width="11" height="44" fill="transparent"/>
+          </g>
+          <g id="lop-goi-y"></g>
+        </svg>
+      </div>
+
+      <div>
+        <div id="phan-hoi-loi" class="ket luu-y"></div>
+        <ol id="danh-sach-loi" class="danh-sach-loi"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phần 3: Tự chấm -->
+  <section class="san" aria-labelledby="tieu-de-cham">
+    <div class="mo-dau">
+      <h2 id="tieu-de-cham">
+        <span data-en>3. Self-check &amp; overlay</span>
+        <span data-vi>3. Tự chấm và chồng hình</span>
+      </h2>
+      <div class="nhom-nut">
+        <button id="nut-dan-lg" type="button">
+          <span data-en>Paste solution</span>
+          <span data-vi>Dán lời giải mẫu</span>
+        </button>
+        <button id="nut-dan-xau" type="button">
+          <span data-en>Paste ugly version</span>
+          <span data-vi>Dán bản xấu</span>
+        </button>
+        <button id="nut-cham" class="chinh" type="button">
+          <span data-en>Grade my code</span>
+          <span data-vi>Chấm bài</span>
+        </button>
+      </div>
+    </div>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below (scripts never run in this sandbox). The checker measures real SVG geometry with getBBox and getComputedStyle.</span>
+      <span data-vi>Dán toàn bộ tệp HTML bạn tự gõ vào ô dưới (khung chấm không chạy script). Máy đo hình học SVG thật bằng getBBox và getComputedStyle.</span>
+    </p>
+
+    <label for="o-ma" class="phu" style="display:block;margin-bottom:var(--s2);font-size:var(--c1);">
+      <span data-en>Your HTML + CSS + SVG</span>
+      <span data-vi>Mã HTML + CSS + SVG của bạn</span>
+    </label>
+    <textarea id="o-ma" class="o-ma" spellcheck="false"></textarea>
+
+    <div class="cham-luoi">
+      <div>
+        <div id="ket-qua-tong" class="ket luu-y"></div>
+        <ul id="ds-tieu-chi" class="tieu-chi"></ul>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">
+          <span data-en>Overlay on the model</span>
+          <span data-vi>Chồng hình lên mẫu</span>
+        </h3>
+        <div class="chong-khung">
+          <iframe id="khung-mau-nen" title="Model reference" sandbox="allow-same-origin"></iframe>
+          <iframe id="khung-ban-minh" class="chong-lop-tren" title="Your code overlay" sandbox="allow-same-origin"></iframe>
+        </div>
+        <div class="dong-keo">
+          <div class="nhan-keo">
+            <label for="r-mo"><span data-en>Your layer opacity</span><span data-vi>Độ rõ lớp của bạn</span></label>
+            <span id="v-mo" class="so">65%</span>
+          </div>
+          <input id="r-mo" type="range" min="0" max="100" step="5" value="65">
+        </div>
+      </div>
+    </div>
+    <iframe id="khung-do" class="an-iframe" title="Measurement sandbox" sandbox="allow-same-origin"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const fmt = (n, d = 1) => {
+    const s = Number.isInteger(n) ? String(n) : n.toFixed(d).replace(/\.0+$/, '');
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ===== PHẦN 1: KÉO THỬ ===== */
+  const MAU = { minX: 0, minY: 0, vbw: 240, cssw: 240, sw: 4, rx: 14, round: true, fillNone: true, grid: true };
+  const st = { ...MAU };
+
+  const svgKeo = $('#svg-keo');
+  const lopLuoi = $('#lop-luoi');
+  const outlinedIds = ['#k-neck', '#k-collar', '#k-ear-l', '#k-ear-r', '#k-head', '#k-bulb'];
+  const openIds = ['#k-glint', '#k-stem', '#k-mouth', '#k-wave'];
+
+  function veLuoi() {
+    if (!st.grid) { lopLuoi.innerHTML = ''; return; }
+    const x0 = Math.floor(st.minX / 20) * 20 - 40;
+    const y0 = Math.floor(st.minY / 20) * 20 - 40;
+    const x1 = st.minX + st.vbw + 40;
+    const y1 = st.minY + st.vbw + 40;
+    const parts = [];
+    for (let x = x0; x <= x1; x += 20) {
+      const laTruc = x === 120;
+      parts.push(`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${laTruc ? 'var(--grid-axis)' : 'var(--grid-line)'}" stroke-width="${laTruc ? 1.4 : 0.8}" ${laTruc ? 'stroke-dasharray="4 3"' : ''}/>`);
+    }
+    for (let y = y0; y <= y1; y += 20) {
+      parts.push(`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="var(--grid-line)" stroke-width="0.8"/>`);
+    }
+    parts.push(`<circle cx="0" cy="0" r="3" fill="var(--grid-axis)"/>`);
+    parts.push(`<text x="5" y="13" font-size="10" font-family="ui-monospace,monospace" fill="var(--grid-axis)">(0,0)</text>`);
+    parts.push(`<text x="124" y="13" font-size="10" font-family="ui-monospace,monospace" fill="var(--grid-axis)">x=120</text>`);
+    lopLuoi.innerHTML = parts.join('');
+  }
+
+  function capNhatKeo() {
+    svgKeo.setAttribute('viewBox', `${st.minX} ${st.minY} ${st.vbw} ${st.vbw}`);
+    svgKeo.style.width = st.cssw + 'px';
+
+    $('#k-visor').setAttribute('rx', String(st.rx));
+    const cap = st.round ? 'round' : 'butt';
+    const join = st.round ? 'round' : 'miter';
+
+    outlinedIds.forEach((id) => {
+      const el = $(id);
+      el.setAttribute('stroke', st.sw > 0 ? 'var(--k-outline)' : 'none');
+      el.setAttribute('stroke-width', String(st.sw));
+      el.setAttribute('stroke-linejoin', join);
+    });
+    openIds.forEach((id) => {
+      const el = $(id);
+      el.setAttribute('stroke-linecap', cap);
+      el.setAttribute('stroke-linejoin', join);
+    });
+    $('#k-mouth').setAttribute('fill', st.fillNone ? 'none' : '#000000');
+    $('#k-wave').setAttribute('fill', st.fillNone ? 'none' : '#000000');
+
+    veLuoi();
+
+    $('#v-minx').textContent = fmt(st.minX);
+    $('#v-miny').textContent = fmt(st.minY);
+    $('#v-vbw').textContent = `${fmt(st.vbw)} × ${fmt(st.vbw)}`;
+    $('#v-cssw').textContent = `${fmt(st.cssw)} px`;
+    $('#v-sw').textContent = fmt(st.sw);
+    $('#v-rx').textContent = fmt(st.rx);
+
+    $('#nut-luoi').setAttribute('aria-pressed', String(st.grid));
+    $('#nut-cap').setAttribute('aria-pressed', String(st.round));
+    $('#nut-fill').setAttribute('aria-pressed', String(st.fillNone));
+    $('#nut-cap').textContent = st.round
+      ? UX.t('Caps & joins: round', 'Đầu & góc nét: round')
+      : UX.t('Caps & joins: butt / miter', 'Đầu & góc nét: butt / miter');
+    $('#nut-fill').textContent = st.fillNone
+      ? UX.t('Polyline fill: none', 'Tô đường gấp khúc: none')
+      : UX.t('Polyline fill: default black', 'Tô đường gấp khúc: đen mặc định');
+
+    const lech = [];
+    const themLech = (ten, hien, mau, donVi = '') => {
+      if (hien !== mau) {
+        const d = hien - mau;
+        const dau = d > 0 ? '+' : '';
+        lech.push(`${ten}: ${dau}${fmt(d)}${donVi}`);
+      }
+    };
+    themLech('minX', st.minX, MAU.minX);
+    themLech('minY', st.minY, MAU.minY);
+    themLech('viewBox', st.vbw, MAU.vbw);
+    themLech('CSS width', st.cssw, MAU.cssw, 'px');
+    themLech('stroke-width', st.sw, MAU.sw);
+    themLech('visor rx', st.rx, MAU.rx);
+    if (!st.round) lech.push(UX.t('caps/joins: butt/miter (model: round)', 'đầu/góc nét: butt/miter (mẫu: round)'));
+    if (!st.fillNone) lech.push(UX.t('polyline fill: black (model: none)', 'tô polyline: đen (mẫu: none)'));
+
+    const box = $('#tom-tat-lech');
+    if (!lech.length) {
+      box.className = 'ket';
+      box.textContent = UX.t('Matches the model on every setting (1 user unit = 1 CSS pixel here).', 'Khớp hoàn toàn với mẫu ở mọi thông số (1 đơn vị lưới bằng 1 điểm ảnh CSS).');
+    } else {
+      box.className = 'ket luu-y';
+      const tyLe = st.cssw / st.vbw;
+      box.textContent = UX.t(
+        `Differs from model — ${lech.join(' · ')}. Scale: 1 SVG unit = ${fmt(tyLe, 2)} CSS px.`,
+        `Đang lệch mẫu — ${lech.join(' · ')}. Tỉ lệ hiện tại: 1 đơn vị lưới = ${fmt(tyLe, 2)} px.`
+      );
+    }
+
+    $('#ma-dang-doi').textContent =
+`<svg id="kibi-badge" class="badge" viewBox="${st.minX} ${st.minY} ${st.vbw} ${st.vbw}">
+  <rect id="visor" x="70" y="76" width="100" height="68" rx="${st.rx}" class="visor"/>
+</svg>
+
+.badge { max-width: ${st.cssw}px; }
+.shell, .metal, .signal {
+  stroke: ${st.sw > 0 ? 'var(--outline)' : 'none'};
+  stroke-width: ${st.sw};
+  stroke-linejoin: ${join};
+}
+.mouth, .wave {
+  fill: ${st.fillNone ? 'none' : '#000000'};
+}
+.glint, .stem, .mouth, .wave {
+  stroke-linecap: ${cap};
+  stroke-linejoin: ${join};
+}`;
+  }
+
+  const bindRange = (id, key) => {
+    $(id).addEventListener('input', (e) => { st[key] = Number(e.target.value); capNhatKeo(); });
+  };
+  bindRange('#r-minx', 'minX');
+  bindRange('#r-miny', 'minY');
+  bindRange('#r-vbw', 'vbw');
+  bindRange('#r-cssw', 'cssw');
+  bindRange('#r-sw', 'sw');
+  bindRange('#r-rx', 'rx');
+
+  $('#nut-luoi').addEventListener('click', () => { st.grid = !st.grid; capNhatKeo(); });
+  $('#nut-cap').addEventListener('click', () => { st.round = !st.round; capNhatKeo(); });
+  $('#nut-fill').addEventListener('click', () => { st.fillNone = !st.fillNone; capNhatKeo(); });
+  $('#nut-ve-mau').addEventListener('click', () => {
+    Object.assign(st, MAU);
+    $('#r-minx').value = MAU.minX;
+    $('#r-miny').value = MAU.minY;
+    $('#r-vbw').value = MAU.vbw;
+    $('#r-cssw').value = MAU.cssw;
+    $('#r-sw').value = MAU.sw;
+    $('#r-rx').value = MAU.rx;
+    capNhatKeo();
+  });
+  $('#nut-chep').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#ma-dang-doi').textContent);
+      $('#nut-chep').textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { $('#nut-chep').textContent = UX.t('Copy code', 'Chép mã'); }, 1400);
+    } catch {}
+  });
+
+  /* ===== PHẦN 2: TÌM 7 LỖI ===== */
+  const LOI = [
+    {
+      id: 1,
+      box: [178, 2, 12, 200],
+      ten: ['Tight viewBox clips the drawing', 'Khung viewBox quá chật làm cắt hình'],
+      sao: ['viewBox="0 0 192 204" slices off the right ear and the ground shadow while pushing Kibi off-center.', 'viewBox="0 0 192 204" cắt ngang tai phải, mất hẳn bóng đáy và đẩy Kibi lệch góc.'],
+      sua: ['Set viewBox="0 0 240 240" so the full badge and shadow breathe evenly.', 'Đặt viewBox="0 0 240 240" để toàn bộ huy hiệu và bóng có khoảng thở đều hai bên.']
+    },
+    {
+      id: 2,
+      box: [38, 92, 24, 44],
+      ten: ['Left ear painted in the wrong order', 'Tai trái nằm sai thứ tự vẽ'],
+      sao: ['The left ear sits after #head in the SVG, so its inner curve pastes on top of the face shell.', 'Thẻ tai trái đặt sau #head nên mép cong đè lên mặt vỏ đầu thay vì lùi vào sau.'],
+      sua: ['Move #ear-left above #head so the head covers its inner edge.', 'Chuyển thẻ #ear-left lên trước #head để khối đầu che gọn mép trong của tai.']
+    },
+    {
+      id: 3,
+      box: [67, 73, 106, 74],
+      ten: ['Inner visor radius matches outer head radius', 'Bo góc mặt kính bằng đúng bo góc vỏ đầu'],
+      sao: ['Using rx="28" on both head and visor makes the teal margin bulge visibly at all four corners.', 'Dùng chung rx="28" cho cả đầu lẫn kính làm dải xanh phình dày lên ở bốn góc chéo.'],
+      sua: ['Subtract the 14-unit inset from 28 so the visor uses rx="14".', 'Lấy góc vỏ 28 trừ khoảng lùi 14 để đặt rx="14" cho mặt kính.']
+    },
+    {
+      id: 4,
+      box: [137, 91, 30, 30],
+      ten: ['Right eye breaks horizontal symmetry', 'Mắt phải đặt lệch khỏi trục đối xứng'],
+      sao: ['Left eye sits 22 units from x = 120 (cx = 98), but right eye sits 32 units away (cx = 152), hugging the visor edge.', 'Mắt trái cách trục 120 đúng 22 đơn vị (cx = 98), còn mắt phải dạt tới cx = 152 sát mép kính.'],
+      sua: ['Mirror 22 units across x = 120 to place the right eye at cx="142".', 'Lấy đối xứng qua trục 120 (120 + 22) để đặt mắt phải ở cx="142".']
+    },
+    {
+      id: 5,
+      box: [110, 36, 20, 28],
+      ten: ['Antenna stem leaves gaps at both ends', 'Cần ăng-ten bị hở ở cả hai đầu'],
+      sao: ['y1="53" and y2="43" stop short of both the head top (62) and the bulb bottom (38), leaving the bulb floating.', 'Đoạn thẳng chạy từ y = 53 tới y = 43 nên không chạm đỉnh đầu (62) lẫn đáy bóng đèn (38).'],
+      sua: ['Connect the line from y1="62" to y2="38" so both ends meet cleanly.', 'Nối thẳng từ y1="62" lên y2="38" để cần ăng-ten ăn khớp hai đầu.']
+    },
+    {
+      id: 6,
+      box: [92, 173, 56, 23],
+      ten: ['Open polyline missing fill: none', 'Đường gấp khúc quên tắt tô fill: none'],
+      sao: ['Without fill: none, SVG fills the zig-zag chest wave with solid black triangles.', 'Không khai báo fill: none thì SVG tự tô kín phần bụng đường sóng bằng màu đen đặc.'],
+      sua: ['Add fill: none to .wave so only the stroke is drawn.', 'Thêm fill: none cho lớp .wave để chỉ hiện đường nét.']
+    },
+    {
+      id: 7,
+      box: [62, 162, 116, 48],
+      ten: ['Collar outline is too heavy with sharp miter spikes', 'Viền cổ áo quá dày và góc nhọn chĩa ra ngoài'],
+      sao: ['stroke-width: 11 eats into the collar interior and miter corners spike out past the silhouette.', 'stroke-width: 11 ăn lẹm vào lòng cổ áo, còn stroke-linejoin: miter kéo nhọn hai góc đáy.'],
+      sua: ['Match the badge stroke-width: 4 and set stroke-linejoin: round.', 'Dùng lại stroke-width: 4 đồng bộ cả hình và đặt stroke-linejoin: round.']
+    }
+  ];
+
+  const daTim = new Set();
+  let goiY = null;
+
+  function veLoiUI(chonId = null) {
+    $('#dem-loi').textContent = `${daTim.size} / 7`;
+    const lop = $('#lop-goi-y');
+    const h = [];
+    LOI.forEach((f) => {
+      const [x, y, w, hh] = f.box;
+      if (daTim.has(f.id)) h.push(`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" class="vung-tim-thay"/>`);
+      else if (goiY === f.id) h.push(`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" class="vung-goi-y"/>`);
+    });
+    lop.innerHTML = h.join('');
+
+    const fb = $('#phan-hoi-loi');
+    if (chonId) {
+      const f = LOI.find((x) => x.id === chonId);
+      fb.className = 'ket';
+      fb.innerHTML = `<strong>${UX.t(f.ten[0], f.ten[1])}</strong><br>${UX.t(f.sao[0], f.sao[1])} ${UX.t(f.sua[0], f.sua[1])}`;
+    } else if (daTim.size === 7) {
+      fb.className = 'ket';
+      fb.textContent = UX.t('All 7 flaws found. Notice how every single one comes back to coordinates, paint order, or stroke rules.', 'Bạn đã tìm đủ 7 lỗi. Mọi lỗi đều quay về toạ độ, thứ tự vẽ hoặc nét và tô.');
+    } else if (goiY) {
+      fb.className = 'ket luu-y';
+      fb.textContent = UX.t('Look closely inside the dashed orange box on the badge and click it.', 'Nhìn kỹ vùng khoanh nét đứt trên hình rồi bấm vào đó.');
+    } else {
+      fb.className = 'ket luu-y';
+      fb.textContent = UX.t('Click a faulty region on the badge to inspect it.', 'Bấm vào một chỗ thấy sai trên huy hiệu để kiểm tra.');
+    }
+
+    const ds = $('#danh-sach-loi');
+    ds.innerHTML = LOI.map((f) => {
+      const ok = daTim.has(f.id);
+      if (!ok) return `<li>${UX.t(`Flaw ${f.id}: not found yet`, `Lỗi ${f.id}: chưa tìm ra`)}</li>`;
+      return `<li class="da-tim"><strong>${f.id}. ${UX.t(f.ten[0], f.ten[1])}</strong>${UX.t(f.sua[0], f.sua[1])}</li>`;
+    }).join('');
+  }
+
+  function chonLoi(ev) {
+    const t = ev.target.closest('[data-loi]');
+    if (!t) {
+      const fb = $('#phan-hoi-loi');
+      fb.className = 'ket luu-y';
+      fb.textContent = UX.t(
+        'That spot looks fine. Inspect another part (or the clipped right/bottom edge) or click Hint.',
+        'Chỗ này đang ổn rồi. Bạn thử soi bộ phận khác (hoặc mép phải, mép đáy bị cắt) hoặc bấm Gợi ý.'
+      );
+      return;
+    }
+    const id = Number(t.getAttribute('data-loi'));
+    if (!id) return;
+    daTim.add(id);
+    if (goiY === id) goiY = null;
+    veLoiUI(id);
+  }
+  $('#svg-xau').addEventListener('click', chonLoi);
+  $('#svg-xau').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chonLoi(e); }
+  });
+  $('#nut-goi-y').addEventListener('click', () => {
+    const con = LOI.find((f) => !daTim.has(f.id));
+    goiY = con ? con.id : null;
+    veLoiUI();
+  });
+  $('#nut-lam-lai-loi').addEventListener('click', () => {
+    daTim.clear();
+    goiY = null;
+    veLoiUI();
+  });
+
+  /* ===== PHẦN 3: TỰ CHẤM & CHỒNG HÌNH ===== */
+  const MA_LG_DU_PHONG = `<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#f6f5f0;--surface:#fff;--stage:#efeee7;--line:#dfddd4;--ink:#1b2420;--muted:#525d57;--shell:#35685b;--outline:#182b26;--metal:#72857e;--visor:#15201d;--visor-hi:#3a5c53;--eye:#7ef2cb;--mouth:#58d4ac;--signal:#eb9834;--catchlight:#fff;--shadow:rgba(24,43,38,.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 system-ui,sans-serif}
+.badge{display:block;width:100%;max-width:240px;height:auto}
+@media (max-width:680px){.badge{max-width:208px}}
+.shell{fill:var(--shell)}.shadow{fill:var(--shadow)}.metal{fill:var(--metal)}.visor{fill:var(--visor)}.eye{fill:var(--eye)}.signal{fill:var(--signal)}.catchlight{fill:var(--catchlight)}
+.glint{stroke:var(--visor-hi);stroke-width:4}.stem{stroke:var(--outline);stroke-width:4}
+.mouth{fill:none;stroke:var(--mouth);stroke-width:4}.wave{fill:none;stroke:var(--eye);stroke-width:3.5}
+.shell,.metal,.signal{stroke:var(--outline);stroke-width:4;stroke-linejoin:round}
+.glint,.stem,.mouth,.wave{stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><main class="card"><div class="stage">
+<svg id="kibi-badge" class="badge" viewBox="0 0 240 240" role="img" aria-labelledby="badge-title badge-desc">
+  <title id="badge-title">Huy hiệu Kibi</title>
+  <desc id="badge-desc">Chân dung hình học của robot Kibi.</desc>
+  <ellipse id="ground-shadow" cx="120" cy="212" rx="64" ry="8" class="shadow"/>
+  <rect id="neck" x="104" y="154" width="32" height="18" rx="4" class="metal"/>
+  <rect id="ear-left" x="42" y="96" width="16" height="36" rx="8" class="metal"/>
+  <rect id="ear-right" x="182" y="96" width="16" height="36" rx="8" class="metal"/>
+  <rect id="head" x="56" y="62" width="128" height="96" rx="28" class="shell"/>
+  <rect id="visor" x="70" y="76" width="100" height="68" rx="14" class="visor"/>
+  <circle id="eye-left" cx="98" cy="106" r="11" class="eye"/>
+  <circle id="eye-left-dot" cx="94" cy="102" r="3.5" class="catchlight"/>
+  <circle id="eye-right" cx="142" cy="106" r="11" class="eye"/>
+  <circle id="eye-right-dot" cx="138" cy="102" r="3.5" class="catchlight"/>
+  <circle id="antenna-bulb" cx="120" cy="28" r="10" class="signal"/>
+  <circle id="bulb-dot" cx="117" cy="25" r="3" class="catchlight"/>
+  <line id="visor-glint" x1="80" y1="85" x2="104" y2="85" class="glint"/>
+  <line id="antenna-stem" x1="120" y1="62" x2="120" y2="38" class="stem"/>
+  <polygon id="collar" points="72,202 86,168 154,168 168,202" class="shell"/>
+  <polyline id="mouth" points="106,126 114,132 126,132 134,126" class="mouth"/>
+  <polyline id="signal-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" class="wave"/>
+</svg></div></main></body></html>`;
+
+  const MA_XAU_DU_PHONG = `<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#f6f5f0;--surface:#fff;--stage:#efeee7;--shell:#35685b;--outline:#182b26;--metal:#72857e;--visor:#15201d;--visor-hi:#3a5c53;--eye:#7ef2cb;--mouth:#58d4ac;--signal:#eb9834;--catchlight:#fff;--shadow:rgba(24,43,38,.14)}
+body{margin:0;background:var(--bg)}.badge{display:block;width:100%;max-width:240px;height:auto}
+@media (max-width:680px){.badge{max-width:208px}}
+.shell{fill:var(--shell);stroke:var(--outline);stroke-width:4;stroke-linejoin:round}.shadow{fill:var(--shadow)}.metal{fill:var(--metal);stroke:var(--outline);stroke-width:4;stroke-linejoin:round}
+.visor{fill:var(--visor)}.eye{fill:var(--eye)}.signal{fill:var(--signal);stroke:var(--outline);stroke-width:4;stroke-linejoin:round}.catchlight{fill:var(--catchlight)}
+.glint{stroke:var(--visor-hi);stroke-width:4;stroke-linecap:round}.stem{stroke:var(--outline);stroke-width:4;stroke-linecap:round}
+.mouth{fill:none;stroke:var(--mouth);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wave{stroke:var(--eye);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#collar{stroke-width:11;stroke-linejoin:miter}
+</style></head><body><main class="card"><div class="stage">
+<svg id="kibi-badge" class="badge" viewBox="0 0 192 204">
+  <ellipse id="ground-shadow" cx="120" cy="212" rx="64" ry="8" class="shadow"/>
+  <rect id="neck" x="104" y="154" width="32" height="18" rx="4" class="metal"/>
+  <polygon id="collar" points="72,202 86,168 154,168 168,202" class="shell"/>
+  <rect id="ear-right" x="182" y="96" width="16" height="36" rx="8" class="metal"/>
+  <rect id="head" x="56" y="62" width="128" height="96" rx="28" class="shell"/>
+  <rect id="ear-left" x="42" y="96" width="16" height="36" rx="8" class="metal"/>
+  <rect id="visor" x="70" y="76" width="100" height="68" rx="28" class="visor"/>
+  <line id="visor-glint" x1="80" y1="85" x2="104" y2="85" class="glint"/>
+  <circle id="eye-left" cx="98" cy="106" r="11" class="eye"/>
+  <circle id="eye-left-dot" cx="94" cy="102" r="3.5" class="catchlight"/>
+  <circle id="eye-right" cx="152" cy="106" r="11" class="eye"/>
+  <circle id="eye-right-dot" cx="148" cy="102" r="3.5" class="catchlight"/>
+  <line id="antenna-stem" x1="120" y1="53" x2="120" y2="43" class="stem"/>
+  <circle id="antenna-bulb" cx="120" cy="28" r="10" class="signal"/>
+  <circle id="bulb-dot" cx="117" cy="25" r="3" class="catchlight"/>
+  <polyline id="mouth" points="106,126 114,132 126,132 134,126" class="mouth"/>
+  <polyline id="signal-wave" points="96,186 108,186 114,176 122,192 128,184 144,184" class="wave"/>
+</svg></div></main></body></html>`;
+
+  async function taiTep(duongDan, duPhong) {
+    try {
+      const r = await fetch(duongDan);
+      if (r.ok) return await r.text();
+    } catch {}
+    return duPhong;
+  }
+
+  function bocChong(html) {
+    const cssThem = `<style>html,body{margin:0!important;padding:0!important;min-height:0!important;background:transparent!important;display:grid!important;place-items:center!important;width:280px!important;height:280px!important;overflow:hidden!important}.card{display:contents!important}.info,h1,.desc,.note{display:none!important}.stage{padding:0!important;margin:0!important;min-height:0!important;background:transparent!important;border:0!important}svg#kibi-badge{width:240px!important;height:240px!important;max-width:240px!important}</style>`;
+    if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, cssThem + '</head>');
+    return cssThem + html;
+  }
+
+  let ketQuaCuoi = null;
+
+  function veKetQuaCham() {
+    const tong = $('#ket-qua-tong');
+    const ds = $('#ds-tieu-chi');
+    if (!ketQuaCuoi) {
+      tong.className = 'ket luu-y';
+      tong.textContent = UX.t('Paste your code or click "Paste solution" to test the grader.', 'Dán mã của bạn hoặc bấm "Dán lời giải mẫu" để chạy thử máy chấm.');
+      ds.innerHTML = '';
+      return;
+    }
+    const { muc } = ketQuaCuoi;
+    const dat = muc.filter((x) => x.ok).length;
+    tong.className = dat === muc.length ? 'ket' : 'ket hong';
+    tong.textContent = UX.t(
+      `Passed ${dat} / ${muc.length} checks.`,
+      `Đạt ${dat} / ${muc.length} tiêu chí.`
+    );
+    ds.innerHTML = muc.map((x) => `<li class="${x.ok ? 'dat' : 'truot'}"><strong>${x.ok ? '✓' : '✗'} ${UX.t(x.ten[0], x.ten[1])}</strong><br>${UX.t(x.do[0], x.do[1])}</li>`).join('');
+  }
+
+  function doBai(doc, win) {
+    const svg = doc.querySelector('#kibi-badge') || doc.querySelector('svg');
+    const cs = (el) => (el ? win.getComputedStyle(el) : null);
+    const num = (el, a) => (el ? parseFloat(el.getAttribute(a)) : NaN);
+    const muc = [];
+
+    if (!svg) {
+      return [{
+        ok: false,
+        ten: ['Missing SVG element', 'Thiếu thẻ SVG'],
+        do: ['Measured: no <svg id="kibi-badge"> found. Need an <svg> element inside your HTML.', 'Đo được: chưa thấy thẻ <svg id="kibi-badge">. Cần đặt thẻ <svg> trong tệp HTML.']
+      }];
+    }
+
+    // 1. viewBox present, clean size (220..260), and no clipped shapes
+    const vbStr = (svg.getAttribute('viewBox') || '').trim();
+    const vb = vbStr ? vbStr.split(/[\s,]+/).map(Number) : [];
+    let bb = { x: 0, y: 0, width: 0, height: 0 };
+    try { bb = svg.getBBox(); } catch {}
+    const vbOk = vb.length === 4 && vb.every(Number.isFinite) && vb[0] === 0 && vb[1] === 0 && vb[2] >= 220 && vb[2] <= 260 && vb[3] >= 220 && vb[3] <= 260;
+    const khongCat = vbOk && bb.width > 0 && bb.x >= vb[0] && bb.y >= vb[1] && (bb.x + bb.width) <= vb[0] + vb[2] && (bb.y + bb.height) <= vb[1] + vb[3];
+    muc.push({
+      ok: vbOk && khongCat,
+      ten: ['Step 1 — viewBox frames the whole drawing without clipping', 'Bước 1 — Khung viewBox vừa gọn và không cắt hình'],
+      do: [
+        `Measured: viewBox="${vbStr || 'none'}", shape bounds (${fmt(bb.x)}, ${fmt(bb.y)}) to (${fmt(bb.x + bb.width)}, ${fmt(bb.y + bb.height)}). Need 0 0 220..260 220..260 with all shapes inside.`,
+        `Đo được: viewBox="${vbStr || 'trống'}", hình trải từ (${fmt(bb.x)}, ${fmt(bb.y)}) tới (${fmt(bb.x + bb.width)}, ${fmt(bb.y + bb.height)}). Cần 0 0 trong khoảng 220–260 và không cắt bộ phận nào.`
+      ]
+    });
+
+    // 2. Head centered on viewBox axis & responsive SVG sizing with explicit max-width
+    const head = svg.querySelector('#head');
+    const truc = vb.length === 4 ? vb[0] + vb[2] / 2 : 120;
+    const headCx = head ? num(head, 'x') + num(head, 'width') / 2 : NaN;
+    const svgRect = svg.getBoundingClientRect();
+    const svgCs = cs(svg);
+    const maxW = svgCs ? parseFloat(svgCs.maxWidth) : NaN;
+    const coMaxW = svgCs && svgCs.maxWidth !== 'none' && Number.isFinite(maxW) && maxW >= 160 && maxW <= 260;
+    const dauCan = Number.isFinite(headCx) && Math.abs(headCx - truc) <= 4 && coMaxW && svgRect.width >= 160 && svgRect.width <= 260;
+    muc.push({
+      ok: dauCan,
+      ten: ['Step 1 — Head centered on the axis and badge capped with max-width', 'Bước 1 — Khối đầu nằm giữa trục và khung đặt max-width gọn'],
+      do: [
+        `Measured: head center x = ${Number.isFinite(headCx) ? fmt(headCx) : 'missing'} (axis ${fmt(truc)}), rendered width = ${fmt(svgRect.width)}px, max-width = ${svgCs ? svgCs.maxWidth : 'none'}. Need center within ±4 of axis and max-width 160–260px.`,
+        `Đo được: tâm ngang khối đầu x = ${Number.isFinite(headCx) ? fmt(headCx) : 'thiếu'} (trục ${fmt(truc)}), rộng hiển thị ${fmt(svgRect.width)}px, max-width = ${svgCs ? svgCs.maxWidth : 'none'}. Cần lệch trục ≤ 4 đơn vị và đặt max-width từ 160–260px.`
+      ]
+    });
+
+    // 3. All 6 basic shapes present with non-zero size AND non-default-black fills
+    const sauHinh = ['rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon'];
+    const thieuHinh = sauHinh.filter((tag) => {
+      const el = svg.querySelector(tag);
+      if (!el) return true;
+      try { const b = el.getBBox(); return b.width === 0 && b.height === 0; } catch { return true; }
+    });
+    const khoiMau = ['#head', '#ground-shadow', '#neck', '#visor', '#eye-left', '#antenna-bulb', '#eye-left-dot'];
+    const biDen = khoiMau.filter((sel) => {
+      const el = svg.querySelector(sel);
+      const c = cs(el);
+      return !c || !c.fill || c.fill === 'rgb(0, 0, 0)' || c.fill === 'none';
+    });
+    muc.push({
+      ok: thieuHinh.length === 0 && biDen.length === 0,
+      ten: ['Step 1–5 — All six basic SVG shapes are used and filled', 'Bước 1–5 — Dùng đủ sáu hình cơ bản và tô màu đầy đủ'],
+      do: [
+        (thieuHinh.length ? `Missing shapes: ${thieuHinh.join(', ')}. ` : 'All 6 primitives present. ') +
+        (biDen.length ? `Still default black or missing fill: ${biDen.join(', ')}.` : 'All main blocks use custom non-black fills.'),
+        (thieuHinh.length ? `Còn thiếu hình: ${thieuHinh.join(', ')}. ` : 'Đủ cả 6 hình cơ bản. ') +
+        (biDen.length ? `Các khối chưa tô màu (vẫn đen mặc định): ${biDen.join(', ')}.` : 'Mọi khối chính đều đã có màu tô riêng.')
+      ]
+    });
+
+    // 4. Paint order (neck and ears before head) + Step 2 symmetry (shadow, ears, collar)
+    const earL = svg.querySelector('#ear-left');
+    const earR = svg.querySelector('#ear-right');
+    const neck = svg.querySelector('#neck');
+    const shadow = svg.querySelector('#ground-shadow');
+    const collar = svg.querySelector('#collar');
+    const truoc = (a, b) => a && b && Boolean(a.compareDocumentPosition(b) & 4);
+    const thuTuOk = truoc(earL, head) && truoc(earR, head) && truoc(neck, head);
+    const shCx = num(shadow, 'cx');
+    const bongCan = Number.isFinite(shCx) && Math.abs(shCx - truc) <= 4;
+    const earLCx = earL ? num(earL, 'x') + num(earL, 'width') / 2 : NaN;
+    const earRCx = earR ? num(earR, 'x') + num(earR, 'width') / 2 : NaN;
+    const taiCan = Number.isFinite(earLCx) && Number.isFinite(earRCx) && earLCx < truc && earRCx > truc && Math.abs((truc - earLCx) - (earRCx - truc)) <= 3;
+    const ptsRaw = (collar ? (collar.getAttribute('points') || '').trim() : '').split(/[\s,]+/).filter(Boolean).map(Number);
+    const pts = [];
+    for (let i = 0; i + 1 < ptsRaw.length; i += 2) {
+      if (Number.isFinite(ptsRaw[i]) && Number.isFinite(ptsRaw[i + 1])) pts.push([ptsRaw[i], ptsRaw[i + 1]]);
+    }
+    const coAoCan = pts.length >= 4 && pts.every(([px, py]) => pts.some(([qx, qy]) => Math.abs((px + qx) / 2 - truc) <= 3 && Math.abs(py - qy) <= 3));
+    const b2LoiEn = [];
+    const b2LoiVi = [];
+    if (!thuTuOk) { b2LoiEn.push('paint order (#neck, #ear-left, #ear-right must precede #head)'); b2LoiVi.push('thứ tự vẽ (#neck, #ear-left, #ear-right phải đứng trước #head)'); }
+    if (!bongCan) { b2LoiEn.push(`#ground-shadow cx = ${Number.isFinite(shCx) ? fmt(shCx) : 'missing'} (need ~${fmt(truc)})`); b2LoiVi.push(`cx của #ground-shadow = ${Number.isFinite(shCx) ? fmt(shCx) : 'thiếu'} (cần ~${fmt(truc)})`); }
+    if (!taiCan) { b2LoiEn.push(`ears not mirrored across ${fmt(truc)} (centers ${Number.isFinite(earLCx) ? fmt(earLCx) : '?'} and ${Number.isFinite(earRCx) ? fmt(earRCx) : '?'})`); b2LoiVi.push(`hai tai chưa đối xứng quanh ${fmt(truc)} (tâm ${Number.isFinite(earLCx) ? fmt(earLCx) : '?'} và ${Number.isFinite(earRCx) ? fmt(earRCx) : '?'})`); }
+    if (!coAoCan) { b2LoiEn.push('#collar points are not symmetric across the axis'); b2LoiVi.push('các đỉnh points của #collar chưa đối xứng quanh trục'); }
+    muc.push({
+      ok: thuTuOk && bongCan && taiCan && coAoCan,
+      ten: ['Step 2–5 — Paint order and symmetry of shadow, collar, and ears', 'Bước 2–5 — Thứ tự vẽ và độ đối xứng của bóng, cổ áo, hai tai'],
+      do: [
+        b2LoiEn.length ? `Measured issue: ${b2LoiEn.join('; ')}.` : `Measured: #neck and both ears sit before #head; shadow cx = ${fmt(shCx)}, ears and #collar points mirror cleanly across ${fmt(truc)}.`,
+        b2LoiVi.length ? `Đo được chỗ lệch: ${b2LoiVi.join('; ')}.` : `Đo được: #neck và hai tai nằm trước #head; bóng cx = ${fmt(shCx)}, hai tai và #collar đối xứng quanh trục ${fmt(truc)}.`
+      ]
+    });
+
+    // 5. Concentric visor corner + symmetric eyes
+    const visor = svg.querySelector('#visor');
+    const eyeL = svg.querySelector('#eye-left');
+    const eyeR = svg.querySelector('#eye-right');
+    const headRx = num(head, 'rx');
+    const visorRx = num(visor, 'rx');
+    const inset = (head && visor) ? num(visor, 'x') - num(head, 'x') : NaN;
+    const duKienRx = headRx - inset;
+    const gocOk = Number.isFinite(visorRx) && Number.isFinite(duKienRx) && Math.abs(visorRx - Math.max(0, duKienRx)) <= 3;
+    const dL = eyeL ? truc - num(eyeL, 'cx') : NaN;
+    const dR = eyeR ? num(eyeR, 'cx') - truc : NaN;
+    const matOk = Number.isFinite(dL) && Number.isFinite(dR) && dL > 10 && Math.abs(dL - dR) <= 3;
+    muc.push({
+      ok: gocOk && matOk,
+      ten: ['Step 2–3 — Concentric visor radius and symmetric eyes', 'Bước 2–3 — Mặt kính bo góc đồng tâm và hai mắt đối xứng'],
+      do: [
+        `Measured: visor rx = ${Number.isFinite(visorRx) ? fmt(visorRx) : 'missing'} (expected ~${Number.isFinite(duKienRx) ? fmt(Math.max(0, duKienRx)) : '14'}), eye distances from axis = ${Number.isFinite(dL) ? fmt(dL) : '?'} and ${Number.isFinite(dR) ? fmt(dR) : '?'}. Need both within ±3 units.`,
+        `Đo được: rx mặt kính = ${Number.isFinite(visorRx) ? fmt(visorRx) : 'thiếu'} (cần khoảng ${Number.isFinite(duKienRx) ? fmt(Math.max(0, duKienRx)) : '14'}), khoảng cách hai mắt tới trục = ${Number.isFinite(dL) ? fmt(dL) : '?'} và ${Number.isFinite(dR) ? fmt(dR) : '?'}. Cần sai lệch ≤ 3 đơn vị.`
+      ]
+    });
+
+    // 6. Antenna stem connects head top to bulb bottom with visible stroke
+    const stem = svg.querySelector('#antenna-stem');
+    const bulb = svg.querySelector('#antenna-bulb');
+    const stemCs = cs(stem);
+    const stemStrokeOk = stemCs && stemCs.stroke !== 'none' && parseFloat(stemCs.strokeWidth) >= 2;
+    const y1 = num(stem, 'y1'), y2 = num(stem, 'y2');
+    const headTop = num(head, 'y');
+    const bulbBottom = bulb ? num(bulb, 'cy') + num(bulb, 'r') : NaN;
+    const yMax = Math.max(y1, y2), yMin = Math.min(y1, y2);
+    const noiOk = stemStrokeOk && Number.isFinite(headTop) && Number.isFinite(bulbBottom) && Math.abs(yMax - headTop) <= 3 && Math.abs(yMin - bulbBottom) <= 3;
+    muc.push({
+      ok: noiOk,
+      ten: ['Step 4 — Antenna stem connects head and bulb with a visible stroke', 'Bước 4 — Cần ăng-ten nối kín đầu và bóng đèn, có nét vẽ'],
+      do: [
+        `Measured: stem spans y = ${Number.isFinite(yMin) ? fmt(yMin) : '?'} to ${Number.isFinite(yMax) ? fmt(yMax) : '?'} (bulb bottom ${Number.isFinite(bulbBottom) ? fmt(bulbBottom) : '?'}, head top ${Number.isFinite(headTop) ? fmt(headTop) : '?'}), stroke = ${stemCs ? stemCs.strokeWidth : 'none'}.`,
+        `Đo được: cần ăng-ten chạy từ y = ${Number.isFinite(yMin) ? fmt(yMin) : '?'} tới ${Number.isFinite(yMax) ? fmt(yMax) : '?'} (đáy bóng ${Number.isFinite(bulbBottom) ? fmt(bulbBottom) : '?'}, đỉnh đầu ${Number.isFinite(headTop) ? fmt(headTop) : '?'}), độ dày nét = ${stemCs ? stemCs.strokeWidth : 'không có'}.`
+      ]
+    });
+
+    // 7. Open polylines have fill: none and visible stroke
+    const mouth = svg.querySelector('#mouth');
+    const wave = svg.querySelector('#signal-wave');
+    const mCs = cs(mouth), wCs = cs(wave);
+    const mOk = mCs && mCs.fill === 'none' && mCs.stroke !== 'none' && parseFloat(mCs.strokeWidth) >= 2;
+    const wOk = wCs && wCs.fill === 'none' && wCs.stroke !== 'none' && parseFloat(wCs.strokeWidth) >= 2;
+    muc.push({
+      ok: mOk && wOk,
+      ten: ['Step 5 — Open polylines disable fill (fill: none)', 'Bước 5 — Các đường gấp khúc tắt tô đen (fill: none)'],
+      do: [
+        `Measured: #mouth fill = ${mCs ? mCs.fill : 'missing'}, #signal-wave fill = ${wCs ? wCs.fill : 'missing'}. Both need fill: none and a visible stroke ≥ 2.`,
+        `Đo được: tô của #mouth = ${mCs ? mCs.fill : 'thiếu'}, tô của #signal-wave = ${wCs ? wCs.fill : 'thiếu'}. Cả hai cần fill: none và nét dày từ 2 trở lên.`
+      ]
+    });
+
+    // 8. Consistent outline stroke (2..6) and round caps/joins on all stroked shapes & open lines
+    const glint = svg.querySelector('#visor-glint');
+    const hCs = cs(head), cCs = cs(collar), bCs = cs(bulb), gCs = cs(glint);
+    const swH = hCs ? parseFloat(hCs.strokeWidth) : 0;
+    const swC = cCs ? parseFloat(cCs.strokeWidth) : 0;
+    const swB = bCs ? parseFloat(bCs.strokeWidth) : 0;
+    const glintOk = gCs && gCs.stroke !== 'none' && parseFloat(gCs.strokeWidth) >= 2 && gCs.strokeLinecap === 'round';
+    const stemCapOk = stemCs && stemCs.strokeLinecap === 'round';
+    const vienOk = hCs && cCs && bCs && hCs.stroke !== 'none' && cCs.stroke !== 'none' && bCs.stroke !== 'none'
+      && swH >= 2 && swH <= 6 && swC >= 2 && swC <= 6 && swB >= 2 && swB <= 6
+      && Math.abs(swH - swC) <= 1.5
+      && hCs.strokeLinejoin === 'round' && cCs.strokeLinejoin === 'round'
+      && glintOk && stemCapOk
+      && mCs && mCs.strokeLinecap === 'round' && mCs.strokeLinejoin === 'round'
+      && wCs && wCs.strokeLinecap === 'round' && wCs.strokeLinejoin === 'round';
+    muc.push({
+      ok: vienOk,
+      ten: ['Step 6 — Consistent outline (2–6 units) with round caps and joins', 'Bước 6 — Nét viền đồng đều (2–6 đơn vị), đầu và góc nét bo tròn'],
+      do: [
+        `Measured: head stroke ${fmt(swH)}, collar stroke ${fmt(swC)} (join: ${cCs ? cCs.strokeLinejoin : '?'}), glint stroke/cap: ${gCs ? `${gCs.strokeWidth}/${gCs.strokeLinecap}` : 'missing'}, stem cap: ${stemCs ? stemCs.strokeLinecap : '?'}, mouth cap: ${mCs ? mCs.strokeLinecap : '?'}. Need 2–6 units matching within 1.5, visible glint stroke, and round caps and joins.`,
+        `Đo được: viền đầu ${fmt(swH)}, viền cổ áo ${fmt(swC)} (góc nối: ${cCs ? cCs.strokeLinejoin : '?'}), vệt sáng nét/đầu: ${gCs ? `${gCs.strokeWidth}/${gCs.strokeLinecap}` : 'thiếu'}, đầu cần ăng-ten: ${stemCs ? stemCs.strokeLinecap : '?'}, đầu miệng: ${mCs ? mCs.strokeLinecap : '?'}. Cần viền 2–6 đơn vị lệch ≤ 1,5, vệt sáng có màu nét và bo tròn mọi đầu, góc nét.`
+      ]
+    });
+
+    return muc;
+  }
+
+  function chayCham() {
+    const html = $('#o-ma').value.trim();
+    const khungDo = $('#khung-do');
+    const khungMinh = $('#khung-ban-minh');
+    khungMinh.srcdoc = bocChong(html || '<body></body>');
+    khungDo.onload = () => {
+      try {
+        const muc = doBai(khungDo.contentDocument, khungDo.contentWindow);
+        ketQuaCuoi = { muc };
+      } catch {
+        ketQuaCuoi = { muc: [{ ok: false, ten: ['Could not read document', 'Không đọc được tài liệu'], do: ['Paste valid HTML with an <svg> element.', 'Hãy dán mã HTML hợp lệ có chứa thẻ <svg>.'] }] };
+      }
+      veKetQuaCham();
+    };
+    khungDo.srcdoc = html || '<body></body>';
+  }
+
+  $('#nut-cham').addEventListener('click', chayCham);
+  $('#nut-dan-lg').addEventListener('click', async () => {
+    $('#o-ma').value = await taiTep('ttg-6-1-he-toa-do/loi-giai.html', MA_LG_DU_PHONG);
+    chayCham();
+  });
+  $('#nut-dan-xau').addEventListener('click', async () => {
+    $('#o-ma').value = await taiTep('ttg-6-1-he-toa-do/xau.html', MA_XAU_DU_PHONG);
+    chayCham();
+  });
+  $('#r-mo').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#khung-ban-minh').style.opacity = String(v / 100);
+    $('#v-mo').textContent = `${v}%`;
+  });
+
+  async function khoiTao() {
+    const mauHtml = await taiTep('ttg-6-1-he-toa-do/mau.html', MA_LG_DU_PHONG);
+    $('#khung-mau-nen').srcdoc = bocChong(mauHtml);
+    $('#khung-ban-minh').style.opacity = '0.65';
+    capNhatKeo();
+    veLoiUI();
+    veKetQuaCham();
+  }
+
+  UX.khiDoiTieng(() => {
+    capNhatKeo();
+    veLoiUI();
+    veKetQuaCham();
+  });
+
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', khoiTao);
+  else khoiTao();
+})();
+</script>
+</body>
+</html>

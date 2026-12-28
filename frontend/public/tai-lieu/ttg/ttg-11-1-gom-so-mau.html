@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.1 — Đọc lại sổ mẫu để tìm gu</title>
+<meta name="tieu-de-en" content="11.1 — Reading your swatch book to find your taste">
+<meta name="tieu-de-vi" content="11.1 — Đọc lại sổ mẫu để tìm gu">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .nhay { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s4); }
+  .nhay a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--ke); border-radius: 8px; background: var(--mat); color: var(--chu); text-decoration: none; font-size: var(--c1); font-weight: 500; }
+  .nhay a:hover { border-color: var(--nhan); color: var(--nhan); }
+  .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin: 0 0 var(--s4); }
+  .hang-nut a.nut-phu { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); color: var(--nhan); font-size: var(--c1); }
+  .keo-luoi { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 0 0 var(--s4); }
+  .keo-luoi label { display: grid; gap: var(--s1); font-size: var(--c1); color: var(--phu); }
+  .keo-dau { display: flex; justify-content: space-between; gap: var(--s2); color: var(--chu); }
+  .san-xem { --p-gap: 20px; --p-pad: 16px; --p-rad: 10px; --p-op: 0.78; --p-track: 10px; --p-dot: 12px; background: var(--nen); border-radius: var(--bo); padding: var(--s4); }
+  .xem-luoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--p-gap); }
+  .xem-the { background: var(--mat); border: 1px solid var(--ke); border-radius: var(--p-rad); overflow: hidden; }
+  .xem-hinh svg { display: block; width: 100%; height: auto; }
+  .xem-than { padding: var(--p-pad); display: grid; gap: 4px; }
+  .xem-ten { font-size: 14px; font-weight: 650; margin: 0; }
+  .xem-ghi { font-size: 13px; color: var(--phu); margin: 0; }
+  .xem-doi { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px dashed var(--ke); }
+  .xem-the-doi { display: flex; align-items: center; background: var(--ma); border: 1px dashed var(--ke); border-radius: var(--p-rad); overflow: hidden; }
+  .xem-the-doi .xem-hinh { flex: 0 0 118px; opacity: var(--p-op); }
+  .xem-dai { margin-top: var(--s4); display: grid; gap: var(--s3); }
+  .xem-hang-do { display: grid; grid-template-columns: 112px 1fr 68px; align-items: center; gap: var(--s3); font-size: 13px; }
+  .xem-thanh { position: relative; height: var(--p-track); background: var(--ke); border-radius: 999px; }
+  .xem-vung { position: absolute; top: 0; bottom: 0; left: 44%; width: 22%; background: var(--nhan); border-radius: 999px; }
+  .xem-vung.v2 { left: 25%; width: 17%; }
+  .xem-cham { position: absolute; top: 50%; width: var(--p-dot); height: var(--p-dot); border-radius: 50%; background: var(--mat); border: 2px solid var(--phu); transform: translate(-50%, -50%); }
+  .xem-cham.c1 { left: 22%; }
+  .xem-cham.c2 { left: 89%; }
+  .xem-cham.c3 { left: 92%; }
+  .xem-cham.c4 { left: 8%; }
+  .xem-so { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--nhan); }
+  .lech-ds { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: var(--s2); font-size: var(--c1); }
+  .lech-ds li { padding: var(--s2) var(--s3); border-radius: 8px; background: var(--vang-nen); }
+  .lech-ds li.khop { background: var(--nhan-nen); }
+  @media (max-width: 560px) {
+    .xem-luoi { grid-template-columns: 1fr; }
+    .xem-the-doi { flex-direction: column; align-items: stretch; }
+    .xem-the-doi .xem-hinh { flex: none; }
+    .xem-hang-do { grid-template-columns: 1fr auto; }
+    .xem-thanh { grid-column: 1 / -1; order: 3; }
+  }
+
+  /* Section 2: interactive ugly version for spotting 7 mistakes */
+  .xau-san { background: #f7f5f0; color: #1c211e; border-radius: var(--bo); padding: var(--s4); }
+  .xau-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 2px; padding: 4px; border-radius: 8px; cursor: pointer; }
+  .xau-the { background: #ffffff; border: 1px solid #dfdbd1; border-radius: 3px; overflow: hidden; }
+  .xau-the.nang { border-radius: 26px; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32); cursor: pointer; }
+  .xau-the svg { display: block; width: 100%; height: auto; }
+  .xau-than { padding: 14px; font-size: 13px; }
+  .xau-than.chat { padding: 4px 5px; cursor: pointer; }
+  .xau-than strong { display: block; font-size: 14px; }
+  .xau-doi { margin-top: 20px; padding: 16px; background: #fff0e6; border: 2px solid #d9480f; border-radius: 10px; cursor: pointer; }
+  .xau-doi-hang { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-top: 10px; }
+  .xau-doi-the { display: flex; gap: 10px; align-items: center; background: #ffffff; border: 2px solid #d9480f; border-radius: 8px; padding: 8px; font-size: 13px; }
+  .xau-dai { margin-top: 20px; padding: 16px; background: #ffffff; border: 1px solid #dfdbd1; border-radius: 10px; display: grid; gap: 12px; }
+  .xau-hang { display: grid; grid-template-columns: 140px 1fr 72px; gap: 12px; align-items: center; font-size: 13px; padding: 6px; border-radius: 6px; cursor: pointer; }
+  .xau-thanh { position: relative; height: 10px; background: #e5e1d8; border-radius: 999px; }
+  .xau-vung { position: absolute; top: 0; bottom: 0; background: #8c3b20; border-radius: 999px; }
+  .xau-vung.full { left: 0; width: 100%; }
+  .xau-vung.hep { left: 25%; width: 17%; }
+  .xau-cham { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: #8c3b20; }
+  .xau-cham.a { left: 92%; }
+  .xau-cham.b { left: 8%; }
+  .xau-ngon { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; padding: 4px; border-radius: 8px; cursor: pointer; }
+  .xau-o { padding: 16px; border-radius: 10px; background: #f2f2ef; border: 1px solid #e3e2dd; color: #9b9f9c; font-size: 13px; }
+  .xau-o h4 { margin: 0 0 6px; font-size: 15px; color: #9b9f9c; }
+  [data-loi] { position: relative; transition: outline-color 120ms ease; }
+  [data-loi].da-tim { outline: 3px solid #0f6e56; outline-offset: 2px; }
+  [data-loi].goi-y { outline: 3px dashed #8a5a00; outline-offset: 3px; }
+  .xau-thong-tin { margin-top: var(--s4); display: grid; gap: var(--s2); }
+  .loi-muc { padding: var(--s3) var(--s4); border-radius: 8px; background: var(--nhan-nen); font-size: var(--c1); }
+  .loi-muc strong { display: block; margin-bottom: 2px; }
+
+  /* Section 3: grader and overlay */
+  textarea#o-ma { width: 100%; min-height: 210px; padding: var(--s3); font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--chu); background: var(--nen); border: 1px solid var(--ke); border-radius: 8px; resize: vertical; margin: 0 0 var(--s3); }
+  .ket-qua-ds { display: grid; gap: var(--s2); margin: var(--s3) 0 var(--s4); }
+  .do-an-boc { position: absolute; left: -9999px; top: 0; width: 1040px; height: 960px; overflow: hidden; pointer-events: none; }
+  .do-an-boc iframe { width: 1040px; height: 960px; border: 0; }
+  .chong-khung { position: relative; height: 520px; border: 1px solid var(--ke); border-radius: var(--bo); overflow: hidden; background: var(--mat); }
+  .chong-khung iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #chong-ban { opacity: 0.5; pointer-events: none; }
+  @media (max-width: 600px) {
+    .xau-hang { grid-template-columns: 1fr auto; }
+    .xau-thanh { grid-column: 1 / -1; order: 3; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-11-1-gom-so-mau">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>11.1 — Reading your swatch book to find your taste</span>
+    <span data-vi>11.1 — Đọc lại sổ mẫu để tìm gu</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the measurements to feel how grouping, contrast weight, and range tracks work, hunt seven mistakes in the ugly page, then grade your own HTML and CSS.</span>
+    <span data-vi>Kéo các thông số để thấy cách nhóm mẫu, hạ bậc nhóm đối chiếu và vẽ dải số đo, tìm bảy lỗi trong bản xấu, rồi tự chấm tệp HTML và CSS bạn vừa gõ.</span>
+  </p>
+
+  <nav class="nhay" aria-label="Sections">
+    <a href="#keo-thu"><span data-en>1. Drag &amp; tune</span><span data-vi>1. Kéo thử</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot 7 mistakes</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Grade my code</span><span data-vi>3. Tự chấm</span></a>
+  </nav>
+
+  <!-- PART 1: DRAG & TUNE -->
+  <section class="san" id="keo-thu">
+    <h2>
+      <span data-en>1. Drag and tune the swatch board</span>
+      <span data-vi>1. Kéo thử các thông số của bảng sổ mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Move any slider and watch the cards, contrast row, and range tracks respond right away. Notice how taste lives inside a calm range, not at extreme ends.</span>
+      <span data-vi>Kéo từng thanh để thấy lưới thẻ, hàng đối chiếu và thanh dải số đo đổi ngay lập tức. Hãy để ý gu riêng nằm trong một khoảng vừa tay, không ở hai đầu cực đoan.</span>
+    </p>
+
+    <div class="keo-luoi">
+      <label>
+        <span class="keo-dau">
+          <span><span data-en>Card grid gap</span><span data-vi>Khoảng hở lưới thẻ</span></span>
+          <span class="so" id="v-gap">20 px</span>
+        </span>
+        <input id="s-gap" type="range" min="0" max="36" step="2" value="20">
+      </label>
+
+      <label>
+        <span class="keo-dau">
+          <span><span data-en>Card body padding</span><span data-vi>Đệm trong thẻ mẫu</span></span>
+          <span class="so" id="v-pad">16 px</span>
+        </span>
+        <input id="s-pad" type="range" min="0" max="28" step="2" value="16">
+      </label>
+
+      <label>
+        <span class="keo-dau">
+          <span><span data-en>Card corner radius</span><span data-vi>Bo góc thẻ mẫu</span></span>
+          <span class="so" id="v-rad">10 px</span>
+        </span>
+        <input id="s-rad" type="range" min="0" max="28" step="2" value="10">
+      </label>
+
+      <label>
+        <span class="keo-dau">
+          <span><span data-en>Contrast thumb opacity</span><span data-vi>Độ rõ ảnh nhóm khác gu</span></span>
+          <span class="so" id="v-op">0,78</span>
+        </span>
+        <input id="s-op" type="range" min="0.25" max="1" step="0.01" value="0.78">
+      </label>
+
+      <label>
+        <span class="keo-dau">
+          <span><span data-en>Range track height</span><span data-vi>Độ dày thanh thước đo</span></span>
+          <span class="so" id="v-track">10 px</span>
+        </span>
+        <input id="s-track" type="range" min="4" max="20" step="1" value="10">
+      </label>
+
+      <label>
+        <span class="keo-dau">
+          <span><span data-en>Contrast dot diameter</span><span data-vi>Đường kính chấm đối chiếu</span></span>
+          <span class="so" id="v-dot">12 px</span>
+        </span>
+        <input id="s-dot" type="range" min="6" max="20" step="1" value="12">
+      </label>
+    </div>
+
+    <div class="hang-nut">
+      <button id="nut-ve-mau" type="button" class="chinh">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+      <button id="nut-chep" type="button">
+        <span data-en>Copy CSS</span>
+        <span data-vi>Chép CSS</span>
+      </button>
+      <a class="nut-phu" href="ttg-11-1-gom-so-mau/mau.html" target="_blank" rel="noopener">
+        <span data-en>Open full model page</span>
+        <span data-vi>Mở trang mẫu nguyên cỡ</span>
+      </a>
+      <span id="bao-chep" class="phu" aria-live="polite"></span>
+    </div>
+
+    <div class="hai">
+      <div class="san-xem" id="san-xem">
+        <div class="xem-luoi">
+          <div class="xem-the">
+            <div class="xem-hinh">
+              <svg viewBox="0 0 320 150" aria-hidden="true">
+                <rect width="320" height="150" fill="#f9f7f2"/>
+                <rect x="20" y="16" width="54" height="7" rx="3.5" fill="#1d221f"/>
+                <rect x="20" y="38" width="124" height="10" rx="4" fill="#1d221f"/>
+                <rect x="20" y="56" width="180" height="5" rx="2.5" fill="#7c837e"/>
+                <rect x="20" y="74" width="132" height="58" rx="8" fill="#ffffff" stroke="#e4e0d6"/>
+                <rect x="32" y="88" width="20" height="4" rx="2" fill="#8c3b20"/>
+                <rect x="32" y="100" width="84" height="6" rx="3" fill="#1d221f"/>
+                <rect x="168" y="74" width="132" height="58" rx="8" fill="#ffffff" stroke="#e4e0d6"/>
+                <rect x="180" y="88" width="20" height="4" rx="2" fill="#8c3b20"/>
+                <rect x="180" y="100" width="90" height="6" rx="3" fill="#1d221f"/>
+              </svg>
+            </div>
+            <div class="xem-than">
+              <p class="xem-ten">Sổ Đọc Hiên Nhà</p>
+              <p class="xem-ghi">Nền ngả giấy nhẹ, lề rộng, đọc buổi tối không mỏi mắt.</p>
+            </div>
+          </div>
+
+          <div class="xem-the">
+            <div class="xem-hinh">
+              <svg viewBox="0 0 320 150" aria-hidden="true">
+                <rect width="320" height="150" fill="#f7f4ec"/>
+                <rect x="20" y="16" width="60" height="7" rx="3.5" fill="#212522"/>
+                <rect x="248" y="13" width="52" height="14" rx="6" fill="#8c3b20"/>
+                <rect x="20" y="42" width="138" height="10" rx="4" fill="#212522"/>
+                <rect x="20" y="66" width="280" height="66" rx="8" fill="#ffffff" stroke="#e2ddd1"/>
+                <rect x="34" y="80" width="72" height="38" rx="6" fill="#f4efe6"/>
+                <rect x="118" y="80" width="72" height="38" rx="6" fill="#f9f7f2" stroke="#e2ddd1"/>
+                <rect x="202" y="80" width="84" height="38" rx="6" fill="#f9f7f2" stroke="#e2ddd1"/>
+              </svg>
+            </div>
+            <div class="xem-than">
+              <p class="xem-ten">Lịch Xưởng Gốm</p>
+              <p class="xem-ghi">Cả màn chỉ một màu đất nung cho nút đặt chỗ.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="xem-doi">
+          <div class="xem-the-doi">
+            <div class="xem-hinh">
+              <svg viewBox="0 0 320 180" aria-hidden="true">
+                <rect width="320" height="180" fill="#fff5cc"/>
+                <rect x="18" y="18" width="112" height="24" rx="12" fill="#e84855" stroke="#1f1b24" stroke-width="2"/>
+                <rect x="224" y="18" width="78" height="24" rx="12" fill="#2b59c3" stroke="#1f1b24" stroke-width="2"/>
+                <rect x="18" y="56" width="134" height="104" rx="20" fill="#ffffff" stroke="#1f1b24" stroke-width="2"/>
+                <circle cx="85" cy="96" r="24" fill="#2ec4b6" stroke="#1f1b24" stroke-width="2"/>
+                <rect x="168" y="56" width="134" height="104" rx="20" fill="#ffd166" stroke="#1f1b24" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="xem-than">
+              <p class="xem-ten">Xưởng Nhãn Dán Kẹo</p>
+              <p class="xem-ghi">Nhóm khác gu: hợp hàng quà tặng vui tươi, lùi xuống một bậc để đối chiếu.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="xem-dai">
+          <div class="xem-hang-do">
+            <span>Khoảng đệm</span>
+            <div class="xem-thanh">
+              <span class="xem-vung"></span>
+              <span class="xem-cham c1"></span>
+              <span class="xem-cham c2"></span>
+            </div>
+            <span class="xem-so">16–24 px</span>
+          </div>
+          <div class="xem-hang-do">
+            <span>Bo góc khung</span>
+            <div class="xem-thanh">
+              <span class="xem-vung v2"></span>
+              <span class="xem-cham c3"></span>
+              <span class="xem-cham c4"></span>
+            </div>
+            <span class="xem-so">6–10 px</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>
+          <span data-en>Live CSS rules</span>
+          <span data-vi>Các dòng CSS đang đổi</span>
+        </h3>
+        <pre><code id="ma-keo"></code></pre>
+        <h3>
+          <span data-en>Difference from model</span>
+          <span data-vi>Mức lệch so với mẫu</span>
+        </h3>
+        <ul class="lech-ds" id="ds-lech"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: SPOT 7 MISTAKES -->
+  <section class="san" id="tim-loi">
+    <h2>
+      <span data-en>2. Spot the 7 mistakes in the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi trong phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click (or Tab and press Enter on) any part of the board below that looks broken or fights the taste map. Found: </span>
+      <span data-vi>Bấm (hoặc dùng Tab rồi nhấn Enter) vào chỗ bạn thấy hỏng hoặc đi ngược mục đích đọc sổ mẫu. Đã tìm: </span>
+      <strong class="so" id="dem-loi">0/7</strong>
+    </p>
+
+    <div class="hang-nut">
+      <button id="nut-goi-y" type="button">
+        <span data-en>Hint: highlight one region</span>
+        <span data-vi>Gợi ý: khoanh một vùng</span>
+      </button>
+      <button id="nut-lam-lai" type="button">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+      <a class="nut-phu" href="ttg-11-1-gom-so-mau/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open standalone ugly page</span>
+        <span data-vi>Mở trang bản xấu riêng</span>
+      </a>
+    </div>
+
+    <div class="xau-san" data-xau>
+      <div class="xau-luoi" data-loi="1" tabindex="0" role="button">
+        <div class="xau-the">
+          <svg viewBox="0 0 320 140" aria-hidden="true">
+            <rect width="320" height="140" fill="#f9f7f2"/>
+            <rect x="20" y="20" width="120" height="10" rx="4" fill="#1d221f"/>
+            <rect x="20" y="44" width="128" height="72" rx="8" fill="#ffffff" stroke="#e4e0d6"/>
+            <rect x="164" y="44" width="136" height="72" rx="8" fill="#ffffff" stroke="#e4e0d6"/>
+          </svg>
+          <div class="xau-than chat" data-loi="2" tabindex="0" role="button">
+            <strong>Sổ Đọc Hiên Nhà</strong>
+            <span>Nền ngả giấy nhẹ, lề rộng nên đọc buổi tối không mỏi mắt.</span>
+          </div>
+        </div>
+
+        <div class="xau-the nang" data-loi="3" tabindex="0" role="button">
+          <svg viewBox="0 0 320 140" aria-hidden="true">
+            <rect width="320" height="140" fill="#f7f4ec"/>
+            <rect x="20" y="20" width="126" height="10" rx="4" fill="#212522"/>
+            <rect x="20" y="44" width="280" height="72" rx="8" fill="#ffffff" stroke="#e2ddd1"/>
+            <rect x="240" y="16" width="56" height="14" rx="6" fill="#8c3b20"/>
+          </svg>
+          <div class="xau-than">
+            <strong>Lịch Xưởng Gốm</strong>
+            <span>Cả màn chỉ một màu đất nung cho nút đặt chỗ.</span>
+          </div>
+        </div>
+
+        <div class="xau-the">
+          <svg viewBox="0 0 320 140" aria-hidden="true">
+            <rect width="320" height="140" fill="#faf8f3"/>
+            <rect x="20" y="20" width="110" height="10" rx="4" fill="#1e2320"/>
+            <rect x="20" y="44" width="118" height="74" rx="8" fill="#e9e2d4"/>
+            <rect x="156" y="48" width="140" height="6" rx="3" fill="#7c847e"/>
+          </svg>
+          <div class="xau-than">
+            <strong>Bếp Mùa Mưa</strong>
+            <span>Tách khối bằng khoảng trống, không dùng bóng nặng.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xau-doi" data-loi="4" tabindex="0" role="button">
+        <strong>Nhóm đẹp nhưng khác gu (2 mẫu đối chiếu)</strong>
+        <div class="xau-doi-hang">
+          <div class="xau-doi-the">
+            <strong>Xưởng Nhãn Dán Kẹo</strong>
+            <span>Hợp bán quà lưu niệm vui tươi.</span>
+          </div>
+          <div class="xau-doi-the">
+            <strong>Sân Khấu Đêm Xanh</strong>
+            <span>Hợp bán vé đêm nhạc nhịp mạnh.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="xau-dai">
+        <div class="xau-hang" data-loi="5" tabindex="0" role="button">
+          <span>Khoảng đệm thẻ</span>
+          <div class="xau-thanh"><span class="xau-vung full"></span></div>
+          <span>0–36 px</span>
+        </div>
+        <div class="xau-hang" data-loi="6" tabindex="0" role="button">
+          <span>Độ bo góc khung</span>
+          <div class="xau-thanh">
+            <span class="xau-vung hep"></span>
+            <span class="xau-cham a"></span>
+            <span class="xau-cham b"></span>
+          </div>
+          <span>6–10 px</span>
+        </div>
+      </div>
+
+      <div class="xau-ngon" data-loi="7" tabindex="0" role="button">
+        <div class="xau-o">
+          <h4>Ba tính từ</h4>
+          <p>1. Gọn · 2. Ấm · 3. Rõ</p>
+        </div>
+        <div class="xau-o">
+          <h4>Ba điều không làm</h4>
+          <p>1. Không bóng dày · 2. Không quá một màu nhấn · 3. Không thẻ lồng thẻ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="xau-thong-tin" id="ds-loi-tim" aria-live="polite"></div>
+  </section>
+
+  <!-- PART 3: AUTO-GRADER + OVERLAY -->
+  <section class="san" id="tu-cham">
+    <h2>
+      <span data-en>3. Grade your code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with its CSS inside style tags). The grader renders it inside a sandboxed iframe with scripts disabled, measures real computed styles and positions, and checks seven criteria.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn (gồm phần CSS trong thẻ style). Máy chấm dựng trang trong iframe bị khoá script, đo thật bằng getComputedStyle và getBoundingClientRect rồi kiểm bảy tiêu chí.</span>
+    </p>
+
+    <div class="hang-nut">
+      <button id="nut-cham" type="button" class="chinh">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="nut-dan-mau" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="nut-dan-xau" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <label for="o-ma" class="phu">
+      <span data-en>Your HTML + CSS code</span>
+      <span data-vi>Mã HTML + CSS của bạn</span>
+    </label>
+    <textarea id="o-ma" spellcheck="false" placeholder="<!doctype html> ..."></textarea>
+
+    <div id="tom-tat-cham" class="ket" hidden></div>
+    <div id="ket-qua-cham" class="ket-qua-ds" aria-live="polite"></div>
+
+    <div class="do-an-boc" aria-hidden="true">
+      <iframe id="khung-cham" sandbox="allow-same-origin" title="Measurement frame"></iframe>
+    </div>
+
+    <h3>
+      <span data-en>Visual overlay: your page on top of the model</span>
+      <span data-vi>Chồng hình: bản của bạn đặt trên bản mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span>
+          <span data-en>Your page opacity</span>
+          <span data-vi>Độ rõ bản của bạn</span>
+          <strong class="so" id="v-chong">50%</strong>
+        </span>
+        <input id="s-chong" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="chong-khung">
+      <iframe id="chong-mau" src="ttg-11-1-gom-so-mau/mau.html" title="Model page"></iframe>
+      <iframe id="chong-ban" sandbox="allow-same-origin" title="Your page overlay"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+
+  const fmt = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return window.UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* ---------- Part 1: Drag & tune ---------- */
+  const MAU = { gap: 20, pad: 16, rad: 10, op: 0.78, track: 10, dot: 12 };
+  const sGap = $('#s-gap'), sPad = $('#s-pad'), sRad = $('#s-rad'), sOp = $('#s-op'), sTrack = $('#s-track'), sDot = $('#s-dot');
+  const sanXem = $('#san-xem');
+
+  function veKeo() {
+    const v = {
+      gap: +sGap.value,
+      pad: +sPad.value,
+      rad: +sRad.value,
+      op: +sOp.value,
+      track: +sTrack.value,
+      dot: +sDot.value
+    };
+    sanXem.style.setProperty('--p-gap', v.gap + 'px');
+    sanXem.style.setProperty('--p-pad', v.pad + 'px');
+    sanXem.style.setProperty('--p-rad', v.rad + 'px');
+    sanXem.style.setProperty('--p-op', v.op.toFixed(2));
+    sanXem.style.setProperty('--p-track', v.track + 'px');
+    sanXem.style.setProperty('--p-dot', v.dot + 'px');
+
+    $('#v-gap').textContent = fmt(v.gap) + ' px';
+    $('#v-pad').textContent = fmt(v.pad) + ' px';
+    $('#v-rad').textContent = fmt(v.rad) + ' px';
+    $('#v-op').textContent = fmt(v.op, 2);
+    $('#v-track').textContent = fmt(v.track) + ' px';
+    $('#v-dot').textContent = fmt(v.dot) + ' px';
+
+    $('#ma-keo').textContent = [
+      `.swatch-grid { gap: ${v.gap}px; }`,
+      `.swatch { border-radius: ${v.rad}px; }`,
+      `.swatch-body { padding: ${v.pad}px; }`,
+      `.swatch-contrast .swatch-thumb { opacity: ${v.op.toFixed(2)}; }`,
+      `.range-track { height: ${v.track}px; }`,
+      `.range-dot { width: ${v.dot}px; height: ${v.dot}px; }`
+    ].join('\n');
+
+    const ten = [
+      ['gap', t('Card grid gap', 'Khoảng hở lưới thẻ'), ' px', 0],
+      ['pad', t('Card body padding', 'Đệm trong thẻ mẫu'), ' px', 0],
+      ['rad', t('Card corner radius', 'Bo góc thẻ mẫu'), ' px', 0],
+      ['op', t('Contrast thumb opacity', 'Độ rõ ảnh nhóm khác gu'), '', 2],
+      ['track', t('Range track height', 'Độ dày thanh thước đo'), ' px', 0],
+      ['dot', t('Contrast dot diameter', 'Đường kính chấm đối chiếu'), ' px', 0]
+    ];
+    const lech = [];
+    for (const [k, label, unit, d] of ten) {
+      const diff = +(v[k] - MAU[k]).toFixed(2);
+      if (diff !== 0) {
+        const sign = diff > 0 ? '+' : '';
+        lech.push(`<li><strong>${label}:</strong> ${fmt(v[k], d)}${unit} (${t('model', 'mẫu')} ${fmt(MAU[k], d)}${unit}, ${t('off by', 'lệch')} ${sign}${fmt(diff, d)}${unit})</li>`);
+      }
+    }
+    $('#ds-lech').innerHTML = lech.length
+      ? lech.join('')
+      : `<li class="khop">${t('Every measurement matches the model.', 'Mọi thông số đang khớp đúng với bản mẫu.')}</li>`;
+  }
+
+  [sGap, sPad, sRad, sOp, sTrack, sDot].forEach((el) => el.addEventListener('input', veKeo));
+  $('#nut-ve-mau').addEventListener('click', () => {
+    sGap.value = MAU.gap; sPad.value = MAU.pad; sRad.value = MAU.rad;
+    sOp.value = MAU.op; sTrack.value = MAU.track; sDot.value = MAU.dot;
+    veKeo();
+  });
+  $('#nut-chep').addEventListener('click', async () => {
+    const code = $('#ma-keo').textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      $('#bao-chep').textContent = t('Copied.', 'Đã chép.');
+    } catch {
+      $('#bao-chep').textContent = t('Select the CSS block to copy.', 'Hãy bôi đen khối CSS để chép.');
+    }
+    setTimeout(() => { $('#bao-chep').textContent = ''; }, 2000);
+  });
+
+  /* ---------- Part 2: Spot 7 mistakes ---------- */
+  const LOI = {
+    1: {
+      ten: ['Cramped grid gap (2 px)', 'Lưới thẻ dính sát nhau (gap 2 px)'],
+      vi: ['The liked swatches collide into one noisy strip, so your eye cannot compare each sample on its own.', 'Các thẻ mẫu bị ép sát gần như dính liền, mắt không tách từng mẫu ra để so chung được.'],
+      sua: ['Give .swatch-grid a generous gap around 16–24 px.', 'Đặt gap cho .swatch-grid trong khoảng 16–24 px.']
+    },
+    2: {
+      ten: ['Text glued to the card border', 'Chữ dán sát mép khung thẻ'],
+      vi: ['Only 4–5 px of padding makes the title and note feel trapped against the border.', 'Đệm trong chỉ 4–5 px khiến tên mẫu và ghi chú bị nghẹt ngay sát viền.'],
+      sua: ['Restore .swatch-body padding to 16 px so the text can breathe.', 'Trả padding của .swatch-body về 16 px để chữ có chỗ thở.']
+    },
+    3: {
+      ten: ['Heavy shadow and mismatched 26 px corners', 'Bóng đổ dày và góc bo 26 px lạc loài'],
+      vi: ['One card floats with a dark drop shadow and huge rounded corners while its neighbors stay sharp at 3 px, breaking group unity.', 'Một thẻ mang bóng đen nặng và góc bo 26 px trong khi các thẻ cạnh nó chỉ 3 px, phá vỡ sự đồng nhất của nhóm.'],
+      sua: ['Use one consistent 10 px border-radius and a thin 1 px border across all liked cards.', 'Dùng chung một độ bo 10 px và viền mảnh 1 px cho mọi thẻ cùng nhóm.']
+    },
+    4: {
+      ten: ['Contrast group shouts louder than your main picks', 'Nhóm khác gu lại nổi hơn cả nhóm hợp mắt'],
+      vi: ['A loud orange border and tinted box pull attention straight to the styles you decided not to adopt.', 'Khung viền cam đậm kéo mắt ngay vào hai mẫu vốn chỉ dùng để đối chiếu.'],
+      sua: ['Step the contrast group back with a dashed top divider, muted surface, and softer thumbnails.', 'Hạ bậc nhóm đối chiếu bằng đường kẻ đứt, nền dịu và giảm độ rõ ảnh xuống khoảng 0,78.']
+    },
+    5: {
+      ten: ['Measurement band fills 100% of the track', 'Dải số đo tô kín 100% thanh thước'],
+      vi: ['A band spanning 0–36 px covers everything and reveals no shared taste range at all.', 'Dải kéo từ đầu tới cuối thanh nghĩa là gom mọi kiểu vào chung, không còn ra vùng gu riêng.'],
+      sua: ['Measure only the liked group so the band marks a narrow cluster such as 16–24 px.', 'Chỉ lấy khoảng tụ của nhóm hợp mắt như 16–24 px rồi đặt đúng --start và --span.']
+    },
+    6: {
+      ten: ['Contrast dots dangle off-center and blend into the band', 'Chấm đối chiếu tụt khỏi tâm thanh và trùng màu dải'],
+      vi: ['Without transform: translate(-50%, -50%), each dot hangs 6 px below the axis, and solid fill confuses it with the liked range.', 'Thiếu transform: translate(-50%, -50%) làm chấm rớt xuống dưới trục thanh 6 px, lại tô đặc cùng màu nên lẫn với dải chính.'],
+      sua: ['Center each .range-dot with translate(-50%, -50%) and draw it as a hollow ring.', 'Căn giữa .range-dot bằng translate(-50%, -50%) và vẽ thành vòng rỗng có viền 2 px.']
+    },
+    7: {
+      ten: ['Low-contrast, identical manifesto columns', 'Hai cột tuyên ngôn mờ chữ và giống hệt nhau'],
+      vi: ['Light gray text on gray reaches only 2.39:1 contrast (below AA 4.5:1), and both lists look indistinguishable from afar.', 'Chữ xám nhạt trên nền xám chỉ đạt tương phản 2,39 lần (trượt AA 4,50 lần), và hai cột chọn với tránh trông giống hệt nhau.'],
+      sua: ['Give .rule-keep and .rule-avoid distinct tinted roles with dark AA-compliant text.', 'Tách .rule-keep và .rule-avoid bằng hai tông nền dịu riêng và chữ đạt chuẩn AA.']
+    }
+  };
+
+  const daTim = new Set();
+  function veTimLoi() {
+    $('#dem-loi').textContent = `${daTim.size}/7`;
+    const html = [...daTim].sort((a, b) => a - b).map((id) => {
+      const m = LOI[id];
+      const idx = window.UX.lang === 'vi' ? 1 : 0;
+      return `<div class="loi-muc"><strong>#${id} · ${m.ten[idx]}</strong><div>${m.vi[idx]}</div><div><em>${t('Fix:', 'Cách sửa:')}</em> ${m.sua[idx]}</div></div>`;
+    }).join('');
+    $('#ds-loi-tim').innerHTML = html || `<p class="phu">${t('No mistakes marked yet. Click anything that looks off above.', 'Chưa chọn lỗi nào. Bấm vào chi tiết bạn thấy sai ở khung trên.')}</p>`;
+  }
+
+  $$('[data-xau] [data-loi]').forEach((el) => {
+    const chon = (ev) => {
+      ev.stopPropagation();
+      const id = +el.dataset.loi;
+      daTim.add(id);
+      el.classList.remove('goi-y');
+      el.classList.add('da-tim');
+      veTimLoi();
+    };
+    el.addEventListener('click', chon);
+    el.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        chon(ev);
+      }
+    });
+  });
+
+  $('#nut-goi-y').addEventListener('click', () => {
+    $$('[data-xau] [data-loi].goi-y').forEach((e) => e.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!daTim.has(i)) {
+        const el = $(`[data-xau] [data-loi="${i}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        break;
+      }
+    }
+  });
+
+  $('#nut-lam-lai').addEventListener('click', () => {
+    daTim.clear();
+    $$('[data-xau] [data-loi]').forEach((e) => e.classList.remove('da-tim', 'goi-y'));
+    veTimLoi();
+  });
+
+  /* ---------- Part 3: Auto-grader + Overlay ---------- */
+  function parseRGB(str) {
+    const m = (str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);
+    if (!m) return [255, 255, 255, 1];
+    return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+  }
+  function lum([r, g, b]) {
+    const c = [r, g, b].map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrastRatio(fg, bg) {
+    const l1 = lum(fg), l2 = lum(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function effectiveBg(el, win) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+      const rgb = parseRGB(win.getComputedStyle(cur).backgroundColor);
+      if (rgb[3] > 0.1) return rgb;
+      cur = cur.parentElement;
+    }
+    return [255, 255, 255, 1];
+  }
+
+  let kqCuoi = null;
+  function veKetQua() {
+    if (!kqCuoi) return;
+    const dat = kqCuoi.filter((x) => x.ok).length;
+    const tt = $('#tom-tat-cham');
+    tt.hidden = false;
+    tt.className = 'ket ' + (dat === kqCuoi.length ? '' : 'hong');
+    tt.textContent = t(
+      `Passed ${dat} of ${kqCuoi.length} checks.`,
+      `Đạt ${dat}/${kqCuoi.length} tiêu chí.`
+    );
+    $('#ket-qua-cham').innerHTML = kqCuoi.map((x) => {
+      const idx = window.UX.lang === 'vi' ? 1 : 0;
+      return `<div class="ket ${x.ok ? '' : 'hong'}"><strong>${x.ok ? t('Pass', 'Đạt') : t('Needs fix', 'Chưa đạt')} · ${x.ten[idx]}</strong><div>${x.chiTiet[idx]}</div></div>`;
+    }).join('');
+  }
+
+  function chamTaiLieu(doc, win) {
+    const kq = [];
+    const cs = (el) => win.getComputedStyle(el);
+
+    /* 1. Step 1: grid & gap */
+    const grid = doc.querySelector('.group-keep .swatch-grid') || doc.querySelector('.swatch-grid');
+    if (grid) {
+      const gcs = cs(grid);
+      const gap = parseFloat(gcs.columnGap) || parseFloat(gcs.gap) || 0;
+      const cols = gcs.gridTemplateColumns.split(' ').filter((x) => parseFloat(x) > 0).length;
+      const ok = gcs.display === 'grid' && cols >= 2 && gap >= 12 && gap <= 32;
+      kq.push({
+        ok,
+        ten: ['Step 1: even swatch grid & gap', 'Bước 1: lưới thẻ đều và khoảng hở'],
+        chiTiet: [
+          `Measured display: ${gcs.display}, ${cols} columns, gap ${gap.toFixed(0)} px. Need grid with 2+ columns and gap 12–32 px (.swatch-grid).`,
+          `Đo được display: ${gcs.display}, ${cols} cột, gap ${fmt(gap)} px. Cần lưới từ 2 cột trở lên và gap 12–32 px (.swatch-grid).`
+        ]
+      });
+    } else {
+      kq.push({ ok: false, ten: ['Step 1: swatch grid', 'Bước 1: lưới thẻ mẫu'], chiTiet: ['Missing .swatch-grid.', 'Thiếu phần tử .swatch-grid.'] });
+    }
+
+    /* 2. Step 1: consistent card radius & body padding */
+    const cards = [...doc.querySelectorAll('.group-keep .swatch')];
+    const bodies = [...doc.querySelectorAll('.group-keep .swatch-body')];
+    if (cards.length >= 2 && bodies.length >= 2) {
+      const rads = cards.map((c) => parseFloat(cs(c).borderTopLeftRadius) || 0);
+      const minR = Math.min(...rads), maxR = Math.max(...rads);
+      const pads = bodies.map((b) => Math.min(parseFloat(cs(b).paddingTop) || 0, parseFloat(cs(b).paddingLeft) || 0));
+      const minP = Math.min(...pads), maxP = Math.max(...pads);
+      const ok = minR >= 6 && maxR <= 20 && (maxR - minR <= 1) && minP >= 12 && maxP <= 28;
+      kq.push({
+        ok,
+        ten: ['Step 1: uniform card corners & breathing room', 'Bước 1: bo góc thẻ đều và đệm chữ thoáng'],
+        chiTiet: [
+          `Measured card radius ${minR.toFixed(0)}–${maxR.toFixed(0)} px and body padding ${minP.toFixed(0)}–${maxP.toFixed(0)} px. Need uniform 6–20 px radius on .swatch and 12–28 px padding on .swatch-body.`,
+          `Đo được bo góc ${fmt(minR)}–${fmt(maxR)} px và đệm chữ ${fmt(minP)}–${fmt(maxP)} px. Cần bo góc đều 6–20 px ở .swatch và đệm 12–28 px ở .swatch-body.`
+        ]
+      });
+    } else {
+      kq.push({ ok: false, ten: ['Step 1: swatch cards', 'Bước 1: thẻ mẫu'], chiTiet: ['Need at least 2 .swatch cards in .group-keep.', 'Cần ít nhất 2 thẻ .swatch trong .group-keep.'] });
+    }
+
+    /* 3. Step 2: contrast group stepped back */
+    const gc = doc.querySelector('.group-contrast');
+    const sc = doc.querySelector('.swatch-contrast');
+    const thumb = doc.querySelector('.swatch-contrast .swatch-thumb');
+    const mainCard = doc.querySelector('.group-keep .swatch');
+    if (gc && sc && thumb && mainCard) {
+      const topDiv = parseFloat(cs(gc).borderTopWidth) || 0;
+      const op = parseFloat(cs(thumb).opacity);
+      const bStyle = cs(sc).borderTopStyle;
+      const diffBg = cs(sc).backgroundColor !== cs(mainCard).backgroundColor;
+      const ok = topDiv >= 1 && op >= 0.55 && op <= 0.88 && (bStyle === 'dashed' || diffBg);
+      kq.push({
+        ok,
+        ten: ['Step 2: contrast group stepped back', 'Bước 2: nhóm đối chiếu lùi xuống một bậc'],
+        chiTiet: [
+          `Measured top border ${topDiv.toFixed(0)} px, contrast border style ${bStyle}, thumb opacity ${op.toFixed(2)}. Need top divider >= 1 px, dashed border or muted background on .swatch-contrast, and thumb opacity 0.55–0.88.`,
+          `Đo được viền ngăn trên ${fmt(topDiv)} px, kiểu viền ${bStyle}, độ rõ ảnh ${fmt(op, 2)}. Cần đường ngăn trên từ 1 px, viền đứt hoặc nền dịu ở .swatch-contrast và opacity ảnh 0,55–0,88.`
+        ]
+      });
+    } else {
+      kq.push({ ok: false, ten: ['Step 2: contrast group', 'Bước 2: nhóm đối chiếu'], chiTiet: ['Missing .group-contrast or .swatch-contrast.', 'Thiếu .group-contrast hoặc .swatch-contrast.'] });
+    }
+
+    /* 4. Step 3: shared measurement bands */
+    const tracks = [...doc.querySelectorAll('.range-track')];
+    const bands = [...doc.querySelectorAll('.range-band')];
+    if (tracks.length >= 3 && bands.length >= 3) {
+      const heights = tracks.map((tr) => tr.getBoundingClientRect().height);
+      const rads = tracks.map((tr) => parseFloat(cs(tr).borderTopLeftRadius) || 0);
+      const pcts = bands.map((b, i) => {
+        const tw = tracks[i].getBoundingClientRect().width || 1;
+        return (b.getBoundingClientRect().width / tw) * 100;
+      });
+      const minH = Math.min(...heights), maxH = Math.max(...heights);
+      const minPct = Math.min(...pcts), maxPct = Math.max(...pcts);
+      const bgOk = bands.every((b, i) => cs(b).backgroundColor !== cs(tracks[i]).backgroundColor);
+      const ok = minH >= 6 && maxH <= 16 && Math.min(...rads) >= 4 && minPct >= 8 && maxPct <= 65 && bgOk;
+      kq.push({
+        ok,
+        ten: ['Step 3: visible shared measurement bands', 'Bước 3: dải số đo chung rõ vùng tụ'],
+        chiTiet: [
+          `Measured track height ${minH.toFixed(0)}–${maxH.toFixed(0)} px and band span ${minPct.toFixed(0)}–${maxPct.toFixed(0)}% of track. Need track height 6–16 px with rounded ends, distinct band color, and band span 8–65% (.range-track, .range-band).`,
+          `Đo được thanh cao ${fmt(minH)}–${fmt(maxH)} px và dải rộng ${fmt(minPct)}–${fmt(maxPct)}% thanh. Cần thanh cao 6–16 px bo tròn, màu dải khác nền thanh và dải rộng 8–65% (.range-track, .range-band).`
+        ]
+      });
+    } else {
+      kq.push({ ok: false, ten: ['Step 3: measurement bands', 'Bước 3: dải số đo'], chiTiet: ['Need at least 3 .range-track and .range-band elements.', 'Cần ít nhất 3 cặp .range-track và .range-band.'] });
+    }
+
+    /* 5. Step 4: centered hollow contrast dots */
+    const dots = [...doc.querySelectorAll('.range-dot')];
+    if (dots.length >= 4) {
+      let maxOffset = 0, minW = 999, maxW = 0, minBorder = 999, allRound = true;
+      for (const dot of dots) {
+        const tr = dot.closest('.range-track');
+        if (!tr) continue;
+        const dr = dot.getBoundingClientRect();
+        const trr = tr.getBoundingClientRect();
+        const off = Math.abs((dr.top + dr.height / 2) - (trr.top + trr.height / 2));
+        maxOffset = Math.max(maxOffset, off);
+        minW = Math.min(minW, dr.width);
+        maxW = Math.max(maxW, dr.width);
+        const dcs = cs(dot);
+        minBorder = Math.min(minBorder, parseFloat(dcs.borderTopWidth) || 0);
+        if ((parseFloat(dcs.borderTopLeftRadius) || 0) < dr.width * 0.45) allRound = false;
+      }
+      const ok = minW >= 8 && maxW <= 18 && allRound && minBorder >= 1.5 && maxOffset <= 2;
+      kq.push({
+        ok,
+        ten: ['Step 3: contrast dots centered on tracks', 'Bước 3: chấm đối chiếu tròn rỗng và đúng tâm thanh'],
+        chiTiet: [
+          `Measured dot size ${minW.toFixed(0)}–${maxW.toFixed(0)} px, border ${minBorder.toFixed(1)} px, vertical center offset ${maxOffset.toFixed(1)} px. Need 8–18 px circle, border >= 1.5 px, and center offset <= 2 px (.range-dot).`,
+          `Đo được đường kính chấm ${fmt(minW)}–${fmt(maxW)} px, viền ${fmt(minBorder, 1)} px, lệch tâm dọc ${fmt(maxOffset, 1)} px. Cần chấm tròn 8–18 px, viền từ 1,5 px và lệch tâm không quá 2 px (.range-dot).`
+        ]
+      });
+    } else {
+      kq.push({ ok: false, ten: ['Step 3: contrast dots', 'Bước 3: chấm đối chiếu'], chiTiet: ['Need .range-dot markers inside .range-track.', 'Thiếu các chấm .range-dot trong .range-track.'] });
+    }
+
+    /* 6. Step 5: 3 adjectives & 3 never-rules */
+    const keep = doc.querySelector('.rule-keep');
+    const avoid = doc.querySelector('.rule-avoid');
+    if (keep && avoid) {
+      const kItems = [...keep.querySelectorAll('li')].map((x) => x.textContent.trim()).filter((x) => x.length > 4 && !x.includes('___'));
+      const aItems = [...avoid.querySelectorAll('li')].map((x) => x.textContent.trim()).filter((x) => x.length > 4 && !x.includes('___'));
+      const kcs = cs(keep), acs = cs(avoid);
+      const distinct = kcs.backgroundColor !== acs.backgroundColor || kcs.borderTopColor !== acs.borderTopColor;
+      const padOk = Math.min(parseFloat(kcs.paddingTop) || 0, parseFloat(acs.paddingTop) || 0) >= 16;
+      const sideBySide = Math.abs(keep.getBoundingClientRect().top - avoid.getBoundingClientRect().top) < 10;
+      const ok = kItems.length >= 3 && aItems.length >= 3 && distinct && padOk && sideBySide;
+      kq.push({
+        ok,
+        ten: ['Step 4: three adjectives and three never-rules', 'Bước 4: ba tính từ và ba điều không rõ hai vai trò'],
+        chiTiet: [
+          `Found ${kItems.length} adjectives and ${aItems.length} never-rules, distinct styling: ${distinct ? 'yes' : 'no'}, side by side: ${sideBySide ? 'yes' : 'no'}. Need 3+ filled items in each box, padding >= 16 px, and distinct colors for .rule-keep and .rule-avoid.`,
+          `Tìm thấy ${kItems.length} tính từ và ${aItems.length} điều không, tách màu hai cột: ${distinct ? 'có' : 'chưa'}, đặt cạnh nhau: ${sideBySide ? 'có' : 'chưa'}. Cần đủ 3 mục mỗi cột (không để ___), đệm từ 16 px và tách màu .rule-keep với .rule-avoid.`
+        ]
+      });
+    } else {
+      kq.push({ ok: false, ten: ['Step 4: manifesto boxes', 'Bước 4: hai cột tuyên ngôn'], chiTiet: ['Missing .rule-keep or .rule-avoid inside .manifesto-grid.', 'Thiếu .rule-keep hoặc .rule-avoid trong .manifesto-grid.'] });
+    }
+
+    /* 7. Contrast AA & no horizontal overflow */
+    const samples = [
+      doc.querySelector('.swatch-name'),
+      doc.querySelector('.swatch-note'),
+      doc.querySelector('.rule-keep li') || doc.querySelector('.rule-keep'),
+      doc.querySelector('.rule-avoid li') || doc.querySelector('.rule-avoid')
+    ].filter(Boolean);
+    let minRatio = 21;
+    for (const el of samples) {
+      const fg = parseRGB(cs(el).color);
+      const bg = effectiveBg(el, win);
+      minRatio = Math.min(minRatio, contrastRatio(fg, bg));
+    }
+    const overflow = doc.documentElement.scrollWidth > doc.documentElement.clientWidth + 2;
+    const ok7 = samples.length >= 3 && minRatio >= 4.5 && !overflow;
+    kq.push({
+      ok: ok7,
+      ten: ['AA text contrast and zero horizontal overflow', 'Tương phản chữ đạt AA và không tràn ngang'],
+      chiTiet: [
+        `Lowest measured text contrast is ${minRatio.toFixed(2)}:1 (need >= 4.50:1); horizontal overflow: ${overflow ? 'yes' : 'no'}.`,
+        `Độ tương phản chữ thấp nhất đo được là ${fmt(minRatio, 2)} lần (cần từ 4,50 lần); tràn ngang: ${overflow ? 'có' : 'không'}.`
+      ]
+    });
+
+    kqCuoi = kq;
+    veKetQua();
+  }
+
+  function chayCham() {
+    const raw = $('#o-ma').value.trim();
+    if (!raw) return;
+    const html = /<html|<body/i.test(raw) ? raw : `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${raw}</style></head><body></body></html>`;
+    const fr = $('#khung-cham');
+    fr.onload = () => {
+      try {
+        chamTaiLieu(fr.contentDocument, fr.contentWindow);
+      } catch (e) {
+        $('#tom-tat-cham').hidden = false;
+        $('#tom-tat-cham').className = 'ket hong';
+        $('#tom-tat-cham').textContent = t('Could not inspect iframe.', 'Không đọc được khung chấm.');
+      }
+    };
+    fr.srcdoc = html;
+    $('#chong-ban').srcdoc = html;
+  }
+
+  async function napTep(duong, duPhong) {
+    try {
+      const r = await fetch(duong);
+      if (r.ok) {
+        $('#o-ma').value = await r.text();
+        chayCham();
+        return;
+      }
+    } catch {}
+    $('#o-ma').value = duPhong;
+    chayCham();
+  }
+
+  const FALLBACK_OK = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>:root{--bg:#f7f5f0;--surface:#fff;--surface-muted:#efece4;--ink:#1c211e;--ink-soft:#5a625c;--line:#dfdbd1;--accent:#8c3b20;--accent-soft:#f6e8e2;--avoid:#7c2d2d;--avoid-soft:#f8ebeb;--track:#e5e1d8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 sans-serif}.page{max-width:1040px;margin:0 auto;padding:32px 20px}.swatch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.swatch{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}.swatch-body{padding:16px}.group-contrast{margin-top:32px;padding-top:24px;border-top:1px dashed var(--line)}.swatch-grid-contrast{grid-template-columns:repeat(2,1fr)}.swatch-contrast{flex-direction:row;background:var(--surface-muted);border-style:dashed}.swatch-contrast .swatch-thumb{flex:0 0 180px;opacity:.78}.range-list{display:grid;gap:16px}.range-row{display:grid;grid-template-columns:180px 1fr 80px;align-items:center;gap:16px}.range-track{position:relative;height:10px;background:var(--track);border-radius:999px}.range-band{position:absolute;top:0;bottom:0;left:44%;width:22%;background:var(--accent);border-radius:999px}.range-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--ink-soft);transform:translate(-50%,-50%)}.dot-a{left:22%}.dot-b{left:89%}.manifesto-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}.rule-box{padding:22px;border-radius:12px;border:1px solid transparent}.rule-keep{background:var(--accent-soft);border-color:var(--accent)}.rule-avoid{background:var(--avoid-soft);border-color:var(--avoid)}</style></head><body><main class="page"><section class="group-keep"><div class="swatch-grid"><article class="swatch"><div class="swatch-body"><h3 class="swatch-name">Sổ Đọc Hiên Nhà</h3><p class="swatch-note">Nền ngả giấy nhẹ.</p></div></article><article class="swatch"><div class="swatch-body"><h3 class="swatch-name">Lịch Xưởng Gốm</h3><p class="swatch-note">Một màu nhấn duy nhất.</p></div></article></div></section><section class="group-contrast"><div class="swatch-grid swatch-grid-contrast"><article class="swatch swatch-contrast"><div class="swatch-thumb"></div><div class="swatch-body"><h3 class="swatch-name">Xưởng Nhãn Dán Kẹo</h3></div></article></div></section><section class="ranges"><div class="range-list"><div class="range-row"><span class="range-label">Đệm</span><div class="range-track"><span class="range-band"></span><span class="range-dot dot-a"></span><span class="range-dot dot-b"></span></div></div><div class="range-row"><span class="range-label">Bo góc</span><div class="range-track"><span class="range-band"></span><span class="range-dot dot-a"></span><span class="range-dot dot-b"></span></div></div><div class="range-row"><span class="range-label">Tỉ lệ</span><div class="range-track"><span class="range-band"></span><span class="range-dot dot-a"></span><span class="range-dot dot-b"></span></div></div></div></section><section class="manifesto"><div class="manifesto-grid"><div class="rule-box rule-keep"><ol><li>Gọn: một việc chính</li><li>Ấm: nền ngả giấy</li><li>Rõ: chữ chính đậm</li></ol></div><div class="rule-box rule-avoid"><ol><li>Không bóng dày</li><li>Không quá một màu nhấn</li><li>Không thẻ lồng thẻ</li></ol></div></div></section></main></body></html>`;
+
+  const FALLBACK_BAD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>body{margin:0;background:#f7f5f0;color:#1c211e;font:16px/1.6 sans-serif}.swatch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}.swatch{background:#fff;border:1px solid #dfdbd1;border-radius:3px}.swatch.heavy{border-radius:26px}.swatch-body{padding:4px}.group-contrast{border:2px solid #d9480f;background:#fff0e6}.swatch-contrast{background:#fff;border:2px solid #d9480f}.swatch-contrast .swatch-thumb{opacity:1}.range-track{position:relative;height:10px;background:#e5e1d8;border-radius:999px}.range-band{position:absolute;top:0;bottom:0;left:0;width:100%;background:#8c3b20}.range-dot{position:absolute;top:50%;left:22%;width:12px;height:12px;border-radius:50%;background:#8c3b20;border:0}.manifesto-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.rule-box{padding:22px;background:#f2f2ef;border:1px solid #e3e2dd;color:#9b9f9c}</style></head><body><section class="group-keep"><div class="swatch-grid"><article class="swatch"><div class="swatch-body"><h3 class="swatch-name">Sổ Đọc Hiên Nhà</h3><p class="swatch-note">Ghi chú.</p></div></article><article class="swatch heavy"><div class="swatch-body"><h3 class="swatch-name">Lịch Xưởng Gốm</h3></div></article></div></section><section class="group-contrast"><div class="swatch-grid"><article class="swatch swatch-contrast"><div class="swatch-thumb"></div></article></div></section><section class="ranges"><div class="range-track"><span class="range-band"></span><span class="range-dot"></span><span class="range-dot"></span></div><div class="range-track"><span class="range-band"></span><span class="range-dot"></span><span class="range-dot"></span></div><div class="range-track"><span class="range-band"></span><span class="range-dot"></span></div></section><section class="manifesto"><div class="manifesto-grid"><div class="rule-box rule-keep"><ol><li>Gọn: một việc</li><li>Ấm: nền giấy</li><li>Rõ: chữ đậm</li></ol></div><div class="rule-box rule-avoid"><ol><li>Không bóng dày</li><li>Không hai màu</li><li>Không lồng thẻ</li></ol></div></div></section></body></html>`;
+
+  $('#nut-cham').addEventListener('click', chayCham);
+  $('#nut-dan-mau').addEventListener('click', () => napTep('ttg-11-1-gom-so-mau/loi-giai.html', FALLBACK_OK));
+  $('#nut-dan-xau').addEventListener('click', () => napTep('ttg-11-1-gom-so-mau/xau.html', FALLBACK_BAD));
+
+  $('#s-chong').addEventListener('input', (ev) => {
+    const p = +ev.target.value;
+    $('#v-chong').textContent = p + '%';
+    $('#chong-ban').style.opacity = (p / 100).toFixed(2);
+  });
+
+  khiDoiTieng(() => {
+    veKeo();
+    veTimLoi();
+    veKetQua();
+  });
+
+  veKeo();
+  veTimLoi();
+})();
+</script>
+</body>
+</html>

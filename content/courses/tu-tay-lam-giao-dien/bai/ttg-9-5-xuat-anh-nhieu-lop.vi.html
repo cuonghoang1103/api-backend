@@ -1,0 +1,378 @@
+<span class="eyebrow">Chương 9 · Bài 9.5</span>
+<h2>Xuất ảnh, dựng cảnh nhiều lớp</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay ghép ba lớp ảnh WebP trong suốt từ Blender thành một khung giới thiệu ngôi nhà gỗ nhẹ và sắc nét. Khung tự đổi sang bản ban đêm không tải thừa tệp, và tách nhẹ theo chiều sâu khi rê chuột, trước khi bạn thử dựng 3D thật ở Bài 9.6.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/mau.html" target="_blank" rel="noopener">bản mẫu hoàn chỉnh</a>, rê chuột lên ngôi nhà và ghi nhanh câu đoán ra giấy để cuối bài so với số đo thật.</p>
+<ol>
+  <li>Khung ngôi nhà rộng tối đa chừng bao nhiêu điểm ảnh và giữ tỉ lệ ngang dọc mấy chia mấy?</li>
+  <li>Ở góc mái bên trái gặp tán cây xanh, lớp nhà hay lớp cây đang nằm phía trên?</li>
+  <li>Ba lớp WebP bản sáng cộng lại nặng mấy kilobyte, và khi rê chuột mỗi lớp nhích mấy điểm ảnh?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp và lấy tệp bắt đầu</h3>
+<p>Từ căn nhà ở Bài 9.4, ta bật nền trong suốt trong Blender (Film Transparent) và xuất từng nhóm vật thể từ cùng một máy ảnh để khi ghép bằng CSS mọi lớp khớp nhau từng điểm ảnh.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Khung sân khấu</span><span class="lz-t">Ô bo tròn giữ tỉ lệ</span><span class="lz-d">Giữ sẵn khoảng trống và cắt gọn phần hình tràn mép.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp nền cỏ</span><span class="lz-t">Đĩa cỏ và bóng nắng</span><span class="lz-d">Hứng sẵn bóng đổ, kèm vùng tối dưới chân tường nơi ánh sáng không lọt tới.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp cây cối</span><span class="lz-t">Hai cây và bụi cỏ</span><span class="lz-d">Xuất nền trong suốt để di chuyển độc lập với mặt đất và ngôi nhà.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp ngôi nhà</span><span class="lz-t">Tường, mái và cửa sổ</span><span class="lz-d">Đứng riêng trên nền trong suốt, có thêm bản ban đêm bật đèn.</span></div>
+</div>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu vào một thư mục riêng, rồi tải <a href="/tai-lieu/ttg/nha/nha.zip">gói ảnh căn nhà</a>, giải nén sao cho thư mục <code>nha</code> nằm cạnh thư mục đó. Trong đó đã có sẵn phần chữ, nút bấm, biến màu sáng tối và ba lớp ảnh; bạn gõ phần của mình ngay dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Khoá khung tỉ lệ và cỡ ảnh cho màn hình nét</h3>
+<p>Mở tệp bắt đầu lên, ba ảnh lớn đang xếp thành cột dài đẩy trôi trang. Xong bước này, khung sẽ gọn lại đúng tỉ lệ ảnh Blender và luôn sắc nét, giống như in ảnh nét cao ra tấm bưu thiếp nhỏ bằng nửa kích thước gốc để mỗi điểm trên màn hình mật độ cao có đủ hai điểm ảnh thật.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-1.webp" width="1120" height="620" loading="lazy" alt="Khung bo tròn chỉ hiện đĩa cỏ đầu tiên với mảng đen hình chữ nhật ở giữa"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Ảnh gốc rộng 1200 và cao 900 điểm ảnh: trên <code>.scene</code>, bạn đặt <code>max-width</code> để mật độ trên hai lần và <code>aspect-ratio</code> khớp tỉ lệ gốc. Bạn thêm <code>overflow</code> giấu phần tràn mép, rồi đặt <code>object-fit</code> trên <code>.layer img</code> để ảnh nằm trọn không bị xén.</p>
+<pre><code class="language-css">.scene {
+  max-width: ___;
+  width: 100%;
+  aspect-ratio: ___;
+  border-radius: 20px;
+  overflow: ___;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cột ảnh dài biến mất, chỉ còn một ô bo tròn hiện đúng đĩa cỏ đầu tiên cùng mảng tối hình chữ nhật nằm giữa sân.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Với ảnh gốc ngang 1200 điểm ảnh, khung rộng tối đa cỡ nào thì mật độ vẫn trên hai lần? Còn 1200 chia 900 rút gọn thành phân số nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hãy nghĩ màn hình mật độ cao cần bao nhiêu điểm ảnh gốc cho mỗi điểm hiển thị để chọn bề rộng hợp lý, rút gọn tỉ lệ khung cho khớp ảnh, giấu phần tràn mép và giữ trọn vật thể trong khung.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn giá trị là <code>max-width: 580px</code>, <code>aspect-ratio: 4 / 3</code>, <code>overflow: hidden</code> và <code>object-fit: contain</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code class="language-css">.scene {
+  max-width: 580px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}</code></pre>
+<p>Khung tối đa 580 giúp ảnh 1200 giữ mật độ hơn hai lần, còn <code>aspect-ratio</code> khoá đúng chỗ ngay từ lúc trang vừa mở.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>aspect-ratio</code> sang <code>1 / 1</code> và <code>object-fit</code> sang <code>cover</code>. Hai bên đĩa cỏ lập tức bị xén cụt vào khung vuông. Xem xong bạn trả lại như cũ.</p>
+
+<h3>Bước 2: Ghép ba lớp trong suốt khớp từng điểm ảnh</h3>
+<p>Lúc này lớp cây và nhà đang bị cắt phía dưới. Xong bước này, cả ba lớp sẽ chồng khít như các tờ phim bóng kính hoạt hình (cel layering) ghim chung bốn góc lên một bảng kê (xem lại định vị ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking" target="_blank" rel="noopener">bài 12.1 khoá Nền tảng web</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-2.webp" width="1120" height="620" loading="lazy" alt="Ba lớp nền cỏ, cây và ngôi nhà đã ghép khớp thành một cảnh ban ngày hoàn chỉnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn đặt <code>position</code> cho <code>.scene</code> làm mốc toạ độ, rồi đặt <code>position</code> cùng <code>inset</code> (thuộc tính gộp bốn cạnh) cho <code>.layer</code> để phủ kín khung cha. Sau đó nhìn góc mái trái ở bản mẫu để điền hai số <code>z-index</code> còn lại.</p>
+<pre><code class="language-css">.scene {
+  position: ___;
+}
+
+.layer {
+  position: ___;
+  inset: ___;
+  pointer-events: none;
+}
+
+.layer-ground {
+  z-index: 1;
+}
+
+.layer-trees {
+  z-index: ___;
+}
+
+.layer-house {
+  z-index: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ngôi nhà và ba tán cây hiện trọn trong khung, che kín mảng tối dưới chân tường, và góc mái trái khớp tự nhiên như bản mẫu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ góc nhìn xéo ở bản mẫu, góc mái bên trái hay tán cây bên trái nằm gần máy ảnh hơn? Vật gần mắt hơn cần số thứ tự lớn hơn hay nhỏ hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khung cha cần giữ làm gốc toạ độ để các lớp con nằm đè lên nhau phủ kín cả bốn phía, còn thứ tự chồng của cây và nhà dựa vào vật nào đứng gần góc máy hơn trong bản mẫu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>position: relative</code>, <code>position: absolute</code>, <code>inset: 0</code>, rồi <code>z-index: 2</code> cho <code>.layer-trees</code> và <code>z-index: 3</code> cho <code>.layer-house</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code class="language-css">.scene {
+  position: relative;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layer-ground {
+  z-index: 1;
+}
+
+.layer-trees {
+  z-index: 2;
+}
+
+.layer-house {
+  z-index: 3;
+}</code></pre>
+<p>Góc mái trái đứng gần máy ảnh hơn tán cây nên lớp nhà mang <code>z-index: 3</code> để che đúng phần bị khuất.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>z-index</code> của <code>.layer-ground</code> lên <code>4</code> rồi tải lại trang. Đĩa cỏ đặc lập tức nhảy lên che nửa dưới ngôi nhà và hai gốc cây, chỉ còn mái ngói và ngọn cây nhô lên phía sau. Xem xong bạn trả lại <code>1</code>.</p>
+
+<h3>Bước 3: Đổi bản sáng và bản tối không tải thừa với thẻ picture</h3>
+<p>Khi bật chế độ tối lúc này, nền trang tối xuống nhưng ngôi nhà vẫn sáng trưng. Xong bước này, ba lớp chính sẽ tự đổi sang cảnh đêm có đèn cửa sổ như lấy đúng áo theo mùa trong tủ mà không tải thừa bộ còn lại, kèm một thẻ tĩnh bên dưới dùng duy nhất ảnh gộp <code>canh-toi.webp</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-3.webp" width="1120" height="640" loading="lazy" alt="Khung nhà ban ngày phía trên và thẻ xem trước ánh sáng buổi tối màu trầm nằm phía dưới"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trong <code>&lt;div class="scene-wrap"&gt;</code>, bạn thêm thẻ <code>&lt;source&gt;</code> đầu mỗi thẻ <code>&lt;picture&gt;</code> với <code>srcset</code> trỏ tới ảnh bản tối và <code>media</code> kiểm tra chế độ tối, rồi dán thêm khối <code>&lt;figure class="night-peek"&gt;</code> bên dưới <code>.scene</code>.</p>
+<pre><code class="language-html">&lt;div class="scene" tabindex="0" aria-label="Mô hình nhà gỗ ba lớp trên nền cỏ"&gt;
+  &lt;picture class="layer layer-ground"&gt;
+    &lt;source srcset="___" media="___"&gt;
+    &lt;img src="../nha/lop-nen-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-trees"&gt;
+    &lt;source srcset="___" media="___"&gt;
+    &lt;img src="../nha/lop-cay-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-house"&gt;
+    &lt;source srcset="___" media="___"&gt;
+    &lt;img src="../nha/lop-nha-sang.webp" width="1200" height="900" alt="Căn nhà gỗ mái ngói đỏ có cửa xanh và hai ô cửa sổ vàng" decoding="async"&gt;
+  &lt;/picture&gt;
+&lt;/div&gt;
+
+&lt;figure class="night-peek"&gt;
+  &lt;img src="../nha/canh-toi.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Ngôi nhà gỗ vào buổi tối với ánh đèn vàng ấm qua hai ô cửa sổ"&gt;
+  &lt;figcaption&gt;
+    &lt;strong&gt;Ánh sáng buổi tối&lt;/strong&gt;
+    &lt;span&gt;Đèn vàng trong nhà hắt ấm xuống bậu cửa và khoảng sân cỏ trước hiên.&lt;/span&gt;
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> thẻ ánh sáng buổi tối hiện ra gọn gàng dưới khung chính, và khi bật giả lập chế độ tối trong DevTools thì cả ba lớp chính đổi sang cảnh đêm sáng đèn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ba tệp bản sáng đều kết thúc cùng một hậu tố; tên ba tệp bản tối đổi hậu tố đó thành gì? Và điều kiện media nào trong tệp bắt đầu kiểm tra chế độ tối?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ nguyên thư mục và tên lớp của thẻ ảnh bên dưới, chỉ đổi phần chỉ thời điểm sáng sang tối. Thuộc tính <code>media</code> dùng đúng cặp ngoặc tròn kiểm tra lược đồ màu tối.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba đường dẫn là <code>srcset="../nha/lop-nen-toi.webp"</code>, <code>srcset="../nha/lop-cay-toi.webp"</code>, <code>srcset="../nha/lop-nha-toi.webp"</code>; cả ba dùng <code>media="(prefers-color-scheme: dark)"</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code class="language-html">&lt;div class="scene" tabindex="0" aria-label="Mô hình nhà gỗ ba lớp trên nền cỏ"&gt;
+  &lt;picture class="layer layer-ground"&gt;
+    &lt;source srcset="../nha/lop-nen-toi.webp" media="(prefers-color-scheme: dark)"&gt;
+    &lt;img src="../nha/lop-nen-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-trees"&gt;
+    &lt;source srcset="../nha/lop-cay-toi.webp" media="(prefers-color-scheme: dark)"&gt;
+    &lt;img src="../nha/lop-cay-sang.webp" width="1200" height="900" alt="" decoding="async"&gt;
+  &lt;/picture&gt;
+  &lt;picture class="layer layer-house"&gt;
+    &lt;source srcset="../nha/lop-nha-toi.webp" media="(prefers-color-scheme: dark)"&gt;
+    &lt;img src="../nha/lop-nha-sang.webp" width="1200" height="900" alt="Căn nhà gỗ mái ngói đỏ có cửa xanh và hai ô cửa sổ vàng" decoding="async"&gt;
+  &lt;/picture&gt;
+&lt;/div&gt;
+
+&lt;figure class="night-peek"&gt;
+  &lt;img src="../nha/canh-toi.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Ngôi nhà gỗ vào buổi tối với ánh đèn vàng ấm qua hai ô cửa sổ"&gt;
+  &lt;figcaption&gt;
+    &lt;strong&gt;Ánh sáng buổi tối&lt;/strong&gt;
+    &lt;span&gt;Đèn vàng trong nhà hắt ấm xuống bậu cửa và khoảng sân cỏ trước hiên.&lt;/span&gt;
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+<p>Trình duyệt xét <code>media</code> trước khi tải mạng nên không bao giờ tải thừa bộ ảnh còn lại.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi ảnh trong <code>.night-peek</code> thành <code>../nha/canh-sang.webp</code> rồi thêm <code>filter: brightness(0.42)</code> trong DevTools. Tường biến thành xám đục và cửa sổ tắt ngóm. Xem xong bạn trả lại ảnh ban đêm.</p>
+
+<h3>Bước 4: Dịch nhẹ từng lớp và tôn trọng người không muốn chuyển động</h3>
+<p>Xong bước này, ba lớp sẽ tách nhẹ khi rê chuột giống lúc bạn khẽ nghiêng đầu trước tủ mô hình kiến trúc (nguyên lý thị sai ở Bài 9.2), và đứng yên khi bật giảm chuyển động. Vì lớp <code>lop-nen</code> có mảng tối đặc dưới chân nhà và gốc cây (chỗ ánh sáng không lọt tới), ta chỉ được dịch mỗi lớp vài điểm ảnh để không làm lộ mảng đen ấy.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/buoc-4.webp" width="1120" height="640" loading="lazy" alt="Khung cảnh khi rê chuột vào có viền màu đất nung và ba lớp ảnh tách nhẹ tạo chiều sâu"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Phần <code>transition</code> đã có sẵn (ôn lại ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation" target="_blank" rel="noopener">bài 12.2 khoá Nền tảng web</a>). Bạn điền toạ độ cho <code>transform: translate(...)</code> trên ba lớp khi <code>:hover</code> và <code>:focus-visible</code>, rồi điền điều kiện <code>@media</code> giảm chuyển động cùng giá trị tắt <code>transform</code>.</p>
+<pre><code class="language-css">.scene {
+  transition: border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.scene:hover,
+.scene:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--hover-shadow);
+  outline: none;
+}
+
+.scene:focus-visible {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent);
+}
+
+.layer {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene:hover .layer-ground,
+.scene:focus-visible .layer-ground {
+  transform: translate(___);
+}
+
+.scene:hover .layer-trees,
+.scene:focus-visible .layer-trees {
+  transform: translate(___);
+}
+
+.scene:hover .layer-house,
+.scene:focus-visible .layer-house {
+  transform: translate(___);
+}
+
+@media (___) {
+  .scene,
+  .layer {
+    transition: none;
+  }
+
+  .scene:hover .layer,
+  .scene:focus-visible .layer {
+    transform: ___;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> rê chuột hoặc nhấn Tab vào khung thì viền đổi màu đất nung và ba lớp tách nhẹ không hở viền đen; bật giảm chuyển động trong DevTools thì cả ba lớp đứng im.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu lớp nhà trượt quá xa lớp nền thì thứ gì sẽ lộ ra dưới chân tường? Và khi tắt hiệu ứng động, giá trị nào xoá sạch phép biến đổi trên các lớp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Giữ mức dịch ở vài điểm ảnh nhỏ: nền lùi nhẹ sang trái xuống dưới, nhà nhích lên trên sang phải, cây nhích nhỉnh hơn nhà một chút. Khối <code>@media</code> cuối kiểm tra tuỳ chọn giảm chuyển động của máy và bỏ biến đổi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>translate(-2px, 1px)</code> cho nền, <code>translate(4px, -3px)</code> cho cây, <code>translate(2px, -2px)</code> cho nhà, cùng <code>@media (prefers-reduced-motion: reduce)</code> và <code>transform: none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code class="language-css">.scene {
+  transition: border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.scene:hover,
+.scene:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--hover-shadow);
+  outline: none;
+}
+
+.scene:focus-visible {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent);
+}
+
+.layer {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene:hover .layer-ground,
+.scene:focus-visible .layer-ground {
+  transform: translate(-2px, 1px);
+}
+
+.scene:hover .layer-trees,
+.scene:focus-visible .layer-trees {
+  transform: translate(4px, -3px);
+}
+
+.scene:hover .layer-house,
+.scene:focus-visible .layer-house {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .layer {
+    transition: none;
+  }
+
+  .scene:hover .layer,
+  .scene:focus-visible .layer {
+    transform: none;
+  }
+}</code></pre>
+<p>Độ lệch giữa nhà và nền chỉ quanh năm điểm ảnh nên vùng tối dưới chân tường vẫn kín, đồng thời khối giảm chuyển động giữ đúng chuẩn thoải mái từ Bài 4.7.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tăng dịch chuyển của <code>.layer-house</code> lên <code>translate(26px, -24px)</code> rồi rê chuột. Tường nhà trượt hẳn khỏi đế và lộ rõ mảng đen hình chữ nhật trên lớp <code>lop-nen</code>. Xem xong bạn trả lại số nhỏ ban đầu.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dịch lớp quá rộng trên ảnh đã nướng sẵn bóng tiếp xúc.</strong> Bạn thấy ngay dải đen hở ra dưới chân tường khi rê chuột vì lớp nền được xuất lúc nhà đang che ánh sáng. Cách sửa là giữ độ lệch giữa nhà và nền dưới mười điểm ảnh.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: giấu bộ ảnh sáng tối bằng CSS <code>display: none</code>.</strong> Nhìn ngoài tưởng ổn, nhưng tab Network cho thấy trình duyệt vẫn tải đủ sáu tệp (84,7 KB). Cách sửa là dùng thẻ <code>&lt;picture&gt;</code> kèm truy vấn chế độ tối.</p></div>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng bài 9.5</span><span class="lc-sub">Kéo thử thông số, săn 7 lỗi và tự chấm mã</span></span>
+  <span class="lc-cta">Mở mô phỏng</span>
+</a>
+<p>Giờ bạn mở lại ba câu đoán đầu bài nhé. Khung cảnh rộng tối đa 580 điểm ảnh với tỉ lệ 4 chia 3. Lớp nhà nằm trên lớp cây (<code>z-index: 3</code> so với <code>2</code>) để góc mái che đúng phần tán cây đứng sau. Ba lớp bản sáng cộng lại nặng 46,5 KB (gấp 1,76 lần ảnh phẳng 26,4 KB), và khi rê chuột mỗi lớp chỉ dịch từ 2 tới 4 điểm ảnh.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Khung <code>.scene</code></td><td><code>max-width: 580px</code>, <code>4 / 3</code></td><td>Đạt mật độ 2,07 lần trên màn hình nét và không xén cạnh ảnh</td></tr>
+    <tr><td>Thứ tự lớp</td><td>nền 1, cây 2, nhà 3</td><td>Góc mái trái nằm trước tán cây đúng theo góc máy Blender</td></tr>
+    <tr><td>Dung lượng WebP</td><td>46,5 KB sáng · 38,2 KB tối</td><td>Nhẹ hơn bốn lần so với tệp 3D gốc 190,9 KB</td></tr>
+    <tr><td>Thẻ <code>&lt;picture&gt;</code></td><td>Tiết kiệm 38,2 đến 46,5 KB</td><td>Chỉ tải đúng bộ ảnh của chế độ sáng hoặc tối đang dùng</td></tr>
+    <tr><td>Dịch khi rê chuột</td><td>2 đến 4 điểm ảnh mỗi lớp</td><td>Có chiều sâu mà không hở mảng tối dưới chân tường</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Cỡ ảnh mỗi lớp WebP: 1200 nhân 900 điểm ảnh, có kênh trong suốt.
+Mật độ điểm ảnh khi khung rộng tối đa 580 px: 2,07 lần (đạt chuẩn 2 lần cho màn hình nét cao).
+Ba lớp bản sáng: nền 16,7 KB, cây 10,3 KB, nhà 19,4 KB, tổng 46,5 KB.
+Ba lớp bản tối: nền 13,5 KB, cây 9,1 KB, nhà 15,6 KB, tổng 38,2 KB.
+Ảnh gộp một lớp: bản sáng 26,4 KB, bản tối 21,0 KB (tách ba lớp tốn gấp 1,76 lần bản sáng).
+Nếu tải cả hai bộ sáng tối cùng lúc: 84,7 KB; dùng thẻ picture thì bản sáng tiết kiệm 38,2 KB và bản tối tiết kiệm 46,5 KB.
+So với mô hình 3D gốc (nha.glb): 190,9 KB, nặng gấp 4,10 lần cả ba lớp bản sáng cộng lại.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc bấm trong trang mô phỏng) và tìm đủ bảy lỗi thật trong năm phút trước khi xem đáp án.</p>
+<details><summary>Đáp án 7 lỗi</summary>
+<ol>
+  <li>Khung <code>.scene</code> bị ép tỉ lệ 16 chia 9 kèm <code>object-fit: cover</code> làm cắt mất đỉnh ống khói và mép đĩa cỏ.</li>
+  <li>Lớp cây đặt <code>z-index: 4</code> cao hơn lớp nhà nên tán cây trái đè lên góc mái ngói.</li>
+  <li>Lớp nhà bị dịch sẵn 26 và âm 24 điểm ảnh làm lộ mảng đen đặc trên lớp nền dưới chân tường.</li>
+  <li>Ô bản tối hạ sáng ảnh ban ngày bằng <code>filter: brightness(0.42)</code> nên tường xám đục và cửa sổ không phát sáng.</li>
+  <li>Chữ mô tả quá nhạt trên nền kem nên tương phản kém.</li>
+  <li>Nút chính có đệm quá chật, chiều cao dưới 32 điểm ảnh và góc vuông lệch nhịp.</li>
+  <li>Dòng bảo hành bị đóng hộp viền dày kèm bóng đen nặng, lấn át nút bấm chính.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Bạn mở mục Tự chấm trong <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng bài 9.5</a>, dán tệp của mình vào để máy đo đủ bảy tiêu chí và kéo thanh độ rõ để chồng hình lên mẫu. Sửa đạt hết rồi bạn mới mở <a href="/tai-lieu/ttg/ttg-9-5-xuat-anh-nhieu-lop/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so cuối cùng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30 đến 45 phút, không dùng AI)</strong></p>
+  <p>Giữ nguyên các móc máy chấm đo (<code>.scene</code> có <code>tabindex="0"</code>, ba thẻ <code>&lt;picture&gt;</code> mang lớp <code>.layer-ground</code>, <code>.layer-trees</code>, <code>.layer-house</code> kèm <code>&lt;source&gt;</code> bản tối, <code>width</code> và <code>height</code> trên ảnh, và khối giảm chuyển động) rồi đổi ít nhất ba quyết định theo gu riêng:</p>
+  <ul>
+    <li><strong>Cỡ khung và góc bo:</strong> bề rộng trong khoảng 320 tới 640 điểm ảnh ở tỉ lệ 4 chia 3; ví dụ đổi <code>max-width</code> thành <code>500px</code> và bo góc <code>12px</code>.</li>
+    <li><strong>Hướng dịch lớp:</strong> mỗi lớp không quá 10 điểm ảnh và nhà lệch nền không quá 12 điểm ảnh; ví dụ đảo sang trái với nền <code>translate(2px, 1px)</code>, nhà <code>translate(-2px, -2px)</code> và cây <code>translate(-4px, -3px)</code>.</li>
+    <li><strong>Màu sắc, lời chữ và nhịp chuyển:</strong> tự do đổi nội dung, bảng màu đạt AA và đổi <code>transition</code> thành <code>420ms</code>.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> qua đủ 7/7 tiêu chí máy chấm, đẹp ở 390 và 1280 điểm ảnh, đổi sáng tối gọn và không lộ mảng đen khi rê chuột.</p>
+</div>
+<p>Làm xong, bạn ghi <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Bạn đã đổi quyết định nào?</li>
+  <li>Vì sao bạn chọn hướng đó?</li>
+  <li>Bạn đã thử và bỏ phương án nào?</li>
+</ol>
+<p>Ví dụ thật: 1. Mình thu khung về 500 điểm ảnh, đảo hướng tách lớp sang trái và đổi nút sang xanh rêu. 2. Theo mắt mình, khung gọn cân cột chữ hơn và trượt trái tạo cảm giác bước tới hiên. 3. Mình thử dịch nhà 14 điểm ảnh rồi bỏ vì hở viền đen dưới tường.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn ghép ba lớp ảnh WebP bằng CSS thay vì nạp mô hình 3D bằng Three.js hay dùng một ảnh phẳng?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Một ảnh phẳng 26 KB thì đứng im, còn 3D thật riêng tệp mô hình đã 191 KB chưa tính thư viện và pin. Mình tách ba lớp WebP ghép bằng CSS: bản sáng chỉ 46,5 KB, dùng thẻ picture tránh tải thừa bản tối, và dịch vài điểm ảnh để giấu mảng tối lớp nền. Khi không cần xoay 360 độ, cách này cân bằng tốt giữa chiều sâu và tốc độ."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "One flat image is 26 KB but static, while real 3D costs 191 KB for the model plus WebGL. Three layered WebP passes weigh 46.5 KB, skip dark bytes via picture, and shift just a few pixels to hide the baked ground cutout."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">transparent render</span><span class="v">ảnh nền trong suốt: ảnh 3D bỏ phông để ghép chồng nhiều lớp.</span></div>
+  <div class="kv"><span class="k">alpha channel</span><span class="v">kênh trong suốt: dữ liệu độ mờ đục từng điểm ảnh trong tệp WebP.</span></div>
+  <div class="kv"><span class="k">pixel density (2x)</span><span class="v">mật độ điểm ảnh: tỉ lệ giữa cỡ ảnh gốc và cỡ hiển thị CSS.</span></div>
+  <div class="kv"><span class="k">picture element</span><span class="v">thẻ picture: chọn đúng nguồn ảnh sáng tối mà không tải thừa.</span></div>
+  <div class="kv"><span class="k">baked shadow</span><span class="v">bóng nướng sẵn: bóng và vùng tối đã tính cố định vào ảnh nền.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Xuất từng lớp nền trong suốt từ cùng máy ảnh Blender sang WebP 1200 × 900 và chặn bề rộng khung quanh nửa cỡ gốc.</li>
+  <li>Ghép lớp bằng <code>position: relative</code>, <code>position: absolute; inset: 0</code> và đặt <code>z-index</code> theo khoảng cách tới máy ảnh.</li>
+  <li>Dùng <code>&lt;picture&gt;</code> đổi bản sáng tối không tải thừa, chỉ dịch vài điểm ảnh để giấu vùng tối nền, và tắt dưới <code>prefers-reduced-motion</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: The Picture element</span><span class="lc-sub">developer.mozilla.org · Chọn ảnh theo media query không tải thừa</span></span>
+</a>
+<a class="link-card" href="https://web.dev/articles/serve-images-webp" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">web.dev: Use WebP images</span><span class="lc-sub">web.dev · Nén ảnh WebP trong suốt cho web</span></span>
+</a>

@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.4 — Nhận và cho góp ý · Mô phỏng</title>
+<meta name="tieu-de-en" content="11.4 — Taking and giving feedback · Interactive lab">
+<meta name="tieu-de-vi" content="11.4 — Nhận và cho góp ý · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+  .tab-panel[hidden] { display: none; }
+  .nut-hang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+    margin: 0 0 var(--s3);
+  }
+  .lech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s3);
+    font-size: var(--c1);
+  }
+  .lech-chip {
+    background: var(--vang-nen);
+    color: var(--vang);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .lech-chip.khop {
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+  .demo-wrap {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--nen);
+    padding: var(--s4);
+    margin: 0 0 var(--s4);
+  }
+  .demo-ws {
+    display: grid;
+    grid-template-columns: minmax(0, var(--d-col, 1.15fr)) minmax(0, 1fr);
+    gap: var(--d-gap, 24px);
+    align-items: start;
+  }
+  .demo-stage {
+    position: relative;
+    border: 1px solid var(--ke);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--mat);
+  }
+  .demo-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .demo-pin {
+    position: absolute;
+    width: var(--d-pin, 30px);
+    height: var(--d-pin, 30px);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transform: var(--d-shift, translate(-50%, -50%));
+    background: var(--nhan);
+    color: var(--mat);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 0 0 2px var(--mat);
+  }
+  .demo-p1 { left: 82%; top: 11.5%; }
+  .demo-p2 { left: 36%; top: 50%; }
+  .demo-p3 { left: 77%; top: 38%; }
+  .demo-p4 { left: 50%; top: 82%; }
+  .demo-notes {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .demo-card {
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 10px;
+    padding: var(--d-pad, 16px);
+    font-size: 13.5px;
+  }
+  .demo-card.is-keep {
+    background: var(--ma);
+    opacity: var(--d-keep-op, 1);
+  }
+  .demo-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .demo-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--nhan);
+    color: var(--mat);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .demo-card.is-keep .demo-num {
+    background: var(--phu);
+  }
+  .demo-pill {
+    margin-left: auto;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+  .demo-pill.sau {
+    background: var(--vang-nen);
+    color: var(--vang);
+  }
+  .demo-pill.giu {
+    background: var(--nen);
+    color: var(--phu);
+  }
+  .demo-triad {
+    margin: 0;
+  }
+  .demo-row {
+    display: grid;
+    grid-template-columns: var(--d-label, 108px) minmax(0, 1fr);
+    gap: 4px 10px;
+    padding: 6px 0;
+    border-top: 1px solid var(--ke);
+  }
+  .demo-row:last-child { padding-bottom: 0; }
+  .demo-row dt {
+    color: var(--phu);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .demo-row dd {
+    margin: 0;
+  }
+  .code-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0 0 var(--s2);
+  }
+  .code-bar h3 { margin: 0; }
+  /* Spot the flaws */
+  .xau-wrap {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s3);
+    background: var(--nen);
+    overflow-x: auto;
+  }
+  [data-xau] [data-loi] {
+    cursor: pointer;
+    transition: outline-color 140ms ease;
+  }
+  [data-xau] [data-loi].da-tim {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+  [data-xau] [data-loi].goi-y {
+    outline: 3px dashed var(--canh);
+    outline-offset: 3px;
+  }
+  .loi-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .loi-item {
+    background: var(--nhan-nen);
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    font-size: var(--c1);
+  }
+  /* Self grader & overlay */
+  textarea.code-in {
+    width: 100%;
+    min-height: 210px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--mat);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+    margin: 0 0 var(--s3);
+  }
+  .cham-grid {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s4);
+  }
+  .tieu-chi {
+    display: grid;
+    gap: 2px;
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  .tieu-chi.truot {
+    background: var(--canh-nen);
+  }
+  .tieu-chi strong { font-weight: 650; }
+  .chong-box {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--mat);
+  }
+  .chong-inner {
+    position: relative;
+    width: 1040px;
+    height: 920px;
+    transform-origin: top left;
+  }
+  .chong-inner iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1040px;
+    height: 920px;
+    border: 0;
+    background: #fff;
+  }
+  .hidden-frame {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 1040px;
+    height: 1100px;
+    border: 0;
+  }
+  @media (max-width: 780px) {
+    .demo-ws { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .demo-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-11-4-gop-y">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>11.4 — Taking and giving feedback</span>
+    <span data-vi>11.4 — Nhận và cho góp ý</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Tune the feedback board parameters live, hunt down seven real mistakes in the ugly version, then grade and overlay your own code against the model.</span>
+    <span data-vi>Kéo thử các thông số thật của trang nhận góp ý, tìm bảy lỗi trên bản xấu, rồi tự chấm và chồng trang của bạn lên bản mẫu.</span>
+  </p>
+
+  <nav class="tabs" aria-label="Modes">
+    <button type="button" class="tab-btn" data-tab="keo" aria-pressed="true">
+      <span data-en>1. Tune parameters</span>
+      <span data-vi>1. Kéo thử</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="loi" aria-pressed="false">
+      <span data-en>2. Spot 7 flaws</span>
+      <span data-vi>2. Tìm 7 lỗi</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="cham" aria-pressed="false">
+      <span data-en>3. Self-grade &amp; overlay</span>
+      <span data-vi>3. Tự chấm &amp; chồng hình</span>
+    </button>
+  </nav>
+
+  <!-- SECTION 1: TUNE PARAMETERS -->
+  <section class="san tab-panel" id="panel-keo">
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Canvas column ratio</span><span data-vi>Tỉ lệ cột bản phác</span>: <span class="so" id="val-col">1,15</span> fr</span>
+        <input type="range" id="in-col" min="0.7" max="1.6" step="0.05" value="1.15">
+      </label>
+      <label>
+        <span><span data-en>Column gap</span><span data-vi>Khe hai cột</span>: <span class="so" id="val-gap">24</span> px</span>
+        <input type="range" id="in-gap" min="4" max="44" step="2" value="24">
+      </label>
+      <label>
+        <span><span data-en>Pin diameter</span><span data-vi>Đường kính ghim</span>: <span class="so" id="val-pin">30</span> px</span>
+        <input type="range" id="in-pin" min="18" max="42" step="2" value="30">
+      </label>
+      <label>
+        <span><span data-en>Label rail width</span><span data-vi>Cột nhãn ba phần</span>: <span class="so" id="val-label">108</span> px</span>
+        <input type="range" id="in-label" min="68" max="180" step="4" value="108">
+      </label>
+      <label>
+        <span><span data-en>Card padding</span><span data-vi>Đệm thẻ góp ý</span>: <span class="so" id="val-pad">16</span> px</span>
+        <input type="range" id="in-pad" min="6" max="30" step="2" value="16">
+      </label>
+      <label>
+        <span><span data-en>Kept-card opacity</span><span data-vi>Độ mờ thẻ giữ nguyên</span>: <span class="so" id="val-op">1,00</span></span>
+        <input type="range" id="in-op" min="0.3" max="1" step="0.05" value="1">
+      </label>
+    </div>
+
+    <div class="nut-hang">
+      <button type="button" id="btn-center" aria-pressed="true">
+        <span data-en>Pin centering: ON</span>
+        <span data-vi>Căn tâm ghim: BẬT</span>
+      </button>
+      <button type="button" id="btn-reset">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="lech-list" id="lech-list" aria-live="polite"></div>
+
+    <div class="demo-wrap" id="demo-wrap">
+      <div class="demo-ws">
+        <div class="demo-stage">
+          <svg viewBox="0 0 640 440" role="img" aria-label="Sổ Đọc Tối mockup preview">
+            <rect width="640" height="440" fill="#faf8f3"/>
+            <rect width="640" height="28" fill="#ece8de"/>
+            <circle cx="16" cy="14" r="4" fill="#c7c1b4"/>
+            <circle cx="30" cy="14" r="4" fill="#c7c1b4"/>
+            <circle cx="44" cy="14" r="4" fill="#c7c1b4"/>
+            <rect x="210" y="6" width="220" height="16" rx="8" fill="#faf8f3"/>
+            <text x="320" y="17.5" text-anchor="middle" font-size="9.5" fill="#6f7671" font-family="system-ui, sans-serif">sodoctoi.example</text>
+            <line x1="0" y1="72" x2="640" y2="72" stroke="#e4dfd3"/>
+            <rect x="28" y="42" width="16" height="16" rx="4" fill="#185a47"/>
+            <text x="51" y="54" font-size="12.5" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">Sổ Đọc Tối</text>
+            <g font-size="10" fill="#555e59" font-family="system-ui, sans-serif">
+              <text x="172" y="54">Giới thiệu</text>
+              <text x="234" y="54">Thư viện</text>
+              <text x="290" y="54">Ghi chú</text>
+              <text x="342" y="54">Bảng giá</text>
+              <text x="398" y="54">Hỏi đáp</text>
+            </g>
+            <rect x="448" y="39" width="66" height="24" rx="6" fill="#2d3a35"/>
+            <text x="481" y="54.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Đăng nhập</text>
+            <rect x="520" y="39" width="92" height="24" rx="6" fill="#185a47"/>
+            <text x="566" y="54.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Tạo tài khoản</text>
+            <text x="28" y="120" font-size="22" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">Ghi lại ý hay sau mỗi</text>
+            <text x="28" y="147" font-size="22" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">chương sách trước giờ ngủ</text>
+            <text x="28" y="172" font-size="11.5" fill="#a8ada9" font-family="system-ui, sans-serif">Mỗi tối mười phút, gom trích dẫn theo từng cuốn</text>
+            <text x="28" y="188" font-size="11.5" fill="#a8ada9" font-family="system-ui, sans-serif">sách để tháng sau mở ra vẫn nhớ mình đã nghĩ gì.</text>
+            <rect x="28" y="206" width="124" height="32" rx="7" fill="#185a47"/>
+            <text x="90" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Mở sổ đọc thử</text>
+            <rect x="160" y="206" width="114" height="32" rx="7" fill="#245346"/>
+            <text x="217" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Xem mẫu sổ</text>
+            <rect x="394" y="94" width="218" height="150" rx="10" fill="#f2ede1" stroke="#ddd5c4"/>
+            <rect x="410" y="110" width="76" height="16" rx="8" fill="#e2d9c5"/>
+            <text x="448" y="121.5" text-anchor="middle" font-size="9" font-weight="600" fill="#4f483b" font-family="system-ui, sans-serif">Trang 84 · Tối nay</text>
+            <text x="410" y="146" font-size="12.5" font-weight="650" fill="#26231d" font-family="system-ui, sans-serif">“Người đọc kỹ giữ lại câu hỏi,</text>
+            <text x="410" y="164" font-size="12.5" font-weight="650" fill="#26231d" font-family="system-ui, sans-serif">không chỉ giữ lại câu trả lời.”</text>
+            <line x1="410" y1="182" x2="594" y2="182" stroke="#dfd7c6"/>
+            <rect x="410" y="194" width="160" height="7" rx="3.5" fill="#d8cfbc"/>
+            <rect x="410" y="208" width="124" height="7" rx="3.5" fill="#e1d9c9"/>
+            <text x="410" y="232" font-size="9.5" fill="#6f6758" font-family="system-ui, sans-serif">Sổ đọc cá nhân · Nền ấm dịu mắt</text>
+            <text x="28" y="282" font-size="13" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">Ghi chú gần đây</text>
+            <g font-family="system-ui, sans-serif">
+              <rect x="28" y="294" width="192" height="122" rx="8" fill="#ffffff" stroke="#dfd9cc"/>
+              <text x="38" y="314" font-size="11" font-weight="700" fill="#1c201e">Xưởng Gốm Ven Sông</text>
+              <text x="38" y="331" font-size="9.5" fill="#555e59">Chương 3 bàn về nhịp làm việc chậm</text>
+              <text x="38" y="345" font-size="9.5" fill="#555e59">khi nặn từng chiếc cốc bằng tay, mỗi</text>
+              <text x="38" y="359" font-size="9.5" fill="#555e59">lỗi nhỏ đều để lại dấu trên men gốm</text>
+              <text x="38" y="373" font-size="9.5" fill="#555e59">và dạy người thợ cách dừng đúng lúc.</text>
+              <rect x="224" y="294" width="192" height="122" rx="8" fill="#ffffff" stroke="#dfd9cc"/>
+              <text x="234" y="314" font-size="11" font-weight="700" fill="#1c201e">Sổ Tay Người Đi Bộ</text>
+              <text x="234" y="331" font-size="9.5" fill="#555e59">Tác giả ghi lại những con hẻm cũ ở</text>
+              <text x="234" y="345" font-size="9.5" fill="#555e59">phố nhỏ sau mưa, cách biển hiệu viết</text>
+              <text x="234" y="359" font-size="9.5" fill="#555e59">tay giữ khoảng thở giữa các chữ cái</text>
+              <text x="234" y="373" font-size="9.5" fill="#555e59">để người đi xe vẫn đọc kịp từ xa.</text>
+              <rect x="420" y="294" width="192" height="122" rx="8" fill="#ffffff" stroke="#dfd9cc"/>
+              <text x="430" y="314" font-size="11" font-weight="700" fill="#1c201e">Bức Thư Từ Trạm Cũ</text>
+              <text x="430" y="331" font-size="9.5" fill="#555e59">Mỗi lá thư chỉ dài nửa trang giấy</text>
+              <text x="430" y="345" font-size="9.5" fill="#555e59">nhưng đặt một câu hỏi cụ thể cho</text>
+              <text x="430" y="359" font-size="9.5" fill="#555e59">người nhận, nhờ vậy hai người ở xa</text>
+              <text x="430" y="373" font-size="9.5" fill="#555e59">vẫn giữ được nhịp trò chuyện đều đặn.</text>
+            </g>
+          </svg>
+          <span class="demo-pin demo-p1" aria-hidden="true">1</span>
+          <span class="demo-pin demo-p2" aria-hidden="true">2</span>
+          <span class="demo-pin demo-p3" aria-hidden="true">3</span>
+          <span class="demo-pin demo-p4" aria-hidden="true">4</span>
+        </div>
+
+        <div class="demo-notes">
+          <div class="demo-card">
+            <div class="demo-head">
+              <span class="demo-num">1</span>
+              <strong>Lan Anh</strong>
+              <span class="demo-pill"><span data-en>Fix now</span><span data-vi>Chọn sửa</span></span>
+            </div>
+            <dl class="demo-triad">
+              <div class="demo-row">
+                <dt><span data-en>Observed</span><span data-vi>Thấy gì</span></dt>
+                <dd><span data-en>Top bar has five links and a bold button matching the hero CTA.</span><span data-vi>Thanh trên có năm liên kết và nút tô đậm y hệt nút chính.</span></dd>
+              </div>
+              <div class="demo-row">
+                <dt><span data-en>Impact</span><span data-vi>Ảnh hưởng gì</span></dt>
+                <dd><span data-en>Eyes jump to the top right before reading the hero action.</span><span data-vi>Mắt bị kéo lên góc phải trước khi thấy nút dùng thử.</span></dd>
+              </div>
+              <div class="demo-row">
+                <dt><span data-en>Try</span><span data-vi>Thử gì</span></dt>
+                <dd><span data-en>Demote the header button to a thin outline style.</span><span data-vi>Đổi nút góc phải sang kiểu viền mảnh.</span></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="demo-card is-keep">
+            <div class="demo-head">
+              <span class="demo-num">3</span>
+              <strong>Quốc Bảo</strong>
+              <span class="demo-pill giu"><span data-en>Keep</span><span data-vi>Giữ nguyên</span></span>
+            </div>
+            <dl class="demo-triad">
+              <div class="demo-row">
+                <dt><span data-en>Observed</span><span data-vi>Thấy gì</span></dt>
+                <dd><span data-en>Prefers stark white and bright blue over the warm cream palette.</span><span data-vi>Thích nền trắng tinh và xanh dương hơn bảng màu kem ấm.</span></dd>
+              </div>
+              <div class="demo-row">
+                <dt><span data-en>Impact</span><span data-vi>Ảnh hưởng gì</span></dt>
+                <dd><span data-en>Personal taste; does not hurt the calm evening reading goal.</span><span data-vi>Gu cá nhân, không cản mục tiêu yên tĩnh khi đọc buổi tối.</span></dd>
+              </div>
+              <div class="demo-row">
+                <dt><span data-en>Try</span><span data-vi>Thử gì</span></dt>
+                <dd><span data-en>Keep the warm palette and log the reason in the design journal.</span><span data-vi>Giữ bảng màu ấm và ghi rõ lý do vào nhật ký.</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-bar">
+      <h3><span data-en>Live CSS for these parameters</span><span data-vi>Đoạn CSS đang thay đổi</span></h3>
+      <button type="button" id="btn-copy">
+        <span data-en>Copy CSS</span>
+        <span data-vi>Chép CSS</span>
+      </button>
+    </div>
+    <pre><code id="css-out"></code></pre>
+  </section>
+
+  <!-- SECTION 2: SPOT 7 FLAWS -->
+  <section class="san tab-panel" id="panel-loi" hidden>
+    <p>
+      <span data-en>Click (or press Enter on) the seven mistakes hidden inside the ugly feedback board below. Use Hint to outline one you have not spotted yet.</span>
+      <span data-vi>Bấm (hoặc dùng phím Tab rồi Enter) vào bảy chỗ hỏng trên bản nhận góp ý xấu dưới đây. Bấm Gợi ý nếu cần khoanh vùng một lỗi chưa tìm ra.</span>
+    </p>
+    <div class="nut-hang">
+      <strong class="so" id="dem-loi">0 / 7</strong>
+      <button type="button" id="btn-goiy">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button type="button" id="btn-reset-loi">
+        <span data-en>Reset</span>
+        <span data-vi>Làm lại</span>
+      </button>
+      <a href="ttg-11-4-gop-y/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open ugly page in full tab</span>
+        <span data-vi>Mở bản xấu ở tab riêng</span>
+      </a>
+    </div>
+    <div class="xau-wrap">
+      <div id="khu-xau" data-xau></div>
+    </div>
+    <ul class="loi-list" id="loi-list" aria-live="polite"></ul>
+  </section>
+
+  <!-- SECTION 3: SELF-GRADE & OVERLAY -->
+  <section class="san tab-panel" id="panel-cham" hidden>
+    <p>
+      <span data-en>Paste your complete HTML file (or just your CSS rules—they will be wrapped in the starter file). The grader renders your page in a script-free sandbox iframe and measures real layout and styles.</span>
+      <span data-vi>Dán toàn bộ tệp HTML bạn đã gõ (hoặc chỉ phần CSS, máy sẽ tự ghép vào tệp bắt đầu). Máy dựng trang trong iframe đã khoá script và đo thật bằng trình duyệt.</span>
+    </p>
+    <div class="nut-hang">
+      <button type="button" class="chinh" id="btn-grade">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button type="button" id="btn-paste-good">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button type="button" id="btn-paste-bad">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+    <textarea class="code-in" id="ma-nop" spellcheck="false" aria-label="HTML and CSS code"></textarea>
+    <div id="tong-diem" class="ket" hidden aria-live="polite"></div>
+    <div class="cham-grid" id="ds-tieu-chi"></div>
+
+    <h3><span data-en>Overlay against the model</span><span data-vi>Chồng hình lên bản mẫu</span></h3>
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="val-ov">50</span>%</span>
+        <input type="range" id="in-ov" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="chong-box" id="chong-box">
+      <div class="chong-inner" id="chong-inner">
+        <iframe id="khung-mau" src="ttg-11-4-gop-y/mau.html" title="Model reference"></iframe>
+        <iframe id="khung-chong" sandbox="allow-same-origin" title="Your submission overlay"></iframe>
+      </div>
+    </div>
+    <iframe id="khung-cham" class="hidden-frame" sandbox="allow-same-origin" title="Measurement sandbox"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SLUG = 'ttg-11-4-gop-y';
+  const MODEL = { col: 1.15, gap: 24, pin: 30, label: 108, pad: 16, op: 1, center: true };
+  let state = { ...MODEL };
+
+  const fmtNum = (n, d = 0) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+
+  /* Tabs */
+  const tabBtns = UX.$$('.tab-btn');
+  const panels = {
+    keo: UX.$('#panel-keo'),
+    loi: UX.$('#panel-loi'),
+    cham: UX.$('#panel-cham')
+  };
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.tab;
+      tabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      Object.entries(panels).forEach(([key, el]) => { el.hidden = key !== k; });
+      if (k === 'cham') scaleOverlay();
+    });
+  });
+
+  /* Section 1: Tune parameters */
+  const demoWrap = UX.$('#demo-wrap');
+  const cssOut = UX.$('#css-out');
+  const lechList = UX.$('#lech-list');
+  const btnCenter = UX.$('#btn-center');
+
+  const renderPlayground = () => {
+    UX.$('#val-col').textContent = fmtNum(state.col, 2);
+    UX.$('#val-gap').textContent = fmtNum(state.gap, 0);
+    UX.$('#val-pin').textContent = fmtNum(state.pin, 0);
+    UX.$('#val-label').textContent = fmtNum(state.label, 0);
+    UX.$('#val-pad').textContent = fmtNum(state.pad, 0);
+    UX.$('#val-op').textContent = fmtNum(state.op, 2);
+
+    demoWrap.style.setProperty('--d-col', `${state.col}fr`);
+    demoWrap.style.setProperty('--d-gap', `${state.gap}px`);
+    demoWrap.style.setProperty('--d-pin', `${state.pin}px`);
+    demoWrap.style.setProperty('--d-shift', state.center ? 'translate(-50%, -50%)' : 'none');
+    demoWrap.style.setProperty('--d-label', `${state.label}px`);
+    demoWrap.style.setProperty('--d-pad', `${state.pad}px`);
+    demoWrap.style.setProperty('--d-keep-op', String(state.op));
+
+    btnCenter.setAttribute('aria-pressed', String(state.center));
+    btnCenter.innerHTML = state.center
+      ? `<span data-en>Pin centering: ON</span><span data-vi>Căn tâm ghim: BẬT</span>`
+      : `<span data-en>Pin centering: OFF</span><span data-vi>Căn tâm ghim: TẮT</span>`;
+
+    const diffs = [];
+    const addDiff = (en, vi, delta) => diffs.push(UX.t(`${en}: ${delta}`, `${vi}: ${delta}`));
+    if (Math.abs(state.col - MODEL.col) > 0.001) {
+      const d = state.col - MODEL.col;
+      addDiff('Canvas ratio', 'Tỉ lệ cột', `${d > 0 ? '+' : ''}${fmtNum(d, 2)} fr`);
+    }
+    if (state.gap !== MODEL.gap) {
+      const d = state.gap - MODEL.gap;
+      addDiff('Column gap', 'Khe hai cột', `${d > 0 ? '+' : ''}${d} px`);
+    }
+    if (state.pin !== MODEL.pin) {
+      const d = state.pin - MODEL.pin;
+      addDiff('Pin size', 'Cỡ ghim', `${d > 0 ? '+' : ''}${d} px`);
+    }
+    if (!state.center) {
+      addDiff('Pin center', 'Căn tâm ghim', UX.t(`shifted ${fmtNum(state.pin / 2, 0)} px off target`, `lệch ${fmtNum(state.pin / 2, 0)} px mỗi chiều`));
+    }
+    if (state.label !== MODEL.label) {
+      const d = state.label - MODEL.label;
+      addDiff('Label rail', 'Cột nhãn', `${d > 0 ? '+' : ''}${d} px`);
+    }
+    if (state.pad !== MODEL.pad) {
+      const d = state.pad - MODEL.pad;
+      addDiff('Card padding', 'Đệm thẻ', `${d > 0 ? '+' : ''}${d} px`);
+    }
+    if (Math.abs(state.op - MODEL.op) > 0.001) {
+      const d = state.op - MODEL.op;
+      addDiff('Kept opacity', 'Độ mờ thẻ giữ', `${fmtNum(d, 2)}`);
+    }
+
+    lechList.innerHTML = diffs.length
+      ? diffs.map((t) => `<span class="lech-chip">${t}</span>`).join('')
+      : `<span class="lech-chip khop">${UX.t('Matches the model exactly', 'Đang khớp hoàn toàn với bản mẫu')}</span>`;
+
+    cssOut.textContent = `.workspace {
+  grid-template-columns: ${state.col.toFixed(2).replace(/\.?0+$/, '')}fr 1fr;
+  gap: ${state.gap}px;
+}
+.pin {
+  width: ${state.pin}px;
+  height: ${state.pin}px;
+  transform: ${state.center ? 'translate(-50%, -50%)' : 'none'};
+}
+.note-card {
+  padding: ${state.pad}px ${state.pad + 2}px;
+}
+.triad-row {
+  grid-template-columns: ${state.label}px minmax(0, 1fr);
+}
+[data-quyet-dinh="giu"] {
+  opacity: ${state.op.toFixed(2).replace(/\.?0+$/, '')};
+}`;
+  };
+
+  [['#in-col', 'col', parseFloat], ['#in-gap', 'gap', Number], ['#in-pin', 'pin', Number], ['#in-label', 'label', Number], ['#in-pad', 'pad', Number], ['#in-op', 'op', parseFloat]]
+    .forEach(([sel, key, fn]) => {
+      UX.$(sel).addEventListener('input', (e) => { state[key] = fn(e.target.value); renderPlayground(); });
+    });
+
+  btnCenter.addEventListener('click', () => { state.center = !state.center; renderPlayground(); });
+  UX.$('#btn-reset').addEventListener('click', () => {
+    state = { ...MODEL };
+    UX.$('#in-col').value = MODEL.col;
+    UX.$('#in-gap').value = MODEL.gap;
+    UX.$('#in-pin').value = MODEL.pin;
+    UX.$('#in-label').value = MODEL.label;
+    UX.$('#in-pad').value = MODEL.pad;
+    UX.$('#in-op').value = MODEL.op;
+    renderPlayground();
+  });
+
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(cssOut.textContent); } catch {}
+    const btn = UX.$('#btn-copy');
+    const prev = btn.innerHTML;
+    btn.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btn.innerHTML = prev; }, 1400);
+  });
+
+  /* Section 2: Spot 7 flaws */
+  const FLAWS = {
+    1: {
+      en: ['1. Vague prompt & noisy header', 'Asking "does it look good?" invites random taste opinions, while the loud banner competes with the mockup.', 'State the goal, list 2–3 concrete questions, and keep the header calm on a neutral surface.'],
+      vi: ['1. Hỏi chung chung và đầu trang loè loẹt', 'Hỏi "đẹp không" chỉ kéo về ý kiến cảm tính, còn nền chói và viền dày tranh chỗ với bản thiết kế.', 'Nêu rõ mục tiêu, đặt 2–3 câu hỏi cụ thể và đặt trên bề mặt nền sạch dịu mắt.']
+    },
+    2: {
+      en: ['2. Cramped mockup column', 'Giving the notes column more than twice the width and only a 4 px gap squishes the design preview.', 'Give the design canvas a slightly wider share (about 1.15fr to 1fr) and open the gap to 24 px.'],
+      vi: ['2. Ép nhỏ khung bản phác', 'Chia cột góp ý rộng hơn gấp đôi bản phác cùng khe 4 px khiến chữ trong hình thiết kế khó đọc.', 'Cho cột bản phác rộng hơn nhẹ (1,15fr so với 1fr) và mở khe hai cột lên 24 px.']
+    },
+    3: {
+      en: ['3. Off-center, cramped pins', 'Without translate(-50%, -50%) every pin sits half a pin-width down and right of its target, and 18 px squares feel tight.', 'Use a 30 px circle and shift it back by half its size with transform: translate(-50%, -50%).'],
+      vi: ['3. Ghim đánh số lệch tâm và quá chật', 'Quên translate(-50%, -50%) làm ghim trượt xuống phải khỏi mục tiêu, còn ô vuông 18 px làm số sát mép.', 'Dùng hình tròn 30 px và kéo tâm về đúng toạ độ bằng transform: translate(-50%, -50%).']
+    },
+    4: {
+      en: ['4. Tight card padding & heavy shadow', 'Only 6 px padding presses text into the border, and the dark muddy shadow adds visual clutter.', 'Open card padding to 16 px 18 px, use a soft 1 px border, and drop the heavy black shadow.'],
+      vi: ['4. Đệm thẻ chật và bóng đen quá nặng', 'Đệm 6 px ép chữ dính sát viền, còn bóng đổ tối dày khiến cả cột góp ý nặng nề.', 'Mở đệm thẻ lên 16 px 18 px, dùng viền mảnh 1 px và bỏ lớp bóng đen dày.']
+    },
+    5: {
+      en: ['5. Unstructured paragraph & low contrast', 'Merging observation, impact, and suggestion hides whether an issue is real, and gray #9da3a0 on white drops to 2.57:1.', 'Split every note into three rows (Observed, Impact, Try) and darken body text above 4.5:1.'],
+      vi: ['5. Gộp đoạn không tách ba phần và chữ quá mờ', 'Viết gộp làm khó tách vấn đề khỏi ý kiến, còn chữ xám trên trắng chỉ đạt 2,57 lần, trượt mức AA.', 'Tách thành ba hàng Thấy gì, Ảnh hưởng gì, Thử gì và kéo màu chữ vượt mức 4,5 lần.']
+    },
+    6: {
+      en: ['6. Same red tag for all decisions & washed-out kept card', 'Painting Fix, Later, and Keep in identical red hides triage, and opacity 0.42 makes the kept reason hard to read.', 'Give each decision its own calm pill palette and use a soft background tint instead of low opacity.'],
+      vi: ['6. Nhãn quyết định giống hệt nhau và thẻ giữ nguyên bị mờ', 'Tô đỏ mọi nhãn khiến không phân biệt được việc cần sửa, còn opacity 0,42 làm lý do giữ nguyên khó đọc.', 'Dùng ba tông nhãn riêng theo quyết định và đổi màu nền lùi nhẹ thay vì giảm opacity.']
+    },
+    7: {
+      en: ['7. Contradictory triage counts glued to the mockup', 'The strip claims 4 notes with 3 to fix (50%) plus 1 later and 1 kept, and sits with zero top margin.', 'Keep every count mathematically consistent (4 total: 2 fix = 50%, 1 later = 25%, 1 keep = 25%) and add top spacing.'],
+      vi: ['7. Số tổng hợp tự mâu thuẫn và dính sát bản phác', 'Dòng tóm tắt ghi 4 góp ý nhưng cộng lại ra 5 (3 chọn sửa lại ghi 50%) và không có khoảng thở phía trên.', 'Tính khớp từng con số (4 mục: 2 sửa 50%, 1 vòng sau 25%, 1 giữ 25%) và thêm khoảng cách phía trên.']
+    }
+  };
+
+  const found = new Set();
+  const khuXau = UX.$('#khu-xau');
+  const demLoi = UX.$('#dem-loi');
+  const loiList = UX.$('#loi-list');
+
+  const scopeCss = (css, prefix) => {
+    let out = '';
+    let i = 0;
+    const n = css.length;
+    const prefixSel = (sel) => sel.split(',').map((s) => {
+      const t = s.trim();
+      if (!t) return '';
+      if (/^(html|body|\*|:root)\b/.test(t)) return t.replace(/^(html|body)/, prefix);
+      return `${prefix} ${t}`;
+    }).filter(Boolean).join(', ');
+
+    while (i < n) {
+      const open = css.indexOf('{', i);
+      if (open < 0) break;
+      const head = css.slice(i, open).trim();
+      let depth = 1, j = open + 1;
+      while (j < n && depth > 0) {
+        if (css[j] === '{') depth++;
+        else if (css[j] === '}') depth--;
+        j++;
+      }
+      const body = css.slice(open + 1, j - 1);
+      if (head.startsWith('@media')) {
+        out += `${head} { ${scopeCss(body, prefix)} }\n`;
+      } else if (!head.startsWith('@')) {
+        out += `${prefixSel(head)} { ${body} }\n`;
+      }
+      i = j;
+    }
+    return out;
+  };
+
+  const renderFoundList = () => {
+    demLoi.textContent = `${found.size} / 7`;
+    const items = [...found].sort((a, b) => a - b).map((id) => {
+      const [title, why, fix] = FLAWS[id][UX.lang];
+      return `<li class="loi-item"><strong>${title}</strong><br>${why} <em>${UX.t('Fix:', 'Cách sửa:')}</em> ${fix}</li>`;
+    });
+    loiList.innerHTML = items.join('');
+  };
+
+  const bindUglyEvents = () => {
+    UX.$$('[data-loi]', khuXau).forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      const pick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = Number(el.dataset.loi);
+        if (!FLAWS[id]) return;
+        found.add(id);
+        UX.$$(`[data-loi="${id}"]`, khuXau).forEach((m) => {
+          m.classList.remove('goi-y');
+          m.classList.add('da-tim');
+        });
+        renderFoundList();
+      };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') pick(e);
+      });
+    });
+  };
+
+  const loadUgly = async () => {
+    try {
+      const res = await fetch(`${SLUG}/xau.html`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      const doc = new DOMParser().parseFromString(txt, 'text/html');
+      const css = [...doc.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+      const styleEl = document.createElement('style');
+      styleEl.textContent = scopeCss(css, '[data-xau]');
+      document.head.appendChild(styleEl);
+      const main = doc.querySelector('main');
+      khuXau.innerHTML = main ? main.innerHTML : doc.body.innerHTML;
+      bindUglyEvents();
+    } catch {
+      khuXau.innerHTML = `<p>${UX.t('Open this page over a local server to load the full ugly file interactively, or inspect it directly via the link above.', 'Hãy mở trang qua máy chủ cục bộ để nạp tương tác tệp bản xấu, hoặc bấm liên kết mở tab riêng phía trên.')}</p>`;
+    }
+  };
+
+  UX.$('#btn-goiy').addEventListener('click', () => {
+    UX.$$('.goi-y', khuXau).forEach((el) => el.classList.remove('goi-y'));
+    for (let id = 1; id <= 7; id++) {
+      if (!found.has(id)) {
+        const el = khuXau.querySelector(`[data-loi="${id}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        break;
+      }
+    }
+  });
+
+  UX.$('#btn-reset-loi').addEventListener('click', () => {
+    found.clear();
+    UX.$$('.da-tim, .goi-y', khuXau).forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderFoundList();
+  });
+
+  /* Section 3: Self-grader & overlay */
+  let starterCache = '';
+  const fetchText = async (file) => {
+    const r = await fetch(`${SLUG}/${file}`);
+    if (!r.ok) throw new Error('Cannot load ' + file);
+    return r.text();
+  };
+
+  const maNop = UX.$('#ma-nop');
+  const khungCham = UX.$('#khung-cham');
+  const khungChong = UX.$('#khung-chong');
+  const tongDiem = UX.$('#tong-diem');
+  const dsTieuChi = UX.$('#ds-tieu-chi');
+  const chongBox = UX.$('#chong-box');
+  const chongInner = UX.$('#chong-inner');
+
+  const scaleOverlay = () => {
+    const w = chongBox.clientWidth || 640;
+    const s = Math.min(1, w / 1040);
+    chongInner.style.transform = `scale(${s})`;
+    chongBox.style.height = `${Math.round(920 * s)}px`;
+  };
+  addEventListener('resize', scaleOverlay);
+
+  UX.$('#in-ov').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    UX.$('#val-ov').textContent = String(v);
+    khungChong.style.opacity = String(v / 100);
+  });
+  khungChong.style.opacity = '0.5';
+
+  const wrapIfCssOnly = async (raw) => {
+    const t = raw.trim();
+    if (/<html|<body|<main/i.test(t)) return t;
+    if (!starterCache) {
+      try { starterCache = await fetchText('bat-dau.html'); } catch { starterCache = ''; }
+    }
+    if (starterCache && starterCache.includes('/* Your code starts here */')) {
+      return starterCache.replace('/* Your code starts here */', t);
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${t}</style></head><body></body></html>`;
+  };
+
+  const parseTranslate = (tr) => {
+    if (!tr || tr === 'none') return { x: 0, y: 0 };
+    const m = tr.match(/matrix\(([^)]+)\)/);
+    if (!m) return { x: 0, y: 0 };
+    const p = m[1].split(',').map(Number);
+    return { x: p[4] || 0, y: p[5] || 0 };
+  };
+
+  let lastResults = null;
+  const renderGrade = () => {
+    if (!lastResults) return;
+    const passCount = lastResults.filter((r) => r.ok).length;
+    tongDiem.hidden = false;
+    tongDiem.className = passCount === lastResults.length ? 'ket' : 'ket hong';
+    tongDiem.textContent = UX.t(
+      `Result: ${passCount} / ${lastResults.length} criteria passed.`,
+      `Kết quả: đạt ${passCount} / ${lastResults.length} tiêu chí.`
+    );
+    dsTieuChi.innerHTML = lastResults.map((r) => `
+      <div class="tieu-chi${r.ok ? '' : ' truot'}">
+        <strong>${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')} · ${UX.t(r.tenEn, r.tenVi)}</strong>
+        <span>${UX.t(r.doEn, r.doVi)}</span>
+        ${r.ok ? '' : `<span><em>${UX.t('Where to fix:', 'Sửa ở đâu:')}</em> ${UX.t(r.suaEn, r.suaVi)}</span>`}
+      </div>
+    `).join('');
+  };
+
+  const measureDoc = (doc, win) => {
+    const cs = (el) => (el ? win.getComputedStyle(el) : null);
+    const rc = (el) => (el ? el.getBoundingClientRect() : null);
+    const out = [];
+
+    // 1. Step 1: Specific brief frame
+    const brief = doc.querySelector('.brief-bar');
+    const bStyle = cs(brief);
+    const qCount = brief ? brief.querySelectorAll('ol li').length : 0;
+    const bPad = bStyle ? parseFloat(bStyle.paddingTop) : 0;
+    const bRad = bStyle ? parseFloat(bStyle.borderTopLeftRadius) : 0;
+    const ok1 = Boolean(brief) && bPad >= 14 && bPad <= 32 && bRad >= 6 && bRad <= 20 && qCount >= 2;
+    out.push({
+      ok: ok1,
+      tenEn: 'Step 1 · Framed specific brief',
+      tenVi: 'Bước 1 · Khung hỏi góp ý cụ thể',
+      doEn: `Measured padding-top ${fmtNum(bPad, 0)} px (need 14–32), radius ${fmtNum(bRad, 0)} px (need 6–20), questions ${qCount} (need 2+).`,
+      doVi: `Đo được đệm trên ${fmtNum(bPad, 0)} px (cần 14–32), bo góc ${fmtNum(bRad, 0)} px (cần 6–20), số câu hỏi cụ thể ${qCount} (cần từ 2).`,
+      suaEn: 'Add padding (e.g. 20px 24px) and border-radius (e.g. 12px) on .brief-bar and list at least 2 concrete questions in an <ol>.',
+      suaVi: 'Thêm padding (ví dụ 20px 24px), border-radius (ví dụ 12px) cho .brief-bar và liệt kê ít nhất 2 câu hỏi cụ thể trong thẻ <ol>.'
+    });
+
+    // 2. Step 1: Balanced two-column workspace
+    const canvasPanel = doc.querySelector('.canvas-panel');
+    const notesPanel = doc.querySelector('.notes-panel');
+    const cRect = rc(canvasPanel);
+    const nRect = rc(notesPanel);
+    const gapMeasured = cRect && nRect ? Math.round(nRect.left - cRect.right) : 0;
+    const ratio = cRect && nRect && nRect.width > 0 ? cRect.width / nRect.width : 0;
+    const sideBySide = Boolean(cRect && nRect && nRect.left >= cRect.right + 12 && Math.abs(cRect.top - nRect.top) < 40);
+    const ok2 = sideBySide && gapMeasured >= 16 && gapMeasured <= 36 && ratio >= 0.95 && ratio <= 1.45;
+    out.push({
+      ok: ok2,
+      tenEn: 'Step 1 · Balanced two-column workspace',
+      tenVi: 'Bước 1 · Bố cục hai cột cân đối',
+      doEn: `Measured side-by-side: ${sideBySide ? 'yes' : 'no'}, gap ${gapMeasured} px (need 16–36), canvas/notes ratio ${fmtNum(ratio, 2)} (need 0.95–1.45).`,
+      doVi: `Hai cột nằm ngang: ${sideBySide ? 'có' : 'chưa'}, khe ${gapMeasured} px (cần 16–36), tỉ lệ cột hình/góp ý ${fmtNum(ratio, 2)} (cần 0,95–1,45).`,
+      suaEn: 'Set display: grid, grid-template-columns: 1.15fr 1fr, and gap: 24px on .workspace.',
+      suaVi: 'Đặt display: grid, grid-template-columns: 1.15fr 1fr và gap: 24px cho .workspace.'
+    });
+
+    // 3. Step 2: Anchored circular pins inside stage
+    const stage = doc.querySelector('.canvas-stage');
+    const pins = [...doc.querySelectorAll('.pin')];
+    const stStyle = cs(stage);
+    const stRect = rc(stage);
+    const pinOkList = pins.map((p) => {
+      const s = cs(p), r = rc(p);
+      const rad = parseFloat(s.borderTopLeftRadius);
+      const inside = stRect && r.left >= stRect.left - 2 && r.right <= stRect.right + 2 && r.top >= stRect.top - 2 && r.bottom <= stRect.bottom + 2;
+      return s.position === 'absolute' && r.width >= 26 && r.width <= 38 && Math.abs(r.width - r.height) <= 2 && rad >= r.width / 2 - 1 && inside;
+    });
+    const firstPinRect = pins[0] ? rc(pins[0]) : null;
+    const firstPinRad = pins[0] ? parseFloat(cs(pins[0]).borderTopLeftRadius) : 0;
+    const ok3 = Boolean(stStyle && stStyle.position === 'relative') && pins.length >= 4 && pinOkList.every(Boolean);
+    out.push({
+      ok: ok3,
+      tenEn: 'Step 2 · Anchored circular pins',
+      tenVi: 'Bước 2 · Ghim tròn neo trên bản phác',
+      doEn: `Stage position: ${stStyle ? stStyle.position : 'none'} (need relative), pins: ${pins.length}, size ${firstPinRect ? fmtNum(firstPinRect.width, 0) : 0} px (need 26–38), radius ${fmtNum(firstPinRad, 0)} px (circle).`,
+      doVi: `Vị trí khung .canvas-stage: ${stStyle ? stStyle.position : 'không có'} (cần relative), số ghim: ${pins.length}, cỡ ${firstPinRect ? fmtNum(firstPinRect.width, 0) : 0} px (cần 26–38), bo góc ${fmtNum(firstPinRad, 0)} px (tròn).`,
+      suaEn: 'Put position: relative on .canvas-stage; set position: absolute, width/height 30px, and border-radius: 50% on .pin.',
+      suaVi: 'Đặt position: relative cho .canvas-stage; đặt position: absolute, cỡ 30px và border-radius: 50% cho .pin.'
+    });
+
+    // 4. Step 2: Pin centered with translate(-50%, -50%)
+    let tx = 0, ty = 0, pinW = 0;
+    if (pins[0]) {
+      const t = parseTranslate(cs(pins[0]).transform);
+      tx = t.x; ty = t.y; pinW = rc(pins[0]).width;
+    }
+    const ok4 = pins.length >= 4 && pinW > 0 && Math.abs(tx + pinW / 2) <= 3 && Math.abs(ty + pinW / 2) <= 3;
+    out.push({
+      ok: ok4,
+      tenEn: 'Step 2 · Pin centered on target point',
+      tenVi: 'Bước 2 · Tâm ghim nằm đúng toạ độ',
+      doEn: `Measured translation (${fmtNum(tx, 1)}, ${fmtNum(ty, 1)}) px; expected about (${fmtNum(-pinW / 2, 1)}, ${fmtNum(-pinW / 2, 1)}) px.`,
+      doVi: `Độ dịch chuyển đo được (${fmtNum(tx, 1)}; ${fmtNum(ty, 1)}) px; cần khoảng (${fmtNum(-pinW / 2, 1)}; ${fmtNum(-pinW / 2, 1)}) px.`,
+      suaEn: 'Add transform: translate(-50%, -50%) on .pin so its center lands on the coordinates.',
+      suaVi: 'Thêm transform: translate(-50%, -50%) trên .pin để tâm ghim rơi đúng toạ độ.'
+    });
+
+    // 5. Step 3: Comfortable note card padding
+    const cards = [...doc.querySelectorAll('.note-card')];
+    const cStyle = cs(cards[0]);
+    const cPadT = cStyle ? parseFloat(cStyle.paddingTop) : 0;
+    const cPadL = cStyle ? parseFloat(cStyle.paddingLeft) : 0;
+    const cRad = cStyle ? parseFloat(cStyle.borderTopLeftRadius) : 0;
+    const ok5 = cards.length >= 3 && cPadT >= 12 && cPadT <= 32 && cPadL >= 14 && cPadL <= 32 && cRad >= 6 && cRad <= 20;
+    out.push({
+      ok: ok5,
+      tenEn: 'Step 3 · Note card padding and radius',
+      tenVi: 'Bước 3 · Đệm thoáng và bo góc thẻ góp ý',
+      doEn: `Measured ${cards.length} cards, padding ${fmtNum(cPadT, 0)} px / ${fmtNum(cPadL, 0)} px (need 12–32 / 14–32), radius ${fmtNum(cRad, 0)} px (need 6–20).`,
+      doVi: `Đo được ${cards.length} thẻ, đệm trên/trái ${fmtNum(cPadT, 0)} / ${fmtNum(cPadL, 0)} px (cần 12–32 / 14–32), bo góc ${fmtNum(cRad, 0)} px (cần 6–20).`,
+      suaEn: 'Set padding: 16px 18px and border-radius: 12px on .note-card.',
+      suaVi: 'Đặt padding: 16px 18px và border-radius: 12px cho .note-card.'
+    });
+
+    // 6. Step 3: Three structured lanes (Observed / Impact / Try)
+    const rows = cards[0] ? [...cards[0].querySelectorAll('.triad-row')] : [];
+    let labelW = 0, ddMargin = -1, rowSide = false, topBorder = 0;
+    if (rows.length === 3) {
+      const dt = rows[0].querySelector('dt'), dd = rows[0].querySelector('dd');
+      const dtr = rc(dt), ddr = rc(dd);
+      labelW = dtr ? dtr.width : 0;
+      ddMargin = dd ? parseFloat(cs(dd).marginLeft) : -1;
+      rowSide = Boolean(dtr && ddr && ddr.left >= dtr.right + 4 && Math.abs(ddr.top - dtr.top) < 16);
+      topBorder = parseFloat(cs(rows[0]).borderTopWidth);
+    }
+    const allHave3 = cards.length >= 3 && cards.every((c) => c.querySelectorAll('.triad-row').length === 3);
+    const ok6 = allHave3 && rowSide && labelW >= 84 && labelW <= 140 && ddMargin === 0 && topBorder >= 1;
+    out.push({
+      ok: ok6,
+      tenEn: 'Step 3 · Three structured critique lanes',
+      tenVi: 'Bước 3 · Tách ba hàng Thấy gì / Ảnh hưởng / Thử gì',
+      doEn: `Three rows on all cards: ${allHave3 ? 'yes' : 'no'}, label width ${fmtNum(labelW, 0)} px (need 84–140), dd margin-left ${fmtNum(ddMargin, 0)} px (need 0), divider ${fmtNum(topBorder, 0)} px.`,
+      doVi: `Đủ 3 hàng trên mọi thẻ: ${allHave3 ? 'có' : 'chưa'}, cột nhãn ${fmtNum(labelW, 0)} px (cần 84–140), lề trái dd ${fmtNum(ddMargin, 0)} px (cần 0), đường kẻ ${fmtNum(topBorder, 0)} px.`,
+      suaEn: 'Use display: grid with grid-template-columns: 108px minmax(0, 1fr) and border-top on .triad-row, plus margin: 0 on dd.',
+      suaVi: 'Dùng display: grid với grid-template-columns: 108px minmax(0, 1fr), border-top trên .triad-row và margin: 0 cho dd.'
+    });
+
+    // 7. Step 4: Distinct triage pills & readable kept card
+    const cSua = doc.querySelector('[data-quyet-dinh="sua"]');
+    const cSau = doc.querySelector('[data-quyet-dinh="sau"]');
+    const cGiu = doc.querySelector('[data-quyet-dinh="giu"]');
+    const dSua = cSua?.querySelector('.decision');
+    const dSau = cSau?.querySelector('.decision');
+    const dGiu = cGiu?.querySelector('.decision');
+    const who0 = cSua?.querySelector('.note-who');
+    const head0 = cSua?.querySelector('.note-head');
+    let pushedRight = false, pillRad = 0, distinctTags = false, keepReadable = false;
+    if (dSua && dSau && dGiu && who0 && head0) {
+      const dr = rc(dSua), wr = rc(who0), hr = rc(head0);
+      pushedRight = dr.left > wr.right + 8 && Math.abs(hr.right - dr.right) < 6;
+      pillRad = parseFloat(cs(dSua).borderTopLeftRadius);
+      const b1 = cs(dSua).backgroundColor, b2 = cs(dSau).backgroundColor, b3 = cs(dGiu).backgroundColor;
+      distinctTags = b1 !== b2 && b1 !== b3 && b2 !== b3;
+      const gOp = parseFloat(cs(cGiu).opacity);
+      keepReadable = gOp >= 0.9 && cs(cGiu).backgroundColor !== cs(cSua).backgroundColor;
+    }
+    const ok7 = pushedRight && pillRad >= 12 && distinctTags && keepReadable;
+    out.push({
+      ok: ok7,
+      tenEn: 'Step 4 · Clear triage badges and readable kept card',
+      tenVi: 'Bước 4 · Phân loại quyết định rõ ràng, thẻ giữ nguyên vẫn dễ đọc',
+      doEn: `Badge pushed right: ${pushedRight ? 'yes' : 'no'}, pill radius ${fmtNum(pillRad, 0)} px (need 12+), 3 distinct badge colors: ${distinctTags ? 'yes' : 'no'}, kept card tinted & opaque: ${keepReadable ? 'yes' : 'no'}.`,
+      doVi: `Nhãn đẩy sát phải: ${pushedRight ? 'có' : 'chưa'}, bo viên thuốc ${fmtNum(pillRad, 0)} px (cần từ 12), 3 màu nhãn tách biệt: ${distinctTags ? 'có' : 'chưa'}, thẻ giữ nguyên đổi nền không làm mờ: ${keepReadable ? 'có' : 'chưa'}.`,
+      suaEn: 'Add margin-left: auto and border-radius: 999px on .decision, style each [data-quyet-dinh] badge distinctly, and tint [data-quyet-dinh="giu"] background instead of lowering opacity.',
+      suaVi: 'Đặt margin-left: auto và border-radius: 999px cho .decision, tô riêng ba trạng thái [data-quyet-dinh], và đổi background cho [data-quyet-dinh="giu"] thay vì giảm opacity.'
+    });
+
+    // 8. Step 5: Linked pin-to-card interaction & keyboard focus
+    const linkedAll = pins.length >= 4 && pins.every((p) => {
+      const href = p.getAttribute('href') || '';
+      return href.startsWith('#') && Boolean(doc.querySelector(href));
+    });
+    const scrollM = cards[0] ? parseFloat(cs(cards[0]).scrollMarginTop) : 0;
+    let hasTarget = false, hasFocus = false;
+    try {
+      for (const sheet of doc.styleSheets) {
+        for (const rule of sheet.cssRules || []) {
+          const sel = rule.selectorText || '';
+          if (sel.includes(':target')) hasTarget = true;
+          if (sel.includes(':focus-visible')) hasFocus = true;
+        }
+      }
+    } catch {}
+    const ok8 = linkedAll && scrollM >= 12 && hasTarget && hasFocus;
+    out.push({
+      ok: ok8,
+      tenEn: 'Step 5 · Pin-to-card link, target highlight, and focus ring',
+      tenVi: 'Bước 5 · Nối ghim với thẻ, sáng mục chọn và vòng tiêu điểm',
+      doEn: `All pins link to note IDs: ${linkedAll ? 'yes' : 'no'}, scroll-margin-top ${fmtNum(scrollM, 0)} px (need 12+), :target rule: ${hasTarget ? 'yes' : 'no'}, :focus-visible rule: ${hasFocus ? 'yes' : 'no'}.`,
+      doVi: `Mọi ghim trỏ đúng ID thẻ: ${linkedAll ? 'có' : 'chưa'}, scroll-margin-top ${fmtNum(scrollM, 0)} px (cần từ 12), luật :target: ${hasTarget ? 'có' : 'chưa'}, luật :focus-visible: ${hasFocus ? 'có' : 'chưa'}.`,
+      suaEn: 'Add scroll-margin-top: 20px on .note-card, highlight .note-card:target, and define a clear .pin:focus-visible outline.',
+      suaVi: 'Thêm scroll-margin-top: 20px cho .note-card, làm nổi .note-card:target và đặt viền rõ cho .pin:focus-visible.'
+    });
+
+    return out;
+  };
+
+  const runGrade = async () => {
+    const raw = maNop.value.trim();
+    if (!raw) return;
+    const html = await wrapIfCssOnly(raw);
+    khungChong.srcdoc = html;
+    khungCham.onload = () => {
+      try {
+        lastResults = measureDoc(khungCham.contentDocument, khungCham.contentWindow);
+        renderGrade();
+      } catch (err) {
+        tongDiem.hidden = false;
+        tongDiem.className = 'ket hong';
+        tongDiem.textContent = String(err.message);
+      }
+    };
+    khungCham.srcdoc = html;
+    scaleOverlay();
+  };
+
+  UX.$('#btn-grade').addEventListener('click', runGrade);
+  UX.$('#btn-paste-good').addEventListener('click', async () => {
+    try {
+      maNop.value = await fetchText('loi-giai.html');
+      runGrade();
+    } catch {}
+  });
+  UX.$('#btn-paste-bad').addEventListener('click', async () => {
+    try {
+      maNop.value = await fetchText('xau.html');
+      runGrade();
+    } catch {}
+  });
+
+  UX.khiDoiTieng(() => {
+    renderPlayground();
+    renderFoundList();
+    renderGrade();
+  });
+
+  renderPlayground();
+  loadUgly();
+})();
+</script>
+</body>
+</html>

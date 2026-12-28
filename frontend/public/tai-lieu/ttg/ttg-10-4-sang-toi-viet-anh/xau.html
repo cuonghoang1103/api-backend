@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đèn Bàn — Bản xấu</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  background: #000000;
+  color: #ffffff;
+}
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid #333333;
+  background: #000000;
+  margin-bottom: 24px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  color: #ffffff;
+}
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #0f6b54;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Bug 1: nav links hardcoded to short English widths, clipping Vietnamese labels */
+.nav {
+  display: flex;
+  gap: 12px;
+  font-size: 15px;
+}
+.nav a {
+  color: #c7ccc9;
+  text-decoration: none;
+  width: 78px;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 8px 2px;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+}
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid #333333;
+  background: #111111;
+  gap: 2px;
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: #b5bdb8;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.seg button.active {
+  background: #252525;
+  color: #ffffff;
+}
+.desk {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+.panel-main, .panel-art {
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #333333;
+  background: #000000;
+}
+/* Bug 2: tight line-height 1.02 squeezes stacked Vietnamese diacritics */
+.hero-title {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.lead {
+  margin: 0 0 22px;
+  font-size: 16px;
+  max-width: 50ch;
+  color: #d6dbd8;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+}
+/* Bug 3: light-mode dark accent #0f6b54 paired with dark ink on dark page */
+.btn-primary {
+  background: #0f6b54;
+  border: 1px solid #0f6b54;
+  color: #111815;
+  padding: 10px 18px;
+  min-height: 44px;
+}
+/* Bug 4: fixed narrow width and short height let Vietnamese label overflow */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #444444;
+  color: #ffffff;
+  width: 124px;
+  height: 32px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.notes {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.note-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #333333;
+  background: #0a0a0a;
+}
+/* Bug 5: long unbroken string overflows the card without min-width: 0 / overflow-wrap */
+.note-long {
+  max-width: 310px;
+}
+.note-long .note-meta {
+  white-space: nowrap;
+}
+.note-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.note-meta {
+  margin: 0;
+  font-size: 14px;
+  color: #b5bdb8;
+}
+/* Bug 7: light-mode muted text #525c56 on dark card + glaring undimmed cover image */
+.book-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #333333;
+  background: #0c0f0e;
+}
+.cover-img {
+  width: 48px;
+  height: 64px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: block;
+  border: 2px solid #ffffff;
+}
+.book-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #ffffff;
+}
+.book-meta {
+  margin: 0;
+  font-size: 14px;
+  color: #4a544e;
+}
+/* Bug 6: hardcoded bright daylight SVG glaring like a white sticker on dark mode */
+.art-frame {
+  margin: 0;
+  padding: 10px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.art-caption {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #333333;
+}
+@media (max-width: 780px) {
+  .desk { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18h6M10 21h4M7 11l3-6h4l3 6H7zM12 11v7"/>
+      </svg>
+      <span>Đèn Bàn</span>
+    </a>
+    <nav class="nav" data-loi="1" aria-label="Điều hướng chính">
+      <a href="#thu-vien">Thư viện</a>
+      <a href="#ghi-chu">Ghi chú cá nhân</a>
+      <a href="#lich-doc">Lịch đọc trong tuần</a>
+    </nav>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Ngôn ngữ">
+        <button type="button" class="active">VI</button>
+        <button type="button">EN</button>
+      </div>
+      <div class="seg" role="group" aria-label="Giao diện sáng tối">
+        <button type="button">Sáng</button>
+        <button type="button" class="active">Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="desk">
+    <section class="panel-main">
+      <h1 class="hero-title" data-loi="2">Đọc sâu mỗi tối, không mỏi mắt khi mở sách đêm khuya</h1>
+      <p class="lead">Mọi đoạn trích, ghi chú bên lề và tiến độ đọc nằm gọn trên một mặt giấy yên tĩnh. Đổi sang nền tối khi tắt đèn hoặc chuyển ngữ chỉ bằng một chạm.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-loi="3">Tiếp tục đọc chương 4</button>
+        <button type="button" class="btn btn-ghost" data-loi="4">Tải xuống bản ghi chú</button>
+      </div>
+      <div class="notes">
+        <article class="note-card">
+          <h2 class="note-title">Ánh đèn vàng trước giờ ngủ</h2>
+          <p class="note-meta">Trích đoạn trang 84 · Lưu lúc 21:40</p>
+        </article>
+        <article class="note-card note-long" data-loi="5">
+          <h2 class="note-title">Tệp đồng bộ ngoại tuyến mới nhất</h2>
+          <p class="note-meta">ghichu-chuong04-langgom-phienban-dongbo-2026.md</p>
+        </article>
+      </div>
+      <div class="book-strip" data-loi="7">
+        <img class="cover-img" width="48" height="64" alt="Bìa sách Đường về làng gốm" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 128'%3E%3Crect width='96' height='128' fill='%23fbf5e8'/%3E%3Ccircle cx='48' cy='46' r='22' fill='%23e8b86d'/%3E%3Cpath d='M18 96 Q48 74 78 96 L78 128 L18 128 Z' fill='%23c4744f'/%3E%3Crect x='24' y='16' width='48' height='6' rx='3' fill='%231a211d'/%3E%3C/svg%3E">
+        <div>
+          <p class="book-title">Đường về làng gốm</p>
+          <p class="book-meta">Đã đọc 4 trên 6 chương (67 %)</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel-art">
+      <figure class="art-frame" data-loi="6">
+        <svg class="scene" viewBox="0 0 420 280" role="img" aria-label="Khung cửa sổ ban ngày chói sáng">
+          <rect fill="#dcebf2" x="0" y="0" width="420" height="200" rx="12"/>
+          <circle fill="#f0b95b" cx="312" cy="64" r="24"/>
+          <rect fill="#ffffff" x="82" y="48" width="66" height="14" rx="7"/>
+          <rect fill="#ffffff" x="112" y="58" width="52" height="12" rx="6"/>
+          <path fill="#a8c7bc" d="M0 156 Q96 112 204 146 T420 132 L420 200 L0 200 Z"/>
+          <path fill="#739e8d" d="M0 174 Q128 136 252 168 T420 154 L420 200 L0 200 Z"/>
+          <line stroke="#ffffff" fill="none" x1="210" y1="0" x2="210" y2="196" stroke-width="5"/>
+          <rect fill="#d8cbb8" x="0" y="196" width="420" height="84"/>
+          <line stroke="#ffffff" fill="none" x1="0" y1="196" x2="420" y2="196" stroke-width="5"/>
+          <rect fill="#0f6b54" x="56" y="232" width="44" height="8" rx="4"/>
+          <path fill="#0f6b54" d="M74 232 L86 154 L94 154 L82 232 Z"/>
+          <path fill="#0f6b54" d="M86 154 L126 142 L128 149 L88 161 Z"/>
+          <path fill="#0f6b54" d="M110 144 L144 144 L152 164 L102 164 Z"/>
+          <path fill="#fffdf8" stroke="#dcd8ce" d="M138 228 Q174 218 206 226 L206 254 Q174 246 138 254 Z" stroke-width="1.5"/>
+          <path fill="#fffdf8" stroke="#dcd8ce" d="M274 228 Q238 218 206 226 L206 254 Q238 246 274 254 Z" stroke-width="1.5"/>
+          <rect fill="#c97b54" x="314" y="214" width="32" height="32" rx="5"/>
+          <path stroke="#c97b54" d="M346 221 h7 a6 6 0 0 1 0 14 h-7" fill="none" stroke-width="3.5"/>
+        </svg>
+        <figcaption class="art-caption">Góc đọc ban ngày dán thẳng lên nền đen.</figcaption>
+      </figure>
+    </aside>
+  </main>
+</div>
+</body>
+</html>

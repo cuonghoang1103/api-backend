@@ -1,0 +1,483 @@
+<span class="eyebrow">Chương 9 · Bài 9.6</span>
+<h2>Three.js: một vật xoay được</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một trang trưng bày căn nhà nhỏ từ Bài 9.4 xoay mượt bằng chuột hoặc ngón tay, dừng khi ẩn tab và tự dọn bộ nhớ đồ hoạ, đồng thời giải thích được từng con số khi phỏng vấn.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi gõ mã, bạn mở <a href="/tai-lieu/ttg/ttg-9-6-three-js/mau.html" target="_blank" rel="noopener">bản mẫu căn nhà xoay được</a>, kéo thử xung quanh rồi ghi lại ba dự đoán ra giấy. Cuối bài mình sẽ so với số thật.</p>
+<ol>
+<li>Nhìn các cạnh tường và mái ngói trong bản mẫu: nếu góc mở ống kính thường nằm giữa 20 và 90 độ, bạn đoán góc máy ở đây vào khoảng bao nhiêu độ?</li>
+<li>So bức tường đón nắng với bức tường nằm trong bóng: bạn đoán đèn mặt trời sáng gấp khoảng mấy lần đèn bầu trời?</li>
+<li>Thử xoay nhẹ căn nhà rồi thả tay ra và đếm nhẩm: mô hình còn trôi thêm khoảng bao nhiêu phần của một giây trước khi dừng hẳn?</li>
+</ol>
+<p>Ghi theo mắt bạn thấy, đừng mở DevTools vội nhé.</p>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Khung xem 3D này gồm năm lớp xếp chồng từ tĩnh tới động.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Sân khấu, máy ảnh và máy vẽ</span><span class="lz-d">Tạo không gian chứa vật, đặt góc máy tự nhiên và vẽ mép nét lên thẻ canvas.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Ánh sáng và bóng đổ</span><span class="lz-d">Phối đèn nắng ấm với đèn bầu trời để mảng tối không bị đen kịt.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Mô hình từ Blender</span><span class="lz-d">Nạp căn nhà chi tiết thay cho khối thử, đồng thời giữ bản khối nếu mở ngoại tuyến.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Kéo xoay và rào chắn</span><span class="lz-d">Cho kéo xoay trôi êm khi thả tay và chặn máy ảnh chui xuống gầm đất.</span></div>
+<div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Co giãn và dọn bộ nhớ</span><span class="lz-d">Giữ hình không méo, ngắt vòng lặp khi ẩn tab và trả bộ nhớ khi rời trang.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-9-6-three-js/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> vào một thư mục riêng. Cạnh thư mục đó, bạn đặt <a href="/tai-lieu/ttg/three/three-hoc.js" target="_blank" rel="noopener"><code>three-hoc.js</code></a> trong thư mục <code>three</code> và giải nén <a href="/tai-lieu/ttg/nha/nha.zip">gói căn nhà</a> thành thư mục <code>nha</code>. Tệp có sẵn khung HTML, màu sáng tối, thẻ nạp <code>../three/three-hoc.js</code> (tạo biến <code>THREE</code>) cùng khối nhà thử; bạn gõ ngay dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: dựng sân khấu, máy ảnh và máy vẽ</h3>
+<p>Hãy nghĩ tới một trường quay thu nhỏ: sân khấu là cảnh (scene), máy quay trên chân máy là máy ảnh phối cảnh (perspective camera), còn người thợ chiếu khung hình lên trang là máy vẽ WebGL (renderer). Xong bước này, khối nhà thử sẽ đứng gọn giữa khung ở góc ba phần tư.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-6-three-js/buoc-1.webp" width="960" height="760" loading="lazy" alt="Bóng đen sắc nét của căn nhà khối đứng cân đối giữa nền sáng, chưa bật đèn"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn chọn góc mở ống kính cho <code>PerspectiveCamera</code>, đặt điểm nhìn <code>targetPos</code> hơi nhỉnh trên mặt đất và đặt toạ độ đứng bằng <code>camera.position.set</code>. Với <code>WebGLRenderer</code>, bạn bật khử răng cưa <code>antialias</code> rồi chặn trần mật độ điểm ảnh trong <code>setPixelRatio</code>.</p>
+<pre><code>  const scene = new THREE.Scene();
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+  const camera = new THREE.PerspectiveCamera(___, width / height, 0.1, 100);
+  const targetPos = new THREE.Vector3(___);
+  camera.position.set(___);
+  camera.lookAt(targetPos);
+  const homePos = camera.position.clone();
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: ___, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, ___));
+  renderer.setSize(width, height, false);
+
+  const modelSlot = new THREE.Group();
+  modelSlot.add(buildBlockHouse());
+  scene.add(modelSlot);
+  statusEl.textContent = 'Khối dựng thử';
+  renderer.render(scene, camera);</code></pre>
+<p><strong>Đúng rồi khi:</strong> khung xám ấm hiện lên hình bóng đen sắc nét của căn nhà khối đặt ngay giữa khung; màu chưa lên vì sân khấu chưa có đèn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mô hình kiến trúc nhìn thẳng cạnh hơn với ống kính hẹp đứng xa hay ống kính rộng đứng sát?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn góc ống kính hẹp vừa phải, đứng chéo phía trước bên phải và nhìn vào khoảng giữa thân tường. Bật làm mượt cạnh và đặt trần mật độ điểm ảnh vừa đủ nét.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Góc <code>35</code>, tâm <code>0, 1.3, 0</code>, vị trí <code>9.2, 5.8, 10.8</code>, khử răng cưa <code>true</code> và trần mật độ <code>2</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: scene, camera, renderer, and placeholder house */
+  const scene = new THREE.Scene();
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+  /* 35 degrees avoids wide-angle distortion on miniature architecture */
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+  const targetPos = new THREE.Vector3(0, 1.3, 0);
+  camera.position.set(9.2, 5.8, 10.8);
+  camera.lookAt(targetPos);
+  const homePos = camera.position.clone();
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  /* Cap pixelRatio at 2 to keep edges crisp without quadrupling GPU pixels */
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(width, height, false);
+
+  const modelSlot = new THREE.Group();
+  modelSlot.add(buildBlockHouse());
+  scene.add(modelSlot);
+  statusEl.textContent = 'Khối dựng thử';
+  renderer.render(scene, camera);</code></pre><p><code>alpha: true</code> giúp nền canvas trong suốt để ăn theo nền sáng tối của CSS, còn <code>homePos</code> lưu sẵn góc đầu cho nút Chạy lại.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc máy thành <code>85</code> và kéo máy ảnh tới <code>4.2, 2.8, 5.0</code>. Tường sẽ nghiêng vào trong như camera an ninh; xem xong trả lại như cũ.</p>
+
+<h3>Bước 2: bật hai nguồn đèn và đổ bóng mềm</h3>
+<p>Ngoài trời luôn có mặt trời chiếu hướng chính (đèn song song, directional light) đi cùng ánh sáng dịu từ vòm trời và mặt cỏ hắt lên (đèn bán cầu, hemisphere light). Ta cũng bật <code>ACESFilmicToneMapping</code> để vùng đón nắng không bị cháy trắng bệt.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-6-three-js/buoc-2.webp" width="960" height="760" loading="lazy" alt="Căn nhà khối hiện rõ màu tường kem, mái đất nung và bóng đổ mềm trên mặt cỏ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn bật bóng đổ ở <code>renderer.shadowMap.enabled</code> và trên đèn nắng bằng <code>sunLight.castShadow</code>. Sau đó chọn độ sáng nhẹ cho <code>HemisphereLight</code>, độ sáng chính cho <code>DirectionalLight</code> và đặt nắng cao phía trên bên trái bằng <code>sunLight.position.set</code>.</p>
+<pre><code>  renderer.shadowMap.enabled = ___;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const skyLight = new THREE.HemisphereLight(0xcfe0ff, 0x7d8a68, ___);
+  scene.add(skyLight);
+
+  const sunLight = new THREE.DirectionalLight(0xfff1dc, ___);
+  sunLight.position.set(___);
+  sunLight.castShadow = ___;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.near = 2;
+  sunLight.shadow.camera.far = 32;
+  sunLight.shadow.camera.left = -6;
+  sunLight.shadow.camera.right = 6;
+  sunLight.shadow.camera.top = 6;
+  sunLight.shadow.camera.bottom = -6;
+  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.normalBias = 0.04;
+  scene.add(sunLight);
+  renderer.render(scene, camera);</code></pre>
+<p><strong>Đúng rồi khi:</strong> hình bóng đen lập tức hiện rõ tường kem, mái đất nung, đĩa cỏ xanh và vệt bóng mềm ngả sang phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu tắt một trong hai công tắc đổ bóng, hoặc để đèn bầu trời mạnh ngang mặt trời thì bóng sẽ ra sao?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bật cả hai công tắc bóng đổ, đặt đèn bán cầu mức dịu dưới một đơn vị, còn đèn mặt trời mạnh hơn rõ rệt ở góc cao phía trước bên trái.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>renderer.shadowMap.enabled = true</code>, <code>sunLight.castShadow = true</code>, đèn bầu trời <code>0.9</code>, đèn nắng <code>2.4</code> tại <code>-7, 12, 9</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: sky fill, warm sun key light, and soft shadows */
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  /* Cool sky above and muted grass bounce below keep shadows readable */
+  const skyLight = new THREE.HemisphereLight(0xcfe0ff, 0x7d8a68, 0.9);
+  scene.add(skyLight);
+
+  /* Warm sun from upper-left front matches the Blender studio setup */
+  const sunLight = new THREE.DirectionalLight(0xfff1dc, 2.4);
+  sunLight.position.set(-7, 12, 9);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.near = 2;
+  sunLight.shadow.camera.far = 32;
+  sunLight.shadow.camera.left = -6;
+  sunLight.shadow.camera.right = 6;
+  sunLight.shadow.camera.top = 6;
+  sunLight.shadow.camera.bottom = -6;
+  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.normalBias = 0.04;
+  scene.add(sunLight);
+  renderer.render(scene, camera);</code></pre><p>Hộp <code>shadow.camera</code> ôm vừa đĩa cỏ giúp bản đồ bóng 1024 mịn cạnh mà không tốn thêm bộ nhớ, còn <code>normalBias</code> giữ tường khỏi bị sọc bóng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi độ sáng <code>skyLight</code> thành <code>0</code>. Mặt khuất của căn nhà sẽ sập thành màu đen đặc; xem xong trả lại mức cũ.</p>
+
+<h3>Bước 3: nạp căn nhà từ Blender và giữ bản dự phòng</h3>
+<p>Hãy coi <code>modelSlot</code> như một khay trưng bày. Trong lúc mô hình gỗ đặt làm chưa giao tới, người chủ để tạm mẫu khối bìa trên khay; hàng tới thì nhấc khối cũ ra và đặt hàng thật vào. Bộ nạp glTF (GLTFLoader) làm đúng việc đó: chạy qua máy chủ nhỏ <code>npx serve</code> thì nạp căn nhà Blender, còn mở thẳng từ ổ cứng bị trình duyệt chặn <code>fetch</code> (xem lại ở <a href="/courses/web-foundations/learn?lessonSlug=wf-5-4-fetch-apis">bài 5.4 khoá Nền tảng web</a>) thì giữ nguyên bản khối.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-6-three-js/buoc-3.webp" width="960" height="760" loading="lazy" alt="Căn nhà chi tiết từ Blender đã nạp xong với cửa xanh, hai cửa sổ vàng, ống khói và ba tán cây"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn tạo bộ nạp từ <code>THREE</code>, truyền đường dẫn mô hình cho <code>loader.load</code> và bật <code>node.castShadow</code> cho từng lưới con. Khi tải xong, bạn làm trống nhóm <code>modelSlot</code> rồi thả gốc cảnh vừa nạp vào.</p>
+<pre><code>  const loader = new THREE.___();
+  loader.load(
+    ___,
+    (gltf) => {
+      gltf.scene.traverse((node) => {
+        if (node.isMesh) {
+          node.castShadow = ___;
+          node.receiveShadow = true;
+        }
+      });
+      modelSlot.___();
+      modelSlot.add(___);
+      statusEl.textContent = 'Mô hình chi tiết';
+      renderer.render(scene, camera);
+    },
+    undefined,
+    () => {
+      statusEl.textContent = 'Bản khối dự phòng';
+    }
+  );</code></pre>
+<p><strong>Đúng rồi khi:</strong> mở trang qua <code>npx serve</code>, căn nhà khối ở Bước 2 biến mất và thay bằng căn nhà Blender đủ cửa xanh, cửa sổ vàng, ống khói và ba tán cây đổ bóng xuống cỏ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu quên làm trống <code>modelSlot</code> trước khi thêm mô hình mới, hai căn nhà nằm đè lên nhau sẽ trông ra sao?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng bộ đọc tệp glTF trong <code>THREE</code>, trỏ lên một cấp vào thư mục nhà dùng chung. Khi tải xong, bật đổ bóng trên từng lưới, dọn sạch nhóm cũ rồi gắn gốc cảnh mới vào.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>new THREE.GLTFLoader()</code>, <code>'../nha/nha.glb'</code>, <code>node.castShadow = true</code>, <code>modelSlot.clear()</code> và <code>gltf.scene</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: load the Blender GLB model, keep the block house on fetch error */
+  const loader = new THREE.GLTFLoader();
+  loader.load(
+    '../nha/nha.glb',
+    (gltf) => {
+      gltf.scene.traverse((node) => {
+        if (node.isMesh) {
+          node.castShadow = true;
+          node.receiveShadow = true;
+        }
+      });
+      modelSlot.clear();
+      modelSlot.add(gltf.scene);
+      statusEl.textContent = 'Mô hình chi tiết';
+      renderer.render(scene, camera);
+    },
+    undefined,
+    () => {
+      statusEl.textContent = 'Bản khối dự phòng';
+    }
+  );</code></pre><p>Tệp xuất từ Blender mặc định tắt bóng trên từng lưới con, nên vòng <code>traverse</code> giúp cây và mái đổ bóng thật lên bãi cỏ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm bỏ dòng bật <code>castShadow</code> trên các lưới con rồi tải lại. Căn nhà và ba cái cây trông như đang lơ lửng vì mất bóng tiếp xúc; xem xong viết lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: mở thẳng tệp qua <code>file://</code> rồi tưởng mô hình hỏng.</strong> Trình duyệt chặn <code>fetch</code> trên tệp cục bộ bằng lỗi CORS. Hãy chạy <code>npx serve</code> ở thư mục cha để mở qua <code>http://localhost</code> và luôn giữ nhánh dự phòng khi lỗi.</p></div>
+
+<h3>Bước 4: kéo để xoay và thả thì trôi</h3>
+<p>Hãy hình dung căn nhà đặt trên một bàn xoay gốm nặng: thả tay ra thì bàn vẫn trôi êm thêm một nhịp nhờ quán tính (độ cản, tiếng Anh gọi là damping), còn mấy cục chặn giữ người xem không lật máy ảnh xuống gầm đĩa đất. Vòng lặp <code>requestAnimationFrame</code> (xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>) và kiểm tra giảm chuyển động (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>) đã có sẵn bên dưới.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-6-three-js/buoc-4.webp" width="960" height="760" loading="lazy" alt="Khung xem căn nhà đã hiện dòng gợi ý kéo xoay cùng hai nút Chạy lại và Tự xoay"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn bật <code>controls.enableDamping</code> và đặt <code>controls.dampingFactor</code> để dừng êm tay. Sau đó giới hạn khoảng thu phóng bằng <code>minDistance</code>, <code>maxDistance</code> và chặn góc chúc xuống bằng <code>maxPolarAngle</code>.</p>
+<pre><code>  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.copy(targetPos);
+  controls.enableDamping = ___;
+  controls.dampingFactor = ___;
+  controls.enablePan = false;
+  controls.minDistance = ___;
+  controls.maxDistance = ___;
+  controls.maxPolarAngle = ___;
+  controls.autoRotateSpeed = 0.9;
+  if (reducedMotion) {
+    controls.enableDamping = false;
+    btnSpin.disabled = true;
+  }
+  controls.update();
+
+  orbitHint.hidden = false;
+  btnReset.hidden = false;
+  btnSpin.hidden = false;
+
+  let frameId = 0;
+  let disposed = false;
+
+  function tick() {
+    frameId = requestAnimationFrame(tick);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  frameId = requestAnimationFrame(tick);
+
+  btnReset.addEventListener('click', () => {
+    if (disposed) return;
+    camera.position.copy(homePos);
+    controls.target.copy(targetPos);
+    controls.autoRotate = false;
+    btnSpin.setAttribute('aria-pressed', 'false');
+    controls.update();
+    renderer.render(scene, camera);
+  });
+
+  btnSpin.addEventListener('click', () => {
+    if (disposed || reducedMotion) return;
+    controls.autoRotate = !controls.autoRotate;
+    btnSpin.setAttribute('aria-pressed', String(controls.autoRotate));
+  });</code></pre>
+<p><strong>Đúng rồi khi:</strong> gợi ý kéo xoay cùng hai nút Chạy lại và Tự xoay hiện ra; kéo chuột thấy trôi nhẹ sau khi thả tay, kéo chuột lên hết cỡ thì máy ảnh khựng ngay trên mép cỏ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Góc chúc đo từ đỉnh thẳng đứng bằng 0, vậy ngang mặt đất là góc bao nhiêu và ta nên chặn nhỏ hơn một chút bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Bật quán tính với hệ số cản nhỏ cho êm tay, giữ khoảng thu phóng nằm ngoài mép đĩa cỏ và khoá góc chúc ngay phía trên đường chân trời.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p><code>enableDamping = true</code>, <code>dampingFactor = 0.06</code>, <code>minDistance = 7</code>, <code>maxDistance = 22</code>, <code>maxPolarAngle = Math.PI * 0.47</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: drag to orbit, glide on release, and keep safe angle limits */
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.copy(targetPos);
+  controls.enableDamping = true;
+  /* 0.06 glides smoothly to rest in about 0.8 seconds at 60 fps */
+  controls.dampingFactor = 0.06;
+  controls.enablePan = false;
+  controls.minDistance = 7;
+  controls.maxDistance = 22;
+  /* 0.47 * PI (~84.6 deg) keeps the camera from dipping under the ground disc */
+  controls.maxPolarAngle = Math.PI * 0.47;
+  controls.autoRotateSpeed = 0.9;
+  if (reducedMotion) {
+    controls.enableDamping = false;
+    btnSpin.disabled = true;
+  }
+  controls.update();
+
+  orbitHint.hidden = false;
+  btnReset.hidden = false;
+  btnSpin.hidden = false;
+
+  let frameId = 0;
+  let disposed = false;
+
+  function tick() {
+    frameId = requestAnimationFrame(tick);
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  frameId = requestAnimationFrame(tick);
+
+  btnReset.addEventListener('click', () => {
+    if (disposed) return;
+    camera.position.copy(homePos);
+    controls.target.copy(targetPos);
+    controls.autoRotate = false;
+    btnSpin.setAttribute('aria-pressed', 'false');
+    controls.update();
+    renderer.render(scene, camera);
+  });
+
+  btnSpin.addEventListener('click', () => {
+    if (disposed || reducedMotion) return;
+    controls.autoRotate = !controls.autoRotate;
+    btnSpin.setAttribute('aria-pressed', String(controls.autoRotate));
+  });</code></pre><p>Nhớ gọi <code>controls.update()</code> mỗi khung trong <code>tick()</code> thì quán tính mới trôi, còn <code>enablePan = false</code> giữ căn nhà không bị kéo lệch khỏi tâm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>maxPolarAngle</code> thành <code>Math.PI</code> rồi kéo mạnh lên trên. Máy ảnh sẽ chui xuống gầm làm lộ đáy phẳng của đĩa đất; xem xong trả lại mức cũ.</p>
+
+<h3>Bước 5: co giãn theo khung, dừng khi ẩn và dọn bộ nhớ</h3>
+<p>Cảnh 3D giống xưởng gốm chạy điện: khách rời đi (ẩn tab) thì tắt mô-tơ ngay, còn đóng cửa xưởng (rời trang hoặc bấm Tắt 3D) thì dọn sạch từng khuôn đúc vì trình duyệt không tự thu gom bộ nhớ GPU (xem thêm rò rỉ bộ nhớ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">bài 15.4 khoá Nền tảng web</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-9-6-three-js/buoc-5.webp" width="960" height="760" loading="lazy" alt="Khung xem hoàn chỉnh đã có đủ ba nút Chạy lại, Tự xoay và Tắt 3D"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bộ <code>ResizeObserver</code> tự gọi <code>syncSize</code> khi khung <code>stage</code> đổi cỡ; sau <code>camera.aspect</code> bạn gọi hàm cập nhật ma trận chiếu. Khi đổi tab, bạn đọc cờ ẩn trên <code>document</code> rồi huỷ khung đang chờ. Trong <code>disposeScene</code>, bạn giải phóng <code>node.geometry</code> và gắn hàm dọn vào sự kiện rời trang trên <code>window</code>.</p>
+<pre><code>  function syncSize() {
+    if (disposed) return;
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
+    camera.___();
+    renderer.setSize(w, h, false);
+    renderer.render(scene, camera);
+  }
+
+  const observer = new ResizeObserver(syncSize);
+  observer.observe(stage);
+
+  function onVisibilityChange() {
+    if (disposed) return;
+    if (document.___) {
+      ___(frameId);
+      frameId = 0;
+    } else if (!frameId) {
+      frameId = requestAnimationFrame(tick);
+    }
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  function disposeScene(event) {
+    if (disposed || event.persisted) return; // the Back button may bring this page back as it was
+    disposed = true;
+    cancelAnimationFrame(frameId);
+    frameId = 0;
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    controls.dispose();
+    scene.traverse((node) => {
+      if (!node.isMesh) return;
+      node.geometry.___();
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      mats.forEach((m) => {
+        if (m.map) m.map.dispose();
+        m.dispose();
+      });
+    });
+    renderer.dispose();
+    statusEl.textContent = 'Đã tắt 3D';
+    orbitHint.hidden = true;
+    btnReset.disabled = true;
+    btnSpin.disabled = true;
+    btnPower.disabled = true;
+  }
+
+  btnPower.hidden = false;
+  btnPower.addEventListener('click', disposeScene);
+  window.addEventListener('___', disposeScene);</code></pre>
+<p><strong>Đúng rồi khi:</strong> nút Tắt 3D hiện ra ở thanh điều khiển; thu hẹp cửa sổ thì nhà co gọn không bị dẹt, còn bấm Tắt 3D thì cảnh dừng hẳn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao chỉ gán <code>camera.aspect</code> chưa đủ để khung hết méo, và sự kiện rời trang nào tin cậy trên trình duyệt mới?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gọi hàm tính lại ma trận chiếu của máy ảnh, kiểm tra cờ ẩn của tài liệu để huỷ khung chờ, gọi hàm giải phóng hình học trong vòng duyệt và gắn vào sự kiện rời trang.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Năm chỗ trống là <code>updateProjectionMatrix</code>, <code>hidden</code>, <code>cancelAnimationFrame</code>, <code>dispose</code> và <code>'pagehide'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>  /* Step 5: responsive resize, pause when hidden, and dispose GPU memory */
+  function syncSize() {
+    if (disposed) return;
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    renderer.render(scene, camera);
+  }
+
+  const observer = new ResizeObserver(syncSize);
+  observer.observe(stage);
+
+  function onVisibilityChange() {
+    if (disposed) return;
+    if (document.hidden) {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    } else if (!frameId) {
+      frameId = requestAnimationFrame(tick);
+    }
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
+  function disposeScene(event) {
+    if (disposed || event.persisted) return; // the Back button may bring this page back as it was
+    disposed = true;
+    cancelAnimationFrame(frameId);
+    frameId = 0;
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    controls.dispose();
+    scene.traverse((node) => {
+      if (!node.isMesh) return;
+      node.geometry.dispose();
+      const mats = Array.isArray(node.material) ? node.material : [node.material];
+      mats.forEach((m) => {
+        if (m.map) m.map.dispose();
+        m.dispose();
+      });
+    });
+    renderer.dispose();
+    statusEl.textContent = 'Đã tắt 3D';
+    orbitHint.hidden = true;
+    btnReset.disabled = true;
+    btnSpin.disabled = true;
+    btnPower.disabled = true;
+  }
+
+  btnPower.hidden = false;
+  btnPower.addEventListener('click', disposeScene);
+  window.addEventListener('pagehide', disposeScene);</code></pre><p><code>ResizeObserver</code> bám đúng khung chứa thay vì chỉ cửa sổ, còn <code>disposeScene()</code> trả sạch hình học, vật liệu và ngữ cảnh WebGL.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm rào dòng cập nhật ma trận chiếu trong <code>syncSize()</code> rồi kéo hẹp cửa sổ. Căn nhà sẽ bị bóp dẹt ngang vì máy ảnh giữ tỉ lệ cũ; xem xong bỏ rào ngay.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên <code>dispose()</code> khi đổi màn hình.</strong> Trình duyệt chỉ giữ chừng 8 tới 16 ngữ cảnh WebGL; tạo mới mà không dọn sẽ gây mất ngữ cảnh. Gói phần dọn thành một hàm riêng để tái dùng khi tách component React ở Bài 10.2.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng Bài 9.6</span>
+    <span class="lc-sub">Kéo thử thông số, tìm 7 lỗi và tự chấm tệp của bạn</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-9-6-three-js.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ mình so ba dự đoán ban đầu nhé. Góc ống kính là 35 độ nên cạnh tường thẳng gọn. Đèn mặt trời ở mức 2,4 và đèn bầu trời ở mức 0,9, tức nguồn chính sáng gấp gần 2,7 lần nguồn phụ. Với độ cản 0,06, lực trôi giảm xuống dưới 5 % sau 49 khung hình, khoảng 0,82 giây.</p>
+<table>
+<thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao chọn số đó</th></tr></thead>
+<tbody>
+<tr><td>Góc máy ảnh</td><td><code>35°</code></td><td>Giữ cạnh nhà thẳng tự nhiên, tránh méo góc rộng</td></tr>
+<tr><td>Trần mật độ điểm ảnh</td><td><code>Math.min(dpr, 2)</code></td><td>Đủ nét mà nhẹ hơn 2,25 lần so với để mức 3</td></tr>
+<tr><td>Đèn bầu trời và đèn nắng</td><td><code>0.9</code> và <code>2.4</code></td><td>Có khối sáng tối rõ theo mắt mình mà bóng không đen đặc</td></tr>
+<tr><td>Độ cản quán tính</td><td><code>0.06</code></td><td>Trôi êm khoảng 0,82 giây rồi dừng gọn</td></tr>
+<tr><td>Thu phóng và góc chúc</td><td><code>7</code>–<code>22</code>, <code>84,6°</code></td><td>Không xuyên tường và dừng cao hơn mặt cỏ 5,4 độ</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Khoảng cách từ máy ảnh tới tâm nhà: 14,88 đơn vị.
+Vùng nhìn thấy ở khung 16:10 với góc 35 độ: rộng 15,02, cao 9,39 đơn vị; đĩa đất 8,4 đơn vị chiếm 55,9 % bề ngang.
+Góc chúc tối đa: 84,6 độ, dừng cao hơn mặt đất 5,4 độ.
+Độ cản 0,06 ở 60 khung hình mỗi giây: tốc độ trôi giảm dưới 5 % sau 49 khung hình, tức 0,82 giây.
+Khung 880 × 550 điểm CSS khi chặn mật độ ở mức 2: vẽ 1,94 triệu điểm ảnh, nhẹ hơn 2,25 lần so với để mức 3.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-6-three-js/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tìm bảy lỗi trong 5 phút, hoặc bấm trực tiếp ở mục 2 trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi ở bản xấu</summary>
+<ol>
+<li>Lỗi 1: góc ống kính 85 độ đặt quá sát làm tường và mái bị méo xiên.</li>
+<li>Lỗi 2: chỉ có một đèn gắt mức 5 mà thiếu đèn bầu trời nên mặt khuất tối đen.</li>
+<li>Lỗi 3: tắt khử răng cưa và mật độ 0,55 làm mép mái bị răng cưa rõ.</li>
+<li>Lỗi 4: bỏ khoá góc chúc làm lộ mặt đáy phẳng dưới đĩa đất.</li>
+<li>Lỗi 5: tắt quán tính, tự xoay quá nhanh và thiếu nút Chạy lại.</li>
+<li>Lỗi 6: chữ hướng dẫn mờ sát góc 2 px và thiếu <code>touch-action: none</code>.</li>
+<li>Lỗi 7: không tự co giãn, không dừng khi ẩn tab và không dọn bộ nhớ GPU.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và so với lời giải</h3>
+<p>Vào mục 3 của trang mô phỏng, dán mã của bạn, bấm Chấm mã của tôi rồi kéo thanh chồng hình để so. Sau cùng mới mở <a href="/tai-lieu/ttg/ttg-9-6-three-js/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30–45 phút, không dùng AI): đổi không khí theo gu riêng</strong></p>
+<p>Giữ nguyên các mã <code>#stage</code>, <code>#stage-canvas</code>, <code>#model-status</code>, <code>#orbit-hint</code>, <code>#btn-reset</code>, <code>#btn-spin</code>, <code>#btn-power</code> và đổi ít nhất ba quyết định. Máy chấm nhận góc máy <code>25°</code>–<code>50°</code>, đèn nắng <code>1,0</code>–<code>3,6</code> (có đổ bóng), đèn bù <code>0,3</code>–<code>1,8</code>, độ cản <code>0,02</code>–<code>0,15</code>, <code>minDistance</code> từ <code>4</code>, <code>maxDistance</code> tối đa <code>35</code> và <code>maxPolarAngle</code> không quá <code>90°</code>; màu đèn và nền trang hoàn toàn tự do.</p>
+<p>Ví dụ nắng chiều đạt chuẩn: góc <code>28°</code>, nắng <code>0xffd29d</code> mức <code>2.8</code>, đèn trời <code>0x9bb3e6</code> mức <code>0.7</code> và độ cản <code>0.04</code>.</p>
+<p><strong>Đạt khi:</strong> đổi ít nhất ba quyết định, gọn đẹp ở cả 390 px và 1280 px trên hai nền sáng tối, và đạt đủ 7 tiêu chí.</p>
+<p>Ghi lại <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+<li>Mình đã chọn đổi gì?</li>
+<li>Vì sao mình chọn như vậy?</li>
+<li>Mình đã thử và bỏ đi phương án nào?</li>
+</ol>
+<p>Ví dụ: (1) Mình chọn góc 28 độ, nắng chiều mức 2,8 và độ cản 0,04 trên nền giấy xám ấm. (2) Theo mắt mình, nắng ấm làm mái ngói nổi hơn và độ cản nhỏ tạo cảm giác mô hình đầm tay. (3) Mình thử nền xanh đậm ở chế độ sáng nhưng bỏ vì viền cỏ bị chìm.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Chỉ nhúng một mô hình 3D nhỏ lên web, sao phải chặn mật độ điểm ảnh và viết hàm dọn bộ nhớ?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "WebGL cấp bộ nhớ trên GPU mà trình duyệt không tự thu gom. Mình chặn <code>devicePixelRatio</code> ở mức 2, dừng vòng lặp ở <code>visibilitychange</code> để khỏi đốt pin ở tab nền và gọi <code>dispose()</code> khi rời trang. Đánh đổi là thêm chừng hai chục dòng quản lý vòng đời, nhưng trên khung 880 nhân 550 điểm CSS nó giảm hơn một nửa số điểm ảnh vẽ mỗi khung và tránh lỗi mất ngữ cảnh WebGL."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "WebGL allocates GPU buffers that garbage collection does not free. Capping devicePixelRatio at 2, pausing on visibilitychange, and calling dispose on pagehide adds twenty lines of lifecycle code while cutting pixel work in half and preventing context leaks."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Scene / Camera / Renderer</span><span class="v">Ba mảnh gốc gồm sân khấu chứa vật, ống kính phối cảnh và máy vẽ lên canvas.</span></div>
+  <div class="kv"><span class="k">HemisphereLight / DirectionalLight</span><span class="v">Cặp đèn bầu trời dịu và đèn mặt trời song song tạo bóng đổ tự nhiên.</span></div>
+  <div class="kv"><span class="k">GLTFLoader (.glb)</span><span class="v">Bộ đọc tệp mô hình 3D chuẩn web xuất từ Blender gồm hình học và vật liệu.</span></div>
+  <div class="kv"><span class="k">OrbitControls &amp; damping</span><span class="v">Điều khiển kéo xoay quanh tâm có quán tính trôi êm và giới hạn góc.</span></div>
+  <div class="kv"><span class="k">dispose()</span><span class="v">Phương thức trả bộ nhớ hình học, vật liệu và WebGL về cho GPU khi gỡ cảnh.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+<li>Mọi cảnh Three.js gọn gồm năm lớp: sân khấu và máy ảnh góc hẹp, hai nguồn đèn đổ bóng, bộ nạp glTF có dự phòng, điều khiển xoay có rào chắn và hàm dọn bộ nhớ.</li>
+<li>Trình duyệt chặn <code>fetch</code> trên tệp <code>file://</code>, nên hãy chạy <code>npx serve</code> để nạp <code>nha.glb</code> và luôn giữ khối dựng sẵn khi tải lỗi.</li>
+<li>Chặn mật độ điểm ảnh ở mức 2, dừng vòng lặp khi ẩn tab, tôn trọng <code>prefers-reduced-motion</code> và dọn sạch ở <code>pagehide</code>; Bài 9.7 sẽ cân khi nào ảnh dựng sẵn tốt hơn 3D thật.</li>
+</ul>
+
+<p><strong>Nguồn chính thức:</strong> <a href="https://threejs.org/docs/" target="_blank" rel="noopener">Three.js Documentation</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API" target="_blank" rel="noopener">MDN Web Docs: WebGL</a>, <a href="https://www.khronos.org/gltf/" target="_blank" rel="noopener">Khronos glTF 2.0</a>.</p>

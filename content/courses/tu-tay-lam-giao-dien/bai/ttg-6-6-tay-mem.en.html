@@ -1,0 +1,380 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.6</span>
+<h2>Soft arms for Kibi with Bezier curves</h2>
+<p class="lead">By the end of this lesson, you will have a hand-coded HTML page where Kibi from Lesson 6.4 switches poses and waves with soft curved arms whose elbows always bend the right way.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/mau.html" target="_blank" rel="noopener">the soft-arm Kibi model</a>, click each pose, press Replay, and jot down visual guesses inside Kibi's 320-unit <code>viewBox</code>:</p>
+<ol>
+  <li>About how many <code>viewBox</code> units wide is the dark arm tube, and how many units thinner is the lighter top-left strip?</li>
+  <li>When Kibi waves, roughly how many units does the arm bow away from a straight line, and how long is his maximum reach?</li>
+  <li>In Rest pose, roughly how many units does the elbow clear the torso edge, and how many swings does Replay make?</li>
+</ol>
+<p>Write your guesses down first; we will check every number in Compare with the model.</p>
+
+<h3>Breaking the model into layers</h3>
+<p>Kibi's soft arms split into four small layers, each doing one clear job:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Arm shell</span><span class="lz-t">Two stacked strokes</span><span class="lz-d">A thick dark stroke and a thinner top-left highlight stroke create rounded enamel tubes.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Curved path</span><span class="lz-t">One elbow control point</span><span class="lz-d">The function clamps the hand inside Kibi's reach and pulls the midpoint outward to bend smoothly.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Mirrored poses</span><span class="lz-t">Opposite horizontal signs</span><span class="lz-d">Both arms share one formula with opposite signs so each elbow bows outside the torso.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Wave replay</span><span class="lz-t">Still start, motion on click</span><span class="lz-d">The page opens calmly, waves on Replay, and stops when hidden or reduced motion is on.</span></div>
+</div>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it as <code>tay-mem.html</code>. It holds Kibi from Lesson 6.4, light and dark tokens, four buttons, and starter constants for shoulders and poses.</p>
+
+<h3>Step 1: turn the sticks into two-tone enamel tubes</h3>
+<p>In the starter file, Kibi's arms are thin wires with square ends. After this step, both arms match his shoulder width and carry a top-left highlight like a glazed ceramic pipe under a window: the thick stroke is the shaded cylinder, and a narrower stroke nudged up and left is the sunlit rim. In SVG, the shape at the ends of a stroke is its line cap.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-1.webp" width="840" height="460" loading="lazy" alt="Kibi with thick rounded two-tone enamel arms that are still completely straight"></p>
+<p><strong>Try it first</strong> for about 6 minutes under the comment in <code>&lt;style&gt;</code>. On <code>.arm-shade</code>, set <code>stroke-width</code> to match the shoulder diameter and <code>stroke-linecap</code> to round the tips. On <code>.arm-lit</code>, pick a thinner <code>stroke-width</code>, match its <code>stroke-linecap</code>, and add a <code>transform</code> nudging it up and left.</p>
+<pre><code>.arm-shade {
+  fill: none;
+  stroke: var(--shell-shade);
+  stroke-width: ___;
+  stroke-linecap: ___;
+}
+
+.arm-lit {
+  fill: none;
+  stroke: var(--shell-lit);
+  stroke-width: ___;
+  stroke-linecap: ___;
+  transform: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> both arms match the shoulder circles in thickness, the tips are round, and a lighter green strip runs along each upper-left edge.</p>
+<details><summary>Hint 1: a question back</summary><p>Look at the shoulder <code>&lt;circle&gt;</code> element in the starter file to find its radius in <code>viewBox</code> units, then ask what tube diameter matches it? How much narrower must the shifted lit stroke stay so it never pokes outside?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Match the shadow stroke width to the shoulder diameter and round the caps on both strokes. Make the lit stroke noticeably thinner to leave a bottom-right shadow rim, then nudge it slightly left and up.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>stroke-width: 18</code> and <code>stroke-linecap: round</code> on the shadow stroke, then <code>stroke-width: 13</code>, <code>stroke-linecap: round</code>, and <code>transform: translate(-1.5px, -1.5px)</code> on the lit stroke.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: Thick rounded two-tone arm tubes matching Kibi's top-left light */
+  .arm-shade {
+    fill: none;
+    stroke: var(--shell-shade);
+    stroke-width: 18;           /* Matches the 9-unit shoulder joint radius in viewBox */
+    stroke-linecap: round;
+  }
+
+  .arm-lit {
+    fill: none;
+    stroke: var(--shell-lit);
+    stroke-width: 13;           /* 6.5 radius + 2.12 diagonal shift stays inside the 9-unit shade */
+    stroke-linecap: round;
+    transform: translate(-1.5px, -1.5px);
+  }</code></pre><p>The lit radius plus its diagonal shift stays smaller than the outer shadow radius, keeping the highlight neatly inside the tube.</p></details>
+<p><strong>Now break it on purpose:</strong> switch <code>round</code> on <code>.arm-shade</code> to <code>butt</code> and zoom in on the wrist. The rounded collar behind the hand disappears, leaving two tiny square corners poking out by one unit. Switch it back to <code>round</code>.</p>
+
+<h3>Step 2: clamp reach and bend the waving arm with a Bezier curve</h3>
+<p>The arm tube looks right now, yet it still sticks out straight. After this step, Kibi's right arm bends like a soft elastic cord between shoulder and hand: stretch to full reach and it pulls taut, bring the hand closer and the middle sags deeper outward. Keeping the hand inside the arm's length is called reach clamping, paired here with Lesson 6.2's <code>Q</code> curve.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-2.webp" width="840" height="460" loading="lazy" alt="Kibi's waving right arm bends smoothly at the elbow while the left arm remains straight"></p>
+<p><strong>Try it first</strong> for about 10 minutes under the comment in <code>&lt;script&gt;</code>. Set <code>MAX_REACH</code> slightly shorter than Kibi's torso height. Inside <code>clampHand</code>, keep in-range targets as they are and pull farther ones back to <code>MAX_REACH</code>. Inside <code>drawArm</code>, call <code>clampHand</code>, build <code>d</code> with a quadratic curve, and update <code>d</code> on both strokes plus <code>cx</code> and <code>cy</code> on the hand.</p>
+<pre><code>const MAX_REACH = ___;
+
+function clampHand(shoulder, target) {
+  const dx = target.x - shoulder.x;
+  const dy = target.y - shoulder.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  if (___) return { x: target.x, y: target.y, dist };
+  /* Return { x, y, dist } pulled back to MAX_REACH */
+  return ___;
+}
+
+function drawArm(key, target) {
+  const arm = ARMS[key];
+  const hand = ___;
+  const midX = (arm.shoulder.x + hand.x) / 2;
+  const midY = (arm.shoulder.y + hand.y) / 2;
+  const bend = Math.sqrt(MAX_REACH * MAX_REACH - hand.dist * hand.dist) * 0.72;
+  const cx = midX + arm.side * 0.8 * bend;
+  const cy = midY + 0.6 * bend;
+  const d = ___;
+  /* Update d on arm.shade and arm.lit, and cx/cy on arm.hand */
+  ___
+}
+
+drawArm('right', POSES.wave.right);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 7.3:</strong> <code>Math.hypot</code> measures shoulder-to-target distance so <code>bend</code> knows how much slack remains. The direction pair <code>(0.8, 0.6)</code> pulls the elbow outward and slightly down without changing the pull length.</p></div>
+<p><strong>You got it when:</strong> Kibi's right arm bows softly down and right, the round hand stays centered on the tip, and the left arm is still straight.</p>
+<details><summary>Hint 1: a question back</summary><p>How tall is Kibi's <code>#torso</code> rectangle? When a target lies beyond reach, what length should you divide <code>dx</code> and <code>dy</code> by to get a direction of length one?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a reach slightly shorter than the torso height and compare the current distance against it. Beyond reach, add the normalized direction scaled by maximum reach to the shoulder. Inside the draw function, call your clamp helper, join the three points with a quadratic curve, and update both strokes and the hand.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The six blanks are <code>74</code>, <code>dist &lt;= MAX_REACH</code>, <code>{ x: shoulder.x + (dx / dist) * MAX_REACH, y: shoulder.y + (dy / dist) * MAX_REACH, dist: MAX_REACH }</code>, <code>clampHand(arm.shoulder, target)</code>, <code>`M ${arm.shoulder.x} ${arm.shoulder.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${hand.x.toFixed(1)} ${hand.y.toFixed(1)}`</code>, and the four <code>setAttribute</code> lines for <code>arm.shade</code>, <code>arm.lit</code>, and <code>arm.hand</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: Clamp hand reach and curve the arm with a quadratic Bezier */
+  const MAX_REACH = 74;
+
+  function clampHand(shoulder, target) {
+    const dx = target.x - shoulder.x;
+    const dy = target.y - shoulder.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    if (dist &lt;= MAX_REACH) return { x: target.x, y: target.y, dist };
+    return {
+      x: shoulder.x + (dx / dist) * MAX_REACH,
+      y: shoulder.y + (dy / dist) * MAX_REACH,
+      dist: MAX_REACH
+    };
+  }
+
+  function drawArm(key, target) {
+    const arm = ARMS[key];
+    const hand = clampHand(arm.shoulder, target);
+    const midX = (arm.shoulder.x + hand.x) / 2;
+    const midY = (arm.shoulder.y + hand.y) / 2;
+    /* More slack means deeper elbow bend; reaches 0 when fully stretched */
+    const bend = Math.sqrt(MAX_REACH * MAX_REACH - hand.dist * hand.dist) * 0.72;
+    /* Unit vector (0.8, 0.6) pulls the elbow outward and downward so it never enters the torso */
+    const cx = midX + arm.side * 0.8 * bend;
+    const cy = midY + 0.6 * bend;
+    const d = `M ${arm.shoulder.x} ${arm.shoulder.y} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${hand.x.toFixed(1)} ${hand.y.toFixed(1)}`;
+    arm.shade.setAttribute('d', d);
+    arm.lit.setAttribute('d', d);
+    arm.hand.setAttribute('cx', hand.x.toFixed(1));
+    arm.hand.setAttribute('cy', hand.y.toFixed(1));
+  }
+
+  drawArm('right', POSES.wave.right);</code></pre><p><code>clampHand</code> keeps the hand inside reach so the bend square root never receives a negative number.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>&lt;=</code> inside <code>clampHand</code> to <code>&gt;=</code> and reload. The right arm shoots straight out to full reach, loses all elbow bend, and pushes the hand noticeably farther up and right. Change it back to <code>&lt;=</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: placing the elbow with a perpendicular vector.</strong> A perpendicular pull works while waving up, yet lowering the hand to rest swings the elbow inward behind the torso. A fixed outward pull avoids that flip.</p></div>
+
+<h3>Step 3: mirror the left arm and wire the pose buttons</h3>
+<p>The left arm is still stiff and the buttons do nothing. After this step, both arms frame Kibi like a pair of parentheses using opposite <code>side</code> signs. Click wiring builds on <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Web Foundations Lesson 4.5</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-3.webp" width="840" height="460" loading="lazy" alt="Both of Kibi's arms curve softly outward and the active Wave button is highlighted"></p>
+<p><strong>Try it first</strong> for about 7 minutes below Step 2. Pass the left and right hand targets of the pose into <code>drawArm</code>, listen for button clicks, and call your pose switcher both on click and on load.</p>
+<pre><code>function setPose(name) {
+  const pose = POSES[name];
+  if (!pose) return;
+  activePose = name;
+  drawArm('left', ___);
+  drawArm('right', ___);
+  poseButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(btn.dataset.pose === name));
+  });
+}
+
+poseButtons.forEach((btn) =&gt; {
+  btn.addEventListener('___', () =&gt; ___(btn.dataset.pose));
+});
+
+___('wave');</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.3:</strong> <code>aria-pressed</code> tells screen readers which toggle button is active and lets CSS highlight it.</p></div>
+<p><strong>You got it when:</strong> Kibi's left arm bows away from his hip, the Wave button switches to the accent fill, and clicking Rest or Cheer keeps both elbows outside his torso.</p>
+<details><summary>Hint 1: a question back</summary><p>In <code>POSES</code>, what two property names store the left and right hand points? Which DOM event fires on a button press, and which function should run?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pass the left and right branches from the selected pose into the two drawing calls. Listen for the click event on each button, call the pose function inside the handler, and invoke it once at the bottom.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five blanks are <code>pose.left</code>, <code>pose.right</code>, <code>click</code>, <code>setPose</code>, and <code>setPose</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: Mirror both arms and switch poses cleanly */
+  function setPose(name) {
+    const pose = POSES[name];
+    if (!pose) return;
+    activePose = name;
+    drawArm('left', pose.left);
+    drawArm('right', pose.right);
+    poseButtons.forEach((btn) =&gt; {
+      btn.setAttribute('aria-pressed', String(btn.dataset.pose === name));
+    });
+  }
+
+  poseButtons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; setPose(btn.dataset.pose));
+  });
+
+  setPose('wave');</code></pre><p>Opposite <code>side</code> signs let one drawing function mirror both elbows outward cleanly.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>side: -1</code> on the left arm to <code>side: 1</code>, then click Rest. The left elbow tucks behind the torso and is nearly hidden by the body. Change it back to <code>-1</code>.</p>
+
+<h3>Step 4: animate a sine-wave greeting on Replay</h3>
+<p>All three poses work, yet Replay still sits idle. After this step, the page opens calmly with two amber arcs, and clicking Replay swings the hand like a pendulum that widens mid-stroke and settles smoothly. You will combine the reduced-motion check (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>) and hidden-tab pause (Lesson 6.5) with a frame loop (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>) and a sine wave.</p>
+<p><code>Math.sin</code> rises from <code>0</code> to <code>1</code> and back over a half-turn <code>Math.PI</code>, and completes one full swing over <code>2 * Math.PI</code>. Multiplying an inner swing wave by that outer half-wave eases both ends smoothly.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-6-tay-mem/buoc-4.webp" width="840" height="460" loading="lazy" alt="Kibi at the opening waving pose with two subtle amber arcs beside the raised right hand"></p>
+<p><strong>Try it first</strong> for about 10 minutes below Step 3. In <code>waveTarget</code>, compute <code>swing</code> as the inner wave times the outer half-wave. In <code>stopWave</code>, cancel any running <code>waveFrame</code> and reset it to zero. In <code>playWave</code>, exit early for <code>reducedMotion</code> and write <code>tick</code> to step through frames until done. Finally, wire <code>poseButtons</code>, <code>replayBtn</code>, and hidden-tab pause.</p>
+<pre><code>const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let waveFrame = 0;
+
+function waveTarget(progress) {
+  const swing = ___;
+  return {
+    x: 254 + swing * 12,
+    y: 158 - Math.abs(swing) * 6
+  };
+}
+
+function showWaveFrame(progress) {
+  drawArm('right', waveTarget(progress));
+  waveArcs.classList.add('is-visible');
+}
+
+function stopWave() {
+  /* Cancel waveFrame if active and reset it to 0 */
+  ___
+}
+
+function playWave() {
+  stopWave();
+  setPose('wave');
+  /* Stay on frame 0 and return early if reducedMotion.matches */
+  ___
+  const duration = 1400;
+  const start = performance.now();
+  /* Write tick(now) to advance progress and schedule the next frame */
+  ___
+}
+
+/* Wire poseButtons, replayBtn, and visibilitychange */
+___
+window.addEventListener('pagehide', stopWave);
+showWaveFrame(0);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 7.7:</strong> <code>pagehide</code> runs when the visitor leaves the page so we can cancel any pending frame.</p></div>
+<p><strong>You got it when:</strong> reloading shows two amber arcs beside the raised hand, clicking Replay waves smoothly and settles without jumping, and clicking Rest hides the arcs.</p>
+<details><summary>Hint 1: a question back</summary><p>One full swing takes <code>2 * Math.PI</code>, so how many half-turns match the model's swings? Which pair of browser functions schedules and cancels an animation frame?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Double the swings you counted for the inner wave and multiply by a half-turn pi envelope. In the stop helper, cancel any nonzero frame handle and reset it to zero. In replay, exit early when reduced motion matches; inside the frame loop, stop if the pose changed, compute progress from duration, and keep scheduling until reaching one. Finally, listen for clicks on both button groups and tab visibility changes.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The five blanks are <code>Math.sin(progress * Math.PI * 4) * Math.sin(progress * Math.PI)</code>, <code>if (waveFrame) { cancelAnimationFrame(waveFrame); waveFrame = 0; }</code>, <code>if (reducedMotion.matches) { showWaveFrame(0); return; }</code>, the <code>tick</code> loop with <code>Math.min(1, (now - start) / duration)</code> and <code>requestAnimationFrame(tick)</code>, plus listeners on <code>poseButtons</code>, <code>replayBtn</code>, and <code>visibilitychange</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  /* Step 4: Calm opening wave frame, Replay button, reduced motion, and cleanup */
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let waveFrame = 0;
+
+  function waveTarget(progress) {
+    /* Two smooth oscillations wrapped in a half-sine envelope so velocity starts and ends at 0 */
+    const swing = Math.sin(progress * Math.PI * 4) * Math.sin(progress * Math.PI);
+    return {
+      x: 254 + swing * 12,
+      y: 158 - Math.abs(swing) * 6
+    };
+  }
+
+  function showWaveFrame(progress) {
+    drawArm('right', waveTarget(progress));
+    waveArcs.classList.add('is-visible');
+  }
+
+  function stopWave() {
+    if (waveFrame) {
+      cancelAnimationFrame(waveFrame);
+      waveFrame = 0;
+    }
+  }
+
+  function playWave() {
+    stopWave();
+    setPose('wave');
+    if (reducedMotion.matches) {
+      showWaveFrame(0);
+      return;
+    }
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now) {
+      if (activePose !== 'wave') {
+        waveFrame = 0;
+        return;
+      }
+      const progress = Math.min(1, (now - start) / duration);
+      showWaveFrame(progress);
+      if (progress &lt; 1) {
+        waveFrame = requestAnimationFrame(tick);
+      } else {
+        waveFrame = 0;
+        showWaveFrame(0);
+      }
+    }
+    waveFrame = requestAnimationFrame(tick);
+  }
+
+  poseButtons.forEach((btn) =&gt; {
+    btn.addEventListener('click', () =&gt; {
+      stopWave();
+      waveArcs.classList.toggle('is-visible', btn.dataset.pose === 'wave');
+    });
+  });
+
+  replayBtn.addEventListener('click', playWave);
+  document.addEventListener('visibilitychange', () =&gt; {
+    if (document.hidden) stopWave();
+  });
+  window.addEventListener('pagehide', stopWave);
+  showWaveFrame(0);</code></pre><p>Reusing <code>progress = 0</code> for the opening frame, start, and finish keeps the hand from ever jumping.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>* Math.sin(progress * Math.PI)</code> inside <code>waveTarget</code> and click Replay. The first and last swings sweep just as wide as the middle ones, so the hand starts and stops abruptly. Put the envelope back once you see it.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: skipping reach clamping or forgetting to sync the hand circle.</strong> Past full reach without <code>clampHand</code>, <code>Math.sqrt</code> receives a negative number and outputs <code>NaN</code>, erasing the arm. Skipping the hand's <code>cx</code> and <code>cy</code> updates leaves the hand floating off the tube.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-6-6-tay-mem.html?lang=en" target="_blank" rel="noopener">Open the Lesson 6.6 lab: test Kibi's soft arms</a></span>
+    <span class="lc-sub">Drag the hand, toggle Q, and test the naive perpendicular elbow formula live</span>
+  </span>
+</div>
+<p>Your guesses in <code>viewBox</code> units: the shadow tube is 18 units wide and the lit strip is 5 units thinner. Waving bows 16.3 units with a 74-unit reach. At rest, the right elbow clears the torso by 21.3 units, and Replay runs two swings.</p>
+<p>Testing each option in the lab shows why soft arms take several iterations: straight sticks look stiff, and a naive perpendicular pulls the resting elbow 12.6 units inside the torso. The clean approach across every pose is to pull the elbow in a fixed direction, clamp the reach, and add a highlight stroke.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model value</th><th>Why it works</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Shadow stroke <code>.arm-shade</code></td><td>18 units, round cap</td><td>Matches the 9-unit shoulder radius so joints merge cleanly.</td></tr>
+    <tr><td>Lit stroke <code>.arm-lit</code></td><td>13 units, shifted (-1.5, -1.5)</td><td>Farthest edge reaches 8.62 units, inside the 9-unit radius.</td></tr>
+    <tr><td>Max reach <code>MAX_REACH</code></td><td>74 units</td><td>Balances Kibi's 80-unit torso and avoids negative roots.</td></tr>
+    <tr><td>Bend scale and pull</td><td>0.72 and (±0.8, 0.6)</td><td>Keeps resting elbows over 21 units clear of the torso.</td></tr>
+    <tr><td>Wave replay</td><td>1,400 ms, two swings</td><td>Slow enough to read the soft bend without feeling sluggish.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">13-unit lit stroke shifted (-1.5, -1.5): farthest edge sits at 8.62 viewBox units, cleanly inside the 9-unit shadow radius.
+Opening and ending wave frame (progress 0) at (254, 158): shoulder-to-hand distance 58.0 units, elbow pull 33.1 units, Q control point at (259.5, 197.9), mid-curve bulge 16.3 units, arc length 68.7 units.
+Widest wave peak (progress 0.625): hand at (265.1, 152.5), Q control point at (252.5, 185.7), mid-curve bulge 8.5 units.
+Right arm resting at (224, 248) with naive perpendicular: elbow midpoint sinks 12.6 units inside the torso (x = 199.4 vs torso edge 212).
+Same resting pose with (0.8, 0.6) bias: elbow midpoint clears the torso by 21.3 units (x = 233.3), arc length 62.1 units.
+Left arm resting at (92, 248): naive perpendicular cuts 9.9 units into the torso, while (-0.8, 0.6) keeps the elbow 23.0 units outside the left edge.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/xau.html" target="_blank" rel="noopener">the ugly Kibi version</a> or the bug-hunt section of the lab and take 5 minutes to spot all 7 bugs before opening the list.</p>
+<details><summary>Answer key for the 7 bugs</summary><ol>
+  <li>Bug 1: the right arm is a straight overstretched line with flat color and a blunt cap.</li>
+  <li>Bug 2: the left elbow bends inward and slices straight across Kibi's chest.</li>
+  <li>Bug 3: the right hand uses separate hardcoded coordinates and floats off the arm tip.</li>
+  <li>Bug 4: heavy neon-red motion slashes clash with Kibi's palette.</li>
+  <li>Bug 5: a heavy muddy drop shadow under the stage dirties and weighs down Kibi's frame.</li>
+  <li>Bug 6: cramped buttons about 29 px tall lack Replay and show no active pose state.</li>
+  <li>Bug 7: faint gray description text on white fails AA readability contrast.</li>
+</ol></details>
+
+<h3>Grade your file and overlay it on the model</h3>
+<p>Open Section 3 of <a href="/tai-lieu/ttg/ttg-6-6-tay-mem.html?lang=en" target="_blank" rel="noopener">the interactive lab</a>, paste <code>tay-mem.html</code> into the grader, and drag the overlay slider. Once all 7 checks pass, open <a href="/tai-lieu/ttg/ttg-6-6-tay-mem/loi-giai.html" target="_blank" rel="noopener">the reference solution</a> last.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (30–45 minutes, hand-coded without AI):</strong> customize at least three choices while still passing all seven checks. Keep Kibi's IDs (<code>#arm-left</code>, <code>#arm-left-shade</code>, <code>#arm-left-lit</code>, <code>#hand-left</code>, <code>#arm-right</code>, <code>#arm-right-shade</code>, <code>#arm-right-lit</code>, <code>#hand-right</code>, <code>#wave-arcs</code>, <code>#torso</code>, <code>#head</code>, <code>#btn-replay</code>), <code>drawArm</code>, and <code>data-pose</code> buttons intact.</p>
+  <ul>
+    <li>Set <code>.arm-shade</code> between 14 and 24 units; set <code>.arm-lit</code> between 9 and 18 units, at least 5 units thinner than the shadow stroke.</li>
+    <li>Tune the bend factor from 0.55 to 0.95 and wave duration from 1,000 to 2,000 ms.</li>
+    <li>Re-skin Kibi's shell and accent colors while keeping lit and shaded strokes distinct and contrast readable in both themes.</li>
+  </ul>
+  <p><strong>Done when:</strong> your Kibi looks clean at 390 px and 1280 px, passes 7/7 in the grader, and has a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> your three kept changes with numbers.</li>
+    <li><strong>Why:</strong> what your eye liked about how they fit Kibi.</li>
+    <li><strong>What I cut:</strong> one idea you tried and discarded.</li>
+  </ol>
+  <p>Example journal: I chose a 20-unit tube with a 14-unit highlight, a 0.85 bend factor, and a slate-blue shell. To my eye, plumper arms with deeper bends felt warmer like a wooden toy. I tried a 600 ms wave that felt frantic, so I slowed it to 1,600 ms.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why did you bend the character's arms with a quadratic Bezier driven by the hand point, and how did you prevent inverted elbows?"</p>
+<p><strong>30-second spoken answer:</strong> "Each frame takes one hand target and recomputes the Q control point, path endpoint, and hand circle together. When I tested a naive perpendicular formula in the lab, resting pulled the elbow over 12 units inside the torso, so I used a 74-unit reach clamp with a fixed outward-downward pull to keep every pose clean."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">quadratic Bezier (Q)</span><span class="v">An SVG curve shaped by one middle control point.</span></div>
+  <div class="kv"><span class="k">stroke-linecap: round</span><span class="v">Caps stroke ends with semicircles to merge into round joints.</span></div>
+  <div class="kv"><span class="k">reach clamping</span><span class="v">Limits shoulder-to-hand distance to avoid stretching and NaN errors.</span></div>
+  <div class="kv"><span class="k">unit vector</span><span class="v">A length-one direction pair like (0.8, 0.6) that aims the elbow.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">A media query checking whether the visitor prefers minimal motion.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Layering a thinner shifted highlight stroke over a rounded shadow stroke builds two-tone arms with no clip paths.</li>
+  <li>Bending a quadratic <code>Q</code> path with reach clamping and an outward-downward pull avoids torso collisions at rest.</li>
+  <li>Character motion should open still, animate on click, honor reduced motion, and pause when hidden.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · SVG Paths</span><span class="lc-sub">developer.mozilla.org · How M, L, and quadratic Q commands work</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs · requestAnimationFrame</span><span class="lc-sub">developer.mozilla.org · Syncing animation frames and cancelling cleanly</span></span>
+</a>

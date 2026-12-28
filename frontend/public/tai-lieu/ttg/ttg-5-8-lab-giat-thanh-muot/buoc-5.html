@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="1120x1220">
+  <title>Tiệm Mã — Bước 5</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-2: #efece3;
+      --ink: #1b221e;
+      --muted: #56605a;
+      --line: #ddd9ce;
+      --accent: #18604c;
+      --accent-soft: #e3f1ec;
+      --warn: #a33b1f;
+      --warn-soft: #fbeae4;
+      --paint: #2e8540;
+      --head-glass: rgba(246, 244, 238, 0.72);
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131715;
+        --surface: #1b211e;
+        --surface-2: #242c28;
+        --ink: #ebeee9;
+        --muted: #a2ada6;
+        --line: #2f3a34;
+        --accent: #6bc8a5;
+        --accent-soft: #17372d;
+        --warn: #ef9a82;
+        --warn-soft: #3c2119;
+        --paint: #5fd17a;
+        --head-glass: rgba(27, 33, 30, 0.72);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.55 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* Sticky header — Bug 1: heavy blur without a software-rendering fallback */
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--head-glass);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+    }
+    .head-in {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-height: 56px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .head-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .session-clock {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+    }
+    .btn-run {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--surface);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .btn-run[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+    .hero {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 14.5px;
+    }
+
+    /* Floating promo badge — Bug 2: animates top & right instead of transform */
+    .badge-slot {
+      position: relative;
+      width: 168px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    .promo-badge {
+      position: absolute;
+      top: 6px;
+      right: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .promo-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    @keyframes float-bad {
+      from { top: 6px; right: 0; }
+      to { top: -6px; right: 8px; }
+    }
+    .promo-badge.is-running {
+      animation: float-bad 1.6s ease-in-out infinite alternate;
+    }
+
+    /* Compact visual monitor strip (renders live state of the 5 checkpoints) */
+    .lab-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      align-items: center;
+    }
+    .strip-block { display: grid; gap: 6px; }
+    .strip-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .frame-bars {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      align-items: end;
+      height: 36px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: var(--surface-2);
+    }
+    .f-bar {
+      border-radius: 2px;
+      background: var(--accent);
+      min-height: 6px;
+    }
+    .f-bar.is-slow { background: var(--warn); }
+    .check-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .c-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .c-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .c-pill.is-ok {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .filmstrip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .film-cell {
+      position: relative;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .film-dot {
+      position: absolute;
+      left: 50%;
+      width: 24px;
+      height: 9px;
+      margin-left: -12px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .film-cell.has-paint {
+      border-color: var(--paint);
+      box-shadow: inset 0 0 0 2px var(--paint);
+    }
+
+    /* Course grid & cards */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+    .course-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .card-cover {
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-bottom: 12px;
+    }
+    .card-cover svg { display: block; width: 100%; height: 100%; }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 650;
+    }
+    .card-desc {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-prog {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Reviews section */
+    .reviews-box {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .reviews-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .reviews-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+    }
+    .reviews-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .review-item {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+    .review-author {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .review-text {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    @media (max-width: 860px) {
+      .lab-strip { grid-template-columns: 1fr; }
+      .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .course-grid { grid-template-columns: 1fr; }
+      .reviews-list { grid-template-columns: 1fr; }
+    }
+
+    /* Step 1: solid header fallback when JS flags a software renderer */
+    .sw-render .site-head {
+      background: var(--surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Step 2: move badge on compositor thread and honor reduced motion */
+    @keyframes float-good {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, -12px, 0); }
+    }
+    .promo-badge.is-running {
+      animation: float-good 1.6s ease-in-out infinite alternate;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .promo-badge.is-running {
+        animation: none;
+      }
+    }
+
+    /* Step 4: skip offscreen layout and paint for long review lists */
+    .review-item {
+      content-visibility: auto;
+      contain-intrinsic-size: 84px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="head-in">
+      <a class="brand" href="#top">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="11" height="11" rx="3" fill="var(--accent)"/>
+          <rect x="11" y="11" width="11" height="11" rx="3" fill="var(--accent)" fill-opacity="0.35"/>
+        </svg>
+        <span>Tiệm Mã</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#courses">Khoá học</a>
+        <a href="#reviews-box">Nhận xét</a>
+      </nav>
+      <div class="head-actions">
+        <span class="session-clock" id="session-clock">Phiên học · 00:00</span>
+        <button class="btn-run" id="btn-run" type="button" aria-pressed="false">Chạy kiểm tra</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Danh mục khoá học tự làm giao diện</h1>
+        <p>Sáu bài thực hành dựng trang từng bước bằng mã thuần, có ví dụ thật để tự gõ và tự đo.</p>
+      </div>
+      <div class="badge-slot">
+        <div class="promo-badge" id="promo-badge">Lớp mới tháng này</div>
+      </div>
+    </section>
+
+    <section class="lab-strip" id="lab-strip" aria-label="Bảng kiểm mã minh hoạ năm vùng">
+      <div class="strip-block">
+        <div class="strip-label">
+          <span>Kiểm mã minh hoạ</span>
+          <span id="strip-score">0/5 ổn</span>
+        </div>
+        <div class="frame-bars" id="frame-bars"></div>
+      </div>
+      <div class="strip-block">
+        <div class="strip-label">
+          <span>Năm vùng theo dõi</span>
+          <span id="strip-mode">Đang dừng</span>
+        </div>
+        <div class="check-pills" id="check-pills"></div>
+      </div>
+      <div class="strip-block">
+        <div class="strip-label">
+          <span>Vị trí nhãn nổi</span>
+          <span id="strip-paint">Chưa gọn</span>
+        </div>
+        <div class="filmstrip" id="badge-strip"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="course-grid" aria-label="Danh sách khoá học"></section>
+
+    <section id="reviews-box" class="reviews-box" aria-label="Nhận xét học viên">
+      <div class="reviews-head">
+        <h2>Nhận xét học viên</h2>
+        <span id="reviews-count" class="session-clock">0 nhận xét</span>
+      </div>
+      <div id="reviews-list" class="reviews-list"></div>
+    </section>
+  </main>
+
+  <script id="lab-code">
+    const COURSES = [
+      {
+        title: 'Bố cục lưới cho trang đọc dài',
+        author: 'Lê Minh Khôi',
+        done: 4, total: 6,
+        desc: 'Chia cột, giữ nhịp khoảng trắng và cắt dòng gọn trên màn hình nhỏ.',
+        art: '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="var(--surface-2)"/><rect x="28" y="26" width="116" height="128" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="158" y="26" width="134" height="58" rx="8" fill="var(--accent-soft)"/><rect x="158" y="96" width="134" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="44" y="44" width="64" height="10" rx="4" fill="var(--accent)"/></svg>'
+      },
+      {
+        title: 'Màu sắc sáng tối không chói mắt',
+        author: 'Trần Thảo Vy',
+        done: 5, total: 8,
+        desc: 'Dựng bảng màu trung tính từ một màu gốc, đo độ tương phản chữ phụ trên cả hai nền và tránh bẫy đảo màu khi chuyển sang chế độ tối.',
+        art: '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="var(--surface-2)"/><rect x="28" y="28" width="132" height="124" rx="10" fill="var(--surface)" stroke="var(--line)"/><rect x="160" y="28" width="132" height="124" rx="10" fill="var(--ink)"/><circle cx="94" cy="90" r="26" fill="var(--accent)"/><circle cx="226" cy="90" r="26" fill="var(--accent)" fill-opacity="0.7"/></svg>'
+      },
+      {
+        title: 'Vẽ hình vector nhẹ cho giao diện',
+        author: 'Phạm Quốc Anh',
+        done: 3, total: 5,
+        desc: 'Đọc đường cong Bézier, đặt tâm xoay đúng khớp và thu gọn tệp trước khi đưa vào trang.',
+        art: '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="var(--surface-2)"/><path d="M44 136 C 104 34, 216 34, 276 136" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="136" r="7" fill="var(--accent)"/><circle cx="276" cy="136" r="7" fill="var(--accent)"/><line x1="44" y1="136" x2="104" y2="44" stroke="var(--muted)" stroke-dasharray="4 4"/><circle cx="104" cy="44" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/></svg>'
+      },
+      {
+        title: 'Phản hồi nhỏ khi chạm và bấm',
+        author: 'Nguyễn Ngọc Hân',
+        done: 2, total: 6,
+        desc: 'Thiết kế độ lún, vòng chọn bàn phím và thời lượng chuyển trạng thái vừa tay.',
+        art: '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="var(--surface-2)"/><rect x="66" y="64" width="188" height="52" rx="26" fill="var(--accent)"/><circle cx="226" cy="90" r="18" fill="var(--surface)"/><rect x="92" y="84" width="76" height="12" rx="6" fill="var(--surface)" fill-opacity="0.45"/></svg>'
+      },
+      {
+        title: 'Biểu mẫu gọn và báo lỗi dịu dàng',
+        author: 'Đỗ Gia Bảo',
+        done: 6, total: 6,
+        desc: 'Sắp nhãn và thông báo lỗi sao cho người dùng sửa được ngay lần đầu.',
+        art: '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="var(--surface-2)"/><rect x="52" y="42" width="216" height="36" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><rect x="52" y="96" width="216" height="36" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="68" y="55" width="94" height="10" rx="4" fill="var(--accent-soft)"/></svg>'
+      },
+      {
+        title: 'Bóng đổ nhiều lớp theo một nguồn sáng',
+        author: 'Vũ Hải Yến',
+        done: 1, total: 4,
+        desc: 'Tách bóng tiếp xúc sắc gần vật thể với bóng tán rộng mềm ở xa, giữ cùng hướng sáng và điều chỉnh lại độ sâu trên nền tối.',
+        art: '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="var(--surface-2)"/><ellipse cx="164" cy="134" rx="88" ry="12" fill="var(--ink)" fill-opacity="0.14"/><rect x="86" y="44" width="148" height="82" rx="14" fill="var(--surface)" stroke="var(--line)"/><circle cx="242" cy="40" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/></svg>'
+      }
+    ];
+
+    const NAMES = ['Minh Thư', 'Quốc Bảo', 'Hải Đăng', 'Lan Phương', 'Tuấn Kiệt', 'Khánh Linh'];
+    const NOTES = [
+      'Bài tập vừa sức, tự gõ xong hiểu ngay chỗ trước đây hay bị lệch.',
+      'Mình thích cách tự đo lại trang thay vì đoán bằng mắt.',
+      'Phần ví dụ sáng tối rõ ràng, mở trên điện thoại vẫn đọc thoải mái.',
+      'Sửa xong từng bước thấy trang nhẹ hẳn khi kéo danh sách.'
+    ];
+
+    const coursesEl = document.getElementById('courses');
+    const reviewsBox = document.getElementById('reviews-list');
+    const reviewsCount = document.getElementById('reviews-count');
+    const clockEl = document.getElementById('session-clock');
+    const badgeEl = document.getElementById('promo-badge');
+    const btnRun = document.getElementById('btn-run');
+
+    for (const c of COURSES) {
+      const pct = Math.round((c.done / c.total) * 100);
+      const card = document.createElement('article');
+      card.className = 'course-card';
+      card.innerHTML =
+        '<div class="card-cover">' + c.art + '</div>' +
+        '<h3 class="card-title">' + c.title + '</h3>' +
+        '<p class="card-desc">' + c.desc + '</p>' +
+        '<div class="card-foot"><span>' + c.author + '</span><span class="card-prog">' + c.done + '/' + c.total + ' bài · ' + pct + '%</span></div>';
+      coursesEl.append(card);
+    }
+
+    function makeReviewCard(i) {
+      const item = document.createElement('div');
+      item.className = 'review-item';
+      const a = document.createElement('div');
+      a.className = 'review-author';
+      a.textContent = NAMES[i % NAMES.length] + ' · #' + (i + 1);
+      const p = document.createElement('p');
+      p.className = 'review-text';
+      p.textContent = NOTES[i % NOTES.length];
+      item.append(a, p);
+      return item;
+    }
+
+    function renderClock(ms) {
+      const sec = Math.floor(ms / 1000);
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      clockEl.textContent = 'Phiên học · ' + m + ':' + s;
+    }
+
+    let sessionRunning = false;
+    let elapsedMs = 0;
+    let reviewsLoaded = false;
+
+    /* Step 1: tag <html> when WebGL is absent or runs on a software renderer */
+    function detectSoftwareRender() {
+      const gl = document.createElement('canvas').getContext('webgl');
+      const dbg = gl ? gl.getExtension('WEBGL_debug_renderer_info') : null;
+      const name = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : (gl ? gl.getParameter(gl.RENDERER) : '');
+      if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(name)) {
+        document.documentElement.classList.add('sw-render');
+      }
+    }
+    detectSoftwareRender();
+
+    /* Step 3: batch all height reads before writing, and run on load/resize only */
+    function equalizeCards() {
+      const cards = Array.from(document.querySelectorAll('.course-card'));
+      cards.forEach((c) => { c.style.minHeight = ''; });
+      const heights = cards.map((c) => c.offsetHeight);
+      const maxH = heights.reduce((a, b) => Math.max(a, b), 240);
+      cards.forEach((c) => { c.style.minHeight = maxH + 'px'; });
+    }
+    equalizeCards();
+    window.addEventListener('resize', equalizeCards);
+
+    /* Step 4: append 1,000 reviews in 40-node DocumentFragment chunks per frame */
+    const CHUNK_SIZE = 40;
+    function mountReviews(total = 1000) {
+      if (reviewsLoaded) return;
+      reviewsLoaded = true;
+      let i = 0;
+      const step = () => {
+        const frag = document.createDocumentFragment();
+        const end = Math.min(i + CHUNK_SIZE, total);
+        for (; i < end; i++) frag.append(makeReviewCard(i));
+        reviewsBox.append(frag);
+        reviewsCount.textContent = i + ' nhận xét';
+        if (i < total) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 180) mountReviews(1000);
+    });
+
+    /* Step 5: delta-time rAF clock that pauses when the tab is hidden */
+    let rafId = 0, prevTs = 0;
+    const shouldPauseClock = () => document.hidden || !sessionRunning;
+    function tickClock(ts) {
+      if (shouldPauseClock()) { rafId = 0; prevTs = 0; return; }
+      const dt = prevTs ? Math.min(ts - prevTs, 50) : 0;
+      prevTs = ts;
+      elapsedMs += dt;
+      renderClock(elapsedMs);
+      rafId = requestAnimationFrame(tickClock);
+    }
+    function syncClock() {
+      if (shouldPauseClock()) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        prevTs = 0;
+        return;
+      }
+      if (!rafId) {
+        prevTs = 0;
+        rafId = requestAnimationFrame(tickClock);
+      }
+    }
+    document.addEventListener('visibilitychange', syncClock);
+
+    btnRun.addEventListener('click', () => {
+      sessionRunning = !sessionRunning;
+      btnRun.setAttribute('aria-pressed', String(sessionRunning));
+      btnRun.textContent = sessionRunning ? 'Tạm dừng' : 'Chạy kiểm tra';
+      badgeEl.classList.toggle('is-running', sessionRunning);
+      document.getElementById('strip-mode').textContent = sessionRunning ? 'Đang chạy' : 'Đang dừng';
+      syncClock();
+    });
+  </script>
+
+  <script id="lab-monitor">
+    /* Built-in visual code-check strip (illustrative status, not live frame timing) */
+    (function paintMonitor() {
+      const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/.*$/gm, '$1');
+      const css = strip([...document.querySelectorAll('style')].map((s) => s.textContent).join('\n'));
+      const js = strip(document.getElementById('lab-code').textContent);
+      const re = (b) => new RegExp(atob(b), 'i');
+      const blocks = (src, pat) => {
+        const out = []; let m;
+        while ((m = pat.exec(src))) {
+          const i = src.indexOf('{', m.index); if (i < 0) break;
+          let d = 0, j = i;
+          for (; j < src.length; j++) {
+            if (src[j] === '{') d++;
+            else if (src[j] === '}') { d--; if (!d) { out.push(src.slice(m.index, j + 1)); break; } }
+          }
+          pat.lastIndex = j + 1;
+        }
+        return out;
+      };
+
+      const swBlk = blocks(css, /\.sw-render\s+\.site-head\s*\{/ig).join('\n');
+      const okBlur = /(?:^|[\s;{])backdrop-filter\s*:\s*none/i.test(swBlk)
+        && !/(?:^|[\s;{])backdrop-filter\s*:\s*blur/i.test(swBlk)
+        && /(?:^|[\s;{])background(?:-color)?\s*:/i.test(swBlk)
+        && re('c3dpZnRzaGFkZXJ8bGx2bXBpcGV8c29mdHdhcmV8YmFzaWMgcmVuZGVy').test(js)
+        && /sw-render/.test(js);
+
+      const cssNoMedia = css.replace(/@media[^{]*\{[\s\S]*?\}\s*\}/ig, '');
+      const kfList = blocks(css, /@keyframes\s+(?!float-bad\b)[a-z0-9_-]+\s*\{/ig);
+      const kfOk = kfList.some((b) => re('KD86dHJhbnNmb3JtXHMqOlteO10qdHJhbnNsYXRlfCg/Ol58W1xzO3tdKXRyYW5zbGF0ZVxzKjop').test(b) && !/(?:^|[\s;{])(top|left|right|bottom)\s*:/i.test(b));
+      const badgeRules = blocks(cssNoMedia, /\.promo-badge\.is-running\s*\{/ig);
+      const lastBadge = badgeRules.at(-1) || '';
+      const okMotion = kfOk && !/float-bad/i.test(lastBadge) && re('QG1lZGlhXHMqXChbXildKnByZWZlcnMtcmVkdWNlZC1tb3Rpb25ccyo6XHMqcmVkdWNlW14pXSpcKVxzKlx7W1xzXFNdKj9hbmltYXRpb24oPzotbmFtZSk/XHMqOlxzKm5vbmU=').test(css);
+
+      const topH = [...document.querySelectorAll('.course-card')].slice(0, 3).map((c) => Math.round(c.getBoundingClientRect().height));
+      const hSpread = topH.length >= 2 ? Math.max(...topH) - Math.min(...topH) : 99;
+      const okCards = hSpread <= 2 && re('YWRkRXZlbnRMaXN0ZW5lclwoXHMqWyciXXJlc2l6ZVsnIl0=').test(js) && !/for\s*\([^)]*\)\s*\{[^}]*minHeight[^}]*offsetHeight[^}]*minHeight/.test(js);
+
+      const okReviews = re('Y3JlYXRlRG9jdW1lbnRGcmFnbWVudA==').test(js)
+        && re('cmVxdWVzdEFuaW1hdGlvbkZyYW1l').test(js)
+        && re('Y29udGVudC12aXNpYmlsaXR5XHMqOlxzKmF1dG8=').test(css);
+
+      const okClock = re('ZG9jdW1lbnRcLmhpZGRlbg==').test(js)
+        && re('dmlzaWJpbGl0eWNoYW5nZQ==').test(js)
+        && re('Y2FuY2VsQW5pbWF0aW9uRnJhbWU=').test(js)
+        && !re('c2V0SW50ZXJ2YWxccypcKA==').test(js);
+
+      const states = [
+        ['Thanh đầu trang', okBlur],
+        ['Nhãn nổi', okMotion],
+        ['Hàng thẻ', okCards],
+        ['Nhận xét', okReviews],
+        ['Đồng hồ', okClock]
+      ];
+      const passed = states.filter((s) => s[1]).length;
+      document.getElementById('strip-score').textContent = passed + '/5 ổn';
+
+      const pillsEl = document.getElementById('check-pills');
+      pillsEl.textContent = '';
+      for (const [label, ok] of states) {
+        const sp = document.createElement('span');
+        sp.className = ok ? 'c-pill is-ok' : 'c-pill';
+        sp.textContent = label;
+        pillsEl.append(sp);
+      }
+
+      const heights = [
+        10,
+        okBlur ? 10 : 22,
+        okCards ? 10 : 20,
+        okMotion ? 10 : 18,
+        okBlur ? 10 : 23,
+        okCards ? 10 : 21,
+        okReviews ? 10 : 30,
+        okClock ? 10 : 17,
+        okCards ? 10 : 20,
+        okBlur ? 10 : 22,
+        okMotion ? 10 : 18,
+        10
+      ];
+      const barsEl = document.getElementById('frame-bars');
+      barsEl.textContent = '';
+      for (const h of heights) {
+        const b = document.createElement('span');
+        b.className = h > 14 ? 'f-bar is-slow' : 'f-bar';
+        b.style.height = h + 'px';
+        barsEl.append(b);
+      }
+
+      const filmEl = document.getElementById('badge-strip');
+      filmEl.textContent = '';
+      const tops = [18, 13, 8, 13];
+      for (const t of tops) {
+        const cell = document.createElement('div');
+        cell.className = okMotion ? 'film-cell' : 'film-cell has-paint';
+        const dot = document.createElement('span');
+        dot.className = 'film-dot';
+        dot.style.top = t + 'px';
+        cell.append(dot);
+        filmEl.append(cell);
+      }
+      document.getElementById('strip-paint').textContent = okMotion ? 'Gọn một lớp' : 'Chưa gọn';
+    })();
+  </script>
+</body>
+</html>

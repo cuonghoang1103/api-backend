@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="1120x1020">
+<title>Trần Thảo Vy — Ghi chú và dự án nhỏ</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #efece4;
+    --ink: #1e2421;
+    --muted: #57605b;
+    --line: #ddd9cf;
+    --accent: #1b5e4b;
+    --accent-soft: #e3efe9;
+    --lamp-ceramic: #d8cbb8;
+    --lamp-shade-edge: #c4b49d;
+    --lamp-stem: #4a534e;
+    --lamp-eye: #1e2421;
+    --lamp-glow: #e6a83a;
+    --lamp-beam: #f2c66d;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141817;
+      --surface: #1c2220;
+      --surface-soft: #232b28;
+      --ink: #ecefe9;
+      --muted: #a3aea8;
+      --line: #2e3734;
+      --accent: #76c9ad;
+      --accent-soft: #1b382f;
+      --lamp-ceramic: #cfc4b3;
+      --lamp-shade-edge: #a99c88;
+      --lamp-stem: #8f9b94;
+      --lamp-eye: #181e1b;
+      --lamp-glow: #f4bd52;
+      --lamp-beam: #f4bd52;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  .site-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  .brand {
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    color: var(--accent);
+  }
+
+  .hero {
+    margin-bottom: 44px;
+  }
+
+  .hero-copy h1 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4.2vw, 38px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+
+  .hero-copy p {
+    margin: 0 0 12px;
+    max-width: 54ch;
+    color: var(--muted);
+  }
+
+  .hero-meta {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  .section-title {
+    margin: 0 0 16px;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 640;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .project-card h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 630;
+  }
+
+  .project-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .project-status {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  .contact-box {
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .contact-box p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .note-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .note-form label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .note-form input {
+    flex: 1 1 240px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .note-form input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .send-btn {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .send-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .form-reply {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--accent);
+    min-height: 22px;
+  }
+
+  /* Base sub-part fills for the SVG lamp */
+  .lamp-rim {
+    fill: var(--lamp-shade-edge);
+  }
+
+  .lamp-joint {
+    fill: var(--lamp-stem);
+  }
+
+  .lamp-eye {
+    fill: var(--lamp-eye);
+  }
+
+  .lamp-bulb {
+    fill: var(--lamp-glow);
+  }
+
+  .lamp-beam {
+    fill: var(--lamp-beam);
+  }
+
+  .lamp-shadow {
+    fill: var(--lamp-eye);
+    opacity: 0.12;
+  }
+
+  /* Step 1: silhouette and palette from personality */
+  .lamp {
+    display: block;
+    width: 88px;
+    height: 88px;
+    overflow: visible;
+  }
+
+  .lamp-base,
+  .lamp-collar,
+  .lamp-dome,
+  .lamp-knob {
+    fill: var(--lamp-ceramic);
+  }
+
+  .lamp-stem {
+    fill: none;
+    stroke: var(--lamp-stem);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Step 2: idle state and hinge pivot */
+  .companion-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .lamp-head {
+    transform-origin: 56px 46px;
+    transition: transform 240ms ease-out;
+  }
+
+  .lamp-bulb {
+    opacity: 0.45;
+    transition: opacity 220ms ease-out;
+  }
+
+  .lamp-beam {
+    opacity: 0;
+    transition: opacity 220ms ease-out;
+  }
+
+  /* Step 3: one greet gesture on hover or focus */
+  .companion-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .companion-btn:hover .lamp-head,
+  .companion-btn:focus-visible .lamp-head,
+  .companion-dock[data-state="greet"] .lamp-head {
+    transform: rotate(-12deg);
+  }
+
+  .companion-btn:hover .lamp-bulb,
+  .companion-btn:focus-visible .lamp-bulb,
+  .companion-dock[data-state="greet"] .lamp-bulb {
+    opacity: 1;
+  }
+
+  .companion-btn:hover .lamp-beam,
+  .companion-btn:focus-visible .lamp-beam,
+  .companion-dock[data-state="greet"] .lamp-beam {
+    opacity: 0.28;
+  }
+
+  /* Step 4: quiet state and reduced motion */
+  .companion-dock .lamp {
+    transition: opacity 220ms ease-out;
+  }
+
+  .lamp-eye {
+    transform-origin: 66px 38px;
+    transition: transform 200ms ease-out;
+  }
+
+  .companion-dock[data-state="quiet"] .lamp,
+  .companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp {
+    opacity: 0.58;
+  }
+
+  .companion-dock[data-state="quiet"] .lamp-head,
+  .companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-head {
+    transform: rotate(8deg);
+  }
+
+  .companion-dock[data-state="quiet"] .lamp-eye,
+  .companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-eye {
+    transform: scaleY(0.18);
+  }
+
+  .companion-dock[data-state="quiet"] .lamp-bulb,
+  .companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-bulb {
+    opacity: 0.15;
+  }
+
+  .companion-dock[data-state="quiet"] .lamp-beam,
+  .companion-dock:has(.quiet-btn[aria-pressed="false"]:hover) .lamp-beam {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .companion-dock .lamp,
+    .lamp-head,
+    .lamp-bulb,
+    .lamp-beam,
+    .lamp-eye {
+      transition-duration: 0.01ms;
+    }
+  }
+
+  /* Step 5: dock placement without getting in the way */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 32px;
+  }
+
+  .companion-dock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 184px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    text-align: center;
+  }
+
+  .companion-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .quiet-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .quiet-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .quiet-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .quiet-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .companion-dock {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .companion-note {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lamp {
+      width: 64px;
+      height: 64px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-head">
+    <a class="brand" href="#gioi-thieu">Trần Thảo Vy</a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#du-an">Dự án</a>
+      <a href="#hoi-tham">Gửi lời nhắn</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="gioi-thieu">
+      <div class="hero-copy">
+        <h1>Làm những công cụ nhỏ gọn, mở ra là dùng được ngay.</h1>
+        <p>Mình là Thảo Vy, sinh viên năm ba ngành Kỹ thuật phần mềm ở Huế. Mình thích viết giao diện gọn chữ, chạy mượt trên máy cũ và giải thích rõ từng quyết định thiết kế.</p>
+        <p class="hero-meta">Đang hoàn thiện dự án cuối khoá · 2 sản phẩm chạy ngoại tuyến</p>
+      </div>
+
+      <aside class="companion-dock" data-state="idle" aria-label="Nhân vật đồng hành Bấc">
+        <button class="companion-btn" type="button" aria-label="Chào Bấc, đèn bàn nhỏ">
+          <svg class="lamp" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse class="lamp-shadow" cx="60" cy="105" rx="34" ry="5" />
+            <rect class="lamp-base" x="30" y="92" width="60" height="12" rx="6" />
+            <rect class="lamp-collar" x="48" y="86" width="24" height="8" rx="4" />
+            <path class="lamp-stem" d="M 56 88 L 44 66 L 56 46" />
+            <g class="lamp-head">
+              <path class="lamp-beam" d="M 48 56 L 84 56 L 94 94 L 38 94 Z" />
+              <ellipse class="lamp-rim" cx="66" cy="56" rx="22" ry="5" />
+              <circle class="lamp-bulb" cx="66" cy="58" r="6" />
+              <path class="lamp-dome" d="M 44 56 C 44 33, 52 24, 66 24 C 80 24, 88 33, 88 56 Z" />
+              <circle class="lamp-knob" cx="66" cy="22" r="3.5" />
+              <circle class="lamp-eye" cx="59" cy="38" r="2.6" />
+              <circle class="lamp-eye" cx="73" cy="38" r="2.6" />
+            </g>
+            <circle class="lamp-joint" cx="56" cy="46" r="4.5" />
+          </svg>
+        </button>
+        <p class="companion-note" aria-live="polite">Bấc đang trực bàn</p>
+        <button class="quiet-btn" type="button" aria-pressed="false">Tạm nghỉ</button>
+      </aside>
+    </section>
+
+    <section id="du-an">
+      <h2 class="section-title">Hai việc mình vừa tự làm</h2>
+      <div class="projects">
+        <article class="project-card">
+          <h3>Sổ Gạch Đầu Dòng</h3>
+          <p>Trang ghi việc trong ngày lưu thẳng trong trình duyệt, không cần đăng nhập và không gửi dữ liệu ra ngoài.</p>
+          <span class="project-status">Hoàn thành · 2026</span>
+        </article>
+        <article class="project-card">
+          <h3>Thước Đo Tương Phản</h3>
+          <p>Công cụ nhỏ kiểm tra cặp màu chữ và nền ở cả hai chế độ sáng tối, kèm gợi ý chỉnh độ sáng gần nhất để đạt chuẩn đọc.</p>
+          <span class="project-status">Đang thử nghiệm · 2026</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-box" id="hoi-tham">
+      <h2 class="section-title">Gửi một dòng hỏi thăm</h2>
+      <p>Nếu bạn muốn trao đổi về giao diện hay góp ý cho hai dự án ở trên, cứ để lại một dòng ngắn bên dưới.</p>
+      <form class="note-form">
+        <label for="loi-nhan">Lời nhắn của bạn</label>
+        <input id="loi-nhan" type="text" placeholder="Ví dụ: Mình thích cách bạn làm nền tối..." autocomplete="off">
+        <button class="send-btn" type="submit">Gửi thử</button>
+      </form>
+      <p class="form-reply" aria-live="polite"></p>
+    </section>
+  </main>
+</div>
+
+<script>
+  const dock = document.querySelector('.companion-dock');
+  const lampBtn = document.querySelector('.companion-btn');
+  const quietBtn = document.querySelector('.quiet-btn');
+  const note = document.querySelector('.companion-note');
+  const form = document.querySelector('.note-form');
+  const input = document.querySelector('#loi-nhan');
+  const reply = document.querySelector('.form-reply');
+  let manualQuiet = false;
+  let greetTimer = null;
+
+  function setState(next, message) {
+    dock.dataset.state = next;
+    note.textContent = message;
+  }
+
+  quietBtn.addEventListener('click', () => {
+    manualQuiet = !manualQuiet;
+    quietBtn.setAttribute('aria-pressed', String(manualQuiet));
+    quietBtn.textContent = manualQuiet ? 'Đánh thức' : 'Tạm nghỉ';
+    setState(manualQuiet ? 'quiet' : 'idle', manualQuiet ? 'Bấc đã tạm nghỉ' : 'Bấc đang trực bàn');
+  });
+
+  lampBtn.addEventListener('click', () => {
+    if (manualQuiet) return;
+    clearTimeout(greetTimer);
+    setState('greet', 'Bấc chào bạn');
+    greetTimer = setTimeout(() => {
+      if (!manualQuiet && document.activeElement !== input) {
+        setState('idle', 'Bấc đang trực bàn');
+      }
+    }, 1100);
+  });
+
+  form.addEventListener('focusin', () => {
+    clearTimeout(greetTimer);
+    setState('quiet', 'Bấc tắt đèn để bạn gõ');
+  });
+
+  form.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!form.contains(document.activeElement) && !manualQuiet) {
+        setState('idle', 'Bấc đang trực bàn');
+      }
+    }, 0);
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    reply.textContent = text ? 'Đã nhận thử dòng nhắn của bạn.' : 'Hãy gõ vài chữ trước khi bấm gửi thử.';
+    if (text) input.value = '';
+  });
+</script>
+</body>
+</html>

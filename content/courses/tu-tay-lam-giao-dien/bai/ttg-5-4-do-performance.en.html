@@ -1,332 +1,319 @@
 <span class="eyebrow">Chapter 5 · Lesson 5.4</span>
 <h2>Measuring smoothness with the Performance panel</h2>
-<p class="lead">Stop guessing why a page stutters. You will learn how to record scroll passes in Performance, use Rendering overlays, test slow CPUs and software rendering, run a 20-line slow-frame counter, and diagnose INP.</p>
+<p class="lead">By the end of this lesson, you will have a smooth reading catalog page on your machine with a compact slow-frame meter you built yourself in the corner. You will pair that meter with the Performance panel to isolate stuttering culprits using real numbers.</p>
 
-<h3>The scene: "It runs fine on my laptop"</h3>
-<p>You ship a page with a blurred sticky header, shadowed cards, and a light animation. On your laptop, it scrolls smoothly. On an older office PC, it hitches every beat. You spend an hour deleting the animation, and it still stutters.</p>
-<p>That happened on <code>cuongthai.com</code>. Everyone blamed the snow and the robot, yet measuring a baseline and hiding one item at a time cleared both. The culprit was the sticky <code>backdrop-filter: blur(16px)</code> header. Under software rendering (no GPU), it pushed 12 to 35% of frames past 25 ms, while GPU machines stayed near 0%. Lesson 5.5 covers that case, and this lesson teaches how to measure.</p>
+<h3>Look first, then guess</h3>
+<p>Before reading on, open <a href="/tai-lieu/ttg/ttg-5-4-do-performance/mau.html" target="_blank" rel="noopener">the model page for this lesson</a>, scroll a few times, and click the run button in the bottom-right corner. Jot down your three guesses on paper so we can compare at the end.</p>
+<ol>
+  <li>The sticky header in the model uses a solid fill. If you swapped it for frosted glass and enabled 4x CPU throttling on a laptop with a GPU, would scroll jank show up right away?</li>
+  <li>A scroll pass has 115 smooth frames plus one single 190 ms freeze. Would the average FPS look terrible, or still look fairly close to smooth?</li>
+  <li>When you record a scroll pass in the Performance panel, the Main track uses yellow, purple, and green. What browser work do you think purple represents?</li>
+</ol>
 
-<h3>Step 1: measure first, hide one thing, measure again</h3>
-<p>Debugging smoothness works like hunting the circuit causing lights to flicker at home: flip one breaker at a time to see if the flicker stops.</p>
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Baseline</span><span class="lz-d">Record 3 matching passes and log the share of frames over 25 ms plus the longest frame.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Hide one</span><span class="lz-d">Disable one CSS rule or event listener at a time, never two together.</span></div>
-  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Re-measure</span><span class="lz-d">Keep the exact same scroll speed, distance, and throttling.</span></div>
-  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Keep wins</span><span class="lz-d">If the numbers stay flat, restore it right away and test the next suspect.</span></div>
-</div>
-<p>Watch the share of frames longer than <strong>25 ms</strong>. Keep it under <strong>1%</strong> on normal machines and under <strong>5%</strong> on weak or software-rendered devices. At 60 Hz (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Lesson 5.1</a>), each frame gets <strong>16.7 ms</strong>. The five rendering stages are covered in <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>.</p>
-<pre><code class="language-css">/* Baseline: sticky blur re-samples moving content every scroll frame */
-.site-header {
-  position: sticky;
-  top: 0;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-}
-/* Isolation test: flip only this rule */
-.site-header.test-solid {
-  background: #fff;
-  backdrop-filter: none;
-}</code></pre>
-
-<h3>Step 2: record a scroll pass and read the trace</h3>
-<p>Open the page in incognito so extensions cannot skew the trace, open the DevTools <strong>Performance</strong> panel, hit record, scroll steadily for <strong>3 to 5 s</strong>, then stop. Read four layers from top to bottom:</p>
+<h3>Breaking the model into layers</h3>
 <div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Frames</span><span class="lz-t">Heartbeat</span><span class="lz-d">Each box is one frame, and wider boxes take longer. Boxes under 16.7 ms feel smooth, while red boxes mark dropped frames.</span></div>
-  <div class="lz-layer"><span class="lz-k">Main: yellow</span><span class="lz-t">Scripting</span><span class="lz-d">Event handlers, React renders, and timers live here. Click a yellow block to open the call tree.</span></div>
-  <div class="lz-layer"><span class="lz-k">Main: purple</span><span class="lz-t">Style &amp; Layout</span><span class="lz-d">Shows <code>Recalculate Style</code> and <code>Layout</code>. Thin dense combs mean <strong>layout thrashing</strong>: JS alternates style writes and size reads, forcing repeated layouts in one frame like a carpenter stopping to measure after every single stroke of the plane.</span></div>
-  <div class="lz-layer"><span class="lz-k">Main: green</span><span class="lz-t">Paint</span><span class="lz-d">Wide repeating green bars during scroll mean the browser repaints pixels every frame.</span></div>
+  <div class="lz-layer"><span class="lz-k">Sticky top bar</span><span class="lz-t">Keeps the title and filter button within reach</span><span class="lz-d">Stays pinned at the top with a solid surface so scrolling content behind it never triggers per-frame blur work.</span></div>
+  <div class="lz-layer"><span class="lz-k">Article card grid</span><span class="lz-t">Real content for scroll and hover checks</span><span class="lz-d">Eighteen cards in a responsive grid that filters with one CSS class and lifts gently with a cheap property.</span></div>
+  <div class="lz-layer"><span class="lz-k">Corner smoothness meter</span><span class="lz-t">A live dashboard watching every frame</span><span class="lz-d">Sits in the bottom-right corner, drawing a bar strip, running the slow-frame counter, and pausing when hidden.</span></div>
 </div>
-<p>Any gray <strong>Task</strong> on Main over <strong>50 ms</strong> gets a <strong>red triangle</strong> in the corner: that is a <strong>long task</strong>. A <strong>120 ms</strong> task blocks clicks for more than seven 60 Hz frames. Click that long task, open the Bottom-Up tab, and sort by Self Time.</p>
-<p>Right above Main sits the <strong>Interactions</strong> track. Each click or keystroke shows up as a horizontal bar with whiskers for its three delay phases, and anything past <strong>200 ms</strong> stands out for INP debugging.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap: trusting average FPS on a short trace.</strong> Just like hitting one deep pothole on a smooth road, your average speed stays high while passengers remember the jolt. Picture 115 smooth frames plus one 190 ms freeze. They still average ~55 FPS while feeling broken, so always read <strong>max frame</strong>, <strong>% &gt; 25 ms</strong>, and long tasks.</p></div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-5-4-do-performance/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save a local copy. It already includes the 18-card HTML, filter button, color tokens, base meter box styles, helper functions, and <code>/* Your code starts here */</code> markers at the end of CSS and JavaScript.</p>
 
-<h3>Step 3: live checks in the Rendering drawer</h3>
-<p>Open Command Menu (Ctrl/Cmd+Shift+P), run "Show Rendering", and toggle each overlay while scrolling:</p>
-<ul>
-  <li><strong>Paint flashing:</strong> flashes green on repainted areas. Smooth scrolling stays calm, while flashing cards point to costly repaints (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>).</li>
-  <li><strong>Layer borders:</strong> outlines GPU layers and tiles so you spot missing layers or <code>will-change</code> bloat.</li>
-  <li><strong>Frame Rendering Stats (FPS meter):</strong> live HUD displaying FPS, frame bars, and GPU memory.</li>
-</ul>
-<div class="cuon">
-<table>
-<thead><tr><th>Question</th><th>Tool</th><th>Bug signal</th></tr></thead>
-<tbody>
-<tr><td>Repainting on scroll?</td><td>Rendering: Paint flashing</td><td>Large regions flash green each tick</td></tr>
-<tr><td>Layer missing or bloated?</td><td>Rendering: Layer borders</td><td>Unexpected borders everywhere</td></tr>
-<tr><td>Quick live smoothness check</td><td>Rendering: Frame Rendering Stats</td><td>Dropped-frame rate climbs, FPS drops on scroll, or GPU memory climbs steadily</td></tr>
-<tr><td>Which JS, Layout, or Paint lagged?</td><td>Performance (Frames + Main)</td><td>Red dropped frame, purple comb, task &gt; 50 ms</td></tr>
-<tr><td>Slow phone check</td><td>Performance: CPU 4x or 6x</td><td>Slow frames (&gt; 25 ms) cross 5%</td></tr>
-<tr><td>Blur without GPU</td><td>Graphics acceleration off</td><td>Slow frames near 0% on GPU, 12 to 35% off GPU</td></tr>
-<tr><td>Extra React renders</td><td>React Profiler (<a href="/courses/react/learn?lessonSlug=rx-8-1-do">React 8.1</a>)</td><td>Unrelated rows highlight on click</td></tr>
-</tbody>
-</table>
-</div>
-
-<h3>Step 4: CPU 4x/6x throttling and why it is not enough</h3>
-<p>In Performance settings, <strong>4x slowdown</strong> mirrors a mid-tier phone, while <strong>6x</strong> mirrors an older budget phone. At 4x, a <strong>10 ms</strong> layout swells into <strong>40 ms</strong> and shows up right away.</p>
-<p>The blind spot is that <strong>CPU throttling does not slow your GPU</strong>, like wearing a heavy backpack to simulate a weaker runner while still riding an escalator uphill. Your laptop's GPU hides bugs that hit office PCs, VMs, and older laptops running <strong>software rendering</strong> (SwiftShader).</p>
-<p>On <code>cuongthai.com</code>, GPU machines stayed near <strong>0%</strong> slow frames even at 4x CPU, while software rendering hit <strong>12 to 35%</strong>. On an isolated test page under software rendering, the sticky <code>backdrop-filter: blur(16px)</code> header hit <strong>26 to 32%</strong> slow frames. Removing it dropped the rate to <strong>0 to 0.3%</strong>. Turn off "Use graphics acceleration when available" in Chrome system settings (it applies browser-wide), relaunch Chrome, measure, and turn it back on.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap: assuming "4x CPU passed" covers everyone.</strong> Whenever you use <code>backdrop-filter</code> or large blurs, run one more pass with graphics acceleration off.</p></div>
-
-<h3>Step 5: write a 20-line slow-frame counter</h3>
-<p>Paste this <code>requestAnimationFrame</code> counter (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>) into Console, leave the page still for about <strong>0.6 s</strong> until it logs <code>Scroll now!</code>, then scroll steadily for <strong>3 s</strong>:</p>
-<pre><code class="language-js">async function measureScroll(sec = 3) {
-  const rec = (ms) =&gt; new Promise((ok) =&gt; {
-    const d = []; let prev = 0, t0 = performance.now();
-    const tick = (t) =&gt; { if (prev) d.push(t - prev); prev = t;
-      t - t0 &lt; ms ? requestAnimationFrame(tick) : ok(d); };
-    requestAnimationFrame(tick);
-  });
-  const at = (s, q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
-  const idle = (await rec(600)).sort((a, b) =&gt; a - b);
-  const ip50 = at(idle, 0.5);
-  const is30 = at(idle, 0.9) / Math.max(1, at(idle, 0.1)) &lt; 1.3 &amp;&amp; ip50 &gt; 25 &amp;&amp; ip50 &lt; 36;
-  const limit = is30 ? ip50 * 1.5 : 25;
-  console.log('Scroll now!');
-  const d = await rec(sec * 1000);
-  const s = [...d].sort((a, b) =&gt; a - b);
-  const p50 = at(s, 0.5), slow = (d.filter((x) =&gt; x &gt; limit).length / d.length) * 100;
-  const fps = 1000 / (d.reduce((a, b) =&gt; a + b, 0) / d.length);
-  console.log({ frames: d.length, idleP50: +ip50.toFixed(1), p50: +p50.toFixed(1),
-    limit: +limit.toFixed(1), slowPct: +slow.toFixed(1), maxMs: +s[s.length - 1].toFixed(1), fps: Math.round(fps) });
+<h3>Step 1: Pin the corner meter and keep hover cheap</h3>
+<p>In the starter file, the meter sits at the bottom of the page. After this step, it locks into the bottom-right corner like a car dashboard gauge, digits align neatly, the sticky bar stays solid, and hovering a card lifts it smoothly by a couple of pixels.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-1.webp" width="1120" height="640" loading="lazy" alt="Reading catalog with the first card slightly lifted on hover, the meter pinned to the bottom-right corner, empty bar slot, and dimmed stats"></p>
+<p><strong>Try it first</strong> for about 6 minutes. Disable blur on <code>.site-bar</code> via <code>backdrop-filter</code>. On <code>.entry</code>, use the cheap property (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>) in <code>transition</code> and lift via <code>translateY</code>. Lock <code>.hud</code> with <code>position</code> and set <code>font-variant-numeric</code> for equal-width digits.</p>
+<pre><code>.site-bar {
+  backdrop-filter: ___;
 }
-measureScroll(3);</code></pre>
-<p>The script sorts frame durations from shortest to longest. In that list, <code>p10</code>, <code>p50</code>, and <code>p90</code> are the values at the 10th, 50th (median), and 90th percentiles. It measures the idle display rhythm first and only lifts <code>limit</code> on a steady 30 Hz screen (<code>p90 / p10 &lt; 1.3</code>), so a heavy 60 Hz page stuck at <strong>33.4 ms</strong> still gets caught.</p>
-<p>Running it on five synthetic 50-frame traces with hand-crafted numbers (not live measurements, full table in the collapsible section below) shows the difference clearly. In the layout-thrashing sample, median <code>p50</code> looks calm at <strong>17.6 ms</strong>, yet <strong>12.0%</strong> of frames lag and peak at <strong>94.0 ms</strong>. The 60 Hz sample stuck at 30 fps flags <strong>100.0%</strong> slow. Meanwhile, on a true 30 Hz battery screen, the counter lifts the limit to <strong>50.1 ms</strong> and scores <strong>0.0%</strong> slow.</p>
+.entry {
+  transition: ___ 180ms ease-out;
+}
+.entry:hover {
+  transform: translateY(___);
+}
+.hud {
+  position: ___;
+  font-variant-numeric: ___;
+}</code></pre>
+<p><strong>You got it when:</strong> scrolling keeps the meter in the bottom-right corner, and hovering any card lifts it smoothly while the row below stays still.</p>
+<details><summary>Hint 1: a question back</summary><p>Should the sticky bar blur anything behind it? Which property lifts a card without shifting layout, and which sign moves it upward? Which positioning mode locks a box to the viewport, and which setting makes digits equal width?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Turn off background blur on the sticky bar, move cards upward with a cheap property that avoids layout, and anchor the meter to the viewport with equal-width digits so numbers stay steady.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>backdrop-filter: none</code>, <code>transition: transform 180ms ease-out</code>, <code>transform: translateY(-2px)</code>, <code>position: fixed</code>, and <code>font-variant-numeric: tabular-nums</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>/* Step 1: pin the corner meter, keep the sticky bar solid, hover with transform only */
+.site-bar {
+  backdrop-filter: none;
+}
+.entry {
+  transition: transform 180ms ease-out;
+}
+.entry:hover {
+  transform: translateY(-2px);
+}
+.hud {
+  position: fixed;
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+<p>An opaque header avoids per-frame blur work on scroll, and <code>transform</code> moves cards without triggering layout.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> replace <code>transform: translateY(-2px)</code> with <code>margin-top: -6px</code> and hover the first card. That first card snaps up by 6 px and grows 6 px taller with no smooth slide; narrow the window to a single column and the cards below jerk upward with it. Restore it afterward.</p>
 
-<h3>Step 6: what INP is (clicks, taps, and keys)</h3>
-<p><strong>INP (Interaction to Next Paint)</strong> is the Core Web Vital for input-to-paint latency (<a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Web Foundations 14.4</a>, <a href="/courses/nextjs/learn?lessonSlug=nextjs-17-5-core-web-vitals">Next.js 17.5</a>). A page's INP reflects one of the slowest interactions across the whole visit, not any single click. Thresholds are judged at the 75th percentile of real users: <strong>200 ms</strong> or less is <strong>good</strong>, over <strong>200 to 500 ms</strong> <strong>needs improvement</strong>, and over <strong>500 ms</strong> is <strong>poor</strong>.</p>
-<p>Every click passes through three phases, just like ordering at a restaurant: waiting for a free server to take your order is <strong>input delay</strong> (busy main thread), the kitchen cooking is <strong>processing</strong> (your handler), and bringing the plate out is <strong>presentation delay</strong> (style, layout, and paint).</p>
-<p>Paste this into Console, click the button you want to check, and read the three phase timings (four synthetic Node runs are tucked in the collapsible section below):</p>
-<pre><code class="language-js">new PerformanceObserver((list) =&gt; {
-  for (const e of list.getEntries()) {
-    if (!e.interactionId) continue;
-    console.log(e.name, { totalMs: Math.round(e.duration),
-      inputDelay: Math.round(e.processingStart - e.startTime),
-      processing: Math.round(e.processingEnd - e.processingStart),
-      presentation: Math.round(e.duration - (e.processingEnd - e.startTime)) });
+<h3>Step 2: Draw the frame bar strip and threshold line</h3>
+<p>Placing each frame side by side beneath one reference line lets your eye spot steady or bumpy rhythm right away, like watching a live heart-rate monitor instead of waiting for a shift summary. After this step, the meter shows 24 vertical bars rising beneath a dashed line, turning terracotta red whenever a frame runs slow.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-2.webp" width="1120" height="640" loading="lazy" alt="Corner meter now displaying 24 teal frame bars sitting beneath a dashed threshold line"></p>
+<p><strong>Try it first</strong> for about 7 minutes. In CSS, anchor bars to the floor via <code>align-items</code> (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Web Foundations 3.3</a>) and paint <code>.hud-bar.is-slow</code> with the alert color variable. In JavaScript, use the starter <code>drawBarStrip</code> helper to compare <code>ms</code> against the limit parameter and apply percentage height.</p>
+<pre><code>.hud-bars {
+  align-items: ___;
+}
+.hud-bar.is-slow {
+  background: ___;
+}</code></pre>
+<pre><code>function renderBars(deltas, limit) {
+  drawBarStrip(deltas, (bar, ms, pct) =&gt; {
+    bar.className = ms &gt; ___ ? 'hud-bar is-slow' : 'hud-bar';
+    bar.style.height = ___ + '%';
+  });
+}
+renderBars(READY_BARS, DEFAULT_LIMIT);</code></pre>
+<p><strong>You got it when:</strong> the empty box fills with 24 teal bars resting on the bottom edge below the dashed line, and temporarily changing one entry in <code>READY_BARS</code> to <code>48</code> turns that bar terracotta red above the line (restore <code>16.9</code> right after).</p>
+<details><summary>Hint 1: a question back</summary><p>Which cross-axis alignment pushes flex bars to the bottom? Which variable in <code>:root</code> holds alert red?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Align bars to the bottom end and use the alert token from <code>:root</code>. Inside the callback, compare <code>ms</code> against the threshold argument and assign the percentage parameter with its unit.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>align-items: flex-end</code>, <code>background: var(--bad)</code>, <code>ms &gt; limit</code>, and <code>bar.style.height = pct + '%'</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>/* Step 2: frame bar strip and slow-frame threshold line */
+.hud-bars {
+  align-items: flex-end;
+}
+.hud-bar.is-slow {
+  background: var(--bad);
+}</code></pre>
+<pre><code>/* Step 2: draw the last 24 frame times as scaled bars */
+function renderBars(deltas, limit) {
+  drawBarStrip(deltas, (bar, ms, pct) =&gt; {
+    bar.className = ms &gt; limit ? 'hud-bar is-slow' : 'hud-bar';
+    bar.style.height = pct + '%';
+  });
+}
+renderBars(READY_BARS, DEFAULT_LIMIT);</code></pre>
+<p>The <code>renderBars</code> function highlights only bars above the passed limit, matching the dashed reference line already positioned in the starter CSS so slow frames stand out immediately.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>align-items: flex-end</code> to <code>align-items: flex-start</code> and reload. All 24 bars hang upside down from the ceiling, making the bottom threshold line meaningless. Restore <code>flex-end</code> afterward.</p>
+
+<h3>Step 3: Write the slow-frame counter with a 30 Hz check</h3>
+<p>To measure live frames without flagging a 30 Hz battery-saver screen, the counter checks the display pace first. It is like a traffic officer checking the road's speed-limit sign before deciding which cars are speeding. After this step, clicking run probes idle pace via <code>requestAnimationFrame</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>) and records 3 s of real scrolling.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-3.webp" width="1120" height="640" loading="lazy" alt="Corner meter in ready state with bright teal dot, solid run button, and full-contrast stat slots"></p>
+<p><strong>Try it first</strong> for about 10 minutes. In <code>recordFrames</code>, call <code>watchWindow</code> with the frame scheduler and the gap between timestamps. In <code>summarizeFrames</code>, fill in the default 60 Hz cutoff and filter frames above it. In <code>runMeasure</code>, pass the 3-second scroll window and send both arrays into the summary helper.</p>
+<pre><code>function recordFrames(ms) {
+  return watchWindow(ms, (tick) =&gt; ___(tick), (t, prev) =&gt; ___);
+}
+
+function summarizeFrames(deltas, idle) {
+  const b = baseStats(deltas, idle);
+  const limit = b.is30 ? b.ip50 * 1.5 : ___;
+  const slowPct = (deltas.filter((x) =&gt; x &gt; ___).length / deltas.length) * 100;
+  return { p50: b.p50, limit, slowPct, maxMs: b.maxMs, fps: b.fps };
+}
+
+async function runMeasure() {
+  if (measuring) return;
+  const idle = await probeIdle();
+  if (!idle) return;
+  const deltas = await recordFrames(___);
+  if (measuring &amp;&amp; deltas.length &gt;= 8) {
+    showMeasureResult(deltas, summarizeFrames(___));
   }
-}).observe({ type: 'event', buffered: true, durationThreshold: 40 });</code></pre>
-<div class="pitfall co-tieu-de"><p><strong>Trap: optimizing onClick when Input Delay dominates.</strong> If the server is stuck at another table, cooking twice as fast barely shortens the customer's wait. In the queued-behind-long-task case (table below: 165 ms input + 32 ms work + 21 ms paint), halving the <strong>32 ms</strong> handler saves only <strong>16 ms</strong>, leaving a <strong>202 ms</strong> total still past <strong>200 ms</strong>. Check all three phases in the Interactions track first.</p></div>
-<p><strong>Now break it on purpose:</strong> reload the page to clear the previous observer, change <code>durationThreshold: 40</code> to <code>500</code>, and paste it into Console. Then click a button that stalls for about 300 ms. Your eyes feel the freeze, yet Console prints nothing because every interaction under 500 ms gets filtered out. When done, reload and switch it back to <code>40</code>.</p>
+}
 
-<h3>Interactive simulation: isolate a janky page</h3>
+enableHud(runMeasure);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-5-3-async-await">Web Foundations 5.3</a> and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>:</strong> <code>async</code> and <code>await</code> wait for each recording window to finish before summarizing, while <code>b.is30</code> from <code>baseStats</code> detects a steady 30 Hz screen. The median (<code>p50</code>) is the middle value when frame times are sorted from fastest to slowest.</p></div>
+<p><strong>You got it when:</strong> the status dot and run button turn teal, and clicking run then scrolling for 3 s prints live numbers from your machine (exact values depend on your hardware).</p>
+<details><summary>Hint 1: a question back</summary><p>From <code>t</code> and <code>prev</code>, how do you get frame duration? What cutoff sits half a frame above 16.7 ms, and which array comes first in <code>summarizeFrames</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Call the browser frame API inside <code>recordFrames</code> and subtract consecutive timestamps. Outside a steady 30 Hz screen, pick a cutoff half a frame above the 60 Hz budget and filter frames above that limit variable. In <code>runMeasure</code>, convert three seconds to milliseconds and pass both arrays in the parameter order of <code>summarizeFrames</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>requestAnimationFrame(tick)</code>, <code>t - prev</code>, default <code>25</code>, <code>x &gt; limit</code>, <code>recordFrames(3000)</code>, and <code>summarizeFrames(deltas, idle)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>/* Step 3: slow-frame counter with 30 Hz idle check */
+function recordFrames(ms) {
+  return watchWindow(ms, (tick) =&gt; requestAnimationFrame(tick), (t, prev) =&gt; t - prev);
+}
+
+function summarizeFrames(deltas, idle) {
+  const b = baseStats(deltas, idle);
+  const limit = b.is30 ? b.ip50 * 1.5 : 25;
+  const slowPct = (deltas.filter((x) =&gt; x &gt; limit).length / deltas.length) * 100;
+  return { p50: b.p50, limit, slowPct, maxMs: b.maxMs, fps: b.fps };
+}
+
+async function runMeasure() {
+  if (measuring) return;
+  const idle = await probeIdle();
+  if (!idle) return;
+  const deltas = await recordFrames(3000);
+  if (measuring &amp;&amp; deltas.length &gt;= 8) {
+    showMeasureResult(deltas, summarizeFrames(deltas, idle));
+  }
+}
+
+enableHud(runMeasure);</code></pre>
+<p>Probing idle cadence first separates a true 30 Hz battery-saver screen from a heavy 60 Hz page stuck at 33 ms.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>25</code> inside <code>limit</code> to <code>5</code> and click run. Once the run finishes (about 4 seconds), all 24 bars turn red on a normal display even though scrolling felt smooth. Restore <code>25</code> afterward.</p>
+
+<h3>Step 4: Pause on hidden tabs and honor reduced motion</h3>
+<p>Leaving a loop running in a hidden tab is like leaving a car idling outside all morning. After this step, the meter shows its pause-on-hide badge, cancels captures when you switch tabs, and disables card hover lift under reduced motion.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-4-do-performance/buoc-4.webp" width="1120" height="640" loading="lazy" alt="Completed page with the pause-on-hide pill badge visible in the corner meter header"></p>
+<p><strong>Try it first</strong> for about 6 minutes. In CSS, reveal <code>.hud-guard</code> right below the title using <code>display</code>, then add the reduced-motion query to shrink <code>transition-duration</code> to near zero. In JavaScript, listen for visibility changes on <code>document</code>, check whether the tab is hidden, and cancel the pending frame.</p>
+<pre><code>.hud-guard {
+  display: ___;
+}
+@media (___: reduce) {
+  .entry {
+    transition-duration: ___;
+  }
+  .entry:hover {
+    transform: none;
+  }
+}</code></pre>
+<pre><code>document.addEventListener('___', () =&gt; {
+  if (document.___ &amp;&amp; rafId) {
+    ___(rafId);
+    rafId = 0;
+    measuring = false;
+    hudNote.textContent = 'Đã tạm dừng vì tab đang ẩn.';
+    hudRun.disabled = false;
+  }
+});</code></pre>
+<p><strong>You got it when:</strong> the pause-on-hide badge appears right below the meter title, and switching tabs mid-capture shows a paused status on return.</p>
+<details><summary>Hint 1: a question back</summary><p>Which <code>display</code> value sizes the badge tightly to its text and centers it? Which media feature checks reduced motion, and which event fires when a tab hides?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Show <code>.hud-guard</code> as a flex container sized only to its text width, then add the reduced-motion query with a near-zero duration. In JavaScript, listen for visibility changes, check the hidden-page property, and call the cancel counterpart to <code>requestAnimationFrame</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>display: inline-flex</code>, <code>@media (prefers-reduced-motion: reduce)</code>, <code>transition-duration: 0.01ms</code>, <code>visibilitychange</code>, <code>document.hidden</code>, and <code>cancelAnimationFrame(rafId)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>/* Step 4: tab-hide guard badge and reduced-motion rule */
+.hud-guard {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry {
+    transition-duration: 0.01ms;
+  }
+  .entry:hover {
+    transform: none;
+  }
+}</code></pre>
+<pre><code>/* Step 4: stop the measurement loop when the tab is hidden */
+document.addEventListener('visibilitychange', () =&gt; {
+  if (document.hidden &amp;&amp; rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    measuring = false;
+    hudNote.textContent = 'Đã tạm dừng vì tab đang ẩn.';
+    hudRun.disabled = false;
+  }
+});</code></pre>
+<p>Canceling on tab hide prevents a background gap from creating a fake spike, and reduced motion protects sensitive readers.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> temporarily remove the whole <code>document.addEventListener('visibilitychange', …)</code> block, start a run, wait for the 3-second scroll prompt to appear, then switch tabs for two seconds and come back. The max frame spikes past 1,000 ms. Restore the listener afterward.</p>
+
+<h3>Compare with the model</h3>
 <div class="link-card codelab">
   <span class="lc-ico">🎛️</span>
   <span class="lc-body">
     <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-4-do-performance.html?lang=en">Open the Performance &amp; Smoothness Lab</a></span>
-    <span class="lc-sub">Scroll passes, CPU 4x/6x, software rendering, Rendering overlays, INP, 3 graded cases.</span>
+    <span class="lc-sub">Drag the blur slider, simulate a slower machine, hunt 7 bugs, and self-grade your code.</span>
   </span>
 </div>
+<p>Now compare your three guesses against real measurements.</p>
 <ul>
-  <li>Run a scroll pass on <strong>Broken page</strong> with <strong>Normal GPU</strong>, then switch to <strong>Software renderer</strong> to see slow frames pass 25%.</li>
-  <li>Hide suspects one by one to separate software-rendered blur jank from 4x CPU purple Layout spikes.</li>
-  <li>Toggle <strong>Paint flashing</strong> and <strong>Layer borders</strong> to spot continuous repaints.</li>
-  <li>Run <strong>Test filter click (INP)</strong> before and after disabling the 300 ms loop, then pass the challenge.</li>
+  <li><strong>Question 1 (sticky blur and 4x CPU):</strong> Not right away on a GPU laptop, because slowing the CPU never slows the GPU, like wearing a heavy backpack on an escalator. On <code>cuongthai.com</code>, under software rendering with no GPU, sticky <code>backdrop-filter: blur(16px)</code> pushed slow frames to 26 to 32%, while removing it dropped them near 0% (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Lesson 5.5</a>).</li>
+  <li><strong>Question 2 (average FPS trap):</strong> That trace still averages about 55 FPS even though the freeze feels obvious. Read slow frames over 25 ms and max frame time instead.</li>
+  <li><strong>Question 3 (Performance colors):</strong> The <strong>Main</strong> track paints <strong>yellow</strong> for JS, <strong>purple</strong> for Style and Layout, and <strong>green</strong> for Paint (<a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>).</li>
 </ul>
 
-<div class="callout ok">
-<p><strong>🧪 Lab (30 min): measure and fix a janky page</strong></p>
-<p>When you finish this lab, you will have a test page that once stuttered on both slow CPUs and non-GPU machines, now fixed and backed by before-and-after numbers.</p>
-<ol>
-  <li>Create <code>lab-measure.html</code> with four intentional bugs: a sticky <code>backdrop-filter: blur(16px)</code> header, 250 shadowed cards, a <code>scroll</code> listener that reads <code>offsetHeight</code> then writes <code>paddingBottom</code> plus border or background color on every card, and a Filter button running a 300 ms blocking loop. Then serve it with <code>npx serve</code>.</li>
-  <li>In incognito Performance with <strong>4x CPU</strong> throttling on, record a 4 s scroll pass, run <code>measureScroll(3)</code> to log <code>slowPct</code> and <code>maxMs</code>, and turn on <strong>Paint flashing</strong> to confirm repainting cards.</li>
-  <li>Fix one suspect at a time and re-measure: clear scroll layout thrashing first, then turn off Chrome graphics acceleration to catch the sticky blur and swap it to a solid header.</li>
-  <li>Remove the blocking loop from the Filter button while keeping real list filtering working, then verify latency in the <strong>Interactions</strong> track and the INP observer.</li>
-</ol>
-<pre><code class="language-html">&lt;!-- Fill in these three fix areas in lab-measure.html after logging your baseline --&gt;
-&lt;style&gt;
-  .site-header {
-    position: sticky;
-    top: 0;
-    background: ___;
-    backdrop-filter: ___;
-  }
-&lt;/style&gt;
-&lt;script&gt;
-  // 1. Remove the loop reading offsetHeight and writing styles on 250 cards during scroll:
-  window.addEventListener('scroll', () =&gt; {
-    ___
-  }, { passive: ___ });
-
-  // 2. Remove the blocking loop in the Filter button, just filter the list and update the count:
-  filterBtn.addEventListener('click', () =&gt; {
-    ___
-  });
-&lt;/script&gt;</code></pre>
-<p><strong>Done when:</strong> on a 60 Hz screen, in both the 4x CPU pass and the graphics-acceleration-off pass, <code>measureScroll(3)</code> prints <code>p50</code> around 16.7 ms, <code>slowPct</code> under 5%, and <code>maxMs</code> under 35 ms. Forced-layout warnings vanish, cards stop flashing green, and the Filter button responds with INP at or below 200 ms.</p>
+<div class="cuon">
+<table>
+<thead><tr><th>What to read</th><th>Target or signal</th><th>Why this number matters</th></tr></thead>
+<tbody>
+<tr><td>Frame budget (60 Hz)</td><td>16.7 ms</td><td>Exceeding this misses a screen refresh beat.</td></tr>
+<tr><td>Slow-frame limit</td><td>25 ms (or 1.5x idle on 30 Hz)</td><td>Catches real drops without false alarms on 30 Hz screens.</td></tr>
+<tr><td>Long task</td><td>Over 50 ms, red corner triangle</td><td>Blocks the main thread for over three frames, delaying clicks.</td></tr>
+<tr><td>4x CPU and GPU off</td><td>Test both modes</td><td>4x CPU catches JS and Layout; GPU off catches <code>backdrop-filter</code>.</td></tr>
+</tbody>
+</table>
 </div>
-<details><summary>Hint 1: a question back</summary><p>Why do all the cards flash green while scrolling even though none of their content changed? And when graphics acceleration is off, which element forces the CPU to recompute pixels behind it on every scroll frame?</p></details>
-<details><summary>Hint 2: a direction</summary><p>Fix one area at a time and re-measure right away. In the scroll handler, drop the loop that reads geometry and mutates card styles, keeping only a light header state check with a non-blocking listener. On the sticky header, switch to an opaque fill without background filtering. In the Filter button, delete the synchronous wait and toggle a class so CSS hides non-matching cards.</p></details>
-<details><summary>Hint 3: the exact line</summary><p>Fill in <code>#fff</code> for <code>background</code> and <code>none</code> for <code>backdrop-filter</code> on <code>.site-header</code>. In the scroll listener, delete the loop reading <code>offsetHeight</code> and writing <code>paddingBottom</code> or card colors, use a boolean guard so <code>header.classList.toggle('scrolled', next)</code> only runs when crossing the scroll threshold, and pass <code>{ passive: true }</code>. In the Filter click handler, delete the <code>while</code> loop, flip <code>onlyFeatured</code>, call <code>list.classList.toggle('only-featured', onlyFeatured)</code> paired with <code>.grid.only-featured .card:not([data-featured="1"]) { display: none; }</code>, and update the count label. Remember to disable "Use graphics acceleration when available" in Chrome, relaunch, and re-measure a 4 s scroll pass.</p></details>
-<details><summary>Open after you have tried: a worked example</summary>
-<pre><code class="language-html">&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;Fixed smoothness lab&lt;/title&gt;
-  &lt;style&gt;
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: #f5f5f4;
-      color: #1c1917;
-    }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 20px;
-      background: #fff;
-      backdrop-filter: none;
-      border-bottom: 1px solid #e7e5e4;
-    }
-    .site-header.scrolled {
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      padding: 16px 20px;
-    }
-    .card {
-      padding: 14px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid #e7e5e4;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-    .grid.only-featured .card:not([data-featured="1"]) {
-      display: none;
-    }
-    button {
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header class="site-header" id="header"&gt;
-    &lt;strong id="status"&gt;Showing 250 / 250 cards&lt;/strong&gt;
-    &lt;button type="button" id="filterBtn"&gt;Filter featured&lt;/button&gt;
-  &lt;/header&gt;
-  &lt;main class="grid" id="list"&gt;&lt;/main&gt;
-  &lt;script&gt;
-    const header = document.getElementById('header');
-    const list = document.getElementById('list');
-    const statusEl = document.getElementById('status');
-    const filterBtn = document.getElementById('filterBtn');
-    const total = 250;
-    let featuredCount = 0;
-
-    const frag = document.createDocumentFragment();
-    for (let i = 1; i &lt;= total; i++) {
-      const card = document.createElement('article');
-      const isFeatured = i % 3 === 0;
-      if (isFeatured) featuredCount++;
-      card.className = 'card';
-      card.dataset.featured = isFeatured ? '1' : '0';
-      card.textContent = isFeatured ? 'Featured card #' + i : 'Regular card #' + i;
-      frag.appendChild(card);
-    }
-    list.appendChild(frag);
-
-    let stuck = false;
-    window.addEventListener('scroll', () =&gt; {
-      const next = window.scrollY &gt; 8;
-      if (next !== stuck) {
-        stuck = next;
-        header.classList.toggle('scrolled', next);
-      }
-    }, { passive: true });
-
-    let onlyFeatured = false;
-    filterBtn.addEventListener('click', () =&gt; {
-      onlyFeatured = !onlyFeatured;
-      list.classList.toggle('only-featured', onlyFeatured);
-      filterBtn.textContent = onlyFeatured ? 'Show all 250 cards' : 'Filter featured';
-      statusEl.textContent = onlyFeatured
-        ? 'Showing ' + featuredCount + ' / ' + total + ' featured cards'
-        : 'Showing ' + total + ' / ' + total + ' cards';
-    });
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p>This solution uses a solid header, toggles one class only when crossing the scroll threshold so cards stop flashing green, and filters 83 featured cards instantly.</p>
-</details>
 
 <details><summary>Numbers for the curious</summary>
-<p>Node output from the 20-line counter across five synthetic 50-frame traces:</p>
-<div class="out">smooth-60hz   (sample: clean 60 Hz)        | idle 16.7 ms | p50 16.8 ms | limit 25.0 ms | slow   0.0% | max 17.6 ms | 59 fps | Smooth
-sticky-blur   (sample: blur spikes)        | idle 16.7 ms | p50 19.2 ms | limit 25.0 ms | slow  30.0% | max 38.4 ms | 44 fps | Janky
-layout-thrash (sample: 1 long task)        | idle 16.7 ms | p50 17.6 ms | limit 25.0 ms | slow  12.0% | max 94.0 ms | 49 fps | Janky
-stuck-30fps   (sample: 60 Hz stuck 33 ms)  | idle 16.7 ms | p50 33.4 ms | limit 25.0 ms | slow 100.0% | max 33.7 ms | 30 fps | Janky
-battery-30hz  (sample: true 30 Hz screen)  | idle 33.4 ms | p50 33.4 ms | limit 50.1 ms | slow   0.0% | max 33.7 ms | 30 fps | Smooth</div>
-<p>Node output splitting INP into three phases across four synthetic button clicks:</p>
-<div class="out">clean-filter-click        | input  12 ms + work  24 ms + paint  18 ms =  54 ms | Good (&lt;= 200 ms)
-queued-behind-long-task   | input 165 ms + work  32 ms + paint  21 ms = 218 ms | Needs improvement (200-500 ms)
-heavy-sync-filter-render  | input  18 ms + work 230 ms + paint  64 ms = 312 ms | Needs improvement (200-500 ms)
-huge-dom-restyle-click    | input  25 ms + work 390 ms + paint 125 ms = 540 ms | Poor (&gt; 500 ms)</div>
+<p>Node output from the slow-frame counter across five synthetic 50-frame sample traces (illustrating the algorithm, not live measurements):</p>
+<div class="out">Clean 60 Hz trace: idle 16.7 ms, median 16.8 ms, limit 25.0 ms, slow 0.0%, max 17.6 ms, 59 fps (Smooth)
+Sticky blurred bar (blur spikes): idle 16.7 ms, median 19.2 ms, limit 25.0 ms, slow 30.0%, max 38.4 ms, 44 fps (Janky)
+Layout thrashing (one long task): idle 16.7 ms, median 17.6 ms, limit 25.0 ms, slow 12.0%, max 94.0 ms, 49 fps (Janky)
+Stuck at 30 fps on a 60 Hz display: idle 16.7 ms, median 33.4 ms, limit 25.0 ms, slow 100.0%, max 33.7 ms, 30 fps (Janky)
+True 30 Hz battery-saver display: idle 33.4 ms, median 33.4 ms, limit 50.1 ms, slow 0.0%, max 33.7 ms, 30 fps (Smooth)</div>
 </details>
 
-<h3>Questions you hear on the job</h3>
-<ul>
-  <li><strong>PR reviewer: "Did you measure that blur removal?"</strong><br>Share before-and-after slow-frame percentages and max ms on matching scroll passes across both GPU and software rendering.</li>
-  <li><strong>Designer: "Lighthouse passed, so why does QA see jank?"</strong><br>Lighthouse tests page load rather than scroll, and laptop GPUs hide software-rendering cost. Share a 4 s trace and a Paint flashing clip.</li>
-  <li><strong>Interviewer: "FPS is fine, yet clicks lag. What do you check?"</strong><br>Inspect INP and long tasks over 50 ms, then split the delay into input delay, processing, and presentation.</li>
-</ul>
-<p><strong>Workplace English line:</strong> "I recorded three 4-second scroll passes under 4x CPU and software rendering, isolated the sticky blur, and cut slow frames (&gt; 25 ms) from 29% to under 1%."</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: trusting average FPS on a short trace.</strong> Like hitting one deep pothole on a flat road, average speed stays high while the jolt stands out. Aim to keep frames over 25 ms under 1% on normal machines and under 5% on weak ones.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: relying only on Paint flashing for blur.</strong> That overlay in the Rendering drawer highlights repainted regions rather than compositing blur work from <code>backdrop-filter</code>. Whenever you ship frosted glass, run one more pass with Chrome graphics acceleration turned off.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-5-4-do-performance/xau.html" target="_blank" rel="noopener">the ugly version</a> in incognito and run the isolation loop for 5 minutes before opening the key:</p>
+<ol>
+  <li>Open DevTools to <strong>Performance</strong>, press Record, scroll steadily for 3 seconds and click the filter button, then stop.</li>
+  <li>Write down your machine's numbers: red dropped frames, the purple layout-thrashing comb, and the red long task on click.</li>
+  <li>In <strong>Elements</strong>, hide or disable one suspect at a time (such as toggling <code>backdrop-filter</code> off on <code>.site-bar</code> or hiding the moving badge), then re-record the exact same pass to see what moves the numbers.</li>
+</ol>
+<details><summary>Answer key: 7 bugs in the ugly version</summary>
+<ol>
+  <li><strong>Bug 1 (sticky bar):</strong> uses <code>backdrop-filter: blur(20px)</code>, hurting software renderers on scroll.</li>
+  <li><strong>Bug 2 (filter button):</strong> runs a 260 ms synchronous blocking loop inside the click handler.</li>
+  <li><strong>Bug 3 (progress strip):</strong> scroll listener reads <code>offsetHeight</code> and writes styles, causing layout thrashing.</li>
+  <li><strong>Bug 4 (all article cards, marked on the first card):</strong> hover uses <code>transition: all</code> with <code>margin-top</code> and a heavy shadow.</li>
+  <li><strong>Bug 5 (updating badge):</strong> loops <code>@keyframes</code> on <code>left</code> with no <code>prefers-reduced-motion</code> rule.</li>
+  <li><strong>Bug 6 (meter stats):</strong> prints only average FPS with no bar strip and no <code>tabular-nums</code>.</li>
+  <li><strong>Bug 7 (meter loop):</strong> runs <code>requestAnimationFrame</code> continuously without pausing when the tab is hidden.</li>
+</ol>
+</details>
+
+<h3>Check your work in the lab</h3>
+<p>Open the self-grade section of <a href="/tai-lieu/ttg/ttg-5-4-do-performance.html?lang=en">the interactive lab</a>, paste your file to check all 6 sandboxed criteria, and drag the overlay slider against the model. Only afterward open <a href="/tai-lieu/ttg/ttg-5-4-do-performance/loi-giai.html" target="_blank" rel="noopener">the model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Build on your own for 35 minutes (no AI):</strong> Change at least three design decisions on your page while still passing all 6 grader checks.</p>
+<p><strong>Keep for the grader:</strong> classes <code>.site-bar</code>, <code>.entry</code>, <code>.hud</code>, <code>#hud-run</code>, <code>.hud-bar</code>, <code>.hud-bar.is-slow</code>, ID <code>#hud-bars</code>, <code>summarizeFrames(deltas, idle)</code>, and all three guards (explicit <code>backdrop-filter: none</code>, <code>visibilitychange</code> calling <code>cancelAnimationFrame</code>, and <code>@media (prefers-reduced-motion: reduce)</code> updating <code>.entry</code>).</p>
+<p><strong>Customize freely:</strong> you can change the light and dark palette, pick a new catalog topic, move the meter to the bottom-left corner while keeping <code>position: fixed</code>, and adjust the hover lift such as <code>translateY(-3px)</code> inside <code>transform</code>. You can use from 16 to 32 bars, as long as you update both <code>slice(-24)</code> and the number of items in <code>READY_BARS</code>. The grader needs to see at least 12 bars.</p>
+<p><strong>Done when:</strong> your page passes 6 of 6 checks and you finish your three-line design journal. When you turn on four-times CPU slowdown, slow frames stay under 5%, and the page does not overflow horizontally at a 390 px width.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you choose to change?</li>
+  <li>Why did you pick it, and what measurement confirmed smoothness?</li>
+  <li>What visual idea did you drop to protect smoothness?</li>
+</ol>
+<p>Example: 1. I switched to warm paper with an indigo accent, moved the meter bottom-left, and raised it to 28 bars. 2. Bottom-left stays clear of the right card column, and 4x CPU scroll stayed under 1% slow with a 19.4 ms peak. 3. I dropped a 14 px frosted-glass bar because turning GPU off pushed slow frames past 20%.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "A frosted-glass sticky bar feels smooth on your laptop, yet QA reports stutter on office PCs. How do you investigate?"</p>
+<p><strong>Sample 30-second answer:</strong> "I do not guess or delete effects blindly. I record three scroll passes in incognito Performance and log frames over 25 ms as a baseline. Since 4x CPU throttling skips the GPU, I also turn off graphics acceleration and hide one suspect at a time. Once numbers isolate the blur, I switch to a solid bar and attach before-and-after numbers to the PR."</p>
 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Frames track</span><span class="v">Strip of per-frame time and dropped-frame flags.</span></div>
-  <div class="kv"><span class="k">Main thread</span><span class="v">Flame chart: yellow JS, purple style and layout, green paint and composite.</span></div>
-  <div class="kv"><span class="k">Long task</span><span class="v">Main-thread task over 50 ms with a red corner triangle.</span></div>
-  <div class="kv"><span class="k">Paint flashing</span><span class="v">Rendering overlay flashing green on repainted areas.</span></div>
-  <div class="kv"><span class="k">Layer borders</span><span class="v">Rendering overlay outlining GPU layers and tiles.</span></div>
-  <div class="kv"><span class="k">Software rendering</span><span class="v">CPU pixel drawing (SwiftShader) without hardware GPU.</span></div>
-  <div class="kv"><span class="k">INP</span><span class="v">Input-to-next-paint latency (good &lt;= 200 ms, poor &gt; 500 ms).</span></div>
+  <div class="kv"><span class="k">Frames track</span><span class="v">The top Performance strip showing per-frame time and red dropped-frame marks.</span></div>
+  <div class="kv"><span class="k">Main thread</span><span class="v">The main flame chart where yellow is JS, purple is Style and Layout, and green is Paint.</span></div>
+  <div class="kv"><span class="k">Layout thrashing</span><span class="v">Alternating geometry reads and style writes in one frame, creating a dense purple comb.</span></div>
+  <div class="kv"><span class="k">Long task</span><span class="v">A main-thread task over 50 ms, flagged with a red corner triangle.</span></div>
+  <div class="kv"><span class="k">Software rendering</span><span class="v">Drawing pixels on the CPU without hardware GPU, where sticky blur spikes appear.</span></div>
 </div>
 
 <h3>📌 Summary</h3>
 <ul>
-  <li>Measure a baseline, hide one suspect at a time, and re-measure identically.</li>
-  <li>Read Frames, yellow JS, purple Layout, green Paint, and long tasks over 50 ms flagged with a red triangle.</li>
-  <li>Use Rendering overlays (Paint flashing, Layer borders, FPS meter) for live CSS checks.</li>
-  <li>Test 4x/6x CPU and graphics acceleration off so blur bugs do not slip past.</li>
-  <li>Use the 20-line <code>requestAnimationFrame</code> counter safely on 30 Hz screens, and check all three INP phases to keep clicks at or under 200 ms.</li>
+  <li>Follow one strict loop: measure a baseline, hide one suspect at a time, and re-measure identically.</li>
+  <li>Read the frame strip, slow frames over 25 ms, max frame, and yellow, purple, and green bars instead of average FPS alone.</li>
+  <li>4x CPU throttling skips the GPU, so test large blurs with graphics acceleration turned off too.</li>
 </ul>
 
-<a class="link-card" href="https://developer.chrome.com/docs/devtools" target="_blank" rel="noopener">
+<a class="link-card" href="https://developer.chrome.com/docs/devtools/performance" target="_blank" rel="noopener">
   <span class="lc-ico">📗</span>
-  <span class="lc-body"><span class="lc-title">Chrome for Developers (developer.chrome.com)</span><span class="lc-sub">Performance traces, CPU throttling, Paint flashing, Layer borders</span></span>
+  <span class="lc-body"><span class="lc-title">Chrome for Developers (developer.chrome.com)</span><span class="lc-sub">Guide to reading Performance traces, CPU throttling, and the Rendering drawer.</span></span>
 </a>
-<a class="link-card" href="https://web.dev/" target="_blank" rel="noopener">
-  <span class="lc-ico">📘</span>
-  <span class="lc-body"><span class="lc-title">web.dev: INP &amp; Long tasks</span><span class="lc-sub">Core Web Vitals thresholds (200 / 500 ms) and INP phases</span></span>
-</a>
-<a class="link-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener">
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
   <span class="lc-ico">📙</span>
-  <span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org)</span><span class="lc-sub">PerformanceObserver and requestAnimationFrame</span></span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Lesson 5.5: Blurred navbar case study</span><span class="lc-sub">Full breakdown of sticky backdrop-filter and three fixes</span></span>
-  <span class="lc-cta">Open</span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Web Foundations 15.1: Rendering pipeline</span><span class="lc-sub">Five stages and measured layout thrashing</span></span>
-  <span class="lc-cta">Open</span>
-</a>
-<a class="link-card lien-ket-cheo" href="/courses/react/learn?lessonSlug=rx-8-1-do" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">React 8.1: React Profiler</span><span class="lc-sub">Pinpointing expensive component re-renders</span></span>
-  <span class="lc-cta">Open</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Official reference for requestAnimationFrame and the visibilitychange event.</span></span>
 </a>

@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.3 Ánh sáng và bóng — Phòng thử tương tác</title>
+<meta name="tieu-de-en" content="9.3 Light and shadow — Interactive lab">
+<meta name="tieu-de-vi" content="9.3 Ánh sáng và bóng — Phòng thử tương tác">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .lab-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    align-items: start;
+  }
+  .stage-frame {
+    width: 100%;
+    height: 600px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--nen);
+    display: block;
+  }
+  .controls-col {
+    display: grid;
+    gap: var(--s3);
+  }
+  .ctrl-row {
+    display: grid;
+    gap: 2px;
+  }
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s2);
+    font-size: var(--c1);
+  }
+  .ctrl-head .phu {
+    font-size: var(--c1);
+  }
+  .btn-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+  .diff-box {
+    font-size: var(--c1);
+  }
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+  .code-head h3 {
+    margin: 0;
+  }
+  .bug-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+  }
+  .bug-count {
+    font-size: var(--c3);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .bug-list {
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--s2);
+  }
+  .bug-item {
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    background: var(--nen);
+    font-size: var(--c1);
+  }
+  .bug-item strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  textarea.code-in {
+    width: 100%;
+    min-height: 220px;
+    font: 400 13px/1.5 var(--mono);
+    color: var(--chu);
+    background: var(--ma);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s3);
+    resize: vertical;
+  }
+  .grade-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+  .grade-row {
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3) var(--s4);
+    font-size: var(--c1);
+    background: var(--nhan-nen);
+  }
+  .grade-row.fail {
+    background: var(--canh-nen);
+  }
+  .grade-row strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  .overlay-wrap iframe#grade-frame {
+    z-index: 2;
+    pointer-events: none;
+  }
+  .sr-note {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin-top: var(--s2);
+  }
+  @media (max-width: 820px) {
+    .lab-grid {
+      grid-template-columns: 1fr;
+    }
+    .stage-frame,
+    .overlay-wrap {
+      height: 500px;
+    }
+  }
+  @media (max-width: 560px) {
+    .stage-frame,
+    .overlay-wrap {
+      height: 440px;
+    }
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-9-3-anh-sang-bong">
+    <span data-en>Back to the lesson</span>
+    <span data-vi>Về bài học</span>
+  </a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1>
+  <span data-en>9.3 Light and shadow — Interactive lab</span>
+  <span data-vi>9.3 Ánh sáng và bóng — Phòng thử tương tác</span>
+</h1>
+<p class="phu">
+  <span data-en>Drag the studio lights, hunt down the seven lighting bugs, then grade your own HTML and CSS against the model.</span>
+  <span data-vi>Kéo các thông số đèn xưởng, tìm bảy lỗi ánh sáng trên bản xấu, rồi tự chấm tệp HTML và CSS của chính bạn so với mẫu.</span>
+</p>
+
+<!-- PART 1: INTERACTIVE LAB -->
+<section class="san" aria-labelledby="sec-lab">
+  <h2 id="sec-lab">
+    <span data-en>1. Drag and test the lights</span>
+    <span data-vi>1. Kéo thử ánh sáng và bóng</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Move any slider to see how three-point lighting, contact shadows, shadow tint, and light consistency change the same shelf immediately.</span>
+    <span data-vi>Kéo từng thanh để thấy ba nguồn sáng, bóng tiếp xúc, màu của bóng và hướng sáng làm kệ gốm đổi ngay lập tức.</span>
+  </p>
+
+  <div class="lab-grid">
+    <div>
+      <iframe id="live-frame" class="stage-frame" src="ttg-9-3-anh-sang-bong/mau.html" title="Kệ gốm mẫu tương tác"></iframe>
+      <div id="diff-out" class="ket diff-box" style="margin-top:var(--s3)" aria-live="polite"></div>
+    </div>
+
+    <div class="controls-col">
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-lx"><span data-en>Key light X</span><span data-vi>Đèn chính ngang (X)</span></label>
+          <span id="v-lx" class="so">26%</span>
+        </div>
+        <input id="c-lx" type="range" min="10" max="90" step="1" value="26">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-ly"><span data-en>Key light Y</span><span data-vi>Độ cao đèn chính (Y)</span></label>
+          <span id="v-ly" class="so">24%</span>
+        </div>
+        <input id="c-ly" type="range" min="10" max="60" step="1" value="24">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-fill"><span data-en>Fill light</span><span data-vi>Đèn bù (mặt tối)</span></label>
+          <span id="v-fill" class="so">100%</span>
+        </div>
+        <input id="c-fill" type="range" min="0" max="100" step="5" value="100">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-rim"><span data-en>Rim light</span><span data-vi>Đèn viền (tách nền)</span></label>
+          <span id="v-rim" class="so">100%</span>
+        </div>
+        <input id="c-rim" type="range" min="0" max="100" step="5" value="100">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-cb"><span data-en>Contact shadow blur</span><span data-vi>Độ mờ bóng tiếp xúc</span></label>
+          <span id="v-cb" class="so">4px</span>
+        </div>
+        <input id="c-cb" type="range" min="0" max="16" step="1" value="4">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-sx"><span data-en>Cast shadow offset X</span><span data-vi>Độ lệch bóng đổ (X)</span></label>
+          <span id="v-sx" class="so">28px</span>
+        </div>
+        <input id="c-sx" type="range" min="-44" max="44" step="2" value="28">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-sat"><span data-en>Shadow tint saturation</span><span data-vi>Độ pha màu của bóng</span></label>
+          <span id="v-sat" class="so">46%</span>
+        </div>
+        <input id="c-sat" type="range" min="0" max="70" step="2" value="46">
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-head">
+          <label for="c-hue"><span data-en>Shadow tint hue</span><span data-vi>Tông màu của bóng</span></label>
+          <span id="v-hue" class="so">222°</span>
+        </div>
+        <select id="c-hue">
+          <option value="222" selected>222° — Lam đá / Cool slate</option>
+          <option value="32">32° — Nâu đất / Warm umber</option>
+          <option value="155">155° — Rêu lạnh / Cool moss</option>
+          <option value="265">265° — Chàm sâu / Deep indigo</option>
+        </select>
+      </div>
+
+      <div class="btn-bar">
+        <button id="btn-sync" type="button" aria-pressed="true">
+          <span data-en>Lock shadow to light</span>
+          <span data-vi>Khoá hướng bóng theo đèn</span>
+        </button>
+        <button id="btn-contact-on" type="button" aria-pressed="true">
+          <span data-en>Contact shadow: on</span>
+          <span data-vi>Bóng tiếp xúc: bật</span>
+        </button>
+        <button id="btn-reset" type="button">
+          <span data-en>Reset to model</span>
+          <span data-vi>Về mẫu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-head">
+    <h3>
+      <span data-en>Live CSS values</span>
+      <span data-vi>Những dòng CSS đang đổi</span>
+    </h3>
+    <button id="btn-copy" type="button">
+      <span data-en>Copy CSS</span>
+      <span data-vi>Chép CSS</span>
+    </button>
+  </div>
+  <pre><code id="live-css"></code></pre>
+</section>
+
+<!-- PART 2: FIND THE 7 BUGS -->
+<section class="san" aria-labelledby="sec-bugs">
+  <h2 id="sec-bugs">
+    <span data-en>2. Find the 7 lighting bugs</span>
+    <span data-vi>2. Tìm 7 lỗi trên bản xấu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Click directly on any ceramic piece, shadow, or the studio wall where the lighting breaks. Keyboard users can press Tab inside the scene and hit Enter.</span>
+    <span data-vi>Bấm trực tiếp vào dáng gốm, vệt bóng hoặc bức tường chỗ ánh sáng bị sai. Nếu dùng bàn phím, nhấn Tab vào khung rồi bấm Enter.</span>
+  </p>
+
+  <div class="bug-bar">
+    <div id="bug-score" class="bug-count">0 / 7</div>
+    <div class="btn-bar" style="margin:0">
+      <button id="btn-hint" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="btn-bug-reset" type="button">
+        <span data-en>Start over</span>
+        <span data-vi>Tìm lại</span>
+      </button>
+    </div>
+  </div>
+
+  <div data-xau>
+    <iframe id="xau-frame" class="stage-frame" src="ttg-9-3-anh-sang-bong/xau.html" title="Kệ gốm bản xấu có bảy lỗi"></iframe>
+  </div>
+
+  <div id="bug-feedback" class="ket" style="margin-top:var(--s3);display:none" aria-live="polite"></div>
+  <ul id="bug-found-list" class="bug-list"></ul>
+</section>
+
+<!-- PART 3: AUTO-GRADER & OVERLAY -->
+<section class="san" aria-labelledby="sec-grade">
+  <h2 id="sec-grade">
+    <span data-en>3. Grade your code and overlay on the model</span>
+    <span data-vi>3. Tự chấm mã của bạn và chồng hình lên mẫu</span>
+  </h2>
+  <p class="phu">
+    <span data-en>Paste your complete HTML file (or just your CSS rules) below. The grader renders it inside a script-free sandboxed iframe and measures real computed styles and geometry.</span>
+    <span data-vi>Dán toàn bộ tệp HTML (hoặc chỉ các luật CSS bạn viết) vào ô dưới đây. Máy chấm dựng trang trong iframe không chạy script rồi đo trực tiếp kiểu dáng và toạ độ thật.</span>
+  </p>
+
+  <label for="user-code" class="phu" style="display:block;margin-bottom:var(--s2)">
+    <span data-en>Your HTML or CSS code</span>
+    <span data-vi>Mã HTML hoặc CSS của bạn</span>
+  </label>
+  <textarea id="user-code" class="code-in" spellcheck="false" placeholder="&lt;!doctype html&gt; ..."></textarea>
+
+  <div class="btn-bar">
+    <button id="btn-grade" class="chinh" type="button">
+      <span data-en>Grade my code</span>
+      <span data-vi>Chấm bài</span>
+    </button>
+    <button id="btn-load-sol" type="button">
+      <span data-en>Paste model solution</span>
+      <span data-vi>Dán lời giải mẫu</span>
+    </button>
+    <button id="btn-load-bad" type="button">
+      <span data-en>Paste ugly version</span>
+      <span data-vi>Dán bản xấu</span>
+    </button>
+  </div>
+
+  <div id="grade-summary" class="ket" style="display:none" aria-live="polite"></div>
+  <div id="grade-results" class="grade-list"></div>
+
+  <h3>
+    <span data-en>Overlay check: your build on top of the model</span>
+    <span data-vi>Chồng hình: bản của bạn trên bản mẫu</span>
+  </h3>
+  <div class="dieu-khien">
+    <label for="c-op" style="min-width:240px">
+      <span><span data-en>Your build opacity</span><span data-vi>Độ đục bản của bạn</span>: <span id="v-op" class="so">100%</span></span>
+      <input id="c-op" type="range" min="0" max="100" step="1" value="100">
+    </label>
+  </div>
+  <div class="overlay-wrap">
+    <iframe id="ref-frame" src="ttg-9-3-anh-sang-bong/mau.html" title="Bản mẫu làm nền so sánh"></iframe>
+    <iframe id="grade-frame" sandbox="allow-same-origin" title="Bản của bạn dùng để chấm và chồng hình"></iframe>
+  </div>
+  <p class="sr-note">
+    <span data-en>Slide to 50% to spot any light direction, shadow offset, or contact seam mismatch against the model.</span>
+    <span data-vi>Kéo về 50% để thấy ngay chỗ nào lệch hướng sáng, lệch vị trí bóng đổ hay thiếu bóng tiếp xúc so với mẫu.</span>
+  </p>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const DEF = { lx: 26, ly: 24, fill: 100, rim: 100, cb: 4, sx: 28, sat: 46, hue: 222, contactOn: true };
+  let syncLight = true;
+  let contactOn = true;
+  let lastGradeData = null;
+
+  const fmt = (n, digits = 0) => {
+    const lang = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+  };
+
+  /* ---- PART 1: INTERACTIVE LAB ---- */
+  const liveFrame = $('#live-frame');
+  const els = {
+    lx: $('#c-lx'), ly: $('#c-ly'), fill: $('#c-fill'), rim: $('#c-rim'),
+    cb: $('#c-cb'), sx: $('#c-sx'), sat: $('#c-sat'), hue: $('#c-hue')
+  };
+
+  function calcAngles(lx, ly) {
+    const dx = 50 - lx;
+    const dy = 50 - ly;
+    const raw = (Math.atan2(dx, -dy) * 180) / Math.PI;
+    const caddyDeg = Math.round((raw + 360) % 360);
+    const vaseDeg = lx <= 50
+      ? Math.round(90 + (50 - lx) * 0.83)
+      : Math.round(270 - (lx - 50) * 0.83);
+    return { vaseDeg, caddyDeg };
+  }
+
+  function applyLab(changedKey) {
+    let lx = +els.lx.value;
+    const ly = +els.ly.value;
+    const fill = +els.fill.value;
+    const rim = +els.rim.value;
+    const cb = +els.cb.value;
+    let sx = +els.sx.value;
+    const sat = +els.sat.value;
+    const hue = +els.hue.value;
+
+    if (syncLight && changedKey === 'lx') {
+      sx = Math.round(((50 - lx) / 24) * 28);
+      sx = Math.max(-44, Math.min(44, Math.round(sx / 2) * 2));
+      els.sx.value = sx;
+    }
+
+    const { vaseDeg, caddyDeg } = calcAngles(lx, ly);
+    const skew = Math.round((sx / 28) * 28);
+    const fillX = 100 - lx + 10;
+    const fillY = Math.min(92, 100 - ly + 6);
+    const rimX = lx <= 50 ? -2 : 2;
+
+    $('#v-lx').textContent = fmt(lx) + '%';
+    $('#v-ly').textContent = fmt(ly) + '%';
+    $('#v-fill').textContent = fmt(fill) + '%';
+    $('#v-rim').textContent = fmt(rim) + '%';
+    $('#v-cb').textContent = fmt(cb) + 'px';
+    $('#v-sx').textContent = (sx > 0 ? '+' : '') + fmt(sx) + 'px';
+    $('#v-sat').textContent = fmt(sat) + '%';
+    $('#v-hue').textContent = fmt(hue) + '°';
+
+    try {
+      const doc = liveFrame.contentDocument;
+      const stage = doc && doc.querySelector('#stage');
+      if (stage) {
+        const s = stage.style;
+        s.setProperty('--light-x', lx + '%');
+        s.setProperty('--light-y', ly + '%');
+        s.setProperty('--vase-deg', vaseDeg + 'deg');
+        s.setProperty('--caddy-deg', caddyDeg + 'deg');
+        s.setProperty('--fill-x', Math.max(12, Math.min(88, fillX)) + '%');
+        s.setProperty('--fill-y', fillY + '%');
+        s.setProperty('--fill-alpha', (fill / 100).toFixed(2));
+        s.setProperty('--rim-x', rimX + 'px');
+        s.setProperty('--rim-alpha', (rim / 100).toFixed(2));
+        s.setProperty('--contact-blur', cb + 'px');
+        s.setProperty('--contact-alpha', contactOn ? '1' : '0');
+        s.setProperty('--shadow-x', sx + 'px');
+        s.setProperty('--cast-skew', skew + 'deg');
+        s.setProperty('--shadow-hue', String(hue));
+        s.setProperty('--shadow-sat', sat + '%');
+        s.setProperty('--shadow-cast-sat', Math.max(0, sat - 4) + '%');
+      }
+    } catch {}
+
+    const castSat = Math.max(0, sat - 4);
+    const cssText = [
+      '.stage {',
+      `  --light-x: ${lx}%;`,
+      `  --light-y: ${ly}%;`,
+      `  --shadow-x: ${sx}px;`,
+      `  --shadow-contact: hsl(${hue} ${sat}% 20% / ${contactOn ? '0.36' : '0'});`,
+      `  --shadow-cast: hsl(${hue} ${castSat}% 26% / 0.22);`,
+      '}',
+      `.shape-vase { /* key angle: ${vaseDeg}deg */ }`,
+      `.shape-caddy { /* key angle: ${caddyDeg}deg */ }`,
+      `.shape::before { opacity: ${(fill / 100).toFixed(2)}; }`,
+      `.shape::after { opacity: ${(rim / 100).toFixed(2)}; }`,
+      `.contact-shadow { filter: blur(${cb}px); opacity: ${contactOn ? 1 : 0}; }`
+    ].join('\n');
+    $('#live-css').textContent = cssText;
+
+    const diffs = [];
+    const addDiff = (en, vi, cur, def, unit) => {
+      if (cur !== def) {
+        const d = cur - def;
+        const sign = d > 0 ? '+' : '';
+        diffs.push(UX.t(
+          `${en}: ${fmt(cur)}${unit} (${sign}${fmt(d)}${unit} from model)`,
+          `${vi}: ${fmt(cur)}${unit} (lệch ${sign}${fmt(d)}${unit} so với mẫu)`
+        ));
+      }
+    };
+    addDiff('Key X', 'Đèn X', lx, DEF.lx, '%');
+    addDiff('Key Y', 'Đèn Y', ly, DEF.ly, '%');
+    addDiff('Fill', 'Đèn bù', fill, DEF.fill, '%');
+    addDiff('Rim', 'Đèn viền', rim, DEF.rim, '%');
+    addDiff('Contact blur', 'Mờ bóng tiếp xúc', cb, DEF.cb, 'px');
+    addDiff('Cast X', 'Lệch bóng đổ', sx, DEF.sx, 'px');
+    addDiff('Shadow saturation', 'Pha màu bóng', sat, DEF.sat, '%');
+    if (hue !== DEF.hue) {
+      diffs.push(UX.t(`Shadow hue: ${fmt(hue)}° (model ${fmt(DEF.hue)}°)`, `Tông bóng: ${fmt(hue)}° (mẫu ${fmt(DEF.hue)}°)`));
+    }
+    if (!contactOn) {
+      diffs.push(UX.t('Contact shadow is turned off (pieces float)', 'Bóng tiếp xúc đang tắt (gốm trông như đang bay)'));
+    }
+
+    const diffBox = $('#diff-out');
+    const inconsistent = (lx < 46 && sx < 0) || (lx > 54 && sx > 0);
+    diffBox.className = 'ket diff-box' + (inconsistent || !contactOn || sat === 0 ? ' luu-y' : '');
+    if (!diffs.length) {
+      diffBox.textContent = UX.t('Matches the model on every setting.', 'Mọi thông số đang khớp đúng bản mẫu.');
+    } else {
+      const warn = inconsistent
+        ? UX.t(' Warning: the cast shadow now points toward the light source.', ' Cảnh báo: bóng đổ đang chỉ ngược về phía đèn chính.')
+        : '';
+      diffBox.textContent = diffs.join(' · ') + warn;
+    }
+  }
+
+  Object.entries(els).forEach(([k, el]) => {
+    el.addEventListener('input', () => applyLab(k));
+    el.addEventListener('change', () => applyLab(k));
+  });
+
+  $('#btn-sync').addEventListener('click', (e) => {
+    syncLight = !syncLight;
+    e.currentTarget.setAttribute('aria-pressed', String(syncLight));
+    if (syncLight) applyLab('lx');
+  });
+
+  $('#btn-contact-on').addEventListener('click', (e) => {
+    contactOn = !contactOn;
+    e.currentTarget.setAttribute('aria-pressed', String(contactOn));
+    e.currentTarget.innerHTML = contactOn
+      ? '<span data-en>Contact shadow: on</span><span data-vi>Bóng tiếp xúc: bật</span>'
+      : '<span data-en>Contact shadow: off</span><span data-vi>Bóng tiếp xúc: tắt</span>';
+    applyLab('contact');
+  });
+
+  $('#btn-reset').addEventListener('click', () => {
+    els.lx.value = DEF.lx;
+    els.ly.value = DEF.ly;
+    els.fill.value = DEF.fill;
+    els.rim.value = DEF.rim;
+    els.cb.value = DEF.cb;
+    els.sx.value = DEF.sx;
+    els.sat.value = DEF.sat;
+    els.hue.value = String(DEF.hue);
+    syncLight = true;
+    contactOn = true;
+    $('#btn-sync').setAttribute('aria-pressed', 'true');
+    const cbBtn = $('#btn-contact-on');
+    cbBtn.setAttribute('aria-pressed', 'true');
+    cbBtn.innerHTML = '<span data-en>Contact shadow: on</span><span data-vi>Bóng tiếp xúc: bật</span>';
+    applyLab('reset');
+  });
+
+  $('#btn-copy').addEventListener('click', async () => {
+    const btn = $('#btn-copy');
+    try {
+      await navigator.clipboard.writeText($('#live-css').textContent);
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        btn.innerHTML = '<span data-en>Copy CSS</span><span data-vi>Chép CSS</span>';
+      }, 1400);
+    } catch {}
+  });
+
+  liveFrame.addEventListener('load', () => applyLab('init'));
+  if (liveFrame.contentDocument && liveFrame.contentDocument.readyState === 'complete') applyLab('init');
+
+  /* ---- PART 2: FIND 7 BUGS ---- */
+  const BUGS = {
+    '1': {
+      en: ['Conflicting key light on the vase', 'The terracotta vase is lit from the right (250deg) while the orb and tea caddy are lit from the upper left.', 'Change the vase angle to 110deg so all three vessels share one key light.'],
+      vi: ['Lọ trụ sáng ngược hướng', 'Lọ đất nung lại sáng ở mép phải (250deg) trong khi bình cầu và hộp trà sáng từ góc trên trái.', 'Đổi góc chiếu của lọ trụ về 110deg để cả ba món gốm cùng một hướng sáng.']
+    },
+    '2': {
+      en: ['Missing fill light on the orb', 'Without soft reflected light on the shadow side, the ivory sphere drops to a heavy muddy dark tone.', 'Add a gentle fill highlight on the lower-right side using .shape::before.']
+      , vi: ['Bình cầu thiếu đèn bù', 'Không có ánh sáng hắt nhẹ vào mặt tối, phần khuất sáng của bình ngà bị bết tối và mất chất gốm.', 'Thêm lớp đèn bù dịu ở góc dưới phải bằng .shape::before.']
+    },
+    '3': {
+      en: ['Missing rim light on the tea caddy', 'The shaded right edge of the celadon caddy blends flatly into the backdrop wall.', 'Add an inset rim highlight along the right and top edge using .shape::after.'],
+      vi: ['Hộp trà thiếu đèn viền', 'Cạnh tối bên phải của hộp trà men rêu chìm phẳng vào bức tường phía sau.', 'Thêm vệt sáng viền bằng box-shadow inset trên .shape::after để tách khối khỏi nền.']
+    },
+    '4': {
+      en: ['Detached contact shadow under the orb', 'The shadow sits far below the sphere with wide blur, leaving a bright gap that makes the orb look suspended in mid-air.', 'Tuck .contact-shadow right under the base (bottom: -4px, height: 10px, blur: 4px).'],
+      vi: ['Bình cầu mất bóng tiếp xúc', 'Bóng tụt sâu xuống dưới và mờ loang, để lộ khe sáng khiến bình cầu trông như đang lơ lửng.', 'Kéo .contact-shadow ôm sát đáy bình với chiều cao 10px và độ mờ gọn 4px.']
+    },
+    '5': {
+      en: ['Vase cast shadow points the wrong way', 'The vase throws its shadow to the left while the other pieces throw shadows to the right.', 'Shift all cast shadows along the same positive --shadow-x away from the upper-left light.'],
+      vi: ['Bóng đổ lọ trụ đi ngược chiều', 'Lọ trụ đổ bóng sang trái trong khi hướng đèn chính nằm ở trên trái.', 'Dùng chung biến --shadow-x dương để cả ba vệt bóng đổ cùng vươn sang phải.']
+    },
+    '6': {
+      en: ['Pure black, razor-sharp shadow on the tea caddy', 'Using rgba(0, 0, 0, 0.72) with a tiny 3px blur turns the shadow into a dirty black cutout sticker.', 'Replace pure black with a softer cool-slate tint (hsl(222 42% 26% / 0.22)) and widen the blur to 14px.'],
+      vi: ['Bóng hộp trà đen đặc và sắc gắt', 'Dùng màu đen 72% kèm độ mờ 3px khiến vệt bóng giống miếng dán đen bết trên mặt kệ.', 'Pha sắc lam đá nhẹ (hsl(222 42% 26% / 0.22)) và mở rộng độ mờ lên 14px.']
+    },
+    '7': {
+      en: ['Backdrop light contradicts the objects', 'The studio wall glows brightest in the bottom-right corner while the objects are lit from the upper left.', 'Anchor the wall glow to the same --light-x and --light-y variables at the upper left.'],
+      vi: ['Ánh sáng nền ngược với hướng đèn chính', 'Bức tường lại sáng nhất ở góc dưới phải trong khi đồ gốm nhận sáng từ trên trái.', 'Neo tâm sáng của .wall vào đúng hai biến --light-x và --light-y ở góc trên trái.']
+    }
+  };
+
+  const xauFrame = $('#xau-frame');
+  const found = new Set();
+  let lastBugId = null;
+
+  function renderBugs() {
+    $('#bug-score').textContent = `${fmt(found.size)} / 7`;
+    const fb = $('#bug-feedback');
+    if (lastBugId && BUGS[lastBugId]) {
+      const [title, why, fix] = BUGS[lastBugId][UX.lang];
+      fb.style.display = 'block';
+      fb.innerHTML = `<strong>${UX.t('Bug', 'Lỗi')} #${lastBugId}: ${title}</strong>${why} ${UX.t('Fix:', 'Cách sửa:')} ${fix}`;
+    } else {
+      fb.style.display = 'none';
+    }
+    const list = $('#bug-found-list');
+    list.innerHTML = '';
+    [...found].sort().forEach((id) => {
+      const [title, why, fix] = BUGS[id][UX.lang];
+      const li = document.createElement('li');
+      li.className = 'bug-item';
+      li.innerHTML = `<strong>#${id} · ${title}</strong>${why} <em>${UX.t('Fix:', 'Sửa:')}</em> ${fix}`;
+      list.appendChild(li);
+    });
+  }
+
+  function wireXauFrame() {
+    try {
+      const doc = xauFrame.contentDocument;
+      if (!doc || !doc.head) return;
+      if (!doc.getElementById('bug-helper-css')) {
+        const st = doc.createElement('style');
+        st.id = 'bug-helper-css';
+        st.textContent = [
+          '[data-loi]{cursor:pointer;transition:outline-color .15s}',
+          '[data-loi]:hover{outline:2px dashed #0f6e56;outline-offset:4px}',
+          '[data-loi]:focus-visible{outline:3px solid #0f6e56;outline-offset:4px}',
+          '[data-loi].loi-hint{outline:3px dashed #b57600;outline-offset:5px}',
+          '[data-loi].loi-found{outline:3px solid #0f6e56;outline-offset:4px}'
+        ].join('\n');
+        doc.head.appendChild(st);
+      }
+      doc.querySelectorAll('[data-loi]').forEach((el) => {
+        const id = el.getAttribute('data-loi');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', `Vùng kiểm tra lỗi ${id}`);
+        const pick = (ev) => {
+          ev.stopPropagation();
+          found.add(id);
+          lastBugId = id;
+          el.classList.remove('loi-hint');
+          el.classList.add('loi-found');
+          renderBugs();
+        };
+        el.onclick = pick;
+        el.onkeydown = (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            pick(ev);
+          }
+        };
+      });
+    } catch {}
+  }
+
+  xauFrame.addEventListener('load', wireXauFrame);
+  if (xauFrame.contentDocument && xauFrame.contentDocument.readyState === 'complete') wireXauFrame();
+
+  $('#btn-hint').addEventListener('click', () => {
+    try {
+      const doc = xauFrame.contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll('.loi-hint').forEach((e) => e.classList.remove('loi-hint'));
+      for (let i = 1; i <= 7; i++) {
+        const id = String(i);
+        if (!found.has(id)) {
+          const target = doc.querySelector(`[data-loi="${id}"]`);
+          if (target) {
+            target.classList.add('loi-hint');
+            target.focus({ preventScroll: true });
+          }
+          break;
+        }
+      }
+    } catch {}
+  });
+
+  $('#btn-bug-reset').addEventListener('click', () => {
+    found.clear();
+    lastBugId = null;
+    try {
+      const doc = xauFrame.contentDocument;
+      if (doc) doc.querySelectorAll('[data-loi]').forEach((e) => e.classList.remove('loi-found', 'loi-hint'));
+    } catch {}
+    renderBugs();
+  });
+
+  /* ---- PART 3: AUTO-GRADER & OVERLAY ---- */
+  const gradeFrame = $('#grade-frame');
+  const codeIn = $('#user-code');
+  let starterCache = null;
+
+  async function getStarter() {
+    if (starterCache) return starterCache;
+    const res = await fetch('ttg-9-3-anh-sang-bong/bat-dau.html');
+    starterCache = await res.text();
+    return starterCache;
+  }
+
+  function parseBlur(filterStr) {
+    const m = String(filterStr || '').match(/blur\(\s*([\d.]+)px\s*\)/i);
+    return m ? parseFloat(m[1]) : 0;
+  }
+
+  function parseAngle(bgImg) {
+    const m = String(bgImg || '').match(/\(\s*(-?[\d.]+)deg/i);
+    if (!m) return null;
+    return ((parseFloat(m[1]) % 360) + 360) % 360;
+  }
+
+  function parseColor(str) {
+    const m = String(str || '').match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,\/]\s*([\d.]+))?\s*\)/i);
+    if (m) {
+      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+    }
+    const sm = String(str || '').match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)/i);
+    if (sm) {
+      return { r: +sm[1] * 255, g: +sm[2] * 255, b: +sm[3] * 255, a: sm[4] === undefined ? 1 : +sm[4] };
+    }
+    const c = document.createElement('canvas');
+    c.width = 1; c.height = 1;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = str || 'transparent';
+    ctx.fillRect(0, 0, 1, 1);
+    const d = ctx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
+  }
+
+  function measureDoc(doc, win) {
+    const stage = doc.querySelector('.stage');
+    const wall = doc.querySelector('.wall');
+    const orb = doc.querySelector('.shape-orb');
+    const vase = doc.querySelector('.shape-vase');
+    const caddy = doc.querySelector('.shape-caddy');
+    const pieces = [...doc.querySelectorAll('.piece')];
+    const isDark = win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches;
+    const checks = [];
+
+    if (!stage || !wall || !orb || !vase || !caddy || pieces.length < 3) {
+      return {
+        missing: true,
+        checks: [{
+          ok: false,
+          en: ['Missing required shelf markup', 'Could not find .stage, .wall, and all three .piece shapes (.shape-orb, .shape-vase, .shape-caddy). Keep the starter HTML classes intact.'],
+          vi: ['Thiếu khung HTML gốc của kệ gốm', 'Không tìm thấy đủ .stage, .wall và ba dáng gốm (.shape-orb, .shape-vase, .shape-caddy). Hãy giữ nguyên các lớp trong tệp bắt đầu.']
+        }]
+      };
+    }
+
+    const csStage = win.getComputedStyle(stage);
+    const lxRaw = csStage.getPropertyValue('--light-x').trim();
+    const lyRaw = csStage.getPropertyValue('--light-y').trim();
+    const lx = parseFloat(lxRaw);
+    const ly = parseFloat(lyRaw);
+    const wallBg = win.getComputedStyle(wall).backgroundImage;
+    const wallHasGrad = wallBg && wallBg !== 'none' && wallBg.indexOf('grad') !== -1;
+    const lxValid = Number.isFinite(lx) && ((lx >= 15 && lx <= 42) || (lx >= 58 && lx <= 85));
+    const lyValid = Number.isFinite(ly) && ly >= 10 && ly <= 42;
+    const c1Ok = wallHasGrad && lxValid && lyValid;
+    checks.push({
+      ok: c1Ok,
+      en: [
+        '1. Shared light direction on stage and wall',
+        `Measured --light-x: ${lxRaw || 'none'}, --light-y: ${lyRaw || 'none'}, wall lighting: ${wallHasGrad ? 'present' : 'flat'}. Needs --light-x in 15%–42% (or 58%–85%), --light-y in 10%–42%, and a directional background on .wall.`
+      ],
+      vi: [
+        '1. Hướng sáng chung trên kệ và tường nền',
+        `Đo được --light-x: ${lxRaw || 'trống'}, --light-y: ${lyRaw || 'trống'}, nền tường: ${wallHasGrad ? 'có chuyển sáng' : 'phẳng'}. Cần --light-x trong 15%–42% (hoặc 58%–85%), --light-y trong 10%–42% và .wall chiếu sáng theo hướng đó.`
+      ]
+    });
+
+    const lightOnLeft = !Number.isFinite(lx) || lx < 50;
+    const orbBg = win.getComputedStyle(orb).backgroundImage;
+    const vaseBg = win.getComputedStyle(vase).backgroundImage;
+    const caddyBg = win.getComputedStyle(caddy).backgroundImage;
+    const vaseDeg = parseAngle(vaseBg);
+    const caddyDeg = parseAngle(caddyBg);
+    const angleOk = (deg) => deg !== null && (lightOnLeft ? (deg >= 70 && deg <= 165) : (deg >= 195 && deg <= 290));
+    const c2Ok = orbBg.indexOf('radial') !== -1 && angleOk(vaseDeg) && angleOk(caddyDeg);
+    checks.push({
+      ok: c2Ok,
+      en: [
+        '2. Key light shading agrees across all three vessels',
+        `Measured orb: ${orbBg.indexOf('radial') !== -1 ? 'radial' : 'missing'}, vase angle: ${vaseDeg !== null ? fmt(vaseDeg) + '°' : 'none'}, caddy angle: ${caddyDeg !== null ? fmt(caddyDeg) + '°' : 'none'}. Needs radial shading on .shape-orb and ${lightOnLeft ? '70°–165°' : '195°–290°'} on .shape-vase and .shape-caddy.`
+      ],
+      vi: [
+        '2. Đèn chính thống nhất trên cả ba dáng gốm',
+        `Đo được bình cầu: ${orbBg.indexOf('radial') !== -1 ? 'có ánh cầu' : 'chưa có'}, góc lọ trụ: ${vaseDeg !== null ? fmt(vaseDeg) + '°' : 'trống'}, góc hộp trà: ${caddyDeg !== null ? fmt(caddyDeg) + '°' : 'trống'}. Cần chuyển sáng tròn trên .shape-orb và góc ${lightOnLeft ? '70°–165°' : '195°–290°'} cho lọ trụ và hộp trà.`
+      ]
+    });
+
+    const bef = win.getComputedStyle(orb, '::before');
+    const fillOp = parseFloat(bef.opacity);
+    const c3Ok = bef.content !== 'none' && bef.backgroundImage !== 'none' && bef.backgroundImage.indexOf('grad') !== -1 && fillOp >= 0.2;
+    checks.push({
+      ok: c3Ok,
+      en: [
+        '3. Fill light lifts the shadow side',
+        `Measured .shape::before fill layer: ${c3Ok ? 'active' : 'missing'}, opacity ${fmt(fillOp, 2)}. Add a soft reflected light background on .shape::before (opacity at least 0.20).`
+      ],
+      vi: [
+        '3. Đèn bù làm dịu mặt tối',
+        `Đo được lớp .shape::before: ${c3Ok ? 'có hoạt động' : 'thiếu'}, độ đục ${fmt(fillOp, 2)}. Hãy thêm lớp sáng hắt dịu ở .shape::before với độ đục từ 0,20 trở lên.`
+      ]
+    });
+
+    const aft = win.getComputedStyle(orb, '::after');
+    const rimOp = parseFloat(aft.opacity);
+    const hasInset = aft.boxShadow && aft.boxShadow !== 'none' && aft.boxShadow.indexOf('inset') !== -1;
+    const c4Ok = aft.content !== 'none' && hasInset && rimOp >= 0.2;
+    checks.push({
+      ok: c4Ok,
+      en: [
+        '4. Rim light separates the edge from the wall',
+        `Measured .shape::after inset rim: ${hasInset ? 'present' : 'missing'}, opacity ${fmt(rimOp, 2)}. Add an inset box-shadow on .shape::after so the silhouette separates cleanly.`
+      ],
+      vi: [
+        '4. Đèn viền tách nét khỏi bức tường',
+        `Đo được viền sáng inset trên .shape::after: ${hasInset ? 'có' : 'thiếu'}, độ đục ${fmt(rimOp, 2)}. Hãy thêm box-shadow inset ở .shape::after để mép vật tách khỏi nền.`
+      ]
+    });
+
+    const contactStats = pieces.map((p) => {
+      const sh = p.querySelector('.shape');
+      const cs = p.querySelector('.contact-shadow');
+      if (!sh || !cs) return null;
+      const st = win.getComputedStyle(cs);
+      const sr = sh.getBoundingClientRect();
+      const cr = cs.getBoundingClientRect();
+      const col = parseColor(st.backgroundColor);
+      return {
+        h: cr.height,
+        blur: parseBlur(st.filter),
+        gap: Math.abs((cr.top + cr.height / 2) - sr.bottom),
+        alpha: col.a * parseFloat(st.opacity),
+        chroma: Math.max(col.r, col.g, col.b) - Math.min(col.r, col.g, col.b)
+      };
+    }).filter(Boolean);
+    const maxGap = Math.max(...contactStats.map((x) => x.gap));
+    const minCH = Math.min(...contactStats.map((x) => x.h));
+    const maxCH = Math.max(...contactStats.map((x) => x.h));
+    const maxCB = Math.max(...contactStats.map((x) => x.blur));
+    const minCB = Math.min(...contactStats.map((x) => x.blur));
+    const minCA = Math.min(...contactStats.map((x) => x.alpha));
+    const c5Ok = contactStats.length === 3 && minCH >= 4.5 && maxCH <= 16.5 && minCB >= 1.8 && maxCB <= 8.2 && maxGap <= 8.5 && minCA >= 0.19;
+    checks.push({
+      ok: c5Ok,
+      en: [
+        '5. Contact shadow grounds every piece onto the shelf',
+        `Measured height ${fmt(minCH, 1)}–${fmt(maxCH, 1)}px, blur ${fmt(minCB, 1)}–${fmt(maxCB, 1)}px, max gap from base ${fmt(maxGap, 1)}px. Needs height 5–16px, blur 2–8px, alpha ≥ 0.20, and gap ≤ 8px on .contact-shadow.`
+      ],
+      vi: [
+        '5. Bóng tiếp xúc ghim cả ba món gốm xuống kệ',
+        `Đo được chiều cao ${fmt(minCH, 1)}–${fmt(maxCH, 1)}px, độ mờ ${fmt(minCB, 1)}–${fmt(maxCB, 1)}px, khoảng hở đáy lớn nhất ${fmt(maxGap, 1)}px. Cần cao 5–16px, mờ 2–8px, độ đục từ 0,20 và hở đáy tối đa 8px ở .contact-shadow.`
+      ]
+    });
+
+    const castStats = pieces.map((p) => {
+      const sh = p.querySelector('.shape');
+      const ca = p.querySelector('.cast-shadow');
+      if (!sh || !ca) return null;
+      const st = win.getComputedStyle(ca);
+      const sr = sh.getBoundingClientRect();
+      const cr = ca.getBoundingClientRect();
+      const col = parseColor(st.backgroundColor);
+      return {
+        h: cr.height,
+        blur: parseBlur(st.filter),
+        dx: (cr.left + cr.width / 2) - (sr.left + sr.width / 2),
+        alpha: col.a * parseFloat(st.opacity),
+        chroma: Math.max(col.r, col.g, col.b) - Math.min(col.r, col.g, col.b)
+      };
+    }).filter(Boolean);
+    const dxs = castStats.map((x) => x.dx);
+    const minCastBlur = Math.min(...castStats.map((x) => x.blur));
+    const maxCastBlur = Math.max(...castStats.map((x) => x.blur));
+    const minCastH = Math.min(...castStats.map((x) => x.h));
+    const dirOk = castStats.every((x) => lightOnLeft ? (x.dx >= 11.5 && x.dx <= 48.5) : (x.dx <= -11.5 && x.dx >= -48.5));
+    const c6Ok = castStats.length === 3 && dirOk && minCastBlur >= 9.8 && maxCastBlur <= 28.2 && minCastBlur >= maxCB + 4.8 && minCastH >= 14.5;
+    checks.push({
+      ok: c6Ok,
+      en: [
+        '6. Cast shadows are softer and point away from the key light',
+        `Measured horizontal shifts ${dxs.map((d) => fmt(d, 0) + 'px').join(', ')}, blur ${fmt(minCastBlur, 1)}–${fmt(maxCastBlur, 1)}px. Needs all three shifts ${lightOnLeft ? '+12px to +48px' : '-48px to -12px'} and blur 10–28px (at least 5px softer than contact blur) on .cast-shadow.`
+      ],
+      vi: [
+        '6. Bóng đổ mềm hơn và cùng hướng ngược nguồn sáng',
+        `Đo được độ lệch ngang ${dxs.map((d) => fmt(d, 0) + 'px').join(', ')}, độ mờ ${fmt(minCastBlur, 1)}–${fmt(maxCastBlur, 1)}px. Cần cả ba lệch ${lightOnLeft ? '+12px tới +48px' : '-48px tới -12px'} và độ mờ 10–28px (mềm hơn bóng tiếp xúc ít nhất 5px) ở .cast-shadow.`
+      ]
+    });
+
+    const minChroma = Math.min(...contactStats.map((x) => x.chroma), ...castStats.map((x) => x.chroma));
+    const maxCastAlpha = Math.max(...castStats.map((x) => x.alpha));
+    const minCastAlpha = Math.min(...castStats.map((x) => x.alpha));
+    const maxContactAlpha = Math.max(...contactStats.map((x) => x.alpha));
+    const alphaBoundsOk = isDark
+      ? (minCA >= 0.39 && maxContactAlpha <= 0.89 && minCastAlpha >= 0.21 && maxCastAlpha <= 0.63)
+      : (minCA >= 0.19 && maxContactAlpha <= 0.56 && minCastAlpha >= 0.11 && maxCastAlpha <= 0.37);
+    const c7Ok = minChroma >= 12 && alphaBoundsOk;
+    checks.push({
+      ok: c7Ok,
+      en: [
+        '7. Shadows are tinted instead of pure black',
+        `Measured minimum colour tint (RGB spread) ${fmt(minChroma, 0)}, contact opacity ${fmt(maxContactAlpha, 2)}, cast opacity ${fmt(maxCastAlpha, 2)}. Needs RGB spread ≥ 12 (tinted, not black/grey) and balanced translucent opacity in --shadow-contact and --shadow-cast.`
+      ],
+      vi: [
+        '7. Màu của bóng có pha sắc, không dùng đen đặc',
+        `Đo được độ lệch sắc tối thiểu (chênh kênh RGB) ${fmt(minChroma, 0)}, độ đục bóng tiếp xúc ${fmt(maxContactAlpha, 2)}, bóng đổ ${fmt(maxCastAlpha, 2)}. Cần chênh kênh RGB từ 12 trở lên và độ trong mờ vừa phải trong --shadow-contact và --shadow-cast.`
+      ]
+    });
+
+    return { missing: false, checks };
+  }
+
+  function renderGrade() {
+    if (!lastGradeData) return;
+    const { checks } = lastGradeData;
+    const passed = checks.filter((c) => c.ok).length;
+    const sum = $('#grade-summary');
+    sum.style.display = 'block';
+    sum.className = 'ket' + (passed === checks.length ? '' : ' hong');
+    sum.textContent = UX.t(
+      `Passed ${fmt(passed)} / ${fmt(checks.length)} criteria.`,
+      `Đạt ${fmt(passed)} / ${fmt(checks.length)} tiêu chí.`
+    );
+    const box = $('#grade-results');
+    box.innerHTML = '';
+    checks.forEach((c) => {
+      const [title, detail] = c[UX.lang];
+      const div = document.createElement('div');
+      div.className = 'grade-row' + (c.ok ? '' : ' fail');
+      const mark = c.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Cần sửa');
+      div.innerHTML = `<strong>[${mark}] ${title}</strong>${detail}`;
+      box.appendChild(div);
+    });
+  }
+
+  async function runGrade() {
+    const raw = codeIn.value.trim();
+    if (!raw) return;
+    let docHtml = raw;
+    if (!/<html\b|<body\b/i.test(raw)) {
+      const base = await getStarter();
+      docHtml = base.replace('/* Your code starts here */', raw);
+    }
+    gradeFrame.onload = () => {
+      try {
+        lastGradeData = measureDoc(gradeFrame.contentDocument, gradeFrame.contentWindow);
+        renderGrade();
+      } catch {}
+    };
+    gradeFrame.srcdoc = docHtml;
+  }
+
+  $('#btn-grade').addEventListener('click', runGrade);
+
+  $('#btn-load-sol').addEventListener('click', async () => {
+    const res = await fetch('ttg-9-3-anh-sang-bong/loi-giai.html');
+    codeIn.value = await res.text();
+    runGrade();
+  });
+
+  $('#btn-load-bad').addEventListener('click', async () => {
+    const res = await fetch('ttg-9-3-anh-sang-bong/xau.html');
+    codeIn.value = await res.text();
+    runGrade();
+  });
+
+  $('#c-op').addEventListener('input', (e) => {
+    const v = +e.target.value;
+    $('#v-op').textContent = fmt(v) + '%';
+    gradeFrame.style.opacity = (v / 100).toFixed(2);
+  });
+
+  UX.khiDoiTieng(() => {
+    applyLab('lang');
+    renderBugs();
+    renderGrade();
+    $('#v-op').textContent = fmt(+$('#c-op').value) + '%';
+  });
+})();
+</script>
+</body></html>

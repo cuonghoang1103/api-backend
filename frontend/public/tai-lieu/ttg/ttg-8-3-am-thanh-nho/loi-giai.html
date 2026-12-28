@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu việc hôm nay — Lời giải âm thanh nhỏ</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dcdad0;
+    --ink: #1b2420;
+    --muted: #525e58;
+    --accent: #0f6e56;
+    --accent-soft: #e2f1ea;
+    --accent-ink: #ffffff;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --shadow-sm: 0 1px 2px rgba(27, 36, 32, 0.05);
+    --shadow-md: 0 10px 28px rgba(27, 36, 32, 0.06);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #13191b;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a1aea8;
+      --accent: #6fd0ae;
+      --accent-soft: #17382f;
+      --accent-ink: #0e1e1a;
+      --shell-lit: #529482;
+      --shell-shade: #346457;
+      --metal-lit: #768a83;
+      --metal-shade: #51625c;
+      --visor: #0e1614;
+      --visor-hi: #233832;
+      --eye: #86f7d1;
+      --mouth: #62dbb4;
+      --signal-lit: #f4ad52;
+      --signal-shade: #c97f26;
+      --shadow-sm: none;
+      --shadow-md: none;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 660px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm), var(--shadow-md);
+    display: grid;
+    gap: 20px;
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .kibi-stage {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    display: grid;
+    place-items: center;
+    background: var(--stage);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .kibi-avatar {
+    display: block;
+    width: 52px;
+    height: 52px;
+  }
+
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: #ffffff; }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .kibi-antenna { transition: transform 180ms ease; transform-origin: 160px 32px; }
+
+  h1 {
+    margin: 0 0 2px;
+    font-size: clamp(20px, 3vw, 23px);
+    line-height: 1.25;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .task-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .task-row:hover {
+    border-color: var(--accent);
+    background: var(--stage);
+  }
+
+  .task-check {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    margin: 0;
+    border: 1.5px solid var(--muted);
+    border-radius: 6px;
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .task-check::after {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--accent-ink);
+    border-bottom: 2px solid var(--accent-ink);
+    transform: rotate(-45deg) translate(1px, -1px) scale(0);
+    transition: transform 140ms ease;
+  }
+
+  .task-check:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .task-check:checked::after {
+    transform: rotate(-45deg) translate(1px, -1px) scale(1);
+  }
+
+  .task-check:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-ghost:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .task-text {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .task-check:checked + .task-text {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .cue-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--stage);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .cue-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .cue-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    flex: 0 0 8px;
+  }
+
+  .wave-viz {
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  .wave-base {
+    stroke: var(--line);
+    stroke-width: 1.25;
+  }
+
+  .wave-curve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .progress-wrap {
+    flex: 1 1 220px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .progress-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 560;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--stage);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 50%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 180ms ease;
+  }
+
+  .pref-note {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .foot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .btn-primary {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    .card {
+      padding: 18px;
+      gap: 16px;
+    }
+
+    .foot-actions {
+      width: 100%;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Step 3: Accessible sound toggle with clear active and muted states */
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--stage);
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .sound-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .sound-btn[aria-pressed="true"] .wave-off {
+    display: none;
+  }
+
+  .sound-btn[aria-pressed="false"] .wave-on {
+    display: none;
+  }
+
+  .sound-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Step 4: Tactile cue preview chips and subtle Kibi visual pulse */
+  .cue-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cue-chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 560;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .cue-chip:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .cue-chip.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cue-chip:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .kibi-stage.is-chiming {
+    border-color: var(--signal-lit);
+    box-shadow: 0 0 0 3px rgba(235, 152, 52, 0.22);
+    transform: translateY(-2px);
+  }
+
+  .kibi-stage.is-chiming .kibi-antenna {
+    transform: scale(1.28);
+  }
+</style>
+</head>
+<body>
+  <main class="card" id="task-card" data-sound="on">
+    <header class="card-head">
+      <div class="brand">
+        <div class="kibi-stage" id="kibi-stage">
+          <svg class="kibi-avatar" viewBox="64 16 192 164" width="52" height="52" role="img" aria-labelledby="kibi-title">
+            <title id="kibi-title">Robot Kibi đồng hành</title>
+            <defs>
+              <clipPath id="clip-head">
+                <rect x="88" y="60" width="144" height="104" rx="30"/>
+              </clipPath>
+              <clipPath id="clip-bulb">
+                <circle cx="160" cy="32" r="9"/>
+              </clipPath>
+            </defs>
+            <g>
+              <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+              <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+            </g>
+            <g>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+              <g class="kibi-antenna">
+                <g clip-path="url(#clip-bulb)">
+                  <circle cx="160" cy="32" r="9" class="signal-shade"/>
+                  <circle cx="157" cy="29" r="9" class="signal-lit"/>
+                </g>
+                <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+              </g>
+            </g>
+            <g clip-path="url(#clip-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+            </g>
+            <g>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+              <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+              <circle cx="160" cy="127" r="10" class="mouth"/>
+              <circle cx="160" cy="120" r="13" class="visor"/>
+              <circle cx="136" cy="110" r="12" class="eye"/>
+              <circle cx="132" cy="106" r="4" class="catchlight"/>
+              <circle cx="184" cy="110" r="12" class="eye"/>
+              <circle cx="180" cy="106" r="4" class="catchlight"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1>Phiếu việc hôm nay</h1>
+          <p class="sub">Bốn mục nhỏ cho buổi sáng, mỗi dấu tích nhẹ tay.</p>
+        </div>
+      </div>
+
+      <button id="sound-toggle" class="sound-btn" type="button">
+        <svg class="sound-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d="M3 7.5h3.5L11 4v12l-4.5-3.5H3z" fill="currentColor"/>
+          <path class="wave-on" d="M13.5 7.2a3.6 3.6 0 0 1 0 5.6M15.8 5a6.6 6.6 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <path class="wave-off" d="M13.6 7.4l4.2 5.2M17.8 7.4l-4.2 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span id="sound-label">Âm thanh</span>
+      </button>
+    </header>
+
+    <ul class="task-list" id="task-list">
+      <li>
+        <label class="task-row">
+          <input class="task-check" type="checkbox" checked>
+          <span class="task-text">Đọc lại ghi chú sáng nay và khoanh ba việc cần làm trước</span>
+        </label>
+      </li>
+      <li>
+        <label class="task-row">
+          <input class="task-check" type="checkbox" checked>
+          <span class="task-text">Phác bố cục khung thẻ trên giấy kẻ ô</span>
+        </label>
+      </li>
+      <li>
+        <label class="task-row">
+          <input class="task-check" type="checkbox">
+          <span class="task-text">Chỉnh khoảng cách giữa thanh tiêu đề và danh sách việc</span>
+        </label>
+      </li>
+      <li>
+        <label class="task-row">
+          <input class="task-check" type="checkbox">
+          <span class="task-text">Soi tương phản chữ phụ trên nền tối trước khi gửi bài</span>
+        </label>
+      </li>
+    </ul>
+
+    <section class="cue-strip" id="cue-strip" aria-live="polite">
+      <div class="cue-info">
+        <span class="cue-dot" aria-hidden="true"></span>
+        <span id="cue-status">Chưa nối bộ âm thanh</span>
+        <svg id="wave-svg" class="wave-viz" viewBox="0 0 120 28" width="120" height="28" aria-hidden="true">
+          <line x1="4" y1="24" x2="116" y2="24" class="wave-base"/>
+          <path id="wave-path" class="wave-curve" d="M4 24 L116 24"/>
+        </svg>
+      </div>
+      <div class="cue-chips" id="cue-chips">
+        <button class="cue-chip" type="button" data-cue="check">Tích xong</button>
+        <button class="cue-chip" type="button" data-cue="uncheck">Bỏ tích</button>
+        <button class="cue-chip" type="button" data-cue="save">Lưu nháp</button>
+      </div>
+    </section>
+
+    <footer class="card-foot">
+      <div class="progress-wrap">
+        <p id="progress-text" class="progress-text">Đã xong 2 trên 4 việc (50%)</p>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="pref-note" class="pref-note" hidden>Tự nhớ lựa chọn trên trình duyệt này.</p>
+      </div>
+      <div class="foot-actions">
+        <button id="save-btn" class="btn-primary" type="button">Lưu nháp</button>
+        <button id="replay-btn" class="btn-ghost" type="button">Chạy lại</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const card = document.getElementById('task-card');
+    const kibiStage = document.getElementById('kibi-stage');
+    const toggleBtn = document.getElementById('sound-toggle');
+    const toggleLabel = document.getElementById('sound-label');
+    const taskList = document.getElementById('task-list');
+    const cueStrip = document.getElementById('cue-strip');
+    const cueStatus = document.getElementById('cue-status');
+    const wavePath = document.getElementById('wave-path');
+    const cueChips = document.querySelectorAll('.cue-chip');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+    const prefNote = document.getElementById('pref-note');
+    const saveBtn = document.getElementById('save-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const INITIAL_CHECKS = [true, true, false, false];
+
+    function updateProgress() {
+      const boxes = taskList.querySelectorAll('.task-check');
+      const done = [...boxes].filter((b) => b.checked).length;
+      const pct = Math.round((done / boxes.length) * 100);
+      progressText.textContent = `Đã xong ${done} trên ${boxes.length} việc (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function setStripMode(mode, text) {
+      cueStrip.dataset.mode = mode;
+      cueStatus.textContent = text;
+    }
+
+    function renderEnvelope(duration, volume) {
+      const peak = Math.max(4, Math.min(20, (volume / 0.08) * 18));
+      const pts = [];
+      for (let i = 0; i <= 28; i++) {
+        const t = i / 28;
+        const x = (4 + t * 112).toFixed(1);
+        const env = t < 0.09 ? t / 0.09 : Math.pow(0.015, (t - 0.09) / 0.91);
+        const y = (24 - peak * env * (0.72 + 0.28 * Math.sin(t * duration * 140))).toFixed(1);
+        pts.push(`${i === 0 ? 'M' : 'L'}${x} ${y}`);
+      }
+      wavePath.setAttribute('d', pts.join(' '));
+    }
+
+    function highlightChip(name) {
+      cueChips.forEach((chip) => {
+        chip.classList.toggle('is-active', chip.dataset.cue === name);
+      });
+    }
+
+    function resetTasks() {
+      const boxes = taskList.querySelectorAll('.task-check');
+      boxes.forEach((box, i) => {
+        box.checked = INITIAL_CHECKS[i];
+      });
+      updateProgress();
+    }
+
+    taskList.addEventListener('change', updateProgress);
+    replayBtn.addEventListener('click', resetTasks);
+    updateProgress();
+
+    /* Step 1: Lazy-create AudioContext only after a user gesture */
+    let audioCtx = null;
+
+    function ensureAudio() {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    setStripMode('ready', 'Sẵn sàng khi bạn chạm');
+
+    /* Step 2: Synthesize a short, quiet tone with an exponential fade-out */
+    const MAX_GAIN = 0.08;
+
+    function playTone(freq, duration = 0.09, volume = MAX_GAIN * 0.75, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const level = Math.min(volume, MAX_GAIN);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(level, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.01);
+      renderEnvelope(duration, level);
+    }
+
+    renderEnvelope(0.09, MAX_GAIN * 0.75);
+
+    /* Step 3: Accessible sound toggle with aria-pressed and clear label */
+    let soundEnabled = true;
+
+    function syncToggleUI() {
+      toggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+      toggleLabel.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      card.dataset.sound = soundEnabled ? 'on' : 'off';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      syncToggleUI();
+      if (soundEnabled) {
+        playTone(580, 0.08);
+      }
+    });
+
+    syncToggleUI();
+
+    /* Step 4: Distinct short cues for check, uncheck, and save, plus visual feedback */
+    const CUES = {
+      check: [
+        { freq: 520, duration: 0.07, volume: 0.055, delay: 0 },
+        { freq: 660, duration: 0.11, volume: 0.065, delay: 0.055 }
+      ],
+      uncheck: [
+        { freq: 420, duration: 0.08, volume: 0.045, delay: 0 }
+      ],
+      save: [
+        { freq: 480, duration: 0.08, volume: 0.05, delay: 0 },
+        { freq: 600, duration: 0.08, volume: 0.05, delay: 0.06 },
+        { freq: 720, duration: 0.12, volume: 0.06, delay: 0.12 }
+      ]
+    };
+
+    const CUE_LABELS = {
+      check: 'Nhịp gõ hoàn tất',
+      uncheck: 'Nhịp bỏ chọn nhẹ',
+      save: 'Đã lưu nháp xong'
+    };
+
+    let chimeTimer = null;
+
+    function showVisualCue(name) {
+      highlightChip(name);
+      setStripMode('active', CUE_LABELS[name] || 'Sẵn sàng khi bạn chạm');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      kibiStage.classList.add('is-chiming');
+      clearTimeout(chimeTimer);
+      chimeTimer = setTimeout(() => {
+        kibiStage.classList.remove('is-chiming');
+      }, 220);
+    }
+
+    function playCue(name) {
+      const notes = CUES[name];
+      if (!notes) return;
+      showVisualCue(name);
+      if (!soundEnabled) return;
+      notes.forEach((n) => playTone(n.freq, n.duration, n.volume, n.delay));
+    }
+
+    taskList.addEventListener('change', (e) => {
+      if (!e.target.matches('.task-check')) return;
+      playCue(e.target.checked ? 'check' : 'uncheck');
+    });
+
+    saveBtn.addEventListener('click', () => playCue('save'));
+    replayBtn.addEventListener('click', () => playCue('check'));
+    cueChips.forEach((chip) => {
+      chip.addEventListener('click', () => playCue(chip.dataset.cue));
+    });
+
+    highlightChip('check');
+
+    /* Step 5: Remember the user's mute choice and suspend audio when tab hides */
+    const STORAGE_KEY = 'kibi-sound-enabled';
+
+    function readSoundPref() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved === null ? true : saved === 'true';
+      } catch {
+        return true;
+      }
+    }
+
+    function saveSoundPref(enabled) {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(enabled));
+      } catch {}
+    }
+
+    soundEnabled = readSoundPref();
+    syncToggleUI();
+    prefNote.hidden = false;
+
+    toggleBtn.addEventListener('click', () => {
+      saveSoundPref(soundEnabled);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      clearTimeout(chimeTimer);
+      if (audioCtx && audioCtx.state !== 'closed') {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    });
+  </script>
+</body>
+</html>

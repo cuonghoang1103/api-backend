@@ -1,380 +1,294 @@
 <span class="eyebrow">Chương 5 · Bài 5.5</span>
 <h2>Ca thật: thanh menu mờ làm chính trang này cuộn giật</h2>
-<p class="lead">Học xong bài này, bạn biết cô lập cuộn giật bằng số đo thay vì đoán mò. Bạn sẽ hiểu vì sao <code>backdrop-filter: blur(16px)</code> dính đầu trang làm khổ máy không GPU, chọn trong ba cách thay thế nhanh đạt tương phản WCAG AA, và sửa hai lỗi DOM/CSS gây kẹt cuộn trên CPU yếu.</p>
+<p class="lead">Học xong bài này, bạn sẽ dựng được trang ghi chép với thanh đầu trang dính gọn, đổi qua ba kiểu nền nhẹ đạt AA, tự hạ về nền đặc trên máy yếu và dừng khi ẩn tab.</p>
 
-<h3>Lỗi không ai ngờ: ca LOPMO2512</h3>
-<p>Ngày 25/12/2026, kịch bản <code>do-muot.mjs</code> mở Chromium giả lập nhiều cấu hình, cuộn thật trên cuongthai.com và đếm khung chậm vượt 25&nbsp;ms. Trang có tuyết rơi, robot pixel chạy bên dưới và thanh dính dùng <code>backdrop-filter: blur(16px)</code>.</p>
-<p>Mọi máy có GPU, kể cả khi bóp <strong>CPU chậm 4 lần</strong>, vẫn giữ tỉ lệ khung chậm <strong>gần 0%</strong>. Riêng máy dùng bộ vẽ phần mềm SwiftShader (không GPU) bị <strong>12 tới 35%</strong> khung chậm khi cuộn. Ai cũng nghi tuyết và robot vì chúng chuyển động rõ.</p>
-<p>Giấu từng thứ một rồi đo lại: giấu tuyết hay robot gần như không đổi số đo. Trên trang đo riêng, bản giữ lớp mờ bị <strong>26 tới 32%</strong> khung chậm. Bỏ đúng <code>backdrop-filter: blur(16px)</code>, con số rơi xuống <strong>0 tới 0,3%</strong>.</p>
-
-<h3>Vì sao thanh menu mờ phải tính lại mỗi khung</h3>
-<p>Từ <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>, thanh <code>position: sticky</code> nền đặc chỉ vẽ một lần, nên lúc cuộn dễ kịp ngân sách 16,67&nbsp;ms mỗi khung. Nó giống chiếc thước gỗ đặc đặt ngang đầu vở: giấy trượt bên dưới nhưng mặt thước không đổi.</p>
-<p>Thêm <code>backdrop-filter: blur(16px)</code> biến thước gỗ thành thanh kính mờ. Mỗi khi trang trượt đi, màu sắc xuyên qua kính đổi theo nên trình duyệt phải tính lại lớp mờ mỗi khung.</p>
-<div class="lz-flow">
-<div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Trang cuộn</span><span class="lz-d">Chữ và thẻ mới trượt vào sau dải dính 64&nbsp;px.</span></div>
-<div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Đọc lại nền</span><span class="lz-d">Bộ hợp thành phải lấy mẫu điểm ảnh mới phía sau thanh.</span></div>
-<div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Làm mờ 16&nbsp;px</span><span class="lz-d">Mỗi điểm ảnh đầu ra trộn vùng lân cận cả ngang lẫn dọc.</span></div>
-<div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Hợp thành</span><span class="lz-d">Phủ nền và chữ lên trên, lặp lại 60 lần mỗi giây.</span></div>
-</div>
-<p>Để ước lượng độ nặng, ta dùng cận trên mô hình làm mờ Gauss tách hai lượt chưa tối ưu ở cộng trừ 2 độ lệch chuẩn (<code>sigma</code>). Ở đây <code>sigma</code> là độ lan trong <code>blur()</code> (16&nbsp;px ở ca này), mẫu là một lần đọc điểm ảnh lân cận, còn DPR là số điểm ảnh thật trên mỗi px CSS theo một chiều. Ở DPR&nbsp;1, mỗi điểm ảnh cần 130 mẫu, còn lên DPR&nbsp;2 là 258 mẫu.</p>
-<p>Trên dải dính 1366×64&nbsp;px (DPR&nbsp;1), cận trên mô hình chạm 11,4 triệu lượt đọc mỗi khung. Trên dải 1440×64&nbsp;px (DPR&nbsp;2), con số vọt tới 95,1 triệu, còn thanh nền đặc tốn 0 lượt đọc nền. Đây chỉ là cận trên mô hình chứ không phải số Chrome đọc thật vì bộ vẽ như Skia giảm mẫu hoặc xấp xỉ box blur khi <code>sigma</code> lớn, nhưng chạy mỗi khung trên CPU vẫn rất nặng (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>).</p>
-<pre><code class="language-javascript">// chay/1-blur-cost-vi.mjs (cận trên mô hình Gauss tách 2 lượt +/-2 sigma ở 60 fps)
-const devPx = cssW * dpr * cssH * dpr;
-const taps = (4 * 16 * dpr + 1) * 2;</code></pre>
-
-<h3>Vì sao máy có card đồ hoạ giấu nhẹm lỗi này</h3>
-<p>Card đồ hoạ (GPU) giống xưởng có hàng trăm thợ cùng làm mờ song song dải 64&nbsp;px, nên lớp mờ thường xong kịp khung. Luồng chính CPU là người quản lý lo JavaScript, tính kiểu, dàn trang và vẽ. Bóp CPU 4 lần trong DevTools chỉ làm chậm người quản lý chứ không làm chậm đội thợ GPU.</p>
-<p>Máy ảo, máy tính từ xa, laptop cũ bị chặn driver hoặc trình duyệt tắt tăng tốc phần cứng sẽ rơi về <strong>bộ vẽ bằng phần mềm (software rasterizer)</strong> như SwiftShader, <code>llvmpipe</code> hay Basic Render Driver. Khi đội thợ GPU không còn, CPU phải tự trộn từng điểm ảnh mờ ở mỗi khung.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử bằng cách bóp CPU 4 lần trên laptop có GPU.</strong> Bạn nhận ra bẫy này khi trang dùng <code>backdrop-filter</code> vượt bài thử CPU 4 lần mà chưa đo lúc tắt GPU. Hãy chạy thêm một lượt đo khi tắt tăng tốc phần cứng hoặc trên SwiftShader (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>).</p></div>
-
-<h3>Cách tìm thủ phạm: giấu từng thứ một rồi đo</h3>
-<p>Gỡ cuộn giật giống dò cầu dao trong nhà: bạn ngắt từng nhánh rồi thử lại thay vì đổ lỗi cho máy kêu to nhất. Hãy đo mốc ban đầu qua hai tới ba lượt cuộn, rồi giấu từng nghi phạm một trong DevTools hoặc CSS và đo lại ở cùng tốc độ cuộn (<a href="/courses/tailwind-css/learn?lessonSlug=tw-5-4-hoat-anh">Tailwind 5.4</a>, <a href="/courses/react/learn?lessonSlug=rx-8-1-do">React 8.1</a>).</p>
-<p>Trên cuongthai.com, mình giữ nguyên tuyết và robot. Từ <strong>nấc 1</strong> của bộ điều tiết (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>), thanh menu dùng nền đặc cùng màu. Mã đọc tên bộ vẽ WebGL một lần lúc rảnh để đưa máy vẽ phần mềm vào nấc 1, còn máy có GPU phần cứng giữ nấc 0.</p>
-<pre><code class="language-css">:root {
-  --surface-solid: #f7f6f2;
-  --border-subtle: #dcdcd3;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface-solid: #14181a;
-    --border-subtle: #333c3f;
-  }
-}
-/* Trước */
-.site-header {
-  position: sticky;
-  top: 0;
-  background: rgba(247, 246, 242, 0.72);
-  backdrop-filter: blur(16px);
-}
-/* Sau: nấc 1 trở lên (gồm máy vẽ bằng phần mềm) dùng nền đặc */
-html[data-nac="1"] .site-header,
-html[data-nac="2"] .site-header,
-html[data-nac="3"] .site-header {
-  background: var(--surface-solid);
-  backdrop-filter: none;
-  border-bottom: 1px solid var(--border-subtle);
-}</code></pre>
-
-<h3>Ba cách thay thế, tương phản và khi nào chọn cách nào</h3>
-<pre><code class="language-css">/* 1. Nền đặc + đường viền mảnh 1px */
-.header-solid {
-  background: var(--surface-solid);
-  border-bottom: 1px solid var(--border-subtle);
-}
-/* 2. Nền gần đặc (độ đục 0.92 tới 0.96, không làm mờ) */
-.header-near-solid {
-  background: rgba(247, 246, 242, 0.94);
-  border-bottom: 1px solid var(--border-subtle);
-}
-/* 3. Chỉ mờ ở đầu trang (scrollY &lt; 8px), cuộn đổi nền đặc */
-.header-idle-blur {
-  background: rgba(247, 246, 242, 0.80);
-  backdrop-filter: blur(12px);
-}
-.header-idle-blur.is-scrolled {
-  background: var(--surface-solid);
-  backdrop-filter: none;
-}</code></pre>
-<pre><code class="language-javascript">// Cần cho cách 3: bật .is-scrolled khi cuộn từ 8px trở lên
-const header = document.querySelector('.header-idle-blur');
-const syncHeader = () =&gt; header.classList.toggle('is-scrolled', window.scrollY &gt;= 8);
-window.addEventListener('scroll', syncHeader, { passive: true });
-syncHeader();</code></pre>
-<p>Bỏ mờ mà giữ độ đục thấp dễ rớt chuẩn WCAG 2.1 AA (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">UX/UI 5.2</a>). Tiêu chí 1.4.3 đòi ít nhất <strong>4,5:1</strong> cho chữ thường. Riêng chữ lớn mới được hạ xuống 3:1, tức cỡ từ 24&nbsp;px trở lên hoặc từ 18,66&nbsp;px đậm.</p>
-<p>Ở nền sáng, ta đo tương phản chữ <code>#1d2320</code> trên thanh <code>#f7f6f2</code> trượt qua banner tối <code>#0f172a</code>. Ở nền tối, ta đo chữ <code>#e9ecea</code> trên thanh <code>#14181a</code> trượt qua thẻ trắng <code>#ffffff</code>. Giữ độ đục <strong>0,92 tới 0,96</strong> giúp tương phản cả hai nền vượt xa 4,5:1.</p>
-<p><strong>Thử làm sai xem sao:</strong> trong trang mô phỏng bên dưới, bật <strong>Khung xem: Nền tối</strong> rồi đổi thanh menu từ <strong>Nền gần đặc 94%</strong> sang <strong>Độ đục thấp 55% (không mờ)</strong>. Cuộn thẻ trắng qua sau thanh. Mảng trắng xuyên qua dải tối làm tương phản tụt xuống 3,34:1 và rớt chuẩn AA. Xem xong, đổi về <strong>Nền gần đặc 94%</strong> hoặc <strong>Nền đặc</strong>.</p>
-<table>
-<thead><tr><th>Phương án</th><th>Chi phí làm mờ khi cuộn</th><th>Tương phản xấu nhất</th><th>Khi nào nên chọn</th></tr></thead>
-<tbody>
-<tr><td><strong>1. Nền đặc + viền 1&nbsp;px</strong></td><td>0 lượt đọc nền</td><td>Cố định, an toàn nhất (sáng 14,78:1 / tối 15,02:1)</td><td>Mặc định cho app, tài liệu, dashboard, nấc 1 dự phòng</td></tr>
-<tr><td><strong>2. Nền gần đặc (92–96%)</strong></td><td>1 phép trộn/px (không lượt làm mờ)</td><td>An toàn trên 4,5:1 ở cả hai nền</td><td>Khi muốn chiều sâu nhẹ mà không tốn công làm mờ</td></tr>
-<tr><td><strong>3. Chỉ mờ ở đầu trang</strong></td><td>0 sau 8&nbsp;px cuộn</td><td>An toàn lúc cuộn, kiểm kỹ đầu trang</td><td>Landing page có ảnh bìa gọn ở đầu trang</td></tr>
-<tr><td><strong>4. Luôn blur(16px)</strong></td><td>Làm mờ lại mỗi khung (tối đa 11,4 triệu lượt đọc mô hình, 1366×64 DPR&nbsp;1)</td><td>Đổi theo nội dung phía sau</td><td>Chỉ khi bật riêng cho GPU phần cứng và sẵn nền đặc dự phòng</td></tr>
-</tbody>
-</table>
-
-<h3>Ca thật 2: làng pixel làm kẹt cuộn 324 ms</h3>
-<p>Ngày 24/12/2026, làng pixel trên trang chủ làm nghẽn luồng chính ở <strong>CPU chậm 4 lần</strong>. Khi cuộn, <strong>7%</strong> khung vượt 25&nbsp;ms. Riêng một khung đứng hình tới <strong>324&nbsp;ms</strong> ngay lúc bắt đầu cuộn. Ở màn hình 60&nbsp;Hz, quãng đứng hình đó bằng khoảng 19 khung đóng băng liên tiếp.</p>
-<div class="lz-stack">
-<div class="lz-layer"><span class="lz-k">1. Dựng lúc cuộn</span><span class="lz-t">150–200&nbsp;ms dàn trang</span><span class="lz-d">Tạo khoảng <strong>600 phần tử</strong> đúng khoảnh khắc cuộn tới làng.</span></div>
-<div class="lz-layer"><span class="lz-k">2. Tính kiểu lặp</span><span class="lz-t">300–1.500 phần tử</span><span class="lz-d">Hoạt hình ép tính lại kiểu cho 300 tới 1.500 phần tử mỗi khung.</span></div>
-<div class="lz-layer"><span class="lz-k">3. <code>body:has(...)</code></span><span class="lz-t">Lan cả trang</span><span class="lz-d">Mỗi lần đổi trạng thái làm vô hiệu hoá kiểu toàn bộ tài liệu.</span></div>
-</div>
-<p>Chờ người dùng cuộn tới nơi mới tạo 600 phần tử giống đợi khách gõ cửa mới bắt đầu xắt rau cho cả mâm cỗ. Hãy dựng sẵn từng lô nhỏ lúc rảnh, tạm dừng hoạt hình lúc cuộn và gộp lượt đọc DOM trước khi ghi (<a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>).</p>
-<p>Treo <code>:has()</code> lên <code>body</code> giống một phòng bật đèn mà phát loa khắp toà nhà, khiến mọi tầng phải rà soát lại. Chỉ cần gắn lớp cục bộ trên vùng chứa làng.</p>
-<pre><code class="language-javascript">// Trước: dựng 600 nút lúc cuộn + body:has(.village[data-night="1"]) .lamp
-// Sau:   dựng từng lô lúc rảnh + lớp cục bộ (.village.is-night .lamp)
-const village = document.querySelector('.village');
-const makeTile = (i) =&gt; {
-  const el = document.createElement('span');
-  el.className = i % 7 === 0 ? 'tile lamp' : 'tile';
-  return el;
-};
-let built = 0;
-const schedule = (fn) =&gt; ('requestIdleCallback' in window
-  ? requestIdleCallback(fn)
-  : setTimeout(() =&gt; fn({ timeRemaining: () =&gt; 8 }), 50));
-
-function buildChunk(deadline) {
-  const frag = document.createDocumentFragment();
-  let count = 0;
-  while (built &lt; 600 &amp;&amp; (count === 0 || (deadline.timeRemaining() &gt; 4 &amp;&amp; count &lt; 60))) {
-    frag.append(makeTile(built++));
-    count += 1;
-  }
-  village.append(frag);
-  if (built &lt; 600) schedule(buildChunk);
-}
-schedule(buildChunk);
-
-const setNight = (on) =&gt; village.classList.toggle('is-night', on);</code></pre>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: treo <code>:has()</code> lên <code>body</code> hoặc <code>:root</code> cho trạng thái đổi liên tục.</strong> Bạn nhận ra bẫy này trong bảng Performance khi một lần đổi lớp nhỏ kéo khối Recalculate Style lan sang hàng trăm hay hàng nghìn phần tử. Hãy gắn lớp đơn giản lên phần tử cha hẹp nhất.</p></div>
-
-<h3>Trang mô phỏng và thực hành</h3>
-<div class="link-card codelab">
-  <span class="lc-ico">🕹️</span>
-  <span class="lc-body">
-    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo.html?lang=vi">Trang mô phỏng: thanh menu mờ và cú giật 600 phần tử</a></span>
-    <span class="lc-sub">Đổi loại máy, giấu từng nghi phạm, xem tương phản trực tiếp và làm bài kiểm 3 bước.</span>
-    <ul>
-      <li>Chạy thử cuộn 2 giây trên <strong>Vẽ phần mềm (SwiftShader)</strong> ở trạng thái hỏng.</li>
-      <li>Giấu tuyết, giấu robot, rồi đổi thanh menu sang <strong>Nền đặc</strong> để thấy khung chậm rơi về sát 0%.</li>
-      <li>Đổi khung xem sang <strong>Nền tối</strong> và so <strong>Nền gần đặc 94%</strong> với <strong>Độ đục thấp 55%</strong>.</li>
-      <li>Thử <strong>CPU chậm 4 lần</strong> để so dựng 600 phần tử lúc cuộn với dựng sẵn lúc rảnh.</li>
-    </ul>
-  </span>
-</div>
-
-<div class="callout ok">
-<p><strong>🧪 Thực hành (30 phút): tự dựng và tự sửa cả hai ca trên máy bạn</strong></p>
-<p>Xong bài thực hành này, bạn có trang HTML nhỏ tự tái hiện hai lỗi cuộn giật rồi sửa hết khung chậm mà vẫn đạt tương phản AA.</p>
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/mau.html" target="_blank" rel="noopener">trang mẫu Sổ Tay Xưởng</a>, cuộn chậm lên xuống và bấm thử ba nút kiểu thanh ngay dưới khối đầu trang.</p>
+<p>Ghi nhanh ba dự đoán ra giấy để cuối bài đối chiếu lại:</p>
 <ol>
-  <li>Dựng bản lỗi có thanh dính <code>.bar</code> cao 64&nbsp;px dùng mờ nền và 80 thẻ <code>.card</code> tối, trắng xen kẽ. Bên dưới là vùng <code>.village</code> chỉ chèn 600 ô <code>.box</code> trong <code>IntersectionObserver</code>, kèm luật <code>body:has(.box-active) .card</code> và bộ hẹn giờ bật tắt <code>.box-active</code> trên một ô mỗi 250&nbsp;ms.</li>
-  <li>Ghi cuộn 3 giây trong DevTools <strong>Performance</strong> ở CPU chậm 4 lần, xem thời lượng dựng/dàn trang giữa cuộn và số phần tử Recalculate Style.</li>
-  <li>Mở Chromium ở chế độ vẽ phần mềm SwiftShader giống <code>do-muot.mjs</code>, ghi lại lượt cuộn rồi giấu từng nghi phạm.</li>
-  <li>Điền khung sửa dưới đây để tắt mờ mà giữ tương phản an toàn, chuyển tạo 600 ô sang <code>requestIdleCallback</code> chia lô lúc rảnh, thay <code>body:has(...)</code> bằng lớp cục bộ trên vùng chứa hẹp nhất rồi đo lại.</li>
+  <li>Khi bật nút <strong>Đầu trang</strong> rồi kéo xuống, bạn đoán trang trượt khoảng bao nhiêu điểm ảnh thì lớp mờ đổi sang nền đặc?</li>
+  <li>Nếu giữ kính mờ khi cuộn trên máy không có card đồ hoạ, bạn đoán khoảng bao nhiêu phần trăm khung hình sẽ chậm quá ngưỡng giật?</li>
+  <li>Ở nền tối, khi thẻ trắng chạy sau thanh tối không làm mờ, bạn đoán thanh cần độ đục tối thiểu bao nhiêu phần trăm để chữ đạt chuẩn AA?</li>
 </ol>
-<pre><code class="language-css">/* Khung cần điền: sửa thanh dính và thu hẹp bộ chọn */
-.bar {
+
+<h3>Mổ trang mẫu thành các lớp</h3>
+<p>Bốn lớp việc nhỏ của trang mẫu gồm:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Kính mờ gốc</span><span class="lz-t">Thanh dính kính mờ</span><span class="lz-d">Ghim thanh lên mép trên với lớp mờ để thấy đúng thủ phạm gây giật.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Nền đặc gọn</span><span class="lz-t">Thanh đặc có viền mảnh</span><span class="lz-d">Tắt bộ lọc mờ mà vẫn tách rõ thanh khỏi nội dung bên dưới.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Đổi theo nút và cuộn</span><span class="lz-t">Hơi trong và chỉ mờ ở đỉnh</span><span class="lz-d">Thêm hai chế độ nhẹ còn lại và lật về nền đặc khi cuộn trang.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Máy yếu và chuyển động</span><span class="lz-t">Tự hạ nấc và dừng khi ẩn</span><span class="lz-d">Khoá nền đặc trên máy vẽ phần mềm và giữ chuyển động sạch trên thẻ.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/bat-dau.html" target="_blank" rel="noopener">tệp bat-dau.html</a> rồi lưu về máy. Khung HTML, bộ biến màu, phần nối nút và các hàm phụ trợ đã có sẵn; bạn chỉ viết vào cuối <code>&lt;style&gt;</code> và <code>&lt;script&gt;</code>.</p>
+
+<h3>Bước 1: dựng lại thanh menu kính mờ dính đầu trang</h3>
+<p>Thanh kính mờ giống chiếc thước kính nhám đặt ngang đầu trang vở đang kéo lên: giấy nhích đi là chữ bên dưới đổi hết, nên mặt kính phải trộn mờ lại cả dải thanh mỗi khung. Xong bước này, thanh dính sát mép trên và làm mờ dải màu tối phía sau.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/buoc-1.webp" width="1120" height="1020" loading="lazy" alt="Thanh đầu trang dính trên mép với nền mờ nhìn xuyên qua dải màu tối phía sau"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.site-header</code>, bạn dùng <code>position</code> và <code>top</code> để ghim thanh sát mép trên (<a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">bài 12.1 khoá Nền tảng web</a>). Sau đó bạn đặt <code>background</code> bán trong suốt từ biến kênh màu có sẵn và thêm <code>backdrop-filter</code> để làm mờ nền sau thanh.</p>
+<pre><code>.site-header {
+  position: ___;
+  top: ___;
+  z-index: 20;
+  background: ___;
+  backdrop-filter: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở bài 12.1 khoá Nền tảng web:</strong> <code>z-index: 20</code> giữ thanh nằm phía trên lớp chữ của khối đầu trang.</p></div>
+<p><strong>Đúng rồi khi:</strong> tên trang hiện rõ trên dải kính mờ, các mảng màu phía sau nhòe mềm qua thanh và thanh bám sát mép trên khi cuộn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Kiểu định vị nào ghim thanh lại khi bạn cuộn qua mép trên? Để ánh sáng phía sau xuyên qua được lớp kính, màu nền của thanh có thể đặc kín được không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn kiểu định vị giữ thanh bám sát mép trên cùng. Pha kênh màu có sẵn để khối tối phía sau mờ nhẹ qua thanh, rồi gắn hàm làm mờ vào bộ lọc nền sau.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>sticky</code>, <code>0</code>, <code>rgba(var(--bar-rgb), 0.72)</code> và <code>blur(16px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(var(--bar-rgb), 0.72);
+      backdrop-filter: blur(16px);
+    }</code></pre>
+<p>Đây là đúng kiểu thanh kính mờ từng chạy trên cuongthai.com; lúc cuộn nó bắt trình duyệt trộn mờ lại toàn bộ dải thanh sáu mươi lần mỗi giây.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> hạ độ đục xuống <code>0.25</code> rồi nhìn dọc thanh. Nền phía sau lộ rõ khiến chữ menu bên phải rất khó đọc; xem xong bạn trả lại số cũ.</p>
+
+<h3>Bước 2: thay bằng thanh nền đặc có viền mảnh</h3>
+<p>Khác với thước kính nhám phải tính lại mỗi khung, chiếc thước gỗ đặc chỉ vẽ một lần rồi đứng nguyên dù giấy bên dưới chạy nhanh cỡ nào. Xong bước này, thanh chuyển sang nền đặc đồng nhất kèm đường viền mảnh tách khỏi các thẻ trượt bên dưới.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/buoc-2.webp" width="1120" height="1020" loading="lazy" alt="Thanh đầu trang nền đặc màu ngà kèm đường viền mảnh tách gọn khỏi khối tối"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Dưới luật Bước 1, bạn viết khối <code>.site-header</code> mới đổi <code>background</code> sang biến nền đặc và gỡ bỏ <code>backdrop-filter</code>. Sau đó bạn thêm <code>border-bottom</code> mảnh để tách ranh giới mép dưới.</p>
+<pre><code>.site-header {
   background: ___;
   backdrop-filter: ___;
   border-bottom: ___;
-}
-.___ .box-flag {
-  background: #0f6e56;
 }</code></pre>
-<pre><code class="language-javascript">// Dụng cụ đo nhanh dán vào Console sau khi sửa
-const barStyle = getComputedStyle(document.querySelector('.bar'));
-console.log('backdropFilter:', barStyle.backdropFilter);
-console.log('số ô đã dựng sẵn:', document.querySelectorAll('.village .box').length);
-console.log('còn luật body:has:', [...document.styleSheets].some((s) =&gt;
-  [...s.cssRules].some((r) =&gt; r.cssText.includes('body:has'))));</code></pre>
-<p><strong>Đạt khi:</strong> bản ghi SwiftShader không còn khung chậm vượt 25&nbsp;ms do thanh menu. Chữ trên thanh đạt WCAG 1.4.3 AA từ 4,5:1 trở lên qua cả thẻ tối lẫn trắng. Ở CPU chậm 4 lần, tác vụ dựng 600 ô biến mất khỏi đoạn cuộn, còn Recalculate Style gói trong vùng chứa cục bộ thay vì quét cả 80 thẻ. Bài kế tiếp: <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-8-lab-giat-thanh-muot">Bài 5.8</a>.</p>
-</div>
-
-<details><summary>Nấc 1: hỏi ngược</summary>
-<p>Tắt mờ mà giữ độ đục thấp như cũ thì khi thẻ trắng trượt sau thanh tối, chữ sẽ ra sao? Tại sao phải đợi lúc cuộn mới tạo hàng trăm ô vuông? Đặt <code>:has()</code> lên <code>body</code> ép trình duyệt kiểm lại bao nhiêu phần tử?</p>
-</details>
-
-<details><summary>Nấc 2: chỉ hướng</summary>
-<p>Mở Chromium bằng nhóm cờ chuyển ANGLE sang SwiftShader và tắt GPU rasterization. Trên thanh dính, tắt bộ lọc nền rồi dùng nền đặc kèm viền mảnh hoặc nền gần đặc. Với khu làng, gom từng lô nhỏ bằng <code>DocumentFragment</code> trong <code>requestIdleCallback</code> (có <code>setTimeout</code> dự phòng), rồi đưa lớp trạng thái về vùng chứa làng.</p>
-</details>
-
-<details><summary>Nấc 3: chỉ dòng</summary>
-<p>Cờ SwiftShader như <code>do-muot.mjs</code>: <code>--use-gl=angle --use-angle=swiftshader --disable-gpu-rasterization --enable-unsafe-swiftshader</code>.</p>
-<p>Ba chỗ trống trong <code>.bar</code> là <code>var(--surface-solid)</code> (hoặc <code>rgba(247,246,242,0.94)</code> sáng / <code>rgba(20,24,26,0.94)</code> tối), <code>none</code> và <code>1px solid var(--border-subtle)</code>. Bộ chọn điền <code>village.is-active</code>, gắn <code>box-flag</code> cho các ô đổi màu, bộ hẹn giờ gọi <code>village.classList.toggle('is-active')</code>. Vòng lặp chia lô dùng <code>while (built &lt; 600 &amp;&amp; (count === 0 || (deadline.timeRemaining() &gt; 4 &amp;&amp; count &lt; 60)))</code>.</p>
-</details>
-
-<details><summary>Mở khi đã thử: bài làm mẫu</summary>
-<p>Lưu mã này thành tệp <code>.html</code>, mở trình duyệt, bấm nút đổi nền để kiểm tương phản rồi đo lại.</p>
-<pre><code class="language-html">&lt;!doctype html&gt;
-&lt;html lang="vi"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
-  &lt;title&gt;Bài làm mẫu 5.5&lt;/title&gt;
-  &lt;style&gt;
-    :root {
-      --bg: #f7f6f2;
-      --ink: #1d2320;
-      --surface-solid: #f7f6f2;
-      --border-subtle: #dcdcd3;
-    }
-    html.dark {
-      --bg: #14181a;
-      --ink: #e9ecea;
-      --surface-solid: #14181a;
-      --border-subtle: #333c3f;
-    }
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .bar {
-      position: sticky;
-      top: 0;
-      height: 64px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-solid);
+<p><strong>Đúng rồi khi:</strong> các khối màu biến mất sau dải thanh đặc đồng nhất, kèm một đường kẻ mảnh chạy sát mép dưới.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bỏ hiệu ứng kính mờ, thanh nên chắn kín nền phía sau hay vẫn để màu lọt qua? Không có đường ngăn ở mép dưới, mắt bạn có tách được thanh sáng khỏi thẻ trắng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem lại nhóm biến màu ở đầu tệp để chọn màu nền đồng nhất cho thanh, xoá hiệu ứng lọc nền của Bước 1, rồi kẻ một đường ngăn mảnh dùng đúng biến màu kẻ sẵn có trên trang.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống là <code>var(--bar-solid)</code>, <code>none</code> và <code>1px solid var(--line)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>    .site-header {
+      background: var(--bar-solid);
       backdrop-filter: none;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--line);
+    }</code></pre>
+<p>Nền đặc không cần đọc lại điểm ảnh phía sau mỗi khung, còn đường viền mảnh giữ rõ ranh giới khi thẻ trắng trượt lên sát thanh.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>border-bottom</code> thành <code>none</code> rồi kéo thẻ trắng lên sát thanh. Thanh và thẻ hòa thành một mảng phẳng; xem xong bạn trả lại viền mảnh.</p>
+
+<h3>Bước 3: thêm chế độ hơi trong và chỉ mờ ở đỉnh trang</h3>
+<p>Chế độ đầu trang giống cửa kính mờ của tiệm bánh: khi bạn đứng ngắm từ vỉa hè thì mặt kính chẳng tốn công gì, còn hễ dòng người đi qua thì ta khép rèm đặc xuống. Xong bước này, thanh hỗ trợ thêm chế độ hơi trong, còn chế độ <strong>Đầu trang</strong> mờ nhẹ ở đỉnh và đổi đặc khi cuộn.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/buoc-3.webp" width="1120" height="1020" loading="lazy" alt="Nút Đầu trang tô màu xanh lục và thanh đầu trang hiện lớp kính mờ nhẹ ở đỉnh khối tối"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong CSS, bạn đặt <code>background</code> bán trong suốt cho <code>.site-header[data-mode="near"]</code> và chọn <code>backdrop-filter</code> dịu hơn Bước 1 cho <code>[data-mode="top-blur"]</code>. Trong luật <code>.is-scrolled</code>, bạn lặp lại ba khai báo nền đặc của Bước 2. Ở <code>&lt;script&gt;</code>, phần nối nút đã có sẵn; bạn bật tên lớp cuộn theo ngưỡng <code>window.scrollY</code> và nghe sự kiện cuộn trên <code>window</code>.</p>
+<pre><code>.site-header[data-mode="near"] {
+  background: ___;
+}
+.site-header[data-mode="top-blur"] {
+  background: rgba(var(--bar-rgb), 0.80);
+  backdrop-filter: ___;
+  border-bottom-color: transparent;
+}
+.site-header[data-mode="top-blur"].is-scrolled {
+  /* lặp lại ba khai báo nền đặc bạn đã viết ở Bước 2 */
+}</code></pre>
+<pre><code>function syncScroll() {
+  header.classList.toggle('___', window.scrollY &gt;= ___);
+}
+window.addEventListener('___', syncScroll);
+setHeaderMode('top-blur');
+syncScroll();</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở bài 3.1 và 4.5 khoá Nền tảng web:</strong> hàm <code>setHeaderMode</code> trong tệp khởi đầu dùng <code>dataset.mode</code> để ghi <code>data-mode</code> lên thanh, giúp CSS khớp bộ chọn <code>[data-mode="..."]</code>.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút <strong>Đầu trang</strong> tô xanh kèm lớp kính mờ nhẹ, kéo xuống thanh đổi sang nền đặc có viền, còn bấm hai nút kia thanh đổi kiểu ngay.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nền hơi trong không mờ cần đủ đậm để giữ chữ rõ trên thẻ trắng không? Khi trang bắt đầu cuộn, bạn cần nghe sự kiện nào của cửa sổ để bật lớp nền đặc?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Pha biến kênh màu cho chế độ hơi trong sao cho chữ vẫn rõ. Với chế độ đầu trang, chọn bán kính mờ dịu hơn Bước 1, rồi bật lớp CSS vừa viết khi độ cuộn vượt mốc nhỏ và gắn sự kiện cuộn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Hai chỗ trống CSS là <code>rgba(var(--bar-rgb), 0.94)</code> và <code>blur(12px)</code> (khối <code>.is-scrolled</code> lặp lại ba dòng nền đặc ở Bước 2). Ba chỗ trống JavaScript là <code>is-scrolled</code>, <code>8</code> và <code>scroll</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>    .site-header[data-mode="near"] {
+      background: rgba(var(--bar-rgb), 0.94);
     }
-    .theme-btn {
-      padding: 8px 12px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
+    .site-header[data-mode="top-blur"] {
+      background: rgba(var(--bar-rgb), 0.80);
+      backdrop-filter: blur(12px);
+      border-bottom-color: transparent;
     }
-    .list {
-      max-width: 720px;
-      margin: 16px auto;
-      display: grid;
-      gap: 12px;
-      padding: 0 16px;
+    .site-header[data-mode="top-blur"].is-scrolled {
+      background: var(--bar-solid);
+      backdrop-filter: none;
+      border-bottom: 1px solid var(--line);
+    }</code></pre>
+<pre><code>    function syncScroll() {
+      header.classList.toggle('is-scrolled', window.scrollY &gt;= 8);
+    }
+    window.addEventListener('scroll', syncScroll);
+    setHeaderMode('top-blur');
+    syncScroll();</code></pre>
+<p>Chế độ hơi trong chỉ trộn một phép tính mỗi điểm ảnh, còn chế độ đầu trang giữ kính mờ lúc đứng yên và tắt mờ khi cuộn.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi ngưỡng cuộn lên <code>150</code> rồi kéo chậm qua khối đầu trang. Lớp mờ bám tới gần hết khối đầu trang mới chịu tắt; xem xong bạn trả lại số cũ.</p>
+
+<h3>Bước 4: tự hạ nền đặc cho máy yếu và giữ chuyển động sạch</h3>
+<p>Laptop có card đồ hoạ giống gian bếp có máy rửa bát lớn, còn máy vẽ phần mềm giống một người rửa tay từng chiếc cốc thuỷ tinh. Xong bước này, trang tự khoá nền đặc trên máy yếu (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>), nhấc thẻ ở bước ghép lớp (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>) và dừng <strong>Cuộn thử</strong> khi ẩn tab (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/buoc-4.webp" width="1120" height="1020" loading="lazy" alt="Nhãn chế độ máy chuyển cam báo Chế độ: nhẹ trên máy vẽ phần mềm, thanh đầu trang hạ về nền đặc và thẻ bài đầu nhấc nhẹ với viền xanh khi rê chuột"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong CSS, bạn điền thuộc tính nấc máy yếu trên <code>html</code> rồi lặp lại ba khai báo nền đặc của Bước 2. Trên <code>.card</code>, bạn đặt <code>transition</code> cho một thuộc tính rẻ và nhấc nhẹ thẻ trong <code>.card:hover</code>. Tiếp đó, bạn thêm <code>@media</code> cho giảm chuyển động rồi tắt dịch chuyển khi rê. Ở <code>&lt;script&gt;</code>, hàm kiểm máy và đổi nhãn đã có sẵn; bạn ghi <code>tier</code> vào thuộc tính dữ liệu của <code>document.documentElement</code>, rồi nghe sự kiện ẩn tab trên <code>document</code> để dừng <code>stopScrollTest</code> khi ẩn.</p>
+<pre><code>html[___] .site-header {
+  /* lặp lại ba khai báo nền đặc bạn đã viết ở Bước 2 */
+}
+.card {
+  transition: ___ 180ms ease-out;
+}
+.card:hover {
+  ___;
+  border-color: var(--accent);
+}
+@media (___: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    /* tắt dịch chuyển khi rê thẻ */
+  }
+}</code></pre>
+<pre><code>const tier = isSoftwareRenderer() ? '1' : '0';
+___;
+showTierBadge(tier);
+document.addEventListener('___', () =&gt; {
+  /* kiểm document.hidden rồi gọi stopScrollTest('Tạm dừng khi ẩn tab') */
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.6:</strong> <code>isSoftwareRenderer()</code> trong tệp khởi đầu dùng WebGL đọc tên bộ vẽ để nhận ra máy vẽ bằng CPU, còn <code>showTierBadge(tier)</code> đổi chữ và màu cho nhãn chế độ.</p></div>
+<p><strong>Đúng rồi khi:</strong> nhãn chế độ đổi màu (xanh khi có GPU, cam kèm thanh nền đặc trên máy phần mềm), rê thẻ đầu chỉ nhấc thẻ đó kèm viền xanh, và <strong>Cuộn thử</strong> dừng ngay khi ẩn tab.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thuộc tính dữ liệu nào trên <code>document.documentElement</code> khớp với <code>data-tier</code> trong CSS? Thuộc tính CSS nào nhấc thẻ mà không ép dàn trang lại? Sự kiện nào báo người dùng vừa ẩn tab?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khớp thuộc tính nấc máy yếu trên thẻ gốc và ghi biến <code>tier</code> lên <code>document.documentElement</code>. Dùng thuộc tính ghép lớp từ Bài 5.2 cho <code>.card</code>, bọc phần tắt chuyển động trong truy vấn của Bài 4.7, rồi nghe sự kiện đổi trạng thái hiển thị.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống CSS là <code>data-tier="1"</code>, <code>transform</code>, <code>transform: translateY(-3px)</code> và <code>prefers-reduced-motion</code> (nhánh giảm chuyển động đặt <code>transform: none</code> cho <code>.card:hover</code>). Hai phần JavaScript là <code>document.documentElement.dataset.tier = tier;</code> và sự kiện <code>visibilitychange</code> cùng dòng <code>if (document.hidden) stopScrollTest('Tạm dừng khi ẩn tab');</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>    html[data-tier="1"] .site-header {
+      background: var(--bar-solid);
+      backdrop-filter: none;
+      border-bottom: 1px solid var(--line);
     }
     .card {
-      padding: 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
+      transition: transform 180ms ease-out;
     }
-    .card.is-dark {
-      background: #0f172a;
-      color: #f8fafc;
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
     }
-    .card.is-white {
-      background: #ffffff;
-      color: #1d2320;
-    }
-    .village {
-      max-width: 720px;
-      margin: 24px auto;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(12px, 1fr));
-      gap: 2px;
-    }
-    .box {
-      height: 10px;
-      border-radius: 2px;
-      background: #59625d;
-    }
-    .village.is-active .box-flag {
-      background: #0f6e56;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header class="bar"&gt;
-    &lt;strong&gt;Thanh dính nền đặc (đạt AA)&lt;/strong&gt;
-    &lt;button id="theme-btn" class="theme-btn" type="button"&gt;Đổi nền sáng / tối&lt;/button&gt;
-  &lt;/header&gt;
-  &lt;main&gt;
-    &lt;section id="cards" class="list"&gt;&lt;/section&gt;
-    &lt;section id="village" class="village" aria-label="Làng 600 ô"&gt;&lt;/section&gt;
-  &lt;/main&gt;
-  &lt;script&gt;
-    const cards = document.querySelector('#cards');
-    const cardFrag = document.createDocumentFragment();
-    for (let i = 0; i &lt; 80; i++) {
-      const el = document.createElement('article');
-      el.className = i % 2 === 0 ? 'card is-dark' : 'card is-white';
-      el.textContent = `Thẻ số ${i + 1}`;
-      cardFrag.append(el);
-    }
-    cards.append(cardFrag);
-
-    const village = document.querySelector('#village');
-    let built = 0;
-    const schedule = (fn) =&gt; ('requestIdleCallback' in window
-      ? requestIdleCallback(fn)
-      : setTimeout(() =&gt; fn({ timeRemaining: () =&gt; 8 }), 50));
-
-    function buildChunk(deadline) {
-      const frag = document.createDocumentFragment();
-      let count = 0;
-      while (built &lt; 600 &amp;&amp; (count === 0 || (deadline.timeRemaining() &gt; 4 &amp;&amp; count &lt; 60))) {
-        const box = document.createElement('span');
-        box.className = built % 7 === 0 ? 'box box-flag' : 'box';
-        frag.append(box);
-        built += 1;
-        count += 1;
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
       }
-      village.append(frag);
-      if (built &lt; 600) schedule(buildChunk);
-    }
-    schedule(buildChunk);
-
-    setInterval(() =&gt; village.classList.toggle('is-active'), 250);
-    document.querySelector('#theme-btn').addEventListener('click', () =&gt; {
-      document.documentElement.classList.toggle('dark');
-    });
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
+      .card:hover {
+        transform: none;
+      }
+    }</code></pre>
+<pre><code>    const tier = isSoftwareRenderer() ? '1' : '0';
+    document.documentElement.dataset.tier = tier;
+    showTierBadge(tier);
+    document.addEventListener('visibilitychange', () =&gt; {
+      if (document.hidden) stopScrollTest('Tạm dừng khi ẩn tab');
+    });</code></pre>
+<p>Trang vừa mở luôn đứng yên, tự khoá về nền đặc trên máy không có GPU và dừng hẳn vòng cuộn khi ẩn tab.</p>
 </details>
+<p><strong>Thử làm sai xem sao:</strong> tạm đổi dòng <code>const tier</code> thành <code>'1'</code> rồi xoá khối <code>html[data-tier="1"]</code>: nhãn báo nhẹ mà thanh vẫn mờ. Nếu đổi <code>transform: translateY(-3px)</code> thành <code>margin-top: -3px</code>, thẻ rê chuột bị kéo cao thêm 3 px và ép dàn trang lại. Xem xong bạn trả về như cũ.</p>
 
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: chỉ thử bóp CPU chậm 4 lần trên laptop có GPU.</strong> Bóp CPU không làm chậm GPU nên lỗi mờ bị giấu kín; hãy đo thêm một lượt khi tắt tăng tốc phần cứng theo <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🕹️</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo.html?lang=vi">Mở trang mô phỏng: kéo thử, tìm 7 lỗi và tự chấm</a></span>
+    <span class="lc-sub">Kéo độ mờ, độ đục và chạy cuộn mô phỏng trên máy vẽ phần mềm.</span>
+  </span>
+</div>
+<p>Giờ bạn đối chiếu ba câu đoán đầu bài:</p>
+<ol>
+  <li><strong>Ngưỡng tắt mờ (lựa chọn của mẫu):</strong> mẫu chọn <code>8px</code> để quãng cuộn không tốn lượt làm mờ.</li>
+  <li><strong>Khung chậm khi thiếu GPU (ca LOPMO2512 ngày 25/12/2026 trên cuongthai.com):</strong> khi máy không có GPU, cứ 100 khung thì có 12 đến 35 khung mất hơn 25 ms. Trên trang đo riêng, giữ <code>blur(16px)</code> có 26 đến 32% khung chậm. Bỏ đi còn 0 đến 0,3%, nên bản sửa thật dùng nền đặc cho máy yếu.</li>
+  <li><strong>Độ đục tối thiểu nền tối (theo công thức WCAG 2.1):</strong> chuẩn AA (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-5-2-mau">UX/UI 5.2</a>) đòi từ 4,5:1, nên trên thẻ trắng cần tối thiểu khoảng 64%. Mẫu chọn 94% trong khoảng 92 đến 96% để dư chuẩn AA.</li>
+</ol>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: bỏ làm mờ nhưng giữ độ đục quanh 50 tới 60%.</strong> Nền sáng trông tạm ổn nhưng sang nền tối chữ trên thẻ trắng sẽ rớt chuẩn AA; hãy giữ 92 tới 96% hoặc dùng nền đặc.</p></div>
+<table>
+  <thead><tr><th>Phương án</th><th>Thông số chính</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Nền đặc (dự phòng máy yếu)</td><td><code>var(--bar-solid)</code>, viền <code>1px</code></td><td>Không đọc nền sau; tương phản cao nhất ở hai nền.</td></tr>
+    <tr><td>Nền gần đặc</td><td>Độ đục <code>0.94</code>, viền <code>1px</code></td><td>Một phép trộn mỗi điểm ảnh; dư chuẩn AA ở hai nền.</td></tr>
+    <tr><td>Mờ ở đỉnh (mở sẵn trên mẫu)</td><td><code>blur(12px)</code>, đặc sau <code>8px</code></td><td>Giữ kính mờ lúc đứng yên và tắt mờ khi cuộn.</td></tr>
+    <tr><td>Hạ nấc và chuyển động</td><td><code>data-tier="1"</code>, <code>translateY(-3px)</code></td><td>Khoá nền đặc trên CPU và giữ thẻ ở ghép lớp (<a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">bài 15.1 khoá Nền tảng web</a>).</td></tr>
+  </tbody>
+</table>
 <details><summary>Số đo cho người tò mò</summary>
-<p><strong>1. Cận trên lượt đọc lớp mờ (<code>chay/1-blur-cost-vi.mjs</code>)</strong></p>
-<div class="out">Cận trên mô hình (Gauss 2 lượt chưa tối ưu, sigma = 16 px):
-1366x64 DPR 1 (2 lượt +/-2 sigma)     :  87.424 điểm ảnh x 130 mẫu = 11,4 triệu lượt đọc/khung (  682 triệu/giây ở 60 fps)
-1440x64 DPR 2 (2 lượt +/-2 sigma)     : 368.640 điểm ảnh x 258 mẫu = 95,1 triệu lượt đọc/khung (5.707 triệu/giây ở 60 fps)
-1366x64 DPR 1 (độ đục 0,94, không mờ) :  87.424 điểm ảnh x   1 phép trộn = 0,09 triệu lượt đọc/khung (không lượt làm mờ)
-1366x64 DPR 1 (nền đặc hoàn toàn)     :  87.424 điểm ảnh x   0 lượt đọc  = 0,00 triệu lượt đọc nền/khung</div>
-<p><strong>2. Nhận biết bộ vẽ WebGL (<code>chay/3-renderer-detect-vi.mjs</code>)</strong></p>
-<div class="out">ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero))) : vẽ phần mềm, vào nấc 1 (nền đặc)
-llvmpipe (LLVM 15.0.7, 256 bits)                            : vẽ phần mềm, vào nấc 1 (nền đặc)
-Microsoft Basic Render Driver                               : vẽ phần mềm, vào nấc 1 (nền đặc)
-(Không có WebGL)                                            : vẽ phần mềm, vào nấc 1 (nền đặc)
-ANGLE (Apple, Apple M2, OpenGL 4.1)                         : có GPU phần cứng, giữ nấc 0
-ANGLE (NVIDIA, NVIDIA GeForce RTX 3060)                     : có GPU phần cứng, giữ nấc 0</div>
-<p><strong>3. Tỉ lệ tương phản WCAG 2.1 (<code>chay/2-header-contrast-vi.mjs</code>)</strong></p>
-<div class="out">Nền sáng đặc 1,00 trên banner tối        14,78:1  Đạt chuẩn AA
-Nền sáng gần đặc 0,94 trên banner tối    13,14:1  Đạt chuẩn AA
-Nền sáng độ đục 0,55 trên banner tối      5,13:1  Đạt chuẩn AA
-Nền tối đặc 1,00 trên thẻ trắng          15,02:1  Đạt chuẩn AA
-Nền tối gần đặc 0,94 trên thẻ trắng      12,83:1  Đạt chuẩn AA
-Nền tối độ đục 0,55 trên thẻ trắng        3,34:1  Chưa đạt AA (dưới 4,5:1)</div>
-<p><strong>4. Quy đổi số đo Ca 2 (<code>chay/4-case2-budget-vi.mjs</code>)</strong></p>
-<div class="out">Ngân sách một khung 60 Hz:       16,67 ms (ngưỡng khung chậm: 25,00 ms)
-Dàn trang giữa cuộn 150–200 ms:  gấp 9,0 đến 12,0 lần một khung 60 Hz
-Khung cuộn dài nhất 324 ms:      gấp 19,4 lần một khung 60 Hz (đứng hình khoảng 19 khung)</div>
+<div class="out">Ước lượng ngây thơ theo mô hình Gauss tách hai lượt (±2 sigma) với độ mờ 16 px:
+Thanh 1366x64 ở mật độ điểm ảnh 1: 87 424 điểm ảnh nhân 130 mẫu bằng 11,4 triệu lượt đọc mỗi khung (682 triệu mỗi giây ở 60 khung một giây).
+Thanh 1440x64 ở mật độ điểm ảnh 2: 368 640 điểm ảnh nhân 258 mẫu bằng 95,1 triệu lượt đọc mỗi khung (5 707 triệu mỗi giây ở 60 khung một giây).
+Thanh gần đặc 94% không mờ (1366x64 mật độ 1): 87 424 phép trộn, tương đương 0,09 triệu lượt đọc mỗi khung.
+Thanh nền đặc hoàn toàn: 0 lượt đọc nền sau mỗi khung.
+
+Tỉ lệ tương phản chữ thanh đầu trang (chuẩn AA yêu cầu từ 4,50 lần trở lên):
+Chữ nền sáng trên thanh đặc 100% qua khối tối: 14,78 lần, đạt AA.
+Chữ nền sáng trên thanh gần đặc 94% qua khối tối: 13,14 lần, đạt AA.
+Chữ nền sáng trên thanh đầu trang 80% qua khối tối: 9,66 lần, đạt AA.
+Chữ nền sáng trên thanh độ đục 55% qua khối tối: 5,13 lần, đạt AA.
+Chữ nền tối trên thanh đặc 100% qua thẻ trắng: 15,02 lần, đạt AA.
+Chữ nền tối trên thanh gần đặc 96% qua thẻ trắng: 13,64 lần, đạt AA.
+Chữ nền tối trên thanh gần đặc 94% qua thẻ trắng: 12,83 lần, đạt AA.
+Chữ nền tối trên thanh gần đặc 92% qua thẻ trắng: 12,14 lần, đạt AA.
+Chữ nền tối trên thanh độ đục 64% qua thẻ trắng: 4,50 lần, đạt AA.
+Chữ nền tối trên thanh độ đục 55% qua thẻ trắng: 3,34 lần, chưa đạt AA.</div>
 </details>
 
-<h3>Đi làm: câu designer, reviewer và người phỏng vấn hay hỏi</h3>
-<ul>
-  <li><strong>Designer: "Bỏ mờ thì thanh phẳng quá."</strong> Bạn đưa số đo máy vẽ phần mềm ra, giữ lớp mờ trên máy có GPU phần cứng (hoặc ở đầu trang) và dùng nền đặc hay gần đặc 94% kèm viền 1&nbsp;px cho máy vẽ phần mềm.</li>
-  <li><strong>Reviewer PR: "Bóp CPU 4 lần trên laptop vẫn 60 fps."</strong> Bóp CPU không làm chậm GPU. Chi phí làm mờ thanh dính đầu trang chỉ lộ trên bộ vẽ phần mềm như SwiftShader.</li>
-  <li><strong>Phỏng vấn: "Trang cuộn giật, bạn gỡ thế nào?"</strong> Bạn đo ở cả CPU chậm 4 lần lẫn tắt GPU, giấu từng nghi phạm, soi tác vụ dài (long task) và phạm vi tính kiểu trong Performance rồi chốt bằng số đo trước và sau.</li>
-</ul>
-<p><strong>Câu tiếng Anh dùng ở chỗ làm:</strong> "Isolating suspects under SwiftShader caught sticky <code>backdrop-filter: blur(16px)</code>. On an isolated test page it drove 26–32% slow frames, and switching to a solid bar dropped it to 0–0.3% while keeping AA contrast."</p>
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/xau.html" target="_blank" rel="noopener">bản xấu xau.html</a> (hoặc phần 2 trang mô phỏng) và tìm đủ 7 lỗi độ mượt trong 5 phút.</p>
+<details><summary>Mở sau 5 phút: đáp án 7 lỗi</summary>
+<ol>
+  <li>Thanh đầu trang giữ <code>backdrop-filter: blur(20px)</code> liên tục khi cuộn và thiếu nền đặc dự phòng.</li>
+  <li>Dải bản tin nền tối độ đục 48% làm chữ rớt dưới chuẩn AA trên thẻ trắng.</li>
+  <li>Nhãn số phát hành động <code>margin-left</code> trong <code>@keyframes</code>, ép dàn trang lại mỗi khung.</li>
+  <li>Thẻ bài đầu dùng <code>transition: all</code> động <code>height</code> và bóng dày, kéo lưới bên dưới nhảy theo.</li>
+  <li>Bộ đếm dùng <code>setInterval</code> chạy mãi kể cả khi <code>document.hidden</code> là đúng.</li>
+  <li>Dải 80 ô treo <code>body:has(...)</code> và đọc <code>offsetHeight</code> xen kẽ ghi kiểu trong vòng lặp.</li>
+  <li>Nhãn nhấp nháy thiếu luật <code>@media (prefers-reduced-motion: reduce)</code>.</li>
+</ol>
+</details>
 
-<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<h3>Tự chấm và chồng hình</h3>
+<p>Dán tệp HTML bạn tự gõ vào phần 3 của <a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo.html?lang=vi">trang mô phỏng</a> để chấm 7 tiêu chí và kéo thanh chồng hình, rồi mới mở <a href="/tai-lieu/ttg/ttg-5-5-ca-that-lop-mo/loi-giai.html" target="_blank" rel="noopener">tệp loi-giai.html</a> để so lại.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành tự tay (30 tới 45 phút, không dùng AI): dựng trang theo gu riêng</strong></p>
+<p>Từ bản vừa dựng, bạn đổi ít nhất ba quyết định cho chủ đề riêng mà vẫn qua đủ 7 tiêu chí:</p>
+<ul>
+  <li><strong>Giữ lại:</strong> <code>#site-header</code>, các nút <code>[data-pick]</code> (<code>solid</code>, <code>near</code>, <code>top-blur</code>), <code>.card</code>, <code>html[data-tier="1"]</code>, <code>#btn-run</code> và <code>visibilitychange</code>.</li>
+  <li><strong>Khoảng máy chấm đo:</strong> máy chấm vẫn cho qua nếu bạn chọn thanh cao từ 48 đến 80 px và độ đục nền gần đặc từ 90 đến 98%. Viền dưới được phép dày 1 đến 2 px, còn bán kính mờ ở đỉnh nằm trong khoảng 8 đến 16 px. Ngưỡng cuộn đổi nền đặc nằm từ 4 đến 24 px, và thẻ khi rê cần nhấc từ -2 đến -6 px bằng <code>transform</code>.</li>
+  <li><strong>Tự do đổi:</strong> bạn tự chọn bảng màu đạt từ 4,5:1 trở lên, hình SVG đầu trang, tên lớp cuộn và sáu thẻ riêng.</li>
+</ul>
+<p><strong>Đạt khi:</strong> bài đạt 7/7 trên máy chấm; tự kiểm thêm nền còn lại trong DevTools để hai nền đều đạt AA và kéo về 390 px không tràn ngang.</p>
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đổi ba quyết định nào so với mẫu?</li>
+  <li>Vì sao bạn chọn những số đó?</li>
+  <li>Bạn bỏ chi tiết nào để trang nhẹ hơn?</li>
+</ol>
+<p><em>Ví dụ:</em> (1) Mình nâng thanh lên 72 px, đổi màu nhấn sang xanh chàm và đặt nền gần đặc 96%. (2) Theo mắt mình 72 px hợp tiêu đề dài, còn 96% giữ chữ rõ trên thẻ trắng. (3) Mình bỏ hình góc phải đầu trang để dồn mắt vào tiêu đề.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Thanh menu kính mờ mượt trên laptop của bạn nhưng cuộn giật trên máy khách hàng. Bạn xử lý thế nào?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Bóp CPU 4 lần không làm chậm GPU nên lỗi <code>backdrop-filter</code> dính đầu trang bị giấu kín. Mình sẽ đo lại dưới SwiftShader để chốt nghi phạm bằng số, rồi chuyển sang nền đặc viền 1 px, nền gần đặc 94% hoặc chỉ mờ đỉnh trang kèm kiểm tra WebGL và chuẩn AA ở hai nền."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "CPU throttling leaves the GPU fast, hiding sticky <code>backdrop-filter</code> cost. I would measure under SwiftShader and switch scrolling to solid, 94% near-solid, or top-only blur with AA contrast."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">backdrop-filter</span><span class="v">bộ lọc nền sau: áp hiệu ứng như làm mờ lên điểm ảnh phía sau phần tử.</span></div>
-  <div class="kv"><span class="k">software rasterizer</span><span class="v">bộ vẽ phần mềm: trình vẽ trên CPU (SwiftShader, llvmpipe) khi thiếu GPU.</span></div>
-  <div class="kv"><span class="k">SwiftShader</span><span class="v">bộ dựng Vulkan/OpenGL bằng CPU của Chromium cho chế độ vẽ phần mềm (bật khi thử bằng cờ <code>--use-gl=angle --use-angle=swiftshader --disable-gpu-rasterization --enable-unsafe-swiftshader</code>).</span></div>
-  <div class="kv"><span class="k">style invalidation</span><span class="v">vô hiệu hoá kiểu: đánh dấu nút DOM phải tính lại CSS khi trạng thái đổi.</span></div>
-  <div class="kv"><span class="k">requestIdleCallback</span><span class="v">API hẹn chạy việc chuẩn bị DOM lúc rảnh thay vì chen vào lúc cuộn.</span></div>
-  <div class="kv"><span class="k">WCAG 1.4.3 (AA)</span><span class="v">tương phản tối thiểu 4,5:1 cho chữ thường (3:1 cho chữ lớn từ 24&nbsp;px hoặc 18,66&nbsp;px đậm).</span></div>
+  <div class="kv"><span class="k">backdrop-filter</span><span class="v">Bộ lọc làm mờ điểm ảnh phía sau phần tử.</span></div>
+  <div class="kv"><span class="k">software rasterizer</span><span class="v">Bộ vẽ phần mềm chạy trên CPU như SwiftShader khi thiếu GPU.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Truy vấn CSS đọc tuỳ chọn giảm chuyển động của máy.</span></div>
+  <div class="kv"><span class="k">WCAG 1.4.3 (AA)</span><span class="v">Tỉ lệ tương phản tối thiểu 4,5:1 cho chữ cỡ thường.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">Sự kiện báo tab ẩn hoặc hiện để dừng vòng lặp nền.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
 <ul>
-  <li>Ca LOPMO2512 cho thấy thủ phạm là <code>backdrop-filter: blur(16px)</code> dính đầu trang, gây 12 tới 35% khung chậm trên máy vẽ phần mềm ở cuongthai.com. Trên trang đo riêng, bản giữ lớp mờ bị 26 tới 32% khung chậm, bỏ đi chỉ còn 0 tới 0,3%.</li>
-  <li>Bóp CPU 4 lần giấu chi phí làm mờ vì GPU vẫn chạy hết tốc lực. Bạn luôn cần đo thêm một lượt khi tắt tăng tốc phần cứng.</li>
-  <li>Hãy thay bằng nền đặc kèm viền 1&nbsp;px, nền gần đặc 92 tới 96% không mờ, hoặc chỉ mờ đầu trang. Cách nào cũng phải đạt tương phản WCAG 1.4.3 AA từ 4,5:1 trở lên.</li>
-  <li>Ở ca 2 (CPU chậm 4 lần), dựng khoảng 600 phần tử lúc cuộn (150–200&nbsp;ms dàn trang), tính lại kiểu 300–1.500 phần tử/khung và <code>body:has(...)</code> cùng gây khung đứng 324&nbsp;ms. Hãy dựng lúc rảnh, tạm dừng hoạt hình khi cuộn và thu hẹp lớp CSS.</li>
+  <li>Ca LOPMO2512 cho thấy <code>backdrop-filter: blur(16px)</code> dính đầu trang gây 12 đến 35% khung chậm trên CPU.</li>
+  <li>Bóp CPU 4 lần không làm chậm GPU, nên cần đo thêm một lượt khi tắt tăng tốc phần cứng.</li>
+  <li>Ba cách thay nhẹ đạt AA là nền đặc viền 1 px, nền gần đặc 92 đến 96% và chỉ mờ đỉnh trang.</li>
 </ul>
-<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): backdrop-filter</span><span class="lc-sub">Tài liệu bộ lọc nền CSS</span></span></a>
-<a class="link-card" href="https://web.dev/articles/rendering-performance" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">web.dev (web.dev): Rendering performance</span><span class="lc-sub">Chi phí đường ống và ngân sách khung</span></span></a>
-<a class="link-card" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WAI (w3.org): Tổng quan WCAG</span><span class="lc-sub">Chuẩn tương phản 1.4.3 AA</span></span></a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 5.4: Đo độ mượt</span><span class="lc-sub">Ghi Performance và thử khi tắt GPU</span></span><span class="lc-cta">Mở</span></a>
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet" target="_blank" rel="noopener"><span class="lc-ico">🔗</span><span class="lc-body"><span class="lc-title">Bài 5.6: Điều tiết theo máy</span><span class="lc-sub">Bốn nấc và nhận biết bộ vẽ phần mềm</span></span><span class="lc-cta">Mở</span></a>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">MDN (developer.mozilla.org): backdrop-filter</span><span class="lc-sub">Tài liệu bộ lọc nền sau</span></span></a>
+<a class="link-card" href="https://web.dev/articles/rendering-performance" target="_blank" rel="noopener"><span class="lc-ico">📗</span><span class="lc-body"><span class="lc-title">web.dev (web.dev): Rendering performance</span><span class="lc-sub">Đường ống vẽ khung hình</span></span></a>
+<a class="link-card" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener"><span class="lc-ico">📘</span><span class="lc-body"><span class="lc-title">W3C WAI (w3.org): WCAG 2.1</span><span class="lc-sub">Chuẩn tương phản 1.4.3 AA</span></span></a>

@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sổ Thứ Bảy — Lời giải mẫu</title>
+  <link rel="stylesheet" href="../phong/phong.css">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Outer studio canvas */
+      --nen-ngoai: #efeee9;
+      --chu-ngoai: #1f2220;
+      --phu-ngoai: #525753;
+      --ke-ngoai: #d5d3ca;
+
+      /* Neutral baseline tokens before styling */
+      --nen: #ffffff;
+      --mat: #f3f3ef;
+      --chu: #222220;
+      --phu: #595955;
+      --ke: #d4d4ce;
+      --nhan: #2c2c2a;
+      --nhan-chu: #ffffff;
+      --phong-tieu-de: system-ui, -apple-system, sans-serif;
+      --phong-than: system-ui, -apple-system, sans-serif;
+      --co-tieu-de: 22px;
+      --dong-tieu-de: 1.3;
+      --gian-tieu-de: 0em;
+      --dam-tieu-de: 600;
+      --co-than: 15px;
+      --dem: 16px;
+      --nhip: 14px;
+      --bo-goc: 6px;
+      --bo-nut: 6px;
+      --dem-nut: 16px;
+      --vien: 1px solid var(--ke);
+      --vien-nut: 1px solid transparent;
+      --vien-phu: 1px solid var(--ke);
+      --bong: none;
+      --bong-nut: none;
+      --toc-do: 180ms;
+      --duong-cong: ease;
+
+      /* Light palettes for the three styles */
+      --tl-nen: #f7f8f5;
+      --tl-mat: #ebf0e9;
+      --tl-chu: #1d2924;
+      --tl-phu: #4a5b53;
+      --tl-ke: #d4dcd5;
+      --tl-nhan: #275c4c;
+      --tl-nhan-chu: #f7f8f5;
+
+      --vn-nen: #fffaf0;
+      --vn-mat: #ffefc7;
+      --vn-chu: #211c17;
+      --vn-phu: #5c4e3f;
+      --vn-vien: #211c17;
+      --vn-nhan: #b83d18;
+      --vn-nhan-chu: #fffaf0;
+
+      --tt-nen: #fbf9f4;
+      --tt-mat: #fbf9f4;
+      --tt-chu: #1a1817;
+      --tt-phu: #57514c;
+      --tt-ke: #c8c1b6;
+      --tt-nhan: #751f2d;
+      --tt-nhan-chu: #fbf9f4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --nen-ngoai: #101213;
+        --chu-ngoai: #e9ebe8;
+        --phu-ngoai: #a3a9a4;
+        --ke-ngoai: #2b3033;
+
+        --nen: #1c1d1e;
+        --mat: #252728;
+        --chu: #ecece8;
+        --phu: #a8a8a2;
+        --ke: #3c3e40;
+        --nhan: #e2e2dc;
+        --nhan-chu: #181817;
+
+        --tl-nen: #171d1b;
+        --tl-mat: #202926;
+        --tl-chu: #e6ede9;
+        --tl-phu: #9fb0a7;
+        --tl-ke: #2f3d38;
+        --tl-nhan: #78bfa6;
+        --tl-nhan-chu: #11211c;
+
+        --vn-nen: #211b15;
+        --vn-mat: #33291e;
+        --vn-chu: #fdf5e6;
+        --vn-phu: #cbbba6;
+        --vn-vien: #e6c690;
+        --vn-nhan: #f2845c;
+        --vn-nhan-chu: #21140d;
+
+        --tt-nen: #181615;
+        --tt-mat: #181615;
+        --tt-chu: #efeae2;
+        --tt-phu: #b1a89d;
+        --tt-ke: #46403b;
+        --tt-nhan: #e395a0;
+        --tt-nhan-chu: #211013;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--nen-ngoai);
+      color: var(--chu-ngoai);
+      font: 400 15px/1.55 system-ui, -apple-system, sans-serif;
+    }
+
+    .khung {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 20px 28px;
+    }
+
+    .dau-bang {
+      margin: 0 0 18px;
+    }
+
+    .dau-bang h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 650;
+    }
+
+    .dau-bang p {
+      margin: 0;
+      color: var(--phu-ngoai);
+      font-size: 14px;
+    }
+
+    .bang-so {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .bang-so {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+    }
+
+    .cot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nhan-cot {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--phu-ngoai);
+    }
+
+    :where(.trang) a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .trang :focus-visible {
+      outline: 3px solid var(--nhan);
+      outline-offset: 2px;
+    }
+
+    .dau-trang {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .thuong-hieu {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    .bieu-tuong {
+      width: 22px;
+      height: 22px;
+      color: var(--nhan);
+      flex: none;
+    }
+
+    .lien-ket-dau {
+      color: var(--phu);
+      font-size: 13px;
+    }
+
+    .mo-dau {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .so-ky {
+      margin: 0;
+      font-size: 13px;
+      color: var(--phu);
+    }
+
+    .dan {
+      margin: 0;
+      font-size: var(--co-than);
+      line-height: 1.55;
+      color: var(--phu);
+    }
+
+    .hanh-dong {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .muc-luc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .dong-lich {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      align-items: start;
+    }
+
+    .gio {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--nhan);
+      line-height: 1.4;
+    }
+
+    .ten-muc {
+      margin: 0 0 2px;
+      font-size: var(--co-than);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .chi-tiet {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--phu);
+    }
+
+    .chan-trang {
+      margin: 0;
+      font-size: 13px;
+      color: var(--phu);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trang * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Step 1: Wire the page shell to shared tokens */
+    .trang {
+      background: var(--nen);
+      color: var(--chu);
+      font-family: var(--phong-than);
+      padding: var(--dem);
+      border: var(--vien);
+      border-radius: var(--bo-goc);
+      box-shadow: var(--bong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--nhip);
+    }
+
+    .tieu-de {
+      font-family: var(--phong-tieu-de);
+      font-size: var(--co-tieu-de);
+      line-height: var(--dong-tieu-de);
+      letter-spacing: var(--gian-tieu-de);
+      font-weight: var(--dam-tieu-de);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .nut {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--dem-nut);
+      border-radius: var(--bo-nut);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nut-chinh {
+      background: var(--nhan);
+      color: var(--nhan-chu);
+      border: var(--vien-nut);
+      box-shadow: var(--bong-nut);
+    }
+
+    .nut-phu {
+      background: var(--mat);
+      color: var(--chu);
+      border: var(--vien-phu);
+    }
+
+    /* Step 2: Calm token set */
+    [data-phong-cach="tinh-lang"] {
+      --nen: var(--tl-nen);
+      --mat: var(--tl-mat);
+      --chu: var(--tl-chu);
+      --phu: var(--tl-phu);
+      --ke: var(--tl-ke);
+      --nhan: var(--tl-nhan);
+      --nhan-chu: var(--tl-nhan-chu);
+      --phong-tieu-de: 'Be Vietnam Pro', system-ui, sans-serif;
+      --phong-than: var(--phong-tieu-de);
+      --co-tieu-de: 24px;
+      --dong-tieu-de: 1.32;
+      --gian-tieu-de: -0.015em;
+      --dam-tieu-de: 600;
+      /* Generous padding and vertical rhythm let the eye rest */
+      --dem: 28px;
+      --nhip: 22px;
+      --bo-goc: 14px;
+      --bo-nut: 10px;
+      --dem-nut: 18px;
+      --vien: 1px solid var(--tl-ke);
+      --vien-nut: 1px solid transparent;
+      --vien-phu: 1px solid var(--tl-ke);
+      --bong: 0 1px 3px rgb(20 35 30 / 0.05);
+      --bong-nut: none;
+    }
+
+    /* Step 3: Playful token set */
+    [data-phong-cach="vui-nhon"] {
+      --nen: var(--vn-nen);
+      --mat: var(--vn-mat);
+      --chu: var(--vn-chu);
+      --phu: var(--vn-phu);
+      --ke: var(--vn-vien);
+      --nhan: var(--vn-nhan);
+      --nhan-chu: var(--vn-nhan-chu);
+      --phong-tieu-de: 'Nunito', system-ui, sans-serif;
+      --phong-than: var(--phong-tieu-de);
+      --co-tieu-de: 25px;
+      --dong-tieu-de: 1.24;
+      --gian-tieu-de: -0.01em;
+      --dam-tieu-de: 700;
+      /* Tighter spacing gives more energetic density */
+      --dem: 22px;
+      --nhip: 16px;
+      --bo-goc: 22px;
+      --bo-nut: 999px;
+      --dem-nut: 20px;
+      /* Crisp ink outline and zero-blur offset shadow feel tactile */
+      --vien: 2px solid var(--vn-vien);
+      --vien-nut: var(--vien);
+      --vien-phu: var(--vien);
+      --bong: 4px 4px 0 var(--vn-vien);
+      --bong-nut: none;
+    }
+
+    /* Step 4: Formal token set */
+    [data-phong-cach="trang-trong"] {
+      --nen: var(--tt-nen);
+      --mat: var(--tt-mat);
+      --chu: var(--tt-chu);
+      --phu: var(--tt-phu);
+      --ke: var(--tt-ke);
+      --nhan: var(--tt-nhan);
+      --nhan-chu: var(--tt-nhan-chu);
+      --phong-tieu-de: 'Newsreader', Georgia, serif;
+      --phong-than: var(--phong-tieu-de);
+      /* Serif needs slightly larger body size to match sans x-height */
+      --co-than: 16px;
+      --co-tieu-de: 28px;
+      --dong-tieu-de: 1.18;
+      --gian-tieu-de: -0.02em;
+      --dam-tieu-de: 500;
+      --dem: 24px;
+      --nhip: 18px;
+      /* Sharp 0px paper edges and zero drop shadow keep an editorial tone */
+      --bo-goc: 0px;
+      --bo-nut: 0px;
+      --dem-nut: 20px;
+      --vien: 1px solid var(--tt-ke);
+      --vien-nut: 1px solid var(--tt-nhan);
+      --vien-phu: 1px solid var(--tt-chu);
+      --bong: none;
+      --bong-nut: none;
+    }
+
+    /* Step 5: Shape details and motion rhythm */
+    .nut {
+      transition: transform var(--toc-do) var(--duong-cong),
+        background-color var(--toc-do) ease,
+        opacity var(--toc-do) ease,
+        box-shadow var(--toc-do) var(--duong-cong);
+    }
+
+    [data-phong-cach="tinh-lang"] {
+      /* Slower transition matches the unhurried pace */
+      --toc-do: 300ms;
+      --duong-cong: ease-out;
+    }
+
+    [data-phong-cach="tinh-lang"] .dong-lich {
+      background: var(--mat);
+      border-radius: var(--bo-nut);
+      padding: 12px 14px;
+    }
+
+    [data-phong-cach="tinh-lang"] .nut-chinh:hover {
+      opacity: 0.9;
+    }
+
+    [data-phong-cach="vui-nhon"] {
+      /* Fast springy curve adds subtle bounce on hover */
+      --toc-do: 160ms;
+      --duong-cong: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --bong-nut: 2px 2px 0 var(--vn-vien);
+    }
+
+    [data-phong-cach="vui-nhon"] .gio {
+      background: var(--mat);
+      border: var(--vien);
+      border-radius: var(--bo-nut);
+      padding: 2px 10px;
+      transform: rotate(-2deg);
+    }
+
+    [data-phong-cach="vui-nhon"] .nut-chinh:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--bong);
+    }
+
+    [data-phong-cach="trang-trong"] {
+      --toc-do: 200ms;
+      --duong-cong: ease;
+    }
+
+    [data-phong-cach="trang-trong"] .dau-trang {
+      border-bottom: 3px double var(--tt-ke);
+      padding-bottom: 12px;
+    }
+
+    [data-phong-cach="trang-trong"] .so-ky {
+      font-style: italic;
+    }
+
+    [data-phong-cach="trang-trong"] .dong-lich {
+      border-top: 1px solid var(--tt-ke);
+      padding-top: 12px;
+    }
+
+    [data-phong-cach="trang-trong"] .nut-chinh:hover {
+      background: var(--tt-chu);
+      border-color: var(--tt-chu);
+    }
+  </style>
+</head>
+<body>
+  <div class="khung">
+    <header class="dau-bang">
+      <h1>Sổ Thứ Bảy — Ba cảm giác từ cùng một nội dung</h1>
+      <p>Cùng chữ, cùng bố cục, chỉ khác ngôn ngữ thị giác.</p>
+    </header>
+
+    <main class="bang-so">
+      <div class="cot">
+        <p class="nhan-cot">Tĩnh lặng</p>
+        <article class="trang" data-phong-cach="tinh-lang">
+          <header class="dau-trang">
+            <span class="thuong-hieu">
+              <svg class="bieu-tuong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/>
+                <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21V5.5z"/>
+              </svg>
+              <span>Sổ Thứ Bảy</span>
+            </span>
+            <a class="lien-ket-dau" href="#lich-1">Lịch số 12</a>
+          </header>
+
+          <section class="mo-dau">
+            <p class="so-ky">Số 12 · Chiều thứ bảy tuần này</p>
+            <h2 class="tieu-de">Đọc chậm một chương, ghi lại điều đáng nhớ</h2>
+            <p class="dan">Mười hai người ngồi chung bàn gỗ, đọc trọn một chương sách giấy rồi đổi cho nhau ba dòng ghi chú viết tay.</p>
+            <div class="hanh-dong">
+              <a class="nut nut-chinh" href="#giu-cho-1">Giữ một chỗ</a>
+              <a class="nut nut-phu" href="#muc-luc-1">Mục lục</a>
+            </div>
+          </section>
+
+          <ul class="muc-luc">
+            <li class="dong-lich">
+              <span class="gio">15:00</span>
+              <div>
+                <p class="ten-muc">Đọc yên lặng bên cửa sổ</p>
+                <p class="chi-tiet">Bốn mươi lăm phút không điện thoại, trà nóng pha sẵn.</p>
+              </div>
+            </li>
+            <li class="dong-lich">
+              <span class="gio">16:00</span>
+              <div>
+                <p class="ten-muc">Đổi ba dòng ghi chú bằng tay</p>
+                <p class="chi-tiet">Mỗi người đọc to một câu mình đánh dấu và nói vì sao câu đó níu chân mình.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="chan-trang">18 Bến Đò · Đã có 9 trên 12 bạn giữ chỗ (75 %)</p>
+        </article>
+      </div>
+
+      <div class="cot">
+        <p class="nhan-cot">Vui nhộn</p>
+        <article class="trang" data-phong-cach="vui-nhon">
+          <header class="dau-trang">
+            <span class="thuong-hieu">
+              <svg class="bieu-tuong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/>
+                <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21V5.5z"/>
+              </svg>
+              <span>Sổ Thứ Bảy</span>
+            </span>
+            <a class="lien-ket-dau" href="#lich-2">Lịch số 12</a>
+          </header>
+
+          <section class="mo-dau">
+            <p class="so-ky">Số 12 · Chiều thứ bảy tuần này</p>
+            <h2 class="tieu-de">Đọc chậm một chương, ghi lại điều đáng nhớ</h2>
+            <p class="dan">Mười hai người ngồi chung bàn gỗ, đọc trọn một chương sách giấy rồi đổi cho nhau ba dòng ghi chú viết tay.</p>
+            <div class="hanh-dong">
+              <a class="nut nut-chinh" href="#giu-cho-2">Giữ một chỗ</a>
+              <a class="nut nut-phu" href="#muc-luc-2">Mục lục</a>
+            </div>
+          </section>
+
+          <ul class="muc-luc">
+            <li class="dong-lich">
+              <span class="gio">15:00</span>
+              <div>
+                <p class="ten-muc">Đọc yên lặng bên cửa sổ</p>
+                <p class="chi-tiet">Bốn mươi lăm phút không điện thoại, trà nóng pha sẵn.</p>
+              </div>
+            </li>
+            <li class="dong-lich">
+              <span class="gio">16:00</span>
+              <div>
+                <p class="ten-muc">Đổi ba dòng ghi chú bằng tay</p>
+                <p class="chi-tiet">Mỗi người đọc to một câu mình đánh dấu và nói vì sao câu đó níu chân mình.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="chan-trang">18 Bến Đò · Đã có 9 trên 12 bạn giữ chỗ (75 %)</p>
+        </article>
+      </div>
+
+      <div class="cot">
+        <p class="nhan-cot">Trang trọng</p>
+        <article class="trang" data-phong-cach="trang-trong">
+          <header class="dau-trang">
+            <span class="thuong-hieu">
+              <svg class="bieu-tuong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/>
+                <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21V5.5z"/>
+              </svg>
+              <span>Sổ Thứ Bảy</span>
+            </span>
+            <a class="lien-ket-dau" href="#lich-3">Lịch số 12</a>
+          </header>
+
+          <section class="mo-dau">
+            <p class="so-ky">Số 12 · Chiều thứ bảy tuần này</p>
+            <h2 class="tieu-de">Đọc chậm một chương, ghi lại điều đáng nhớ</h2>
+            <p class="dan">Mười hai người ngồi chung bàn gỗ, đọc trọn một chương sách giấy rồi đổi cho nhau ba dòng ghi chú viết tay.</p>
+            <div class="hanh-dong">
+              <a class="nut nut-chinh" href="#giu-cho-3">Giữ một chỗ</a>
+              <a class="nut nut-phu" href="#muc-luc-3">Mục lục</a>
+            </div>
+          </section>
+
+          <ul class="muc-luc">
+            <li class="dong-lich">
+              <span class="gio">15:00</span>
+              <div>
+                <p class="ten-muc">Đọc yên lặng bên cửa sổ</p>
+                <p class="chi-tiet">Bốn mươi lăm phút không điện thoại, trà nóng pha sẵn.</p>
+              </div>
+            </li>
+            <li class="dong-lich">
+              <span class="gio">16:00</span>
+              <div>
+                <p class="ten-muc">Đổi ba dòng ghi chú bằng tay</p>
+                <p class="chi-tiet">Mỗi người đọc to một câu mình đánh dấu và nói vì sao câu đó níu chân mình.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="chan-trang">18 Bến Đò · Đã có 9 trên 12 bạn giữ chỗ (75 %)</p>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

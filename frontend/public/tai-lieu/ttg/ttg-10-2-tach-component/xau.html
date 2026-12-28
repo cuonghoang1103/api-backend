@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xưởng Thủ Công An Nhiên — Bản có lỗi</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f3ef;
+    color: #222;
+    font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  .page { max-width: 900px; margin: 0 auto; padding: 20px; }
+  .hero { margin-bottom: 14px; }
+  .hero h1 { margin: 0 0 4px; font-size: 28px; }
+  .hero p { margin: 0; color: #666; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  /* Error 3: tiny 28px buttons with no active state styling */
+  .bad-filter {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid #c9c6be;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  /* Error 7: leaked listener counter climbs every time cards unmount */
+  .leak-pill {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #fce8e6;
+    color: #9e2a1f;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    position: relative;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid #d9d6ce;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+  /* Error 1: ad-hoc style props create cramped padding and clashing blue accent */
+  .card--clashing {
+    padding: 3px;
+    border: 2px solid #0ea5e9;
+    background: #f0f9ff;
+  }
+  /* Error 6: heavy muddy black shadow + extreme 16deg tilt */
+  .card--heavy {
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+    transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+
+  .card-art {
+    height: 158px;
+    border-radius: 8px;
+    background: #efece4;
+    overflow: hidden;
+  }
+  /* Error 4: mismatched height + inner border-radius equals outer 16px */
+  .card-art--bad {
+    height: 112px;
+    border-radius: 16px;
+  }
+  .card-art svg { display: block; width: 100%; height: 100%; }
+
+  .card-body { padding: 12px 10px 10px; }
+  /* Error 2: over-split visual wrapper puts a bordered card inside a card */
+  .nested-box {
+    border: 1px solid #c9c5bc;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #faf9f6;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #efece4;
+    color: #555;
+    margin-right: 6px;
+  }
+  .tag--blue { background: #0284c7; color: #fff; }
+  .card-title { margin: 6px 0; font-size: 18px; }
+  .card-desc { margin: 0 0 10px; font-size: 14px; color: #666; }
+
+  .seat-meta { font-size: 12px; color: #666; margin-bottom: 10px; }
+  /* Error 5: missing flex column + margin-top: auto leaves footer floating mid-card */
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+  }
+  .bad-cta {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: #222;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .bad-cta--blue { background: #0284c7; border-color: #0284c7; color: #fff; }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../react/react-hoc.js"></script>
+<script type="text/jsx">
+  const { useState, useRef, useEffect } = React;
+
+  const CATEGORIES = ['Tất cả', 'Gốm', 'Giấy', 'In ấn'];
+  const WORKSHOPS = [
+    {
+      id: 'gom-ban-xoay',
+      category: 'Gốm',
+      duration: '2 giờ',
+      title: 'Bàn xoay gốm mộc cho người mới',
+      summary: 'Làm quen cách định tâm đất sét và kéo một chiếc tách nhỏ mang về sau khi nung.',
+      host: 'Minh Khôi',
+      seatsTaken: 4,
+      seatsMax: 8
+    },
+    {
+      id: 'dong-gay-nhat',
+      category: 'Giấy',
+      duration: '90 phút',
+      title: 'Đóng gáy sách khâu chỉ bốn lỗ',
+      summary: 'Gấp ruột giấy dó, đục lỗ đều tay và khâu một cuốn sổ mở phẳng hoàn toàn.',
+      host: 'Lan Anh',
+      seatsTaken: 6,
+      seatsMax: 8
+    },
+    {
+      id: 'men-tro-moc',
+      category: 'Gốm',
+      duration: '3 giờ',
+      title: 'Pha men tro và thử mẫu màu nung',
+      summary: 'Cân tro bếp, đất cao lanh và tráng thử bốn sắc độ trầm ấm trên thẻ gốm nhỏ để so kết quả sau lò nung.',
+      host: 'Quốc Bảo',
+      seatsTaken: 2,
+      seatsMax: 6
+    },
+    {
+      id: 'khac-moc-ban',
+      category: 'In ấn',
+      duration: '2 giờ',
+      title: 'Khắc mộc bản in thiệp giấy dó',
+      summary: 'Phác nét tối giản, khắc gỗ mềm và kéo mực thủ công.',
+      host: 'Thu Hà',
+      seatsTaken: 5,
+      seatsMax: 8
+    }
+  ];
+
+  function ArtSvg({ id }) {
+    if (id === 'gom-ban-xoay') {
+      return (
+        <svg viewBox="0 0 360 150" aria-hidden="true">
+          <ellipse cx="180" cy="122" rx="88" ry="14" fill="#d5d2ca" />
+          <path d="M136 118 C130 86 144 62 148 48 L212 48 C216 62 230 86 224 118 Z" fill="#0284c7" opacity="0.85" />
+          <ellipse cx="180" cy="48" rx="32" ry="7" fill="#fff" stroke="#0284c7" strokeWidth="2.5" />
+        </svg>
+      );
+    }
+    if (id === 'dong-gay-nhat') {
+      return (
+        <svg viewBox="0 0 360 150" aria-hidden="true">
+          <rect x="112" y="24" width="136" height="102" rx="6" fill="#fff" stroke="#ccc" strokeWidth="2" />
+          <rect x="112" y="24" width="22" height="102" rx="4" fill="#9c3b1d" opacity="0.85" />
+        </svg>
+      );
+    }
+    if (id === 'men-tro-moc') {
+      return (
+        <svg viewBox="0 0 360 150" aria-hidden="true">
+          <rect x="92" y="34" width="38" height="82" rx="6" fill="#9c3b1d" opacity="0.35" />
+          <rect x="142" y="34" width="38" height="82" rx="6" fill="#9c3b1d" opacity="0.6" />
+          <rect x="192" y="34" width="38" height="82" rx="6" fill="#9c3b1d" opacity="0.85" />
+          <rect x="242" y="34" width="38" height="82" rx="6" fill="#9c3b1d" />
+        </svg>
+      );
+    }
+    return (
+      <svg viewBox="0 0 360 150" aria-hidden="true">
+        <rect x="104" y="28" width="152" height="94" rx="8" fill="#fff" stroke="#9c3b1d" strokeWidth="2.5" />
+        <path d="M128 102 Q162 52 192 84 T236 56" fill="none" stroke="#9c3b1d" strokeWidth="5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  /* Monolithic component with bloated inline props, wild tilt, and missing cleanup */
+  function BadCard({
+    id, title, summary, category, duration, host, seatsTaken, seatsMax,
+    clashing, nested, badArt, floatingFoot, heavyTilt, onLeakAdd
+  }) {
+    const ref = useRef(null);
+    const [saved, setSaved] = useState(id === 'gom-ban-xoay');
+
+    useEffect(() => {
+      const el = ref.current;
+      if (!el) return;
+      onLeakAdd();
+      function onMove(e) {
+        const box = el.getBoundingClientRect();
+        const px = (e.clientX - box.left) / box.width;
+        const py = (e.clientY - box.top) / box.height;
+        /* Unbounded 16deg tilt with no reduced-motion check and no cleanup */
+        el.style.setProperty('--rx', `${((0.5 - py) * 32).toFixed(1)}deg`);
+        el.style.setProperty('--ry', `${((px - 0.5) * 32).toFixed(1)}deg`);
+      }
+      el.addEventListener('pointermove', onMove);
+      /* Bug: forgot to return cleanup function! */
+    }, []);
+
+    const bodyContent = (
+      <React.Fragment>
+        {badArt ? (
+          <div className="card-art card-art--bad" data-loi="4">
+            <ArtSvg id={id} />
+          </div>
+        ) : (
+          <div className="card-art">
+            <ArtSvg id={id} />
+          </div>
+        )}
+        <div className="card-body">
+          {nested ? (
+            <div className="nested-box" data-loi="2">
+              <span className="tag">{category}</span>
+              <span className="tag">{duration}</span>
+              <h2 className="card-title">{title}</h2>
+              <p className="card-desc">{summary}</p>
+            </div>
+          ) : (
+            <div>
+              <span className={`tag${clashing ? ' tag--blue' : ''}`}>{category}</span>
+              <span className="tag">{duration}</span>
+              <h2 className="card-title">{title}</h2>
+              <p className="card-desc">{summary}</p>
+            </div>
+          )}
+          <div className="seat-meta">Đã đăng ký: {seatsTaken}/{seatsMax} chỗ</div>
+          {floatingFoot ? (
+            <div className="card-foot" data-loi="5">
+              <span className="seat-meta">{host}</span>
+              <button
+                type="button"
+                className="bad-cta"
+                onClick={() => setSaved((v) => !v)}
+              >
+                {saved ? 'Đã giữ chỗ' : 'Giữ chỗ'}
+              </button>
+            </div>
+          ) : (
+            <div className="card-foot">
+              <span className="seat-meta">{host}</span>
+              <button
+                type="button"
+                className={`bad-cta${clashing ? ' bad-cta--blue' : ''}`}
+                onClick={() => setSaved((v) => !v)}
+              >
+                {saved ? 'Đã giữ chỗ' : 'Giữ chỗ'}
+              </button>
+            </div>
+          )}
+        </div>
+      </React.Fragment>
+    );
+
+    if (clashing) {
+      return <article ref={ref} className="card card--clashing" data-loi="1">{bodyContent}</article>;
+    }
+    if (heavyTilt) {
+      return <article ref={ref} className="card card--heavy" data-loi="6">{bodyContent}</article>;
+    }
+    return <article ref={ref} className="card">{bodyContent}</article>;
+  }
+
+  function App() {
+    const [category, setCategory] = useState('Tất cả');
+    const [leaked, setLeaked] = useState(0);
+    const visible = category === 'Tất cả'
+      ? WORKSHOPS
+      : WORKSHOPS.filter((w) => w.category === category);
+
+    return (
+      <div className="page">
+        <header className="hero">
+          <h1>Xưởng Thủ Công An Nhiên</h1>
+          <p>Bốn buổi thực hành cuối tuần với đất sét, giấy dó và mộc bản.</p>
+        </header>
+        <div className="toolbar">
+          <div data-loi="3">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className="bad-filter"
+                onClick={() => setCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <span className="leak-pill" data-loi="7">
+            Bộ nghe chưa gỡ: {leaked}
+          </span>
+        </div>
+        <section className="grid">
+          {visible.map((w, i) => (
+            <BadCard
+              key={w.id + '-' + category}
+              id={w.id}
+              title={w.title}
+              summary={w.summary}
+              category={w.category}
+              duration={w.duration}
+              host={w.host}
+              seatsTaken={w.seatsTaken}
+              seatsMax={w.seatsMax}
+              clashing={i === 0}
+              nested={i === 1}
+              badArt={i === 2}
+              heavyTilt={i === 2}
+              floatingFoot={i === 3}
+              onLeakAdd={() => setLeaked((n) => n + 1)}
+            />
+          ))}
+        </section>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

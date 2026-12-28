@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trần Thảo Vy — Ghi chú và dự án nhỏ (Bản có 7 lỗi)</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #efece4;
+    --ink: #1e2421;
+    --muted: #57605b;
+    --line: #ddd9cf;
+    --accent: #1b5e4b;
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  .site-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  .brand {
+    font-weight: 650;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .hero {
+    margin-bottom: 44px;
+  }
+
+  .hero-copy h1 {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 4.2vw, 38px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+
+  .hero-copy p {
+    margin: 0 0 12px;
+    max-width: 54ch;
+    color: var(--muted);
+  }
+
+  .hero-meta {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  .section-title {
+    margin: 0 0 16px;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 640;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .project-card h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 630;
+  }
+
+  .project-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .project-status {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  .contact-box {
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .contact-box p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .note-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .note-form label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .note-form input {
+    flex: 1 1 240px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .send-btn {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  /* Intentional beginner mistakes (data-loi 1..7) */
+  .companion-dock {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 214px;
+    padding: 8px 6px;
+    border-radius: 14px;
+    border: 2px solid #9bb6ff;
+    background: #ffffff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    text-align: center;
+  }
+
+  .companion-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .lamp {
+    display: block;
+    width: 156px;
+    height: 156px;
+    overflow: visible;
+  }
+
+  .lamp-base,
+  .lamp-collar,
+  .lamp-knob {
+    fill: #1e90ff;
+  }
+
+  .lamp-dome {
+    fill: #1e90ff;
+  }
+
+  .lamp-rim {
+    fill: #0057b8;
+  }
+
+  .lamp-stem {
+    fill: none;
+    stroke: #111111;
+    stroke-width: 2;
+  }
+
+  .lamp-joint {
+    fill: #111111;
+  }
+
+  .lamp-eye {
+    fill: #111111;
+  }
+
+  .lamp-bulb {
+    fill: #ffea00;
+    opacity: 1;
+  }
+
+  .lamp-beam {
+    fill: #ffea00;
+    opacity: 0.78;
+  }
+
+  .lamp-shadow {
+    fill: #000000;
+    opacity: 0.25;
+  }
+
+  .lamp-head {
+    transform-origin: 0 0;
+    transform: rotate(-18deg);
+  }
+
+  .companion-note {
+    margin: 2px 0;
+    font-size: 11px;
+    line-height: 1.25;
+    color: #9fa6a2;
+    letter-spacing: 0.04em;
+  }
+
+  .quiet-btn {
+    min-height: 24px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #d5d5d5;
+    background: #f2f2f2;
+    color: #888888;
+    font: inherit;
+    font-size: 11px;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="site-head">
+    <a class="brand" href="#gioi-thieu">Trần Thảo Vy</a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#du-an">Dự án</a>
+      <a href="#hoi-tham">Gửi lời nhắn</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="gioi-thieu">
+      <div class="hero-copy">
+        <h1>Làm những công cụ nhỏ gọn, mở ra là dùng được ngay.</h1>
+        <p>Mình là Thảo Vy, sinh viên năm ba ngành Kỹ thuật phần mềm ở Huế. Mình thích viết giao diện gọn chữ, chạy mượt trên máy cũ và giải thích rõ từng quyết định thiết kế.</p>
+        <p class="hero-meta">Đang hoàn thiện dự án cuối khoá · 2 sản phẩm chạy ngoại tuyến</p>
+      </div>
+
+      <aside class="companion-dock" data-state="idle" data-loi="1" aria-label="Nhân vật đồng hành Bấc">
+        <button class="companion-btn" type="button" aria-label="Chào Bấc">
+          <svg class="lamp" viewBox="0 0 120 120" data-loi="2" aria-hidden="true">
+            <ellipse class="lamp-shadow" cx="60" cy="105" rx="34" ry="5" />
+            <rect class="lamp-base" x="30" y="92" width="60" height="12" rx="6" />
+            <rect class="lamp-collar" x="48" y="86" width="24" height="8" rx="4" />
+            <g class="lamp-neck" data-loi="5">
+              <path class="lamp-stem" d="M 56 88 L 44 66 L 56 46" />
+              <circle class="lamp-joint" cx="56" cy="46" r="4.5" />
+            </g>
+            <g class="lamp-head">
+              <path class="lamp-beam" data-loi="4" d="M 48 56 L 84 56 L 94 94 L 38 94 Z" />
+              <ellipse class="lamp-rim" cx="66" cy="56" rx="22" ry="5" />
+              <circle class="lamp-bulb" cx="66" cy="58" r="6" />
+              <path class="lamp-dome" data-loi="3" d="M 44 56 C 44 33, 52 24, 66 24 C 80 24, 88 33, 88 56 Z" />
+              <circle class="lamp-knob" cx="66" cy="22" r="3.5" />
+              <circle class="lamp-eye" cx="59" cy="38" r="2.6" />
+              <circle class="lamp-eye" cx="73" cy="38" r="2.6" />
+            </g>
+          </svg>
+        </button>
+        <p class="companion-note" data-loi="6">BẤM VÀO TÔI ĐI! ĐỪNG BỎ QUA!</p>
+        <button class="quiet-btn" type="button" data-loi="7">Tắt</button>
+      </aside>
+    </section>
+
+    <section id="du-an">
+      <h2 class="section-title">Hai việc mình vừa tự làm</h2>
+      <div class="projects">
+        <article class="project-card">
+          <h3>Sổ Gạch Đầu Dòng</h3>
+          <p>Trang ghi việc trong ngày lưu thẳng trong trình duyệt, không cần đăng nhập và không gửi dữ liệu ra ngoài.</p>
+          <span class="project-status">Hoàn thành · 2026</span>
+        </article>
+        <article class="project-card">
+          <h3>Thước Đo Tương Phản</h3>
+          <p>Công cụ nhỏ kiểm tra cặp màu chữ và nền ở cả hai chế độ sáng tối, kèm gợi ý chỉnh độ sáng gần nhất để đạt chuẩn đọc.</p>
+          <span class="project-status">Đang thử nghiệm · 2026</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-box" id="hoi-tham">
+      <h2 class="section-title">Gửi một dòng hỏi thăm</h2>
+      <p>Nếu bạn muốn trao đổi về giao diện hay góp ý cho hai dự án ở trên, cứ để lại một dòng ngắn bên dưới.</p>
+      <form class="note-form">
+        <label for="loi-nhan">Lời nhắn của bạn</label>
+        <input id="loi-nhan" type="text" placeholder="Ví dụ: Mình thích cách bạn làm nền tối..." autocomplete="off">
+        <button class="send-btn" type="submit">Gửi thử</button>
+      </form>
+    </section>
+  </main>
+</div>
+</body>
+</html>

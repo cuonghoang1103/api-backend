@@ -1,0 +1,432 @@
+<span class="eyebrow">Chapter 7 · Lesson 7.2</span>
+<h2>Particles: layered snowfall on pure Canvas</h2>
+<p class="lead">By the end of this lesson, you will have a three-layer winter snowfall written in pure Canvas that sways in the breeze, recycles with flat memory use, and is ready to explain in an interview.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-7-2-tuyet/mau.html" target="_blank" rel="noopener">the model Winter Pine Hill scene</a> in a new tab without viewing the source yet. Study the still frame, click Chạy tuyết (Play snow), and jot down three guesses to compare at the end:</p>
+<ol>
+  <li>Roughly how many snowflakes are falling across the sky at once?</li>
+  <li>About how many times higher is the opacity of the large near flakes than the tiny distant specks?</li>
+  <li>Does the breeze push the snow left or right, and is that tilt strong or gentle?</li>
+</ol>
+<p>Write your three guesses down before reading on.</p>
+
+<h3>Breaking the model into layers</h3>
+<p>Once peeled apart, the snow scene is just four tidy jobs stacked together.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Static sky and hills</span><span class="lz-d">The night sky and SVG pine ridge stay fixed behind the canvas so Canvas draws only snow.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">The particle list</span><span class="lz-d">Each flake is a tiny object holding position, size, opacity, fall speed, and sway phase.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Motion and recycling</span><span class="lz-d">Every frame, each flake drops, sways in the breeze, and wraps back around when it leaves an edge.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">A polite loop</span><span class="lz-d">The clock measures real draw time, pauses on hidden tabs, and respects reduced motion.</span></div>
+</div>
+<p>Open <a href="/tai-lieu/ttg/ttg-7-2-tuyet/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save it locally as <code>snow.html</code>. It includes the light and dark theme, the SVG pine hill, both buttons with a <code>wireControls</code> helper, the crisp resize helper from Lesson 7.1, and a fixed-seed random generator. Its <code>&lt;canvas&gt;</code> already carries <code>role="img"</code> and an <code>aria-label</code> for screen readers (<a href="/courses/web-foundations/learn?lessonSlug=wf-2-5-tables-media-a11y">Web Foundations 2.5</a>). Write your code below <code>/* Your code starts here */</code>, filling each blank and finishing the commented lines before opening the full code.</p>
+
+<h3>Step 1: turn each flake into a few numbers and draw them</h3>
+<p>After this step, the empty dark sky fills with pale snow dots using two short functions. Picture a stack of index cards: each snowflake is one card storing position, size, speed, opacity, and phase, and the browser reads every card in turn to dab a white circle on the glass.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-1.webp" width="1000" height="590" loading="lazy" alt="Winter night sky filled with uniform white snow dots of identical size and brightness above dark pine hills"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Pick a flake count for <code>COUNT</code> that feels wintry without hiding the pine hill. Multiply <code>rand()</code> by the canvas width and height variables so flakes spread across the sky, then pass each flake's radius into <code>ctx.arc</code>.</p>
+<pre><code>/* Step 1: a particle is a few numbers, drawn in one loop */
+const COUNT = ___;
+let flakes = [];
+
+function createFlake() {
+  return {
+    x: rand() * ___,
+    y: rand() * ___,
+    /* Set default r: 2.4, vy: 56, alpha: 0.72, sway: 0, phase: rand() * Math.PI * 2 */
+  };
+}
+
+function drawFlakes() {
+  /* Clear (0, 0, W, H), loop over flakes, beginPath, arc, fillStyle with f.alpha, fill */
+  ctx.arc(f.x, f.y, f.___, 0, Math.PI * 2);
+}
+
+flakes = Array.from({ length: COUNT }, createFlake);
+drawFlakes();</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects">Web Foundations 4.4</a>:</strong> <code>Array.from({ length: COUNT }, createFlake)</code> builds a fresh array by calling <code>createFlake</code> once per slot.</p></div>
+<p><strong>You got it when:</strong> the empty sky fills with pale dots spread edge to edge, all sharing one size and brightness.</p>
+<details><summary>Hint 1: a question back</summary><p>Since <code>rand()</code> runs from zero to one, which two starter variables span the canvas? Which field stores a flake's radius?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a modest flake count so the dark sky stays open on a wide stage. Reuse the width and height globals set by <code>resize</code> and read the radius field off each flake.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>const COUNT = 120;</code>, spread with <code>rand() * W</code> and <code>rand() * H</code>, and draw with <code>ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: a particle is a few numbers, drawn in one loop */
+const COUNT = 120;
+let flakes = [];
+
+function createFlake() {
+  return {
+    x: rand() * W,
+    y: rand() * H,
+    r: 2.4,
+    vy: 56,
+    alpha: 0.72,
+    sway: 0,
+    phase: rand() * Math.PI * 2
+  };
+}
+
+function drawFlakes() {
+  ctx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(235, 244, 255, ${f.alpha})`;
+    ctx.fill();
+  }
+}
+
+flakes = Array.from({ length: COUNT }, createFlake);
+drawFlakes();</code></pre><p>Storing each particle as plain numbers lets one tight loop paint the whole sky with zero DOM nodes.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>COUNT</code> to <code>1200</code>. The sky fills with dense white speckles that clutter the pine hills and make them harder to read; restore your original count afterward.</p>
+
+<h3>Step 2: split into three depth layers for distance</h3>
+<p>After this step, the flat dots separate into three depth tiers: faint tiny flakes far away and crisp large flakes up front. Like looking out a train window, distant hills crawl past while trackside poles whip by. In the same brief moment, a near flake travels several times farther than a distant one.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-2.webp" width="1000" height="590" loading="lazy" alt="Snowflakes split into three depth layers with many small faint distant specks and fewer bright large foreground flakes"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Fill in <code>alpha</code> for the far and near tiers inside <code>LAYERS</code> so foreground flakes stand out. Reuse the random fraction from radius when computing <code>f.vy</code> so bigger flakes fall faster, then copy sway from <code>spec</code> onto <code>f.sway</code>.</p>
+<pre><code>/* Step 2: far layer is small and slow, near layer is large and fast */
+const LAYERS = [
+  { rMin: 1.1, rMax: 1.8, vyMin: 22, vyMax: 36, alpha: ___, sway: 10 },
+  { rMin: 1.9, rMax: 2.9, vyMin: 44, vyMax: 68, alpha: 0.64, sway: 18 },
+  { rMin: 3.0, rMax: 4.4, vyMin: 78, vyMax: 112, alpha: ___, sway: 28 }
+];
+
+function applyDepth(f, i) {
+  /* Pick layer 0 (first 50%), 1 (next 32%), or 2 (last 18%) and one random t */
+  f.vy = spec.vyMin + ___ * (spec.vyMax - spec.vyMin);
+  f.sway = spec.___;
+  /* Also assign f.r with the same t and copy spec.alpha to f.alpha */
+}
+/* Run applyDepth on flakes, then call drawFlakes() */</code></pre>
+<p><strong>You got it when:</strong> the uniform dots from Step 1 split into faint distant dust and fewer large bright foreground flakes.</p>
+<details><summary>Hint 1: a question back</summary><p>With the middle tier above sixty percent opacity, which way should far and near shift? What breaks if size and speed call <code>rand()</code> separately?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Space far and near opacity evenly around the middle tier. Reuse the random fraction from radius for speed, and read sway from the layer entry.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set far <code>alpha: 0.36</code>, near <code>alpha: 0.92</code>, reuse <code>t</code> for speed, and finish with <code>f.sway = spec.sway;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: far layer is small and slow, near layer is large and fast */
+const LAYERS = [
+  { rMin: 1.1, rMax: 1.8, vyMin: 22, vyMax: 36, alpha: 0.36, sway: 10 },
+  { rMin: 1.9, rMax: 2.9, vyMin: 44, vyMax: 68, alpha: 0.64, sway: 18 },
+  { rMin: 3.0, rMax: 4.4, vyMin: 78, vyMax: 112, alpha: 0.92, sway: 28 }
+];
+
+function applyDepth(f, i) {
+  const layer = i &lt; COUNT * 0.5 ? 0 : i &lt; COUNT * 0.82 ? 1 : 2;
+  const spec = LAYERS[layer];
+  const t = rand();
+  f.r = spec.rMin + t * (spec.rMax - spec.rMin);
+  f.vy = spec.vyMin + t * (spec.vyMax - spec.vyMin);
+  f.alpha = spec.alpha;
+  f.sway = spec.sway;
+}
+
+flakes.forEach(applyDepth);
+drawFlakes();</code></pre><p>Sharing one random <code>t</code> pairs size with fall speed, while half the flakes sit in back to match deeper sky volume.</p></details>
+<p><strong>Now break it on purpose:</strong> swap far and near <code>alpha</code> to <code>0.92</code> and <code>0.36</code>. Large flakes turn ghostly while distant specks glare brightly; restore them afterward.</p>
+
+<h3>Step 3: calculate falling paths and wind sway with sine</h3>
+<p>After this step, you get a snapshot simulated forward 210 frames as the flakes shift downward and sideways in the wind. Like a sheet of paper dropped from a balcony, <code>Math.sin</code> turns a growing angle into a number oscillating smoothly between -1 and 1. Multiplying that number by each flake's sway width makes the snowflake drift gently back and forth.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-3.webp" width="1000" height="590" loading="lazy" alt="After three and a half seconds of wind-driven falling without recycling, the upper sky band is visibly thinning out"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Pick a wind speed for <code>WIND</code> to set which way and how much the snow tilts. Inside <code>Math.sin</code>, add each flake's phase offset so flakes sway out of sync, then multiply by each flake's sway width field.</p>
+<pre><code>/* Step 3: fall downward and sway with the wind */
+const WIND = ___;
+const SWAY_RATE = 1.4;
+let elapsed = 0;
+
+function moveFlake(f, dt, time) {
+  const vx = WIND + Math.sin(time * SWAY_RATE + f.___) * f.___;
+  /* Update f.x and f.y using vx, f.vy, and dt */
+}
+
+function advance(frames, afterMove, dt = 1 / 60) {
+  /* Loop frames times: add dt to elapsed, move each flake, run optional afterMove, then drawFlakes */
+}
+/* Call advance(210) to preview 3.5 seconds of motion */</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 7.1:</strong> <code>dt</code> is the time step in seconds between two frames, converting speeds in px/s into distance moved on each frame.</p></div>
+<p><strong>You got it when:</strong> after 210 simulated frames, the flakes have shifted down and sideways, leaving the upper sky noticeably emptier than in Step 2.</p>
+<details><summary>Hint 1: a question back</summary><p>Without each flake's offset inside <code>Math.sin</code>, why do flakes swing in lockstep? Which flake field controls how wide each layer sways?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep wind smaller than fall speed so snow tilts gently. Add each flake's phase from Step 1 inside sine, then multiply by the sway field from Step 2.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>const WIND = 14;</code>, add <code>f.phase</code> inside <code>Math.sin</code>, and multiply by <code>f.sway</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: fall downward and sway with the wind */
+const WIND = 14;
+const SWAY_RATE = 1.4;
+let elapsed = 0;
+
+function moveFlake(f, dt, time) {
+  const vx = WIND + Math.sin(time * SWAY_RATE + f.phase) * f.sway;
+  f.x += vx * dt;
+  f.y += f.vy * dt;
+}
+
+function advance(frames, afterMove, dt = 1 / 60) {
+  for (let k = 0; k &lt; frames; k++) {
+    elapsed += dt;
+    for (const f of flakes) {
+      moveFlake(f, dt, elapsed);
+      if (afterMove) afterMove(f);
+    }
+  }
+  drawFlakes();
+}
+
+advance(210);</code></pre><p>Keeping <code>advance</code> separate renders a preview frame now, while shifting gusts follow in Lesson 7.3. For example, a near flake from (200, 100) falling at 96 px/s with wind 14 and sway 28 reaches (200.24, 101.60), (200.50, 103.20), and (200.77, 104.80) over three 60 Hz frames.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>Math.sin</code> so horizontal speed becomes <code>WIND + (time * SWAY_RATE + f.phase) * f.sway</code>. Horizontal speed grows nonstop, sweeping about a quarter of the left sky bare after 210 frames and pushing large foreground flakes to the right edge. Restore it afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: forgetting to multiply velocity by <code>dt</code>.</strong> Adding fixed pixels per frame makes snow fall twice as fast on 120 Hz screens as on 60 Hz laptops, so always multiply speed by <code>dt</code>.</p></div>
+
+<h3>Step 4: recycle flakes that leave the screen</h3>
+<p>After this step, any flake crossing an edge wraps to the opposite side, like stage actors looping behind the curtain instead of hiring replacements every second. As soon as a flake slips completely past the bottom, it moves just above the top edge and glides smoothly back in.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-4.webp" width="1000" height="590" loading="lazy" alt="Snow now fills the sky evenly from top border to bottom because flakes leaving the edges recycle smoothly"></p>
+<p><strong>Try it first</strong> for about 7 minutes. When a flake passes the bottom, reset <code>f.y</code> so the whole circle hides just above the top edge. Whenever wind pushes a flake off either side, wrap <code>f.x</code> completely outside the opposite border.</p>
+<pre><code>/* Step 4: recycle snowflakes that leave the screen */
+function recycleFlake(f) {
+  if (f.y &gt; H + f.r) {
+    f.y = ___;
+    /* Pick a fresh random f.x across W */
+  }
+  if (f.x &gt; W + f.r) f.x = ___;
+  else if (f.x &lt; -f.r) f.x = ___;
+}
+
+function resetWorld(frames) {
+  /* Reset rand(202512) and elapsed, rebuild flakes with applyDepth, then call advance(frames, recycleFlake) */
+}
+/* Call resetWorld(180) to preview the recycled sky */</code></pre>
+<p><strong>You got it when:</strong> the balding upper strip from Step 3 disappears and snow fills the sky evenly from top border to hills.</p>
+<details><summary>Hint 1: a question back</summary><p>If a circle's center sits at zero, is half the flake already showing? How far outside the border must the center start to hide cleanly?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Place the circle center far enough past each border to hide the whole dot before it glides in, noting top and left sit at 0 while right sits at <code>W</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>f.y = -f.r;</code> past the bottom, <code>f.x = -f.r;</code> past the right edge, and <code>f.x = W + f.r;</code> past the left edge.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: recycle snowflakes that leave the screen */
+function recycleFlake(f) {
+  if (f.y &gt; H + f.r) {
+    f.y = -f.r;
+    f.x = rand() * W;
+  }
+  if (f.x &gt; W + f.r) {
+    f.x = -f.r;
+  } else if (f.x &lt; -f.r) {
+    f.x = W + f.r;
+  }
+}
+
+function resetWorld(frames) {
+  rand = makeRng(202512);
+  elapsed = 0;
+  flakes = Array.from({ length: COUNT }, createFlake);
+  flakes.forEach(applyDepth);
+  advance(frames, recycleFlake);
+}
+
+resetWorld(180);</code></pre><p>Picking a fresh <code>x</code> prevents repeating vertical tracks, and the particle array never grows by a single slot.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>f.y = -f.r</code> to <code>f.y = H - f.r</code>. After 180 frames, the top sky band goes bare while dozens of recycled flakes pile up along the bottom edge. Restore it afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: calling <code>push</code> for new flakes without removing old ones.</strong> Within minutes the array balloons into tens of thousands of objects and stutters frames, so always recycle in place.</p></div>
+
+<h3>Step 5: wire the loop, measure with <code>performance.now()</code>, and know when to stop</h3>
+<p>After this step, both buttons work, the status bar reports real draw time, and the loop pauses on hidden tabs or reduced motion. Think of a polite guest who stays quiet when asked and switches off the light when leaving. When you leave the tab for a while, capping the time step keeps the snow gliding smoothly on return.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-2-tuyet/buoc-5.webp" width="1000" height="590" loading="lazy" alt="Finished Winter Pine Hill scene paused on the preview frame with play controls and live millisecond timing readout"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Fill in the reduced-motion media query in <code>window.matchMedia</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>). Inside <code>tick</code>, subtract the pre-draw timestamp to time each frame, then pass the scheduled frame ID into <code>cancelAnimationFrame</code> inside <code>stop</code>.</p>
+<pre><code>/* Step 5: smooth loop, timing, reduced motion, tab pause, and cleanup */
+const reduceMotion = window.matchMedia('(___)').matches;
+let rafId = 0;
+let running = false;
+let lastTime = 0;
+let avgMs = 0;
+
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  const t0 = performance.now();
+  advance(1, recycleFlake, dt);
+  const ms = performance.now() - ___;
+  avgMs = avgMs ? avgMs * 0.9 + ms * 0.1 : ms;
+  setStatus('Đang chạy', avgMs);
+  if (running) rafId = requestAnimationFrame(tick);
+}
+
+function start() {
+  /* If reduceMotion, advance 12 frames and return; else set running, call setPlayButton(true), start rAF */
+}
+
+function stop() {
+  running = false;
+  cancelAnimationFrame(___);
+  /* Call setPlayButton(false) and setStatus('Đang dừng', avgMs) */
+}
+
+function onVisibility() {
+  /* If document.hidden, cancel rafId; else if running, reset lastTime and resume rAF */
+}
+
+/* Wire buttons via wireControls, write cleanup, and preview frame 241 */
+document.addEventListener('visibilitychange', onVisibility);
+window.addEventListener('pagehide', cleanup);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>, Lesson 6.5, Lesson 7.1, and Lesson 7.7:</strong> <code>requestAnimationFrame</code> schedules each draw with the display refresh. Capping <code>dt</code> at <code>0.05</code> stops time from jumping after leaving the tab. Smoothing with <code>avgMs * 0.9 + ms * 0.1</code> keeps the readout steady. The <code>visibilitychange</code> event flags a hidden tab, and <code>pagehide</code> cleans up listeners on leave.</p></div>
+<p><strong>You got it when:</strong> the status shows a live <code>performance.now()</code> millisecond figure on load and clicking Chạy tuyết (Play snow) starts smooth motion. Draw time depends on your machine, though anything far below the 16.7 ms budget from Lesson 5.1 stays smooth.</p>
+<details><summary>Hint 1: a question back</summary><p>Which CSS media query checks reduced motion? Which saved timestamp do you subtract after drawing, and which variable holds the frame ID to cancel?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the media query for reduced motion. Inside <code>tick</code>, subtract the timestamp captured right before <code>advance</code>, and inside <code>stop</code> pass the variable returned by <code>requestAnimationFrame</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The three blanks are <code>prefers-reduced-motion: reduce</code>, <code>t0</code>, and <code>rafId</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>/* Step 5: smooth loop, timing, reduced motion, tab pause, and cleanup */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rafId = 0;
+let running = false;
+let lastTime = 0;
+let avgMs = 0;
+
+function tick(now) {
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  const t0 = performance.now();
+  advance(1, recycleFlake, dt);
+  const ms = performance.now() - t0;
+  avgMs = avgMs ? avgMs * 0.9 + ms * 0.1 : ms;
+  setStatus('Đang chạy', avgMs);
+  if (running) rafId = requestAnimationFrame(tick);
+}
+
+function start() {
+  if (reduceMotion) {
+    advance(12, recycleFlake);
+    statusEl.textContent = 'Đang bật giảm chuyển động · bấm Chạy lại để xem khung mới';
+    return;
+  }
+  if (running) return;
+  running = true;
+  lastTime = performance.now();
+  setPlayButton(true);
+  rafId = requestAnimationFrame(tick);
+}
+
+function stop() {
+  running = false;
+  cancelAnimationFrame(rafId);
+  setPlayButton(false);
+  setStatus('Đang dừng', avgMs);
+}
+
+function onVisibility() {
+  if (document.hidden) {
+    if (running) cancelAnimationFrame(rafId);
+  } else if (running) {
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+}
+
+const unwireControls = wireControls({
+  isRunning: () =&gt; running,
+  start,
+  stop,
+  replay: () =&gt; {
+    stop();
+    resetWorld(240);
+    if (reduceMotion) statusEl.textContent = 'Khung mẫu · đang bật giảm chuyển động';
+    else start();
+  },
+  redraw: drawFlakes
+});
+
+function cleanup(event) {
+  cancelAnimationFrame(rafId);
+  if (event.persisted) return; /* Back may bring this page back */
+  unwireControls();
+  document.removeEventListener('visibilitychange', onVisibility);
+  window.removeEventListener('pagehide', cleanup);
+}
+
+document.addEventListener('visibilitychange', onVisibility);
+window.addEventListener('pagehide', cleanup);
+
+resetWorld(240);
+const t0 = performance.now();
+advance(1, recycleFlake, 1 / 60);
+avgMs = performance.now() - t0;
+setStatus('Khung mẫu', avgMs);</code></pre><p>Pausing on seeded frame 241 guarantees reproducible screenshots and avoids surprise motion for sensitive viewers.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>0.05</code> to <code>10</code>, skip the hidden-tab pause, switch away for five seconds, and return. More than half the flakes bunch along the top edge after crossing the bottom together, leaving the upper half of the sky nearly bare. Restore everything afterward.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-7-2-tuyet.html?lang=en" target="_blank" rel="noopener">Open interactive lab 7.2: pull sliders, hunt bugs, and grade your file</a></span>
+    <span class="lc-sub">Drag count, near size, wind, and toggle recycling to see immediate visual changes.</span>
+  </span>
+</div>
+<p>Answers to your three opening guesses: the sky holds 120 flakes, near flakes have about two and a half times the opacity of far ones (0.92 versus 0.36), and a light breeze of 14 tilts snow gently right with sine sway.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Value</th><th>Why this number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Total flakes <code>COUNT</code></td><td>120 flakes</td><td>To my eye, this fills the sky cleanly without hiding the pine hills.</td></tr>
+    <tr><td>Far layer (50%)</td><td><code>r</code> 1.1 to 1.8 px · <code>vy</code> 22 to 36 · <code>alpha</code> 0.36</td><td>Holds half the count to build a faint, slow background plane.</td></tr>
+    <tr><td>Mid layer (32%)</td><td><code>r</code> 1.9 to 2.9 px · <code>vy</code> 44 to 68 · <code>alpha</code> 0.64</td><td>Bridges background dust and big foreground flakes seamlessly.</td></tr>
+    <tr><td>Near layer (18%)</td><td><code>r</code> 3.0 to 4.4 px · <code>vy</code> 78 to 112 · <code>alpha</code> 0.92</td><td>Fewer flakes, but large, crisp, and over three times faster than the far band.</td></tr>
+    <tr><td>Wind and <code>dt</code> cap</td><td><code>WIND</code> 14 · <code>SWAY_RATE</code> 1.4 · cap 0.05 s</td><td>Gives gentle organic sway and blocks jump glitches after tab switches.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Layer breakdown of 120 flakes: far layer has 60 flakes (average radius 1.46 px, speed 29.2 px/s), mid layer has 39 flakes (2.39 px, 55.6 px/s), near layer has 21 flakes (3.74 px, 96.0 px/s).
+Average fall speed of the near layer is 3.28 times the far layer.
+One near flake starting at (200, 100) with 14 px/s wind and 28 px/s sway: Frame 1: x = 200.24 px, y = 101.60 px; Frame 2: x = 200.50 px, y = 103.20 px; Frame 3: x = 200.77 px, y = 104.80 px.
+After 210 frames (3.5 seconds) without recycling: 51 of 120 flakes have fallen off the canvas.
+After 600 frames (10 seconds) with recycling: the array stays at 120 flakes, with 149 bottom-edge wraps and 23 side-edge wraps.
+Heading contrast on light page: 14.86:1; heading on dark page: 16.24:1; secondary text on light page: 5.89:1; secondary text on dark page: 7.79:1.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-7-2-tuyet/xau.html" target="_blank" rel="noopener">the ugly draft</a> and spend five minutes hunting seven real flaws, or click them in section 2 of the lab.</p>
+<details><summary>Answers: the 7 bugs in the ugly version</summary>
+<ol>
+  <li><strong>Bug 1:</strong> flakes never recycle, so the upper sky empties in seconds.</li>
+  <li><strong>Bug 2:</strong> every flake shares one size and opacity, looking flat like polka dots.</li>
+  <li><strong>Bug 3:</strong> skipping <code>clearRect</code> smears chalky trails behind each dot.</li>
+  <li><strong>Bug 4:</strong> zero wind and sine sway make snow drop straight like rain.</li>
+  <li><strong>Bug 5:</strong> muted grey-blue heading fails AA contrast on navy (2.84:1 and 2.23:1) and sits offset 6 px from the edge.</li>
+  <li><strong>Bug 6:</strong> the 26 px button lacks a pause toggle and ignores reduced motion.</li>
+  <li><strong>Bug 7:</strong> stretching a 360x170 canvas without <code>devicePixelRatio</code> blurs dots, crowds 340 flakes, and adds a heavy shadow.</li>
+</ol>
+</details>
+
+<h3>Grade your work in the lab</h3>
+<p>Open section 3 of <a href="/tai-lieu/ttg/ttg-7-2-tuyet.html?lang=en" target="_blank" rel="noopener">interactive lab 7.2</a>, paste your <code>snow.html</code>, and click Grade my code to measure all seven checks and inspect the overlay. Fix any misses before opening <a href="/tai-lieu/ttg/ttg-7-2-tuyet/loi-giai.html" target="_blank" rel="noopener">the reference solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, hand-coded without AI)</strong></p>
+<p>From your passing file, change at least three choices while still scoring 7 of 7. Keep <code>&lt;canvas id="tuyet"&gt;</code>, <code>#nut-chay</code>, phased sway, recycling, and the polite loop guards. For thresholds, the grader accepts <code>COUNT</code> from 40 to 300, radius and speed ratios of at least 1.8x, and opacity spread of at least 0.25. Sky colors, snow tint, hills, and wind direction are open, such as 80 warm cream flakes drifting left at <code>-16</code>.</p>
+<p><strong>Done when:</strong> your scene looks crisp at 390 px and 1280 px, scores 7 of 7 in the grader, and stays under 8 ms per frame with <code>performance.now()</code> on your machine.</p>
+</div>
+<p>Finish with a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you change from the model?</li>
+  <li>Why did you choose that direction?</li>
+  <li>What did you leave out to keep the scene calm?</li>
+</ol>
+<p>Example: <em>(1) I lowered the count to 85 flakes, reversed wind to minus 18, and darkened the sky to indigo. (2) I wanted a quiet midnight window mood instead of a heavy storm. (3) I cut twinkling stars because they pulled focus away from the snow rhythm.</em></p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why build this snowfall on pure Canvas instead of CSS animation or a particle library?"</p>
+<p><strong>A 30-second spoken answer:</strong> "Instead of managing 120 DOM nodes, I chose Canvas to store 120 plain objects in one array on a single drawing surface. I split three depth layers, add sine sway with per-flake phase, and recycle flakes so memory stays flat. Because Canvas lacks screen-reader semantics, I add <code>role="img"</code> and an <code>aria-label</code>, open paused on a seeded frame, honor <code>prefers-reduced-motion</code>, pause on <code>visibilitychange</code>, and clean up on <code>pagehide</code>. On my laptop, <code>performance.now()</code> measures under one millisecond per frame."</p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">particle</span><span class="v">A light object holding just a few numbers to draw on Canvas.</span></div>
+  <div class="kv"><span class="k">depth layer</span><span class="v">Splitting particles into faint slow far tiers and crisp fast near tiers.</span></div>
+  <div class="kv"><span class="k">phase</span><span class="v">Each flake's starting offset inside a sine wave so motion stays natural.</span></div>
+  <div class="kv"><span class="k">object recycling</span><span class="v">Wrapping off-screen particles back around instead of allocating new ones.</span></div>
+  <div class="kv"><span class="k">delta time (dt)</span><span class="v">Seconds elapsed between two frames so speed matches across refresh rates.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Each snowflake on Canvas is just a few numbers repainted right after <code>clearRect</code>.</li>
+  <li>Depth comes from pairing three cues: far flakes stay small, faint, and slow; near flakes stay large, crisp, and fast.</li>
+  <li>Flakes sway in the wind using <code>Math.sin</code> with per-flake <code>phase</code>, scaled by <code>dt</code>, and wrap back at <code>-f.r</code>.</li>
+  <li>The loop stops for reduced motion, caps <code>dt</code>, pauses on hidden tabs, and cleans up listeners when leaving the page.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): Canvas API</span><span class="lc-sub">Official reference for the 2D drawing context, arc, and clearRect.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener">
+  <span class="lc-ico">⏱</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): performance.now()</span><span class="lc-sub">How to measure real execution cost at sub-millisecond resolution.</span></span>
+</a>

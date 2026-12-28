@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.7 — Chọn ảnh dựng sẵn hay 3D thật</title>
+<meta name="tieu-de-en" content="9.7 — Pre-rendered images or real 3D?">
+<meta name="tieu-de-vi" content="9.7 — Chọn ảnh dựng sẵn hay 3D thật">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .sim-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .sim-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .sim-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #efece3;
+    border: 1px solid var(--ke);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .sim-stage {
+      background: #182026;
+    }
+  }
+
+  .sim-stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .sim-bar {
+    position: absolute;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+  }
+
+  .sim-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    color: var(--chu);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .sim-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--nhan);
+    color: var(--mat);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sim-curtain {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--chu);
+    color: var(--mat);
+    font-size: 13px;
+    text-align: center;
+    max-width: 85%;
+    z-index: 3;
+  }
+
+  .bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--ma);
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--nhan);
+    transition: width 160ms ease;
+  }
+
+  .bar-fill.heavy {
+    background: var(--canh);
+  }
+
+  .diff-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 var(--s3);
+  }
+
+  .diff-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--vang-nen);
+    color: var(--vang);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .diff-chip.ok {
+    background: var(--nhan-nen);
+    color: var(--nhan);
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    margin: var(--s4) 0 var(--s2);
+  }
+
+  .code-head h3 {
+    margin: 0;
+  }
+
+  /* Section 2: Ugly version finder (self-contained, zero gradients/left borders) */
+  [data-xau] {
+    background: #f6f4ee;
+    color: #1c221e;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s4);
+    margin-bottom: var(--s4);
+  }
+
+  [data-xau] .x-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: var(--s5);
+  }
+
+  @media (max-width: 820px) {
+    [data-xau] .x-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  [data-xau] .x-title {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #1c221e;
+  }
+
+  [data-xau] .x-desc {
+    margin: 0 0 12px;
+    color: #505953;
+    font-size: 15px;
+  }
+
+  [data-xau] .x-price {
+    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #1c221e;
+  }
+
+  [data-xau] .x-buy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: #185e4c;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  [data-xau] .x-stage {
+    position: relative;
+    height: 230px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #efece3;
+    border: 1px solid #ddd9ce;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-xau] .x-corner {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #c9c5b8;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1c221e;
+    z-index: 3;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-curtain {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(24, 32, 38, 0.88);
+    color: #ffffff;
+    text-align: center;
+    font-size: 13px;
+    width: min(84%, 300px);
+    z-index: 3;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    z-index: 3;
+  }
+
+  [data-xau] .x-clutter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-clutter span {
+    padding: 4px 6px;
+    border: 1px solid #b8b8b0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #2b332e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  [data-xau] .x-tiny {
+    min-height: 24px;
+    padding: 3px 9px;
+    border: 0;
+    border-radius: 6px;
+    background: #185e4c;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-devbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #ddd9ce;
+    font-size: 13px;
+  }
+
+  [data-xau] .x-faint {
+    margin: 0;
+    color: #b2b8b3;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-spin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #8f3a22;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  [data-xau] .x-spin-ring {
+    width: 10px;
+    height: 10px;
+    border: 2px solid #8f3a22;
+    border-top-color: transparent;
+    border-radius: 50%;
+  }
+
+  [data-xau] [data-loi].da-tim {
+    outline: 3px solid #0f6e56;
+    outline-offset: 2px;
+  }
+
+  [data-xau] [data-loi].goi-y {
+    outline: 3px dashed #a33b1f;
+    outline-offset: 3px;
+  }
+
+  .loi-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .loi-list li {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  /* Section 3: Grader & overlay */
+  textarea.code-in {
+    width: 100%;
+    min-height: 220px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--ma);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+    margin-bottom: var(--s3);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-bottom: var(--s4);
+  }
+
+  .grade-list {
+    display: grid;
+    gap: var(--s2);
+    padding: 0;
+    margin: var(--s3) 0 0;
+    list-style: none;
+  }
+
+  .grade-item {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .grade-item.fail {
+    background: var(--canh-nen);
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--ma);
+  }
+
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  .hidden-probe {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 960px;
+    height: 640px;
+    border: 0;
+    visibility: hidden;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-9-7-anh-hay-3d-that">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Pre-rendered images or real 3D?</span>
+    <span data-vi>Chọn ảnh dựng sẵn hay 3D thật</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Compare download weight, battery work, and frame budget on weak devices, hunt seven mistakes in the bad showcase, and test your own code with live checks and overlay.</span>
+    <span data-vi>So cỡ tải, mức hao pin và ngân sách khung hình trên máy yếu, săn bảy lỗi trong bản xấu, rồi tự chấm và chồng hình với bản mẫu.</span>
+  </p>
+
+  <!-- SECTION 1: KÉO THỬ -->
+  <section class="san" aria-labelledby="h-sim">
+    <h2 id="h-sim">
+      <span data-en>1. Drag and compare: image vs layered vs on-demand 3D</span>
+      <span data-vi>1. Kéo thử: ảnh dựng sẵn, ảnh nhiều lớp hay 3D thật</span>
+    </h2>
+
+    <div class="mode-row" role="group" aria-label="Approach">
+      <button type="button" class="mode-btn" data-mode="img1" aria-pressed="false">
+        <span data-en>Pre-rendered (1 image)</span>
+        <span data-vi>Ảnh dựng sẵn (1 ảnh)</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="img3" aria-pressed="false">
+        <span data-en>Layered parallax (3 images)</span>
+        <span data-vi>Ảnh nhiều lớp (3 ảnh)</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="lazy" aria-pressed="true">
+        <span data-en>Image first, 3D on click (model)</span>
+        <span data-vi>Ảnh trước, 3D khi bấm (mẫu)</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="auto" aria-pressed="false">
+        <span data-en>Auto-load 3D on open</span>
+        <span data-vi>Tải 3D ngay khi mở</span>
+      </button>
+    </div>
+
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Network speed</span><span data-vi>Tốc độ mạng</span>: <strong class="so" id="v-net">4 Mbps</strong></span>
+        <input id="in-net" type="range" min="1" max="50" step="0.5" value="4">
+      </label>
+      <label>
+        <span><span data-en>Device power</span><span data-vi>Sức mạnh thiết bị</span>: <strong class="so" id="v-dev">2 / 4</strong></span>
+        <input id="in-dev" type="range" min="1" max="4" step="1" value="2">
+      </label>
+      <label>
+        <span><span data-en>Visitors who rotate 3D</span><span data-vi>Khách thật sự xoay 3D</span>: <strong class="so" id="v-rot">15 %</strong></span>
+        <input id="in-rot" type="range" min="0" max="100" step="5" value="15">
+      </label>
+      <label>
+        <span><span data-en>Time on page</span><span data-vi>Thời gian xem trang</span>: <strong class="so" id="v-sec">30 s</strong></span>
+        <input id="in-sec" type="range" min="5" max="120" step="5" value="30">
+      </label>
+      <label>
+        <span><span data-en>Outer corner radius</span><span data-vi>Bo góc ngoài khung</span>: <strong class="so" id="v-rad">20 px</strong></span>
+        <input id="in-rad" type="range" min="8" max="28" step="2" value="20">
+      </label>
+      <label>
+        <span><span data-en>Control bar inset</span><span data-vi>Khoảng lùi thanh nút</span>: <strong class="so" id="v-ins">12 px</strong></span>
+        <input id="in-ins" type="range" min="6" max="20" step="2" value="12">
+      </label>
+      <button id="btn-reset" type="button">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div id="diff-strip" class="diff-list" aria-live="polite"></div>
+
+    <div class="sim-grid">
+      <div>
+        <div class="sim-stage" id="sim-stage">
+          <img src="nha/canh-sang.webp" width="1200" height="900" alt="Nhà Gió Đồi">
+          <div class="sim-curtain" id="sim-curtain" hidden></div>
+          <div class="sim-bar" id="sim-bar">
+            <span class="sim-tag" id="sim-tag"></span>
+            <span class="sim-cta" id="sim-cta"></span>
+          </div>
+        </div>
+        <p class="phu" style="margin-top:8px" id="sim-caption"></p>
+      </div>
+
+      <div>
+        <div class="ket" id="sim-verdict"></div>
+        <div class="cuon">
+          <table>
+            <thead>
+              <tr>
+                <th><span data-en>Metric</span><span data-vi>Chỉ số đo</span></th>
+                <th><span data-en>Current setup</span><span data-vi>Cấu hình đang kéo</span></th>
+              </tr>
+            </thead>
+            <tbody id="sim-rows"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px">
+          <small class="phu" id="sim-bar-label"></small>
+          <div class="bar-track"><div class="bar-fill" id="sim-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-head">
+      <h3>
+        <span data-en>Live CSS and loader snippet</span>
+        <span data-vi>Đoạn mã ứng với thông số đang kéo</span>
+      </h3>
+      <button id="btn-copy" type="button">
+        <span data-en>Copy code</span>
+        <span data-vi>Chép mã</span>
+      </button>
+    </div>
+    <pre><code id="sim-code"></code></pre>
+  </section>
+
+  <!-- SECTION 2: TÌM LỖI -->
+  <section class="san" aria-labelledby="h-loi">
+    <h2 id="h-loi">
+      <span data-en>2. Find the 7 mistakes in the bad version</span>
+      <span data-vi>2. Tìm 7 lỗi trong phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on anything that looks cropped, blocking, tiny, mismatched, faint, cluttered, or wasteful.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy bị cắt hình, chặn màn hình, quá nhỏ, lệch góc, mờ chữ, rối nút hoặc chạy hao pin.</span>
+    </p>
+    <div class="btn-row">
+      <span class="ket" style="margin:0"><strong class="so" id="loi-count">0 / 7</strong></span>
+      <button id="btn-hint" type="button">
+        <span data-en>Hint (highlight region)</span>
+        <span data-vi>Gợi ý (khoanh vùng)</span>
+      </button>
+      <button id="btn-loi-reset" type="button">
+        <span data-en>Start over</span>
+        <span data-vi>Tìm lại</span>
+      </button>
+      <a class="ket" style="margin:0;text-decoration:none;color:var(--nhan)" href="ttg-9-7-anh-hay-3d-that/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open full xau.html</span>
+        <span data-vi>Mở trọn tệp xau.html</span>
+      </a>
+    </div>
+
+    <div data-xau id="xau-stage">
+      <div class="x-grid">
+        <div>
+          <p class="x-desc" style="margin-bottom:4px">Xưởng Gió Đồi · Tỉ lệ 1:48</p>
+          <p class="x-title">Nhà Gió Đồi</p>
+          <p class="x-desc">Bộ mô hình gỗ thông cắt laser gồm 118 mảnh khớp mộng, lắp tay gọn trong hai buổi chiều mà không cần keo.</p>
+          <p class="x-price">480.000 đ</p>
+          <span class="x-buy">Đặt bộ lắp ghép</span>
+        </div>
+        <div>
+          <div class="x-stage" data-loi="1" tabindex="0" role="button">
+            <img src="nha/canh-sang.webp" alt="Bản xấu bị cắt mái và chân đế">
+            <span class="x-corner" data-loi="4" tabindex="0" role="button">Bản xem 3D</span>
+            <div class="x-curtain" data-loi="2" tabindex="0" role="button">
+              <strong>Đang tải động cơ 3D (1,0 MB)…</strong><br>
+              <span>Vui lòng chờ trước khi xem sản phẩm</span>
+            </div>
+            <div class="x-bar">
+              <div class="x-clutter" data-loi="6" tabindex="0" role="button">
+                <span>XOAY TRÁI</span>
+                <span>XOAY PHẢI</span>
+                <span>PHÓNG TO</span>
+                <span>WEBGL 60FPS</span>
+              </div>
+              <button class="x-tiny" type="button" data-loi="3">Xem 3D</button>
+            </div>
+          </div>
+          <div class="x-devbar">
+            <p class="x-faint" data-loi="5" tabindex="0" role="button">Tự động chạy 3D trên mọi thiết bị, không cần kiểm tra phần cứng.</p>
+            <span class="x-spin" data-loi="7" tabindex="0" role="button"><span class="x-spin-ring"></span>Đang vẽ 60 khung/giây</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="loi-feedback" class="ket luu-y" hidden></div>
+    <ul id="loi-found" class="loi-list"></ul>
+  </section>
+
+  <!-- SECTION 3: TỰ CHẤM VÀ CHỒNG HÌNH -->
+  <section class="san" aria-labelledby="h-cham">
+    <h2 id="h-cham">
+      <span data-en>3. Self-check your code and overlay with the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. It runs inside an isolated sandbox iframe with a timeout guard, measures real layout geometry and 3D loading behavior, and overlays your result on the model.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn vào ô dưới. Mã chạy trong khung cô lập có giờ hết hạn, đo thật kích thước, tương phản và hành vi tải 3D, rồi chồng lên bản mẫu để soi lệch.</span>
+    </p>
+
+    <textarea id="code-in" class="code-in" aria-label="HTML code" spellcheck="false"></textarea>
+
+    <div class="btn-row">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-paste-good" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+      <a class="ket" style="margin:0;text-decoration:none;color:var(--nhan)" href="ttg-9-7-anh-hay-3d-that/loi-giai.html" target="_blank" rel="noopener">
+        <span data-en>Open loi-giai.html</span>
+        <span data-vi>Mở loi-giai.html</span>
+      </a>
+    </div>
+
+    <div id="grade-summary" class="ket" hidden></div>
+    <ul id="grade-list" class="grade-list"></ul>
+
+    <h3>
+      <span data-en>Visual overlay: your page over the model</span>
+      <span data-vi>Chồng hình: bản của bạn đặt lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="min-width:240px">
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <strong class="so" id="v-op">50 %</strong></span>
+        <input id="in-op" type="range" min="0" max="100" step="5" value="50">
+      </label>
+      <button type="button" data-op="0">0 %</button>
+      <button type="button" data-op="50">50 %</button>
+      <button type="button" data-op="100">100 %</button>
+    </div>
+    <div class="overlay-wrap">
+      <iframe id="ov-model" title="Model" src="ttg-9-7-anh-hay-3d-that/mau.html"></iframe>
+      <iframe id="ov-user" title="Your code" sandbox="allow-scripts" style="opacity:0.5"></iframe>
+    </div>
+  </section>
+</main>
+
+<iframe id="grade-probe" class="hidden-probe" title="Grader sandbox" sandbox="allow-scripts"></iframe>
+
+<script>
+(() => {
+  const SLUG = 'ttg-9-7-anh-hay-3d-that';
+  const BYTES = {
+    dayImg: 27074,
+    dayImgGz: 26608,
+    layersRaw: 47638,
+    layersGz: 44127,
+    threeRaw: 1003320,
+    threeGz: 240684
+  };
+  const MODEL = { mode: 'lazy', net: 4, dev: 2, rot: 15, sec: 30, rad: 20, ins: 12 };
+  const state = { ...MODEL };
+
+  const fmt = (n, d = 1) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  }).format(n);
+  const fmtInt = (n) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    maximumFractionDigits: 0
+  }).format(Math.round(n));
+
+  const devLabels = () => UX.lang === 'vi'
+    ? ['', '1 (Yếu / không GPU)', '2 (Tầm trung)', '3 (Laptop văn phòng)', '4 (Máy mạnh có GPU)']
+    : ['', '1 (Weak / software GPU)', '2 (Mid-range phone)', '3 (Office laptop)', '4 (Fast GPU desktop)'];
+
+  const modeNames = () => ({
+    img1: UX.t('Pre-rendered (1 image)', 'Ảnh dựng sẵn (1 ảnh)'),
+    img3: UX.t('Layered parallax (3 images)', 'Ảnh nhiều lớp (3 ảnh)'),
+    lazy: UX.t('Image first, 3D on click', 'Ảnh trước, 3D khi bấm'),
+    auto: UX.t('Auto-load 3D on open', 'Tải 3D ngay khi mở')
+  });
+
+  function renderSim() {
+    UX.$$('.mode-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
+    UX.$('#v-net').textContent = `${fmt(state.net, state.net % 1 ? 1 : 0)} Mbps`;
+    UX.$('#v-dev').textContent = devLabels()[state.dev];
+    UX.$('#v-rot').textContent = `${fmtInt(state.rot)} %`;
+    UX.$('#v-sec').textContent = `${fmtInt(state.sec)} s`;
+    UX.$('#v-rad').textContent = `${fmtInt(state.rad)} px`;
+    UX.$('#v-ins').textContent = `${fmtInt(state.ins)} px`;
+
+    const innerRad = Math.max(4, state.rad - state.ins);
+    const stageEl = UX.$('#sim-stage');
+    const barEl = UX.$('#sim-bar');
+    const tagEl = UX.$('#sim-tag');
+    const ctaEl = UX.$('#sim-cta');
+    const curtainEl = UX.$('#sim-curtain');
+
+    stageEl.style.borderRadius = `${state.rad}px`;
+    barEl.style.left = `${state.ins}px`;
+    barEl.style.right = `${state.ins}px`;
+    barEl.style.bottom = `${state.ins}px`;
+    tagEl.style.borderRadius = `${innerRad}px`;
+    ctaEl.style.borderRadius = `${innerRad}px`;
+
+    const initGz = state.mode === 'img1' ? BYTES.dayImgGz
+      : state.mode === 'img3' ? BYTES.layersGz
+      : state.mode === 'lazy' ? BYTES.dayImgGz
+      : BYTES.threeGz;
+    const initRaw = state.mode === 'img1' ? BYTES.dayImg
+      : state.mode === 'img3' ? BYTES.layersRaw
+      : state.mode === 'lazy' ? BYTES.dayImg
+      : BYTES.threeRaw;
+
+    const dlMs = (initGz * 8) / (state.net * 1000);
+    const jsParseMs = state.mode === 'auto' ? (460 / state.dev) : 0;
+    const firstHouseMs = Math.round(dlMs + jsParseMs);
+
+    const wastedMB = state.mode === 'auto'
+      ? ((100 - state.rot) / 100) * 1000 * (BYTES.threeGz / (1024 * 1024))
+      : 0;
+
+    const framesDrawn = state.mode === 'img1' ? 0
+      : state.mode === 'img3' ? 24
+      : state.mode === 'lazy' ? Math.round((state.rot / 100) * 45)
+      : state.sec * 60;
+
+    const frameMs = state.mode === 'img1' ? 1.2
+      : state.mode === 'img3' ? (state.dev === 1 ? 8.5 : 3.2)
+      : state.mode === 'lazy' ? (state.dev === 1 ? 1.2 : 7.4)
+      : (state.dev === 1 ? 34.0 : state.dev === 2 ? 18.6 : state.dev === 3 ? 11.2 : 6.4);
+
+    const guardBlocked = state.mode === 'lazy' && state.dev === 1;
+    curtainEl.hidden = state.mode !== 'auto';
+    curtainEl.textContent = UX.t(
+      `Loading Three.js + GLB (${fmt(BYTES.threeGz / 1024, 0)} KB gzipped)… ~${fmtInt(firstHouseMs)} ms`,
+      `Đang tải Three.js + GLB (${fmt(BYTES.threeGz / 1024, 0)} KB nén)… khoảng ${fmtInt(firstHouseMs)} ms`
+    );
+
+    tagEl.textContent = state.mode === 'img1' ? UX.t('Still photo', 'Ảnh tĩnh')
+      : state.mode === 'img3' ? UX.t('3 CSS layers', '3 lớp ảnh')
+      : state.mode === 'lazy' ? (guardBlocked ? UX.t('Kept still photo', 'Giữ ảnh tĩnh') : UX.t('Still photo first', 'Ảnh tĩnh trước'))
+      : UX.t('3D auto-loaded', 'Tự mở 3D');
+
+    ctaEl.hidden = state.mode === 'img1' || state.mode === 'img3';
+    ctaEl.textContent = state.mode === 'lazy'
+      ? (guardBlocked ? UX.t('3D skipped on weak device', 'Giữ ảnh trên máy yếu') : UX.t('View in 3D', 'Xem xoay 3D'))
+      : UX.t('Running 60 fps', 'Đang chạy 60 khung/s');
+
+    UX.$('#sim-caption').textContent = UX.t(
+      `Outer radius ${state.rad} px minus ${state.ins} px inset gives ${innerRad} px concentric inner corners.`,
+      `Bo góc ngoài ${state.rad} px trừ khoảng lùi ${state.ins} px cho bo góc trong đồng tâm ${innerRad} px.`
+    );
+
+    const verdictEl = UX.$('#sim-verdict');
+    verdictEl.className = 'ket';
+    if (state.mode === 'auto') {
+      verdictEl.classList.add('hong');
+      verdictEl.textContent = UX.t(
+        `Everyone downloads ${fmt(BYTES.threeGz / 1024, 1)} KB gzipped (${fmt(BYTES.threeRaw / 1024, 0)} KB raw) even though ${100 - state.rot}% never rotate the model. On tier-${state.dev} hardware, frames take about ${fmt(frameMs, 1)} ms.`,
+        `Ai cũng phải tải ${fmt(BYTES.threeGz / 1024, 1)} KB nén (${fmt(BYTES.threeRaw / 1024, 0)} KB gốc) dù ${100 - state.rot}% khách không hề xoay. Trên máy mức ${state.dev}, mỗi khung tốn khoảng ${fmt(frameMs, 1)} ms.`
+      );
+    } else if (state.mode === 'lazy') {
+      verdictEl.textContent = guardBlocked
+        ? UX.t(
+          `Safe on weak hardware: the guardrail keeps the crisp ${fmt(BYTES.dayImg / 1024, 1)} KB photo and skips WebGL completely.`,
+          `An toàn trên máy yếu: bộ kiểm tra giữ ảnh dựng sẵn ${fmt(BYTES.dayImg / 1024, 1)} KB và không nạp WebGL.`
+        )
+        : UX.t(
+          `Balanced default: everyone sees the house in ~${fmtInt(firstHouseMs)} ms (${fmt(BYTES.dayImg / 1024, 1)} KB). Only the ${state.rot}% who click pay the 3D download, with 0 wasted MB.`,
+          `Cân bằng tốt: mọi khách thấy nhà sau khoảng ${fmtInt(firstHouseMs)} ms (${fmt(BYTES.dayImg / 1024, 1)} KB). Chỉ ${state.rot}% người bấm mới tải 3D, không lãng phí MB nào.`
+        );
+    } else if (state.mode === 'img3') {
+      verdictEl.textContent = UX.t(
+        `Three transparent WebP layers weigh ${fmt(BYTES.layersRaw / 1024, 1)} KB total and add gentle depth without any 3D engine.`,
+        `Ba lớp WebP nền trong nặng ${fmt(BYTES.layersRaw / 1024, 1)} KB, tạo chiều sâu nhẹ mà không cần động cơ 3D.`
+      );
+    } else {
+      verdictEl.textContent = UX.t(
+        `Fastest and kindest to battery: one ${fmt(BYTES.dayImg / 1024, 1)} KB WebP, 0 JS parse time, 0 idle GPU frames. Enough for most pages.`,
+        `Nhẹ và tiết kiệm pin nhất: một ảnh WebP ${fmt(BYTES.dayImg / 1024, 1)} KB, 0 ms chạy JS, 0 khung GPU nhàn rỗi. Đủ cho phần lớn trang web.`
+      );
+    }
+
+    const rows = [
+      [UX.t('Initial download (gzip / raw)', 'Tải lúc mới mở (nén / gốc)'),
+        `${fmt(initGz / 1024, 1)} KB / ${fmt(initRaw / 1024, 1)} KB`],
+      [UX.t('Estimated time to first house', 'Thời gian ước tính tới lúc thấy nhà'),
+        `${fmtInt(firstHouseMs)} ms`],
+      [UX.t('Wasted 3D transfer per 1,000 visits', 'Dữ liệu 3D thừa trên 1.000 lượt xem'),
+        `${fmt(wastedMB, 1)} MB`],
+      [UX.t('Estimated GPU frames in session', 'Số khung GPU ước tính trong phiên'),
+        `${fmtInt(framesDrawn)}`],
+      [UX.t('Estimated frame time vs 16.7 ms budget', 'Thời gian mỗi khung so với ngân sách 16,7 ms'),
+        `${fmt(frameMs, 1)} ms (${frameMs <= 16.7 ? UX.t('within budget', 'trong ngân sách') : UX.t('drops frames', 'rớt khung')})`]
+    ];
+    UX.$('#sim-rows').innerHTML = rows.map(([k, v]) => `<tr><td>${k}</td><td class="so">${v}</td></tr>`).join('');
+
+    const pct = Math.min(100, Math.max(4, Math.round((initGz / BYTES.threeGz) * 100)));
+    const fill = UX.$('#sim-bar-fill');
+    fill.style.width = `${pct}%`;
+    fill.classList.toggle('heavy', state.mode === 'auto');
+    UX.$('#sim-bar-label').textContent = UX.t(
+      `Initial gzipped transfer relative to auto-loaded 3D (${fmt(BYTES.threeGz / 1024, 0)} KB): ${pct}%`,
+      `Cỡ tải nén ban đầu so với tải 3D ngay (${fmt(BYTES.threeGz / 1024, 0)} KB): ${pct}%`
+    );
+
+    const diffs = [];
+    if (state.mode !== MODEL.mode) diffs.push(`${UX.t('Mode', 'Phương án')}: ${modeNames()[state.mode]}`);
+    if (state.net !== MODEL.net) diffs.push(`${UX.t('Network', 'Mạng')}: ${state.net > MODEL.net ? '+' : ''}${fmt(state.net - MODEL.net, 1)} Mbps`);
+    if (state.dev !== MODEL.dev) diffs.push(`${UX.t('Device', 'Thiết bị')}: ${state.dev > MODEL.dev ? '+' : ''}${state.dev - MODEL.dev}`);
+    if (state.rot !== MODEL.rot) diffs.push(`${UX.t('Rotate %', 'Tỉ lệ xoay')}: ${state.rot > MODEL.rot ? '+' : ''}${state.rot - MODEL.rot} %`);
+    if (state.sec !== MODEL.sec) diffs.push(`${UX.t('Time', 'Thời gian')}: ${state.sec > MODEL.sec ? '+' : ''}${state.sec - MODEL.sec} s`);
+    if (state.rad !== MODEL.rad) diffs.push(`${UX.t('Outer radius', 'Bo ngoài')}: ${state.rad > MODEL.rad ? '+' : ''}${state.rad - MODEL.rad} px`);
+    if (state.ins !== MODEL.ins) diffs.push(`${UX.t('Inset', 'Khoảng lùi')}: ${state.ins > MODEL.ins ? '+' : ''}${state.ins - MODEL.ins} px`);
+
+    const strip = UX.$('#diff-strip');
+    strip.innerHTML = diffs.length
+      ? diffs.map((d) => `<span class="diff-chip">${d}</span>`).join('')
+      : `<span class="diff-chip ok">${UX.t('Matching the model settings', 'Đang khớp đúng cấu hình mẫu')}</span>`;
+
+    const loaderSnippet = state.mode === 'img1'
+      ? `<!-- Pre-rendered single WebP (26.4 KB) -->\n<img class="poster-img" src="../nha/canh-sang.webp" width="1200" height="900" fetchpriority="high" decoding="async">`
+      : state.mode === 'img3'
+      ? `<!-- Three transparent WebP layers (46.5 KB total) -->\n<img src="../nha/lop-nen-sang.webp" width="1200" height="900">\n<img src="../nha/lop-nha-sang.webp" width="1200" height="900">\n<img src="../nha/lop-cay-sang.webp" width="1200" height="900">`
+      : state.mode === 'lazy'
+      ? `/* Load Three.js only after click, and render only on camera change */\ntoggleBtn.addEventListener('click', () => mount3D());\nviewer.controls.addEventListener('change', requestRender);`
+      : `/* Avoid: blocks first paint with ~980 KB raw JS + GLB and 60 fps loop */\n<script src="../three/three-hoc.js"><\/script>`;
+
+    UX.$('#sim-code').textContent =
+`.stage {
+  aspect-ratio: 4 / 3;
+  border-radius: ${state.rad}px;
+  overflow: hidden;
+}
+.stage-bar {
+  left: ${state.ins}px;
+  right: ${state.ins}px;
+  bottom: ${state.ins}px;
+}
+.toggle-3d {
+  min-height: 44px;
+  border-radius: ${innerRad}px;
+}
+
+${loaderSnippet}`;
+  }
+
+  UX.$$('.mode-btn').forEach((b) => b.addEventListener('click', () => {
+    state.mode = b.dataset.mode;
+    renderSim();
+  }));
+  const bindRange = (id, key, parse = Number) => {
+    const el = UX.$(id);
+    el.addEventListener('input', () => { state[key] = parse(el.value); renderSim(); });
+  };
+  bindRange('#in-net', 'net');
+  bindRange('#in-dev', 'dev');
+  bindRange('#in-rot', 'rot');
+  bindRange('#in-sec', 'sec');
+  bindRange('#in-rad', 'rad');
+  bindRange('#in-ins', 'ins');
+
+  UX.$('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    UX.$('#in-net').value = MODEL.net;
+    UX.$('#in-dev').value = MODEL.dev;
+    UX.$('#in-rot').value = MODEL.rot;
+    UX.$('#in-sec').value = MODEL.sec;
+    UX.$('#in-rad').value = MODEL.rad;
+    UX.$('#in-ins').value = MODEL.ins;
+    renderSim();
+  });
+
+  UX.$('#btn-copy').addEventListener('click', async () => {
+    const txt = UX.$('#sim-code').textContent;
+    try { await navigator.clipboard.writeText(txt); } catch {}
+    const btn = UX.$('#btn-copy');
+    const old = btn.innerHTML;
+    btn.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btn.innerHTML = old; }, 1200);
+  });
+
+  // SECTION 2: FIND THE 7 MISTAKES
+  const LOI = {
+    1: {
+      en: ['Cropped fixed-height frame', 'Using a fixed 230 px height with object-fit: cover slices off the roof and base of the house.', 'Set aspect-ratio: 4 / 3 on .stage and object-fit: contain on the image.'],
+      vi: ['Khung cố định chiều cao làm cắt hình', 'Đặt height: 230px kèm object-fit: cover cắt cụt nóc nhà và chân đế.', 'Dùng aspect-ratio: 4 / 3 trên .stage và object-fit: contain cho ảnh.']
+    },
+    2: {
+      en: ['Blocking auto-load 3D curtain', 'Forcing every visitor to wait for a 1 MB 3D engine hides the product right when they arrive.', 'Show the 26.4 KB pre-rendered WebP first and load Three.js only after a click.'] ,
+      vi: ['Màn chắn ép tải 3D ngay khi mở', 'Bắt mọi người chờ tải gần 1 MB động cơ 3D che mất căn nhà ngay lúc mới vào.', 'Hiện ảnh dựng sẵn 26,4 KB trước và chỉ nạp Three.js sau khi người dùng bấm.']
+    },
+    3: {
+      en: ['Tiny 24 px trigger button', 'A 24 px button is hard to tap on phones and misses the 44 px accessibility target.', 'Give .toggle-3d at least min-height: 44px and generous horizontal padding.'] ,
+      vi: ['Nút bấm quá nhỏ (24 px)', 'Nút cao 24 px rất dễ bấm hụt trên điện thoại và dưới ngưỡng 44 px.', 'Đặt min-height: 44px và thêm đệm ngang thoáng cho .toggle-3d.']
+    },
+    4: {
+      en: ['Inner corner radius equals outer radius', 'A 20 px badge inset by 12 px inside a 20 px frame makes the diagonal gap bulge awkwardly.', 'Subtract the inset from the outer radius (20 minus 12 equals 8 px).'] ,
+      vi: ['Bo góc trong bằng đúng bo góc ngoài', 'Thẻ trong cũng bo 20 px như vỏ ngoài dù lùi vào 12 px nên khe ở góc chéo phình to.', 'Lấy bo góc ngoài trừ khoảng lùi (20 trừ 12 còn 8 px) để hai góc đồng tâm.']
+    },
+    5: {
+      en: ['Low-contrast status text', 'Light grey text (#b2b8b3 on #ffffff) has about 2.0:1 contrast and fails AA readability.', 'Use a darker muted ink (#505953 on #ffffff reaches 7.25:1).'] ,
+      vi: ['Chữ trạng thái quá nhạt màu', 'Màu xám nhạt (#b2b8b3 trên nền trắng) chỉ đạt tương phản khoảng 2,0 lần, rất khó đọc.', 'Đổi sang màu chữ phụ đậm hơn (#505953 trên trắng đạt 7,25 lần).']
+    },
+    6: {
+      en: ['Cluttered ALL-CAPS technical buttons', 'Four tiny uppercase controls and jargon like WEBGL 60FPS crowd the house and confuse visitors.', 'Keep only simple everyday actions: Day/Night photo buttons and one View in 3D trigger.'] ,
+      vi: ['Nhồi nhiều nút in hoa và thuật ngữ kỹ thuật', 'Bốn nút nhỏ viết hoa cùng chữ WEBGL 60FPS che phần chân nhà và làm người xem rối.', 'Chỉ giữ hai nút đổi ảnh Ban ngày / Ban đêm và một nút Xem xoay 3D.']
+    },
+    7: {
+      en: ['Always-on 60 fps loop ignoring device limits', 'Running an endless animation drains phone battery and stutters on weak devices or reduced motion.', 'Check prefers-reduced-motion and weak hardware first, render only on camera change, and pause when hidden.'] ,
+      vi: ['Vòng lặp chạy mãi không kiểm tra máy yếu', 'Vẽ liên tục 60 khung/giây đốt pin điện thoại, giật trên máy yếu và bỏ qua giảm chuyển động.', 'Kiểm tra thiết bị trước, chỉ vẽ khi kéo xoay và dừng ngay khi chuyển tab.']
+    }
+  };
+
+  const found = new Set();
+  let hintTimer = 0;
+
+  function renderFound() {
+    UX.$('#loi-count').textContent = `${found.size} / 7`;
+    const list = UX.$('#loi-found');
+    const lang = UX.lang === 'vi' ? 'vi' : 'en';
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [name, why, fix] = LOI[id][lang];
+      return `<li><strong>#${id} · ${name}:</strong> ${why} <em>${fix}</em></li>`;
+    }).join('');
+  }
+
+  function pickMistake(id) {
+    found.add(id);
+    const el = UX.$(`#xau-stage [data-loi="${id}"]`);
+    if (el) {
+      el.classList.remove('goi-y');
+      el.classList.add('da-tim');
+    }
+    const lang = UX.lang === 'vi' ? 'vi' : 'en';
+    const [name, why, fix] = LOI[id][lang];
+    const fb = UX.$('#loi-feedback');
+    fb.hidden = false;
+    fb.className = 'ket';
+    fb.textContent = `#${id} ${name}: ${why} ${fix}`;
+    renderFound();
+  }
+
+  UX.$('#xau-stage').addEventListener('click', (e) => {
+    const hit = e.target.closest('[data-loi]');
+    if (!hit) return;
+    pickMistake(Number(hit.dataset.loi));
+  });
+
+  UX.$('#xau-stage').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const hit = e.target.closest('[data-loi]');
+    if (!hit) return;
+    e.preventDefault();
+    pickMistake(Number(hit.dataset.loi));
+  });
+
+  UX.$('#btn-hint').addEventListener('click', () => {
+    UX.$$('#xau-stage .goi-y').forEach((el) => el.classList.remove('goi-y'));
+    const next = [1, 2, 3, 4, 5, 6, 7].find((id) => !found.has(id));
+    const fb = UX.$('#loi-feedback');
+    if (!next) {
+      fb.hidden = false;
+      fb.className = 'ket';
+      fb.textContent = UX.t('You found all 7 mistakes.', 'Bạn đã tìm đủ cả 7 lỗi.');
+      return;
+    }
+    const el = UX.$(`#xau-stage [data-loi="${next}"]`);
+    if (el) {
+      el.classList.add('goi-y');
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => el.classList.remove('goi-y'), 2600);
+    }
+    fb.hidden = false;
+    fb.className = 'ket luu-y';
+    fb.textContent = UX.t('Look closely at the highlighted dashed area.', 'Hãy nhìn kỹ vào vùng đang được khoanh nét đứt.');
+  });
+
+  UX.$('#btn-loi-reset').addEventListener('click', () => {
+    found.clear();
+    UX.$$('#xau-stage [data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    UX.$('#loi-feedback').hidden = true;
+    renderFound();
+  });
+
+  // SECTION 3: SANDBOXED GRADER (sandbox="allow-scripts", postMessage + event.source + timeout)
+  const probeFrame = UX.$('#grade-probe');
+  const ovUser = UX.$('#ov-user');
+  let activeToken = '';
+  let gradeTimeout = 0;
+  let lastGrade = null;
+
+  const baseDir = new URL(`${SLUG}/`, location.href).href;
+
+  function buildSrcdoc(rawHtml, token) {
+    const baseTag = `<base href="${baseDir}">`;
+    const probe = token ? `<script>
+(function(){
+  const TOKEN = ${JSON.stringify(token)};
+  function parseRgb(str) {
+    const m = String(str).match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+    return m ? [+m[1], +m[2], +m[3]] : [255, 255, 255];
+  }
+  function lum(rgb) {
+    const a = rgb.map((c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function contrast(fg, bg) {
+    const l1 = Math.max(lum(fg), lum(bg));
+    const l2 = Math.min(lum(fg), lum(bg));
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
+  function effectiveBg(el) {
+    let cur = el;
+    while (cur && cur !== document.documentElement) {
+      const bg = getComputedStyle(cur).backgroundColor;
+      if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return parseRgb(bg);
+      cur = cur.parentElement;
+    }
+    return parseRgb(getComputedStyle(document.body).backgroundColor || 'rgb(255,255,255)');
+  }
+  function runChecks() {
+    const allScripts = [...document.querySelectorAll('script')];
+    const userSrc = allScripts.filter((s) => !s.textContent.includes('ttg97-grade')).map((s) => s.textContent).join('\\n');
+    const eagerThree = allScripts.some((s) => /three/i.test(s.getAttribute('src') || ''));
+
+    const stage = document.querySelector('.stage');
+    const img = document.querySelector('.poster-img');
+    const stageBar = document.querySelector('.stage-bar');
+    const toggle = document.querySelector('.toggle-3d');
+    const buy = document.querySelector('.buy');
+    const devBar = document.querySelector('.device-bar');
+    const devText = document.querySelector('.device-text') || devBar;
+    const copyCol = document.querySelector('.copy');
+    const visualCol = document.querySelector('.visual') || stage;
+
+    const stRect = stage ? stage.getBoundingClientRect() : { width: 0, height: 0, left: 0, right: 0, bottom: 0 };
+    const ratio = stRect.height ? stRect.width / stRect.height : 0;
+    const imgCs = img ? getComputedStyle(img) : null;
+    const imgSrc = img ? (img.getAttribute('src') || '') : '';
+    const hasWh = img ? Boolean(img.getAttribute('width') && img.getAttribute('height')) : false;
+    const c1 = {
+      ok: ratio >= 1.28 && ratio <= 1.38 && imgCs && imgCs.objectFit === 'contain' && /canh-(sang|toi)\\.webp/.test(imgSrc) && hasWh,
+      ratio: Number(ratio.toFixed(2)),
+      objFit: imgCs ? imgCs.objectFit : 'none',
+      hasWh
+    };
+
+    const stRad = stage ? parseFloat(getComputedStyle(stage).borderTopLeftRadius) || 0 : 0;
+    const barCs = stageBar ? getComputedStyle(stageBar) : null;
+    const insetPx = barCs ? parseFloat(barCs.bottom) || 0 : 0;
+    const btnRect = toggle ? toggle.getBoundingClientRect() : { height: 0 };
+    const btnRad = toggle ? parseFloat(getComputedStyle(toggle).borderTopLeftRadius) || 0 : 0;
+    const expectedInner = Math.max(4, stRad - insetPx);
+    const c2 = {
+      ok: stRad >= 12 && stRad <= 28 && insetPx >= 8 && insetPx <= 20 && Math.abs(btnRad - expectedInner) <= 4 && btnRect.height >= 44,
+      stRad: Math.round(stRad),
+      insetPx: Math.round(insetPx),
+      btnRad: Math.round(btnRad),
+      btnH: Math.round(btnRect.height)
+    };
+
+    const canvases = stage ? stage.querySelectorAll('canvas').length : 0;
+    const blocking = Boolean(document.querySelector('.blocking-curtain'));
+    const buyRect = buy ? buy.getBoundingClientRect() : { height: 0 };
+    const c3 = {
+      ok: !eagerThree && canvases === 0 && !blocking && buyRect.height >= 44,
+      eagerThree,
+      canvases,
+      blocking,
+      buyH: Math.round(buyRect.height)
+    };
+
+    const devContrast = devText ? contrast(parseRgb(getComputedStyle(devText).color), effectiveBg(devText)) : 0;
+    const hasGuardCode = /prefers-reduced-motion/.test(userSrc) && /saveData|hardwareConcurrency|deviceMemory/.test(userSrc) && /swiftshader|webgl/i.test(userSrc);
+    const nightBtn = document.querySelector('[data-mood="toi"]');
+    let nightSwaps = false;
+    if (nightBtn && img) {
+      nightBtn.click();
+      nightSwaps = /canh-toi\\.webp/.test(img.getAttribute('src') || img.src || '') && (stage ? stage.querySelectorAll('canvas').length === 0 : true);
+    }
+    const c4 = {
+      ok: Boolean(devBar) && devContrast >= 4.5 && hasGuardCode && nightSwaps,
+      devContrast: Number(devContrast.toFixed(2)),
+      hasGuardCode,
+      nightSwaps
+    };
+
+    const hasLazyScript = /createElement\\(\\s*['"]script['"]\\s*\\)/.test(userSrc) && /three-hoc\\.js/.test(userSrc);
+    const hasExit = /unmount3D|canvasSlot\\.hidden\\s*=\\s*true|posterImg\\.hidden\\s*=\\s*false/.test(userSrc);
+    const c5 = {
+      ok: hasLazyScript && hasExit && Boolean(toggle),
+      hasLazyScript,
+      hasExit
+    };
+
+    const hasDemand = /addEventListener\\(\\s*['"]change['"]/.test(userSrc);
+    const hasVis = /visibilitychange/.test(userSrc);
+    const hasDispose = /\\.dispose\\(\\)/.test(userSrc) && /pagehide/.test(userSrc);
+    const c6 = {
+      ok: hasDemand && hasVis && hasDispose,
+      hasDemand,
+      hasVis,
+      hasDispose
+    };
+
+    const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+    const copyRect = copyCol ? copyCol.getBoundingClientRect() : { right: 0 };
+    const visRect = visualCol ? visualCol.getBoundingClientRect() : { left: 0 };
+    const sideBySide = visRect.left >= copyRect.right - 2 && visRect.left > 120;
+    const c7 = {
+      ok: !overflow && sideBySide,
+      scrollW: document.documentElement.scrollWidth,
+      innerW: window.innerWidth,
+      sideBySide
+    };
+
+    window.parent.postMessage({ type: 'ttg97-grade', token: TOKEN, results: { c1, c2, c3, c4, c5, c6, c7 } }, '*');
+  }
+  window.addEventListener('load', () => setTimeout(runChecks, 80));
+})();
+<\/script>` : '';
+
+    let html = rawHtml || '';
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, (m) => `${m}\n${baseTag}`);
+    else html = `${baseTag}\n${html}`;
+    if (probe) {
+      if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, `${probe}\n</body>`);
+      else html += probe;
+    }
+    return html;
+  }
+
+  function renderGrade(res) {
+    lastGrade = res;
+    if (!res) return;
+    const items = [
+      {
+        ok: res.c1.ok,
+        en: [`1. Locked 4:3 pre-rendered frame`, `Measured ratio ${res.c1.ratio}, object-fit: ${res.c1.objFit}, width/height: ${res.c1.hasWh ? 'set' : 'missing'}. Need 1.28–1.38 (4 / 3), object-fit: contain, and width/height on .poster-img (Step 1).`],
+        vi: [`1. Khung ảnh dựng sẵn giữ tỉ lệ 4:3`, `Đo được tỉ lệ ${fmt(res.c1.ratio, 2)}, object-fit: ${res.c1.objFit}, width/height: ${res.c1.hasWh ? 'đủ' : 'thiếu'}. Cần tỉ lệ 1,28–1,38 (4 / 3), object-fit: contain và thuộc tính width/height ở .poster-img (Bước 1).`]
+      },
+      {
+        ok: res.c2.ok,
+        en: [`2. Concentric corners and 44 px tap target`, `Measured outer ${res.c2.stRad} px, inset ${res.c2.insetPx} px, button radius ${res.c2.btnRad} px, height ${res.c2.btnH} px. Need outer 12–28 px, inset 8–20 px, button radius within 4 px of (outer - inset), and height >= 44 px (Step 2).`],
+        vi: [`2. Bo góc đồng tâm và vùng bấm đạt 44 px`, `Đo được vỏ ${res.c2.stRad} px, lùi ${res.c2.insetPx} px, bo nút ${res.c2.btnRad} px, cao ${res.c2.btnH} px. Cần vỏ 12–28 px, lùi 8–20 px, bo nút lệch không quá 4 px so với (vỏ - lùi) và cao tối thiểu 44 px (Bước 2).`]
+      },
+      {
+        ok: res.c3.ok,
+        en: [`3. Usable immediately, zero eager 3D`, `Eager Three.js tag: ${res.c3.eagerThree ? 'found' : 'none'}, initial canvas: ${res.c3.canvases}, blocking curtain: ${res.c3.blocking ? 'yes' : 'no'}, buy button height: ${res.c3.buyH} px. Remove any eager 3D script or loading overlay (Step 2 & 4).`],
+        vi: [`3. Dùng được ngay, chưa tải 3D khi mới mở`, `Thẻ tải sẵn Three.js: ${res.c3.eagerThree ? 'có' : 'không'}, canvas lúc mở: ${res.c3.canvases}, màn chắn tải: ${res.c3.blocking ? 'có' : 'không'}, nút đặt hàng cao ${res.c3.buyH} px. Gỡ thẻ nạp sẵn 3D hoặc màn chắn (Bước 2 & 4).`]
+      },
+      {
+        ok: res.c4.ok,
+        en: [`4. Weak-device guardrail and lightweight photo switch`, `Status contrast ${res.c4.devContrast}:1 (need >= 4.5:1), guardrail checks: ${res.c4.hasGuardCode ? 'present' : 'missing'}, night photo swap: ${res.c4.nightSwaps ? 'works' : 'failed'}. Check canRun3D() and setMood() (Step 3).`],
+        vi: [`4. Bộ kiểm tra máy yếu và đổi ảnh ngày/đêm`, `Tương phản dòng trạng thái ${fmt(res.c4.devContrast, 2)} lần (cần từ 4,5), kiểm tra thiết bị: ${res.c4.hasGuardCode ? 'có' : 'thiếu'}, đổi ảnh ban đêm: ${res.c4.nightSwaps ? 'đạt' : 'chưa'}. Kiểm tra canRun3D() và setMood() (Bước 3).`]
+      },
+      {
+        ok: res.c5.ok,
+        en: [`5. On-demand 3D script loader and exit to photo`, `Dynamic script loader for three-hoc.js: ${res.c5.hasLazyScript ? 'found' : 'missing'}, return-to-photo cleanup: ${res.c5.hasExit ? 'found' : 'missing'}. Add loadThreeOnce() and unmount3D() (Step 4).`],
+        vi: [`5. Tải Three.js theo yêu cầu và có đường về ảnh tĩnh`, `Nạp script động cho three-hoc.js: ${res.c5.hasLazyScript ? 'có' : 'thiếu'}, quay về ảnh tĩnh: ${res.c5.hasExit ? 'có' : 'thiếu'}. Kiểm tra loadThreeOnce() và unmount3D() (Bước 4).`]
+      },
+      {
+        ok: res.c6.ok,
+        en: [`6. Demand rendering, tab pause, and WebGL dispose`, `OrbitControls change listener: ${res.c6.hasDemand ? 'yes' : 'no'}, visibilitychange pause: ${res.c6.hasVis ? 'yes' : 'no'}, dispose() on pagehide: ${res.c6.hasDispose ? 'yes' : 'no'}. Never spin a 60 fps loop while idle (Step 4).`],
+        vi: [`6. Vẽ theo nhu cầu, dừng khi ẩn tab và dọn WebGL`, `Nghe sự kiện change: ${res.c6.hasDemand ? 'có' : 'chưa'}, dừng theo visibilitychange: ${res.c6.hasVis ? 'có' : 'chưa'}, gọi dispose() khi pagehide: ${res.c6.hasDispose ? 'có' : 'chưa'}. Không chạy vòng lặp 60 khung vô ích (Bước 4).`]
+      },
+      {
+        ok: res.c7.ok,
+        en: [`7. Clean two-column layout with zero horizontal overflow`, `Measured scrollWidth ${res.c7.scrollW} px vs innerWidth ${res.c7.innerW} px, side-by-side columns: ${res.c7.sideBySide ? 'yes' : 'no'}. Check .hero grid in Step 1.`],
+        vi: [`7. Bố cục hai cột gọn và không tràn ngang`, `Đo được scrollWidth ${res.c7.scrollW} px trên innerWidth ${res.c7.innerW} px, hai cột cạnh nhau: ${res.c7.sideBySide ? 'đúng' : 'chưa'}. Kiểm tra lưới .hero ở Bước 1.`]
+      }
+    ];
+    const passCount = items.filter((x) => x.ok).length;
+    const sum = UX.$('#grade-summary');
+    sum.hidden = false;
+    sum.className = passCount === items.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passCount} / ${items.length} checks.`,
+      `Đạt ${passCount} / ${items.length} tiêu chí.`
+    );
+    const lang = UX.lang === 'vi' ? 'vi' : 'en';
+    UX.$('#grade-list').innerHTML = items.map((x) =>
+      `<li class="grade-item ${x.ok ? '' : 'fail'}"><strong>${x.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')} · ${x[lang][0]}</strong><br>${x[lang][1]}</li>`
+    ).join('');
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== probeFrame.contentWindow) return;
+    if (!e.data || e.data.type !== 'ttg97-grade' || e.data.token !== activeToken) return;
+    clearTimeout(gradeTimeout);
+    renderGrade(e.data.results);
+  });
+
+  function runGrade() {
+    const code = UX.$('#code-in').value.trim();
+    const sum = UX.$('#grade-summary');
+    if (!code) {
+      sum.hidden = false;
+      sum.className = 'ket luu-y';
+      sum.textContent = UX.t('Paste your HTML file before grading.', 'Hãy dán tệp HTML của bạn trước khi bấm chấm.');
+      return;
+    }
+    ovUser.srcdoc = buildSrcdoc(code, '');
+    activeToken = String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+    clearTimeout(gradeTimeout);
+    sum.hidden = false;
+    sum.className = 'ket luu-y';
+    sum.textContent = UX.t('Measuring your code in sandbox…', 'Đang đo mã của bạn trong khung cô lập…');
+    gradeTimeout = setTimeout(() => {
+      probeFrame.srcdoc = '';
+      sum.className = 'ket hong';
+      sum.textContent = UX.t(
+        'Timed out after 3.5 seconds. Check for an infinite loop or a script error in your code.',
+        'Hết giờ sau 3,5 giây. Kiểm tra xem mã có vòng lặp treo hoặc lỗi cú pháp không.'
+      );
+    }, 3500);
+    probeFrame.srcdoc = buildSrcdoc(code, activeToken);
+  }
+
+  UX.$('#btn-grade').addEventListener('click', runGrade);
+
+  async function loadSample(file) {
+    try {
+      const r = await fetch(`${SLUG}/${file}`);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      UX.$('#code-in').value = await r.text();
+      runGrade();
+    } catch {
+      const sum = UX.$('#grade-summary');
+      sum.hidden = false;
+      sum.className = 'ket luu-y';
+      sum.textContent = UX.t(
+        `Could not fetch ${file} over file://. Open ${SLUG}/${file} in another tab, copy all, and paste here, or run npx serve.`,
+        `Trình duyệt chặn đọc ${file} qua file://. Hãy mở ${SLUG}/${file} ở tab khác để chép dán vào đây, hoặc chạy npx serve.`
+      );
+    }
+  }
+
+  UX.$('#btn-paste-good').addEventListener('click', () => loadSample('loi-giai.html'));
+  UX.$('#btn-paste-bad').addEventListener('click', () => loadSample('xau.html'));
+
+  const opIn = UX.$('#in-op');
+  const setOp = (v) => {
+    opIn.value = v;
+    UX.$('#v-op').textContent = `${v} %`;
+    ovUser.style.opacity = String(v / 100);
+  };
+  opIn.addEventListener('input', () => setOp(Number(opIn.value)));
+  UX.$$('[data-op]').forEach((b) => b.addEventListener('click', () => setOp(Number(b.dataset.op))));
+
+  UX.khiDoiTieng(() => {
+    renderSim();
+    renderFound();
+    if (lastGrade) renderGrade(lastGrade);
+  });
+
+  renderSim();
+  renderFound();
+})();
+</script>
+</body>
+</html>

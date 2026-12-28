@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9.6 — Three.js: một vật xoay được</title>
+<meta name="tieu-de-en" content="9.6 — Three.js: one object you can spin">
+<meta name="tieu-de-vi" content="9.6 — Three.js: một vật xoay được">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<script src="three/three-hoc.js"></script>
+<style>
+  .khung-3d {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #eae5da;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .khung-3d {
+      background: #20282b;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .khung-3d {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  .khung-3d canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .khung-3d canvas:active {
+    cursor: grabbing;
+  }
+
+  .nhan-goc {
+    position: absolute;
+    left: var(--s3);
+    bottom: var(--s3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--ke);
+    background: var(--mat);
+    color: var(--chu);
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  .cot-keo {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .cot-keo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .bang-keo {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    margin: var(--s4) 0;
+  }
+
+  .bang-keo label {
+    display: grid;
+    gap: var(--s1);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .hang-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s3);
+  }
+
+  .lech-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: var(--c1);
+  }
+
+  .lech-list li {
+    margin-bottom: var(--s1);
+  }
+
+  .khung-xau {
+    position: relative;
+    border: 1px solid #d0d5dd;
+    border-radius: 12px;
+    padding: 10px;
+    background: #ffffff;
+    color: #222222;
+  }
+
+  .xau-dau {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .xau-dau strong {
+    font-size: 18px;
+  }
+
+  .xau-san {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #14181f;
+  }
+
+  .xau-san canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .xau-goi {
+    position: absolute;
+    left: 2px;
+    bottom: 2px;
+    margin: 0;
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #6b7280;
+    font-size: 12px;
+    pointer-events: none;
+  }
+
+  .xau-chan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    font-size: 13px;
+    color: #666666;
+  }
+
+  .xau-nut-gia {
+    padding: 5px 10px;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    background: #f4f4f4;
+    color: #333333;
+    font-size: 13px;
+  }
+
+  .diem-loi {
+    position: absolute;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+  }
+
+  .diem-loi:hover {
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .diem-loi.goi-y {
+    border-color: #eab308;
+    background: rgba(234, 179, 8, 0.22);
+  }
+
+  .diem-loi.da-tim {
+    border-color: var(--nhan);
+    background: rgba(15, 110, 86, 0.22);
+  }
+
+  .diem-loi-inline {
+    position: relative;
+    min-height: 44px;
+    padding: 4px 10px;
+    border: 2px dashed transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .diem-loi-inline:hover {
+    border-color: #888888;
+  }
+
+  .diem-loi-inline.goi-y {
+    border-color: #b45309;
+    background: #fef3c7;
+    color: #1d2320;
+  }
+
+  .diem-loi-inline.da-tim {
+    border-color: var(--nhan);
+    background: var(--nhan-nen);
+    color: var(--chu);
+  }
+
+  .spot-1 { left: 24%; top: 24%; width: 24%; height: 34%; }
+  .spot-2 { left: 50%; top: 30%; width: 24%; height: 34%; }
+  .spot-3 { left: 32%; top: 8%; width: 32%; height: 18%; }
+  .spot-4 { left: 26%; top: 66%; width: 46%; height: 22%; }
+  .spot-6 { left: 0; bottom: 0; width: 46%; height: 46px; }
+
+  .o-ma {
+    width: 100%;
+    min-height: 220px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--ma);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+  }
+
+  .chong-khung {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #eae5da;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .chong-khung {
+      background: #20282b;
+    }
+  }
+
+  .chong-khung img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .an-frame {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 800px;
+    height: 500px;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .tieu-chi {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+
+  .dong-cham {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+
+  .dong-cham.truot {
+    background: var(--canh-nen);
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-9-6-three-js">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>9.6 — Three.js: one object you can spin</span>
+    <span data-vi>9.6 — Three.js: một vật xoay được</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Tune the camera, lights, damping, and angle limits in real time, hunt seven common 3D mistakes, then paste your HTML file to check it against the model.</span>
+    <span data-vi>Kéo thử máy ảnh, đèn, độ trôi và giới hạn góc ngay lập tức, tìm bảy lỗi thường gặp ở cảnh 3D, rồi dán tệp HTML của bạn để tự chấm.</span>
+  </p>
+
+  <!-- Section 1: Kéo thử -->
+  <section class="san" aria-labelledby="muc-keo">
+    <h2 id="muc-keo">
+      <span data-en>1. Try the parameters</span>
+      <span data-vi>1. Kéo thử thông số</span>
+    </h2>
+
+    <div class="cot-keo">
+      <div>
+        <div class="khung-3d" id="keo-stage">
+          <canvas id="keo-canvas" aria-label="Interactive 3D house preview"></canvas>
+          <span class="nhan-goc" id="keo-status"></span>
+        </div>
+
+        <div class="bang-keo">
+          <label>
+            <span><span data-en>Camera FOV</span><span data-vi>Góc ống kính (FOV)</span>: <span class="so" id="val-fov"></span></span>
+            <input id="in-fov" type="range" min="20" max="90" step="1" value="35">
+          </label>
+          <label>
+            <span><span data-en>Sun light intensity</span><span data-vi>Độ sáng đèn mặt trời</span>: <span class="so" id="val-sun"></span></span>
+            <input id="in-sun" type="range" min="0" max="5" step="0.1" value="2.4">
+          </label>
+          <label>
+            <span><span data-en>Sky fill intensity</span><span data-vi>Độ sáng đèn bầu trời</span>: <span class="so" id="val-sky"></span></span>
+            <input id="in-sky" type="range" min="0" max="2" step="0.1" value="0.9">
+          </label>
+          <label>
+            <span><span data-en>Damping factor</span><span data-vi>Độ cản quán tính</span>: <span class="so" id="val-damp"></span></span>
+            <input id="in-damp" type="range" min="0" max="0.25" step="0.01" value="0.06">
+          </label>
+          <label>
+            <span><span data-en>Max polar angle</span><span data-vi>Góc chúc tối đa</span>: <span class="so" id="val-polar"></span></span>
+            <input id="in-polar" type="range" min="45" max="180" step="1" value="85">
+          </label>
+          <label>
+            <span><span data-en>Max pixel ratio</span><span data-vi>Trần mật độ điểm ảnh</span>: <span class="so" id="val-dpr"></span></span>
+            <input id="in-dpr" type="range" min="0.5" max="2" step="0.25" value="2">
+          </label>
+        </div>
+
+        <div class="hang-nut">
+          <button id="btn-shadow" type="button" aria-pressed="true">
+            <span data-en>Soft shadows</span><span data-vi>Đổ bóng mềm</span>
+          </button>
+          <button id="btn-spin" type="button" aria-pressed="false">
+            <span data-en>Auto-rotate</span><span data-vi>Tự xoay</span>
+          </button>
+          <button id="btn-ve-mau" type="button" class="chinh">
+            <span data-en>Reset to model</span><span data-vi>Về mẫu</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h3>
+          <span data-en>Live Three.js lines</span>
+          <span data-vi>Các dòng mã đang đổi</span>
+        </h3>
+        <pre><code id="ma-keo"></code></pre>
+        <div class="hang-nut">
+          <button id="btn-chep" type="button">
+            <span data-en>Copy lines</span><span data-vi>Chép mã</span>
+          </button>
+          <a href="ttg-9-6-three-js/mau.html" target="_blank" rel="noopener" style="align-self:center;color:var(--nhan)">
+            <span data-en>Open full model</span><span data-vi>Mở bản mẫu đầy đủ</span>
+          </a>
+        </div>
+        <div class="ket" id="hop-lech"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Tìm lỗi -->
+  <section class="san" aria-labelledby="muc-loi">
+    <h2 id="muc-loi">
+      <span data-en>2. Find the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi ở bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on the part of the scene or frame that looks wrong. Use Hint if you get stuck.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy sai trên cảnh 3D hoặc khung điều khiển. Bấm Gợi ý nếu cần khoanh vùng.</span>
+    </p>
+
+    <div class="hang-nut" style="align-items:center">
+      <strong class="so" id="dem-loi">0 / 7</strong>
+      <button id="btn-goi-y" type="button">
+        <span data-en>Hint</span><span data-vi>Gợi ý</span>
+      </button>
+      <button id="btn-tim-lai" type="button">
+        <span data-en>Start over</span><span data-vi>Tìm lại</span>
+      </button>
+      <a href="ttg-9-6-three-js/xau.html" target="_blank" rel="noopener" style="color:var(--nhan)">
+        <span data-en>Open ugly page</span><span data-vi>Mở riêng trang bản xấu</span>
+      </a>
+    </div>
+
+    <div class="hai">
+      <div data-xau class="khung-xau">
+        <div class="xau-dau">
+          <strong>Mô hình nhà vườn An Lạc</strong>
+          <button type="button" class="diem-loi-inline" data-loi="7">Đang kết xuất</button>
+        </div>
+
+        <div class="xau-san" id="xau-stage">
+          <canvas id="xau-canvas" aria-label="Flawed 3D house preview"></canvas>
+          <button type="button" class="diem-loi spot-1" data-loi="1" aria-label="House walls perspective"></button>
+          <button type="button" class="diem-loi spot-2" data-loi="2" aria-label="Dark shadow side"></button>
+          <button type="button" class="diem-loi spot-3" data-loi="3" aria-label="Jagged roof edge"></button>
+          <button type="button" class="diem-loi spot-4" data-loi="4" aria-label="Ground underside"></button>
+          <p class="xau-goi">Kéo chuột để xoay mô hình</p>
+          <button type="button" class="diem-loi spot-6" data-loi="6" aria-label="Cramped low-contrast hint"></button>
+        </div>
+
+        <div class="xau-chan">
+          <span>Nhà gỗ mái ngói tỉ lệ 1:50</span>
+          <button type="button" class="diem-loi-inline" data-loi="5">
+            <span class="xau-nut-gia">Đang xoay</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="ket" id="giai-thich-loi"></div>
+        <ol id="ds-da-tim" class="lech-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Tự chấm -->
+  <section class="san" aria-labelledby="muc-cham">
+    <h2 id="muc-cham">
+      <span data-en>3. Self-check and visual overlay</span>
+      <span data-vi>3. Tự chấm mã và chồng hình</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. It runs inside an isolated sandboxed iframe for under a second, measures your live Three.js objects, checks memory cleanup on pagehide, and overlays your rendered frame on the model.</span>
+      <span data-vi>Dán trọn tệp HTML bạn đã viết vào ô bên dưới. Mã sẽ chạy trong khung cách ly dưới một giây, đo thẳng các đối tượng Three.js đang sống, kiểm tra dọn bộ nhớ khi rời trang, và chồng hình của bạn lên mẫu.</span>
+    </p>
+
+    <textarea id="ma-dan" class="o-ma" spellcheck="false" aria-label="Paste your HTML code here"></textarea>
+
+    <div class="hang-nut" style="margin-top:12px">
+      <button id="btn-cham" type="button" class="chinh">
+        <span data-en>Check my code</span><span data-vi>Chấm mã của tôi</span>
+      </button>
+      <button id="btn-dan-mau" type="button">
+        <span data-en>Paste sample solution</span><span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-dan-xau" type="button">
+        <span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div class="ket" id="tom-tat-cham"></div>
+    <div class="tieu-chi" id="ket-qua-cham"></div>
+
+    <h3>
+      <span data-en>Overlay comparison</span>
+      <span data-vi>Chồng hình so với mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Your render opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="val-mo">50%</span></span>
+        <input id="in-mo" type="range" min="0" max="100" step="1" value="50">
+      </label>
+    </div>
+    <div class="chong-khung">
+      <img id="anh-mau" alt="">
+      <img id="anh-ban" alt="" style="opacity:0.5">
+    </div>
+
+    <iframe id="cham-frame" class="an-frame" sandbox="allow-scripts" title="Code grader sandbox"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n, d = 2) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => Math.round(n).toLocaleString(UX.lang === 'vi' ? 'vi-VN' : 'en-US');
+
+  const MODEL = { fov: 35, sun: 2.4, sky: 0.9, damp: 0.06, polar: 85, dpr: 2, shadow: true, spin: false };
+  const state = { ...MODEL };
+
+  function buildBlockHouse() {
+    const group = new THREE.Group();
+    const makeMat = (hex) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.8 });
+    const ground = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.2, 48), makeMat(0x9db57c));
+    ground.position.y = -0.1;
+    ground.receiveShadow = true;
+    group.add(ground);
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(4.0, 2.2, 3.0), makeMat(0xf3e6d2));
+    walls.position.y = 1.1;
+    walls.castShadow = true;
+    walls.receiveShadow = true;
+    group.add(walls);
+    const roofMat = makeMat(0xb4573b);
+    const rf = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 2.45), roofMat);
+    rf.position.set(0, 2.88, 0.84);
+    rf.rotation.x = Math.PI / 4;
+    rf.castShadow = true;
+    rf.receiveShadow = true;
+    group.add(rf);
+    const rb = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 2.45), roofMat);
+    rb.position.set(0, 2.88, -0.84);
+    rb.rotation.x = -Math.PI / 4;
+    rb.castShadow = true;
+    rb.receiveShadow = true;
+    group.add(rb);
+    return group;
+  }
+
+  let sharedGlbBuffer = null;
+  const glbPromise = fetch('nha/nha.glb')
+    .then((r) => (r.ok ? r.arrayBuffer() : null))
+    .then((buf) => { sharedGlbBuffer = buf; return buf; })
+    .catch(() => null);
+
+  /* --- Section 1: Interactive Three.js Playground --- */
+  const kStage = UX.$('#keo-stage');
+  const kCanvas = UX.$('#keo-canvas');
+  const kStatus = UX.$('#keo-status');
+  const kScene = new THREE.Scene();
+  const kCam = new THREE.PerspectiveCamera(35, Math.max(1, kStage.clientWidth) / Math.max(1, kStage.clientHeight), 0.1, 100);
+  const kTarget = new THREE.Vector3(0, 1.3, 0);
+  kCam.position.set(9.2, 5.8, 10.8);
+  kCam.lookAt(kTarget);
+  const kHome = kCam.position.clone();
+
+  const kRenderer = new THREE.WebGLRenderer({ canvas: kCanvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  kRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  kRenderer.setSize(kStage.clientWidth || 640, kStage.clientHeight || 400, false);
+  kRenderer.shadowMap.enabled = true;
+  kRenderer.shadowMap.type = THREE.PCFShadowMap;
+  kRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+  kRenderer.toneMappingExposure = 1.05;
+
+  const kSky = new THREE.HemisphereLight(0xcfe0ff, 0x7d8a68, 0.9);
+  kScene.add(kSky);
+  const kSun = new THREE.DirectionalLight(0xfff1dc, 2.4);
+  kSun.position.set(-7, 12, 9);
+  kSun.castShadow = true;
+  kSun.shadow.mapSize.set(1024, 1024);
+  kSun.shadow.camera.near = 2;
+  kSun.shadow.camera.far = 32;
+  kSun.shadow.camera.left = -6;
+  kSun.shadow.camera.right = 6;
+  kSun.shadow.camera.top = 6;
+  kSun.shadow.camera.bottom = -6;
+  kSun.shadow.bias = -0.0005;
+  kSun.shadow.normalBias = 0.04;
+  kScene.add(kSun);
+
+  const kSlot = new THREE.Group();
+  kSlot.add(buildBlockHouse());
+  kScene.add(kSlot);
+  let kLoadedGlb = false;
+
+  const kControls = new THREE.OrbitControls(kCam, kRenderer.domElement);
+  kControls.target.copy(kTarget);
+  kControls.enableDamping = !reducedMotion;
+  kControls.dampingFactor = 0.06;
+  kControls.enablePan = false;
+  kControls.minDistance = 7;
+  kControls.maxDistance = 22;
+  kControls.maxPolarAngle = Math.PI * 0.47;
+  kControls.autoRotateSpeed = 0.9;
+  kControls.update();
+
+  function captureReferenceSnapshot() {
+    const savedPos = kCam.position.clone();
+    const savedTarget = kControls.target.clone();
+    const savedFov = kCam.fov;
+    const savedSun = kSun.intensity;
+    const savedSky = kSky.intensity;
+    const savedShadow = kRenderer.shadowMap.enabled;
+    kCam.position.copy(kHome);
+    kControls.target.copy(kTarget);
+    kCam.fov = MODEL.fov;
+    kCam.updateProjectionMatrix();
+    kSun.intensity = MODEL.sun;
+    kSky.intensity = MODEL.sky;
+    kRenderer.shadowMap.enabled = MODEL.shadow;
+    kControls.update();
+    kRenderer.render(kScene, kCam);
+    try {
+      UX.$('#anh-mau').src = kCanvas.toDataURL('image/png');
+    } catch {}
+    kCam.position.copy(savedPos);
+    kControls.target.copy(savedTarget);
+    kCam.fov = savedFov;
+    kCam.updateProjectionMatrix();
+    kSun.intensity = savedSun;
+    kSky.intensity = savedSky;
+    kRenderer.shadowMap.enabled = savedShadow;
+    kControls.update();
+    kRenderer.render(kScene, kCam);
+  }
+
+  glbPromise.then((buf) => {
+    if (!buf) {
+      updatePlaygroundUI();
+      captureReferenceSnapshot();
+      return;
+    }
+    new THREE.GLTFLoader().parse(buf.slice(0), '', (gltf) => {
+      gltf.scene.traverse((n) => {
+        if (n.isMesh) {
+          n.castShadow = true;
+          n.receiveShadow = true;
+        }
+      });
+      kSlot.clear();
+      kSlot.add(gltf.scene);
+      kLoadedGlb = true;
+      updatePlaygroundUI();
+      kRenderer.render(kScene, kCam);
+      captureReferenceSnapshot();
+    }, () => {
+      updatePlaygroundUI();
+      captureReferenceSnapshot();
+    });
+  });
+
+  function applyPlayground() {
+    kCam.fov = state.fov;
+    kCam.updateProjectionMatrix();
+    kSun.intensity = state.sun;
+    kSky.intensity = state.sky;
+    kControls.enableDamping = !reducedMotion && state.damp > 0;
+    kControls.dampingFactor = state.damp;
+    kControls.maxPolarAngle = (state.polar * Math.PI) / 180;
+    kRenderer.setPixelRatio(Math.min(window.devicePixelRatio, state.dpr));
+    kRenderer.shadowMap.enabled = state.shadow;
+    kSun.castShadow = state.shadow;
+    kControls.autoRotate = !reducedMotion && state.spin;
+    kControls.update();
+    kRenderer.render(kScene, kCam);
+    updatePlaygroundUI();
+  }
+
+  function updatePlaygroundUI() {
+    kStatus.textContent = kLoadedGlb
+      ? UX.t('Loaded nha.glb · drag to orbit', 'Đã nạp nha.glb · kéo để xoay')
+      : UX.t('Block house fallback · drag to orbit', 'Bản khối dự phòng · kéo để xoay');
+
+    UX.$('#val-fov').textContent = fmtInt(state.fov) + '°';
+    UX.$('#val-sun').textContent = fmt(state.sun, 1);
+    UX.$('#val-sky').textContent = fmt(state.sky, 1);
+    UX.$('#val-damp').textContent = state.damp === 0
+      ? UX.t('0 (off)', '0 (tắt)')
+      : fmt(state.damp, 2);
+    UX.$('#val-polar').textContent = fmtInt(state.polar) + '°';
+    UX.$('#val-dpr').textContent = fmt(state.dpr, 2) + '×';
+
+    UX.$('#btn-shadow').setAttribute('aria-pressed', String(state.shadow));
+    UX.$('#btn-spin').setAttribute('aria-pressed', String(!reducedMotion && state.spin));
+    UX.$('#btn-spin').disabled = reducedMotion;
+
+    const polarRad = (state.polar / 180).toFixed(2);
+    UX.$('#ma-keo').textContent = [
+      `const camera = new THREE.PerspectiveCamera(${state.fov}, width / height, 0.1, 100);`,
+      `renderer.setPixelRatio(Math.min(window.devicePixelRatio, ${state.dpr}));`,
+      `renderer.shadowMap.enabled = ${state.shadow};`,
+      `const skyLight = new THREE.HemisphereLight(0xcfe0ff, 0x7d8a68, ${state.sky.toFixed(1)});`,
+      `const sunLight = new THREE.DirectionalLight(0xfff1dc, ${state.sun.toFixed(1)});`,
+      `sunLight.castShadow = ${state.shadow};`,
+      `controls.enableDamping = ${state.damp > 0};`,
+      `controls.dampingFactor = ${state.damp.toFixed(2)};`,
+      `controls.maxPolarAngle = Math.PI * ${polarRad};`,
+      `controls.autoRotate = ${state.spin};`
+    ].join('\n');
+
+    const diffs = [];
+    if (state.fov !== MODEL.fov) {
+      const d = state.fov - MODEL.fov;
+      diffs.push(UX.t(
+        `Camera FOV: ${state.fov}° (${d > 0 ? '+' : ''}${d}° from ${MODEL.fov}°)`,
+        `Góc ống kính: ${state.fov}° (lệch ${d > 0 ? '+' : ''}${d}° so với ${MODEL.fov}°)`
+      ));
+    }
+    if (Math.abs(state.sun - MODEL.sun) > 0.01) {
+      const d = state.sun - MODEL.sun;
+      diffs.push(UX.t(
+        `Sun light: ${fmt(state.sun, 1)} (${d > 0 ? '+' : ''}${fmt(d, 1)} from ${fmt(MODEL.sun, 1)})`,
+        `Đèn mặt trời: ${fmt(state.sun, 1)} (lệch ${d > 0 ? '+' : ''}${fmt(d, 1)} so với ${fmt(MODEL.sun, 1)})`
+      ));
+    }
+    if (Math.abs(state.sky - MODEL.sky) > 0.01) {
+      const d = state.sky - MODEL.sky;
+      diffs.push(UX.t(
+        `Sky fill: ${fmt(state.sky, 1)} (${d > 0 ? '+' : ''}${fmt(d, 1)} from ${fmt(MODEL.sky, 1)})`,
+        `Đèn bầu trời: ${fmt(state.sky, 1)} (lệch ${d > 0 ? '+' : ''}${fmt(d, 1)} so với ${fmt(MODEL.sky, 1)})`
+      ));
+    }
+    if (Math.abs(state.damp - MODEL.damp) > 0.001) {
+      const d = state.damp - MODEL.damp;
+      diffs.push(UX.t(
+        `Damping: ${fmt(state.damp, 2)} (${d > 0 ? '+' : ''}${fmt(d, 2)} from ${fmt(MODEL.damp, 2)})`,
+        `Độ cản: ${fmt(state.damp, 2)} (lệch ${d > 0 ? '+' : ''}${fmt(d, 2)} so với ${fmt(MODEL.damp, 2)})`
+      ));
+    }
+    if (state.polar !== MODEL.polar) {
+      const d = state.polar - MODEL.polar;
+      diffs.push(UX.t(
+        `Max polar angle: ${state.polar}° (${d > 0 ? '+' : ''}${d}° from ${MODEL.polar}°)`,
+        `Góc chúc tối đa: ${state.polar}° (lệch ${d > 0 ? '+' : ''}${d}° so với ${MODEL.polar}°)`
+      ));
+    }
+    if (Math.abs(state.dpr - MODEL.dpr) > 0.01) {
+      const d = state.dpr - MODEL.dpr;
+      diffs.push(UX.t(
+        `Max pixel ratio: ${fmt(state.dpr, 2)}× (${d > 0 ? '+' : ''}${fmt(d, 2)}× from ${fmt(MODEL.dpr, 2)}×)`,
+        `Trần mật độ điểm ảnh: ${fmt(state.dpr, 2)}× (lệch ${d > 0 ? '+' : ''}${fmt(d, 2)}× so với ${fmt(MODEL.dpr, 2)}×)`
+      ));
+    }
+    if (state.shadow !== MODEL.shadow) {
+      diffs.push(UX.t('Soft shadows: off (model keeps shadows on)', 'Đổ bóng mềm: đang tắt (mẫu bật đổ bóng)'));
+    }
+    if (state.spin !== MODEL.spin) {
+      diffs.push(UX.t('Auto-rotate: on (model starts still)', 'Tự xoay: đang bật (mẫu đứng yên khi mở)'));
+    }
+
+    const box = UX.$('#hop-lech');
+    if (!diffs.length) {
+      box.className = 'ket';
+      box.textContent = UX.t('Matches the model on every parameter.', 'Mọi thông số đang khớp đúng với bản mẫu.');
+    } else {
+      box.className = 'ket luu-y';
+      box.innerHTML = `<p style="margin:0 0 6px"><strong>${UX.t('Changed from model:', 'Đang lệch so với mẫu:')}</strong></p><ul class="lech-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+  }
+
+  UX.$('#in-fov').addEventListener('input', (e) => { state.fov = Number(e.target.value); applyPlayground(); });
+  UX.$('#in-sun').addEventListener('input', (e) => { state.sun = Number(e.target.value); applyPlayground(); });
+  UX.$('#in-sky').addEventListener('input', (e) => { state.sky = Number(e.target.value); applyPlayground(); });
+  UX.$('#in-damp').addEventListener('input', (e) => { state.damp = Number(e.target.value); applyPlayground(); });
+  UX.$('#in-polar').addEventListener('input', (e) => { state.polar = Number(e.target.value); applyPlayground(); });
+  UX.$('#in-dpr').addEventListener('input', (e) => { state.dpr = Number(e.target.value); applyPlayground(); });
+  UX.$('#btn-shadow').addEventListener('click', () => { state.shadow = !state.shadow; applyPlayground(); });
+  UX.$('#btn-spin').addEventListener('click', () => { if (!reducedMotion) { state.spin = !state.spin; applyPlayground(); } });
+  UX.$('#btn-ve-mau').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    UX.$('#in-fov').value = MODEL.fov;
+    UX.$('#in-sun').value = MODEL.sun;
+    UX.$('#in-sky').value = MODEL.sky;
+    UX.$('#in-damp').value = MODEL.damp;
+    UX.$('#in-polar').value = MODEL.polar;
+    UX.$('#in-dpr').value = MODEL.dpr;
+    kCam.position.copy(kHome);
+    kControls.target.copy(kTarget);
+    applyPlayground();
+  });
+  UX.$('#btn-chep').addEventListener('click', () => {
+    navigator.clipboard?.writeText(UX.$('#ma-keo').textContent).catch(() => {});
+  });
+
+  /* --- Section 2: Ugly 3D Preview + 7 Mistakes Hunt --- */
+  const MISTAKES = {
+    1: {
+      en: ['Ultra-wide 85° lens distorts the walls', 'A wide FOV close to the house stretches corners like a security camera.', 'Use a 35° camera positioned farther back at (9.2, 5.8, 10.8).'],
+      vi: ['Ống kính quá rộng 85° làm tường bị méo', 'Góc nhìn rộng đặt sát nhà kéo xiên các góc tường như camera an ninh.', 'Đổi góc nhìn xuống 35° và kéo máy ảnh ra xa hơn tại (9.2, 5.8, 10.8).']
+    },
+    2: {
+      en: ['Single harsh light, no sky fill', 'One bright directional light with intensity 5 leaves the sunlit wall blown out and the shaded side pitch black.', 'Pair a 2.4 sun light with a 0.9 HemisphereLight and ACESFilmicToneMapping.'] ,
+      vi: ['Chỉ một đèn gắt, không có đèn bầu trời bù bóng', 'Đèn hướng có cường độ 5 làm mặt đón nắng cháy sáng còn mặt khuất tối đen đặc.', 'Ghép đèn mặt trời mức 2,4 với đèn HemisphereLight mức 0,9 và ACESFilmicToneMapping.']
+    },
+    3: {
+      en: ['Antialias off and low internal pixel ratio', 'Turning antialias off and scaling pixel ratio to 0.55 creates jagged stair-steps along the roof edge.', 'Set antialias: true and renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)).'] ,
+      vi: ['Tắt khử răng cưa và giảm mật độ điểm ảnh', 'Tắt antialias kèm pixelRatio 0,55 làm mép mái nhà bị bậc thang răng cưa rõ rệt.', 'Bật antialias: true và đặt setPixelRatio(Math.min(window.devicePixelRatio, 2)).']
+    },
+    4: {
+      en: ['Polar angle unlocked lets the camera dip underground', 'With maxPolarAngle left at 180° and a low camera, the viewer sees the flat underside of the ground disc.', 'Clamp controls.maxPolarAngle to Math.PI * 0.47 and set minDistance and maxDistance.'] ,
+      vi: ['Không khoá góc chúc xuống nên lộ gầm đĩa đất', 'Để maxPolarAngle mặc định 180° kèm máy ảnh đặt thấp làm lộ mặt đáy phẳng lì dưới nền cỏ.', 'Khoá controls.maxPolarAngle ở Math.PI * 0.47 và đặt minDistance, maxDistance.']
+    },
+    5: {
+      en: ['No damping, frantic spin, and no reset button', 'Dragging stops abruptly with enableDamping: false, the spin runs far too fast, and there is no way to return home.', 'Enable damping at 0.06, start still, and provide a Reset button with a 44 px target.'] ,
+      vi: ['Tắt quán tính, xoay quá nhanh và thiếu nút chạy lại', 'enableDamping: false làm cảnh khựng lại khi thả tay, tốc độ xoay quá gắt và không có nút về góc đầu.', 'Bật enableDamping mức 0,06, dừng yên lúc mở trang và thêm nút Chạy lại cao ít nhất 44 px.']
+    },
+    6: {
+      en: ['Low-contrast hint glued to the edge and missing touch-action', 'The faint grey text barely reads against the dark backdrop, sits 2 px from the corner, and touch scrolling fights dragging.', 'Give the hint pill a readable surface with 12 px inset and add touch-action: none on the canvas.'] ,
+      vi: ['Chữ hướng dẫn mờ sát mép và thiếu touch-action', 'Dòng chữ xám trên nền tối khó đọc, dính sát góc 2 px và kéo tay trên điện thoại dễ cuộn nhầm trang.', 'Đặt chữ trong nhãn có độ tương phản đạt AA cách mép 12 px và thêm touch-action: none cho canvas.']
+    },
+    7: {
+      en: ['No resize handler, no tab-hidden pause, and no GPU disposal', 'The loop keeps burning battery when hidden, resizing stretches the canvas, and GPU buffers leak on exit.', 'Add ResizeObserver, pause on visibilitychange, and call disposeScene() on pagehide or click.'] ,
+      vi: ['Không tự co giãn, không dừng khi ẩn tab và không dọn bộ nhớ', 'Vòng lặp chạy mãi khi chuyển tab, đổi cỡ cửa sổ làm méo hình và bộ nhớ GPU không được trả lại.', 'Dùng ResizeObserver, dừng vòng lặp ở visibilitychange và gọi disposeScene() khi rời trang.']
+    }
+  };
+
+  const xStage = UX.$('#xau-stage');
+  const xCanvas = UX.$('#xau-canvas');
+  const xScene = new THREE.Scene();
+  const xCam = new THREE.PerspectiveCamera(85, Math.max(1, xStage.clientWidth) / Math.max(1, xStage.clientHeight), 0.1, 100);
+  xCam.position.set(4.1, 0.6, 5.2);
+  xCam.lookAt(0, 1.4, 0);
+  const xRenderer = new THREE.WebGLRenderer({ canvas: xCanvas, antialias: false, alpha: true });
+  xRenderer.setPixelRatio(0.55);
+  xRenderer.setSize(xStage.clientWidth || 500, xStage.clientHeight || 312, false);
+  const xSlot = new THREE.Group();
+  xSlot.add(buildBlockHouse());
+  xScene.add(xSlot);
+  const xSun = new THREE.DirectionalLight(0xffffff, 5.0);
+  xSun.position.set(-10, 8, 2);
+  xScene.add(xSun);
+  xRenderer.render(xScene, xCam);
+
+  glbPromise.then((buf) => {
+    if (!buf) return;
+    new THREE.GLTFLoader().parse(buf.slice(0), '', (gltf) => {
+      xSlot.clear();
+      xSlot.add(gltf.scene);
+      xRenderer.render(xScene, xCam);
+    }, () => {});
+  });
+
+  const found = new Set();
+  let lastFound = null;
+
+  function renderMistakes() {
+    UX.$('#dem-loi').textContent = `${found.size} / 7`;
+    const box = UX.$('#giai-thich-loi');
+    if (!lastFound) {
+      box.className = 'ket';
+      box.textContent = UX.t(
+        'Click any suspicious spot on the left to inspect it.',
+        'Bấm vào một điểm nghi ngờ bên trái để kiểm tra.'
+      );
+    } else {
+      const m = MISTAKES[lastFound][UX.lang];
+      box.className = 'ket';
+      box.innerHTML = `<p style="margin:0 0 6px"><strong>#${lastFound} · ${m[0]}</strong></p><p style="margin:0 0 6px">${m[1]}</p><p style="margin:0"><strong>${UX.t('Fix:', 'Cách sửa:')}</strong> ${m[2]}</p>`;
+    }
+    const list = UX.$('#ds-da-tim');
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => `<li><strong>#${id}:</strong> ${MISTAKES[id][UX.lang][0]}</li>`).join('');
+    UX.$$('[data-loi]').forEach((el) => {
+      const id = Number(el.dataset.loi);
+      el.classList.toggle('da-tim', found.has(id));
+      if (found.has(id)) el.classList.remove('goi-y');
+    });
+  }
+
+  UX.$$('[data-loi]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = Number(el.dataset.loi);
+      found.add(id);
+      lastFound = id;
+      renderMistakes();
+    });
+  });
+
+  UX.$('#btn-goi-y').addEventListener('click', () => {
+    UX.$$('[data-loi]').forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const target = UX.$(`[data-loi="${i}"]`);
+        if (target) {
+          target.classList.add('goi-y');
+          target.focus();
+        }
+        break;
+      }
+    }
+  });
+
+  UX.$('#btn-tim-lai').addEventListener('click', () => {
+    found.clear();
+    lastFound = null;
+    UX.$$('[data-loi]').forEach((el) => el.classList.remove('goi-y', 'da-tim'));
+    renderMistakes();
+  });
+
+  /* --- Animation & Resize Lifecycle for Lab --- */
+  let labFrame = 0;
+  let labDisposed = false;
+  function labTick() {
+    labFrame = requestAnimationFrame(labTick);
+    kControls.update();
+    kRenderer.render(kScene, kCam);
+  }
+  labFrame = requestAnimationFrame(labTick);
+
+  const labObserver = new ResizeObserver(() => {
+    if (labDisposed) return;
+    const kw = kStage.clientWidth, kh = kStage.clientHeight;
+    if (kw && kh) {
+      kCam.aspect = kw / kh;
+      kCam.updateProjectionMatrix();
+      kRenderer.setSize(kw, kh, false);
+      kRenderer.render(kScene, kCam);
+    }
+    const xw = xStage.clientWidth, xh = xStage.clientHeight;
+    if (xw && xh) {
+      xCam.aspect = xw / xh;
+      xCam.updateProjectionMatrix();
+      xRenderer.setSize(xw, xh, false);
+      xRenderer.render(xScene, xCam);
+    }
+  });
+  labObserver.observe(kStage);
+  labObserver.observe(xStage);
+
+  function onLabVisibility() {
+    if (labDisposed) return;
+    if (document.hidden) {
+      cancelAnimationFrame(labFrame);
+      labFrame = 0;
+    } else if (!labFrame) {
+      labFrame = requestAnimationFrame(labTick);
+    }
+  }
+  document.addEventListener('visibilitychange', onLabVisibility);
+
+  function disposeLab(event) {
+    if (labDisposed || event.persisted) return; // the Back button may bring this page back as it was
+    labDisposed = true;
+    cancelAnimationFrame(labFrame);
+    labObserver.disconnect();
+    document.removeEventListener('visibilitychange', onLabVisibility);
+    kControls.dispose();
+    [kScene, xScene].forEach((sc) => sc.traverse((n) => {
+      if (!n.isMesh) return;
+      n.geometry.dispose();
+      const ms = Array.isArray(n.material) ? n.material : [n.material];
+      ms.forEach((m) => m.dispose());
+    }));
+    kRenderer.dispose();
+    xRenderer.dispose();
+  }
+  window.addEventListener('pagehide', disposeLab);
+
+  /* --- Section 3: Sandboxed Grader + Overlay --- */
+  const gradeFrame = UX.$('#cham-frame');
+  const codeArea = UX.$('#ma-dan');
+  let activeToken = '';
+  let gradeTimer = 0;
+  let lastReport = null;
+
+  function buildProbeHead(token) {
+    return `<script>
+(function(){
+  var TOKEN = ${JSON.stringify(token)};
+  var M = {
+    error: null,
+    rafCount: 0,
+    cancelRafCount: 0,
+    cancelAfterHide: 0,
+    hasResize: false,
+    hasVisibility: false,
+    checkedReducedMotion: false,
+    scene: null,
+    camera: null,
+    renderer: null,
+    rendererOpts: {},
+    dirLights: [],
+    fillLights: [],
+    orbit: null,
+    orbitUpdates: 0,
+    usedGltfLoader: false,
+    disposedControls: false,
+    disposedRenderer: false,
+    disposedGeoCount: 0,
+    inPagehide: false
+  };
+  window.__TTG_PROBE__ = M;
+  window.requestAnimationFrame = function(fn){
+    M.rafCount++;
+    if (M.rafCount > 400) return 0;
+    // Browsers pause rAF in off-screen frames, so the grader uses a timer.
+    return setTimeout(function(){ fn(performance.now()); }, 16);
+  };
+  window.cancelAnimationFrame = function(id){
+    M.cancelRafCount++;
+    if (M.inPagehide) M.cancelAfterHide++;
+    clearTimeout(id);
+  };
+  if (window.ResizeObserver) {
+    var OrigRO = window.ResizeObserver;
+    window.ResizeObserver = new Proxy(OrigRO, {
+      construct: function(T, args, nt){
+        M.hasResize = true;
+        return Reflect.construct(T, args, nt);
+      }
+    });
+  }
+  var origWinAdd = window.addEventListener.bind(window);
+  window.addEventListener = function(type, fn, opts){
+    if (type === 'resize') M.hasResize = true;
+    return origWinAdd(type, fn, opts);
+  };
+  var origDocAdd = document.addEventListener.bind(document);
+  document.addEventListener = function(type, fn, opts){
+    if (type === 'visibilitychange') M.hasVisibility = true;
+    return origDocAdd(type, fn, opts);
+  };
+  if (window.matchMedia) {
+    var origMM = window.matchMedia.bind(window);
+    window.matchMedia = function(q){
+      if (String(q).indexOf('prefers-reduced-motion') !== -1) M.checkedReducedMotion = true;
+      return origMM(q);
+    };
+  }
+  window.addEventListener('error', function(e){
+    if (!M.error) M.error = e.message || 'Runtime error';
+  });
+  window.__TTG_SEND__ = function(){
+    var meshCount = 0;
+    var boxSpan = 0;
+    if (M.scene) {
+      M.scene.traverse(function(n){ if (n.isMesh) meshCount++; });
+      try {
+        var b = new window.THREE.Box3().setFromObject(M.scene);
+        var s = new window.THREE.Vector3();
+        b.getSize(s);
+        boxSpan = Number(s.length().toFixed(2));
+      } catch(e){}
+    }
+    var rect = M.renderer && M.renderer.domElement ? M.renderer.domElement.getBoundingClientRect() : { width: 0, height: 0 };
+    var shot = '';
+    if (M.renderer && M.scene && M.camera) {
+      try {
+        M.renderer.render(M.scene, M.camera);
+        shot = M.renderer.domElement.toDataURL('image/png');
+      } catch(e){}
+    }
+    var fov = M.camera ? M.camera.fov : null;
+    var camDist = M.camera ? Number(M.camera.position.length().toFixed(2)) : 0;
+    var pixelRatio = M.renderer ? Number(M.renderer.getPixelRatio().toFixed(2)) : 0;
+    var shadowEnabled = M.renderer ? Boolean(M.renderer.shadowMap && M.renderer.shadowMap.enabled) : false;
+    var orbitSnap = M.orbit ? {
+      enableDamping: Boolean(M.orbit.enableDamping),
+      dampingFactor: Number((M.orbit.dampingFactor || 0).toFixed(3)),
+      minDistance: Number(M.orbit.minDistance),
+      maxDistance: Number(M.orbit.maxDistance),
+      maxPolarAngle: Number(M.orbit.maxPolarAngle.toFixed(3)),
+      updates: M.orbitUpdates
+    } : null;
+    var dirSnap = M.dirLights.map(function(l){ return { intensity: Number(l.intensity.toFixed(2)), castShadow: Boolean(l.castShadow) }; });
+    var fillSnap = M.fillLights.map(function(l){ return { intensity: Number(l.intensity.toFixed(2)) }; });
+    var rmActive = Boolean(origMM && origMM('(prefers-reduced-motion: reduce)').matches);
+
+    M.inPagehide = true;
+    try { window.dispatchEvent(new Event('pagehide')); } catch(e){}
+    parent.postMessage({
+      type: 'ttg96-grade',
+      token: TOKEN,
+      report: {
+        error: M.error,
+        fov: fov,
+        camDist: camDist,
+        antialias: Boolean(M.rendererOpts && M.rendererOpts.antialias),
+        pixelRatio: pixelRatio,
+        canvasW: Math.round(rect.width),
+        canvasH: Math.round(rect.height),
+        shadowEnabled: shadowEnabled,
+        dirLights: dirSnap,
+        fillLights: fillSnap,
+        usedGltfLoader: M.usedGltfLoader,
+        meshCount: meshCount,
+        boxSpan: boxSpan,
+        orbit: orbitSnap,
+        hasResize: M.hasResize,
+        hasVisibility: M.hasVisibility,
+        checkedReducedMotion: M.checkedReducedMotion,
+        reducedMotionActive: rmActive,
+        cancelAfterHide: M.cancelAfterHide > 0 || M.cancelRafCount > 0,
+        disposedControls: M.disposedControls,
+        disposedRenderer: M.disposedRenderer,
+        disposedGeoCount: M.disposedGeoCount,
+        shot: shot
+      }
+    }, '*');
+  };
+})();
+<\/script>`;
+  }
+
+  // The sandbox has no origin, so it cannot fetch the .glb itself: hand the bytes over.
+  let houseBase64 = '';
+  const houseReady = fetch('nha/nha.glb').then((r) => (r.ok ? r.arrayBuffer() : new ArrayBuffer(0))).then((buf) => {
+    let out = '';
+    const bytes = new Uint8Array(buf);
+    for (let i = 0; i < bytes.length; i += 8192) out += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    houseBase64 = btoa(out);
+  }).catch(() => {});
+
+  function buildThreeHook() {
+    return `<script>
+(function(){
+  var M = window.__TTG_PROBE__;
+  var HOUSE = ${JSON.stringify(houseBase64)};
+  if (!window.THREE || !M) return;
+  var T = Object.assign({}, window.THREE);
+  function wrapCtor(name, onNew) {
+    if (!T[name]) return;
+    var Orig = T[name];
+    T[name] = new Proxy(Orig, {
+      construct: function(Target, args, nt){
+        var inst = Reflect.construct(Target, args, nt);
+        onNew(inst, args);
+        return inst;
+      }
+    });
+  }
+  wrapCtor('Scene', function(inst){ M.scene = inst; });
+  wrapCtor('PerspectiveCamera', function(inst){ M.camera = inst; });
+  wrapCtor('WebGLRenderer', function(inst, args){
+    M.renderer = inst;
+    M.rendererOpts = args[0] || {};
+    var origDisp = inst.dispose.bind(inst);
+    inst.dispose = function(){ M.disposedRenderer = true; return origDisp(); };
+  });
+  wrapCtor('DirectionalLight', function(inst){ M.dirLights.push(inst); });
+  wrapCtor('HemisphereLight', function(inst){ M.fillLights.push(inst); });
+  wrapCtor('AmbientLight', function(inst){ M.fillLights.push(inst); });
+  wrapCtor('OrbitControls', function(inst){
+    M.orbit = inst;
+    var origUp = inst.update.bind(inst);
+    inst.update = function(){ M.orbitUpdates++; return origUp(); };
+    var origDisp = inst.dispose.bind(inst);
+    inst.dispose = function(){ M.disposedControls = true; return origDisp(); };
+  });
+  wrapCtor('GLTFLoader', function(inst){
+    var origLoad = inst.load.bind(inst);
+    var origParse = inst.parse.bind(inst);
+    inst.load = function(url, onLoad, onProg, onErr){
+      M.usedGltfLoader = true;
+      if (HOUSE && /nha\\.glb$/.test(String(url))) {
+        var raw = atob(HOUSE), bytes = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        return origParse(bytes.buffer, '', onLoad, onErr);
+      }
+      return origLoad(url, onLoad, onProg, onErr);
+    };
+    inst.parse = function(){
+      M.usedGltfLoader = true;
+      return origParse.apply(inst, arguments);
+    };
+  });
+  if (T.BufferGeometry && T.BufferGeometry.prototype) {
+    var origGeoDisp = T.BufferGeometry.prototype.dispose;
+    T.BufferGeometry.prototype.dispose = function(){
+      M.disposedGeoCount++;
+      return origGeoDisp.apply(this, arguments);
+    };
+  }
+  try { window.THREE = T; } catch(e){}
+  var t0 = Date.now();
+  (function wait(){
+    var t = Date.now() - t0;
+    if (t > 750 && (M.orbitUpdates >= 3 || t > 3200)) window.__TTG_SEND__();
+    else setTimeout(wait, 120);
+  })();
+})();
+<\/script>`;
+  }
+
+  function evaluateReport(r) {
+    if (r.error) {
+      return [{
+        ok: false,
+        en: [`Script error: ${r.error}`, 'No runtime errors', 'Fix the JavaScript syntax or reference error first.'],
+        vi: [`Lỗi chạy mã: ${r.error}`, 'Không có lỗi cú pháp hoặc lỗi chạy', 'Mở bảng mã vừa dán và sửa lỗi JavaScript trước.']
+      }];
+    }
+    const dirGood = r.dirLights.find((l) => l.intensity >= 1.0 && l.intensity <= 3.6 && l.castShadow);
+    const fillGood = r.fillLights.find((l) => l.intensity >= 0.3 && l.intensity <= 1.8);
+    const polarDeg = r.orbit ? (r.orbit.maxPolarAngle * 180) / Math.PI : 180;
+    const criteria = [
+      {
+        ok: r.fov !== null && r.fov >= 25 && r.fov <= 50 && r.camDist >= 5 && r.antialias && r.pixelRatio > 0 && r.pixelRatio <= 2 && r.canvasW >= 200 && r.canvasH >= 150,
+        en: [
+          `Step 1 (Camera & renderer): measured FOV ${r.fov ?? 'none'}°, distance ${r.camDist}, antialias ${r.antialias}, pixelRatio ${r.pixelRatio}, canvas ${r.canvasW}×${r.canvasH}px.`,
+          'Need FOV 25–50°, distance ≥ 5, antialias: true, pixelRatio ≤ 2, canvas ≥ 200×150px.',
+          'Check PerspectiveCamera, camera.position, and WebGLRenderer options in Step 1.'
+        ],
+        vi: [
+          `Bước 1 (Máy ảnh và máy vẽ): đo được FOV ${r.fov ?? 'chưa có'}°, khoảng cách ${fmt(r.camDist)}, antialias ${r.antialias ? 'bật' : 'tắt'}, pixelRatio ${fmt(r.pixelRatio)}, khung ${r.canvasW}×${r.canvasH} px.`,
+          'Cần FOV 25–50°, khoảng cách từ 5 trở lên, bật antialias, pixelRatio không quá 2, khung ít nhất 200×150 px.',
+          'Kiểm tra PerspectiveCamera, camera.position và WebGLRenderer ở Bước 1.'
+        ]
+      },
+      {
+        ok: Boolean(dirGood && fillGood && r.shadowEnabled),
+        en: [
+          `Step 2 (Two lights & shadows): measured ${r.dirLights.length} sun light(s) and ${r.fillLights.length} fill light(s), shadowMap ${r.shadowEnabled}.`,
+          'Need a DirectionalLight (1.0–3.6, castShadow: true), a Hemisphere/Ambient fill (0.3–1.8), and shadowMap.enabled = true.',
+          'Check HemisphereLight, DirectionalLight, and renderer.shadowMap.enabled in Step 2.'
+        ],
+        vi: [
+          `Bước 2 (Hai nguồn đèn và bóng): đo được ${r.dirLights.length} đèn hướng và ${r.fillLights.length} đèn bù, đổ bóng ${r.shadowEnabled ? 'bật' : 'tắt'}.`,
+          'Cần một DirectionalLight (1,0–3,6, bật castShadow), một đèn bù HemisphereLight hoặc AmbientLight (0,3–1,8) và bật renderer.shadowMap.enabled.',
+          'Kiểm tra hai nguồn đèn và shadowMap ở Bước 2.'
+        ]
+      },
+      {
+        ok: r.usedGltfLoader && r.meshCount >= 1 && r.boxSpan >= 2,
+        en: [
+          `Step 3 (Blender model & fallback): GLTFLoader called: ${r.usedGltfLoader}, visible meshes: ${r.meshCount}, span: ${r.boxSpan}.`,
+          'Need GLTFLoader.load or .parse called plus at least 1 visible mesh (fallback or GLB).',
+          'Keep the block house in modelSlot and call new THREE.GLTFLoader().load(...) in Step 3.'
+        ],
+        vi: [
+          `Bước 3 (Nạp mô hình Blender và bản dự phòng): đã gọi GLTFLoader: ${r.usedGltfLoader ? 'có' : 'chưa'}, số khối đang vẽ: ${r.meshCount}, cỡ khối: ${fmt(r.boxSpan)}.`,
+          'Cần gọi GLTFLoader.load hoặc .parse và giữ ít nhất 1 khối dựng sẵn trên cảnh.',
+          'Giữ khối nhà dựng thử trong modelSlot và gọi new THREE.GLTFLoader().load(...) ở Bước 3.'
+        ]
+      },
+      {
+        ok: Boolean(r.orbit && (r.orbit.enableDamping || r.reducedMotionActive) && r.orbit.dampingFactor >= 0.02 && r.orbit.dampingFactor <= 0.15 && r.orbit.updates >= 2),
+        en: [
+          `Step 4 (Orbit & damping): damping ${r.orbit ? r.orbit.enableDamping : 'missing'}, factor ${r.orbit ? r.orbit.dampingFactor : 0}, updates ${r.orbit ? r.orbit.updates : 0}.`,
+          'Need OrbitControls with enableDamping: true, dampingFactor 0.02–0.15, and controls.update() in the loop.',
+          'Check OrbitControls damping and your tick() loop in Step 4.'
+        ],
+        vi: [
+          `Bước 4 (Kéo xoay có quán tính): enableDamping ${r.orbit && r.orbit.enableDamping ? 'bật' : 'tắt'}, độ cản ${r.orbit ? fmt(r.orbit.dampingFactor) : '0'}, số lần update ${r.orbit ? r.orbit.updates : 0}.`,
+          'Cần bật enableDamping, đặt dampingFactor trong khoảng 0,02–0,15 và gọi controls.update() trong vòng lặp.',
+          'Kiểm tra OrbitControls và hàm tick() ở Bước 4.'
+        ]
+      },
+      {
+        ok: Boolean(r.orbit && r.orbit.minDistance >= 4 && r.orbit.maxDistance <= 35 && r.orbit.maxPolarAngle <= Math.PI * 0.5 + 0.01),
+        en: [
+          `Step 4 (Safe orbit limits): minDistance ${r.orbit ? r.orbit.minDistance : 0}, maxDistance ${r.orbit ? r.orbit.maxDistance : 'Inf'}, maxPolarAngle ${polarDeg.toFixed(1)}°.`,
+          'Need minDistance ≥ 4, maxDistance ≤ 35, and maxPolarAngle ≤ 90° (Math.PI * 0.5).',
+          'Clamp minDistance, maxDistance, and maxPolarAngle in Step 4.'
+        ],
+        vi: [
+          `Bước 4 (Khoá khoảng cách và góc chúc): minDistance ${r.orbit ? fmt(r.orbit.minDistance, 1) : '0'}, maxDistance ${r.orbit ? (Number.isFinite(r.orbit.maxDistance) ? fmt(r.orbit.maxDistance, 1) : 'vô hạn') : '0'}, góc chúc tối đa ${fmt(polarDeg, 1)}°.`,
+          'Cần minDistance từ 4 trở lên, maxDistance tối đa 35 và maxPolarAngle không quá 90°.',
+          'Đặt minDistance, maxDistance và maxPolarAngle ở Bước 4.'
+        ]
+      },
+      {
+        ok: r.hasResize && r.hasVisibility && r.checkedReducedMotion,
+        en: [
+          `Step 5 (Resize, tab pause & reduced motion): resize ${r.hasResize}, visibilitychange ${r.hasVisibility}, prefers-reduced-motion ${r.checkedReducedMotion}.`,
+          'Need ResizeObserver (or resize listener), visibilitychange pause, and prefers-reduced-motion check.',
+          'Add ResizeObserver and document visibilitychange listener in Step 5.'
+        ],
+        vi: [
+          `Bước 5 (Co giãn, dừng khi ẩn tab và giảm chuyển động): resize ${r.hasResize ? 'có' : 'chưa'}, visibilitychange ${r.hasVisibility ? 'có' : 'chưa'}, prefers-reduced-motion ${r.checkedReducedMotion ? 'có' : 'chưa'}.`,
+          'Cần đủ cả ba cơ chế để cảnh sắc nét khi đổi cỡ và không chạy ngầm khi ẩn tab.',
+          'Thêm ResizeObserver và bộ nghe visibilitychange ở Bước 5.'
+        ]
+      },
+      {
+        ok: r.cancelAfterHide && r.disposedControls && r.disposedRenderer && r.disposedGeoCount >= 1,
+        en: [
+          `Step 5 (GPU memory cleanup): cancelAnimationFrame ${r.cancelAfterHide}, controls.dispose ${r.disposedControls}, renderer.dispose ${r.disposedRenderer}, geometries disposed ${r.disposedGeoCount}.`,
+          'Need pagehide cleanup that cancels frames and disposes controls, geometries, and renderer.',
+          'Check disposeScene() and window.addEventListener("pagehide", disposeScene) in Step 5.'
+        ],
+        vi: [
+          `Bước 5 (Dọn bộ nhớ khi rời trang): huỷ khung ${r.cancelAfterHide ? 'có' : 'chưa'}, controls.dispose ${r.disposedControls ? 'có' : 'chưa'}, renderer.dispose ${r.disposedRenderer ? 'có' : 'chưa'}, hình học đã dọn ${r.disposedGeoCount}.`,
+          'Cần hàm dọn ở sự kiện pagehide gọi cancelAnimationFrame, controls.dispose, geometry.dispose và renderer.dispose.',
+          'Kiểm tra hàm disposeScene() và bộ nghe pagehide ở Bước 5.'
+        ]
+      }
+    ];
+    return criteria;
+  }
+
+  function renderGrade() {
+    const sum = UX.$('#tom-tat-cham');
+    const list = UX.$('#ket-qua-cham');
+    if (!lastReport) {
+      sum.className = 'ket';
+      sum.textContent = UX.t(
+        'Paste your file above or click "Paste sample solution" to test the grader.',
+        'Dán mã của bạn vào ô trên hoặc bấm "Dán lời giải mẫu" để thử máy chấm.'
+      );
+      list.innerHTML = '';
+      return;
+    }
+    if (lastReport.timeout) {
+      sum.className = 'ket hong';
+      sum.textContent = UX.t(
+        'Timed out after 5 seconds: your script may contain an infinite loop or failed to load three-hoc.js.',
+        'Quá hạn 5 giây: mã có thể bị vòng lặp treo hoặc chưa có thẻ nạp three-hoc.js.'
+      );
+      list.innerHTML = '';
+      return;
+    }
+    const items = evaluateReport(lastReport);
+    const passed = items.filter((x) => x.ok).length;
+    sum.className = passed === items.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passed} of ${items.length} checks.`,
+      `Đạt ${passed} trên ${items.length} tiêu chí.`
+    );
+    list.innerHTML = items.map((x) => {
+      const txt = x[UX.lang];
+      const badge = x.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Cần sửa');
+      return `<div class="dong-cham${x.ok ? '' : ' truot'}"><strong>${badge}:</strong> ${txt[0]}<br>${txt[1]}${x.ok ? '' : `<br>${txt[2]}`}</div>`;
+    }).join('');
+    if (lastReport.shot) {
+      UX.$('#anh-ban').src = lastReport.shot;
+    }
+  }
+
+  async function runGrader() {
+    const raw = codeArea.value.trim();
+    if (!raw) return;
+    await houseReady;
+    clearTimeout(gradeTimer);
+    activeToken = String(Date.now()) + '-' + Math.random().toString(36).slice(2);
+    const baseHref = new URL('ttg-9-6-three-js/', location.href).href;
+    const threeUrl = new URL('three/three-hoc.js', location.href).href;
+    const headInject = `<base href="${baseHref}">` + buildProbeHead(activeToken);
+    let doc = raw;
+    if (/<head[^>]*>/i.test(doc)) {
+      doc = doc.replace(/<head[^>]*>/i, (m) => m + headInject);
+    } else {
+      doc = headInject + doc;
+    }
+    if (/three-hoc\.js/i.test(doc)) {
+      doc = doc.replace(/<script[^>]*three-hoc\.js[^>]*><\/script>/i, `<script src="${threeUrl}"><\/script>${buildThreeHook()}`);
+    } else {
+      doc = doc.replace(/<\/head>/i, `<script src="${threeUrl}"><\/script>${buildThreeHook()}<\/head>`);
+    }
+    UX.$('#tom-tat-cham').className = 'ket luu-y';
+    UX.$('#tom-tat-cham').textContent = UX.t('Running your code in an isolated sandbox...', 'Đang chạy mã của bạn trong khung cách ly...');
+    UX.$('#ket-qua-cham').innerHTML = '';
+    gradeFrame.srcdoc = doc;
+    gradeTimer = setTimeout(() => {
+      gradeFrame.srcdoc = '';
+      lastReport = { timeout: true };
+      renderGrade();
+    }, 5000);
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    if (!event.data || event.data.type !== 'ttg96-grade' || event.data.token !== activeToken) return;
+    clearTimeout(gradeTimer);
+    lastReport = event.data.report;
+    renderGrade();
+    gradeFrame.srcdoc = '';
+  });
+
+  UX.$('#btn-cham').addEventListener('click', runGrader);
+  UX.$('#btn-dan-mau').addEventListener('click', () => {
+    fetch('ttg-9-6-three-js/loi-giai.html')
+      .then((r) => r.text())
+      .then((t) => { codeArea.value = t; runGrader(); })
+      .catch(() => {});
+  });
+  UX.$('#btn-dan-xau').addEventListener('click', () => {
+    fetch('ttg-9-6-three-js/xau.html')
+      .then((r) => r.text())
+      .then((t) => { codeArea.value = t; runGrader(); })
+      .catch(() => {});
+  });
+  UX.$('#in-mo').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    UX.$('#val-mo').textContent = v + '%';
+    UX.$('#anh-ban').style.opacity = String(v / 100);
+  });
+
+  UX.khiDoiTieng(() => {
+    updatePlaygroundUI();
+    renderMistakes();
+    renderGrade();
+  });
+
+  applyPlayground();
+  renderMistakes();
+  renderGrade();
+})();
+</script>
+</body>
+</html>

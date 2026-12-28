@@ -1,0 +1,381 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.3</span>
+<h2>Light and shadow</h2>
+<p class="lead">By the end of this lesson, you will have a ceramic studio shelf on your machine written by hand in plain HTML and CSS. Starting from three flat cutouts, you will set up three basic light sources, ground every piece with a tight contact shadow, cast shadows in one direction, and tint them cleanly for light and dark mode.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading on, open the <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/mau.html" target="_blank" rel="noopener">Moc An ceramic shelf model</a> and study it for two minutes in light and dark mode if you can. Write down three visual guesses on paper; we will compare them with the real measurements at the end.</p>
+<ol>
+  <li>Compare the tight shadow hugging each base with the longer shadow across the shelf: roughly how many times softer is the long shadow?</li>
+  <li>Zoom into the shadow on the warm cream limestone shelf: is its tint slate-blue, moss-green, or deep indigo?</li>
+  <li>In dark mode, roughly how many times higher is the contact shadow opacity compared to light mode so the vessels stay grounded?</li>
+</ol>
+<p>Keep those three guesses aside for now. We will check them in Compare with the model.</p>
+
+<h3>Breaking the model into layers</h3>
+<p>The shelf looks like a rendered 3D shot, yet it breaks cleanly into four simple layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Studio wall</span><span class="lz-t">Sets room direction</span><span class="lz-d">The backdrop carries a soft light falloff matching the room's main lamp.</span></div>
+  <div class="lz-layer"><span class="lz-k">Three lights</span><span class="lz-t">Sculpts each vessel</span><span class="lz-d">Every piece gets a main lit face, a soft dark-side bounce, and an edge highlight separating it from the wall.</span></div>
+  <div class="lz-layer"><span class="lz-k">Contact shadow</span><span class="lz-t">Grounds the object</span><span class="lz-d">A tight, sharp dark seam sits directly under each base so your eye feels real weight on stone.</span></div>
+  <div class="lz-layer"><span class="lz-k">Cast shadow</span><span class="lz-t">Confirms light axis</span><span class="lz-d">A wider, softer shadow stretches away from the lamp with a subtle colour tint instead of dead black.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/bat-dau.html" target="_blank" rel="noopener">starter file</a> and open it in your browser. It already holds the three flat vessels, light and dark colour tokens, stone shelf, and captions.</p>
+
+<h3>Step 1: Set the key light from one shared direction</h3>
+<p>In a room with one desk lamp, the brightest highlight on every mug or jar faces that same lamp. In 3D lighting, this primary source is the <strong>key light</strong>. After this step, the studio wall and all three vessels turn into solid forms obeying one direction.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-1.webp" width="1040" height="650" loading="lazy" alt="Studio wall and three ceramic vessels shaded into 3D volumes by one shared key light, before fill light, rim light, or shelf shadows"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>--light-x</code> and <code>--light-y</code> on <code>.stage</code> so the wall and sphere share one upper-left origin. Then fill in the angles on <code>.shape-vase</code> and <code>.shape-caddy</code> so light wraps the cylinder and square form consistently.</p>
+<pre><code>.stage {
+  --light-x: ___;
+  --light-y: ___;
+}
+
+.wall {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--wall-lit) 0%,
+    var(--wall-mid) 54%,
+    var(--wall-deep) 100%
+  );
+}
+
+.shape-orb {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--orb-lit) 0%,
+    var(--orb-mid) 46%,
+    var(--orb-shade) 100%
+  );
+}
+
+.shape-vase {
+  background: linear-gradient(
+    ___,
+    var(--vase-lit) 0%,
+    var(--vase-mid) 44%,
+    var(--vase-shade) 100%
+  );
+}
+
+.shape-caddy {
+  background: linear-gradient(
+    ___,
+    var(--caddy-lit) 0%,
+    var(--caddy-mid) 48%,
+    var(--caddy-shade) 100%
+  );
+}</code></pre>
+<p><strong>You got it when:</strong> the brightest wall patch sits in the upper left, the ivory orb looks spherical, and both the vase and caddy shade from left to right.</p>
+<details><summary>Hint 1: a question back</summary><p>In CSS gradients, 90 degrees travels left to right and 180 degrees travels top to bottom. Between which two angles does a diagonal ray down-right fall?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Place both lamp coordinates in the upper left, stepped comfortably in from the corner. The tall cylinder varies mostly sideways so its angle sits just past horizontal, while the square caddy tracks close to the diagonal.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--light-x: 26%</code>, <code>--light-y: 24%</code>, vase <code>110deg</code>, and caddy <code>135deg</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>.stage {
+  --light-x: 26%;
+  --light-y: 24%;
+}
+
+.wall {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--wall-lit) 0%,
+    var(--wall-mid) 54%,
+    var(--wall-deep) 100%
+  );
+}
+
+.shape-orb {
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    var(--orb-lit) 0%,
+    var(--orb-mid) 46%,
+    var(--orb-shade) 100%
+  );
+}
+
+.shape-vase {
+  background: linear-gradient(
+    110deg,
+    var(--vase-lit) 0%,
+    var(--vase-mid) 44%,
+    var(--vase-shade) 100%
+  );
+}
+
+.shape-caddy {
+  background: linear-gradient(
+    135deg,
+    var(--caddy-lit) 0%,
+    var(--caddy-mid) 48%,
+    var(--caddy-shade) 100%
+  );
+}</code></pre><p>Shared variables on <code>.stage</code> keep wall and orb locked together, while 110 and 135 degrees fit the cylinder and caddy.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.shape-vase</code> to <code>250deg</code>. The vase lights up on the right like an awkward collage. Set it back to <code>110deg</code>.</p>
+
+<h3>Step 2: Add fill light and rim light</h3>
+<p>Shooting a portrait with one lamp leaves the far cheek heavy and blends the shoulder into the wall. Photographers add a white reflector on the shadow side called a <strong>fill light</strong> and a slim backlight called a <strong>rim light</strong>, completing three-point lighting.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-2.webp" width="1040" height="650" loading="lazy" alt="Three ceramic vessels enhanced with gentle fill light on their shadow side and a crisp rim highlight tracing their edges"></p>
+<p><strong>Try it first</strong> for about 8 minutes. On <code>.shape::before</code>, set the <code>radial-gradient</code> center opposite the key light to soften the dark side. On <code>.shape::after</code>, fill in the horizontal offset, vertical offset, and blur for the <code>inset</code> box-shadow to trace the right and top rim.</p>
+<pre><code>.shape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at ___ ___,
+    var(--fill-glow) 0%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+.shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset ___ ___ ___ var(--rim-light),
+    inset 1px 1px 0 var(--key-edge);
+  pointer-events: none;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations Lesson 12.1</a>:</strong> <code>inset: 0</code> fits all four edges to the parent, and <code>pointer-events: none</code> lets clicks pass through.</p></div>
+<p><strong>You got it when:</strong> the lower-right shadow side lifts gently, and a crisp hairline edge separates the right flank from the wall, especially in dark mode.</p>
+<details><summary>Hint 1: a question back</summary><p>With the key light at upper left, which corner should the fill bounce come from? On an <code>inset</code> shadow, does a negative or positive horizontal value pull light inward from the right edge?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Place the fill center deep in the lower-right corner. For the rim highlight, use a small negative horizontal offset for the right edge, a tiny positive vertical offset for the top edge, and a tight blur.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill center is <code>84% 82%</code>; rim shadow is <code>inset -2px 1px 3px var(--rim-light)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>.shape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 84% 82%,
+    var(--fill-glow) 0%,
+    transparent 58%
+  );
+  pointer-events: none;
+}
+
+.shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset -2px 1px 3px var(--rim-light),
+    inset 1px 1px 0 var(--key-edge);
+  pointer-events: none;
+}</code></pre><p>Using <code>border-radius: inherit</code> makes both light layers hug all three vessels and keeps dark-mode edges sharp.</p></details>
+<p><strong>Now break it on purpose:</strong> raise the rim blur to <code>22px</code>. The crisp hairline blooms into a thick halo that makes matte stoneware glow. Return it to <code>3px</code>.</p>
+
+<h3>Step 3: Add the contact shadow to ground every piece</h3>
+<p>Set a coffee mug on a wooden table and look right where ceramic meets wood: no stray light fits inside that seam, leaving a sharp dark line that vanishes if you lift the mug two millimetres. That seam is the <strong>contact shadow</strong>, the cue that tells your eye an object is resting instead of hovering.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-3.webp" width="1040" height="650" loading="lazy" alt="All three ceramic vessels now sit firmly on the limestone shelf with tight dark contact shadows directly under their bases"></p>
+<p><strong>Try it first</strong> for about 6 minutes. In <code>.contact-shadow</code>, set <code>bottom</code> right beneath each base, choose a slim <code>height</code> for the oval, and pick a tight blur in <code>filter: blur(...)</code> so the dark core stays crisp.</p>
+<pre><code>.contact-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: ___;
+  width: var(--foot);
+  height: ___;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--shadow-contact, rgba(0, 0, 0, 0.48));
+  filter: blur(___);
+  z-index: 1;
+}</code></pre>
+<p><strong>You got it when:</strong> all three vessels land on the limestone shelf with a snug dark seam under each base and no bright gap.</p>
+<details><summary>Hint 1: a question back</summary><p>Since a contact shadow only appears where two surfaces touch, should its height and blur stay tight or spread wide?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Nudge <code>bottom</code> to a tiny negative value just below the base, keep the height slim, and choose a small blur that preserves the dark core.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>bottom: -4px</code>, <code>height: 10px</code>, and <code>filter: blur(4px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>.contact-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: var(--foot);
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--shadow-contact, rgba(0, 0, 0, 0.48));
+  filter: blur(4px);
+  z-index: 1;
+}</code></pre><p>Each vessel already sets its own <code>--foot</code> width, while the black fallback lets you see the Step 5 tint change clearly.</p></details>
+<p><strong>Now break it on purpose:</strong> set <code>bottom</code> to <code>-22px</code> and blur to <code>12px</code>. A bright gap opens beneath the bases and the vessels look suspended in mid-air. Return both to <code>-4px</code> and <code>4px</code>.</p>
+
+<h3>Step 4: Cast directional shadows along the same light axis</h3>
+<p>Outside in afternoon sun, every lamp post and tree throws a shadow along the exact same bearing. That longer projection is the <strong>cast shadow</strong>: the further it travels from the base, the lighter and softer it becomes, building on multi-layer shadows from Lesson 3.1. After this step, all three vessels cast shadows in unison.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-4.webp" width="1040" height="650" loading="lazy" alt="All three ceramic pieces now throw softer directional cast shadows stretching the same way across the limestone shelf"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>--shadow-x</code> and <code>--shadow-y</code> on <code>.stage</code> so every cast shadow moves away from the key light. In <code>.cast-shadow</code>, choose a deeper <code>height</code> than the contact shadow, a slant angle in <code>skewX(...)</code>, and a softer blur in <code>filter: blur(...)</code>.</p>
+<pre><code>.stage {
+  --shadow-x: ___;
+  --shadow-y: ___;
+}
+
+.cast-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 96%;
+  height: ___;
+  transform: translate(calc(-50% + var(--shadow-x)), var(--shadow-y)) skewX(___);
+  border-radius: 50%;
+  background: var(--shadow-cast, rgba(0, 0, 0, 0.28));
+  filter: blur(___);
+  z-index: 0;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, quick note:</strong> <code>calc(-50% + var(--shadow-x))</code> mixes two units to center the shadow on the base and then shift it sideways.</p></div>
+<p><strong>You got it when:</strong> all three vessels throw soft angled shadows stretching to the right and slightly forward onto the shelf.</p>
+<details><summary>Hint 1: a question back</summary><p>With the lamp at upper left, should the horizontal shift be positive or negative? To slant the far edge of the oval to the right, should <code>skewX</code> be positive or negative?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a positive horizontal shift clear to the right and a small positive vertical nudge. Make the height noticeably taller than the contact shadow, use a moderate positive skew, and widen the blur far more.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>--shadow-x: 28px</code>, <code>--shadow-y: 6px</code>, <code>height: 22px</code>, <code>skewX(28deg)</code>, and <code>filter: blur(14px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>.stage {
+  --shadow-x: 28px;
+  --shadow-y: 6px;
+}
+
+.cast-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 96%;
+  height: 22px;
+  transform: translate(calc(-50% + var(--shadow-x)), var(--shadow-y)) skewX(28deg);
+  border-radius: 50%;
+  background: var(--shadow-cast, rgba(0, 0, 0, 0.28));
+  filter: blur(14px);
+  z-index: 0;
+}</code></pre><p>Positive <code>skewX(28deg)</code> tilts the far edge down-right, and storing offsets on <code>.stage</code> keeps all three shadows aligned.</p></details>
+<p><strong>Now break it on purpose:</strong> flip <code>--shadow-x</code> to <code>-28px</code>. The shadows crawl straight back toward the lamp while the left sides stay bright, and the eye spots the clash immediately. Return it to <code>28px</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: giving each element its own light direction.</strong> Tweaking shapes individually makes it easy to push a shadow opposite its highlight. Keep light coordinates and shadow offsets in shared variables on <code>.stage</code>.</p></div>
+
+<h3>Step 5: Tint the shadows instead of pure black</h3>
+<p>Outdoor shadows on warm stone never look like soot because they still catch scattered light from the sky and walls. Right now Step 4 falls back to pure black, leaving the cream limestone slightly dingy. After this step, shadows stay crisp in light mode and firmly anchored in dark mode.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/buoc-5.webp" width="1040" height="650" loading="lazy" alt="Contact and cast shadows now use a clean cool tint instead of muddy black, completing the studio shelf"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Define <code>--shadow-contact</code> and <code>--shadow-cast</code> on <code>.stage</code> using <code>hsl(...)</code> with real saturation. Then override both inside <code>@media (prefers-color-scheme: dark)</code> with deeper, higher-opacity values for dark stone.</p>
+<pre><code>.stage {
+  --shadow-contact: ___;
+  --shadow-cast: ___;
+}
+
+@media (prefers-color-scheme: dark) {
+  .stage {
+    --shadow-contact: ___;
+    --shadow-cast: ___;
+  }
+}</code></pre>
+<p><strong>You got it when:</strong> the cream limestone looks cleaner and airier than Step 4, and dark mode keeps every vessel firmly grounded.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does a light-mode translucent shadow almost vanish on dark slate unless you raise its opacity?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use <code>hsl(H S% L% / A)</code> with a cool hue gently opposing the warm shelf and moderate saturation. Keep contact darker than cast; in dark mode, drop lightness low and raise opacity sharply.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Light mode: <code>hsl(222 46% 20% / 0.36)</code> and <code>hsl(222 42% 26% / 0.22)</code>. Dark mode: <code>hsl(222 50% 5% / 0.72)</code> and <code>hsl(222 46% 7% / 0.44)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>.stage {
+  --shadow-contact: hsl(222 46% 20% / 0.36);
+  --shadow-cast: hsl(222 42% 26% / 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  .stage {
+    --shadow-contact: hsl(222 50% 5% / 0.72);
+    --shadow-cast: hsl(222 46% 7% / 0.44);
+  }
+}</code></pre><p>Hue 222 cool slate keeps warm stone clean, while doubled dark-mode opacity keeps every base anchored.</p></details>
+<p><strong>Now break it on purpose:</strong> drop saturation to <code>0%</code> and push cast opacity to <code>0.68</code>. The shadows turn into heavy soot stains across the shelf. Restore the tinted values.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: using pure black shadows and skipping dark mode.</strong> Pure <code>rgba(0, 0, 0, ...)</code> muddies warm surfaces, while light-mode opacity vanishes on dark stone. See <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-8-1-dark-mode">UX/UI Lesson 8.1</a> for dark mode fundamentals.</p></div>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Open the Lesson 9.3 interactive lab</span><span class="lc-sub">Drag the lamp, toggle fill, rim, and contact shadows, and inspect the live CSS</span></span>
+  <span class="lc-cta">Open lab</span>
+</a>
+<p>Check your three opening guesses against the real measurements:</p>
+<ul>
+  <li><strong>Cast shadow softness:</strong> <code>14px</code> blur vs <code>4px</code> contact blur, or <strong>3.5 times softer</strong>.</li>
+  <li><strong>Shadow tint:</strong> a <strong>slate-blue</strong> at hue <code>222</code> degrees, balancing the warm cream stone gently.</li>
+  <li><strong>Dark-mode contact shadow:</strong> opacity doubles by <strong>2 times</strong>, from <code>0.36</code> to <code>0.72</code>.</li>
+</ul>
+<table>
+  <thead><tr><th>Part</th><th>Model value</th><th>Why that number</th></tr></thead>
+  <tbody>
+    <tr><td>Key light</td><td><code>26% 24%</code>, <code>110deg</code>, <code>135deg</code></td><td>Lights wall, orb, cylinder, and caddy from upper left.</td></tr>
+    <tr><td>Fill and rim</td><td><code>84% 82%</code>, <code>inset -2px 1px 3px</code></td><td>Lifts the dark side and separates the right silhouette.</td></tr>
+    <tr><td>Contact shadow</td><td>height <code>10px</code>, <code>blur(4px)</code>, <code>-4px</code></td><td>Forms a sharp base seam so vessels feel grounded.</td></tr>
+    <tr><td>Cast shadow</td><td>shift <code>28px</code>, <code>skewX(28deg)</code>, <code>blur(14px)</code></td><td>3.5 times softer than contact and angled along the light.</td></tr>
+    <tr><td>Shadow tint</td><td>light <code>0.36</code>, dark <code>0.72</code>, hue <code>222</code></td><td>Cool slate stays clean on warm stone and deep on dark stone.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Light ray angle from (26%, 24%) through the center: 137.3 degrees (rounded to 135 degrees for the tea caddy).
+Cast shadow blur vs contact shadow blur: 14 px vs 4 px, which is 3.5 times softer.
+Light-mode contact shadow hsl(222 46% 20%): RGB (28, 42, 74), with blue 46 units above red.
+Light-mode cast shadow hsl(222 42% 26%): RGB (38, 55, 94), with blue 56 units above red.
+Light-mode heading contrast: 15.15:1, muted text: 6.45:1.
+Dark-mode heading contrast: 15.08:1, muted text: 7.49:1.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/xau.html" target="_blank" rel="noopener">unfixed ugly version</a> (or click directly in Part 2 of the lab) and take 5 minutes to find all 7 lighting mistakes before checking the list.</p>
+<details><summary>Answers: the 7 bugs in the ugly version</summary><ol>
+  <li><strong>Conflicting vase key light:</strong> lit from <code>250deg</code> on the right, contradicting the other pieces.</li>
+  <li><strong>Missing orb fill light:</strong> the shadow side crushes dark and loses ceramic detail.</li>
+  <li><strong>Missing caddy rim light:</strong> the shaded right edge sinks flatly into the wall.</li>
+  <li><strong>Detached orb contact shadow:</strong> shifted low and over-blurred, making the sphere float.</li>
+  <li><strong>Backwards vase cast shadow:</strong> shoots left while the lamp sits on the upper left.</li>
+  <li><strong>Pure black caddy shadow:</strong> opacity <code>0.72</code> with <code>3px</code> blur looks like a dirty cutout.</li>
+  <li><strong>Contradicting wall glow:</strong> brightest at bottom-right while vessels face upper left.</li>
+</ol></details>
+
+<h3>Self-check and overlay</h3>
+<p>Paste your code into Part 3 of the <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong.html?lang=en" target="_blank" rel="noopener">interactive lab</a> and click Grade my code. Slide the overlay to 50% to spot drift, then open the <a href="/tai-lieu/ttg/ttg-9-3-anh-sang-bong/loi-giai.html" target="_blank" rel="noopener">model solution</a> last to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, without AI): relight the studio to match your taste</strong></p>
+<p>Keep the starter classes intact (<code>.stage</code>, <code>.wall</code>, <code>.piece</code>, <code>.shape-orb</code>, <code>.shape-vase</code>, <code>.shape-caddy</code>, <code>.contact-shadow</code>, <code>.cast-shadow</code>) and change at least three decisions while passing all 7 checks:</p>
+<ul>
+  <li><strong>Flip the lamp to upper right:</strong> <code>--light-x</code> in <code>58%–85%</code>, <code>--light-y</code> in <code>10%–42%</code>, vase and caddy angles in <code>195deg–290deg</code>, <code>--shadow-x</code> in <code>-48px</code> to <code>-12px</code>, and negative <code>skewX</code>.</li>
+  <li><strong>Change the shadow tint:</strong> keep RGB spread at least <code>12</code>, such as warm umber <code>hsl(28 45% 18% / 0.38)</code> (light <code>0.20–0.55</code>) and <code>hsl(28 40% 24% / 0.22)</code> (light <code>0.12–0.36</code>).</li>
+  <li><strong>Soften for overcast daylight:</strong> contact blur <code>6px</code> (<code>2px–8px</code>, height <code>5px–16px</code>) and cast blur <code>20px</code> (<code>10px–28px</code>, at least <code>5px</code> softer).</li>
+</ul>
+<p><strong>Done when:</strong> your shelf holds up at 390px and 1280px, reads well in light and dark mode, and passes 7/7 in the grader.</p>
+<p>Write a 3-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you choose to change?</li>
+  <li>Why did you make that choice?</li>
+  <li>What did you try and discard?</li>
+</ol>
+<p><em>Example:</em></p>
+<ol>
+  <li>I moved the key light to 74% on the right, warmed shadows to hue 28 umber, and softened cast blur to 20px.</li>
+  <li>To my eye, soft warm shadows fit raw terracotta and limestone better than cool slate.</li>
+  <li>I tried a 44px shadow shift first, then pulled back to -22px so it stayed clear of the next vessel.</li>
+</ol>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you make an object on the web look weighty instead of like a floating cutout?"</p>
+<p><strong>30-second spoken answer:</strong> "One big blurry black shadow makes elements float and muddies warm surfaces. I split shadows into two layers: a tight 4px contact shadow under the base to anchor weight, plus a softer cast shadow three to four times blurrier along one shared light direction. I tint shadows to the room instead of pure black, and in dark mode I boost contact opacity alongside a thin rim light."</p>
+
+<h3>🗂 Key terms (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">key light</span><span class="v">đèn chính: primary light setting highlight placement and cast shadow direction.</span></div>
+  <div class="kv"><span class="k">fill light</span><span class="v">đèn bù: soft reflected light lifting detail on the shadow side.</span></div>
+  <div class="kv"><span class="k">rim light</span><span class="v">đèn viền: crisp grazing highlight separating silhouettes from the backdrop.</span></div>
+  <div class="kv"><span class="k">contact shadow</span><span class="v">bóng tiếp xúc: narrow, sharp dark seam right where an object meets its surface.</span></div>
+  <div class="kv"><span class="k">cast shadow</span><span class="v">bóng đổ: wider, softer shadow stretching away from the light source.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Three-point lighting pairs a key light for volume, a fill light for dark-side detail, and a rim light to separate edges.</li>
+  <li>A tight, sharp contact shadow right under the base is what grounds an object onto its surface.</li>
+  <li>Tinted shadows and one shared light direction prepare you for placing real lights in Blender in Lesson 9.4.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_images/Using_CSS_gradients" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Using CSS gradients (developer.mozilla.org)</span><span class="lc-sub">Official guide to linear-gradient angles and radial-gradient origins</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: box-shadow (developer.mozilla.org)</span><span class="lc-sub">Reference for inset rim shadows, offsets, and blur radius</span></span>
+</a>

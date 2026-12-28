@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng — Trang cá nhân từ tệp trống</title>
+<meta name="tieu-de-en" content="Interactive lab — Your personal site from an empty file">
+<meta name="tieu-de-vi" content="Mô phỏng — Trang cá nhân từ tệp trống">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.muc-nhay{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+.muc-nhay a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid var(--ke);border-radius:8px;text-decoration:none;color:var(--chu);background:var(--mat);font-size:var(--c1);font-weight:600}
+.muc-nhay a:hover{border-color:var(--nhan);color:var(--nhan)}
+.bo-cuc-keo{display:grid;gap:var(--s4);align-items:start}
+@media (min-width:900px){.bo-cuc-keo{grid-template-columns:320px 1fr}}
+.bang-nut{display:grid;gap:var(--s3)}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.nhom-nut button{min-height:44px;padding:0 var(--s3);font-size:var(--c1)}
+.dong-keo{display:grid;gap:4px}
+.dong-keo label{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--c1);color:var(--phu)}
+.ghi-chu-keo{font-size:12px;color:var(--phu);margin-top:-4px}
+.khung-xem-ngoai{border:1px solid var(--ke);border-radius:var(--bo);background:var(--ma);padding:var(--s3);overflow:hidden}
+.khung-xem{margin:0 auto;background:var(--mat);border:1px solid var(--ke);border-radius:8px;overflow:hidden}
+.khung-xem iframe{display:block;border:0;background:#f7f5f0}
+.hang-hanh-dong{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:var(--s3) 0}
+.lech-list{display:grid;gap:var(--s2);margin:var(--s3) 0 0;padding:0;list-style:none;font-size:var(--c1)}
+.lech-list li{padding:var(--s2) var(--s3);background:var(--vang-nen);border-radius:8px}
+.lech-list li.dung{background:var(--nhan-nen)}
+.xau-boc{border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--mat);margin:var(--s3) 0}
+.xau-boc iframe{display:block;width:100%;height:680px;border:0}
+.thanh-loi{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;justify-content:space-between;margin:0 0 var(--s3)}
+.dem-loi{font-size:var(--c3);font-weight:650;font-variant-numeric:tabular-nums}
+.danh-sach-loi{display:grid;gap:var(--s2);margin:var(--s3) 0 0;padding:0;list-style:none}
+.danh-sach-loi li{padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen);font-size:var(--c1)}
+.danh-sach-loi strong{display:block;margin-bottom:4px}
+textarea.o-ma{width:100%;min-height:220px;font-family:var(--mono);font-size:13px;line-height:1.5;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--nen);color:var(--chu);resize:vertical}
+.ket-qua-cham{display:grid;gap:var(--s2);margin:var(--s3) 0;padding:0;list-style:none}
+.ket-qua-cham li{padding:var(--s3);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+.ket-qua-cham li.truot{background:var(--canh-nen)}
+.ket-qua-cham .tieu-chi{font-weight:650;display:block;margin-bottom:4px}
+.chong-ngoai{border:1px solid var(--ke);border-radius:var(--bo);background:var(--ma);padding:var(--s3);overflow:hidden;margin-top:var(--s3)}
+.chong-san{position:relative;margin:0 auto;height:620px;background:var(--mat);border:1px solid var(--ke);border-radius:8px;overflow:hidden}
+.chong-san iframe{position:absolute;left:0;top:0;border:0}
+.an-do{position:fixed;left:-9999px;top:0;height:900px;border:0;visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.khung-xem{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-12-1-trang-ca-nhan">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Personal site from an empty file</span>
+    <span data-vi>Trang cá nhân từ tệp trống</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Explore the layout tokens at 390 px and desktop, spot seven realistic mistakes in the rough draft, and grade your own HTML and CSS against measured rules.</span>
+    <span data-vi>Kéo thử các token ở cỡ 390 px và máy tính, tìm bảy lỗi thường gặp ở bản chưa chỉnh, rồi tự chấm tệp HTML và CSS bạn tự gõ bằng số đo thật.</span>
+  </p>
+
+  <nav class="muc-nhay" aria-label="Jump to section">
+    <a href="#keo-thu"><span data-en>1. Live explorer</span><span data-vi>1. Kéo thử</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot 7 mistakes</span><span data-vi>2. Tìm 7 lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Self-grader &amp; overlay</span><span data-vi>3. Tự chấm &amp; chồng hình</span></a>
+  </nav>
+
+  <!-- 1. KEO THU -->
+  <section class="san" id="keo-thu">
+    <h2>
+      <span data-en>1. Live explorer</span>
+      <span data-vi>1. Kéo thử thông số thật</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Switch between 390 px and desktop, then drag any token below. The preview updates immediately and lists every value that drifts from the model.</span>
+      <span data-vi>Đổi giữa khung 390 px và màn rộng, rồi kéo các thông số bên dưới. Trang mẫu đổi ngay và báo rõ số nào đang lệch mẫu bao nhiêu.</span>
+    </p>
+
+    <div class="bo-cuc-keo">
+      <div class="bang-nut">
+        <div>
+          <p class="phu" style="margin-bottom:6px">
+            <span data-en>Preview width</span>
+            <span data-vi>Khung xem thử</span>
+          </p>
+          <div class="nhom-nut" role="group" aria-label="Preview width">
+            <button type="button" id="co-390" aria-pressed="true">390 px</button>
+            <button type="button" id="co-960" aria-pressed="false">960 px</button>
+          </div>
+        </div>
+
+        <div class="dong-keo">
+          <label for="sl-dem">
+            <span><span data-en>Side padding</span><span data-vi>Đệm ngang trang</span></span>
+            <span class="so" id="val-dem">16 px</span>
+          </label>
+          <input id="sl-dem" type="range" min="4" max="44" step="2" value="16">
+        </div>
+
+        <div class="dong-keo">
+          <label for="sl-nhip">
+            <span><span data-en>Section rhythm</span><span data-vi>Nhịp giữa các phần</span></span>
+            <span class="so" id="val-nhip">48 px</span>
+          </label>
+          <input id="sl-nhip" type="range" min="16" max="96" step="4" value="48">
+        </div>
+
+        <div class="dong-keo">
+          <label for="sl-co">
+            <span><span data-en>Hero heading size</span><span data-vi>Cỡ tiêu đề chính</span></span>
+            <span class="so" id="val-co">32 px</span>
+          </label>
+          <input id="sl-co" type="range" min="24" max="64" step="2" value="32">
+        </div>
+
+        <div class="dong-keo">
+          <label for="sl-dong">
+            <span><span data-en>Hero line-height</span><span data-vi>Chiều cao dòng tiêu đề</span></span>
+            <span class="so" id="val-dong">1,12</span>
+          </label>
+          <input id="sl-dong" type="range" min="1.00" max="1.70" step="0.02" value="1.12">
+        </div>
+
+        <div class="dong-keo">
+          <label for="sl-rong">
+            <span><span data-en>Lead max-width</span><span data-vi>Độ rộng đoạn mở đầu</span></span>
+            <span class="so" id="val-rong">54 ch</span>
+          </label>
+          <input id="sl-rong" type="range" min="32" max="84" step="2" value="54">
+          <span class="ghi-chu-keo">
+            <span data-en>Only visible at 960 px (the 390 px column is narrower than 32 ch).</span>
+            <span data-vi>Chỉ thấy đổi rõ ở khung 960 px (khung 390 px hẹp hơn 32 ch).</span>
+          </span>
+        </div>
+
+        <div>
+          <p class="phu" style="margin-bottom:6px">
+            <span data-en>Project thumbnail ratio</span>
+            <span data-vi>Tỉ lệ khung ảnh dự án</span>
+          </p>
+          <div class="nhom-nut" id="nhom-ti-le" role="group" aria-label="Thumbnail aspect ratio">
+            <button type="button" data-ratio="16 / 10" aria-pressed="true">16 / 10</button>
+            <button type="button" data-ratio="16 / 9" aria-pressed="false">16 / 9</button>
+            <button type="button" data-ratio="4 / 3" aria-pressed="false">4 / 3</button>
+            <button type="button" data-ratio="1 / 1" aria-pressed="false">1 / 1</button>
+          </div>
+        </div>
+
+        <div class="hang-hanh-dong">
+          <button type="button" id="ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+          <button type="button" id="chep-css" class="chinh"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+        </div>
+
+        <pre><code id="ma-keo"></code></pre>
+        <ul class="lech-list" id="bao-lech"></ul>
+      </div>
+
+      <div class="khung-xem-ngoai">
+        <div class="khung-xem" id="khung-mau-boc" style="width:390px">
+          <iframe id="khung-mau" src="ttg-12-1-trang-ca-nhan/mau.html" title="Model personal site preview"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TIM LOI -->
+  <section class="san" id="tim-loi">
+    <h2>
+      <span data-en>2. Spot the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi trên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any element inside the rough draft that looks cramped, uneven, or hard to read. Keyboard users can Tab into the frame and press Enter.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy chật, lệch nhịp hoặc khó đọc trên bản chưa chỉnh bên dưới. Dùng bàn phím thì bấm Tab vào khung rồi nhấn Enter.</span>
+    </p>
+
+    <div class="thanh-loi">
+      <div class="dem-loi" id="dem-loi">0/7</div>
+      <div class="nhom-nut">
+        <button type="button" id="nut-goi-y"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+        <button type="button" id="nut-lam-lai"><span data-en>Reset</span><span data-vi>Tìm lại</span></button>
+      </div>
+    </div>
+
+    <div id="thong-bao-loi" class="ket" aria-live="polite">
+      <span data-en>Click an area that feels wrong in the preview below to inspect it.</span>
+      <span data-vi>Bấm vào một vùng trông chưa ổn trong khung bên dưới để kiểm tra.</span>
+    </div>
+
+    <div class="xau-boc" data-xau>
+      <iframe id="khung-xau" src="ttg-12-1-trang-ca-nhan/xau.html" title="Rough draft with seven mistakes"></iframe>
+    </div>
+
+    <ul class="danh-sach-loi" id="ds-loi-tim"></ul>
+  </section>
+
+  <!-- 3. TU CHAM -->
+  <section class="san" id="tu-cham">
+    <h2>
+      <span data-en>3. Self-grader and overlay comparison</span>
+      <span data-vi>3. Tự chấm bằng số đo thật và chồng hình</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with its CSS inside style tags). The grader renders it inside a script-free sandbox iframe, measures both 390 px and 1280 px, and overlays your page over the model.</span>
+      <span data-vi>Dán trọn tệp HTML có kèm CSS của bạn vào ô dưới đây. Máy chấm dựng trang trong iframe không chạy script, đo thật ở cả 390 px lẫn 1280 px, rồi chồng bản của bạn lên mẫu.</span>
+    </p>
+
+    <label for="o-ma-hoc" style="display:block;font-size:var(--c1);color:var(--phu);margin-bottom:6px">
+      <span data-en>Your HTML + CSS code</span>
+      <span data-vi>Mã HTML và CSS của bạn</span>
+    </label>
+    <textarea id="o-ma-hoc" class="o-ma" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+    <div class="hang-hanh-dong">
+      <button type="button" id="nut-cham" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="dan-loi-giai"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="dan-ban-xau"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+      <button type="button" id="xoa-ma"><span data-en>Clear</span><span data-vi>Xoá</span></button>
+    </div>
+
+    <div id="tong-diem" class="ket" aria-live="polite" hidden></div>
+    <ul class="ket-qua-cham" id="ds-tieu-chi"></ul>
+
+    <h3>
+      <span data-en>Overlay on the model</span>
+      <span data-vi>Chồng bản của bạn lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <div>
+        <div class="nhom-nut" role="group" aria-label="Overlay viewport">
+          <button type="button" id="chong-390" aria-pressed="true">390 px</button>
+          <button type="button" id="chong-960" aria-pressed="false">960 px</button>
+        </div>
+      </div>
+      <label style="flex:1;min-width:200px">
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="val-mo">50%</span></span>
+        <input id="sl-mo" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+
+    <div class="chong-ngoai">
+      <div class="chong-san" id="chong-san" style="width:390px">
+        <iframe id="chong-mau" src="ttg-12-1-trang-ca-nhan/mau.html" title="Model reference layer"></iframe>
+        <iframe id="chong-ban" sandbox="allow-same-origin" srcdoc="" style="opacity:0.5" title="Your page overlay layer"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <iframe id="khung-do" class="an-do" sandbox="allow-same-origin" srcdoc="" title="Measurement sandbox"></iframe>
+</main>
+
+<script>
+(() => {
+  const { $, $$, t, khiDoiTieng } = window.UX;
+  const fmtEn = (n, d = 0) => Number(n).toFixed(d);
+  const fmtVi = (n, d = 0) => Number(n).toFixed(d).replace('.', ',');
+  const fmt = (n, d = 0) => (UX.lang === 'vi' ? fmtVi(n, d) : fmtEn(n, d));
+  const signed = (n, d = 0, unit = '') => {
+    const p = n > 0 ? '+' : '';
+    return p + fmt(n, d) + unit;
+  };
+
+  /* ---- 1. LIVE EXPLORER ---- */
+  const DEF = {
+    390: { dem: 16, nhip: 48, co: 32, dong: 1.12, rong: 54, ratio: '16 / 10' },
+    960: { dem: 32, nhip: 72, co: 52, dong: 1.12, rong: 54, ratio: '16 / 10' }
+  };
+  let viewW = 390;
+  let overlayW = 390;
+  let state = { ...DEF[390] };
+
+  const slDem = $('#sl-dem');
+  const slNhip = $('#sl-nhip');
+  const slCo = $('#sl-co');
+  const slDong = $('#sl-dong');
+  const slRong = $('#sl-rong');
+  const khungMau = $('#khung-mau');
+  const khungMauBoc = $('#khung-mau-boc');
+  const khungMauNgoai = khungMauBoc.parentElement;
+
+  function fitPreview(outerEl, boxEl, iframes, logicalW, visibleH) {
+    const style = getComputedStyle(outerEl);
+    const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0) + 4;
+    const avail = Math.max(260, outerEl.clientWidth - padX);
+    const scale = avail < logicalW ? avail / logicalW : 1;
+    const boxW = Math.round(logicalW * scale);
+    const frameH = Math.round(visibleH / scale);
+    boxEl.style.width = boxW + 'px';
+    boxEl.style.height = visibleH + 'px';
+    iframes.forEach((f) => {
+      f.style.width = logicalW + 'px';
+      f.style.height = frameH + 'px';
+      f.style.transformOrigin = 'top left';
+      f.style.transform = scale < 1 ? `scale(${scale})` : '';
+    });
+  }
+
+  function applyExplorerToFrame() {
+    try {
+      const doc = khungMau.contentDocument;
+      if (!doc || !doc.head) return;
+      let st = doc.getElementById('lab-override');
+      if (!st) {
+        st = doc.createElement('style');
+        st.id = 'lab-override';
+        doc.head.appendChild(st);
+      }
+      st.textContent = [
+        `.page { padding-inline: ${state.dem}px !important; }`,
+        `.hero, .section, .site-foot { padding-block: ${state.nhip}px !important; }`,
+        `.hero-title { font-size: ${state.co}px !important; line-height: ${state.dong.toFixed(2)} !important; }`,
+        `.hero-lead { max-width: ${state.rong}ch !important; }`,
+        `.proj-thumb { aspect-ratio: ${state.ratio} !important; }`
+      ].join('\n');
+    } catch {}
+  }
+
+  function renderExplorer() {
+    $('#val-dem').textContent = `${fmt(state.dem)} px`;
+    $('#val-nhip').textContent = `${fmt(state.nhip)} px`;
+    $('#val-co').textContent = `${fmt(state.co)} px`;
+    $('#val-dong').textContent = fmt(state.dong, 2);
+    $('#val-rong').textContent = `${fmt(state.rong)} ch`;
+
+    $('#co-390').setAttribute('aria-pressed', String(viewW === 390));
+    $('#co-960').setAttribute('aria-pressed', String(viewW === 960));
+    fitPreview(khungMauNgoai, khungMauBoc, [khungMau], viewW, 600);
+
+    $$('#nhom-ti-le button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.ratio === state.ratio));
+    });
+
+    const cssLines = [
+      `.page { padding-inline: ${state.dem}px; }`,
+      `.hero, .section, .site-foot { padding-block: ${state.nhip}px; }`,
+      `.hero-title { font-size: ${state.co}px; line-height: ${state.dong.toFixed(2)}; }`,
+      `.hero-lead { max-width: ${state.rong}ch; }`,
+      `.proj-thumb { aspect-ratio: ${state.ratio}; }`
+    ].join('\n');
+    $('#ma-keo').textContent = cssLines;
+
+    const base = DEF[viewW];
+    const diffs = [];
+    if (state.dem !== base.dem) {
+      diffs.push(t(
+        `Side padding: ${fmt(state.dem)} px (model ${fmt(base.dem)} px, diff ${signed(state.dem - base.dem, 0, ' px')})`,
+        `Đệm ngang trang: ${fmt(state.dem)} px (mẫu ${fmt(base.dem)} px, lệch ${signed(state.dem - base.dem, 0, ' px')})`
+      ));
+    }
+    if (state.nhip !== base.nhip) {
+      diffs.push(t(
+        `Section rhythm: ${fmt(state.nhip)} px (model ${fmt(base.nhip)} px, diff ${signed(state.nhip - base.nhip, 0, ' px')})`,
+        `Nhịp giữa các phần: ${fmt(state.nhip)} px (mẫu ${fmt(base.nhip)} px, lệch ${signed(state.nhip - base.nhip, 0, ' px')})`
+      ));
+    }
+    if (state.co !== base.co) {
+      diffs.push(t(
+        `Hero heading size: ${fmt(state.co)} px (model ${fmt(base.co)} px, diff ${signed(state.co - base.co, 0, ' px')})`,
+        `Cỡ tiêu đề chính: ${fmt(state.co)} px (mẫu ${fmt(base.co)} px, lệch ${signed(state.co - base.co, 0, ' px')})`
+      ));
+    }
+    if (Math.abs(state.dong - base.dong) > 0.005) {
+      diffs.push(t(
+        `Hero line-height: ${fmt(state.dong, 2)} (model ${fmt(base.dong, 2)}, diff ${signed(state.dong - base.dong, 2)})`,
+        `Chiều cao dòng tiêu đề: ${fmt(state.dong, 2)} (mẫu ${fmt(base.dong, 2)}, lệch ${signed(state.dong - base.dong, 2)})`
+      ));
+    }
+    if (state.rong !== base.rong) {
+      diffs.push(t(
+        `Lead width: ${fmt(state.rong)} ch (model ${fmt(base.rong)} ch, diff ${signed(state.rong - base.rong, 0, ' ch')})`,
+        `Độ rộng đoạn mở đầu: ${fmt(state.rong)} ch (mẫu ${fmt(base.rong)} ch, lệch ${signed(state.rong - base.rong, 0, ' ch')})`
+      ));
+    }
+    if (state.ratio !== base.ratio) {
+      diffs.push(t(
+        `Thumbnail ratio: ${state.ratio} (model ${base.ratio})`,
+        `Tỉ lệ khung ảnh dự án: ${state.ratio} (mẫu ${base.ratio})`
+      ));
+    }
+
+    const ul = $('#bao-lech');
+    ul.innerHTML = '';
+    if (!diffs.length) {
+      const li = document.createElement('li');
+      li.className = 'dung';
+      li.textContent = t(
+        `Matches every model value for ${fmt(viewW)} px.`,
+        `Đang khớp toàn bộ thông số mẫu ở cỡ ${fmt(viewW)} px.`
+      );
+      ul.appendChild(li);
+    } else {
+      diffs.forEach((d) => {
+        const li = document.createElement('li');
+        li.textContent = d;
+        ul.appendChild(li);
+      });
+    }
+    applyExplorerToFrame();
+  }
+
+  function syncSliders() {
+    slDem.value = String(state.dem);
+    slNhip.value = String(state.nhip);
+    slCo.value = String(state.co);
+    slDong.value = state.dong.toFixed(2);
+    slRong.value = String(state.rong);
+  }
+
+  function setViewport(w) {
+    viewW = w;
+    state = { ...DEF[w] };
+    syncSliders();
+    renderExplorer();
+  }
+
+  $('#co-390').addEventListener('click', () => setViewport(390));
+  $('#co-960').addEventListener('click', () => setViewport(960));
+  slDem.addEventListener('input', () => { state.dem = Number(slDem.value); renderExplorer(); });
+  slNhip.addEventListener('input', () => { state.nhip = Number(slNhip.value); renderExplorer(); });
+  slCo.addEventListener('input', () => { state.co = Number(slCo.value); renderExplorer(); });
+  slDong.addEventListener('input', () => { state.dong = Number(slDong.value); renderExplorer(); });
+  slRong.addEventListener('input', () => { state.rong = Number(slRong.value); renderExplorer(); });
+  $$('#nhom-ti-le button').forEach((b) => {
+    b.addEventListener('click', () => { state.ratio = b.dataset.ratio; renderExplorer(); });
+  });
+  $('#ve-mau').addEventListener('click', () => setViewport(viewW));
+  $('#chep-css').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#ma-keo').textContent);
+      const b = $('#chep-css');
+      const old = b.innerHTML;
+      b.textContent = t('Copied', 'Đã chép');
+      setTimeout(() => { b.innerHTML = old; }, 1200);
+    } catch {}
+  });
+  khungMau.addEventListener('load', applyExplorerToFrame);
+
+  /* ---- 2. SPOT 7 MISTAKES ---- */
+  const BUGS = {
+    1: {
+      en: ['Cramped navigation tap targets', 'Links sit only 22 px tall and 6 px apart, making thumb taps unreliable on a phone.', 'Give each navigation link at least min-height: 44px and a 16 px gap.'],
+      vi: ['Vùng bấm điều hướng quá chật', 'Mỗi liên kết chỉ cao khoảng 22 px và cách nhau 6 px nên rất dễ bấm nhầm trên điện thoại.', 'Đặt min-height: 44px cho từng liên kết và giữ khoảng cách 16 px.']
+    },
+    2: {
+      en: ['Loose display headline with no font contrast', 'A 1.65 line-height and flat sans font scatter the headline into disconnected lines.', 'Pair the display serif font with a tighter line-height around 1.12.'] ,
+      vi: ['Tiêu đề lớn giãn dòng rời rạc', 'Chiều cao dòng 1,65 cùng một phông thân làm câu mở đầu tách rời từng dòng, mất điểm nhấn.', 'Dùng phông có chân cho tiêu đề và siết chiều cao dòng về khoảng 1,12.']
+    },
+    3: {
+      en: ['Unconstrained lead paragraph width', 'Without a max-width, the intro sentence stretches wall to wall and tires the eye.', 'Cap the lead paragraph around max-width: 54ch so lines stay comfortable to scan.'] ,
+      vi: ['Đoạn mở đầu tràn suốt ngang trang', 'Không chặn độ rộng khiến dòng chữ kéo dài quá 90 ký tự, mắt dễ lạc khi xuống dòng.', 'Giới hạn đoạn mở đầu khoảng max-width: 54ch để mắt đọc tự nhiên.']
+    },
+    4: {
+      en: ['Two competing loud buttons with heavy shadows', 'Both actions shout with solid colours and thick dark shadows, hiding the primary choice.', 'Fill only the primary button with the single accent colour and keep the second button plain with a 1 px border.'] ,
+      vi: ['Hai nút cùng tô đậm và đổ bóng nặng', 'Cả hai nút đều tô nền đậm chói kèm bóng đen dày nên người xem không biết nút nào chính.', 'Chỉ tô màu nhấn cho nút chính, bỏ bóng dày và để nút phụ nền trong suốt viền 1 px.']
+    },
+    5: {
+      en: ['Mismatched thumbnail heights and equal nested radii', 'Each project preview has a random height and uses the same 20 px radius as its outer box.', 'Lock every thumbnail to aspect-ratio: 16 / 10 with overflow: hidden and a clean frame.'] ,
+      vi: ['Khung ảnh cao thấp lộn xộn, bo góc trong bằng ngoài', 'Ba ảnh bìa mỗi cái một chiều cao và dùng bo góc 20 px bằng đúng vỏ ngoài khiến góc bị phình.', 'Khoá mọi khung ảnh bằng aspect-ratio: 16 / 10 cùng overflow: hidden.']
+    },
+    6: {
+      en: ['Inner spacing wider than outer spacing, inside heavy boxes', 'A 38 px inner gap against an 8 px gap between projects visually merges one project into the next.', 'Make outer spacing between projects larger than inner spacing and replace heavy boxes with 1 px hairlines.'] ,
+      vi: ['Khoảng trong rộng hơn khoảng ngoài, lại bọc hộp dày', 'Khe trong tới 38 px trong khi khe giữa hai dự án chỉ 8 px làm mắt ghép nhầm ảnh với chữ.', 'Đặt khoảng ngoài rộng hơn khoảng trong và tách dự án bằng đường kẻ 1 px thay vì hộp viền dày.']
+    },
+    7: {
+      en: ['Low-contrast footer email hugged against the bottom', 'Light grey text on warm paper drops to 1.88:1 contrast, failing AA, with almost no bottom breathing room.', 'Use the high-contrast accent token and keep generous vertical padding on the footer.'] ,
+      vi: ['Liên kết thư ở chân trang trượt tương phản và sát mép đáy', 'Màu xám nhạt trên nền sáng chỉ đạt 1,88 lần tương phản (trượt AA) và bị ép sát mép dưới.', 'Dùng màu nhấn đủ tương phản và giữ khoảng đệm trên dưới thoáng ở chân trang.']
+    }
+  };
+
+  const found = new Set();
+  const khungXau = $('#khung-xau');
+
+  function wireUglyFrame() {
+    try {
+      const doc = khungXau.contentDocument;
+      if (!doc || !doc.head) return;
+      let st = doc.getElementById('xau-tool');
+      if (!st) {
+        st = doc.createElement('style');
+        st.id = 'xau-tool';
+        st.textContent = [
+          '[data-loi]{cursor:pointer;position:relative;transition:outline-color 140ms ease}',
+          '[data-loi]:hover:not(:has([data-loi]:hover)){outline:2px dashed #a33b1f;outline-offset:4px}',
+          '[data-loi].da-tim{outline:3px solid #0f6e56;outline-offset:4px}',
+          '[data-loi].goi-y{outline:3px dashed #8a5a00;outline-offset:6px}'
+        ].join('\n');
+        doc.head.appendChild(st);
+      }
+      doc.querySelectorAll('[data-loi]').forEach((el) => {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        const id = Number(el.getAttribute('data-loi'));
+        const pick = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          found.add(id);
+          doc.querySelectorAll(`[data-loi="${id}"]`).forEach((node) => {
+            node.classList.remove('goi-y');
+            node.classList.add('da-tim');
+          });
+          showBugNotice(id);
+          renderBugs();
+        };
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') pick(ev);
+        });
+      });
+    } catch {}
+  }
+
+  let lastBug = null;
+  function showBugNotice(id) {
+    lastBug = id;
+    const info = BUGS[id][UX.lang];
+    const box = $('#thong-bao-loi');
+    box.className = 'ket';
+    box.innerHTML = `<strong>#${id} · ${info[0]}</strong><br>${info[1]} ${info[2]}`;
+  }
+
+  function renderBugs() {
+    $('#dem-loi').textContent = `${found.size}/7`;
+    if (lastBug && found.has(lastBug)) {
+      showBugNotice(lastBug);
+    }
+    const ul = $('#ds-loi-tim');
+    ul.innerHTML = '';
+    [...found].sort((a, b) => a - b).forEach((id) => {
+      const info = BUGS[id][UX.lang];
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>#${id} · ${info[0]}</strong><span>${info[1]} ${info[2]}</span>`;
+      ul.appendChild(li);
+    });
+  }
+
+  $('#nut-goi-y').addEventListener('click', () => {
+    try {
+      const doc = khungXau.contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll('.goi-y').forEach((e) => e.classList.remove('goi-y'));
+      for (let i = 1; i <= 7; i++) {
+        if (!found.has(i)) {
+          const els = doc.querySelectorAll(`[data-loi="${i}"]`);
+          if (els.length) {
+            els.forEach((node) => node.classList.add('goi-y'));
+            els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const box = $('#thong-bao-loi');
+            box.className = 'ket luu-y';
+            box.textContent = t(
+              'Hint highlighted with a dashed ring inside the frame. Look closely and click it.',
+              'Đã khoanh vùng gợi ý bằng nét đứt trong khung. Hãy quan sát kỹ rồi bấm vào đó.'
+            );
+          }
+          break;
+        }
+      }
+    } catch {}
+  });
+
+  $('#nut-lam-lai').addEventListener('click', () => {
+    found.clear();
+    lastBug = null;
+    try {
+      const doc = khungXau.contentDocument;
+      if (doc) doc.querySelectorAll('[data-loi]').forEach((e) => e.classList.remove('da-tim', 'goi-y'));
+    } catch {}
+    const box = $('#thong-bao-loi');
+    box.className = 'ket';
+    box.textContent = t(
+      'Click an area that feels wrong in the preview below to inspect it.',
+      'Bấm vào một vùng trông chưa ổn trong khung bên dưới để kiểm tra.'
+    );
+    renderBugs();
+  });
+
+  khungXau.addEventListener('load', wireUglyFrame);
+
+  /* ---- 3. SELF-GRADER & OVERLAY ---- */
+  const oMa = $('#o-ma-hoc');
+  const khungDo = $('#khung-do');
+  const chongMau = $('#chong-mau');
+  const chongBan = $('#chong-ban');
+  const chongSan = $('#chong-san');
+  const chongNgoai = chongSan.parentElement;
+  let lastResults = null;
+
+  function prepSrcdoc(raw) {
+    return raw.replace(/href=["']\.\.\/phong\/phong\.css["']/g, 'href="phong/phong.css"');
+  }
+
+  function forceTheme(html, mode) {
+    if (mode === 'light') {
+      return html
+        .replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi, '(max-width: 0px)')
+        .replace(/\(\s*prefers-color-scheme\s*:\s*light\s*\)/gi, '(min-width: 0px)');
+    }
+    return html
+      .replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi, '(min-width: 0px)')
+      .replace(/\(\s*prefers-color-scheme\s*:\s*light\s*\)/gi, '(max-width: 0px)');
+  }
+
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = 1;
+  colorCanvas.height = 1;
+  const colorCtx = colorCanvas.getContext('2d', { willReadFrequently: true });
+
+  function parseColor(str) {
+    if (!str || !String(str).trim()) return null;
+    colorCtx.clearRect(0, 0, 1, 1);
+    colorCtx.fillStyle = 'rgba(0, 0, 0, 0)';
+    colorCtx.fillStyle = str;
+    colorCtx.fillRect(0, 0, 1, 1);
+    const d = colorCtx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  }
+
+  function compositeRGB(fg, bg) {
+    if (!fg) return bg;
+    const a = fg[3];
+    if (a >= 0.999 || !bg) return [fg[0], fg[1], fg[2], 1];
+    return [
+      Math.round(fg[0] * a + bg[0] * (1 - a)),
+      Math.round(fg[1] * a + bg[1] * (1 - a)),
+      Math.round(fg[2] * a + bg[2] * (1 - a)),
+      1
+    ];
+  }
+
+  function effectivePageBg(doc, win, fallback) {
+    const htmlBg = parseColor(win.getComputedStyle(doc.documentElement).backgroundColor);
+    const bodyBg = parseColor(win.getComputedStyle(doc.body).backgroundColor);
+    return compositeRGB(bodyBg, compositeRGB(htmlBg, fallback));
+  }
+
+  function lumRGB(rgb) {
+    const c = rgb.slice(0, 3).map((v) => {
+      const s = v / 255;
+      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrastRGB(fg, bg) {
+    if (!fg || !bg) return 0;
+    const solidFg = compositeRGB(fg, bg);
+    const l1 = lumRGB(solidFg), l2 = lumRGB(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  function checkFocusVisible(doc) {
+    let foundFocus = false;
+    let killed = false;
+    const walk = (rules) => {
+      if (!rules) return;
+      for (const r of rules) {
+        if (r.type === 1 && r.selectorText && /:focus-visible\b/.test(r.selectorText)) {
+          const st = r.style;
+          const o = (st.getPropertyValue('outline') || '').trim().toLowerCase();
+          const os = (st.getPropertyValue('outline-style') || '').trim().toLowerCase();
+          const ow = (st.getPropertyValue('outline-width') || '').trim().toLowerCase();
+          const bs = (st.getPropertyValue('box-shadow') || '').trim().toLowerCase();
+          const noOutline = o === 'none' || o === '0' || o === '0px' || os === 'none' || ow === '0' || ow === '0px';
+          const hasOutline = !noOutline && Boolean((o && o !== 'none' && o !== '0' && o !== '0px') || (os && os !== 'none'));
+          const hasShadow = Boolean(bs && bs !== 'none');
+          if (hasOutline || hasShadow) {
+            foundFocus = true;
+            killed = false;
+          } else if (noOutline) {
+            killed = true;
+          }
+        } else if (r.cssRules) {
+          walk(r.cssRules);
+        }
+      }
+    };
+    for (const sheet of doc.styleSheets) {
+      try { walk(sheet.cssRules); } catch {}
+    }
+    return foundFocus && !killed;
+  }
+
+  function measureThemeContrast(doc, fallback) {
+    const win = doc.defaultView;
+    const pageBg = effectivePageBg(doc, win, fallback);
+    const bodyFg = parseColor(win.getComputedStyle(doc.body).color);
+    const softEl = doc.querySelector('.hero-lead') || doc.querySelector('.proj-desc');
+    const softFg = softEl ? parseColor(win.getComputedStyle(softEl).color) : null;
+    const mailEl = doc.querySelector('.contact-mail');
+    const mailFg = mailEl ? parseColor(win.getComputedStyle(mailEl).color) : null;
+    const btnEl = doc.querySelector('.btn-primary');
+    const btnSt = btnEl ? win.getComputedStyle(btnEl) : null;
+    const btnBg = btnSt ? compositeRGB(parseColor(btnSt.backgroundColor), pageBg) : null;
+    const btnFg = btnSt ? parseColor(btnSt.color) : null;
+    const body = contrastRGB(bodyFg, pageBg);
+    const soft = contrastRGB(softFg, pageBg);
+    const mail = contrastRGB(mailFg, pageBg);
+    const btn = contrastRGB(btnFg, btnBg);
+    return { body, soft, mail, btn, min: Math.min(body, soft, mail, btn) };
+  }
+
+  function loadFrame(frame, width, html) {
+    return new Promise((resolve) => {
+      frame.style.width = width + 'px';
+      frame.onload = () => setTimeout(() => resolve(frame.contentDocument), 40);
+      frame.srcdoc = html;
+    });
+  }
+
+  async function gradeCode(raw) {
+    const code = raw.trim();
+    if (!code) return;
+    const html = prepSrcdoc(code);
+    chongBan.srcdoc = html;
+
+    const doc390 = await loadFrame(khungDo, 390, forceTheme(html, 'light'));
+    const w390 = doc390.defaultView;
+    const scrollW = doc390.documentElement.scrollWidth;
+    const page390 = doc390.querySelector('.page');
+    const padLeft390 = page390 ? parseFloat(w390.getComputedStyle(page390).paddingLeft) : 0;
+    const sec390 = doc390.querySelector('.section');
+    const secPad390 = sec390 ? parseFloat(w390.getComputedStyle(sec390).paddingTop) : 0;
+
+    const tapEls = [...doc390.querySelectorAll('.site-nav a, .hero-actions a')];
+    const minTap = tapEls.length
+      ? Math.min(...tapEls.map((el) => el.getBoundingClientRect().height))
+      : 0;
+
+    const projs390 = [...doc390.querySelectorAll('.project')];
+    let stacked390 = false;
+    let innerGap390 = 0;
+    let outerGap390 = 0;
+    if (projs390.length >= 2) {
+      const t0 = projs390[0].querySelector('.proj-thumb')?.getBoundingClientRect();
+      const b0 = projs390[0].querySelector('.proj-body')?.getBoundingClientRect();
+      const p0 = projs390[0].getBoundingClientRect();
+      const p1 = projs390[1].getBoundingClientRect();
+      if (t0 && b0) {
+        stacked390 = b0.top >= t0.bottom - 2;
+        innerGap390 = Math.round(b0.top - t0.bottom);
+      }
+      outerGap390 = Math.round(p1.top - p0.bottom);
+    }
+
+    const docDesk = await loadFrame(khungDo, 1280, forceTheme(html, 'light'));
+    const wDesk = docDesk.defaultView;
+    const pageDesk = docDesk.querySelector('.page');
+    const pageWDesk = pageDesk ? Math.round(pageDesk.getBoundingClientRect().width) : 1280;
+
+    const bodySt = wDesk.getComputedStyle(docDesk.body);
+    const h1 = docDesk.querySelector('h1');
+    const h1St = h1 ? wDesk.getComputedStyle(h1) : null;
+    const h1Size = h1St ? parseFloat(h1St.fontSize) : 0;
+    const h1Line = h1St ? parseFloat(h1St.lineHeight) : 0;
+    const h1Ratio = h1Size ? h1Line / h1Size : 0;
+    const fontsDiffer = h1St ? h1St.fontFamily.toLowerCase() !== bodySt.fontFamily.toLowerCase() : false;
+
+    const lead = docDesk.querySelector('.hero-lead');
+    const leadW = lead ? Math.round(lead.getBoundingClientRect().width) : 1280;
+
+    const pri = docDesk.querySelector('.btn-primary');
+    const gho = docDesk.querySelector('.btn-ghost');
+    const priSt = pri ? wDesk.getComputedStyle(pri) : null;
+    const priBg = priSt ? parseColor(priSt.backgroundColor) : null;
+    const priRad = priSt ? parseFloat(priSt.borderTopLeftRadius) : 0;
+    const ghoBg = gho ? parseColor(wDesk.getComputedStyle(gho).backgroundColor) : null;
+    const priFilled = priBg && priBg[3] > 0.5;
+    const ghoQuiet = ghoBg && (ghoBg[3] < 0.2 || (priBg && Math.abs(priBg[0] - ghoBg[0]) + Math.abs(priBg[1] - ghoBg[1]) + Math.abs(priBg[2] - ghoBg[2]) > 80 && ghoBg[3] < 0.5));
+    const hasFocusRule = checkFocusVisible(docDesk);
+
+    const thumbs = [...docDesk.querySelectorAll('.proj-thumb')];
+    const ratios = thumbs.map((el) => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 ? r.width / r.height : 0;
+    });
+    const ratioMin = ratios.length ? Math.min(...ratios) : 0;
+    const ratioMax = ratios.length ? Math.max(...ratios) : 0;
+    const ratioSpread = ratioMax - ratioMin;
+    const thumbsOverflow = thumbs.length > 0 && thumbs.every((el) => wDesk.getComputedStyle(el).overflow === 'hidden');
+
+    const lightCr = measureThemeContrast(docDesk, [255, 255, 255, 1]);
+
+    const p0Desk = docDesk.querySelector('.project');
+    let twoColDesk = false;
+    if (p0Desk) {
+      const t0 = p0Desk.querySelector('.proj-thumb')?.getBoundingClientRect();
+      const b0 = p0Desk.querySelector('.proj-body')?.getBoundingClientRect();
+      if (t0 && b0) twoColDesk = b0.left >= t0.right - 2;
+    }
+
+    const docDark = await loadFrame(khungDo, 1280, forceTheme(html, 'dark'));
+    const darkCr = measureThemeContrast(docDark, [18, 18, 18, 1]);
+
+    lastResults = [
+      {
+        ok: scrollW <= 390 && padLeft390 >= 12 && secPad390 >= 24 && pageWDesk >= 740 && pageWDesk <= 1120,
+        en: ['1. Mobile 390 px shell and page container', `Measured scrollWidth ${fmtEn(scrollW)} px, mobile side padding ${fmtEn(padLeft390)} px, section padding ${fmtEn(secPad390)} px, desktop width ${fmtEn(pageWDesk)} px. Needs scrollWidth <= 390 px, side padding >= 12 px, section padding >= 24 px, and desktop .page width in 740–1120 px (Step 1).`],
+        vi: ['1. Khung 390 px không tràn ngang và giới hạn bề rộng', `Đo được scrollWidth ${fmtVi(scrollW)} px, đệm ngang ${fmtVi(padLeft390)} px, đệm dọc phần ${fmtVi(secPad390)} px, bề rộng .page ở 1280 px là ${fmtVi(pageWDesk)} px. Cần scrollWidth <= 390 px, đệm ngang >= 12 px, đệm dọc >= 24 px và bề rộng .page trong 740–1120 px (Bước 1).`]
+      },
+      {
+        ok: h1Size >= 28 && h1Ratio >= 1.05 && h1Ratio <= 1.32 && fontsDiffer,
+        en: ['2. Two-font display hierarchy and tight headline leading', `Measured h1 ${fmtEn(h1Size)} px, line-height ratio ${fmtEn(h1Ratio, 2)}, distinct display font: ${fontsDiffer ? 'yes' : 'no'}. Needs h1 >= 28 px, ratio in 1.05–1.32, and a display font different from body (Step 2).`],
+        vi: ['2. Thứ bậc hai phông chữ và chiều cao dòng tiêu đề gọn', `Đo được h1 ${fmtVi(h1Size)} px, tỉ lệ chiều cao dòng ${fmtVi(h1Ratio, 2)}, khác phông thân: ${fontsDiffer ? 'có' : 'chưa'}. Cần h1 >= 28 px, tỉ lệ trong 1,05–1,32 và dùng phông riêng cho tiêu đề (Bước 2).`]
+      },
+      {
+        ok: leadW > 200 && leadW <= 640,
+        en: ['3. Comfortable line width on the hero lead', `Measured .hero-lead width ${fmtEn(leadW)} px at 1280 px viewport. Needs <= 640 px so lines stay easy to scan (Step 2).`],
+        vi: ['3. Đoạn mở đầu giữ độ dài dòng dễ đọc', `Đo được độ rộng .hero-lead là ${fmtVi(leadW)} px ở màn 1280 px. Cần <= 640 px để dòng chữ không kéo quá dài (Bước 2).`]
+      },
+      {
+        ok: minTap >= 44,
+        en: ['4. Touch targets at least 44 px tall', `Smallest navigation or action link measured ${fmtEn(minTap)} px tall. Every link in .site-nav and .hero-actions needs >= 44 px (Steps 2–3).`],
+        vi: ['4. Vùng bấm điều hướng và nút tối thiểu 44 px', `Liên kết nhỏ nhất trong .site-nav và .hero-actions cao ${fmtVi(minTap)} px. Mọi vùng bấm đều cần >= 44 px (Bước 2–3).`]
+      },
+      {
+        ok: Boolean(priFilled && priRad >= 4 && ghoQuiet && hasFocusRule),
+        en: ['5. Primary vs secondary button contrast and keyboard focus', `Primary filled: ${priFilled ? 'yes' : 'no'}, corner radius ${fmtEn(priRad)} px, quiet ghost button: ${ghoQuiet ? 'yes' : 'no'}, visible :focus-visible outline: ${hasFocusRule ? 'yes' : 'no'}. Keep one filled rounded button, a quiet ghost button, and a visible :focus-visible outline (Step 3).`],
+        vi: ['5. Phân cấp nút chính phụ và vòng tiêu điểm bàn phím', `Nút chính tô màu: ${priFilled ? 'có' : 'chưa'}, bo góc ${fmtVi(priRad)} px, nút phụ nhẹ: ${ghoQuiet ? 'có' : 'chưa'}, vòng :focus-visible hiện rõ: ${hasFocusRule ? 'có' : 'chưa'}. Cần một nút chính bo góc nổi bật, nút phụ nền trong và có vòng :focus-visible không đặt outline: none (Bước 3).`]
+      },
+      {
+        ok: ratios.length >= 3 && ratioSpread <= 0.08 && ratioMin >= 1.2 && ratioMax <= 2.0 && thumbsOverflow && innerGap390 >= 12 && outerGap390 > innerGap390,
+        en: ['6. Uniform thumbnail ratio and inner < outer spacing', `Thumbnail ratio range ${fmtEn(ratioMin, 2)}–${fmtEn(ratioMax, 2)}, overflow hidden: ${thumbsOverflow ? 'yes' : 'no'}, inner gap ${fmtEn(innerGap390)} px vs outer gap ${fmtEn(outerGap390)} px. Needs uniform ratio in 1.20–2.00, overflow hidden, inner gap >= 12 px and outer > inner (Step 4).`],
+        vi: ['6. Ảnh dự án đồng tỉ lệ và khoảng trong nhỏ hơn khoảng ngoài', `Tỉ lệ ảnh ${fmtVi(ratioMin, 2)}–${fmtVi(ratioMax, 2)}, overflow hidden: ${thumbsOverflow ? 'có' : 'chưa'}, khe trong ${fmtVi(innerGap390)} px so với khe ngoài ${fmtVi(outerGap390)} px. Cần tỉ lệ đều trong 1,20–2,00, overflow hidden, khe trong >= 12 px và khe ngoài > khe trong (Bước 4).`]
+      },
+      {
+        ok: lightCr.min >= 4.5 && darkCr.min >= 4.5 && stacked390 && twoColDesk,
+        en: ['7. Light & dark AA contrast and 390 px to desktop two-column shift', `Light min contrast ${fmtEn(lightCr.min, 2)}:1 (body ${fmtEn(lightCr.body, 2)}, muted ${fmtEn(lightCr.soft, 2)}, email ${fmtEn(lightCr.mail, 2)}, primary button ${fmtEn(lightCr.btn, 2)}); dark min ${fmtEn(darkCr.min, 2)}:1 (body ${fmtEn(darkCr.body, 2)}, muted ${fmtEn(darkCr.soft, 2)}, email ${fmtEn(darkCr.mail, 2)}, primary button ${fmtEn(darkCr.btn, 2)}); stacked at 390 px: ${stacked390 ? 'yes' : 'no'}, two columns at 1280 px: ${twoColDesk ? 'yes' : 'no'}. Needs >= 4.5:1 in both themes and two columns on desktop (Step 5).`],
+        vi: ['7. Tương phản AA cả hai nền và mở hai cột trên màn rộng', `Tương phản thấp nhất nền sáng ${fmtVi(lightCr.min, 2)} lần (chữ thân ${fmtVi(lightCr.body, 2)}, chữ phụ ${fmtVi(lightCr.soft, 2)}, thư ${fmtVi(lightCr.mail, 2)}, nút chính ${fmtVi(lightCr.btn, 2)}); nền tối ${fmtVi(darkCr.min, 2)} lần (chữ thân ${fmtVi(darkCr.body, 2)}, chữ phụ ${fmtVi(darkCr.soft, 2)}, thư ${fmtVi(darkCr.mail, 2)}, nút chính ${fmtVi(darkCr.btn, 2)}); xếp dọc ở 390 px: ${stacked390 ? 'có' : 'chưa'}, hai cột ở 1280 px: ${twoColDesk ? 'có' : 'chưa'}. Cần >= 4,5 lần ở cả hai nền và hai cột trên màn rộng (Bước 5).`]
+      }
+    ];
+    renderGrade();
+  }
+
+  function renderGrade() {
+    if (!lastResults) return;
+    const pass = lastResults.filter((r) => r.ok).length;
+    const sum = $('#tong-diem');
+    sum.hidden = false;
+    sum.className = pass === lastResults.length ? 'ket' : 'ket hong';
+    sum.textContent = t(
+      `Passed ${pass} of ${lastResults.length} checks.`,
+      `Đạt ${pass}/${lastResults.length} tiêu chí.`
+    );
+    const ul = $('#ds-tieu-chi');
+    ul.innerHTML = '';
+    lastResults.forEach((r) => {
+      const li = document.createElement('li');
+      if (!r.ok) li.className = 'truot';
+      const [title, desc] = r[UX.lang];
+      const mark = r.ok ? t('Pass', 'Đạt') : t('Needs fix', 'Chưa đạt');
+      li.innerHTML = `<span class="tieu-chi">${mark} · ${title}</span><span>${desc}</span>`;
+      ul.appendChild(li);
+    });
+  }
+
+  async function pasteFrom(path) {
+    try {
+      const res = await fetch(path);
+      if (!res.ok) return;
+      oMa.value = await res.text();
+      await gradeCode(oMa.value);
+    } catch {}
+  }
+
+  $('#nut-cham').addEventListener('click', () => gradeCode(oMa.value));
+  $('#dan-loi-giai').addEventListener('click', () => pasteFrom('ttg-12-1-trang-ca-nhan/loi-giai.html'));
+  $('#dan-ban-xau').addEventListener('click', () => pasteFrom('ttg-12-1-trang-ca-nhan/xau.html'));
+  $('#xoa-ma').addEventListener('click', () => {
+    oMa.value = '';
+    chongBan.srcdoc = '';
+    $('#tong-diem').hidden = true;
+    $('#ds-tieu-chi').innerHTML = '';
+    lastResults = null;
+  });
+
+  const slMo = $('#sl-mo');
+  slMo.addEventListener('input', () => {
+    const v = Number(slMo.value);
+    $('#val-mo').textContent = `${fmt(v)}%`;
+    chongBan.style.opacity = String(v / 100);
+  });
+  function fitOverlay() {
+    fitPreview(chongNgoai, chongSan, [chongMau, chongBan], overlayW, 620);
+  }
+  $('#chong-390').addEventListener('click', () => {
+    overlayW = 390;
+    $('#chong-390').setAttribute('aria-pressed', 'true');
+    $('#chong-960').setAttribute('aria-pressed', 'false');
+    fitOverlay();
+  });
+  $('#chong-960').addEventListener('click', () => {
+    overlayW = 960;
+    $('#chong-390').setAttribute('aria-pressed', 'false');
+    $('#chong-960').setAttribute('aria-pressed', 'true');
+    fitOverlay();
+  });
+  window.addEventListener('resize', () => {
+    fitPreview(khungMauNgoai, khungMauBoc, [khungMau], viewW, 600);
+    fitOverlay();
+  });
+
+  khiDoiTieng(() => {
+    renderExplorer();
+    renderBugs();
+    renderGrade();
+  });
+
+  syncSliders();
+  renderExplorer();
+  fitOverlay();
+})();
+</script>
+</body>
+</html>

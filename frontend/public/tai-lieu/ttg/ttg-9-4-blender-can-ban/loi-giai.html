@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lời giải — Căn nhà nhỏ dựng bằng Blender (nha.py)</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --stage: #efece4;
+  --ink: #1e211d;
+  --muted: #5a6058;
+  --line: #dedbd2;
+  --code: #efede6;
+  --accent: #a84b31;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181a;
+    --surface: #1b2124;
+    --stage: #181e22;
+    --ink: #eceee9;
+    --muted: #a1aba4;
+    --line: #2d363b;
+    --code: #232b2f;
+    --accent: #e0876b;
+    --accent-ink: #161816;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) 20px 64px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 36px 0 12px;
+  font-size: 21px;
+  font-weight: 620;
+}
+p { margin: 0 0 14px; max-width: 66ch; }
+.sub { margin: 0; color: var(--muted); max-width: 56ch; }
+.switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.switch button { border: 0; border-radius: 7px; background: transparent; color: var(--muted); }
+.switch button[aria-pressed="true"], button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.frame {
+  background: var(--stage);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: clamp(12px, 2vw, 24px);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.strip {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  margin: 16px 0 28px;
+}
+.strip figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+}
+.strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--stage);
+}
+.strip figcaption {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.code-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+pre {
+  margin: 0 0 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--code);
+  border: 1px solid var(--line);
+  overflow: auto;
+  font: 400 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div>
+      <h1>Lời giải hoàn chỉnh — Ngôi nhà nhỏ trong Blender</h1>
+      <p class="sub">Kết quả mẫu giống hệt bản nhìn đầu bài, kèm trọn bộ mã dựng năm bước và dòng xuất mẫu để bạn đối chiếu sau khi tự tay dựng xong.</p>
+    </div>
+    <div class="switch" role="group" aria-label="Chọn cảnh ngày hoặc tối">
+      <button type="button" id="btn-day" aria-pressed="true">Buổi chiều</button>
+      <button type="button" id="btn-night" aria-pressed="false">Buổi tối</button>
+    </div>
+  </header>
+
+  <figure class="frame" style="margin:0">
+    <img id="img-day" src="../nha/canh-sang.webp" width="1200" height="900" alt="Ngôi nhà nhỏ hoàn chỉnh dưới ánh nắng chiều dịu">
+    <img id="img-night" src="../nha/canh-toi.webp" width="1200" height="900" alt="Ngôi nhà nhỏ hoàn chỉnh vào buổi tối với ánh đèn ấm qua cửa sổ" hidden>
+  </figure>
+
+  <h2>Tiến trình năm bước</h2>
+  <div class="strip">
+    <figure><img src="../nha/b1.webp" width="960" height="720" alt="Bước 1: khối tường đặt trên đất"><figcaption>Bước 1: khối tường</figcaption></figure>
+    <figure><img src="../nha/b2.webp" width="960" height="720" alt="Bước 2: kéo đỉnh và lợp hai mái dốc"><figcaption>Bước 2: mái dốc và đua mái</figcaption></figure>
+    <figure><img src="../nha/b3.webp" width="960" height="720" alt="Bước 3: thêm cửa, cửa sổ, ống khói và cây"><figcaption>Bước 3: cửa, ống khói, sân cây</figcaption></figure>
+    <figure><img src="../nha/b4.webp" width="960" height="720" alt="Bước 4: vật liệu mờ và vát mép"><figcaption>Bước 4: vật liệu và vát mép</figcaption></figure>
+    <figure><img src="../nha/b5.webp" width="960" height="720" alt="Bước 5: ánh nắng, ánh trời và máy ảnh"><figcaption>Bước 5: đèn và máy ảnh</figcaption></figure>
+  </div>
+
+  <div class="code-bar">
+    <h2 style="margin:0">Kịch bản đầy đủ (nha.py)</h2>
+    <button type="button" class="primary" data-copy="full-py">Chép nha.py</button>
+  </div>
+  <pre><code id="full-py"># nha.py: a small house in five steps. Open Blender &gt; Scripting &gt; Open &gt; Run.
+# Each step is a function, so you can run up to the step you are on: change LAST below.
+import bpy, bmesh, math
+LAST = 5
+
+def clear():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+def box(name, size, place, turn=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=place, rotation=turn)
+    o = bpy.context.object
+    o.name = name
+    o.scale = size
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return o
+
+# Step 1: one box becomes the walls. The box sits ON the ground, so its centre is half its height.
+def step_1():
+    box('Walls', (4, 3, 2.2), (0, 0, 1.1))
+
+# Step 2: cut the top in half and lift the middle edge, then lay two roof slabs that hang over the walls.
+def step_2():
+    walls = bpy.data.objects['Walls']
+    bm = bmesh.new()
+    bm.from_mesh(walls.data)
+    cut = [e for e in bm.edges if abs(e.verts[0].co.x - e.verts[1].co.x) &lt; 0.01 and abs(e.verts[0].co.y - e.verts[1].co.y) &gt; 1]
+    bmesh.ops.subdivide_edges(bm, edges=cut, cuts=1)
+    for v in bm.verts:
+        if abs(v.co.y) &lt; 0.01 and v.co.z &gt; 1:
+            v.co.z += 1.5
+    bm.to_mesh(walls.data)
+    bm.free()
+    slope = math.atan2(1.5, 1.5)
+    for name, side in (('Roof front', -1), ('Roof back', 1)):
+        half = math.hypot(1.5, 1.5) + 0.4
+        middle = half / 2
+        box(name, (4.7, half, 0.16), (0, side * (middle * math.cos(slope) - 0.02), 3.7 - middle * math.sin(slope) + 0.09), (-side * slope, 0, 0))
+    box('Roof ridge', (4.8, 0.3, 0.3), (0, 0, 3.75), (slope, 0, 0))
+
+# Step 3: small parts give the house its scale. A door is about as tall as a person.
+def step_3():
+    box('Door', (0.8, 0.12, 1.5), (-0.9, -1.52, 0.75))
+    box('Step', (1.2, 0.5, 0.12), (-0.9, -1.75, 0.06))
+    for i, x in enumerate((0.45, 1.35)):
+        box(f'Window {i + 1}', (0.62, 0.1, 0.72), (x, -1.52, 1.25))
+        box(f'Sill {i + 1}', (0.78, 0.2, 0.07), (x, -1.56, 0.86))
+    box('Chimney', (0.45, 0.45, 1.3), (1.2, 0.55, 3.5))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=4.2, depth=0.2, location=(0, 0, -0.1))
+    bpy.context.object.name = 'Ground'
+    for i, (x, y, h) in enumerate(((-2.9, -1.3, 2.1), (3.0, 0.9, 1.8), (2.75, -1.6, 0.9))):
+        if h &gt; 1:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.12, depth=h * 0.5, location=(x, y, h * 0.25))
+            bpy.context.object.name = f'Trunk {i + 1}'
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=h * 0.38, location=(x, y, h * 0.72 if h &gt; 1 else h * 0.3))
+        bpy.context.object.name = f'Leaves {i + 1}'
+
+COLOURS = {'Walls': 'F3E6D2', 'Roof': 'B4573B', 'Door': '2F6B66', 'Step': 'CDBFA8', 'Window': 'F2C063', 'Sill': 'FFFFFF', 'Chimney': '9A8472', 'Ground': '9DB57C', 'Trunk': '7A5A42', 'Leaves': '5E8C5A'}
+
+def linear(code):
+    # A hex colour is written for screens; Blender mixes light in linear values.
+    parts = [int(code[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return [c / 12.92 if c &lt;= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in parts] + [1]
+
+# Step 4: one simple material per kind of part, plus a tiny bevel so edges can catch light.
+def step_4():
+    for kind, code in COLOURS.items():
+        m = bpy.data.materials.new(kind)
+        m.use_nodes = True
+        shader = m.node_tree.nodes['Principled BSDF']
+        shader.inputs['Base Color'].default_value = linear(code)
+        shader.inputs['Roughness'].default_value = 0.75
+        if kind == 'Window':
+            shader.inputs['Emission Color'].default_value = linear(code)
+            shader.inputs['Emission Strength'].default_value = 0.35
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.name.split(' ')[0] == kind:
+                o.data.materials.append(m)
+                if kind not in ('Ground', 'Leaves', 'Trunk'):
+                    b = o.modifiers.new('Soft edge', 'BEVEL')
+                    b.width = 0.03
+                    b.segments = 3
+                else:
+                    for p in o.data.polygons:
+                        p.use_smooth = kind != 'Ground'
+
+# Step 5: a warm sun from the upper left, a dim blue sky to fill the shadow, and a long lens from the corner.
+def step_5():
+    sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
+    sun.data.energy = 3.2
+    sun.data.angle = math.radians(6)
+    sun.data.color = (1, 0.93, 0.82)
+    sun.rotation_euler = (math.radians(48), 0, math.radians(-38))
+    world = bpy.data.worlds.new('Sky')
+    world.use_nodes = True
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.62, 0.74, 0.95, 1)
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.55
+    bpy.context.scene.world = world
+    eye = bpy.data.objects.new('Camera', bpy.data.cameras.new('Camera'))
+    eye.data.lens = 85
+    eye.location = (13.5, -17.5, 10.5)
+    eye.rotation_euler = (math.radians(66.5), 0, math.radians(37.6))
+    for o in (sun, eye):
+        bpy.context.scene.collection.objects.link(o)
+    bpy.context.scene.camera = eye
+
+STEPS = [step_1, step_2, step_3, step_4, step_5]
+if __name__ == '__main__':
+    clear()
+    for step in STEPS[:LAST]:
+        step()</code></pre>
+
+  <div class="code-bar">
+    <h2 style="margin:0">Dòng xuất mẫu từ cham.py</h2>
+    <button type="button" data-copy="sample-house">Chép dòng HOUSE</button>
+  </div>
+  <pre><code id="sample-house">HOUSE {"units":"m","parts":[{"name":"Walls","size":[4.0,3.0,3.7],"low":0.0,"high":3.7,"x":0.0,"y":0.0,"material":"Walls","bevel":true},{"name":"Roof front","size":[4.7,2.52,0.16],"low":1.95,"high":3.85,"x":0.0,"y":-0.87,"material":"Roof","bevel":true},{"name":"Roof back","size":[4.7,2.52,0.16],"low":1.95,"high":3.85,"x":0.0,"y":0.87,"material":"Roof","bevel":true},{"name":"Roof ridge","size":[4.8,0.3,0.3],"low":3.54,"high":3.96,"x":0.0,"y":0.0,"material":"Roof","bevel":true},{"name":"Door","size":[0.8,0.12,1.5],"low":0.0,"high":1.5,"x":-0.9,"y":-1.52,"material":"Door","bevel":true},{"name":"Step","size":[1.2,0.5,0.12],"low":0.0,"high":0.12,"x":-0.9,"y":-1.75,"material":"Step","bevel":true},{"name":"Window 1","size":[0.62,0.1,0.72],"low":0.89,"high":1.61,"x":0.45,"y":-1.52,"material":"Window","bevel":true},{"name":"Sill 1","size":[0.78,0.2,0.07],"low":0.82,"high":0.9,"x":0.45,"y":-1.56,"material":"Sill","bevel":true},{"name":"Window 2","size":[0.62,0.1,0.72],"low":0.89,"high":1.61,"x":1.35,"y":-1.52,"material":"Window","bevel":true},{"name":"Sill 2","size":[0.78,0.2,0.07],"low":0.82,"high":0.9,"x":1.35,"y":-1.56,"material":"Sill","bevel":true},{"name":"Chimney","size":[0.45,0.45,1.3],"low":2.85,"high":4.15,"x":1.2,"y":0.55,"material":"Chimney","bevel":true},{"name":"Ground","size":[8.4,8.4,0.2],"low":-0.2,"high":0.0,"x":0.0,"y":0.0,"material":"Ground","bevel":false},{"name":"Trunk 1","size":[0.24,0.24,1.05],"low":0.0,"high":1.05,"x":-2.9,"y":-1.3,"material":"Trunk","bevel":false},{"name":"Leaves 1","size":[1.6,1.6,1.6],"low":0.71,"high":2.31,"x":-2.9,"y":-1.3,"material":"Leaves","bevel":false},{"name":"Trunk 2","size":[0.24,0.24,0.9],"low":0.0,"high":0.9,"x":3.0,"y":0.9,"material":"Trunk","bevel":false},{"name":"Leaves 2","size":[1.37,1.37,1.37],"low":0.61,"high":1.98,"x":3.0,"y":0.9,"material":"Leaves","bevel":false},{"name":"Leaves 3","size":[0.68,0.68,0.68],"low":-0.07,"high":0.61,"x":2.75,"y":-1.6,"material":"Leaves","bevel":false}],"lights":[{"name":"Sun","kind":"SUN","power":3.2}],"camera":{"lens":85.0,"tilt":66.5}}</code></pre>
+</main>
+<script>
+(() => {
+  const btnDay = document.getElementById('btn-day');
+  const btnNight = document.getElementById('btn-night');
+  const imgDay = document.getElementById('img-day');
+  const imgNight = document.getElementById('img-night');
+  const setMode = (night) => {
+    btnDay.setAttribute('aria-pressed', String(!night));
+    btnNight.setAttribute('aria-pressed', String(night));
+    imgDay.hidden = night;
+    imgNight.hidden = !night;
+  };
+  btnDay.addEventListener('click', () => setMode(false));
+  btnNight.addEventListener('click', () => setMode(true));
+  if (matchMedia('(prefers-color-scheme: dark)').matches) setMode(true);
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        const old = btn.textContent;
+        btn.textContent = 'Đã chép';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      } catch {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

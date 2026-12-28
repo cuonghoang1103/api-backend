@@ -1,0 +1,582 @@
+<span class="eyebrow">Chương 10 · Bài 10.6</span>
+<h2>Viết tài liệu để người khác dùng lại được</h2>
+<p class="lead">Một thành phần đẹp mà đồng đội không biết khi nào nên dùng thì sớm muộn cũng bị viết lại. Cuối bài này, bạn sẽ tự tay dựng một trang tài liệu dùng lại được cho nút bấm của Bài 2.1, kèm sân thử đồng bộ mã, lý do thiết kế và lịch sử thay đổi.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/mau.html" target="_blank" rel="noopener">trang tài liệu mẫu</a> ở cỡ máy tính, cuộn hết trang rồi bấm đổi vài tuỳ chọn. Ghi câu trả lời bằng mắt cho ba câu sau, cuối bài mình so:</p>
+<ol>
+  <li>Cột mục lục bên trái rộng khoảng bao nhiêu điểm ảnh, và khi cuộn xuống nó dừng cách mép trên bao nhiêu điểm ảnh?</li>
+  <li>Vạch màu trên đỉnh hai thẻ Nên dùng và Đừng dùng dày mấy điểm ảnh, và hai thẻ cách nhau bao nhiêu điểm ảnh?</li>
+  <li>Cột tên bên trái của mục Lý do và cột mốc của Lịch sử thay đổi lần lượt rộng khoảng bao nhiêu điểm ảnh?</li>
+</ol>
+
+<h3>Mổ trang tài liệu thành năm lớp</h3>
+<p>Tài liệu tốt giống cẩm nang sửa xe: mở đúng một trang cho một bộ phận, kiểm đúng điều cần rồi quay lại viết mã.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Mục lục</span><span class="lz-t">Nhảy nhanh giữa các mục</span><span class="lz-d">Cột trái giúp chuyển mục mà không phải cuộn ngược lên đầu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Quy tắc</span><span class="lz-t">Vạch ranh giới</span><span class="lz-d">Đặt Nên dùng cạnh Đừng dùng kèm nút mẫu để nhận ra lỗi ngay.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Sân thử</span><span class="lz-t">Nút thật đi cùng mã thật</span><span class="lz-d">Đổi tuỳ chọn trên nút thật và chép HTML sinh từ trạng thái đó.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Lý do</span><span class="lz-t">Giữ ngữ cảnh</span><span class="lz-d">Ghi rõ lý do và đánh đổi để người sau không sửa ngược lại.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5 · Lịch sử</span><span class="lz-t">Báo sớm bản phá vỡ</span><span class="lz-d">Xếp phiên bản thẳng cột ngày và tô rõ bản cần sửa mã cũ.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Tệp đã có sẵn HTML bốn mục, bảng màu sáng tối và CSS nút <code>.nut</code> từ Bài 2.1; phần bạn viết nằm dưới dòng <code>/* Your code starts here */</code>. Cần ôn lưới hai chiều thì xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid" target="_blank" rel="noopener">Bài 3.4 khoá Nền tảng web</a>.</p>
+
+<h3>Bước 1: Dựng khung hai cột và mục lục bám theo</h3>
+<p>Ở tệp bắt đầu, mục lục nằm trên đỉnh và trôi mất khi bạn cuộn. Xong bước này, trang chia hai cột, còn mục lục bám bên trái như dải ruy băng kẹp ở mép sổ tay để bạn lật tới đâu vẫn giữ đúng mục lục ở đó.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-1.webp" width="1120" height="620" loading="lazy" alt="Trang tài liệu chia hai cột với mục lục đứng bên trái và đầu trang bên phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.doc-shell</code>, điền bề rộng cột trái ở <code>grid-template-columns</code> và khe ở <code>gap</code>, rồi chọn <code>align-items</code> để mục lục không bị kéo dài hết trang. Trên <code>.doc-nav</code>, đặt <code>position</code> và <code>top</code> cho thanh bám khi cuộn.</p>
+<pre><code class="language-css">.doc-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: ___;
+  align-items: ___;
+}
+
+.doc-nav {
+  position: ___;
+  top: ___;
+}
+
+@media (max-width: 780px) {
+  .doc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 16px 56px;
+  }
+  .doc-nav {
+    position: static;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Nhắc nhanh từ Bài 3.4 khoá Nền tảng web:</strong> <code>minmax(0, 1fr)</code> cho phép cột phải co lại khi gặp dòng mã dài để trang không tràn ngang.</p></div>
+<p><strong>Đúng rồi khi:</strong> mục lục chuyển sang bên trái tiêu đề và đứng yên gần mép trên khi bạn cuộn xuống cuối trang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu cột mục lục bị kéo cao bằng cả trang thì nó còn chỗ để trượt theo khi cuộn không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cột trái chỉ cần vừa nhãn ngắn, khe hai cột rộng hơn nhịp đoạn văn. Nghĩ cách ngăn Grid kéo giãn chiều cao mục lục, bật định vị bám khung nhìn và chừa khoảng thở trên cùng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>grid-template-columns: 200px minmax(0, 1fr)</code>, <code>gap: 48px</code>, <code>align-items: start</code>, <code>position: sticky</code> và <code>top: 32px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code class="language-css">/* Step 1: Two-column doc shell and sticky contents */
+.doc-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr); /* 200px sidebar leaves ~724px for reading */
+  gap: 48px;
+  align-items: start; /* required so the sticky sidebar does not stretch full height */
+}
+
+.doc-nav {
+  position: sticky;
+  top: 32px;
+}
+
+@media (max-width: 780px) {
+  .doc-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 16px 56px;
+  }
+  .doc-nav {
+    position: static;
+  }
+}</code></pre><p>Dòng <code>align-items: start</code> ngăn lưới kéo giãn thanh bên, nhờ đó <code>position: sticky</code> mới trượt được.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>align-items: start</code> thành <code>stretch</code> rồi cuộn xuống. Mục lục sẽ trôi mất cùng đầu trang vì hộp chứa nó đã cao hết trang. Xem xong bạn trả lại <code>start</code>.</p>
+
+<h3>Bước 2: Đặt Nên dùng và Đừng dùng ngang hàng</h3>
+<p>Đặt Nên dùng cạnh Đừng dùng giống hai biển báo ở ngã tư: một bên xanh chỉ làn được đi, một bên đỏ chỉ hướng cấm rẽ, nhìn thoáng là thấy ranh giới trước khi đọc chữ.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-2.webp" width="1120" height="740" loading="lazy" alt="Hai thẻ Nên dùng và Đừng dùng đứng song song với vạch xanh và đỏ trên cạnh đỉnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.rule-grid</code>, đặt khe <code>gap</code> giữa hai thẻ. Trên <code>.rule-card</code>, chỉnh độ dày vạch đỉnh ở <code>border-top-width</code> và bo góc ngoài ở <code>border-radius</code>. Sau đó gắn hai biến màu đúng sai có sẵn vào <code>border-top-color</code> của <code>.rule-do</code> và <code>.rule-dont</code>.</p>
+<pre><code class="language-css">.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: ___;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: ___;
+  border-radius: ___;
+  padding: 20px;
+}
+
+.rule-do {
+  border-top-color: ___;
+}
+
+.rule-dont {
+  border-top-color: ___;
+}
+
+@media (max-width: 780px) {
+  .rule-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hai khối đứng ngang hàng trong hai thẻ nền trắng bằng nhau, thẻ trái có vạch xanh và thẻ phải có vạch đỏ trên đỉnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao chỉ tô vạch trên đỉnh thẻ thay vì tô kín nền thẻ bằng xanh đậm và đỏ đậm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khe hai thẻ đủ thoáng để tách khối nhưng vẫn thành cặp. Vạch đỉnh dày hơn viền quanh để nheo mắt vẫn thấy, góc ngoài cong rộng hơn góc khung nút, và màu lấy từ biến ngữ nghĩa ở đầu tệp.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>gap: 20px</code>, <code>border-top-width: 3px</code>, <code>border-radius: 12px</code>, <code>border-top-color: var(--do)</code> và <code>border-top-color: var(--dont)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code class="language-css">/* Step 2: Side-by-side Do and Don't rules */
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: 3px; /* 3px top accent distinguishes Do vs Don't at a glance */
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.rule-do {
+  border-top-color: var(--do);
+}
+
+.rule-dont {
+  border-top-color: var(--dont);
+}
+
+@media (max-width: 780px) {
+  .rule-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre><p>Vạch trên 3 px giữ nền thẻ trắng sạch cho nút minh hoạ dễ nhìn mà mắt vẫn tách rõ bên đúng và bên sai.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>border-top-width</code> thành <code>1px</code> và đặt cả hai màu đỉnh về <code>var(--line)</code>. Lùi mắt lại sẽ thấy hai thẻ hoà thành hai hộp xám y hệt nhau. Xem xong bạn trả lại như cũ.</p>
+
+<h3>Bước 3: Sân thử đồng bộ với đoạn mã sao chép</h3>
+<p>Ảnh chụp tĩnh rất nhanh cũ khi bạn đổi tên lớp. Sân thử chạy CSS thật và sinh đoạn HTML từ cùng một trạng thái giống chiếc cân siêu thị: đặt hàng lên đĩa cân thì màn hình hiện số và tem in ra đọc từ một cảm biến duy nhất, không bao giờ lệch nhau.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-3.webp" width="1120" height="1190" loading="lazy" alt="Sân thử đặt nút ở giữa khung xám nhạt kèm thanh chọn và đoạn mã HTML sinh tự động bên dưới"></p>
+<p><strong>Bạn thử trước</strong> chừng 12 phút. Trong CSS, đặt <code>min-height</code> cho <code>.play-stage</code> để đổi cỡ nút không làm trang nhảy. Sau đó thêm <code>&lt;script&gt;</code> trước <code>&lt;/body&gt;</code> và điền bốn chỗ trống trong <code>capNhatViDu</code>: ghép <code>lop</code>, gán <code>nutThu.className</code>, nối <code>nutThu.disabled</code> và ghi thẻ nút vào <code>maMau.textContent</code> (ôn sự kiện ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">Bài 4.5 khoá Nền tảng web</a>).</p>
+<pre><code class="language-css">.play-stage {
+  min-height: ___;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}</code></pre>
+<pre><code class="language-js">const kieuEl = document.getElementById('chon-kieu');
+const coEl = document.getElementById('chon-co');
+const ttEl = document.getElementById('chon-trang-thai');
+const nutThu = document.getElementById('nut-thu');
+const maMau = document.getElementById('ma-mau');
+const ghiChu = document.getElementById('trang-thai-bam');
+const nutChep = document.getElementById('nut-chep');
+const nutDatLai = document.getElementById('nut-dat-lai');
+
+const NHAN = { chinh: 'Lưu thay đổi', phu: 'Xem bản nháp', nguy: 'Xoá mục này' };
+let henChep = 0;
+
+function capNhatViDu() {
+  const kieu = kieuEl.value;
+  const co = coEl.value;
+  const tt = ttEl.value;
+  const lop = ___;
+  const dangCho = tt === 'cho';
+  const biKhoa = tt === 'khoa';
+  const nhan = dangCho ? 'Đang lưu' : NHAN[kieu];
+
+  nutThu.className = ___;
+  nutThu.disabled = ___;
+  if (dangCho) {
+    nutThu.setAttribute('aria-busy', 'true');
+  } else {
+    nutThu.removeAttribute('aria-busy');
+  }
+  nutThu.textContent = nhan;
+
+  const thuocTinh = [
+    `class="${lop}"`,
+    'type="button"',
+    dangCho ? 'aria-busy="true"' : '',
+    biKhoa ? 'disabled' : ''
+  ].filter(Boolean).join(' ');
+  maMau.textContent = ___;
+  ghiChu.textContent = dangCho ? 'Đang chờ máy chủ, chặn bấm lặp' : biKhoa ? 'Nút đang khoá' : 'Sẵn sàng thử bấm';
+}
+
+[kieuEl, coEl, ttEl].forEach((el) => el.addEventListener('change', capNhatViDu));
+
+nutThu.addEventListener('click', () => {
+  if (nutThu.getAttribute('aria-busy') === 'true') return;
+  ghiChu.textContent = 'Đã nhận lệnh: ' + nutThu.textContent;
+});
+
+nutDatLai.addEventListener('click', () => {
+  kieuEl.value = 'chinh';
+  coEl.value = 'vua';
+  ttEl.value = 'thuong';
+  capNhatViDu();
+});
+
+nutChep.addEventListener('click', () => {
+  const text = maMau.textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  nutChep.textContent = 'Đã chép';
+  clearTimeout(henChep);
+  henChep = setTimeout(() => { nutChep.textContent = 'Chép mã'; }, 1400);
+});
+
+window.addEventListener('pagehide', () => clearTimeout(henChep));
+capNhatViDu();</code></pre>
+<p><strong>Đúng rồi khi:</strong> tải lại trang là hộp mã hiện đúng thẻ <code>&lt;button class="nut nut--chinh nut--vua" type="button"&gt;Lưu thay đổi&lt;/button&gt;</code>, và đổi sang Nguy hiểm hay Đang chờ thì cả nút lẫn mã đổi cùng lúc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu bạn lắp tên lớp ở hai chỗ riêng cho nút thử và hộp mã, điều gì xảy ra khi đổi tên một biến thể?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Sân thử đủ cao cho nút lớn kèm ghi chú. Trong hàm, ghép lớp gốc với biến thể và cỡ, gán lớp cùng cờ khoá cho nút, rồi lắp thẻ nút từ danh sách thuộc tính đã lọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>min-height: 140px</code>; điền <code>const lop = `nut nut--${kieu} nut--${co}`;</code>, <code>nutThu.className = lop;</code>, <code>nutThu.disabled = biKhoa;</code> và <code>maMau.textContent = `&lt;button ${thuocTinh}&gt;${nhan}&lt;/button&gt;`;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code class="language-css">/* Step 3: Live playground stage */
+.play-stage {
+  min-height: 140px; /* breathing room for all three button sizes without layout jump */
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}</code></pre><pre><code class="language-js">/* Step 3: Live playground state synced with generated HTML */
+const kieuEl = document.getElementById('chon-kieu');
+const coEl = document.getElementById('chon-co');
+const ttEl = document.getElementById('chon-trang-thai');
+const nutThu = document.getElementById('nut-thu');
+const maMau = document.getElementById('ma-mau');
+const ghiChu = document.getElementById('trang-thai-bam');
+const nutChep = document.getElementById('nut-chep');
+const nutDatLai = document.getElementById('nut-dat-lai');
+
+const NHAN = { chinh: 'Lưu thay đổi', phu: 'Xem bản nháp', nguy: 'Xoá mục này' };
+let henChep = 0;
+
+function capNhatViDu() {
+  const kieu = kieuEl.value;
+  const co = coEl.value;
+  const tt = ttEl.value;
+  const lop = `nut nut--${kieu} nut--${co}`;
+  const dangCho = tt === 'cho';
+  const biKhoa = tt === 'khoa';
+  const nhan = dangCho ? 'Đang lưu' : NHAN[kieu];
+
+  nutThu.className = lop;
+  nutThu.disabled = biKhoa;
+  if (dangCho) {
+    nutThu.setAttribute('aria-busy', 'true');
+  } else {
+    nutThu.removeAttribute('aria-busy');
+  }
+  nutThu.textContent = nhan;
+
+  const thuocTinh = [
+    `class="${lop}"`,
+    'type="button"',
+    dangCho ? 'aria-busy="true"' : '',
+    biKhoa ? 'disabled' : ''
+  ].filter(Boolean).join(' ');
+  maMau.textContent = `&lt;button ${thuocTinh}&gt;${nhan}&lt;/button&gt;`;
+  ghiChu.textContent = dangCho ? 'Đang chờ máy chủ, chặn bấm lặp' : biKhoa ? 'Nút đang khoá' : 'Sẵn sàng thử bấm';
+}
+
+[kieuEl, coEl, ttEl].forEach((el) => el.addEventListener('change', capNhatViDu));
+
+nutThu.addEventListener('click', () => {
+  if (nutThu.getAttribute('aria-busy') === 'true') return;
+  ghiChu.textContent = 'Đã nhận lệnh: ' + nutThu.textContent;
+});
+
+nutDatLai.addEventListener('click', () => {
+  kieuEl.value = 'chinh';
+  coEl.value = 'vua';
+  ttEl.value = 'thuong';
+  capNhatViDu();
+});
+
+nutChep.addEventListener('click', () => {
+  const text = maMau.textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  nutChep.textContent = 'Đã chép';
+  clearTimeout(henChep);
+  henChep = setTimeout(() => { nutChep.textContent = 'Chép mã'; }, 1400);
+});
+
+window.addEventListener('pagehide', () => clearTimeout(henChep));
+capNhatViDu();</code></pre><p>Dùng <code>textContent</code> in nguyên văn thẻ HTML an toàn, còn <code>pagehide</code> dọn sạch hẹn giờ khi rời trang.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> chú thích dòng <code>capNhatViDu();</code> ở cuối rồi tải lại. Nút vẫn hiện nhưng hộp mã kẹt ở dòng giữ chỗ tới khi bạn chạm hộp chọn. Xem xong bạn mở lại dòng đó.</p>
+
+<h3>Bước 4: Ghi lý do và đánh đổi của từng quyết định</h3>
+<p>Mục Lý do giống tờ ghi chú của người thợ máy dán trong nắp hộp số: ghi rõ vì sao chọn con ốc mềm hơn vỏ để người sau không thay ốc cứng làm nứt vỏ. Xong bước này, từng quyết định tách thành hai cột có đường kẻ mảnh dễ quét.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-4.webp" width="1120" height="1760" loading="lazy" alt="Mục Lý do thiết kế xếp thành ba hàng hai cột ngăn bởi đường kẻ mảnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.dec-item</code>, điền bề rộng cột trái ở <code>grid-template-columns</code>, khe ngang ở <code>gap</code> và đệm dọc ở <code>padding</code>. Trong <code>.dec-body</code>, đặt <code>gap</code> nhỏ tách dòng Lý do khỏi dòng Đánh đổi.</p>
+<pre><code class="language-css">.dec-list {
+  border-top: 1px solid var(--line);
+}
+
+.dec-item {
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: 12px ___;
+  padding: ___ 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dec-body {
+  display: grid;
+  gap: ___;
+}
+
+@media (max-width: 780px) {
+  .dec-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba quyết định xếp thành ba hàng có đường ngăn mảnh, tiêu đề thẳng cột trái và Lý do, Đánh đổi thẳng cột phải.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao nên ghi kèm Đánh đổi thay vì chỉ khen ưu điểm của lựa chọn đó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cột tên đủ rộng để tiêu đề ngắn ngắt gọn thành một hoặc hai dòng. Khe ngang rộng hơn đệm dọc một chút, còn khe giữa Lý do và Đánh đổi giữ gọn để dính thành một nhóm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>grid-template-columns: 210px minmax(0, 1fr)</code>, <code>gap: 12px 28px</code>, <code>padding: 20px 0</code> và <code>gap: 8px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code class="language-css">/* Step 4: Design decision log */
+.dec-list {
+  border-top: 1px solid var(--line);
+}
+
+.dec-item {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr); /* scannable title column + rationale column */
+  gap: 12px 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dec-body {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .dec-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre><p>Đường kẻ mảnh giữ trang thoáng mà không lồng thêm hộp, còn dòng đánh đổi chứng tỏ quy tắc đã được cân nhắc kỹ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>grid-template-columns</code> thành <code>1fr</code> trên máy tính và bỏ <code>border-bottom</code>. Cả ba quyết định dính thành một khối chữ dày rất khó quét. Xem xong bạn trả lại.</p>
+
+<h3>Bước 5: Lịch sử thay đổi dễ quét theo phiên bản</h3>
+<p>Lịch sử thay đổi giống khung ghi lần sửa ở góc bản vẽ xây dựng: người thợ nhìn cột phiên bản trước để biết bản mới chỉ thêm cửa sổ hay đã dời tường chịu lực. Xong bước này, cột ngày thẳng từng chữ số và nhãn Phá vỡ bật lên ngay.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-6-tai-lieu/buoc-5.webp" width="1120" height="2340" loading="lazy" alt="Trang tài liệu hoàn chỉnh với mục Lịch sử thay đổi thẳng cột ngày tháng và nhãn phân màu rõ"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.chg-row</code>, điền bề rộng cột mốc ở <code>grid-template-columns</code> và đệm dọc ở <code>padding</code>. Trên <code>.chg-meta</code>, bật chữ số đồng rộng (tiếng Anh gọi là tabular figures) bằng <code>font-variant-numeric</code>. Cuối cùng, điền cặp biến nền và chữ cảnh báo vào <code>.tag-pha</code>.</p>
+<pre><code class="language-css">.chg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.chg-row {
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: 12px 24px;
+  padding: ___ 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.chg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-variant-numeric: ___;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.tag-them {
+  background: var(--do-soft);
+  color: var(--do-ink);
+}
+
+.tag-sua {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.tag-pha {
+  background: ___;
+  color: ___;
+}
+
+@media (max-width: 780px) {
+  .chg-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bốn phiên bản xếp hai cột với ngày thẳng tắp, nhãn Thêm xanh, nhãn Sửa vàng nâu và nhãn Phá vỡ ở <code>v1.2</code> nổi bật màu đỏ gạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu bản đổi tên lớp CSS chỉ mang nhãn xám như sửa nhỏ, chuyện gì dễ xảy ra khi đồng đội nâng cấp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cột mốc gọn hơn Bước 4 và đệm dọc mảnh hơn chút. Chọn kiểu chữ số đồng rộng cho ngày tháng, rồi dùng cặp nền nhạt và chữ đậm của nhóm màu cảnh báo cho nhãn phá vỡ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>grid-template-columns: 156px minmax(0, 1fr)</code>, <code>padding: 18px 0</code>, <code>font-variant-numeric: tabular-nums</code>, <code>background: var(--dont-soft)</code> và <code>color: var(--dont-ink)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code class="language-css">/* Step 5: Versioned changelog */
+.chg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.chg-row {
+  display: grid;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 12px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.chg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-variant-numeric: tabular-nums; /* aligns digits cleanly across rows */
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.tag-them {
+  background: var(--do-soft);
+  color: var(--do-ink);
+}
+
+.tag-sua {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+
+.tag-pha {
+  background: var(--dont-soft);
+  color: var(--dont-ink);
+}
+
+@media (max-width: 780px) {
+  .chg-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}</code></pre><p>Thay đổi phá vỡ luôn cần màu cảnh báo rõ kèm một dòng chỉ cách nâng cấp để cứu thời gian cho cả nhóm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.tag-pha</code> sang nền <code>var(--surface-2)</code> và chữ <code>var(--muted)</code>. Lướt mắt nhanh sẽ thấy thay đổi ở <code>v1.2</code> chìm lẫn vào danh sách. Xem xong bạn trả lại màu cảnh báo.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-10-6-tai-lieu.html?lang=vi" target="_blank" rel="noopener">Mở phòng thử tương tác Bài 10.6</a></span>
+    <span class="lc-sub">Kéo thông số bố cục, tìm 7 lỗi ở bản xấu và chấm tự động mã của bạn</span>
+  </span>
+</div>
+<p>Đáp án ba câu đoán: mục lục rộng 200 px và dừng cách mép trên 32 px; vạch đỉnh thẻ dày 3 px và khe giữa hai thẻ 20 px; cột trái mục Lý do rộng 210 px và cột mốc Lịch sử rộng 156 px.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.doc-shell</code>, <code>.doc-nav</code></td><td>cột 200 px, khe 48 px, <code>top: 32px</code></td><td>Chừa 724 px để đọc và giữ mục lục bám gọn</td></tr>
+    <tr><td><code>.rule-card</code></td><td>vạch 3 px, góc 12 px, khe 20 px</td><td>Nheo mắt vẫn thấy xanh đỏ, góc ngoài lớn hơn góc trong 8 px</td></tr>
+    <tr><td><code>.play-stage</code></td><td><code>min-height: 140px</code></td><td>Chứa gọn nút lớn 48 px và ghi chú mà không nhảy chiều cao</td></tr>
+    <tr><td><code>.dec-item</code></td><td>cột 210 px, khe 28 px, đệm 20 px</td><td>Quét nhanh tên quyết định dọc mép trái</td></tr>
+    <tr><td><code>.chg-row</code></td><td>cột 156 px, đệm 18 px, <code>tabular-nums</code></td><td>Xếp thẳng phiên bản, nhãn và ngày theo từng chữ số</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Bề rộng cột đọc ở màn hình rộng: 724 px (khung 1020 px trừ đệm hai bên 48 px, mục lục 200 px và khoảng hở 48 px)
+Chữ chính trên nền sáng: 15,44 lần, đạt mức AAA
+Chữ phụ trên nền sáng: 6,03 lần, đạt mức AA
+Nhãn nút chính trên nền màu nhấn ở nền sáng: 6,45 lần, đạt mức AA
+Nhãn Phá vỡ trên nền đỏ nhạt ở nền sáng: 6,89 lần, đạt mức AA
+Chữ chính và chữ phụ trên nền tối: 15,72 lần và 7,37 lần, đều đạt mức AA
+Chữ mở đầu ở bản xấu: 2,19 lần, dưới ngưỡng AA 4,50 lần</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: đoạn mã ví dụ tách khỏi nút đang chạy.</strong> Gõ tay khối <code>&lt;pre&gt;</code> tĩnh khiến lần đổi tên lớp sau làm tài liệu sai ngầm; sửa bằng cách để đúng một hàm cập nhật cả nút lẫn chuỗi mã.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: thiếu lý do và cảnh báo phá vỡ.</strong> Không ghi phần Đừng dùng và hướng dẫn nâng cấp khiến đồng đội đoán mò rồi phá quy ước chung; luôn ghép Lý do đi kèm Đánh đổi và tô đỏ bản phá vỡ.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tự tìm 7 lỗi trong 5 phút trước khi mở đáp án:</p>
+<details><summary>Đáp án 7 lỗi trong bản xấu</summary>
+<ol>
+  <li>Mục lục nằm trên đỉnh và trôi mất khi cuộn (<code>data-loi="1"</code>).</li>
+  <li>Chữ mở đầu quá nhạt, tương phản chỉ 2,19 lần nên trượt mức AA (<code>data-loi="2"</code>).</li>
+  <li>Thẻ Nên dùng và Đừng dùng giống hệt nhau, bo góc trong ngoài bằng nhau làm khe góc phình (<code>data-loi="3"</code>).</li>
+  <li>Sân thử lồng ba viền kèm bóng dày 36 px và khung nút quá thấp (<code>data-loi="4"</code>).</li>
+  <li>Ô mã viết cứng lớp cũ <code>.nut-do</code> và không đổi theo hộp chọn (<code>data-loi="5"</code>).</li>
+  <li>Ghi chú thiết kế thiếu lý do lẫn đánh đổi và không tách cột (<code>data-loi="6"</code>).</li>
+  <li>Lịch sử thay đổi lệch chữ số và tô nhãn Phá vỡ màu xám chìm vào nền (<code>data-loi="7"</code>).</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình với bản mẫu</h3>
+<p>Vào phần 3 của <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu.html?lang=vi" target="_blank" rel="noopener">phòng thử Bài 10.6</a>, dán trọn tệp bạn gõ rồi bấm <strong>Chấm bài</strong>. Khung cách ly chạy mã với giờ hết hạn 3 giây, đo bố cục và thử đổi hộp chọn, rồi bạn kéo thanh chồng hình để sửa lệch nhỏ trước khi xem <a href="/tai-lieu/ttg/ttg-10-6-tai-lieu/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a>. Muốn mở rộng cho thư viện nhiều mảnh, xem <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-4-thu-vien" target="_blank" rel="noopener">Bài 6.4 khoá UX/UI cho lập trình viên</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (35 phút, không dùng AI)</strong></p>
+<p>Giữ nguyên các lớp và <code>id</code> máy chấm đọc (<code>.doc-shell</code>, <code>.doc-nav</code>, <code>.rule-grid</code>, <code>.rule-do</code>, <code>.rule-dont</code>, <code>.play-stage</code>, <code>#nut-thu</code>, <code>#chon-kieu</code>, <code>#chon-co</code>, <code>#chon-trang-thai</code>, <code>#ma-mau</code>, <code>.dec-item</code>, <code>.chg-row</code>, <code>.chg-meta</code>, <code>.tag-them</code>, <code>.tag-pha</code>, <code>.doc-lead</code>) và đổi ít nhất ba điểm theo gu riêng:</p>
+<ol>
+  <li>Đổi màu nhấn và nền trang nhưng giữ tương phản <code>.doc-lead</code> từ 4,5 lần trở lên ở hai nền.</li>
+  <li>Chỉnh số đo trong khoảng đạt: mục lục 170–240 px, khe cột 28–64 px, vạch đỉnh 2–6 px, sân thử 110–200 px, cột Lý do 160–260 px, cột Lịch sử 120–200 px.</li>
+  <li>Thêm một quyết định thứ tư và một phiên bản <code>v1.5</code> mới.</li>
+</ol>
+<p><strong>Đạt khi:</strong> qua 7 tiêu chí, sân thử đồng bộ đúng, không tràn ở 390 và 1280 px ở hai nền, kèm nhật ký thiết kế ba dòng.</p>
+</div>
+<p>Viết <strong>nhật ký thiết kế</strong> ba dòng (chọn gì, vì sao, bỏ gì). Ví dụ:</p>
+<ol>
+  <li>Đổi màu nhấn sang xanh chàm, thu mục lục còn 184 px và nâng vạch đỉnh lên 4 px.</li>
+  <li>Theo mắt mình, mục lục gọn hơn giúp dòng mã đỡ cuộn ngang và vạch 4 px rõ hơn trên màn tối.</li>
+  <li>Bỏ biểu tượng lớn ở góc thẻ vì làm rối mắt cạnh hai nút minh hoạ.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn viết tài liệu thành phần thế nào để đồng đội chịu đọc và dùng đúng?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Ảnh chụp tĩnh rất nhanh cũ và không nói khi nào đừng dùng. Mình làm mỗi mảnh một trang gồm bốn mục: cặp Nên và Đừng cạnh nhau, sân thử chạy CSS thật sinh HTML từ một hàm duy nhất, mục Lý do kèm Đánh đổi, và lịch sử tô đỏ bản phá vỡ kèm cách nâng cấp. Đánh đổi là thêm vài phút mỗi lần phát hành, nhưng ví dụ thật không tự lệch mã và mình đo lại tương phản ở 390 và 1280 px."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "Static docs rot fast and rarely warn when not to use a component. I give each component one page: Do and Don't rules, a live playground where one function updates both the button and HTML snippet, a decision log with why and trade-offs, and a changelog flagging breaking changes with upgrade steps."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Do / Don't pair</span><span class="v">Cặp Nên dùng và Đừng dùng vạch rõ ranh giới sử dụng.</span></div>
+  <div class="kv"><span class="k">Live playground</span><span class="v">Sân thử chạy trực tiếp CSS thật ngay trong tài liệu.</span></div>
+  <div class="kv"><span class="k">Design rationale</span><span class="v">Ghi chép lý do và đánh đổi đằng sau một quyết định.</span></div>
+  <div class="kv"><span class="k">Breaking change</span><span class="v">Thay đổi làm vỡ mã gọi cũ, cần nhãn rõ và cách sửa.</span></div>
+  <div class="kv"><span class="k">Tabular figures</span><span class="v">Chữ số đồng rộng giúp cột ngày tháng thẳng hàng dọc.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Mỗi thành phần có một trang riêng, mở ra là rõ khi nào nên dùng và đừng dùng.</li>
+  <li>Sân thử chạy mã thật và sinh HTML từ cùng một hàm để tài liệu không lỗi thời.</li>
+  <li>Ghi cả lý do, đánh đổi lẫn lịch sử phá vỡ giúp đồng đội nâng cấp an toàn.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN — font-variant-numeric (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về tabular-nums và căn chữ số</span></span>
+</a>
+<a class="link-card" href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Keep a Changelog 1.1.0 (keepachangelog.com)</span><span class="lc-sub">Quy ước viết lịch sử thay đổi dễ đọc theo phiên bản</span></span>
+</a>

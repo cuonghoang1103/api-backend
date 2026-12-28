@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngôi nhà nhỏ trên bãi cỏ tròn — Mẫu bài 9.4</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --stage: #efece4;
+  --ink: #1e211d;
+  --muted: #5a6058;
+  --line: #dedbd2;
+  --accent: #a84b31;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6e7e1;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181a;
+    --surface: #1b2124;
+    --stage: #181e22;
+    --ink: #eceee9;
+    --muted: #a1aba4;
+    --line: #2d363b;
+    --accent: #e0876b;
+    --accent-ink: #161816;
+    --accent-soft: #31231e;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) 20px 64px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sub {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--muted);
+}
+.switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.switch button {
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.switch button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.frame {
+  background: var(--stage);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: clamp(12px, 2vw, 24px);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px 28px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.notes h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 620;
+}
+.notes p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div>
+      <h1>Ngôi nhà nhỏ trên bãi cỏ tròn</h1>
+      <p class="sub">Quan sát kỹ hình khối, tỷ lệ từng bộ phận, độ mềm của mép cạnh, sắc độ vùng tối và cách máy ảnh ôm trọn căn nhà trước khi bắt tay dựng.</p>
+    </div>
+    <div class="switch" role="group" aria-label="Chọn cảnh ngày hoặc tối">
+      <button type="button" id="btn-day" aria-pressed="true">Buổi chiều</button>
+      <button type="button" id="btn-night" aria-pressed="false">Buổi tối</button>
+    </div>
+  </header>
+
+  <figure class="frame" style="margin:0">
+    <img id="img-day" src="../nha/canh-sang.webp" width="1200" height="900" alt="Ngôi nhà nhỏ tường kem mái ngói đỏ đất đứng trên bãi cỏ tròn cùng hai cái cây và bụi cây dưới ánh nắng chiều dịu">
+    <img id="img-night" src="../nha/canh-toi.webp" width="1200" height="900" alt="Cùng ngôi nhà nhỏ đó vào buổi tối với ánh đèn ấm phát sáng từ hai khung cửa sổ" hidden>
+  </figure>
+
+  <section class="notes" aria-label="Bốn điều nên nhìn kỹ">
+    <div>
+      <h2>Mái và tường</h2>
+      <p>Để ý hai mép trái phải và mép trước của mái so với bốn bức tường phía dưới.</p>
+    </div>
+    <div>
+      <h2>Tỷ lệ chi tiết</h2>
+      <p>So chiều cao cánh cửa với tường, độ nhô của ống khói với nóc nhà, và vị trí gốc cây trên mặt cỏ.</p>
+    </div>
+    <div>
+      <h2>Bề mặt và cạnh</h2>
+      <p>Nhìn xem tường, mái và cửa trông bóng loáng hay dịu mờ, và các đường góc vuông có sắc lạnh hay bắt sáng nhẹ.</p>
+    </div>
+    <div>
+      <h2>Nắng, bóng và góc nhìn</h2>
+      <p>Đoán xem nắng chiếu từ phía nào, bóng đổ trên bãi cỏ mang màu gì, và hai cạnh đứng của tường có bị nghiêng méo hay không.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const btnDay = document.getElementById('btn-day');
+  const btnNight = document.getElementById('btn-night');
+  const imgDay = document.getElementById('img-day');
+  const imgNight = document.getElementById('img-night');
+  const setMode = (night) => {
+    btnDay.setAttribute('aria-pressed', String(!night));
+    btnNight.setAttribute('aria-pressed', String(night));
+    imgDay.hidden = night;
+    imgNight.hidden = !night;
+  };
+  btnDay.addEventListener('click', () => setMode(false));
+  btnNight.addEventListener('click', () => setMode(true));
+  if (matchMedia('(prefers-color-scheme: dark)').matches) setMode(true);
+})();
+</script>
+</body>
+</html>

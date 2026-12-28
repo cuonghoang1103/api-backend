@@ -1,0 +1,480 @@
+<span class="eyebrow">Chương 8 · Bài 8.2</span>
+<h2>Lúc trống, lúc lỗi, lúc chờ, lúc thắng</h2>
+<p class="lead">Nhiều giao diện chỉ đẹp lúc đã có dữ liệu, còn bốn khoảnh khắc dễ làm người dùng bỏ đi lại bị bỏ quên. Xong bài này, bạn tự tay dựng bảng bốn khoảnh khắc đồng bộ ghi chú cùng robot Kibi trong một tệp HTML thuần.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/mau.html" target="_blank" rel="noopener">trang mẫu Sổ Tay Mộc</a> và bấm thử nút "Chạy lại" ở góc trên phải. Ghi ba câu đoán dưới đây ra giấy để cuối bài mở bảng số đo ra so.</p>
+<ol>
+  <li>Khe hở giữa bốn thẻ trên màn hình máy tính rộng chừng bao nhiêu điểm ảnh?</li>
+  <li>Khi bấm "Chạy lại", phần ăn mừng ở thẻ Thắng có khoảng bao nhiêu mảnh giấy và kéo dài mấy giây?</li>
+  <li>Các nút bấm cao tối thiểu bao nhiêu điểm ảnh để ngón tay bấm không bị trượt?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành các lớp</h3>
+<p>Ta tách trang mẫu thành bốn lớp để thấy mỗi chi tiết phục vụ cảm xúc nào (xem thêm <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Bài 3.3 khoá UX/UI</a>).</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1 · Bốn sân khấu</span><span class="lz-t">Đặt bốn khoảnh khắc ngang hàng</span><span class="lz-d">Mỗi trạng thái có sân khấu riêng để Kibi đổi đầu, mắt, miệng và tay.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2 · Lúc trống</span><span class="lz-t">Mở lời mời đầu tiên</span><span class="lz-d">Thẻ chừa khung chờ rõ ràng và giữ đúng một nút hành động chính.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3 · Lúc lỗi</span><span class="lz-t">Bình tĩnh và chỉ đường</span><span class="lz-d">Sắc ấm trầm thay đỏ gắt, báo dữ liệu còn nguyên và mở hai lối thoát.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4 · Chờ và thắng</span><span class="lz-t">Nói thật và dừng đúng lúc</span><span class="lz-d">Thanh chờ báo số tệp cùng giây ước lượng, còn phần ăn mừng tự tan nhanh.</span></div>
+</div>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Bên trong có sẵn khung bốn thẻ, bốn Kibi (Bài 6.4), biến màu và các hàm tạo, vẽ mảnh giấy theo hạt giống.</p>
+
+<h3>Bước 1: xếp bốn khoảnh khắc và đổi dáng Kibi</h3>
+<p>Bốn thẻ đang dính vào nhau và cả bốn Kibi đeo cùng một nụ cười. Đặt chúng lên lưới hai cột (<a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Bài 3.4</a>) giống như bốn biển ở ga tàu: biển "chưa có chuyến" và biển "đổi đường ray" không thể chung một vẻ mặt.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-1.webp" width="1120" height="680" loading="lazy" alt="Bốn thẻ trạng thái xếp thành lưới hai cột với bốn dáng đầu, mắt, miệng và tay Kibi khác nhau"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Đặt khe <code>gap</code> cho lưới bốn thẻ. Sau đó dùng <code>transform</code> xoay đầu Kibi nghiêng sang trái lúc trống, nghiêng nhẹ sang phải lúc lỗi, và vung cánh tay phải chếch ra ngoài lúc thắng. Dán vào chỗ ghi chú trong thẻ style.</p>
+<pre><code>  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: ___;
+  }
+
+  [data-state="empty"] .kibi-head-group {
+    transform: rotate(___);
+  }
+
+  [data-state="error"] .kibi-head-group {
+    transform: rotate(___);
+  }
+
+  [data-state="error"] .kibi-mouth-smile {
+    display: none;
+  }
+
+  [data-state="error"] .kibi-mouth-calm {
+    display: inline;
+  }
+
+  [data-state="winning"] .kibi-eyes-open {
+    display: none;
+  }
+
+  [data-state="winning"] .kibi-eyes-happy {
+    display: inline;
+  }
+
+  [data-state="winning"] .kibi-arm-right {
+    transform: rotate(___);
+  }</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>minmax(0, 1fr)</code> chia hai cột bằng nhau nhưng vẫn cho phép co lại khi gặp chữ dài.</p></div>
+<p><strong>Đúng rồi khi:</strong> bốn thẻ đứng thành lưới hai hàng hai cột thoáng đều, Kibi lúc lỗi khép miệng ngang, còn lúc thắng có mắt cong cười và tay phải vung chếch ra ngoài.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đầu nghiêng nghe ngóng chỉ cần vài độ hay vài chục độ? Tay phải vốn xoay âm, vậy vung ra xa hơn cần số âm lớn hơn hay nhỏ hơn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn khe lưới theo nhịp bốn điểm ảnh, nhỉnh hơn đệm thẻ một bậc. Đầu lúc trống nghiêng âm nhẹ, lúc lỗi nghiêng dương nhẹ, còn tay thắng xoay sâu hơn góc mặc định.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>gap: 20px</code>, <code>rotate(-6deg)</code>, <code>rotate(4deg)</code> và <code>rotate(-56deg)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: Four-state grid and distinct Kibi expressions */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px; /* Keeps all four states distinct without splitting the page apart */
+  }
+
+  [data-state="empty"] .kibi-head-group {
+    transform: rotate(-6deg); /* Slight head tilt reads as curious, waiting for a note */
+  }
+
+  [data-state="error"] .kibi-head-group {
+    transform: rotate(4deg);
+  }
+
+  [data-state="error"] .kibi-mouth-smile {
+    display: none;
+  }
+
+  [data-state="error"] .kibi-mouth-calm {
+    display: inline; /* Flat mouth avoids grinning during an error */
+  }
+
+  [data-state="winning"] .kibi-eyes-open {
+    display: none;
+  }
+
+  [data-state="winning"] .kibi-eyes-happy {
+    display: inline;
+  }
+
+  [data-state="winning"] .kibi-arm-right {
+    transform: rotate(-56deg); /* Swung right arm waves outward without leaving the stage */
+  }</code></pre><p>Bốn góc xoay nhỏ cùng mắt miệng riêng tách bạch bốn khoảnh khắc ngay từ cái nhìn đầu tiên.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc tay phải lúc thắng thành <code>-110deg</code>. Bàn tay sẽ chỉ lên quá vai một chút, chếch hẳn ra ngoài thay vì vẫy nhẹ sang ngang. Xem xong bạn trả lại giá trị cũ.</p>
+
+<h3>Bước 2: lúc trống dẫn tay vào việc đầu tiên</h3>
+<p>Thẻ Trống hiện vẫn có viền sân khấu đặc như các thẻ đã có nội dung và nút chính chìm lẫn vào nút phụ. Màn hình trống tốt giống như ô đỗ xe kẻ vạch chờ sẵn với một lối vào duy nhất, giúp người mới biết ngay cần bấm đâu.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-2.webp" width="1120" height="680" loading="lazy" alt="Thẻ lúc trống có khung sân khấu nét đứt và nút tạo ghi chú đầu tiên nổi bật bằng màu xanh ngọc"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Đổi <code>border-style</code> sân khấu trống sang nét đứt và đặt <code>min-height</code> đủ cao cho mọi nút. Sau đó gán <code>background</code>, <code>border-color</code> và <code>color</code> cho nút chính bằng cặp biến màu nhấn.</p>
+<pre><code>  [data-state="empty"] .stage {
+    border-style: ___;
+  }
+
+  .btn {
+    min-height: ___;
+  }
+
+  .btn-primary {
+    background: ___;
+    border-color: ___;
+    color: ___;
+  }
+
+  .btn-secondary {
+    background: transparent;
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> sân khấu thẻ Trống đổi sang viền nét đứt, mọi nút cao ráo hơn rõ rệt và "Tạo ghi chú đầu tiên" là nút duy nhất tô đặc màu xanh ngọc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Từ khoá CSS nào biến đường viền liền thành nét đứt? Nút cảm ứng cần cao tối thiểu bao nhiêu điểm ảnh để ngón tay không bấm trượt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng tên tiếng Anh của đường gạch đứt cho viền sân khấu và ngưỡng chạm quen thuộc cho chiều cao nút. Với nút chính, xem cặp biến màu nhấn ở đầu tệp bắt đầu cho nền và chữ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>border-style: dashed</code>, <code>min-height: 44px</code>, rồi trên nút chính điền <code>background: var(--accent)</code>, <code>border-color: var(--accent)</code> và <code>color: var(--accent-ink)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: Empty state invitation and clear primary action */
+  [data-state="empty"] .stage {
+    border-style: dashed; /* Signals an open slot waiting for the first item */
+  }
+
+  .btn {
+    min-height: 44px; /* Meets comfortable touch and pointer target size */
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-secondary {
+    background: transparent;
+  }</code></pre><p>Dùng biến màu nhấn giúp nút chính tự đổi sang sáng dịu ở nền tối mà vẫn rõ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> cho <code>.btn-secondary</code> dùng cùng nền và chữ với nút chính. Nút Lưu bản sao, Mở sổ ghi chú và Chạy lại cũng tô đặc màu xanh ngọc, làm thẻ Trống mất điểm neo. Xem xong trả lại nền trong suốt.</p>
+
+<h3>Bước 3: lúc lỗi thì bình tĩnh và chỉ đường thoát</h3>
+<p>Thẻ Lỗi hiện vẫn mang nền lạnh lẽo và đèn Kibi còn sáng cam. Báo lỗi tốt giống nhân viên sân bay khi đổi cổng: không hú còi đỏ mà bảo hành lý còn nguyên rồi chỉ hai lối ra (<a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Bài 9.2</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-3.webp" width="1120" height="680" loading="lazy" alt="Thẻ lúc lỗi mang sắc đất nung dịu quanh sân khấu Kibi, hộp bảo đảm dữ liệu an toàn và nút thử đồng bộ lại"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Tô <code>background</code> sân khấu lỗi và dòng bảo đảm bằng biến cảnh báo dịu, rồi đổi <code>fill</code> đèn Kibi sang biến cảnh báo đậm. Sau đó gán <code>border-color</code>, <code>color</code> và <code>background</code> cho nút thử lại.</p>
+<pre><code>  [data-state="error"] .stage,
+  [data-state="error"] .safe-note {
+    background: ___;
+  }
+
+  [data-state="error"] .kibi-bulb {
+    fill: ___;
+  }
+
+  .btn-retry {
+    border-color: ___;
+    color: ___;
+    background: ___;
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> sân khấu lỗi và dòng "vẫn an toàn trên máy này" phủ sắc đất nung dịu, đèn Kibi đổi sang màu trầm và nút "Thử đồng bộ lại" nổi hơn nút "Lưu bản sao".</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao nền lớn cần sắc nhạt hơn chữ và viền? Cặp biến nào ở đầu tệp bắt đầu dành cho cảnh báo dịu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nghĩ xem mảng nào là nền rộng cần sắc dịu, còn chi tiết nào phải đọc hay nhìn ra ngay nên cần sắc đậm hơn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>var(--warn-soft)</code> cho ba dòng nền và <code>var(--warn)</code> cho đèn, viền và chữ nút.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: Calm error tone and clear recovery path */
+  [data-state="error"] .stage,
+  [data-state="error"] .safe-note {
+    background: var(--warn-soft); /* Warm earth tint stays calm instead of flashing red */
+  }
+
+  [data-state="error"] .kibi-bulb {
+    fill: var(--warn);
+  }
+
+  .btn-retry {
+    border-color: var(--warn);
+    color: var(--warn);
+    background: var(--warn-soft);
+  }</code></pre><p>Sắc đất nung trầm báo rõ sự cố mà không gây hoảng, còn hai nút bảo đảm người dùng luôn có đường thoát.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thêm luật <code>[data-state="error"] .safe-note { background: #dc2626; color: #ffffff; }</code> rồi tải lại. Dòng trấn an dữ liệu an toàn lập tức gắt lên như biển báo nguy hiểm. Xem xong bạn xoá luật thử này.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: báo lỗi đỏ gắt và đổ lỗi kỹ thuật.</strong> Khung đỏ tươi kèm mã 500 làm người dùng sợ mất dữ liệu. Hãy hạ độ chói của màu cảnh báo, nói rõ dữ liệu trên máy còn nguyên và đặt sẵn nút thử lại lẫn lưu bản sao.</p></div>
+
+<h3>Bước 4: lúc chờ nói thật tiến độ và còn bao lâu</h3>
+<p>Ở thẻ Chờ, thanh tiến độ vẫn chưa hiện và dòng chữ chỉ ghi "Đang xử lý…". Chờ mù mờ giống đứng ở trạm xe buýt không có bảng giờ: mười giây thấy dài như một phút (<a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5</a>).</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-4.webp" width="1120" height="680" loading="lazy" alt="Thẻ lúc chờ hiện thanh tiến độ xanh ngọc đầy ba phần tư kèm dòng báo số tệp đã xong và giây còn lại"></p>
+<p><strong>Bạn thử trước</strong> chừng 9 phút. Dán CSS vào thẻ style: đặt <code>transform</code> thu thanh về không và <code>transform-origin</code> để thanh mọc từ mép trái. Sau đó dán JavaScript dưới <code>/* Your script starts here */</code> rồi tự viết thân <code>renderWait</code> để tính tỉ lệ, giây còn lại và cập nhật giao diện.</p>
+<pre><code>  .progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--stage);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transform: ___;
+    transform-origin: ___;
+  }</code></pre>
+<pre><code>    function renderWait(done, total, secPerFile) {
+      // 1. Compute ratio clamped from 0 to 1 and rounded-up remaining seconds
+      const ratio = ___;
+      const remaining = ___;
+      // 2. Scale progressFill, set aria-valuenow, and write count + seconds to waitNote
+      ___
+    }
+
+    renderWait(3, 4, 1);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> <code>aria-valuenow</code> báo con số tiến độ hiện tại cho trình đọc màn hình.</p></div>
+<p><strong>Đúng rồi khi:</strong> thanh tiến độ đổ màu xanh ngọc từ mép trái tới ba phần tư bề ngang và dòng chữ báo rõ "Đã xong 3 trên 4 tệp · còn khoảng 1 giây".</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thanh lúc chưa chạy có độ co ngang bằng mấy và cần neo ở cạnh nào? Bạn tính số tệp còn lại thế nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Cho thanh thu gọn hoàn toàn theo chiều ngang và neo ở cạnh trái giữa trục dọc. Trong hàm, tính tỉ lệ đã xong kẹp từ không đến một và thời gian còn lại làm tròn lên, rồi co thanh, cập nhật thuộc tính số tiến độ và câu báo.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform: scaleX(0)</code> và <code>transform-origin: left center</code>. Trong <code>renderWait</code>, điền <code>Math.min(1, Math.max(0, done / total))</code> và <code>Math.ceil((total - done) * secPerFile)</code>, rồi cập nhật <code>progressFill.style.transform = `scaleX(${ratio})`</code>, <code>progressBar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)))</code> cùng câu báo cho <code>waitNote.textContent</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: Progress track and honest fill bar */
+  .progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--stage);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center; /* Scales smoothly from the left without relayout */
+  }</code></pre><pre><code>    /* Step 4: Honest waiting progress and time estimate */
+    function renderWait(done, total, secPerFile) {
+      const ratio = Math.min(1, Math.max(0, done / total));
+      const remaining = Math.ceil((total - done) * secPerFile);
+      const pct = Math.round(ratio * 100);
+      progressFill.style.transform = `scaleX(${ratio})`;
+      progressBar.setAttribute('aria-valuenow', String(pct));
+      waitNote.textContent = remaining &gt; 0
+        ? `Đã xong ${done} trên ${total} tệp · còn khoảng ${remaining} giây`
+        : `Đã xong ${total} trên ${total} tệp · hoàn tất`;
+    }
+
+    renderWait(3, 4, 1);</code></pre><p>Dùng <code>scaleX</code> tránh tính lại bố cục ở mỗi khung hình như đã học ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá dòng <code>transform-origin</code> rồi tải lại. Thanh xanh ngọc sẽ co vào chính giữa rãnh xám với hai đầu trống bằng nhau. Xem xong bạn khôi phục lại.</p>
+
+<h3>Bước 5: lúc thắng ăn mừng vừa đủ và biết dừng</h3>
+<p>Thẻ Thắng hiện chưa có dấu hiệu hoàn tất nào ngoài tiêu đề. Ăn mừng việc hằng ngày giống cái gật đầu ấm áp của bạn ngồi cạnh khi bạn lưu xong bài: ngắn gọn rồi trả màn hình lại cho bạn, không nổ pháo che kín chữ.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-5.webp" width="1120" height="680" loading="lazy" alt="Thẻ lúc thắng hiện huy hiệu hoàn tất và những mảnh giấy màu rơi nhẹ gọn trong sân khấu Kibi"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán CSS vào thẻ style rồi đặt <code>display</code> để hiện huy hiệu <code>.win-badge</code>. Tiếp theo dán JavaScript dưới Bước 4, chọn <code>CONFETTI_COUNT</code> và <code>CELEBRATE_MS</code> vừa đủ ngắn. Sau đó bạn viết thân ba hàm <code>drawConfetti</code>, <code>stopLoop</code> và <code>runReplay</code> theo chú thích để phần ăn mừng dừng đúng lúc.</p>
+<pre><code>  .win-badge {
+    display: ___;
+  }
+
+  .confetti-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }</code></pre>
+<pre><code>    const CONFETTI_COUNT = ___;
+    const CELEBRATE_MS = ___;
+    const CONFETTI_COLORS = ['#0f6e56', '#eb9834', '#58d4ac', '#3e7365'];
+    const pieces = createPieces(CONFETTI_COUNT, 802, CONFETTI_COLORS);
+    let rafId = 0;
+
+    function drawConfetti(elapsed) {
+      // Clear winCanvas; return early once elapsed reaches CELEBRATE_MS; else call paintPieces
+      ___
+    }
+
+    function stopLoop() {
+      // Cancel active rafId with cancelAnimationFrame and reset it to 0
+      ___
+    }
+
+    function runReplay() {
+      // Stop any active loop; skip animation when reduceMotion.matches
+      // Otherwise run requestAnimationFrame across wait and celebration, stopping if document.hidden
+      ___
+    }
+
+    replayBtn.addEventListener('click', runReplay);
+    document.addEventListener('visibilitychange', () =&gt; {
+      if (document.hidden) stopLoop();
+    });
+    window.addEventListener('pagehide', stopLoop);
+
+    drawConfetti(420);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 12.1 khoá Nền tảng web:</strong> <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking"><code>inset: 0</code></a> ghim bốn cạnh lớp phủ sát khung cha. Thuộc tính <code>pointer-events: none</code> cho chuột đi xuyên qua để không chặn nút bấm.</p></div>
+<div class="callout"><p><strong>Ôn lại:</strong> <code>canvas</code> (Bài 7.1) là mặt vẽ điểm ảnh mà <code>paintPieces</code> dùng sẵn. Hàm <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho"><code>requestAnimationFrame</code></a> (Bài 5.3) gọi <code>tick</code> mỗi khung hình. Sự kiện <code>visibilitychange</code> (Bài 7.7) báo lúc ẩn thẻ để dừng vòng vẽ. Sự kiện <code>pagehide</code> (Bài 7.7) dọn vòng lặp lúc rời trang bằng <code>cancelAnimationFrame</code>.</p></div>
+<p><strong>Đúng rồi khi:</strong> thẻ Thắng hiện huy hiệu xanh dịu, sân khấu Kibi có một nhúm giấy rơi gọn trong khung không che chữ, và bấm "Chạy lại" thì hoạt ảnh chạy hết rồi tự tan sạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ăn mừng việc hằng ngày cần vài chục hay hàng trăm mảnh giấy? Khi máy bật giảm chuyển động hoặc ẩn thẻ, vòng vẽ có nên chạy tiếp không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hiện huy hiệu bằng hộp nội tuyến co giãn để chữ nằm giữa. Giữ số mảnh ít và thời lượng ngắn hơn khoảng giữa hai cú bấm. Trong ba hàm, xoá khung và dừng khi hết giờ trước khi gọi hàm vẽ sẵn, huỷ khung chờ khi dừng, và bỏ qua hoạt ảnh khi giảm chuyển động hoặc thẻ ẩn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>display: inline-flex</code>, <code>16</code> và <code>1200</code>. Trong <code>drawConfetti</code>, gọi <code>winCtx.clearRect(0, 0, winCanvas.width, winCanvas.height)</code>, dừng khi <code>elapsed &gt;= CELEBRATE_MS</code> rồi gọi <code>paintPieces</code>. Trong <code>stopLoop</code>, gọi <code>cancelAnimationFrame(rafId)</code> và đặt <code>rafId = 0</code>. Trong <code>runReplay</code>, kiểm <code>reduceMotion.matches</code>, <code>document.hidden</code> rồi chạy <code>requestAnimationFrame(tick)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>  /* Step 5: Restrained win badge and bounded confetti layer */
+  .win-badge {
+    display: inline-flex;
+  }
+
+  .confetti-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Celebration never blocks clicks on controls */
+  }</code></pre><pre><code>    /* Step 5: Restrained celebration with reduced-motion and tab-hide guards */
+    const CONFETTI_COUNT = 16; /* Enough to feel warm without cluttering the stage */
+    const CELEBRATE_MS = 1200; /* Short enough to finish before the next click */
+    const CONFETTI_COLORS = ['#0f6e56', '#eb9834', '#58d4ac', '#3e7365'];
+    const pieces = createPieces(CONFETTI_COUNT, 802, CONFETTI_COLORS);
+    let rafId = 0;
+
+    function drawConfetti(elapsed) {
+      winCtx.clearRect(0, 0, winCanvas.width, winCanvas.height);
+      if (elapsed &gt;= CELEBRATE_MS) return;
+      paintPieces(winCtx, pieces, elapsed, CELEBRATE_MS);
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function runReplay() {
+      stopLoop();
+      if (reduceMotion.matches) {
+        renderWait(4, 4, 1);
+        drawConfetti(CELEBRATE_MS);
+        return;
+      }
+      const start = performance.now();
+      const waitDuration = 4000;
+      function tick(now) {
+        if (document.hidden) {
+          stopLoop();
+          return;
+        }
+        const dt = now - start;
+        if (dt &lt; waitDuration) {
+          const done = Math.min(4, Math.floor((dt / waitDuration) * 4));
+          renderWait(done, 4, 1);
+        } else {
+          renderWait(4, 4, 1);
+          drawConfetti(dt - waitDuration);
+        }
+        if (dt &lt; waitDuration + CELEBRATE_MS) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = 0;
+          drawConfetti(CELEBRATE_MS);
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    replayBtn.addEventListener('click', runReplay);
+    document.addEventListener('visibilitychange', () =&gt; {
+      if (document.hidden) stopLoop();
+    });
+    window.addEventListener('pagehide', stopLoop);
+
+    drawConfetti(420);</code></pre><p>Hạt giống cố định giữ khung tĩnh đẹp khi mở trang, còn <code>runReplay</code> tôn trọng giảm chuyển động (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>) và dừng ngay khi thẻ ẩn.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tăng <code>CONFETTI_COUNT</code> lên <code>120</code> rồi tải lại. Đỉnh đầu và vùng mắt Kibi sẽ lấm tấm dày mảnh giấy màu, trông rối hẳn lên. Xem xong bạn trả lại số ban đầu.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên dừng hoạt hình khi tab ẩn hoặc bỏ qua giảm chuyển động.</strong> Vòng lặp chạy ngầm tốn pin và dễ gây chóng mặt. Hãy kiểm <code>prefers-reduced-motion</code> và huỷ vòng vẽ khi thẻ bị ẩn.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng 8.2: kéo thử, tìm lỗi và tự chấm</a></span>
+    <span class="lc-sub">Kéo thanh trượt để thấy khoảng cách, thời gian chờ, sắc thái lỗi và lượng pháo giấy đổi ngay.</span>
+  </span>
+</div>
+<p>Mở ba câu đoán lúc đầu ra so: khe lưới là <code>20px</code>, phần ăn mừng dùng <code>16</code> mảnh trong <code>1,2</code> giây và nút cao tối thiểu <code>44px</code>.</p>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Khe lưới bốn thẻ</td><td><code>20px</code></td><td>Rộng hơn đệm thẻ (<code>16px</code>) để bốn trạng thái tách bạch.</td></tr>
+    <tr><td>Góc vỏ và sân khấu</td><td><code>24px</code> và <code>8px</code></td><td>Lấy góc ngoài trừ đệm <code>16px</code> giúp khe góc chéo đều nhau.</td></tr>
+    <tr><td>Nút thử lại lúc lỗi</td><td><code>6,32</code> lần</td><td>Sắc đất nung trầm trên nền dịu, bình tĩnh mà dễ đọc.</td></tr>
+    <tr><td>Nhịp ăn mừng</td><td><code>16</code> mảnh · <code>1,2</code> giây</td><td>Ấm áp gọn trong khung rồi tự tan trước cú bấm kế tiếp.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Chữ chính trên mặt thẻ nền sáng: 15,91 lần, đạt mức AAA
+Chữ phụ trên mặt thẻ nền sáng: 6,77 lần, đạt mức AA
+Chữ nút chính trên nền xanh ngọc (sáng): 6,20 lần, đạt mức AA
+Chữ nút thử lại trên nền lỗi nhạt (sáng): 6,32 lần, đạt mức AA
+Chữ nút chính trên nền xanh ngọc (tối): 9,44 lần, đạt mức AAA
+Chữ nút thử lại trên nền lỗi nhạt (tối): 7,58 lần, đạt mức AAA
+Chiều cao vùng bấm tối thiểu: 44 px
+Nhịp ăn mừng lúc thắng: 16 mảnh giấy trong 1,2 giây</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và dành năm phút tìm đủ bảy lỗi thật trước khi mở đáp án.</p>
+<details>
+  <summary>Mở khi đã tìm xong: đáp án 7 lỗi</summary>
+  <ol>
+    <li>Thẻ Trống chỉ báo "0 bản ghi" mà bỏ quên nút tạo ghi chú đầu tiên.</li>
+    <li>Ở thẻ Lỗi, Kibi vẫn cười tươi vẫy tay lệch cảm xúc.</li>
+    <li>Khung lỗi đỏ chói, bóng dày và đổ lỗi bằng mã 500 mà không nói dữ liệu còn không.</li>
+    <li>Thẻ Lỗi chỉ có một nút "Đóng" cao 28 px, thiếu lối thử lại và lưu bản sao.</li>
+    <li>Thẻ Chờ chỉ quay vòng vô định với câu "Vui lòng đợi một chút…".</li>
+    <li>140 mảnh pháo giấy màu chói tràn kín cả thẻ Thắng, che mờ chữ và nút.</li>
+    <li>Góc trong bằng góc ngoài (20 px) làm khe góc chéo phình ra 11,3 px, đệm chật và bóng đen dày.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục Tự chấm ở <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 8.2</a>, dán tệp bạn tự gõ để máy đo bảy tiêu chí và chồng lên mẫu. Đạt đủ rồi bạn mở <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> so lại.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (30–45 phút, không dùng AI)</strong></p>
+  <p>Từ bản vừa dựng, bạn đổi ít nhất ba quyết định theo gu riêng: ngữ cảnh sản phẩm, bảng màu sáng tối, hoặc hình dạng và tốc độ mảnh ăn mừng.</p>
+  <p>Giữ các móc <code>data-state</code>, <code>.board</code>, <code>.stage</code>, <code>.kibi-head-group</code>, <code>.kibi-mouth-smile</code>, <code>.kibi-mouth-calm</code>, <code>.kibi-eyes-open</code>, <code>.kibi-eyes-happy</code>, <code>.kibi-arm-right</code>, <code>.kibi-bulb</code>, <code>.safe-note</code>, <code>.btn-primary</code>, <code>.btn-secondary</code>, <code>.btn-retry</code>, <code>[role="progressbar"]</code>, <code>#progress-fill</code>, <code>#wait-note</code>, <code>.win-badge</code>, <code>#win-canvas</code>. Máy chấm cho qua khi đạt các ngưỡng sau:</p>
+  <ul>
+    <li>Khe lưới <code>gap</code> nằm từ <code>12px</code> đến <code>32px</code>.</li>
+    <li>Mọi nút bấm cao tối thiểu <code>44px</code>.</li>
+    <li>Tương phản chữ nút chính và nút thử lại đạt từ <code>4,5</code> lần.</li>
+    <li>Thanh chờ bám mép trái từ <code>10%</code> đến <code>95%</code> và có giây hoặc phút ước lượng.</li>
+    <li>Phần ăn mừng vẽ từ <code>4</code> đến <code>36</code> mảnh giấy gọn trong sân khấu.</li>
+    <li>Giấy phủ tối đa <code>5%</code> sân khấu và tự dừng trong <code>2,5</code> giây.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> tệp đạt trọn bảy tiêu chí trên máy chấm, không tràn ngang ở 390 điểm ảnh trên hai nền sáng tối, kèm nhật ký thiết kế ba dòng.</p>
+</div>
+<p>Ghi <strong>nhật ký thiết kế</strong> đúng ba dòng:</p>
+<ol>
+  <li>Bạn đổi gì so với mẫu?</li>
+  <li>Vì sao cách đó hợp ngữ cảnh của bạn?</li>
+  <li>Bạn đã bỏ phương án nào?</li>
+</ol>
+<p>Ví dụ viết thật:</p>
+<ol>
+  <li>Mình đổi sang ngữ cảnh xuất PDF hồ sơ, dùng xanh lam đậm và 14 chấm tròn rơi trong 1 giây.</li>
+  <li>Hồ sơ cần sự điềm đạm nên xanh lam đạt tương phản 7,1 lần và nhịp ngắn giúp mở tệp ngay.</li>
+  <li>Mình bỏ pháo giấy toàn màn hình vì khi thử kéo lên 50 mảnh, tiêu đề bị rối mắt.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Bạn thiết kế lúc chờ, lúc lỗi và lúc xong thế nào để người dùng không hoang mang?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Nhiều giao diện bỏ quên trạng thái lỗi và chờ. Ở Sổ Tay Mộc, mình cho Kibi đổi dáng theo từng lúc, dùng sắc đất nung tương phản hơn 6 lần, báo dữ liệu còn nguyên và mở nút thử lại lẫn lưu bản sao. Đánh đổi là ít gắt hơn màu đỏ, nhưng theo mắt mình, lối thoát dễ thấy hơn. Lúc chờ mình hiện số tệp và giây ước lượng giả lập, còn lúc thắng chỉ vẽ 16 mảnh trong 1,2 giây gọn trong khung và tôn trọng giảm chuyển động."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I use muted terracotta above 6:1 contrast, reassure users their notes are safe, and offer retry plus backup. Waiting shows file counts and estimated seconds, while winning caps confetti to 16 pieces over 1.2 seconds and respects reduced motion."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">empty state</span><span class="v">trạng thái trống, dẫn người dùng tới hành động đầu tiên.</span></div>
+  <div class="kv"><span class="k">recovery path</span><span class="v">lối thoát khi lỗi để thử lại hoặc giữ dữ liệu an toàn.</span></div>
+  <div class="kv"><span class="k">determinate progress</span><span class="v">tiến độ đo được bằng tỉ lệ hoặc số mục thay cho vòng xoay mù.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">truy vấn kiểm xem người dùng có bật giảm chuyển động hay không.</span></div>
+  <div class="kv"><span class="k">seeded random</span><span class="v">hàm sinh số ngẫu nhiên theo hạt giống cố định để khung đầu luôn giống nhau.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chăm bốn khoảnh khắc trống, chờ, lỗi và thắng ngang màn hình chính, để Kibi đổi dáng đúng tâm trạng.</li>
+  <li>Lúc lỗi bình tĩnh mở hai lối thoát; lúc chờ báo số tệp và giây ước lượng còn lại.</li>
+  <li>Lúc thắng ăn mừng gọn trong khung, dừng sớm và tôn trọng <code>prefers-reduced-motion</code> cùng ẩn tab.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: ARIA progressbar role (developer.mozilla.org)</span><span class="lc-sub">Chuẩn gắn thuộc tính cho thanh tiến độ đo được.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: prefers-reduced-motion (developer.mozilla.org)</span><span class="lc-sub">Cách tôn trọng cài đặt giảm chuyển động trong CSS và JS.</span></span>
+</a>

@@ -1,0 +1,833 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.7</span>
+<h2>Pre-rendered images or real 3D?</h2>
+<p class="lead">By the end of this lesson, you will have built a fast showcase page for the wooden model kit Nha Gio Doi that opens with a light pre-rendered photo, checks for weak hardware, and loads Three.js only after a click. You will also be able to explain why still images are enough for most web pages.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/mau.html" target="_blank" rel="noopener">the model page</a> in a new tab and leave DevTools closed for now. Answer these three questions and write your guesses down so we can compare them later.</p>
+<ol>
+  <li>Compare one pre-rendered day WebP of this house against Three.js plus the raw 3D file: roughly how many times heavier is the uncompressed 3D setup, around five times, fifteen times, or over thirty times?</li>
+  <li>On a 4 Mbps cafe connection, do you guess the 1200 by 900 pre-rendered house image finishes downloading in about fifty milliseconds, half a second, or over two seconds?</li>
+  <li>If only fifteen percent of visitors actually click to rotate 3D over a thousand page views, how much gzipped data does auto-loading 3D on open waste: around 20 MB, 80 MB, or nearly 200 MB?</li>
+</ol>
+<p>Hold on to those three answers. We will verify each one with real measurements in the Compare with the model section.</p>
+
+<h3>Breaking the model into four layers</h3>
+<p>The showcase breaks down into four clear layers in the exact order a visitor meets the page.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Pre-rendered image frame</span><span class="lz-d">Reserves stable space with a light photo so the copy and order button work right away.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Lighting switch and 3D trigger</span><span class="lz-d">Places day/night buttons and one 3D button at the bottom edge so visitors opt in by choice.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Weak-device guardrail</span><span class="lz-d">Checks reduced motion, data saver, and hardware limits before allowing heavy graphics.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">On-demand 3D loader</span><span class="lz-d">Downloads Three.js only after a click, draws only while rotating, and frees memory on exit.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/bat-dau.html" target="_blank" rel="noopener">the starter file bat-dau.html</a> and save it in its own folder, next to the <code>nha</code> folder (<a href="/tai-lieu/ttg/nha/nha.zip">download it</a>) and a <code>three</code> folder that holds <a href="/tai-lieu/ttg/three/three-hoc.js" target="_blank" rel="noopener"><code>three-hoc.js</code></a>. It already includes the color tokens, copy column, order button, <code>PHOTOS</code> lookup, and the <code>createHouseViewer</code> helper from Lesson 9.6. Opening the file directly blocks <code>fetch</code> for <code>.glb</code> models, so the helper falls back to a neat box house; run <code>npx serve</code> in the parent folder to load the full Blender file.</p>
+
+<h3>Step 1: Reserve the frame with a pre-rendered image so the page works immediately</h3>
+<p>Most visitors only check the look and price without ever spinning a 3D model. Like a shop window showing a crisp framed print the moment the door unlocks, guests see the piece right away instead of waiting for staff to haul display stands across the floor. After this step, the copy and house sit side by side cleanly without cropping the chimney or base.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-1.webp" width="1120" height="520" loading="lazy" alt="Product page after step one with the copy column on the left and a rounded house frame on the right"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Paste the rules below into <code>&lt;style&gt;</code> and fill in the four blanks. Set <code>aspect-ratio</code> to match the 1200 by 900 source render and <code>border-radius</code> to soften the frame corners. Use <code>overflow</code> to clip anything poking past the curve, and <code>object-fit</code> to keep the whole house visible inside.</p>
+<pre><code>.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: ___;
+  border-radius: ___;
+  overflow: ___;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.stage[data-mood="toi"] {
+  background: var(--stage-night);
+}
+
+.stage[data-mood="sang"] {
+  background: var(--stage-day);
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: ___;
+}
+
+.canvas-slot {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-slot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Web Foundations 3.4</a> and <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">12.1</a>:</strong> <code>minmax(0, 1fr)</code> allows a grid column to shrink without horizontal overflow, and <code>inset: 0</code> stretches the canvas slot to all four edges of the stage.</p></div>
+<p><strong>You got it when:</strong> both columns sit side by side on wide screens, the chimney and grass base stay uncropped, and narrowing to phone width stacks cleanly without horizontal scroll.</p>
+<details><summary>Hint 1: a question back</summary><p>What simplified fraction do you get from 1200 by 900? And between cropping to fill the box or fitting the whole object inside, which protects a product silhouette?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Reduce the source dimensions by their greatest common divisor for the ratio, pick a calm rounded corner for the large shell, hide anything spilling past the corners, and keep the entire house visible inside.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four values are <code>aspect-ratio: 4 / 3</code>, <code>border-radius: 20px</code>, <code>overflow: hidden</code>, and <code>object-fit: contain</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Lock the 4:3 frame around the pre-rendered WebP image */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  border: 1px solid var(--line);
+}
+
+.stage[data-mood="toi"] {
+  background: var(--stage-night);
+}
+
+.stage[data-mood="sang"] {
+  background: var(--stage-day);
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.canvas-slot {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas-slot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}</code></pre><p>Locking 4 / 3 matches the 1200 by 900 render so nothing shifts during load, while <code>contain</code> keeps every detail inside the frame.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>object-fit</code> to <code>cover</code> and swap <code>aspect-ratio</code> for <code>height: 230px</code>. Both the chimney and bottom grass get sliced right off. Restore both lines afterward.</p>
+
+<h3>Step 2: Place the lighting switch and on-demand 3D button on the facade</h3>
+<p>This approach is called the facade pattern: like a museum glass case with a quiet corner button that turns on the turntable only when someone asks. After this step, the bottom edge of the frame holds the day/night buttons on the left and the 3D button on the right, sized for thumbs with concentric corners.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-2.webp" width="1120" height="520" loading="lazy" alt="House stage now showing day and night lighting buttons on the bottom left and the 3D button on the bottom right"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Paste the bar markup below inside <code>.stage</code>, right under <code>.canvas-slot</code>.</p>
+<pre class="cho-san"><code>&lt;div class="stage-bar"&gt;
+  &lt;div class="mood-group" role="group" aria-label="Ánh sáng ảnh"&gt;
+    &lt;button class="mood-btn" type="button" data-mood="sang" aria-pressed="true"&gt;Ban ngày&lt;/button&gt;
+    &lt;button class="mood-btn" type="button" data-mood="toi" aria-pressed="false"&gt;Ban đêm&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="toggle-3d" id="toggle-3d" type="button" aria-pressed="false"&gt;Xem xoay 3D&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<p>Then append the CSS below to <code>&lt;style&gt;</code> and complete the four blanks. Use <code>position</code> to anchor the bar along the bottom of the frame, and <code>justify-content</code> to push the two groups to opposite edges. On <code>.toggle-3d</code>, set <code>min-height</code> for easy touch taps and calculate <code>border-radius</code> by subtracting the 12 px inset from the outer curve.</p>
+<pre><code>.stage-bar {
+  position: ___;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: ___;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.mood-group {
+  display: flex;
+  gap: 6px;
+}
+
+.mood-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.mood-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.toggle-3d {
+  min-height: ___;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: ___;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.toggle-3d:hover,
+.mood-btn:hover {
+  border-color: var(--accent);
+}
+
+.toggle-3d:focus-visible,
+.mood-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle-3d:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}</code></pre>
+<p><strong>You got it when:</strong> the bar rests cleanly inside the bottom edge with the 3D button in the right corner, the diagonal corner gap looks even, and tabbing highlights each button clearly.</p>
+<details><summary>Hint 1: a question back</summary><p>Which positioning mode pins a bar over a relatively positioned frame, and how much smaller should the inner corner radius be than the outer curve?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Anchor the bar out of normal flow and separate the two button groups with Flexbox. Use a comfortable minimum touch height for the button and size its corner curve so the inner and outer arcs share one center.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The four declarations are <code>position: absolute</code>, <code>justify-content: space-between</code>, <code>min-height: 44px</code>, and <code>border-radius: 8px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>&lt;div class="stage-bar"&gt;
+  &lt;div class="mood-group" role="group" aria-label="Ánh sáng ảnh"&gt;
+    &lt;button class="mood-btn" type="button" data-mood="sang" aria-pressed="true"&gt;Ban ngày&lt;/button&gt;
+    &lt;button class="mood-btn" type="button" data-mood="toi" aria-pressed="false"&gt;Ban đêm&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;button class="toggle-3d" id="toggle-3d" type="button" aria-pressed="false"&gt;Xem xoay 3D&lt;/button&gt;
+&lt;/div&gt;</code></pre><pre><code>/* Step 2: Facade controls on the still image (20 - 12 = 8px concentric corners) */
+.stage-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.mood-group {
+  display: flex;
+  gap: 6px;
+}
+
+.mood-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.mood-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.toggle-3d {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1 var(--font);
+  cursor: pointer;
+}
+
+.toggle-3d:hover,
+.mood-btn:hover {
+  border-color: var(--accent);
+}
+
+.toggle-3d:focus-visible,
+.mood-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle-3d:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}</code></pre><p>An outer radius of 20 minus a 12 px inset gives an 8 px button radius so both curves share one center and the diagonal corner never bulges.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>.toggle-3d</code> <code>border-radius</code> to <code>20px</code> and drop <code>min-height</code> to <code>24px</code>. The diagonal corner swells visibly and the button shrinks into a cramped strip. Put both back afterward.</p>
+
+<h3>Step 3: Guard weak devices early and switch day/night photos without 3D</h3>
+<p>Testing only on a fast laptop hides how quickly older phones or SwiftShader software renderers drop frames (just like the real scroll case in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Lesson 5.5</a>). Like a trail guide checking footwear and weather at the base of the hill, staying at the overlook on icy days gives a better trip than pushing up and slipping.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-3.webp" width="1120" height="570" loading="lazy" alt="A calm device status bar with a colored dot and readiness text appears beneath the house frame"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Paste the three status strip lines below inside <code>#device-row</code>.</p>
+<pre class="cho-san"><code>&lt;div class="device-bar" id="device-bar"&gt;
+  &lt;span class="status-dot" id="status-dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;p class="device-text" id="device-text" aria-live="polite"&gt;Đang kiểm tra thiết bị&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<p>Add the CSS with <code>margin-top</code> separating the row from the frame, then append the guardrail script to <code>&lt;script&gt;</code>. In <code>canRun3D</code>, <code>matchMedia</code> checks reduced motion and <code>navigator.connection</code> checks Data Saver. Next set a minimum floor for <code>deviceMemory</code> and <code>hardwareConcurrency</code>, and look up the clicked photo key in <code>PHOTOS</code>.</p>
+<pre><code>.device-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: ___;
+}
+
+.device-bar {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--ok-dot);
+}
+
+.device-bar[data-state="limited"] .status-dot {
+  background: var(--warn-dot);
+}
+
+.device-text {
+  margin: 0;
+}</code></pre>
+<pre><code>const stage = document.getElementById('stage');
+const posterImg = document.getElementById('poster-img');
+const toggleBtn = document.getElementById('toggle-3d');
+const deviceBar = document.getElementById('device-bar');
+const deviceText = document.getElementById('device-text');
+const moodButtons = document.querySelectorAll('.mood-btn');
+
+function hasSoftwareGPU() {
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+    return /swiftshader|llvmpipe|software/i.test(String(name));
+  } catch {
+    return true;
+  }
+}
+
+function canRun3D() {
+  if (window.matchMedia('(___)').matches) {
+    return { ok: false, reason: 'Thiết bị bật giảm chuyển động nên giữ ảnh tĩnh.' };
+  }
+  if (navigator.connection && navigator.connection.___) {
+    return { ok: false, reason: 'Đang bật tiết kiệm dữ liệu nên giữ ảnh tĩnh.' };
+  }
+  if ((navigator.deviceMemory && navigator.deviceMemory &lt; ___) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency &lt; ___)) {
+    return { ok: false, reason: 'Thiết bị cấu hình nhẹ nên giữ ảnh tĩnh cho mượt.' };
+  }
+  if (hasSoftwareGPU()) {
+    return { ok: false, reason: 'Không có đồ hoạ phần cứng nên giữ ảnh tĩnh.' };
+  }
+  return { ok: true, reason: 'Đang dùng ảnh tĩnh. Mở xoay 3D bất cứ lúc nào khi cần.' };
+}
+
+function setMood(mood) {
+  stage.dataset.mood = mood;
+  posterImg.src = PHOTOS[___];
+  moodButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mood === mood));
+  });
+}
+
+moodButtons.forEach((btn) =&gt; {
+  btn.addEventListener('click', () =&gt; setMood(btn.dataset.mood));
+});
+
+const deviceCheck = canRun3D();
+deviceText.textContent = deviceCheck.reason;
+if (!deviceCheck.ok) {
+  deviceBar.dataset.state = 'limited';
+  toggleBtn.disabled = true;
+}
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  setMood('toi');
+}</code></pre>
+<p><strong>You got it when:</strong> the status strip shows beneath the frame with a green dot and clear text, and clicking the night button swaps to the glowing-window image with zero 3D scripts loaded.</p>
+<details><summary>Hint 1: a question back</summary><p>Which CSS media feature reports a reduced-motion preference, and which flag on the network connection object indicates Data Saver?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Leave a small breathing gap on the 4/8 spacing scale between the frame and the status strip. The motion query is the one from Chapter 4; the data-saving flag uses camelCase; the memory and core floor is a small integer suited to mid-range phones; and the photo lookup key is the parameter of <code>setMood</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The blanks are <code>margin-top: 12px</code>, <code>prefers-reduced-motion: reduce</code>, <code>saveData</code>, <code>4</code> (both places), and <code>mood</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>&lt;div class="device-bar" id="device-bar"&gt;
+  &lt;span class="status-dot" id="status-dot" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;p class="device-text" id="device-text" aria-live="polite"&gt;Đang kiểm tra thiết bị&lt;/p&gt;
+&lt;/div&gt;</code></pre><pre><code>/* Step 3: Device guardrail status strip below the stage */
+.device-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.device-bar {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--ok-dot);
+}
+
+.device-bar[data-state="limited"] .status-dot {
+  background: var(--warn-dot);
+}
+
+.device-text {
+  margin: 0;
+}</code></pre><pre><code>/* Step 3: Guard weak devices and swap day/night pre-rendered images */
+const stage = document.getElementById('stage');
+const posterImg = document.getElementById('poster-img');
+const toggleBtn = document.getElementById('toggle-3d');
+const deviceBar = document.getElementById('device-bar');
+const deviceText = document.getElementById('device-text');
+const moodButtons = document.querySelectorAll('.mood-btn');
+
+function hasSoftwareGPU() {
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+    return /swiftshader|llvmpipe|software/i.test(String(name));
+  } catch {
+    return true;
+  }
+}
+
+function canRun3D() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return { ok: false, reason: 'Thiết bị bật giảm chuyển động nên giữ ảnh tĩnh.' };
+  }
+  if (navigator.connection && navigator.connection.saveData) {
+    return { ok: false, reason: 'Đang bật tiết kiệm dữ liệu nên giữ ảnh tĩnh.' };
+  }
+  if ((navigator.deviceMemory && navigator.deviceMemory &lt; 4) ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency &lt; 4)) {
+    return { ok: false, reason: 'Thiết bị cấu hình nhẹ nên giữ ảnh tĩnh cho mượt.' };
+  }
+  if (hasSoftwareGPU()) {
+    return { ok: false, reason: 'Không có đồ hoạ phần cứng nên giữ ảnh tĩnh.' };
+  }
+  return { ok: true, reason: 'Đang dùng ảnh tĩnh. Mở xoay 3D bất cứ lúc nào khi cần.' };
+}
+
+function setMood(mood) {
+  stage.dataset.mood = mood;
+  posterImg.src = PHOTOS[mood];
+  moodButtons.forEach((btn) =&gt; {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mood === mood));
+  });
+}
+
+moodButtons.forEach((btn) =&gt; {
+  btn.addEventListener('click', () =&gt; setMood(btn.dataset.mood));
+});
+
+const deviceCheck = canRun3D();
+deviceText.textContent = deviceCheck.reason;
+if (!deviceCheck.ok) {
+  deviceBar.dataset.state = 'limited';
+  toggleBtn.disabled = true;
+}
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  setMood('toi');
+}</code></pre><p><code>hasSoftwareGPU</code> detects CPU-only WebGL renderers that drop frames, while <code>setMood</code> swaps day and night WebP photos with zero 3D overhead.</p></details>
+<p><strong>Now break it on purpose:</strong> emulate <code>prefers-reduced-motion: reduce</code> in DevTools Rendering and reload. The dot switches to amber and the 3D button disables itself politely. Turn emulation off when done.</p>
+
+<h3>Step 4: Load Three.js only after click, render on demand, and dispose on exit</h3>
+<p>Now we connect Three.js to the trigger like a desk lamp with a real switch: flip it on only to inspect fine detail, and draw zero power while off. Instead of spinning an idle sixty-frame loop, we use demand rendering so the GPU draws only when the camera moves or the window resizes.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/buoc-4.webp" width="1120" height="570" loading="lazy" alt="The 3D button lights up in deep green and the mode chip sits beside the status strip"></p>
+<p><strong>Try it first</strong> for about 12 minutes. Add the mode label below inside <code>#device-row</code> right after <code>.device-bar</code>, then append the CSS and JavaScript blocks.</p>
+<pre><code>&lt;span class="mode-chip" id="mode-chip"&gt;Chế độ: ___&lt;/span&gt;</code></pre>
+<p>In the CSS, <code>white-space</code> keeps the chip on a single crisp line. In JavaScript, assign the library path to <code>s.src</code> only inside <code>loadThreeOnce</code>, check the hidden-tab flag on <code>document</code>, listen to the camera-movement event on <code>controls</code>, and run cleanup on the page-exit event on <code>window</code>.</p>
+<pre><code>.toggle-3d.is-ready {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.toggle-3d.is-ready:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.mode-chip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: ___;
+}</code></pre>
+<pre><code>const canvasSlot = document.getElementById('canvas-slot');
+const modeChip = document.getElementById('mode-chip');
+let threePromise = null;
+let activeScene = null;
+
+function loadThreeOnce() {
+  if (window.THREE) return Promise.resolve(window.THREE);
+  if (threePromise) return threePromise;
+  threePromise = new Promise((resolve, reject) =&gt; {
+    const s = document.createElement('script');
+    s.src = ___;
+    s.async = true;
+    s.onload = () =&gt; resolve(window.THREE);
+    s.onerror = () =&gt; { threePromise = null; reject(new Error('Load failed')); };
+    document.head.appendChild(s);
+  });
+  return threePromise;
+}
+
+function unmount3D() {
+  if (!activeScene) return;
+  activeScene.cleanup();
+  activeScene = null;
+  canvasSlot.hidden = true;
+  canvasSlot.textContent = '';
+  posterImg.hidden = false;
+  toggleBtn.setAttribute('aria-pressed', 'false');
+  toggleBtn.textContent = 'Xem xoay 3D';
+  modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+  deviceText.textContent = deviceCheck.reason;
+}
+
+async function mount3D() {
+  toggleBtn.disabled = true;
+  modeChip.textContent = 'Đang tải 3D';
+  deviceText.textContent = 'Kéo trong khung để xoay căn nhà.';
+  try {
+    const THREE = await loadThreeOnce();
+    const viewer = createHouseViewer(THREE, stage, canvasSlot, () =&gt; {
+      deviceText.textContent = 'Đang dùng mô hình hộp dự phòng (chạy npx serve để nạp tệp đầy đủ).';
+    });
+
+    let rafId = 0;
+    const requestRender = () =&gt; {
+      if (document.___ || rafId) return;
+      rafId = requestAnimationFrame(() =&gt; {
+        rafId = 0;
+        viewer.renderOnce();
+      });
+    };
+
+    const onVisibility = () =&gt; {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden) {
+        requestRender();
+      }
+    };
+
+    viewer.controls.addEventListener(___, requestRender);
+    window.addEventListener('resize', viewer.resize);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    activeScene = {
+      cleanup() {
+        if (rafId) cancelAnimationFrame(rafId);
+        viewer.controls.removeEventListener('change', requestRender);
+        window.removeEventListener('resize', viewer.resize);
+        document.removeEventListener('visibilitychange', onVisibility);
+        viewer.dispose();
+      }
+    };
+
+    posterImg.hidden = true;
+    canvasSlot.hidden = false;
+    toggleBtn.setAttribute('aria-pressed', 'true');
+    toggleBtn.textContent = 'Quay về ảnh tĩnh';
+    modeChip.textContent = 'Đang xoay 3D';
+    requestRender();
+  } catch {
+    modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+    deviceText.textContent = 'Không nạp được chế độ xoay, đang giữ ảnh tĩnh.';
+  } finally {
+    toggleBtn.disabled = false;
+  }
+}
+
+if (deviceCheck.ok) {
+  toggleBtn.classList.add('is-ready');
+} else {
+  toggleBtn.textContent = 'Giữ ảnh tĩnh';
+}
+
+toggleBtn.addEventListener('click', () =&gt; {
+  if (activeScene) unmount3D();
+  else mount3D();
+});
+
+window.addEventListener(___, unmount3D);</code></pre>
+<p><strong>You got it when:</strong> the 3D button lights up green, the mode chip sits beside the status strip, DevTools Network shows zero Three.js downloads before click, dragging rotates smoothly, and clicking back removes the canvas cleanly.</p>
+<details><summary>Hint 1: a question back</summary><p>Which OrbitControls event fires only when the camera actually moves, and which window lifecycle event fires when the user leaves the page?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The initial chip label names the still-photo mode in Vietnamese, and the CSS value prevents line wrapping. Point the script source up one folder to the shared Three.js file; check the tab-visibility boolean on <code>document</code>; listen to the camera-update event on <code>OrbitControls</code>; and clean up on the page-exit event.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The six blanks are <code>Ảnh tĩnh</code>, <code>white-space: nowrap</code>, <code>'../three/three-hoc.js'</code>, <code>hidden</code>, <code>'change'</code>, and <code>'pagehide'</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>&lt;span class="mode-chip" id="mode-chip"&gt;Chế độ: Ảnh tĩnh&lt;/span&gt;</code></pre><pre><code>/* Step 4: Accent ready trigger and live viewing mode label */
+.toggle-3d.is-ready {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.toggle-3d.is-ready:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.mode-chip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}</code></pre><pre><code>/* Step 4: Load Three.js only after click, render on demand, and dispose on exit */
+const canvasSlot = document.getElementById('canvas-slot');
+const modeChip = document.getElementById('mode-chip');
+let threePromise = null;
+let activeScene = null;
+
+function loadThreeOnce() {
+  if (window.THREE) return Promise.resolve(window.THREE);
+  if (threePromise) return threePromise;
+  threePromise = new Promise((resolve, reject) =&gt; {
+    const s = document.createElement('script');
+    s.src = '../three/three-hoc.js';
+    s.async = true;
+    s.onload = () =&gt; resolve(window.THREE);
+    s.onerror = () =&gt; { threePromise = null; reject(new Error('Load failed')); };
+    document.head.appendChild(s);
+  });
+  return threePromise;
+}
+
+function unmount3D() {
+  if (!activeScene) return;
+  activeScene.cleanup();
+  activeScene = null;
+  canvasSlot.hidden = true;
+  canvasSlot.textContent = '';
+  posterImg.hidden = false;
+  toggleBtn.setAttribute('aria-pressed', 'false');
+  toggleBtn.textContent = 'Xem xoay 3D';
+  modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+  deviceText.textContent = deviceCheck.reason;
+}
+
+async function mount3D() {
+  toggleBtn.disabled = true;
+  modeChip.textContent = 'Đang tải 3D';
+  deviceText.textContent = 'Kéo trong khung để xoay căn nhà.';
+  try {
+    const THREE = await loadThreeOnce();
+    const viewer = createHouseViewer(THREE, stage, canvasSlot, () =&gt; {
+      deviceText.textContent = 'Đang dùng mô hình hộp dự phòng (chạy npx serve để nạp tệp đầy đủ).';
+    });
+
+    let rafId = 0;
+    const requestRender = () =&gt; {
+      if (document.hidden || rafId) return;
+      rafId = requestAnimationFrame(() =&gt; {
+        rafId = 0;
+        viewer.renderOnce();
+      });
+    };
+
+    const onVisibility = () =&gt; {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden) {
+        requestRender();
+      }
+    };
+
+    viewer.controls.addEventListener('change', requestRender);
+    window.addEventListener('resize', viewer.resize);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    activeScene = {
+      cleanup() {
+        if (rafId) cancelAnimationFrame(rafId);
+        viewer.controls.removeEventListener('change', requestRender);
+        window.removeEventListener('resize', viewer.resize);
+        document.removeEventListener('visibilitychange', onVisibility);
+        viewer.dispose();
+      }
+    };
+
+    posterImg.hidden = true;
+    canvasSlot.hidden = false;
+    toggleBtn.setAttribute('aria-pressed', 'true');
+    toggleBtn.textContent = 'Quay về ảnh tĩnh';
+    modeChip.textContent = 'Đang xoay 3D';
+    requestRender();
+  } catch {
+    modeChip.textContent = 'Chế độ: Ảnh tĩnh';
+    deviceText.textContent = 'Không nạp được chế độ xoay, đang giữ ảnh tĩnh.';
+  } finally {
+    toggleBtn.disabled = false;
+  }
+}
+
+if (deviceCheck.ok) {
+  toggleBtn.classList.add('is-ready');
+} else {
+  toggleBtn.textContent = 'Giữ ảnh tĩnh';
+}
+
+toggleBtn.addEventListener('click', () =&gt; {
+  if (activeScene) unmount3D();
+  else mount3D();
+});
+
+window.addEventListener('pagehide', unmount3D);</code></pre><p>Visitors who never click pay zero 3D bytes, and those who rotate stop using GPU power the moment they release the pointer.</p></details>
+<p><strong>Now break it on purpose:</strong> turn <code>requestRender</code> into an endless <code>requestAnimationFrame</code> loop while the mouse sits still and record in DevTools Performance. You will see sixty pointless frames drawn every second for a stationary house. Restore the <code>change</code> listener right away.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that.html?lang=en" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Open Simulator 9.7: drag network, device power, and self-grade</span><span class="lc-sub">Compare payload weight, wasted transfer, and frame budget live</span></span>
+  </a>
+</div>
+<p>Now check your three opening guesses. First, Three.js plus <code>nha.glb</code> weighs 979.8 KB uncompressed, 37.1 times heavier than the 26.4 KB day WebP (and 235.0 KB gzipped). Second, on a 4 Mbps link the photo arrives in about 54 ms while gzipped 3D takes 481 ms before script parsing even starts. Third, auto-loading 3D when only 15% of visitors rotate wastes roughly 195 MB per thousand views.</p>
+<table>
+  <thead>
+    <tr><th>Approach</th><th>Initial download</th><th>Battery and weak devices</th><th>Visual quality and effort</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Single pre-rendered image</td><td>26.4 KB (one WebP)</td><td>Near zero, smooth everywhere</td><td>Best Blender lighting; lowest effort.</td></tr>
+    <tr><td>Layered images (Lesson 9.5)</td><td>46.5 KB (three layers)</td><td>Very light, small CSS offsets</td><td>Keeps Blender quality with depth; moderate effort.</td></tr>
+    <tr><td>Image first, 3D on click</td><td>26.4 KB upfront; +235 KB if clicked</td><td>Zero idle frames, guarded on weak hardware</td><td>Instant page with real orbit when needed; medium-high effort.</td></tr>
+    <tr><td>Auto-load 3D on open</td><td>235 KB gzipped (979.8 KB raw)</td><td>Heavy parse cost, stutters without a GPU</td><td>Harder to match offline lighting; highest maintenance.</td></tr>
+  </tbody>
+</table>
+<p>In my experience building web interfaces, pre-rendered images or three parallax layers are enough for most pages and feel noticeably faster. Reach for real 3D only when free-angle inspection directly helps a user decide.</p>
+<details><summary>Numbers for the curious</summary><div class="out">Single pre-rendered day image (canh-sang.webp): 26.4 KB, about 54 ms on a 4 Mbps link.
+Single pre-rendered night image (canh-toi.webp): 21.0 KB; both day and night together are 47.4 KB.
+Three layered parallax images (day): 46.5 KB, about 95 ms on a 4 Mbps link.
+Real 3D (three-hoc.js plus nha.glb): 979.8 KB raw, 235.0 KB gzipped (about 481 ms on a 4 Mbps link).
+Compared with one day image: real 3D is 37.1x heavier raw and 9.0x heavier gzipped.
+Primary button text contrast (#ffffff on #185e4c): 7.65:1, passes AA.
+Status strip text contrast (#505953 on #ffffff): 7.25:1, passes AA.</div></details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: testing only on a fast laptop and assuming everyone sees 60 fps.</strong> Older phones and software WebGL renderers drop frames quickly. Always measure on slow networks and 4x CPU throttling as in <a href="/courses/web-foundations/learn?lessonSlug=wf-14-4-performance">Web Foundations 14.4</a>, and verify your software-GPU check before shipping.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: lazy-loading Three.js while leaving a 60 fps loop running forever.</strong> An unconditional <code>requestAnimationFrame</code> loop still drains battery while nobody touches the scene. Render only on <code>change</code>, pause when hidden, and call <code>dispose()</code> on exit.</p></div>
+
+<h3>The ugly version</h3>
+<p>Spend five minutes inspecting <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/xau.html" target="_blank" rel="noopener">the ugly version xau.html</a> to spot seven common mistakes when adding 3D to a showcase.</p>
+<details><summary>Open after hunting: the seven mistakes</summary>
+<ol>
+  <li>A fixed 230 px height with <code>object-fit: cover</code> crops the chimney and grass base.</li>
+  <li>A blocking 1 MB 3D loading banner hides the house right on arrival.</li>
+  <li>The 3D button is only 24 px tall, well under the 44 px tap target.</li>
+  <li>The top-left inner badge reuses the 20 px outer radius at a 12 px inset, bulging the diagonal corner.</li>
+  <li>The faint grey status text on white fails contrast and is hard to read.</li>
+  <li>Four cramped uppercase technical buttons like WEBGL 60FPS cover the house.</li>
+  <li>An endless 60 fps loop ignores reduced motion, drains battery, and skips hardware checks.</li>
+</ol>
+</details>
+
+<h3>Self-check and overlay</h3>
+<p>Open Section 3 of <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that.html?lang=en" target="_blank" rel="noopener">Simulator 9.7</a>, paste your file to run all seven checks and overlay it over the model. Compare line by line with <a href="/tai-lieu/ttg/ttg-9-7-anh-hay-3d-that/loi-giai.html" target="_blank" rel="noopener">loi-giai.html</a> afterward.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30–45 minutes, by hand without AI)</strong></p>
+<p>Refit your page for a fictional product in your own style, changing at least three decisions while passing all seven checks. Keep the grader hooks (<code>.hero</code>, <code>.copy</code>, <code>.visual</code>, <code>.stage</code>, <code>.poster-img</code>, <code>.stage-bar</code>, <code>.toggle-3d</code>, <code>.buy</code>, <code>.device-bar</code>, <code>.device-text</code>, and <code>[data-mood="toi"]</code>) plus the 4 / 3 ratio and <code>object-fit: contain</code>. You may pick a <code>.stage</code> radius of 12–28 px and a <code>.stage-bar</code> inset of 8–20 px as long as <code>.toggle-3d</code> stays within 4 px of outer minus inset (such as 16 and 10 with 6 px, or 24 and 12 with 12 px), keep <code>.toggle-3d</code> at least 44 px tall, and freely change colors and copy while keeping <code>.device-bar</code> text contrast at least 4.5:1.</p>
+<p><strong>Done when:</strong> you pass 7 of 7 checks in the simulator with three personal changes, both light and dark modes look clean at 390 px and 1280 px, Network loads zero Three.js before click, and your three-line design journal is complete.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What you chose: list the three decisions you changed.</li>
+  <li>Why: explain each choice by eye and by measurement.</li>
+  <li>What you cut: name one idea you dropped to keep the page calmer.</li>
+</ol>
+<p>Example: <em>1. I switched the accent to deep terracotta, tightened the shell to 16 px with 6 px buttons, and rewrote the workshop story. 2. To my eye terracotta echoes the roof while keeping white text above 6:1 contrast. 3. I cut an auto-spin on load because throttled testing dropped frames.</em></p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Should a product hero use live Three.js 3D, or are pre-rendered images enough?"</p>
+<p><strong>30-second answer:</strong> "I default to a pre-rendered image and load Three.js only on click if inspecting angles truly helps the user decide. In my benchmark on the same house, a Blender WebP is 26.4 KB while Three.js plus the model is 235 KB gzipped and almost 1 MB raw, risking dropped frames on weak devices. The trade-off is one extra click to orbit, but most visitors get an instant hero with zero idle GPU drain."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">pre-rendered image</span><span class="v">a finished image exported offline from a 3D tool with studio lighting baked in.</span></div>
+  <div class="kv"><span class="k">facade pattern</span><span class="v">showing a light static preview first and loading the heavy widget only on click.</span></div>
+  <div class="kv"><span class="k">demand rendering</span><span class="v">drawing a new 3D frame only when the camera moves instead of looping constantly.</span></div>
+  <div class="kv"><span class="k">software renderer</span><span class="v">CPU-based WebGL fallback such as SwiftShader that drops frames easily.</span></div>
+  <div class="kv"><span class="k">resource disposal</span><span class="v">freeing GPU geometries, materials, and the renderer when leaving 3D mode.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>For most web pages, a single pre-rendered image or three parallax layers looks cleaner and weighs dozens of times less.</li>
+  <li>Always test on slow networks, throttled CPUs, and software-GPU environments before shipping WebGL.</li>
+  <li>When live 3D is needed, lead with a pre-rendered facade, load on click, render on demand, and call <code>dispose()</code> on exit.</li>
+</ul>
+
+<a class="link-card" href="https://threejs.org/manual/#en/rendering-on-demand" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">Three.js Manual: Rendering on Demand (threejs.org)</span><span class="lc-sub">Official guide to drawing only on OrbitControls change events</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/fetchPriority" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">MDN: HTMLImageElement.fetchPriority (developer.mozilla.org)</span><span class="lc-sub">Hinting the browser to prioritize the hero facade image</span></span>
+</a>

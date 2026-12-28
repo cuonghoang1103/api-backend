@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="960x620">
+<title>Tiệm Trà Đồi Sương — Bước 2</title>
+<style>
+  :root {
+    --bg: #f5f2ea;
+    --surface: #fffdf8;
+    --surface-back: #eef2ec;
+    --ink: #1b2420;
+    --muted: #525f58;
+    --line: #d6d2c5;
+    --accent: #1e5f4a;
+    --accent-ink: #fffdf8;
+    --ochre: #965b1c;
+    --shadow: rgba(27, 36, 32, 0.11);
+    --cube-top: #f8f4e8;
+    --cube-front: #ebe5d5;
+    --cube-right: #d8d0bc;
+    --cube-left: #e2dac7;
+    --cube-back: #ded7c4;
+    --cube-bottom: #c8bfaa;
+    --cube-edge: #bfb6a0;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131715;
+      --surface: #1c2320;
+      --surface-back: #18221e;
+      --ink: #ecefe9;
+      --muted: #a4b0a9;
+      --line: #313b36;
+      --accent: #6ec7a8;
+      --accent-ink: #0f1b17;
+      --ochre: #e0a963;
+      --shadow: rgba(0, 0, 0, 0.44);
+      --cube-top: #2d3833;
+      --cube-front: #232c28;
+      --cube-right: #1a211e;
+      --cube-left: #202824;
+      --cube-back: #1d2521;
+      --cube-bottom: #141a17;
+      --cube-edge: #3a4640;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.55 var(--font);
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 20px 36px;
+  }
+
+  .page-head {
+    margin: 0 0 28px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 6px;
+    font-size: clamp(24px, 3.2vw, 32px);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .studio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+
+  .panel {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .scene {
+    width: 280px;
+    height: 360px;
+    display: grid;
+    place-items: center;
+  }
+
+  .tilt-wrap {
+    width: 280px;
+    height: 360px;
+  }
+
+  .flip-card {
+    position: relative;
+    width: 280px;
+    height: 360px;
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 28px var(--shadow);
+  }
+
+  .card-front {
+    background: var(--surface);
+  }
+
+  .card-back {
+    background: var(--surface-back);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .card-seal {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: var(--ochre);
+  }
+
+  .card-art {
+    margin: 18px auto 16px;
+    display: block;
+    color: var(--accent);
+  }
+
+  .card-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .back-title {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 650;
+  }
+
+  .back-sub {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .brew-specs {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .brew-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  .brew-row dt {
+    color: var(--muted);
+  }
+
+  .brew-row dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .brew-note {
+    margin: auto 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .cube {
+    position: relative;
+    width: 160px;
+    height: 160px;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--cube-edge);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .face-front {
+    background: var(--cube-front);
+  }
+
+  .face-back {
+    background: var(--cube-back);
+  }
+
+  .face-right {
+    background: var(--cube-right);
+  }
+
+  .face-left {
+    background: var(--cube-left);
+  }
+
+  .face-top {
+    background: var(--cube-top);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .face-bottom {
+    background: var(--cube-bottom);
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+  }
+
+  .face-brand {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .face-name {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: 650;
+  }
+
+  .face-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 550 14px/1 var(--font);
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+  }
+
+  .btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-card,
+    .cube,
+    .tilt-wrap {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Step 1: perspective and 3D space */
+  .scene {
+    perspective: 900px;
+  }
+
+  .tilt-wrap,
+  .flip-card,
+  .cube {
+    transform-style: preserve-3d;
+  }
+
+  .cube {
+    transform: rotateX(-18deg) rotateY(-26deg);
+  }
+
+  /* Step 2: two-sided flip card */
+  .card-face {
+    backface-visibility: hidden;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <h1>Tiệm Trà Đồi Sương</h1>
+    <p>Hộp mẫu vụ xuân và thẻ hướng dẫn pha cho một ấm trà đầu ngày.</p>
+  </header>
+
+  <main class="studio">
+    <section class="panel" aria-label="Thẻ nếm thử hai mặt">
+      <h2 class="panel-title">Thẻ nếm thử</h2>
+      <div class="scene" id="card-scene">
+        <div class="tilt-wrap" id="card-tilt">
+          <div class="flip-card" id="flip-card">
+            <article class="card-face card-front">
+              <div class="card-top">
+                <span>Cầu Đất · 1.450 m</span>
+                <span class="card-seal" aria-hidden="true">
+                  <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M18 10c4 3 5.5 7 3.5 11.5-4.5 1-8.5-1-10.5-5.5 2-3.5 4.5-5.5 7-6z" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M13 24c2.5-2.5 5.5-5 9-7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <svg class="card-art" width="120" height="84" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+                <path d="M16 68c18-12 34-18 52-18 14 0 26 4 36 12" stroke="var(--ochre)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M58 54C42 46 34 31 38 14c17 4 29 16 32 34" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M58 54C71 45 82 34 86 20c-13 2-24 10-29 22" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M44 22c6 10 10 21 14 32" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <h3 class="card-title">Ô Long Mây Sớm</h3>
+              <p class="card-desc">Hương hoa nhài nhẹ, nước vàng trong, hậu ngọt thanh kéo dài.</p>
+              <div class="card-foot">
+                <span>Vụ xuân · 80 g</span>
+                <span>Thu hái tay</span>
+              </div>
+            </article>
+
+            <article class="card-face card-back">
+              <h3 class="back-title">Cách pha chuẩn</h3>
+              <p class="back-sub">Ấm đất hoặc chén khải 180 ml</p>
+              <dl class="brew-specs">
+                <div class="brew-row">
+                  <dt>Nhiệt độ nước</dt>
+                  <dd>88 °C</dd>
+                </div>
+                <div class="brew-row">
+                  <dt>Lượng trà</dt>
+                  <dd>5 g</dd>
+                </div>
+                <div class="brew-row">
+                  <dt>Lần hãm đầu</dt>
+                  <dd>2 phút 30 giây</dd>
+                </div>
+              </dl>
+              <p class="brew-note">Tráng ấm bằng nước nóng trước khi thả trà để đánh thức hương lá.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn" id="flip-btn" aria-pressed="false">Lật xem cách pha</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Hộp trà sáu mặt">
+      <h2 class="panel-title">Hộp mẫu vụ xuân</h2>
+      <div class="scene scene-cube" id="cube-scene">
+        <div class="cube" id="tea-cube" data-view="iso">
+          <div class="face face-front">
+            <span class="face-brand">Đồi Sương</span>
+            <svg width="40" height="28" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+              <path d="M58 64C42 56 34 38 38 18c17 4 29 18 32 38" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M58 64C71 54 82 40 86 24c-13 2-24 12-29 26" stroke="var(--ochre)" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <p class="face-name">Ô Long Mây Sớm</p>
+              <span class="face-meta">Vụ xuân · 80 g</span>
+            </div>
+          </div>
+          <div class="face face-back">
+            <span class="face-brand">Bảo quản</span>
+            <p class="face-meta">Giữ hộp kín gió, nơi khô thoáng, tránh nắng gắt.</p>
+            <span class="face-meta">Đóng gói tại Đà Lạt</span>
+          </div>
+          <div class="face face-right">
+            <span class="face-brand">Vùng trồng</span>
+            <div>
+              <p class="face-name">Cầu Đất</p>
+              <span class="face-meta">Độ cao 1.450 m</span>
+            </div>
+            <span class="face-meta">Lá nguyên</span>
+          </div>
+          <div class="face face-left">
+            <span class="face-brand">Hương vị</span>
+            <div>
+              <p class="face-name">Hoa nhài</p>
+              <span class="face-meta">Hậu ngọt dịu</span>
+            </div>
+            <span class="face-meta">Nước vàng trong</span>
+          </div>
+          <div class="face face-top">
+            <svg width="68" height="68" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+              <circle cx="36" cy="36" r="28" stroke="var(--ochre)" stroke-width="1.5"/>
+              <circle cx="36" cy="36" r="22" stroke="var(--cube-edge)" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M36 22c7 5 10 12 6 20-8 2-15-2-18-10 3-6 7-9 12-10z" stroke="var(--accent)" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <div class="face face-bottom">
+            <span class="face-meta">Lô 04 · 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn" data-view="iso" aria-pressed="true">Góc 3/4</button>
+        <button type="button" class="btn" data-view="front" aria-pressed="false">Mặt trước</button>
+        <button type="button" class="btn" data-view="back" aria-pressed="false">Mặt sau</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const flipCard = document.getElementById('flip-card');
+  const flipBtn = document.getElementById('flip-btn');
+  flipBtn.addEventListener('click', () => {
+    const flipped = flipCard.classList.toggle('is-flipped');
+    flipBtn.setAttribute('aria-pressed', String(flipped));
+    flipBtn.textContent = flipped ? 'Xem mặt trước' : 'Lật xem cách pha';
+  });
+
+  const teaCube = document.getElementById('tea-cube');
+  const viewBtns = document.querySelectorAll('[data-view]');
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      teaCube.dataset.view = btn.dataset.view;
+      viewBtns.forEach((other) => {
+        other.setAttribute('aria-pressed', String(other === btn));
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="960x590">
+<title>Khay bi gốm</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --tray: #ebe6dc;
+    --tray-dot: #d0c9ba;
+    --ink: #1e211e;
+    --muted: #5a5f58;
+    --line: #d6d0c4;
+    --accent: #b84b2e;
+    --accent-ink: #ffffff;
+    --shadow-ball: rgba(30, 26, 20, 0.16);
+    --rim-ball: rgba(255, 255, 255, 0.36);
+    --ring: #b84b2e;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131618;
+      --surface: #1b2024;
+      --tray: #171c20;
+      --tray-dot: #2b333a;
+      --ink: #ebeae6;
+      --muted: #9da49d;
+      --line: #2d343a;
+      --accent: #e07a58;
+      --accent-ink: #131618;
+      --shadow-ball: rgba(0, 0, 0, 0.44);
+      --rim-ball: rgba(255, 255, 255, 0.24);
+      --ring: #e07a58;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.5 var(--font);
+    padding: 20px 16px 24px;
+  }
+  .shell {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 14px/1 var(--font);
+    cursor: pointer;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .tray-frame {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 10px;
+  }
+  #tray {
+    display: block;
+    width: 100%;
+    height: 440px;
+    border-radius: 10px;
+    background: var(--tray);
+  }
+  @media (max-width: 600px) {
+    body { padding: 16px 12px 20px; }
+    #tray { height: 360px; }
+  }
+  /* Your CSS starts here */
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <h1>Khay bi gốm</h1>
+        <p class="sub">Chạm, kéo rồi thả một viên bi để ném qua khay.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-play" type="button">Chạy</button>
+        <button class="btn primary" id="btn-replay" type="button">Chạy lại</button>
+      </div>
+    </header>
+    <div class="tray-frame">
+      <canvas id="tray" aria-label="Khay bi gốm có thể chạm, kéo và ném"></canvas>
+    </div>
+  </main>
+<script>
+  const canvas = document.getElementById('tray');
+  const ctx = canvas.getContext('2d');
+  const btnPlay = document.getElementById('btn-play');
+  const btnReplay = document.getElementById('btn-replay');
+
+  const SEED = 39;
+  const PREVIEW_FRAMES = 44;
+  const FIXED_DT = 1 / 60;
+  const COLORS_LIGHT = ['#c85a3a', '#4c7c6b', '#c98c32', '#2e526b', '#5d646b', '#b84835', '#6e7d47'];
+  const COLORS_DARK  = ['#df7252', '#67a08c', '#dfa44b', '#5282a3', '#858f98', '#d66550', '#8fa162'];
+
+  const tray = { width: 0, height: 0, marbles: [], ripples: [], overlaps: [] };
+  const drag = { ball: null, pointerId: null, px: 0, py: 0, vx: 0, vy: 0, lastTime: 0, preview: false };
+  let running = false;
+  let rafId = 0;
+  let lastTs = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function themeColor(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function palette() {
+    return darkScheme.matches ? COLORS_DARK : COLORS_LIGHT;
+  }
+
+  function makeMarbles(w, h) {
+    const rand = makeRng(SEED);
+    const scale = Math.min(1, w / 680);
+    const cols = 4;
+    const rows = 3;
+    const list = [];
+    for (let i = 0; i < 11; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const r = Math.round((21 + rand() * 14) * scale);
+      const cx = (col + 0.5 + (rand() - 0.5) * 0.36) * (w / cols);
+      const cy = (row + 0.5 + (rand() - 0.5) * 0.32) * (h / rows);
+      const angle = rand() * Math.PI * 2;
+      const speed = (130 + rand() * 150) * scale;
+      list.push({
+        x: Math.max(r + 8, Math.min(w - r - 8, cx)),
+        y: Math.max(r + 8, Math.min(h - r - 8, cy)),
+        r,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        colorIdx: i % 7
+      });
+    }
+    return list;
+  }
+
+  function drawTray() {
+    ctx.fillStyle = themeColor('--tray');
+    ctx.fillRect(0, 0, tray.width, tray.height);
+    ctx.fillStyle = themeColor('--tray-dot');
+    const step = 32;
+    for (let x = step; x < tray.width; x += step) {
+      for (let y = step; y < tray.height; y += step) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawMarble(b, lifted) {
+    const colors = palette();
+    const ox = lifted ? 6 : 3;
+    const oy = lifted ? 9 : 5;
+    ctx.beginPath();
+    ctx.arc(b.x + ox, b.y + oy, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = themeColor('--shadow-ball');
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = colors[b.colorIdx % colors.length];
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = themeColor('--rim-ball');
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r * 0.68, Math.PI * 1.08, Math.PI * 1.48);
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.stroke();
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    tray.width = rect.width;
+    tray.height = rect.height;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawOverlapHints() {
+    if (!tray.overlaps.length) return;
+    ctx.save();
+    ctx.strokeStyle = themeColor('--ring');
+    ctx.lineWidth = 2;
+    for (const [a, b] of tray.overlaps) {
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r + 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r + 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawRipples() {
+    ctx.save();
+    ctx.strokeStyle = themeColor('--ring');
+    for (const rp of tray.ripples) {
+      const p = rp.age / 0.34;
+      ctx.globalAlpha = Math.max(0, (1 - p) * 0.55);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, 6 + p * 22, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function smoothDragVelocity(pt) {
+    const now = performance.now();
+    const dt = Math.max((now - drag.lastTime) / 1000, 0.008);
+    const rawVx = (pt.x - drag.px) / dt;
+    const rawVy = (pt.y - drag.py) / dt;
+    drag.vx = drag.vx * 0.35 + rawVx * 0.65;
+    drag.vy = drag.vy * 0.35 + rawVy * 0.65;
+    drag.px = pt.x;
+    drag.py = pt.y;
+    drag.lastTime = now;
+  }
+
+  function showTouchPreview() {
+    const hero = tray.marbles[0];
+    if (!hero) return;
+    drag.ball = hero;
+    drag.preview = true;
+    drag.px = hero.x;
+    drag.py = hero.y;
+    drag.vx = 420;
+    drag.vy = -150;
+  }
+
+  function drawSling() {
+    if (!drag.ball) return;
+    const b = drag.ball;
+    const cap = typeof clampSpeed === 'function' ? clampSpeed : (v) => v;
+    const tipX = b.x + cap(drag.vx) * 0.14;
+    const tipY = b.y + cap(drag.vy) * 0.14;
+    ctx.save();
+    ctx.strokeStyle = themeColor('--ring');
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r + 6, 0, Math.PI * 2);
+    ctx.stroke();
+    if (Math.hypot(tipX - b.x, tipY - b.y) > 10) {
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = themeColor('--ring');
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* Your code starts here */
+
+  function simulateStep(dt) {
+    if (typeof stepMarbles === 'function') stepMarbles(dt);
+    if (typeof resolvePairs === 'function') resolvePairs();
+    if (drag.ball && !drag.preview) {
+      drag.ball.x = Math.max(drag.ball.r, Math.min(tray.width - drag.ball.r, drag.px));
+      drag.ball.y = Math.max(drag.ball.r, Math.min(tray.height - drag.ball.r, drag.py));
+      drag.ball.vx = 0;
+      drag.ball.vy = 0;
+    }
+    if (typeof findOverlaps === 'function') findOverlaps();
+    for (let i = tray.ripples.length - 1; i >= 0; i--) {
+      tray.ripples[i].age += dt;
+      if (tray.ripples[i].age > 0.34) tray.ripples.splice(i, 1);
+    }
+  }
+
+  function render() {
+    drawTray();
+    if (typeof drawRipples === 'function') drawRipples();
+    if (typeof drawMarbles === 'function') drawMarbles();
+    if (typeof drawOverlapHints === 'function') drawOverlapHints();
+    if (typeof drawSling === 'function') drawSling();
+  }
+
+  function tick(ts) {
+    if (!running) return;
+    const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.033) : FIXED_DT;
+    lastTs = ts;
+    simulateStep(dt);
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setRunning(on) {
+    if (on && reducedMotion.matches) on = false;
+    running = on;
+    btnPlay.textContent = running ? 'Tạm dừng' : 'Chạy';
+    if (running) {
+      drag.preview = false;
+      if (drag.ball && drag.pointerId === null) drag.ball = null;
+      lastTs = 0;
+      rafId = requestAnimationFrame(tick);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function reset(autoRun) {
+    setRunning(false);
+    tray.ripples.length = 0;
+    tray.overlaps.length = 0;
+    drag.ball = null;
+    drag.pointerId = null;
+    drag.preview = false;
+    tray.marbles = makeMarbles(tray.width, tray.height);
+    if (!autoRun) {
+      for (let f = 0; f < PREVIEW_FRAMES; f++) simulateStep(FIXED_DT);
+      if (typeof attachTouch === 'function') showTouchPreview();
+      render();
+    } else {
+      render();
+      setRunning(true);
+    }
+  }
+
+  function onPlayClick() { setRunning(!running); }
+  function onReplayClick() { reset(true); }
+  function onVisibility() { if (document.hidden) setRunning(false); }
+  function onResize() { resize(); reset(false); }
+  function onScheme() { render(); }
+
+  btnPlay.addEventListener('click', onPlayClick);
+  btnReplay.addEventListener('click', onReplayClick);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('resize', onResize);
+  darkScheme.addEventListener('change', onScheme);
+
+  let cleanupTouch = null;
+  window.addEventListener('pagehide', (event) => {
+    setRunning(false);
+    if (event.persisted) return; /* Back may bring this page back */
+    btnPlay.removeEventListener('click', onPlayClick);
+    btnReplay.removeEventListener('click', onReplayClick);
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('resize', onResize);
+    darkScheme.removeEventListener('change', onScheme);
+    if (typeof cleanupTouch === 'function') cleanupTouch();
+  });
+
+  tray.step = simulateStep;
+  tray.reset = reset;
+  tray.render = render;
+  window.TRAY = tray;
+
+  resize();
+  if (typeof attachTouch === 'function') cleanupTouch = attachTouch();
+  reset(false);
+</script>
+</body>
+</html>

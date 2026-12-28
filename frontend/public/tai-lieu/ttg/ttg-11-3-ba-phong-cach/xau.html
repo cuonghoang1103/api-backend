@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sổ Thứ Bảy — Phiên bản có lỗi</title>
+  <link rel="stylesheet" href="../phong/phong.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #efeee9;
+      color: #1f2220;
+      font: 400 15px/1.55 system-ui, -apple-system, sans-serif;
+    }
+    .khung { max-width: 1160px; margin: 0 auto; padding: 20px 20px 28px; }
+    .dau-bang { margin: 0 0 18px; }
+    .dau-bang h1 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; font-weight: 650; }
+    .dau-bang p { margin: 0; color: #525753; font-size: 14px; }
+    .bang-so { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    @media (max-width: 960px) { .bang-so { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+    .cot { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .nhan-cot { margin: 0; font-size: 13px; font-weight: 600; color: #525753; }
+    :where(.trang) a { color: inherit; text-decoration: none; }
+    .dau-trang { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
+    .thuong-hieu { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+    .bieu-tuong { width: 22px; height: 22px; flex: none; }
+    .lien-ket-dau { font-size: 13px; opacity: 0.72; }
+    .mo-dau { display: flex; flex-direction: column; gap: 8px; }
+    .so-ky { margin: 0; font-size: 13px; opacity: 0.75; }
+    .dan { margin: 0; font-size: 15px; line-height: 1.5; }
+    .hanh-dong { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .muc-luc { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .dong-lich { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; }
+    .gio { font-size: 13px; font-weight: 700; }
+    .ten-muc { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+    .chi-tiet { margin: 0; font-size: 13.5px; line-height: 1.45; }
+    .chan-trang { margin: 0; font-size: 13px; opacity: 0.75; }
+    .nut { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+
+    /* Calm column: cramped edge padding (loi 2) and pale low-contrast tiny button (loi 5) */
+    [data-phong-cach="tinh-lang"] {
+      background: #f7f8f5;
+      color: #1d2924;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      padding: 8px;
+      border: 1px solid #d4dcd5;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    [data-phong-cach="tinh-lang"] .tieu-de { margin: 0; font-size: 23px; line-height: 1.3; font-weight: 600; }
+    [data-phong-cach="tinh-lang"] .bieu-tuong,
+    [data-phong-cach="tinh-lang"] .gio { color: #275c4c; }
+    [data-phong-cach="tinh-lang"] .nut-chinh {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #9fd3c0;
+      color: #ffffff;
+    }
+    [data-phong-cach="tinh-lang"] .nut-phu {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #d4dcd5;
+      background: #ebf0e9;
+    }
+
+    /* Playful column: Poppins breaks Vietnamese (loi 3), heavy muddy shadow (loi 4), sharp 0px button in 26px card (loi 6) */
+    [data-phong-cach="vui-nhon"] {
+      background: #fffaf0;
+      color: #211c17;
+      font-family: 'Poppins', system-ui, sans-serif;
+      padding: 20px;
+      border: 1px solid #d9cbb8;
+      border-radius: 26px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    [data-phong-cach="vui-nhon"] .tieu-de {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    [data-phong-cach="vui-nhon"] .bieu-tuong,
+    [data-phong-cach="vui-nhon"] .gio { color: #b83d18; }
+    [data-phong-cach="vui-nhon"] .nut-chinh {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 0px;
+      background: #b83d18;
+      color: #fffaf0;
+    }
+    [data-phong-cach="vui-nhon"] .nut-phu {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 0px;
+      border: 1px solid #211c17;
+      background: #ffefc7;
+    }
+
+    /* Formal column: only swapped color, kept same sans font & 14px corners (loi 1), plus nested boxed cards inside (loi 7) */
+    [data-phong-cach="trang-trong"] {
+      background: #fbf9f4;
+      color: #1a1817;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      padding: 20px;
+      border: 1px solid #d4dcd5;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    [data-phong-cach="trang-trong"] .tieu-de {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-size: 23px;
+      line-height: 1.3;
+      font-weight: 600;
+    }
+    [data-phong-cach="trang-trong"] .bieu-tuong,
+    [data-phong-cach="trang-trong"] .gio { color: #751f2d; }
+    [data-phong-cach="trang-trong"] .nut-chinh {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: #751f2d;
+      color: #fbf9f4;
+    }
+    [data-phong-cach="trang-trong"] .nut-phu {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid #c8c1b6;
+      background: #ffffff;
+    }
+    [data-phong-cach="trang-trong"] .dong-lich {
+      background: #ffffff;
+      border: 1px solid #c8c1b6;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="khung">
+    <header class="dau-bang">
+      <h1>Sổ Thứ Bảy — Phiên bản có 7 lỗi</h1>
+      <p>Tìm 7 điểm làm ba phong cách mất chất hoặc khó dùng.</p>
+    </header>
+
+    <main class="bang-so">
+      <div class="cot">
+        <p class="nhan-cot">Tĩnh lặng</p>
+        <article class="trang" data-phong-cach="tinh-lang">
+          <header class="dau-trang">
+            <span class="thuong-hieu">
+              <svg class="bieu-tuong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/>
+                <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21V5.5z"/>
+              </svg>
+              <span>Sổ Thứ Bảy</span>
+            </span>
+            <a class="lien-ket-dau" href="#lich-1">Lịch số 12</a>
+          </header>
+
+          <section class="mo-dau" data-loi="2">
+            <p class="so-ky">Số 12 · Chiều thứ bảy tuần này</p>
+            <h2 class="tieu-de">Đọc chậm một chương, ghi lại điều đáng nhớ</h2>
+            <p class="dan">Mười hai người ngồi chung bàn gỗ, đọc trọn một chương sách giấy rồi đổi cho nhau ba dòng ghi chú viết tay.</p>
+            <div class="hanh-dong">
+              <a class="nut nut-chinh" href="#giu-cho-1" data-loi="5">Giữ một chỗ</a>
+              <a class="nut nut-phu" href="#muc-luc-1">Mục lục</a>
+            </div>
+          </section>
+
+          <ul class="muc-luc">
+            <li class="dong-lich">
+              <span class="gio">15:00</span>
+              <div>
+                <p class="ten-muc">Đọc yên lặng bên cửa sổ</p>
+                <p class="chi-tiet">Bốn mươi lăm phút không điện thoại, trà nóng pha sẵn.</p>
+              </div>
+            </li>
+            <li class="dong-lich">
+              <span class="gio">16:00</span>
+              <div>
+                <p class="ten-muc">Đổi ba dòng ghi chú bằng tay</p>
+                <p class="chi-tiet">Mỗi người đọc to một câu mình đánh dấu và nói vì sao câu đó níu chân mình.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="chan-trang">18 Bến Đò · Đã có 9 trên 12 bạn giữ chỗ (75 %)</p>
+        </article>
+      </div>
+
+      <div class="cot">
+        <p class="nhan-cot">Vui nhộn</p>
+        <article class="trang" data-phong-cach="vui-nhon" data-loi="4">
+          <header class="dau-trang">
+            <span class="thuong-hieu">
+              <svg class="bieu-tuong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/>
+                <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21V5.5z"/>
+              </svg>
+              <span>Sổ Thứ Bảy</span>
+            </span>
+            <a class="lien-ket-dau" href="#lich-2">Lịch số 12</a>
+          </header>
+
+          <section class="mo-dau">
+            <p class="so-ky">Số 12 · Chiều thứ bảy tuần này</p>
+            <h2 class="tieu-de" data-loi="3">Đọc chậm một chương, ghi lại điều đáng nhớ</h2>
+            <p class="dan">Mười hai người ngồi chung bàn gỗ, đọc trọn một chương sách giấy rồi đổi cho nhau ba dòng ghi chú viết tay.</p>
+            <div class="hanh-dong">
+              <a class="nut nut-chinh" href="#giu-cho-2" data-loi="6">Giữ một chỗ</a>
+              <a class="nut nut-phu" href="#muc-luc-2">Mục lục</a>
+            </div>
+          </section>
+
+          <ul class="muc-luc">
+            <li class="dong-lich">
+              <span class="gio">15:00</span>
+              <div>
+                <p class="ten-muc">Đọc yên lặng bên cửa sổ</p>
+                <p class="chi-tiet">Bốn mươi lăm phút không điện thoại, trà nóng pha sẵn.</p>
+              </div>
+            </li>
+            <li class="dong-lich">
+              <span class="gio">16:00</span>
+              <div>
+                <p class="ten-muc">Đổi ba dòng ghi chú bằng tay</p>
+                <p class="chi-tiet">Mỗi người đọc to một câu mình đánh dấu và nói vì sao câu đó níu chân mình.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="chan-trang">18 Bến Đò · Đã có 9 trên 12 bạn giữ chỗ (75 %)</p>
+        </article>
+      </div>
+
+      <div class="cot">
+        <p class="nhan-cot">Trang trọng</p>
+        <article class="trang" data-phong-cach="trang-trong">
+          <header class="dau-trang">
+            <span class="thuong-hieu">
+              <svg class="bieu-tuong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/>
+                <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5A2.5 2.5 0 0 1 20 21V5.5z"/>
+              </svg>
+              <span>Sổ Thứ Bảy</span>
+            </span>
+            <a class="lien-ket-dau" href="#lich-3">Lịch số 12</a>
+          </header>
+
+          <section class="mo-dau">
+            <p class="so-ky">Số 12 · Chiều thứ bảy tuần này</p>
+            <h2 class="tieu-de" data-loi="1">Đọc chậm một chương, ghi lại điều đáng nhớ</h2>
+            <p class="dan">Mười hai người ngồi chung bàn gỗ, đọc trọn một chương sách giấy rồi đổi cho nhau ba dòng ghi chú viết tay.</p>
+            <div class="hanh-dong">
+              <a class="nut nut-chinh" href="#giu-cho-3">Giữ một chỗ</a>
+              <a class="nut nut-phu" href="#muc-luc-3">Mục lục</a>
+            </div>
+          </section>
+
+          <ul class="muc-luc" data-loi="7">
+            <li class="dong-lich">
+              <span class="gio">15:00</span>
+              <div>
+                <p class="ten-muc">Đọc yên lặng bên cửa sổ</p>
+                <p class="chi-tiet">Bốn mươi lăm phút không điện thoại, trà nóng pha sẵn.</p>
+              </div>
+            </li>
+            <li class="dong-lich">
+              <span class="gio">16:00</span>
+              <div>
+                <p class="ten-muc">Đổi ba dòng ghi chú bằng tay</p>
+                <p class="chi-tiet">Mỗi người đọc to một câu mình đánh dấu và nói vì sao câu đó níu chân mình.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="chan-trang">18 Bến Đò · Đã có 9 trên 12 bạn giữ chỗ (75 %)</p>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

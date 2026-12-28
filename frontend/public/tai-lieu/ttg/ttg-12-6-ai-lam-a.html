@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng 12.6 — Trả lời câu "cái này AI làm à?"</title>
+<meta name="tieu-de-en" content="Interactive lab 12.6 — Answering &quot;Did AI make this?&quot;">
+<meta name="tieu-de-vi" content="Mô phỏng 12.6 — Trả lời câu &quot;cái này AI làm à?&quot;">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.khung-keo{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+@media (max-width:820px){.khung-keo{grid-template-columns:1fr}}
+.bang-dieu-khien{display:grid;gap:var(--s3)}
+.hang-truot{display:grid;gap:4px}
+.hang-truot label{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--c1);color:var(--phu)}
+.nut-hang{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.san-thu{background:var(--nen);border:1px solid var(--ke);border-radius:var(--bo);padding:var(--s4);display:grid;gap:var(--s4)}
+.thu-bar-le{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--phu);margin-bottom:6px}
+.thu-bar{display:flex;gap:4px;height:20px;padding:4px;border-radius:12px;background:var(--mat);border:1px solid var(--ke)}
+.thu-hand{background:var(--nhan);transition:flex-grow .15s ease}
+.thu-ai{background:var(--vang);transition:flex-grow .15s ease}
+.thu-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.thu-tiers{grid-template-columns:1fr}}
+.thu-tier{display:flex;flex-direction:column;background:var(--mat);border:1px solid var(--ke);border-radius:12px;font-size:13px}
+.thu-tier strong{display:block;margin-bottom:4px}
+.thu-tier p{margin:0 0 10px;max-width:none;font-size:13px}
+.thu-follow{padding-top:8px;border-top:1px solid var(--ke);color:var(--phu);font-size:12px}
+.thu-trail{position:relative;display:grid;gap:8px;padding-left:24px}
+.thu-rail{position:absolute;top:14px;bottom:14px;width:2px;background:var(--ke)}
+.thu-node{position:relative;background:var(--mat);border:1px solid var(--ke);border-radius:10px;padding:8px 12px;font-size:13px;display:flex;gap:12px;align-items:baseline}
+.thu-dot{position:absolute;left:-24px;top:12px;width:12px;height:12px;border-radius:999px;background:var(--nhan);border:2px solid var(--nen)}
+.thu-hash{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--nhan);font-weight:600}
+.thu-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--mat);border:1px solid var(--ke);border-radius:10px;padding:0 14px;font-size:13px;font-weight:600}
+.khung-frame{width:100%;border:1px solid var(--ke);border-radius:var(--bo);background:var(--mat);display:block}
+#khung-xau{height:760px}
+.ds-loi{display:grid;gap:var(--s2);margin-top:var(--s3)}
+.muc-loi{background:var(--nen);border:1px solid var(--ke);border-radius:8px;padding:var(--s3)}
+.muc-loi strong{display:block;margin-bottom:2px}
+.o-dan{width:100%;min-height:200px;font-family:var(--mono);font-size:13px;line-height:1.5;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);resize:vertical}
+.ket-cham{display:grid;gap:var(--s2);margin:var(--s3) 0}
+.tieu-chi{border:1px solid var(--ke);border-radius:8px;padding:var(--s3);background:var(--nen)}
+.tieu-chi.dat{background:var(--nhan-nen);border-color:var(--nhan)}
+.tieu-chi.truot{background:var(--canh-nen);border-color:var(--canh)}
+.tieu-chi strong{display:block;margin-bottom:2px}
+.chong-wrap{position:relative;width:100%;height:680px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--mat)}
+.chong-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#khung-cham{pointer-events:none}
+.lech-box{font-size:var(--c1);margin:0}
+.ma-song{font-size:13px;margin:0}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-12-6-ai-lam-a"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>12.6 — Interview Proof Sheet Lab</span><span data-vi>12.6 — Phòng thử trang bằng chứng phỏng vấn</span></h1>
+<p class="phu"><span data-en>Drag the real measurements of the proof sheet, spot all seven mistakes in the broken version, and grade your own HTML and CSS against the model.</span><span data-vi>Kéo thử các thông số thật của trang bằng chứng, tìm bảy lỗi trong bản xấu, rồi tự chấm tệp HTML và CSS của bạn ngay trên trình duyệt.</span></p>
+
+<section class="san" aria-labelledby="t-keo">
+  <h2 id="t-keo"><span data-en>1. Drag and see what changes</span><span data-vi>1. Kéo thử từng thông số thật</span></h2>
+  <div class="khung-keo">
+    <div class="bang-dieu-khien">
+      <div class="hang-truot">
+        <label for="sl-hand"><span><span data-en>Hand-built share (out of 4)</span><span data-vi>Phần tự tay (trên 4 hạng mục)</span></span><span class="so" id="v-hand">3 / 4</span></label>
+        <input id="sl-hand" type="range" min="0" max="4" step="1" value="3">
+      </div>
+      <div class="hang-truot">
+        <label for="sl-rad"><span><span data-en>Split-bar inner radius</span><span data-vi>Bo góc trong thanh tỉ lệ</span></span><span class="so" id="v-rad">8 px</span></label>
+        <input id="sl-rad" type="range" min="0" max="14" step="1" value="8">
+      </div>
+      <div class="hang-truot">
+        <label for="sl-pad"><span><span data-en>Answer card padding</span><span data-vi>Đệm thẻ câu trả lời</span></span><span class="so" id="v-pad">20 px</span></label>
+        <input id="sl-pad" type="range" min="8" max="32" step="2" value="20">
+      </div>
+      <div class="hang-truot">
+        <label for="sl-rail"><span><span data-en>Commit rail left offset</span><span data-vi>Vị trí trục commit (left)</span></span><span class="so" id="v-rail">5 px</span></label>
+        <input id="sl-rail" type="range" min="0" max="12" step="1" value="5">
+      </div>
+      <div class="hang-truot">
+        <label for="sl-tap"><span><span data-en>Live-edit row height</span><span data-vi>Chiều cao dòng sửa trực tiếp</span></span><span class="so" id="v-tap">48 px</span></label>
+        <input id="sl-tap" type="range" min="26" max="64" step="2" value="48">
+      </div>
+      <div class="nut-hang">
+        <button id="btn-pin" type="button" aria-pressed="true"><span data-en>Pin follow-up footer (margin-top: auto)</span><span data-vi>Ghim đáy bằng chứng (margin-top: auto)</span></button>
+        <button id="btn-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+        <button id="btn-copy" type="button"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+      </div>
+      <div id="box-lech" class="ket lech-box" role="status" aria-live="polite"></div>
+      <pre class="ma-song"><code id="css-out"></code></pre>
+    </div>
+
+    <div class="san-thu" aria-live="polite">
+      <div>
+        <div class="thu-bar-le"><span id="lbl-hand"></span><span id="lbl-ai"></span></div>
+        <div class="thu-bar">
+          <div id="pv-hand" class="thu-hand"></div>
+          <div id="pv-ai" class="thu-ai"></div>
+        </div>
+      </div>
+      <div class="thu-tiers">
+        <div class="thu-tier" id="pv-t1">
+          <strong><span data-en>Tier 1 · Heavy AI</span><span data-vi>Mức 1 · Dùng nhiều AI</span></strong>
+          <p><span data-en>“AI sketched the first draft; I rewrote the spacing and mobile rules by hand.”</span><span data-vi>“AI phác khung đầu; mình tự sửa bảng màu và viết lại phần 390px.”</span></p>
+          <div class="thu-follow" id="pv-f1"><span data-en>Next check: show two hand edits.</span><span data-vi>Câu hỏi kế tiếp: chỉ rõ hai chỗ sửa tay.</span></div>
+        </div>
+        <div class="thu-tier" id="pv-t2">
+          <strong><span data-en>Tier 2 · Light AI</span><span data-vi>Mức 2 · Dùng ít AI</span></strong>
+          <p><span data-en>“I wrote the layout and CSS from scratch, and only asked AI to proofread my English copy and draft a timing script that I trimmed by half.”</span><span data-vi>“Bố cục và CSS mình tự gõ từ tệp trống, chỉ hỏi AI rà ngữ pháp tiếng Anh và phác script đo rồi tự rút gọn một nửa trước khi chạy lại.”</span></p>
+          <div class="thu-follow" id="pv-f2"><span data-en>Next check: open commit history.</span><span data-vi>Câu hỏi kế tiếp: mở lịch sử commit.</span></div>
+        </div>
+      </div>
+      <div class="thu-trail">
+        <div id="pv-rail" class="thu-rail"></div>
+        <div class="thu-node"><span class="thu-dot"></span><span class="thu-hash">a4f1c09</span><span><span data-en>Start with 390px layout</span><span data-vi>Dựng khung 390px trước</span></span></div>
+        <div class="thu-node"><span class="thu-dot"></span><span class="thu-hash">b82e4d1</span><span><span data-en>Discard AI purple palette</span><span data-vi>Bỏ bảng màu tím xanh AI gợi ý</span></span></div>
+      </div>
+      <div id="pv-sum" class="thu-sum">
+        <span><span data-en>Drill 1: tighten card padding 24px to 16px</span><span data-vi>Thử 1: thu gọn đệm thẻ 24px xuống 16px</span></span>
+        <span class="so" id="pv-tap-tag">48 px</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t-loi">
+  <h2 id="t-loi"><span data-en>2. Spot the 7 mistakes in the ugly version</span><span data-vi>2. Tìm 7 lỗi trong phiên bản xấu</span></h2>
+  <p class="phu"><span data-en>Click any area inside the broken proof sheet below that looks wrong. Use the hint button if you get stuck.</span><span data-vi>Bấm trực tiếp vào chỗ bạn thấy sai trong trang xấu bên dưới. Nếu bí, bấm nút Gợi ý để khoanh vùng.</span></p>
+  <div class="nut-hang" style="margin-bottom:12px">
+    <span class="so" id="dem-loi">0 / 7</span>
+    <button id="btn-goi-y" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button id="btn-lam-lai-loi" type="button"><span data-en>Reset hunt</span><span data-vi>Tìm lại từ đầu</span></button>
+  </div>
+  <div data-xau>
+    <iframe id="khung-xau" class="khung-frame" src="ttg-12-6-ai-lam-a/xau.html" title="Broken interview proof sheet"></iframe>
+  </div>
+  <div id="ds-loi" class="ds-loi" aria-live="polite"></div>
+</section>
+
+<section class="san" aria-labelledby="t-cham">
+  <h2 id="t-cham"><span data-en>3. Grade your own code and compare overlay</span><span data-vi>3. Tự chấm mã của bạn và chồng hình so với mẫu</span></h2>
+  <p class="phu"><span data-en>Paste your complete HTML file (or just your CSS rules). The grader renders it safely with scripts disabled and measures the real computed styles and bounding boxes.</span><span data-vi>Dán trọn tệp HTML bạn đã gõ (hoặc chỉ dán phần CSS). Máy chấm dựng trong khung cách ly không chạy script rồi đo thẳng kiểu thật và toạ độ thật trên trình duyệt.</span></p>
+  <label for="o-ma" class="phu" style="display:block;margin-bottom:6px"><span data-en>Your HTML or CSS</span><span data-vi>Mã HTML hoặc CSS của bạn</span></label>
+  <textarea id="o-ma" class="o-dan" spellcheck="false"></textarea>
+  <div class="nut-hang" style="margin-top:12px">
+    <button id="btn-cham" type="button" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm mã</span></button>
+    <button id="btn-mau" type="button"><span data-en>Load model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="btn-xau" type="button"><span data-en>Load ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+  <div id="tong-cham" class="ket" style="margin-top:12px;display:none" role="status" aria-live="polite"></div>
+  <div id="ket-cham" class="ket-cham" aria-live="polite"></div>
+
+  <h3><span data-en>Overlay check: your build over the model</span><span data-vi>Chồng hình: bản của bạn đặt lên mẫu</span></h3>
+  <div class="dieu-khien">
+    <label for="sl-mo"><span><span data-en>Your layer opacity</span><span data-vi>Độ đục lớp của bạn</span></span><span class="so" id="v-mo">50%</span></label>
+    <input id="sl-mo" type="range" min="0" max="100" step="5" value="50" style="max-width:260px">
+    <div class="nut-hang">
+      <button type="button" data-op="0"><span data-en>Model only</span><span data-vi>Chỉ xem mẫu</span></button>
+      <button type="button" data-op="50"><span data-en>50 / 50</span><span data-vi>Chồng 50 %</span></button>
+      <button type="button" data-op="100"><span data-en>Mine only</span><span data-vi>Chỉ xem bài mình</span></button>
+    </div>
+  </div>
+  <div class="chong-wrap">
+    <iframe id="khung-mau" src="ttg-12-6-ai-lam-a/mau.html" title="Model interview proof sheet"></iframe>
+    <iframe id="khung-cham" sandbox="allow-same-origin" title="Your rendered interview proof sheet" style="opacity:.5"></iframe>
+  </div>
+</section>
+</main>
+<script>
+(() => {
+  const $ = UX.$;
+  const fmt = (n, d = 1) => {
+    const s = Number.isInteger(n) ? String(n) : n.toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const MODEL = { hand: 3, rad: 8, pad: 20, rail: 5, tap: 48, pin: true };
+  let pin = MODEL.pin;
+  let baseShell = '';
+
+  fetch('ttg-12-6-ai-lam-a/bat-dau.html').then((r) => r.ok ? r.text() : '').then((t) => { baseShell = t; }).catch(() => {});
+
+  /* --- Section 1: Drag playground --- */
+  function drawLab() {
+    const hand = +$('#sl-hand').value;
+    const ai = 4 - hand;
+    const rad = +$('#sl-rad').value;
+    const pad = +$('#sl-pad').value;
+    const rail = +$('#sl-rail').value;
+    const tap = +$('#sl-tap').value;
+
+    $('#v-hand').textContent = `${hand} / 4`;
+    $('#v-rad').textContent = `${rad} px`;
+    $('#v-pad').textContent = `${pad} px`;
+    $('#v-rail').textContent = `${rail} px`;
+    $('#v-tap').textContent = `${tap} px`;
+
+    const pctH = Math.round((hand / 4) * 100);
+    const pctA = 100 - pctH;
+    $('#lbl-hand').textContent = UX.t(`Hand-built: ${hand}/4 (${pctH}%)`, `Tự tay: ${hand}/4 (${pctH} %)`);
+    $('#lbl-ai').textContent = UX.t(`AI-assisted: ${ai}/4 (${pctA}%)`, `Có AI gợi ý: ${ai}/4 (${pctA} %)`);
+
+    $('#pv-hand').style.flex = String(hand);
+    $('#pv-hand').style.display = hand === 0 ? 'none' : 'block';
+    $('#pv-hand').style.borderRadius = `${rad}px`;
+    $('#pv-ai').style.flex = String(ai);
+    $('#pv-ai').style.display = ai === 0 ? 'none' : 'block';
+    $('#pv-ai').style.borderRadius = `${rad}px`;
+
+    $('#pv-t1').style.padding = `${pad}px`;
+    $('#pv-t2').style.padding = `${pad}px`;
+    $('#pv-f1').style.marginTop = pin ? 'auto' : '0';
+    $('#pv-f2').style.marginTop = pin ? 'auto' : '0';
+
+    $('#pv-rail').style.left = `${rail}px`;
+    $('#pv-sum').style.minHeight = `${tap}px`;
+    $('#pv-tap-tag').textContent = `${tap} px`;
+
+    const css = [
+      `.split-hand { flex: ${hand}; border-radius: ${rad}px; }`,
+      `.split-ai { flex: ${ai}; border-radius: ${rad}px; }`,
+      `.tier { padding: ${pad}px; }`,
+      `.tier-follow { margin-top: ${pin ? 'auto' : '0'}; }`,
+      `.trail::before { left: ${rail}px; }`,
+      `.drill-case summary { min-height: ${tap}px; }`
+    ].join('\n');
+    $('#css-out').textContent = css;
+
+    const diffs = [];
+    if (hand !== MODEL.hand) diffs.push(UX.t(`Hand share: ${hand}/4 (model ${MODEL.hand}/4, off by ${hand - MODEL.hand})`, `Phần tự tay: ${hand}/4 (mẫu ${MODEL.hand}/4, lệch ${hand - MODEL.hand})`));
+    if (rad !== MODEL.rad) {
+      const diag = (4 + rad) * Math.SQRT2 - rad - (12 * Math.SQRT2 - 12);
+      diffs.push(UX.t(`Inner radius: ${rad}px (model ${MODEL.rad}px, diagonal corner gap ${fmt(diag, 2)}px instead of 4.00px)`, `Bo góc trong: ${rad}px (mẫu ${MODEL.rad}px, khe chéo góc thành ${fmt(diag, 2)}px thay vì 4,00px)`));
+    }
+    if (pad !== MODEL.pad) diffs.push(UX.t(`Card padding: ${pad}px (model ${MODEL.pad}px, diff ${pad - MODEL.pad}px)`, `Đệm thẻ: ${pad}px (mẫu ${MODEL.pad}px, lệch ${pad - MODEL.pad}px)`));
+    if (rail !== MODEL.rail) diffs.push(UX.t(`Commit rail: ${rail}px (model ${MODEL.rail}px, off centre by ${Math.abs((rail + 1) - 6)}px)`, `Trục commit: ${rail}px (mẫu ${MODEL.rail}px, lệch tâm chấm tròn ${Math.abs((rail + 1) - 6)}px)`));
+    if (tap !== MODEL.tap) diffs.push(UX.t(`Row height: ${tap}px (model ${MODEL.tap}px${tap < 44 ? ', below 44px target' : ''})`, `Chiều cao mục sửa: ${tap}px (mẫu ${MODEL.tap}px${tap < 44 ? ', dưới ngưỡng chạm 44px' : ''})`));
+    if (pin !== MODEL.pin) diffs.push(UX.t('Follow-up footer: margin-top 0 (model uses auto to align bottoms)', 'Đáy bằng chứng: đang đặt margin-top 0 (mẫu dùng auto để thẳng hàng)'));
+
+    const box = $('#box-lech');
+    if (!diffs.length) {
+      box.className = 'ket lech-box';
+      box.textContent = UX.t('Matches the model on all 6 controls.', 'Khớp hoàn toàn với mẫu ở cả 6 thông số.');
+    } else {
+      box.className = 'ket luu-y lech-box';
+      box.textContent = UX.t('Deviates from model: ', 'Đang lệch mẫu: ') + diffs.join(' · ');
+    }
+  }
+
+  ['#sl-hand', '#sl-rad', '#sl-pad', '#sl-rail', '#sl-tap'].forEach((id) => $(id).addEventListener('input', drawLab));
+  $('#btn-pin').addEventListener('click', () => {
+    pin = !pin;
+    $('#btn-pin').setAttribute('aria-pressed', String(pin));
+    drawLab();
+  });
+  $('#btn-reset').addEventListener('click', () => {
+    $('#sl-hand').value = MODEL.hand;
+    $('#sl-rad').value = MODEL.rad;
+    $('#sl-pad').value = MODEL.pad;
+    $('#sl-rail').value = MODEL.rail;
+    $('#sl-tap').value = MODEL.tap;
+    pin = MODEL.pin;
+    $('#btn-pin').setAttribute('aria-pressed', 'true');
+    drawLab();
+  });
+  $('#btn-copy').addEventListener('click', () => {
+    const txt = $('#css-out').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    const b = $('#btn-copy');
+    const old = b.textContent;
+    b.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { b.textContent = old; }, 1200);
+  });
+
+  /* --- Section 2: Spot 7 mistakes --- */
+  const LOI = {
+    1: {
+      en: ['1. Bulging inner corners and dishonest 50/50 bar', 'Inner radius matches outer 12px so diagonal corners bulge to 5.66px, and flex: 1 makes the bar look 50/50 despite the 75% / 25% text.', 'Set border-radius: 8px (12 minus 4) and use flex: 3 vs flex: 1 to match the real count.'],
+      vi: ['1. Bo góc trong bằng vỏ ngoài và thanh tỉ lệ sai số thật', 'Góc trong 12px bằng vỏ ngoài làm khe chéo phình thành 5,66px, còn flex: 1 khiến thanh hiện 50/50 dù chữ ghi 75 % và 25 %.', 'Đặt border-radius: 8px (12 trừ 4) và chia flex: 3 với flex: 1 cho khớp con số thật.']
+    },
+    2: {
+      en: ['2. Cramped ledger padding and zigzagging tags', '4px padding pushes text right against the border and flex-wrap makes the tags jump horizontally on every row.', 'Use a 3-column grid (minmax(0, 1.15fr) auto minmax(0, 1.85fr)) with 12px 18px padding.'],
+      vi: ['2. Bảng phân việc sát mép và nhãn chạy zíc zắc', 'Đệm 4px ép chữ dính sát viền, còn flex-wrap làm nhãn "Tự tay" lệch cột ở mỗi dòng.', 'Dùng lưới ba cột với padding: 12px 18px và align-items: baseline.']
+    },
+    3: {
+      en: ['3. Heavy drop shadows and unaligned proof footers', 'Thick 30px dark shadows make cards look muddy, and without margin-top: auto the bottom check lines sit at jagged heights.', 'Replace the heavy shadow with a 1px border, raise padding to 20px, and add margin-top: auto to .tier-follow.'],
+      vi: ['3. Bóng đổ dày đục và đáy bằng chứng lệch bậc thang', 'Bóng đổ dày 30px làm thẻ nặng nề, còn thiếu margin-top: auto khiến ba dòng "Câu hỏi kế tiếp" cao thấp không đều.', 'Bỏ bóng dày thay bằng viền 1px, tăng đệm lên 20px và thêm margin-top: auto cho .tier-follow.']
+    },
+    4: {
+      en: ['4. Misaligned commit rail and proportional meta font', 'Putting the 2px rail at left: 0 places its centre 5px left of the 12px dots, and proportional sans font makes hashes wobble.', 'Set left: 5px on .trail::before and use monospace with font-variant-numeric: tabular-nums.'],
+      vi: ['4. Trục commit lệch khỏi chấm tròn và cột mã thụt thò', 'Đặt đường trục 2px ở left: 0 khiến nó lệch 5px so với tâm chấm 12px, còn chữ thường làm ngày và mã commit không thẳng hàng.', 'Đặt left: 5px cho .trail::before và dùng chữ đơn cách kèm font-variant-numeric: tabular-nums.']
+    },
+    5: {
+      en: ['5. Stretched checklist leaving dead blank space', 'align-items: stretch forces the left 3-step column to grow as tall as the expanded right column, leaving an empty void.', 'Set align-items: start and gap: 20px on .drill-grid.'],
+      vi: ['5. Cột quy trình bị kéo giãn thừa khoảng trắng chết', 'align-items: stretch ép khung ba bước bên trái giãn dài theo cột phải đang mở, tạo mảng trống vô nghĩa.', 'Đặt align-items: start và gap: 20px cho .drill-grid.']
+    },
+    6: {
+      en: ['6. Tiny 26px click row, stripped focus ring, harsh diff colours', 'The summary row is far below the 44px tap target, outline: none breaks keyboard navigation, and neon red/green diff blocks strain the eyes.', 'Use min-height: 48px, an inset 3px :focus-visible outline, and muted high-contrast diff tints.'],
+      vi: ['6. Vùng bấm quá thấp, xoá vòng chọn bàn phím, màu diff chọi mắt', 'Dòng mở chỉ cao 26px dưới chuẩn 44px, outline: none làm mất dấu khi đi bằng phím Tab, còn nền đỏ xanh gắt gây chói.', 'Đặt min-height: 48px, vòng :focus-visible dày 3px lùi vào trong, và màu diff dịu đạt chuẩn tương phản.']
+    },
+    7: {
+      en: ['7. Low-contrast grey text (2.08:1) and thick purple left stripe', 'Light grey #9fa6ad on #efece4 fails AA contrast badly, while the 5px purple left stripe looks like a generic template.', 'Use the normal muted token (5.60:1 contrast) and frame the block cleanly with a 1px border.'],
+      vi: ['7. Chữ phụ quá mờ (2,08 lần) và viền tím dày cạnh trái', 'Chữ xám #9fa6ad trên nền #efece4 trượt chuẩn đọc AA, còn viền tím dày 5px cạnh trái mang dấu ấn khuôn mẫu đại trà.', 'Dùng đúng biến --muted (tương phản 5,60 lần) và khung viền mảnh 1px đều bốn cạnh.']
+    }
+  };
+  const found = new Set();
+
+  function renderFound() {
+    $('#dem-loi').textContent = `${found.size} / 7`;
+    const list = $('#ds-loi');
+    list.innerHTML = '';
+    [...found].sort((a, b) => a - b).forEach((id) => {
+      const [title, why, fix] = LOI[id][UX.lang];
+      const div = document.createElement('div');
+      div.className = 'muc-loi';
+      div.innerHTML = `<strong>${title}</strong><p style="margin:0 0 4px">${why}</p><p class="phu" style="margin:0">${UX.t('Fix: ', 'Cách sửa: ')}${fix}</p>`;
+      list.appendChild(div);
+    });
+  }
+
+  function wireXau() {
+    const fr = $('#khung-xau');
+    let doc;
+    try { doc = fr.contentDocument; } catch { return; }
+    if (!doc || !doc.body) return;
+    const st = doc.createElement('style');
+    st.textContent = '[data-loi]{cursor:pointer;transition:outline-color .15s}[data-loi]:hover{outline:2px dashed #0f6e56;outline-offset:4px}[data-loi].da-tim{outline:3px solid #0f6e56;outline-offset:4px}[data-loi].goi-y{outline:3px dashed #a33b1f;outline-offset:5px}';
+    doc.head.appendChild(st);
+    doc.querySelectorAll('[data-loi]').forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      const pick = (e) => {
+        if (e.target.closest('summary')) e.preventDefault();
+        const id = Number(el.getAttribute('data-loi'));
+        el.classList.remove('goi-y');
+        el.classList.add('da-tim');
+        found.add(id);
+        renderFound();
+      };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); }
+      });
+    });
+  }
+  $('#khung-xau').addEventListener('load', wireXau);
+
+  $('#btn-goi-y').addEventListener('click', () => {
+    let doc;
+    try { doc = $('#khung-xau').contentDocument; } catch { return; }
+    if (!doc) return;
+    doc.querySelectorAll('.goi-y').forEach((e) => e.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = doc.querySelector(`[data-loi="${i}"]`);
+        if (el) { el.classList.add('goi-y'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        break;
+      }
+    }
+  });
+  $('#btn-lam-lai-loi').addEventListener('click', () => {
+    found.clear();
+    renderFound();
+    try {
+      $('#khung-xau').contentDocument.querySelectorAll('[data-loi]').forEach((e) => e.classList.remove('da-tim', 'goi-y'));
+    } catch {}
+  });
+
+  /* --- Section 3: Self-grader + overlay --- */
+  function parseRGB(str) {
+    const m = str && str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : [255, 255, 255];
+  }
+  function lum([r, g, b]) {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function contrastRGB(fg, bg) {
+    const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  }
+
+  function buildDoc(raw) {
+    const s = raw.trim();
+    if (!s) return '';
+    if (/<body[\s>]/i.test(s) || /<html[\s>]/i.test(s)) return s;
+    if (baseShell) return baseShell.replace('/* Your code starts here */', s);
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${s}</style></head><body></body></html>`;
+  }
+
+  let lastResults = null;
+
+  function renderGrade(results) {
+    lastResults = results;
+    const passed = results.filter((r) => r.ok).length;
+    const sum = $('#tong-cham');
+    sum.style.display = 'block';
+    sum.className = passed === results.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passed} of ${results.length} checks.`,
+      `Đạt ${passed} trên ${results.length} tiêu chí.`
+    );
+    const wrap = $('#ket-cham');
+    wrap.innerHTML = '';
+    results.forEach((r) => {
+      const d = document.createElement('div');
+      d.className = 'tieu-chi ' + (r.ok ? 'dat' : 'truot');
+      d.innerHTML = `<strong>${r.ok ? '✓' : '✗'} ${r.title[UX.lang]}</strong><p style="margin:0;max-width:none">${r.detail[UX.lang]}</p>`;
+      wrap.appendChild(d);
+    });
+  }
+
+  function measureIframe(srcHtml) {
+    const fr = $('#khung-cham');
+    fr.onload = () => {
+      const doc = fr.contentDocument;
+      const win = fr.contentWindow;
+      if (!doc || !win) return;
+      const cs = (el, pseudo) => el ? win.getComputedStyle(el, pseudo || null) : null;
+      const px = (v) => parseFloat(v) || 0;
+      const results = [];
+
+      /* 1. Step 1: Split bar height & concentric corners */
+      const bar = doc.querySelector('.split-bar');
+      const hand = doc.querySelector('.split-hand');
+      const ai = doc.querySelector('.split-ai');
+      if (bar && hand && ai) {
+        const bs = cs(bar), hs = cs(hand);
+        const h = bar.getBoundingClientRect().height;
+        const hw = hand.getBoundingClientRect().width;
+        const aw = ai.getBoundingClientRect().width;
+        const outerR = px(bs.borderTopLeftRadius);
+        const pad = px(bs.paddingTop);
+        const innerR = px(hs.borderTopLeftRadius);
+        const expected = Math.max(0, outerR - pad);
+        const diffR = Math.abs(innerR - expected);
+        const ok = bs.display === 'flex' && h >= 16 && h <= 32 && hw > 0 && aw >= 0 && outerR >= 6 && diffR <= 1.5;
+        results.push({
+          ok,
+          title: { en: 'Step 1 — Concentric split bar', vi: 'Bước 1 — Thanh tỉ lệ đồng tâm' },
+          detail: {
+            en: `Measured height ${h.toFixed(1)}px (need 16–32px), outer radius ${outerR}px minus padding ${pad}px = ${expected}px, inner radius ${innerR}px (need within 1.5px). Fix in .split-bar and .split-hand, .split-ai.`,
+            vi: `Đo được cao ${fmt(h, 1)}px (cần 16–32px), góc ngoài ${fmt(outerR, 0)}px trừ đệm ${fmt(pad, 0)}px là ${fmt(expected, 0)}px, góc trong đo được ${fmt(innerR, 0)}px (lệch tối đa 1,5px). Sửa ở .split-bar và .split-hand, .split-ai.`
+          }
+        });
+      } else {
+        results.push({ ok: false, title: { en: 'Step 1 — Concentric split bar', vi: 'Bước 1 — Thanh tỉ lệ đồng tâm' }, detail: { en: 'Missing .split-bar, .split-hand, or .split-ai.', vi: 'Thiếu phần tử .split-bar, .split-hand hoặc .split-ai.' } });
+      }
+
+      /* 2. Step 1: Ledger 3-column grid & comfortable padding */
+      const row = doc.querySelector('.ledger-row');
+      if (row) {
+        const rs = cs(row);
+        const pt = px(rs.paddingTop), pl = px(rs.paddingLeft);
+        const cols = rs.gridTemplateColumns ? rs.gridTemplateColumns.split(/\s+/).filter(Boolean).length : 0;
+        const ok = rs.display === 'grid' && cols >= 3 && pt >= 10 && pl >= 12;
+        results.push({
+          ok,
+          title: { en: 'Step 1 — Aligned ledger rows and padding', vi: 'Bước 1 — Bảng phân việc thẳng cột và đủ đệm' },
+          detail: {
+            en: `Measured display ${rs.display} (${cols} columns), padding ${pt}px ${pl}px (need grid with 3 columns and padding at least 10px top, 12px left). Fix in .ledger-row.`,
+            vi: `Đo được display ${rs.display} (${cols} cột), đệm trên ${fmt(pt, 0)}px, trái ${fmt(pl, 0)}px (cần grid 3 cột, đệm tối thiểu 10px trên và 12px trái). Sửa ở .ledger-row.`
+          }
+        });
+      } else {
+        results.push({ ok: false, title: { en: 'Step 1 — Aligned ledger rows', vi: 'Bước 1 — Bảng phân việc thẳng cột' }, detail: { en: 'Missing .ledger-row.', vi: 'Thiếu .ledger-row.' } });
+      }
+
+      /* 3. Step 2: 3 equal tiers side-by-side & pinned footers */
+      const tiers = [...doc.querySelectorAll('.tier')];
+      const follows = [...doc.querySelectorAll('.tier-follow')];
+      if (tiers.length === 3 && follows.length === 3) {
+        const rects = tiers.map((t) => t.getBoundingClientRect());
+        const fRects = follows.map((f) => f.getBoundingClientRect());
+        const sameRow = Math.max(...rects.map((r) => r.top)) - Math.min(...rects.map((r) => r.top)) <= 2;
+        const sameHeight = Math.max(...rects.map((r) => r.height)) - Math.min(...rects.map((r) => r.height)) <= 2;
+        const footSpread = Math.max(...fRects.map((r) => r.bottom)) - Math.min(...fRects.map((r) => r.bottom));
+        const padT = px(cs(tiers[0]).paddingTop);
+        const ok = sameRow && sameHeight && footSpread <= 2 && padT >= 16;
+        results.push({
+          ok,
+          title: { en: 'Step 2 — Three honest tiers aligned at the bottom', vi: 'Bước 2 — Ba mức trả lời ngang hàng và thẳng đáy' },
+          detail: {
+            en: `Measured same row: ${sameRow ? 'yes' : 'no'}, footer bottom spread ${footSpread.toFixed(1)}px (need <= 2px), card padding ${padT}px (need >= 16px). Fix in .tiers, .tier, and .tier-follow.`,
+            vi: `Đo được cùng một hàng: ${sameRow ? 'có' : 'không'}, độ lệch mép dưới phần đáy ${fmt(footSpread, 1)}px (cần tối đa 2px), đệm thẻ ${fmt(padT, 0)}px (cần từ 16px). Sửa ở .tiers, .tier và .tier-follow.`
+          }
+        });
+      } else {
+        results.push({ ok: false, title: { en: 'Step 2 — Three honest tiers', vi: 'Bước 2 — Ba mức trả lời thật' }, detail: { en: 'Need 3 .tier elements and 3 .tier-follow footers.', vi: 'Cần đủ 3 thẻ .tier và 3 phần đáy .tier-follow.' } });
+      }
+
+      /* 4. Step 3: Commit timeline rail centered under dots + tabular-nums */
+      const trail = doc.querySelector('.trail');
+      const item = doc.querySelector('.trail-item');
+      const meta = doc.querySelector('.trail-meta');
+      if (trail && item && meta) {
+        const ts = cs(trail), railS = cs(trail, '::before'), dotS = cs(item, '::before'), ms = cs(meta);
+        const trailPad = px(ts.paddingLeft);
+        const railCenter = px(railS.left) + px(railS.width) / 2;
+        const dotCenter = trailPad + px(dotS.left) + px(dotS.width) / 2;
+        const off = Math.abs(railCenter - dotCenter);
+        const hasLine = railS.content !== 'none' && px(railS.width) >= 1;
+        const isTab = (ms.fontVariantNumeric || '').includes('tabular-nums');
+        const isGrid = cs(item).display === 'grid';
+        const ok = isGrid && hasLine && off <= 1.5 && isTab;
+        results.push({
+          ok,
+          title: { en: 'Step 3 — Centered commit rail and tabular metadata', vi: 'Bước 3 — Trục commit đúng tâm và cột số thẳng hàng' },
+          detail: {
+            en: `Measured rail centre ${railCenter.toFixed(1)}px vs dot centre ${dotCenter.toFixed(1)}px (off by ${off.toFixed(1)}px, need <= 1.5px), tabular-nums: ${isTab ? 'on' : 'off'}. Fix in .trail::before and .trail-meta.`,
+            vi: `Đo được tâm trục ${fmt(railCenter, 1)}px so với tâm chấm ${fmt(dotCenter, 1)}px (lệch ${fmt(off, 1)}px, cần tối đa 1,5px), tabular-nums: ${isTab ? 'đã bật' : 'chưa bật'}. Sửa ở .trail::before và .trail-meta.`
+          }
+        });
+      } else {
+        results.push({ ok: false, title: { en: 'Step 3 — Commit timeline', vi: 'Bước 3 — Chuỗi commit' }, detail: { en: 'Missing .trail, .trail-item, or .trail-meta.', vi: 'Thiếu .trail, .trail-item hoặc .trail-meta.' } });
+      }
+
+      /* 5. Step 4: Live-edit grid align-items start + >=44px summary + scrollable diff */
+      const dg = doc.querySelector('.drill-grid');
+      const sumEl = doc.querySelector('.drill-case summary');
+      const diffEl = doc.querySelector('.diff-box');
+      if (dg && sumEl && diffEl) {
+        const dgs = cs(dg), dfs = cs(diffEl);
+        const sh = sumEl.getBoundingClientRect().height;
+        const aiStart = dgs.alignItems === 'start' || dgs.alignItems === 'flex-start';
+        const scrollOk = dfs.overflowX === 'auto' || dfs.overflowX === 'scroll';
+        const ok = dgs.display === 'grid' && aiStart && sh >= 44 && scrollOk;
+        results.push({
+          ok,
+          title: { en: 'Step 4 — Unstretched drill grid, 44px+ target, scrollable diff', vi: 'Bước 4 — Khối sửa trực tiếp không kéo giãn, vùng bấm từ 44px' },
+          detail: {
+            en: `Measured align-items ${dgs.alignItems} (need start), summary height ${sh.toFixed(1)}px (need >= 44px), diff overflow-x ${dfs.overflowX} (need auto). Fix in .drill-grid, .drill-case summary, and .diff-box.`,
+            vi: `Đo được align-items ${dgs.alignItems} (cần start), chiều cao dòng mở ${fmt(sh, 1)}px (cần từ 44px), overflow-x khối diff là ${dfs.overflowX} (cần auto). Sửa ở .drill-grid, .drill-case summary và .diff-box.`
+          }
+        });
+      } else {
+        results.push({ ok: false, title: { en: 'Step 4 — Live-edit drill', vi: 'Bước 4 — Khối sửa trực tiếp' }, detail: { en: 'Missing .drill-grid, .drill-case summary, or .diff-box.', vi: 'Thiếu .drill-grid, .drill-case summary hoặc .diff-box.' } });
+      }
+
+      /* 6. Step 5: Honesty 2-column grid & AA contrast >= 4.5 */
+      const hn = doc.querySelector('.honesty-note');
+      const hg = doc.querySelector('.honesty-grid');
+      const hp = doc.querySelector('.honesty-col p');
+      if (hn && hg && hp) {
+        const hgs = cs(hg);
+        const cols = hgs.gridTemplateColumns ? hgs.gridTemplateColumns.split(/\s+/).filter(Boolean).length : 0;
+        const ratio = contrastRGB(parseRGB(cs(hp).color), parseRGB(cs(hn).backgroundColor));
+        const ok = hgs.display === 'grid' && cols >= 2 && ratio >= 4.5;
+        results.push({
+          ok,
+          title: { en: 'Step 5 — Two-column honesty note with AA contrast', vi: 'Bước 5 — Khối trung thực hai cột và tương phản đạt AA' },
+          detail: {
+            en: `Measured ${cols} columns and text contrast ${ratio.toFixed(2)}:1 (need 2 columns and >= 4.50:1). Fix in .honesty-note and .honesty-grid.`,
+            vi: `Đo được ${cols} cột và độ tương phản chữ ${fmt(ratio, 2)} lần (cần 2 cột và từ 4,50 lần). Sửa ở .honesty-note và .honesty-grid.`
+          }
+        });
+      } else {
+        results.push({ ok: false, title: { en: 'Step 5 — Honesty note', vi: 'Bước 5 — Khối trung thực' }, detail: { en: 'Missing .honesty-note, .honesty-grid, or .honesty-col p.', vi: 'Thiếu .honesty-note, .honesty-grid hoặc .honesty-col p.' } });
+      }
+
+      /* 7. Step 5: Focus-visible ring preserved + clean framing (no heavy shadow, no thick left stripe) */
+      const cssAll = [...doc.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+      const hasFocus = /:focus-visible\s*\{[^}]*outline\s*:\s*(?!none\b|0\b)[^;]+/i.test(cssAll);
+      const leftW = hn ? px(cs(hn).borderLeftWidth) : 0;
+      const tierSh = tiers[0] ? cs(tiers[0]).boxShadow : 'none';
+      const noHeavyShadow = tierSh === 'none' || !/2\dpx|3\dpx/.test(tierSh);
+      const ok7 = hasFocus && leftW <= 2 && noHeavyShadow;
+      results.push({
+        ok: ok7,
+        title: { en: 'Step 5 — Keyboard focus ring and calm framing', vi: 'Bước 5 — Vòng tiêu điểm bàn phím và khung sạch' },
+        detail: {
+          en: `Measured :focus-visible outline ${hasFocus ? 'present' : 'missing'}, left border ${leftW}px (need <= 2px), heavy card shadow ${noHeavyShadow ? 'none' : 'detected'}. Fix in :focus-visible, .tier, and .honesty-note.`,
+          vi: `Đo được vòng :focus-visible ${hasFocus ? 'có' : 'thiếu'}, viền trái khối trung thực ${fmt(leftW, 0)}px (cần tối đa 2px), bóng dày trên thẻ ${noHeavyShadow ? 'không có' : 'vẫn còn'}. Sửa ở :focus-visible, .tier và .honesty-note.`
+        }
+      });
+
+      /* 8. Step 5: No horizontal overflow & single-column collapse at 390px */
+      const oldW = fr.style.width;
+      fr.style.width = '390px';
+      void doc.body.offsetWidth;
+      const sw = doc.documentElement.scrollWidth;
+      const mobileCols = doc.querySelector('.tiers')
+        ? cs(doc.querySelector('.tiers')).gridTemplateColumns.split(/\s+/).filter(Boolean).length
+        : 1;
+      fr.style.width = oldW;
+      const ok8 = sw <= 391 && mobileCols === 1;
+      results.push({
+        ok: ok8,
+        title: { en: 'Step 5 — Clean 390px phone collapse', vi: 'Bước 5 — Gập gọn về một cột ở 390px, không tràn ngang' },
+        detail: {
+          en: `Measured scrollWidth ${sw}px at 390px viewport (need <= 391px) and .tiers columns: ${mobileCols} (need 1). Fix in @media (max-width: 680px).`,
+          vi: `Đo được scrollWidth ${sw}px ở khung 390px (cần tối đa 391px) và số cột .tiers: ${mobileCols} (cần 1). Sửa trong @media (max-width: 680px).`
+        }
+      });
+
+      renderGrade(results);
+    };
+    fr.srcdoc = srcHtml;
+  }
+
+  $('#btn-cham').addEventListener('click', () => {
+    const html = buildDoc($('#o-ma').value);
+    if (html) measureIframe(html);
+  });
+  $('#btn-mau').addEventListener('click', () => {
+    fetch('ttg-12-6-ai-lam-a/loi-giai.html').then((r) => r.text()).then((t) => {
+      $('#o-ma').value = t;
+      measureIframe(t);
+    });
+  });
+  $('#btn-xau').addEventListener('click', () => {
+    fetch('ttg-12-6-ai-lam-a/xau.html').then((r) => r.text()).then((t) => {
+      $('#o-ma').value = t;
+      measureIframe(t);
+    });
+  });
+
+  /* Overlay slider */
+  const setOp = (v) => {
+    $('#sl-mo').value = v;
+    $('#v-mo').textContent = `${v}%`;
+    $('#khung-cham').style.opacity = String(v / 100);
+  };
+  $('#sl-mo').addEventListener('input', (e) => setOp(e.target.value));
+  UX.$$('[data-op]').forEach((b) => b.addEventListener('click', () => setOp(b.dataset.op)));
+
+  UX.khiDoiTieng(() => {
+    drawLab();
+    renderFound();
+    if (lastResults) renderGrade(lastResults);
+  });
+  drawLab();
+  renderFound();
+})();
+</script>
+</body></html>

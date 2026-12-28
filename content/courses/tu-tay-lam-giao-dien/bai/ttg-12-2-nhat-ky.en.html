@@ -1,0 +1,653 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.2</span>
+<h2>A design journal with pictures and small commits</h2>
+<p class="lead">By the end of this lesson, you will have a real design journal page built by hand in plain HTML and CSS. Each session records four pieces of proof: a kept snapshot beside the discarded draft, a small named commit, a short reason, and an interview cue.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/mau.html" target="_blank" rel="noopener">model design journal</a> by fictional student Tran Minh Khoi to see the quality bar; at the end you will replace it with your own project. Keep DevTools closed, guess these three details by eye, and jot them down to compare later:</p>
+<ol>
+  <li>On desktop, roughly how wide is the left date-and-commit rail in pixels, and how many times wider is the card beside it?</li>
+  <li>To what percentage is the discarded image dimmed, and how many pixels smaller is the snapshot frame radius than the outer card radius?</li>
+  <li>When you scroll, how many pixels from the top edge does the left rail stop, and what is the minimum pixel height of the CSS change button?</li>
+</ol>
+
+<h3>Break the journal into four layers</h3>
+<p>A good design journal scans like a ledger rather than an essay. We split the model into four clear layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Session shell &amp; notes</span><span class="lz-t">Separate dates from reasoning</span><span class="lz-d">A narrow left rail holds timestamps and commits while the right card aligns kept and dropped reasons.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Snapshot pair</span><span class="lz-t">Kept beside discarded</span><span class="lz-d">Two previews sit side by side so anyone sees what won and what was cut before reading prose.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Commit chip</span><span class="lz-t">Anchor changes to Git</span><span class="lz-d">A hash and short message live in a distinct box that stays pinned while you scroll.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Interview proof</span><span class="lz-t">Ready to show live</span><span class="lz-d">A takeaway band closes the card beside a keyboard-friendly toggle for the exact CSS changes.</span></div>
+</div>
+<p>Review <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Lesson 3.4 CSS Grid</a> if needed. Open the <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it as <code>nhat-ky.html</code>; it includes the sample entries, inline SVGs, light and dark colour tokens, and the <code>/* Your code starts here */</code> marker.</p>
+
+<h3>Step 1: build the two-column timeline, card shell, and decision log</h3>
+<p>Right now dates, images, and notes pile into one flat column, so sessions blur together. Like a ship's logbook with a narrow margin on the left for dates and structured labelled rows on the right, splitting the shell and aligning the notes lets readers scan a session in ten seconds.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-1.webp" width="1120" height="1396" loading="lazy" alt="Journal page split into a narrow left rail, a white session card, and aligned two-column decision notes"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Set <code>gap</code> on <code>.timeline</code> to separate work sessions. Use <code>grid-template-columns</code> on <code>.entry</code> for the narrow rail and wide card. On <code>.entry-card</code>, choose <code>border-radius</code> and <code>padding</code> for an airy shell. On <code>.decision-log dd</code>, set <code>line-height</code> so accented lines breathe cleanly.</p>
+<pre><code>.timeline {
+  display: grid;
+  gap: ___;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: ___;
+  gap: 24px;
+  align-items: start;
+}
+
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: ___;
+  padding: ___;
+  min-width: 0;
+}
+
+.decision-log dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: ___;
+  color: var(--ink);
+  max-width: 62ch;
+}</code></pre>
+<details><summary>Helper CSS provided for step 1</summary><pre><code>.decision-log {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px 20px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.decision-log dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .decision-log {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .decision-log dd + dt {
+    margin-top: 10px;
+  }
+}</code></pre></details>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">Lesson 3.3 Flexbox</a>:</strong> <code>min-width: 0</code> lets the grid card shrink past wide code lines. The <code>ch</code> unit caps line width by the width of the zero glyph.</p></div>
+<p><strong>You got it when:</strong> each session sits inside a bordered card on the right beside a narrow metadata column on the left, and the decision notes below the images form two crisp aligned columns with relaxed line spacing.</p>
+<details><summary>Hint 1: a question back</summary><p>Should the gap between two different sessions be larger or smaller than the padding inside a card? Does a short date and commit need half the screen width?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Compare the gap between sessions against the card padding so each session groups clearly. Give the left rail a compact fixed width and let the card take the rest. Keep the card radius gentler than its padding, and give the notes enough line height that stacked accents never collide.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>gap: 32px</code>, <code>grid-template-columns: 200px 1fr</code>, <code>border-radius: 16px</code>, <code>padding: 24px</code>, and <code>line-height: 1.6</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>/* Step 1: Two-column session timeline, card shell, and decision log */
+.timeline {
+  display: grid;
+  gap: 32px; /* clear visual break between work sessions */
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 200px 1fr; /* narrow rail for session metadata, wide column for evidence */
+  gap: 24px;
+  align-items: start;
+}
+
+.entry-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0; /* stops wide code diffs from overflowing the grid track */
+}
+
+.decision-log {
+  display: grid;
+  grid-template-columns: 150px 1fr; /* aligns labels vertically for quick scanning */
+  gap: 12px 20px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.decision-log dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.decision-log dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6; /* breathing room for stacked Vietnamese diacritics */
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+@media (max-width: 720px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .decision-log {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .decision-log dd + dt {
+    margin-top: 10px;
+  }
+}</code></pre><p>Keeping the outer gap wider than the card padding groups each session clearly, while generous line height prevents stacked accents from colliding.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>grid-template-columns</code> on <code>.entry</code> to <code>1fr 1fr</code> and drop <code>line-height</code> to <code>1.15</code>. The rail swells to nearly half the page while the notes crowd tightly together. Restore both values afterwards.</p>
+
+<h3>Step 2: place the kept snapshot beside the discarded draft</h3>
+<p>Both previews currently stack huge on top of each other with no frames at all. Like a tailor pinning the approved sleeve next to the rejected cut with a light cross mark, putting both pictures side by side and softening the cut draft makes the decision legible in half a second.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-2.webp" width="1120" height="896" loading="lazy" alt="Kept and discarded previews placed side by side with distinct borders and badges"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Use <code>grid-template-columns</code> on <code>.shots</code> to split both previews evenly. Calculate <code>border-radius</code> on <code>.shot</code> from the inner image corner, frame padding, and 1-pixel border. Then adjust <code>border</code> on <code>.shot-dropped</code> and <code>opacity</code> on <code>.shot-dropped svg, .shot-dropped img</code> so the cut draft steps back without dimming its caption.</p>
+<pre><code>.shots {
+  display: grid;
+  grid-template-columns: ___;
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+.shot {
+  margin: 0;
+  padding: 6px;
+  border-radius: ___;
+  background: var(--bg);
+}
+
+.shot-dropped {
+  border: ___;
+}
+
+.shot-dropped svg,
+.shot-dropped img {
+  opacity: ___;
+}</code></pre>
+<details><summary>Helper CSS provided for step 2</summary><pre><code>.shot-kept {
+  border: 1px solid var(--line);
+}
+
+.shot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 4px 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.shot-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.shot-kept .shot-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.shot-dropped .shot-badge {
+  background: var(--drop-soft);
+  color: var(--drop);
+}
+
+@media (max-width: 560px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}</code></pre></details>
+<p><strong>You got it when:</strong> both previews sit side by side on desktop, the corner gap stays even, the kept shot wears a solid frame and green pill, and the discarded shot wears a dashed frame, rust pill, and softened preview.</p>
+<details><summary>Hint 1: a question back</summary><p>Which layers sit between the inner image corner and the outer frame edge when you keep the curves parallel? What happens to caption contrast if you dim the whole figure instead of only the image?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Split the pair into two equal tracks. Choose an outer frame radius that stays concentric with the inner image across the padding and border. Give the discarded box a broken-line draft edge and dim the image lightly so the flaw stays visible.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>grid-template-columns: 1fr 1fr</code>, <code>border-radius: 11px</code>, <code>border: 1px dashed var(--line)</code>, and <code>opacity: 0.78</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>/* Step 2: Kept screenshot beside discarded draft */
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* immediate side-by-side comparison */
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+.shot {
+  margin: 0;
+  padding: 6px; /* 11px outer radius = 4px inner radius + 6px padding + 1px border */
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.shot-kept {
+  border: 1px solid var(--line);
+}
+
+.shot-dropped {
+  border: 1px dashed var(--line); /* dashed edge signals a discarded draft */
+}
+
+.shot-dropped svg,
+.shot-dropped img {
+  opacity: 0.78; /* softens the rejected preview while keeping caption text at full contrast */
+}
+
+.shot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 4px 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.shot-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.shot-kept .shot-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.shot-dropped .shot-badge {
+  background: var(--drop-soft);
+  color: var(--drop);
+}
+
+@media (max-width: 560px) {
+  .shots {
+    grid-template-columns: 1fr;
+  }
+}</code></pre><p>Dimming only the SVG preserves full text contrast on the caption across light and dark themes.</p></details>
+<p><strong>Now break it on purpose:</strong> lower <code>opacity</code> on <code>.shot-dropped svg, .shot-dropped img</code> to <code>0.25</code>. The rejected preview turns pale enough that its grey blocks nearly sink into the surface and you have to look closely to read it. Restore it once checked.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: keeping only the polished final screenshot and deleting every rough draft.</strong> When a journal shows zero cut options, interviewers cannot see your design reasoning. Capture one rough screen while the layout is still broken before fixing it.</p></div>
+
+<h3>Step 3: style the small commit chip and pin the left rail</h3>
+<p>The left column still looks like loose body text and scrolls straight out of view on long entries. Like a folder spine label holding a lookup code and short title, the commit needs a distinct technical box that stays gently pinned as you read.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-3.webp" width="1120" height="896" loading="lazy" alt="Left metadata rail styled with a rounded topic badge and recessed fixed-width commit box"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>position</code> and <code>top</code> on <code>.entry-meta</code> so the rail pins with breathing room as you scroll. Set <code>font-family</code> on <code>.commit</code> to separate Git metadata from prose, and add <code>overflow-wrap</code> on <code>.commit-msg</code> so unbroken paths never spill out.</p>
+<pre><code>.entry-meta {
+  display: grid;
+  gap: 8px;
+  position: ___;
+  top: ___;
+}
+
+.commit {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: ___;
+}
+
+.commit-msg {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: ___;
+}</code></pre>
+<details><summary>Helper CSS provided for step 3</summary><pre><code>.session-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.commit-hash {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .entry-meta {
+    position: static;
+  }
+}</code></pre></details>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.3:</strong> <code>font-variant-numeric: tabular-nums</code> gives every digit equal width so session dates align cleanly down the column.</p></div>
+<p><strong>You got it when:</strong> the topic sits in a soft pill, the hash and commit message live in a recessed monospace box, and the left rail glides alongside the card as you scroll on desktop.</p>
+<details><summary>Hint 1: a question back</summary><p>Which position value stays in normal flow at first and then clings near the top while you scroll past? Which font style gives every letter and digit equal width like a terminal?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use a scroll-pinning position mode with a small gap from the top edge. Give the commit box a fixed-width font to separate it from prose, and allow long strings to wrap.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>position: sticky</code>, <code>top: 24px</code>, <code>font-family: var(--mono)</code>, and <code>overflow-wrap: anywhere</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>/* Step 3: Small commit chip and sticky session rail */
+.entry-meta {
+  display: grid;
+  gap: 8px;
+  position: sticky;
+  top: 24px; /* keeps session date and commit visible while reading the card */
+}
+
+.session-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.commit {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono); /* marks commit hash and message as git metadata */
+}
+
+.commit-hash {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.commit-msg {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere; /* wraps long paths cleanly inside the 200px rail */
+}
+
+@media (max-width: 720px) {
+  .entry-meta {
+    position: static;
+  }
+}</code></pre><p>The fixed-width box marks Git metadata immediately, and returning to <code>static</code> on phones prevents the rail from overlapping snapshots.</p></details>
+<p><strong>Now break it on purpose:</strong> remove <code>overflow-wrap: anywhere</code> and replace the first message with an unbroken string like <code>heroNarrowPersonalSiteIntroColumnMobile</code>. The commit box and text spill right past the rail and overlap the session card. Restore it afterwards.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: dumping a whole week into one commit called "update ui".</strong> A giant commit touching hundreds of lines fails to prove you understood individual choices. Make one small, clearly named commit as soon as a single visual decision lands.</p></div>
+
+<h3>Step 4: add the interview proof band and diff toggle</h3>
+<p>A journal pays off in interviews when your spoken cue sits cleanly at the bottom and the diff toggle (a view comparing old lines marked − against new lines marked +) opens smoothly by mouse or keyboard. Like a sticky note at the bottom of a page with the original printout clipped behind it to flip open when asked, this step finishes the card footer.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-2-nhat-ky/buoc-4.webp" width="1120" height="944" loading="lazy" alt="Tinted interview proof strip at the card footer with the CSS diff toggle in hover state"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>padding</code> on <code>.proof</code> so the interview cue breathes inside its tinted strip. Set <code>min-height</code> on <code>.commit-diff summary</code> for a comfortable fingertip hit target. Add <code>outline</code> and <code>outline-offset</code> in <code>:focus-visible</code> so keyboard focus stands clearly off the button edge.</p>
+<pre><code>.proof {
+  margin: 18px 0 0;
+  padding: ___;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.commit-diff summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: ___;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.commit-diff summary:focus-visible {
+  outline: ___;
+  outline-offset: ___;
+}</code></pre>
+<details><summary>Helper CSS provided for step 4</summary><pre><code>.proof-label {
+  color: var(--accent);
+  font-weight: 650;
+  margin-right: 6px;
+}
+
+.commit-diff {
+  margin-top: 12px;
+}
+
+.commit-diff summary:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.commit-diff pre {
+  margin: 10px 0 0;
+  padding: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commit-diff summary {
+    transition: none;
+  }
+}</code></pre></details>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Lesson 12.2 Transitions in Web Foundations</a> and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6 Adapting to the device</a>:</strong> <code>transition</code> smoothly eases the button's border and background colour when you hover over it. The <code>prefers-reduced-motion</code> rule turns that transition off for people who prefer reduced motion on their device.</p></div>
+<p><strong>You got it when:</strong> the interview note rests in a calm tinted band, the diff button feels tall and easy to tap, its border shifts on hover, and Tab shows a separated focus ring.</p>
+<details><summary>Hint 1: a question back</summary><p>What height keeps a button comfortable for a fingertip on phones as well as laptops? Is a focus ring clearer when glued to the button edge or separated by a small gap?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose vertical and horizontal padding for the proof strip so it breathes without growing bulky. Compare the diff button height against a fingertip on a phone screen. Make the focus outline thick enough to stand out and slightly offset from the border.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>padding: 12px 14px</code>, <code>min-height: 44px</code>, <code>outline: 3px solid var(--accent)</code>, and <code>outline-offset: 2px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>/* Step 4: Interview proof strip and accessible commit diff toggle */
+.proof {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.proof-label {
+  color: var(--accent);
+  font-weight: 650;
+  margin-right: 6px;
+}
+
+.commit-diff {
+  margin-top: 12px;
+}
+
+.commit-diff summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* comfortable 44px touch target (WCAG 2.2 AAA; AA minimum is 24px) */
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.commit-diff summary:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.commit-diff summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.commit-diff pre {
+  margin: 10px 0 0;
+  padding: 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commit-diff summary {
+    transition: none;
+  }
+}</code></pre><p>Native <code>details</code> reveals the CSS diff with zero JavaScript, and a clear focus ring holds up when someone tests your page with Tab.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>outline</code> to <code>outline: none</code> and press Tab from the top of the page. You immediately lose sight of which session has keyboard focus. Restore it right away.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-12-2-nhat-ky.html?lang=en" target="_blank" rel="noopener">Open interactive lab 12.2: pull levers, spot flaws, and self-grade</a></span>
+    <span class="lc-sub">Adjust six real parameters, hunt the 7 flaws, and grade your own code.</span>
+  </span>
+</div>
+<p>Now compare your three guesses against the real numbers:</p>
+<ol>
+  <li>The left rail is 200 pixels wide and the card is 716 pixels wide on desktop (about 3.6 times wider).</li>
+  <li>The discarded SVG sits at 78 percent opacity (<code>0.78</code>), and the snapshot frame radius is 5 pixels smaller than the outer card radius.</li>
+  <li>While scrolling, the left rail stops 24 pixels from the top, and the diff button is 44 pixels tall.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Value</th><th>Why this number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Left rail and session card</td><td><code>200px 1fr</code>, column gap <code>24px</code>, session gap <code>32px</code></td><td>Compact for dates and commits; session gap beats card padding for clean grouping.</td></tr>
+    <tr><td>Card, frame, image radii</td><td><code>16px</code>, <code>11px</code>, <code>4px</code></td><td>Inner <code>4px</code> plus <code>6px</code> padding and <code>1px</code> border equals <code>11px</code> for concentric corners.</td></tr>
+    <tr><td>Discarded draft</td><td>Dashed border, opacity <code>0.78</code></td><td>Steps back visually while keeping both the flaw and caption legible.</td></tr>
+    <tr><td>Sticky rail and diff toggle</td><td>Top <code>24px</code>, height <code>44px</code></td><td>Glides smoothly while scrolling; WCAG 2.2 AA requires 24×24px minimum, while 44px is AAA and comfortable for touch.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Light theme, body text on white card: 16.85:1, meets AA and AAA
+Light theme, muted label on white card: 7.00:1, meets AA
+Light theme, Kept badge text on soft green: 6.97:1, meets AA
+Light theme, Discarded badge text on soft rust: 6.77:1, meets AA
+Dark theme, muted label on dark card: 7.40:1, meets AA and AAA
+Dark theme, Kept badge text on deep green: 7.54:1, meets AA
+Dark theme, Discarded badge text on deep rust: 7.27:1, meets AA
+At 1280px wide, the rail is 200px, the journal card is 716px, and each snapshot box is 325px
+Snapshot frame radius 11px minus 1px border and 6px padding equals the 4px corner inside</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/xau.html" target="_blank" rel="noopener">ugly version</a> and try to spot all 7 flaws in five minutes before checking the answers.</p>
+<details>
+  <summary>Open after 5 minutes: the 7 flaws</summary>
+  <ol>
+    <li>Splitting <code>1fr 1fr</code> gives half the page to short metadata and squeezes the snapshots.</li>
+    <li>A vague "update ui final v2" commit in prose font proves nothing and blends into text.</li>
+    <li>The discarded preview wears a solid border, full opacity, and the same green badge as the kept shot.</li>
+    <li>Cramped 8-pixel card padding pushes text into the border under a heavy black shadow.</li>
+    <li>Tight 1.15 line height makes diacritics collide and removes any line-width cap.</li>
+    <li>A bright green interview strip with pale text fails contrast and overwhelms the heading.</li>
+    <li>The diff toggle strips its keyboard focus ring with <code>outline: none</code> (the main defect) and sits around 24 pixels tall, barely at the AA floor and cramped for touch.</li>
+  </ol>
+</details>
+
+<h3>Self-grade and overlay on the model</h3>
+<p>Open Section 3 of the <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky.html?lang=en" target="_blank" rel="noopener">12.2 interactive lab</a> to grade your code and drag the overlay slider. Inspect the <a href="/tai-lieu/ttg/ttg-12-2-nhat-ky/loi-giai.html" target="_blank" rel="noopener">model solution</a> only after fixing flagged checks.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, by hand with no AI)</strong></p>
+  <p>Replace Tran Minh Khoi's three sessions with real work from the personal site you started in Lesson 12.1 and change at least three visual decisions to match your taste. For each session, capture one screenshot while the flaw is still visible at a fixed viewport width (via DevTools or your OS screenshot tool), fix it, capture the kept shot, and record that single change with <code>git add</code> and <code>git commit -m "hero: ..."</code> (review <a href="/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow">Lesson 10.3 Git workflow</a>). Both <code>&lt;img&gt;</code> screenshots and inline SVGs work.</p>
+  <p>Keep the starter structural classes (<code>.timeline</code>, <code>.entry</code>, <code>.entry-meta</code>, <code>.entry-card</code>, <code>.shots</code>, <code>.shot-kept</code>, <code>.shot-dropped</code>, <code>.commit</code>, <code>.commit-hash</code>, <code>.commit-msg</code>, <code>.decision-log</code>, <code>.proof</code>, <code>.commit-diff</code>) so the grader can read the structure, and freely change colours, type, entries, and artwork to match your taste.</p>
+  <details>
+    <summary>What the grader checks</summary>
+    <ol>
+      <li>The left rail sits beside the card at 150 to 260 pixels wide, and sessions sit 20 to 48 pixels apart.</li>
+      <li>Every card has a border of at least 1 pixel, top padding of 16 to 36 pixels, and a corner radius of 8 to 24 pixels.</li>
+      <li>Both previews sit side by side, and the snapshot frame radius is at least 4 pixels while staying smaller than the card radius. The discarded frame has a dashed border, and its image or SVG sits at 0.55 to 0.88 opacity.</li>
+      <li>The left rail pins with <code>position: sticky</code> and a non-auto <code>top</code>. The commit chip has at least 8 pixels of top padding, uses a monospace font, and wraps long strings.</li>
+      <li>The decision log splits into two columns, with <code>dd</code> at most 640 pixels wide and a line height of 1.45 to 1.85.</li>
+      <li>The proof strip has a distinct background and at least 10 pixels of top padding. Every diff button is at least 44 pixels tall with a visible <code>:focus-visible</code> outline and positive <code>outline-offset</code>.</li>
+      <li>The page has zero horizontal overflow and includes at least two entries with a commit hash, both snapshots, a decision log, and a proof strip.</li>
+    </ol>
+  </details>
+  <p><strong>Done when:</strong> you log at least two real sessions with images, commit hash, notes, and proof strip, and pass all 7 checks in Section 3 of the interactive lab. Then open your page yourself at 390px and 1280px in both light and dark themes to check for zero horizontal overflow and clear, readable text.</p>
+</div>
+<p>When finished, write a three-line <strong>design journal</strong> entry for this page itself:</p>
+<ol>
+  <li>What did you change from the model?</li>
+  <li>Why did those choices fit your project better?</li>
+  <li>What option did you test and drop?</li>
+</ol>
+<p>Example by a fictional student, Le Hai Yen, for her recipe archive:</p>
+<ol>
+  <li>I swapped the accent to warm cinnamon brown, narrowed the rail to 180 pixels, and raised card padding to 28 pixels.</li>
+  <li>To my eye, warm brown fits food pages better and the slimmer rail gives the recipe previews extra room.</li>
+  <li>I dropped stacking the two snapshots vertically because I had to scroll up and down to compare them on a laptop.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Real question:</strong> "Why did you keep the ugly discarded drafts and split everything into tiny commits? Did an AI tool generate this for you?"</p>
+<p><strong>30-second spoken template</strong> (swap every bracketed part with your own session and real commit hash rather than Khoi's story): "I [built this without AI / used AI for ...], and I made the layout and visual decisions myself, logging each session as a trail. My first [describe your rough draft] failed on mobile, so I captured that draft, switched to [your kept fix], and saved its own commit. Keeping rejected drafts lets me explain every trade-off, and I can open commit <code>[your hash]</code> or edit the layout live right here."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design journal</span><span class="v">A session-by-session log of before-and-after pictures, decisions, and reasons.</span></div>
+  <div class="kv"><span class="k">atomic commit</span><span class="v">A small, focused Git commit that captures one clear change at a time.</span></div>
+  <div class="kv"><span class="k">discarded draft</span><span class="v">An earlier version you tested and rejected, saved alongside why it failed.</span></div>
+  <div class="kv"><span class="k">diff</span><span class="v">A line-by-line view comparing removed lines (−) against added lines (+) in a commit.</span></div>
+  <div class="kv"><span class="k">position: sticky</span><span class="v">A positioning mode that pins a rail near the viewport top while scrolling its parent.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Record four things every UI session: a kept picture, a discarded draft, a small named commit, and one concise reason.</li>
+  <li>Placing the kept preview beside a dashed, softened discarded draft explains your trade-off before anyone reads a line.</li>
+  <li>Tying each visual decision to a small commit and a collapsible diff gives you concrete proof in interviews.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — CSS Grid Layout</span><span class="lc-sub">developer.mozilla.org · Official reference for two-dimensional grid layouts</span></span>
+</a>
+<a class="link-card" href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">Pro Git — Recording Changes to the Repository</span><span class="lc-sub">git-scm.com · How to make small commits with clear messages</span></span>
+</a>

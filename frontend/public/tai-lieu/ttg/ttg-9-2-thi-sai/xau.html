@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đồi Gió Lặng — Phiên bản xấu</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1b2420;
+      --muted: #4e5d56;
+      --line: #d6dcd7;
+      --sky-top: #dce8e4;
+      --sky-mid: #ebe8de;
+      --sky-low: #f4ead9;
+      --sun-halo: #f6e1bd;
+      --sun-core: #f8d294;
+      --cloud: #fbf8f1;
+      --far-1: #b9ccc6;
+      --far-2: #98b4ac;
+      --mid-1: #5c8376;
+      --mid-2: #41675b;
+      --cabin: #2d443d;
+      --cabin-roof: #21342f;
+      --window-glow: #f5cc7e;
+      --near-1: #1f3931;
+      --near-2: #142721;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--font); }
+    .page { max-width: 1040px; margin: 0 auto; padding: 28px 24px 72px; }
+    .masthead { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .site-name { font-size: 18px; font-weight: 650; }
+    .site-meta { font-size: 14px; color: var(--muted); }
+
+    /* Error 1: No bleed margin on layers (inset: 0), so shifting reveals empty cream gaps */
+    .stage {
+      position: relative;
+      height: clamp(340px, 56vw, 460px);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #efe5d4;
+    }
+
+    .layer {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .layer path,
+    .layer circle,
+    .layer rect,
+    .layer polygon {
+      pointer-events: auto;
+    }
+
+    /* Error 2: Reversed depth (sky faster than near) & Error 3: excessive dizzying amplitude (110px / 90px) */
+    .layer-sky  { --depth: 0.92; z-index: 1; }
+    .layer-far  { --depth: 0.72; z-index: 2; }
+    .layer-mid  { --depth: 0.45; z-index: 3; }
+    .layer-near { --depth: 0.10; z-index: 4; }
+
+    /* Error 4: Animating top/left instead of GPU transform */
+    .layer {
+      left: calc(var(--px, 0) * var(--depth) * 110px);
+      top: calc((var(--py, 0) * 65px + var(--sy, 0) * 90px) * var(--depth));
+    }
+
+    /* Error 5: Caption moves faster than foreground (--depth: 1.35), heavy harsh box, cramped contrast */
+    .scene-caption {
+      --depth: 1.35;
+      position: absolute;
+      left: calc(24px + var(--px, 0) * var(--depth) * 110px);
+      top: calc(28px + var(--py, 0) * var(--depth) * 65px);
+      z-index: 9;
+      background: #7d8e87;
+      color: #b7c4be;
+      padding: 10px 14px;
+      border-radius: 4px;
+      box-shadow: 0 18px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .scene-caption h1 { margin: 0 0 4px; font-size: 32px; line-height: 1.1; }
+    .scene-caption p { margin: 0; font-size: 15px; }
+
+    /* Error 7: No reduced-motion support, no pause button, loud uncloseable strip */
+    .bad-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #e9e4d9;
+      border: 1px solid #c6beb0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #5b5347;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 24px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+    .note-card h2 { margin: 0 0 8px; font-size: 18px; }
+    .note-card p { margin: 0; font-size: 15px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <span class="site-name">Sổ tay đồi thông</span>
+      <span class="site-meta">Cao nguyên Mây Trắng · Tháng 11</span>
+    </header>
+
+    <section class="stage" id="stage" data-loi="1" aria-label="Khung cảnh có bảy lỗi thường gặp">
+      <svg class="layer layer-sky" data-loi="2" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+        <rect width="1200" height="560" fill="var(--sky-low)"/>
+        <rect width="1200" height="330" fill="var(--sky-mid)"/>
+        <rect width="1200" height="170" fill="var(--sky-top)"/>
+        <circle cx="910" cy="148" r="74" fill="var(--sun-halo)"/>
+        <circle cx="910" cy="148" r="44" fill="var(--sun-core)"/>
+        <path d="M510 156c26 0 42-16 74-16 28 0 46 11 72 11 22 0 38-8 58-8 24 0 42 13 62 13v16H510z" fill="var(--cloud)" opacity="0.72"/>
+      </svg>
+
+      <svg class="layer layer-far" data-loi="3" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+        <path d="M-40 360 C110 280, 230 236, 370 278 C490 314, 590 218, 740 242 C885 266, 1020 202, 1240 264 L1240 580 L-40 580 Z" fill="var(--far-1)"/>
+        <path d="M-40 398 C150 316, 300 286, 460 326 C610 364, 735 280, 890 302 C1025 322, 1125 278, 1240 318 L1240 580 L-40 580 Z" fill="var(--far-2)"/>
+      </svg>
+
+      <svg class="layer layer-mid" data-loi="4" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+        <path d="M-40 430 C160 368, 340 356, 520 396 C690 434, 835 332, 1020 358 C1110 370, 1180 392, 1240 408 L1240 580 L-40 580 Z" fill="var(--mid-1)"/>
+        <g transform="translate(886 312)">
+          <rect x="64" y="2" width="8" height="22" fill="var(--cabin-roof)"/>
+          <polygon points="0,34 44,4 88,34" fill="var(--cabin-roof)"/>
+          <rect x="10" y="34" width="68" height="44" fill="var(--cabin)"/>
+          <rect x="24" y="46" width="14" height="14" rx="1.5" fill="var(--window-glow)"/>
+        </g>
+        <path d="M-40 468 C190 414, 390 418, 610 456 C800 488, 975 404, 1240 440 L1240 580 L-40 580 Z" fill="var(--mid-2)"/>
+      </svg>
+
+      <div class="scene-caption" data-loi="5">
+        <h1>Đồi Gió Lặng</h1>
+        <p>Sương sớm tan chậm qua ba lớp thông xanh.</p>
+      </div>
+
+      <svg class="layer layer-near" data-loi="6" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+        <path d="M-40 502 C180 456, 360 472, 575 504 C790 536, 990 462, 1240 492 L1240 600 L-40 600 Z" fill="var(--near-1)"/>
+        <g fill="var(--near-1)">
+          <path d="M36 520 L74 344 L112 520 Z"/>
+          <path d="M88 530 L132 310 L176 530 Z"/>
+          <path d="M1018 526 L1056 356 L1094 526 Z"/>
+          <path d="M1080 520 L1128 296 L1176 520 Z"/>
+        </g>
+        <path d="M-40 530 C240 496, 470 522, 740 534 C950 544, 1090 504, 1240 518 L1240 600 L-40 600 Z" fill="var(--near-2)"/>
+      </svg>
+    </section>
+
+    <div class="bad-bar" data-loi="7">
+      Hiệu ứng chuyển động đang chạy hết cỡ ở mọi thiết bị và không có nút dừng.
+    </div>
+
+    <article class="notes">
+      <section class="note-card">
+        <h2>Bắt đầu từ con dốc thông</h2>
+        <p>Đất ẩm sau trận mưa khuya giữ mùi nhựa thông rất rõ. Trời còn se lạnh, chỉ nghe tiếng lá kim khẽ rung.</p>
+      </section>
+      <section class="note-card">
+        <h2>Trạm gác sương trên sườn đồi</h2>
+        <p>Ngọn đèn nhỏ trong căn nhà gỗ vẫn sáng dù chân trời đã hửng.</p>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    /* Error 6: Instant raw snapping without easing, ignores reduced motion and visibilitychange */
+    const stage = document.getElementById('stage');
+    stage.style.setProperty('--px', '0.72');
+    stage.style.setProperty('--py', '0.45');
+    stage.style.setProperty('--sy', '0.35');
+
+    stage.addEventListener('mousemove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const py = ((e.clientY - r.top) / r.height) * 2 - 1;
+      stage.style.setProperty('--px', String(px));
+      stage.style.setProperty('--py', String(py));
+    });
+
+    window.addEventListener('scroll', () => {
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty('--sy', String(-r.top / r.height));
+    });
+  </script>
+</body>
+</html>

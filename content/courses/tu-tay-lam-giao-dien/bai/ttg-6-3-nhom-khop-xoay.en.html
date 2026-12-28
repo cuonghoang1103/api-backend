@@ -1,0 +1,238 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.3</span>
+<h2>Groups, joints and pivots</h2>
+<p class="lead">By the end of this lesson, you will have a hand-coded HTML file drawing an early framed prototype of Kibi leaning gently and waving. You will know how to nest parts into a group tree and place every pivot on its joint pin so limbs move smoothly without ever detaching from the shoulder.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading on, open <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/mau.html" target="_blank" rel="noopener">the Kibi frame model</a> in your browser. Using only your eyes, write down guesses for these three questions to compare at the end:</p>
+<ol>
+  <li>The upper body leans gently to the left: do you guess that tilt is around 5 to 10 degrees, or 15 to 20 degrees?</li>
+  <li>From hanging straight down at rest to the waving pose in the model, roughly how many total degrees do you think the hand has rotated across the whole chain?</li>
+  <li>If someone places the shoulder pivot in the middle of the upper arm instead of on the shoulder pin, do you guess the arm pulls away by 3 to 4 units, or wider than the entire arm sleeve?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>The figure splits into three clear layers:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Static ground</span><span class="lz-t">Floor shadow and legs</span><span class="lz-d">Both stay outside the moving torso so the feet and shadow remain firmly planted on the floor.</span></div>
+  <div class="lz-layer"><span class="lz-k">Moving root</span><span class="lz-t">Torso, head and resting arm</span><span class="lz-d">All live inside one torso group so they lean together around the waist pin.</span></div>
+  <div class="lz-layer"><span class="lz-k">Arm chain</span><span class="lz-t">Upper arm, forearm and hand</span><span class="lz-d">The three right-arm segments connect in sequence so turning a higher joint carries the parts below it along.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/bat-dau.html" target="_blank" rel="noopener">the starter file bat-dau.html</a> and open it in your editor. It already includes the card layout, light and dark tokens, the straight-armed SVG and <code>/* Your code starts here */</code>; <code>#shoulder</code>, <code>#elbow</code> and <code>#hand</code> start flat near the bottom.</p>
+
+<h3>Step 1: pin the shoulder pivot and lift the upper arm</h3>
+<p>In the starter file, the right arm hangs straight down. After this step, the upper arm lifts cleanly around the shoulder pin, just like a wooden door swings smoothly because its hinge sits on the edge meeting the frame rather than in the middle of the panel.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-1.webp" width="840" height="440" loading="lazy" alt="Upper arm lifted cleanly around the shoulder pin while the forearm and hand stay stranded below"></p>
+<p><strong>Try it first</strong> for about 7 minutes right below <code>/* Your code starts here */</code>. The <code>transform-box</code> line is already filled in so the browser measures coordinates against the SVG grid. Fill in <code>transform-origin</code> to pin the pivot on the shoulder rivet, then use <code>transform</code> with <code>rotate()</code> to lift the arm counter-clockwise.</p>
+<pre><code>#shoulder {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<div class="callout"><p><strong>Recall from Lesson 5.2:</strong> <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat"><code>transform: rotate()</code></a> rotates a shape without forcing the browser to recompute page layout.</p></div>
+<p><strong>You got it when:</strong> the dark green upper arm lifts to the right, the shoulder pin sits snug between torso and arm, and the forearm and hand stay stranded below.</p>
+<details><summary>Hint 1: a question back</summary><p>How can you find the shoulder pivot without guessing? Look at the two center attributes on the joint circle inside <code>#shoulder</code>: what do they read?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Read the two numbers for <code>transform-origin</code> from <code>cx</code> and <code>cy</code> on the circle inside <code>#shoulder</code> with pixel units, then rotate counter-clockwise with a wide negative angle.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform-origin: 186px 176px;</code> and <code>transform: rotate(-64deg);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>#shoulder {
+  transform-box: view-box;
+  transform-origin: 186px 176px;
+  transform: rotate(-64deg);
+}</code></pre><p>Although <code>view-box</code> is already SVG's default, writing it out avoids confusion with <code>fill-box</code>; the shoulder pin sits at <code>(186, 176)</code>, so rotating 64 degrees counter-clockwise turns the arm in place around the rivet.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove the <code>transform-origin</code> line you just wrote and save. The upper arm disappears from the picture because it swings above the top edge of the canvas around <code>(0, 0)</code> and SVG clips everything outside its frame. Put the line back once you see it.</p>
+<div class="pitfall co-tieu-de"><p><strong>Common trap: detached arms from treating SVG pivots like HTML.</strong> HTML boxes default to their center, while SVG defaults to <code>(0, 0)</code>. Always anchor <code>transform-box</code> to the SVG grid alongside the exact joint coordinates.</p></div>
+
+<h3>Step 2: nest shoulder, elbow and hand into a group tree</h3>
+<p>In Step 1, the forearm and hand stayed below because they were not inside one <code>&lt;g&gt;</code> element, which bundles shapes so they move and rotate together. After this step, both snap onto the lifted arm in one unbroken line, just like an articulated crane boom whose outer segments are bolted to the tips ahead of them so raising the base carries everything along.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-2.webp" width="840" height="440" loading="lazy" alt="Forearm and hand snapped straight onto the lifted upper arm in one unbroken line from the shoulder"></p>
+<p><strong>Try it first</strong> for about 6 minutes inside the <code>&lt;svg&gt;</code> markup. Cut the three flat groups <code>#shoulder</code>, <code>#elbow</code> and <code>#hand</code> from below <code>#torso</code>, move them inside <code>#torso</code> right after <code>#arm-left</code> closes and before the next <code>&lt;/g&gt;</code>, and decide where each closing <code>&lt;/g&gt;</code> tag belongs at the three blanks so each parent wraps its child.</p>
+<pre><code>&lt;g id="shoulder"&gt;
+  &lt;rect x="177" y="167" width="18" height="66" rx="9" class="shell"/&gt;
+  &lt;circle cx="186" cy="176" r="10" class="joint"/&gt;
+  &lt;circle cx="186" cy="176" r="4" class="pin"/&gt;
+___
+
+&lt;g id="elbow"&gt;
+  &lt;rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/&gt;
+  &lt;circle cx="186" cy="224" r="9" class="joint"/&gt;
+  &lt;circle cx="186" cy="224" r="3.5" class="pin"/&gt;
+___
+
+&lt;g id="hand"&gt;
+  &lt;rect x="175" y="258" width="22" height="28" rx="10" class="signal"/&gt;
+  &lt;rect x="193" y="264" width="10" height="16" rx="5" class="signal"/&gt;
+  &lt;circle cx="186" cy="266" r="7" class="joint"/&gt;
+  &lt;circle cx="186" cy="266" r="2.8" class="pin"/&gt;
+___</code></pre>
+<p><strong>You got it when:</strong> the light green forearm and orange hand no longer float below, but extend straight along the upper arm with every rivet centered.</p>
+<details><summary>Hint 1: a question back</summary><p>When your shoulder lifts, which segment connects directly to it, and which part hangs from the end of the forearm?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Follow the tree rule: any group that should ride along when an upper part rotates belongs inside that parent, so only write a parent's closing <code>&lt;/g&gt;</code> after its child has closed. Place the entire arm inside <code>#torso</code> so it also moves with the body.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Remove the early <code>&lt;/g&gt;</code> after <code>#shoulder</code> and <code>#elbow</code> so <code>#elbow</code> sits inside <code>#shoulder</code> and <code>#hand</code> sits inside <code>#elbow</code>, stack all three closing <code>&lt;/g&gt;</code> tags at the end, and place the block right after <code>#arm-left</code> closes and before the next <code>&lt;/g&gt;</code> of <code>#torso</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>&lt;g id="shoulder"&gt;
+  &lt;rect x="177" y="167" width="18" height="66" rx="9" class="shell"/&gt;
+  &lt;circle cx="186" cy="176" r="10" class="joint"/&gt;
+  &lt;circle cx="186" cy="176" r="4" class="pin"/&gt;
+  &lt;g id="elbow"&gt;
+    &lt;rect x="178" y="216" width="16" height="58" rx="8" class="shell-light"/&gt;
+    &lt;circle cx="186" cy="224" r="9" class="joint"/&gt;
+    &lt;circle cx="186" cy="224" r="3.5" class="pin"/&gt;
+    &lt;g id="hand"&gt;
+      &lt;rect x="175" y="258" width="22" height="28" rx="10" class="signal"/&gt;
+      &lt;rect x="193" y="264" width="10" height="16" rx="5" class="signal"/&gt;
+      &lt;circle cx="186" cy="266" r="7" class="joint"/&gt;
+      &lt;circle cx="186" cy="266" r="2.8" class="pin"/&gt;
+    &lt;/g&gt;
+  &lt;/g&gt;
+&lt;/g&gt;</code></pre><p>Nesting <code>#torso &gt; #shoulder &gt; #elbow &gt; #hand</code> makes the shoulder rotation flow automatically down to every descendant.</p></details>
+<p><strong>Now break it on purpose:</strong> move <code>&lt;g id="hand"&gt;</code> outside <code>#shoulder</code> (right after <code>#shoulder</code> closes). The orange hand immediately drops back down near the hip while the forearm stays lifted. Put <code>#hand</code> back inside <code>#elbow</code> afterward.</p>
+
+<h3>Step 3: bend the elbow to raise the forearm</h3>
+<p>After this step, the forearm bends up beside the head and carries the hand along. Like walking inside a moving train car, you measure from your own carriage door rather than the station platform because <code>#elbow</code> lives inside <code>#shoulder</code>'s rotated grid.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-3.webp" width="840" height="440" loading="lazy" alt="Forearm bent upward at the elbow pin, lifting the orange hand beside the robot face"></p>
+<p><strong>Try it first</strong> for about 6 minutes by adding a rule for <code>#elbow</code>. The <code>transform-box</code> anchor stays filled in as in Step 1. Set <code>transform-origin</code> to the elbow pin, then add a counter-clockwise <code>rotate()</code> inside <code>transform</code> to bend the forearm upward.</p>
+<pre><code>#elbow {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<p><strong>You got it when:</strong> the forearm bends sharply upward, the orange hand rises beside the face, and the elbow rivet stays centered in the joint.</p>
+<details><summary>Hint 1: a question back</summary><p>Since <code>#elbow</code> keeps its rest-pose grid inside the shoulder, which circle's <code>cx</code> and <code>cy</code> attributes hold its pivot?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Read the two numbers for <code>transform-origin</code> from the joint circle inside <code>#elbow</code>, then rotate counter-clockwise with a negative angle slightly larger than the shoulder angle.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform-origin: 186px 224px;</code> and <code>transform: rotate(-76deg);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>#elbow {
+  transform-box: view-box;
+  transform-origin: 186px 224px;
+  transform: rotate(-76deg);
+}</code></pre><p>Inside the shoulder's local grid, the elbow rivet is still at <code>(186, 224)</code>, so the forearm bends tightly around it and carries the hand.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>#elbow</code>'s <code>transform-origin</code> to <code>229px 197px</code>, right where you see the elbow pin on screen at this step. The forearm still rips roughly 63 units away from the elbow because <code>#elbow</code> measures inside the shoulder's grid rather than the screen. Restore your previous values afterward.</p>
+
+<h3>Step 4: tilt the wrist so the hand stands upright</h3>
+<p>After this step, the orange palm tilts gently inward to greet upright, just like waving a small flag on a stick where a slight flick of the wrist straightens the flag.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-4.webp" width="840" height="440" loading="lazy" alt="Orange hand tilted gently at the wrist so the palm stands nearly upright with the thumb facing the head"></p>
+<p><strong>Try it first</strong> for about 5 minutes by styling <code>#hand</code>. The <code>transform-box</code> anchor is filled in as before. Pin <code>transform-origin</code> to the wrist rivet, then add a small counter-clockwise <code>rotate()</code> inside <code>transform</code>.</p>
+<pre><code>#hand {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<p><strong>You got it when:</strong> the orange palm turns inward to stand nearly vertical with the thumb facing Kibi's head, while the wrist pin stays flush with the forearm.</p>
+<details><summary>Hint 1: a question back</summary><p>To turn only the palm without pulling off the forearm, which circle inside <code>#hand</code> gives you the wrist coordinates?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Copy <code>cx</code> and <code>cy</code> from the joint circle inside <code>#hand</code> into <code>transform-origin</code>, then add a small negative angle just enough to bring the palm nearly upright.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform-origin: 186px 266px;</code> and <code>transform: rotate(-22deg);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>#hand {
+  transform-box: view-box;
+  transform-origin: 186px 266px;
+  transform: rotate(-22deg);
+}</code></pre><p>A small 22-degree wrist twist straightens the palm toward the viewer while keeping the wrist joint completely closed.</p></details>
+<p><strong>Now break it on purpose:</strong> set <code>#hand</code>'s <code>transform-origin</code> to the fingertip at <code>186px 286px</code> and rotate <code>-44deg</code>. Both the hand and the wrist rivet pull roughly 15 units away from the forearm end because the rivet circles live inside <code>#hand</code>. Restore your previous values afterward.</p>
+
+<h3>Step 5: lean the torso from the waist so the whole body waves</h3>
+<p>After this final step, the whole upper body tilts gently left around the waist pin, like a heavy-base desk lamp whose stem leans smoothly while the weighted base stays flat on the desk.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/buoc-5.webp" width="840" height="440" loading="lazy" alt="Entire upper body, head and waving arm leaning gently left around the waist pin while both feet stay planted"></p>
+<p><strong>Try it first</strong> for about 5 minutes by styling <code>#torso</code>. The <code>transform-box</code> anchor is filled in as before. Pin <code>transform-origin</code> on the waist rivet, then add a subtle counter-clockwise <code>rotate()</code> inside <code>transform</code>.</p>
+<pre><code>#torso {
+  transform-box: view-box;
+  transform-origin: ___ ___;
+  transform: rotate(___);
+}</code></pre>
+<p><strong>You got it when:</strong> the head, antenna, chest and both arms lean gently left together, the waist pin stays centered above the legs, and the feet plus shadow stay motionless.</p>
+<details><summary>Hint 1: a question back</summary><p>Between the bottom of the torso and the legs sits a group called <code>#waist-pin</code>: what point do its circle coordinates mark?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Read <code>cx</code> and <code>cy</code> from <code>#waist-pin</code> into <code>transform-origin</code>, then pick a very small negative angle so the lean feels relaxed.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform-origin: 136px 248px;</code> and <code>transform: rotate(-7deg);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>#torso {
+  transform-box: view-box;
+  transform-origin: 136px 248px;
+  transform: rotate(-7deg);
+}</code></pre><p>Turning the root group <code>#torso</code> around the waist pin at <code>(136, 248)</code> leans the head, chest and full three-joint arm together while keeping the feet grounded.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>#torso</code>'s <code>transform-origin</code> to <code>136px 200px</code> (chest center) and set the angle to <code>-16deg</code>. The hips slide sideways right off the legs. Restore your previous values afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Common trap: tucking grounded parts inside a moving group.</strong> If you place the floor shadow or feet inside <code>#torso</code>, leaning the body lifts the shadow off the floor.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay.html?lang=en" target="_blank" rel="noopener">Open the 6.3 interactive lab to drag every joint and shift the pivot</a></span>
+    <span class="lc-sub">Toggle flat versus nested groups, shift the shoulder pivot and watch the live gap readout</span>
+  </span>
+</div>
+<p>Answers to the three opening guesses: the torso leans by just <strong>-7 degrees</strong>, and the stacked hand rotation totals <strong>-169 degrees</strong>. Placing the shoulder pivot at the arm midpoint pulls the pin wider than the 18-unit arm sleeve (open the collapsible section below for the exact measurements).</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Value</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Torso (<code>#torso</code>)</td><td>Pivot <code>136px 248px</code>, angle <code>-7deg</code></td><td>Hinges on the waist rivet so feet stay flat; a slight lean looks relaxed to the eye.</td></tr>
+    <tr><td>Shoulder (<code>#shoulder</code>)</td><td>Pivot <code>186px 176px</code>, angle <code>-64deg</code></td><td>Matches the shoulder pin for zero gap; opens the arm clearly outward.</td></tr>
+    <tr><td>Elbow (<code>#elbow</code>)</td><td>Pivot <code>186px 224px</code>, angle <code>-76deg</code></td><td>Uses rest-pose coordinates in the shoulder grid; lifts the hand beside the head.</td></tr>
+    <tr><td>Wrist (<code>#hand</code>)</td><td>Pivot <code>186px 266px</code>, angle <code>-22deg</code></td><td>Brings the total angle to -169 degrees so the palm faces upright.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Shoulder pin gap after rotation: 0.00 units, settled at (176.85, 170.44).
+Elbow pin gap after rotation: 0.00 units, settled at (222.24, 186.07).
+Wrist pin settles at (245.11, 150.85), lifting the palm tip to (248.93, 131.21).
+Total accumulated hand angle: -169 degrees (only 11 degrees off straight up).
+Missing shoulder pivot (defaults to top-left corner): shoulder pin jumps 271.39 units away.
+Shoulder pivot placed at upper-arm center (186, 200): shoulder pin pulls 25.44 units out of the socket.
+Elbow pivot set to its Step 3 screen coordinates (229, 197): forearm separates by 62.52 units.
+Light theme title contrast: 15.91:1; muted text: 6.67:1.
+Dark theme title contrast: 14.31:1; muted text: 7.19:1.</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/xau.html" target="_blank" rel="noopener">the ugly version xau.html</a> (or click straight into section 2 of the interactive lab) and give yourself 5 minutes to spot all 7 mistakes before opening the key below.</p>
+<details><summary>Answer key for the 7 mistakes</summary>
+<ol>
+  <li>Mistake 1 on <code>#shoulder</code>: the pivot sits at upper-arm center, pulling the shoulder end out of its socket.</li>
+  <li>Mistake 2 on <code>#elbow</code>: the forearm sits outside <code>#shoulder</code>, leaving it stranded below.</li>
+  <li>Mistake 3 on <code>#hand</code>: the hand sits outside <code>#elbow</code> and pivots at the fingertip, pulling both the hand and wrist rivet away from the forearm.</li>
+  <li>Mistake 4 on <code>#head</code>: the head sits outside <code>#torso</code>, breaking neck alignment when the chest leans.</li>
+  <li>Mistake 5 on <code>#torso</code>: the torso pivots at chest center instead of the waist, sliding off the legs.</li>
+  <li>Mistake 6 on <code>#ground-shadow</code>: the floor shadow sits inside <code>#torso</code>, tilting awkwardly into the air.</li>
+  <li>Mistake 7 on <code>.info</code>: cramped line height and paragraph spacing, plus pale grey copy that fails AA contrast.</li>
+</ol>
+</details>
+
+<h3>Grade your work and overlay it</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay.html?lang=en" target="_blank" rel="noopener">section 3 of the interactive lab</a>, paste your HTML file to measure all 7 criteria, and scrub the overlay opacity slider against the model. Once you are happy with your fixes, compare your file with <a href="/tai-lieu/ttg/ttg-6-3-nhom-khop-xoay/loi-giai.html" target="_blank" rel="noopener">the reference solution loi-giai.html</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Customise the greeting pose (30 to 45 minutes, without AI)</strong></p>
+  <p>Starting from your finished file, change at least three design choices while still scoring 7 out of 7 in the grader. Keep the IDs <code>#torso</code>, <code>#shoulder</code>, <code>#elbow</code>, <code>#hand</code>, <code>#legs</code> and <code>#ground-shadow</code> intact, and pin every pivot on its rivet so no gap exceeds 3 units. Passing ranges allow shoulder angles from <code>-105deg</code> to <code>-20deg</code> and elbow angles from <code>-110deg</code> to <code>-20deg</code>. Both wrist and torso can be positive or negative, with wrist magnitude from <code>8deg</code> to <code>45deg</code> and torso magnitude from <code>3deg</code> to <code>18deg</code>. For example, a high cheer with torso <code>-10deg</code>, shoulder <code>-96deg</code>, elbow <code>-48deg</code> and hand <code>-12deg</code> passes all 7 checks; you are also free to change the light and dark palette (keeping text contrast at least 4.5:1) and card copy.</p>
+  <p><strong>Done when:</strong> the page reads cleanly at 390px and 1280px in both themes, passes 7 out of 7 checks, and you have written a three-line <strong>design journal</strong>:</p>
+  <ol>
+    <li><strong>What I chose:</strong> name the three specific changes you made.</li>
+    <li><strong>Why:</strong> explain the mood you wanted the figure to convey.</li>
+    <li><strong>What I cut:</strong> record one option you tried and decided to drop.</li>
+  </ol>
+  <p>Example three-line journal: (1) I chose the high wave above, switched the enamel to deep slate blue and shortened the greeting copy. (2) To my eye, a higher wave with a calmer color feels welcoming without looking noisy. (3) I tried an 18-degree torso lean first, but it looked off-balance, so I brought it back to 10 degrees.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Why do SVG character arms often detach from the shoulder when rotated with CSS, and how do you structure the markup so multiple joints move cleanly?"</p>
+<p><strong>Sample spoken answer (30 seconds):</strong> "Arms detach in SVG for two reasons: CSS transform-origin defaults to the top-left corner of the SVG canvas rather than the shoulder pin, and flat sibling groups do not inherit parent rotation. I fix both by nesting groups from torso down to shoulder, elbow and hand, setting <code>transform-box: view-box</code> and pinning each <code>transform-origin</code> to its joint coordinates. The trade-off is keeping grounded parts like feet and floor shadows strictly outside the torso. Measured against the SVG transform matrix, every joint stays at zero gap."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">group (<code>&lt;g&gt;</code>)</span><span class="v">An SVG wrapper element that lets shapes move or rotate together as one unit.</span></div>
+  <div class="kv"><span class="k">rig tree</span><span class="v">A nested parent-child hierarchy where rotating a parent carries every descendant along.</span></div>
+  <div class="kv"><span class="k">pivot (<code>transform-origin</code>)</span><span class="v">The fixed hinge point an element turns around during rotation.</span></div>
+  <div class="kv"><span class="k"><code>transform-box: view-box</code></span><span class="v">A CSS rule that resolves pivot coordinates against the SVG viewBox grid.</span></div>
+  <div class="kv"><span class="k">local space</span><span class="v">A child group's own coordinate grid, which rotates automatically with its parent.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Nest moving parts into a <code>&lt;g&gt;</code> tree (<code>#torso</code> &gt; <code>#shoulder</code> &gt; <code>#elbow</code> &gt; <code>#hand</code>) so rotating a parent carries every child along.</li>
+  <li>Always pair <code>transform-box: view-box</code> with a <code>transform-origin</code> pinned directly on each joint rivet instead of the canvas corner or shape midpoint.</li>
+  <li>Keep grounded elements like legs and floor shadows outside the moving torso, preparing cleanly for full Kibi in Lesson 6.4 and soft curved arms in Lesson 6.6.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/transform-box" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: transform-box (developer.mozilla.org)</span><span class="lc-sub">Explains view-box versus fill-box when transforming SVG elements</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/TR/SVG2/coords.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C SVG 2: Coordinate Systems (w3.org)</span><span class="lc-sub">Official specification for nested SVG coordinate spaces and group transforms</span></span>
+</a>

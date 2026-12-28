@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tệp bắt đầu — Bàn làm việc Blender bài 9.4</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #1e211d;
+  --muted: #5a6058;
+  --line: #dedbd2;
+  --code: #efede6;
+  --accent: #0f6e56;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181a;
+    --surface: #1b2124;
+    --ink: #eceee9;
+    --muted: #a1aba4;
+    --line: #2d363b;
+    --code: #232b2f;
+    --accent: #6fd0ae;
+    --accent-ink: #111816;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) 20px 64px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.6vw, 34px);
+  line-height: 1.2;
+  font-weight: 650;
+}
+h2 {
+  margin: 32px 0 10px;
+  font-size: 20px;
+  font-weight: 620;
+}
+p { margin: 0 0 14px; max-width: 66ch; }
+.muted { color: var(--muted); }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 0 0 20px;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.keys {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.keys li {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+kbd {
+  display: inline-block;
+  font: 600 13px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 7px;
+  margin-bottom: 6px;
+}
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--code);
+  overflow: auto;
+  font: 400 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+svg { display: block; width: 100%; height: auto; }
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.sw i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.18);
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Bàn làm việc Blender — Bài 9.4</h1>
+  <p class="muted">Mở Blender trên máy bạn (bản 4.x hoặc 5.x đều chạy tốt), tạo cảnh mới và giữ tệp này mở bên cạnh để tra nhanh phím tắt, bảng màu và đoạn mã chấm bài.</p>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Điểm xuất phát: khối hộp mặc định tại gốc toạ độ</h2>
+    <div class="grid" style="align-items:center">
+      <div>
+        <svg viewBox="0 0 360 220" role="img" aria-label="Sơ đồ khối hộp đặt tại gốc toạ độ 0, 0, 0 với ba trục X đỏ, Y xanh lá và Z xanh dương">
+          <rect width="360" height="220" rx="10" fill="none"/>
+          <!-- Ground grid plane z = 0 -->
+          <polygon points="180,68 310,126 180,184 50,126" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.18"/>
+          <line x1="115" y1="97" x2="245" y2="155" stroke="currentColor" stroke-opacity="0.12"/>
+          <line x1="245" y1="97" x2="115" y2="155" stroke="currentColor" stroke-opacity="0.12"/>
+          <!-- X axis (red) -->
+          <line x1="180" y1="126" x2="292" y2="176" stroke="#c94a38" stroke-width="2"/>
+          <text x="298" y="182" fill="#c94a38" font-size="13" font-weight="600">X</text>
+          <!-- Y axis (green) -->
+          <line x1="180" y1="126" x2="288" y2="78" stroke="#3c8d40" stroke-width="2"/>
+          <text x="294" y="76" fill="#3c8d40" font-size="13" font-weight="600">Y</text>
+          <!-- Z axis (blue) -->
+          <line x1="180" y1="126" x2="180" y2="24" stroke="#2d6cdf" stroke-width="2"/>
+          <text x="186" y="28" fill="#2d6cdf" font-size="13" font-weight="600">Z</text>
+          <!-- Default cube half submerged below z = 0 -->
+          <polygon points="180,74 226,95 180,116 134,95" fill="#d8d5cc" stroke="#6f736d" stroke-width="1.4"/>
+          <polygon points="134,95 180,116 180,164 134,143" fill="#b8b5ac" stroke="#6f736d" stroke-width="1.4"/>
+          <polygon points="226,95 180,116 180,164 226,143" fill="#9c9990" stroke="#6f736d" stroke-width="1.4"/>
+          <!-- Origin dot -->
+          <circle cx="180" cy="126" r="4" fill="#d97706"/>
+          <text x="190" y="131" fill="currentColor" font-size="12">(0, 0, 0)</text>
+        </svg>
+      </div>
+      <div>
+        <p>Trong Blender, trục <strong>X</strong> chạy sang ngang, trục <strong>Y</strong> chạy sâu vào trong, còn trục <strong>Z</strong> hướng thẳng lên trời.</p>
+        <p class="muted">Khối hộp mới tạo luôn lấy tâm làm gốc, nên nửa dưới của nó chìm dưới mặt sàn. Bước 1 sẽ đưa đáy khối lên đúng mặt đất.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Năm phím tay dùng suốt bài</h2>
+    <ul class="keys">
+      <li><kbd>G</kbd><br>Di chuyển khối hoặc cạnh đang chọn.</li>
+      <li><kbd>S</kbd><br>Co giãn kích thước, bấm thêm X, Y hoặc Z để khoá trục.</li>
+      <li><kbd>R</kbd><br>Xoay quanh một trục, gõ thẳng số độ từ bàn phím.</li>
+      <li><kbd>Tab</kbd><br>Chuyển qua lại giữa chế độ vật thể và chế độ sửa điểm, cạnh.</li>
+      <li><kbd>Ctrl + R</kbd><br>Cắt thêm một vòng cạnh mới chia đôi mặt khối.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="code-bar">
+      <h2 style="margin:0">Khung kịch bản bắt đầu (tuỳ chọn cho thẻ Scripting)</h2>
+      <button type="button" class="primary" data-copy="starter-py">Chép khung này</button>
+    </div>
+    <p class="muted">Nếu bạn muốn dựng bằng tay trong vùng 3D thì không cần chạy đoạn này. Còn nếu muốn gõ song song bằng Python trong thẻ Scripting của Blender, hãy dán khung dưới rồi điền từng bước.</p>
+    <pre><code id="starter-py"># nha-bat-dau.py: boilerplate helpers and calm palette for Lesson 9.4.
+import bpy, bmesh, math
+
+def clear():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+def box(name, size, place, turn=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=place, rotation=turn)
+    o = bpy.context.object
+    o.name = name
+    o.scale = size
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    return o
+
+COLOURS = {
+    'Walls': 'F3E6D2', 'Roof': 'B4573B', 'Door': '2F6B66', 'Step': 'CDBFA8',
+    'Window': 'F2C063', 'Sill': 'FFFFFF', 'Chimney': '9A8472',
+    'Ground': '9DB57C', 'Trunk': '7A5A42', 'Leaves': '5E8C5A'
+}
+
+def linear(code):
+    parts = [int(code[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in parts] + [1]
+
+# Your code starts here
+def step_1():
+    pass
+</code></pre>
+    <div class="swatches" aria-label="Bảng màu dùng sẵn cho bước vật liệu">
+      <span class="sw"><i style="background:#F3E6D2"></i>Walls #F3E6D2</span>
+      <span class="sw"><i style="background:#B4573B"></i>Roof #B4573B</span>
+      <span class="sw"><i style="background:#2F6B66"></i>Door #2F6B66</span>
+      <span class="sw"><i style="background:#F2C063"></i>Window #F2C063</span>
+      <span class="sw"><i style="background:#9DB57C"></i>Ground #9DB57C</span>
+      <span class="sw"><i style="background:#5E8C5A"></i>Leaves #5E8C5A</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="code-bar">
+      <h2 style="margin:0">Đoạn mã xuất dòng chấm bài (cham.py)</h2>
+      <button type="button" data-copy="cham-py">Chép cham.py</button>
+    </div>
+    <p class="muted">Khi dựng xong nhà trong Blender, mở thẻ <strong>Scripting</strong>, tạo tệp mới, dán đoạn này rồi bấm nút chạy. Dòng bắt đầu bằng <code>HOUSE</code> được chép sẵn vào bộ nhớ tạm, bạn chỉ việc dán vào trang mô phỏng để tự chấm.</p>
+    <pre><code id="cham-py"># cham.py: run this in Blender's Scripting tab on YOUR scene, then paste the HOUSE line into the lesson page.
+import bpy, json, math
+out = {'units': 'm', 'parts': [], 'lights': [], 'camera': None}
+for o in bpy.context.scene.objects:
+    if o.type == 'MESH':
+        z = [(o.matrix_world @ v.co).z for v in o.data.vertices]
+        out['parts'].append({'name': o.name, 'size': [round(x, 2) for x in o.dimensions], 'low': round(min(z), 2), 'high': round(max(z), 2), 'x': round(o.matrix_world.translation.x, 2), 'y': round(o.matrix_world.translation.y, 2), 'material': o.active_material.name if o.active_material else None, 'bevel': any(m.type == 'BEVEL' for m in o.modifiers)})
+    elif o.type == 'LIGHT':
+        out['lights'].append({'name': o.name, 'kind': o.data.type, 'power': round(o.data.energy, 2)})
+    elif o.type == 'CAMERA':
+        out['camera'] = {'lens': round(o.data.lens, 1), 'tilt': round(math.degrees(o.rotation_euler.x), 1)}
+line = 'HOUSE ' + json.dumps(out, separators=(',', ':'))
+print(line)
+bpy.context.window_manager.clipboard = line  # ready to paste into the lesson page</code></pre>
+  </section>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    if (!el) return;
+    try {
+      await navigator.clipboard.writeText(el.textContent);
+      const old = btn.textContent;
+      btn.textContent = 'Đã chép';
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    } catch {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="960x560">
+  <meta name="preview" content="focus">
+  <title>Tài liệu nhóm Mộc Lan — Bước 2</title>
+  <script src="../react/react-hoc.js"></script>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #f0efe9;
+      --ink: #1a201d;
+      --muted: #555f5a;
+      --border: #d7d6ce;
+      --border-strong: #9ea6a1;
+      --accent: #0e6b54;
+      --accent-soft: #e3f2ec;
+      --accent-ink: #0c5946;
+      --ring: #0e6b54;
+      --danger: #b43326;
+      --danger-hover: #96281e;
+      --danger-soft: #fbeae8;
+      --danger-ink: #9a291e;
+      --btn-on-accent: #ffffff;
+      --radius-panel: 16px;
+      --radius-btn: 10px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121617;
+        --surface: #1a2022;
+        --surface-alt: #232b2e;
+        --ink: #ecefed;
+        --muted: #a1ada8;
+        --border: #2e373a;
+        --border-strong: #536166;
+        --accent: #5dc9a2;
+        --accent-soft: #18362d;
+        --accent-ink: #7edbb9;
+        --ring: #6ed4af;
+        --danger: #c0392b;
+        --danger-hover: #a62f23;
+        --danger-soft: #381d1a;
+        --danger-ink: #f5a399;
+        --btn-on-accent: #0c1d17;
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.55 var(--font);
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+
+    .page-head {
+      margin: 0 0 20px;
+    }
+
+    .page-head h1 {
+      margin: 0 0 4px;
+      font-size: clamp(22px, 3vw, 26px);
+      line-height: 1.25;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .page-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .doc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-row:last-child {
+      border-bottom: 0;
+    }
+
+    .doc-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doc-title {
+      margin: 0 0 2px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .doc-meta {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      color: var(--ink);
+      font: 500 14px/1 var(--font);
+      user-select: none;
+    }
+
+    .icon-btn {
+      padding: 8px 11px;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .btn.btn-delete:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+    }
+
+    @media (max-width: 520px) {
+      .panel-head,
+      .doc-row {
+        padding: 14px 16px;
+      }
+
+      .doc-row {
+        gap: 12px;
+      }
+    }
+
+    /* Step 1: Touch target size and interactive button states */
+    .btn {
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Step 2: Visible focus ring for keyboard navigation */
+    .btn:focus-visible,
+    .btn.is-focus {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .btn-danger:focus-visible {
+      outline-color: var(--danger);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/jsx">
+    const { useState, useRef, useEffect } = React;
+
+    const INITIAL_DOCS = [
+      {
+        id: 'grid',
+        title: 'Quy chuẩn lưới trang chủ',
+        note: 'Bản chốt cho điện thoại và máy tính',
+        author: 'Minh Khôi',
+        updated: 'Hôm nay',
+        pinned: true,
+      },
+      {
+        id: 'colors',
+        title: 'Bảng màu sáng tối quý 4',
+        note: 'Đã đo tương phản chữ và vòng chọn trên hai nền',
+        author: 'Thanh Hà',
+        updated: 'Hôm qua',
+        pinned: false,
+      },
+      {
+        id: 'copy',
+        title: 'Lời văn nút bấm và báo lỗi',
+        note: 'Ba nguyên tắc viết ngắn gọn, không đổ lỗi',
+        author: 'Quốc Bảo',
+        updated: '3 ngày trước',
+        pinned: false,
+      },
+      {
+        id: 'handoff',
+        title: 'Danh mục kiểm tra bàn phím trước khi phát hành bản 2.4',
+        note: 'Thứ tự Tab, hộp thoại xác nhận và trình đọc màn hình',
+        author: 'Ngọc Lan',
+        updated: 'Tuần trước',
+        pinned: false,
+      },
+    ];
+
+    function PinIcon({ filled }) {
+      return (
+        <svg viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+        </svg>
+      );
+    }
+
+    function TrashIcon() {
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 7h16" />
+          <path d="M10 11v6" />
+          <path d="M14 11v6" />
+          <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+          <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+        </svg>
+      );
+    }
+
+    /* Step 1: Real button element so Tab, Enter, Space, and disabled work natively */
+    function ActionButton({ className = '', active = false, buttonRef, disabled = false, onClick, children }) {
+      return (
+        <button
+          ref={buttonRef}
+          type="button"
+          disabled={disabled}
+          className={`btn ${active ? 'is-active' : ''} ${className}`.trim()}
+          onClick={onClick}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    /* Step 3 placeholder */
+    function ConfirmDialog() {
+      return null;
+    }
+
+    /* Step 4 placeholders: icon actions without ARIA labels and empty status bar */
+    function DocRowActions({ doc, isFocusDemo, onTogglePin, onRequestDelete }) {
+      return (
+        <div className="doc-actions">
+          <ActionButton
+            className={`icon-btn ${isFocusDemo ? 'is-focus' : ''}`.trim()}
+            active={doc.pinned}
+            onClick={() => onTogglePin(doc)}
+          >
+            <PinIcon filled={doc.pinned} />
+          </ActionButton>
+          <ActionButton
+            className="icon-btn btn-delete"
+            onClick={(e) => onRequestDelete(doc, e.currentTarget)}
+          >
+            <TrashIcon />
+          </ActionButton>
+        </div>
+      );
+    }
+
+    function StatusBanner() {
+      return null;
+    }
+
+    function App() {
+      const preview = document.querySelector('meta[name="preview"]')?.content;
+      const [docs, setDocs] = useState(INITIAL_DOCS);
+      const [filter, setFilter] = useState('all');
+      const [pendingDoc, setPendingDoc] = useState(() => (preview === 'dialog' ? INITIAL_DOCS[0] : null));
+      const [status, setStatus] = useState('Đang hiện 4 tài liệu, trong đó 1 mục đã ghim.');
+      const triggerRef = useRef(null);
+      const fallbackRef = useRef(null);
+
+      const pinnedCount = docs.filter((d) => d.pinned).length;
+      const visibleDocs = filter === 'pinned' ? docs.filter((d) => d.pinned) : docs;
+      const canReset = docs.length < INITIAL_DOCS.length;
+
+      function handleFilter(next) {
+        setFilter(next);
+        const count = next === 'pinned' ? pinnedCount : docs.length;
+        setStatus(
+          next === 'pinned'
+            ? `Đang lọc mục đã ghim: ${count} tài liệu.`
+            : `Đang hiện tất cả ${count} tài liệu.`
+        );
+      }
+
+      function handleTogglePin(doc) {
+        const nextPinned = !doc.pinned;
+        setDocs((prev) => prev.map((d) => (d.id === doc.id ? { ...d, pinned: nextPinned } : d)));
+        setStatus(nextPinned ? `Đã ghim ${doc.title}.` : `Đã bỏ ghim ${doc.title}.`);
+      }
+
+      function handleRequestDelete(doc, buttonEl) {
+        triggerRef.current = buttonEl;
+        setPendingDoc(doc);
+      }
+
+      function handleConfirmDelete(doc) {
+        const remaining = docs.filter((d) => d.id !== doc.id);
+        setDocs(remaining);
+        setPendingDoc(null);
+        setStatus(`Đã xoá ${doc.title}. Còn ${remaining.length} tài liệu.`);
+      }
+
+      function handleReset() {
+        setDocs(INITIAL_DOCS);
+        setFilter('all');
+        setStatus('Đã khôi phục đủ 4 tài liệu mẫu.');
+      }
+
+      return (
+        <main className="page">
+          <header className="page-head">
+            <h1>Tài liệu nhóm Mộc Lan</h1>
+            <p>Ghim mục cần dùng nhanh hoặc gỡ bản cũ khỏi kệ chung.</p>
+          </header>
+
+          <section className="panel" aria-label="Danh sách tài liệu nhóm">
+            <div className="panel-head">
+              <div className="filter-group" role="group" aria-label="Bộ lọc tài liệu">
+                <ActionButton
+                  buttonRef={fallbackRef}
+                  active={filter === 'all'}
+                  onClick={() => handleFilter('all')}
+                >
+                  Tất cả ({docs.length})
+                </ActionButton>
+                <ActionButton
+                  active={filter === 'pinned'}
+                  onClick={() => handleFilter('pinned')}
+                >
+                  Đã ghim ({pinnedCount})
+                </ActionButton>
+              </div>
+              <ActionButton disabled={!canReset} onClick={handleReset}>
+                Khôi phục
+              </ActionButton>
+            </div>
+
+            {visibleDocs.length === 0 ? (
+              <div className="empty-state">
+                <p>Không còn tài liệu nào trong mục này.</p>
+                <ActionButton onClick={handleReset}>Khôi phục 4 tài liệu mẫu</ActionButton>
+              </div>
+            ) : (
+              <ul className="doc-list">
+                {visibleDocs.map((doc, index) => (
+                  <li key={doc.id} className="doc-row">
+                    <div className="doc-info">
+                      <p className="doc-title">{doc.title}</p>
+                      <p className="doc-meta">
+                        {doc.note} · {doc.author} · {doc.updated}
+                      </p>
+                    </div>
+                    <DocRowActions
+                      doc={doc}
+                      isFocusDemo={preview === 'focus' && index === 0}
+                      onTogglePin={handleTogglePin}
+                      onRequestDelete={handleRequestDelete}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <StatusBanner message={status} />
+          </section>
+
+          <ConfirmDialog
+            doc={pendingDoc}
+            triggerRef={triggerRef}
+            fallbackRef={fallbackRef}
+            onCancel={() => setPendingDoc(null)}
+            onConfirm={handleConfirmDelete}
+          />
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

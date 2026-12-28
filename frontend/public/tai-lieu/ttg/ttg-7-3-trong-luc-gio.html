@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.3 — Trọng lực và gió · Mô phỏng</title>
+<meta name="tieu-de-en" content="7.3 — Gravity and wind · Interactive lab">
+<meta name="tieu-de-vi" content="7.3 — Trọng lực và gió · Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  .lab-grid {
+    display: grid;
+    gap: var(--s4);
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+  .canvas-box {
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: 6px;
+    background: var(--nen);
+  }
+  #sim-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 900 / 460;
+    border-radius: 6px;
+    background: var(--mat);
+  }
+  .sim-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s3);
+    align-items: center;
+  }
+  .sim-note {
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: var(--s2) 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .sliders {
+    display: grid;
+    gap: var(--s3);
+  }
+  .sl-row {
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+  }
+  .sl-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    align-items: baseline;
+  }
+  .sl-diff {
+    font-size: 12px;
+    color: var(--canh);
+    font-variant-numeric: tabular-nums;
+  }
+  .sl-diff.ok { color: var(--nhan); }
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin: var(--s3) 0 var(--s2);
+  }
+  .code-out {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .diff-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s3) 0 0;
+    font-size: 13px;
+  }
+  .diff-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--vang-nen);
+    color: var(--chu);
+    font-variant-numeric: tabular-nums;
+  }
+  .diff-pill.clean {
+    background: var(--nhan-nen);
+  }
+  /* Section 2: Ugly version finder wrapped in [data-xau] */
+  .xau-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--s3);
+  }
+  .xau-stage {
+    background: #eef1f5;
+    color: #20242c;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: 14px;
+  }
+  .xau-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .xau-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    color: #20242c;
+  }
+  .xau-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #9ba3b0;
+  }
+  .xau-btn-group {
+    display: inline-flex;
+    gap: 3px;
+    padding: 9px 6px;
+    min-height: 44px;
+    align-items: center;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .xau-fake-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 7px;
+    font-size: 11px;
+    border: 1px solid #c9cfd8;
+    border-radius: 3px;
+    background: #fff;
+    color: #4b5563;
+  }
+  .xau-card {
+    position: relative;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.32);
+  }
+  #xau-canvas {
+    display: block;
+    width: 100%;
+    height: 280px;
+    border-radius: 18px;
+    background: #f8fafc;
+  }
+  .xau-hit {
+    position: absolute;
+    background: transparent;
+    border: 2px dashed transparent;
+    border-radius: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    cursor: pointer;
+  }
+  .xau-hit:hover,
+  .xau-hit:focus-visible {
+    border-color: #a33b1f;
+    background: rgba(163, 59, 31, 0.08);
+  }
+  .xau-hit.hint,
+  .xau-btn-group.hint,
+  .xau-meta.hint,
+  .xau-frame-hit.hint {
+    border-color: #8a5a00;
+    background: rgba(138, 90, 0, 0.14);
+  }
+  .xau-hit.found,
+  .xau-btn-group.found,
+  .xau-meta.found,
+  .xau-frame-hit.found {
+    border: 2px solid #0f6e56;
+    background: rgba(15, 110, 86, 0.12);
+  }
+  .hit-1 { left: 16px; top: 64px; width: 44%; height: 46%; }
+  .hit-2 { right: 16px; top: 14px; width: 36%; height: 24%; }
+  .hit-3 { left: 69%; bottom: 12px; width: 29%; height: 26%; }
+  .hit-4 { left: 4%; bottom: 10px; width: 64%; height: 19%; z-index: 2; }
+  .xau-frame-hit {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 3;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 2px dashed transparent;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .xau-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 8px;
+    background: transparent;
+    border: 2px dashed transparent;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .xau-k-g { color: #ff2a2a; font-weight: 600; }
+  .xau-k-w { color: #00c4ee; font-weight: 600; }
+  .xau-k-d { color: #d8ce00; font-weight: 600; }
+  .xau-k-s { color: #9aa3b0; }
+  .flaw-list {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+    padding: 0;
+    list-style: none;
+  }
+  .flaw-item {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  /* Section 3: Grader and overlay */
+  textarea.code-in {
+    width: 100%;
+    min-height: 190px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    background: var(--nen);
+    color: var(--chu);
+    font: 400 13px/1.5 var(--mono);
+    resize: vertical;
+  }
+  .grade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+  .crit-list {
+    display: grid;
+    gap: var(--s2);
+    margin: var(--s3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .crit {
+    padding: var(--s3);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+  }
+  .crit.fail { background: var(--canh-nen); }
+  .crit strong { display: block; margin-bottom: 2px; }
+  .hidden-frame {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    width: 960px;
+    height: 640px;
+    border: 0;
+  }
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 630px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+  @media (max-width: 680px) {
+    .overlay-wrap { height: 420px; }
+  }
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  #ov-user {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    font-size: var(--c1);
+    margin-top: var(--s2);
+  }
+  .links-row a { color: var(--nhan); }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-7-3-trong-luc-gio">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>7.3 — Gravity and wind</span>
+    <span data-vi>7.3 — Trọng lực và gió</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the physics sliders, spot seven flaws in the broken version, then paste your HTML file to measure every step inside a sandboxed frame.</span>
+    <span data-vi>Kéo các thông số vật lý, tìm bảy lỗi trong phiên bản xấu, rồi dán tệp HTML của bạn để đo từng bước trong khung cách ly an toàn.</span>
+  </p>
+
+  <!-- Section 1: Kéo thử -->
+  <section class="san" aria-labelledby="h-sim">
+    <h2 id="h-sim">
+      <span data-en>1. Drag the forces</span>
+      <span data-vi>1. Kéo thử các lực</span>
+    </h2>
+    <div class="lab-grid">
+      <div>
+        <div class="canvas-box">
+          <canvas id="sim-canvas" width="900" height="460"></canvas>
+        </div>
+        <div class="sim-bar">
+          <button id="sim-play" class="chinh" type="button">
+            <span data-en>Play</span>
+            <span data-vi>Chạy</span>
+          </button>
+          <button id="sim-replay" type="button">
+            <span data-en>Replay</span>
+            <span data-vi>Chạy lại</span>
+          </button>
+          <button id="sim-arrows" type="button" aria-pressed="true">
+            <span data-en>Force arrows</span>
+            <span data-vi>Mũi tên lực</span>
+          </button>
+          <button id="sim-reset" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+        </div>
+        <p id="sim-perf" class="sim-note"></p>
+        <div id="diff-row" class="diff-list" aria-live="polite"></div>
+      </div>
+
+      <div>
+        <div class="sliders">
+          <label class="sl-row">
+            <span class="sl-head">
+              <span><span data-en>Gravity (GRAVITY)</span><span data-vi>Trọng lực (GRAVITY)</span></span>
+              <span class="so" id="val-g">240</span>
+            </span>
+            <input id="sl-g" type="range" min="60" max="480" step="10" value="240">
+            <span class="sl-diff ok" id="dif-g"></span>
+          </label>
+
+          <label class="sl-row">
+            <span class="sl-head">
+              <span><span data-en>Wind easing (WIND_EASE)</span><span data-vi>Độ êm của gió (WIND_EASE)</span></span>
+              <span class="so" id="val-we">2,4</span>
+            </span>
+            <input id="sl-we" type="range" min="0.2" max="8.0" step="0.2" value="2.4">
+            <span class="sl-diff ok" id="dif-we"></span>
+          </label>
+
+          <label class="sl-row">
+            <span class="sl-head">
+              <span><span data-en>Air drag (DRAG)</span><span data-vi>Lực cản (DRAG)</span></span>
+              <span class="so" id="val-d">1,5</span>
+            </span>
+            <input id="sl-d" type="range" min="0" max="3.5" step="0.1" value="1.5">
+            <span class="sl-diff ok" id="dif-d"></span>
+          </label>
+
+          <label class="sl-row">
+            <span class="sl-head">
+              <span><span data-en>Arrow scale (FORCE_SCALE)</span><span data-vi>Tỉ lệ mũi tên (FORCE_SCALE)</span></span>
+              <span class="so" id="val-fs">0,42</span>
+            </span>
+            <input id="sl-fs" type="range" min="0.10" max="0.90" step="0.02" value="0.42">
+            <span class="sl-diff ok" id="dif-fs"></span>
+          </label>
+
+          <label class="sl-row">
+            <span class="sl-head">
+              <span><span data-en>Snapshot frame (HERO_FRAMES)</span><span data-vi>Khung dừng mẫu (HERO_FRAMES)</span></span>
+              <span class="so" id="val-fr">96</span>
+            </span>
+            <input id="sl-fr" type="range" min="1" max="150" step="1" value="96">
+            <span class="sl-diff ok" id="dif-fr"></span>
+          </label>
+        </div>
+
+        <div class="code-head">
+          <strong>
+            <span data-en>Live constants</span>
+            <span data-vi>Các hằng số đang đổi</span>
+          </strong>
+          <button id="btn-copy" type="button">
+            <span data-en>Copy code</span>
+            <span data-vi>Chép mã</span>
+          </button>
+        </div>
+        <pre class="code-out"><code id="live-code"></code></pre>
+      </div>
+    </div>
+    <div class="links-row">
+      <a href="ttg-7-3-trong-luc-gio/mau.html" target="_blank" rel="noopener">
+        <span data-en>Open model page</span><span data-vi>Mở trang mẫu</span>
+      </a>
+      <a href="ttg-7-3-trong-luc-gio/bat-dau.html" target="_blank" rel="noopener">
+        <span data-en>Open starter file</span><span data-vi>Mở tệp bắt đầu</span>
+      </a>
+      <a href="ttg-7-3-trong-luc-gio/loi-giai.html" target="_blank" rel="noopener">
+        <span data-en>Open solution</span><span data-vi>Mở lời giải</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 2: Tìm lỗi -->
+  <section class="san" aria-labelledby="h-xau">
+    <h2 id="h-xau">
+      <span data-en>2. Spot seven flaws in the broken version</span>
+      <span data-vi>2. Tìm bảy lỗi trong phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click any area below that looks physically or visually broken. You can also use Tab and Enter.</span>
+      <span data-vi>Bấm vào từng vùng bên dưới mà bạn thấy sai về vật lý hoặc giao diện. Bạn cũng có thể dùng phím Tab và Enter.</span>
+    </p>
+    <div class="xau-tools">
+      <strong id="xau-count" class="so">0 / 7</strong>
+      <div class="bar">
+        <button id="btn-hint" type="button">
+          <span data-en>Hint</span>
+          <span data-vi>Gợi ý</span>
+        </button>
+        <button id="btn-xau-reset" type="button">
+          <span data-en>Reset</span>
+          <span data-vi>Tìm lại</span>
+        </button>
+        <a href="ttg-7-3-trong-luc-gio/xau.html" target="_blank" rel="noopener" style="align-self:center;margin-left:8px;color:var(--nhan);font-size:14px;">
+          <span data-en>Open full ugly page</span>
+          <span data-vi>Mở trọn trang xấu</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="xau-stage" data-xau>
+      <div class="xau-head">
+        <div>
+          <p class="xau-title">Buồng gió chiều</p>
+          <p class="xau-sub">Hạt giấy và sỏi nhỏ rơi qua một khoảng sân có gió.</p>
+        </div>
+        <button type="button" class="xau-btn-group" data-loi="5" aria-label="Vùng 5">
+          <span class="xau-fake-btn">Chạy</span>
+          <span class="xau-fake-btn">Chạy lại</span>
+          <span class="xau-fake-btn">Mũi tên lực</span>
+        </button>
+      </div>
+      <div class="xau-card">
+        <canvas id="xau-canvas" width="300" height="150" aria-label="Khung vẽ phiên bản xấu để tìm lỗi"></canvas>
+        <button type="button" class="xau-hit hit-1" data-loi="1" aria-label="Vùng 1"></button>
+        <button type="button" class="xau-hit hit-2" data-loi="2" aria-label="Vùng 2"></button>
+        <button type="button" class="xau-hit hit-3" data-loi="3" aria-label="Vùng 3"></button>
+        <button type="button" class="xau-hit hit-4" data-loi="4" aria-label="Vùng 4"></button>
+        <button type="button" class="xau-frame-hit" data-loi="6" aria-label="Vùng 6">
+          <span data-en>Card edge</span><span data-vi>Mép khung</span>
+        </button>
+      </div>
+      <button type="button" class="xau-meta" data-loi="7" aria-label="Vùng 7">
+        <span>
+          <span class="xau-k-g">Trọng lực</span> ·
+          <span class="xau-k-w">Gió</span> ·
+          <span class="xau-k-d">Lực cản</span>
+        </span>
+        <span class="xau-k-s">Đang chạy tự do</span>
+      </button>
+    </div>
+
+    <ul id="flaw-list" class="flaw-list" aria-live="polite"></ul>
+  </section>
+
+  <!-- Section 3: Tự chấm -->
+  <section class="san" aria-labelledby="h-grade">
+    <h2 id="h-grade">
+      <span data-en>3. Check your own code and overlay</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. Your code runs inside an isolated iframe (sandbox="allow-scripts" without same-origin) with a time limit so an infinite loop cannot freeze this page.</span>
+      <span data-vi>Dán trọn tệp HTML của bạn vào ô dưới. Mã chạy trong khung cách ly (sandbox="allow-scripts", không kèm allow-same-origin) có giới hạn thời gian để vòng lặp treo không làm đơ trang.</span>
+    </p>
+    <label for="code-input" class="phu" style="display:block;font-size:14px;margin-bottom:6px;">
+      <span data-en>Your HTML + CSS + JS file</span>
+      <span data-vi>Tệp HTML + CSS + JS của bạn</span>
+    </label>
+    <textarea id="code-input" class="code-in" spellcheck="false"></textarea>
+    <div class="grade-actions">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-load-sol" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-load-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+    <div id="grade-summary" class="ket" style="display:none" aria-live="polite"></div>
+    <ul id="grade-list" class="crit-list"></ul>
+    <iframe id="grade-frame" class="hidden-frame" sandbox="allow-scripts" title="Khung đo mã cách ly"></iframe>
+
+    <h3>
+      <span data-en>Overlay on top of the model</span>
+      <span data-vi>Chồng hình lên mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="flex:1;max-width:340px;">
+        <span>
+          <span data-en>Your page opacity</span>
+          <span data-vi>Độ trong suốt bản của bạn</span>:
+          <span id="ov-val" class="so">50%</span>
+        </span>
+        <input id="sl-ov" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="overlay-wrap">
+      <iframe id="ov-model" src="ttg-7-3-trong-luc-gio/mau.html" title="Bản mẫu để đối chiếu"></iframe>
+      <iframe id="ov-user" sandbox="allow-scripts" title="Bản của bạn chồng lên mẫu"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+const MODEL = { g: 240, we: 2.4, d: 1.5, fs: 0.42, fr: 96 };
+const W = 900;
+const H = 460;
+const GROUND_Y = 416;
+const FIXED_DT = 1 / 60;
+const SEED = 7302;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const fmtNum = (n, dec = 0) => {
+  const s = n.toFixed(dec);
+  return UX.lang === 'vi' ? s.replace('.', ',') : s;
+};
+const fmtSigned = (n, dec = 0) => (n > 0 ? '+' : '') + fmtNum(n, dec);
+
+function makeRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- Section 1: Interactive simulation ---------- */
+const simCanvas = UX.$('#sim-canvas');
+const simCtx = simCanvas.getContext('2d');
+const slG = UX.$('#sl-g');
+const slWe = UX.$('#sl-we');
+const slD = UX.$('#sl-d');
+const slFs = UX.$('#sl-fs');
+const slFr = UX.$('#sl-fr');
+const btnPlay = UX.$('#sim-play');
+const btnReplay = UX.$('#sim-replay');
+const btnArrows = UX.$('#sim-arrows');
+const btnReset = UX.$('#sim-reset');
+const btnCopy = UX.$('#btn-copy');
+
+let simShowArrows = true;
+let simRunning = false;
+let simRaf = 0;
+let simLastTs = 0;
+let simParticles = [];
+let simTime = 0;
+let simWind = 0;
+let simWindTarget = 180;
+
+function readSimParams() {
+  return {
+    g: Number(slG.value),
+    we: Number(slWe.value),
+    d: Number(slD.value),
+    fs: Number(slFs.value),
+    fr: Number(slFr.value)
+  };
+}
+
+function simColors() {
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return dark
+    ? { bg: '#141a1d', ink: '#edf1ef', muted: '#9ea8a3', line: '#2a3338', grid: 'rgba(237,241,239,0.07)', g: '#f08a66', w: '#5cd6c8', d: '#eab340', seeds: ['#adb8b3', '#7d8984', '#989386'] }
+    : { bg: '#faf8f2', ink: '#1b2220', muted: '#58625e', line: '#dedbd0', grid: 'rgba(27,34,32,0.07)', g: '#b84a27', w: '#0f766e', d: '#9a6700', seeds: ['#47524e', '#747d78', '#969285'] };
+}
+
+function setupSimCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  simCanvas.width = Math.round(W * dpr);
+  simCanvas.height = Math.round(H * dpr);
+  simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function simLabelFontSize(basePx) {
+  const cssW = simCanvas.getBoundingClientRect().width || W;
+  const scale = Math.min(1, cssW / W);
+  return Math.round(Math.min(34, basePx / Math.max(scale, 0.32)));
+}
+
+function resetSimParticles() {
+  const c = simColors();
+  const rand = makeRng(SEED);
+  simTime = 0;
+  simWind = 0;
+  simWindTarget = 180;
+  simParticles = [{ x: 300, y: 72, vx: 60, vy: 0, r: 6.5, tone: c.ink, tracked: true, rest: 0, trail: [[300, 72]] }];
+  for (let i = 1; i < 24; i++) {
+    const x = 110 + rand() * 640;
+    const y = 34 + rand() * 88;
+    simParticles.push({
+      x, y,
+      vx: 24 + rand() * 64,
+      vy: -10 + rand() * 26,
+      r: 3.2 + rand() * 2.8,
+      tone: c.seeds[i % c.seeds.length],
+      tracked: false,
+      rest: 0,
+      trail: [[x, y]]
+    });
+  }
+}
+
+function stepSim(dt, p) {
+  simTime += dt;
+  simWindTarget = Math.floor(simTime / 1.0) % 2 === 0 ? 180 : -150;
+  simWind += (simWindTarget - simWind) * p.we * dt;
+  for (const pt of simParticles) {
+    pt.vy += p.g * dt;
+    pt.vx += simWind * dt;
+    pt.vx -= pt.vx * p.d * dt;
+    pt.vy -= pt.vy * p.d * dt;
+    pt.x += pt.vx * dt;
+    pt.y += pt.vy * dt;
+    if (pt.y > GROUND_Y - pt.r) {
+      pt.y = GROUND_Y - pt.r;
+      pt.vy = 0;
+      pt.vx *= 0.86;
+      pt.rest += dt;
+      if (pt.rest > 0.85 && simRunning) {
+        pt.x = 120 + ((pt.x * 1.37) % 640);
+        pt.y = 32;
+        pt.vx = 48;
+        pt.vy = 0;
+        pt.rest = 0;
+        pt.trail = [[pt.x, pt.y]];
+      }
+    }
+    if (pt.x < 14) pt.x = W - 14;
+    if (pt.x > W - 14) pt.x = 14;
+    pt.trail.push([pt.x, pt.y]);
+    if (pt.trail.length > 72) pt.trail.shift();
+  }
+}
+
+function drawSimArrow(x, y, fx, fy, color, label, scale) {
+  const dx = fx * scale;
+  const dy = fy * scale;
+  if (Math.hypot(dx, dy) < 4) return;
+  const tx = x + dx;
+  const ty = y + dy;
+  const ang = Math.atan2(dy, dx);
+  simCtx.save();
+  simCtx.strokeStyle = color;
+  simCtx.fillStyle = color;
+  simCtx.lineWidth = 2.2;
+  simCtx.lineCap = 'round';
+  simCtx.beginPath();
+  simCtx.moveTo(x, y);
+  simCtx.lineTo(tx, ty);
+  simCtx.moveTo(tx, ty);
+  simCtx.lineTo(tx - 9 * Math.cos(ang - 0.45), ty - 9 * Math.sin(ang - 0.45));
+  simCtx.moveTo(tx, ty);
+  simCtx.lineTo(tx - 9 * Math.cos(ang + 0.45), ty - 9 * Math.sin(ang + 0.45));
+  simCtx.stroke();
+  simCtx.font = `600 ${simLabelFontSize(12)}px ui-sans-serif, system-ui, sans-serif`;
+  simCtx.textBaseline = 'middle';
+  simCtx.textAlign = dx < -8 ? 'right' : 'left';
+  simCtx.fillText(label, tx + (dx < -8 ? -8 : 8), ty + (dy > 20 ? 4 : dy < -20 ? -4 : 0));
+  simCtx.restore();
+}
+
+function drawSim() {
+  const c = simColors();
+  const p = readSimParams();
+  simCtx.fillStyle = c.bg;
+  simCtx.fillRect(0, 0, W, H);
+
+  simCtx.strokeStyle = c.grid;
+  simCtx.lineWidth = 1;
+  for (const y of [100, 200, 300]) {
+    simCtx.beginPath();
+    simCtx.moveTo(28, y + 0.5);
+    simCtx.lineTo(W - 28, y + 0.5);
+    simCtx.stroke();
+  }
+  simCtx.strokeStyle = c.line;
+  simCtx.beginPath();
+  simCtx.moveTo(28, GROUND_Y + 0.5);
+  simCtx.lineTo(W - 28, GROUND_Y + 0.5);
+  for (let x = 60; x <= W - 60; x += 60) {
+    simCtx.moveTo(x + 0.5, GROUND_Y);
+    simCtx.lineTo(x + 0.5, GROUND_Y + 7);
+  }
+  simCtx.stroke();
+
+  const windFont = simLabelFontSize(11);
+  const cx = W - Math.max(96, Math.round(windFont * 3.6));
+  const cy = 34;
+  simCtx.strokeStyle = c.line;
+  simCtx.lineWidth = 2;
+  simCtx.beginPath();
+  simCtx.moveTo(cx - 56, cy);
+  simCtx.lineTo(cx + 56, cy);
+  simCtx.moveTo(cx, cy - 6);
+  simCtx.lineTo(cx, cy + 6);
+  simCtx.stroke();
+  const bar = Math.max(-54, Math.min(54, simWind * 0.3));
+  if (Math.abs(bar) > 1) {
+    simCtx.strokeStyle = c.w;
+    simCtx.lineWidth = 4;
+    simCtx.lineCap = 'round';
+    simCtx.beginPath();
+    simCtx.moveTo(cx, cy);
+    simCtx.lineTo(cx + bar, cy);
+    simCtx.stroke();
+  }
+  simCtx.fillStyle = c.muted;
+  simCtx.font = `500 ${windFont}px ui-sans-serif, system-ui, sans-serif`;
+  simCtx.textAlign = 'center';
+  simCtx.fillText(UX.t('Current wind', 'Gió hiện tại'), cx, cy + 9 + windFont);
+
+  for (const pt of simParticles) {
+    if (pt.trail.length > 1) {
+      simCtx.save();
+      simCtx.strokeStyle = pt.tone;
+      simCtx.globalAlpha = pt.tracked ? 0.42 : 0.18;
+      simCtx.lineWidth = pt.tracked ? 2 : 1.3;
+      simCtx.lineCap = 'round';
+      simCtx.beginPath();
+      simCtx.moveTo(pt.trail[0][0], pt.trail[0][1]);
+      for (let i = 1; i < pt.trail.length; i++) {
+        if (Math.abs(pt.trail[i][0] - pt.trail[i - 1][0]) > 120) simCtx.moveTo(pt.trail[i][0], pt.trail[i][1]);
+        else simCtx.lineTo(pt.trail[i][0], pt.trail[i][1]);
+      }
+      simCtx.stroke();
+      simCtx.restore();
+    }
+    simCtx.save();
+    simCtx.fillStyle = pt.tone;
+    simCtx.globalAlpha = pt.tracked ? 1 : 0.78;
+    simCtx.beginPath();
+    simCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+    simCtx.fill();
+    if (pt.tracked) {
+      simCtx.strokeStyle = c.ink;
+      simCtx.lineWidth = 1.5;
+      simCtx.setLineDash([3, 3]);
+      simCtx.beginPath();
+      simCtx.arc(pt.x, pt.y, pt.r + 5.5, 0, Math.PI * 2);
+      simCtx.stroke();
+    }
+    simCtx.restore();
+  }
+
+  if (simShowArrows && simParticles[0]) {
+    const pt = simParticles[0];
+    drawSimArrow(pt.x, pt.y, 0, p.g, c.g, UX.t('Gravity', 'Trọng lực'), p.fs);
+    drawSimArrow(pt.x, pt.y, simWind, 0, c.w, UX.t('Wind', 'Gió'), p.fs);
+    drawSimArrow(pt.x, pt.y, -pt.vx * p.d, -pt.vy * p.d, c.d, UX.t('Drag', 'Lực cản'), p.fs);
+  }
+}
+
+function updateSimReadouts(ms) {
+  const p = readSimParams();
+  UX.$('#val-g').textContent = fmtNum(p.g, 0);
+  UX.$('#val-we').textContent = fmtNum(p.we, 1);
+  UX.$('#val-d').textContent = fmtNum(p.d, 1);
+  UX.$('#val-fs').textContent = fmtNum(p.fs, 2);
+  UX.$('#val-fr').textContent = fmtNum(p.fr, 0);
+
+  const items = [
+    ['g', 'GRAVITY', p.g, MODEL.g, 0],
+    ['we', 'WIND_EASE', p.we, MODEL.we, 1],
+    ['d', 'DRAG', p.d, MODEL.d, 1],
+    ['fs', 'FORCE_SCALE', p.fs, MODEL.fs, 2],
+    ['fr', 'HERO_FRAMES', p.fr, MODEL.fr, 0]
+  ];
+  const diffs = [];
+  for (const [id, name, v, m, dec] of items) {
+    const el = UX.$('#dif-' + id);
+    const delta = Number((v - m).toFixed(dec));
+    if (delta === 0) {
+      el.className = 'sl-diff ok';
+      el.textContent = UX.t('Matches model', 'Khớp mẫu');
+    } else {
+      el.className = 'sl-diff';
+      el.textContent = UX.t(`Diff from model: ${fmtSigned(delta, dec)}`, `Lệch mẫu: ${fmtSigned(delta, dec)}`);
+      diffs.push(`${name}: ${fmtSigned(delta, dec)}`);
+    }
+  }
+  const diffRow = UX.$('#diff-row');
+  if (!diffs.length) {
+    diffRow.innerHTML = `<span class="diff-pill clean">${UX.t('All five parameters match the model.', 'Cả năm thông số đang khớp đúng mẫu.')}</span>`;
+  } else {
+    diffRow.innerHTML = diffs.map((x) => `<span class="diff-pill">${x}</span>`).join('');
+  }
+
+  UX.$('#live-code').textContent = [
+    `const GRAVITY = ${p.g};`,
+    `const WIND_EASE = ${p.we.toFixed(1)};`,
+    `const DRAG = ${p.d.toFixed(1)};`,
+    `const FORCE_SCALE = ${p.fs.toFixed(2)};`,
+    `const HERO_FRAMES = ${p.fr};`
+  ].join('\n');
+
+  const probe = simParticles[0];
+  const vTerm = p.d > 0
+    ? `${fmtNum(Math.max(0, (p.g / p.d) * (1 - p.d * FIXED_DT)), 0)} px/s (${UX.t('continuous', 'liên tục')} ${fmtNum(p.g / p.d, 0)})`
+    : UX.t('unbounded', 'không giới hạn');
+  UX.$('#sim-perf').textContent = UX.t(
+    `Probe vy: ${fmtNum(probe.vy, 1)} px/s · Terminal vy (60 Hz): ${vTerm} · Computed ${p.fr} frames in ${fmtNum(ms, 2)} ms (depends on your device).`,
+    `Hạt mẫu vy: ${fmtNum(probe.vy, 1)} px/s · Vận tốc trần (60 khung): ${vTerm} · Tính ${p.fr} khung mất ${fmtNum(ms, 2)} ms (phụ thuộc máy của bạn).`
+  );
+}
+
+function stopSimLoop() {
+  simRunning = false;
+  if (simRaf) {
+    cancelAnimationFrame(simRaf);
+    simRaf = 0;
+  }
+  btnPlay.innerHTML = '<span data-en>Play</span><span data-vi>Chạy</span>';
+}
+
+function renderSnapshot() {
+  stopSimLoop();
+  const p = readSimParams();
+  const t0 = performance.now();
+  resetSimParticles();
+  for (let i = 0; i < p.fr; i++) stepSim(FIXED_DT, p);
+  const ms = performance.now() - t0;
+  drawSim();
+  updateSimReadouts(ms);
+}
+
+function simLoop(ts) {
+  if (!simRunning) return;
+  const raw = simLastTs ? (ts - simLastTs) / 1000 : FIXED_DT;
+  simLastTs = ts;
+  const dt = Math.min(raw, 0.05);
+  const t0 = performance.now();
+  stepSim(dt, readSimParams());
+  const ms = performance.now() - t0;
+  drawSim();
+  const p = readSimParams();
+  const probe = simParticles[0];
+  const vTerm = p.d > 0
+    ? `${fmtNum(Math.max(0, (p.g / p.d) * (1 - p.d * FIXED_DT)), 0)} px/s (${UX.t('continuous', 'liên tục')} ${fmtNum(p.g / p.d, 0)})`
+    : UX.t('unbounded', 'không giới hạn');
+  UX.$('#sim-perf').textContent = UX.t(
+    `Running · Probe vy: ${fmtNum(probe.vy, 1)} px/s · Terminal vy (60 Hz): ${vTerm} · 1 frame step: ${fmtNum(ms, 2)} ms (depends on device).`,
+    `Đang chạy · Hạt mẫu vy: ${fmtNum(probe.vy, 1)} px/s · Vận tốc trần (60 khung): ${vTerm} · 1 khung: ${fmtNum(ms, 2)} ms (phụ thuộc máy).`
+  );
+  simRaf = requestAnimationFrame(simLoop);
+}
+
+function startSimLoop() {
+  if (reducedMotion.matches) {
+    stepSim(FIXED_DT * 6, readSimParams());
+    drawSim();
+    return;
+  }
+  if (simRunning) return;
+  simRunning = true;
+  simLastTs = 0;
+  btnPlay.innerHTML = '<span data-en>Pause</span><span data-vi>Tạm dừng</span>';
+  simRaf = requestAnimationFrame(simLoop);
+}
+
+for (const sl of [slG, slWe, slD, slFs, slFr]) {
+  sl.addEventListener('input', renderSnapshot);
+}
+btnPlay.addEventListener('click', () => (simRunning ? stopSimLoop() : startSimLoop()));
+btnReplay.addEventListener('click', () => {
+  stopSimLoop();
+  resetSimParticles();
+  drawSim();
+  if (reducedMotion.matches) renderSnapshot();
+  else startSimLoop();
+});
+btnArrows.addEventListener('click', () => {
+  simShowArrows = !simShowArrows;
+  btnArrows.setAttribute('aria-pressed', String(simShowArrows));
+  drawSim();
+});
+btnReset.addEventListener('click', () => {
+  slG.value = MODEL.g;
+  slWe.value = MODEL.we;
+  slD.value = MODEL.d;
+  slFs.value = MODEL.fs;
+  slFr.value = MODEL.fr;
+  simShowArrows = true;
+  btnArrows.setAttribute('aria-pressed', 'true');
+  renderSnapshot();
+});
+btnCopy.addEventListener('click', async () => {
+  const txt = UX.$('#live-code').textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    btnCopy.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { btnCopy.innerHTML = '<span data-en>Copy code</span><span data-vi>Chép mã</span>'; }, 1200);
+  } catch {}
+});
+
+document.addEventListener('visibilitychange', () => { if (document.hidden && simRunning) stopSimLoop(); });
+window.addEventListener('pagehide', stopSimLoop);
+
+/* ---------- Section 2: Broken version canvas & 7-flaw finder ---------- */
+const FLAWS = {
+  1: {
+    en: ['Blurry stretched canvas', 'The backing buffer stays at 300x150 while CSS stretches it across the card, turning circles into fuzzy ovals.', 'Match canvas.width and canvas.height to logical size times devicePixelRatio and keep aspect-ratio: 900 / 460.'],
+    vi: ['Canvas mờ và méo bầu dục', 'Bộ đệm vẽ chỉ là 300x150 nhưng CSS kéo giãn ra cả khung, làm hạt tròn bị mờ và méo.', 'Đặt canvas.width và height theo kích thước thật nhân devicePixelRatio, kèm aspect-ratio: 900 / 460.']
+  },
+  2: {
+    en: ['Wind snaps instead of easing', 'Wind jumps straight from +180 to -180 in a single frame, slamming the top-right wind bar all the way to the edge instead of turning smoothly.', 'Ease wind toward windTarget each frame with wind += (windTarget - wind) * WIND_EASE * dt.'] ,
+    vi: ['Gió giật cục thay vì đổi dần', 'Gió nhảy thẳng từ +180 sang -180 trong một khung, làm thanh gió góc trên phải bật giật kịch mép thay vì đổi êm.', 'Cho gió tiến dần về windTarget mỗi khung bằng wind += (windTarget - wind) * WIND_EASE * dt.']
+  },
+  3: {
+    en: ['Missing air drag', 'Without drag opposing velocity, particles accelerate unchecked and slam straight onto the floor.', 'Subtract velocity-proportional drag on both axes: p.vx -= p.vx * DRAG * dt and p.vy -= p.vy * DRAG * dt.'] ,
+    vi: ['Thiếu lực cản không khí', 'Không có lực cản ghìm lại nên hạt tăng tốc mãi và lao dồn xuống đáy khung.', 'Trừ bớt một phần tỉ lệ với vận tốc ở cả hai trục: p.vx -= p.vx * DRAG * dt và p.vy -= p.vy * DRAG * dt.']
+  },
+  4: {
+    en: ['Unscaled headless force sticks', 'Raw acceleration values are drawn 1:1 with no arrowheads and no drag vector, poking right off the canvas.', 'Multiply force components by FORCE_SCALE (0.42), draw arrowheads using Math.atan2, and include drag.'] ,
+    vi: ['Mũi tên lực tràn khung và mất đầu mũi tên', 'Vẽ nguyên độ lớn gia tốc không chia tỉ lệ, thiếu đầu mũi tên và thiếu mũi tên lực cản.', 'Nhân lực với FORCE_SCALE (0,42), vẽ đầu mũi tên bằng Math.atan2 và vẽ đủ cả lực cản.']
+  },
+  5: {
+    en: ['Cramped 26px buttons with no states', 'Tiny buttons under 44px packed 3px apart have no active state and strip focus outlines.', 'Give every button at least 44px height, 8px gap, an aria-pressed active style, and a clear :focus-visible ring.'] ,
+    vi: ['Nút bấm nhỏ dưới 44px và thiếu trạng thái', 'Nút cao 26px dính sát nhau 3px, không có trạng thái đang bật và xoá mất vòng tiêu điểm.', 'Giữ nút cao tối thiểu 44px, cách nhau 8px, có kiểu cho aria-pressed và vòng :focus-visible rõ ràng.']
+  },
+  6: {
+    en: ['Heavy muddy shadow and equal nested radii', 'A thick 34px drop shadow adds visual noise, and identical 18px outer and inner corners bulge at the diagonal.', 'Replace the heavy shadow with a 1px hairline border and set inner radius = outer radius minus padding (14 - 6 = 8px).'] ,
+    vi: ['Bóng đổ dày và bo góc trong ngoài bằng nhau', 'Bóng đậm làm khung nặng nề, còn góc trong và ngoài cùng 18px khiến khe ở bốn góc bị phình ra.', 'Thay bóng dày bằng viền mảnh 1px và đặt góc trong bằng góc ngoài trừ phần đệm (14 trừ 6 còn 8px).']
+  },
+  7: {
+    en: ['Clashing low-contrast legend and no motion guard', 'Neon cyan and yellow labels fail AA contrast on a pale background and sit flush with the frame, with no reduced-motion guard.', 'Use readable AA palette tokens, add 12px top spacing, and respect prefers-reduced-motion and visibilitychange.'] ,
+    vi: ['Chú giải màu chọi, sát mép và không dừng chuyển động', 'Chữ vàng và xanh chói mất tương phản trên nền sáng, dán sát mép khung và không tôn trọng prefers-reduced-motion.', 'Dùng bảng màu đạt tương phản AA, chừa khoảng cách 12px và dừng hoạt hình khi bật giảm chuyển động hoặc ẩn tab.']
+  }
+};
+
+function drawUglyCanvas() {
+  const cv = UX.$('#xau-canvas');
+  const c = cv.getContext('2d');
+  const rand = makeRng(SEED);
+  const w = 300, h = 150, gy = 140;
+  const pts = [{ x: 110, y: 22, vx: 24, vy: 0, r: 3.5, tracked: true, trail: [[110, 22]] }];
+  for (let i = 1; i < 24; i++) {
+    const x = 35 + rand() * 220;
+    const y = 10 + rand() * 34;
+    pts.push({ x, y, vx: 10 + rand() * 24, vy: -4 + rand() * 10, r: 2 + rand() * 1.6, tracked: false, trail: [[x, y]] });
+  }
+  let t = 0, wv = 0;
+  for (let f = 0; f < 96; f++) {
+    t += FIXED_DT;
+    wv = Math.floor(t / 0.85) % 2 === 0 ? 180 : -180;
+    for (const p of pts) {
+      p.vy += 240 * 0.36 * FIXED_DT;
+      p.vx += wv * 0.36 * FIXED_DT;
+      p.x += p.vx * FIXED_DT;
+      p.y += p.vy * FIXED_DT;
+      if (p.y > gy - p.r) { p.y = gy - p.r; p.vy = 0; }
+      if (p.x < 4) p.x = w - 4;
+      if (p.x > w - 4) p.x = 4;
+      p.trail.push([p.x, p.y]);
+      if (p.trail.length > 72) p.trail.shift();
+    }
+  }
+  c.fillStyle = '#f8fafc';
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#cbd5e1';
+  c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke();
+  /* Mistake 2 visual: top-right wind bar slammed all the way to the edge */
+  const wcx = 236, wcy = 16;
+  c.strokeStyle = '#cbd5e1';
+  c.lineWidth = 2;
+  c.beginPath();
+  c.moveTo(wcx - 42, wcy); c.lineTo(wcx + 42, wcy);
+  c.moveTo(wcx, wcy - 4); c.lineTo(wcx, wcy + 4);
+  c.stroke();
+  c.strokeStyle = '#00d4ff';
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(wcx, wcy); c.lineTo(wcx + (wv >= 0 ? 42 : -42), wcy);
+  c.stroke();
+  c.fillStyle = '#9aa3b0';
+  c.font = '500 8px ui-sans-serif, system-ui, sans-serif';
+  c.textAlign = 'center';
+  c.fillText('Gió hiện tại', wcx, wcy + 12);
+  for (const p of pts) {
+    c.strokeStyle = p.tracked ? 'rgba(30,41,59,0.55)' : 'rgba(100,116,139,0.35)';
+    c.lineWidth = p.tracked ? 1.5 : 1;
+    c.beginPath();
+    c.moveTo(p.trail[0][0], p.trail[0][1]);
+    for (let i = 1; i < p.trail.length; i++) {
+      if (Math.abs(p.trail[i][0] - p.trail[i - 1][0]) > 80) c.moveTo(p.trail[i][0], p.trail[i][1]);
+      else c.lineTo(p.trail[i][0], p.trail[i][1]);
+    }
+    c.stroke();
+    c.fillStyle = p.tracked ? '#0f172a' : '#64748b';
+    c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+  }
+  const p0 = pts[0];
+  c.lineWidth = 2;
+  c.strokeStyle = '#ff2a2a';
+  c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p0.x, p0.y + 240); c.stroke();
+  c.strokeStyle = '#00d4ff';
+  c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p0.x + wv, p0.y); c.stroke();
+}
+
+const foundFlaws = new Set();
+function updateXauAriaLabels() {
+  const cv = UX.$('#xau-canvas');
+  if (cv) cv.setAttribute('aria-label', UX.t('Broken version canvas to inspect', 'Khung vẽ phiên bản xấu để tìm lỗi'));
+  for (const el of UX.$$('[data-xau] [data-loi]')) {
+    const id = el.dataset.loi;
+    el.setAttribute('aria-label', UX.t(`Area ${id}`, `Vùng ${id}`));
+  }
+}
+function renderFoundFlaws() {
+  UX.$('#xau-count').textContent = `${foundFlaws.size} / 7`;
+  const list = UX.$('#flaw-list');
+  const lang = UX.lang;
+  list.innerHTML = [...foundFlaws].sort((a, b) => a - b).map((id) => {
+    const [name, why, fix] = FLAWS[id][lang];
+    return `<li class="flaw-item"><strong>#${id} · ${name}</strong> ${why} <em>${UX.t('Fix:', 'Cách sửa:')}</em> ${fix}</li>`;
+  }).join('');
+}
+
+for (const el of UX.$$('[data-xau] [data-loi]')) {
+  el.addEventListener('click', () => {
+    const id = Number(el.dataset.loi);
+    foundFlaws.add(id);
+    el.classList.remove('hint');
+    el.classList.add('found');
+    renderFoundFlaws();
+  });
+}
+UX.$('#btn-hint').addEventListener('click', () => {
+  for (const el of UX.$$('[data-xau] [data-loi]')) el.classList.remove('hint');
+  for (let i = 1; i <= 7; i++) {
+    if (!foundFlaws.has(i)) {
+      const target = UX.$(`[data-xau] [data-loi="${i}"]`);
+      if (target) {
+        target.classList.add('hint');
+        target.focus();
+      }
+      break;
+    }
+  }
+});
+UX.$('#btn-xau-reset').addEventListener('click', () => {
+  foundFlaws.clear();
+  for (const el of UX.$$('[data-xau] [data-loi]')) el.classList.remove('found', 'hint');
+  renderFoundFlaws();
+});
+
+/* ---------- Section 3: Sandboxed srcdoc grader + postMessage ---------- */
+const codeInput = UX.$('#code-input');
+const gradeFrame = UX.$('#grade-frame');
+const ovUser = UX.$('#ov-user');
+const slOv = UX.$('#sl-ov');
+const gradeSummary = UX.$('#grade-summary');
+const gradeList = UX.$('#grade-list');
+
+let activeRunId = '';
+let gradeTimer = 0;
+
+function buildProbeScript(runId, rawSource) {
+  const safeSrcMeta = JSON.stringify({
+    hasReduced: /prefers-reduced-motion/.test(rawSource),
+    hasVis: /visibilitychange/.test(rawSource),
+    hasCancel: /cancelAnimationFrame/.test(rawSource)
+  });
+  return `<script>
+(function(){
+  const RUN_ID = ${JSON.stringify(runId)};
+  const SRC = ${safeSrcMeta};
+  function send(payload){ try { window.parent.postMessage(payload, '*'); } catch(e){} }
+  setTimeout(function(){
+    const out = { type: 'ttg73-grade', runId: RUN_ID, checks: [] };
+    try {
+      const cv = document.getElementById('world') || document.querySelector('canvas');
+      const rect = cv ? cv.getBoundingClientRect() : { width: 0, height: 0 };
+      let colored = 0;
+      if (cv && cv.width > 0 && cv.height > 0) {
+        const c = cv.getContext('2d');
+        const data = c.getImageData(0, 0, cv.width, cv.height).data;
+        const r0 = data[0], g0 = data[1], b0 = data[2];
+        for (let i = 0; i < data.length; i += 16) {
+          if (Math.abs(data[i] - r0) + Math.abs(data[i+1] - g0) + Math.abs(data[i+2] - b0) > 18) colored++;
+        }
+      }
+      const ratio = rect.height > 0 ? rect.width / rect.height : 0;
+      const cvPass = Boolean(cv && cv.width >= 600 && ratio >= 1.6 && ratio <= 2.3 && colored > 180);
+      out.checks.push({ id: 'canvas', pass: cvPass, val: cv ? (cv.width + 'x' + cv.height + ', ratio ' + ratio.toFixed(2) + ', px ' + colored) : 'missing' });
+
+      /* Step 1: Gravity and velocity addition (must scale with dt) */
+      let s1Pass = false, s1Val = 'missing applyGravity / moveParticle';
+      if (typeof applyGravity === 'function' && typeof moveParticle === 'function') {
+        const p = { x: 100, y: 100, vx: 60, vy: 0 };
+        const vy = [];
+        for (let i = 0; i < 3; i++) { applyGravity(p, 1/60); moveParticle(p, 1/60); vy.push(p.vy); }
+        const pG60 = { x: 0, y: 0, vx: 0, vy: 0 }; applyGravity(pG60, 1/60);
+        const pG30 = { x: 0, y: 0, vx: 0, vy: 0 }; applyGravity(pG30, 1/30);
+        const gDtRatio = pG60.vy > 0 ? pG30.vy / pG60.vy : 0;
+        const pM60 = { x: 0, y: 0, vx: 60, vy: 120 }; moveParticle(pM60, 1/60);
+        const pM30 = { x: 0, y: 0, vx: 60, vy: 120 }; moveParticle(pM30, 1/30);
+        const mxRatio = pM60.x > 0 ? pM30.x / pM60.x : 0;
+        const myRatio = pM60.y > 0 ? pM30.y / pM60.y : 0;
+        const gEst = vy[0] * 60;
+        const dtOk = gDtRatio >= 1.8 && gDtRatio <= 2.2 && mxRatio >= 1.8 && mxRatio <= 2.2 && myRatio >= 1.8 && myRatio <= 2.2;
+        s1Pass = dtOk && vy[0] > 0 && vy[1] > vy[0] && vy[2] > vy[1] && gEst >= 100 && gEst <= 480 && p.x > 102 && p.y > 100.1;
+        s1Val = 'g=' + gEst.toFixed(0) + ', vy3=' + vy[2].toFixed(1) + ', dt2x=' + gDtRatio.toFixed(2);
+      }
+      out.checks.push({ id: 'gravity', pass: s1Pass, val: s1Val });
+
+      /* Step 2: Smooth wind easing (must scale with dt) */
+      let s2Pass = false, s2Val = 'missing updateWind / applyWind';
+      if (typeof updateWind === 'function' && typeof applyWind === 'function' && typeof wind !== 'undefined' && typeof windTarget !== 'undefined') {
+        const savedW = wind, savedT = windTarget;
+        wind = 0; windTarget = 180;
+        updateWind(1/60); const w1 = wind;
+        updateWind(1/60); const w2 = wind;
+        wind = 0; windTarget = 180;
+        updateWind(1/30); const w30 = wind;
+        const wDtRatio = w1 > 0 ? w30 / w1 : 0;
+        wind = 120;
+        const pW60 = { x: 100, y: 100, vx: 0, vy: 0 }; applyWind(pW60, 1/60);
+        const pW30 = { x: 100, y: 100, vx: 0, vy: 0 }; applyWind(pW30, 1/30);
+        const awDtRatio = pW60.vx > 0 ? pW30.vx / pW60.vx : 0;
+        wind = savedW; windTarget = savedT;
+        const easeEst = (w1 / 180) * 60;
+        const dtOk = wDtRatio >= 1.75 && wDtRatio <= 2.25 && awDtRatio >= 1.8 && awDtRatio <= 2.2;
+        s2Pass = dtOk && w1 > 0.5 && w1 < 45 && w2 > w1 && w2 < 90 && pW60.vx > 0 && easeEst >= 0.5 && easeEst <= 7.5;
+        s2Val = 'w1=' + w1.toFixed(2) + ', ease=' + easeEst.toFixed(1) + ', dt2x=' + wDtRatio.toFixed(2) + '/' + awDtRatio.toFixed(2);
+      }
+      out.checks.push({ id: 'wind', pass: s2Pass, val: s2Val });
+
+      /* Step 3: Air drag (must scale with dt) */
+      let s3Pass = false, s3Val = 'missing applyDrag';
+      if (typeof applyDrag === 'function') {
+        const p = { x: 100, y: 100, vx: 120, vy: 200 };
+        applyDrag(p, 1/60);
+        const p30 = { x: 100, y: 100, vx: 120, vy: 200 };
+        applyDrag(p30, 1/30);
+        const dx1 = 120 - p.vx, dy1 = 200 - p.vy;
+        const dx2 = 120 - p30.vx, dy2 = 200 - p30.vy;
+        const dxRatio = dx1 / 120;
+        const dyRatio = dy1 / 200;
+        const dtx = dx1 > 0 ? dx2 / dx1 : 0;
+        const dty = dy1 > 0 ? dy2 / dy1 : 0;
+        const dragEst = dyRatio * 60;
+        const dtOk = dtx >= 1.75 && dtx <= 2.25 && dty >= 1.75 && dty <= 2.25;
+        s3Pass = dtOk && dxRatio > 0.004 && dxRatio < 0.09 && dyRatio > 0.004 && dyRatio < 0.09 && dragEst >= 0.3 && dragEst <= 4.5;
+        s3Val = 'drag=' + dragEst.toFixed(2) + ', vx=' + p.vx.toFixed(1) + ', vy=' + p.vy.toFixed(1) + ', dt2x=' + dty.toFixed(2);
+      }
+      out.checks.push({ id: 'drag', pass: s3Pass, val: s3Val });
+
+      /* Step 4: Force arrows (vx=0 isolates horizontal wind arrow from drag) */
+      let s4Pass = false, s4Val = 'missing drawForceArrows';
+      if (typeof drawForceArrows === 'function') {
+        const off = document.createElement('canvas');
+        off.width = 360; off.height = 360;
+        const oc = off.getContext('2d');
+        const savedW = typeof wind !== 'undefined' ? wind : 0;
+        if (typeof wind !== 'undefined') wind = -95;
+        drawForceArrows(oc, { x: 180, y: 180, vx: 0, vy: 140 });
+        if (typeof wind !== 'undefined') wind = savedW;
+        const d = oc.getImageData(0, 0, 360, 360).data;
+        let down = 0, left = 0, up = 0, total = 0;
+        for (let y = 0; y < 360; y++) {
+          for (let x = 0; x < 360; x++) {
+            if (d[(y * 360 + x) * 4 + 3] > 20) {
+              total++;
+              if (y > 186) down++;
+              if (x < 170 && Math.abs(y - 180) <= 16) left++;
+              if (y < 174) up++;
+            }
+          }
+        }
+        const scaleVal = typeof FORCE_SCALE === 'number' ? FORCE_SCALE : 0.42;
+        s4Pass = total >= 80 && down >= 15 && left >= 15 && up >= 15 && scaleVal >= 0.15 && scaleVal <= 0.85;
+        s4Val = 'px=' + total + ' (down ' + down + ', wind-left ' + left + ', up ' + up + '), scale=' + scaleVal;
+      }
+      out.checks.push({ id: 'arrows', pass: s4Pass, val: s4Val });
+
+      /* Step 5: Real performance.now() timing */
+      let perfPass = false, perfVal = 'n/a';
+      if (typeof applyGravity === 'function' && typeof moveParticle === 'function') {
+        const t0 = performance.now();
+        for (let k = 0; k < 24; k++) {
+          const p = { x: 200, y: 80, vx: 50, vy: 0 };
+          for (let f = 0; f < 96; f++) {
+            applyGravity(p, 1/60);
+            if (typeof applyWind === 'function') applyWind(p, 1/60);
+            if (typeof applyDrag === 'function') applyDrag(p, 1/60);
+            moveParticle(p, 1/60);
+          }
+        }
+        const ms = performance.now() - t0;
+        perfPass = ms < 40;
+        perfVal = ms.toFixed(2) + ' ms';
+      }
+      out.checks.push({ id: 'perf', pass: perfPass, val: perfVal });
+
+      /* Step 6: Touch targets, overflow, polite loop */
+      const btns = [...document.querySelectorAll('button')];
+      const minH = btns.length ? Math.min(...btns.map((b) => Math.round(b.getBoundingClientRect().height))) : 0;
+      const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+      const a11yPass = minH >= 44 && !overflow && SRC.hasReduced && SRC.hasVis && SRC.hasCancel;
+      out.checks.push({ id: 'a11y', pass: a11yPass, val: 'minBtn=' + minH + 'px, overflow=' + overflow + ', guards=' + [SRC.hasReduced, SRC.hasVis, SRC.hasCancel].filter(Boolean).length + '/3' });
+    } catch (err) {
+      out.error = String(err && err.message || err);
+    }
+    send(out);
+  }, 180);
+})();
+<\/script>`;
+}
+
+const CRIT_LABELS = {
+  canvas: {
+    en: ['Crisp DPR canvas and visible particles', 'Need width >= 600, aspect ratio 1.6 to 2.3, and painted particles.', 'Check setupCanvas() and CSS aspect-ratio: 900 / 460.'],
+    vi: ['Canvas nét theo DPR và có vẽ hạt', 'Cần bộ đệm rộng từ 600px, tỉ lệ 1,6 tới 2,3 và có điểm ảnh hạt.', 'Kiểm tra setupCanvas() và thuộc tính aspect-ratio: 900 / 460.']
+  },
+  gravity: {
+    en: ['Step 1: Gravity and velocity by addition', 'Need applyGravity and moveParticle with GRAVITY between 100 and 480 px/s^2.', 'Add GRAVITY * dt to p.vy, then add vx * dt and vy * dt to position.'],
+    vi: ['Bước 1: Trọng lực và vận tốc bằng phép cộng', 'Cần applyGravity và moveParticle với GRAVITY từ 100 tới 480 px/s².', 'Cộng GRAVITY * dt vào p.vy, rồi cộng vx * dt và vy * dt vào toạ độ.']
+  },
+  wind: {
+    en: ['Step 2: Wind shifts smoothly', 'Need updateWind easing gently (WIND_EASE 0.5 to 7.5) and applyWind changing vx.', 'Use wind += (windTarget - wind) * WIND_EASE * dt instead of snapping.'],
+    vi: ['Bước 2: Gió đổi dần, không giật', 'Cần updateWind tiến dần (WIND_EASE từ 0,5 tới 7,5) và applyWind cộng vào vx.', 'Dùng wind += (windTarget - wind) * WIND_EASE * dt thay vì gán thẳng.']
+  },
+  drag: {
+    en: ['Step 3: Air drag caps speed', 'Need applyDrag reducing both vx and vy (DRAG between 0.3 and 4.5).', 'Subtract p.vx * DRAG * dt and p.vy * DRAG * dt each frame.'],
+    vi: ['Bước 3: Lực cản ghìm vận tốc', 'Cần applyDrag giảm cả vx lẫn vy (DRAG từ 0,3 tới 4,5).', 'Trừ p.vx * DRAG * dt và p.vy * DRAG * dt ở mỗi khung hình.']
+  },
+  arrows: {
+    en: ['Step 4: Scaled force arrows in three directions', 'Need drawForceArrows drawing visible downward, horizontal, and opposing drag vectors (FORCE_SCALE 0.15 to 0.85).', 'Scale forces by FORCE_SCALE, draw arrowheads with Math.atan2, and draw all three forces.'],
+    vi: ['Bước 4: Mũi tên lực theo tỉ lệ ở đủ ba hướng', 'Cần drawForceArrows vẽ rõ mũi tên hướng xuống, ngang và ngược chiều rơi (FORCE_SCALE 0,15 tới 0,85).', 'Nhân lực với FORCE_SCALE, vẽ đầu mũi tên bằng Math.atan2 và gọi đủ ba lực.']
+  },
+  perf: {
+    en: ['Physics step speed (performance.now)', '24 particles across 96 frames should compute under 40 ms on your device.', 'Keep physics loop pure arithmetic without DOM reads inside simulateStep.'],
+    vi: ['Tốc độ tính vật lý (performance.now)', '24 hạt qua 96 khung cần tính dưới 40 ms trên máy của bạn.', 'Giữ vòng lặp vật lý thuần phép toán, không đọc DOM bên trong simulateStep.']
+  },
+  a11y: {
+    en: ['Buttons >= 44px, no overflow, polite loop', 'Need button height >= 44px, zero horizontal overflow, plus prefers-reduced-motion, visibilitychange, and cancelAnimationFrame.', 'Keep min-height: 44px on buttons and keep the three lifecycle guards from bat-dau.html.'],
+    vi: ['Nút bấm từ 44px, không tràn ngang, vòng lặp tử tế', 'Cần nút cao từ 44px, không tràn ngang và đủ prefers-reduced-motion, visibilitychange, cancelAnimationFrame.', 'Giữ min-height: 44px cho nút và giữ nguyên ba lớp bảo vệ vòng lặp từ bat-dau.html.']
+  }
+};
+
+let lastGradeData = null;
+
+function renderGradeResults(data) {
+  lastGradeData = data;
+  gradeSummary.style.display = 'block';
+  if (data.timeout) {
+    gradeSummary.className = 'ket hong';
+    gradeSummary.textContent = UX.t(
+      'Timed out after 3.5 seconds. Check for an infinite loop or a syntax error in your script.',
+      'Hết giờ sau 3,5 giây. Kiểm tra xem mã có vòng lặp vô hạn hoặc lỗi cú pháp không.'
+    );
+    gradeList.innerHTML = '';
+    return;
+  }
+  const passed = data.checks.filter((c) => c.pass).length;
+  const total = data.checks.length;
+  gradeSummary.className = passed === total ? 'ket' : 'ket hong';
+  gradeSummary.textContent = UX.t(
+    `Passed ${passed} of ${total} checks.${data.error ? ' Script error: ' + data.error : ''}`,
+    `Đạt ${passed} trên ${total} tiêu chí.${data.error ? ' Lỗi chạy mã: ' + data.error : ''}`
+  );
+  const lang = UX.lang;
+  gradeList.innerHTML = data.checks.map((c) => {
+    const [title, need, fix] = CRIT_LABELS[c.id][lang];
+    const measured = lang === 'vi' ? c.val.replace(/(\d)\.(\d)/g, '$1,$2') : c.val;
+    return `<li class="crit ${c.pass ? '' : 'fail'}">
+      <strong>${c.pass ? '✓' : '✗'} ${title}</strong>
+      <div>${UX.t('Measured:', 'Đo được:')} <code>${measured}</code> · ${need}</div>
+      ${c.pass ? '' : `<div>${UX.t('Where to fix:', 'Sửa ở đâu:')} ${fix}</div>`}
+    </li>`;
+  }).join('');
+}
+
+window.addEventListener('message', (event) => {
+  if (event.source !== gradeFrame.contentWindow) return;
+  const d = event.data;
+  if (!d || d.type !== 'ttg73-grade' || d.runId !== activeRunId) return;
+  clearTimeout(gradeTimer);
+  renderGradeResults(d);
+});
+
+function runGrader() {
+  const src = codeInput.value.trim();
+  if (!src) return;
+  clearTimeout(gradeTimer);
+  activeRunId = 'r' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  const probe = buildProbeScript(activeRunId, src);
+  const injected = /<\/body>/i.test(src) ? src.replace(/<\/body>/i, probe + '\n</body>') : src + '\n' + probe;
+  gradeSummary.style.display = 'block';
+  gradeSummary.className = 'ket luu-y';
+  gradeSummary.textContent = UX.t('Running inside isolated sandbox...', 'Đang đo trong khung cách ly...');
+  gradeList.innerHTML = '';
+  gradeFrame.srcdoc = injected;
+  ovUser.srcdoc = src;
+  gradeTimer = setTimeout(() => {
+    gradeFrame.srcdoc = '';
+    renderGradeResults({ timeout: true, checks: [] });
+  }, 3500);
+}
+
+async function loadSample(name) {
+  for (const url of [`ttg-7-3-trong-luc-gio/${name}`, `tep/${name}`]) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        codeInput.value = await res.text();
+        runGrader();
+        return;
+      }
+    } catch {}
+  }
+  gradeSummary.style.display = 'block';
+  gradeSummary.className = 'ket luu-y';
+  gradeSummary.textContent = UX.t(
+    `Could not fetch ${name} automatically here; open it in a tab and paste its source.`,
+    `Không tự nạp được ${name} ở chế độ mở trực tiếp; hãy mở tệp rồi dán mã vào ô.`
+  );
+}
+
+UX.$('#btn-grade').addEventListener('click', runGrader);
+UX.$('#btn-load-sol').addEventListener('click', () => loadSample('loi-giai.html'));
+UX.$('#btn-load-bad').addEventListener('click', () => loadSample('xau.html'));
+slOv.addEventListener('input', () => {
+  ovUser.style.opacity = String(Number(slOv.value) / 100);
+  UX.$('#ov-val').textContent = slOv.value + '%';
+});
+
+UX.khiDoiTieng(() => {
+  drawSim();
+  renderSnapshot();
+  updateXauAriaLabels();
+  renderFoundFlaws();
+  if (lastGradeData) renderGradeResults(lastGradeData);
+});
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  drawSim();
+});
+window.addEventListener('resize', drawSim);
+
+setupSimCanvas();
+renderSnapshot();
+drawUglyCanvas();
+updateXauAriaLabels();
+</script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x920">
+<meta name="cat" content="1">
+<meta name="re" content=".pin-1">
+<title>Phiên góp ý · Trang đầu Sổ Đọc Tối</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #efece4;
+    --ink: #1c201e;
+    --muted: #555e59;
+    --line: #dcd7cb;
+    --accent: #185a47;
+    --accent-soft: #e2f0ea;
+    --accent-ink: #ffffff;
+    --warn: #7d3e11;
+    --warn-soft: #f8eadc;
+    --neutral-tag: #434b47;
+    --neutral-soft: #e8e5dc;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141716;
+      --surface: #1c211f;
+      --surface-soft: #242a27;
+      --ink: #ecefe9;
+      --muted: #a6b0aa;
+      --line: #313a36;
+      --accent: #73cfb0;
+      --accent-soft: #17362c;
+      --accent-ink: #111916;
+      --warn: #ebb07a;
+      --warn-soft: #382719;
+      --neutral-tag: #bcc5c0;
+      --neutral-soft: #2a312e;
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 var(--font);
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 20px 44px;
+  }
+
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-bottom: 18px;
+  }
+
+  .page-head h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+
+  .page-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .brief-bar h2 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--muted);
+  }
+
+  .brief-goal p {
+    margin: 0 0 10px;
+  }
+
+  .brief-scope {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .brief-questions {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .brief-questions li + li {
+    margin-top: 4px;
+  }
+
+  .canvas-panel {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .notes-panel {
+    min-width: 0;
+  }
+
+  .mock-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Pin coordinates on the 640x440 mockup (dormant until pins are positioned) */
+  .pin-1 { left: 82%; top: 11.5%; }
+  .pin-2 { left: 36%; top: 50%; }
+  .pin-3 { left: 77%; top: 38%; }
+  .pin-4 { left: 50%; top: 82%; }
+
+  .canvas-caption {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .triage-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .triage-bar strong {
+    font-weight: 650;
+  }
+
+  .note-who {
+    display: grid;
+    line-height: 1.3;
+  }
+
+  .note-who span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .note-num {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Step 1: Frame the specific brief and split canvas and notes side by side */
+  .brief-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .brief-bar,
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Step 2: Anchor numbered pins on top of the mockup */
+  .canvas-stage {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .pin {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 0 2px var(--surface), 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Step 3: Structure each note into three clear lanes */
+  .notes-panel {
+    display: grid;
+    gap: 14px;
+  }
+
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .triad {
+    margin: 12px 0 0;
+  }
+
+  .triad-row {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .triad-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .triad-row dt {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .triad-row dd {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 520px) {
+    .triad-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Step 4: Align note header and separate triage decisions */
+  .note-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .decision {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  [data-quyet-dinh="sua"] .decision {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  [data-quyet-dinh="sau"] .decision {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  [data-quyet-dinh="giu"] {
+    background: var(--surface-soft);
+  }
+
+  [data-quyet-dinh="giu"] .decision {
+    background: var(--neutral-soft);
+    color: var(--neutral-tag);
+  }
+
+  [data-quyet-dinh="giu"] .note-num {
+    background: var(--neutral-tag);
+    color: var(--surface);
+  }
+
+  /* Step 5: Link pins and note cards on hover, focus, and target */
+  .pin {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .pin:hover,
+  .pin:focus-visible {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px var(--accent-soft), 0 4px 10px rgba(0, 0, 0, 0.24);
+  }
+
+  .pin:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .note-card {
+    scroll-margin-top: 20px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .note-card:target,
+  .workspace:has(.pin-1:hover) #gop-y-1,
+  .workspace:has(.pin-2:hover) #gop-y-2,
+  .workspace:has(.pin-3:hover) #gop-y-3,
+  .workspace:has(.pin-4:hover) #gop-y-4 {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin,
+    .note-card {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <h1>Phiên góp ý · Trang đầu Sổ Đọc Tối</h1>
+    <p class="page-meta">Bản nháp vòng 1 · Bài thực hành nối từ trang đầu ở Bài 2.5</p>
+  </header>
+
+  <section class="brief-bar" aria-labelledby="brief-goal-title">
+    <div class="brief-goal">
+      <h2 id="brief-goal-title">Mục tiêu vòng này</h2>
+      <p>Giới thiệu sổ ghi chú sách cho sinh viên hay đọc trước giờ ngủ, tạo cảm giác yên tĩnh và giúp người mới thấy nút dùng thử ngay ở màn hình đầu.</p>
+      <p class="brief-scope">Chưa sửa ở vòng này: màu nền ấm và phông chữ đang giữ theo năm luật ở Bài 11.2.</p>
+    </div>
+    <div class="brief-ask">
+      <h2>Ba câu hỏi xin góp ý</h2>
+      <ol class="brief-questions">
+        <li>Mắt bạn có dừng ở nút “Mở sổ đọc thử” trong ba giây đầu không?</li>
+        <li>Đoạn giới thiệu ngay dưới tiêu đề có dễ đọc trên nền kem không?</li>
+        <li>Ba thẻ ghi chú sách ở cuối màn hình có bị dày chữ quá không?</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <figure class="canvas-panel">
+      <div class="canvas-stage">
+        <svg class="mock-svg" viewBox="0 0 640 440" role="img" aria-label="Bản phác trang đầu Sổ Đọc Tối với thanh điều hướng đông nút, hai nút ở phần đầu và ba thẻ sách xếp sát bên dưới">
+          <rect width="640" height="440" fill="#faf8f3"/>
+          <rect width="640" height="28" fill="#ece8de"/>
+          <circle cx="16" cy="14" r="4" fill="#c7c1b4"/>
+          <circle cx="30" cy="14" r="4" fill="#c7c1b4"/>
+          <circle cx="44" cy="14" r="4" fill="#c7c1b4"/>
+          <rect x="210" y="6" width="220" height="16" rx="8" fill="#faf8f3"/>
+          <text x="320" y="17.5" text-anchor="middle" font-size="9.5" fill="#6f7671" font-family="system-ui, sans-serif">sodoctoi.example</text>
+          <line x1="0" y1="72" x2="640" y2="72" stroke="#e4dfd3"/>
+          <rect x="28" y="42" width="16" height="16" rx="4" fill="#185a47"/>
+          <text x="51" y="54" font-size="12.5" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">Sổ Đọc Tối</text>
+          <g font-size="10" fill="#555e59" font-family="system-ui, sans-serif">
+            <text x="172" y="54">Giới thiệu</text>
+            <text x="234" y="54">Thư viện</text>
+            <text x="290" y="54">Ghi chú</text>
+            <text x="342" y="54">Bảng giá</text>
+            <text x="398" y="54">Hỏi đáp</text>
+          </g>
+          <rect x="448" y="39" width="66" height="24" rx="6" fill="#2d3a35"/>
+          <text x="481" y="54.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Đăng nhập</text>
+          <rect x="520" y="39" width="92" height="24" rx="6" fill="#185a47"/>
+          <text x="566" y="54.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Tạo tài khoản</text>
+          <text x="28" y="120" font-size="22" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">Ghi lại ý hay sau mỗi</text>
+          <text x="28" y="147" font-size="22" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">chương sách trước giờ ngủ</text>
+          <text x="28" y="172" font-size="11.5" fill="#a8ada9" font-family="system-ui, sans-serif">Mỗi tối mười phút, gom trích dẫn theo từng cuốn</text>
+          <text x="28" y="188" font-size="11.5" fill="#a8ada9" font-family="system-ui, sans-serif">sách để tháng sau mở ra vẫn nhớ mình đã nghĩ gì.</text>
+          <rect x="28" y="206" width="124" height="32" rx="7" fill="#185a47"/>
+          <text x="90" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Mở sổ đọc thử</text>
+          <rect x="160" y="206" width="114" height="32" rx="7" fill="#245346"/>
+          <text x="217" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff" font-family="system-ui, sans-serif">Xem mẫu sổ</text>
+          <rect x="394" y="94" width="218" height="150" rx="10" fill="#f2ede1" stroke="#ddd5c4"/>
+          <rect x="410" y="110" width="76" height="16" rx="8" fill="#e2d9c5"/>
+          <text x="448" y="121.5" text-anchor="middle" font-size="9" font-weight="600" fill="#4f483b" font-family="system-ui, sans-serif">Trang 84 · Tối nay</text>
+          <text x="410" y="146" font-size="12.5" font-weight="650" fill="#26231d" font-family="system-ui, sans-serif">“Người đọc kỹ giữ lại câu hỏi,</text>
+          <text x="410" y="164" font-size="12.5" font-weight="650" fill="#26231d" font-family="system-ui, sans-serif">không chỉ giữ lại câu trả lời.”</text>
+          <line x1="410" y1="182" x2="594" y2="182" stroke="#dfd7c6"/>
+          <rect x="410" y="194" width="160" height="7" rx="3.5" fill="#d8cfbc"/>
+          <rect x="410" y="208" width="124" height="7" rx="3.5" fill="#e1d9c9"/>
+          <text x="410" y="232" font-size="9.5" fill="#6f6758" font-family="system-ui, sans-serif">Sổ đọc cá nhân · Nền ấm dịu mắt</text>
+          <text x="28" y="282" font-size="13" font-weight="700" fill="#1c201e" font-family="system-ui, sans-serif">Ghi chú gần đây</text>
+          <g font-family="system-ui, sans-serif">
+            <rect x="28" y="294" width="192" height="122" rx="8" fill="#ffffff" stroke="#dfd9cc"/>
+            <text x="38" y="314" font-size="11" font-weight="700" fill="#1c201e">Xưởng Gốm Ven Sông</text>
+            <text x="38" y="331" font-size="9.5" fill="#555e59">Chương 3 bàn về nhịp làm việc chậm</text>
+            <text x="38" y="345" font-size="9.5" fill="#555e59">khi nặn từng chiếc cốc bằng tay, mỗi</text>
+            <text x="38" y="359" font-size="9.5" fill="#555e59">lỗi nhỏ đều để lại dấu trên men gốm</text>
+            <text x="38" y="373" font-size="9.5" fill="#555e59">và dạy người thợ cách dừng đúng lúc.</text>
+            <text x="38" y="399" font-size="9" fill="#6e7671">12 ghi chú · Hôm qua</text>
+
+            <rect x="224" y="294" width="192" height="122" rx="8" fill="#ffffff" stroke="#dfd9cc"/>
+            <text x="234" y="314" font-size="11" font-weight="700" fill="#1c201e">Sổ Tay Người Đi Bộ</text>
+            <text x="234" y="331" font-size="9.5" fill="#555e59">Tác giả ghi lại những con hẻm cũ ở</text>
+            <text x="234" y="345" font-size="9.5" fill="#555e59">phố nhỏ sau mưa, cách biển hiệu viết</text>
+            <text x="234" y="359" font-size="9.5" fill="#555e59">tay giữ khoảng thở giữa các chữ cái</text>
+            <text x="234" y="373" font-size="9.5" fill="#555e59">để người đi xe vẫn đọc kịp từ xa.</text>
+            <text x="234" y="399" font-size="9" fill="#6e7671">9 ghi chú · 3 ngày trước</text>
+
+            <rect x="420" y="294" width="192" height="122" rx="8" fill="#ffffff" stroke="#dfd9cc"/>
+            <text x="430" y="314" font-size="11" font-weight="700" fill="#1c201e">Bức Thư Từ Trạm Cũ</text>
+            <text x="430" y="331" font-size="9.5" fill="#555e59">Mỗi lá thư chỉ dài nửa trang giấy</text>
+            <text x="430" y="345" font-size="9.5" fill="#555e59">nhưng đặt một câu hỏi cụ thể cho</text>
+            <text x="430" y="359" font-size="9.5" fill="#555e59">người nhận, nhờ vậy hai người ở xa</text>
+            <text x="430" y="373" font-size="9.5" fill="#555e59">vẫn giữ được nhịp trò chuyện đều đặn.</text>
+            <text x="430" y="399" font-size="9" fill="#6e7671">7 ghi chú · Tuần trước</text>
+          </g>
+        </svg>
+        <a class="pin pin-1" href="#gop-y-1" aria-label="Ghim 1: Thanh điều hướng góc phải">1</a>
+        <a class="pin pin-2" href="#gop-y-2" aria-label="Ghim 2: Đoạn mô tả và hai nút đầu trang">2</a>
+        <a class="pin pin-3" href="#gop-y-3" aria-label="Ghim 3: Bảng màu kem ấm ở thẻ mẫu">3</a>
+        <a class="pin pin-4" href="#gop-y-4" aria-label="Ghim 4: Ba thẻ ghi chú sách bên dưới">4</a>
+      </div>
+      <figcaption class="canvas-caption">
+        Bấm hoặc rê chuột vào từng số ghim để đối chiếu với nhận xét cùng số bên cột phải.
+        <div class="triage-bar">
+          <span><strong>Tổng:</strong> 4 góp ý</span>
+          <span><strong>Chọn sửa:</strong> 2 (50%)</span>
+          <span><strong>Để vòng sau:</strong> 1 (25%)</span>
+          <span><strong>Giữ nguyên:</strong> 1 (25%)</span>
+        </div>
+      </figcaption>
+    </figure>
+
+    <section class="notes-panel" aria-label="Danh sách góp ý đã phân loại">
+      <article class="note-card" id="gop-y-1" data-quyet-dinh="sua">
+        <header class="note-head">
+          <span class="note-num">1</span>
+          <div class="note-who">
+            <strong>Lan Anh</strong>
+            <span>Bạn cùng lớp · 14:20</span>
+          </div>
+          <span class="decision">Chọn sửa</span>
+        </header>
+        <dl class="triad">
+          <div class="triad-row">
+            <dt>Thấy gì</dt>
+            <dd>Thanh trên cùng có năm liên kết và nút “Tạo tài khoản” tô đậm y hệt nút chính ở phần đầu.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Ảnh hưởng gì</dt>
+            <dd>Mắt bị kéo lên góc phải trước khi kịp nhìn nút “Mở sổ đọc thử”, đi ngược mục tiêu màn đầu.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Thử gì</dt>
+            <dd>Giảm còn ba liên kết và đổi nút góc phải sang kiểu viền mảnh để chỉ còn một nút tô đậm.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="note-card" id="gop-y-2" data-quyet-dinh="sua">
+        <header class="note-head">
+          <span class="note-num">2</span>
+          <div class="note-who">
+            <strong>Hoàng Nam</strong>
+            <span>Bạn cùng lớp · 14:26</span>
+          </div>
+          <span class="decision">Chọn sửa</span>
+        </header>
+        <dl class="triad">
+          <div class="triad-row">
+            <dt>Thấy gì</dt>
+            <dd>Hai dòng mô tả dưới tiêu đề màu xám rất nhạt, còn hai nút ngay dưới đều tô nền xanh đậm gần giống nhau.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Ảnh hưởng gì</dt>
+            <dd>Đọc trên màn hình sáng phải nheo mắt, và người mới phải khựng lại chọn giữa hai nút ngang sức.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Thử gì</dt>
+            <dd>Kéo màu chữ mô tả đậm hơn cho qua mức AA, rồi hạ nút “Xem mẫu sổ” xuống nền trong suốt có viền.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="note-card" id="gop-y-3" data-quyet-dinh="giu">
+        <header class="note-head">
+          <span class="note-num">3</span>
+          <div class="note-who">
+            <strong>Quốc Bảo</strong>
+            <span>Bạn cùng lớp · 14:35</span>
+          </div>
+          <span class="decision">Giữ nguyên</span>
+        </header>
+        <dl class="triad">
+          <div class="triad-row">
+            <dt>Thấy gì</dt>
+            <dd>Nền kem ấm và thẻ trích dẫn trầm nhìn hơi nhẹ, bạn ấy thích nền trắng tinh kèm xanh dương đậm hơn.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Ảnh hưởng gì</dt>
+            <dd>Đây là gu cá nhân, không cản mục tiêu tạo không khí yên tĩnh cho người đọc sách buổi tối.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Thử gì</dt>
+            <dd>Giữ nguyên bảng màu ấm theo năm luật ở Bài 11.2 và ghi rõ lý do vào nhật ký để khỏi sửa theo cảm tính.</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="note-card" id="gop-y-4" data-quyet-dinh="sau">
+        <header class="note-head">
+          <span class="note-num">4</span>
+          <div class="note-who">
+            <strong>Thuỳ Dung</strong>
+            <span>Bạn cùng lớp · 14:42</span>
+          </div>
+          <span class="decision">Để vòng sau</span>
+        </header>
+        <dl class="triad">
+          <div class="triad-row">
+            <dt>Thấy gì</dt>
+            <dd>Ba thẻ sách ở đáy màn hình cách nhau chỉ vài điểm ảnh, mỗi thẻ có bốn dòng tóm tắt dày chữ.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Ảnh hưởng gì</dt>
+            <dd>Phần dưới nhìn nặng hơn phần trên, dù chưa ảnh hưởng tới quyết định bấm nút ở màn hình đầu.</dd>
+          </div>
+          <div class="triad-row">
+            <dt>Thử gì</dt>
+            <dd>Chưa sửa ngay; đưa sang vòng sửa thứ hai để rút tóm tắt còn hai dòng và nới khe giữa các thẻ.</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+  </div>
+</main>
+</body>
+</html>

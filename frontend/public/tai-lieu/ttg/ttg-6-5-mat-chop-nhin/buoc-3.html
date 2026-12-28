@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="860x440">
+<title>Kibi — Bước 3</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --muted: #56615b;
+    --accent: #2a5247;
+    --accent-ink: #ffffff;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --pupil: #10241f;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --dot-ring: rgba(235, 152, 52, 0.28);
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #13191b;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a1aea8;
+      --accent: #7ef2cb;
+      --accent-ink: #0e1614;
+      --shell-lit: #529482;
+      --shell-shade: #346457;
+      --metal-lit: #768a83;
+      --metal-shade: #51625c;
+      --visor: #0e1614;
+      --visor-hi: #233832;
+      --eye: #86f7d1;
+      --pupil: #0b1815;
+      --mouth: #62dbb4;
+      --catchlight: #ffffff;
+      --signal-lit: #f4ad52;
+      --signal-shade: #c97f26;
+      --dot-ring: rgba(244, 173, 82, 0.30);
+      --panel: #1a2c27;
+      --ground-shadow: rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .pupil { fill: var(--pupil); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+  .target-dot { fill: var(--signal-lit); }
+  .target-ring { fill: none; stroke: var(--dot-ring); stroke-width: 2; }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+  }
+
+  .robot {
+    display: block;
+    width: 100%;
+    max-width: 288px;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 32px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .desc {
+    margin: 0 0 14px;
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  .trait {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 15px;
+    max-width: 36ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 12px;
+  }
+
+  button {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 560;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  .status.is-active .status-dot {
+    background: var(--shell-lit);
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .robot {
+      max-width: 248px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage">
+      <svg id="kibi" class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc">
+        <title id="robot-title">Kibi — robot đồng hành</title>
+        <desc id="robot-desc">Con robot màu xanh ngọc có đôi mắt sáng dõi theo con trỏ và chớp theo nhịp tự nhiên.</desc>
+
+        <defs>
+          <clipPath id="clip-head">
+            <rect x="88" y="60" width="144" height="104" rx="30"/>
+          </clipPath>
+          <clipPath id="clip-torso">
+            <rect x="108" y="174" width="104" height="80" rx="24"/>
+          </clipPath>
+          <clipPath id="clip-bulb">
+            <circle cx="160" cy="32" r="9"/>
+          </clipPath>
+          <clipPath id="clip-arm-left">
+            <rect x="86" y="188" width="20" height="52" rx="10"/>
+          </clipPath>
+          <clipPath id="clip-arm-right">
+            <rect x="214" y="188" width="20" height="52" rx="10"/>
+          </clipPath>
+        </defs>
+
+        <ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+
+        <g id="legs">
+          <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+          <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+          <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+          <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+        </g>
+
+        <g id="arms">
+          <g id="arm-left" transform="rotate(10 108 198)">
+            <circle cx="108" cy="198" r="9" class="metal-lit"/>
+            <g clip-path="url(#clip-arm-left)">
+              <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+              <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+            </g>
+            <circle cx="96" cy="242" r="8" class="metal-lit"/>
+          </g>
+          <g id="arm-right" transform="rotate(-38 212 198)">
+            <circle cx="212" cy="198" r="9" class="metal-shade"/>
+            <g clip-path="url(#clip-arm-right)">
+              <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+              <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+            </g>
+            <circle cx="224" cy="242" r="8" class="metal-shade"/>
+          </g>
+        </g>
+
+        <g id="torso" clip-path="url(#clip-torso)">
+          <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+          <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+        </g>
+
+        <g id="chest-panel">
+          <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+          <circle cx="144" cy="213" r="7" class="eye"/>
+          <circle cx="142" cy="211" r="2" class="catchlight"/>
+          <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+          <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+        </g>
+
+        <rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+
+        <g id="ears">
+          <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+          <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+        </g>
+
+        <g id="antenna">
+          <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+          <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+          <g clip-path="url(#clip-bulb)">
+            <circle cx="160" cy="32" r="9" class="signal-shade"/>
+            <circle cx="157" cy="29" r="9" class="signal-lit"/>
+          </g>
+          <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+        </g>
+
+        <g id="head" clip-path="url(#clip-head)">
+          <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+          <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+        </g>
+
+        <g id="face">
+          <rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+          <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+          <g id="mouth">
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+          </g>
+          <g id="eyes">
+            <g id="eye-left" transform="translate(136 110)">
+              <g class="eye-lid">
+                <circle cx="0" cy="0" r="12" class="eye"/>
+                <g class="pupil-group">
+                  <circle cx="0" cy="0" r="5" class="pupil"/>
+                  <circle cx="-1.6" cy="-1.6" r="1.8" class="catchlight"/>
+                </g>
+              </g>
+            </g>
+            <g id="eye-right" transform="translate(184 110)">
+              <g class="eye-lid">
+                <circle cx="0" cy="0" r="12" class="eye"/>
+                <g class="pupil-group">
+                  <circle cx="0" cy="0" r="5" class="pupil"/>
+                  <circle cx="-1.6" cy="-1.6" r="1.8" class="catchlight"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <g id="pointer-dot" transform="translate(264 72)" aria-hidden="true">
+          <circle cx="0" cy="0" r="9" class="target-ring"/>
+          <circle cx="0" cy="0" r="4.5" class="target-dot"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="info">
+      <h1>Kibi</h1>
+      <p class="desc">Rê con trỏ quanh màn hình để Kibi dõi theo. Khi bạn đứng yên, đôi mắt vẫn tự chớp theo nhịp tự nhiên.</p>
+      <p class="trait">Chuyển sang thẻ trình duyệt khác rồi quay lại, Kibi tạm nghỉ lúc bạn vắng mặt để đỡ hao pin.</p>
+      <div class="actions">
+        <button id="replay" class="primary" type="button" disabled>Chạy lại</button>
+        <button id="blink-btn" type="button" disabled>Chớp mắt</button>
+      </div>
+      <p id="eye-status" class="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Chưa bật theo dõi</span></p>
+    </section>
+  </main>
+
+  <script>
+    const svg = document.getElementById('kibi');
+    const pointerDot = document.getElementById('pointer-dot');
+    const replayBtn = document.getElementById('replay');
+    const blinkBtn = document.getElementById('blink-btn');
+    const statusEl = document.getElementById('eye-status');
+    const statusText = document.getElementById('status-text');
+
+    const EYE_CENTERS = [
+      { x: 136, y: 110 },
+      { x: 184, y: 110 },
+    ];
+    const START_TARGET = { x: 264, y: 72 };
+    const SEED = 6501;
+
+    function clientToSvg(clientX, clientY) {
+      const rect = svg.getBoundingClientRect();
+      return {
+        x: ((clientX - rect.left) / rect.width) * 320,
+        y: ((clientY - rect.top) / rect.height) * 320,
+      };
+    }
+
+    function moveDot(pt) {
+      const x = Math.max(16, Math.min(304, pt.x));
+      const y = Math.max(16, Math.min(304, pt.y));
+      pointerDot.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    }
+
+    function makeRandom(seed) {
+      let state = seed >>> 0;
+      return () => {
+        state = (state * 1664525 + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    }
+
+    function setStatus(text, active) {
+      statusText.textContent = text;
+      statusEl.classList.toggle('is-active', active);
+    }
+
+    const current = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
+    const goals = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
+    let loopActive = false;
+    let allowMotion = true;
+    let blinkScale = () => 1;
+
+    /* Step 1: Clamp each pupil inside the socket with a 2px glowing rim */
+    const pupils = Array.from(svg.querySelectorAll('.pupil-group'));
+    const MAX_OFFSET = 5; // 12 socket radius - 5 pupil radius - 2 rim margin
+
+    function clampOffset(dx, dy, maxDist) {
+      const dist = Math.hypot(dx, dy);
+      if (dist <= maxDist || dist === 0) return { x: dx, y: dy };
+      const ratio = maxDist / dist;
+      return { x: dx * ratio, y: dy * ratio };
+    }
+
+    function updateGoals(point) {
+      EYE_CENTERS.forEach((eye, i) => {
+        goals[i] = clampOffset(point.x - eye.x, point.y - eye.y, MAX_OFFSET);
+      });
+    }
+
+    function renderPupils(offsets) {
+      pupils.forEach((el, i) => {
+        el.setAttribute('transform', `translate(${offsets[i].x.toFixed(2)} ${offsets[i].y.toFixed(2)})`);
+      });
+    }
+
+    function handlePointerMove(e) {
+      const pt = clientToSvg(e.clientX, e.clientY);
+      moveDot(pt);
+      updateGoals(pt);
+      if (!loopActive) renderPupils(goals);
+    }
+
+    updateGoals(START_TARGET);
+    current[0] = { x: goals[0].x, y: goals[0].y };
+    current[1] = { x: goals[1].x, y: goals[1].y };
+    renderPupils(current);
+    window.addEventListener('pointermove', handlePointerMove);
+
+    /* Step 2: Ease pupils toward the goal one beat behind the pointer */
+    const lids = Array.from(svg.querySelectorAll('.eye-lid'));
+    const FOLLOW_SPEED = 8; // reaches 95% of the gap in about 350ms at 60fps
+    let rafId = 0;
+    let lastTime = 0;
+
+    function stepFrame(now) {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const factor = Math.min(1, FOLLOW_SPEED * dt);
+
+      for (let i = 0; i < current.length; i++) {
+        current[i].x += (goals[i].x - current[i].x) * factor;
+        current[i].y += (goals[i].y - current[i].y) * factor;
+      }
+      renderPupils(current);
+
+      const scaleY = blinkScale(now);
+      lids.forEach((lid) => {
+        lid.setAttribute('transform', `scale(1 ${scaleY.toFixed(3)})`);
+      });
+
+      if (loopActive) rafId = requestAnimationFrame(stepFrame);
+    }
+
+    function startLoop() {
+      if (loopActive) return;
+      loopActive = true;
+      lastTime = 0;
+      rafId = requestAnimationFrame(stepFrame);
+    }
+
+    function stopLoop() {
+      loopActive = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastTime = 0;
+    }
+
+    function replayGaze() {
+      moveDot(START_TARGET);
+      updateGoals(START_TARGET);
+      if (!allowMotion) {
+        renderPupils(goals);
+        return;
+      }
+      current[0] = { x: -4.5, y: 1.8 };
+      current[1] = { x: -4.5, y: 1.8 };
+      renderPupils(current);
+      if (!loopActive) startLoop();
+    }
+
+    replayBtn.disabled = false;
+    replayBtn.addEventListener('click', replayGaze);
+    startLoop();
+
+    /* Step 3: Irregular seeded blinks with faster close (70ms) than open (110ms) */
+    const BLINK_CLOSE = 70;
+    const BLINK_OPEN = 110;
+    const MIN_OPEN = 0.08; // leaves a crisp 1.92-unit glowing slit when closed
+    const MIN_BLINK_GAP = 2200;
+    const MAX_BLINK_GAP = 5400;
+    const DOUBLE_CHANCE = 0.22;
+    const DOUBLE_GAP = 260;
+
+    let rand = makeRandom(SEED);
+    let blinkStart = -1;
+    let blinkTimer = 0;
+    let doubleArmed = false;
+
+    blinkScale = (now) => {
+      if (blinkStart < 0) return 1;
+      const elapsed = Math.max(0, now - blinkStart);
+      if (elapsed < BLINK_CLOSE) {
+        return 1 - (1 - MIN_OPEN) * (elapsed / BLINK_CLOSE);
+      }
+      if (elapsed < BLINK_CLOSE + BLINK_OPEN) {
+        return MIN_OPEN + (1 - MIN_OPEN) * ((elapsed - BLINK_CLOSE) / BLINK_OPEN);
+      }
+      blinkStart = -1;
+      return 1;
+    };
+
+    function triggerBlink() {
+      if (!allowMotion) return;
+      blinkStart = performance.now();
+    }
+
+    function nextBlinkDelay() {
+      if (doubleArmed) {
+        doubleArmed = false;
+        return DOUBLE_GAP;
+      }
+      const gap = MIN_BLINK_GAP + rand() * (MAX_BLINK_GAP - MIN_BLINK_GAP);
+      doubleArmed = rand() < DOUBLE_CHANCE;
+      return Math.round(gap);
+    }
+
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      blinkTimer = setTimeout(() => {
+        triggerBlink();
+        if (loopActive) scheduleBlink();
+      }, nextBlinkDelay());
+    }
+
+    function stopBlinks() {
+      clearTimeout(blinkTimer);
+      blinkTimer = 0;
+      blinkStart = -1;
+    }
+
+    blinkBtn.disabled = false;
+    blinkBtn.addEventListener('click', triggerBlink);
+    replayBtn.addEventListener('click', () => {
+      rand = makeRandom(SEED);
+      doubleArmed = false;
+      triggerBlink();
+      if (loopActive) scheduleBlink();
+    });
+    scheduleBlink();
+  </script>
+</body>
+</html>

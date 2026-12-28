@@ -1,0 +1,428 @@
+<span class="eyebrow">Chapter 7 · Lesson 7.6</span>
+<h2>Thousands of particles, still smooth</h2>
+<p class="lead">By the end of this lesson, you will build a standalone HTML file running two thousand glowing, thread-linked particles smoothly in plain Canvas without libraries. You will measure math versus drawing first, stamp a pre-rendered sprite, find neighbors with a spatial grid, and trim particles on weaker devices.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/mau.html" target="_blank" rel="noopener">model pond swarm</a> in a new tab, click <strong>Chạy</strong> (Run), and sweep your pointer across the water for half a minute. Jot down three guesses so we can compare them later.</p>
+<ol>
+<li>How wide do you guess each particle's soft halo square is (12 px, 18 px, or 26 px) so the swarm stays distinct?</li>
+<li>On a desktop pond, how much do you guess local bucketing cuts neighbor checks compared to every pair: 5 times, 20 times, or roughly 80 times fewer?</li>
+<li>A 60 frames-per-second screen gives 16.7 ms. At what threshold does the model start trimming particles: right at 16 ms, around 12 ms, or early at 5 ms?</li>
+</ol>
+
+<h3>Breaking the pond into four layers</h3>
+<p>Each frame passes through four separate layers so you can spot slowdowns right away.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Motion and split timer</span><span class="lz-d">Particles drift with the current, part around your pointer, and a timer splits math from drawing.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">Pre-rendered stamp</span><span class="lz-d">One glowing dot with a soft halo is painted once on a hidden canvas, then stamped everywhere.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Local neighbors and threads</span><span class="lz-d">Close particles nudge apart so they do not clump and link together with hairline threads.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Adaptive load guard</span><span class="lz-d">When a weaker device falls behind budget, this layer trims particles and restores them later.</span></div>
+</div>
+<p>Download the <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/bat-dau.html" target="_blank" rel="noopener">starter file bat-dau.html</a> and open it in your browser. It already includes light and dark themes, HiDPI canvas sizing (Lesson 7.1), fixed random seed 76, the motion helper <code>stepMotion</code> (Lessons 7.2 to 7.5), flat-dot drawing <code>drawRaw</code>, and thread drawing <code>drawLinks</code>. Type Step 1 right under <code>/* Your code starts here */</code>, and add each following step right above <code>resetWorld();</code>.</p>
+
+<h3>Step 1: measure math and drawing separately</h3>
+<p>Like a coach clicking split-lap times in a relay race (at the start, baton handoff, and finish), we split math time from draw-command time with <code>performance.now()</code>. Inside the starter motion helper, each frame multiplies velocity by 0.985 and adds it to position so particles glide smoothly. After this step, two thousand dots fill the pond with live timings on your machine, though exact milliseconds vary by device.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-1.webp" width="1040" height="640" loading="lazy" alt="Two thousand flat green dots scattered across the pond with live math and draw millisecond readouts below"></p>
+<p><strong>Try it first</strong> for about 10 minutes. In <code>measureFrame</code>, use the high-resolution clock (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Lesson 5.4</a>) to record <code>t0</code>, <code>t1</code>, and <code>t2</code> around the math and drawing stages, then compute elapsed durations for <code>curSim</code> and <code>curDraw</code>. Remember that Draw only times JavaScript issuing commands, not browser pixel painting.</p>
+<pre><code>function measureFrame() {
+  const t0 = ___;
+  if (pipeline.motion) pipeline.motion(activeCount);
+  if (pipeline.neighbors) pipeline.neighbors(activeCount);
+  const t1 = ___;
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0, 0, W, H);
+  if (pipeline.drawLinks) pipeline.drawLinks();
+  if (pipeline.draw) pipeline.draw(activeCount);
+  const t2 = ___;
+
+  const curSim = ___;
+  const curDraw = ___;
+  simMs = simMs ? simMs * 0.85 + curSim * 0.15 : curSim;
+  drawMs = drawMs ? drawMs * 0.85 + curDraw * 0.15 : curDraw;
+  elCount.textContent = fmtNum(activeCount);
+  elSim.textContent = fmtMs(simMs);
+  elDraw.textContent = fmtMs(drawMs);
+  if (pipeline.adapt) pipeline.adapt(simMs + drawMs);
+}
+
+pipeline.frame = measureFrame;</code></pre>
+<p><strong>You got it when:</strong> the pond fills with crisp dots, all three footer readouts show numbers, and clicking Run drifts the swarm gently across the pond.</p>
+<details><summary>Hint 1: a question back</summary><p>To time two consecutive stages separately, how many timestamps do you need, and how does each duration relate to its start and end marks?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Read the high-resolution clock at all three boundary moments, then find the difference between each pair of consecutive marks.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>performance.now()</code> for <code>t0</code>, <code>t1</code>, and <code>t2</code>; then <code>const curSim = t1 - t0;</code> and <code>const curDraw = t2 - t1;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>function measureFrame() {
+  const t0 = performance.now();
+  if (pipeline.motion) pipeline.motion(activeCount);
+  if (pipeline.neighbors) pipeline.neighbors(activeCount);
+  const t1 = performance.now();
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0, 0, W, H);
+  if (pipeline.drawLinks) pipeline.drawLinks();
+  if (pipeline.draw) pipeline.draw(activeCount);
+  const t2 = performance.now();
+
+  const curSim = t1 - t0;
+  const curDraw = t2 - t1;
+  simMs = simMs ? simMs * 0.85 + curSim * 0.15 : curSim;
+  drawMs = drawMs ? drawMs * 0.85 + curDraw * 0.15 : curDraw;
+  elCount.textContent = fmtNum(activeCount);
+  elSim.textContent = fmtMs(simMs);
+  elDraw.textContent = fmtMs(drawMs);
+  if (pipeline.adapt) pipeline.adapt(simMs + drawMs);
+}
+
+pipeline.frame = measureFrame;</code></pre><p>Splitting the clock right at the math-to-draw boundary gives every optimization in the next three steps real evidence.</p></details>
+<p><strong>Now break it on purpose:</strong> move <code>const t1 = performance.now();</code> down right above <code>const t2 = performance.now();</code> and click Run. The Draw readout drops to near 0 ms while the Math readout absorbs the entire drawing time; move <code>t1</code> back above <code>ctx.fillStyle = palette.bg;</code> afterward.</p>
+
+<h3>Step 2: pre-render one glowing particle and stamp it</h3>
+<p>Building a radial gradient inside a two-thousand-particle loop forces the browser to rebuild two thousand fills every frame. Instead of sculpting and icing two thousand cupcakes every second, carve one wooden stamp once and press it across the paper; this is called an offscreen sprite. After this step, each particle glows in spruce green or warm copper while draw-command time stays light.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-2.webp" width="1040" height="640" loading="lazy" alt="Two thousand glowing particles with soft halos in spruce green and warm copper drifting across the pond"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Pick an even <code>SPRITE_SIZE</code> between 12 and 28 px and derive <code>SPRITE_HALF</code>. Inside <code>makeSprite</code>, create the square offscreen canvas <code>off</code>, get its context <code>sctx</code>, fill in the gradient outer radius, and paint the whole square. Finally, write the loop in <code>drawStamped</code> to choose the warm or cool stamp and draw it centered on each particle with <code>ctx.drawImage</code>.</p>
+<pre><code>const SPRITE_SIZE = ___;
+const SPRITE_HALF = ___;
+
+function makeSprite(coreColor, haloColor) {
+  // Create offscreen canvas off sized SPRITE_SIZE by SPRITE_SIZE and get 2D context sctx
+  ___
+  const g = sctx.createRadialGradient(
+    SPRITE_HALF, SPRITE_HALF, 0,
+    SPRITE_HALF, SPRITE_HALF, ___
+  );
+  g.addColorStop(0, coreColor);
+  g.addColorStop(0.28, haloColor);
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  // Fill off with gradient g and return off
+  ___
+}
+
+let spriteCool = makeSprite(palette.core, palette.halo);
+let spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+
+function drawStamped(count) {
+  // Loop 0 to count - 1, pick spriteWarm or spriteCool, stamp centered on (p.x, p.y)
+  ___
+}
+
+pipeline.draw = drawStamped;
+pipeline.onPalette = () =&gt; {
+  spriteCool = makeSprite(palette.core, palette.halo);
+  spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+};</code></pre>
+<div class="callout"><p><strong>Borrowed for now (Canvas 2D gradient API):</strong> <code>createRadialGradient</code> blends outward from an inner circle to an outer circle, and <code>addColorStop</code> sets color stops at the core, mid halo, and clear edge.</p></div>
+<p><strong>You got it when:</strong> sharp dots turn into soft glowing particles in cool and warm tones while draw time stays low.</p>
+<details><summary>Hint 1: a question back</summary><p>How far is a square's center from its top and left edges? Since <code>drawImage</code> expects the top-left corner, which way must you shift each particle's coordinates?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about how far a square's center sits from its edges, and where the glow must fade out before touching the box. In <code>makeSprite</code>, create a hidden square canvas in memory and fill it with the gradient. In <code>drawStamped</code>, check which way the stamp shifts if drawn directly at particle coordinates.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The model uses <code>SPRITE_SIZE = 18</code>, <code>SPRITE_HALF = SPRITE_SIZE / 2</code>. Create via <code>document.createElement('canvas')</code>, outer radius <code>SPRITE_HALF</code>, fill with <code>sctx.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE)</code>, and <code>return off</code>. Stamp with <code>ctx.drawImage(img, p.x - SPRITE_HALF, p.y - SPRITE_HALF)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>const SPRITE_SIZE = 18;
+const SPRITE_HALF = SPRITE_SIZE / 2;
+
+function makeSprite(coreColor, haloColor) {
+  const off = document.createElement('canvas');
+  off.width = SPRITE_SIZE;
+  off.height = SPRITE_SIZE;
+  const sctx = off.getContext('2d');
+  const g = sctx.createRadialGradient(
+    SPRITE_HALF, SPRITE_HALF, 0,
+    SPRITE_HALF, SPRITE_HALF, SPRITE_HALF
+  );
+  g.addColorStop(0, coreColor);
+  g.addColorStop(0.28, haloColor);
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  sctx.fillStyle = g;
+  sctx.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+  return off;
+}
+
+let spriteCool = makeSprite(palette.core, palette.halo);
+let spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+
+function drawStamped(count) {
+  for (let i = 0; i &lt; count; i++) {
+    const p = particles[i];
+    const img = p.warm ? spriteWarm : spriteCool;
+    ctx.drawImage(img, p.x - SPRITE_HALF, p.y - SPRITE_HALF);
+  }
+}
+
+pipeline.draw = drawStamped;
+pipeline.onPalette = () =&gt; {
+  spriteCool = makeSprite(palette.core, palette.halo);
+  spriteWarm = makeSprite(palette.warmCore, palette.warmHalo);
+};</code></pre><p>Each frame now copies a pre-rendered bitmap instead of building two thousand gradients, and <code>pipeline.onPalette</code> rebuilds both stamps on theme switches.</p></details>
+<p><strong>Now break it on purpose:</strong> call <code>makeSprite</code> directly inside the <code>drawStamped</code> loop and click Run. The pond looks identical, yet Draw jumps sharply and motion stutters because every frame builds two thousand offscreen canvases. Restore the two pre-rendered stamps afterward.</p>
+
+<h3>Step 3: divide the pond into grid cells to find neighbors</h3>
+<p>Close neighbors link with fine threads, and two particles closer than 12 px gently push apart over time. Testing every pair among two thousand dots takes nearly two million checks per frame. Instead of asking everyone across a stadium, divide the floor into square cells and check only your cell plus the eight touching it, a structure called a spatial grid.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-3.webp" width="1040" height="640" loading="lazy" alt="Glowing particles now connected by fine hairline threads with more even spacing across the pond"></p>
+<p><strong>Try it first</strong> for about 12 minutes. Pick <code>LINK_DIST</code> between 18 and 30 px and set <code>CELL</code> at least as wide as <code>LINK_DIST</code>. In <code>stepNeighbors</code>, map each particle to <code>p.col</code> and <code>p.row</code> and push its index into <code>grid</code>. Then scan the nine cells around each particle, compute <code>distSq</code> to skip far pairs, push gently below <code>SEP_DIST</code>, and append up to two segments to <code>linkCoords</code>.</p>
+<pre><code>const CELL = ___;
+const LINK_DIST = ___;
+const LINK_SQ = LINK_DIST * LINK_DIST;
+const SEP_DIST = 12;
+let grid = [];
+let gridCols = 0;
+let gridRows = 0;
+
+function ensureGrid() {
+  const cols = Math.ceil(W / CELL);
+  const rows = Math.ceil(H / CELL);
+  if (cols !== gridCols || rows !== gridRows) {
+    gridCols = cols;
+    gridRows = rows;
+    grid = Array.from({ length: cols * rows }, () =&gt; []);
+  }
+  for (let i = 0; i &lt; grid.length; i++) {
+    grid[i].length = 0;
+  }
+}
+
+function stepNeighbors(count) {
+  ensureGrid();
+  linkCoords.length = 0;
+  // 1. Put each particle index into its grid cell using p.col and p.row
+  ___
+
+  // 2. For each particle a, scan the 3x3 cells around (a.col, a.row):
+  //    skip j &lt;= i, compare distSq with LINK_SQ, push apart below SEP_DIST (0.015),
+  //    and push up to 2 line segments into linkCoords
+  ___
+}
+
+pipeline.neighbors = stepNeighbors;
+pipeline.drawLinks = drawLinks;</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Web Foundations 15.4</a>:</strong> setting <code>grid[i].length = 0</code> reuses bucket arrays instead of allocating new ones every frame, avoiding garbage-collection spikes.</p></div>
+<p><strong>You got it when:</strong> nearby particles link with fine threads, dense clumps breathe apart, and math stays within a few milliseconds.</p>
+<details><summary>Hint 1: a question back</summary><p>If every column has the same width, how do you turn an x coordinate into a column index? Why skip already-checked pairs and compare squared distance before taking a square root?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Keep cell size at least as wide as link reach. Think of numbering equal blocks to map coordinates to cell indices, then scan the nine nearby cells, skip duplicate pairs, and use Pythagoras before nudging or linking.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The model picks <code>CELL = 24</code> and <code>LINK_DIST = 22</code>. Bucket with <code>Math.floor(p.x / CELL)</code> and <code>Math.floor(p.y / CELL)</code>. Scan <code>dr</code> and <code>dc</code> from <code>-1</code> to <code>1</code>, skip duplicates with <code>if (j &lt;= i) continue</code>, compute <code>dx * dx + dy * dy</code>, push by <code>(SEP_DIST - dist) * 0.015</code>, and record up to 2 segments in <code>linkCoords</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>const CELL = 24;
+const LINK_DIST = 22;
+const LINK_SQ = LINK_DIST * LINK_DIST;
+const SEP_DIST = 12;
+let grid = [];
+let gridCols = 0;
+let gridRows = 0;
+
+function ensureGrid() {
+  const cols = Math.ceil(W / CELL);
+  const rows = Math.ceil(H / CELL);
+  if (cols !== gridCols || rows !== gridRows) {
+    gridCols = cols;
+    gridRows = rows;
+    grid = Array.from({ length: cols * rows }, () =&gt; []);
+  }
+  for (let i = 0; i &lt; grid.length; i++) {
+    grid[i].length = 0;
+  }
+}
+
+function stepNeighbors(count) {
+  ensureGrid();
+  linkCoords.length = 0;
+  for (let i = 0; i &lt; count; i++) {
+    const p = particles[i];
+    p.col = Math.min(gridCols - 1, Math.max(0, Math.floor(p.x / CELL)));
+    p.row = Math.min(gridRows - 1, Math.max(0, Math.floor(p.y / CELL)));
+    grid[p.row * gridCols + p.col].push(i);
+  }
+
+  for (let i = 0; i &lt; count; i++) {
+    const a = particles[i];
+    let links = 0;
+
+    for (let dr = -1; dr &lt;= 1; dr++) {
+      const nr = a.row + dr;
+      if (nr &lt; 0 || nr &gt;= gridRows) continue;
+      for (let dc = -1; dc &lt;= 1; dc++) {
+        const nc = a.col + dc;
+        if (nc &lt; 0 || nc &gt;= gridCols) continue;
+        const bucket = grid[nr * gridCols + nc];
+        for (let k = 0; k &lt; bucket.length; k++) {
+          const j = bucket[k];
+          if (j &lt;= i) continue;
+          const b = particles[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq &gt; LINK_SQ || distSq === 0) continue;
+          const dist = Math.sqrt(distSq);
+          if (dist &lt; SEP_DIST) {
+            const push = (SEP_DIST - dist) * 0.015;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            a.vx -= nx * push;
+            a.vy -= ny * push;
+            b.vx += nx * push;
+            b.vy += ny * push;
+          }
+          if (links &lt; 2) {
+            linkCoords.push(a.x, a.y, b.x, b.y);
+            links++;
+          }
+        }
+      }
+    }
+  }
+}
+
+pipeline.neighbors = stepNeighbors;
+pipeline.drawLinks = drawLinks;</code></pre><p>Skipping <code>j &lt;= i</code> checks each pair once, and the starter <code>drawLinks</code> helper batches every segment into a single <code>ctx.stroke()</code> call so line painting stays fast.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily lower <code>CELL</code> to <code>10</code> (smaller than your link reach). Threads flicker as particles cross invisible cell seams because a 3 by 3 scan no longer spans the reach; restore your cell width afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: making grid cells smaller than the search radius.</strong> Two particles sitting two cells apart can still be within reach yet never meet inside a 3 by 3 scan, making threads blink along invisible seams. Always keep cell size greater than or equal to the search radius.</p></div>
+
+<h3>Step 4: drop particle count automatically on slow devices</h3>
+<p>Like a distance runner who slows down when breathless and waits until breathing feels steady before speeding back up, your loop watches <code>workMs</code> and trims <code>activeCount</code> when needed. A buffer gap between cutoffs (hysteresis) prevents constant flickering.</p>
+<p><img src="/tai-lieu/ttg/ttg-7-6-nghin-hat/buoc-4.webp" width="1040" height="640" loading="lazy" alt="Finished pond scene with the teal frame-load meter filled and showing the full-level status percentage"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Pick a high cutoff <code>HIGH_MS</code> below 16.7 ms and a lower cutoff <code>LOW_MS</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Lesson 5.1</a>). Inside <code>adaptBudget</code>, track <code>slowFrames</code> to trim <code>activeCount</code> after 12 slow frames and <code>fastFrames</code> to recover gently after 45 light frames. Finally, supply the denominator for <code>pct</code>.</p>
+<pre><code>const FRAME_BUDGET = 16.7;
+const HIGH_MS = ___;
+const LOW_MS = ___;
+
+function adaptBudget(workMs) {
+  // If workMs &gt; HIGH_MS: increment slowFrames, reset fastFrames; at 12 frames trim activeCount (floor MIN_COUNT)
+  // Else if workMs &lt; LOW_MS: increment fastFrames, reset slowFrames; at 45 frames raise activeCount (cap MAX_COUNT)
+  // Else: reset both counters
+  ___
+
+  const pct = Math.min(100, (workMs / ___) * 100);
+  elMeter.style.width = Math.max(4, Math.round(pct)) + '%';
+  elMeter.dataset.state = workMs &gt; HIGH_MS ? 'warn' : 'ok';
+  elMode.textContent = activeCount &lt; MAX_COUNT
+    ? 'Mức nhẹ (' + Math.round(pct) + ' %)'
+    : 'Mức đầy đủ (' + Math.round(pct) + ' %)';
+}
+
+pipeline.adapt = adaptBudget;</code></pre>
+<p><strong>You got it when:</strong> the bottom-right load bar fills in teal with a real status label and live percentage.</p>
+<details><summary>Hint 1: a question back</summary><p>Why start trimming before hitting 16.7 ms? What happens if you jump straight back to full count after a single fast frame?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The browser needs headroom inside 16.7 ms to paint, so separate the two cutoffs. Split the branches above the high cutoff and below the low cutoff with separate counters so <code>activeCount</code> only changes after consecutive frames. The load percentage compares <code>workMs</code> against the budget constant at the top.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>The model uses <code>HIGH_MS = 12</code>, <code>LOW_MS = 6</code>, and denominator <code>FRAME_BUDGET</code>. At <code>slowFrames &gt;= 12</code>, trim to <code>Math.max(MIN_COUNT, Math.round(activeCount * 0.85))</code>; at <code>fastFrames &gt;= 45</code>, recover to <code>Math.min(MAX_COUNT, Math.round(activeCount * 1.08))</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>const FRAME_BUDGET = 16.7;
+const HIGH_MS = 12;
+const LOW_MS = 6;
+
+function adaptBudget(workMs) {
+  if (workMs &gt; HIGH_MS) {
+    slowFrames++;
+    fastFrames = 0;
+    if (slowFrames &gt;= 12) {
+      activeCount = Math.max(MIN_COUNT, Math.round(activeCount * 0.85));
+      slowFrames = 0;
+    }
+  } else if (workMs &lt; LOW_MS) {
+    fastFrames++;
+    slowFrames = 0;
+    if (fastFrames &gt;= 45) {
+      activeCount = Math.min(MAX_COUNT, Math.round(activeCount * 1.08));
+      fastFrames = 0;
+    }
+  } else {
+    slowFrames = 0;
+    fastFrames = 0;
+  }
+
+  const pct = Math.min(100, (workMs / FRAME_BUDGET) * 100);
+  elMeter.style.width = Math.max(4, Math.round(pct)) + '%';
+  elMeter.dataset.state = workMs &gt; HIGH_MS ? 'warn' : 'ok';
+  elMode.textContent = activeCount &lt; MAX_COUNT
+    ? 'Mức nhẹ (' + Math.round(pct) + ' %)'
+    : 'Mức đầy đủ (' + Math.round(pct) + ' %)';
+}
+
+pipeline.adapt = adaptBudget;</code></pre><p>Trimming after 12 slow frames while waiting 45 light frames to recover by 8% keeps density steady. For up-front device tiers, see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily set <code>HIGH_MS = 1</code> (while <code>LOW_MS</code> stays higher) and click Run for a few seconds. The bar turns amber and the count drops rapidly, then bounces up and down around a much lower level because recovery sits above trimming; restore your threshold afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: placing trim and recovery cutoffs right next to each other with no frame counter.</strong> Cutting on one slow spike and restoring on the very next frame makes particle density pulse every second. Always keep a buffer gap and require consecutive frames.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Lesson 7.6 interactive simulator</span><span class="lc-sub">Drag settings, toggle sprite stamping and the grid to watch live timings shift, hunt 7 flaws, and grade your code</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-7-6-nghin-hat.html?lang=en" target="_blank" rel="noopener">Open simulator</a>
+</div>
+<p>Check your three guesses: the stamp is 18 px wide; on a desktop pond roughly 916 px wide the grid cuts pair checks from nearly two million down to around twenty-five thousand (roughly 80 times fewer, while narrower screens differ); and trimming starts at 12 ms.</p>
+<table>
+<thead><tr><th>Part</th><th>Value</th><th>Why this number</th></tr></thead>
+<tbody>
+<tr><td>Stamp (<code>SPRITE_SIZE</code>)</td><td>18 × 18 px</td><td>Wide enough for a soft glow while keeping particles distinct.</td></tr>
+<tr><td>Grid cell and link reach</td><td>24 px cell, 22 px reach</td><td>Cell exceeds reach so 3 × 3 lookup misses zero neighbors, cutting checks roughly 80x on desktop (less on narrow screens).</td></tr>
+<tr><td>Soft push (<code>SEP_DIST</code>)</td><td>12 px, factor 0.015</td><td>Nudges only overlapping particles so the swarm breathes naturally.</td></tr>
+<tr><td>Adaptive band</td><td>12 ms / 6 ms</td><td>This threshold leaves headroom for the browser; each trim cuts 15% and never drops below 300 particles.</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">All-pairs scan for 2,000 particles: 1,999,000 pair checks per frame
+Desktop canvas 916 by 420 px (39 by 18 grid, 24 px cells): 24,647 checks, 81.1x fewer
+Phone canvas 334 by 320 px (14 by 14 grid, 24 px cells): 85,168 checks, 23.5x fewer
+Connecting threads on desktop opening frame (capped at 2 per particle): 3,189 lines
+Single particle drifting with 0.985 drag (ignoring current and pointer): frame 1 (120.59, 79.70), frame 2 (121.17, 79.41), frame 3 (121.75, 79.13)
+Two particles 8 px apart nudging away: frame 1 at 8.12 px, frame 2 at 8.35 px, frame 3 at 8.68 px
+Four 15% trim steps above the 12 ms threshold: 2,000 to 1,700 to 1,445 to 1,228 to 1,044 particles (floor 300)
+Light theme contrast: primary text 16.25:1, muted text 7.29:1, primary button 6.20:1
+Dark theme contrast: primary text 14.66:1, muted text 6.98:1, primary button 9.69:1</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/xau.html" target="_blank" rel="noopener">flawed version xau.html</a> and spot all 7 mistakes in five minutes before peeking.</p>
+<details><summary>The 7 flaws to fix</summary>
+<ol>
+<li>Title and subtitle share nearly the same pale size with tight side padding (only about 12 px), leaving no clear anchor.</li>
+<li>Both buttons are only 28 px tall and remove keyboard focus with <code>outline: none</code>.</li>
+<li>A fixed 380 × 170 canvas stretched without <code>devicePixelRatio</code> makes particles blurry, and visibly oval on narrow screens.</li>
+<li>The draw loop builds fresh <code>createRadialGradient</code> fills two thousand times every frame instead of stamping a sprite.</li>
+<li>Neighbor search runs an all-pairs <code>Math.hypot</code> scan instead of using a spatial grid.</li>
+<li>Count stays locked at 2,000 past 16.7 ms and lacks <code>tabular-nums</code>, making digits jitter sideways.</li>
+<li>Nested cards stack heavy shadows, repeat 16 px radius inside 16 px, and use low-contrast pink warning text.</li>
+</ol>
+</details>
+
+<h3>Grade your build and check the solution</h3>
+<p>Paste your file into section 3 of the <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat.html?lang=en" target="_blank" rel="noopener">simulator</a> to run the sandboxed grader and overlay it on the model. Once all 7 checks pass, compare with <a href="/tai-lieu/ttg/ttg-7-6-nghin-hat/loi-giai.html" target="_blank" rel="noopener">the model solution loi-giai.html</a>. Full listener cleanup when unmounting comes next in Lesson 7.7.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (30–45 minutes, build by hand without AI): shape your own particle world</strong></p>
+<p>Keep the eight grader IDs (<code>#pond</code>, <code>#btn-toggle</code>, <code>#btn-reset</code>, <code>#stat-count</code>, <code>#stat-sim</code>, <code>#stat-draw</code>, <code>#stat-mode</code>, <code>#meter-fill</code>; CSS class names are free to rename), and change at least three decisions:</p>
+<ul>
+<li>Design your own light and dark palette, keeping heading and muted text contrast at least 4.5:1.</li>
+<li>Adjust the sprite size between 14 and 26 px while still pre-rendering it and stamping with <code>drawImage</code> instead of building gradients inside the loop.</li>
+<li>Change the particle count or link reach while keeping grid cells at least as wide as the reach, as long as the swarm still draws enough threads and math stays fast.</li>
+</ul>
+<p><strong>Done when:</strong> your build passes all 7 grader criteria, pauses on hidden tabs, and looks crisp in both light and dark themes.</p>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+<li>What did you choose to change?</li>
+<li>Why did you make that call?</li>
+<li>What idea did you try and throw away?</li>
+</ol>
+<p>Example journal: (1) I switched to indigo ink on warm cream paper, lowered the swarm to 1,600 particles, and widened links to 26 px with 28 px cells. (2) To my eye, sparser clusters read cleaner on a laptop while math stayed around 1.4 ms. (3) I tried motion trails by skipping clears, but light mode left grey smudges so I dropped it.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "Our two-thousand-particle Canvas scene runs smoothly on your laptop but stutters on phones. How would you diagnose and fix it?"</p>
+<p><strong>Sample spoken answer (30 seconds):</strong> "I measure first with <code>performance.now()</code> to split math from draw calls, and I test on a real phone while checking frame intervals or the Performance tab because JS timing misses browser painting cost. If drawing dominates, I stamp a pre-rendered offscreen sprite with <code>drawImage</code>. If neighbor search dominates, I bucket particles in a spatial grid wider than the search radius. Finally, I trim count by 15 percent above 12 ms to lighten load on weaker phones."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">performance.now()</span><span class="v">A high-resolution millisecond clock used to time JavaScript phases.</span></div>
+  <div class="kv"><span class="k">offscreen sprite</span><span class="v">A tiny hidden canvas painted once and stamped across the scene with <code>drawImage</code>.</span></div>
+  <div class="kv"><span class="k">spatial grid</span><span class="v">A grid of square buckets so each particle checks only nine nearby cells.</span></div>
+  <div class="kv"><span class="k">adaptive budget</span><span class="v">Watching frame duration and stepping particle count down or up under load.</span></div>
+  <div class="kv"><span class="k">hysteresis</span><span class="v">A buffer gap between trim and recovery cutoffs that stops count from flickering.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Time math and draw calls with <code>performance.now()</code>, keeping in mind that JS timings do not include browser pixel painting.</li>
+  <li>Pre-render one glowing sprite and stamp it with <code>drawImage</code> instead of building gradients in the loop.</li>
+  <li>Use a spatial grid at least as wide as your search radius, and trim particle count with hysteresis when frames run slow.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Optimizing canvas</span><span class="lc-sub">developer.mozilla.org · Official guide to offscreen pre-rendering and faster draw calls</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Performance/now" target="_blank" rel="noopener">
+  <span class="lc-ico">⏱</span>
+  <span class="lc-body"><span class="lc-title">MDN: Performance.now()</span><span class="lc-sub">developer.mozilla.org · Reference for high-resolution frame timing</span></span>
+</a>

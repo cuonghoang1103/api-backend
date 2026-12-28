@@ -1,0 +1,536 @@
+<span class="eyebrow">Chương 11 · Bài 11.2</span>
+<h2>Đặt năm luật thiết kế của mình</h2>
+<p class="lead">Từ sổ mẫu ở Bài 0.3 và bộ tính từ ở Bài 11.1, hôm nay bạn sẽ viết năm luật thiết kế bằng con số đo được kèm ngoại lệ ghi rõ, rồi áp thẳng lên trang cá nhân nối tiếp Bài 2.5.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-11-2-nam-luat/mau.html" target="_blank" rel="noopener">trang mẫu đứng riêng</a> và nhìn bằng mắt trong hai phút. Chưa mở DevTools vội; bạn ghi ba câu đoán sau ra giấy để cuối bài so lại.</p>
+<ol>
+  <li>Cỡ chữ mô tả trong thẻ dự án chừng mấy điểm ảnh, và khoảng cách dòng rộng cỡ nào so với cỡ chữ?</li>
+  <li>Khoảng đệm bên trong ruột thẻ và khe hở giữa các thẻ trông có bằng nhau không, mỗi khoảng chừng mấy điểm ảnh?</li>
+  <li>Góc bo lớn nhất trên thẻ dự án chừng mấy điểm ảnh, và trên cả trang có mấy chỗ chữ nhỏ hơn văn bản thường?</li>
+</ol>
+<p>Ghi xong bạn gấp tờ giấy để đó, cuối bài ở mục So với mẫu mình sẽ đối chiếu từng số đo.</p>
+
+<h3>Mổ trang mẫu thành năm lớp</h3>
+<p>Một phong cách nhất quán đến từ năm lớp quyết định lặp đều trên cả trang thay vì trang trí từng thẻ riêng lẻ.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Sàn chữ và thang tiêu đề</span><span class="lz-d">Chốt cỡ chữ nhỏ nhất để đọc thoải mái và kéo tiêu đề lớn hơn hẳn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Nhịp khoảng cách chung</span><span class="lz-d">Cho mọi đệm và khe hở đi theo cùng một bước nhảy cơ sở.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Bề mặt và trần góc bo</span><span class="lz-d">Chốt cách tách thẻ khỏi nền và giới hạn độ cong của mọi khung hộp.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Màu nhấn và trạng thái</span><span class="lz-d">Dành màu nổi cho hành động chính và vòng chọn phím.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Ngoại lệ ghi rõ</span><span class="lz-d">Đánh dấu thẳng trong HTML những chi tiết cố ý đi khác luật chung.</span></div>
+</div>
+<p>Bây giờ bạn mở <a href="/tai-lieu/ttg/ttg-11-2-nam-luat/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Trong đó có sẵn HTML ba dự án, ba hình vẽ SVG, bảng biến màu sáng tối và khung lưới tối giản (xem thêm <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>). Bạn gõ dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Đặt sàn cỡ chữ và thang tiêu đề</h3>
+<p>Ở tệp bắt đầu, chữ đang nhỏ và dòng dính sát nhau. Xong bước này bạn có một sàn cỡ chữ ghim trong biến CSS, giống người thợ mộc vạch sẵn một vạch chuẩn trên cây thước gỗ rồi đo mọi tấm ván theo vạch đó.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-2-nam-luat/buoc-1.webp" width="1120" height="740" loading="lazy" alt="Trang cá nhân sau bước một với tiêu đề chính lớn rõ, đoạn mở đầu gọn chiều ngang và chữ thân thoáng dòng"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn đặt <code>--luat-chu</code> để khoá sàn chữ và chọn <code>line-height</code> đủ thoáng cho dấu tiếng Việt. Sau đó bạn đặt <code>font-size</code> cho tiêu đề mục <code>h2</code> và tên thẻ <code>h3</code>.</p>
+<pre><code>:root {
+  --luat-chu: ___;
+}
+.page {
+  font-size: var(--luat-chu);
+  line-height: ___;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+  text-wrap: balance;
+  margin: 0;
+}
+.hero-lead {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 54ch;
+  margin: 0;
+}
+.section h2 {
+  font-size: ___;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.card h3 {
+  font-size: ___;
+  line-height: 1.35;
+  margin: 0;
+}
+.card p {
+  color: var(--muted);
+  margin: 0;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>clamp()</code> giữ cỡ chữ trong khoảng co giãn an toàn, đơn vị <code>ch</code> giới hạn độ dài dòng, còn <code>text-wrap: balance</code> chia dòng tiêu đề đều hơn.</p></div>
+<p><strong>Đúng rồi khi:</strong> đoạn mô tả trong thẻ lớn hơn hẳn bản bắt đầu, dòng chữ thoáng dấu và tiêu đề chính nổi bật rõ trên tiêu đề mục.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Cỡ chữ chuẩn của trình duyệt máy tính là bao nhiêu, và dấu tiếng Việt cần khoảng dòng cỡ nào để không dính nhau?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn cỡ chữ phổ biến nhất cho văn bản web làm sàn chữ và cho chiều cao dòng thoáng hơn chữ đơn. Hai cỡ tiêu đề bên dưới cần tạo bậc thang giảm dần từ tiêu đề chính xuống đoạn mở đầu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--luat-chu: 16px</code>, <code>line-height: 1.6</code>, <code>font-size: 24px</code> cho <code>h2</code> và <code>font-size: 19px</code> cho <code>h3</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>:root {
+  --luat-chu: 16px;
+}
+.page {
+  font-size: var(--luat-chu);
+  line-height: 1.6;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+  text-wrap: balance;
+  margin: 0;
+}
+.hero-lead {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 54ch;
+  margin: 0;
+}
+.section h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.card h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 0;
+}
+.card p {
+  color: var(--muted);
+  margin: 0;
+}</code></pre>
+<p>Ghim sàn ở 16px giúp mọi khối giữ cùng chuẩn đọc, còn dòng 1,6 cho dấu tiếng Việt đủ chỗ thở.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--luat-chu</code> xuống <code>12px</code>. Chữ thẻ và thanh điều hướng co rúm lại. Xem xong thì trả về <code>16px</code>.</p>
+
+<h3>Bước 2: Giữ nhịp khoảng cách theo bước cơ sở</h3>
+<p>Ba thẻ dự án đang chạm sát mép nhau và chữ dán vào hình vẽ. Ta đặt một biến nhịp chung rồi nhân lên cho mọi khoảng trống, giống lát sân bằng những viên gạch cùng khổ thay vì cưa mỗi góc một mảnh lẻ.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-2-nam-luat/buoc-2.webp" width="1120" height="920" loading="lazy" alt="Trang cá nhân sau bước hai với các mục tách thoáng, ba thẻ có khe hở đều và chữ lùi gọn vào trong"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn đặt <code>--luat-cach</code> làm đơn vị nhịp và tính <code>margin-top</code> trên <code>.section</code> để tách khu vực lớn. Tiếp đó đặt <code>gap</code> trên <code>.projects-grid</code> và <code>padding</code> trên <code>.card-body</code>.</p>
+<pre><code>:root {
+  --luat-cach: ___;
+}
+.site-head {
+  gap: calc(var(--luat-cach) * 2);
+  padding: calc(var(--luat-cach) * 2) 0;
+}
+.site-nav {
+  gap: calc(var(--luat-cach) * 3);
+}
+.hero {
+  gap: calc(var(--luat-cach) * 2);
+  padding: calc(var(--luat-cach) * 5) 0 calc(var(--luat-cach) * 3);
+}
+.hero-actions {
+  gap: calc(var(--luat-cach) * 2);
+  margin-top: var(--luat-cach);
+}
+.section {
+  margin-top: ___;
+  gap: calc(var(--luat-cach) * 3);
+}
+.projects-grid {
+  gap: ___;
+}
+.card-body {
+  gap: var(--luat-cach);
+  padding: ___;
+}
+.card-foot {
+  gap: calc(var(--luat-cach) * 2);
+  padding-top: calc(var(--luat-cach) * 2);
+}
+.note-item {
+  gap: var(--luat-cach) calc(var(--luat-cach) * 2);
+  padding: calc(var(--luat-cach) * 2) 0;
+}
+.site-foot {
+  margin-top: calc(var(--luat-cach) * 6);
+  padding-top: calc(var(--luat-cach) * 3);
+  gap: calc(var(--luat-cach) * 2);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.2:</strong> <code>calc()</code> nhân biến nhịp với số nguyên để đổi một số là cả trang giãn đều theo.</p></div>
+<p><strong>Đúng rồi khi:</strong> hai mục lớn tách hẳn khỏi nhau, ba thẻ mở ra khe dọc đều và chữ không còn dính mép hình vẽ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Ở Bài 1.2 ta thường lấy số chẵn nào làm bước cơ sở, và khoảng tách hai mục lớn nên rộng hơn khe thẻ thế nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn bước chẵn quen thuộc ở Chương 1 cho biến nhịp rồi nhân lên ở ba chỗ trống. Khoảng tách khu vực lớn cần rộng rõ hơn khe thẻ, còn khe lưới và đệm thẻ cần đủ sâu cho chữ đứng vững.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--luat-cach: 8px</code>, <code>margin-top: calc(var(--luat-cach) * 6)</code>, <code>gap: calc(var(--luat-cach) * 3)</code> và <code>padding: calc(var(--luat-cach) * 3)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>:root {
+  --luat-cach: 8px;
+}
+.site-head {
+  gap: calc(var(--luat-cach) * 2);
+  padding: calc(var(--luat-cach) * 2) 0;
+}
+.site-nav {
+  gap: calc(var(--luat-cach) * 3);
+}
+.hero {
+  gap: calc(var(--luat-cach) * 2);
+  padding: calc(var(--luat-cach) * 5) 0 calc(var(--luat-cach) * 3);
+}
+.hero-actions {
+  gap: calc(var(--luat-cach) * 2);
+  margin-top: var(--luat-cach);
+}
+.section {
+  margin-top: calc(var(--luat-cach) * 6);
+  gap: calc(var(--luat-cach) * 3);
+}
+.projects-grid {
+  gap: calc(var(--luat-cach) * 3);
+}
+.card-body {
+  gap: var(--luat-cach);
+  padding: calc(var(--luat-cach) * 3);
+}
+.card-foot {
+  gap: calc(var(--luat-cach) * 2);
+  padding-top: calc(var(--luat-cach) * 2);
+}
+.note-item {
+  gap: var(--luat-cach) calc(var(--luat-cach) * 2);
+  padding: calc(var(--luat-cach) * 2) 0;
+}
+.site-foot {
+  margin-top: calc(var(--luat-cach) * 6);
+  padding-top: calc(var(--luat-cach) * 3);
+  gap: calc(var(--luat-cach) * 2);
+}</code></pre>
+<p>Mọi khoảng trống nhân từ <code>--luat-cach</code> giúp trang đều nhịp và dễ chỉnh đồng loạt.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi đệm <code>.card-body</code> thành <code>7px 11px</code> và khe lưới thành <code>38px</code>. Chữ dính sát viền trong khi rãnh giữa các thẻ hở to. Xem xong thì trả lại.</p>
+
+<h3>Bước 3: Bề mặt phẳng, không bóng và trần bo góc</h3>
+<p>Các thẻ giờ đã thẳng hàng nhưng vẫn lẫn vào nền, còn hai liên kết đầu trang chưa ra khung nút. Bước này tách thẻ bằng viền mảnh và đặt trần bo góc chung, giống cuốn sổ bìa cứng đặt phẳng trên bàn mà mép giấy gọn tự tách nó khỏi mặt bàn.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-2-nam-luat/buoc-3.webp" width="1120" height="920" loading="lazy" alt="Trang cá nhân sau bước ba với ba thẻ phẳng có viền mảnh bo góc gọn và hai nút bấm thành khung"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn đặt <code>--luat-bo</code> cho trần bo góc và <code>--luat-bong</code> cho giới hạn bóng. Sau đó điền <code>box-shadow</code> chung cho thẻ và nút, rồi thêm <code>border</code> mảnh cho <code>.card</code>.</p>
+<pre><code>:root {
+  --luat-bo: ___;
+  --luat-bong: ___;
+}
+.card,
+.btn {
+  box-shadow: ___;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: ___;
+  border-radius: var(--luat-bo);
+  overflow: hidden;
+}
+.card-art {
+  border-bottom: 1px solid var(--line);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 calc(var(--luat-cach) * 3);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--luat-bo) - 2px);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba thẻ hiện thành hộp nền sáng có viền mảnh bốn cạnh, góc hơi cong gọn, không có vệt xám dưới đáy và hai liên kết đầu trang thành nút bấm rõ ràng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn giữ mặt thẻ phẳng hoàn toàn thì số lớp bóng và từ khoá CSS tắt bóng là gì, còn góc bo gọn nên mềm tới đâu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chốt trần bo góc đủ mềm mà không phồng tròn để hợp nhịp lưới, và ghi số lớp bóng đúng với lựa chọn mặt phẳng. Bên dưới, tắt hoàn toàn thuộc tính bóng và kẻ một đường viền mảnh lấy màu từ bảng biến sẵn có.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--luat-bo: 8px</code>, <code>--luat-bong: 0</code>, <code>box-shadow: none</code> và <code>border: 1px solid var(--line)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>:root {
+  --luat-bo: 8px;
+  --luat-bong: 0;
+}
+.card,
+.btn {
+  box-shadow: none;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--luat-bo);
+  overflow: hidden;
+}
+.card-art {
+  border-bottom: 1px solid var(--line);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 calc(var(--luat-cach) * 3);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--luat-bo) - 2px);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}</code></pre>
+<p>Nút nhỏ hơn thẻ nên góc nút giảm 2px còn 6px; cả hai đều nằm trong trần 8px và tách nền bằng viền mảnh.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc bo <code>.card</code> thành <code>28px</code> và thêm <code>box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22)</code>. Thẻ lập tức phồng lên như cái gối. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: Giữ đúng một màu nhấn và trạng thái rõ</h3>
+<p>Trang lúc này toàn tông trung tính nên hai nút mở đầu trông ngang nhau. Ta đặt luật màu nhấn cho nút chính, liên kết khi rê chuột và vòng chọn phím, giống dùng một cây bút dạ quang trên trang vở để ý chính bật lên ngay.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-2-nam-luat/buoc-4.webp" width="1120" height="920" loading="lazy" alt="Trang cá nhân sau bước bốn với nút chính màu đất nung, liên kết chữ trung tính và mục đang rê chuột đổi màu nhấn"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn ghi giới hạn màu vào <code>--luat-mau</code> và đặt <code>color</code> khi rê chuột vào liên kết. Trên <code>.btn-primary</code>, bạn tô <code>background</code> cùng <code>color</code> chữ đi cặp, rồi đặt màu cho <code>outline</code> trên <code>.page :focus-visible</code>.</p>
+<pre><code>:root {
+  --luat-mau: ___;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a,
+.note-link,
+.text-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a:hover,
+.note-link:hover,
+.text-link:hover {
+  color: ___;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.btn-primary {
+  background: ___;
+  border-color: var(--accent);
+  color: ___;
+}
+.btn-primary:hover {
+  filter: brightness(0.92);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+.page :focus-visible {
+  outline: 3px solid ___;
+  outline-offset: 2px;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.1:</strong> <code>text-underline-offset</code> đẩy gạch chân tránh dấu tiếng Việt, còn <code>filter: brightness(0.92)</code> làm nền nút hơi trầm khi rê chuột.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút chính bật lên bằng màu đất nung ấm chữ trắng sắc nét, nút phụ nằm yên cạnh đó và phím Tab hiện rõ vòng chọn quanh từng liên kết.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chỉ dùng một màu nhấn thì biến đếm nhận số mấy, và đầu tệp bắt đầu có cặp biến nào cho nền nhấn và chữ trên nền nhấn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghi đúng số lượng màu nhấn trang tự cam kết vào biến đếm. Mở bảng biến màu ở đầu tệp bắt đầu để lấy màu nổi cho liên kết rê chuột, nền nút chính và vòng tiêu điểm, còn chữ nút chính ghép với biến chữ đi cặp.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--luat-mau: 1</code>, <code>color: var(--accent)</code>, <code>background: var(--accent)</code>, <code>color: var(--accent-ink)</code> và <code>outline: 3px solid var(--accent)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>:root {
+  --luat-mau: 1;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a,
+.note-link,
+.text-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a:hover,
+.note-link:hover,
+.text-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary:hover {
+  filter: brightness(0.92);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+.page :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre>
+<p>Dùng <code>outline</code> thay cho <code>box-shadow</code> giữ vòng bàn phím rõ mà vẫn đúng luật không bóng.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> tô <code>.btn-ghost</code> nền xanh dương <code>#1d4ed8</code> chữ trắng. Hai nút hét to ngang nhau làm mắt phân vân. Xem xong thì xoá đi.</p>
+
+<h3>Bước 5: Ghi rõ hai ngoại lệ có lý do</h3>
+<p>Áp luật cứng nhắc sẽ vướng hai chỗ: chấm trạng thái sẵn sàng cần tròn và có màu xanh, còn năm cùng ngày tháng đang to ngang chữ nội dung chính. Luật tốt luôn ghi rõ ngoại lệ, giống nội quy "không đi giày vào nhà, trừ đôi dép sạch đặt ở hiên".</p>
+<p><img src="/tai-lieu/ttg/ttg-11-2-nam-luat/buoc-5.webp" width="1120" height="960" loading="lazy" alt="Trang cá nhân hoàn chỉnh sau bước năm với chấm xanh tròn trên đầu trang và các nhãn phụ gọn nhẹ ở đáy thẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Trong HTML, bạn gắn <code>data-ngoai-le</code> lên <code>.status-dot</code> để xin miễn góc bo lẫn màu nhấn, và gắn <code>data-ngoai-le</code> lên các thẻ <code>.meta</code> để xin miễn sàn chữ. Trong CSS, bạn điền <code>border-radius</code> cho chấm tròn và đặt <code>font-size</code> dịu nhẹ cho nhãn phụ.</p>
+<pre><code>&lt;!-- In HTML: mark the dot and every .meta span --&gt;
+&lt;span class="status-dot" data-ngoai-le="___" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;span class="meta" data-ngoai-le="___"&gt;2026&lt;/span&gt;
+
+/* In CSS: style only elements that declare the exception */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--luat-cach);
+  color: var(--muted);
+}
+.status-dot[data-ngoai-le~="bo"] {
+  width: var(--luat-cach);
+  height: var(--luat-cach);
+  border-radius: ___;
+  background: var(--status-ok);
+  flex-shrink: 0;
+}
+[data-ngoai-le~="chu"] {
+  font-size: ___;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.1:</strong> bộ chọn <code>[data-ngoai-le~="bo"]</code> khớp từ đứng riêng trong danh sách cách nhau bằng dấu cách, còn <code>tabular-nums</code> giữ các chữ số thẳng cột.</p></div>
+<p><strong>Đúng rồi khi:</strong> cạnh tên tác giả hiện ra chấm xanh lá tròn nhỏ, còn năm, nhãn kỹ thuật và ngày tháng đều nhẹ mắt hơn chữ thân bài.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao ta gắn CSS trực tiếp vào <code>data-ngoai-le</code> thay vì viết thẳng lên <code>.status-dot</code> và <code>.meta</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhìn hai bộ chọn thuộc tính trong CSS để đặt nhãn ngoại lệ khớp trong HTML, nhớ chấm trạng thái xin miễn cả góc lẫn màu. Trong CSS, dùng bán kính thật lớn cho chấm thành hình tròn, còn chữ phụ chỉ giảm nhẹ dưới sàn để mắt vẫn đọc rõ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>data-ngoai-le="bo mau"</code>, <code>data-ngoai-le="chu"</code>, <code>border-radius: 999px</code> và <code>font-size: 14px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>&lt;span class="status-dot" data-ngoai-le="bo mau" aria-hidden="true"&gt;&lt;/span&gt;
+
+&lt;span class="meta" data-ngoai-le="chu"&gt;2026&lt;/span&gt;</code></pre>
+<pre><code>.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--luat-cach);
+  color: var(--muted);
+}
+.status-dot[data-ngoai-le~="bo"] {
+  width: var(--luat-cach);
+  height: var(--luat-cach);
+  border-radius: 999px;
+  background: var(--status-ok);
+  flex-shrink: 0;
+}
+[data-ngoai-le~="chu"] {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+<p>Buộc CSS chỉ chạy khi có thuộc tính ngoại lệ giúp trang không bao giờ phá luật trong im lặng.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> gỡ <code>data-ngoai-le="bo mau"</code> khỏi <code>.status-dot</code>. Chấm xanh biến mất vì CSS từ chối ngoại lệ chưa khai báo. Xem xong thì dán lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng: kéo thử năm con số luật</span>
+    <span class="lc-sub">Kéo từng thanh để thấy cả trang đổi ngay và chép nhanh đoạn CSS.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-2-nam-luat.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ bạn mở tờ giấy đoán ra so nhé. Chữ thân là <strong>16px</strong>, dòng <strong>1,6</strong>; đệm thẻ và khe thẻ <strong>bằng nhau ở 24px</strong>; trần bo thẻ là <strong>8px</strong>, và cả trang có đúng <strong>9 nhãn phụ</strong> cỡ 14px cùng 1 chấm tròn 999px.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Màu nhấn</td><td>Tối đa 1 (<code>#a63617</code> / <code>#e57a57</code>)</td><td>Kéo mắt thẳng tới nút chính, tránh tranh chỗ.</td></tr>
+    <tr><td>Sàn chữ</td><td>16px, dòng 1,6</td><td>Đọc thoải mái dấu tiếng Việt ở mọi cỡ màn.</td></tr>
+    <tr><td>Trần bo góc</td><td>Tối đa 8px (nút 6px)</td><td>Mềm vừa đủ mà vẫn gọn tay.</td></tr>
+    <tr><td>Bóng đổ</td><td>0 lớp (viền 1px)</td><td>Giữ mặt trang phẳng và nhẹ mắt.</td></tr>
+    <tr><td>Bước cách</td><td>8px (khe 24px, đệm 24px)</td><td>Mọi khoảng hở chia hết cho 8 nên đều nhịp.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Nền sáng, chữ chính trên nền trang: 16,57 lần, đạt chuẩn AA.
+Nền sáng, chữ phụ trên nền thẻ: 7,15 lần, đạt chuẩn AA.
+Nền sáng, chữ trắng trên nút màu nhấn: 6,64 lần, đạt chuẩn AA.
+Nền tối, chữ chính trên nền trang: 15,64 lần, đạt chuẩn AA.
+Nền tối, chữ tối trên nút màu nhấn: 6,36 lần, đạt chuẩn AA.
+Năm số luật khai báo trong mã: tối đa 1 màu nhấn, chữ tối thiểu 16px, bo tối đa 8px, số lớp bóng 0, bước cách 8px.
+Số ngoại lệ đánh dấu rõ trong HTML: 1 chấm trạng thái tròn và 9 nhãn thông tin phụ.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: viết luật bằng tính từ mơ hồ.</strong> Câu kiểu "nhìn cho hiện đại" không kiểm được đúng sai; bạn hãy đổi thành giới hạn đếm được như tối đa mấy màu hay nhỏ nhất mấy điểm ảnh.</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: phá lệ ngầm cho một chỗ duy nhất.</strong> Tô thêm màu phụ hay hạ chữ xuống 12px mà không ghi chú sẽ làm bộ luật nhanh chóng vô hiệu; mọi ngoại lệ đều cần gắn <code>data-ngoai-le</code>.</p></div>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-11-2-nam-luat/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc bấm ở Phần 2 trang mô phỏng) và tìm bảy lỗi trong năm phút rồi mới mở đáp án.</p>
+<details>
+  <summary>Mở sau khi tự tìm: bảy lỗi trên bản xấu</summary>
+  <ol>
+    <li>Nút phụ tô xanh dương cạnh nút đất nung, phá luật một màu nhấn.</li>
+    <li>Thẻ đầu đổ bóng dày 34px, phá luật không bóng.</li>
+    <li>Thẻ thứ hai bo góc 26px, vượt trần 8px.</li>
+    <li>Thẻ thứ ba bóp đệm 7px và 11px, lệch nhịp 8 và sát mép.</li>
+    <li>Đoạn mở đầu hạ còn 12,5px, rơi dưới sàn 16px.</li>
+    <li>Chấm xanh tròn thiếu <code>data-ngoai-le</code> để ghi rõ ngoại lệ.</li>
+    <li>Thanh điều hướng thêm màu tím thứ ba và xoá vòng <code>outline</code>.</li>
+  </ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Bạn dán trọn tệp HTML của mình vào Phần 3 của <a href="/tai-lieu/ttg/ttg-11-2-nam-luat.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a> rồi bấm "Chấm bài". Hãy bấm thử "Dán lời giải mẫu" và "Dán bản xấu", rồi kéo thanh độ rõ ở khung chồng hình để so với mẫu trước khi mở <a href="/tai-lieu/ttg/ttg-11-2-nam-luat/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<p>Không có gu nào hơn gu nào: góc vuông hợp với sổ ghi chép kỹ thuật, còn góc bo rộng kèm bóng nhẹ hợp với ứng dụng thân thiện. Chọn bộ luật hợp với việc của trang trước khi sang Bài 11.3.</p>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành chính (35 phút, không dùng AI)</strong></p>
+  <p>Đổi ít nhất <strong>ba luật</strong> theo gu riêng mà vẫn qua 7/7 tiêu chí máy chấm:</p>
+  <ul>
+    <li><strong>Cần giữ:</strong> <code>id="trang"</code>, các lớp <code>.site-head</code>, <code>.hero</code>, <code>.projects-grid</code>, <code>.card</code>, <code>.card-body</code>, <code>.btn-primary</code>, <code>.note-item</code>, <code>.site-foot</code> và <code>data-ngoai-le</code>.</li>
+    <li><strong>Khoảng máy cho qua:</strong> <code>--luat-mau</code> từ 1 tới 2; <code>--luat-chu</code> từ 15px tới 18px (H1 từ 1,75 lần sàn); <code>--luat-bo</code> từ 0px tới 16px; <code>--luat-bong</code> từ 0 tới 2; <code>--luat-cach</code> từ 4px tới 10px.</li>
+    <li><strong>Tự do đổi:</strong> màu nhấn đạt tương phản 4,5 lần và dự án thật của bạn. Ví dụ: thử <code>--luat-bo: 0px</code>, <code>--luat-chu: 18px</code>, <code>--luat-cach: 6px</code> với màu <code>#1e3a8a</code>, hoặc <code>--luat-bo: 14px</code> và <code>--luat-bong: 1</code>.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> trang đổi rõ gu riêng, đạt 7/7 ở máy chấm, không tràn ngang ở 390px và đọc rõ ở hai nền sáng tối.</p>
+</div>
+<p>Ghi ba dòng vào <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> năm con số luật và hai ngoại lệ bạn chốt.</li>
+  <li><strong>Vì sao:</strong> một câu nối bộ luật với mục đích trang.</li>
+  <li><strong>Bỏ gì:</strong> một chi tiết bạn bỏ để luật gọn.</li>
+</ol>
+<p>Ví dụ: "1. Chọn 1 màu xanh mực, sàn 17px, bo 0px, 0 bóng, bước 8px, ngoại lệ chấm tròn và ngày 14px. 2. Trang là sổ ghi chú nên góc vuông giúp danh sách dễ quét. 3. Bỏ nền chuyển màu đầu trang vì làm nút chính bị chìm."</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Không có file Figma, bạn giữ nhiều màn hình đồng nhất bằng cách nào?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Trước khi dựng, mình viết năm luật đo được bằng biến CSS: một màu nhấn, sàn chữ 16px, trần bo 8px, không bóng và bước 8px. Ngoại lệ như chấm tròn hay ngày 14px đều gắn thuộc tính dữ liệu. Đánh đổi là thêm chi tiết hơi chậm lúc đầu, nhưng theo kinh nghiệm của mình cách này giúp kiểm nhanh bằng DevTools và giữ trang đồng nhất."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "Without Figma, I set five measurable CSS rules: one accent, 16px text floor, 8px radius cap, zero shadows, and an 8px step. Exceptions get a data attribute, keeping every screen consistent and easy to check in DevTools."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design constraint</span><span class="v">ràng buộc thiết kế: giới hạn đặt trước để các quyết định không trôi.</span></div>
+  <div class="kv"><span class="k">measurable rule</span><span class="v">luật đo được: quy ước có con số hoặc dấu hiệu mắt kiểm rõ.</span></div>
+  <div class="kv"><span class="k">explicit exception</span><span class="v">ngoại lệ ghi rõ: trường hợp đi khác luật có đánh dấu trong mã.</span></div>
+  <div class="kv"><span class="k">type floor</span><span class="v">sàn cỡ chữ: mức chữ nhỏ nhất cho văn bản đọc thường.</span></div>
+  <div class="kv"><span class="k">spacing step</span><span class="v">bước khoảng cách: đơn vị gốc nhân ra mọi đệm và khe hở.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Luật thiết kế chỉ hữu ích khi kiểm được đúng sai bằng mắt hoặc bằng số đo.</li>
+  <li>Đặt năm luật vào biến CSS giúp cả trang giữ một nhịp và đổi gu rất nhanh.</li>
+  <li>Mọi ngoại lệ hợp lý cần gắn <code>data-ngoai-le</code> thay vì phá lệ ngầm.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Using CSS custom properties</span><span class="lc-sub">developer.mozilla.org · Cách khai báo và dùng biến CSS</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Contrast (Minimum)</span><span class="lc-sub">w3.org · Chuẩn tương phản AA</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Nền tảng web 12.4: Token thiết kế và chế độ sáng/tối</span><span class="lc-sub">Ôn lại biến màu và chủ đề sáng tối</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

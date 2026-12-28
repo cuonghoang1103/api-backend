@@ -1,0 +1,612 @@
+<span class="eyebrow">Chapter 9 · Lesson 9.2</span>
+<h2>Parallax: near moves fast, far moves slow</h2>
+<p class="lead">By the end of this lesson, you will have a hand-coded highland journal on your computer with a four-layer scene that feels genuinely deep. As you scroll or sweep your pointer, foreground pines glide fast, middle hills drift calmly, and the sun barely stirs. Every move stays gentle and freezes under reduced motion.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/mau.html" target="_blank" rel="noopener">Still Wind Hill model page</a> first. Sweep your pointer across the frame, scroll through the notes below, and click replay. Keep DevTools closed and jot down three guesses so we can check them later:</p>
+<ol>
+  <li>Push your pointer to the edge and scroll gently: how wide a hidden bleed do you guess each layer hides outside the frame so no gap opens, around 10 px, 25 px, or 40 px?</li>
+  <li>Compare the foreground pines with the sun: roughly how many times faster does the near layer move, about 2 times, 5 times, or 10 times?</li>
+  <li>Flick your pointer fast and stop abruptly: does the scene halt in one frame, glide for about half a second, or drift over two seconds?</li>
+</ol>
+
+<h3>Break the scene into layers</h3>
+<p>A flat drawing carries no sense of distance on its own. We split the view into five independent layers from back to front:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Sky layer</span><span class="lz-t">farthest backdrop</span><span class="lz-d">Holds the sky bands, sun or moon disc, and two wisps of cloud.</span></div>
+  <div class="lz-layer"><span class="lz-k">Far mountains</span><span class="lz-t">distant horizon</span><span class="lz-d">Two misty sage ridges build a soft horizon behind the valley.</span></div>
+  <div class="lz-layer"><span class="lz-k">Scene caption</span><span class="lz-t">in-scene title</span><span class="lz-d">Places the title in open sky with clear contrast in both themes.</span></div>
+  <div class="lz-layer"><span class="lz-k">Midground hills</span><span class="lz-t">focal valley</span><span class="lz-d">Rolling slopes with pines and a small wooden cabin with a lit window.</span></div>
+  <div class="lz-layer"><span class="lz-k">Foreground pines</span><span class="lz-t">closest frame</span><span class="lz-d">Dark pine silhouettes frame the bottom, paired with a motion control bar.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save it locally. It holds the light and dark tokens, system fonts, four SVG layers, and three notes so the page scrolls. Right now the four SVGs stack vertically; your code starts below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Stack the four layers into a stage with bleed</h3>
+<p>So layers can slide without showing bare strips at the border, we stack all four drawings in one clipped frame and extend every edge outward. Picture a paper shadow-box theatre: each sheet is wider than the wooden window, hiding spare margin behind the frame so sliding never shows empty wall. After this step, the four strips merge into one rounded landscape.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-1.webp" width="1040" height="680" loading="lazy" alt="Four landscape layers stacked cleanly inside one rounded frame while the title stays hidden behind the sky"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.stage</code>, set <code>position</code> as the anchor and <code>overflow</code> to clip excess artwork. On <code>.layer</code>, set <code>position</code> to overlay the drawings, then add negative <code>inset</code> paired with matching <code>width</code> and <code>height</code> expansion across both opposite sides. Check <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Web Foundations 12.1</a> if you want a refresher on positioning.</p>
+<pre><code>/* Step 1: Stack layers in a clipped stage with hidden bleed */
+.stage {
+  position: ___;
+  height: clamp(340px, 56vw, 460px);
+  border-radius: 16px;
+  overflow: ___;
+  border: 1px solid var(--line);
+}
+
+.layer {
+  position: ___;
+  inset: ___;
+  width: calc(100% + ___);
+  height: calc(100% + ___);
+  pointer-events: none;
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>clamp(340px, 56vw, 460px)</code> scales height between two limits, and <code>pointer-events: none</code> lets mouse events pass through the SVGs to the stage.</p></div>
+<p><strong>You got it when:</strong> the four vertical strips collapse into one rounded landscape showing sky, ridges, cabin, and dark pines overlaid neatly, while the title is still hidden behind the sky.</p>
+<details><summary>Hint 1: a question back</summary><p>If the fastest layer moves a bit over thirty pixels one way, how much hidden margin must each edge carry, and how many opposite sides must you add to width and height?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The stage needs to anchor coordinates and clip overflow. Each layer sits inside that box with an equal negative offset on all four edges, so width and height must add twice that offset.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>position: relative</code>, <code>overflow: hidden</code>, <code>position: absolute</code>, <code>inset: -40px</code>, and <code>calc(100% + 80px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>    /* Step 1: Stack layers in a clipped stage with hidden bleed */
+    .stage {
+      position: relative;
+      height: clamp(340px, 56vw, 460px);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .layer {
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      pointer-events: none;
+    }</code></pre><p>A 40 px bleed per side exceeds the 34 px worst-case shift so the border never tears open.</p></details>
+<p><strong>Now break it on purpose:</strong> temporarily remove <code>overflow: hidden</code> from <code>.stage</code> and reload. Every layer spills 40 px outside the frame on all four sides. Restore it afterward.</p>
+
+<h3>Step 2: Assign depth speeds and seat the title in the stack</h3>
+<p>Look out of a moving train window: distant mountains barely creep while trackside trees rush past. That speed gap between near and far is parallax. After this step, each layer holds its own <code>--depth</code> weight, the title surfaces in the upper-left sky, and every layer shares one GPU transform formula.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-2.webp" width="1040" height="680" loading="lazy" alt="The title now appears crisply in the upper-left sky in front of distant mountains and behind the foreground pines"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Set increasing <code>--depth</code> weights on the sky, the caption, and the foreground pines. In the shared rule, hint the animated property in <code>will-change</code>, then write a 3D translation in <code>transform</code> with a negative horizontal shift so leaning right slides nearby trees left.</p>
+<pre><code>/* Step 2: Depth speeds, layer order, and GPU-only transform */
+.layer-sky  { --depth: ___; z-index: 1; }
+.layer-far  { --depth: 0.24; z-index: 2; }
+.scene-caption {
+  --depth: ___;
+  position: absolute;
+  left: clamp(20px, 4vw, 44px);
+  top: clamp(22px, 4vw, 40px);
+  z-index: 3;
+  max-width: 28ch;
+}
+.layer-mid  { --depth: 0.50; z-index: 4; }
+.layer-near { --depth: ___; z-index: 5; }
+
+.layer,
+.scene-caption {
+  will-change: ___;
+  transform: ___(
+    calc(var(--px, 0) * var(--depth) * ___),
+    calc((var(--py, 0) * -12px + var(--sy, 0) * -28px) * var(--depth)),
+    0
+  );
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.3 and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>:</strong> <code>ch</code> measures the width of a zero character, and <code>will-change: transform</code> prepares a compositor layer.</p></div>
+<p><strong>You got it when:</strong> the title appears crisply in the upper-left sky instead of being buried, while the scene stays still because all variables default to 0.</p>
+<details><summary>Hint 1: a question back</summary><p>If far ridges sit above two tenths and mid hills at half, how tiny should sky be and how close to one should near sit? When you lean right, which way does a nearby tree slide?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a value under one tenth for sky, a value between far and mid for caption, and a value near one for near. Use the 3D CSS translation function, name that property in <code>will-change</code>, and keep horizontal amplitude modest and negative.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>0.08</code> for sky, <code>0.36</code> for caption, <code>0.85</code> for near, <code>will-change: transform</code>, <code>translate3d</code>, and <code>-24px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>    /* Step 2: Depth speeds, layer order, and GPU-only transform */
+    .layer-sky  { --depth: 0.08; z-index: 1; }
+    .layer-far  { --depth: 0.24; z-index: 2; }
+    .scene-caption {
+      --depth: 0.36;
+      position: absolute;
+      left: clamp(20px, 4vw, 44px);
+      top: clamp(22px, 4vw, 40px);
+      z-index: 3;
+      max-width: 28ch;
+    }
+    .layer-mid  { --depth: 0.50; z-index: 4; }
+    .layer-near { --depth: 0.85; z-index: 5; }
+
+    .layer,
+    .scene-caption {
+      will-change: transform;
+      transform: translate3d(
+        calc(var(--px, 0) * var(--depth) * -24px),
+        calc((var(--py, 0) * -12px + var(--sy, 0) * -28px) * var(--depth)),
+        0
+      );
+    }</code></pre><p>Keeping the math in CSS lets JavaScript update just three variables on one container instead of touching every layer.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>.scene-caption</code> to <code>z-index: 0</code> and reload. The title disappears behind the sky rectangle. Restore <code>3</code> afterward.</p>
+
+<h3>Step 3: Drive vertical parallax from page scroll</h3>
+<p>Now we wire <code>--sy</code> to page scroll. Think of a stage fader with 0 in the middle and hard stops at -1 and +1: whatever the screen height, we map the stage position into that tidy range before handing it to CSS. After this step, foreground pines settle about 5 px lower on load, and scrolling down lifts near layers faster than far ones.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-3.webp" width="1040" height="680" loading="lazy" alt="With scroll parallax connected, the foreground pines settle slightly lower relative to distant ridges, opening the valley"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Paste beneath <code>// Your script starts here</code>. In <code>paint</code>, write the scroll variable; in <code>readScroll</code>, measure the stage box on screen and divide its top offset by its height. On the scroll listener, add the non-blocking option (see <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Web Foundations 4.5</a> for event basics).</p>
+<pre><code>/* Step 3: Drive vertical parallax from scroll */
+const stage = document.getElementById('stage');
+const clamp = (v, min, max) =&gt; Math.min(max, Math.max(min, v));
+const state = { px: 0, py: 0, sy: 0, tx: 0, ty: 0, tsy: 0 };
+
+function paint() {
+  stage.style.setProperty('--px', state.px.toFixed(4));
+  stage.style.setProperty('--py', state.py.toFixed(4));
+  stage.style.setProperty('___', state.sy.toFixed(4));
+}
+
+let schedule = () =&gt; {
+  state.sy = state.tsy;
+  paint();
+};
+
+function readScroll() {
+  const r = stage.___();
+  state.tsy = clamp(___, -1, 1);
+  schedule();
+}
+
+window.addEventListener('scroll', readScroll, { ___: true });
+window.addEventListener('resize', readScroll, { passive: true });
+readScroll();</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 4.6:</strong> <code>{ passive: true }</code> promises not to call <code>preventDefault()</code>, keeping scrolling instant.</p></div>
+<p><strong>You got it when:</strong> scrolling slowly down toward the journal cards moves the foreground pines upward faster than the hillside cabin while the sun barely budges.</p>
+<details><summary>Hint 1: a question back</summary><p>As you scroll down, does <code>r.top</code> turn negative or grow larger? To make progress positive as the stage rises, what sign belongs in front of <code>r.top / r.height</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The first variable matches the scroll variable in Step 2. Call the DOM bounding-box method, negate the top-to-height ratio, and enable the non-blocking listener option.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>'--sy'</code>, <code>getBoundingClientRect</code>, <code>-r.top / r.height</code>, and <code>passive</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>    /* Step 3: Drive vertical parallax from scroll */
+    const stage = document.getElementById('stage');
+    const clamp = (v, min, max) =&gt; Math.min(max, Math.max(min, v));
+    const state = { px: 0, py: 0, sy: 0, tx: 0, ty: 0, tsy: 0 };
+
+    function paint() {
+      stage.style.setProperty('--px', state.px.toFixed(4));
+      stage.style.setProperty('--py', state.py.toFixed(4));
+      stage.style.setProperty('--sy', state.sy.toFixed(4));
+    }
+
+    let schedule = () =&gt; {
+      state.sy = state.tsy;
+      paint();
+    };
+
+    function readScroll() {
+      const r = stage.getBoundingClientRect();
+      state.tsy = clamp(-r.top / r.height, -1, 1);
+      schedule();
+    }
+
+    window.addEventListener('scroll', readScroll, { passive: true });
+    window.addEventListener('resize', readScroll, { passive: true });
+    readScroll();</code></pre><p>Clamping to <code>[-1, 1]</code> ensures no layer ever outruns its 40 px bleed on long pages.</p></details>
+
+<h3>Step 4: Add pointer motion with smooth easing</h3>
+<p>Raw mouse coordinates make every trackpad twitch jerk the forest around. We smooth it with frame-by-frame linear interpolation (called lerp): imagine tying the scene to your finger with a soft rubber band so each frame closes a small slice of the gap before slowing to rest. After this step, the scene opens at a poised angle and glides smoothly with your pointer.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-4.webp" width="1040" height="680" loading="lazy" alt="The landscape rests at a composed parallax angle, with foreground pines shifted visibly left relative to the cabin and sun"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Append beneath Step 3. Pick a small factor below 0.15 for <code>ease</code>, compute target minus current in <code>tick</code>, and schedule the next frame with the browser frame callback (covered in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>). In <code>onPointerMove</code>, map horizontal ratio from 0..1 to -1..1 around the centre.</p>
+<pre><code>/* Step 4: Follow pointer with smooth easing */
+const ease = ___;
+let rafId = 0;
+
+function tick() {
+  rafId = 0;
+  state.px += (___) * ease;
+  state.py += (state.ty - state.py) * ease;
+  state.sy += (state.tsy - state.sy) * ease;
+  paint();
+  const gap = Math.abs(state.tx - state.px) + Math.abs(state.ty - state.py) + Math.abs(state.tsy - state.sy);
+  if (gap &gt; 0.001) rafId = ___(tick);
+}
+
+schedule = () =&gt; {
+  if (!rafId) rafId = requestAnimationFrame(tick);
+};
+
+function onPointerMove(e) {
+  const r = stage.getBoundingClientRect();
+  state.tx = clamp(___, -1, 1);
+  state.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+  schedule();
+}
+
+function onPointerLeave() {
+  state.tx = 0;
+  state.ty = 0;
+  schedule();
+}
+
+stage.addEventListener('pointermove', onPointerMove);
+stage.addEventListener('pointerleave', onPointerLeave);
+state.px = state.tx = 0.65;
+state.py = state.ty = -0.35;
+paint();</code></pre>
+<p><strong>You got it when:</strong> reloading shifts foreground pines about 13 px left relative to Step 3; sweeping your pointer across and leaving the frame lets every layer coast calmly back to centre.</p>
+<details><summary>Hint 1: a question back</summary><p>To map a 0-to-1 ratio into a balanced -1-to-+1 range, what do you multiply by and subtract? And each frame, do you step by target minus current or current minus target?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a fraction under one tenth, apply the same easing and normalization pattern used on the vertical axis, and schedule the next frame with the browser frame callback.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>ease = 0.08</code>, fill in <code>state.tx - state.px</code>, call <code>requestAnimationFrame(tick)</code>, and map with <code>((e.clientX - r.left) / r.width) * 2 - 1</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>    /* Step 4: Follow pointer with smooth easing */
+    const ease = 0.08;
+    let rafId = 0;
+
+    function tick() {
+      rafId = 0;
+      state.px += (state.tx - state.px) * ease;
+      state.py += (state.ty - state.py) * ease;
+      state.sy += (state.tsy - state.sy) * ease;
+      paint();
+      const gap = Math.abs(state.tx - state.px) + Math.abs(state.ty - state.py) + Math.abs(state.tsy - state.sy);
+      if (gap &gt; 0.001) rafId = requestAnimationFrame(tick);
+    }
+
+    schedule = () =&gt; {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    function onPointerMove(e) {
+      const r = stage.getBoundingClientRect();
+      state.tx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+      state.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+      schedule();
+    }
+
+    function onPointerLeave() {
+      state.tx = 0;
+      state.ty = 0;
+      schedule();
+    }
+
+    stage.addEventListener('pointermove', onPointerMove);
+    stage.addEventListener('pointerleave', onPointerLeave);
+    state.px = state.tx = 0.65;
+    state.py = state.ty = -0.35;
+    paint();</code></pre><p>Stopping automatically once <code>gap &lt;= 0.001</code> burns zero CPU at rest.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>ease</code> to <code>1</code> and sweep fast. Every layer snaps harshly to hand jitters. Change it back to <code>0.08</code> afterward.</p>
+
+<h3>Step 5: Keep it gentle, pause when hidden, and clean up</h3>
+<p>Background layers drifting out of sync with scroll can feel as queasy as reading on a moving bus. Responsible parallax wears three seatbelts: freezing automatically for OS reduced motion, offering a toggle right under the frame, and pausing loops when hidden or exiting. After this step, the control bar appears beneath the scene.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-2-thi-sai/buoc-5.webp" width="1040" height="680" loading="lazy" alt="A clean control bar appears below the stage with Replay and Reduce Motion buttons plus a short status note"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Paste this control bar in place of <code>&lt;!-- Step 5 controls go here --&gt;</code> right under <code>&lt;/section&gt;</code>:</p>
+<pre class="cho-san"><code>&lt;div class="motion-bar"&gt;
+  &lt;button id="replay" type="button"&gt;Chạy lại nhịp thử&lt;/button&gt;
+  &lt;button id="toggle-motion" type="button" aria-pressed="false"&gt;Giảm chuyển động&lt;/button&gt;
+  &lt;span id="motion-note" class="motion-note" aria-live="polite"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<p>Next, add CSS to freeze <code>transform</code> in the reduced-motion query. In JavaScript, check the hidden-tab property in <code>schedule</code>, cancel frames in <code>stopLoops</code>, and attach both the visibility event and the page-exit cleanup event.</p>
+<pre><code>/* Step 5: Motion bar and reduced-motion freeze */
+.motion-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+
+.motion-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+[data-reduced="true"] .layer,
+[data-reduced="true"] .scene-caption {
+  transform: none;
+}
+
+@media (___: reduce) {
+  .layer,
+  .scene-caption {
+    transform: none;
+  }
+}</code></pre>
+<pre><code>/* Step 5: Respect reduced motion, pause when hidden, replay and clean up */
+const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+const replayBtn = document.getElementById('replay');
+const toggleBtn = document.getElementById('toggle-motion');
+const note = document.getElementById('motion-note');
+let reduced = mq.matches;
+let replayId = 0;
+
+const baseSchedule = schedule;
+schedule = () =&gt; {
+  if (!reduced &amp;&amp; !___) baseSchedule();
+};
+
+function stopLoops() {
+  ___(rafId);
+  cancelAnimationFrame(replayId);
+  rafId = 0;
+  replayId = 0;
+}
+
+function applyReduced(on) {
+  reduced = on;
+  stage.dataset.reduced = String(on);
+  toggleBtn.setAttribute('aria-pressed', String(on));
+  toggleBtn.textContent = on ? 'Bật lại chuyển động' : 'Giảm chuyển động';
+  note.textContent = on ? 'Đang đứng yên để đỡ mỏi mắt.' : 'Di chuột hoặc cuộn nhẹ để ngắm khung cảnh.';
+  if (on) {
+    stopLoops();
+    state.px = state.py = state.sy = state.tx = state.ty = state.tsy = 0;
+    paint();
+  } else {
+    readScroll();
+    state.tx = 0.65;
+    state.ty = -0.35;
+    schedule();
+  }
+}
+
+function runReplay() {
+  if (reduced) return;
+  cancelAnimationFrame(replayId);
+  const t0 = performance.now();
+  const step = (now) =&gt; {
+    const p = clamp((now - t0) / 1600, 0, 1);
+    state.tx = Math.sin(p * Math.PI * 1.5 - Math.PI * 0.5) * 0.72;
+    state.ty = -0.35 * p;
+    schedule();
+    if (p &lt; 1 &amp;&amp; !document.hidden &amp;&amp; !reduced) {
+      replayId = requestAnimationFrame(step);
+    } else {
+      replayId = 0;
+      state.tx = 0.65;
+      state.ty = -0.35;
+      schedule();
+    }
+  };
+  replayId = requestAnimationFrame(step);
+}
+
+function onVis() {
+  if (document.hidden) stopLoops();
+  else schedule();
+}
+
+function onMq(e) {
+  applyReduced(e.matches);
+}
+
+function cleanup(event) {
+  stopLoops();
+  if (event.persisted) return; // the Back button may bring this page back as it was
+  window.removeEventListener('scroll', readScroll);
+  window.removeEventListener('resize', readScroll);
+  stage.removeEventListener('pointermove', onPointerMove);
+  stage.removeEventListener('pointerleave', onPointerLeave);
+  document.removeEventListener('visibilitychange', onVis);
+  mq.removeEventListener('change', onMq);
+}
+
+replayBtn.addEventListener('click', runReplay);
+toggleBtn.addEventListener('click', () =&gt; applyReduced(!reduced));
+document.addEventListener('___', onVis);
+mq.addEventListener('change', onMq);
+window.addEventListener('___', cleanup);
+applyReduced(mq.matches);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a> and Lesson 7.7:</strong> <code>window.matchMedia</code> reads the same OS motion setting as CSS, and removing listeners on exit frees memory.</p></div>
+<p><strong>You got it when:</strong> the control bar sits neatly under the frame, Replay sweeps gently before resting, and Reduce Motion locks all layers still.</p>
+<details><summary>Hint 1: a question back</summary><p>Once a visitor switches tabs, who benefits if your loop keeps running? Which boolean on <code>document</code> and which event let you pause right away?</p></details>
+<details><summary>Hint 2: a direction</summary><p>The CSS media feature matches the OS reduced-motion setting; in script, check the document's hidden-tab property, cancel pending frames, and listen for both tab-visibility changes and page exit.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>prefers-reduced-motion</code>, <code>document.hidden</code>, <code>cancelAnimationFrame</code>, <code>'visibilitychange'</code>, and <code>'pagehide'</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>    &lt;div class="motion-bar"&gt;
+      &lt;button id="replay" type="button"&gt;Chạy lại nhịp thử&lt;/button&gt;
+      &lt;button id="toggle-motion" type="button" aria-pressed="false"&gt;Giảm chuyển động&lt;/button&gt;
+      &lt;span id="motion-note" class="motion-note" aria-live="polite"&gt;&lt;/span&gt;
+    &lt;/div&gt;</code></pre><pre><code>    /* Step 5: Motion bar and reduced-motion freeze */
+    .motion-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 14px;
+    }
+
+    .motion-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    [data-reduced="true"] .layer,
+    [data-reduced="true"] .scene-caption {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .layer,
+      .scene-caption {
+        transform: none;
+      }
+    }</code></pre><pre><code>    /* Step 5: Respect reduced motion, pause when hidden, replay and clean up */
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const replayBtn = document.getElementById('replay');
+    const toggleBtn = document.getElementById('toggle-motion');
+    const note = document.getElementById('motion-note');
+    let reduced = mq.matches;
+    let replayId = 0;
+
+    const baseSchedule = schedule;
+    schedule = () =&gt; {
+      if (!reduced &amp;&amp; !document.hidden) baseSchedule();
+    };
+
+    function stopLoops() {
+      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(replayId);
+      rafId = 0;
+      replayId = 0;
+    }
+
+    function applyReduced(on) {
+      reduced = on;
+      stage.dataset.reduced = String(on);
+      toggleBtn.setAttribute('aria-pressed', String(on));
+      toggleBtn.textContent = on ? 'Bật lại chuyển động' : 'Giảm chuyển động';
+      note.textContent = on ? 'Đang đứng yên để đỡ mỏi mắt.' : 'Di chuột hoặc cuộn nhẹ để ngắm khung cảnh.';
+      if (on) {
+        stopLoops();
+        state.px = state.py = state.sy = state.tx = state.ty = state.tsy = 0;
+        paint();
+      } else {
+        readScroll();
+        state.tx = 0.65;
+        state.ty = -0.35;
+        schedule();
+      }
+    }
+
+    function runReplay() {
+      if (reduced) return;
+      cancelAnimationFrame(replayId);
+      const t0 = performance.now();
+      const step = (now) =&gt; {
+        const p = clamp((now - t0) / 1600, 0, 1);
+        state.tx = Math.sin(p * Math.PI * 1.5 - Math.PI * 0.5) * 0.72;
+        state.ty = -0.35 * p;
+        schedule();
+        if (p &lt; 1 &amp;&amp; !document.hidden &amp;&amp; !reduced) {
+          replayId = requestAnimationFrame(step);
+        } else {
+          replayId = 0;
+          state.tx = 0.65;
+          state.ty = -0.35;
+          schedule();
+        }
+      };
+      replayId = requestAnimationFrame(step);
+    }
+
+    function onVis() {
+      if (document.hidden) stopLoops();
+      else schedule();
+    }
+
+    function onMq(e) {
+      applyReduced(e.matches);
+    }
+
+    function cleanup(event) {
+      stopLoops();
+      if (event.persisted) return; // the Back button may bring this page back as it was
+      window.removeEventListener('scroll', readScroll);
+      window.removeEventListener('resize', readScroll);
+      stage.removeEventListener('pointermove', onPointerMove);
+      stage.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVis);
+      mq.removeEventListener('change', onMq);
+    }
+
+    replayBtn.addEventListener('click', runReplay);
+    toggleBtn.addEventListener('click', () =&gt; applyReduced(!reduced));
+    document.addEventListener('visibilitychange', onVis);
+    mq.addEventListener('change', onMq);
+    window.addEventListener('pagehide', cleanup);
+    applyReduced(mq.matches);</code></pre><p>CSS freezes frame one before scripts run, while JavaScript halts the loop to save battery.</p></details>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-9-2-thi-sai.html?lang=en" target="_blank" rel="noopener">Open the Lesson 9.2 interactive lab &amp; grader</a></span>
+    <span class="lc-sub">Drag amplitude, bleed, and depth sliders live to see where edges leak.</span>
+  </span>
+</div>
+<p>Compare your three opening guesses with the measured model:</p>
+<ol>
+  <li><strong>Hidden bleed:</strong> 40 px per side, exceeding the 34 px worst-case shift with 6 px to spare.</li>
+  <li><strong>Speed ratio:</strong> foreground pines (0.85) move 10.63 times faster than the sky (0.08).</li>
+  <li><strong>Settle time:</strong> with <code>ease</code> at 0.08, the scene closes 95% of the gap in about 0.60 seconds.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Model value</th><th>Why that number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Layer bleed</td><td><code>inset: -40px</code></td><td>Exceeds the 34 px worst-case shift so no gap shows.</td></tr>
+    <tr><td>Depth ladder</td><td>0.08 · 0.24 · 0.36 · 0.50 · 0.85</td><td>Steps evenly from far to near so five planes read cleanly.</td></tr>
+    <tr><td>Amplitudes</td><td>-24 px (X), -12 px (pointer Y), -28 px (scroll Y)</td><td>From practice, keeping travel under 35 px gives clear depth without strain.</td></tr>
+    <tr><td>Easing <code>ease</code></td><td>0.08 per frame</td><td>Softens mouse jitter while still settling in about 0.6 seconds.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary>
+<div class="out">Sky and sun layer: depth 0.08, max horizontal shift 1.9 px, max scroll shift 2.2 px, worst-case vertical shift 3.2 px.
+Far mountain layer: depth 0.24, max horizontal shift 5.8 px, max scroll shift 6.7 px, worst-case vertical shift 9.6 px.
+In-scene caption: depth 0.36, max horizontal shift 8.6 px, max scroll shift 10.1 px, worst-case vertical shift 14.4 px.
+Midground hills and cabin: depth 0.50, max horizontal shift 12.0 px, max scroll shift 14.0 px, worst-case vertical shift 20.0 px.
+Foreground pine layer: depth 0.85, max horizontal shift 20.4 px, max scroll shift 23.8 px, worst-case vertical shift 34.0 px.
+Speed ratio between the nearest and farthest layers: 10.63x.
+Each edge carries 40 px of hidden bleed, exceeding the 34.0 px worst-case vertical shift with 6.0 px to spare.
+With an easing factor of 0.08 at 60 frames per second, the scene closes 95% of the gap in 36 frames (about 0.60 seconds).
+Light mode caption contrast is 12.10:1 for the title and 7.27:1 for the subtitle; dark mode measures 15.63:1 and 9.17:1 (all above WCAG AA).
+By contrast, the ugly version's caption box reaches only 1.91:1, well below readable contrast.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: animating <code>top</code> and <code>left</code> instead of <code>transform</code>.</strong> Fast scrolling stutters on weaker devices because layout recalculates every frame. Keep <code>inset</code> fixed and animate only <code>translate3d</code> (see <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>; layering Blender renders comes in Lesson 9.5).</p></div>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: pushing amplitudes too far or skipping bleed.</strong> Swinging layers 80 or 100 px causes dizziness and tears gaps at the corners. Always ensure combined max shift times the largest depth stays smaller than your negative <code>inset</code>.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/xau.html" target="_blank" rel="noopener">ugly version</a> (or section 2 of the lab) and find all 7 errors in 5 minutes.</p>
+<details><summary>Open after looking: all 7 errors</summary>
+<ol>
+  <li><strong>Error 1:</strong> <code>inset: 0</code> leaves zero bleed, tearing pale gaps at the edges.</li>
+  <li><strong>Error 2:</strong> sky depth 0.92 moves faster than the foreground pines.</li>
+  <li><strong>Error 3:</strong> 110 px horizontal and 90 px scroll swings trigger dizziness.</li>
+  <li><strong>Error 4:</strong> animating <code>left</code> and <code>top</code> instead of <code>transform</code> causes jank.</li>
+  <li><strong>Error 5:</strong> caption box at 1.91:1 contrast and depth 1.35 flies past the trees.</li>
+  <li><strong>Error 6:</strong> near pines have depth 0.10 and snap raw without easing.</li>
+  <li><strong>Error 7:</strong> ignores <code>prefers-reduced-motion</code> with no stop button.</li>
+</ol>
+</details>
+
+<h3>Grade yourself and overlay</h3>
+<p>Paste your file into section 3 of the <a href="/tai-lieu/ttg/ttg-9-2-thi-sai.html?lang=en" target="_blank" rel="noopener">interactive lab</a> to grade all 7 criteria in the sandbox and compare alignment with the overlay. Once you have fixed any mismatches, compare with the <a href="/tai-lieu/ttg/ttg-9-2-thi-sai/loi-giai.html" target="_blank" rel="noopener">solution file</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Main practice (30 to 45 minutes, by hand without AI)</strong></p>
+<p>Turn Still Wind Hill into a scene of your own, such as a dusk harbour or rainy rooftops. Change at least three decisions: light and dark colours, the SVG artwork and title, and your speed and easing feel.</p>
+<p>To keep passing 7/7 in the grader, keep <code>#stage</code>, <code>.layer</code>, <code>.layer-sky</code>, <code>.layer-far</code>, <code>.layer-mid</code>, <code>.layer-near</code>, <code>.scene-caption</code>, <code>#replay</code>, and <code>#toggle-motion</code>. You can pick bleed from 24 to 56 px (larger than max shift), four strictly increasing <code>--depth</code> values (sky 0.04 to 0.20, near 0.65 to 0.95, caption lower than near), horizontal amplitude 16 to 32 px, scroll amplitude 20 to 36 px, <code>ease</code> 0.06 to 0.20, and full reduced-motion support. Palette, theme, and copy are yours.</p>
+<p><strong>Done when:</strong> you score 7/7 in the grader, the page looks calm at 390 px and 1280 px in both themes, and your three-line design journal is written.</p>
+</div>
+<p>Record a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li><strong>What you chose:</strong> three decisions you changed from the model.</li>
+  <li><strong>Why:</strong> the mood you aimed for and how your numbers kept edges safe.</li>
+  <li><strong>What you dropped:</strong> one idea you tried and cut.</li>
+</ol>
+<p>Example three lines:</p>
+<ol>
+  <li>I swapped the pine valley for a sunset bay, lowered horizontal amplitude to 18 px, and raised <code>ease</code> to 0.12.</li>
+  <li>To my eye, flat water suits gentler drift; a 32 px bleed stays safe and the title over dark sky keeps strong contrast.</li>
+  <li>I tried adding flying birds at depth 1.1, but they distracted from the headline so I cut them.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you build scroll and pointer parallax so it stays smooth on weaker devices without making users dizzy?"</p>
+<p><strong>30-second spoken answer:</strong> "The two real problems are scroll jank and motion discomfort. Instead of changing <code>top</code> and <code>left</code> on every layer, JavaScript updates just three CSS variables on one stage while each layer calculates GPU-only <code>translate3d</code> from its <code>--depth</code>. The trade-off is capping travel under 35 px with a 40 px bleed instead of big swings; to my eye it feels much calmer, the loop sleeps at rest, pauses on hidden tabs, and freezes cleanly under <code>prefers-reduced-motion</code>."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">parallax</span><span class="v">The depth effect where closer layers travel faster than distant ones.</span></div>
+  <div class="kv"><span class="k">bleed</span><span class="v">Extra artwork margin hidden past the frame so shifted layers never leak edges.</span></div>
+  <div class="kv"><span class="k">depth factor</span><span class="v">A per-layer multiplier controlling how fast that plane responds to motion.</span></div>
+  <div class="kv"><span class="k">lerp</span><span class="v">Linear interpolation: stepping a small fraction toward the target each frame.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">An OS setting asking websites to reduce or stop motion.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Stack layers inside an <code>overflow: hidden</code> stage with bleed wider than the worst-case shift.</li>
+  <li>Increase <code>--depth</code> from far to near and animate only <code>transform: translate3d</code>.</li>
+  <li>Normalize scroll and pointer input into -1..1 and ease with a self-sleeping <code>requestAnimationFrame</code> loop.</li>
+  <li>Keep shifts gentle, honour <code>prefers-reduced-motion</code>, pause when hidden, and clean up listeners.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/transform" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): CSS transform</span><span class="lc-sub">Official reference for translate3d and GPU-accelerated transforms.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): prefers-reduced-motion</span><span class="lc-sub">How to detect and honour user motion preferences in CSS and JavaScript.</span></span>
+</a>

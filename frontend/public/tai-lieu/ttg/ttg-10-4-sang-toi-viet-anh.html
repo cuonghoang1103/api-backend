@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng 10.4 — Sáng và tối, Việt và Anh</title>
+<meta name="tieu-de-en" content="Lab 10.4 — Light and dark, Vietnamese and English">
+<meta name="tieu-de-vi" content="Mô phỏng 10.4 — Sáng và tối, Việt và Anh">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+.khung-keo{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);align-items:start}
+@media (max-width:860px){.khung-keo{grid-template-columns:minmax(0,1fr)}}
+.nhom-nut{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s3)}
+.nhom-nut button{min-height:44px;padding:0 var(--s4)}
+.bao-xem{overflow-x:auto;padding-bottom:var(--s1)}
+.xem-thu{
+  --p-bg:#f5f3ee;--p-surf:#ffffff;--p-surf2:#ece9e1;--p-ink:#1a211d;--p-muted:#525c56;--p-ke:#dcd8ce;
+  --p-acc:#0f6b54;--p-acc-ink:#ffffff;--p-sky:#dcebf2;--p-h1:#a8c7bc;--p-h2:#739e8d;--p-sun:#f0b95b;
+  --p-cloud:#f9fbfc;--p-desk:#d8cbb8;--p-paper:#fffdf8;--p-mug:#c97b54;--p-glow:rgba(240,185,91,0);
+  --p-lh:1.3;--p-dim:1;
+  background:var(--p-bg);color:var(--p-ink);border:1px solid var(--p-ke);border-radius:14px;
+  padding:18px;margin:0 auto;max-width:100%;transition:background-color 140ms ease,color 140ms ease;
+}
+.xem-thu.nhay-trang{background:#ffffff!important;color:#111111!important}
+.xem-thu.nhay-trang .p-card,.xem-thu.nhay-trang .p-bar{background:#ffffff!important;border-color:#dddddd!important;color:#111111!important}
+.p-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--p-ke);background:var(--p-surf);margin-bottom:14px}
+.p-brand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.p-brand svg{width:20px;height:20px;fill:none;stroke:var(--p-acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p-nav{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--p-muted)}
+.p-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:14px}
+.xem-thu.hep .p-grid{grid-template-columns:1fr}
+.p-card{background:var(--p-surf);border:1px solid var(--p-ke);border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.p-h{margin:0 0 8px;font-size:21px;font-weight:700;line-height:var(--p-lh);letter-spacing:-0.015em}
+.p-lead{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--p-muted)}
+.p-acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.p-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:8px;font:600 13px/1.3 var(--font);border:1px solid var(--p-ke);text-align:center}
+.p-btn.ch{background:var(--p-acc);border-color:var(--p-acc);color:var(--p-acc-ink)}
+.p-btn.ph{background:transparent;color:var(--p-ink)}
+.p-note{background:var(--p-surf2);border:1px solid var(--p-ke);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-width:0;overflow-wrap:anywhere}
+.p-note b{display:block;font-size:13px;margin-bottom:2px}
+.p-note span{font-size:12px;color:var(--p-muted)}
+.p-book{display:flex;align-items:center;gap:10px;background:var(--p-surf2);border:1px solid var(--p-ke);border-radius:10px;padding:10px 12px}
+.p-book img{width:40px;height:54px;border-radius:5px;border:1px solid var(--p-ke);flex-shrink:0;filter:brightness(var(--p-dim)) contrast(1.04)}
+.p-book-t{margin:0 0 2px;font-size:13px;font-weight:650}
+.p-book-m{margin:0;font-size:12px;color:var(--p-muted)}
+.p-scene{display:block;width:100%;height:auto;border-radius:10px}
+.p-cap{margin:10px 0 0;font-size:12px;color:var(--p-muted)}
+.lech-list{display:grid;gap:6px;margin:0 0 var(--s3);font-size:var(--c1)}
+.lech-item{display:flex;justify-content:space-between;gap:var(--s2);padding:6px 10px;border-radius:8px;background:var(--ma)}
+.lech-item.khac{background:var(--vang-nen)}
+.chi-so{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3);font-size:var(--c1)}
+.the-so{padding:6px 10px;border-radius:8px;background:var(--nhan-nen)}
+.the-so.hong{background:var(--canh-nen)}
+
+/* Section 2: ugly version stage */
+.xau-bo{background:#000000;color:#ffffff;border-radius:14px;padding:18px;border:1px solid #333333;overflow-x:auto}
+.xau-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;border:1px solid #333333;background:#000000;margin-bottom:16px}
+.xau-nav{display:flex;gap:10px;font-size:14px;border-radius:8px;padding:2px}
+.xau-nav span{width:76px;white-space:nowrap;overflow:hidden;color:#c7ccc9;display:inline-block}
+.xau-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:16px}
+@media (max-width:740px){.xau-grid{grid-template-columns:minmax(0,1fr)}}
+.xau-card{background:#000000;border:1px solid #333333;border-radius:14px;padding:18px;min-width:0}
+.xau-h{margin:0 0 12px;font-size:24px;font-weight:700;line-height:1.02;letter-spacing:-0.02em;color:#ffffff}
+.xau-p{margin:0 0 14px;font-size:14px;color:#d6dbd8}
+.xau-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.xau-b1{background:#0f6b54;border:1px solid #0f6b54;color:#111815;padding:10px 14px;min-height:44px;border-radius:9px;font:600 14px var(--font)}
+.xau-b2{background:transparent;border:1px solid #444444;color:#ffffff;width:124px;height:32px;min-height:32px;padding:0 8px;white-space:nowrap;border-radius:9px;font:600 14px var(--font)}
+.xau-note{background:#0a0a0a;border:1px solid #333333;border-radius:10px;padding:12px;margin-bottom:12px;max-width:260px}
+.xau-note b{display:block;font-size:14px;margin-bottom:2px}
+.xau-note span{display:block;font-size:13px;color:#b5bdb8;white-space:nowrap}
+.xau-book{display:flex;align-items:center;gap:12px;background:#0c0f0e;border:1px solid #333333;border-radius:10px;padding:12px}
+.xau-book img{width:44px;height:58px;border-radius:6px;border:2px solid #ffffff;flex-shrink:0}
+.xau-book-m{margin:0;font-size:13px;color:#4a544e}
+.xau-art{margin:0;padding:10px;border-radius:12px;background:#ffffff;color:#333333}
+.xau-art svg{display:block;width:100%;height:auto;border-radius:8px}
+.xau-art figcaption{margin:8px 0 0;font-size:13px}
+[data-xau] [data-loi]{cursor:pointer;position:relative}
+[data-xau] [data-loi]:hover{outline:2px dashed #eac06b;outline-offset:3px}
+[data-xau] [data-loi].da-tim{outline:2px solid #6fd0ae;outline-offset:3px}
+[data-xau] [data-loi].goi-y{outline:3px dashed #f2a08a;outline-offset:4px}
+.ds-loi{display:grid;gap:var(--s2);margin-top:var(--s4)}
+
+/* Section 3: grader & overlay */
+textarea.o-ma{width:100%;min-height:200px;font:400 13px/1.5 var(--mono);background:var(--ma);color:var(--chu);border:1px solid var(--ke);border-radius:10px;padding:var(--s3);resize:vertical;margin:0 0 var(--s3)}
+.bang-cham{display:grid;gap:var(--s2);margin:var(--s3) 0}
+.dong-cham{padding:var(--s3) var(--s4);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+.dong-cham.truot{background:var(--canh-nen)}
+.dong-cham strong{display:block;margin-bottom:2px}
+.khung-chong{position:relative;width:100%;height:520px;border:1px solid var(--ke);border-radius:10px;overflow:hidden;background:var(--nen)}
+.khung-chong iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.an-cham{position:fixed;left:-9999px;top:0;width:390px;height:900px;border:0;opacity:0;pointer-events:none}
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-10-4-sang-toi-viet-anh"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+<h1><span data-en>Light and dark, Vietnamese and English</span><span data-vi>Sáng và tối, Việt và Anh</span></h1>
+<p class="phu"><span data-en>Test dark-surface elevation, accent contrast, Vietnamese diacritic breathing room, narrow screens, and no-flash loading before grading your own file.</span><span data-vi>Kéo thử độ sáng nền tối, độ tương phản màu nhấn, khoảng thở dấu tiếng Việt, màn hình hẹp và cách tránh nháy trắng trước khi tự chấm tệp của bạn.</span></p>
+
+<!-- SECTION 1: PLAYGROUND -->
+<section class="san" aria-labelledby="h-keo">
+  <h2 id="h-keo"><span data-en>1. Drag and test the controls</span><span data-vi>1. Kéo thử từng quyết định</span></h2>
+  <div class="nhom-nut">
+    <button type="button" id="b-light" aria-pressed="true"><span data-en>Light theme</span><span data-vi>Nền sáng</span></button>
+    <button type="button" id="b-dark" aria-pressed="false"><span data-en>Dark theme</span><span data-vi>Nền tối</span></button>
+    <button type="button" id="b-vi" aria-pressed="true">Tiếng Việt</button>
+    <button type="button" id="b-en" aria-pressed="false">English</button>
+    <button type="button" id="b-head" aria-pressed="true"><span data-en>Script in &lt;head&gt;</span><span data-vi>Script trong &lt;head&gt;</span></button>
+    <button type="button" id="b-body" aria-pressed="false"><span data-en>Script at end of &lt;body&gt;</span><span data-vi>Script ở cuối &lt;body&gt;</span></button>
+    <button type="button" id="b-reload"><span data-en>Simulate reload</span><span data-vi>Mô phỏng tải lại</span></button>
+    <button type="button" id="b-reset"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+  </div>
+
+  <div class="dieu-khien">
+    <label>
+      <span><span data-en>Dark card lightness</span><span data-vi>Độ sáng mặt thẻ tối</span>: <span class="so" id="v-surf"></span></span>
+      <input id="r-surf" type="range" min="0" max="22" step="1" value="11">
+    </label>
+    <label>
+      <span><span data-en>Dark accent lightness</span><span data-vi>Độ sáng màu nhấn tối</span>: <span class="so" id="v-acc"></span></span>
+      <input id="r-acc" type="range" min="36" max="78" step="1" value="59">
+    </label>
+    <label>
+      <span><span data-en>Heading line-height</span><span data-vi>Chiều cao dòng tiêu đề</span>: <span class="so" id="v-lh"></span></span>
+      <input id="r-lh" type="range" min="1.00" max="1.60" step="0.02" value="1.30">
+    </label>
+    <label>
+      <span><span data-en>Container width</span><span data-vi>Bề rộng khung</span>: <span class="so" id="v-w"></span></span>
+      <input id="r-w" type="range" min="340" max="720" step="10" value="720">
+    </label>
+    <label>
+      <span><span data-en>Dark image brightness</span><span data-vi>Độ sáng ảnh ở nền tối</span>: <span class="so" id="v-dim"></span></span>
+      <input id="r-dim" type="range" min="60" max="115" step="1" value="86">
+    </label>
+  </div>
+
+  <div id="reload-note" class="ket" hidden></div>
+
+  <div class="khung-keo">
+    <div class="bao-xem">
+      <div class="xem-thu" id="stage">
+        <div class="p-bar">
+          <span class="p-brand">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M7 11l3-6h4l3 6H7zM12 11v7"/></svg>
+            <span id="p-brand-t">Đèn Bàn</span>
+          </span>
+          <span class="p-nav" id="p-nav"></span>
+        </div>
+        <div class="p-grid">
+          <div class="p-card">
+            <h3 class="p-h" id="p-h"></h3>
+            <p class="p-lead" id="p-lead"></p>
+            <div class="p-acts">
+              <span class="p-btn ch" id="p-b1"></span>
+              <span class="p-btn ph" id="p-b2"></span>
+            </div>
+            <div class="p-note">
+              <b id="p-nt"></b>
+              <span>ghichu-chuong04-langgom-phienban-dongbo-2026.md</span>
+            </div>
+            <div class="p-book">
+              <img alt="" width="40" height="54" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 128'%3E%3Crect width='96' height='128' fill='%23fbf5e8'/%3E%3Ccircle cx='48' cy='46' r='22' fill='%23e8b86d'/%3E%3Cpath d='M18 96 Q48 74 78 96 L78 128 L18 128 Z' fill='%23c4744f'/%3E%3Crect x='24' y='16' width='48' height='6' rx='3' fill='%231a211d'/%3E%3C/svg%3E">
+              <div>
+                <p class="p-book-t" id="p-bt"></p>
+                <p class="p-book-m" id="p-bm"></p>
+              </div>
+            </div>
+          </div>
+          <div class="p-card">
+            <svg class="p-scene" viewBox="0 0 420 280" role="img" aria-label="Minh hoạ cửa sổ">
+              <rect fill="var(--p-sky)" x="0" y="0" width="420" height="200" rx="12"/>
+              <g id="svg-day">
+                <circle fill="var(--p-sun)" cx="312" cy="64" r="24"/>
+                <rect fill="var(--p-cloud)" x="82" y="48" width="66" height="14" rx="7"/>
+                <rect fill="var(--p-cloud)" x="112" y="58" width="52" height="12" rx="6"/>
+              </g>
+              <g id="svg-night" opacity="0">
+                <path fill="var(--p-sun)" d="M316 42a21 21 0 1 0 17 33 17 17 0 1 1-17-33z"/>
+                <circle fill="var(--p-sun)" cx="82" cy="48" r="2"/>
+                <circle fill="var(--p-sun)" cx="148" cy="36" r="1.7"/>
+                <circle fill="var(--p-sun)" cx="222" cy="54" r="2.1"/>
+              </g>
+              <path fill="var(--p-h1)" d="M0 156 Q96 112 204 146 T420 132 L420 200 L0 200 Z"/>
+              <path fill="var(--p-h2)" d="M0 174 Q128 136 252 168 T420 154 L420 200 L0 200 Z"/>
+              <line stroke="var(--p-surf)" x1="210" y1="0" x2="210" y2="196" stroke-width="5"/>
+              <rect fill="var(--p-desk)" x="0" y="196" width="420" height="84"/>
+              <line stroke="var(--p-surf)" x1="0" y1="196" x2="420" y2="196" stroke-width="5"/>
+              <g id="svg-glow" opacity="0"><polygon fill="var(--p-glow)" points="106,164 56,256 248,256 146,164"/></g>
+              <rect fill="var(--p-acc)" x="56" y="232" width="44" height="8" rx="4"/>
+              <path fill="var(--p-acc)" d="M74 232 L86 154 L94 154 L82 232 Z"/>
+              <path fill="var(--p-acc)" d="M86 154 L126 142 L128 149 L88 161 Z"/>
+              <path fill="var(--p-acc)" d="M110 144 L144 144 L152 164 L102 164 Z"/>
+              <path fill="var(--p-paper)" stroke="var(--p-ke)" d="M138 228 Q174 218 206 226 L206 254 Q174 246 138 254 Z" stroke-width="1.5"/>
+              <path fill="var(--p-paper)" stroke="var(--p-ke)" d="M274 228 Q238 218 206 226 L206 254 Q238 246 274 254 Z" stroke-width="1.5"/>
+              <rect fill="var(--p-mug)" x="314" y="214" width="32" height="32" rx="5"/>
+            </svg>
+            <p class="p-cap" id="p-cap"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="chi-so" id="chi-so"></div>
+      <div class="lech-list" id="lech-list"></div>
+      <pre><code id="css-out"></code></pre>
+      <button type="button" id="b-copy"><span data-en>Copy CSS</span><span data-vi>Chép CSS</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FIND THE 7 BUGS -->
+<section class="san" aria-labelledby="h-loi">
+  <h2 id="h-loi"><span data-en>2. Find 7 real bugs in the ugly version</span><span data-vi>2. Tìm 7 lỗi thật trong bản xấu</span></h2>
+  <p class="phu"><span data-en>Click any broken area below to inspect why it fails in dark mode or Vietnamese.</span><span data-vi>Bấm vào từng chỗ thấy sai bên dưới để xem vì sao hỏng ở nền tối hoặc tiếng Việt.</span></p>
+  <div class="nhom-nut">
+    <span class="so" id="dem-loi">0 / 7</span>
+    <button type="button" id="b-hint"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button type="button" id="b-loi-reset"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+  </div>
+
+  <div class="xau-bo" data-xau>
+    <div class="xau-bar">
+      <strong>Đèn Bàn</strong>
+      <div class="xau-nav" data-loi="1" tabindex="0" role="button" aria-label="Lỗi vùng điều hướng">
+        <span>Thư viện</span><span>Ghi chú cá nhân</span><span>Lịch đọc trong tuần</span>
+      </div>
+    </div>
+    <div class="xau-grid">
+      <div class="xau-card">
+        <p class="xau-h" data-loi="2" tabindex="0" role="button">Đọc sâu mỗi tối, không mỏi mắt khi mở sách đêm khuya</p>
+        <p class="xau-p">Mọi đoạn trích và tiến độ đọc nằm gọn trên một mặt giấy yên tĩnh.</p>
+        <div class="xau-acts">
+          <span class="xau-b1" data-loi="3" tabindex="0" role="button">Tiếp tục đọc chương 4</span>
+          <span class="xau-b2" data-loi="4" tabindex="0" role="button">Tải xuống bản ghi chú</span>
+        </div>
+        <div class="xau-note" data-loi="5" tabindex="0" role="button">
+          <b>Tệp đồng bộ ngoại tuyến mới nhất</b>
+          <span>ghichu-chuong04-langgom-phienban-dongbo-2026.md</span>
+        </div>
+        <div class="xau-book" data-loi="7" tabindex="0" role="button">
+          <img alt="" width="44" height="58" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 128'%3E%3Crect width='96' height='128' fill='%23fbf5e8'/%3E%3Ccircle cx='48' cy='46' r='22' fill='%23e8b86d'/%3E%3Cpath d='M18 96 Q48 74 78 96 L78 128 L18 128 Z' fill='%23c4744f'/%3E%3Crect x='24' y='16' width='48' height='6' rx='3' fill='%231a211d'/%3E%3C/svg%3E">
+          <div>
+            <strong>Đường về làng gốm</strong>
+            <p class="xau-book-m">Đã đọc 4 trên 6 chương (67 %)</p>
+          </div>
+        </div>
+      </div>
+      <div class="xau-card">
+        <figure class="xau-art" data-loi="6" tabindex="0" role="button">
+          <svg viewBox="0 0 420 280" role="img" aria-label="Minh hoạ ban ngày chói sáng">
+            <rect fill="#dcebf2" x="0" y="0" width="420" height="200" rx="12"/>
+            <circle fill="#f0b95b" cx="312" cy="64" r="24"/>
+            <rect fill="#ffffff" x="82" y="48" width="66" height="14" rx="7"/>
+            <path fill="#a8c7bc" d="M0 156 Q96 112 204 146 T420 132 L420 200 L0 200 Z"/>
+            <path fill="#739e8d" d="M0 174 Q128 136 252 168 T420 154 L420 200 L0 200 Z"/>
+            <rect fill="#d8cbb8" x="0" y="196" width="420" height="84"/>
+            <rect fill="#0f6b54" x="56" y="232" width="44" height="8" rx="4"/>
+            <path fill="#0f6b54" d="M74 232 L86 154 L94 154 L82 232 Z"/>
+            <path fill="#0f6b54" d="M110 144 L144 144 L152 164 L102 164 Z"/>
+            <path fill="#fffdf8" stroke="#dcd8ce" d="M138 228 Q174 218 206 226 L206 254 Q174 246 138 254 Z" stroke-width="1.5"/>
+            <path fill="#fffdf8" stroke="#dcd8ce" d="M274 228 Q238 218 206 226 L206 254 Q238 246 274 254 Z" stroke-width="1.5"/>
+          </svg>
+          <figcaption>Góc đọc ban ngày dán thẳng lên nền đen.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div id="loi-hien" class="ds-loi"></div>
+</section>
+
+<!-- SECTION 3: SELF-GRADER & OVERLAY -->
+<section class="san" aria-labelledby="h-cham">
+  <h2 id="h-cham"><span data-en>3. Grade your file and overlay on the model</span><span data-vi>3. Tự chấm tệp của bạn và chồng hình lên mẫu</span></h2>
+  <p class="phu"><span data-en>Paste your complete HTML file (with CSS and JS). Your code runs inside a sandboxed iframe and reports real measured values back.</span><span data-vi>Dán toàn bộ tệp HTML của bạn (gồm CSS và JS). Mã chạy trong khung cách ly rồi gửi số đo thật về để chấm 8 tiêu chí.</span></p>
+  <textarea id="code-in" class="o-ma" aria-label="Mã HTML để tự chấm" placeholder="<!doctype html>..."></textarea>
+  <div class="nhom-nut">
+    <button type="button" class="chinh" id="b-grade"><span data-en>Run grader</span><span data-vi>Chấm bài</span></button>
+    <button type="button" id="b-paste-ok"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button type="button" id="b-paste-bad"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+  <div id="grade-sum" class="ket" hidden></div>
+  <div id="grade-list" class="bang-cham"></div>
+
+  <h3><span data-en>Overlay comparison against the model</span><span data-vi>Chồng hình lên mẫu</span></h3>
+  <div class="dieu-khien">
+    <label>
+      <span><span data-en>Your file opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span class="so" id="v-op">50 %</span></span>
+      <input id="r-op" type="range" min="0" max="100" step="5" value="50">
+    </label>
+  </div>
+  <div class="khung-chong">
+    <iframe id="ov-mau" title="Mẫu chuẩn" src="ttg-10-4-sang-toi-viet-anh/mau.html"></iframe>
+    <iframe id="ov-ban" title="Bản của bạn" sandbox="allow-scripts" style="opacity:0.5"></iframe>
+  </div>
+</section>
+<iframe id="grade-frame" class="an-cham" title="Khung tự chấm" sandbox="allow-scripts"></iframe>
+</main>
+<script>
+const $ = UX.$;
+const MODEL = { surf: 11, acc: 59, lh: 1.30, w: 720, dim: 86 };
+let st = { theme: 'light', lang: 'vi', scriptPos: 'head', ...MODEL };
+
+function fmt(n, d = 2) {
+  const s = Number(n).toFixed(d);
+  return UX.lang === 'vi' ? s.replace('.', ',') : s;
+}
+function hslToHex(h, s, l) {
+  s /= 100; l /= 100;
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return '#' + [f(0), f(8), f(4)].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
+}
+function lumHex(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = (c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(((n >> 16) & 255) / 255) + 0.7152 * lin(((n >> 8) & 255) / 255) + 0.0722 * lin((n & 255) / 255);
+}
+function cr(a, b) {
+  const x = lumHex(a), y = lumHex(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+const COPY = {
+  vi: {
+    brand: 'Đèn Bàn',
+    nav: ['Thư viện', 'Ghi chú cá nhân', 'Lịch đọc trong tuần'],
+    h: 'Đọc sâu mỗi tối, không mỏi mắt',
+    lead: 'Mọi đoạn trích, ghi chú bên lề và tiến độ đọc nằm gọn trên một mặt giấy yên tĩnh. Đổi sang nền tối khi tắt đèn hoặc chuyển ngữ chỉ bằng một chạm.',
+    b1: 'Tiếp tục đọc chương 4',
+    b2: 'Tải xuống bản ghi chú',
+    nt: 'Tệp đồng bộ ngoại tuyến mới nhất',
+    bt: 'Đường về làng gốm',
+    bm: 'Đã đọc 4 trên 6 chương (67 %)',
+    cap: 'Góc đọc đổi ánh sáng theo nền: ban ngày trời trong, ban đêm hạ đèn bàn dịu mắt.'
+  },
+  en: {
+    brand: 'Desk Lamp',
+    nav: ['Library', 'Notes', 'Schedule'],
+    h: 'Deep reading every night, gentle on your eyes',
+    lead: 'Every highlight, margin note, and reading streak sits on one calm sheet. Switch to dark paper at night or flip languages with a single click.',
+    b1: 'Continue chapter 4',
+    b2: 'Export notes',
+    nt: 'Latest offline sync archive',
+    bt: 'Road to the Kiln Village',
+    bm: '4 of 6 chapters read (67%)',
+    cap: 'The window scene follows the theme: clear sky by day, soft desk lamp by night.'
+  }
+};
+
+function renderStage() {
+  const darkSurf = st.surf === 11 ? '#1a211f' : hslToHex(162, 12, st.surf);
+  const darkBg = st.surf === 11 ? '#121716' : hslToHex(162, 12, Math.max(0, st.surf - 4));
+  const darkSurf2 = st.surf === 11 ? '#232c29' : hslToHex(162, 12, Math.min(30, st.surf + 4));
+  const darkAcc = st.acc === 59 ? '#63caa5' : hslToHex(158, 50, st.acc);
+  const isDark = st.theme === 'dark';
+
+  const stage = $('#stage');
+  stage.style.width = st.w + 'px';
+  stage.classList.toggle('hep', st.w < 540);
+  stage.style.setProperty('--p-lh', st.lh.toFixed(2));
+  stage.style.setProperty('--p-dim', isDark ? (st.dim / 100).toFixed(2) : '1');
+  if (isDark) {
+    stage.style.setProperty('--p-bg', darkBg);
+    stage.style.setProperty('--p-surf', darkSurf);
+    stage.style.setProperty('--p-surf2', darkSurf2);
+    stage.style.setProperty('--p-ink', '#e7ece9');
+    stage.style.setProperty('--p-muted', '#9da9a3');
+    stage.style.setProperty('--p-ke', '#2e3935');
+    stage.style.setProperty('--p-acc', darkAcc);
+    stage.style.setProperty('--p-acc-ink', '#0d211b');
+    stage.style.setProperty('--p-sky', '#17222c');
+    stage.style.setProperty('--p-h1', '#1f3330');
+    stage.style.setProperty('--p-h2', '#182925');
+    stage.style.setProperty('--p-sun', '#f3d98b');
+    stage.style.setProperty('--p-desk', '#332d27');
+    stage.style.setProperty('--p-paper', '#272e2b');
+    stage.style.setProperty('--p-mug', '#b06a48');
+    stage.style.setProperty('--p-glow', 'rgba(243,217,139,0.22)');
+  } else {
+    stage.style.setProperty('--p-bg', '#f5f3ee');
+    stage.style.setProperty('--p-surf', '#ffffff');
+    stage.style.setProperty('--p-surf2', '#ece9e1');
+    stage.style.setProperty('--p-ink', '#1a211d');
+    stage.style.setProperty('--p-muted', '#525c56');
+    stage.style.setProperty('--p-ke', '#dcd8ce');
+    stage.style.setProperty('--p-acc', '#0f6b54');
+    stage.style.setProperty('--p-acc-ink', '#ffffff');
+    stage.style.setProperty('--p-sky', '#dcebf2');
+    stage.style.setProperty('--p-h1', '#a8c7bc');
+    stage.style.setProperty('--p-h2', '#739e8d');
+    stage.style.setProperty('--p-sun', '#f0b95b');
+    stage.style.setProperty('--p-desk', '#d8cbb8');
+    stage.style.setProperty('--p-paper', '#fffdf8');
+    stage.style.setProperty('--p-mug', '#c97b54');
+    stage.style.setProperty('--p-glow', 'rgba(240,185,91,0)');
+  }
+  $('#svg-day').setAttribute('opacity', isDark ? '0' : '1');
+  $('#svg-night').setAttribute('opacity', isDark ? '1' : '0');
+  $('#svg-glow').setAttribute('opacity', isDark ? '1' : '0');
+
+  const c = COPY[st.lang];
+  $('#p-brand-t').textContent = c.brand;
+  $('#p-nav').innerHTML = c.nav.map((x) => '<span>' + x + '</span>').join('');
+  $('#p-h').textContent = c.h;
+  $('#p-lead').textContent = c.lead;
+  $('#p-b1').textContent = c.b1;
+  $('#p-b2').textContent = c.b2;
+  $('#p-nt').textContent = c.nt;
+  $('#p-bt').textContent = c.bt;
+  $('#p-bm').textContent = c.bm;
+  $('#p-cap').textContent = c.cap;
+
+  $('#v-surf').textContent = st.surf + ' % (' + darkSurf + ')';
+  $('#v-acc').textContent = st.acc + ' % (' + darkAcc + ')';
+  $('#v-lh').textContent = fmt(st.lh, 2);
+  $('#v-w').textContent = st.w + ' px';
+  $('#v-dim').textContent = st.dim + ' %';
+
+  $('#b-light').setAttribute('aria-pressed', String(!isDark));
+  $('#b-dark').setAttribute('aria-pressed', String(isDark));
+  $('#b-vi').setAttribute('aria-pressed', String(st.lang === 'vi'));
+  $('#b-en').setAttribute('aria-pressed', String(st.lang === 'en'));
+  $('#b-head').setAttribute('aria-pressed', String(st.scriptPos === 'head'));
+  $('#b-body').setAttribute('aria-pressed', String(st.scriptPos === 'body'));
+
+  const mutedRatio = cr('#9da9a3', darkSurf);
+  const accRatio = cr('#0d211b', darkAcc);
+  $('#chi-so').innerHTML =
+    `<span class="the-so${mutedRatio < 4.5 ? ' hong' : ''}">${UX.t('Dark muted ink', 'Chữ phụ nền tối')}: <span class="so">${fmt(mutedRatio)}</span>${UX.t(':1', ' lần')}</span>` +
+    `<span class="the-so${accRatio < 4.5 ? ' hong' : ''}">${UX.t('Dark primary button', 'Nút chính nền tối')}: <span class="so">${fmt(accRatio)}</span>${UX.t(':1', ' lần')}</span>`;
+
+  const diffs = [
+    [UX.t('Dark card lightness', 'Độ sáng thẻ tối'), st.surf - MODEL.surf, '%'],
+    [UX.t('Dark accent lightness', 'Độ sáng màu nhấn'), st.acc - MODEL.acc, '%'],
+    [UX.t('Heading line-height', 'Chiều cao dòng tiêu đề'), +(st.lh - MODEL.lh).toFixed(2), ''],
+    [UX.t('Dark image brightness', 'Độ sáng ảnh tối'), st.dim - MODEL.dim, '%']
+  ];
+  $('#lech-list').innerHTML = diffs.map(([name, d, u]) => {
+    const off = Math.abs(d) > 0.001;
+    const sign = d > 0 ? '+' : '';
+    const txt = off
+      ? `${UX.t('Off model', 'Lệch mẫu')}: ${sign}${u ? d + ' ' + u : fmt(d, 2)}`
+      : UX.t('Matches model', 'Khớp mẫu');
+    return `<div class="lech-item${off ? ' khac' : ''}"><span>${name}</span><span class="so">${txt}</span></div>`;
+  }).join('');
+
+  $('#css-out').textContent =
+`html[data-theme="dark"] {
+  --bg: ${darkBg};
+  --surface: ${darkSurf};
+  --accent: ${darkAcc};
+}
+.hero-title { line-height: ${st.lh.toFixed(2)}; }
+html[data-theme="dark"] .cover-img {
+  filter: brightness(${(st.dim / 100).toFixed(2)}) contrast(1.05);
+}`;
+}
+
+$('#b-light').addEventListener('click', () => { st.theme = 'light'; renderStage(); });
+$('#b-dark').addEventListener('click', () => { st.theme = 'dark'; renderStage(); });
+$('#b-vi').addEventListener('click', () => { st.lang = 'vi'; renderStage(); });
+$('#b-en').addEventListener('click', () => { st.lang = 'en'; renderStage(); });
+$('#b-head').addEventListener('click', () => { st.scriptPos = 'head'; renderStage(); });
+$('#b-body').addEventListener('click', () => { st.scriptPos = 'body'; renderStage(); });
+$('#r-surf').addEventListener('input', (e) => { st.surf = +e.target.value; st.theme = 'dark'; renderStage(); });
+$('#r-acc').addEventListener('input', (e) => { st.acc = +e.target.value; st.theme = 'dark'; renderStage(); });
+$('#r-lh').addEventListener('input', (e) => { st.lh = +e.target.value; renderStage(); });
+$('#r-w').addEventListener('input', (e) => { st.w = +e.target.value; renderStage(); });
+$('#r-dim').addEventListener('input', (e) => { st.dim = +e.target.value; st.theme = 'dark'; renderStage(); });
+$('#b-reset').addEventListener('click', () => {
+  st = { theme: st.theme, lang: st.lang, scriptPos: 'head', ...MODEL };
+  $('#r-surf').value = MODEL.surf;
+  $('#r-acc').value = MODEL.acc;
+  $('#r-lh').value = MODEL.lh;
+  $('#r-w').value = MODEL.w;
+  $('#r-dim').value = MODEL.dim;
+  $('#reload-note').hidden = true;
+  renderStage();
+});
+$('#b-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#css-out').textContent); } catch {}
+  const b = $('#b-copy');
+  b.textContent = UX.t('Copied', 'Đã chép');
+  setTimeout(() => { b.innerHTML = '<span data-en>Copy CSS</span><span data-vi>Chép CSS</span>'; }, 1200);
+});
+$('#b-reload').addEventListener('click', () => {
+  st.theme = 'dark';
+  renderStage();
+  const note = $('#reload-note');
+  note.hidden = false;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (st.scriptPos === 'body') {
+    note.className = 'ket hong';
+    note.textContent = UX.t(
+      'Script at end of <body>: the browser painted a light frame first, then flipped to dark 220 ms later.',
+      'Script ở cuối <body>: trình duyệt đã vẽ một khung sáng trước rồi 220 ms sau mới lật sang tối.'
+    );
+    if (!reduce) {
+      $('#stage').classList.add('nhay-trang');
+      setTimeout(() => $('#stage').classList.remove('nhay-trang'), 220);
+    }
+  } else {
+    note.className = 'ket';
+    note.textContent = UX.t(
+      'Blocking script in <head>: data-theme="dark" was set before first paint, so there is zero white flash.',
+      'Script chặn trong <head>: data-theme="dark" đã gắn trước lần vẽ đầu tiên nên hoàn toàn không nháy trắng.'
+    );
+  }
+});
+
+/* SECTION 2: 7 BUGS */
+const BUGS = {
+  1: {
+    en: ['Clipped navigation labels', 'Each link has a hardcoded 78px width tuned for English, chopping Vietnamese labels mid-word.', 'Remove the fixed width and let .nav wrap cleanly with flex-wrap: wrap.'],
+    vi: ['Mục điều hướng bị cắt cụt', 'Mỗi liên kết bị khoá cứng rộng 78px theo chữ tiếng Anh nên nhãn tiếng Việt dài hơn bị xén mất đuôi.', 'Bỏ bề rộng cố định và thêm flex-wrap: wrap cho thanh điều hướng.']
+  },
+  2: {
+    en: ['Cramped Vietnamese diacritics', 'Heading line-height 1.02 leaves almost no vertical gap, so stacked accents crowd the line above.', 'Raise .hero-title line-height to around 1.3.'],
+    vi: ['Dấu tiếng Việt dính sát dòng', 'Tiêu đề đặt line-height 1,02 quá chật nên các dấu mũ và dấu nặng chạm sát hàng chữ bên trên.', 'Tăng line-height của tiêu đề lên khoảng 1,3.']
+  },
+  3: {
+    en: ['Unadapted light accent on dark mode', 'Reusing dark teal #0f6b54 with dark text #111815 yields only 2.79:1 contrast, well below AA.', 'Lift the dark-mode accent to a brighter value like #63caa5 and pair it with dark button ink.'],
+    vi: ['Màu nhấn nền sáng mang nguyên sang nền tối', 'Giữ nguyên màu xanh đậm #0f6b54 với chữ tối #111815 chỉ đạt tương phản 2,79 lần, thấp hơn chuẩn AA.', 'Nâng độ sáng của --accent ở bảng tối (như #63caa5) rồi đặt chữ tối lên trên.']
+  },
+  4: {
+    en: ['Fixed narrow button width and short height', 'The secondary button is locked to 124x32px, so the 21-character Vietnamese label spills outside its border and fails the 44px touch target.', 'Set width: auto, white-space: normal, and min-height: 44px.'],
+    vi: ['Nút phụ khoá cứng chiều rộng và quá thấp', 'Nút bị ép 124x32px nên nhãn tiếng Việt 21 ký tự tràn qua viền và vùng bấm nhỏ hơn 44px.', 'Đặt width: auto, white-space: normal và min-height: 44px.']
+  },
+  5: {
+    en: ['Long filename overflows its card', 'Without min-width: 0 and overflow-wrap: anywhere, the unbroken filename shoots past the right edge.', 'Add min-width: 0 and overflow-wrap: anywhere on flex and grid card containers.'],
+    vi: ['Tên tệp dài đâm xuyên khỏi thẻ', 'Thiếu min-width: 0 và overflow-wrap: anywhere nên chuỗi không dấu cách chọc thủng cạnh phải của thẻ.', 'Thêm min-width: 0 và overflow-wrap: anywhere cho thẻ và cột chứa chữ.']
+  },
+  6: {
+    en: ['Glaring daylight SVG pasted on dark background', 'Hardcoded light fills (#dcebf2, #ffffff) turn the illustration into a blinding white sticker at night.', 'Bind SVG fills to theme tokens and swap day and night layers under html[data-theme="dark"].'],
+    vi: ['Hình SVG ban ngày chói lọi trên nền tối', 'Tô màu cứng #dcebf2 và khung trắng khiến hình minh hoạ như miếng giấy dán phát sáng giữa nền đen.', 'Gắn màu SVG bằng biến theo nền và hoán đổi lớp ngày, lớp đêm trong html[data-theme="dark"].']
+  },
+  7: {
+    en: ['Dark-mode contrast failure and undimmed cover', 'Muted light-mode grey #4a544e on a dark card drops to 2.45:1 contrast while the bright cover image glares with a white border.', 'Use a lighter muted token for dark mode and soften .cover-img with filter: brightness(0.86) contrast(1.05).'],
+    vi: ['Chữ phụ chìm hẳn và ảnh bìa chói gắt', 'Chữ xám #4a544e trên thẻ tối chỉ còn tương phản 2,45 lần, còn ảnh bìa sáng trưng đóng khung trắng chói mắt.', 'Đổi màu chữ phụ sáng hơn ở bảng tối và dịu ảnh bìa bằng filter: brightness(0.86) contrast(1.05).']
+  }
+};
+const found = new Set();
+function renderBugs() {
+  $('#dem-loi').textContent = found.size + ' / 7';
+  const box = $('#loi-hien');
+  box.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+    const d = UX.lang === 'vi' ? BUGS[id].vi : BUGS[id].en;
+    return `<div class="ket"><strong>#${id} · ${d[0]}</strong><p>${d[1]}</p><p>${d[2]}</p></div>`;
+  }).join('');
+}
+UX.$$('[data-xau] [data-loi]').forEach((el) => {
+  const hit = () => {
+    const id = Number(el.dataset.loi);
+    found.add(id);
+    el.classList.remove('goi-y');
+    el.classList.add('da-tim');
+    renderBugs();
+  };
+  el.addEventListener('click', hit);
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); } });
+});
+$('#b-hint').addEventListener('click', () => {
+  UX.$$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('goi-y'));
+  for (let i = 1; i <= 7; i++) {
+    if (!found.has(i)) {
+      const target = $('[data-xau] [data-loi="' + i + '"]');
+      if (target) { target.classList.add('goi-y'); target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      break;
+    }
+  }
+});
+$('#b-loi-reset').addEventListener('click', () => {
+  found.clear();
+  UX.$$('[data-xau] [data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+  renderBugs();
+});
+
+/* SECTION 3: SANDBOXED GRADER (sandbox="allow-scripts" + postMessage + timeout) */
+const PROBE_SCRIPT = `
+<script>
+(function(){
+  var RUN_ID = "__RUN_ID__";
+  function parseRGB(str){
+    if(!str) return null;
+    var m = str.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+    return m ? [+m[1], +m[2], +m[3]] : null;
+  }
+  function lum(rgb){
+    if(!rgb) return 0;
+    var lin = function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+  }
+  function contrast(a, b){
+    var x = lum(a), y = lum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  function runChecks(){
+    try {
+      var noAnim = document.createElement('style');
+      noAnim.textContent = '*, *::before, *::after { transition: none !important; animation: none !important; }';
+      document.head.appendChild(noAnim);
+      var res = {};
+      var root = document.documentElement;
+      var headScripts = Array.prototype.slice.call(document.head.querySelectorAll('script'));
+      var hasHeadSync = headScripts.some(function(s){
+        var txt = s.textContent || '';
+        return !s.src && !s.defer && !s.async && /theme/i.test(txt) && /documentElement/i.test(txt);
+      });
+      res.hasHeadSync = hasHeadSync;
+
+      var lightBtn = document.querySelector('[data-set-theme="light"]');
+      var darkBtn = document.querySelector('[data-set-theme="dark"]');
+      var viBtn = document.querySelector('[data-set-lang="vi"]');
+      var enBtn = document.querySelector('[data-set-lang="en"]');
+
+      function snapTheme(mode){
+        if(mode === 'light' && lightBtn) lightBtn.click();
+        if(mode === 'dark' && darkBtn) darkBtn.click();
+        var bcs = getComputedStyle(document.body);
+        var panel = document.querySelector('.panel-main') || document.body;
+        var pcs = getComputedStyle(panel);
+        var h1 = document.querySelector('.hero-title, h1');
+        var lead = document.querySelector('.lead, p');
+        var bp = document.querySelector('.btn-primary');
+        var sky = document.querySelector('.art-sky');
+        var day = document.querySelector('.art-day');
+        var night = document.querySelector('.art-night');
+        var cover = document.querySelector('.cover-img');
+        var bg = parseRGB(bcs.backgroundColor);
+        var surf = parseRGB(pcs.backgroundColor);
+        var ink = h1 ? parseRGB(getComputedStyle(h1).color) : parseRGB(bcs.color);
+        var muted = lead ? parseRGB(getComputedStyle(lead).color) : ink;
+        var bpBg = bp ? parseRGB(getComputedStyle(bp).backgroundColor) : null;
+        var bpFg = bp ? parseRGB(getComputedStyle(bp).color) : null;
+        return {
+          themeAttr: root.dataset.theme || '',
+          scheme: getComputedStyle(root).colorScheme || '',
+          bgLum: lum(bg),
+          surfLum: lum(surf),
+          inkCR: contrast(ink, surf),
+          mutedCR: contrast(muted, surf),
+          btnCR: (bpBg && bpFg) ? contrast(bpFg, bpBg) : 0,
+          skyLum: sky ? lum(parseRGB(getComputedStyle(sky).fill)) : -1,
+          dayOp: day ? parseFloat(getComputedStyle(day).opacity) : -1,
+          nightOp: night ? parseFloat(getComputedStyle(night).opacity) : -1,
+          coverFilter: cover ? getComputedStyle(cover).filter : '',
+          darkPressed: darkBtn ? darkBtn.getAttribute('aria-pressed') : '',
+          lightPressed: lightBtn ? lightBtn.getAttribute('aria-pressed') : ''
+        };
+      }
+
+      var L = snapTheme('light');
+      var D = snapTheme('dark');
+      if(lightBtn) lightBtn.click();
+
+      function snapLang(code){
+        if(code === 'vi' && viBtn) viBtn.click();
+        if(code === 'en' && enBtn) enBtn.click();
+        var viVis = 0, enVis = 0;
+        document.querySelectorAll('[data-lang="vi"]').forEach(function(el){
+          if(getComputedStyle(el).display !== 'none') viVis++;
+        });
+        document.querySelectorAll('[data-lang="en"]').forEach(function(el){
+          if(getComputedStyle(el).display !== 'none') enVis++;
+        });
+        var clipCount = 0;
+        document.querySelectorAll('.btn, .note-card').forEach(function(el){
+          if(el.scrollWidth > el.clientWidth + 2) clipCount++;
+        });
+        return {
+          lang: root.lang || '',
+          viVis: viVis,
+          enVis: enVis,
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          clipCount: clipCount,
+          pressedOk: code === 'vi'
+            ? (viBtn ? viBtn.getAttribute('aria-pressed') === 'true' : false)
+            : (enBtn ? enBtn.getAttribute('aria-pressed') === 'true' : false)
+        };
+      }
+      var VI = snapLang('vi');
+      var EN = snapLang('en');
+      if(viBtn) viBtn.click();
+
+      var h1 = document.querySelector('.hero-title, h1');
+      var hcs = h1 ? getComputedStyle(h1) : null;
+      var bcs = getComputedStyle(document.body);
+      var hLH = hcs ? parseFloat(hcs.lineHeight) / parseFloat(hcs.fontSize) : 0;
+      var bLH = parseFloat(bcs.lineHeight) / parseFloat(bcs.fontSize);
+      var minBtnH = 999;
+      document.querySelectorAll('.btn, .seg button').forEach(function(b){
+        var r = b.getBoundingClientRect();
+        if(r.height > 0 && r.height < minBtnH) minBtnH = r.height;
+      });
+      if(minBtnH === 999) minBtnH = 0;
+
+      res.L = L; res.D = D; res.VI = VI; res.EN = EN;
+      res.hLH = hLH; res.bLH = bLH; res.minBtnH = minBtnH;
+      parent.postMessage({ type: 'ttg-10-4-grade', runId: RUN_ID, ok: true, res: res }, '*');
+    } catch (err) {
+      parent.postMessage({ type: 'ttg-10-4-grade', runId: RUN_ID, ok: false, err: String(err) }, '*');
+    }
+  }
+  if(document.readyState === 'complete') setTimeout(runChecks, 40);
+  else window.addEventListener('load', function(){ setTimeout(runChecks, 40); });
+})();
+<\/script>`;
+
+let runSeq = 0;
+let activeTimer = null;
+let lastReport = null;
+
+function evaluateReport(r) {
+  const f = (n, d = 2) => fmt(n, d);
+  const items = [];
+  const p1 = r.L.bgLum >= 0.70 && r.D.bgLum >= 0.004 && r.D.bgLum <= 0.09 && r.D.surfLum > 0.004 && /light/.test(r.L.scheme) && /dark/.test(r.D.scheme);
+  items.push({
+    ok: p1,
+    title: UX.t('1. Two value tables (light & dark tokens + color-scheme)', '1. Hai bảng giá trị sáng và tối kèm color-scheme'),
+    detail: UX.t(
+      `Measured light bg luminance ${f(r.L.bgLum, 3)}, dark bg ${f(r.D.bgLum, 4)} (need light >= 0.70, dark 0.004–0.09, never pure #000). Check :root and html[data-theme="dark"].`,
+      `Đo độ sáng nền sáng ${f(r.L.bgLum, 3)}, nền tối ${f(r.D.bgLum, 4)} (cần nền sáng >= 0,70 và nền tối từ 0,004 tới 0,09, tránh đen tuyền #000). Kiểm tra :root và html[data-theme="dark"].`
+    )
+  });
+
+  const p2 = r.L.inkCR >= 7 && r.L.mutedCR >= 4.5 && r.L.btnCR >= 4.5 && r.D.inkCR >= 7 && r.D.mutedCR >= 4.5 && r.D.btnCR >= 4.5;
+  items.push({
+    ok: p2,
+    title: UX.t('2. AA contrast in both light and dark modes', '2. Tương phản đạt AA ở cả hai nền sáng tối'),
+    detail: UX.t(
+      `Light: ink ${f(r.L.inkCR)}:1, muted ${f(r.L.mutedCR)}:1, button ${f(r.L.btnCR)}:1. Dark: ink ${f(r.D.inkCR)}:1, muted ${f(r.D.mutedCR)}:1, button ${f(r.D.btnCR)}:1 (need >= 7, >= 4.5, >= 4.5).`,
+      `Nền sáng: chữ chính ${f(r.L.inkCR)}, chữ phụ ${f(r.L.mutedCR)}, nút chính ${f(r.L.btnCR)}. Nền tối: chữ chính ${f(r.D.inkCR)}, chữ phụ ${f(r.D.mutedCR)}, nút chính ${f(r.D.btnCR)} (cần từ 7, 4,5 và 4,5 lần trở lên).`
+    )
+  });
+
+  items.push({
+    ok: r.hasHeadSync,
+    title: UX.t('3. Blocking <head> script prevents white flash', '3. Script chặn trong <head> tránh nháy trắng'),
+    detail: r.hasHeadSync
+      ? UX.t('Found synchronous inline <script> inside <head> updating documentElement theme before paint.', 'Đã thấy <script> chạy đồng bộ ngay trong <head> để gắn theme lên documentElement trước khi vẽ.')
+      : UX.t('Missing synchronous inline <script> inside <head>. Place it before <style> so theme applies before first paint.', 'Chưa có <script> chạy đồng bộ trong <head>. Đặt trước thẻ <style> để áp nền trước lần vẽ đầu tiên.')
+  });
+
+  const p4 = r.VI.lang === 'vi' && r.VI.viVis > 0 && r.VI.enVis === 0 && r.EN.lang === 'en' && r.EN.enVis > 0 && r.EN.viVis === 0;
+  items.push({
+    ok: p4,
+    title: UX.t('4. Live Vietnamese and English switching', '4. Đổi qua lại tiếng Việt và tiếng Anh'),
+    detail: UX.t(
+      `In VI: ${r.VI.viVis} VI / ${r.VI.enVis} EN visible. In EN: ${r.EN.enVis} EN / ${r.EN.viVis} VI visible. Check [data-lang] rules and [data-set-lang] click handlers.`,
+      `Khi chọn VI: hiện ${r.VI.viVis} đoạn Việt và ${r.VI.enVis} đoạn Anh. Khi chọn EN: hiện ${r.EN.enVis} đoạn Anh và ${r.EN.viVis} đoạn Việt. Kiểm tra luật [data-lang] và nút [data-set-lang].`
+    )
+  });
+
+  const maxOv = Math.max(r.VI.overflow, r.EN.overflow);
+  const maxClip = r.VI.clipCount + r.EN.clipCount;
+  const p5 = maxOv <= 2 && maxClip === 0;
+  items.push({
+    ok: p5,
+    title: UX.t('5. No horizontal overflow or clipping at 390px', '5. Không tràn ngang hay cắt chữ ở 390px'),
+    detail: UX.t(
+      `Measured overflow ${maxOv}px, clipped buttons/cards: ${maxClip} (need <= 2px overflow and 0 clipped boxes). Check flex-wrap, width: auto, min-width: 0, overflow-wrap.`,
+      `Đo phần tràn ${maxOv}px, số nút hoặc thẻ bị cắt: ${maxClip} (cần tràn <= 2px và 0 hộp cắt chữ). Kiểm tra flex-wrap, width: auto, min-width: 0 và overflow-wrap.`
+    )
+  });
+
+  const p6 = r.hLH >= 1.22 && r.hLH <= 1.55 && r.bLH >= 1.45 && r.bLH <= 1.90 && r.minBtnH >= 44;
+  items.push({
+    ok: p6,
+    title: UX.t('6. Vietnamese diacritic room and 44px touch targets', '6. Khoảng thở dấu tiếng Việt và vùng bấm 44px'),
+    detail: UX.t(
+      `Heading line-height ${f(r.hLH)} (need 1.22–1.55), body ${f(r.bLH)} (need 1.45–1.90), smallest button ${Math.round(r.minBtnH)}px (need >= 44px).`,
+      `Chiều cao dòng tiêu đề ${f(r.hLH)} (cần 1,22–1,55), thân chữ ${f(r.bLH)} (cần 1,45–1,90), nút thấp nhất ${Math.round(r.minBtnH)}px (cần >= 44px).`
+    )
+  });
+
+  const p7 = r.L.skyLum > 0.45 && r.D.skyLum >= 0 && r.D.skyLum < 0.12 && r.L.dayOp >= 0.8 && r.L.nightOp <= 0.15 && r.D.nightOp >= 0.8 && r.D.dayOp <= 0.15;
+  items.push({
+    ok: p7,
+    title: UX.t('7. SVG colors and day/night layers follow the theme', '7. Màu SVG và lớp ngày/đêm đổi theo nền'),
+    detail: UX.t(
+      `Sky luminance light ${f(r.L.skyLum, 2)} -> dark ${f(r.D.skyLum, 3)}; night layer opacity light ${f(r.L.nightOp, 1)} -> dark ${f(r.D.nightOp, 1)}. Check var(--art-sky) and .art-day/.art-night rules.`,
+      `Độ sáng bầu trời SVG: sáng ${f(r.L.skyLum, 2)} sang tối ${f(r.D.skyLum, 3)}; độ rõ lớp đêm: sáng ${f(r.L.nightOp, 1)} sang tối ${f(r.D.nightOp, 1)}. Kiểm tra var(--art-sky) và lớp .art-day/.art-night.`
+    )
+  });
+
+  const bMatch = (r.D.coverFilter || '').match(/brightness\(([\d.]+)\)/);
+  const bVal = bMatch ? parseFloat(bMatch[1]) : 1;
+  const p8 = bVal >= 0.65 && bVal <= 0.95 && r.D.darkPressed === 'true' && r.L.lightPressed === 'true' && r.VI.pressedOk && r.EN.pressedOk;
+  items.push({
+    ok: p8,
+    title: UX.t('8. Softened dark cover image and synced aria-pressed', '8. Dịu ảnh bìa nền tối và đồng bộ aria-pressed'),
+    detail: UX.t(
+      `Dark cover brightness ${f(bVal)} (need 0.65–0.95), active button aria-pressed dark=${r.D.darkPressed || 'none'}. Check .cover-img filter and syncButtons().`,
+      `Độ sáng ảnh bìa nền tối ${f(bVal)} (cần 0,65–0,95), trạng thái aria-pressed nút tối=${r.D.darkPressed || 'trống'}. Kiểm tra filter của .cover-img và hàm syncButtons().`
+    )
+  });
+
+  const passCount = items.filter((x) => x.ok).length;
+  const sum = $('#grade-sum');
+  sum.hidden = false;
+  sum.className = 'ket' + (passCount === items.length ? '' : ' hong');
+  sum.textContent = UX.t(
+    `Passed ${passCount} / ${items.length} checks.`,
+    `Đạt ${passCount} / ${items.length} tiêu chí.`
+  );
+  $('#grade-list').innerHTML = items.map((x) =>
+    `<div class="dong-cham${x.ok ? '' : ' truot'}"><strong>${x.ok ? '✓' : '✗'} ${x.title}</strong><span>${x.detail}</span></div>`
+  ).join('');
+}
+
+window.addEventListener('message', (ev) => {
+  const frame = $('#grade-frame');
+  if (ev.source !== frame.contentWindow) return;
+  if (!ev.data || ev.data.type !== 'ttg-10-4-grade' || ev.data.runId !== String(runSeq)) return;
+  clearTimeout(activeTimer);
+  if (!ev.data.ok) {
+    const sum = $('#grade-sum');
+    sum.hidden = false;
+    sum.className = 'ket hong';
+    sum.textContent = UX.t('Script error while grading: ', 'Lỗi khi chạy mã tự chấm: ') + ev.data.err;
+    return;
+  }
+  lastReport = ev.data.res;
+  evaluateReport(lastReport);
+});
+
+function runGrader() {
+  const raw = $('#code-in').value.trim();
+  if (!raw) return;
+  runSeq++;
+  const rid = String(runSeq);
+  const probe = PROBE_SCRIPT.replace('__RUN_ID__', rid);
+  const injected = /<\/html>/i.test(raw) ? raw.replace(/<\/html>/i, probe + '</html>') : raw + probe;
+  $('#ov-ban').srcdoc = raw;
+  const frame = $('#grade-frame');
+  clearTimeout(activeTimer);
+  activeTimer = setTimeout(() => {
+    const sum = $('#grade-sum');
+    sum.hidden = false;
+    sum.className = 'ket hong';
+    sum.textContent = UX.t(
+      'Timed out after 3.5 seconds. Check for an infinite loop or syntax error in your script.',
+      'Quá giờ sau 3,5 giây. Kiểm tra xem mã của bạn có vòng lặp treo hay lỗi cú pháp không.'
+    );
+    frame.srcdoc = '';
+  }, 3500);
+  frame.srcdoc = injected;
+}
+
+$('#b-grade').addEventListener('click', runGrader);
+$('#r-op').addEventListener('input', (e) => {
+  const v = +e.target.value;
+  $('#v-op').textContent = v + ' %';
+  $('#ov-ban').style.opacity = (v / 100).toFixed(2);
+});
+
+async function loadFile(name) {
+  const r = await fetch('ttg-10-4-sang-toi-viet-anh/' + name);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.text();
+}
+$('#b-paste-ok').addEventListener('click', async () => {
+  try {
+    $('#code-in').value = await loadFile('loi-giai.html');
+    runGrader();
+  } catch {
+    const sum = $('#grade-sum');
+    sum.hidden = false;
+    sum.className = 'ket luu-y';
+    sum.textContent = UX.t('Open via local server or paste ttg-10-4-sang-toi-viet-anh/loi-giai.html directly.', 'Hãy mở qua máy chủ hoặc tự dán nội dung tệp ttg-10-4-sang-toi-viet-anh/loi-giai.html.');
+  }
+});
+$('#b-paste-bad').addEventListener('click', async () => {
+  try {
+    $('#code-in').value = await loadFile('xau.html');
+    runGrader();
+  } catch {
+    const sum = $('#grade-sum');
+    sum.hidden = false;
+    sum.className = 'ket luu-y';
+    sum.textContent = UX.t('Open via local server or paste ttg-10-4-sang-toi-viet-anh/xau.html directly.', 'Hãy mở qua máy chủ hoặc tự dán nội dung tệp ttg-10-4-sang-toi-viet-anh/xau.html.');
+  }
+});
+
+UX.khiDoiTieng(() => {
+  renderStage();
+  renderBugs();
+  if (lastReport) evaluateReport(lastReport);
+});
+renderStage();
+renderBugs();
+</script>
+</body></html>

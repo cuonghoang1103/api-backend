@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="1040x680">
+  <meta name="cat" content="1">
+  <title>Đồi Gió Lặng — Bước 2</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1b2420;
+      --muted: #4e5d56;
+      --line: #d6dcd7;
+      --accent: #1d6b56;
+      --accent-soft: #e3f0ea;
+      --caption-ink: #182923;
+      --caption-muted: #394e47;
+      --sky-top: #dce8e4;
+      --sky-mid: #ebe8de;
+      --sky-low: #f4ead9;
+      --sun-halo: #f6e1bd;
+      --sun-core: #f8d294;
+      --cloud: #fbf8f1;
+      --star-op: 0;
+      --far-1: #b9ccc6;
+      --far-2: #98b4ac;
+      --mid-1: #5c8376;
+      --mid-2: #41675b;
+      --cabin: #2d443d;
+      --cabin-roof: #21342f;
+      --window-glow: #f5cc7e;
+      --near-1: #1f3931;
+      --near-2: #142721;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111719;
+        --surface: #182124;
+        --ink: #e8efec;
+        --muted: #9eb0a9;
+        --line: #2a373b;
+        --accent: #6ec9a8;
+        --accent-soft: #17352d;
+        --caption-ink: #edf4f1;
+        --caption-muted: #b8c9c2;
+        --sky-top: #111b22;
+        --sky-mid: #17242d;
+        --sky-low: #21323c;
+        --sun-halo: #263945;
+        --sun-core: #e7e1cf;
+        --cloud: #20313b;
+        --star-op: 0.7;
+        --far-1: #283f47;
+        --far-2: #1f343b;
+        --mid-1: #192d32;
+        --mid-2: #132327;
+        --cabin: #0e1a1d;
+        --cabin-roof: #0a1316;
+        --window-glow: #f4c66c;
+        --near-1: #0b1518;
+        --near-2: #070e10;
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.65 var(--font);
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 20px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-name {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .site-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .layer {
+      display: block;
+      width: 100%;
+      height: 200px;
+    }
+
+    .scene-caption h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4.2vw, 42px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--caption-ink);
+    }
+
+    .scene-caption p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--caption-muted);
+    }
+
+    button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 24px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .note-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 650;
+    }
+
+    .note-time {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .note-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .epilogue {
+      margin-top: 48px;
+      padding: 24px 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      max-width: 68ch;
+    }
+
+    .epilogue h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 650;
+    }
+
+    .epilogue p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 20px 16px 56px; }
+      .epilogue { padding: 20px; }
+    }
+
+    /* Step 1: Stack layers in a clipped stage with hidden bleed */
+    .stage {
+      position: relative;
+      height: clamp(340px, 56vw, 460px);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .layer {
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      pointer-events: none;
+    }
+
+    /* Step 2: Depth speeds, layer order, and GPU-only transform */
+    .layer-sky  { --depth: 0.08; z-index: 1; }
+    .layer-far  { --depth: 0.24; z-index: 2; }
+    .scene-caption {
+      --depth: 0.36;
+      position: absolute;
+      left: clamp(20px, 4vw, 44px);
+      top: clamp(22px, 4vw, 40px);
+      z-index: 3;
+      max-width: 28ch;
+    }
+    .layer-mid  { --depth: 0.50; z-index: 4; }
+    .layer-near { --depth: 0.85; z-index: 5; }
+
+    .layer,
+    .scene-caption {
+      will-change: transform;
+      transform: translate3d(
+        calc(var(--px, 0) * var(--depth) * -24px),
+        calc((var(--py, 0) * -12px + var(--sy, 0) * -28px) * var(--depth)),
+        0
+      );
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <span class="site-name">Sổ tay đồi thông</span>
+      <span class="site-meta">Cao nguyên Mây Trắng · Tháng 11</span>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Khung cảnh Đồi Gió Lặng lúc bình minh">
+      <svg class="layer layer-sky" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1200" height="560" fill="var(--sky-low)"/>
+        <rect width="1200" height="330" fill="var(--sky-mid)"/>
+        <rect width="1200" height="170" fill="var(--sky-top)"/>
+        <g fill="var(--sun-core)" opacity="var(--star-op)">
+          <circle cx="190" cy="76" r="1.6"/>
+          <circle cx="340" cy="54" r="1.2"/>
+          <circle cx="520" cy="88" r="1.4"/>
+          <circle cx="710" cy="60" r="1.8"/>
+          <circle cx="845" cy="96" r="1.2"/>
+          <circle cx="1050" cy="70" r="1.5"/>
+        </g>
+        <circle cx="910" cy="148" r="74" fill="var(--sun-halo)"/>
+        <circle cx="910" cy="148" r="44" fill="var(--sun-core)"/>
+        <path d="M510 156c26 0 42-16 74-16 28 0 46 11 72 11 22 0 38-8 58-8 24 0 42 13 62 13v16H510z" fill="var(--cloud)" opacity="0.72"/>
+        <path d="M84 218c34 0 58-14 96-14 34 0 54 12 88 12 24 0 44-9 68-9 26 0 44 11 64 11v14H84z" fill="var(--cloud)" opacity="0.58"/>
+      </svg>
+
+      <svg class="layer layer-far" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-40 360 C110 280, 230 236, 370 278 C490 314, 590 218, 740 242 C885 266, 1020 202, 1240 264 L1240 580 L-40 580 Z" fill="var(--far-1)"/>
+        <path d="M-40 398 C150 316, 300 286, 460 326 C610 364, 735 280, 890 302 C1025 322, 1125 278, 1240 318 L1240 580 L-40 580 Z" fill="var(--far-2)"/>
+      </svg>
+
+      <div class="scene-caption">
+        <h1>Đồi Gió Lặng</h1>
+        <p>Sương sớm tan chậm qua ba lớp thông xanh.</p>
+      </div>
+
+      <svg class="layer layer-mid" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-40 430 C160 368, 340 356, 520 396 C690 434, 835 332, 1020 358 C1110 370, 1180 392, 1240 408 L1240 580 L-40 580 Z" fill="var(--mid-1)"/>
+        <g fill="var(--mid-2)">
+          <path d="M230 405 L248 338 L266 405 Z"/>
+          <path d="M258 410 L279 324 L300 410 Z"/>
+          <path d="M294 414 L310 354 L326 414 Z"/>
+          <path d="M770 400 L788 332 L806 400 Z"/>
+          <path d="M798 394 L820 310 L842 394 Z"/>
+          <path d="M1032 384 L1052 308 L1072 384 Z"/>
+          <path d="M1066 392 L1084 328 L1102 392 Z"/>
+        </g>
+        <g transform="translate(886 312)">
+          <rect x="64" y="2" width="8" height="22" fill="var(--cabin-roof)"/>
+          <polygon points="0,34 44,4 88,34" fill="var(--cabin-roof)"/>
+          <rect x="10" y="34" width="68" height="44" fill="var(--cabin)"/>
+          <rect x="24" y="46" width="14" height="14" rx="1.5" fill="var(--window-glow)"/>
+          <rect x="50" y="46" width="16" height="32" rx="1" fill="var(--cabin-roof)"/>
+        </g>
+        <path d="M-40 468 C190 414, 390 418, 610 456 C800 488, 975 404, 1240 440 L1240 580 L-40 580 Z" fill="var(--mid-2)"/>
+      </svg>
+
+      <svg class="layer layer-near" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-40 502 C180 456, 360 472, 575 504 C790 536, 990 462, 1240 492 L1240 600 L-40 600 Z" fill="var(--near-1)"/>
+        <g fill="var(--near-1)">
+          <path d="M36 520 L74 344 L112 520 Z"/>
+          <path d="M88 530 L132 310 L176 530 Z"/>
+          <path d="M150 534 L182 394 L214 534 Z"/>
+          <path d="M1018 526 L1056 356 L1094 526 Z"/>
+          <path d="M1080 520 L1128 296 L1176 520 Z"/>
+        </g>
+        <path d="M-40 530 C240 496, 470 522, 740 534 C950 544, 1090 504, 1240 518 L1240 600 L-40 600 Z" fill="var(--near-2)"/>
+      </svg>
+    </section>
+
+    <article class="notes">
+      <section class="note-card">
+        <span class="note-time">05:40 · Lối mòn phía tây</span>
+        <h2>Bắt đầu từ con dốc thông</h2>
+        <p>Đất ẩm sau trận mưa khuya giữ mùi nhựa thông rất rõ. Trời còn se lạnh, chỉ nghe tiếng lá kim khẽ rung và bước giày trên sỏi ướt.</p>
+      </section>
+      <section class="note-card">
+        <span class="note-time">06:25 · Khúc cua thứ ba</span>
+        <h2>Trạm gác sương trên sườn đồi</h2>
+        <p>Ngọn đèn nhỏ trong căn nhà gỗ vẫn sáng dù chân trời đã hửng. Quãng dừng uống trà nóng ở đây kéo dài chừng mười phút.</p>
+      </section>
+      <section class="note-card">
+        <span class="note-time">07:10 · Bãi cỏ cuối tuyến</span>
+        <h2>Khi nắng lọt qua tán lá</h2>
+        <p>Sương rút khỏi mặt đất nhanh hơn mình nghĩ. Chuyến đi chỉ dài hơn ba cây số nhưng đủ ghi lại trọn một buổi sáng yên tĩnh.</p>
+      </section>
+    </article>
+
+    <section class="epilogue">
+      <h2>Ghi chú của chuyến đi</h2>
+      <p>Đoạn đường từ cổng rừng lên tới bãi cỏ cuối tuyến đi chậm mất gần hai giờ. Nên mang áo gió mỏng, một bình nước ấm và rời chân trước sáu giờ sáng để kịp gặp lớp sương trắng ngang thung lũng.</p>
+    </section>
+  </main>
+
+  <script>
+    // Your script starts here
+  </script>
+</body>
+</html>

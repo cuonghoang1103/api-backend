@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô phỏng — 12.2 Nhật ký thiết kế có ảnh và commit nhỏ</title>
+<meta name="tieu-de-en" content="Interactive lab — 12.2 A design journal with pictures and small commits">
+<meta name="tieu-de-vi" content="Mô phỏng — 12.2 Nhật ký thiết kế có ảnh và commit nhỏ">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.thanh-nut {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  margin: 0 0 var(--s4);
+}
+
+.bo-keo {
+  display: grid;
+  gap: var(--s3) var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  margin: 0 0 var(--s4);
+}
+
+.bo-keo label {
+  display: grid;
+  gap: var(--s1);
+  font-size: var(--c1);
+  color: var(--phu);
+}
+
+.bo-keo .dong-nhan {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  color: var(--chu);
+}
+
+.khung-xem {
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  padding: var(--s4);
+  background: var(--demo-bg, #f6f4ef);
+  color: var(--demo-ink, #1a1e1c);
+  margin: 0 0 var(--s4);
+  --demo-bg: #f6f4ef;
+  --demo-surf: #ffffff;
+  --demo-alt: #efece4;
+  --demo-ink: #1a1e1c;
+  --demo-muted: #535b56;
+  --demo-line: #ddd9ce;
+  --demo-acc: #185a49;
+  --demo-acc-s: #e4f1ec;
+  --demo-drop: #8e3322;
+  --demo-drop-s: #f8eae7;
+}
+
+.khung-xem[data-che-do="dark"] {
+  --demo-bg: #131615;
+  --demo-surf: #1b201e;
+  --demo-alt: #232926;
+  --demo-ink: #eceee9;
+  --demo-muted: #a6b0aa;
+  --demo-line: #2e3632;
+  --demo-acc: #7bd4b7;
+  --demo-acc-s: #18352c;
+  --demo-drop: #f0a190;
+  --demo-drop-s: #38211d;
+}
+
+.demo-list {
+  display: grid;
+  gap: var(--p-tgap, 32px);
+}
+
+.demo-entry {
+  display: grid;
+  grid-template-columns: var(--p-rail, 200px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.demo-meta {
+  display: grid;
+  gap: 8px;
+}
+
+.demo-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--demo-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-topic {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--demo-acc);
+  background: var(--demo-acc-s);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.demo-commit {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--demo-alt);
+  border: 1px solid var(--demo-line);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.demo-hash {
+  color: var(--demo-acc);
+  font-weight: 600;
+}
+
+.demo-card {
+  background: var(--demo-surf);
+  border: 1px solid var(--demo-line);
+  border-radius: var(--p-rad, 16px);
+  padding: var(--p-pad, 24px);
+  min-width: 0;
+}
+
+.demo-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 650;
+  color: var(--demo-ink);
+}
+
+.demo-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+
+.demo-shot {
+  margin: 0;
+  padding: 6px;
+  border-radius: 11px;
+  background: var(--demo-bg);
+}
+
+.demo-shot.kept {
+  border: 1px solid var(--demo-line);
+}
+
+.demo-shot.dropped {
+  border: 1px dashed var(--demo-line);
+}
+
+.demo-shot svg,
+.demo-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.demo-shot.dropped svg,
+.demo-shot.dropped img {
+  opacity: var(--p-op, 0.78);
+}
+
+.demo-shot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--demo-muted);
+}
+
+.demo-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.demo-shot.kept .demo-badge {
+  background: var(--demo-acc-s);
+  color: var(--demo-acc);
+}
+
+.demo-shot.dropped .demo-badge {
+  background: var(--demo-drop-s);
+  color: var(--demo-drop);
+}
+
+.demo-dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 10px 16px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--demo-line);
+}
+
+.demo-dl dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--demo-muted);
+}
+
+.demo-dl dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: var(--p-lh, 1.6);
+  color: var(--demo-ink);
+  max-width: 62ch;
+}
+
+.demo-proof {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  background: var(--demo-acc-s);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--demo-ink);
+}
+
+.demo-proof strong {
+  color: var(--demo-acc);
+}
+
+@media (max-width: 720px) {
+  .demo-entry,
+  .demo-shots,
+  .demo-dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+.khung-ma {
+  position: relative;
+}
+
+.khung-ma .dau-ma {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+  font-size: var(--c1);
+  color: var(--phu);
+}
+
+.khung-xau-ngoai {
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  overflow: hidden;
+  background: var(--mat);
+  margin: 0 0 var(--s4);
+}
+
+.khung-xau-ngoai iframe {
+  display: block;
+  width: 100%;
+  height: 760px;
+  border: 0;
+  background: #f6f4ef;
+}
+
+.ds-loi {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-loi li {
+  padding: var(--s3) var(--s4);
+  border-radius: 8px;
+  background: var(--ma);
+  font-size: var(--c1);
+}
+
+.o-nhap-ma {
+  display: grid;
+  gap: var(--s4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  margin: 0 0 var(--s4);
+}
+
+.o-nhap-ma label {
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--c1);
+  font-weight: 600;
+}
+
+.o-nhap-ma textarea {
+  width: 100%;
+  min-height: 220px;
+  padding: var(--s3);
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.chong-boc {
+  position: relative;
+  width: 980px;
+  height: 740px;
+  border: 1px solid var(--ke);
+  border-radius: var(--bo);
+  overflow: hidden;
+  background: #f6f4ef;
+}
+
+.chong-boc iframe {
+  position: absolute;
+  inset: 0;
+  width: 980px;
+  height: 740px;
+  border: 0;
+}
+
+#cham-do {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 980px;
+  height: 1200px;
+  border: 0;
+  pointer-events: none;
+}
+
+.badge-dat {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--nhan-nen);
+  color: var(--nhan);
+}
+
+.badge-truot {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--canh-nen);
+  color: var(--canh);
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-12-2-nhat-ky">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>12.2 — Design journal with pictures and small commits</span>
+    <span data-vi>12.2 — Nhật ký thiết kế có ảnh và commit nhỏ</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Adjust the real layout parameters of the journal page, hunt down the 7 mistakes in the broken draft, and grade your own HTML and CSS against the model.</span>
+    <span data-vi>Kéo thử các thông số thật của trang nhật ký, tìm 7 lỗi trên bản xấu, rồi dán mã của bạn vào khung tự chấm và chồng hình với mẫu.</span>
+  </p>
+
+  <!-- Section 1: Live Playground -->
+  <section class="san" aria-labelledby="td-keo">
+    <h2 id="td-keo">
+      <span data-en>1. Pull the levers</span>
+      <span data-vi>1. Kéo thử thông số</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Every slider changes one real CSS declaration on the journal below. Watch how quickly the page loses scannability when a number drifts too far from the model.</span>
+      <span data-vi>Mỗi thanh kéo đổi đúng một dòng CSS trên trang nhật ký bên dưới. Hãy xem trang mất độ dễ quét nhanh ra sao khi một con số lệch xa mẫu.</span>
+    </p>
+
+    <div class="bo-keo">
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Left rail width</span><span data-vi>Bề rộng cột trái</span></span>
+          <span class="so" id="v-rail">200 px</span>
+        </span>
+        <input id="r-rail" type="range" min="140" max="340" step="4" value="200">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Gap between sessions</span><span data-vi>Khoảng cách giữa các buổi</span></span>
+          <span class="so" id="v-tgap">32 px</span>
+        </span>
+        <input id="r-tgap" type="range" min="8" max="56" step="4" value="32">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Card padding</span><span data-vi>Đệm trong thẻ buổi</span></span>
+          <span class="so" id="v-pad">24 px</span>
+        </span>
+        <input id="r-pad" type="range" min="8" max="40" step="2" value="24">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Card corner radius</span><span data-vi>Bo góc thẻ ngoài</span></span>
+          <span class="so" id="v-rad">16 px</span>
+        </span>
+        <input id="r-rad" type="range" min="0" max="28" step="2" value="16">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Discarded shot opacity</span><span data-vi>Độ mờ ảnh bản bỏ đi</span></span>
+          <span class="so" id="v-op">0,78</span>
+        </span>
+        <input id="r-op" type="range" min="0.25" max="1" step="0.01" value="0.78">
+      </label>
+
+      <label>
+        <span class="dong-nhan">
+          <span><span data-en>Notes line height</span><span data-vi>Chiều cao dòng giải thích</span></span>
+          <span class="so" id="v-lh">1,60</span>
+        </span>
+        <input id="r-lh" type="range" min="1.15" max="2" step="0.05" value="1.6">
+      </label>
+    </div>
+
+    <div class="thanh-nut">
+      <button id="nut-sang" type="button" aria-pressed="true">
+        <span data-en>Light preview</span>
+        <span data-vi>Nền sáng</span>
+      </button>
+      <button id="nut-toi" type="button" aria-pressed="false">
+        <span data-en>Dark preview</span>
+        <span data-vi>Nền tối</span>
+      </button>
+      <button id="nut-ve-mau" type="button">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div id="bao-lech" class="ket" role="status" aria-live="polite"></div>
+
+    <div id="san-demo" class="khung-xem" data-che-do="light">
+      <div class="demo-list">
+        <div class="demo-entry">
+          <div class="demo-meta">
+            <span class="demo-date">Buổi 01 · 04/03/2026</span>
+            <span class="demo-topic">Bố cục</span>
+            <div class="demo-commit">
+              <span class="demo-hash">a4c91f2</span>
+              <span>hero: gom phần mở đầu về một cột đọc</span>
+            </div>
+          </div>
+          <div class="demo-card">
+            <h3 class="demo-title">Gom phần mở đầu trang cá nhân về một cột đọc gọn</h3>
+            <div class="demo-shots">
+              <figure class="demo-shot kept">
+                <svg viewBox="0 0 320 150" role="img" aria-label="Bản chọn một cột">
+                  <rect width="320" height="150" fill="var(--demo-surf)"/>
+                  <rect x="0" y="0" width="320" height="20" fill="var(--demo-alt)"/>
+                  <rect x="24" y="42" width="154" height="11" rx="4" fill="var(--demo-ink)"/>
+                  <rect x="24" y="59" width="118" height="11" rx="4" fill="var(--demo-ink)"/>
+                  <rect x="24" y="79" width="178" height="6" rx="3" fill="var(--demo-muted)" opacity="0.65"/>
+                  <rect x="24" y="91" width="142" height="6" rx="3" fill="var(--demo-muted)" opacity="0.65"/>
+                  <rect x="24" y="110" width="72" height="20" rx="6" fill="var(--demo-acc)"/>
+                </svg>
+                <figcaption><span class="demo-badge">Bản chọn</span> Một cột căn trái gọn</figcaption>
+              </figure>
+              <figure class="demo-shot dropped">
+                <svg viewBox="0 0 320 150" role="img" aria-label="Bản bỏ đi hai cột chật">
+                  <rect width="320" height="150" fill="var(--demo-surf)"/>
+                  <rect x="0" y="0" width="320" height="20" fill="var(--demo-alt)"/>
+                  <rect x="16" y="36" width="96" height="9" rx="3" fill="var(--demo-ink)"/>
+                  <rect x="16" y="50" width="82" height="9" rx="3" fill="var(--demo-ink)"/>
+                  <rect x="16" y="68" width="102" height="5" rx="2.5" fill="var(--demo-muted)" opacity="0.6"/>
+                  <rect x="144" y="32" width="158" height="104" rx="10" fill="var(--demo-alt)" stroke="var(--demo-line)"/>
+                  <circle cx="223" cy="84" r="28" fill="var(--demo-line)"/>
+                </svg>
+                <figcaption><span class="demo-badge">Bản bỏ đi</span> Hình lớn đẩy chữ</figcaption>
+              </figure>
+            </div>
+            <dl class="demo-dl">
+              <dt>Quyết định và lý do</dt>
+              <dd>Mình bỏ khung minh hoạ bên phải và gom toàn bộ lời giới thiệu về một cột căn trái để người xem đọc hết tên và hai dự án ngay màn đầu.</dd>
+              <dt>Vì sao bỏ bản cũ</dt>
+              <dd>Bản hai cột đẩy đoạn giới thiệu xuống quá nửa màn hình trên điện thoại.</dd>
+            </dl>
+            <p class="demo-proof"><strong>Dùng khi phỏng vấn:</strong> Mở hai hình này để chỉ rõ phần chữ từng bị đẩy xuống trên màn nhỏ.</p>
+          </div>
+        </div>
+
+        <div class="demo-entry">
+          <div class="demo-meta">
+            <span class="demo-date">Buổi 02 · 07/03/2026</span>
+            <span class="demo-topic">Chữ và màu</span>
+            <div class="demo-commit">
+              <span class="demo-hash">c82e0b4</span>
+              <span>màu: nâng độ sáng chữ mô tả ở nền tối</span>
+            </div>
+          </div>
+          <div class="demo-card">
+            <h3 class="demo-title">Nâng độ sáng chữ mô tả dự án khi bật nền tối</h3>
+            <dl class="demo-dl">
+              <dt>Quyết định và lý do</dt>
+              <dd>Đổi màu chữ phụ ở nền tối sang xám ấm sáng hơn để dòng mô tả ngắn đọc rõ cả khi ngồi gần cửa sổ.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="khung-ma">
+      <div class="dau-ma">
+        <span><span data-en>Live CSS declarations</span><span data-vi>Những dòng CSS đang đổi</span></span>
+        <button id="nut-chep" type="button">
+          <span data-en>Copy CSS</span>
+          <span data-vi>Chép CSS</span>
+        </button>
+      </div>
+      <pre><code id="ma-song"></code></pre>
+    </div>
+  </section>
+
+  <!-- Section 2: Spot the 7 Flaws -->
+  <section class="san" aria-labelledby="td-loi">
+    <h2 id="td-loi">
+      <span data-en>2. Find the 7 flaws in the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click directly on any broken part of the journal below. When you spot a real mistake, the explanation and one-sentence fix appear underneath.</span>
+      <span data-vi>Bấm thẳng vào chỗ bạn thấy sai trên trang nhật ký bên dưới. Bấm trúng lỗi nào, tên lỗi, lý do xấu và cách sửa một câu sẽ hiện ra ngay.</span>
+    </p>
+
+    <div class="thanh-nut">
+      <span class="so" id="dem-loi">0 / 7</span>
+      <button id="nut-goi-y" type="button">
+        <span data-en>Hint: highlight one flaw</span>
+        <span data-vi>Gợi ý: khoanh một chỗ</span>
+      </button>
+      <button id="nut-lam-lai" type="button">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+    </div>
+
+    <div id="tin-loi" class="ket luu-y" role="status" aria-live="polite">
+      <span data-en>Click on the ugly journal below to start spotting the 7 flaws.</span>
+      <span data-vi>Bấm vào từng chỗ thấy sai trong khung bên dưới để tìm đủ 7 lỗi.</span>
+    </div>
+
+    <div data-xau class="khung-xau-ngoai">
+      <iframe id="xau-frame" title="Phiên bản xấu của trang nhật ký thiết kế"></iframe>
+    </div>
+
+    <ul id="ds-loi-da-tim" class="ds-loi" aria-live="polite"></ul>
+  </section>
+
+  <!-- Section 3: Self-Grader & Visual Overlay -->
+  <section class="san" aria-labelledby="td-cham">
+    <h2 id="td-cham">
+      <span data-en>3. Grade your own code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your HTML and CSS below. The grader renders your page inside a script-free sandbox iframe, measures real layout geometry and styles, and overlays your result on top of the model.</span>
+      <span data-vi>Dán phần HTML và CSS bạn tự gõ vào hai ô dưới. Máy chấm dựng trang trong khung tách biệt không chạy script, đo số đo thật trên trình duyệt rồi chồng bản của bạn lên mẫu.</span>
+    </p>
+
+    <div class="thanh-nut">
+      <button id="nut-cham" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm mã này</span>
+      </button>
+      <button id="nut-dan-mau" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="nut-dan-xau" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div class="o-nhap-ma">
+      <label>
+        <span><span data-en>Your HTML (body or full file)</span><span data-vi>HTML của bạn (thân trang hoặc cả tệp)</span></span>
+        <textarea id="in-html" spellcheck="false" placeholder="<main class=&quot;journal&quot;>...</main>"></textarea>
+      </label>
+      <label>
+        <span><span data-en>Your CSS</span><span data-vi>CSS của bạn</span></span>
+        <textarea id="in-css" spellcheck="false" placeholder=".timeline { display: grid; ... }"></textarea>
+      </label>
+    </div>
+
+    <div id="tong-diem" class="ket" role="status" aria-live="polite">
+      <span data-en>Paste your code or try the model solution button to see all 7 checks run.</span>
+      <span data-vi>Dán mã của bạn hoặc bấm "Dán lời giải mẫu" để xem cả 7 tiêu chí chạy đo thật.</span>
+    </div>
+
+    <div class="cuon">
+      <table>
+        <thead>
+          <tr>
+            <th><span data-en>Check</span><span data-vi>Tiêu chí</span></th>
+            <th><span data-en>Status</span><span data-vi>Kết quả</span></th>
+            <th><span data-en>Measured &amp; how to fix</span><span data-vi>Đo được và chỗ cần sửa</span></th>
+          </tr>
+        </thead>
+        <tbody id="bang-cham"></tbody>
+      </table>
+    </div>
+
+    <h3>
+      <span data-en>Visual overlay: your page over the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên bản mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Your layer opacity</span><span data-vi>Độ rõ lớp của bạn</span> (<span class="so" id="v-chong">50 %</span>)</span>
+        <input id="r-chong" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="cuon">
+      <div class="chong-boc">
+        <iframe id="chong-mau" title="Bản mẫu nhật ký thiết kế"></iframe>
+        <iframe id="chong-ban" sandbox="allow-same-origin" title="Bản của bạn chồng lên mẫu" style="opacity:0.5"></iframe>
+      </div>
+    </div>
+
+    <iframe id="cham-do" sandbox="allow-same-origin" title="Khung đo tự chấm"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const TEP = {
+    mau: ['ttg-12-2-nhat-ky/mau.html', 'tep/mau.html'],
+    xau: ['ttg-12-2-nhat-ky/xau.html', 'tep/xau.html'],
+    loiGiai: ['ttg-12-2-nhat-ky/loi-giai.html', 'tep/loi-giai.html']
+  };
+  const MAU = { rail: 200, tgap: 32, pad: 24, rad: 16, op: 0.78, lh: 1.6 };
+
+  const fmt = (n, d = 0) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  }).format(n);
+
+  const fmtSign = (n, d = 0) => (n > 0 ? '+' : '') + fmt(n, d);
+
+  async function taiTep(khoa) {
+    for (const url of TEP[khoa]) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) return await res.text();
+      } catch {}
+    }
+    return '';
+  }
+
+  /* ---- Section 1: Live sliders ---- */
+  const els = {
+    rail: UX.$('#r-rail'), tgap: UX.$('#r-tgap'), pad: UX.$('#r-pad'),
+    rad: UX.$('#r-rad'), op: UX.$('#r-op'), lh: UX.$('#r-lh')
+  };
+  const stage = UX.$('#san-demo');
+  const codeBox = UX.$('#ma-song');
+  const diffBox = UX.$('#bao-lech');
+
+  function veKeo() {
+    const v = {
+      rail: Number(els.rail.value),
+      tgap: Number(els.tgap.value),
+      pad: Number(els.pad.value),
+      rad: Number(els.rad.value),
+      op: Number(els.op.value),
+      lh: Number(els.lh.value)
+    };
+    UX.$('#v-rail').textContent = `${fmt(v.rail)} px`;
+    UX.$('#v-tgap').textContent = `${fmt(v.tgap)} px`;
+    UX.$('#v-pad').textContent = `${fmt(v.pad)} px`;
+    UX.$('#v-rad').textContent = `${fmt(v.rad)} px`;
+    UX.$('#v-op').textContent = fmt(v.op, 2);
+    UX.$('#v-lh').textContent = fmt(v.lh, 2);
+
+    stage.style.setProperty('--p-rail', `${v.rail}px`);
+    stage.style.setProperty('--p-tgap', `${v.tgap}px`);
+    stage.style.setProperty('--p-pad', `${v.pad}px`);
+    stage.style.setProperty('--p-rad', `${v.rad}px`);
+    stage.style.setProperty('--p-op', String(v.op));
+    stage.style.setProperty('--p-lh', String(v.lh));
+
+    codeBox.textContent = [
+      `.timeline { gap: ${v.tgap}px; }`,
+      `.entry { grid-template-columns: ${v.rail}px 1fr; }`,
+      `.entry-card { border-radius: ${v.rad}px; padding: ${v.pad}px; }`,
+      `.shot-dropped svg, .shot-dropped img { opacity: ${v.op.toFixed(2)}; }`,
+      `.decision-log dd { line-height: ${v.lh.toFixed(2)}; }`
+    ].join('\n');
+
+    const lech = [];
+    const ten = {
+      rail: UX.t('Left rail', 'Cột trái'),
+      tgap: UX.t('Session gap', 'Khoảng cách buổi'),
+      pad: UX.t('Card padding', 'Đệm thẻ'),
+      rad: UX.t('Card radius', 'Bo góc thẻ'),
+      op: UX.t('Discarded opacity', 'Độ mờ bản bỏ đi'),
+      lh: UX.t('Line height', 'Chiều cao dòng')
+    };
+    if (v.rail !== MAU.rail) lech.push(`${ten.rail}: ${fmtSign(v.rail - MAU.rail)} px`);
+    if (v.tgap !== MAU.tgap) lech.push(`${ten.tgap}: ${fmtSign(v.tgap - MAU.tgap)} px`);
+    if (v.pad !== MAU.pad) lech.push(`${ten.pad}: ${fmtSign(v.pad - MAU.pad)} px`);
+    if (v.rad !== MAU.rad) lech.push(`${ten.rad}: ${fmtSign(v.rad - MAU.rad)} px`);
+    if (Math.abs(v.op - MAU.op) > 0.001) lech.push(`${ten.op}: ${fmtSign(v.op - MAU.op, 2)}`);
+    if (Math.abs(v.lh - MAU.lh) > 0.001) lech.push(`${ten.lh}: ${fmtSign(v.lh - MAU.lh, 2)}`);
+
+    if (!lech.length) {
+      diffBox.className = 'ket';
+      diffBox.textContent = UX.t(
+        'All 6 numbers match the model.',
+        'Cả 6 thông số đang khớp đúng với bản mẫu.'
+      );
+    } else {
+      diffBox.className = 'ket luu-y';
+      diffBox.textContent = UX.t(
+        `Differs from model (${lech.length}): ${lech.join(' · ')}`,
+        `Đang lệch mẫu (${lech.length} mục): ${lech.join(' · ')}`
+      );
+    }
+  }
+
+  Object.values(els).forEach((el) => el.addEventListener('input', veKeo));
+
+  UX.$('#nut-ve-mau').addEventListener('click', () => {
+    Object.entries(MAU).forEach(([k, val]) => { els[k].value = String(val); });
+    veKeo();
+  });
+
+  UX.$('#nut-sang').addEventListener('click', () => {
+    stage.setAttribute('data-che-do', 'light');
+    UX.$('#nut-sang').setAttribute('aria-pressed', 'true');
+    UX.$('#nut-toi').setAttribute('aria-pressed', 'false');
+  });
+
+  UX.$('#nut-toi').addEventListener('click', () => {
+    stage.setAttribute('data-che-do', 'dark');
+    UX.$('#nut-toi').setAttribute('aria-pressed', 'true');
+    UX.$('#nut-sang').setAttribute('aria-pressed', 'false');
+  });
+
+  UX.$('#nut-chep').addEventListener('click', async () => {
+    const btn = UX.$('#nut-chep');
+    try {
+      await navigator.clipboard.writeText(codeBox.textContent);
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        btn.innerHTML = '<span data-en>Copy CSS</span><span data-vi>Chép CSS</span>';
+      }, 1400);
+    } catch {}
+  });
+
+  /* ---- Section 2: Find 7 flaws ---- */
+  const LOI_INFO = {
+    1: {
+      vi: ['Cột ngày và commit rộng ngang cột nội dung', 'Chia 1fr 1fr cho cột trái chiếm nửa trang, ép phần ảnh và giải thích co hẹp lại.', 'Sửa: đặt grid-template-columns: 200px 1fr trên .entry để cột phụ gọn 200px.'],
+      en: ['Equal 1fr 1fr columns squeeze the main entry', 'Giving half the page to a short date and commit leaves the snapshots and notes cramped.', 'Fix: set grid-template-columns: 200px 1fr on .entry so the rail stays compact.']
+    },
+    2: {
+      vi: ['Tên commit chung chung và không dùng phông đơn cách', 'Viết "update ui final v2" bằng chữ thường khiến commit lẫn vào văn xuôi và không chứng minh được bạn đã sửa gì.', 'Sửa: đặt tên ngắn nêu đúng phần vừa sửa và dùng font-family: var(--mono) cho khối .commit.'] ,
+      en: ['Vague commit name rendered in prose font', '"update ui final v2" tells an interviewer nothing and blends into normal body text.', 'Fix: write a specific small commit message and style .commit with font-family: var(--mono).']
+    },
+    3: {
+      vi: ['Ảnh bản bỏ đi trông y hệt bản chọn', 'Cùng viền nét liền, cùng độ rõ và cùng nhãn màu xanh nên người đọc không nhận ra ngay đâu là bản bị loại.', 'Sửa: đổi .shot-dropped sang viền nét đứt 1px dashed, nhãn màu đỏ đất và giảm opacity ảnh bên trong xuống 0,78.'] ,
+      en: ['Discarded draft looks identical to the kept shot', 'Solid border, full opacity, and the same green badge hide which version was rejected.', 'Fix: give .shot-dropped a 1px dashed border, rust badge, and opacity 0.78 on its image or SVG.']
+    },
+    4: {
+      vi: ['Đệm thẻ quá chật kèm bóng đổ đen dày', 'Đệm 8px làm chữ dính sát mép khung, còn bóng đen nặng khiến thẻ nổi giả và bẩn mắt.', 'Sửa: tăng padding lên 24px và thay bóng nặng bằng viền mảnh 1px solid var(--line).'] ,
+      en: ['Cramped 8px card padding with a heavy black shadow', 'Text hugs the border while the thick drop shadow makes the card look murky and dated.', 'Fix: raise padding to 24px and replace the heavy shadow with a 1px hairline border.']
+    },
+    5: {
+      vi: ['Dòng giải thích dính sát và trải dài không giới hạn', 'Chiều cao dòng 1,15 làm dấu tiếng Việt chạm nhau, còn bỏ max-width làm mắt khó dò xuống dòng sau.', 'Sửa: đặt line-height: 1.6, max-width: 62ch và chia .decision-log thành hai cột 150px 1fr.'] ,
+      en: ['Tight 1.15 line height and unconstrained measure', 'Stacked diacritics collide between lines and wide lines tire the eye during scanning.', 'Fix: set line-height: 1.6, max-width: 62ch, and a 150px 1fr grid on .decision-log.']
+    },
+    6: {
+      vi: ['Dải bằng chứng phỏng vấn màu chói, thiếu tương phản', 'Nền xanh gắt #22c55e với chữ nhạt át hết tiêu đề buổi và dưới chuẩn đọc AA.', 'Sửa: dùng nền nhấn dịu var(--accent-soft) với chữ tối var(--ink) và nhãn var(--accent).'] ,
+      en: ['Garish bright interview strip with low contrast', 'Saturated #22c55e with pale text shouts louder than the heading and fails AA contrast.', 'Fix: use the calm tinted var(--accent-soft) surface with dark var(--ink) text.']
+    },
+    7: {
+      vi: ['Nút xem diff tắt vòng tiêu điểm bàn phím và hơi hẹp cho ngón tay', 'Lỗi chính là outline: none làm mất dấu khi bấm phím Tab, kèm chiều cao chỉ khoảng 24–25px (sát sàn AA 24px nhưng dễ bấm hụt trên màn chạm).', 'Sửa: thêm :focus-visible với outline: 3px solid var(--accent); outline-offset: 2px và tăng min-height lên 44px (mức AAA khuyến nghị cho ngón tay).'] ,
+      en: ['Diff toggle hides keyboard focus and sits barely at 24–25px tall', 'The main defect is outline: none stripping Tab visibility, while a ~24–25px height hits only the WCAG 2.2 AA floor and feels cramped for touch.', 'Fix: add a 3px focus-visible outline with 2px offset and raise min-height to 44px (WCAG AAA / comfortable finger size).']
+    }
+  };
+
+  const found = new Set();
+  let lastFound = null;
+  let xauHtmlCache = '';
+  const xauFrame = UX.$('#xau-frame');
+
+  function veDanhSachLoi() {
+    UX.$('#dem-loi').textContent = `${found.size} / 7`;
+    const tin = UX.$('#tin-loi');
+    if (lastFound) {
+      const [ten, taiSao, sua] = LOI_INFO[lastFound][UX.lang === 'vi' ? 'vi' : 'en'];
+      tin.className = 'ket';
+      tin.innerHTML = `<strong>#${lastFound} — ${ten}.</strong> ${taiSao} ${sua}`;
+    } else {
+      tin.className = 'ket luu-y';
+      tin.textContent = UX.t(
+        'Click on the ugly journal below to start spotting the 7 flaws.',
+        'Bấm vào từng chỗ thấy sai trong khung bên dưới để tìm đủ 7 lỗi.'
+      );
+    }
+    const ul = UX.$('#ds-loi-da-tim');
+    ul.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [ten, taiSao, sua] = LOI_INFO[id][UX.lang === 'vi' ? 'vi' : 'en'];
+      return `<li><strong>#${id}: ${ten}</strong> — ${taiSao} ${sua}</li>`;
+    }).join('');
+  }
+
+  function ganSuKienXau() {
+    const doc = xauFrame.contentDocument;
+    if (!doc || !doc.head) return;
+    const st = doc.createElement('style');
+    st.textContent = [
+      '[data-loi]{cursor:pointer;position:relative}',
+      '[data-loi]:hover:not(:has([data-loi]:hover)){outline:2px dashed #a33b1f;outline-offset:2px}',
+      '[data-loi].da-tim{outline:3px solid #0f6e56!important;outline-offset:2px}',
+      '[data-loi].goi-y{outline:3px dashed #8a5a00!important;outline-offset:4px}'
+    ].join('');
+    doc.head.appendChild(st);
+
+    doc.querySelectorAll('[data-loi]').forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      const chon = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const id = Number(el.getAttribute('data-loi'));
+        found.add(id);
+        lastFound = id;
+        doc.querySelectorAll(`[data-loi="${id}"]`).forEach((n) => {
+          n.classList.remove('goi-y');
+          n.classList.add('da-tim');
+        });
+        veDanhSachLoi();
+      };
+      el.addEventListener('click', chon);
+      el.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') chon(ev);
+      });
+    });
+  }
+
+  async function napXau() {
+    xauHtmlCache = await taiTep('xau');
+    if (xauHtmlCache) {
+      xauFrame.onload = ganSuKienXau;
+      xauFrame.srcdoc = xauHtmlCache;
+    } else {
+      xauFrame.src = 'ttg-12-2-nhat-ky/xau.html';
+    }
+  }
+
+  UX.$('#nut-goi-y').addEventListener('click', () => {
+    const doc = xauFrame.contentDocument;
+    if (!doc) return;
+    doc.querySelectorAll('.goi-y').forEach((n) => n.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = doc.querySelector(`[data-loi="${i}"]`);
+        if (el) {
+          el.classList.add('goi-y');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        break;
+      }
+    }
+  });
+
+  UX.$('#nut-lam-lai').addEventListener('click', () => {
+    found.clear();
+    lastFound = null;
+    const doc = xauFrame.contentDocument;
+    if (doc) doc.querySelectorAll('[data-loi]').forEach((n) => n.classList.remove('da-tim', 'goi-y'));
+    veDanhSachLoi();
+  });
+
+  /* ---- Section 3: Self-Grader & Visual Overlay ---- */
+  const inHtml = UX.$('#in-html');
+  const inCss = UX.$('#in-css');
+  const chamFrame = UX.$('#cham-do');
+  const chongMau = UX.$('#chong-mau');
+  const chongBan = UX.$('#chong-ban');
+  const tongDiem = UX.$('#tong-diem');
+  const bangCham = UX.$('#bang-cham');
+  let lastResults = null;
+
+  function tachHtmlCss(raw) {
+    const st = raw.match(/<style[^>]*>([\s\S]*?)<\/style>/i)?.[1]?.trim() ?? '';
+    const bd = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1]?.trim() ?? raw.trim();
+    return { html: bd, css: st };
+  }
+
+  function ghepSrcdoc(htmlText, cssText) {
+    const cleanHtml = htmlText.replace(/<script[\s\S]*?<\/script>/gi, '');
+    if (/<html[\s>]/i.test(cleanHtml)) {
+      return cssText.trim()
+        ? cleanHtml.replace(/<\/head>/i, `<style>${cssText}</style></head>`)
+        : cleanHtml;
+    }
+    return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${cssText}</style></head><body>${cleanHtml}</body></html>`;
+  }
+
+  function doVaCham() {
+    const doc = chamFrame.contentDocument;
+    const win = chamFrame.contentWindow;
+    if (!doc || !win) return;
+
+    const cs = (el) => (el ? win.getComputedStyle(el) : null);
+    const rc = (el) => (el ? el.getBoundingClientRect() : null);
+
+    const entries = [...doc.querySelectorAll('.entry')];
+    const e1 = entries[0], e2 = entries[1];
+    const meta1 = e1?.querySelector('.entry-meta');
+    const card1 = e1?.querySelector('.entry-card');
+    const cards = [...doc.querySelectorAll('.entry-card')];
+    const kept1 = e1?.querySelector('.shot-kept');
+    const drop1 = e1?.querySelector('.shot-dropped');
+    const dropMedia1 = drop1?.querySelector('svg, img');
+    const commit1 = e1?.querySelector('.commit');
+    const cmsg1 = e1?.querySelector('.commit-msg');
+    const log1 = e1?.querySelector('.decision-log');
+    const dt1 = log1?.querySelector('dt');
+    const dd1 = log1?.querySelector('dd');
+    const proof1 = e1?.querySelector('.proof');
+    const summaries = [...doc.querySelectorAll('.commit-diff summary')];
+
+    const laDonCach = (el) => {
+      if (!el) return false;
+      const fam = (cs(el)?.fontFamily || '').toLowerCase();
+      if (/mono|menlo|consolas|courier|fira\s*code|jetbrains|source\s*code|inconsolata|hack|cascadia|sfmono|ubuntu\s*mono|roboto\s*mono|ibm\s*plex\s*mono/.test(fam)) return true;
+      const s1 = doc.createElement('span');
+      const s2 = doc.createElement('span');
+      s1.textContent = 'iiiiiiiiii';
+      s2.textContent = 'WWWWWWWWWW';
+      for (const s of [s1, s2]) {
+        s.style.cssText = `position:fixed;left:-9999px;visibility:hidden;white-space:nowrap;font-family:${cs(el).fontFamily};font-size:16px`;
+        doc.body.appendChild(s);
+      }
+      const eq = Math.abs(s1.getBoundingClientRect().width - s2.getBoundingClientRect().width) < 1;
+      s1.remove();
+      s2.remove();
+      return eq;
+    };
+
+    const res = [];
+
+    // 1. Two-column timeline layout (Step 1)
+    {
+      const mr = rc(meta1), cr = rc(card1);
+      const e1r = rc(e1), e2r = rc(e2);
+      const vGap = e1r && e2r ? Math.round(e2r.top - e1r.bottom) : 0;
+      const railW = mr ? Math.round(mr.width) : 0;
+      const sideBySide = Boolean(mr && cr && mr.right <= cr.left + 2);
+      const ok = sideBySide && railW >= 150 && railW <= 260 && vGap >= 20 && vGap <= 48;
+      res.push({
+        ten: UX.t('Step 1 — Two-column timeline & session spacing', 'Bước 1 — Bố cục hai cột và khoảng cách buổi'),
+        ok,
+        moTa: UX.t(
+          `Rail width: ${fmt(railW)} px (need 150–260 px), session gap: ${fmt(vGap)} px (need 20–48 px). Fix .entry two-column layout and .timeline gap.`,
+          `Cột trái đo được ${fmt(railW)} px (cần 150–260 px), khoảng cách giữa hai buổi ${fmt(vGap)} px (cần 20–48 px). Kiểm tra bố cục hai cột của .entry và khe .timeline.`
+        )
+      });
+    }
+
+    // 2. Entry card shell padding & radius (Step 1)
+    {
+      const pads = cards.map((c) => parseFloat(cs(c).paddingTop) || 0);
+      const rads = cards.map((c) => parseFloat(cs(c).borderTopLeftRadius) || 0);
+      const minPad = pads.length ? Math.round(Math.min(...pads)) : 0;
+      const maxPad = pads.length ? Math.round(Math.max(...pads)) : 0;
+      const rad = rads.length ? Math.round(rads[0]) : 0;
+      const bw = card1 ? parseFloat(cs(card1).borderTopWidth) || 0 : 0;
+      const ok = minPad >= 16 && maxPad <= 36 && rad >= 8 && rad <= 24 && bw >= 1;
+      res.push({
+        ten: UX.t('Step 1 — Card padding, radius, and border', 'Bước 1 — Đệm, bo góc và viền thẻ buổi'),
+        ok,
+        moTa: UX.t(
+          `Padding: ${fmt(minPad)} px (need 16–36 px), radius: ${fmt(rad)} px (need 8–24 px), border: ${fmt(bw)} px. Check .entry-card.`,
+          `Đệm nhỏ nhất ${fmt(minPad)} px (cần 16–36 px), bo góc ${fmt(rad)} px (cần 8–24 px), viền ${fmt(bw)} px. Kiểm tra .entry-card.`
+        )
+      });
+    }
+
+    // 3. Kept vs discarded shots side-by-side & visually distinct (Step 2)
+    {
+      const kr = rc(kept1), dr = rc(drop1);
+      const ds = cs(drop1), ms = cs(dropMedia1);
+      const cardR = card1 ? parseFloat(cs(card1).borderTopLeftRadius) || 0 : 0;
+      const shotR = kept1 ? parseFloat(cs(kept1).borderTopLeftRadius) || 0 : 0;
+      const op = ms ? parseFloat(ms.opacity) : 1;
+      const side = Boolean(kr && dr && Math.abs(kr.top - dr.top) < 12 && kr.right < dr.left);
+      const dashed = ds?.borderTopStyle === 'dashed';
+      const innerSmaller = shotR >= 4 && shotR < cardR;
+      const ok = Boolean(dropMedia1) && side && dashed && innerSmaller && op >= 0.55 && op <= 0.88;
+      res.push({
+        ten: UX.t('Step 2 — Kept beside discarded draft', 'Bước 2 — Ảnh bản chọn cạnh bản bỏ đi'),
+        ok,
+        moTa: UX.t(
+          `Side-by-side: ${side ? 'yes' : 'no'}, discarded border: ${ds?.borderTopStyle ?? 'none'} (need dashed), image/SVG opacity: ${fmt(op, 2)} (need 0.55–0.88), shot radius: ${fmt(shotR)} px (< ${fmt(cardR)} px). Check .shots and .shot-dropped.`,
+          `Đặt ngang hàng: ${side ? 'có' : 'chưa'}, viền bản bỏ đi: ${ds?.borderTopStyle ?? 'không'} (cần dashed), độ mờ ảnh/SVG: ${fmt(op, 2)} (cần 0,55–0,88), bo góc ảnh: ${fmt(shotR)} px (nhỏ hơn ${fmt(cardR)} px). Kiểm tra .shots và .shot-dropped.`
+        )
+      });
+    }
+
+    // 4. Commit chip monospace & sticky rail (Step 3)
+    {
+      const ms = cs(meta1), cms = cs(commit1), msgs = cs(cmsg1);
+      const sticky = ms?.position === 'sticky';
+      const hasTop = Boolean(ms && ms.top && ms.top !== 'auto');
+      const cpad = cms ? Math.round(parseFloat(cms.paddingTop) || 0) : 0;
+      const mono = laDonCach(cmsg1);
+      const wrap = msgs?.overflowWrap === 'anywhere' || msgs?.overflowWrap === 'break-word' || msgs?.wordBreak === 'break-word' || msgs?.wordBreak === 'break-all';
+      const ok = sticky && hasTop && cpad >= 8 && mono && wrap;
+      res.push({
+        ten: UX.t('Step 3 — Sticky rail & monospace commit chip', 'Bước 3 — Cột trái ghim và thẻ commit đơn cách'),
+        ok,
+        moTa: UX.t(
+          `Rail position: ${ms?.position ?? 'none'} (need sticky), top: ${ms?.top ?? 'auto'} (must not be auto), commit padding: ${fmt(cpad)} px (>= 8 px), monospace: ${mono ? 'yes' : 'no'}, wrap: ${wrap ? 'yes' : 'no'}. Check .entry-meta and .commit.`,
+          `Vị trí cột trái: ${ms?.position ?? 'không'} (cần sticky), top: ${ms?.top ?? 'auto'} (khác auto), đệm commit: ${fmt(cpad)} px (tối thiểu 8 px), phông đơn cách: ${mono ? 'có' : 'chưa'}, ngắt chữ dài: ${wrap ? 'có' : 'chưa'}. Kiểm tra .entry-meta và .commit.`
+        )
+      });
+    }
+
+    // 5. Decision log two-column scan & readable measure (Step 1)
+    {
+      const dtr = rc(dt1), ddr = rc(dd1);
+      const dds = cs(dd1);
+      const fs = dds ? parseFloat(dds.fontSize) : 15;
+      const lhPx = dds ? parseFloat(dds.lineHeight) : 0;
+      const lhRatio = fs && lhPx ? lhPx / fs : 0;
+      const ddW = ddr ? Math.round(ddr.width) : 0;
+      const cols = Boolean(dtr && ddr && dtr.right < ddr.left);
+      const ok = cols && lhRatio >= 1.45 && lhRatio <= 1.85 && ddW > 0 && ddW <= 640;
+      res.push({
+        ten: UX.t('Step 1 — Structured decision & reason log', 'Bước 1 — Khối quyết định và lý do gọn hàng'),
+        ok,
+        moTa: UX.t(
+          `Two-column log: ${cols ? 'yes' : 'no'}, line height: ${fmt(lhRatio, 2)} (need 1.45–1.85), text width: ${fmt(ddW)} px (<= 640 px). Check .decision-log and dd.`,
+          `Chia hai cột: ${cols ? 'có' : 'chưa'}, chiều cao dòng: ${fmt(lhRatio, 2)} (cần 1,45–1,85), bề rộng chữ: ${fmt(ddW)} px (tối đa 640 px). Kiểm tra .decision-log và dd.`
+        )
+      });
+    }
+
+    // 6. Interview proof strip, 44px commit diff summary & focus-visible outline + offset (Step 4)
+    {
+      const ps = cs(proof1), cardBg = cs(card1)?.backgroundColor;
+      const pBg = ps?.backgroundColor || '';
+      const pPad = ps ? Math.round(parseFloat(ps.paddingTop) || 0) : 0;
+      const distinctBg = Boolean(pBg && pBg !== 'rgba(0, 0, 0, 0)' && pBg !== 'transparent' && pBg !== cardBg);
+      const minSumH = summaries.length ? Math.round(Math.min(...summaries.map((s) => rc(s).height))) : 0;
+      let hasFocusRing = false;
+      let hasFocusOffset = false;
+      for (const sheet of [...doc.styleSheets]) {
+        try {
+          for (const rule of [...sheet.cssRules]) {
+            if (rule.selectorText && /focus-visible/.test(rule.selectorText)) {
+              const ov = (rule.style.getPropertyValue('outline') || rule.style.outlineStyle || '').trim();
+              if (ov && !/^none\b|^0(?:px)?\b/i.test(ov)) hasFocusRing = true;
+              const off = parseFloat(rule.style.getPropertyValue('outline-offset'));
+              if (!Number.isNaN(off) && off > 0) hasFocusOffset = true;
+            }
+          }
+        } catch {}
+      }
+      const ok = distinctBg && pPad >= 10 && minSumH >= 44 && hasFocusRing && hasFocusOffset;
+      res.push({
+        ten: UX.t('Step 4 — Interview proof band, 44px button & focus ring', 'Bước 4 — Dải phỏng vấn, nút diff 44px và vòng tiêu điểm'),
+        ok,
+        moTa: UX.t(
+          `Proof padding: ${fmt(pPad)} px (>= 10 px), tinted background: ${distinctBg ? 'yes' : 'no'}, diff toggle height: ${fmt(minSumH)} px (>= 44 px), focus-visible ring: ${hasFocusRing ? 'yes' : 'no'}, outline-offset > 0: ${hasFocusOffset ? 'yes' : 'no'}. Check .proof and .commit-diff summary.`,
+          `Đệm dải phỏng vấn: ${fmt(pPad)} px (tối thiểu 10 px), nền tách màu: ${distinctBg ? 'có' : 'chưa'}, cao nút diff: ${fmt(minSumH)} px (từ 44 px), vòng focus-visible: ${hasFocusRing ? 'có' : 'chưa'}, outline-offset > 0: ${hasFocusOffset ? 'có' : 'chưa'}. Kiểm tra .proof và .commit-diff summary.`
+        )
+      });
+    }
+
+    // 7. Layout integrity: no horizontal overflow & complete entries
+    {
+      const overflow = doc.documentElement.scrollWidth > win.innerWidth + 1;
+      const complete = entries.filter((e) => e.querySelector('.commit-hash') && e.querySelector('.shot-kept') && e.querySelector('.shot-dropped') && e.querySelector('.decision-log') && e.querySelector('.proof')).length;
+      const ok = !overflow && complete >= 2;
+      res.push({
+        ten: UX.t('Layout integrity — no overflow & complete sessions', 'Toàn trang — không tràn ngang và đủ buổi mẫu'),
+        ok,
+        moTa: UX.t(
+          `Horizontal overflow: ${overflow ? 'yes' : 'no'}, complete sessions found: ${fmt(complete)} (need >= 2). Check min-width: 0 on .entry-card.`,
+          `Tràn ngang: ${overflow ? 'có' : 'không'}, số buổi đủ ảnh, commit và lý do: ${fmt(complete)} (cần từ 2 buổi). Kiểm tra min-width: 0 trên .entry-card.`
+        )
+      });
+    }
+
+    lastResults = res;
+    veBangCham();
+  }
+
+  function veBangCham() {
+    if (!lastResults) return;
+    const dat = lastResults.filter((r) => r.ok).length;
+    tongDiem.className = dat === lastResults.length ? 'ket' : (dat >= 4 ? 'ket luu-y' : 'ket hong');
+    tongDiem.textContent = UX.t(
+      `Passed ${dat} of ${lastResults.length} checks.`,
+      `Đạt ${dat} trên ${lastResults.length} tiêu chí.`
+    );
+    bangCham.innerHTML = lastResults.map((r) => `
+      <tr>
+        <td>${r.ten}</td>
+        <td><span class="${r.ok ? 'badge-dat' : 'badge-truot'}">${r.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Cần sửa')}</span></td>
+        <td>${r.moTa}</td>
+      </tr>
+    `).join('');
+  }
+
+  function chayCham() {
+    const src = ghepSrcdoc(inHtml.value, inCss.value);
+    chamFrame.onload = doVaCham;
+    chamFrame.srcdoc = src;
+    chongBan.srcdoc = src;
+  }
+
+  UX.$('#nut-cham').addEventListener('click', chayCham);
+
+  UX.$('#nut-dan-mau').addEventListener('click', async () => {
+    const raw = await taiTep('loiGiai');
+    if (!raw) return;
+    const { html, css } = tachHtmlCss(raw);
+    inHtml.value = html;
+    inCss.value = css;
+    chayCham();
+  });
+
+  UX.$('#nut-dan-xau').addEventListener('click', async () => {
+    const raw = await taiTep('xau');
+    if (!raw) return;
+    const { html, css } = tachHtmlCss(raw);
+    inHtml.value = html;
+    inCss.value = css;
+    chayCham();
+  });
+
+  UX.$('#r-chong').addEventListener('input', (ev) => {
+    const pct = Number(ev.target.value);
+    UX.$('#v-chong').textContent = `${fmt(pct)} %`;
+    chongBan.style.opacity = String(pct / 100);
+  });
+
+  async function napMauChong() {
+    const raw = await taiTep('mau');
+    if (raw) chongMau.srcdoc = raw;
+    else chongMau.src = 'ttg-12-2-nhat-ky/mau.html';
+  }
+
+  UX.khiDoiTieng(() => {
+    veKeo();
+    veDanhSachLoi();
+    if (lastResults) doVaCham();
+  });
+
+  veKeo();
+  veDanhSachLoi();
+  napXau();
+  napMauChong();
+})();
+</script>
+</body>
+</html>

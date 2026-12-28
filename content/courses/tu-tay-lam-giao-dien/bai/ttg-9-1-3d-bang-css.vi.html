@@ -1,0 +1,359 @@
+<span class="eyebrow">Chương 9 · Bài 9.1</span>
+<h2>3D chỉ bằng CSS</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng xong một quầy trưng bày nhỏ cho tiệm trà hư cấu bằng CSS 3D và ít JavaScript: một thẻ nếm thử hai mặt biết lật và nghiêng nhẹ theo con trỏ, cạnh một hộp trà sáu mặt xoay được nhiều góc.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, hãy mở <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/mau.html" target="_blank" rel="noopener">trang mẫu Tiệm Trà Đồi Sương</a> trong tab riêng. Bạn rê chuột chậm qua thẻ bên trái, bấm lật mặt sau và bấm ba nút xoay hộp bên phải, rồi ghi ba phán đoán ra giấy để cuối bài cùng so:</p>
+<ol>
+  <li>Cạnh gần chỉ hơi lớn hơn cạnh xa chứ không méo gắt. Bạn đoán khoảng cách từ mắt tới sân khấu 3D là bao nhiêu điểm ảnh?</li>
+  <li>Sáu mặt hộp khép kín không khe hở. Bạn đoán mỗi mặt đẩy cách tâm hộp bao nhiêu điểm ảnh, và mặt nào có nền sáng nhất?</li>
+  <li>Khi rê con trỏ ra sát góc, thẻ nghiêng rất nhẹ để chữ vẫn rõ. Bạn đoán góc nghiêng tối đa bị chặn ở bao nhiêu độ?</li>
+</ol>
+
+<h3>Mổ mẫu thành từng lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Sân khấu phối cảnh</span><span class="lz-d">Khung ngoài cùng đứng yên, quyết định mắt người xem đang đứng gần hay xa.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Khung nghiêng</span><span class="lz-d">Lớp bọc giữa nhận độ nghiêng nhẹ theo con trỏ rồi trả về phẳng khi chuột rời đi.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Thẻ lật hai mặt</span><span class="lz-d">Giữ mặt trước và mặt sau úp lưng vào nhau, xoay nửa vòng khi bấm nút.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Khối hộp sáu mặt</span><span class="lz-d">Sáu tấm vuông xoay về đúng hướng rồi đẩy ra sát mép hộp.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Trong đó đã có sẵn màu sáng tối, lưới hai cột (xem <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4 khoá Nền tảng web</a>), chữ mẫu, hình SVG và đoạn bấm nút. Bạn gõ phần của mình ngay dưới dòng chú thích.</p>
+
+<h3>Bước 1: Đặt phối cảnh và không gian ba chiều</h3>
+<p>Trong tệp bắt đầu, cả thẻ lẫn hình vuông bên phải đều phẳng lì. Xong bước này, hình vuông bên phải sẽ xoay nghiêng có chiều sâu. Hãy nghĩ tới cuốn sổ tay: dí sát mũi thì góc sổ méo gắt, đặt cách cánh tay thì hình cân đối. Khoảng cách mắt đó là <code>perspective</code>, còn việc giữ các mặt con trong không gian sâu thay vì ép lên kính phẳng là <code>transform-style</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-1.webp" width="960" height="620" loading="lazy" alt="Trang mẫu sau bước 1 với tấm vuông bên phải đã xoay nghiêng có chiều sâu phối cảnh, còn thẻ bên trái đang lộ mặt sau"></p>
+<p><strong>Bạn thử trước</strong> khoảng 6 phút. Bạn đặt <code>perspective</code> trên <code>.scene</code> cho khoảng cách mắt, rồi đặt <code>transform-style</code> cho <code>.tilt-wrap</code>, <code>.flip-card</code> và <code>.cube</code> để giữ chiều sâu cho con. Cuối cùng, điền góc xoay ngang <code>rotateY</code> trên <code>.cube</code> để hộp xoay nhẹ sang một bên.</p>
+<pre><code>.scene {
+  perspective: ___;
+}
+
+.tilt-wrap,
+.flip-card,
+.cube {
+  transform-style: ___;
+}
+
+.cube {
+  transform: rotateX(-18deg) rotateY(___);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> hình vuông bên phải xoay nghiêng rõ rệt, và cạnh bên phải của nó hơi cao hơn cạnh bên trái nhờ hiệu ứng xa gần.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đặt mắt quá gần thì góc vật thể méo thế nào, và bạn muốn phía bên nào của chiếc hộp quay về phía mình trước?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Khoảng cách mắt nên lớn gấp ba tới bốn lần bề rộng tấm thẻ để độ thu gọn dịu. Thuộc tính giữ không gian cho phần tử con có chế độ bảo toàn ba chiều. Góc xoay ngang mang dấu âm trong khoảng hai mươi tới ba mươi độ sẽ xoay phía phải hướng về bạn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống lần lượt là <code>perspective: 900px</code>, <code>transform-style: preserve-3d</code> và <code>rotateY(-26deg)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  /* Step 1: perspective and 3D space */
+  .scene {
+    perspective: 900px; /* calm eye distance; below 400px edges distort */
+  }
+
+  .tilt-wrap,
+  .flip-card,
+  .cube {
+    transform-style: preserve-3d; /* keep children in 3D space instead of flattening */
+  }
+
+  .cube {
+    transform: rotateX(-18deg) rotateY(-26deg); /* show front, right, and top at rest */
+  }</code></pre><p>Mức 900 điểm ảnh cho độ sâu êm mắt, còn hai góc xoay âm làm lộ mặt trên và mặt phải ngay lúc vừa mở trang.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm hạ <code>perspective</code> xuống 220 điểm ảnh. Hình vuông bên phải lập tức kéo nhọn góc gần như nhìn qua lỗ mắt mèo. Xem xong hãy trả về giá trị cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên <code>preserve-3d</code> ở một lớp bọc giữa.</strong> Nếu bạn đặt <code>preserve-3d</code> cho <code>.flip-card</code> mà quên <code>.tilt-wrap</code> nằm giữa nó và <code>.scene</code>, trình duyệt sẽ làm bẹp cả không gian 3D ngay tại lớp đó. Thêm <code>overflow: hidden</code> lên phần tử cha 3D cũng âm thầm ép nó về chế độ phẳng.</p></div>
+
+<h3>Bước 2: Dựng thẻ hai mặt và lật nửa vòng</h3>
+<p>Ở Bước 1, mặt "Cách pha chuẩn" đang che mất mặt trước vì nằm sau trong HTML. Xong bước này, hai mặt úp lưng vào nhau như hai tờ ảnh dán lưng: tờ quay lưng đi sẽ khuất khỏi mắt nhờ thuộc tính ẩn mặt lưng (<code>backface-visibility</code>).</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-2.webp" width="960" height="620" loading="lazy" alt="Trang mẫu sau bước 2 với mặt trước Ô Long Mây Sớm hiện ra rõ ràng bên trái, còn bên phải vẫn là một mặt phẳng nghiêng"></p>
+<p><strong>Bạn thử trước</strong> khoảng 6 phút. Đặt <code>backface-visibility</code> trên <code>.card-face</code> để ẩn mặt quay lưng. Sau đó xoay sẵn <code>.card-back</code> bằng <code>rotateY</code> và điền góc xoay cho <code>.flip-card.is-flipped</code> để bấm nút là thẻ lật.</p>
+<pre><code>.card-face {
+  backface-visibility: ___;
+}
+
+.card-back {
+  transform: rotateY(___);
+}
+
+.flip-card {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(___);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.2:</strong> <code>cubic-bezier(0.22, 1, 0.36, 1)</code> giúp nhịp xoay hãm êm ở cuối; cú pháp <code>transition</code> đã có ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> mặt trước "Ô Long Mây Sớm" hiện ra sạch sẽ, và bấm "Lật xem cách pha" thì thẻ quay êm sang mặt sau không hề lộ chữ ngược.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một tấm bưu thiếp muốn quay từ mặt trước sang mặt sau thì phải xoay quanh trục đứng bao nhiêu phần của một vòng tròn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn giá trị ẩn phần lưng khi nó quay đi. Cả mặt sau ở trạng thái sẵn sàng lẫn cả thẻ khi mang lớp đã lật đều cần xoay đúng nửa vòng tròn quanh trục đứng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>backface-visibility: hidden</code>, <code>transform: rotateY(180deg)</code> cho <code>.card-back</code> và <code>transform: rotateY(180deg)</code> cho <code>.flip-card.is-flipped</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  /* Step 2: two-sided flip card */
+  .card-face {
+    backface-visibility: hidden; /* hide each side once it faces away */
+  }
+
+  .card-back {
+    transform: rotateY(180deg); /* face away at rest so flipping reveals it upright */
+  }
+
+  .flip-card {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }</code></pre><p>Mặt sau xoay sẵn nửa vòng nên lúc đầu tự ẩn; khi khung thẻ xoay thêm nửa vòng nữa, chữ trên mặt sau thành xuôi chiều.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>backface-visibility</code> sang <code>visible</code>. Mặt "Cách pha chuẩn" lập tức lộ chữ lật ngược đè lên mặt trước. Xem xong trả lại <code>hidden</code>.</p>
+
+<h3>Bước 3: Dựng khối hộp từ sáu mặt</h3>
+<p>Sáu mặt hộp hiện vẫn chồng phẳng ở tâm bên phải. Xong bước này, chúng bung thành hộp giấy kín mép. Giống cách gấp hộp bìa: bạn xoay từng thành về đúng hướng trước, rồi đẩy tất cả ra xa tâm hộp cùng một khoảng để các cạnh chạm khít.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-3.webp" width="960" height="620" loading="lazy" alt="Trang mẫu sau bước 3 với hộp trà sáu mặt dựng nổi bên phải, nhìn rõ ba mặt chạm mép liền mạch"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Đặt biến <code>--half</code> trên <code>.scene-cube</code> cho khoảng đẩy từ tâm ra mỗi mặt, rồi điền góc <code>rotateY</code> hoặc <code>rotateX</code> cho năm mặt còn lại ngay trước <code>translateZ(var(--half))</code>.</p>
+<pre><code>.scene-cube {
+  --half: ___;
+}
+
+.cube {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cube[data-view="front"] {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+.cube[data-view="back"] {
+  transform: rotateX(-14deg) rotateY(154deg);
+}
+
+.face-front {
+  transform: translateZ(var(--half));
+}
+
+.face-back {
+  transform: rotateY(___) translateZ(var(--half));
+}
+
+.face-right {
+  transform: rotateY(___) translateZ(var(--half));
+}
+
+.face-left {
+  transform: rotateY(___) translateZ(var(--half));
+}
+
+.face-top {
+  transform: rotateX(___) translateZ(var(--half));
+}
+
+.face-bottom {
+  transform: rotateX(___) translateZ(var(--half));
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.1:</strong> biến <code>--half</code> và <code>var()</code> giúp cả sáu mặt dùng chung một khoảng đẩy; xem thêm ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> tấm vuông đơn bên phải bung thành khối hộp kín nhìn rõ nắp trên có dấu triện, mặt trước và mặt phải chạm nhau không có khe hở.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu mặt trước và mặt sau đều nằm cách tâm hộp cùng một khoảng, tổng hai khoảng đó phải bằng kích thước nào của khối hộp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Xem bề rộng của <code>.cube</code> trong tệp bắt đầu rồi chia đôi cho biến khoảng đẩy. Mặt sau quay ngược hẳn lại, còn bốn mặt trái, phải, trên, dưới mỗi mặt xoay đúng một góc vuông theo chiều dương hoặc âm.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--half: 80px</code>, mặt sau <code>rotateY(180deg)</code>, mặt phải <code>rotateY(90deg)</code>, mặt trái <code>rotateY(-90deg)</code>, nắp trên <code>rotateX(90deg)</code> và mặt đáy <code>rotateX(-90deg)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  /* Step 3: assemble the six cube faces */
+  .scene-cube {
+    --half: 80px; /* exact half of the 160px cube edge so seams close */
+  }
+
+  .cube {
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cube[data-view="front"] {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+
+  .cube[data-view="back"] {
+    transform: rotateX(-14deg) rotateY(154deg);
+  }
+
+  .face-front {
+    transform: translateZ(var(--half));
+  }
+
+  .face-back {
+    transform: rotateY(180deg) translateZ(var(--half));
+  }
+
+  .face-right {
+    transform: rotateY(90deg) translateZ(var(--half));
+  }
+
+  .face-left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+  }
+
+  .face-top {
+    transform: rotateX(90deg) translateZ(var(--half));
+  }
+
+  .face-bottom {
+    transform: rotateX(-90deg) translateZ(var(--half));
+  }</code></pre><p>Dùng một biến chung giúp đổi cỡ hộp sau này chỉ cần sửa một dòng là cả sáu mép tự khép lại.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm tăng <code>--half</code> lên 104 điểm ảnh. Sáu thành hộp tách rời ngay lập tức và hở rộng dọc mọi cạnh. Xem xong trả về số cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết <code>translateZ</code> trước khi xoay.</strong> Viết xoay quanh trục rồi mới đẩy <code>translateZ(var(--half))</code> sẽ hướng mặt quay sang đúng bên rồi đẩy ra thành hộp. Nếu đảo ngược thứ tự, mặt bị đẩy về trước rồi mới xoay tại chỗ, làm hộp vỡ thành các tấm cắt chéo nhau.</p></div>
+
+<h3>Bước 4: Nghiêng thẻ theo con trỏ, có giới hạn</h3>
+<p>Xong bước cuối này, thẻ sẽ nghiêng dịu khi rê chuột và trả về thẳng lúc chuột rời đi. Giống như đặt tấm thiệp lên đầu ngón tay rồi khẽ ấn góc trên phải: góc đó hơi chúc xuống, nhưng cổ tay chỉ nghiêng rất ít để chữ vẫn dễ đọc.</p>
+<p><img src="/tai-lieu/ttg/ttg-9-1-3d-bang-css/buoc-4.webp" width="960" height="620" loading="lazy" alt="Trang mẫu hoàn chỉnh sau bước 4 khi con trỏ rê vào con dấu góc trên bên phải làm thẻ nếm thử nghiêng nhẹ"></p>
+<p><strong>Bạn thử trước</strong> khoảng 8 phút. Trong CSS, điền hai hàm xoay quanh trục ngang và trục đứng cho <code>.tilt-wrap</code> để đọc <code>--rx</code> và <code>--ry</code>. Trong JavaScript, đặt hằng <code>MAX_TILT</code> để chặn góc, rồi viết biểu thức cho <code>rx</code> và <code>ry</code> từ <code>px</code> và <code>py</code>.</p>
+<pre><code>.tilt-wrap {
+  transform: ___(var(--rx, 0deg)) ___(var(--ry, 0deg));
+  transition: transform 160ms ease-out;
+}</code></pre>
+<pre><code>const cardScene = document.getElementById('card-scene');
+const cardTilt = document.getElementById('card-tilt');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const MAX_TILT = ___;
+const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+const tiltCtrl = new AbortController();
+
+function resetTilt() {
+  cardTilt.style.setProperty('--rx', '0deg');
+  cardTilt.style.setProperty('--ry', '0deg');
+}
+
+cardScene.addEventListener('pointermove', (event) => {
+  if (reducedMotion.matches || event.pointerType === 'touch') return;
+  const rect = cardScene.getBoundingClientRect();
+  const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  const py = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+  const rx = clamp(___, MAX_TILT);
+  const ry = clamp(___, MAX_TILT);
+  cardTilt.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+  cardTilt.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+}, { signal: tiltCtrl.signal });
+
+cardScene.addEventListener('pointerleave', resetTilt, { signal: tiltCtrl.signal });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetTilt();
+}, { signal: tiltCtrl.signal });
+window.addEventListener('pagehide', () => tiltCtrl.abort());</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.7 và Bài 7.7:</strong> <code>prefers-reduced-motion</code> tắt hiệu ứng cho người nhạy chuyển động (Bài 4.7), còn <code>AbortController</code> và <code>visibilitychange</code> trả thẻ về thẳng khi ẩn tab và gỡ bộ nghe khi rời trang (Bài 7.7); xem sự kiện DOM ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">bài 4.5 khoá Nền tảng web</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> rê chuột vào góc trên phải thì góc đó hơi chúc xuống, rời khỏi khung thì thẻ về phẳng êm, và kéo nhanh sát viền cũng không làm chữ méo gắt.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi con trỏ đi lên mép trên của thẻ, tấm thẻ xoay quanh trục ngang hay trục đứng, và dấu của góc xoay có cần đảo so với toạ độ dọc không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Biến đầu trong CSS gắn với trục nằm ngang, biến sau gắn với trục thẳng đứng. Góc chặn chỉ nên ở mức nhỏ vừa chạm hai chữ số. Do trục dọc màn hình hướng xuống dưới, hãy đảo dấu toạ độ dọc trước khi nhân giới hạn, còn toạ độ ngang giữ nguyên dấu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))</code>; trong JS điền <code>const MAX_TILT = 10</code>, <code>const rx = clamp(-py * MAX_TILT, MAX_TILT)</code> và <code>const ry = clamp(px * MAX_TILT, MAX_TILT)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  /* Step 4: capped pointer tilt */
+  .tilt-wrap {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 160ms ease-out;
+  }</code></pre><pre><code>  /* Step 4: capped pointer tilt */
+  const cardScene = document.getElementById('card-scene');
+  const cardTilt = document.getElementById('card-tilt');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const MAX_TILT = 10; // cap tilt so text stays crisp and calm
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  const tiltCtrl = new AbortController();
+
+  function resetTilt() {
+    cardTilt.style.setProperty('--rx', '0deg');
+    cardTilt.style.setProperty('--ry', '0deg');
+  }
+
+  cardScene.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || event.pointerType === 'touch') return;
+    const rect = cardScene.getBoundingClientRect();
+    const px = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const py = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+    const rx = clamp(-py * MAX_TILT, MAX_TILT);
+    const ry = clamp(px * MAX_TILT, MAX_TILT);
+    cardTilt.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+    cardTilt.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+  }, { signal: tiltCtrl.signal });
+
+  cardScene.addEventListener('pointerleave', resetTilt, { signal: tiltCtrl.signal });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) resetTilt();
+  }, { signal: tiltCtrl.signal });
+  window.addEventListener('pagehide', () => tiltCtrl.abort());</code></pre><p>Gắn bộ nghe trên sân khấu tĩnh <code>#card-scene</code> giúp khung đo không bị rung ở viền thẻ, và chỉ động <code>transform</code> cho mượt (xem <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>).</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm tăng <code>MAX_TILT</code> lên 42 rồi rê chuột ra mép phải. Hàng chữ bị bóp ngang mất gần một phần tư bề rộng và rất mỏi mắt. Thử xong trả về số cũ.</p>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-9-1-3d-bang-css.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở trang mô phỏng 9.1: Kéo thử từng thông số 3D</span><span class="lc-sub">Kéo perspective, nửa cạnh hộp, góc nghiêng và xem mã đổi ngay</span></span>
+  <span class="lc-cta">Mở mô phỏng</span>
+</a>
+<p>Giờ mở ba câu đoán lúc đầu ra so: mẫu đặt <code>perspective</code> ở 900 điểm ảnh, mỗi mặt hộp đẩy 80 điểm ảnh với nắp trên sáng nhất, và góc nghiêng con trỏ bị chặn ở 10 độ.</p>
+<table>
+<thead><tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số này</th></tr></thead>
+<tbody>
+<tr><td><code>.scene</code></td><td><code>perspective: 900px</code></td><td>Gấp hơn ba lần bề rộng thẻ, có chiều sâu rõ mà không méo góc.</td></tr>
+<tr><td><code>.card-face</code></td><td><code>backface-visibility: hidden</code></td><td>Ẩn mặt quay lưng để chữ ngược không lộ lên mặt đang đọc.</td></tr>
+<tr><td><code>.cube</code> lúc nghỉ</td><td><code>rotateX(-18deg) rotateY(-26deg)</code></td><td>Theo mắt mình, góc 3/4 này lộ đủ ba mặt mà nhãn trước vẫn dễ đọc.</td></tr>
+<tr><td><code>.scene-cube</code></td><td><code>--half: 80px</code></td><td>Đúng nửa cạnh 160 điểm ảnh để sáu mặt chạm mép khít nhau.</td></tr>
+<tr><td><code>MAX_TILT</code></td><td><code>10</code> độ</td><td>Cảm giác nghiêng mềm tay mà vẫn giữ 98,5 phần trăm bề rộng chữ.</td></tr>
+</tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Thẻ 280 × 360 nghiêng 10 độ với phối cảnh 900 px: cạnh gần cao hơn cạnh xa 19,5 px.
+Cùng thẻ đó với phối cảnh 220 px: cạnh gần cao hơn cạnh xa 80,5 px, méo gấp 4,1 lần.
+Hộp cạnh 160 px đẩy nửa cạnh 80 px: khe hở góc là 0,0 px; đẩy nhầm 104 px sẽ hở 33,9 px dọc đường nối.
+Bề rộng chiếu ngang khi nghiêng 10 độ còn 275,7 px (98,5 %), còn nghiêng 42 độ tụt xuống 208,1 px (74,3 %).
+Tương phản chữ chính trên nền thẻ sáng: 15,65 lần; chữ phụ trên nền sáng: 6,59 lần; chữ chính trên nền tối: 13,80 lần (đều đạt AA).
+Mặt phải màu chói ở bản xấu (#fff6a8 trên #2bd97c): tương phản chỉ 1,68 lần, không đạt AA.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> hoặc kéo xuống mục 2 trong trang mô phỏng. Dành năm phút tìm đủ bảy lỗi thật trước khi mở đáp án.</p>
+<details><summary>Mở sau 5 phút: đáp án bảy lỗi</summary>
+<ol>
+  <li>Phối cảnh đặt quá gần (220 điểm ảnh) làm góc gần bị kéo méo gắt như mắt mèo.</li>
+  <li>Thiếu <code>backface-visibility: hidden</code> làm chữ ngược từ mặt sau lộ đè lên mặt trước.</li>
+  <li>Đệm thẻ 6 điểm ảnh ép chữ sát viền cùng lớp bóng đen dày gây cảm giác nặng và bẩn.</li>
+  <li>Đẩy <code>--half</code> thành 104 điểm ảnh trên hộp 160 điểm ảnh khiến sáu mặt hở rộng dọc mép.</li>
+  <li>Mặt phải tô xanh chói với chữ vàng nhạt chỉ đạt tương phản 1,68 lần và phá hướng sáng.</li>
+  <li>Thẻ nghiêng không chặn góc, xoay quá gắt ở trạng thái nghỉ lẫn lúc rê chuột làm khó đọc.</li>
+  <li>Nút chỉ cao 28 điểm ảnh, xoá mất viền chọn bàn phím và không hiện trạng thái đang chọn.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục 3 của <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng 9.1</a>, dán toàn bộ tệp của bạn rồi bấm "Chấm bài" để máy đo thật phối cảnh, lật thẻ, độ kín sáu mặt và góc nghiêng. Kéo thanh độ rõ ở khung chồng hình để so lên mẫu, rồi đối chiếu <a href="/tai-lieu/ttg/ttg-9-1-3d-bang-css/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành (30–45 phút, tự tay làm không dùng AI): Đổi thành sản phẩm của riêng bạn</strong></p>
+<p>Đổi quầy trà thành một sản phẩm hư cấu khác (như hộp cà phê hay thẻ học từ) bằng ít nhất ba thay đổi riêng mà vẫn qua đủ 7 tiêu chí:</p>
+<ul>
+  <li><strong>Giữ nguyên cho máy chấm:</strong> <code>.scene</code>, <code>#card-scene</code>, <code>#card-tilt</code>, <code>#flip-card</code>, <code>#flip-btn</code>, <code>.card-face</code>, <code>.card-back</code>, <code>.cube</code>, <code>.face</code> và nút trong <code>.controls</code> (cao ít nhất 44 điểm ảnh).</li>
+  <li><strong>Khoảng chấp nhận:</strong> <code>perspective</code> từ 600 tới 1.400 điểm ảnh (ví dụ 720 hay 1.150); cạnh hộp từ 120 tới 220 điểm ảnh kèm <code>--half</code> đúng nửa cạnh (hộp 180 đi với <code>--half: 90px</code>); <code>MAX_TILT</code> từ 4 tới 18 độ (như 7 hay 14 độ) và về 0 khi rời chuột.</li>
+  <li><strong>Tự do đổi:</strong> bảng màu sáng tối, chữ, hình SVG, bo góc và góc xoay nghỉ của hộp.</li>
+</ul>
+<p><strong>Đạt khi:</strong> đạt 7 trên 7 tiêu chí, gọn ở cả 390 và 1.280 điểm ảnh trên hai nền sáng tối, và ghi xong nhật ký thiết kế ba dòng (chọn gì, vì sao, bỏ gì). Ví dụ:</p>
+<ol>
+  <li>Mình đổi thành hộp cà phê cạnh 180 điểm ảnh với nửa cạnh 90 điểm ảnh, phối cảnh 1.100 điểm ảnh và chặn nghiêng 7 độ.</li>
+  <li>Theo mắt mình, hộp lớn hơn giúp nhãn dễ đọc, còn phối cảnh xa và góc nghiêng nhỏ hợp tông giấy kraft trầm.</li>
+  <li>Mình thử chặn nghiêng 16 độ cho nổi bật nhưng chữ bị chao khi đọc nên hạ xuống 7 độ.</li>
+</ol>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn dựng thẻ lật và hộp sản phẩm bằng CSS 3D thuần thay vì dùng Three.js, và bạn tránh chóng mặt thế nào?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Với thẻ hai mặt và hộp đơn giản, CSS 3D thuần đủ dùng mà không phải tải thêm hàng trăm kilobyte thư viện. Mình đặt <code>perspective</code> ở 900 điểm ảnh để tránh méo, ghép sáu mặt từ một biến nửa cạnh và chỉ động <code>transform</code> cho mượt. Đánh đổi là không có ánh sáng thật hay khối cong, lúc đó mình mới dùng Three.js ở Bài 9.6. Để tránh chóng mặt, mình chặn nghiêng 10 độ, gắn sự kiện lên khung tĩnh, tôn trọng <code>prefers-reduced-motion</code> và dọn bộ nghe khi rời trang."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "For a flip card and a simple box, pure CSS 3D gives depth with zero library weight. I set perspective to 900 pixels, drove all six faces from one half-edge variable, and animated only transform. The trade-off is no curved meshes or real lighting, where I would move to Three.js. To avoid discomfort, I capped tilt at 10 degrees, bound pointer events to the static stage, honored reduced motion, and cleaned up listeners on exit."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">perspective</span><span class="v">phối cảnh: khoảng cách từ mắt tới sân khấu 3D, số càng nhỏ độ méo xa gần càng mạnh.</span></div>
+  <div class="kv"><span class="k">preserve-3d</span><span class="v">giữ không gian 3D: cho các phần tử con giữ vị trí chiều sâu thay vì bị làm phẳng lên cha.</span></div>
+  <div class="kv"><span class="k">backface-visibility</span><span class="v">hiển thị mặt lưng: đặt hidden để ẩn mặt sau của phần tử khi nó quay lưng đi.</span></div>
+  <div class="kv"><span class="k">translateZ</span><span class="v">dịch trục sâu: đẩy một mặt tiến gần về phía mắt hoặc lùi xa dọc trục vuông góc màn hình.</span></div>
+  <div class="kv"><span class="k">clamp</span><span class="v">chặn khoảng: giữ con số đầu ra luôn nằm trong giới hạn nhỏ nhất và lớn nhất định sẵn.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đặt <code>perspective</code> trên sân khấu tĩnh và <code>transform-style: preserve-3d</code> trên mọi lớp bọc có con nằm trong không gian 3D.</li>
+  <li>Thẻ hai mặt xoay sẵn mặt sau nửa vòng, ẩn mặt lưng bằng <code>backface-visibility: hidden</code>, còn hộp sáu mặt luôn xoay trước rồi mới đẩy <code>translateZ</code> đúng nửa cạnh.</li>
+  <li>Hiệu ứng nghiêng theo con trỏ cần giới hạn góc nhỏ, lắng nghe trên khung đứng yên, tôn trọng <code>prefers-reduced-motion</code> và dọn bộ nghe khi rời trang.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/perspective" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): perspective</span><span class="lc-sub">Tài liệu chính thức về khoảng cách phối cảnh trong CSS 3D</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/transform-style" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org): transform-style</span><span class="lc-sub">Giải thích preserve-3d, flat và những thuộc tính làm phẳng không gian 3D</span></span>
+</a>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="chup" content="1120x1060">
+  <meta name="cat" content="1">
+  <title>Lời văn của Sổ Đọc — Bước 3</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-old: #efece5;
+      --ink: #1b201e;
+      --muted: #555e59;
+      --line: #d9d6cc;
+      --accent: #0f6e56;
+      --accent-soft: #e6f3ee;
+      --accent-ink: #ffffff;
+      --danger: #b5381e;
+      --danger-soft: #fdf0ec;
+      --danger-bg: #b5381e;
+      --danger-ink: #ffffff;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131618;
+        --surface: #1b2023;
+        --surface-old: #161a1d;
+        --ink: #edf0ee;
+        --muted: #a3ada8;
+        --line: #2e363a;
+        --accent: #62c8a5;
+        --accent-soft: #16332a;
+        --accent-ink: #0d221b;
+        --danger: #f08a73;
+        --danger-soft: #361c17;
+        --danger-bg: #b83c22;
+        --danger-ink: #ffffff;
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.55 var(--font);
+    }
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+    .page-head {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .page-head h1 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.2;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+    .block {
+      margin-top: 24px;
+    }
+    .block-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 640;
+      color: var(--ink);
+    }
+    .voice-sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    .voice-moment {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .panel--after .tag {
+      color: var(--accent);
+    }
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      line-height: 1.35;
+      font-weight: 640;
+      color: var(--ink);
+    }
+    .card-copy {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+    .btn-old {
+      font: inherit;
+      font-size: 14px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .actions-old {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .err-old {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+    .err-icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+    }
+    .prose-old {
+      margin: 0 0 16px;
+      font-size: 14px;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 720px) {
+      .pair {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .panel--before {
+      background: var(--surface-old);
+    }
+    .panel--after {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    /* Step 1: Five-sentence voice sheet */
+    .voice-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 8px 16px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .voice-row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .voice-row:last-child {
+      padding-bottom: 0;
+    }
+    @media (max-width: 720px) {
+      .voice-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .voice-old {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .voice-new {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Step 2: Verb buttons and clear action hierarchy */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: auto;
+    }
+    .btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn--ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .btn--ghost:hover {
+      border-color: var(--accent);
+    }
+    .btn--danger {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+    }
+    .btn--danger:hover {
+      opacity: 0.9;
+    }
+    .btn--accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn--accent:hover {
+      opacity: 0.9;
+    }
+
+    /* Step 3: Non-blaming error framing */
+    .input--err {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .err-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <div class="brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h11a3 3 0 0 1 3 3v13l-7-3.5L5 20V4z"/>
+        </svg>
+        <span>Sổ Đọc</span>
+      </div>
+      <h1>Lời văn của Sổ Đọc</h1>
+      <p class="lead">Năm câu mẫu giữ giọng và ba tình huống quen thuộc, đặt bản cũ cạnh bản sửa.</p>
+    </header>
+
+    <section class="block" aria-labelledby="voice-heading">
+      <h2 id="voice-heading" class="block-title">Năm câu mẫu giữ giọng</h2>
+      <div class="voice-sheet" id="voice-sheet">
+        <div class="voice-row">
+          <span class="voice-moment">Lúc trống</span>
+          <span class="voice-old">Không tìm thấy bản ghi.</span>
+          <span class="voice-new">Kệ sách còn trống. Thêm cuốn bạn đang đọc dở nhé.</span>
+        </div>
+        <div class="voice-row">
+          <span class="voice-moment">Nút chính</span>
+          <span class="voice-old">Xác nhận</span>
+          <span class="voice-new">Lưu vào kệ</span>
+        </div>
+        <div class="voice-row">
+          <span class="voice-moment">Lúc chờ</span>
+          <span class="voice-old">Đang xử lý yêu cầu</span>
+          <span class="voice-new">Đang lưu ghi chú của bạn</span>
+        </div>
+        <div class="voice-row">
+          <span class="voice-moment">Lúc lỗi</span>
+          <span class="voice-old">Lỗi nhập liệu không hợp lệ.</span>
+          <span class="voice-new">Email còn thiếu đuôi tên miền.</span>
+        </div>
+        <div class="voice-row">
+          <span class="voice-moment">Lúc xong</span>
+          <span class="voice-old">Thao tác thành công.</span>
+          <span class="voice-new">Đã cất vào kệ Đọc xong.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="dialog-heading">
+      <h2 id="dialog-heading" class="block-title">Hộp xác nhận xóa</h2>
+      <div class="pair">
+        <article class="panel panel--before">
+          <span class="tag">Trước</span>
+          <h3 class="card-title">Xác nhận thao tác</h3>
+          <p class="card-copy">Bạn có chắc chắn muốn thực hiện hành động này không? Dữ liệu sẽ bị xóa khỏi danh sách.</p>
+          <div class="actions-old">
+            <button class="btn-old" type="button">Hủy</button>
+            <button class="btn-old" type="button">Đồng ý</button>
+          </div>
+        </article>
+        <article class="panel panel--after" id="dialog-after">
+          <span class="tag">Sau</span>
+          <h3 class="card-title">Xóa cuốn Đêm ở ga Lào Cai khỏi kệ?</h3>
+          <p class="card-copy">Các ghi chú bạn đã gõ vẫn nằm trong thùng rác 30 ngày.</p>
+          <div class="actions">
+            <button class="btn btn--ghost" type="button">Giữ lại</button>
+            <button class="btn btn--danger" type="button">Xóa khỏi kệ</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="error-heading">
+      <h2 id="error-heading" class="block-title">Ô nhập có báo lỗi</h2>
+      <div class="pair">
+        <article class="panel panel--before">
+          <span class="tag">Trước</span>
+          <label class="field-label" for="email-before">Email</label>
+          <input class="input" id="email-before" type="email" value="minhanh@gmail" readonly>
+          <p class="err-old">LỖI: Bạn đã nhập sai định dạng email! Vui lòng kiểm tra lại.</p>
+        </article>
+        <article class="panel panel--after" id="field-after">
+          <span class="tag">Sau</span>
+          <label class="field-label" for="email-after">Email nhận tóm tắt tuần</label>
+          <input class="input input--err" id="email-after" type="email" value="minhanh@gmail" aria-invalid="true" aria-describedby="err-after" readonly>
+          <p class="err-msg" id="err-after">
+            <svg class="err-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="10" cy="10" r="8"/>
+              <path d="M10 6.2v4.6M10 13.8h.01" stroke-linecap="round"/>
+            </svg>
+            <span>Email này còn thiếu đuôi tên miền, ví dụ minhanh@example.test.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="notice-heading">
+      <h2 id="notice-heading" class="block-title">Thông báo khi mất mạng</h2>
+      <div class="pair">
+        <article class="panel panel--before">
+          <span class="tag">Trước</span>
+          <h3 class="card-title">Thông báo gián đoạn đồng bộ</h3>
+          <p class="prose-old">Hệ thống ghi nhận tài khoản của quý khách chưa hoàn tất quá trình đồng bộ hóa dữ liệu đọc sách lên máy chủ lưu trữ do kết nối mạng tạm thời bị gián đoạn. Vui lòng nhấn nút bên dưới để thử tiến hành lại quy trình đồng bộ.</p>
+          <div class="actions-old">
+            <button class="btn-old" type="button">Tiếp tục thực hiện</button>
+          </div>
+        </article>
+        <article class="panel panel--after" id="notice-after">
+          <span class="tag">Sau</span>
+          <h3 class="card-title notice-head">Thông báo gián đoạn đồng bộ</h3>
+          <p class="prose-good">Hệ thống ghi nhận tài khoản của quý khách chưa hoàn tất quá trình đồng bộ hóa dữ liệu đọc sách lên máy chủ lưu trữ do kết nối mạng tạm thời bị gián đoạn. Vui lòng nhấn nút bên dưới để thử tiến hành lại quy trình đồng bộ.</p>
+          <div class="actions">
+            <button class="btn btn--accent" type="button">Tiếp tục thực hiện</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

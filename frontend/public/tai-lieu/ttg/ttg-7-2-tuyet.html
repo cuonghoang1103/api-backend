@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.2 — Hạt: tuyết · Mô phỏng và tự chấm</title>
+<meta name="tieu-de-en" content="7.2 — Particles: snow · Interactive lab & grader">
+<meta name="tieu-de-vi" content="7.2 — Hạt: tuyết · Mô phỏng và tự chấm">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .san-khau{position:relative;width:100%;height:340px;border-radius:var(--bo);overflow:hidden;background:#1e314a;border:1px solid var(--ke);margin-bottom:var(--s3)}
+  @media (prefers-color-scheme:dark){.san-khau{background:#0e1928}}
+  .san-khau canvas{position:relative;z-index:2;display:block;width:100%;height:100%}
+  .doi-thong{position:absolute;inset:auto 0 0 0;z-index:1;width:100%;height:142px;display:block;pointer-events:none}
+  .thanh-chay{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-bottom:var(--s4)}
+  .thanh-chay .chi-so{margin-left:auto;font-size:var(--c1);color:var(--phu);font-variant-numeric:tabular-nums}
+  .luoi-keo{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+  .bang-thanh{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+  .o-keo{display:grid;gap:2px;font-size:var(--c1);color:var(--phu)}
+  .o-keo .dong-nhan{display:flex;justify-content:space-between;gap:var(--s2);color:var(--chu)}
+  .o-keo input[type=range]{min-height:44px;margin:0}
+  .hop-chon{display:flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--c1);color:var(--chu);cursor:pointer}
+  .hop-chon input{width:20px;height:20px;accent-color:var(--nhan)}
+  .ma-hop{display:grid;gap:var(--s2)}
+  .ma-hop pre{margin:0;max-height:300px;font-size:13px;line-height:1.5}
+  .lech-ds{margin:var(--s2) 0 0;padding-left:18px;font-size:var(--c1)}
+  .lech-ds li{margin:2px 0}
+  .xau-bo{background:#1a2433;border-radius:var(--bo);padding:var(--s4);border:1px solid var(--ke)}
+  .xau-dau{padding:6px 8px;margin-bottom:6px;border-radius:6px;cursor:pointer;border:2px solid transparent}
+  .xau-dau h3{margin:0 0 2px;font-size:20px;color:#5a6a82}
+  .xau-dau p{margin:0;font-size:14px;color:#4b5a70}
+  .xau-san{position:relative;width:100%;height:300px;border-radius:12px;overflow:hidden;background:#18273b;box-shadow:0 18px 32px rgba(0,0,0,.68);border:2px solid transparent}
+  .xau-san canvas{position:relative;z-index:2;display:block;width:100%;height:100%;mix-blend-mode:screen}
+  .xau-san .doi-thong{z-index:1;height:126px}
+  .xau-san-nut{position:absolute;inset:0;z-index:4;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:pointer}
+  .xau-san-nut:focus-visible{outline:3px solid #6fd0ae;outline-offset:-3px}
+  .chon-loi-cv{margin-top:10px;padding:12px;border-radius:10px;background:#131c29;border:1px solid #2b3a50;color:#eaf0f7}
+  .chon-loi-cv[hidden]{display:none}
+  .chon-loi-cv p{margin:0 0 8px;font-size:var(--c1);color:#c7d4e4}
+  .chon-loi-ds{display:flex;flex-wrap:wrap;gap:8px}
+  .nut-chon-loi{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #3c4b62;background:#1e2c40;color:#eaf0f7;font:500 14px/1.3 inherit;text-align:left;cursor:pointer}
+  .nut-chon-loi:hover{border-color:#6fd0ae}
+  .nut-chon-loi:focus-visible{outline:3px solid #6fd0ae;outline-offset:2px}
+  .nut-chon-loi.da-chon{border-color:#6fd0ae;background:rgba(111,208,174,.2);color:#e6fff6}
+  .nut-chon-loi.sai-chon{border-color:#e58a8a;background:rgba(229,138,138,.16)}
+  .phan-hoi-cv{margin-top:8px;font-size:13px;color:#eac06b}
+  .xau-chan{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;padding:4px 6px;border-radius:6px;border:2px solid transparent;cursor:pointer}
+  .xau-nut-nho{display:inline-flex;align-items:center;height:26px;padding:0 10px;font-size:12px;line-height:1;border:1px solid #3c4b62;border-radius:4px;background:#233146;color:#9fb0c8;pointer-events:none}
+  .da-tim{border-color:#6fd0ae!important;background:rgba(111,208,174,.14)!important}
+  .goi-y-o{border-color:#eac06b!important;background:rgba(234,192,107,.18)!important}
+  .ds-loi{display:grid;gap:var(--s2);margin-top:var(--s3)}
+  .the-loi{background:var(--nhan-nen);border-radius:8px;padding:var(--s3) var(--s4);font-size:var(--c1)}
+  .o-dan{width:100%;min-height:190px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--mat);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical;margin-bottom:var(--s3)}
+  .khung-an{position:fixed;left:0;top:0;width:760px;height:520px;border:0;opacity:.01;pointer-events:none}
+  .bang-cham{display:grid;gap:var(--s2);margin-top:var(--s3)}
+  .dong-cham{padding:var(--s3) var(--s4);border-radius:8px;background:var(--nhan-nen);font-size:var(--c1)}
+  .dong-cham.truot{background:var(--canh-nen)}
+  .chong-khung{position:relative;width:100%;height:480px;border:1px solid var(--ke);border-radius:var(--bo);overflow:hidden;background:var(--nen);margin-top:var(--s3)}
+  .chong-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .chong-ban{pointer-events:none}
+  @media (max-width:760px){
+    .luoi-keo{grid-template-columns:1fr}
+    .thanh-chay .chi-so{width:100%;margin-left:0}
+    .san-khau,.xau-san{height:270px}
+    .chong-khung{height:380px}
+  }
+</style>
+</head>
+<body><main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-7-2-tuyet"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>7.2 — Particles: snow</span><span data-vi>7.2 — Hạt: tuyết</span></h1>
+<p class="phu"><span data-en>Pull the numbers to feel how depth layers, wind sway, and recycling work; hunt the seven real bugs; then grade your own HTML file in a sandboxed frame.</span><span data-vi>Kéo các thông số để thấy lớp xa gần, gió lắc và tái dùng hạt hoạt động ra sao; tìm bảy lỗi thật; rồi tự chấm tệp HTML bạn gõ trong khung cách ly.</span></p>
+
+<section class="san" aria-labelledby="t-keo">
+  <h2 id="t-keo"><span data-en>1. Pull the numbers</span><span data-vi>1. Kéo thử thông số</span></h2>
+  <div class="san-khau">
+    <canvas id="cv-keo" role="img" aria-label="Snowfall simulation canvas"></canvas>
+    <svg class="doi-thong" viewBox="0 0 960 168" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 116 Q170 64 360 98 T740 84 T960 104 L960 168 L0 168 Z" fill="#192a40"/>
+      <path d="M0 132 Q210 92 470 118 T960 108 L960 168 L0 168 Z" fill="#111e2e"/>
+      <g fill="#111e2e">
+        <polygon points="88,68 68,128 108,128"/>
+        <polygon points="124,80 108,128 140,128"/>
+        <polygon points="212,86 196,130 228,130"/>
+        <polygon points="804,74 784,126 824,126"/>
+        <polygon points="846,84 830,126 862,126"/>
+        <polygon points="884,64 862,126 906,126"/>
+      </g>
+      <g>
+        <polygon points="712,92 686,108 738,108" fill="#111e2e"/>
+        <rect x="692" y="108" width="40" height="24" fill="#111e2e"/>
+        <rect x="701" y="114" width="7" height="8" rx="1" fill="#f0c470"/>
+        <rect x="714" y="114" width="7" height="8" rx="1" fill="#f0c470"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="thanh-chay">
+    <button id="keo-chay" class="chinh" type="button" aria-pressed="false"><span data-en>Play snow</span><span data-vi>Chạy tuyết</span></button>
+    <button id="keo-lai" type="button"><span data-en>Replay from seed</span><span data-vi>Chạy lại từ đầu</span></button>
+    <button id="keo-mau" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+    <span id="keo-ms" class="chi-so" aria-live="polite"></span>
+  </div>
+
+  <div class="luoi-keo">
+    <div>
+      <div class="bang-thanh">
+        <label class="o-keo">
+          <span class="dong-nhan"><span><span data-en>Flake count</span><span data-vi>Số lượng hạt</span></span><span id="v-count" class="so">120</span></span>
+          <input id="r-count" type="range" min="20" max="300" step="10" value="120">
+        </label>
+        <label class="o-keo">
+          <span class="dong-nhan"><span><span data-en>Near max radius</span><span data-vi>Bán kính lớp gần</span></span><span id="v-near-r" class="so">4,4 px</span></span>
+          <input id="r-near-r" type="range" min="1.6" max="7.0" step="0.2" value="4.4">
+        </label>
+        <label class="o-keo">
+          <span class="dong-nhan"><span><span data-en>Near max speed</span><span data-vi>Tốc độ lớp gần</span></span><span id="v-near-vy" class="so">112 px/s</span></span>
+          <input id="r-near-vy" type="range" min="30" max="180" step="2" value="112">
+        </label>
+        <label class="o-keo">
+          <span class="dong-nhan"><span><span data-en>Horizontal wind</span><span data-vi>Gió ngang</span></span><span id="v-wind" class="so">14 px/s</span></span>
+          <input id="r-wind" type="range" min="-40" max="60" step="2" value="14">
+        </label>
+        <label class="o-keo">
+          <span class="dong-nhan"><span><span data-en>Near sway width</span><span data-vi>Biên độ lắc gần</span></span><span id="v-sway" class="so">28 px/s</span></span>
+          <input id="r-sway" type="range" min="0" max="60" step="2" value="28">
+        </label>
+        <label class="o-keo">
+          <span class="dong-nhan"><span><span data-en>Sway frequency</span><span data-vi>Tần số lắc</span></span><span id="v-freq" class="so">1,4</span></span>
+          <input id="r-freq" type="range" min="0.2" max="3.6" step="0.2" value="1.4">
+        </label>
+      </div>
+      <label class="hop-chon">
+        <input id="c-recycle" type="checkbox" checked>
+        <span><span data-en>Recycle flakes leaving the screen</span><span data-vi>Tái dùng hạt rơi khỏi màn</span></span>
+      </label>
+      <div id="keo-lech" class="ket" aria-live="polite"></div>
+    </div>
+
+    <div class="ma-hop">
+      <pre><code id="ma-truc-tiep"></code></pre>
+      <button id="nut-chep" type="button"><span data-en>Copy settings</span><span data-vi>Chép đoạn mã</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="san" aria-labelledby="t-loi">
+  <h2 id="t-loi"><span data-en>2. Find the 7 bugs</span><span data-vi>2. Tìm 7 lỗi trong bản xấu</span></h2>
+  <p class="phu"><span data-en>Click or tap the parts of this draft that look or behave wrong. Use the hint button if you get stuck.</span><span data-vi>Bấm vào từng vùng trên bản nháp dưới đây mà bạn thấy sai hoặc xấu. Bấm Gợi ý nếu bị bí.</span></p>
+
+  <div class="thanh-chay">
+    <span id="dem-loi" class="so" aria-live="polite"></span>
+    <button id="nut-goi-y" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button id="nut-lam-lai" type="button"><span data-en>Reset hunt</span><span data-vi>Tìm lại</span></button>
+  </div>
+
+  <div data-xau class="xau-bo">
+    <div class="xau-dau" data-loi="5" role="button" tabindex="0" aria-label="Header area">
+      <h3>Đồi thông đêm đông</h3>
+      <p>Đêm khuya trên sườn đồi, khung cửa sổ vẫn sáng đèn.</p>
+    </div>
+
+    <div class="xau-san" id="xau-san">
+      <canvas id="cv-xau" width="360" height="170" data-loi="7" role="img" aria-label="Flawed snowfall draft"></canvas>
+      <svg class="doi-thong" viewBox="0 0 960 168" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 116 Q170 64 360 98 T740 84 T960 104 L960 168 L0 168 Z" fill="#152336"/>
+        <path d="M0 132 Q210 92 470 118 T960 108 L960 168 L0 168 Z" fill="#0d1826"/>
+        <g fill="#0d1826">
+          <polygon points="88,68 68,128 108,128"/>
+          <polygon points="124,80 108,128 140,128"/>
+          <polygon points="804,74 784,126 824,126"/>
+          <polygon points="884,64 862,126 906,126"/>
+        </g>
+      </svg>
+      <button type="button" id="xau-san-nut" class="xau-san-nut" aria-expanded="false" aria-controls="chon-loi-cv" aria-label="Inspect flaws on the snow canvas"></button>
+    </div>
+
+    <div id="chon-loi-cv" class="chon-loi-cv" hidden>
+      <p><span data-en>Five flaws live right on this canvas. Pick what you actually see:</span><span data-vi>Có năm lỗi nằm ngay trên khung vẽ này. Chọn những dấu hiệu mắt bạn thấy thật:</span></p>
+      <div id="chon-loi-ds" class="chon-loi-ds"></div>
+      <div id="phan-hoi-cv" class="phan-hoi-cv" aria-live="polite"></div>
+    </div>
+
+    <div class="xau-chan" data-loi="6" role="button" tabindex="0" aria-label="Control bar area">
+      <span class="xau-nut-nho">Chạy lại</span>
+      <span style="font-size:12px;color:#5c6b82;">Tự chạy liên tục</span>
+    </div>
+  </div>
+
+  <div id="ket-loi" class="ds-loi" aria-live="polite"></div>
+</section>
+
+<section class="san" aria-labelledby="t-cham">
+  <h2 id="t-cham"><span data-en>3. Grade your own code</span><span data-vi>3. Tự chấm bài của bạn</span></h2>
+  <p class="phu"><span data-en>Paste your complete HTML file below. It runs inside an isolated iframe (scripts only, no same-origin access) for about two seconds, measures real Canvas calls and timing, and reports back through postMessage. A 4.5-second timeout stops runaway loops.</span><span data-vi>Dán toàn bộ tệp HTML bạn tự gõ vào ô dưới đây. Mã chạy trong khung iframe cách ly (chỉ cho chạy script, không có allow-same-origin) chừng hai giây, đo thật các lệnh vẽ Canvas cùng thời gian vẽ rồi gửi kết quả ra bằng postMessage. Quá 4,5 giây khung sẽ tự ngắt để vòng lặp lỗi không treo trang.</span></p>
+
+  <label for="o-ma" class="phu"><span data-en>Your complete HTML file (HTML + CSS + JS)</span><span data-vi>Tệp HTML đầy đủ của bạn (HTML + CSS + JS)</span></label>
+  <textarea id="o-ma" class="o-dan" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+  <div class="thanh-chay">
+    <button id="nut-cham" class="chinh" type="button"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button id="nut-dan-lg" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="nut-dan-xau" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+    <span id="trang-thai-cham" class="chi-so" aria-live="polite"></span>
+  </div>
+
+  <div id="tom-tat-cham" class="ket" style="display:none" aria-live="polite"></div>
+  <div id="bang-cham" class="bang-cham"></div>
+
+  <h3><span data-en>Overlay on the model</span><span data-vi>Chồng hình lên bản mẫu</span></h3>
+  <p class="phu"><span data-en>Your rendered page sits over the model at its initial frame. Drag the opacity slider to compare flake spread and sizing.</span><span data-vi>Bản của bạn nằm đè lên bản mẫu ở khung đầu tiên. Kéo thanh độ trong suốt để so mật độ và cỡ hạt tuyết.</span></p>
+  <div class="dieu-khien">
+    <label>
+      <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span id="v-chong" class="so">50 %</span></span>
+      <input id="r-chong" type="range" min="0" max="100" value="50">
+    </label>
+  </div>
+  <div class="chong-khung">
+    <iframe id="fr-mau" src="ttg-7-2-tuyet/mau.html" title="Model snowfall scene"></iframe>
+    <iframe id="fr-ban" class="chong-ban" sandbox="allow-scripts" title="Your snowfall scene" style="opacity:0.5"></iframe>
+  </div>
+  <iframe id="fr-cham" class="khung-an" sandbox="allow-scripts" title="Grading sandbox"></iframe>
+  <iframe id="fr-cham-rm" class="khung-an" sandbox="allow-scripts" title="Reduced-motion grading sandbox"></iframe>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtInt = (n) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US').format(Math.round(n));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ---------- Section 1: Pull the numbers ---------- */
+  const MODEL = { count: 120, nearR: 4.4, nearVy: 112, wind: 14, sway: 28, freq: 1.4, recycle: true };
+  const state = { ...MODEL };
+  const cv = $('#cv-keo');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [], elapsed = 0, running = false, rafId = 0, lastT = 0, avgMs = 0, rand = makeRng(202512);
+
+  function resizeKeo() {
+    const rect = cv.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(240, Math.round(rect.width));
+    H = Math.max(200, Math.round(rect.height));
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function layerTable() {
+    const rScale = state.nearR / MODEL.nearR;
+    const vScale = state.nearVy / MODEL.nearVy;
+    const sScale = MODEL.sway ? state.sway / MODEL.sway : 0;
+    return [
+      { rMin: 1.1 * rScale, rMax: 1.8 * rScale, vyMin: 22 * vScale, vyMax: 36 * vScale, alpha: 0.36, sway: 10 * sScale },
+      { rMin: 1.9 * rScale, rMax: 2.9 * rScale, vyMin: 44 * vScale, vyMax: 68 * vScale, alpha: 0.64, sway: 18 * sScale },
+      { rMin: 3.0 * rScale, rMax: state.nearR, vyMin: 78 * vScale, vyMax: state.nearVy, alpha: 0.92, sway: state.sway }
+    ];
+  }
+
+  function rebuildWorld(frames) {
+    rand = makeRng(202512);
+    elapsed = 0;
+    const layers = layerTable();
+    flakes = [];
+    for (let i = 0; i < state.count; i++) {
+      const f = { x: rand() * W, y: rand() * H, r: 2.4, vy: 56, alpha: 0.72, sway: 0, phase: rand() * Math.PI * 2 };
+      flakes.push(f);
+    }
+    flakes.forEach((f, i) => {
+      const idx = i < state.count * 0.5 ? 0 : i < state.count * 0.82 ? 1 : 2;
+      const spec = layers[idx];
+      const t = rand();
+      f.r = Math.max(0.6, spec.rMin + t * (spec.rMax - spec.rMin));
+      f.vy = Math.max(8, spec.vyMin + t * (spec.vyMax - spec.vyMin));
+      f.alpha = spec.alpha;
+      f.sway = spec.sway;
+    });
+    stepKeo(frames, 1 / 60);
+  }
+
+  function drawKeo() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(235, 244, 255, ${f.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  function stepKeo(frames, dt) {
+    for (let k = 0; k < frames; k++) {
+      elapsed += dt;
+      for (const f of flakes) {
+        const vx = state.wind + Math.sin(elapsed * state.freq + f.phase) * f.sway;
+        f.x += vx * dt;
+        f.y += f.vy * dt;
+        if (state.recycle) {
+          if (f.y > H + f.r) { f.y = -f.r; f.x = rand() * W; }
+          if (f.x > W + f.r) f.x = -f.r;
+          else if (f.x < -f.r) f.x = W + f.r;
+        }
+      }
+    }
+    drawKeo();
+  }
+
+  function updateStatusKeo() {
+    const shown = avgMs < 0.1 ? (UX.lang === 'vi' ? '< 0,1' : '< 0.1') : fmt(avgMs, 1);
+    const label = running
+      ? UX.t('Running', 'Đang chạy')
+      : UX.t('Paused on preview frame', 'Đang dừng ở khung mẫu');
+    $('#keo-ms').textContent = `${label} · ${shown} ${UX.t('ms/frame (machine-dependent)', 'ms/khung (tuỳ máy)')}`;
+  }
+
+  function updateCodeAndDiff() {
+    $('#v-count').textContent = fmtInt(state.count);
+    $('#v-near-r').textContent = `${fmt(state.nearR, 1)} px`;
+    $('#v-near-vy').textContent = `${fmtInt(state.nearVy)} ${UX.t('px/s', 'px/giây')}`;
+    $('#v-wind').textContent = `${fmtInt(state.wind)} ${UX.t('px/s', 'px/giây')}`;
+    $('#v-sway').textContent = `${fmtInt(state.sway)} ${UX.t('px/s', 'px/giây')}`;
+    $('#v-freq').textContent = fmt(state.freq, 1);
+
+    const layers = layerTable();
+    const code = [
+      `const COUNT = ${state.count};`,
+      `const LAYERS = [`,
+      `  { rMin: ${layers[0].rMin.toFixed(1)}, rMax: ${layers[0].rMax.toFixed(1)}, vyMin: ${Math.round(layers[0].vyMin)}, vyMax: ${Math.round(layers[0].vyMax)}, alpha: 0.36, sway: ${Math.round(layers[0].sway)} },`,
+      `  { rMin: ${layers[1].rMin.toFixed(1)}, rMax: ${layers[1].rMax.toFixed(1)}, vyMin: ${Math.round(layers[1].vyMin)}, vyMax: ${Math.round(layers[1].vyMax)}, alpha: 0.64, sway: ${Math.round(layers[1].sway)} },`,
+      `  { rMin: ${layers[2].rMin.toFixed(1)}, rMax: ${state.nearR.toFixed(1)}, vyMin: ${Math.round(layers[2].vyMin)}, vyMax: ${state.nearVy}, alpha: 0.92, sway: ${state.sway} }`,
+      `];`,
+      `const WIND = ${state.wind};`,
+      `const SWAY_RATE = ${state.freq.toFixed(1)};`,
+      state.recycle
+        ? `// recycleFlake(f) keeps all ${state.count} flakes cycling`
+        : `// recycling disabled: flakes disappear after leaving canvas`
+    ].join('\n');
+    $('#ma-truc-tiep').textContent = code;
+
+    const diffs = [];
+    const addDiff = (en, vi, cur, mod, unit, dec = 0) => {
+      const d = cur - mod;
+      if (Math.abs(d) < 0.001) return;
+      const sign = d > 0 ? '+' : '';
+      diffs.push(`${UX.t(en, vi)}: ${sign}${fmt(d, dec)}${unit} (${UX.t('model', 'mẫu')} ${fmt(mod, dec)}${unit})`);
+    };
+    addDiff('Flake count', 'Số lượng hạt', state.count, MODEL.count, '', 0);
+    addDiff('Near max radius', 'Bán kính lớp gần', state.nearR, MODEL.nearR, ' px', 1);
+    addDiff('Near max speed', 'Tốc độ lớp gần', state.nearVy, MODEL.nearVy, UX.t(' px/s', ' px/giây'), 0);
+    addDiff('Horizontal wind', 'Gió ngang', state.wind, MODEL.wind, UX.t(' px/s', ' px/giây'), 0);
+    addDiff('Near sway width', 'Biên độ lắc gần', state.sway, MODEL.sway, UX.t(' px/s', ' px/giây'), 0);
+    addDiff('Sway frequency', 'Tần số lắc', state.freq, MODEL.freq, '', 1);
+    if (!state.recycle) diffs.push(UX.t('Recycling is turned off (model: on)', 'Đã tắt tái dùng hạt (mẫu: bật)'));
+
+    const box = $('#keo-lech');
+    if (!diffs.length) {
+      box.className = 'ket';
+      box.textContent = UX.t('All parameters match the model.', 'Mọi thông số đang khớp đúng với mẫu.');
+    } else {
+      box.className = 'ket luu-y';
+      box.innerHTML = `<strong>${UX.t('Changed from model:', 'Đang lệch so với mẫu:')}</strong><ul class="lech-ds">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+    updateStatusKeo();
+  }
+
+  function tickKeo(now) {
+    const dt = Math.min((now - lastT) / 1000, 0.05);
+    lastT = now;
+    const t0 = performance.now();
+    stepKeo(1, dt);
+    const ms = performance.now() - t0;
+    avgMs = avgMs ? avgMs * 0.9 + ms * 0.1 : ms;
+    updateStatusKeo();
+    if (running) rafId = requestAnimationFrame(tickKeo);
+  }
+
+  function stopKeo() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    const b = $('#keo-chay');
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span data-en>Play snow</span><span data-vi>Chạy tuyết</span>';
+    updateStatusKeo();
+  }
+
+  function startKeo() {
+    if (reduceMotion) {
+      stepKeo(12, 1 / 60);
+      $('#keo-ms').textContent = UX.t('Reduced motion is on: stepped 12 frames', 'Đang bật giảm chuyển động: vừa nhích 12 khung');
+      return;
+    }
+    if (running) return;
+    running = true;
+    lastT = performance.now();
+    const b = $('#keo-chay');
+    b.setAttribute('aria-pressed', 'true');
+    b.innerHTML = '<span data-en>Pause</span><span data-vi>Tạm dừng</span>';
+    rafId = requestAnimationFrame(tickKeo);
+  }
+
+  function syncSliders() {
+    $('#r-count').value = state.count;
+    $('#r-near-r').value = state.nearR;
+    $('#r-near-vy').value = state.nearVy;
+    $('#r-wind').value = state.wind;
+    $('#r-sway').value = state.sway;
+    $('#r-freq').value = state.freq;
+    $('#c-recycle').checked = state.recycle;
+  }
+
+  function onParamChange() {
+    state.count = Number($('#r-count').value);
+    state.nearR = Number($('#r-near-r').value);
+    state.nearVy = Number($('#r-near-vy').value);
+    state.wind = Number($('#r-wind').value);
+    state.sway = Number($('#r-sway').value);
+    state.freq = Number($('#r-freq').value);
+    state.recycle = $('#c-recycle').checked;
+    const t0 = performance.now();
+    rebuildWorld(240);
+    const t1 = performance.now();
+    stepKeo(1, 1 / 60);
+    avgMs = performance.now() - t1;
+    updateCodeAndDiff();
+  }
+
+  ['#r-count', '#r-near-r', '#r-near-vy', '#r-wind', '#r-sway', '#r-freq', '#c-recycle'].forEach((s) => {
+    $(s).addEventListener('input', onParamChange);
+  });
+
+  $('#keo-chay').addEventListener('click', () => { if (running) stopKeo(); else startKeo(); });
+  $('#keo-lai').addEventListener('click', () => {
+    stopKeo();
+    rebuildWorld(240);
+    if (!reduceMotion) startKeo();
+    else updateStatusKeo();
+  });
+  $('#keo-mau').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    syncSliders();
+    onParamChange();
+  });
+  $('#nut-chep').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#ma-truc-tiep').textContent);
+      const b = $('#nut-chep');
+      b.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { b.innerHTML = '<span data-en>Copy settings</span><span data-vi>Chép đoạn mã</span>'; }, 1400);
+    } catch {}
+  });
+
+  /* ---------- Section 2: Find the 7 bugs ---------- */
+  const BUGS = {
+    1: {
+      en: ['1. No particle recycling', 'Flakes that fall past the bottom vanish, leaving the upper third of the sky completely empty.', 'Reset y to -f.r and pick a fresh random x whenever f.y > H + f.r.'],
+      vi: ['1. Không tái dùng hạt rơi khỏi màn', 'Hạt rơi quá cạnh đáy biến mất luôn nên một phần ba bầu trời phía trên trống trơn.', 'Khi f.y > H + f.r, đưa f.y về -f.r và chọn lại f.x ngẫu nhiên.']
+    },
+    2: {
+      en: ['2. Flat uniform flakes (no depth layers)', 'Every flake has the exact same radius and full opacity, so the scene looks like flat polka dots instead of deep winter air.', 'Split particles into three layers where far flakes are small, faint, and slow while near flakes are large, bright, and fast.'],
+      vi: ['2. Mọi hạt cùng cỡ và độ mờ, không có lớp xa gần', 'Hạt nào cũng to bằng nhau và sáng như nhau nên bầu trời trông phẳng như giấy chấm bi.', 'Chia hạt thành ba lớp để lớp xa nhỏ, mờ, chậm còn lớp gần to, rõ, nhanh.']
+    },
+    3: {
+      en: ['3. Skipping clearRect leaves chalky trails', 'Drawing a semi-transparent fillRect instead of clearRect smears muddy streaks behind every falling flake.', 'Call ctx.clearRect(0, 0, W, H) at the start of every frame so each snowflake stays crisp.'],
+      vi: ['3. Không xoá sạch khung cũ để lại vệt bẩn', 'Phủ fillRect bán trong suốt thay cho clearRect làm mỗi hạt kéo theo vệt trắng đục.', 'Gọi ctx.clearRect(0, 0, W, H) đầu mỗi khung để hạt tuyết sắc nét.']
+    },
+    4: {
+      en: ['4. Straight vertical drop with zero wind sway', 'Every particle moves strictly straight down like mechanical rain because horizontal speed is zero.', 'Add a gentle wind plus Math.sin(time * SWAY_RATE + f.phase) * f.sway to horizontal velocity.'],
+      vi: ['4. Rơi thẳng đứng như mưa, không lắc theo gió', 'Vận tốc ngang bằng không nên mọi hạt rơi cứng theo đường thẳng thay vì chao nhẹ trong gió.', 'Cộng gió ngang và sóng sin theo thời gian cộng pha riêng của từng hạt vào trục x.']
+    },
+    5: {
+      en: ['5. Low-contrast, misaligned heading', 'Muted grey-blue text on dark navy fails AA contrast (2.84:1 and 2.23:1), and the heading sits offset 6 px from the edge and cramped against the canvas.', 'Use light ivory text (over 14:1 contrast), align with the stage, and leave clear breathing room above the canvas.'],
+      vi: ['5. Chữ tiêu đề chìm trên nền tối và lệch mép', 'Chữ xanh xám trên nền tối không đạt tương phản AA (tỉ lệ 2,84 và 2,23), tiêu đề lệch mép khung 6 px và dính sát khung vẽ.', 'Dùng màu chữ sáng đạt tương phản cao, căn thẳng mép khung và chừa khoảng thở rõ ràng phía trên khung vẽ.']
+    },
+    6: {
+      en: ['6. Tiny button, no pause, ignores reduced motion', 'A 26px button is hard to tap, there is no way to pause, and the loop ignores prefers-reduced-motion and hidden tabs.', 'Keep buttons at least 44px tall, add a Play/Pause toggle, check prefers-reduced-motion, and pause on visibilitychange.'],
+      vi: ['6. Nút quá nhỏ, thiếu nút dừng và bỏ qua giảm chuyển động', 'Nút cao 26px khó bấm, không dừng được tuyết, lại không tôn trọng prefers-reduced-motion hay dừng khi ẩn tab.', 'Giữ nút cao từ 44px, có nút Chạy/Tạm dừng, kiểm prefers-reduced-motion và nghe sự kiện visibilitychange.']
+    },
+    7: {
+      en: ['7. Stretched blurry canvas, 340 crowded dots, and heavy shadow', 'Stretching a 360x170 canvas without devicePixelRatio makes circles blurry and distorted, 340 dots clutter the sky, and a heavy box shadow weighs down the stage.', 'Scale canvas.width and canvas.height by devicePixelRatio, keep around 120 layered flakes, and drop the heavy dark shadow.'],
+      vi: ['7. Khung vẽ mờ méo, nhồi 340 hạt và bóng hộp nặng', 'Khung vẽ 360×170 không nhân devicePixelRatio bị kéo giãn nên mờ và méo, nhồi 340 hạt gây rối mắt và thêm bóng đổ dày.', 'Nhân kích thước canvas với devicePixelRatio, giữ chừng 120 hạt chia lớp và bỏ bóng hộp dày.']
+    }
+  };
+
+  const CANVAS_BUG_IDS = [1, 2, 3, 4, 7];
+  const CANVAS_CHOICES = [
+    { id: 1, en: 'Upper sky empties out (no recycling)', vi: 'Khoảng trời phía trên trống dần (không tái dùng hạt)' },
+    { id: 2, en: 'Every flake has the same size and opacity', vi: 'Mọi hạt to và sáng giống hệt nhau' },
+    { id: 3, en: 'Chalky trails smear behind flakes', vi: 'Mỗi hạt kéo theo vệt trắng đục' },
+    { id: 4, en: 'Snow drops straight down like rain', vi: 'Tuyết rơi thẳng đứng như mưa, không lắc gió' },
+    { id: 7, en: 'Blurry stretched canvas, 340 crowded dots, heavy shadow', vi: 'Khung vẽ mờ méo, nhồi 340 hạt và bóng hộp dày' },
+    { id: -1, en: 'Sky background is bright white', vi: 'Nền trời quá sáng làm chìm màu tuyết' },
+    { id: -2, en: 'Snow falls upward from the hills', vi: 'Tuyết bay ngược từ đồi thông lên trời' }
+  ];
+  const CANVAS_HINTS = {
+    1: { en: 'Hint on canvas: look at the empty top third of the sky.', vi: 'Gợi ý trên khung vẽ: nhìn một phần ba phía trên của bầu trời đang trống trơn.' },
+    2: { en: 'Hint on canvas: compare the size and brightness of any two flakes.', vi: 'Gợi ý trên khung vẽ: so kích thước và độ sáng giữa hai bông bất kỳ.' },
+    3: { en: 'Hint on canvas: look right above each falling white dot.', vi: 'Gợi ý trên khung vẽ: nhìn ngay phía trên đuôi mỗi chấm trắng.' },
+    4: { en: 'Hint on canvas: trace the angle of every streak.', vi: 'Gợi ý trên khung vẽ: nhìn phương rơi của mọi vệt tuyết.' },
+    7: { en: 'Hint on canvas: inspect sharpness, flake density, and the dark shadow under the frame.', vi: 'Gợi ý trên khung vẽ: soi độ nét hình tròn, mật độ hạt và lớp bóng đậm quanh khung.' }
+  };
+
+  const found = new Set();
+  let hintedId = 0;
+  let canvasPanelOpen = false;
+  let canvasFeedback = '';
+
+  function drawBadCanvas() {
+    const bc = $('#cv-xau');
+    const bctx = bc.getContext('2d');
+    const bw = bc.width, bh = bc.height;
+    const br = makeRng(202512);
+    const list = [];
+    for (let i = 0; i < 340; i++) list.push({ x: br() * bw, y: br() * bh, r: 2.4, vy: 0.36 });
+    bctx.fillStyle = '#000000';
+    bctx.fillRect(0, 0, bw, bh);
+    for (let k = 0; k < 160; k++) {
+      bctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      bctx.fillRect(0, 0, bw, bh);
+      for (const f of list) {
+        f.y += f.vy;
+        bctx.beginPath();
+        bctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        bctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        bctx.fill();
+      }
+    }
+  }
+
+  function renderBugs() {
+    $('#dem-loi').textContent = `${UX.t('Found', 'Đã tìm thấy')}: ${found.size} / 7`;
+    const allCanvasFound = CANVAS_BUG_IDS.every((id) => found.has(id));
+    const canvasHinted = CANVAS_BUG_IDS.includes(hintedId) && !found.has(hintedId);
+    const stageEl = $('#xau-san');
+    stageEl.classList.toggle('da-tim', allCanvasFound);
+    stageEl.classList.toggle('goi-y-o', canvasHinted);
+
+    UX.$$('[data-xau] [data-loi="5"], [data-xau] [data-loi="6"]').forEach((el) => {
+      const id = Number(el.dataset.loi);
+      el.classList.toggle('da-tim', found.has(id));
+      el.classList.toggle('goi-y-o', hintedId === id && !found.has(id));
+    });
+
+    const panel = $('#chon-loi-cv');
+    panel.hidden = !canvasPanelOpen;
+    $('#xau-san-nut').setAttribute('aria-expanded', canvasPanelOpen ? 'true' : 'false');
+
+    const ds = $('#chon-loi-ds');
+    ds.innerHTML = CANVAS_CHOICES.map((c) => {
+      const hit = c.id > 0 && found.has(c.id);
+      const label = UX.lang === 'vi' ? c.vi : c.en;
+      return `<button type="button" class="nut-chon-loi${hit ? ' da-chon' : ''}" data-chon="${c.id}" aria-pressed="${hit ? 'true' : 'false'}">${label}</button>`;
+    }).join('');
+    ds.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.chon);
+        if (id > 0) {
+          found.add(id);
+          if (hintedId === id) hintedId = 0;
+          canvasFeedback = '';
+          renderBugs();
+        } else {
+          btn.classList.add('sai-chon');
+          canvasFeedback = UX.t(
+            'Look closely at the canvas: that flaw is not present in this draft.',
+            'Nhìn kỹ lại khung vẽ: lỗi này không có trong bản xấu này.'
+          );
+          $('#phan-hoi-cv').textContent = canvasFeedback;
+        }
+      });
+    });
+
+    const fb = $('#phan-hoi-cv');
+    if (canvasHinted) {
+      fb.textContent = UX.lang === 'vi' ? CANVAS_HINTS[hintedId].vi : CANVAS_HINTS[hintedId].en;
+    } else {
+      fb.textContent = canvasFeedback;
+    }
+
+    const out = $('#ket-loi');
+    if (!found.size) {
+      out.innerHTML = '';
+      return;
+    }
+    const items = [...found].sort((a, b) => a - b).map((id) => {
+      const [title, why, fix] = BUGS[id][UX.lang];
+      return `<div class="the-loi"><strong>${title}</strong><br>${why} ${fix}</div>`;
+    });
+    out.innerHTML = items.join('');
+  }
+
+  $('#xau-san-nut').addEventListener('click', () => {
+    canvasPanelOpen = !canvasPanelOpen;
+    canvasFeedback = '';
+    renderBugs();
+  });
+
+  UX.$$('[data-xau] [data-loi="5"], [data-xau] [data-loi="6"]').forEach((el) => {
+    const pick = () => {
+      const id = Number(el.dataset.loi);
+      found.add(id);
+      if (hintedId === id) hintedId = 0;
+      renderBugs();
+    };
+    el.addEventListener('click', pick);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+    });
+  });
+
+  $('#nut-goi-y').addEventListener('click', () => {
+    const missing = [1, 2, 3, 4, 5, 6, 7].filter((id) => !found.has(id));
+    if (!missing.length) return;
+    const idx = missing.indexOf(hintedId);
+    hintedId = missing[(idx + 1) % missing.length];
+    if (CANVAS_BUG_IDS.includes(hintedId)) canvasPanelOpen = true;
+    canvasFeedback = '';
+    renderBugs();
+  });
+
+  $('#nut-lam-lai').addEventListener('click', () => {
+    found.clear();
+    hintedId = 0;
+    canvasPanelOpen = false;
+    canvasFeedback = '';
+    renderBugs();
+  });
+
+  /* ---------- Section 3: Sandboxed Self-Grader (allow-scripts ONLY) ---------- */
+  let runToken = 0;
+  let gradeTimer = 0;
+  let lastReport = null;
+  let pendingGrade = null;
+
+  function buildMainProbeScript(token) {
+    return `<script>(function(){
+      var TOKEN = ${JSON.stringify(token)};
+      var probe = {
+        checkedReducedMotion: false,
+        hasVisibilityListener: false,
+        hasCleanupListener: false,
+        clearedFrames: 0,
+        frames: [],
+        drawTimes: [],
+        jumpDone: false,
+        jumpRatio: 1,
+        drawnWhileHidden: 0,
+        drawnAfterPagehide: 0,
+        runtimeError: null,
+        canvasW: 0,
+        canvasH: 0
+      };
+      var curFrame = null;
+      var curCleared = false;
+      var phase = 'normal';
+      var fakeHidden = false;
+      var timeOffsetMs = 0;
+      var lastNormalFrame = null;
+      var realPerfNow = performance.now.bind(performance);
+      var realDateNow = Date.now.bind(Date);
+
+      try {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: function() { return fakeHidden; } });
+        Object.defineProperty(document, 'visibilityState', { configurable: true, get: function() { return fakeHidden ? 'hidden' : 'visible'; } });
+      } catch (e) {}
+
+      performance.now = function() { return realPerfNow() + timeOffsetMs; };
+      Date.now = function() { return realDateNow() + timeOffsetMs; };
+
+      function parseAlpha(ctx) {
+        var ga = typeof ctx.globalAlpha === 'number' ? ctx.globalAlpha : 1;
+        var fs = String(ctx.fillStyle || '');
+        var fa = 1;
+        var m = fs.match(/rgba\\([^,]+,[^,]+,[^,]+,\\s*([0-9.]+)\\)/i) || fs.match(/\\/\\s*([0-9.]+)\\s*\\)/);
+        if (m) fa = parseFloat(m[1]);
+        else if (/^#[0-9a-f]{8}$/i.test(fs)) fa = parseInt(fs.slice(7, 9), 16) / 255;
+        return Math.max(0, Math.min(1, ga * fa));
+      }
+
+      var origMM = window.matchMedia ? window.matchMedia.bind(window) : null;
+      window.matchMedia = function(q) {
+        if (String(q).indexOf('prefers-reduced-motion') !== -1) {
+          probe.checkedReducedMotion = true;
+          return { matches: false, media: q, onchange: null, addEventListener: function(){}, removeEventListener: function(){}, addListener: function(){}, removeListener: function(){} };
+        }
+        return origMM ? origMM(q) : { matches: false, media: q };
+      };
+
+      var origDocAdd = document.addEventListener.bind(document);
+      document.addEventListener = function(type) {
+        if (type === 'visibilitychange') probe.hasVisibilityListener = true;
+        return origDocAdd.apply(document, arguments);
+      };
+
+      var origWinAdd = window.addEventListener.bind(window);
+      window.addEventListener = function(type) {
+        if (type === 'pagehide' || type === 'beforeunload' || type === 'unload') probe.hasCleanupListener = true;
+        return origWinAdd.apply(window, arguments);
+      };
+
+      var proto = CanvasRenderingContext2D.prototype;
+      var origClear = proto.clearRect;
+      proto.clearRect = function(x, y, w, h) {
+        if (curFrame && w > 50 && h > 50) curCleared = true;
+        return origClear.apply(this, arguments);
+      };
+
+      var origArc = proto.arc;
+      proto.arc = function(x, y, r) {
+        if (curFrame && r > 0 && r < 40) {
+          curFrame.push([x, y, r, parseAlpha(this)]);
+        }
+        return origArc.apply(this, arguments);
+      };
+
+      var origFill = proto.fill;
+      proto.fill = function() {
+        if (curFrame && curFrame.length) {
+          curFrame[curFrame.length - 1][3] = parseAlpha(this);
+        }
+        return origFill.apply(this, arguments);
+      };
+
+      var origRaf = window.requestAnimationFrame.bind(window);
+      var rafSeen = 0;
+      window.requestAnimationFrame = function(cb) {
+        rafSeen++;
+        return origRaf(function(ts) {
+          var isJump = false;
+          if (phase === 'normal' && !probe.jumpDone && probe.frames.length === 15 && lastNormalFrame) {
+            probe.jumpDone = true;
+            timeOffsetMs = 5000;
+            isJump = true;
+          }
+          var simTs = ts + timeOffsetMs;
+          curFrame = [];
+          curCleared = false;
+          var tStart = realPerfNow();
+          try {
+            cb(simTs);
+          } catch (err) {
+            probe.runtimeError = String(err && err.message || err);
+          }
+          var dur = realPerfNow() - tStart;
+          if (curFrame.length) {
+            if (phase === 'normal') {
+              if (isJump) {
+                var prev = lastNormalFrame, curr = curFrame;
+                var n = Math.min(prev.length, curr.length);
+                var Hc = probe.canvasH || 300;
+                var jumped = 0;
+                for (var j = 0; j < n; j++) {
+                  var dy = curr[j][1] - prev[j][1];
+                  if (Math.abs(dy) > 45 || (prev[j][1] > Hc * 0.35 && curr[j][1] < Hc * 0.15)) jumped++;
+                }
+                probe.jumpRatio = n ? jumped / n : 1;
+              } else if (probe.frames.length < 75) {
+                probe.frames.push({ pts: curFrame, ts: simTs, afterJump: probe.jumpDone });
+                probe.drawTimes.push(dur);
+                if (curCleared) probe.clearedFrames++;
+              }
+              lastNormalFrame = curFrame;
+            } else if (phase === 'hidden') {
+              probe.drawnWhileHidden++;
+            } else if (phase === 'afterPagehide') {
+              probe.drawnAfterPagehide++;
+            }
+          }
+          curFrame = null;
+        });
+      };
+
+      window.addEventListener('error', function(e) {
+        probe.runtimeError = String(e.message || 'Runtime error');
+      });
+
+      function calcStd(arr) {
+        if (arr.length < 2) return 0;
+        var mean = 0;
+        for (var i = 0; i < arr.length; i++) mean += arr[i];
+        mean /= arr.length;
+        var v = 0;
+        for (var j = 0; j < arr.length; j++) { var d = arr[j] - mean; v += d * d; }
+        return Math.sqrt(v / arr.length);
+      }
+
+      window.addEventListener('load', function() {
+        var cv = document.querySelector('canvas');
+        if (cv) {
+          var rect = cv.getBoundingClientRect();
+          probe.canvasW = Math.round(rect.width || cv.width || 0);
+          probe.canvasH = Math.round(rect.height || cv.height || 0);
+        }
+        setTimeout(function() {
+          if (rafSeen === 0) {
+            var btn = document.getElementById('nut-chay') || document.querySelector('button');
+            if (btn) btn.click();
+          }
+        }, 120);
+
+        setTimeout(function() {
+          phase = 'hidden';
+          fakeHidden = true;
+          document.dispatchEvent(new Event('visibilitychange'));
+        }, 1150);
+
+        setTimeout(function() {
+          phase = 'resuming';
+          fakeHidden = false;
+          document.dispatchEvent(new Event('visibilitychange'));
+        }, 1450);
+
+        setTimeout(function() {
+          phase = 'afterPagehide';
+          window.dispatchEvent(new Event('pagehide'));
+        }, 1620);
+
+        setTimeout(function() {
+          if (typeof document.onvisibilitychange === 'function') probe.hasVisibilityListener = true;
+          if (typeof window.onpagehide === 'function' || typeof window.onbeforeunload === 'function' || typeof window.onunload === 'function') probe.hasCleanupListener = true;
+
+          var frames = probe.frames;
+          var first = frames[0] ? frames[0].pts : [];
+          var last = frames.length ? frames[frames.length - 1].pts : [];
+          var minR = Infinity, maxR = 0, minA = Infinity, maxA = 0;
+          for (var i = 0; i < first.length; i++) {
+            var r = first[i][2], a = first[i][3];
+            if (r < minR) minR = r;
+            if (r > maxR) maxR = r;
+            if (a < minA) minA = a;
+            if (a > maxA) maxA = a;
+          }
+          if (!first.length) { minR = 0; minA = 0; }
+
+          var wrapCount = 0;
+          var pairs = [];
+          var absVxs = [];
+          var withinStds = [];
+          var H = probe.canvasH || 300;
+          for (var f = 1; f < frames.length; f++) {
+            if (frames[f].afterJump && !frames[f - 1].afterJump) continue;
+            var dtSec = (frames[f].ts - frames[f - 1].ts) / 1000;
+            if (dtSec < 0.004 || dtSec > 0.15) continue;
+            var prev = frames[f - 1].pts, curr = frames[f].pts;
+            var n = Math.min(prev.length, curr.length);
+            var stepList = [];
+            for (var j = 0; j < n; j++) {
+              var dy = curr[j][1] - prev[j][1];
+              var dx = curr[j][0] - prev[j][0];
+              if (prev[j][1] > H * 0.65 && curr[j][1] < H * 0.25) {
+                wrapCount++;
+              } else if (dy > -5 && dy < 40 && Math.abs(dx) < 30) {
+                var vx = dx / dtSec;
+                pairs.push([curr[j][2], dy / dtSec]);
+                absVxs.push(Math.abs(vx));
+                stepList.push([curr[j][2], vx]);
+              }
+            }
+            if (stepList.length >= 12) {
+              stepList.sort(function(a, b) { return a[0] - b[0]; });
+              var lowN = Math.max(4, Math.floor(stepList.length * 0.35));
+              var highStart = Math.max(lowN, stepList.length - Math.max(4, Math.floor(stepList.length * 0.15)));
+              var lowVxs = [], highVxs = [];
+              for (var s1 = 0; s1 < lowN; s1++) lowVxs.push(stepList[s1][1]);
+              for (var s2 = highStart; s2 < stepList.length; s2++) highVxs.push(stepList[s2][1]);
+              withinStds.push((calcStd(lowVxs) + calcStd(highVxs)) / 2);
+            }
+          }
+
+          pairs.sort(function(a, b) { return a[0] - b[0]; });
+          var q = Math.max(1, Math.floor(pairs.length * 0.25));
+          var farSum = 0, nearSum = 0;
+          for (var k = 0; k < q && k < pairs.length; k++) farSum += pairs[k][1];
+          for (var k2 = Math.max(0, pairs.length - q); k2 < pairs.length; k2++) nearSum += pairs[k2][1];
+          var farVy = pairs.length ? farSum / q : 0;
+          var nearVy = pairs.length ? nearSum / Math.min(q, pairs.length) : 0;
+
+          var meanAbsVx = absVxs.length ? absVxs.reduce(function(a, v) { return a + v; }, 0) / absVxs.length : 0;
+          var withinLayerVxStd = withinStds.length ? withinStds.reduce(function(a, v) { return a + v; }, 0) / withinStds.length : 0;
+
+          var inBounds = 0;
+          for (var b = 0; b < last.length; b++) {
+            if (last[b][1] >= -24 && last[b][1] <= H + 24) inBounds++;
+          }
+          var inBoundsRatio = last.length ? inBounds / last.length : 0;
+
+          var avgDrawMs = probe.drawTimes.length
+            ? probe.drawTimes.reduce(function(a, v) { return a + v; }, 0) / probe.drawTimes.length
+            : 0;
+
+          parent.postMessage({
+            type: 'ttg-7-2-main',
+            token: TOKEN,
+            data: {
+              totalFrames: frames.length,
+              clearedFrames: probe.clearedFrames,
+              countFirst: first.length,
+              countLast: last.length,
+              minR: minR,
+              maxR: maxR,
+              rRatio: minR > 0 ? maxR / minR : 0,
+              minA: minA,
+              maxA: maxA,
+              alphaSpread: maxA - minA,
+              farVy: farVy,
+              nearVy: nearVy,
+              speedRatio: farVy > 0.01 ? nearVy / farVy : 0,
+              meanAbsVx: meanAbsVx,
+              withinLayerVxStd: withinLayerVxStd,
+              wrapCount: wrapCount,
+              inBoundsRatio: inBoundsRatio,
+              checkedReducedMotion: probe.checkedReducedMotion,
+              hasVisibilityListener: probe.hasVisibilityListener,
+              drawnWhileHidden: probe.drawnWhileHidden,
+              hasCleanupListener: probe.hasCleanupListener,
+              drawnAfterPagehide: probe.drawnAfterPagehide,
+              jumpDone: probe.jumpDone,
+              jumpRatio: probe.jumpRatio,
+              avgDrawMs: avgDrawMs,
+              canvasW: probe.canvasW,
+              canvasH: probe.canvasH,
+              runtimeError: probe.runtimeError
+            }
+          }, '*');
+        }, 1880);
+      });
+    })();<\/script>`;
+  }
+
+  function buildReducedMotionProbeScript(token) {
+    return `<script>(function(){
+      var TOKEN = ${JSON.stringify(token)};
+      var checked = false;
+      var rafCalls = 0;
+      var origMM = window.matchMedia ? window.matchMedia.bind(window) : null;
+      window.matchMedia = function(q) {
+        if (String(q).indexOf('prefers-reduced-motion') !== -1) {
+          checked = true;
+          return { matches: true, media: q, onchange: null, addEventListener: function(){}, removeEventListener: function(){}, addListener: function(){}, removeListener: function(){} };
+        }
+        return origMM ? origMM(q) : { matches: false, media: q };
+      };
+      var origRaf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = function(cb) {
+        return origRaf(function(ts) {
+          rafCalls++;
+          try { cb(ts); } catch (e) {}
+        });
+      };
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          if (rafCalls === 0) {
+            var btn = document.getElementById('nut-chay') || document.querySelector('button');
+            if (btn) btn.click();
+          }
+        }, 120);
+        setTimeout(function() {
+          parent.postMessage({
+            type: 'ttg-7-2-rm',
+            token: TOKEN,
+            data: { checkedReducedMotion: checked, rafCalls: rafCalls }
+          }, '*');
+        }, 700);
+      });
+    })();<\/script>`;
+  }
+
+  function injectScript(html, scriptTag) {
+    if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, (m) => m + scriptTag);
+    return scriptTag + html;
+  }
+
+  function evaluate(d) {
+    const clearRatio = d.totalFrames ? d.clearedFrames / d.totalFrames : 0;
+    const rmOk = d.rmChecked && d.rmRafCalls <= 2;
+    const visOk = d.hasVisibilityListener && d.drawnWhileHidden <= 1;
+    const dtCapOk = d.jumpDone && d.jumpRatio < 0.25;
+    const cleanupOk = d.hasCleanupListener && d.drawnAfterPagehide <= 1;
+    return [
+      {
+        ok: d.countFirst >= 40 && d.countFirst <= 300 && clearRatio >= 0.8,
+        enTitle: 'Step 1 — Particle count & clean frame clear',
+        viTitle: 'Bước 1 — Số lượng hạt và xoá khung sạch',
+        enMsg: `Measured ${d.countFirst} flakes/frame and cleared ${d.clearedFrames}/${d.totalFrames} frames. Target: 40–300 flakes and clearRect every frame (check COUNT and drawFlakes).`,
+        viMsg: `Đo được ${d.countFirst} hạt mỗi khung và xoá sạch ${d.clearedFrames}/${d.totalFrames} khung. Cần 40–300 hạt và gọi clearRect đầu mỗi khung (xem COUNT và drawFlakes).`
+      },
+      {
+        ok: d.rRatio >= 1.8 && d.alphaSpread >= 0.25,
+        enTitle: 'Step 2 — Distinct far and near sizes & opacity',
+        viTitle: 'Bước 2 — Cỡ hạt và độ đục tách lớp xa gần',
+        enMsg: `Measured radius ratio ${fmt(d.rRatio, 2)}x (${fmt(d.minR, 2)}–${fmt(d.maxR, 2)} px) and opacity spread ${fmt(d.alphaSpread, 2)}. Target: radius ratio >= 1.8x and opacity spread >= 0.25 (check LAYERS and applyDepth).`,
+        viMsg: `Đo được tỉ lệ bán kính ${fmt(d.rRatio, 2)} lần (${fmt(d.minR, 2)}–${fmt(d.maxR, 2)} px) và chênh độ đục ${fmt(d.alphaSpread, 2)}. Cần tỉ lệ bán kính từ 1,8 lần và chênh độ đục từ 0,25 (xem LAYERS và applyDepth).`
+      },
+      {
+        ok: d.speedRatio >= 1.8,
+        enTitle: 'Step 2 — Near flakes fall faster than far flakes',
+        viTitle: 'Bước 2 — Lớp gần rơi nhanh hơn lớp xa',
+        enMsg: `Measured near/far fall speed ratio ${fmt(d.speedRatio, 2)}x. Target: >= 1.8x so depth feels real (check vyMin/vyMax in LAYERS).`,
+        viMsg: `Đo được tốc độ rơi lớp gần gấp ${fmt(d.speedRatio, 2)} lần lớp xa. Cần từ 1,8 lần trở lên để mắt thấy chiều sâu (xem vyMin/vyMax trong LAYERS).`
+      },
+      {
+        ok: d.meanAbsVx >= 4.0 && d.withinLayerVxStd >= 2.5,
+        enTitle: 'Step 3 — Wind sway with per-flake phase inside each layer',
+        viTitle: 'Bước 3 — Lắc ngang theo gió và lệch pha giữa các hạt cùng lớp',
+        enMsg: `Measured mean horizontal speed ${fmt(d.meanAbsVx, 1)} px/s and within-layer phase spread ${fmt(d.withinLayerVxStd, 1)} px/s. Target: mean >= 4.0 and within-layer spread >= 2.5 (check WIND, Math.sin, and + f.phase).`,
+        viMsg: `Đo được tốc độ ngang trung bình ${fmt(d.meanAbsVx, 1)} px/giây và độ lệch pha trong cùng lớp ${fmt(d.withinLayerVxStd, 1)} px/giây. Cần trung bình từ 4,0 và độ lệch pha cùng lớp từ 2,5 (xem WIND, Math.sin và + f.phase).`
+      },
+      {
+        ok: d.countFirst > 0 && d.countLast === d.countFirst && d.wrapCount >= 2 && d.inBoundsRatio >= 0.85,
+        enTitle: 'Step 4 — Recycle off-screen flakes with fixed array size',
+        viTitle: 'Bước 4 — Tái dùng hạt rơi khỏi màn, giữ nguyên độ dài mảng',
+        enMsg: `Array stayed ${d.countFirst} -> ${d.countLast}, observed ${d.wrapCount} bottom wraps, ${fmt(d.inBoundsRatio * 100, 0)}% inside canvas. Target: constant count, >= 2 wraps, >= 85% in bounds (check recycleFlake).`,
+        viMsg: `Số hạt giữ ${d.countFirst} -> ${d.countLast}, ghi nhận ${d.wrapCount} lượt quay vòng qua đáy, ${fmt(d.inBoundsRatio * 100, 0)}% hạt trong khung. Cần số hạt không đổi, từ 2 lượt quay vòng và từ 85% trong khung (xem recycleFlake).`
+      },
+      {
+        ok: rmOk && dtCapOk && visOk && cleanupOk,
+        enTitle: 'Step 5 — Reduced motion, dt cap, hidden-tab pause, and cleanup',
+        viTitle: 'Bước 5 — Giảm chuyển động, trần dt, nghỉ khi tab ẩn và dọn khi rời trang',
+        enMsg: `Reduced motion stops loop: ${rmOk ? 'yes' : 'no'} (${d.rmRafCalls} frames); 5s jump capped: ${dtCapOk ? 'yes' : 'no'} (${fmt(d.jumpRatio * 100, 0)}% jumped); pauses on hidden tab: ${visOk ? 'yes' : 'no'} (${d.drawnWhileHidden} frames); stops on pagehide: ${cleanupOk ? 'yes' : 'no'}. All four are required.`,
+        viMsg: `Dừng khi giảm chuyển động: ${rmOk ? 'đạt' : 'chưa'} (${d.rmRafCalls} khung); chặn cú nhảy 5 giây: ${dtCapOk ? 'đạt' : 'chưa'} (${fmt(d.jumpRatio * 100, 0)}% hạt vọt); nghỉ khi tab ẩn: ${visOk ? 'đạt' : 'chưa'} (${d.drawnWhileHidden} khung); dọn khi pagehide: ${cleanupOk ? 'đạt' : 'chưa'}. Cần đạt đủ cả bốn.`
+      },
+      {
+        ok: !d.runtimeError && d.canvasW >= 240 && d.canvasH >= 160 && d.totalFrames >= 10 && d.avgDrawMs <= 8.0,
+        enTitle: 'Measured draw time (performance.now) & valid canvas',
+        viTitle: 'Thời gian vẽ đo thật (performance.now) và khung vẽ hợp lệ',
+        enMsg: d.runtimeError
+          ? `Script threw an error: ${d.runtimeError}`
+          : `Measured ${fmt(d.avgDrawMs, 2)} ms/frame over ${d.totalFrames} frames on ${d.canvasW}x${d.canvasH} canvas (depends on this machine; target <= 8.0 ms/frame).`,
+        viMsg: d.runtimeError
+          ? `Mã phát sinh lỗi khi chạy: ${d.runtimeError}`
+          : `Đo được ${fmt(d.avgDrawMs, 2)} ms/khung qua ${d.totalFrames} khung trên khung vẽ ${d.canvasW}×${d.canvasH} (số đo phụ thuộc máy này; cần từ 8,0 ms/khung trở xuống).`
+      }
+    ];
+  }
+
+  function renderGradeReport() {
+    const sum = $('#tom-tat-cham');
+    const list = $('#bang-cham');
+    if (!lastReport) return;
+    if (lastReport.timeout) {
+      sum.style.display = 'block';
+      sum.className = 'ket hong';
+      sum.textContent = UX.t(
+        'Timed out after 4.5 seconds: your script did not finish or entered an infinite loop, so the sandbox was stopped.',
+        'Hết giờ sau 4,5 giây: mã của bạn chưa trả kết quả hoặc bị kẹt vòng lặp vô hạn nên khung cách ly đã tự ngắt.'
+      );
+      list.innerHTML = '';
+      return;
+    }
+    const items = evaluate(lastReport.data);
+    const passed = items.filter((x) => x.ok).length;
+    sum.style.display = 'block';
+    sum.className = passed === items.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passed} of ${items.length} checks.`,
+      `Đạt ${passed} trên ${items.length} tiêu chí.`
+    );
+    list.innerHTML = items.map((x) => {
+      const badge = x.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Cần sửa');
+      const title = UX.t(x.enTitle, x.viTitle);
+      const msg = UX.t(x.enMsg, x.viMsg);
+      return `<div class="dong-cham${x.ok ? '' : ' truot'}"><strong>${badge} · ${title}</strong><br>${msg}</div>`;
+    }).join('');
+  }
+
+  function maybeFinishGrade() {
+    if (!pendingGrade || !pendingGrade.main || !pendingGrade.rm) return;
+    clearTimeout(gradeTimer);
+    const merged = {
+      ...pendingGrade.main,
+      rmChecked: pendingGrade.rm.checkedReducedMotion,
+      rmRafCalls: pendingGrade.rm.rafCalls
+    };
+    pendingGrade = null;
+    lastReport = { timeout: false, data: merged };
+    $('#trang-thai-cham').textContent = UX.t('Done', 'Đã chấm xong');
+    $('#fr-cham').srcdoc = '';
+    $('#fr-cham-rm').srcdoc = '';
+    renderGradeReport();
+  }
+
+  window.addEventListener('message', (e) => {
+    if (!e.data || e.data.token !== runToken || !pendingGrade) return;
+    const frMain = $('#fr-cham');
+    const frRm = $('#fr-cham-rm');
+    if (e.data.type === 'ttg-7-2-main' && e.source === frMain.contentWindow) {
+      pendingGrade.main = e.data.data;
+      maybeFinishGrade();
+    } else if (e.data.type === 'ttg-7-2-rm' && e.source === frRm.contentWindow) {
+      pendingGrade.rm = e.data.data;
+      maybeFinishGrade();
+    }
+  });
+
+  function runGrade() {
+    const raw = $('#o-ma').value.trim();
+    if (!raw) {
+      $('#trang-thai-cham').textContent = UX.t('Paste your HTML file first.', 'Hãy dán tệp HTML của bạn trước.');
+      return;
+    }
+    runToken++;
+    clearTimeout(gradeTimer);
+    lastReport = null;
+    pendingGrade = { main: null, rm: null };
+    $('#tom-tat-cham').style.display = 'none';
+    $('#bang-cham').innerHTML = '';
+    $('#trang-thai-cham').textContent = UX.t('Running in sandbox (about 2 seconds)...', 'Đang chạy thử trong khung cách ly (chừng 2 giây)...');
+    $('#fr-ban').srcdoc = raw;
+    const frMain = $('#fr-cham');
+    const frRm = $('#fr-cham-rm');
+    frMain.srcdoc = injectScript(raw, buildMainProbeScript(runToken));
+    frRm.srcdoc = injectScript(raw, buildReducedMotionProbeScript(runToken));
+    const myToken = runToken;
+    gradeTimer = setTimeout(() => {
+      if (myToken !== runToken) return;
+      frMain.srcdoc = '';
+      frRm.srcdoc = '';
+      pendingGrade = null;
+      lastReport = { timeout: true };
+      $('#trang-thai-cham').textContent = UX.t('Stopped on timeout', 'Đã ngắt vì quá giờ');
+      renderGradeReport();
+    }, 4500);
+  }
+
+  async function loadSampleIntoBox(file) {
+    try {
+      const res = await fetch(`ttg-7-2-tuyet/${file}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      $('#o-ma').value = await res.text();
+      runGrade();
+    } catch {
+      $('#trang-thai-cham').textContent = UX.t(
+        `Could not fetch ttg-7-2-tuyet/${file} (open via a local server or copy the file directly).`,
+        `Không nạp được ttg-7-2-tuyet/${file} (mở qua máy chủ cục bộ hoặc chép thẳng nội dung tệp vào ô).`
+      );
+    }
+  }
+
+  $('#nut-cham').addEventListener('click', runGrade);
+  $('#nut-dan-lg').addEventListener('click', () => loadSampleIntoBox('loi-giai.html'));
+  $('#nut-dan-xau').addEventListener('click', () => loadSampleIntoBox('xau.html'));
+
+  $('#r-chong').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#v-chong').textContent = `${v} %`;
+    $('#fr-ban').style.opacity = String(v / 100);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && running) cancelAnimationFrame(rafId);
+    else if (!document.hidden && running) { lastT = performance.now(); rafId = requestAnimationFrame(tickKeo); }
+  });
+  window.addEventListener('resize', () => { resizeKeo(); drawKeo(); });
+  window.addEventListener('pagehide', () => { cancelAnimationFrame(rafId); clearTimeout(gradeTimer); });
+
+  UX.khiDoiTieng(() => {
+    updateCodeAndDiff();
+    renderBugs();
+    renderGradeReport();
+  });
+
+  resizeKeo();
+  onParamChange();
+  drawBadCanvas();
+  renderBugs();
+})();
+</script>
+</body></html>

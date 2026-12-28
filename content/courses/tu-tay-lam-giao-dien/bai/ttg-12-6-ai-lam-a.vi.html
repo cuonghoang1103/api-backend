@@ -1,0 +1,565 @@
+<span class="eyebrow">Chương 12 · Bài 12.6</span>
+<h2>Trả lời câu “cái này AI làm à?”</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một trang bằng chứng phỏng vấn: tách rõ phần tự làm với phần hỏi AI, sẵn ba mức trả lời thật và kịch bản sửa trực tiếp năm phút.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/mau.html" target="_blank" rel="noopener">trang mẫu của Trần Minh Khôi</a> (sinh viên hư cấu) và xem hai phút ở máy tính lẫn điện thoại. Ghi lại ba dự đoán ra giấy, cuối bài mình so.</p>
+<ol>
+  <li>Trang thu vào một dải đọc ở giữa thay vì tràn hết màn hình. Bạn đoán dải đó rộng tối đa bao nhiêu px?</li>
+  <li>Nhìn bốn góc thanh chia tỉ lệ ở đầu trang: góc bo lõi màu nhỏ hơn góc vỏ ngoài bao nhiêu px?</li>
+  <li>Ở mục sửa trực tiếp phía dưới, mỗi dòng bấm mở cao khoảng bao nhiêu px?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành năm lớp</h3>
+<p>Cả trang là một tờ hồ sơ phẳng để mở khi được hỏi nguồn gốc dự án, gồm năm lớp.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Bản đồ tự tay và AI</span><span class="lz-d">Tách rõ phần tự làm với phần có AI gợi ý.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Ba mức trả lời thật</span><span class="lz-d">Đặt cạnh nhau ba kịch bản nhiều AI, ít AI và không AI.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Chuỗi commit và nhật ký</span><span class="lz-d">Nối mốc lưu theo ngày với lý do chọn và bản bỏ đi.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Kịch bản sửa trực tiếp</span><span class="lz-d">Ghép quy trình ba bước với vài mẫu chỉnh CSS để tập gõ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Khối trung thực và cỡ nhỏ</span><span class="lz-d">Chốt vì sao nói dối luôn thiệt và gập lưới cho điện thoại.</span></div>
+</div>
+<p>Bạn tải <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> rồi mở cùng trình duyệt và trình soạn mã. Tệp đã có sẵn dữ liệu của Khôi, hình SVG và bộ biến màu; bạn gõ CSS dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: thanh chia tỉ lệ và bảng phân việc</h3>
+<p>Câu trả lời mơ hồ như “mình dùng AI một chút” chỉ làm người hỏi thêm nghi ngờ. Xong bước này, đầu trang hiện thanh tỉ lệ cùng bảng ba cột thẳng hàng như nhãn thành phần sau hộp sữa, nhìn ba giây là rõ tỉ lệ.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-1.webp" width="1120" height="640" loading="lazy" alt="Thanh chia tỉ lệ hai màu nằm trong vỏ viền mảnh phía trên bảng bốn dòng thẳng ba cột"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn điền <code>padding</code> cho vỏ thanh để tạo viền trắng mảnh, rồi tính <code>border-radius</code> cho lõi sao cho góc cong chạy song song với vỏ. Đặt <code>flex</code> ở hai đoạn màu khớp số mục của Khôi, và dùng <code>align-items</code> trên dòng bảng để chữ cùng nhãn thẳng chân chữ.</p>
+<pre><code>.split-bar {
+  display: flex;
+  gap: 4px;
+  height: 20px;
+  padding: ___;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 0 0 16px;
+}
+.split-hand,
+.split-ai {
+  border-radius: ___;
+}
+.split-hand {
+  flex: ___;
+  background: var(--accent);
+}
+.split-ai {
+  flex: ___;
+  background: var(--ai);
+}
+.ledger {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 124px minmax(0, 1.85fr);
+  gap: 10px 16px;
+  align-items: ___;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+.ledger-row:first-child {
+  border-top: 0;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài CSS Grid (3.4)</a>:</strong> <code>minmax(0, 1.15fr)</code> cho cột co nhỏ khi gặp chuỗi dài để bảng không tràn.</p></div>
+<p><strong>Đúng rồi khi:</strong> đoạn xanh dài gấp ba đoạn nâu, viền trắng quanh bốn góc lõi đều nhau và bốn dòng bảng thẳng ba cột.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong bốn dòng bảng, Khôi tự làm mấy phần và hỏi AI mấy phần? Góc lõi cần nhỏ hơn vỏ bao nhiêu để khe góc đều?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đếm số mục tự làm và có AI cho hai tỉ lệ chia. Chọn bước nhỏ nhất thang bốn làm đệm vỏ, trừ phần đó cho góc lõi, và căn dòng theo chân chữ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>padding: 4px</code>, <code>border-radius: 8px</code>, <code>flex: 3</code>, <code>flex: 1</code> và <code>align-items: baseline</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: authorship split bar and ledger */
+.split-bar {
+  display: flex;
+  gap: 4px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  margin: 0 0 16px;
+}
+.split-hand,
+.split-ai {
+  border-radius: 8px; /* 12px outer radius minus 4px padding */
+}
+.split-hand {
+  flex: 3; /* 3 of 4 items hand-built (75%) */
+  background: var(--accent);
+}
+.split-ai {
+  flex: 1; /* 1 of 4 items AI-assisted and rewritten (25%) */
+  background: var(--ai);
+}
+.ledger {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 124px minmax(0, 1.85fr);
+  gap: 10px 16px;
+  align-items: baseline;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+.ledger-row:first-child {
+  border-top: 0;
+}</code></pre><p>Vỏ 12 trừ đệm 4 còn 8 nên khe góc đều nhau, còn tỉ lệ 3 với 1 khớp bốn mục bên dưới.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc lõi thành <code>12px</code> bằng vỏ ngoài. Khe chéo ở bốn góc sẽ phình từ 4 lên 5,66px, nhìn như lõi tách khỏi khung; xong bạn trả về <code>8px</code>.</p>
+
+<h3>Bước 2: ba mức trả lời thật thẳng hàng đáy</h3>
+<p>Mỗi dự án dùng AI ở một mức khác nhau, nên mục này đặt sẵn ba câu trả lời thật cạnh nhau. Hãy hình dung ba cột bảng giá vé tàu: chữ ở giữa dài ngắn khác nhau nhưng đường kẻ đáy vẫn thẳng một hàng.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-2.webp" width="1120" height="1000" loading="lazy" alt="Ba thẻ câu trả lời thật cho ba mức dùng AI cao bằng nhau, dòng câu hỏi kế tiếp ở đáy thẳng hàng"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Bạn điền số cột trong <code>repeat</code> và khoảng cách <code>gap</code> giữa các thẻ. Trong từng thẻ, đặt <code>flex-direction</code> xếp dọc và dùng <code>margin-top</code> ghim dòng đáy xuống mép dưới. Ôn thêm ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">bài Flexbox (3.3)</a>.</p>
+<pre><code>.tiers {
+  display: grid;
+  grid-template-columns: repeat(___, minmax(0, 1fr));
+  gap: ___;
+}
+.tier {
+  display: flex;
+  flex-direction: ___;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tier-follow {
+  margin-top: ___;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba thẻ cao bằng nhau trên một hàng, và ba đường kẻ đáy nằm cùng độ cao dù thẻ giữa nhiều chữ hơn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mình xếp mấy thẻ trên một hàng? Giá trị lề trên nào trong cột flex hút hết khoảng trống phía trên dòng đáy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đếm số mức trả lời cho số cột và chọn khe vừa trên thang tám. Xếp thẻ theo trục dọc, rồi đặt lề tự giãn để đẩy dòng đáy chạm mép dưới.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>repeat(3, minmax(0, 1fr))</code>, <code>gap: 16px</code>, <code>flex-direction: column</code> và <code>margin-top: auto</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: three honest answer tiers with aligned footers */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tier-follow {
+  margin-top: auto; /* pins every follow-up check to one bottom baseline */
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}</code></pre><p>Lưới kéo ba thẻ bằng thẻ dài nhất, còn <code>margin-top: auto</code> đẩy phần đáy hai thẻ ngắn xuống thẳng hàng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>margin-top: auto</code> thành <code>0</code>. Hai đường kẻ đáy hai bên sẽ nhích cao hơn thẻ giữa một tới hai dòng chữ; xem xong bạn trả về <code>auto</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: nhận vơ “tự làm hết” khi có dùng AI.</strong> Người hỏi chỉ cần vặn một lớp CSS lạ hoặc nhờ sửa hai dòng là lời giấu vỡ ngay. Bạn cứ nói đúng phần tự tay và chỉ giữ đoạn mã mình hiểu.</p></div>
+
+<h3>Bước 3: chuỗi commit và nhật ký quyết định</h3>
+<p>Lời kể suông không mạnh bằng ba mốc commit có ngày tháng và bản bỏ đi. Xong bước này, ba thẻ nối dọc theo một đường trục qua tâm chấm tròn như sổ khám bệnh ghi từng lần tái khám. Xem thêm ở <a href="/courses/web-foundations/learn?lessonSlug=wf-10-3-git-workflow">bài Git (10.3)</a> và Bài 12.2.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-3.webp" width="1120" height="1425" loading="lazy" alt="Ba thẻ commit nối nhau dọc trục mảnh xuyên qua tâm ba chấm tròn, cột mã commit thẳng hàng bên trái"></p>
+<p><strong>Bạn thử trước</strong> chừng 9 phút. Bạn tính <code>left</code> cho <code>.trail::before</code> để trục đi qua tâm chấm, và đặt bề rộng cột mã trong <code>grid-template-columns</code> đủ bảy ký tự. Tiếp đó đặt <code>left</code> cho chấm <code>.trail-item::before</code> chạm mép trái, rồi thêm <code>font-variant-numeric</code> trong <code>.trail-meta</code> cho cột ngày thẳng hàng.</p>
+<pre><code>.trail {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 24px;
+}
+.trail::before {
+  content: "";
+  position: absolute;
+  left: ___;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: var(--line);
+}
+.trail-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: ___ minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.trail-item::before {
+  content: "";
+  position: absolute;
+  left: ___;
+  top: 19px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.trail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: ___;
+  color: var(--muted);
+}
+.trail-hash {
+  color: var(--accent);
+  font-weight: 600;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">bài Position (12.1)</a>:</strong> <code>::before</code> cùng <code>position: absolute</code> vẽ trục và chấm mà không cần thêm thẻ HTML thừa.</p></div>
+<p><strong>Đúng rồi khi:</strong> đường dọc đi đúng tâm ba chấm xanh bên trái, còn mã commit và ngày tháng đứng thẳng cột.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chấm tròn rộng 12px thì tâm ở đâu từ mép trái? Đường kẻ rộng 2px cần bắt đầu từ đâu để chung tâm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lấy nửa bề rộng chấm trừ nửa bề rộng trục cho vị trí đường kẻ, rồi kéo ngược chấm bằng số âm đúng phần lùi trái. Cột mã chọn nhỉnh hơn trăm px, còn kiểu số chọn dạng bảng cho chữ số rộng đều.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>left: 5px</code> cho trục, <code>104px</code> cho cột mã, <code>left: -24px</code> cho chấm và <code>font-variant-numeric: tabular-nums</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: commit and design-journal timeline */
+.trail {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 24px;
+}
+.trail::before {
+  content: "";
+  position: absolute;
+  left: 5px; /* centres the 2px rail at 6px, matching the 12px dot */
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: var(--line);
+}
+.trail-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.trail-item::before {
+  content: "";
+  position: absolute;
+  left: -24px; /* aligns dot at x=0..12px, centre at 6px */
+  top: 19px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.trail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums; /* aligns commit hashes and dates vertically */
+  color: var(--muted);
+}
+.trail-hash {
+  color: var(--accent);
+  font-weight: 600;
+}</code></pre><p>Chấm tròn và trục đều có tâm tại 6px nên khớp hẳn, còn <code>tabular-nums</code> giữ ngày tháng thẳng cột.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>left: 5px</code> thành <code>0px</code>. Đường kẻ dịch trái 5px làm ba chấm như bị treo lệch khỏi trục; xem xong trả về <code>5px</code>.</p>
+
+<h3>Bước 4: kịch bản sửa trực tiếp trong năm phút</h3>
+<p>Cách nhanh nhất để dập tắt nghi ngờ là bình tĩnh sửa một chi tiết ngay trước mặt người hỏi. Xong bước này, trang tách thành cột quy trình bên trái và ba tình huống đóng mở bên phải, như tờ kiểm tra ghim cạnh bàn làm việc.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-4.webp" width="1120" height="1825" loading="lazy" alt="Khu vực sửa trực tiếp chia hai cột gồm khung ba bước bên trái và ba mục đóng mở kèm khối so dòng bên phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.drill-grid</code>, đặt <code>gap</code> rộng hơn khe thẻ và chọn <code>align-items</code> để cột trái không giãn theo cột phải. Trên <code>.drill-case summary</code>, đặt <code>min-height</code> đủ cho ngón tay dễ chạm, còn <code>.diff-box</code> thêm <code>overflow-x</code> cho dòng mã dài tự cuộn.</p>
+<pre><code>.drill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: ___;
+  align-items: ___;
+}
+.drill-steps {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.drill-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.drill-cases {
+  display: grid;
+  gap: 10px;
+}
+.drill-case {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.drill-case summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  min-height: ___;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+.diff-box {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  background: var(--surface-soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> khung bên trái ôm khít ba bước không thừa mảng trắng đáy, dòng bấm bên phải đủ cao và khối mã nằm gọn trong viền.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mặc định trong Grid, cột ngắn sẽ phản ứng sao cạnh cột cao? Dòng bấm cần cao quá ngưỡng nào để dễ chạm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tăng khe hai cột nhỉnh hơn khe thẻ và neo cả hai lên mép trên. Cho dòng bấm vượt ngưỡng chạm cơ bản một chút, còn hộp mã chỉ cuộn ngang khi tràn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>gap: 20px</code>, <code>align-items: start</code>, <code>min-height: 48px</code> và <code>overflow-x: auto</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: five-minute live-edit drill and CSS diff */
+.drill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 20px;
+  align-items: start; /* keeps the left checklist from stretching when a case opens */
+}
+.drill-steps {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.drill-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.drill-cases {
+  display: grid;
+  gap: 10px;
+}
+.drill-case {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.drill-case summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  min-height: 48px; /* exceeds 44px touch target */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+.diff-box {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  background: var(--surface-soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto; /* scrolls long code lines instead of overflowing 390px */
+}</code></pre><p><code>align-items: start</code> giữ hộp ba bước gọn theo nội dung kể cả khi bạn mở cả ba mục bên phải.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>align-items: start</code> thành <code>stretch</code> rồi mở cả ba mục. Khung bên trái sẽ giãn dài ra một mảng trống vô ích; xong trả về <code>start</code>.</p>
+
+<h3>Bước 5: khối trung thực, vòng tiêu điểm và cỡ 390px</h3>
+<p>Mục cuối chốt vì sao nói dối luôn thiệt: chỉ một câu kiểm chứng là hỏng niềm tin cho cả phần bạn tự làm. Xong bước này, khối cuối chia hai cột, dòng bấm có vòng chọn trọn vẹn và năm lưới gập gọn cho điện thoại như khâu đóng gáy hồ sơ.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-6-ai-lam-a/buoc-5.webp" width="1120" height="2040" loading="lazy" alt="Trang bằng chứng hoàn chỉnh có khối vì sao nói dối luôn thiệt hai cột ở đáy và dòng sửa trực tiếp đổi nền khi rê chuột"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Bạn điền số cột trong <code>repeat</code> cho <code>.honesty-grid</code> để hai vế đứng cạnh nhau, rồi chọn ngưỡng <code>max-width</code> gập năm lưới về một cột. Ở <code>:focus-visible</code>, điền độ dày <code>outline</code> và <code>outline-offset</code> để vòng chọn không bị cắt mép. Ôn thêm ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">chuyển cảnh (12.2)</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">responsive (3.5)</a>.</p>
+<pre><code>.honesty-note {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.honesty-grid {
+  display: grid;
+  grid-template-columns: repeat(___, minmax(0, 1fr));
+  gap: 20px;
+}
+.drill-case summary {
+  transition: background-color 140ms ease;
+}
+.drill-case summary:hover {
+  background: var(--surface-soft);
+}
+.drill-case summary:focus-visible {
+  outline: ___ solid var(--accent);
+  outline-offset: ___;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drill-case summary {
+    transition-duration: 0.01ms;
+  }
+}
+@media (max-width: ___) {
+  .page {
+    padding: 20px 16px 36px;
+  }
+  .ledger-row,
+  .tiers,
+  .trail-item,
+  .drill-grid,
+  .honesty-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>:</strong> <code>prefers-reduced-motion: reduce</code> tắt gần hết chuyển cảnh cho người bật giảm chuyển động.</p></div>
+<p><strong>Đúng rồi khi:</strong> khối cuối tách hai cột, bấm Tab thấy đủ bốn cạnh vòng chọn, rê chuột đổi nền nhẹ và cỡ 390px không tràn ngang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Thẻ bọc đang có <code>overflow: hidden</code>, vậy vòng chọn lồi ra ngoài sẽ ra sao? Ngưỡng nào gập kịp ba thẻ trước khi chữ bị ép?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt số cột khớp hai nửa khối cuối. Cho vòng chọn một nét rõ rồi kéo lùi vào trong đúng bằng độ dày đó để khỏi bị cắt, và đặt điểm ngắt giữa cỡ điện thoại với máy tính bảng.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Dùng <code>repeat(2, minmax(0, 1fr))</code>, <code>outline: 3px solid var(--accent)</code>, <code>outline-offset: -3px</code> và <code>@media (max-width: 680px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: honesty comparison, focus/hover polish, and 390px collapse */
+.honesty-note {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.honesty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.drill-case summary {
+  transition: background-color 140ms ease;
+}
+.drill-case summary:hover {
+  background: var(--surface-soft);
+}
+.drill-case summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px; /* inset so overflow: hidden does not clip the focus ring */
+}
+@media (prefers-reduced-motion: reduce) {
+  .drill-case summary {
+    transition-duration: 0.01ms;
+  }
+}
+@media (max-width: 680px) {
+  .page {
+    padding: 20px 16px 36px;
+  }
+  .ledger-row,
+  .tiers,
+  .trail-item,
+  .drill-grid,
+  .honesty-grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre><p>Lùi vòng chọn vào trong tránh bị cắt nét, còn mốc 680px gập gọn năm lưới cho điện thoại.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>outline-offset: -3px</code> thành <code>3px</code> rồi bấm Tab vào một dòng sửa. Hai cạnh trên dưới của vòng chọn sẽ bị cắt mất; xong trả về <code>-3px</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: sửa trực tiếp xong trên máy tính mà quên kiểm 390px và phím Tab.</strong> Khi người hỏi co cửa sổ, khối mã dễ tràn ngang hoặc mất vòng chọn. Hãy dành mười lăm giây cuối kiểm cỡ nhỏ, nền tối và phím Tab.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body"><span class="lc-title">Mở phòng thử tương tác Bài 12.6</span><span class="lc-sub">Kéo thông số thật, tìm 7 lỗi và tự chấm tệp của bạn</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-12-6-ai-lam-a.html?lang=vi" target="_blank" rel="noopener">Mở phòng thử</a>
+</div>
+<p>Giờ bạn so lại ba dự đoán nhé: dải đọc rộng tối đa <code>960px</code>, góc lõi nhỏ hơn vỏ <code>4px</code> (<code>8px</code> và <code>12px</code>), còn dòng sửa trực tiếp cao tối thiểu <code>48px</code>.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Dải đọc <code>.page</code></td><td><code>max-width: 960px</code></td><td>Đủ cho ba cột thẻ mà câu chữ không quá dài.</td></tr>
+    <tr><td>Thanh tỉ lệ</td><td>Cao <code>20px</code>, vỏ <code>12px</code>, lõi <code>8px</code></td><td>Góc lõi bằng vỏ trừ 4px đệm nên bốn góc đều.</td></tr>
+    <tr><td>Thẻ trả lời</td><td>3 cột, đệm <code>20px</code>, <code>margin-top: auto</code></td><td>Giữ chữ thoáng và kéo ba dòng đáy thẳng hàng.</td></tr>
+    <tr><td>Trục commit</td><td>Nét <code>2px</code> tại <code>left: 5px</code></td><td>Tâm trục trùng tâm chấm 12px tại 6px.</td></tr>
+    <tr><td>Dòng sửa, cỡ nhỏ</td><td>Cao <code>48px</code>, ngắt <code>680px</code></td><td>Vượt chuẩn chạm 44px và gập lưới kịp cho điện thoại.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Tỉ lệ thanh phân việc: 3 trên 4 phần tự tay (75 %) và 1 phần hỏi AI rồi tự sửa (25 %).
+Khe chéo góc thanh tỉ lệ khi bo trong 8px: 4,00 px (đều đúng bằng đệm 4px); khi bo trong 12px bằng vỏ ngoài: 5,66 px (phình thêm 1,66 px).
+Tương phản nền sáng: chữ chính trên thẻ 16,42 lần; chữ phụ trên thẻ 6,61 lần; chữ phụ trên khối trung thực 5,60 lần; nhãn Tự tay 6,69 lần; nhãn AI gợi ý 5,74 lần (đều vượt ngưỡng 4,5 lần).
+Tương phản nền tối: chữ chính trên thẻ 14,20 lần; chữ phụ trên thẻ 7,19 lần; chữ phụ trên khối trung thực 6,51 lần; nhãn Tự tay 6,39 lần; nhãn AI gợi ý 6,97 lần (đều vượt ngưỡng 4,5 lần).
+Cặp chữ phụ bị làm hỏng ở bản xấu (#9fa6ad trên #efece4): 2,08 lần, không đạt mức đọc thường.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và bấm giờ 5 phút để tìm đủ 7 lỗi quen thuộc trước khi xem đáp án.</p>
+<details><summary>Mở khi đã tìm xong: đáp án 7 lỗi</summary>
+<ol>
+  <li><strong>Lỗi 1:</strong> bo lõi 12px bằng vỏ làm phình góc và chia 50/50 sai với tỉ lệ 75 % / 25 %.</li>
+  <li><strong>Lỗi 2:</strong> đệm 4px ép chữ sát viền, còn bọc linh hoạt làm nhãn chạy lệch hàng.</li>
+  <li><strong>Lỗi 3:</strong> bóng 30px làm thẻ nặng và thiếu <code>margin-top: auto</code> khiến đáy lệch bậc.</li>
+  <li><strong>Lỗi 4:</strong> trục ở <code>left: 0</code> lệch tâm 5px và thiếu <code>tabular-nums</code> làm cột mã thụt thò.</li>
+  <li><strong>Lỗi 5:</strong> <code>align-items: stretch</code> tạo mảng trắng dưới bước 3 và ép khe hai cột.</li>
+  <li><strong>Lỗi 6:</strong> dòng bấm chỉ cao 26px dưới 44px, xoá vòng Tab và màu diff quá gắt.</li>
+  <li><strong>Lỗi 7:</strong> chữ phụ khối cuối chỉ đạt 2,08 lần kèm viền tím dày cạnh trái.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và đối chiếu lời giải</h3>
+<p>Bạn dán tệp HTML vào mục Tự chấm của <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a.html?lang=vi" target="_blank" rel="noopener">phòng thử tương tác</a> để đo 8 tiêu chí và chồng hình lên mẫu. Khi đạt hết, bạn mở <a href="/tai-lieu/ttg/ttg-12-6-ai-lam-a/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a> để so chú thích.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (35–45 phút, không dùng AI): dựng trang bằng chứng cho dự án của bạn</strong></p>
+<p>Bạn thay chuyện của Khôi bằng dự án thật ở Chương 12: tỉ lệ tự tay và AI, mức trả lời thật, ba commit có bản bỏ đi và ba tình huống sửa CSS.</p>
+<p>Bạn giữ nguyên các lớp máy đo (<code>.split-bar</code>, <code>.split-hand</code>, <code>.split-ai</code>, <code>.ledger-row</code>, <code>.tiers</code>, <code>.tier</code>, <code>.tier-follow</code>, <code>.trail</code>, <code>.trail-item</code>, <code>.trail-meta</code>, <code>.drill-grid</code>, <code>.drill-case</code>, <code>.diff-box</code>, <code>.honesty-note</code>, <code>.honesty-grid</code>, <code>.honesty-col</code>). Máy chấm cho qua khi thanh tỉ lệ cao 16–32px và bo lõi đều tâm, đệm bảng từ 10px, đệm thẻ từ 16px, dòng bấm từ 44px, tương phản từ 4,5 lần và cỡ 390px không tràn ngang. Bạn tự do đổi màu nhấn, bề rộng và khoảng đệm; chẳng hạn đổi màu nhấn sang <code>#244c7a</code> trên nền <code>#e7eef7</code> (tương phản 7,35 lần), nâng thanh tỉ lệ lên 24px (vỏ 14px, lõi 10px) và tăng đệm thẻ lên 24px.</p>
+<p><strong>Đạt khi:</strong> toàn bộ là dự án thật của bạn, có ít nhất ba thay đổi theo gu riêng, máy chấm đạt 8 trên 8 và bạn nói trôi chảy phần trả lời kèm một lượt sửa năm phút.</p>
+</div>
+<p>Xong việc, bạn ghi ba dòng vào <strong>nhật ký thiết kế</strong> (chọn gì, vì sao, bỏ gì), ví dụ như sau:</p>
+<ol>
+  <li>Mình đổi màu nhấn sang xanh dương và nâng thanh tỉ lệ lên 24px để khớp trang cá nhân.</li>
+  <li>Hai trên bốn phần có AI gợi ý nên mình giữ độ đậm hai nhãn tách rõ khi chiếu màn hình.</li>
+  <li>Mình bỏ dòng đếm số dòng mã vì dài không đồng nghĩa tốt, chỉ giữ ba commit có bản bỏ đi.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> “Trang cá nhân này đẹp đấy, cái này AI làm hộ bạn à?”</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> “Mình nói thẳng là bố cục, bảng màu và toàn bộ CSS là mình tự gõ từ tệp trống. Mình chỉ nhờ AI soát ngữ pháp tiếng Anh và gợi ý script đo tương phản, rồi tự viết lại. Đánh đổi là mất thêm hai buổi tối, nhưng mình làm chủ hết. Đây là chuỗi commit của mình, và anh có thể bảo mình sửa trực tiếp ngay ạ.”</p>
+<p><strong>Bản tiếng Anh ngắn (30 giây):</strong> “Upfront, I wrote the layout, dark palette, and CSS by hand from an empty file. I only used AI for English proofreading and a rough contrast script, which I rewrote. It cost two extra evenings, yet I own every rule. Here is my commit trail, and I can edit live right now.”</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">AI disclosure</span><span class="v">Minh bạch dùng AI: nói rõ phần tự làm và phần có AI hỗ trợ.</span></div>
+  <div class="kv"><span class="k">commit trail</span><span class="v">Chuỗi commit: các mốc lưu theo ngày chứng minh quá trình làm thật.</span></div>
+  <div class="kv"><span class="k">live edit</span><span class="v">Sửa trực tiếp: chỉnh một chi tiết giao diện trước mặt người hỏi.</span></div>
+  <div class="kv"><span class="k">concentric radius</span><span class="v">Bo góc đồng tâm: góc lõi bằng góc vỏ trừ đệm để khe góc đều.</span></div>
+  <div class="kv"><span class="k">focus-visible</span><span class="v">Vòng chọn bàn phím: chỉ hiện nét chọn rõ khi bấm phím Tab.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Luôn nói thật phần tự tay và phần có AI, vì nói dối vỡ ngay khi phải sửa trực tiếp.</li>
+  <li>Chuẩn bị câu trả lời đúng mức dùng AI của mình (nhiều AI, ít AI hay không AI).</li>
+  <li>Chuỗi commit theo ngày, bản bỏ đi và năm phút sửa bình tĩnh là bằng chứng vững nhất.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — :focus-visible</span><span class="lc-sub">Tài liệu tiêu điểm bàn phím (developer.mozilla.org)</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2 — Target Size</span><span class="lc-sub">Chuẩn vùng chạm tối thiểu (w3.org)</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-11-3-ai-thiet-ke" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI 11.3 — Công cụ AI trong thiết kế</span><span class="lc-sub">Ranh giới nên và không nên giao cho AI</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="chup" content="1120x740">
+<title>Sổ đọc Mây Trắng — Bước 1</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dcd9ce;
+    --ink: #1b2420;
+    --muted: #525d57;
+    --accent: #0f6e56;
+    --accent-ink: #ffffff;
+    --accent-soft: #e5f3ed;
+    --accent-line: #b9ddd0;
+    --warn: #9c3a1a;
+    --warn-soft: #fbeae3;
+    --warn-line: #e8beae;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121617;
+      --surface: #192022;
+      --stage: #141a1c;
+      --line: #2d383b;
+      --ink: #eaf0ed;
+      --muted: #a1aea8;
+      --accent: #68cfa9;
+      --accent-ink: #0f1b17;
+      --accent-soft: #17342b;
+      --accent-line: #275446;
+      --warn: #f09e83;
+      --warn-soft: #3a221b;
+      --warn-line: #63392c;
+      --shell-lit: #529482;
+      --shell-shade: #346457;
+      --metal-lit: #768a83;
+      --metal-shade: #51625c;
+      --visor: #0e1614;
+      --visor-hi: #233832;
+      --eye: #86f7d1;
+      --mouth: #62dbb4;
+      --catchlight: #ffffff;
+      --signal-lit: #f4ad52;
+      --signal-shade: #c97f26;
+      --panel: #1a2c27;
+      --ground-shadow: rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.55 var(--font);
+  }
+
+  .page {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 24px 20px 36px;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: clamp(24px, 3.6vw, 30px);
+    line-height: 1.2;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+  }
+
+  .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card-head h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 650;
+  }
+
+  .card-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .before-card .card-tag {
+    color: var(--warn);
+  }
+
+  /* Kibi SVG theme roles */
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  @keyframes kibi-wave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-14deg); }
+  }
+
+  @keyframes dot-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.35); }
+  }
+
+  /* Before panel: stays loud on visit 10 */
+  .before-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-line);
+  }
+
+  .before-kibi {
+    width: 72px;
+    aspect-ratio: 1;
+    height: auto;
+    flex: none;
+  }
+
+  #before-wave-pivot {
+    transform-origin: 212px 198px;
+    animation: kibi-wave 0.65s ease-in-out infinite;
+  }
+
+  .before-copy strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--warn);
+    margin-bottom: 4px;
+  }
+
+  .before-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--warn);
+    flex: none;
+    animation: dot-pulse 0.9s ease-in-out infinite;
+  }
+
+  .before-copy p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .before-toast {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-line);
+    color: var(--warn);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Controls & workspace baseline */
+  .visit-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .visit-btn,
+  .ghost-btn,
+  .save-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 14px/1 var(--font);
+    cursor: pointer;
+  }
+
+  .visit-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .ghost-btn {
+    margin-left: auto;
+    color: var(--muted);
+  }
+
+  .save-btn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  button:focus-visible,
+  textarea:focus-visible,
+  .excerpt:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Unpolished starter state for the after-card companion */
+  .companion {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 20px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-line);
+  }
+
+  .kibi-mini {
+    width: 104px;
+    aspect-ratio: 1;
+    height: auto;
+    display: block;
+  }
+
+  #kibi-wave-pivot {
+    transform-origin: 212px 198px;
+    animation: kibi-wave 0.65s ease-in-out infinite;
+  }
+
+  .greet-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .greet-tip {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .excerpt {
+    height: 112px;
+    overflow-y: auto;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: var(--stage);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .excerpt p {
+    margin: 0 0 10px;
+  }
+
+  .excerpt p:last-child {
+    margin-bottom: 0;
+  }
+
+  .editor label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .editor textarea {
+    width: 100%;
+    min-height: 74px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 15px/1.5 var(--font);
+    resize: vertical;
+  }
+
+  .editor-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .save-status {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .guard-pill,
+  .env-pill {
+    display: none;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: var(--stage);
+    color: var(--muted);
+  }
+
+  #workspace[data-busy="true"] .guard-pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .quiet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .quiet-btn[aria-pressed="true"] .quiet-dot {
+    background: currentColor;
+  }
+
+  @media (max-width: 820px) {
+    .compare {
+      grid-template-columns: 1fr;
+    }
+
+    .ghost-btn {
+      margin-left: 0;
+    }
+  }
+
+  /* Step 1: Tuck Kibi into a compact row and cap the welcome wave at two beats */
+  .companion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+  }
+
+  .kibi-mini {
+    width: 56px;
+    flex: none;
+  }
+
+  #workspace[data-tier="full"] #kibi-wave-pivot {
+    animation-duration: 0.9s;
+    animation-iteration-count: 2;
+  }
+
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div>
+        <h1>Sổ đọc Mây Trắng</h1>
+        <p class="sub">Cùng một góc đọc ở lần ghé thứ mười: một bên cứ nhắc mãi, một bên biết lùi lại.</p>
+      </div>
+      <button id="quiet-btn" class="quiet-btn" type="button" aria-pressed="false">
+        <span class="quiet-dot" aria-hidden="true"></span>
+        <span id="quiet-label">Tắt hết hiệu ứng</span>
+      </button>
+    </header>
+
+    <section class="compare" aria-label="So sánh trước và sau">
+      <article class="card before-card">
+        <div class="card-head">
+          <h2>Trước — Lần nào cũng như lần đầu</h2>
+          <span class="card-tag">Lần ghé 10</span>
+        </div>
+
+        <div class="before-banner">
+          <svg class="before-kibi" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+            <defs>
+              <clipPath id="b-clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="b-clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="b-clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="b-clip-arm-l"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="b-clip-arm-r"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            </g>
+            <g transform="rotate(10 108 198)">
+              <circle cx="108" cy="198" r="9" class="metal-lit"/>
+              <g clip-path="url(#b-clip-arm-l)">
+                <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+              </g>
+              <circle cx="96" cy="242" r="8" class="metal-lit"/>
+            </g>
+            <g id="before-wave-pivot">
+              <g transform="rotate(-38 212 198)">
+                <circle cx="212" cy="198" r="9" class="metal-shade"/>
+                <g clip-path="url(#b-clip-arm-r)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="metal-shade"/>
+              </g>
+            </g>
+            <g clip-path="url(#b-clip-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+              <circle cx="144" cy="213" r="7" class="eye"/>
+              <circle cx="142" cy="211" r="2" class="catchlight"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+            <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+            <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+            <g clip-path="url(#b-clip-bulb)">
+              <circle cx="160" cy="32" r="9" class="signal-shade"/>
+              <circle cx="157" cy="29" r="9" class="signal-lit"/>
+            </g>
+            <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+            <g clip-path="url(#b-clip-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+            </g>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+            <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="132" cy="106" r="4" class="catchlight"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+            <circle cx="180" cy="106" r="4" class="catchlight"/>
+          </svg>
+          <div class="before-copy">
+            <strong><span class="before-dot" aria-hidden="true"></span>Chào mừng bạn quay lại lần thứ 10!</strong>
+            <p>Kibi rất vui được gặp lại bạn hôm nay! Hãy kéo xuống để đọc đoạn mới rồi gõ ghi chú bên dưới nhé.</p>
+          </div>
+        </div>
+
+        <div class="excerpt" tabindex="0">
+          <p>Buổi sáng ở xưởng rang Cầu Đất, mẻ hạt đầu tiên luôn cho mùi cỏ ướt trước khi chuyển sang mùi bánh mì nướng ở phút thứ bảy.</p>
+          <p>Người thợ rang ghi nhiệt độ trống mỗi ba mươi giây để lần sau chỉ cần liếc qua biểu đồ là biết mẻ nào lên hương đều nhất.</p>
+          <p>Những ghi chép ngắn, đều tay giúp bạn giữ được chất lượng ổn định mà không phải đoán mò theo trí nhớ.</p>
+        </div>
+
+        <div class="editor">
+          <label for="before-note">Ghi chú của bạn</label>
+          <textarea id="before-note" readonly>Mẻ rang sáng thứ tư giữ nhiệt ổn ở phút thứ bảy, hậu vị ngọt dịu.</textarea>
+          <div class="before-toast">Nhắc nhỏ: bạn vẫn chưa xem hướng dẫn tạo thẻ ghi chú mới!</div>
+        </div>
+      </article>
+
+      <article class="card after-card" id="workspace" data-tier="full" data-busy="false" data-quiet="false" data-paused="false">
+        <div class="card-head">
+          <h2>Sau — Biết ý theo ngữ cảnh</h2>
+          <span class="card-tag">Bản bạn dựng</span>
+        </div>
+
+        <div class="visit-row" role="group" aria-label="Chọn số lần ghé">
+          <button class="visit-btn" type="button" data-visit="1" aria-pressed="true">Lần 1</button>
+          <button class="visit-btn" type="button" data-visit="4" aria-pressed="false">Lần 4</button>
+          <button class="visit-btn" type="button" data-visit="10" aria-pressed="false">Lần 10</button>
+          <button class="ghost-btn" id="replay-btn" type="button">Chạy lại</button>
+        </div>
+
+        <div class="companion" id="companion">
+          <svg class="kibi-mini" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+            <defs>
+              <clipPath id="k-clip-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="k-clip-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="k-clip-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="k-clip-arm-l"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="k-clip-arm-r"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+            </g>
+            <g transform="rotate(10 108 198)">
+              <circle cx="108" cy="198" r="9" class="metal-lit"/>
+              <g clip-path="url(#k-clip-arm-l)">
+                <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+              </g>
+              <circle cx="96" cy="242" r="8" class="metal-lit"/>
+            </g>
+            <g id="kibi-wave-pivot">
+              <g transform="rotate(-38 212 198)">
+                <circle cx="212" cy="198" r="9" class="metal-shade"/>
+                <g clip-path="url(#k-clip-arm-r)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="metal-shade"/>
+              </g>
+            </g>
+            <g clip-path="url(#k-clip-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+              <circle cx="144" cy="213" r="7" class="eye"/>
+              <circle cx="142" cy="211" r="2" class="catchlight"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+            <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+            <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+            <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+            <g clip-path="url(#k-clip-bulb)">
+              <circle cx="160" cy="32" r="9" class="signal-shade"/>
+              <circle cx="157" cy="29" r="9" class="signal-lit"/>
+            </g>
+            <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+            <g clip-path="url(#k-clip-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+            </g>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+            <rect x="112" y="82" width="28" height="4" rx="2" class="visor-hi"/>
+            <circle cx="160" cy="127" r="10" class="mouth"/>
+            <circle cx="160" cy="120" r="13" class="visor"/>
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="132" cy="106" r="4" class="catchlight"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+            <circle cx="180" cy="106" r="4" class="catchlight"/>
+          </svg>
+          <div>
+            <p class="greet-title" id="greet-title">Chào bạn mới tới Sổ đọc Mây Trắng</p>
+            <p class="greet-tip" id="greet-tip">Bạn cuộn đọc đoạn bên dưới rồi ghi lại ý chính ngay trong khung.</p>
+          </div>
+        </div>
+
+        <div class="excerpt" id="reading-box" tabindex="0">
+          <p>Buổi sáng ở xưởng rang Cầu Đất, mẻ hạt đầu tiên luôn cho mùi cỏ ướt trước khi chuyển sang mùi bánh mì nướng ở phút thứ bảy.</p>
+          <p>Người thợ rang ghi nhiệt độ trống mỗi ba mươi giây để lần sau chỉ cần liếc qua biểu đồ là biết mẻ nào lên hương đều nhất.</p>
+          <p>Những ghi chép ngắn, đều tay giúp bạn giữ được chất lượng ổn định mà không phải đoán mò theo trí nhớ.</p>
+        </div>
+
+        <div class="editor">
+          <label for="note-input">Ghi chú của bạn</label>
+          <textarea id="note-input">Mẻ rang sáng thứ tư giữ nhiệt ổn ở phút thứ bảy, hậu vị ngọt dịu.</textarea>
+          <div class="editor-foot">
+            <button class="save-btn" id="save-btn" type="button">Lưu ghi chú</button>
+            <span class="save-status" id="save-status" aria-live="polite">Đã lưu lúc 09:15</span>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <span class="guard-pill" id="guard-pill"></span>
+          <span class="env-pill" id="env-pill"></span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const workspace = document.getElementById('workspace');
+    const greetTitle = document.getElementById('greet-title');
+    const greetTip = document.getElementById('greet-tip');
+    const wavePivot = document.getElementById('kibi-wave-pivot');
+    const visitButtons = [...document.querySelectorAll('.visit-btn')];
+    const replayBtn = document.getElementById('replay-btn');
+    const readingBox = document.getElementById('reading-box');
+    const noteInput = document.getElementById('note-input');
+    const saveBtn = document.getElementById('save-btn');
+    const saveStatus = document.getElementById('save-status');
+    const guardPill = document.getElementById('guard-pill');
+    const quietBtn = document.getElementById('quiet-btn');
+    const quietLabel = document.getElementById('quiet-label');
+    const envPill = document.getElementById('env-pill');
+
+    const GREETINGS = {
+      full: {
+        title: 'Chào bạn mới tới Sổ đọc Mây Trắng',
+        tip: 'Bạn cuộn đọc đoạn bên dưới rồi ghi lại ý chính ngay trong khung.'
+      },
+      short: {
+        title: 'Mừng bạn quay lại sổ đọc',
+        tip: ''
+      },
+      minimal: {
+        title: 'Ghi chú đã sẵn sàng.',
+        tip: ''
+      }
+    };
+
+    let audioCtx = null;
+    function playSoftChime() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 520;
+      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    }
+
+    saveBtn.addEventListener('click', () => {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      saveStatus.textContent = 'Đã lưu lúc ' + hh + ':' + mm;
+    });
+
+    replayBtn.addEventListener('click', () => {
+      if (workspace.dataset.tier !== 'full') return;
+      wavePivot.style.animation = 'none';
+      void wavePivot.offsetWidth;
+      wavePivot.style.animation = '';
+    });
+
+  </script>
+</body>
+</html>

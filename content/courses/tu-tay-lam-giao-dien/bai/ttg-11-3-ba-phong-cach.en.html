@@ -1,0 +1,564 @@
+<span class="eyebrow">Chapter 11 · Lesson 11.3</span>
+<h2>One page in three styles</h2>
+<p class="lead">By the end of this lesson, you will have one HTML file on your machine that renders three distinct styles side by side: calm, playful, and formal. Without editing a single HTML tag, you will use a <code>data-phong-cach</code> attribute to swap typefaces, spacing, corners, borders, and motion pace together.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/mau.html" target="_blank" rel="noopener">the model page for this lesson</a> wide enough to see all three columns side by side, then lean back an arm's length and squint.</p>
+<p>Keep DevTools closed for now. Guess these three numbers by eye and write them down so we can compare them later:</p>
+<ol>
+  <li>By how many pixels is the outer frame padding wider on Calm than on Playful?</li>
+  <li>What corner radius in pixels would you guess for the outer frame of Calm and the outer frame of Playful?</li>
+  <li>Hover over the primary button in Playful and then in Calm: roughly how many milliseconds separate their transition durations?</li>
+</ol>
+<p>Write down your first honest guess; missing by a few pixels helps your eye remember the exact gap.</p>
+
+<h3>Breaking the model into layers</h3>
+<p>From afar these look like three separate pages, yet the whole layout is four clean layers over one untouched HTML core:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Shared HTML shell</span><span class="lz-t">one structure repeated three times</span><span class="lz-d">All three columns share identical tags and copy, differing only in their <code>data-phong-cach</code> value.</span></div>
+  <div class="lz-layer"><span class="lz-k">Token wiring layer</span><span class="lz-t">shared rules reading CSS variables</span><span class="lz-d">Every typeface, padding value, and corner radius reads from a semantic variable, continuing Lesson 10.1.</span></div>
+  <div class="lz-layer"><span class="lz-k">Three token sets</span><span class="lz-t">shifting the feel from afar</span><span class="lz-d">Each style overrides typography, breathing room, corner geometry, borders, and shadows together.</span></div>
+  <div class="lz-layer"><span class="lz-k">Finishing strokes</span><span class="lz-t">small shape and motion details last</span><span class="lz-d">After tokens carry the mood, each style adds a few targeted details such as double rules, tilted badges, and pace.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/bat-dau.html" target="_blank" rel="noopener">the starter file bat-dau.html</a> into a folder on your machine. Because this lesson uses bundled Vietnamese-ready fonts, also download <a href="/tai-lieu/ttg/phong.zip">the font bundle phong.zip</a>, unzip it, and place the <code>phong</code> folder right next to your lesson folder so <code>../phong/phong.css</code> loads offline.</p>
+<p>The starter file already covers the boring setup: the three-column grid, sample content, inline SVG book mark, and light and dark palettes. If you want a CSS variables refresher, see <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">Web Foundations 12.4</a>. Paste every step below right under <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: Wire the page shell to shared tokens</h3>
+<p>In the starter file, all three columns sit bare with no frame border and plain text links for buttons. After this step, all three turn into clean, identical framed cards ready for three voices. Wiring tokens is like running every lamp and fan in a room to one wall switchboard so you can change the mood without rewiring the ceiling.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-1.webp" width="1200" height="690" loading="lazy" alt="Three identical columns of the reading club page now framed with even padding, borders, and solid primary buttons"></p>
+<p><strong>Try it first</strong> for about 6 minutes. On <code>.trang</code>, connect <code>font-family</code> for body copy and <code>padding</code> for edge breathing room. Then wire <code>border-radius</code> for the outer corners and <code>gap</code> for vertical spacing. Check the defaults in <code>:root</code> and fill these four blanks:</p>
+<pre><code>.trang {
+  background: var(--nen);
+  color: var(--chu);
+  font-family: ___;
+  padding: ___;
+  border: var(--vien);
+  border-radius: ___;
+  box-shadow: var(--bong);
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+.tieu-de {
+  font-family: var(--phong-tieu-de);
+  font-size: var(--co-tieu-de);
+  line-height: var(--dong-tieu-de);
+  letter-spacing: var(--gian-tieu-de);
+  font-weight: var(--dam-tieu-de);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--dem-nut);
+  border-radius: var(--bo-nut);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nut-chinh {
+  background: var(--nhan);
+  color: var(--nhan-chu);
+  border: var(--vien-nut);
+  box-shadow: var(--bong-nut);
+}
+
+.nut-phu {
+  background: var(--mat);
+  color: var(--chu);
+  border: var(--vien-phu);
+}</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 1.3:</strong> <code>text-wrap: balance</code> evens out heading line lengths so a single orphan word does not hang on the last line.</p></div>
+<p><strong>You got it when:</strong> all three columns gain crisp borders, interior padding, even vertical spacing, and filled primary buttons while still looking identical.</p>
+<details><summary>Hint 1: a question back</summary><p>If you write a hard-coded number directly in <code>.trang</code> instead of calling a variable, will overriding variables on <code>data-phong-cach</code> in Step 2 still work?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Look in <code>:root</code> for the four neutral variables holding body font family, outer padding, frame radius, and vertical gap, and wrap each inside <code>var()</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>font-family: var(--phong-than);</code>, <code>padding: var(--dem);</code>, <code>border-radius: var(--bo-goc);</code>, and <code>gap: var(--nhip);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>    .trang {
+      background: var(--nen);
+      color: var(--chu);
+      font-family: var(--phong-than);
+      padding: var(--dem);
+      border: var(--vien);
+      border-radius: var(--bo-goc);
+      box-shadow: var(--bong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--nhip);
+    }
+
+    .tieu-de {
+      font-family: var(--phong-tieu-de);
+      font-size: var(--co-tieu-de);
+      line-height: var(--dong-tieu-de);
+      letter-spacing: var(--gian-tieu-de);
+      font-weight: var(--dam-tieu-de);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .nut {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--dem-nut);
+      border-radius: var(--bo-nut);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nut-chinh {
+      background: var(--nhan);
+      color: var(--nhan-chu);
+      border: var(--vien-nut);
+      box-shadow: var(--bong-nut);
+    }
+
+    .nut-phu {
+      background: var(--mat);
+      color: var(--chu);
+      border: var(--vien-phu);
+    }</code></pre><p>Because every visual trait reads from a variable, this neutral shell stays untouched for the rest of the lesson.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>padding: var(--dem)</code> to <code>padding: 0</code>. All three columns slam their text against the border at once, proving one rule drives all three. Put <code>var(--dem)</code> back afterward.</p>
+
+<h3>Step 2: Build the Calm style with the first token set</h3>
+<p>Now we turn on the left column (<code>data-phong-cach="tinh-lang"</code>) to open up generous space and soften the corners. Picture a quiet morning reading room with wide wooden tables: nothing shouts because everything has open space around it.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-2.webp" width="1200" height="760" loading="lazy" alt="The left column now shows the Calm style with airy spacing, muted sage tones, and soft corners while the other two stay neutral"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Set <code>--phong-tieu-de</code> to the balanced modern sans-serif in our font bundle. Use <code>--dem</code> and <code>--nhip</code> to widen edge padding and vertical rhythm. Then set <code>--bo-goc</code> and <code>--bo-nut</code> for gentle frame and button corners:</p>
+<pre><code>[data-phong-cach="tinh-lang"] {
+  --nen: var(--tl-nen);
+  --mat: var(--tl-mat);
+  --chu: var(--tl-chu);
+  --phu: var(--tl-phu);
+  --ke: var(--tl-ke);
+  --nhan: var(--tl-nhan);
+  --nhan-chu: var(--tl-nhan-chu);
+  --phong-tieu-de: ___;
+  --phong-than: var(--phong-tieu-de);
+  --co-tieu-de: 24px;
+  --dong-tieu-de: 1.32;
+  --gian-tieu-de: -0.015em;
+  --dam-tieu-de: 600;
+  --dem: ___;
+  --nhip: ___;
+  --bo-goc: ___;
+  --bo-nut: ___;
+  --dem-nut: 18px;
+  --vien: 1px solid var(--tl-ke);
+  --vien-nut: 1px solid transparent;
+  --vien-phu: 1px solid var(--tl-ke);
+  --bong: 0 1px 3px rgb(20 35 30 / 0.05);
+  --bong-nut: none;
+}</code></pre>
+<p><strong>You got it when:</strong> the left column looks noticeably airier and taller than the other two, with a muted green button and gentler corners than the baseline.</p>
+<details><summary>Hint 1: a question back</summary><p>Which bundled Vietnamese-ready font feels neutral and balanced without bubble terminals or serifs? Should the inner button corner curve slightly less or more than the outer frame?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick the clean modern sans-serif from the font bundle with a system sans fallback. Push padding and vertical gap well above the neutral default, choose a soft mid-range frame radius, and step down slightly for the button.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>--phong-tieu-de: 'Be Vietnam Pro', system-ui, sans-serif;</code>, <code>--dem: 28px;</code>, <code>--nhip: 22px;</code>, <code>--bo-goc: 14px;</code>, and <code>--bo-nut: 10px;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>    [data-phong-cach="tinh-lang"] {
+      --nen: var(--tl-nen);
+      --mat: var(--tl-mat);
+      --chu: var(--tl-chu);
+      --phu: var(--tl-phu);
+      --ke: var(--tl-ke);
+      --nhan: var(--tl-nhan);
+      --nhan-chu: var(--tl-nhan-chu);
+      --phong-tieu-de: 'Be Vietnam Pro', system-ui, sans-serif;
+      --phong-than: var(--phong-tieu-de);
+      --co-tieu-de: 24px;
+      --dong-tieu-de: 1.32;
+      --gian-tieu-de: -0.015em;
+      --dam-tieu-de: 600;
+      /* Generous padding and vertical rhythm let the eye rest */
+      --dem: 28px;
+      --nhip: 22px;
+      --bo-goc: 14px;
+      --bo-nut: 10px;
+      --dem-nut: 18px;
+      --vien: 1px solid var(--tl-ke);
+      --vien-nut: 1px solid transparent;
+      --vien-phu: 1px solid var(--tl-ke);
+      --bong: 0 1px 3px rgb(20 35 30 / 0.05);
+      --bong-nut: none;
+    }</code></pre><p>Wide margins paired with a fine hairline border let the card sit calmly so the eye goes straight to the words.</p></details>
+<p><strong>Now break it on purpose:</strong> drop <code>--dem</code> to <code>12px</code> and <code>--nhip</code> to <code>10px</code>. Even with the exact same muted colors and typeface, the calm mood disappears right away. Restore both values once you see it.</p>
+
+<h3>Step 3: Build the Playful style with the second token set</h3>
+<p>The middle column (<code>data-phong-cach="vui-nhon"</code>) tightens the pace, rounds corners generously, and adds crisp outlines. Imagine thick paper stickers pinned to a corkboard: rounded letters, bold ink outlines, and a solid offset shadow underneath.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-3.webp" width="1200" height="760" loading="lazy" alt="The middle column now shows the Playful style with rounded letters, pill buttons, a thick dark border, and a hard offset shadow"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Point <code>--phong-tieu-de</code> to the rounded typeface in our bundle. Push <code>--bo-goc</code> rounder than Calm and turn <code>--bo-nut</code> into a full pill. Use <code>--vien</code> for a bolder ink outline and <code>--bong</code> for a sharp zero-blur offset shadow:</p>
+<pre><code>[data-phong-cach="vui-nhon"] {
+  --nen: var(--vn-nen);
+  --mat: var(--vn-mat);
+  --chu: var(--vn-chu);
+  --phu: var(--vn-phu);
+  --ke: var(--vn-vien);
+  --nhan: var(--vn-nhan);
+  --nhan-chu: var(--vn-nhan-chu);
+  --phong-tieu-de: ___;
+  --phong-than: var(--phong-tieu-de);
+  --co-tieu-de: 25px;
+  --dong-tieu-de: 1.24;
+  --gian-tieu-de: -0.01em;
+  --dam-tieu-de: 700;
+  --dem: 22px;
+  --nhip: 16px;
+  --bo-goc: ___;
+  --bo-nut: ___;
+  --dem-nut: 20px;
+  --vien: ___;
+  --vien-nut: var(--vien);
+  --vien-phu: var(--vien);
+  --bong: ___;
+  --bong-nut: none;
+}</code></pre>
+<p><strong>You got it when:</strong> the middle column pops with rounded letterforms, pill buttons, a bold outline, and a crisp solid shadow along the bottom and right edges.</p>
+<details><summary>Hint 1: a question back</summary><p>To make a shadow look like a printed cut-out card instead of a soft glow, what must the third length (blur radius) in <code>box-shadow</code> be?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick the rounded Vietnamese-ready sans-serif from the bundle. Round the frame noticeably further than Calm and use a huge radius so button ends stay semicircular. Make the border clearly thicker than a hairline, in the Playful ink color, and match it with an equal-offset zero-blur shadow.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>--phong-tieu-de: 'Nunito', system-ui, sans-serif;</code>, <code>--bo-goc: 22px;</code>, <code>--bo-nut: 999px;</code>, <code>--vien: 2px solid var(--vn-vien);</code>, and <code>--bong: 4px 4px 0 var(--vn-vien);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>    [data-phong-cach="vui-nhon"] {
+      --nen: var(--vn-nen);
+      --mat: var(--vn-mat);
+      --chu: var(--vn-chu);
+      --phu: var(--vn-phu);
+      --ke: var(--vn-vien);
+      --nhan: var(--vn-nhan);
+      --nhan-chu: var(--vn-nhan-chu);
+      --phong-tieu-de: 'Nunito', system-ui, sans-serif;
+      --phong-than: var(--phong-tieu-de);
+      --co-tieu-de: 25px;
+      --dong-tieu-de: 1.24;
+      --gian-tieu-de: -0.01em;
+      --dam-tieu-de: 700;
+      /* Tighter spacing gives more energetic density */
+      --dem: 22px;
+      --nhip: 16px;
+      --bo-goc: 22px;
+      --bo-nut: 999px;
+      --dem-nut: 20px;
+      /* Crisp ink outline and zero-blur offset shadow feel tactile */
+      --vien: 2px solid var(--vn-vien);
+      --vien-nut: var(--vien);
+      --vien-phu: var(--vien);
+      --bong: 4px 4px 0 var(--vn-vien);
+      --bong-nut: none;
+    }</code></pre><p>Bold outlines paired with a zero-blur shadow give lively print energy while staying crisp in dark mode too.</p></details>
+<p><strong>Now break it on purpose:</strong> swap <code>--bong</code> to <code>0 14px 30px rgb(0 0 0 / 0.35)</code> and <code>--bo-nut</code> to <code>4px</code>. The warm cream card turns muddy and the boxy buttons clash against the bubbly frame. Put both lines back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: swapping colors alone and calling it a new style.</strong> If typography, spacing, and corners stay identical while only the accent shifts from green to coral or burgundy, all three look like recolors from a step back. Change the letterforms, the spacing, and the corners too.</p></div>
+
+<h3>Step 4: Build the Formal style with the third token set</h3>
+<p>The right column (<code>data-phong-cach="trang-trong"</code>) evokes a printed literary review on ivory paper: sharp square corners, zero shadows, and a large refined serif carrying steady authority.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-4.webp" width="1200" height="760" loading="lazy" alt="The right column now displays the Formal style with large serif headings, razor-square corners, and zero shadow"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Point <code>--phong-tieu-de</code> to the editorial serif in our bundle. Raise <code>--co-tieu-de</code> above the other styles while lowering <code>--dam-tieu-de</code> to a medium weight. Set both <code>--bo-goc</code> and <code>--bo-nut</code> to completely square edges:</p>
+<pre><code>[data-phong-cach="trang-trong"] {
+  --nen: var(--tt-nen);
+  --mat: var(--tt-mat);
+  --chu: var(--tt-chu);
+  --phu: var(--tt-phu);
+  --ke: var(--tt-ke);
+  --nhan: var(--tt-nhan);
+  --nhan-chu: var(--tt-nhan-chu);
+  --phong-tieu-de: ___;
+  --phong-than: var(--phong-tieu-de);
+  --co-than: 16px;
+  --co-tieu-de: ___;
+  --dong-tieu-de: 1.18;
+  --gian-tieu-de: -0.02em;
+  --dam-tieu-de: ___;
+  --dem: 24px;
+  --nhip: 18px;
+  --bo-goc: ___;
+  --bo-nut: ___;
+  --dem-nut: 20px;
+  --vien: 1px solid var(--tt-ke);
+  --vien-nut: 1px solid var(--tt-nhan);
+  --vien-phu: 1px solid var(--tt-chu);
+  --bong: none;
+  --bong-nut: none;
+}</code></pre>
+<p><strong>You got it when:</strong> the right column shifts to a serif with the largest headline of the three, and every frame and button corner is square.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does a large serif headline often look more dignified at a medium weight than at heavy bold?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose the reading serif from the font bundle with Georgia and serif fallbacks. Bump the heading size a few pixels above the others with a lighter medium weight, and remove all corner rounding on both frame and buttons.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>--phong-tieu-de: 'Newsreader', Georgia, serif;</code>, <code>--co-tieu-de: 28px;</code>, <code>--dam-tieu-de: 500;</code>, <code>--bo-goc: 0px;</code>, and <code>--bo-nut: 0px;</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>    [data-phong-cach="trang-trong"] {
+      --nen: var(--tt-nen);
+      --mat: var(--tt-mat);
+      --chu: var(--tt-chu);
+      --phu: var(--tt-phu);
+      --ke: var(--tt-ke);
+      --nhan: var(--tt-nhan);
+      --nhan-chu: var(--tt-nhan-chu);
+      --phong-tieu-de: 'Newsreader', Georgia, serif;
+      --phong-than: var(--phong-tieu-de);
+      /* Serif needs slightly larger body size to match sans x-height */
+      --co-than: 16px;
+      --co-tieu-de: 28px;
+      --dong-tieu-de: 1.18;
+      --gian-tieu-de: -0.02em;
+      --dam-tieu-de: 500;
+      --dem: 24px;
+      --nhip: 18px;
+      /* Sharp 0px paper edges and zero drop shadow keep an editorial tone */
+      --bo-goc: 0px;
+      --bo-nut: 0px;
+      --dem-nut: 20px;
+      --vien: 1px solid var(--tt-ke);
+      --vien-nut: 1px solid var(--tt-nhan);
+      --vien-phu: 1px solid var(--tt-chu);
+      --bong: none;
+      --bong-nut: none;
+    }</code></pre><p>Newsreader looks smaller than Be Vietnam Pro at the same pixel size, so body copy goes up to 16px to keep the three columns balanced.</p></details>
+<p><strong>Now break it on purpose:</strong> swap <code>--phong-tieu-de</code> to <code>'Nunito', system-ui, sans-serif</code> while keeping the claret accent and sharp corners. Notice how much formality drops away even though no color changed. Switch back to Newsreader afterward.</p>
+
+<h3>Step 5: Tweak shape details and motion pace last</h3>
+<p>Once tokens establish the mood, we add small finishing touches and button hover paces. Think of tailoring a jacket: pick the fabric and cut first, and save the collar stitching and buttons for last.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-5.webp" width="1200" height="780" loading="lazy" alt="Finished three styles: Calm has tinted schedule strips, Playful has tilted time badges, Formal has a double header rule and italic issue line"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>--toc-do</code> slow for Calm and quick for Playful (review transition syntax in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>). On Playful, use <code>transform</code> on <code>.gio</code> to tilt the time pills slightly. On Formal, set <code>border-bottom</code> on <code>.dau-trang</code> to a classic double rule and <code>font-style</code> on <code>.so-ky</code> to italic:</p>
+<pre><code>.nut {
+  transition: transform var(--toc-do) var(--duong-cong),
+    background-color var(--toc-do) ease,
+    opacity var(--toc-do) ease,
+    box-shadow var(--toc-do) var(--duong-cong);
+}
+
+[data-phong-cach="tinh-lang"] {
+  --toc-do: ___;
+  --duong-cong: ease-out;
+}
+
+[data-phong-cach="tinh-lang"] .dong-lich {
+  background: var(--mat);
+  border-radius: var(--bo-nut);
+  padding: 12px 14px;
+}
+
+[data-phong-cach="tinh-lang"] .nut-chinh:hover {
+  opacity: 0.9;
+}
+
+[data-phong-cach="vui-nhon"] {
+  --toc-do: ___;
+  --duong-cong: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bong-nut: 2px 2px 0 var(--vn-vien);
+}
+
+[data-phong-cach="vui-nhon"] .gio {
+  background: var(--mat);
+  border: var(--vien);
+  border-radius: var(--bo-nut);
+  padding: 2px 10px;
+  transform: ___;
+}
+
+[data-phong-cach="vui-nhon"] .nut-chinh:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--bong);
+}
+
+[data-phong-cach="trang-trong"] {
+  --toc-do: 200ms;
+  --duong-cong: ease;
+}
+
+[data-phong-cach="trang-trong"] .dau-trang {
+  border-bottom: ___;
+  padding-bottom: 12px;
+}
+
+[data-phong-cach="trang-trong"] .so-ky {
+  font-style: ___;
+}
+
+[data-phong-cach="trang-trong"] .dong-lich {
+  border-top: 1px solid var(--tt-ke);
+  padding-top: 12px;
+}
+
+[data-phong-cach="trang-trong"] .nut-chinh:hover {
+  background: var(--tt-chu);
+  border-color: var(--tt-chu);
+}</code></pre>
+<p><strong>You got it when:</strong> Calm displays soft tinted schedule blocks; Playful shows tilted pill time tags and a quick lifted hover; Formal shows a double header rule, italic issue line, and clean row dividers.</p>
+<details><summary>Hint 1: a question back</summary><p>Formal sits in the middle at two hundred milliseconds, so should Calm move slower or faster, and what about Playful? Which CSS border style draws two parallel lines at once?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Make Calm transition slower than the middle pace and Playful quicker to match its springy curve. Rotate Playful's time pills slightly counterclockwise. Draw a double-line border thick enough to show a center gap on the Formal header using its divider color, and italicize the issue line.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill <code>--toc-do: 300ms;</code> for Calm, <code>--toc-do: 160ms;</code> for Playful, <code>transform: rotate(-2deg);</code> on <code>.gio</code>, <code>border-bottom: 3px double var(--tt-ke);</code> on <code>.dau-trang</code>, and <code>font-style: italic;</code> on <code>.so-ky</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>    .nut {
+      transition: transform var(--toc-do) var(--duong-cong),
+        background-color var(--toc-do) ease,
+        opacity var(--toc-do) ease,
+        box-shadow var(--toc-do) var(--duong-cong);
+    }
+
+    [data-phong-cach="tinh-lang"] {
+      /* Slower transition matches the unhurried pace */
+      --toc-do: 300ms;
+      --duong-cong: ease-out;
+    }
+
+    [data-phong-cach="tinh-lang"] .dong-lich {
+      background: var(--mat);
+      border-radius: var(--bo-nut);
+      padding: 12px 14px;
+    }
+
+    [data-phong-cach="tinh-lang"] .nut-chinh:hover {
+      opacity: 0.9;
+    }
+
+    [data-phong-cach="vui-nhon"] {
+      /* Fast springy curve adds subtle bounce on hover */
+      --toc-do: 160ms;
+      --duong-cong: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --bong-nut: 2px 2px 0 var(--vn-vien);
+    }
+
+    [data-phong-cach="vui-nhon"] .gio {
+      background: var(--mat);
+      border: var(--vien);
+      border-radius: var(--bo-nut);
+      padding: 2px 10px;
+      transform: rotate(-2deg);
+    }
+
+    [data-phong-cach="vui-nhon"] .nut-chinh:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--bong);
+    }
+
+    [data-phong-cach="trang-trong"] {
+      --toc-do: 200ms;
+      --duong-cong: ease;
+    }
+
+    [data-phong-cach="trang-trong"] .dau-trang {
+      border-bottom: 3px double var(--tt-ke);
+      padding-bottom: 12px;
+    }
+
+    [data-phong-cach="trang-trong"] .so-ky {
+      font-style: italic;
+    }
+
+    [data-phong-cach="trang-trong"] .dong-lich {
+      border-top: 1px solid var(--tt-ke);
+      padding-top: 12px;
+    }
+
+    [data-phong-cach="trang-trong"] .nut-chinh:hover {
+      background: var(--tt-chu);
+      border-color: var(--tt-chu);
+    }</code></pre><p>Adding only a few targeted rules per style after tokens are set keeps the stylesheet clean and easy to maintain.</p></details>
+<p><strong>Now break it on purpose:</strong> change <code>3px double</code> on <code>.dau-trang</code> to <code>1px double</code>. The double rule collapses into a single line because <code>double</code> needs at least 3px to leave a center gap. Put <code>3px</code> back afterward.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: tweaking individual shapes before locking in tokens.</strong> Writing dozens of one-off overrides before settling font, spacing, and radius tokens turns CSS into a fragile tangle. Let tokens carry the mood first, then add small finishing details last.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Interactive lab: drag tokens, hunt flaws, and grade your code</span>
+    <span class="lc-sub">Slide live controls to feel where each style breaks and copy the resulting CSS.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach.html?lang=en" target="_blank" rel="noopener">Open lab</a>
+</div>
+<p>Check the three guesses you wrote down at the start:</p>
+<ol>
+  <li>Calm uses <code>28px</code> frame padding while Playful uses <code>22px</code>, a difference of <code>6px</code>.</li>
+  <li>Calm rounds outer corners to <code>14px</code>, while Playful pushes them to <code>22px</code>.</li>
+  <li>Playful transitions in <code>160ms</code> compared with <code>300ms</code> on Calm, a gap of <code>140ms</code>.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Calm</th><th>Playful</th><th>Formal</th><th>Why this choice</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Typeface</td><td>Be Vietnam Pro</td><td>Nunito</td><td>Newsreader</td><td>Letterforms shift the mood a lot, and all three handle Vietnamese.</td></tr>
+    <tr><td>Headline</td><td>24px · 600</td><td>25px · 700</td><td>28px · 500</td><td>Larger size with medium weight gives serifs a poised print voice.</td></tr>
+    <tr><td>Padding and gap</td><td>28px · 22px</td><td>22px · 16px</td><td>24px · 18px</td><td>Wider open space calms the eye; tighter rhythm adds energy.</td></tr>
+    <tr><td>Corners</td><td>14px · btn 10px</td><td>22px · btn 999px</td><td>0px · btn 0px</td><td>Three clear corner tiers separate the styles from afar.</td></tr>
+    <tr><td>Border and shadow</td><td>1px · light shadow</td><td>2px · 4px hard</td><td>1px · no shadow</td><td>Hard shadows feel tactile; zero shadow keeps flat paper.</td></tr>
+    <tr><td>Button pace</td><td>300ms · ease-out</td><td>160ms · bounce</td><td>200ms · ease</td><td>Slow easing feels serene; quick overshoot feels lively.</td></tr>
+  </tbody>
+</table>
+<p>None of these styles is universally better; each fits a different job. From experience, Calm suits note tools and documentation you read for hours, Playful fits student clubs and weekend workshops, and Formal fits literary journals or exhibitions.</p>
+<details><summary>Numbers for the curious</summary><div class="out">Calm (light mode): body text 14.12:1, muted text 6.76:1, primary button 7.24:1, all meeting AA.
+Calm (dark mode): body text 14.38:1, primary button 7.79:1; heading to body ratio 1.60x.
+Playful (light mode): body text 16.24:1, muted text 7.71:1, primary button 5.43:1, all meeting AA.
+Playful (dark mode): body text 15.73:1, primary button 7.03:1; heading to body ratio 1.67x.
+Formal (light mode): body text 16.81:1, muted text 7.43:1, primary button 10.03:1, all meeting AA.
+Formal (dark mode): body text 15.06:1, primary button 7.90:1; heading to body ratio 1.75x.
+Spread across the three styles: frame padding from 22 px to 28 px, corner radius from 0 px to 22 px, transition speed from 160 ms to 300 ms.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/xau.html" target="_blank" rel="noopener">the ugly version xau.html</a> (or click directly in Section 2 of the lab) and hunt for all 7 flaws in 5 minutes before opening the answers:</p>
+<details><summary>Answers: the 7 flaws in the ugly version</summary><ol>
+  <li>Flaw 1 (Formal headline): only swapped to burgundy while keeping Calm's sans font and rounded corners, blurring the two styles together.</li>
+  <li>Flaw 2 (Calm intro): shrank padding to 8px, slamming text against the border and ruining the calm breathing room.</li>
+  <li>Flaw 3 (Playful headline): used Poppins, which lacks Vietnamese diacritics and forces accented letters onto a fallback font.</li>
+  <li>Flaw 4 (Playful frame): replaced the crisp shadow with a muddy 32px black blur that dulls the warm background.</li>
+  <li>Flaw 5 (Calm primary button): drops contrast to 1.67:1 and height to 30px, failing readability and touch size.</li>
+  <li>Flaw 6 (Playful primary button): puts a sharp 0px button inside a 26px rounded frame, creating clashing corner shapes.</li>
+  <li>Flaw 7 (Formal list): wraps each row inside a shadowed white box, creating heavy nested cards on flat paper.</li>
+</ol></details>
+
+<h3>Self-check and overlay</h3>
+<p>Go to Section 3 of <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach.html?lang=en" target="_blank" rel="noopener">the interactive lab</a>, paste your HTML and CSS, and click Check my code to run all 7 measured DOM checks. Slide the opacity control to lay your page over the model. Only after fixing any misses should you open <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/loi-giai.html" target="_blank" rel="noopener">the solution loi-giai.html</a> to compare line by line.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30–45 minutes, hand-coded without AI)</strong></p>
+  <p>Bring the landing page content you built in Lesson 2.5 into these three styles, matching your pattern book from Lesson 0.3 and your five rules from Lesson 11.2. Change at least three visual decisions while still passing 7 of 7 checks:</p>
+  <ul>
+    <li><strong>Keep for the grader:</strong> the three <code>data-phong-cach</code> values (<code>tinh-lang</code>, <code>vui-nhon</code>, <code>trang-trong</code>) and classes <code>.trang</code>, <code>.tieu-de</code>, <code>.nut-chinh</code>, <code>.dau-trang</code>, <code>.so-ky</code>, <code>.gio</code>, and <code>.dong-lich</code>.</li>
+    <li><strong>Accepted ranges:</strong> Calm padding 22–36px and at least 4px wider than a sibling; corners at most 4px on Formal, 8–18px on Calm, and at least 18px on Playful (button at least 16px); primary button height at least 44px and contrast at least 4.5:1; Calm transition at least 240ms and Playful 1–200ms.</li>
+    <li><strong>Free to change:</strong> replace all copy with your own project, invent new light and dark palettes, try Fraunces on Formal, or push Calm padding to 32px with a 10px radius.</li>
+  </ul>
+  <p><strong>Done when:</strong> your file passes all 7 checks, has zero horizontal scroll at 390px and 1280px in light and dark mode, and you pick one style as your winner.</p>
+</div>
+<p>Finish by adding three lines to your <strong>design journal</strong> in your pattern book:</p>
+<ol>
+  <li><strong>What I chose:</strong> the winning style and which tokens you adjusted from the model.</li>
+  <li><strong>Why:</strong> how that voice fits your reader and the context where they open the page.</li>
+  <li><strong>What I cut:</strong> the two styles or details you dropped because they worked against your goal.</li>
+</ol>
+<p>Here is a realistic three-line example for a personal study notes page:</p>
+<ol>
+  <li>I picked the Calm version with 32px padding, 10px frame corners, and a deep indigo accent.</li>
+  <li>I read long review notes late at night, so I wanted airy margins and quiet edges that never strain my eyes.</li>
+  <li>I cut the Playful style because tilted badges felt distracting during study, and I dropped the light card shadow for a flatter surface.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "If two products share one component library but need completely different visual personalities, how would you structure CSS?"</p>
+<p><strong>Sample answer (30 seconds):</strong> "Instead of duplicating components, I keep one HTML structure and route fonts, spacing, corner radii, borders, and transition pace through semantic CSS tokens scoped to an attribute like <code>data-phong-cach</code>. The trade-off is that small character details like double rules or tilted badges still need a few targeted rules at the end, but tokens handle the bulk. I built one page in three styles this way and measured over 5.4:1 contrast across both light and dark themes."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design token</span><span class="v">a role-named variable that updates an entire visual layer at once.</span></div>
+  <div class="kv"><span class="k">data attribute</span><span class="v">a custom <code>data-</code> attribute in HTML that lets CSS switch full theme rule sets.</span></div>
+  <div class="kv"><span class="k">visual voice</span><span class="v">the overall personality created by typeface, whitespace, corners, and motion pace.</span></div>
+  <div class="kv"><span class="k">hard offset shadow</span><span class="v">a zero-blur shadow shifted along x and y to evoke printed stickers or cards.</span></div>
+  <div class="kv"><span class="k">editorial rule</span><span class="v">a hairline or double horizontal divider used instead of boxed cards.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Keeping one HTML shell and swapping <code>data-phong-cach</code> lets you explore multiple visual directions without duplicating markup.</li>
+  <li>Distinct styles require shifting typography, breathing room, corner radii, borders, and motion pace together.</li>
+  <li>Always swap tokens first and add small shape tweaks last so each theme stays easy to edit.</li>
+  <li>No style is inherently better; pick the one that fits the job and record why in your journal.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Using CSS custom properties</span><span class="lc-sub">developer.mozilla.org · Official guide to CSS variables and scoped inheritance</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C: Understanding Contrast (Minimum)</span><span class="lc-sub">w3.org · Standard AA contrast rules across light and dark themes</span></span>
+</a>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiên bản xấu — Tìm 7 lỗi của căn nhà 3D</title>
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #1e211d;
+  --muted: #5a6058;
+  --line: #dedbd2;
+  --mark: #a33b1f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14181a;
+    --surface: #1b2124;
+    --ink: #eceee9;
+    --muted: #a1aba4;
+    --line: #2d363b;
+    --mark: #f2a08a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px) 20px 64px;
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3.6vw, 34px);
+  line-height: 1.2;
+  font-weight: 650;
+}
+.sub { margin: 0 0 20px; color: var(--muted); max-width: 64ch; }
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.spot {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.spot:hover, .spot:focus-visible {
+  border-color: var(--mark);
+  background: rgba(163, 59, 31, 0.12);
+  outline: none;
+}
+.spot.picked {
+  border-color: var(--mark);
+  background: rgba(163, 59, 31, 0.18);
+}
+.bar {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 15px;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Phiên bản có 7 lỗi dựng hình và ánh sáng</h1>
+  <p class="sub">Nhìn kỹ bức hình trong năm phút và bấm đánh dấu những chỗ bạn thấy bất thường. Khi muốn xem lời giải thích chi tiết cho từng lỗi, mở mục Tìm lỗi trên trang mô phỏng.</p>
+
+  <div class="stage" data-xau>
+    <img src="../nha/xau.webp" width="960" height="720" alt="Căn nhà 3D mắc bảy lỗi thật về mái, ống khói, cửa, bụi cây, ánh sáng, màu sắc và máy ảnh">
+    <button type="button" class="spot" data-loi="1" style="left:60%;top:13%;width:15%;height:24%" aria-label="Vùng kiểm tra 1"></button>
+    <button type="button" class="spot" data-loi="2" style="left:58%;top:0%;width:9%;height:13%" aria-label="Vùng kiểm tra 2"></button>
+    <button type="button" class="spot" data-loi="3" style="left:29%;top:43%;width:12%;height:29%" aria-label="Vùng kiểm tra 3"></button>
+    <button type="button" class="spot" data-loi="4" style="left:64%;top:63%;width:26%;height:23%" aria-label="Vùng kiểm tra 4"></button>
+    <button type="button" class="spot" data-loi="5" style="left:60%;top:37%;width:15%;height:25%" aria-label="Vùng kiểm tra 5"></button>
+    <button type="button" class="spot" data-loi="6" style="left:37%;top:18%;width:23%;height:25%" aria-label="Vùng kiểm tra 6"></button>
+    <button type="button" class="spot" data-loi="7" style="left:8%;top:42%;width:20%;height:30%" aria-label="Vùng kiểm tra 7"></button>
+  </div>
+
+  <p class="bar" id="status" role="status">Bạn đã đánh dấu 0 / 7 vùng lỗi. Hãy ghi chú nhanh lý do bạn thấy mỗi vùng bị hỏng trước khi đối chiếu đáp án.</p>
+</main>
+<script>
+(() => {
+  const picked = new Set();
+  const status = document.getElementById('status');
+  document.querySelectorAll('.spot').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.loi;
+      if (picked.has(id)) { picked.delete(id); el.classList.remove('picked'); }
+      else { picked.add(id); el.classList.add('picked'); }
+      status.textContent = `Bạn đã đánh dấu ${picked.size} / 7 vùng lỗi. Hãy ghi chú nhanh lý do bạn thấy mỗi vùng bị hỏng trước khi đối chiếu đáp án.`;
+    });
+  });
+})();
+</script>
+</body>
+</html>

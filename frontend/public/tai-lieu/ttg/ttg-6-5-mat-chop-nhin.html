@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.5 — Mắt chớp và nhìn theo con trỏ</title>
+<meta name="tieu-de-en" content="6.5 — Eyes that blink and follow the pointer">
+<meta name="tieu-de-vi" content="6.5 — Mắt chớp và nhìn theo con trỏ">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  :root {
+    --k-stage: #efeee7;
+    --k-shell-lit: #3e7365;
+    --k-shell-shade: #2a5247;
+    --k-metal-lit: #667872;
+    --k-metal-shade: #485752;
+    --k-visor: #15201d;
+    --k-visor-hi: #2b423c;
+    --k-eye: #7ef2cb;
+    --k-pupil: #10241f;
+    --k-mouth: #58d4ac;
+    --k-signal-lit: #eb9834;
+    --k-signal-shade: #c27419;
+    --k-panel: #1f332e;
+    --k-shadow: rgba(21, 32, 29, 0.14);
+    --k-dot-ring: rgba(235, 152, 52, 0.30);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --k-stage: #13191b;
+      --k-shell-lit: #529482;
+      --k-shell-shade: #346457;
+      --k-metal-lit: #768a83;
+      --k-metal-shade: #51625c;
+      --k-visor: #0e1614;
+      --k-visor-hi: #233832;
+      --k-eye: #86f7d1;
+      --k-pupil: #0b1815;
+      --k-mouth: #62dbb4;
+      --k-signal-lit: #f4ad52;
+      --k-signal-shade: #c97f26;
+      --k-panel: #1a2c27;
+      --k-shadow: rgba(0, 0, 0, 0.45);
+      --k-dot-ring: rgba(244, 173, 82, 0.32);
+    }
+  }
+
+  .k-shadow { fill: var(--k-shadow); }
+  .k-shell-lit { fill: var(--k-shell-lit); }
+  .k-shell-shade { fill: var(--k-shell-shade); }
+  .k-metal-lit { fill: var(--k-metal-lit); }
+  .k-metal-shade { fill: var(--k-metal-shade); }
+  .k-visor { fill: var(--k-visor); }
+  .k-visor-hi { fill: var(--k-visor-hi); }
+  .k-eye { fill: var(--k-eye); }
+  .k-pupil { fill: var(--k-pupil); }
+  .k-mouth { fill: var(--k-mouth); }
+  .k-catch { fill: #ffffff; }
+  .k-sig-lit { fill: var(--k-signal-lit); }
+  .k-sig-shade { fill: var(--k-signal-shade); }
+  .k-panel { fill: var(--k-panel); }
+  .k-dot-ring { fill: none; stroke: var(--k-dot-ring); stroke-width: 2; }
+
+  .lab-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lab-grid > *,
+  [data-xau] .ugly-card > * {
+    min-width: 0;
+  }
+
+  .lab-grid pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .stage-box {
+    background: var(--k-stage);
+    border-radius: var(--bo);
+    padding: var(--s4);
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .stage-box svg {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .stage-note {
+    margin: var(--s2) 0 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font-size: var(--c1);
+    color: var(--phu);
+    text-align: center;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: var(--s3) 0;
+  }
+
+  .sliders {
+    display: grid;
+    gap: var(--s3) var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    margin-bottom: var(--s4);
+  }
+
+  .sliders label {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .sliders input[type="range"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--chu);
+  }
+
+  .code-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin-bottom: var(--s2);
+  }
+
+  .diff-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: var(--c1);
+  }
+
+  .diff-list li {
+    margin: 4px 0;
+  }
+
+  .metrics-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    font-size: var(--c1);
+    color: var(--phu);
+    margin: var(--s2) 0 var(--s3);
+  }
+
+  /* Section 2: Ugly version spotter */
+  [data-xau] .ugly-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: center;
+    padding: var(--s4);
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    margin-bottom: var(--s4);
+  }
+
+  [data-xau] .ugly-stage {
+    background: var(--k-stage);
+    border-radius: 10px;
+    padding: var(--s3);
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  [data-xau] .ugly-stage svg {
+    width: 100%;
+    max-width: 248px;
+    height: auto;
+    display: block;
+  }
+
+  [data-xau] .hit {
+    cursor: pointer;
+    transition: outline-color 120ms ease;
+  }
+
+  [data-xau] .hit:focus-visible {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+
+  [data-xau] .hit.is-hint {
+    outline: 3px dashed var(--vang);
+    outline-offset: 3px;
+  }
+
+  [data-xau] .hit.is-found {
+    outline: 3px solid var(--nhan);
+    outline-offset: 2px;
+  }
+
+  [data-xau] .ugly-row {
+    padding: 10px 12px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    font-size: var(--c1);
+    margin-bottom: var(--s2);
+  }
+
+  [data-xau] .ugly-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 8px;
+  }
+
+  [data-xau] .ugly-mini-btn {
+    height: 28px;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 20px;
+    border: 1px solid #dcdcd3;
+    background: #ffffff;
+    color: #9ba39e;
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  .found-list {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  /* Section 3: Grader & Overlay */
+  textarea#code-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 220px;
+    padding: var(--s3);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    background: var(--nen);
+    color: var(--chu);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .check-list {
+    display: grid;
+    gap: var(--s2);
+    margin-top: var(--s3);
+  }
+
+  .check-item {
+    padding: var(--s3) var(--s4);
+    border-radius: 8px;
+    background: var(--nhan-nen);
+    font-size: var(--c1);
+    overflow-wrap: break-word;
+  }
+
+  .check-item.fail {
+    background: var(--canh-nen);
+  }
+
+  .check-item strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    height: 440px;
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+    background: var(--nen);
+  }
+
+  .overlay-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .hidden-runner {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 820px;
+    height: 440px;
+    border: 0;
+    z-index: 99;
+    opacity: 0.01;
+    pointer-events: none;
+  }
+
+  .tep-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s3);
+    font-size: var(--c1);
+  }
+
+  .tep-links a {
+    color: var(--nhan);
+  }
+
+  @media (max-width: 760px) {
+    .lab-grid,
+    [data-xau] .ugly-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .overlay-wrap {
+      height: 520px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-6-5-mat-chop-nhin">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>6.5 — Eyes that blink and follow the pointer</span>
+    <span data-vi>6.5 — Mắt chớp và nhìn theo con trỏ</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Tune Kibi's pupil clamp, gaze lag, and irregular blink rhythm, hunt seven real flaws, then run the sandboxed grader on your own code.</span>
+    <span data-vi>Kéo thử giới hạn con ngươi, độ trễ nhìn và nhịp chớp của Kibi, tìm bảy lỗi thật, rồi chạy máy chấm trên mã bạn tự gõ.</span>
+  </p>
+
+  <!-- SECTION 1: PLAYGROUND -->
+  <section class="san" aria-labelledby="sec-play">
+    <h2 id="sec-play">
+      <span data-en>1. Tune the eyes</span>
+      <span data-vi>1. Kéo thử các thông số mắt</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Move your pointer across Kibi's stage or pick a target corner. Click Run motion to watch the gaze lag and irregular blinks.</span>
+      <span data-vi>Rê con trỏ trên khung của Kibi hoặc bấm chọn góc nhìn. Bấm Chạy thử để xem độ trễ và nhịp chớp không đều.</span>
+    </p>
+
+    <div class="lab-grid">
+      <div>
+        <div class="stage-box" id="play-stage">
+          <svg id="play-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Kibi interactive stage">
+            <defs>
+              <clipPath id="p-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="p-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="p-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="p-arm-l"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="p-arm-r"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="k-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="k-metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="k-metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="k-metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="k-metal-shade"/>
+            </g>
+            <g>
+              <g transform="rotate(10 108 198)">
+                <circle cx="108" cy="198" r="9" class="k-metal-lit"/>
+                <g clip-path="url(#p-arm-l)">
+                  <rect x="86" y="188" width="20" height="52" rx="10" class="k-shell-shade"/>
+                  <rect x="82" y="184" width="20" height="52" rx="10" class="k-shell-lit"/>
+                </g>
+                <circle cx="96" cy="242" r="8" class="k-metal-lit"/>
+              </g>
+              <g transform="rotate(-38 212 198)">
+                <circle cx="212" cy="198" r="9" class="k-metal-shade"/>
+                <g clip-path="url(#p-arm-r)">
+                  <rect x="214" y="188" width="20" height="52" rx="10" class="k-shell-shade"/>
+                  <rect x="213" y="182" width="20" height="52" rx="10" class="k-shell-lit"/>
+                </g>
+                <circle cx="224" cy="242" r="8" class="k-metal-shade"/>
+              </g>
+            </g>
+            <g clip-path="url(#p-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="k-shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="k-panel"/>
+              <circle cx="144" cy="213" r="7" class="k-eye"/>
+              <circle cx="142" cy="211" r="2" class="k-catch"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="k-sig-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="k-mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="k-metal-shade"/>
+            <g>
+              <rect x="76" y="96" width="14" height="32" rx="7" class="k-metal-lit"/>
+              <rect x="230" y="96" width="14" height="32" rx="7" class="k-metal-shade"/>
+            </g>
+            <g>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="k-metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="k-metal-shade"/>
+              <g clip-path="url(#p-bulb)">
+                <circle cx="160" cy="32" r="9" class="k-sig-shade"/>
+                <circle cx="157" cy="29" r="9" class="k-sig-lit"/>
+              </g>
+              <circle cx="157" cy="29" r="2.5" class="k-catch"/>
+            </g>
+            <g clip-path="url(#p-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="k-shell-lit"/>
+            </g>
+            <g>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+              <rect x="112" y="82" width="28" height="4" rx="2" class="k-visor-hi"/>
+              <g>
+                <circle cx="160" cy="127" r="10" class="k-mouth"/>
+                <circle cx="160" cy="120" r="13" class="k-visor"/>
+              </g>
+              <g id="play-eyes">
+                <g transform="translate(136 110)">
+                  <g class="p-lid">
+                    <circle cx="0" cy="0" r="12" class="k-eye"/>
+                    <g class="p-pupil">
+                      <circle cx="0" cy="0" r="5" class="k-pupil p-pupil-shape"/>
+                      <circle cx="-1.6" cy="-1.6" r="1.8" class="k-catch p-catch-shape"/>
+                    </g>
+                  </g>
+                </g>
+                <g transform="translate(184 110)">
+                  <g class="p-lid">
+                    <circle cx="0" cy="0" r="12" class="k-eye"/>
+                    <g class="p-pupil">
+                      <circle cx="0" cy="0" r="5" class="k-pupil p-pupil-shape"/>
+                      <circle cx="-1.6" cy="-1.6" r="1.8" class="k-catch p-catch-shape"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g id="p-dot" transform="translate(264 72)" aria-hidden="true">
+              <circle cx="0" cy="0" r="9" class="k-dot-ring"/>
+              <circle cx="0" cy="0" r="4.5" class="k-sig-lit"/>
+            </g>
+          </svg>
+          <p class="stage-note" id="play-status"></p>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-run" class="chinh" type="button" aria-pressed="false">
+            <span data-en>Run motion</span>
+            <span data-vi>Chạy thử</span>
+          </button>
+          <button id="btn-blink" type="button">
+            <span data-en>Blink now</span>
+            <span data-vi>Chớp ngay</span>
+          </button>
+          <button id="btn-hide" type="button" aria-pressed="false">
+            <span data-en>Simulate hidden tab</span>
+            <span data-vi>Giả lập ẩn thẻ</span>
+          </button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" data-aim="56,72">
+            <span data-en>Top left</span>
+            <span data-vi>Trái trên</span>
+          </button>
+          <button type="button" data-aim="264,72">
+            <span data-en>Top right</span>
+            <span data-vi>Phải trên</span>
+          </button>
+          <button type="button" data-aim="160,110">
+            <span data-en>Center</span>
+            <span data-vi>Giữa mắt</span>
+          </button>
+          <button type="button" data-aim="260,250">
+            <span data-en>Bottom right</span>
+            <span data-vi>Phải dưới</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sliders">
+          <label>
+            <span class="slider-head">
+              <span><span data-en>Pupil radius</span><span data-vi>Bán kính con ngươi</span></span>
+              <span class="so" id="val-pupilR"></span>
+            </span>
+            <input id="sl-pupilR" type="range" min="3" max="9" step="0.5" value="5">
+          </label>
+          <label>
+            <span class="slider-head">
+              <span><span data-en>Rim margin</span><span data-vi>Viền sáng tối thiểu</span></span>
+              <span class="so" id="val-rimMargin"></span>
+            </span>
+            <input id="sl-rimMargin" type="range" min="0" max="5" step="0.5" value="2">
+          </label>
+          <label>
+            <span class="slider-head">
+              <span><span data-en>Follow speed</span><span data-vi>Tốc độ đuổi theo</span></span>
+              <span class="so" id="val-followSpeed"></span>
+            </span>
+            <input id="sl-followSpeed" type="range" min="1" max="30" step="0.5" value="8">
+          </label>
+          <label>
+            <span class="slider-head">
+              <span><span data-en>Min blink gap (s)</span><span data-vi>Chờ chớp ngắn nhất (s)</span></span>
+              <span class="so" id="val-blinkMin"></span>
+            </span>
+            <input id="sl-blinkMin" type="range" min="0.6" max="4" step="0.2" value="2.2">
+          </label>
+          <label>
+            <span class="slider-head">
+              <span><span data-en>Max blink gap (s)</span><span data-vi>Chờ chớp dài nhất (s)</span></span>
+              <span class="so" id="val-blinkMax"></span>
+            </span>
+            <input id="sl-blinkMax" type="range" min="1.2" max="8" step="0.2" value="5.4">
+          </label>
+          <label>
+            <span class="slider-head">
+              <span><span data-en>Blink close (ms)</span><span data-vi>Thời gian nhắm (ms)</span></span>
+              <span class="so" id="val-blinkClose"></span>
+            </span>
+            <input id="sl-blinkClose" type="range" min="30" max="240" step="10" value="70">
+          </label>
+        </div>
+
+        <div class="metrics-strip" id="play-metrics"></div>
+
+        <div class="code-bar">
+          <strong>
+            <span data-en>Live code changes</span>
+            <span data-vi>Những dòng mã đang đổi</span>
+          </strong>
+          <div class="btn-row" style="margin:0">
+            <button id="btn-copy" type="button">
+              <span data-en>Copy code</span>
+              <span data-vi>Chép mã</span>
+            </button>
+            <button id="btn-reset" type="button">
+              <span data-en>Reset to model</span>
+              <span data-vi>Về mẫu</span>
+            </button>
+          </div>
+        </div>
+        <pre><code id="live-code"></code></pre>
+        <div id="diff-box" class="ket"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SPOT THE 7 MISTAKES -->
+  <section class="san" aria-labelledby="sec-ugly">
+    <h2 id="sec-ugly">
+      <span data-en>2. Spot the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi trên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click or press Enter on any part of the flawed card that looks or behaves wrong.</span>
+      <span data-vi>Bấm hoặc nhấn Enter vào chỗ bạn thấy sai trên thẻ xấu bên dưới.</span>
+    </p>
+
+    <div class="btn-row">
+      <strong class="so" id="ugly-count" style="align-self:center;margin-right:8px"></strong>
+      <button id="btn-ugly-play" type="button" aria-pressed="false">
+        <span data-en>Preview flawed motion</span>
+        <span data-vi>Xem bản xấu chạy</span>
+      </button>
+      <button id="btn-hint" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="btn-ugly-reset" type="button">
+        <span data-en>Reset</span>
+        <span data-vi>Làm lại</span>
+      </button>
+      <a href="ttg-6-5-mat-chop-nhin/xau.html" target="_blank" rel="noopener" style="align-self:center;color:var(--nhan)">
+        <span data-en>Open full ugly file</span>
+        <span data-vi>Mở tệp bản xấu riêng</span>
+      </a>
+    </div>
+
+    <div data-xau id="ugly-root">
+      <div class="ugly-card">
+        <div class="ugly-stage" id="ugly-stage">
+          <svg id="ugly-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Flawed Kibi with eye bugs">
+            <defs>
+              <clipPath id="u-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="u-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="u-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+            </defs>
+            <ellipse cx="160" cy="292" rx="64" ry="8" class="k-shadow"/>
+            <g>
+              <rect x="128" y="246" width="20" height="36" rx="10" class="k-metal-lit"/>
+              <rect x="172" y="246" width="20" height="36" rx="10" class="k-metal-shade"/>
+              <rect x="120" y="272" width="30" height="16" rx="8" class="k-metal-lit"/>
+              <rect x="170" y="272" width="30" height="16" rx="8" class="k-metal-shade"/>
+            </g>
+            <g clip-path="url(#u-torso)">
+              <rect x="108" y="174" width="104" height="80" rx="24" class="k-shell-shade"/>
+              <rect x="96" y="166" width="104" height="80" rx="24" class="k-shell-lit"/>
+            </g>
+            <g>
+              <rect x="126" y="196" width="68" height="34" rx="10" class="k-panel"/>
+              <circle cx="144" cy="213" r="7" class="k-eye"/>
+              <circle cx="142" cy="211" r="2" class="k-catch"/>
+              <rect x="160" y="206" width="22" height="5" rx="2.5" class="k-sig-lit"/>
+              <rect x="160" y="215" width="14" height="5" rx="2.5" class="k-mouth"/>
+            </g>
+            <rect x="144" y="160" width="32" height="18" rx="6" class="k-metal-shade"/>
+            <rect x="76" y="96" width="14" height="32" rx="7" class="k-metal-lit"/>
+            <rect x="230" y="96" width="14" height="32" rx="7" class="k-metal-shade"/>
+            <g>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="k-metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="k-metal-shade"/>
+              <g clip-path="url(#u-bulb)">
+                <circle cx="160" cy="32" r="9" class="k-sig-shade"/>
+                <circle cx="157" cy="29" r="9" class="k-sig-lit"/>
+              </g>
+            </g>
+            <g clip-path="url(#u-head)">
+              <rect x="88" y="60" width="144" height="104" rx="30" class="k-shell-shade"/>
+              <rect x="76" y="50" width="144" height="104" rx="30" class="k-shell-lit"/>
+            </g>
+            <rect x="104" y="76" width="112" height="72" rx="14" class="k-visor"/>
+            <rect x="112" y="82" width="28" height="4" rx="2" class="k-visor-hi"/>
+            <g>
+              <circle cx="160" cy="127" r="10" class="k-mouth"/>
+              <circle cx="160" cy="120" r="13" class="k-visor"/>
+            </g>
+
+            <!-- Flaw 1: Left pupil straddles outside the eye -->
+            <g class="hit" data-loi="1" tabindex="0" role="button" aria-label="Left eye pupil">
+              <circle cx="136" cy="110" r="16" fill="transparent"/>
+              <circle cx="136" cy="110" r="12" class="k-eye"/>
+              <circle id="u-pupil-l" cx="146" cy="104" r="5" class="k-pupil"/>
+            </g>
+            <!-- Flaw 3: Detached catchlight left behind -->
+            <g class="hit" data-loi="3" tabindex="0" role="button" aria-label="Detached catchlight">
+              <circle cx="130" cy="105" r="9" fill="transparent"/>
+              <circle cx="131" cy="106" r="2.6" class="k-catch"/>
+            </g>
+            <!-- Flaw 2: Right eyelid shrunk around (0, 0) instead of eye center -->
+            <g class="hit" data-loi="2" tabindex="0" role="button" aria-label="Right eyelid pivot">
+              <rect x="168" y="74" width="34" height="32" fill="transparent"/>
+              <g id="u-lid-r" transform="scale(1 0.78)">
+                <circle cx="184" cy="110" r="12" class="k-eye"/>
+                <circle id="u-pupil-r" cx="188" cy="107" r="5" class="k-pupil"/>
+                <circle id="u-catch-r" cx="186.4" cy="105.4" r="1.8" class="k-catch"/>
+              </g>
+            </g>
+            <circle id="u-dot" cx="264" cy="72" r="4.5" class="k-sig-lit"/>
+          </svg>
+        </div>
+
+        <div>
+          <h3 style="margin-top:0">Kibi</h3>
+          <div class="ugly-row hit" data-loi="4" tabindex="0" role="button">
+            <span><span data-en>Pointer tracking:</span><span data-vi>Theo con trỏ:</span> <span class="so" id="u4-val">(264; 72)</span></span>
+          </div>
+          <div class="ugly-row hit" data-loi="5" tabindex="0" role="button">
+            <span><span data-en>Blink rhythm:</span><span data-vi>Nhịp chớp:</span> <span class="so" id="u5-val"></span></span>
+          </div>
+          <div class="ugly-row hit" data-loi="6" tabindex="0" role="button">
+            <span><span data-en>Status:</span><span data-vi>Trạng thái:</span> <span class="so" id="u6-val"></span></span>
+          </div>
+          <div class="ugly-actions hit" data-loi="7" tabindex="0" role="button">
+            <span class="ugly-mini-btn"><span data-en>Replay</span><span data-vi>Chạy lại</span></span>
+            <span class="ugly-mini-btn"><span data-en>Blink</span><span data-vi>Chớp mắt</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ugly-detail" class="ket luu-y" aria-live="polite"></div>
+    <div id="ugly-found" class="found-list"></div>
+  </section>
+
+  <!-- SECTION 3: AUTO-GRADER & OVERLAY -->
+  <section class="san" aria-labelledby="sec-grade">
+    <h2 id="sec-grade">
+      <span data-en>3. Auto-grade your code and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã của bạn và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. It runs inside a sandboxed iframe (scripts allowed, no same-origin access) for about two seconds, then reports seven live checks.</span>
+      <span data-vi>Dán trọn tệp HTML bạn tự gõ vào ô dưới đây. Mã chạy trong iframe cô lập (chỉ cho script, không chung gốc) chừng hai giây rồi trả về bảy tiêu chí đo thật.</span>
+    </p>
+
+    <label for="code-input" style="display:block;margin-bottom:6px;font-size:14px;color:var(--phu)">
+      <span data-en>Your HTML + CSS + JavaScript</span>
+      <span data-vi>Mã HTML + CSS + JavaScript của bạn</span>
+    </label>
+    <textarea id="code-input" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+    <div class="btn-row">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-paste-good" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div id="grade-summary" class="ket" aria-live="polite" style="display:none"></div>
+    <div id="grade-results" class="check-list"></div>
+
+    <h3>
+      <span data-en>Visual overlay: your page over the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên bản mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label style="min-width:min(220px, 100%)">
+        <span class="slider-head">
+          <span><span data-en>Your layer opacity</span><span data-vi>Độ rõ bản của bạn</span></span>
+          <span class="so" id="val-opacity"></span>
+        </span>
+        <input id="sl-opacity" type="range" min="0" max="100" step="1" value="50">
+      </label>
+    </div>
+    <div class="overlay-wrap">
+      <iframe id="model-preview" src="ttg-6-5-mat-chop-nhin/mau.html" title="Model reference"></iframe>
+      <iframe id="user-preview" sandbox="allow-scripts" title="Your code overlay" style="opacity:0.5"></iframe>
+    </div>
+
+    <div class="tep-links">
+      <a href="ttg-6-5-mat-chop-nhin/mau.html" target="_blank" rel="noopener"><span data-en>Open model</span><span data-vi>Mở mẫu</span></a>
+      <a href="ttg-6-5-mat-chop-nhin/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter</span><span data-vi>Mở tệp bắt đầu</span></a>
+      <a href="ttg-6-5-mat-chop-nhin/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution</span><span data-vi>Mở lời giải</span></a>
+    </div>
+  </section>
+
+  <iframe id="grade-frame" class="hidden-runner" sandbox="allow-scripts" title="Auto-grader sandbox"></iframe>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- SECTION 1: PLAYGROUND ---------- */
+  const MODEL = {
+    pupilR: 5,
+    rimMargin: 2,
+    followSpeed: 8,
+    blinkMin: 2.2,
+    blinkMax: 5.4,
+    blinkClose: 70,
+  };
+  const cfg = { ...MODEL };
+  const EYE_R = 12;
+  const BLINK_OPEN = 110;
+  const MIN_OPEN = 0.08;
+  const CENTERS = [{ x: 136, y: 110 }, { x: 184, y: 110 }];
+
+  const playSvg = $('#play-svg');
+  const pPupils = $$('.p-pupil', playSvg);
+  const pShapes = $$('.p-pupil-shape', playSvg);
+  const pCatches = $$('.p-catch-shape', playSvg);
+  const pLids = $$('.p-lid', playSvg);
+  const pDot = $('#p-dot');
+
+  let targetPt = { x: 264, y: 72 };
+  const cur = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
+  const goal = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
+  let playing = false;
+  let simHidden = false;
+  let rafId = 0;
+  let lastT = 0;
+  let blinkStart = -1;
+  let blinkTimer = 0;
+  let rngState = 6501 >>> 0;
+  let doubleArmed = false;
+
+  const nextRand = () => {
+    rngState = (rngState * 1664525 + 1013904223) >>> 0;
+    return rngState / 4294967296;
+  };
+
+  const maxOffset = () => Math.max(0, EYE_R - cfg.pupilR - cfg.rimMargin);
+
+  function clampVec(dx, dy, lim) {
+    const d = Math.hypot(dx, dy);
+    if (d <= lim || d === 0) return { x: dx, y: dy };
+    const k = lim / d;
+    return { x: dx * k, y: dy * k };
+  }
+
+  function recomputeGoals() {
+    const lim = maxOffset();
+    CENTERS.forEach((c, i) => {
+      goal[i] = clampVec(targetPt.x - c.x, targetPt.y - c.y, lim);
+    });
+  }
+
+  function applyVisualPupils(arr) {
+    pPupils.forEach((el, i) => {
+      el.setAttribute('transform', `translate(${arr[i].x.toFixed(2)} ${arr[i].y.toFixed(2)})`);
+    });
+  }
+
+  function applyEyeShapes() {
+    pShapes.forEach((el) => el.setAttribute('r', String(cfg.pupilR)));
+    const catchR = Math.max(1, +(cfg.pupilR * 0.36).toFixed(1));
+    const catchOff = +(-cfg.pupilR * 0.32).toFixed(1);
+    pCatches.forEach((el) => {
+      el.setAttribute('r', String(catchR));
+      el.setAttribute('cx', String(catchOff));
+      el.setAttribute('cy', String(catchOff));
+    });
+  }
+
+  function setDot(pt) {
+    const x = Math.max(16, Math.min(304, pt.x));
+    const y = Math.max(16, Math.min(304, pt.y));
+    pDot.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  }
+
+  function blinkScale(now) {
+    if (blinkStart < 0) return 1;
+    const e = Math.max(0, now - blinkStart);
+    if (e < cfg.blinkClose) return 1 - (1 - MIN_OPEN) * (e / cfg.blinkClose);
+    if (e < cfg.blinkClose + BLINK_OPEN) return MIN_OPEN + (1 - MIN_OPEN) * ((e - cfg.blinkClose) / BLINK_OPEN);
+    blinkStart = -1;
+    return 1;
+  }
+
+  function schedulePlayBlink() {
+    clearTimeout(blinkTimer);
+    if (!playing || simHidden || reducedMotion.matches) return;
+    let delay;
+    if (doubleArmed) {
+      doubleArmed = false;
+      delay = 260;
+    } else {
+      const lo = Math.min(cfg.blinkMin, cfg.blinkMax) * 1000;
+      const hi = Math.max(cfg.blinkMin, cfg.blinkMax) * 1000;
+      delay = Math.round(lo + nextRand() * (hi - lo));
+      doubleArmed = nextRand() < 0.22;
+    }
+    blinkTimer = setTimeout(() => {
+      if (!playing || simHidden) return;
+      blinkStart = performance.now();
+      schedulePlayBlink();
+    }, delay);
+  }
+
+  function tickPlay(now) {
+    const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
+    lastT = now;
+    const f = Math.min(1, cfg.followSpeed * dt);
+    for (let i = 0; i < 2; i++) {
+      cur[i].x += (goal[i].x - cur[i].x) * f;
+      cur[i].y += (goal[i].y - cur[i].y) * f;
+    }
+    applyVisualPupils(cur);
+    const sy = blinkScale(now);
+    pLids.forEach((el) => el.setAttribute('transform', `scale(1 ${sy.toFixed(3)})`));
+    if (playing && !simHidden) rafId = requestAnimationFrame(tickPlay);
+  }
+
+  function stopPlayLoop() {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    lastT = 0;
+    clearTimeout(blinkTimer);
+    blinkStart = -1;
+    pLids.forEach((el) => el.setAttribute('transform', 'scale(1 1)'));
+  }
+
+  function renderPlayUI() {
+    $('#val-pupilR').textContent = fmt(cfg.pupilR, 1);
+    $('#val-rimMargin').textContent = fmt(cfg.rimMargin, 1);
+    $('#val-followSpeed').textContent = fmt(cfg.followSpeed, 1);
+    $('#val-blinkMin').textContent = fmt(cfg.blinkMin, 1) + ' s';
+    $('#val-blinkMax').textContent = fmt(cfg.blinkMax, 1) + ' s';
+    $('#val-blinkClose').textContent = fmt(cfg.blinkClose, 0) + ' ms';
+
+    const lim = maxOffset();
+    const factor60 = Math.min(1, cfg.followSpeed / 60);
+    const frames95 = factor60 >= 1 ? 1 : Math.ceil(Math.log(0.05) / Math.log(1 - factor60));
+    const ms95 = Math.round((frames95 * 1000) / 60);
+
+    $('#play-metrics').innerHTML = [
+      `<span>${UX.t('Max travel', 'Bán kính dịch tối đa')}: <strong class="so">${fmt(lim, 1)}</strong></span>`,
+      `<span>${UX.t('95% settle time', 'Tới 95% đích')}: <strong class="so">${ms95} ms</strong></span>`,
+      `<span>${UX.t('One blink', 'Một cái chớp')}: <strong class="so">${cfg.blinkClose + BLINK_OPEN} ms</strong></span>`,
+    ].join('');
+
+    const lo = Math.round(Math.min(cfg.blinkMin, cfg.blinkMax) * 1000);
+    const hi = Math.round(Math.max(cfg.blinkMin, cfg.blinkMax) * 1000);
+    $('#live-code').textContent = [
+      `<!-- SVG pupil radius -->`,
+      `<circle cx="0" cy="0" r="${cfg.pupilR}" class="pupil"/>`,
+      ``,
+      `/* JS constants */`,
+      `const MAX_OFFSET = ${lim}; // 12 - ${cfg.pupilR} - ${cfg.rimMargin}`,
+      `const FOLLOW_SPEED = ${cfg.followSpeed};`,
+      `const BLINK_CLOSE = ${cfg.blinkClose};`,
+      `const MIN_BLINK_GAP = ${lo};`,
+      `const MAX_BLINK_GAP = ${hi};`,
+    ].join('\n');
+
+    const labels = {
+      pupilR: UX.t('Pupil radius', 'Bán kính con ngươi'),
+      rimMargin: UX.t('Rim margin', 'Viền sáng tối thiểu'),
+      followSpeed: UX.t('Follow speed', 'Tốc độ đuổi theo'),
+      blinkMin: UX.t('Min blink gap', 'Chờ chớp ngắn nhất'),
+      blinkMax: UX.t('Max blink gap', 'Chờ chớp dài nhất'),
+      blinkClose: UX.t('Blink close', 'Thời gian nhắm'),
+    };
+    const diffs = [];
+    for (const k of Object.keys(MODEL)) {
+      const d = +(cfg[k] - MODEL[k]).toFixed(2);
+      if (d !== 0) {
+        const sign = d > 0 ? '+' : '';
+        const unit = k === 'blinkClose' ? ' ms' : (k.startsWith('blink') ? ' s' : '');
+        const dec = k === 'blinkClose' ? 0 : 1;
+        diffs.push(`<li>${labels[k]}: <strong class="so">${sign}${fmt(d, dec)}${unit}</strong> (${UX.t('model', 'mẫu')}: ${fmt(MODEL[k], dec)}${unit})</li>`);
+      }
+    }
+    const diffBox = $('#diff-box');
+    if (!diffs.length) {
+      diffBox.className = 'ket';
+      diffBox.textContent = UX.t('Every parameter matches the model.', 'Mọi thông số đang khớp đúng với mẫu.');
+    } else {
+      diffBox.className = 'ket luu-y';
+      diffBox.innerHTML = `<strong>${UX.t('Difference from model', 'Đang lệch so với mẫu')}:</strong><ul class="diff-list">${diffs.join('')}</ul>`;
+    }
+
+    const status = $('#play-status');
+    if (simHidden) {
+      status.textContent = UX.t('Paused: simulated hidden tab (0 frames/sec).', 'Đã dừng: đang giả lập ẩn thẻ (0 khung hình mỗi giây).');
+    } else if (reducedMotion.matches) {
+      status.textContent = UX.t('Reduced motion is on: eyes move directly without blinking.', 'Đang bật giảm chuyển động: mắt chuyển thẳng tới đích, không tự chớp.');
+    } else if (playing) {
+      status.textContent = UX.t('Motion running: move pointer over Kibi to feel the lag.', 'Đang chạy: rê con trỏ quanh Kibi để cảm nhận độ trễ.');
+    } else {
+      status.textContent = UX.t('Paused on opening frame. Click Run motion to animate.', 'Đang dừng ở khung mở đầu. Bấm Chạy thử để xem chuyển động.');
+    }
+  }
+
+  for (const k of Object.keys(MODEL)) {
+    const sl = $('#sl-' + k);
+    sl.addEventListener('input', () => {
+      cfg[k] = parseFloat(sl.value);
+      applyEyeShapes();
+      recomputeGoals();
+      if (!playing || simHidden || reducedMotion.matches) {
+        cur[0] = { ...goal[0] };
+        cur[1] = { ...goal[1] };
+        applyVisualPupils(cur);
+      }
+      renderPlayUI();
+    });
+  }
+
+  $('#play-stage').addEventListener('pointermove', (e) => {
+    const r = playSvg.getBoundingClientRect();
+    targetPt = {
+      x: ((e.clientX - r.left) / r.width) * 320,
+      y: ((e.clientY - r.top) / r.height) * 320,
+    };
+    setDot(targetPt);
+    recomputeGoals();
+    if (!playing || simHidden || reducedMotion.matches) {
+      cur[0] = { ...goal[0] };
+      cur[1] = { ...goal[1] };
+      applyVisualPupils(cur);
+    }
+  });
+
+  $$('[data-aim]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [x, y] = btn.dataset.aim.split(',').map(Number);
+      targetPt = { x, y };
+      setDot(targetPt);
+      recomputeGoals();
+      if (!playing || simHidden || reducedMotion.matches) {
+        cur[0] = { ...goal[0] };
+        cur[1] = { ...goal[1] };
+        applyVisualPupils(cur);
+      }
+    });
+  });
+
+  $('#btn-run').addEventListener('click', () => {
+    if (reducedMotion.matches) {
+      renderPlayUI();
+      return;
+    }
+    playing = !playing;
+    $('#btn-run').setAttribute('aria-pressed', String(playing));
+    if (playing && !simHidden) {
+      rngState = 6501 >>> 0;
+      doubleArmed = false;
+      cur[0] = { x: -maxOffset() * 0.8, y: 1.5 };
+      cur[1] = { x: -maxOffset() * 0.8, y: 1.5 };
+      applyVisualPupils(cur);
+      lastT = 0;
+      rafId = requestAnimationFrame(tickPlay);
+      schedulePlayBlink();
+    } else {
+      stopPlayLoop();
+      cur[0] = { ...goal[0] };
+      cur[1] = { ...goal[1] };
+      applyVisualPupils(cur);
+    }
+    renderPlayUI();
+  });
+
+  $('#btn-blink').addEventListener('click', () => {
+    if (simHidden || reducedMotion.matches) return;
+    blinkStart = performance.now();
+    if (!playing) {
+      const once = (now) => {
+        const sy = blinkScale(now);
+        pLids.forEach((el) => el.setAttribute('transform', `scale(1 ${sy.toFixed(3)})`));
+        if (blinkStart >= 0) requestAnimationFrame(once);
+      };
+      requestAnimationFrame(once);
+    }
+  });
+
+  $('#btn-hide').addEventListener('click', () => {
+    simHidden = !simHidden;
+    $('#btn-hide').setAttribute('aria-pressed', String(simHidden));
+    if (simHidden) {
+      stopPlayLoop();
+    } else if (playing && !reducedMotion.matches) {
+      lastT = 0;
+      rafId = requestAnimationFrame(tickPlay);
+      schedulePlayBlink();
+    }
+    renderPlayUI();
+  });
+
+  $('#btn-reset').addEventListener('click', () => {
+    Object.assign(cfg, MODEL);
+    for (const k of Object.keys(MODEL)) $('#sl-' + k).value = String(MODEL[k]);
+    targetPt = { x: 264, y: 72 };
+    setDot(targetPt);
+    applyEyeShapes();
+    recomputeGoals();
+    cur[0] = { ...goal[0] };
+    cur[1] = { ...goal[1] };
+    applyVisualPupils(cur);
+    renderPlayUI();
+  });
+
+  $('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#live-code').textContent);
+      const b = $('#btn-copy');
+      const old = b.innerHTML;
+      b.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => { b.innerHTML = old; }, 1200);
+    } catch {}
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopPlayLoop();
+    else if (playing && !simHidden && !reducedMotion.matches) {
+      lastT = 0;
+      rafId = requestAnimationFrame(tickPlay);
+      schedulePlayBlink();
+    }
+  });
+
+  /* ---------- SECTION 2: SPOT 7 MISTAKES ---------- */
+  const FLAWS = {
+    1: {
+      en: ['Unclamped pupil escapes the eye', 'The pupil offset was not limited to the socket radius, so it drifts onto the dark visor.', 'Clamp the offset vector length with Math.hypot(dx, dy) and MAX_OFFSET = 5.'],
+      vi: ['Con ngươi trượt ra ngoài tròng mắt', 'Độ lệch con ngươi không bị chặn theo bán kính tròng nên vọt hẳn sang kính mặt.', 'Dùng Math.hypot(dx, dy) để co vector về đúng giới hạn MAX_OFFSET = 5.'],
+    },
+    2: {
+      en: ['Eyelid shrinks toward the top-left corner', 'Scaling around SVG (0, 0) drags the whole right eye upward whenever it blinks.', 'Wrap each eye in translate(cx cy) and draw its circles around (0, 0) before scaling Y.'],
+      vi: ['Mí mắt co lệch về góc trên trái', 'Co dọc quanh gốc (0, 0) của SVG làm cả con mắt phải bị kéo giật lên sát viền kính.', 'Bọc mỗi mắt trong nhóm translate(cx cy) rồi vẽ tại (0, 0) trước khi scaleY.'],
+    },
+    3: {
+      en: ['Catchlight stays frozen behind', 'The white highlight was left outside pupil-group, so it detaches when Kibi looks away.', 'Nest the catchlight circle inside .pupil-group so it travels with the pupil.'],
+      vi: ['Chấm sáng đứng im, tách khỏi con ngươi', 'Chấm sáng trắng đặt ngoài .pupil-group nên nằm chết chỗ cũ khi mắt liếc đi.', 'Đưa chấm sáng vào trong .pupil-group để nó di chuyển cùng con ngươi.'],
+    },
+    4: {
+      en: ['Gaze snaps with zero lag', 'Updating pupils directly inside pointermove makes every micro-tremor look twitchy and robotic.', 'Interpolate current toward goal inside requestAnimationFrame using a small per-frame factor.'],
+      vi: ['Nhìn nhảy cóc, không có độ trễ', 'Gán thẳng vị trí mới trong pointermove khiến mắt giật liên tục theo từng rung tay nhỏ.', 'Nội suy dần current về phía goal trong vòng lặp requestAnimationFrame.'],
+    },
+    5: {
+      en: ['Metronomic blinking every second', 'A rigid setInterval(1000) feels like a turn signal instead of a living character.', 'Chain setTimeout with random delays between 2.2 s and 5.4 s plus occasional double-blinks.'],
+      vi: ['Chớp đều đặn như đèn xi-nhan', 'Dùng setInterval cố định mỗi giây khiến nhân vật cứng nhắc như máy đếm nhịp.', 'Nối setTimeout với khoảng chờ ngẫu nhiên từ 2,2 đến 5,4 giây và thỉnh thoảng chớp kép.'],
+    },
+    6: {
+      en: ['Never pauses when hidden or reduced-motion', 'Browsers pause rAF in hidden tabs, yet pending blink timers keep firing and prefers-reduced-motion is ignored.', 'Pause frames and timers on document.hidden via visibilitychange, honor prefers-reduced-motion, and clean up on pagehide.'],
+      vi: ['Không dừng khi ẩn thẻ và bỏ qua giảm chuyển động', 'Trình duyệt tự ngưng khung hình ở thẻ ẩn nhưng hẹn giờ chớp vẫn chạy ngầm, và bản này cũng bỏ qua prefers-reduced-motion.', 'Dừng cả vòng lặp lẫn hẹn giờ khi document.hidden qua visibilitychange, kiểm prefers-reduced-motion và dọn khi pagehide.'],
+    },
+    7: {
+      en: ['Tiny low-contrast buttons', '28px buttons fail the 44px touch target and pale gray text drops below AA contrast.', 'Give buttons at least 44px height and pair text and surface colors above 4.5:1 contrast.'],
+      vi: ['Nút điều khiển quá nhỏ và chữ mờ', 'Nút cao 28px thấp hơn vùng chạm 44px và chữ xám nhạt dưới mức tương phản AA.', 'Đặt chiều cao nút tối thiểu 44px và chọn màu chữ đạt tương phản từ 4,5 lần trở lên.'],
+    },
+  };
+
+  const found = new Set();
+  let lastPicked = 0;
+  let uglyPlaying = false;
+  let uglyInterval = 0;
+  let uglyBlinkCount = 0;
+  let uglyBlinkTimeout = 0;
+  let uglyTrackPt = { x: 264, y: 72 };
+  const uglySvg = $('#ugly-svg');
+  const uPupilL = $('#u-pupil-l');
+  const uPupilR = $('#u-pupil-r');
+  const uCatchR = $('#u-catch-r');
+  const uLidR = $('#u-lid-r');
+  const uDot = $('#u-dot');
+
+  function renderUglyReadouts() {
+    $('#u4-val').textContent = UX.lang === 'vi'
+      ? `(${uglyTrackPt.x}; ${uglyTrackPt.y})`
+      : `(${uglyTrackPt.x}, ${uglyTrackPt.y})`;
+    $('#u5-val').textContent = uglyBlinkCount > 0
+      ? UX.t(`${uglyBlinkCount} blinks (1.0 s each)`, `${uglyBlinkCount} lần (đúng 1,0 s/lần)`)
+      : UX.t('0 blinks (click Preview)', '0 lần (bấm Xem bản xấu chạy)');
+    $('#u6-val').textContent = uglyPlaying
+      ? UX.t(`running (${uglyBlinkCount} ticks)`, `đang chạy (${uglyBlinkCount} nhịp)`)
+      : UX.t('idle (click Preview)', 'chờ chạy (bấm Xem bản xấu chạy)');
+  }
+
+  function stopUglyPreview() {
+    uglyPlaying = false;
+    clearInterval(uglyInterval);
+    clearTimeout(uglyBlinkTimeout);
+    uglyInterval = 0;
+    $('#btn-ugly-play').setAttribute('aria-pressed', 'false');
+    uLidR.setAttribute('transform', 'scale(1 0.78)');
+    uPupilL.setAttribute('cx', '146');
+    uPupilL.setAttribute('cy', '104');
+    uPupilR.setAttribute('cx', '188');
+    uPupilR.setAttribute('cy', '107');
+    uCatchR.setAttribute('cx', '186.4');
+    uCatchR.setAttribute('cy', '105.4');
+    uDot.setAttribute('cx', '264');
+    uDot.setAttribute('cy', '72');
+    uglyTrackPt = { x: 264, y: 72 };
+  }
+
+  $('#ugly-stage').addEventListener('pointermove', (e) => {
+    const r = uglySvg.getBoundingClientRect();
+    const px = Math.round(((e.clientX - r.left) / r.width) * 320);
+    const py = Math.round(((e.clientY - r.top) / r.height) * 320);
+    uglyTrackPt = { x: px, y: py };
+    const lx = 136 + (px - 136) * 0.25;
+    const ly = 110 + (py - 110) * 0.25;
+    const rx = 184 + Math.max(-5, Math.min(5, (px - 184) * 0.12));
+    const ry = 110 + Math.max(-5, Math.min(5, (py - 110) * 0.12));
+    uPupilL.setAttribute('cx', lx.toFixed(1));
+    uPupilL.setAttribute('cy', ly.toFixed(1));
+    uPupilR.setAttribute('cx', rx.toFixed(1));
+    uPupilR.setAttribute('cy', ry.toFixed(1));
+    uCatchR.setAttribute('cx', (rx - 1.6).toFixed(1));
+    uCatchR.setAttribute('cy', (ry - 1.6).toFixed(1));
+    uDot.setAttribute('cx', String(Math.max(16, Math.min(304, px))));
+    uDot.setAttribute('cy', String(Math.max(16, Math.min(304, py))));
+    renderUglyReadouts();
+  });
+
+  $('#btn-ugly-play').addEventListener('click', () => {
+    if (uglyPlaying) {
+      stopUglyPreview();
+      renderUglyReadouts();
+      return;
+    }
+    uglyPlaying = true;
+    uglyBlinkCount = 0;
+    $('#btn-ugly-play').setAttribute('aria-pressed', 'true');
+    const doBadBlink = () => {
+      uglyBlinkCount++;
+      uLidR.setAttribute('transform', 'scale(1 0.15)');
+      renderUglyReadouts();
+      uglyBlinkTimeout = setTimeout(() => {
+        if (uglyPlaying) uLidR.setAttribute('transform', 'scale(1 1)');
+      }, 150);
+    };
+    doBadBlink();
+    uglyInterval = setInterval(doBadBlink, 1000);
+    renderUglyReadouts();
+  });
+
+  function renderUgly() {
+    renderUglyReadouts();
+    $('#ugly-count').textContent = `${found.size} / 7 ${UX.t('found', 'lỗi đã tìm')}`;
+    const detail = $('#ugly-detail');
+    if (!lastPicked) {
+      detail.className = 'ket luu-y';
+      detail.textContent = UX.t('Pick a flawed spot on Kibi or the info column to inspect it.', 'Bấm vào một chỗ bạn thấy bất thường trên Kibi hoặc cột thông tin bên phải.');
+    } else {
+      const [name, why, fix] = FLAWS[lastPicked][UX.lang];
+      detail.className = 'ket';
+      detail.innerHTML = `<strong>#${lastPicked} — ${name}</strong><p style="margin:4px 0">${why}</p><p style="margin:0"><strong>${UX.t('Fix', 'Cách sửa')}:</strong> ${fix}</p>`;
+    }
+    const list = $('#ugly-found');
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const [name, , fix] = FLAWS[id][UX.lang];
+      return `<div class="check-item"><strong>#${id} — ${name}</strong>${fix}</div>`;
+    }).join('');
+  }
+
+  function pickFlaw(id, el) {
+    found.add(id);
+    lastPicked = id;
+    el.classList.remove('is-hint');
+    el.classList.add('is-found');
+    renderUgly();
+  }
+
+  $$('[data-loi]', $('#ugly-root')).forEach((el) => {
+    const id = Number(el.dataset.loi);
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pickFlaw(id, el);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pickFlaw(id, el);
+      }
+    });
+  });
+
+  $('#btn-hint').addEventListener('click', () => {
+    $$('[data-loi]', $('#ugly-root')).forEach((el) => el.classList.remove('is-hint'));
+    const next = [1, 2, 3, 4, 5, 6, 7].find((i) => !found.has(i));
+    if (!next) return;
+    const el = $(`[data-loi="${next}"]`, $('#ugly-root'));
+    if (el) {
+      el.classList.add('is-hint');
+      el.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    }
+  });
+
+  $('#btn-ugly-reset').addEventListener('click', () => {
+    found.clear();
+    lastPicked = 0;
+    uglyBlinkCount = 0;
+    stopUglyPreview();
+    $$('[data-loi]', $('#ugly-root')).forEach((el) => el.classList.remove('is-found', 'is-hint'));
+    renderUgly();
+  });
+
+  /* ---------- SECTION 3: SANDBOXED AUTO-GRADER (allow-scripts ONLY) ---------- */
+  const gradeFrame = $('#grade-frame');
+  const userPreview = $('#user-preview');
+  const codeInput = $('#code-input');
+  let activeToken = '';
+  let activeCode = '';
+  let pendingChecks = null;
+  let watchdog = 0;
+  let lastChecks = null;
+
+  function buildSpyScript(token, reducedMatches = false) {
+    return `<script>
+(() => {
+  const spy = window.__TTG_SPY__ = {
+    timeouts: [],
+    intervals: [],
+    rafCount: 0,
+    checkedReducedMotion: false,
+    reducedMatches: ${Boolean(reducedMatches)},
+    origSetTimeout: window.setTimeout.bind(window),
+    origClearTimeout: window.clearTimeout.bind(window),
+    origRAF: window.requestAnimationFrame.bind(window),
+    origCancelRAF: window.cancelAnimationFrame.bind(window),
+    token: ${JSON.stringify(token)},
+  };
+  window.setTimeout = function(fn, ms, ...rest) {
+    const id = spy.origSetTimeout(fn, ms, ...rest);
+    if (typeof fn === 'function' && Number(ms) >= 180) {
+      spy.timeouts.push({ fn, ms: Number(ms), id });
+    }
+    return id;
+  };
+  window.setInterval = function(fn, ms) {
+    spy.intervals.push(Number(ms));
+    return spy.origSetTimeout(() => {}, 999999);
+  };
+  window.requestAnimationFrame = function(cb) {
+    return spy.origRAF((t) => {
+      spy.rafCount++;
+      cb(t);
+    });
+  };
+  const origMM = window.matchMedia.bind(window);
+  window.matchMedia = function(q) {
+    if (String(q).includes('prefers-reduced-motion')) {
+      spy.checkedReducedMotion = true;
+      return {
+        matches: spy.reducedMatches,
+        media: q,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+      };
+    }
+    return origMM(q);
+  };
+})();
+<\/script>`;
+  }
+
+  function buildProbeScript(token, mode = 'main') {
+    if (mode === 'reduced') {
+      return `<script>
+(() => {
+  const spy = window.__TTG_SPY__;
+  const wait = (ms) => new Promise((r) => spy.origSetTimeout(r, ms));
+  async function runReduced() {
+    await wait(50);
+    const c0 = spy.rafCount;
+    await wait(150);
+    const reducedFrames = spy.rafCount - c0;
+
+    const lids = [...document.querySelectorAll('.eye-lid')];
+    const lid = lids[1] || lids[0];
+    const openH = lid ? lid.getBoundingClientRect().height : 0;
+    const blinkBtn = document.getElementById('blink-btn');
+    if (blinkBtn && !blinkBtn.disabled) blinkBtn.click();
+    let minLidRatio = 1;
+    if (lid && openH > 0) {
+      for (let k = 0; k < 7; k++) {
+        await wait(16);
+        const ratio = lid.getBoundingClientRect().height / openH;
+        if (ratio < minLidRatio) minLidRatio = ratio;
+      }
+    }
+    window.parent.postMessage({
+      type: 'ttg-6-5-grade-reduced',
+      token: ${JSON.stringify(token)},
+      reducedFrames,
+      minLidRatio: +minLidRatio.toFixed(2),
+      reducedCheck: spy.checkedReducedMotion,
+    }, '*');
+  }
+  if (document.readyState === 'complete') runReduced();
+  else window.addEventListener('load', () => spy.origSetTimeout(runReduced, 30));
+})();
+<\/script>`;
+    }
+
+    return `<script>
+(() => {
+  const spy = window.__TTG_SPY__;
+  const wait = (ms) => new Promise((r) => spy.origSetTimeout(r, ms));
+  const waitFrame = () => new Promise((r) => spy.origRAF(() => r()));
+
+  async function run() {
+    const checks = [];
+    const svg = document.querySelector('svg');
+    const leftEye = document.getElementById('eye-left');
+    const rightEye = document.getElementById('eye-right');
+    const lids = [...document.querySelectorAll('.eye-lid')];
+    const pupils = [...document.querySelectorAll('.pupil-group')];
+    const pupilCircles = [...document.querySelectorAll('.pupil')];
+    let eyeCircles = [...document.querySelectorAll('#eye-left .eye, #eye-right .eye')];
+    if (eyeCircles.length < 2) eyeCircles = [...document.querySelectorAll('#eyes .eye')];
+
+    /* 1. Eye SVG hierarchy & proportions */
+    const rEye = eyeCircles[0] ? parseFloat(eyeCircles[0].getAttribute('r') || '0') : 0;
+    const rPupil = pupilCircles[0] ? parseFloat(pupilCircles[0].getAttribute('r') || '0') : 0;
+    const hasCatchInPupil = pupils.length >= 2 && pupils.every((p) => p.querySelector('.catchlight'));
+    const ok1 = Boolean(svg && leftEye && rightEye && lids.length >= 2 && pupils.length >= 2 && hasCatchInPupil && rEye >= 10 && rEye <= 14 && rPupil >= 3.5 && rPupil <= 7.5 && (rEye - rPupil) >= 2);
+    checks.push({ id: 'structure', ok: ok1, measured: { rEye, rPupil, groups: pupils.length, hasCatchInPupil } });
+
+    if (!svg || pupils.length < 2 || eyeCircles.length < 2) {
+      window.parent.postMessage({ type: 'ttg-6-5-grade-main', token: ${JSON.stringify(token)}, checks }, '*');
+      return;
+    }
+
+    const svgRect = svg.getBoundingClientRect();
+    const fireMove = (x, y) => {
+      window.dispatchEvent(new PointerEvent('pointermove', { clientX: x, clientY: y, bubbles: true }));
+    };
+    const pupilCenterX = (idx) => {
+      const r = pupilCircles[idx].getBoundingClientRect();
+      return r.left + r.width / 2;
+    };
+    const checkInside = (idx) => {
+      const eR = eyeCircles[idx].getBoundingClientRect();
+      const pR = pupilCircles[idx].getBoundingClientRect();
+      const pad = Math.min(pR.left - eR.left, eR.right - pR.right, pR.top - eR.top, eR.bottom - pR.bottom);
+      return { inside: pad >= 0.4, pad: +pad.toFixed(2) };
+    };
+
+    /* 2 & 3. Clamping + Smooth lag (lerp) */
+    fireMove(svgRect.left - 350, svgRect.top + svgRect.height / 2);
+    await wait(380);
+    const leftX = pupilCenterX(0);
+    const leftFit = checkInside(0);
+
+    fireMove(svgRect.right + 350, svgRect.top + svgRect.height / 2);
+    const rightImmediateX = pupilCenterX(0);
+    await waitFrame();
+    await waitFrame();
+    const rightEarlyX = pupilCenterX(0);
+    await wait(420);
+    const rightEndX = pupilCenterX(0);
+    const rightFit = checkInside(0);
+
+    const totalMove = rightEndX - leftX;
+    const immediateRatio = totalMove > 1 ? (rightImmediateX - leftX) / totalMove : 1;
+    const earlyRatio = totalMove > 1 ? (rightEarlyX - leftX) / totalMove : 0;
+
+    const ok2 = totalMove >= 2 && leftFit.inside && rightFit.inside;
+    checks.push({ id: 'clamp', ok: ok2, measured: { movePx: +totalMove.toFixed(1), minMarginPx: Math.min(leftFit.pad, rightFit.pad) } });
+
+    const ok3 = totalMove >= 2 && immediateRatio < 0.72 && earlyRatio > 0.03 && earlyRatio < 0.8;
+    checks.push({ id: 'lerp', ok: ok3, measured: { immediatePct: Math.round(immediateRatio * 100), earlyPct: Math.round(earlyRatio * 100) } });
+
+    /* 4. Blink pivot centered */
+    const openRect = lids[1].getBoundingClientRect();
+    const openMidY = (openRect.top + openRect.bottom) / 2;
+    const blinkBtn = document.getElementById('blink-btn');
+    if (blinkBtn && !blinkBtn.disabled) blinkBtn.click();
+    let minRatio = 1;
+    let maxDrift = 0;
+    for (let k = 0; k < 12; k++) {
+      await wait(16);
+      const r = lids[1].getBoundingClientRect();
+      const ratio = openRect.height > 0 ? r.height / openRect.height : 1;
+      const midY = (r.top + r.bottom) / 2;
+      if (ratio < minRatio) {
+        minRatio = ratio;
+        maxDrift = Math.abs(midY - openMidY);
+      }
+    }
+    const ok4 = minRatio < 0.65 && maxDrift <= 3;
+    checks.push({ id: 'pivot', ok: ok4, measured: { minHeightPct: Math.round(minRatio * 100), midDriftPx: +maxDrift.toFixed(1) } });
+
+    /* 5. Irregular blink intervals via chained setTimeout (no setInterval) */
+    const delays = spy.timeouts.map((t) => t.ms);
+    let safety = 0;
+    while (delays.length < 6 && spy.timeouts.length > 0 && safety < 8) {
+      safety++;
+      const last = spy.timeouts[spy.timeouts.length - 1];
+      spy.origClearTimeout(last.id);
+      const prevLen = spy.timeouts.length;
+      try { last.fn(); } catch {}
+      if (spy.timeouts.length > prevLen) {
+        delays.push(spy.timeouts[spy.timeouts.length - 1].ms);
+      } else {
+        break;
+      }
+    }
+    const spread = delays.length >= 2 ? Math.max(...delays) - Math.min(...delays) : 0;
+    const hasNormalGap = delays.some((d) => d >= 1200 && d <= 9000);
+    const ok5 = spy.intervals.length === 0 && delays.length >= 3 && spread >= 250 && hasNormalGap;
+    checks.push({ id: 'blink', ok: ok5, measured: { intervals: spy.intervals.length, delays: delays.slice(0, 6), spread } });
+
+    /* 6. Pause when hidden (reduced-motion checked in pass 2) */
+    let hiddenFrames = -1;
+    let resumedFrames = -1;
+    try {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+      document.dispatchEvent(new Event('visibilitychange'));
+      await wait(30);
+      const c1 = spy.rafCount;
+      await wait(130);
+      hiddenFrames = spy.rafCount - c1;
+
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+      document.dispatchEvent(new Event('visibilitychange'));
+      await wait(80);
+      const c2 = spy.rafCount;
+      await wait(110);
+      resumedFrames = spy.rafCount - c2;
+    } catch {}
+    const ok6 = hiddenFrames === 0 && resumedFrames > 0;
+    checks.push({ id: 'visibility', ok: ok6, measured: { hiddenFrames, resumedFrames, reducedFrames: -1, reducedNoBlink: false, reducedCheck: spy.checkedReducedMotion } });
+
+    /* 7. Cleanup on pagehide + both buttons >= 44px */
+    const replayBtn = document.getElementById('replay');
+    const replayH = replayBtn ? Math.round(replayBtn.getBoundingClientRect().height) : 0;
+    const blinkH = blinkBtn ? Math.round(blinkBtn.getBoundingClientRect().height) : 0;
+    const btnH = Math.min(replayH, blinkH);
+    const hadLoop = spy.rafCount > 0;
+    const exitEvt = typeof PageTransitionEvent === 'function'
+      ? new PageTransitionEvent('pagehide', { persisted: false })
+      : new Event('pagehide');
+    window.dispatchEvent(exitEvt);
+    await wait(30);
+    const c3 = spy.rafCount;
+    await wait(120);
+    const afterExitFrames = spy.rafCount - c3;
+    const ok7 = hadLoop && afterExitFrames === 0 && btnH >= 44;
+    checks.push({ id: 'cleanup', ok: ok7, measured: { afterExitFrames, replayH, blinkH, btnH } });
+
+    window.parent.postMessage({ type: 'ttg-6-5-grade-main', token: ${JSON.stringify(token)}, checks }, '*');
+  }
+
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', () => spy.origSetTimeout(run, 40));
+})();
+<\/script>`;
+  }
+
+  function injectHarness(html, token, mode = 'main') {
+    const spy = buildSpyScript(token, mode === 'reduced');
+    const probe = buildProbeScript(token, mode);
+    let out = html;
+    if (/<head[^>]*>/i.test(out)) out = out.replace(/<head[^>]*>/i, (m) => m + spy);
+    else out = spy + out;
+    if (/<\/body>/i.test(out)) out = out.replace(/<\/body>/i, probe + '</body>');
+    else out = out + probe;
+    return out;
+  }
+
+  function formatCheck(c) {
+    const m = c.measured || {};
+    const T = UX.t;
+    switch (c.id) {
+      case 'structure':
+        return {
+          title: T('1. Eye socket, pupil, and catchlight hierarchy', '1. Cấu trúc tròng mắt, con ngươi và chấm sáng'),
+          body: T(
+            `Measured socket r=${m.rEye}, pupil r=${m.rPupil}, pupil groups=${m.groups}, catchlight inside pupil=${m.hasCatchInPupil ? 'yes' : 'no'}. Need socket 10–14, pupil 3.5–7.5, difference at least 2, catchlight inside .pupil-group.`,
+            `Đo được tròng r=${fmt(m.rEye, 1)}, con ngươi r=${fmt(m.rPupil, 1)}, số nhóm con ngươi=${m.groups}, chấm sáng nằm trong con ngươi=${m.hasCatchInPupil ? 'có' : 'không'}. Cần tròng 10–14, con ngươi 3,5–7,5, hiệu tối thiểu 2 và chấm sáng nằm trong .pupil-group.`
+          ),
+        };
+      case 'clamp':
+        return {
+          title: T('2. Pupil clamped inside the eye socket', '2. Con ngươi được giới hạn trong tròng mắt'),
+          body: T(
+            `Measured travel ${fmt(m.movePx, 1)}px, tightest rim clearance ${fmt(m.minMarginPx, 1)}px. Need movement >= 2px and pupil edges strictly inside socket (>= 0.4px clearance). Check clampOffset() and MAX_OFFSET.`,
+            `Đo được quãng dịch ${fmt(m.movePx, 1)}px, khoảng trống nhỏ nhất tới mép tròng ${fmt(m.minMarginPx, 1)}px. Cần dịch >= 2px và con ngươi luôn nằm gọn trong tròng (chừa >= 0,4px). Xem lại clampOffset() và MAX_OFFSET.`
+          ),
+        };
+      case 'lerp':
+        return {
+          title: T('3. Smooth gaze lag instead of instant snapping', '3. Nhìn trễ một nhịp, không nhảy cóc'),
+          body: T(
+            `Measured immediate jump ${m.immediatePct}%, after 2 frames ${m.earlyPct}%. Need immediate jump < 72% and 2-frame progress between 3% and 80%. Check FOLLOW_SPEED and linear interpolation in stepFrame().`,
+            `Đo được nhảy tức thì ${m.immediatePct}%, sau 2 khung hình đạt ${m.earlyPct}%. Cần nhảy tức thì dưới 72% và sau 2 khung hình chỉ tiến trong khoảng 3% đến 80%. Xem lại FOLLOW_SPEED và phép nội suy trong stepFrame().`
+          ),
+        };
+      case 'pivot':
+        return {
+          title: T('4. Eyelid blinks around the eye center', '4. Mí mắt co đúng tâm, không lệch góc'),
+          body: T(
+            `Measured closed height ${m.minHeightPct}% of open, vertical midpoint shift ${fmt(m.midDriftPx, 1)}px. Need height < 65% during blink and shift <= 3px. Wrap each eye in translate(cx cy) around (0, 0).`,
+            `Đo được chiều cao khi nhắm còn ${m.minHeightPct}%, tâm dọc lệch ${fmt(m.midDriftPx, 1)}px. Cần chiều cao dưới 65% lúc chớp và tâm lệch không quá 3px. Bọc mỗi mắt bằng translate(cx cy) quanh gốc (0, 0).`
+          ),
+        };
+      case 'blink':
+        return {
+          title: T('5. Irregular chained setTimeout blinks (no setInterval)', '5. Chớp không đều bằng setTimeout nối tiếp (không setInterval)'),
+          body: T(
+            `Measured setInterval count=${m.intervals}, sampled setTimeout gaps=${(m.delays || []).join(', ')} ms (spread ${m.spread} ms). Need 0 setInterval calls, chained setTimeout with spread >= 250 ms, and waits within 1200–9000 ms.`,
+            `Đo được số lần gọi setInterval=${m.intervals}, các khoảng chờ setTimeout mẫu=${(m.delays || []).join(', ')} ms (chênh lệch ${m.spread} ms). Cần 0 setInterval, nối setTimeout có độ chênh tối thiểu 250 ms và khoảng chờ trong 1200–9000 ms.`
+          ),
+        };
+      case 'visibility':
+        return {
+          title: T('6. Pauses on hidden tab and honors reduced motion', '6. Dừng khi ẩn thẻ và tôn trọng giảm chuyển động'),
+          body: T(
+            `Measured ${m.hiddenFrames} frames while hidden, ${m.resumedFrames} frames after returning; under reduced motion: ${m.reducedFrames} frames and blink blocked=${m.reducedNoBlink ? 'yes' : 'no'}. Need 0 frames when hidden, > 0 on return, and 0 frames plus no blink under reduced motion.`,
+            `Đo được ${m.hiddenFrames} khung lúc ẩn thẻ, ${m.resumedFrames} khung khi quay lại; khi bật giảm chuyển động: ${m.reducedFrames} khung và chặn chớp=${m.reducedNoBlink ? 'có' : 'không'}. Cần 0 khung lúc ẩn, > 0 khi quay lại, và 0 khung kèm không chớp khi bật giảm chuyển động.`
+          ),
+        };
+      case 'cleanup':
+        return {
+          title: T('7. Cleans up on pagehide and 44px button targets', '7. Dọn dẹp khi rời trang và cả hai nút cao ít nhất 44px'),
+          body: T(
+            `Measured ${m.afterExitFrames} frames after pagehide, button heights Replay=${m.replayH}px and Blink=${m.blinkH}px. Need 0 frames after pagehide and both buttons >= 44px tall.`,
+            `Đo được ${m.afterExitFrames} khung hình sau sự kiện pagehide, chiều cao nút Chạy lại=${m.replayH}px và Chớp mắt=${m.blinkH}px. Cần 0 khung sau khi rời trang và cả hai nút cao ít nhất 44px.`
+          ),
+        };
+      default:
+        return { title: c.id, body: '' };
+    }
+  }
+
+  function renderGradeResults() {
+    if (!lastChecks) return;
+    const passCount = lastChecks.filter((c) => c.ok).length;
+    const total = lastChecks.length;
+    const sum = $('#grade-summary');
+    sum.style.display = 'block';
+    sum.className = passCount === total ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passCount} / ${total} criteria.`,
+      `Đạt ${passCount} / ${total} tiêu chí.`
+    );
+    $('#grade-results').innerHTML = lastChecks.map((c) => {
+      const info = formatCheck(c);
+      const badge = c.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Cần sửa');
+      return `<div class="check-item${c.ok ? '' : ' fail'}"><strong>[${badge}] ${info.title}</strong>${info.body}</div>`;
+    }).join('');
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== gradeFrame.contentWindow) return;
+    const data = event.data;
+    if (!data || data.token !== activeToken) return;
+    if (data.type === 'ttg-6-5-grade-main') {
+      if (data.checks.length < 6) {
+        clearTimeout(watchdog);
+        lastChecks = data.checks;
+        renderGradeResults();
+        gradeFrame.srcdoc = '';
+        return;
+      }
+      pendingChecks = data.checks;
+      gradeFrame.srcdoc = injectHarness(activeCode, activeToken, 'reduced');
+      return;
+    }
+    if (data.type === 'ttg-6-5-grade-reduced' && pendingChecks) {
+      clearTimeout(watchdog);
+      const c6 = pendingChecks.find((c) => c.id === 'visibility');
+      if (c6) {
+        c6.measured.reducedFrames = data.reducedFrames;
+        c6.measured.reducedNoBlink = data.minLidRatio >= 0.92;
+        c6.measured.reducedCheck = Boolean(c6.measured.reducedCheck || data.reducedCheck);
+        c6.ok = c6.measured.hiddenFrames === 0
+          && c6.measured.resumedFrames > 0
+          && data.reducedFrames === 0
+          && data.minLidRatio >= 0.92;
+      }
+      lastChecks = pendingChecks;
+      pendingChecks = null;
+      renderGradeResults();
+      gradeFrame.srcdoc = '';
+    }
+  });
+
+  function runGrader() {
+    const code = codeInput.value.trim();
+    if (!code) return;
+    clearTimeout(watchdog);
+    activeToken = 'run-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    activeCode = code;
+    pendingChecks = null;
+    const sum = $('#grade-summary');
+    sum.style.display = 'block';
+    sum.className = 'ket luu-y';
+    sum.textContent = UX.t('Running your code in the sandbox for ~2 seconds...', 'Đang chạy mã của bạn trong khung cô lập chừng hai giây...');
+    $('#grade-results').innerHTML = '';
+
+    userPreview.srcdoc = code;
+    gradeFrame.srcdoc = injectHarness(code, activeToken, 'main');
+
+    watchdog = setTimeout(() => {
+      gradeFrame.srcdoc = '';
+      pendingChecks = null;
+      sum.className = 'ket hong';
+      sum.textContent = UX.t(
+        'Timed out after 6 seconds. Check for syntax errors or an infinite loop.',
+        'Hết thời gian chờ sau 6 giây. Kiểm tra xem mã có lỗi cú pháp hoặc vòng lặp treo không.'
+      );
+    }, 6000);
+  }
+
+  $('#btn-grade').addEventListener('click', runGrader);
+
+  async function loadSample(url, fallback) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        codeInput.value = await res.text();
+        runGrader();
+        return;
+      }
+    } catch {}
+    codeInput.value = fallback;
+    runGrader();
+  }
+
+  $('#btn-paste-good').addEventListener('click', () => {
+    loadSample('ttg-6-5-mat-chop-nhin/loi-giai.html', FALLBACK_GOOD);
+  });
+
+  $('#btn-paste-bad').addEventListener('click', () => {
+    loadSample('ttg-6-5-mat-chop-nhin/xau.html', FALLBACK_BAD);
+  });
+
+  const slOpacity = $('#sl-opacity');
+  function updateOpacity() {
+    const v = Number(slOpacity.value);
+    userPreview.style.opacity = String(v / 100);
+    $('#val-opacity').textContent = v + '%';
+  }
+  slOpacity.addEventListener('input', updateOpacity);
+
+  const FALLBACK_GOOD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>.eye{fill:#7ef2cb}.pupil{fill:#10241f}.catchlight{fill:#fff}button{min-height:44px}</style></head><body><svg id="kibi" viewBox="0 0 320 320" width="320" height="320"><g id="eyes"><g id="eye-left" transform="translate(136 110)"><g class="eye-lid"><circle cx="0" cy="0" r="12" class="eye"/><g class="pupil-group"><circle cx="0" cy="0" r="5" class="pupil"/><circle cx="-1.6" cy="-1.6" r="1.8" class="catchlight"/></g></g></g><g id="eye-right" transform="translate(184 110)"><g class="eye-lid"><circle cx="0" cy="0" r="12" class="eye"/><g class="pupil-group"><circle cx="0" cy="0" r="5" class="pupil"/><circle cx="-1.6" cy="-1.6" r="1.8" class="catchlight"/></g></g></g></g></svg><button id="replay">Chạy lại</button><button id="blink-btn">Chớp mắt</button><script>const svg=document.getElementById('kibi'),pupils=[...svg.querySelectorAll('.pupil-group')],lids=[...svg.querySelectorAll('.eye-lid')],centers=[{x:136,y:110},{x:184,y:110}],cur=[{x:0,y:0},{x:0,y:0}],goals=[{x:0,y:0},{x:0,y:0}],rm=matchMedia('(prefers-reduced-motion: reduce)');let s=6501>>>0,run=false,raf=0,lt=0,bs=-1,bt=0;const rand=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const cl=(dx,dy,m)=>{const d=Math.hypot(dx,dy);if(d<=m||d===0)return{x:dx,y:dy};return{x:dx*m/d,y:dy*m/d}};const onM=e=>{const r=svg.getBoundingClientRect(),px=((e.clientX-r.left)/r.width)*320,py=((e.clientY-r.top)/r.height)*320;centers.forEach((c,i)=>goals[i]=cl(px-c.x,py-c.y,5))};const step=n=>{const dt=lt?Math.min(0.05,(n-lt)/1000):1/60;lt=n;const f=Math.min(1,8*dt);cur.forEach((c,i)=>{c.x+=(goals[i].x-c.x)*f;c.y+=(goals[i].y-c.y)*f;pupils[i].setAttribute('transform','translate('+c.x.toFixed(2)+' '+c.y.toFixed(2)+')')});let sy=1;if(bs>=0){const e=Math.max(0,n-bs);sy=e<70?1-0.92*(e/70):e<180?0.08+0.92*((e-70)/110):(bs=-1,1)}lids.forEach(l=>l.setAttribute('transform','scale(1 '+sy.toFixed(3)+')'));if(run)raf=requestAnimationFrame(step)};const sch=()=>{clearTimeout(bt);bt=setTimeout(()=>{bs=performance.now();if(run)sch()},Math.round(2200+rand()*3200))};const sync=()=>{if(document.hidden||rm.matches){run=false;cancelAnimationFrame(raf);clearTimeout(bt);return}if(!run){run=true;lt=0;raf=requestAnimationFrame(step);sch()}};window.addEventListener('pointermove',onM);document.getElementById('blink-btn').addEventListener('click',()=>{if(!rm.matches)bs=performance.now()});document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',(e)=>{if(!e.persisted){run=false;cancelAnimationFrame(raf);clearTimeout(bt);window.removeEventListener('pointermove',onM)}});sync();<\/script></body></html>`;
+  const FALLBACK_BAD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>button{height:28px}</style></head><body><svg id="kibi" viewBox="0 0 320 320" width="320" height="320"><g id="eyes"><g id="eye-left"><g class="eye-lid"><circle cx="136" cy="110" r="12" class="eye"/><g class="pupil-group"><circle cx="136" cy="110" r="5" class="pupil"/></g></g></g><g id="eye-right"><g class="eye-lid"><circle cx="184" cy="110" r="12" class="eye"/><g class="pupil-group"><circle cx="184" cy="110" r="5" class="pupil"/></g></g></g></g></svg><button id="replay">Chạy lại</button><button id="blink-btn">Chớp</button><script>const svg=document.getElementById('kibi'),pupils=[...svg.querySelectorAll('.pupil-group')],lids=[...svg.querySelectorAll('.eye-lid')];window.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),px=((e.clientX-r.left)/r.width)*320,py=((e.clientY-r.top)/r.height)*320;pupils.forEach(p=>p.setAttribute('transform','translate('+(px-160)*0.25+' '+(py-110)*0.25+')'))});const b=()=>{lids.forEach(l=>l.setAttribute('transform','scale(1 0.15)'));setTimeout(()=>lids.forEach(l=>l.setAttribute('transform','scale(1 1)')),150)};document.getElementById('blink-btn').addEventListener('click',b);setInterval(b,1000);(function f(){requestAnimationFrame(f)})();<\/script></body></html>`;
+
+  /* ---------- INIT & LANGUAGE SYNC ---------- */
+  function refreshAll() {
+    renderPlayUI();
+    renderUgly();
+    renderGradeResults();
+    updateOpacity();
+  }
+
+  applyEyeShapes();
+  recomputeGoals();
+  cur[0] = { ...goal[0] };
+  cur[1] = { ...goal[1] };
+  applyVisualPupils(cur);
+  UX.khiDoiTieng(refreshAll);
+  refreshAll();
+})();
+</script>
+</body>
+</html>

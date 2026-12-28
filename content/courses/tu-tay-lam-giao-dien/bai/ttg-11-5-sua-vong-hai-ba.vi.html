@@ -1,0 +1,448 @@
+<span class="eyebrow">Chương 11 · Bài 11.5</span>
+<h2>Sửa vòng hai, vòng ba</h2>
+<p class="lead">Xong bài này, bạn có một trang đặt bốn vòng sửa của cùng một thẻ cạnh nhau: bản nháp, sửa bố cục, sửa chữ, rồi sửa màu và chi tiết. Bạn cũng có một cách sửa không rối: mỗi vòng một chủ đề, và biết lúc nào thì dừng.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Theo kinh nghiệm của mình, bản nháp nên để qua đêm. Sáng hôm sau mở lại, mắt sẽ thấy những chỗ tối qua nhìn quen nên bỏ sót. Bạn mở <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/mau.html" target="_blank" rel="noopener">trang mẫu</a>, nhìn từ trái sang phải, chưa mở DevTools, rồi ghi ba câu đoán:</p>
+<ol>
+  <li>Từ Vòng 1 sang Vòng 2, dải trắng quanh hình rộng thêm chừng bao nhiêu điểm ảnh?</li>
+  <li>Ở Vòng 3, tiêu đề lớn hơn đoạn mô tả chừng bao nhiêu điểm ảnh?</li>
+  <li>Nhìn góc hình minh hoạ: ở Vòng 3 và Vòng 4, góc nào cong hơn, và khe trắng ở góc nào đều hơn?</li>
+</ol>
+<p>Bạn cất tờ giấy đi, cuối bài mình so.</p>
+
+<h3>Mổ mẫu thành năm lớp việc</h3>
+<p>Mỗi vòng chỉ sửa một nhóm việc, và vòng sau giữ nguyên kết quả của vòng trước.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Bàn so sánh</span><span class="lz-d">Bốn bản của một thẻ nằm trên một hàng để mắt so được ngay.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Bố cục</span><span class="lz-d">Vòng hai chỉ lo khoảng trống và đáy thẻ, chưa đụng tới chữ hay màu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Chữ</span><span class="lz-d">Vòng ba tách tiêu đề, mô tả và thông tin phụ thành ba tầng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Màu và góc</span><span class="lz-d">Vòng bốn bớt màu, làm nhẹ viền và chỉnh lại góc hình.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Phản hồi và điểm dừng</span><span class="lz-d">Thẻ đáp lại khi rê chuột hay bấm phím, và một khung nhỏ nhắc lúc nào nên dừng.</span></div>
+</div>
+<p>Bây giờ bạn mở <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Trong đó có HTML của bốn thẻ, hình SVG, bộ biến màu sáng tối và kiểu của bản nháp Vòng 1. Thẻ thứ hai mang lớp <code>.r2</code>, thẻ thứ ba thêm <code>.r3</code>, thẻ thứ tư thêm <code>.r4</code>, nên vòng sau tự nhận mọi thứ của vòng trước. Bạn gõ CSS dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Đặt bốn vòng cạnh nhau</h3>
+<p>Trong tệp bắt đầu, bốn thẻ xếp dọc, nên cuộn tới thẻ cuối thì bạn đã quên thẻ đầu. Bước này đưa cả bốn lên một hàng, giống như trải bốn tấm ảnh in lên mặt bàn để so thay vì lật từng trang album.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-1.webp" width="1160" height="540" loading="lazy" alt="Bốn bản của cùng một thẻ nằm trên một hàng ngang, cả bốn đều còn giống bản nháp"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Trên <code>.board</code>, <code>display</code> bật chế độ xếp cột và <code>gap</code> tách các cột. Cũng ở đó, <code>align-items</code> cho bốn cột cao bằng nhau. Trên <code>.stage</code>, <code>gap</code> tách tên vòng, tấm thẻ và dòng ghi chú.</p>
+<pre><code>.board {
+  display: ___;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: ___;
+  align-items: ___;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4 khoá Nền tảng web</a>:</strong> <code>repeat(auto-fit, minmax(…))</code> tự chia số cột theo bề rộng màn hình, nên trên điện thoại chỉ còn một cột.</p></div>
+<p><strong>Đúng rồi khi:</strong> trên màn hình rộng, bốn vòng đứng trên một hàng với khe đều nhau.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khe giữa hai cột nên rộng hơn hay hẹp hơn khe giữa tên vòng và tấm thẻ của nó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dòng chia cột có sẵn đang dùng ngôn ngữ của lưới, nên kiểu hiển thị phải khớp với nó. Khe ngoài chọn một bước thoáng trong thang ở Bài 1.2, khe trong nhỏ hơn. Muốn các cột cao bằng nhau thì chọn giá trị kéo giãn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.board</code> điền <code>display: grid</code>, <code>gap: 16px</code> và <code>align-items: stretch</code>. Trên <code>.stage</code> điền <code>gap: 10px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }</code></pre>
+<p>Khe ngoài rộng hơn khe trong nên mắt gom đúng tên vòng và ghi chú về tấm thẻ của nó.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>gap</code> của <code>.board</code> thành <code>0px</code>. Viền các thẻ dính vào nhau, mắt mất đường ranh để so. Xem xong thì trả lại.</p>
+
+<h3>Bước 2: Vòng hai chỉ sửa bố cục</h3>
+<p>Mở bản nháp vào sáng hôm sau, thứ dễ thấy nhất thường là chật. Bước này nới khoảng trống trong ba thẻ sau và kéo chân thẻ xuống đáy, còn Vòng 1 giữ nguyên để so. Giống như dọn mặt bàn trước rồi mới tính chuyện mua đèn: bàn còn bừa thì đèn đẹp cũng không giúp được.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-2.webp" width="1160" height="620" loading="lazy" alt="Thẻ Vòng 1 vẫn chật, còn ba thẻ sau thoáng hơn và có chân thẻ thẳng hàng ở đáy"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.r2</code>, <code>padding</code> mở dải trắng quanh thẻ và <code>gap</code> tách hình khỏi chữ. Trong <code>.card-body</code>, <code>gap</code> tách các khối chữ. Ở chân thẻ, <code>margin-top</code> đẩy cả hàng xuống đáy, còn <code>justify-content</code> đưa số đếm và nút về hai bên. Bạn có thể ôn <a href="/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox">bài 3.3 khoá Nền tảng web</a>.</p>
+<pre><code>.r2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  padding: ___;
+}
+
+.r2 .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+  padding: 4px 8px 8px;
+}
+
+.r2 .card-foot {
+  margin-top: ___;
+  padding-top: 8px;
+  justify-content: ___;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> ba thẻ sau thoáng hơn Vòng 1, và nút Xem sổ của cả ba nằm sát góc phải ở đáy thẻ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong một cột flex, lề trên phải nhận giá trị nào để tự nuốt hết chỗ trống phía trên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dải quanh thẻ và khe dưới hình có thể dùng chung một bước trong thang khoảng cách, rộng hơn hẳn bản nháp. Khe giữa các khối chữ nhỏ hơn một chút để chữ đi thành cụm. Chân thẻ thì tự chiếm chỗ trống và tách hai món về hai đầu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Trên <code>.r2</code> điền <code>gap: 12px</code> và <code>padding: 12px</code>. Trên <code>.r2 .card-body</code> điền <code>gap: 10px</code>. Trên <code>.r2 .card-foot</code> điền <code>margin-top: auto</code> và <code>justify-content: space-between</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>    .r2 {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .r2 .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 8px 8px;
+    }
+
+    .r2 .card-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      justify-content: space-between;
+    }</code></pre>
+<p>Chữ và màu vẫn như cũ, nên bạn thấy riêng phần bố cục đã giúp được bao nhiêu.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>space-between</code> thành <code>flex-start</code>. Số đếm và nút dồn về bên trái, để lại một khoảng trống bên phải. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 1: sửa bố cục, chữ và màu trong cùng một lượt.</strong> Thẻ đẹp lên thì bạn không biết nhờ đâu, xấu đi thì phải dò lại từ đầu. Hãy làm xong một chủ đề, đặt cạnh bản trước mà so, rồi mới sang chủ đề sau.</p></div>
+
+<h3>Bước 3: Vòng ba chỉ sửa chữ</h3>
+<p>Vòng 2 đã thoáng, nhưng tiêu đề, mô tả và ngày tháng vẫn nói cùng một âm lượng. Bước này tách chúng thành ba tầng, giống người kể chuyện hay: nhấn câu mở đầu, kể đều phần thân, hạ giọng ở chi tiết phụ.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-3.webp" width="1160" height="640" loading="lazy" alt="Vòng 3 và Vòng 4 có tiêu đề lớn đậm, đoạn mô tả thoáng dòng và ngày tháng nhỏ hơn so với Vòng 2"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Ở tiêu đề, <code>font-size</code> kéo nó lên trước và <code>line-height</code> giữ hai dòng đi liền nhau. Đoạn mô tả cũng dùng hai thuộc tính đó, nhưng để chữ lùi lại và các dòng thoáng ra. Cuối cùng, <code>font-size</code> hạ cỡ ngày tháng và số đếm.</p>
+<pre><code>.r3 .card-title {
+  margin: 0;
+  font-size: ___;
+  line-height: ___;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.r3 .card-desc {
+  margin: 0;
+  font-size: ___;
+  line-height: ___;
+  font-weight: 400;
+}
+
+.r3 .card-meta,
+.r3 .card-count {
+  margin: 0;
+  font-size: ___;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.3:</strong> <code>letter-spacing</code> kéo các chữ tiêu đề sát lại một chút, còn <code>tabular-nums</code> cho mọi chữ số rộng bằng nhau.</p></div>
+<p><strong>Đúng rồi khi:</strong> nheo mắt nhìn Vòng 3, tiêu đề nổi lên trước, các dòng mô tả tách rời nhau, còn ngày tháng lùi xuống sau cùng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao tiêu đề hai dòng cần khoảng dòng chặt hơn đoạn mô tả nhiều dòng?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Lấy đoạn mô tả làm mốc giữa và cho nó nhỏ hơn bản nháp một chút. Từ mốc đó, tiêu đề lớn hơn thấy rõ, còn thông tin phụ nhỏ hơn mà vẫn đọc được. Khoảng dòng của mô tả thì theo mức bạn đã chọn cho chữ Việt ở Bài 1.3.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Tiêu đề điền <code>font-size: 19px</code> và <code>line-height: 1.3</code>. Mô tả điền <code>font-size: 14px</code> và <code>line-height: 1.6</code>. Ngày tháng và số đếm điền <code>font-size: 12px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>    .r3 .card-title {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .r3 .card-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .r3 .card-meta,
+    .r3 .card-count {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }</code></pre>
+<p>Phần thân và phần phụ lùi xuống một chút nên tiêu đề nổi lên mà không cần phóng thật to.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>line-height</code> của mô tả thành <code>1.15</code>. Dấu của dòng dưới gần chạm chân chữ dòng trên, ba dòng ngắn mà đọc đã mỏi. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: Vòng bốn gom màu và chỉnh góc</h3>
+<p>Vòng 3 đọc tốt rồi, nhưng một thẻ nhỏ vẫn có hình xanh nhạt, nhãn cam, nút xanh đậm và viền dày. Bước này gom chúng về một họ màu, giống như cất cả hộp bút dạ đi và chỉ để lại một cây.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-4.webp" width="1160" height="650" loading="lazy" alt="Thẻ Vòng 4 dùng một họ xanh rừng, viền mảnh, góc hình khớp với vỏ thẻ và nút cao hơn Vòng 3"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trên <code>.r4</code>, <code>border</code> trở thành một nét mảnh. Nhãn và nút đổi <code>background</code>, chữ phụ đổi <code>color</code>, tất cả lấy từ bộ biến ở đầu tệp (ôn <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>). Nút cần <code>min-height</code> đủ cao cho ngón tay. Riêng <code>border-radius</code> của hình thì tính từ góc vỏ và phần đệm, như ở Bài 2.2.</p>
+<pre><code>.r4 {
+  border: ___;
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.r4 .card-cover {
+  border-radius: ___;
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+}
+
+.r4 .card-tag {
+  background: ___;
+  color: var(--tag-ink);
+}
+
+.r4 .card-date,
+.r4 .card-desc,
+.r4 .card-count {
+  color: ___;
+}
+
+.r4 .card-btn {
+  background: ___;
+  color: var(--accent-ink);
+  min-height: ___;
+  padding: 0 16px;
+  border-radius: 10px;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> Vòng 4 chỉ còn một họ màu từ hình tới nút, nút cao hơn ba vòng trước, và khe trắng ở góc hình dày gần bằng khe ở cạnh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Hai đường cong muốn chạy song song thì đường bên trong cần bán kính ngắn hơn đường bên ngoài bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Góc hình lấy góc vỏ trừ phần đệm bạn đã viết ở Bước 2. Với màu, bạn đọc tên biến ở đầu tệp: có một biến cho đường kẻ, một cho chữ phụ, một cho màu nhấn và một cho bản nhạt của nó. Chiều cao nút dùng lại mức dễ chạm đã học ở Bài 2.1.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Lần lượt điền <code>border: 1px solid var(--line)</code>, <code>border-radius: 8px</code>, <code>background: var(--accent-soft)</code>, <code>color: var(--ink-muted)</code>, <code>background: var(--accent)</code> và <code>min-height: 44px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>    .r4 {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .r4 .card-cover {
+      border-radius: 8px;
+      background: var(--cover-bg);
+      color: var(--cover-ink);
+    }
+
+    .r4 .card-tag {
+      background: var(--accent-soft);
+      color: var(--tag-ink);
+    }
+
+    .r4 .card-date,
+    .r4 .card-desc,
+    .r4 .card-count {
+      color: var(--ink-muted);
+    }
+
+    .r4 .card-btn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+    }</code></pre>
+<p>Vỏ cong 20, đệm 12, nên hình cong 8. Viền chỉ dày 1px nên mình bỏ qua trong phép trừ này.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi góc hình thành <code>20px</code>, bằng góc vỏ. Khe trắng phình ra ở bốn góc, hình trông như tuột khỏi khung. Xem xong thì trả lại.</p>
+
+<h3>Bước 5: Phản hồi nhẹ và điểm dừng</h3>
+<p>Thẻ đã yên mắt, giờ nó cần đáp lại khi có người rê chuột hay bấm phím Tab. Bước này cũng xếp ba câu hỏi “Khi nào thì dừng lại” thành một khung ở cuối trang. Giống như lau lớp dầu cuối cho mặt bàn gỗ: êm tay rồi thì dừng, mài nữa sẽ mòn cạnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/buoc-5.webp" width="1160" height="820" loading="lazy" alt="Thẻ Vòng 4 đang được rê chuột nên nhấc nhẹ, bên dưới là khung Khi nào thì dừng lại xếp thành ba cột"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Khi rê, <code>transform</code> nhấc thẻ lên một chút và <code>background</code> làm nút đậm hơn. Với phím Tab, <code>outline</code> vẽ vòng quanh nút và <code>outline-offset</code> tách vòng khỏi mép nút. Khung dừng lại cần <code>border</code> giống thẻ Vòng 4. Trong khối cuối, <code>transform</code> phải bỏ hẳn phần nhấc.</p>
+<pre><code>.r4 {
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.r4:hover {
+  border-color: var(--border-hover);
+  transform: ___;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.r4 .card-btn:hover {
+  background: ___;
+}
+
+.r4 .card-btn:focus-visible {
+  outline: ___;
+  outline-offset: ___;
+}
+
+.stop-bar {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: ___;
+  border-radius: 16px;
+}
+
+.stop-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r4 {
+    transition: none;
+  }
+
+  .r4:hover {
+    transform: ___;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 4.7 và Bài 10.3:</strong> <code>prefers-reduced-motion</code> nhận ra người đã chọn giảm chuyển động, còn <code>:focus-visible</code> hiện vòng chọn khi dùng bàn phím.</p></div>
+<p><strong>Đúng rồi khi:</strong> rê lên thẻ Vòng 4 thì thẻ nhấc khẽ, bấm Tab tới nút thì có vòng rõ quanh nút, và ba câu hỏi ở cuối trang xếp thành ba cột trong một khung.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên trục dọc của CSS, đi lên là số âm hay số dương?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chỉ nhấc vài điểm ảnh để mắt biết thẻ có đáp lại. Nền nút dùng biến màu nhấn dành cho lúc rê. Vòng chọn là nét liền, đủ dày, lấy màu nhấn và cách mép nút một chút. Trong khối giảm chuyển động, dùng từ khoá huỷ phép biến đổi.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>transform: translateY(-2px)</code>, <code>background: var(--accent-hover)</code>, <code>outline: 3px solid var(--accent)</code>, <code>outline-offset: 2px</code>, <code>border: 1px solid var(--line)</code> và <code>transform: none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>    .r4 {
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .r4:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .r4 .card-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .r4 .card-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .stop-bar {
+      margin-top: 28px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .stop-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 16px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .r4 {
+        transition: none;
+      }
+
+      .r4:hover {
+        transform: none;
+      }
+    }</code></pre>
+<p>Nhấc 2px trong 160ms là đủ để thấy thẻ có đáp lại mà cả hàng không bị xao động.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi thành <code>translateY(-14px)</code>. Thẻ nhảy lên chừng một dòng chữ mỗi khi con trỏ đi qua. Xem xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy 2: sửa quá tay.</strong> Thẻ đã gọn, ta lại thêm bóng đậm, viền dày vì sợ nó đơn giản quá. Dấu hiệu là nhìn từ xa thấy bóng và viền trước khi thấy chữ. Khi ba câu trong khung dừng lại đều đã ổn thì bạn đóng tệp.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Mở trang mô phỏng của bài</span>
+    <span class="lc-sub">Kéo các thông số của Vòng 4 và nhìn thẻ đổi ngay.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ bạn lấy ba câu đoán ra so. Đệm thẻ tăng từ 6px lên <strong>12px</strong>, tức rộng thêm <strong>6px</strong>. Tiêu đề Vòng 3 là 19px và mô tả là 14px, chênh <strong>5px</strong>. Góc hình ở Vòng 3 cong hơn (20px, bằng góc vỏ) nên khe phình ra ở góc. Vòng 4 chỉ cong <strong>8px</strong> và khe đều hơn.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Khe giữa bốn vòng</td><td>16px, trong cột 10px</td><td>Khe ngoài rộng hơn khe trong.</td></tr>
+    <tr><td>Đệm Vòng 2 tới 4</td><td>12px</td><td>Gấp đôi bản nháp mà hình vẫn rộng.</td></tr>
+    <tr><td>Chữ Vòng 3 và 4</td><td>19px, 14px, 12px</td><td>Ba tầng đọc tách nhau rõ.</td></tr>
+    <tr><td>Khoảng dòng mô tả</td><td>1,6</td><td>Dấu tiếng Việt có đủ chỗ.</td></tr>
+    <tr><td>Góc hình Vòng 4</td><td>8px</td><td>Góc vỏ 20px trừ đệm 12px.</td></tr>
+    <tr><td>Viền và nút Vòng 4</td><td>1px và 44px</td><td>Khung nhẹ đi, còn nút dễ chạm.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Số đo cho người tò mò</summary>
+  <div class="out">Nền sáng: tiêu đề trên mặt thẻ đạt 16,33 lần, chữ phụ đạt 6,71 lần, đều vượt chuẩn AA.
+Nền sáng ở Vòng 4: chữ nút trên màu nhấn đạt 7,17 lần, chữ nhãn trên nền nhạt đạt 7,83 lần.
+Nền tối: tiêu đề đạt 14,10 lần, chữ phụ đạt 7,15 lần, chữ nút Vòng 4 đạt 8,26 lần, chữ nhãn đạt 8,55 lần.
+Góc ảnh đồng tâm ở Vòng 4 (ngoài 20 px, đệm 12 px, trong 8 px): khe góc chéo đúng 12,00 px, bằng đúng dải đệm ở cạnh.
+Nếu giữ góc ảnh bằng góc vỏ (trong 20 px như Vòng 1): khe góc chéo phình thành 16,97 px, rộng hơn cạnh 4,97 px.
+Nếu để góc ảnh vuông (0 px): khe góc chéo bị bóp còn 8,69 px, hẹp hơn cạnh 3,31 px.
+Thang chữ: Vòng 1 và 2 có tỉ lệ tiêu đề trên thân là 1,07 lần; Vòng 3 và 4 nâng lên 1,36 lần cùng giãn dòng 1,60.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tìm bảy lỗi trong năm phút. Chúng nằm rải từ Vòng 2 tới Vòng 4.</p>
+<details>
+  <summary>Mở sau khi tự tìm: bảy lỗi trên bản xấu</summary>
+<ol>
+  <li>Chân thẻ Vòng 2 không xuống đáy, số đếm và nút dồn về bên trái.</li>
+  <li>Tiêu đề Vòng 3 chỉ 16px, quá gần cỡ mô tả 15px.</li>
+  <li>Khoảng dòng mô tả Vòng 3 là 1,15 nên các dòng dính nhau.</li>
+  <li>Góc hình Vòng 4 bằng góc vỏ nên khe phình ra ở góc.</li>
+  <li>Nhãn Vòng 4 màu cam gắt, giành mắt với tiêu đề và nút.</li>
+  <li>Nút Vòng 4 chỉ cao 28px và mất vòng chọn khi bấm Tab.</li>
+  <li>Vỏ Vòng 4 có bóng đen đậm, viền 2px và đệm chỉ 5px.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Bạn mở phần Tự chấm trong <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán trọn tệp của mình rồi bấm Chấm bài. Máy đo bảy tiêu chí và chỉ chỗ cần sửa. Kéo thanh độ rõ để chồng bản của bạn lên mẫu, sau cùng mới mở <a href="/tai-lieu/ttg/ttg-11-5-sua-vong-hai-ba/loi-giai.html" target="_blank" rel="noopener">tệp lời giải</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30–45 phút, không dùng AI)</strong></p>
+  <p>Bạn thay nội dung thẻ bằng một dự án thật trong trang đầu ở Bài 2.5, hoặc sửa theo hai góp ý đã chọn ở Bài 11.4. Đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt 7 trên 7:</p>
+<ul>
+  <li><strong>Cần giữ:</strong> mọi tên lớp có trong tệp bắt đầu.</li>
+  <li><strong>Khoảng máy cho qua:</strong> khe <code>.board</code> 12–28px, đệm <code>.r2</code> 10–24px. Tiêu đề Vòng 3 cỡ 18–26px và lớn hơn mô tả ít nhất 3px, khoảng dòng mô tả 1,45–1,85, chữ phụ tối đa 13px. Viền Vòng 4 tối đa 1,5px, nút cao từ 44px, chữ trên nút đạt tương phản từ 4,5 lần.</li>
+  <li><strong>Tự do đổi:</strong> màu nhấn, nội dung và cặp góc bo, miễn góc hình bằng góc vỏ trừ đệm. Gu sắc nét có thể chọn vỏ 14, đệm 10, hình 4. Gu mềm có thể chọn vỏ 24, đệm 16, hình 8.</li>
+</ul>
+  <p><strong>Đạt khi:</strong> trang đạt 7 trên 7, không tràn ngang ở 390px, đọc rõ ở hai nền sáng tối, và bạn nói được mỗi vòng đã sửa điều gì.</p>
+</div>
+<p>Rồi bạn ghi ba dòng <strong>nhật ký thiết kế</strong>, ví dụ:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> “Mình chọn màu nhấn đất nung, vỏ bo 14px, đệm 10px và tiêu đề 20px.”</li>
+  <li><strong>Vì sao:</strong> “Đây là thẻ của một cuốn sổ chi tiêu, mình muốn nó gọn và nghiêm túc.”</li>
+  <li><strong>Bỏ gì:</strong> “Mình định thêm bóng màu quanh nút, thử xong thấy rối nên thôi.”</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> “Làm xong một màn hình mà vẫn thấy chưa ổn thì bạn sửa thế nào, và khi nào thì dừng?”</p>
+<p><strong>Trả lời trong 30 giây:</strong> “Nếu kịp thì mình để qua đêm rồi nhìn lại, vì lúc vừa làm xong mắt mình quen mất rồi. Sau đó mình sửa từng vòng, mỗi vòng một chủ đề: bố cục trước, rồi tới chữ, cuối cùng là màu và chi tiết. Mình đặt bản cũ cạnh bản mới nên chỉ ra được từng thay đổi giúp gì. Cách này tốn thêm thời gian so với sửa một lượt. Mình dừng khi không còn lỗi cản đọc, nheo mắt vẫn thấy điểm chính, và sửa thêm cũng không giúp người dùng làm việc nhanh hơn.”</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> “I leave the first draft overnight if I can. Then I fix one thing per round: layout first, then type, then color and details. I keep the old version next to the new one, so I can show what each change did. I stop when nothing gets in the way of reading and more changes no longer help the user.”</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">iteration</span><span class="v">vòng sửa: một lượt chỉnh rồi nhìn lại, mỗi lượt một chủ đề.</span></div>
+  <div class="kv"><span class="k">visual hierarchy</span><span class="v">thứ bậc thị giác: thứ tự mắt đi từ điểm chính tới chi tiết phụ.</span></div>
+  <div class="kv"><span class="k">concentric corners</span><span class="v">góc đồng tâm: góc trong bằng góc ngoài trừ phần đệm.</span></div>
+  <div class="kv"><span class="k">squint test</span><span class="v">phép nheo mắt: nhìn mờ đi để xem thứ gì nổi lên trước.</span></div>
+  <div class="kv"><span class="k">stopping rule</span><span class="v">tiêu chí dừng: điều kiện viết sẵn để biết đã đủ tốt.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Để bản nháp qua đêm rồi hãy sửa, mắt sẽ thấy nhiều hơn.</li>
+  <li>Mỗi vòng một chủ đề: bố cục, chữ, rồi màu và chi tiết. Luôn đặt bản mới cạnh bản cũ.</li>
+  <li>Viết sẵn điều kiện dừng trước khi bắt đầu chỉnh chi tiết.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: CSS grid layout</span><span class="lc-sub">developer.mozilla.org · Tài liệu về lưới CSS</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WCAG 2.2: Contrast (Minimum)</span><span class="lc-sub">w3.org · Chuẩn tương phản AA</span></span>
+</a>

@@ -1,0 +1,483 @@
+<span class="eyebrow">Chapter 12 · Lesson 12.4</span>
+<h2>Measuring smoothness and accessibility</h2>
+<p class="lead">By the end of this lesson you will hand-code a release check page for your portfolio: reachable end-to-end by Tab, sharp in light and dark themes, sorted worst-first in a before-and-after table, and smooth on slow hardware.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading on, open <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/mau.html" target="_blank" rel="noopener">Tran Gia Han's model page</a> (a fictional student portfolio). Scroll, hover both cards, press Tab from the top, and toggle dark mode. Write down three guesses on paper so we can compare them later.</p>
+<ol>
+  <li>Look at the top bar links and Tab onto Contact: what minimum height do you guess each link uses, and how thick and far from the edge is the focus ring?</li>
+  <li>Read the intro line under the main heading in both themes: roughly what contrast ratio does the secondary ink reach, and does dark mode simply invert light mode?</li>
+  <li>Hover the first project card and move off it: how many pixels upward does it lift, and about how many milliseconds does the transition take?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Keyboard</span><span class="lz-t">Shortcut and target size</span><span class="lz-d">Lets keyboard users jump straight to main content, keeps links tall to tap, and shows a crisp focus ring.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Contrast</span><span class="lz-t">Readable ink and badges</span><span class="lz-d">Keeps secondary text and status pills legible in both themes, with symbols so state never relies on colour alone.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Audit table</span><span class="lz-t">Before, after, priority</span><span class="lz-d">Lines up measurements cleanly in columns and highlights the heaviest issue in row one so you fix it first.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Smoothness</span><span class="lz-t">Light header and compositor</span><span class="lz-d">Pins the top bar without stalling weak devices during scroll and lifts cards on the compositor without triggering layout.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 5 · Adaptation</span><span class="lz-t">Reduced motion and 390 px</span><span class="lz-d">Stops sliding when the OS asks for stillness and folds two columns into one cleanly on narrow phones.</span></div>
+</div>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/bat-dau.html" target="_blank" rel="noopener">starter file</a> and save a local copy. It already provides semantic HTML landmarks, a hidden table caption, two inline SVGs, and base tokens; your code goes below <code>/* Your code starts here */</code>.</p>
+
+<h3>Step 1: open a keyboard path and size every target</h3>
+<p>A neat layout still trips people up if keyboard focus vanishes or mobile links are too short to tap cleanly. A keyboard path works like tactile paving at a train station: mouse users walk past naturally, while keyboard users hit the shortcut on press one. Keyboard <em>focus</em> marks the element currently selected by Tab, and <code>:focus-visible</code> shows the ring only for keyboard input so mouse clicks stay uncluttered.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-1.webp" width="1120" height="680" loading="lazy" alt="Skip link shown in the top-left corner with a clear focus ring and tall aligned navigation targets"></p>
+<p><strong>Try it first</strong> (about 8 minutes). Push <code>top</code> on <code>.skip-link</code> above the viewport at rest, then bring <code>top</code> down on <code>:focus-visible</code>. Set <code>min-height</code> on the navigation and card links so every target is tall enough to tap. Finally, add <code>outline</code> and <code>outline-offset</code> on <code>:focus-visible</code> so the ring clears filled buttons (see Lesson 10.3).</p>
+<pre><code>  .skip-link {
+    position: absolute;
+    top: ___;
+    left: 16px;
+    z-index: 20;
+    background: var(--nhan);
+    color: var(--nhan-chu);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible,
+  .is-focus .skip-link {
+    top: ___;
+  }
+
+  .skip-link,
+  .dieu-huong a,
+  .nut-chinh,
+  .nut-xem {
+    display: inline-flex;
+    align-items: center;
+    min-height: ___;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  .is-focus .skip-link {
+    outline: ___;
+    outline-offset: ___;
+  }</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Position and the stacking context</a>:</strong> <code>position: absolute</code> with <code>z-index: 20</code> floats the skip link over the header when focused.</p></div>
+<p><strong>You got it when:</strong> the skip link stays hidden above the bar and pressing Tab drops it into the top-left corner with a crisp ring.</p>
+<details><summary>Hint 1: a question back</summary><p>If you hid the skip link with <code>display: none</code>, could the Tab key still reach it?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Move the resting skip link above the top edge by a negative offset taller than itself, then drop it to a small positive offset on focus. Use the standard fingertip height for links, and give the focus ring your accent colour with a small outer gap.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>top: -64px</code>, <code>top: 12px</code>, <code>min-height: 44px</code>, <code>outline: 3px solid var(--nhan)</code>, and <code>outline-offset: 3px</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  .skip-link {
+    position: absolute;
+    top: -64px;
+    left: 16px;
+    z-index: 20;
+    background: var(--nhan);
+    color: var(--nhan-chu);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible,
+  .is-focus .skip-link {
+    top: 12px;
+  }
+
+  .skip-link,
+  .dieu-huong a,
+  .nut-chinh,
+  .nut-xem {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  .is-focus .skip-link {
+    outline: 3px solid var(--nhan);
+    outline-offset: 3px;
+  }</code></pre><p>Hiding off-screen keeps the link alive in the Tab order, while the offset separates the ring from filled accent buttons.</p></details>
+<details><summary>Optional check: test with a screen reader</summary><p>On macOS, press <code>Cmd + F5</code> to turn on VoiceOver and press <code>VO + U</code> to open Rotor Landmarks; on Windows, open NVDA and press <code>D</code>. The page passes when the reader announces <code>banner</code>, <code>navigation</code>, <code>main</code>, <code>contentinfo</code>, and the hidden table caption.</p></details>
+<p><strong>Now break it on purpose:</strong> set <code>outline-offset</code> to <code>0</code> and Tab onto Contact. The ring hugs the button edge, making the button look slightly wider instead of clearly focused; restore it once seen.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: stripping focus with <code>outline: none</code>.</strong> That leaves keyboard users completely blind. Style <code>:focus-visible</code> instead so the ring shows only for keyboard focus.</p></div>
+
+<h3>Step 2: raise light and dark contrast and build colour-safe pills</h3>
+<p>Pale grey notes look like a timetable printed in faint pencil on cream paper: tiring after ten seconds. Contrast ratio measures the brightness gap between text and background; WCAG AA requires at least <code>4.5:1</code> for normal text in both themes.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-2.webp" width="1120" height="1240" loading="lazy" alt="Darker readable descriptions, legible Contact button, and full table showing high-contrast status pills with symbols"></p>
+<p><strong>Try it first</strong> (about 8 minutes). Override <code>--phu</code> and <code>--dat-chu</code> inside <code>:root</code> for light mode past the 4.5:1 floor. Then do the same inside <code>@media (prefers-color-scheme: dark)</code> for dark mode (see Lesson 1.5 and the <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">WCAG lesson</a>).</p>
+<pre><code>  :root {
+    --phu: ___;
+    --dat-chu: ___;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --phu: ___;
+      --dat-chu: ___;
+    }
+  }
+
+  .nhan-tt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nhan-tt.dat {
+    background: var(--dat-nen);
+    color: var(--dat-chu);
+  }
+
+  .nhan-tt.cho {
+    background: var(--cho-nen);
+    color: var(--cho-chu);
+  }</code></pre>
+<p><strong>You got it when:</strong> descriptions read sharply while staying calmer than headings, status labels become neat pills with icons, and emulating dark mode in DevTools leaves zero faded text.</p>
+<details><summary>Hint 1: a question back</summary><p>On a bright white card, how dark must secondary ink go to stay comfortable, and on a dark card is soft light grey better than harsh pure white?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Choose deep muted slate and dark pine for light mode, then calm light grey-green and bright mint for dark mode. Check each pair in the DevTools colour picker contrast meter.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>In light mode use <code>--phu: #4b5752</code> and <code>--dat-chu: #0e5a46</code>; in dark mode use <code>--phu: #a6b4ae</code> and <code>--dat-chu: #86dec0</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  :root {
+    --phu: #4b5752;
+    --dat-chu: #0e5a46;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --phu: #a6b4ae;
+      --dat-chu: #86dec0;
+    }
+  }
+
+  .nhan-tt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nhan-tt.dat {
+    background: var(--dat-nen);
+    color: var(--dat-chu);
+  }
+
+  .nhan-tt.cho {
+    background: var(--cho-nen);
+    color: var(--cho-chu);
+  }</code></pre><p>All four ink tokens clear WCAG AA comfortably while keeping visual hierarchy calm under glare.</p></details>
+<p><strong>Now break it on purpose:</strong> change dark-mode <code>--phu</code> back to <code>#56635e</code> and toggle dark emulation in DevTools. Every caption sinks into the dark card; restore your bright token afterward.</p>
+
+<h3>Step 3: build the before-and-after table with the worst issue first</h3>
+<p>Think of a printed receipt: when ones and decimals line up straight down each column, your eye compares before and after in half a second. Giving row one a quiet warm tint then pulls attention directly to the worst issue so you fix it first.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-3.webp" width="1120" height="1350" loading="lazy" alt="Full before-and-after table in a rounded card with right-aligned numbers and a warm row one"></p>
+<p><strong>Try it first</strong> (about 10 minutes). Merge doubled borders on <code>.bang-do</code> with <code>border-collapse</code> and give cells breathing room with <code>padding</code>. On <code>.cot-so</code>, set <code>text-align</code> and equal-width digits via <code>font-variant-numeric</code>. Finally, set <code>background</code> on <code>.hang-nang-nhat</code> using the priority variable from the starter file.</p>
+<pre><code>  .cuon-bang {
+    overflow-x: auto;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 14px;
+  }
+
+  .bang-do {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: ___;
+    font-size: 15px;
+  }
+
+  .bang-do th,
+  .bang-do td {
+    padding: ___;
+    text-align: left;
+    border-bottom: 1px solid var(--ke);
+    vertical-align: middle;
+  }
+
+  .bang-do th {
+    color: var(--phu);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bang-do tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .bang-do .cot-so {
+    text-align: ___;
+    font-variant-numeric: ___;
+    white-space: nowrap;
+  }
+
+  .hang-nang-nhat {
+    background: ___;
+  }
+
+  .muc-1 {
+    background: var(--uu-tien-chip);
+    color: var(--uu-tien-chu);
+  }</code></pre>
+<p><strong>You got it when:</strong> the table sits in a tidy rounded card with thin dividers, both numeric columns align cleanly on the right, and Priority 1 stands out with a quiet warm tint.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do receipts always push numbers flush to one edge, and which row should catch your eye first?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Collapse doubled borders into single hairlines and add comfortable cell padding. Align numeric cells to the trailing edge with fixed-width numerals, and point row one at the priority background token defined at the top.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>border-collapse: collapse</code>, <code>padding: 14px 16px</code>, <code>text-align: right</code>, <code>font-variant-numeric: tabular-nums</code>, and <code>background: var(--uu-tien-nen)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  .cuon-bang {
+    overflow-x: auto;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 14px;
+  }
+
+  .bang-do {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  .bang-do th,
+  .bang-do td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--ke);
+    vertical-align: middle;
+  }
+
+  .bang-do th {
+    color: var(--phu);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bang-do tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .bang-do .cot-so {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hang-nang-nhat {
+    background: var(--uu-tien-nen);
+  }
+
+  .muc-1 {
+    background: var(--uu-tien-chip);
+    color: var(--uu-tien-chu);
+  }</code></pre><p>Fixed-width digits (<em>tabular numerals</em>) paired with right alignment lock numbers into vertical lanes, while <code>.cuon-bang</code> keeps the table from overflowing mobile screens.</p></details>
+<p><strong>Now break it on purpose:</strong> align <code>.cot-so</code> to the left and remove fixed-width digits. The right edges of the numbers no longer line up down the column, slowing comparison; put both lines back.</p>
+
+<h3>Step 4: pin a lightweight header and lift cards on the compositor</h3>
+<p>Under 4x CPU throttling in Performance (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Lesson 5.4</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Lesson 5.5</a>), blurred sticky headers and layout-shifting hovers drop frames fast. Moving a card on the <em>compositor layer</em> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>) is like sliding a finished print across a desk instead of redrawing it.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-4.webp" width="1120" height="700" loading="lazy" alt="Header with a thin bottom rule and the first project card lifted on hover with an accent border"></p>
+<p><strong>Try it first</strong> (about 8 minutes). Set <code>position</code> on <code>.dau-trang</code> so the header pins without blur. On <code>.the-du-an</code>, list only the changing properties in <code>transition-property</code> with a crisp <code>transition-duration</code>. Then lift the card with <code>transform</code> on hover or focus-within.</p>
+<pre><code>  .dau-trang {
+    position: ___;
+    top: 0;
+    z-index: 10;
+    background: var(--nen-dau);
+    border-bottom: 1px solid var(--ke);
+  }
+
+  .the-du-an {
+    transition-property: ___;
+    transition-duration: ___;
+    transition-timing-function: ease-out;
+  }
+
+  .the-du-an:hover,
+  .the-du-an:focus-within {
+    transform: ___;
+    border-color: var(--nhan);
+  }</code></pre>
+<p><strong>You got it when:</strong> scrolling keeps the header anchored cleanly with zero lag, and hovering or tabbing into a card lifts it smoothly with an accent border.</p>
+<details><summary>Hint 1: a question back</summary><p>Why list specific properties in <code>transition-property</code> instead of taking the shortcut <code>all</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pin the header using the mode that sticks once it hits the top edge. Ask which two visual properties on the card actually change on hover and list only those with a brisk duration, then nudge the card upward along the negative vertical axis.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Use <code>position: sticky</code>, <code>transition-property: transform, border-color</code>, <code>transition-duration: 180ms</code>, and <code>transform: translateY(-4px)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  .dau-trang {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--nen-dau);
+    border-bottom: 1px solid var(--ke);
+  }
+
+  .the-du-an {
+    transition-property: transform, border-color;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  .the-du-an:hover,
+  .the-du-an:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--nhan);
+  }</code></pre><p>Skipping blur removes constant backdrop repaints on scroll; <code>transform</code> handles the lift on the GPU compositor while <code>border-color</code> repaints lightly without layout work.</p></details>
+<p><strong>Now break it on purpose:</strong> replace the vertical transform with a matching negative <code>margin-top</code> and hover a card. The card snaps upward abruptly without gliding and stretches taller by the same lift distance; switch back to the compositor transform.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: testing only on a fast laptop.</strong> Fresh hardware hides frosted-blur lag and <code>transition: all</code> repaints. Turn on 4x CPU slowdown in Performance and scroll to catch frames past 16.7 ms.</p></div>
+
+<h3>Step 5: respect reduced motion</h3>
+<p>Respecting reduced motion (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>) is like turning off flashing beacons at a crosswalk for motion-sensitive pedestrians while the red and green lights still change colour. After this step, hovering a card with reduced motion enabled only changes its border colour; at 390 px wide, both cards stack into a single column (that responsive block is already provided).</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-5.webp" width="390" height="820" loading="lazy" alt="Page at 390-pixel width with wrapped header, cards stacked in one column, and zero horizontal overflow"></p>
+<p><strong>Try it first</strong> (about 6 minutes). Fill in the <code>@media</code> query for reduced motion and collapse <code>transition-duration</code> near zero. Inside that block's hover rule, cancel <code>transform</code> so the card stays still while keeping its border highlight.</p>
+<pre><code>  @media (___) {
+    .the-du-an {
+      transition-duration: ___;
+    }
+
+    .the-du-an:hover,
+    .the-du-an:focus-within {
+      transform: ___;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dau-noi {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-block: 10px;
+    }
+
+    .luoi-du-an {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Responsive design</a>:</strong> <code>@media (max-width: 720px)</code> wraps the top bar and stacks the card grid into one column on narrow screens.</p></div>
+<p><strong>You got it when:</strong> turning on reduced-motion emulation in the DevTools Rendering panel makes card hover change only the border colour instantly; shrinking the window to 390 pixels stacks both cards cleanly into one column.</p>
+<details><summary>Hint 1: a question back</summary><p>When a visitor turns on reduced motion, should you also remove the hover border highlight or only stop physical movement?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the OS reduced-motion preference in the media query, shrink transition duration to effectively instant, and cancel card movement on hover.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>prefers-reduced-motion: reduce</code>, <code>transition-duration: 0.01ms</code>, and <code>transform: none</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>  @media (prefers-reduced-motion: reduce) {
+    .the-du-an {
+      transition-duration: 0.01ms;
+    }
+
+    .the-du-an:hover,
+    .the-du-an:focus-within {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dau-noi {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-block: 10px;
+    }
+
+    .luoi-du-an {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre><p>Using <code>0.01ms</code> keeps any future <code>transitionend</code> listener working reliably, while resetting <code>transform</code> stops sudden upward jumps.</p></details>
+<p><strong>Now break it on purpose:</strong> delete <code>transform: none</code> inside the reduced-motion block, turn on reduced-motion emulation, and hover a card. The card still jumps upward immediately despite reduced motion; restore the line.</p>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Interactive lab: drag settings, spot 7 bugs, and grade your code</span><span class="lc-sub">Move each slider to see contrast, lift, and table alignment update live</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang.html?lang=en">Open lab</a>
+</div>
+<p>Compare your three opening guesses against the model page:</p>
+<ul>
+  <li><strong>Guess 1:</strong> links use <code>min-height: 44px</code>; the focus ring is <code>3px</code> thick with a <code>3px</code> offset.</li>
+  <li><strong>Guess 2:</strong> secondary text hits <code>7.54:1</code> in light mode and <code>7.53:1</code> in dark mode; dark mode uses its own slate palette rather than raw inversion.</li>
+  <li><strong>Guess 3:</strong> cards lift by <code>4px</code> over <code>180ms</code> using <code>transform</code> on the compositor layer.</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Measured value</th><th>Why this number</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Target height</td><td><code>min-height: 44px</code></td><td>Tall enough for thumbs on phones and steady for mouse pointers.</td></tr>
+    <tr><td>Focus ring</td><td><code>3px</code>, <code>3px</code> offset</td><td>Clear around both plain navigation links and filled accent buttons.</td></tr>
+    <tr><td>Secondary ink</td><td><code>#4b5752</code> / <code>#a6b4ae</code></td><td>Roughly 7.5:1 contrast in both themes, quiet yet crisp to read.</td></tr>
+    <tr><td>Table padding and digits</td><td><code>14px 16px</code>, <code>tabular-nums</code></td><td>Gives every row breathing room and locks numbers into vertical lanes.</td></tr>
+    <tr><td>Card hover</td><td><code>transform</code>, <code>-4px</code>, <code>180ms</code></td><td>Lift stays on the compositor while border colour repaints lightly without layout.</td></tr>
+  </tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Primary ink on light card surface: 16.62:1, meets WCAG AA
+Contact button label on light accent: 7.89:1, meets WCAG AA
+Secondary text before fix on light card surface: 2.59:1, below WCAG AA
+Secondary text after fix on light card surface: 7.54:1, meets WCAG AA
+Fixed-status badge before fix in light theme: 2.08:1, below WCAG AA
+Fixed-status badge after fix in light theme: 7.21:1, meets WCAG AA
+Contact button label on dark accent: 9.00:1, meets WCAG AA
+Secondary text before fix on dark card surface: 2.58:1, below WCAG AA
+Secondary text after fix on dark card surface: 7.53:1, meets WCAG AA
+Fixed-status badge after fix in dark theme: 8.48:1, meets WCAG AA
+Frame budget at 60 Hz: 16.7 ms
+Illustrative sample scroll frame before fix: 38.4 ms, over budget by 21.7 ms
+Illustrative sample scroll frame after fix: 9.2 ms, headroom of 7.5 ms</div></details>
+
+<h3>The ugly version</h3>
+<p>Open the <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/xau.html" target="_blank" rel="noopener">before-audit ugly version</a> for 5 minutes and find all 7 realistic mistakes before checking the list.</p>
+<details><summary>Answer key: the 7 mistakes</summary>
+<ol>
+  <li><strong>Mistake 1:</strong> sticky header uses heavy backdrop blur and thick shadow that stall scrolling.</li>
+  <li><strong>Mistake 2:</strong> nav links shrink to about 26 px and strip keyboard focus with <code>outline: none</code>.</li>
+  <li><strong>Mistake 3:</strong> pale grey intro text on off-white sits near 2.1:1 contrast, well below AA.</li>
+  <li><strong>Mistake 4:</strong> card uses <code>transition: all</code> with <code>margin-top</code> and lacks a reduced-motion rule.</li>
+  <li><strong>Mistake 5:</strong> cramped 5 px table cells, double borders, and left-aligned proportional numbers.</li>
+  <li><strong>Mistake 6:</strong> the worst 38.4 ms scroll issue is buried in row four without emphasis.</li>
+  <li><strong>Mistake 7:</strong> faint green status pill drops under 2:1 contrast and omits a symbol cue.</li>
+</ol>
+</details>
+
+<h3>Grade your build and overlay it</h3>
+<p>Open Section 3 of the <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang.html?lang=en">interactive lab</a> to run all 7 automated measurements and scrub the overlay over the model, then check the <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/loi-giai.html" target="_blank" rel="noopener">model solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (30–45 minutes, no AI): Audit your own personal site</strong></p>
+  <p>Audit the portfolio from Lessons 12.1 to 12.3, then replace the sample name, projects, and table rows with your honest numbers. Keep <code>.skip-link</code>, <code>.dau-trang</code>, <code>.dieu-huong</code>, <code>.nut-chinh</code>, <code>.luoi-du-an</code>, <code>.the-du-an</code>, <code>.nut-xem</code>, <code>.mo-ta</code>, <code>.cuon-bang</code>, <code>.bang-do</code>, <code>.cot-so</code>, <code>.hang-nang-nhat</code>, and <code>.nhan-tt.dat</code>, and customize at least three choices:</p>
+  <ul>
+    <li><strong>Palette:</strong> Pick any colours and token names you like, as long as secondary text, pass badges, and the primary button reach <code>4.5:1</code> or higher in both themes (for example, accent <code>#1d4d7a</code>, light secondary <code>#47525e</code>, and dark <code>#a7b3c2</code>).</li>
+    <li><strong>Spacing and focus:</strong> Keep every link at least <code>44px</code> tall (for example, <code>48px</code>). Make the focus outline 2 to 5 px thick and offset it 2 to 6 px from the button edge. Give each table cell 10 to 22 px of vertical padding and 12 to 24 px of horizontal padding.</li>
+    <li><strong>Motion:</strong> Choose a duration between 80 and 300 ms and lift cards with <code>transform</code> or <code>translate</code>. Keep <code>backdrop-filter</code> off the header, cancel card movement under reduced motion, and avoid horizontal overflow at <code>390px</code>.</li>
+  </ul>
+  <p><strong>Done when:</strong> every entry is your own real data, the lab grader reports 7/7, and you can Tab through every link cleanly.</p>
+</div>
+<p>Log three short lines in your <strong>design journal</strong> for your two-minute walkthrough in Lesson 12.5:</p>
+<ol>
+  <li><strong>What I chose:</strong> the concrete change or number you settled on after measuring.</li>
+  <li><strong>Why:</strong> the throttled scroll, keyboard, or contrast evidence behind it.</li>
+  <li><strong>What I dropped:</strong> the visual flourish you cut in favour of smoothness or legibility.</li>
+</ol>
+<p>Sample entry (illustrative numbers): 1) Switched the header to a near-opaque bar and raised dark secondary ink to 7.1:1. 2) Under 4x CPU slowdown, scroll frames fell from 34.2 ms to 8.9 ms. 3) Dropped frosted glass because to my eye the solid bar looked calmer and scrolled smoother.</p>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you know your portfolio stays smooth on slower devices and works for everyone?"</p>
+<p><strong>30-second answer (plug in your own numbers):</strong> "I recorded scrolling under 4x CPU throttling in DevTools Performance instead of guessing on my laptop. The worst bottleneck pushed frames to [before ms], so I switched the sticky header to a near-opaque bar and lifted cards with <code>transform</code> over [your duration]. I gave up the frosted-glass effect, and in return frame time dropped to [after ms]. I also verified Tab focus, screen-reader landmarks, [your ratio] contrast in both themes, and reduced-motion support."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">CPU throttling</span><span class="v">Slowing the processor in DevTools to expose frame drops on weaker devices.</span></div>
+  <div class="kv"><span class="k">compositor layer</span><span class="v">A GPU surface where <code>transform</code> moves elements without triggering layout work.</span></div>
+  <div class="kv"><span class="k">skip link</span><span class="v">A hidden top link revealed on Tab so keyboard users jump straight to main content.</span></div>
+  <div class="kv"><span class="k">tabular numerals</span><span class="v">Fixed-width digits that align neatly down table columns.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">A CSS media query detecting users who disabled system animations.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Record scrolling under 4x CPU throttling, walk every link by Tab, and check screen-reader landmarks before shipping.</li>
+  <li>Keep a before-and-after table sorted worst-first so you fix the heaviest bottleneck first.</li>
+  <li>Skip heavy header blur, lift cards with <code>transform</code>, keep 44 px targets, and clear WCAG AA in both themes.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org · Guide to honouring system motion preferences</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">♿</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI: Contrast (Minimum) WCAG 2.2</span><span class="lc-sub">w3.org · Official AA minimum contrast requirement for web text</span></span>
+</a>

@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.6 — Viết tài liệu để dùng lại · Phòng thử</title>
+<meta name="tieu-de-en" content="10.6 — Documentation others can reuse · Interactive lab">
+<meta name="tieu-de-vi" content="10.6 — Viết tài liệu để dùng lại · Phòng thử">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+.khung-luoi { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: start; }
+@media (max-width: 860px) { .khung-luoi { grid-template-columns: minmax(0, 1fr); } }
+
+.xem-truoc {
+  --p-bg: #f7f6f2; --p-sf: #ffffff; --p-sf2: #f1f0ea; --p-ink: #1a1f1d;
+  --p-mut: #56605b; --p-ln: #e2e0d7; --p-ac: #0f6b56; --p-aci: #ffffff;
+  --p-acs: #e4f2ec; --p-do: #1b7a4e; --p-doi: #145c3a; --p-dos: #e6f4ec;
+  --p-dn: #b83724; --p-dni: #962818; --p-dns: #fbeae6; --p-wi: #7d5200; --p-ws: #faf0d7;
+  --toc-w: 200px; --col-gap: 48px; --rule-bar: 3px; --stage-h: 140px; --dec-w: 210px; --num-var: tabular-nums;
+  background: var(--p-bg); color: var(--p-ink); border: 1px solid var(--ke);
+  border-radius: var(--bo); padding: 18px; overflow-x: auto;
+}
+.xem-truoc.toi {
+  --p-bg: #131719; --p-sf: #1b2124; --p-sf2: #232b2f; --p-ink: #edf0ee;
+  --p-mut: #9ea8a3; --p-ln: #30393e; --p-ac: #52c7a7; --p-aci: #0d1e18;
+  --p-acs: #16332a; --p-do: #52c790; --p-doi: #7de0b0; --p-dos: #163327;
+  --p-dn: #e87a68; --p-dni: #f5a395; --p-dns: #3b201c; --p-wi: #ebc16c; --p-ws: #382d16;
+}
+.pv-shell { display: grid; grid-template-columns: var(--toc-w) minmax(0, 1fr); gap: var(--col-gap); align-items: start; min-width: 520px; }
+.pv-nav { font-size: 13px; }
+.pv-nav-ten { font-weight: 700; margin-bottom: 8px; }
+.pv-nav-muc { display: grid; gap: 4px; color: var(--p-mut); }
+.pv-nav-muc span { padding: 6px 10px; border-radius: 6px; }
+.pv-nav-muc .dang { background: var(--p-acs); color: var(--p-ac); font-weight: 600; }
+.pv-main { display: grid; gap: 16px; min-width: 0; }
+.pv-h { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.pv-p { font-size: 13px; color: var(--p-mut); margin: 0; }
+.pv-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pv-card { background: var(--p-sf); border: 1px solid var(--p-ln); border-top-width: var(--rule-bar); border-radius: 10px; padding: 12px; font-size: 12.5px; }
+.pv-do { border-top-color: var(--p-do); }
+.pv-dn { border-top-color: var(--p-dn); }
+.pv-card strong { display: block; margin-bottom: 6px; }
+.pv-do strong { color: var(--p-doi); }
+.pv-dn strong { color: var(--p-dni); }
+.pv-play { background: var(--p-sf); border: 1px solid var(--p-ln); border-radius: 10px; overflow: hidden; }
+.pv-stage { min-height: var(--stage-h); display: grid; place-items: center; background: var(--p-sf2); border-bottom: 1px solid var(--p-ln); padding: 12px; }
+.pv-nut { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border-radius: 8px; border: 0; background: var(--p-ac); color: var(--p-aci); font: 600 13.5px/1 var(--font); }
+.pv-code { padding: 8px 12px; font: 12px/1.45 var(--mono); color: var(--p-ink); white-space: nowrap; overflow-x: auto; }
+.pv-dec { display: grid; grid-template-columns: var(--dec-w) minmax(0, 1fr); gap: 8px 16px; padding: 10px 0; border-top: 1px solid var(--p-ln); border-bottom: 1px solid var(--p-ln); font-size: 12.5px; }
+.pv-dec b { font-weight: 650; }
+.pv-chg { display: grid; gap: 6px; font-size: 12.5px; }
+.pv-chg-r { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--p-ln); }
+.pv-meta { display: flex; white-space: nowrap; gap: 6px; align-items: center; font-variant-numeric: var(--num-var); }
+.pv-tag { padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 650; }
+.pv-tag.them { background: var(--p-dos); color: var(--p-doi); }
+.pv-tag.pha { background: var(--p-dns); color: var(--p-dni); }
+
+.lech-ds { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: 6px; font-size: var(--c1); }
+.lech-ds li { padding: 6px 10px; border-radius: 6px; background: var(--vang-nen); color: var(--chu); }
+.lech-ds li.khop { background: var(--nhan-nen); }
+
+.nut-hang { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 0 var(--s3); }
+.ma-chep { position: relative; }
+.ma-chep pre { font-size: 12.5px; max-height: 280px; }
+
+/* Spot the 7 flaws interactive area */
+.xau-wrap { background: #f4f4f2; color: #222; border: 1px solid var(--ke); border-radius: var(--bo); padding: 16px; margin-bottom: var(--s4); }
+.xau-wrap [data-loi] { cursor: pointer; position: relative; transition: outline-color 120ms ease; border-radius: 4px; }
+.xau-wrap [data-loi]:hover { outline: 2px dashed #0f6e56; outline-offset: 2px; }
+.xau-wrap [data-loi].da-tim { outline: 2px solid #0f6e56; outline-offset: 2px; }
+.xau-wrap [data-loi].goi-y { outline: 3px dashed #a33b1f; outline-offset: 3px; }
+.xau-nav { background: #fff; border: 1px solid #d5d5d0; padding: 10px 12px; margin-bottom: 12px; font-size: 13.5px; }
+.xau-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; color: #555; text-decoration: underline; }
+.xau-lead { color: #a4a8a5; font-size: 14.5px; margin: 6px 0 14px; }
+.xau-rules { display: grid; gap: 6px; margin-bottom: 14px; }
+.xau-card { background: #fff; border: 1px solid #d5d5d0; border-radius: 16px; padding: 8px; font-size: 13.5px; }
+.xau-demo { background: #ecece8; border-radius: 16px; padding: 6px 8px; display: flex; gap: 6px; margin: 4px 0; }
+.xau-btn { display: inline-block; padding: 4px 10px; border-radius: 6px; background: #0f6b56; color: #fff; font-size: 12.5px; font-weight: 600; }
+.xau-btn.phu { background: #fff; color: #222; border: 1px solid #d5d5d0; }
+.xau-play { background: #fff; border: 2px solid #c5c5bf; border-radius: 10px; padding: 10px; box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22); margin-bottom: 14px; }
+.xau-stage { min-height: 54px; padding: 8px; border: 1px solid #d5d5d0; background: #ecece8; text-align: center; margin-bottom: 8px; }
+.xau-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 8px; border: 1px solid #d5d5d0; margin-bottom: 8px; font-size: 12.5px; }
+.xau-code { border: 1px solid #d5d5d0; padding: 6px 8px; background: #eaeae4; font: 12.5px/1.45 var(--mono); }
+.xau-dec { background: #fff; border: 1px solid #d5d5d0; padding: 6px 8px; font-size: 13.5px; margin-bottom: 14px; }
+.xau-chg { list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+.xau-chg li { padding: 4px 0; }
+.xau-tag { display: inline-block; padding: 1px 6px; background: #e6e6e1; color: #666660; border-radius: 4px; font-size: 11.5px; }
+
+.loi-ds { display: grid; gap: var(--s2); margin-top: var(--s3); }
+.loi-muc { padding: var(--s3) var(--s4); border-radius: 8px; background: var(--nhan-nen); font-size: var(--c1); }
+
+/* Auto-grader & overlay */
+textarea.o-ma {
+  width: 100%; min-height: 220px; padding: var(--s3); border-radius: 8px;
+  border: 1px solid var(--ke); background: var(--mat); color: var(--chu);
+  font: 13px/1.5 var(--mono); resize: vertical; margin-bottom: var(--s3);
+}
+.cham-an { position: absolute; left: -9999px; top: 0; width: 1120px; height: 1400px; border: 0; visibility: hidden; }
+.kq-ds { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s2); }
+.kq-ds li { padding: var(--s3) var(--s4); border-radius: 8px; background: var(--nhan-nen); font-size: var(--c1); }
+.kq-ds li.truot { background: var(--canh-nen); }
+.kq-ds li strong { display: block; margin-bottom: 2px; }
+
+.chong-khung {
+  position: relative; width: 100%; height: 540px; border: 1px solid var(--ke);
+  border-radius: var(--bo); overflow: hidden; background: var(--mat);
+}
+.chong-khung iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent;
+}
+#khung-chong { pointer-events: none; opacity: 0.5; }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-10-6-tai-lieu">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Documentation others can reuse</span>
+    <span data-vi>Viết tài liệu để dùng lại</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Drag the layout numbers, spot seven real documentation mistakes, and grade your own single-component doc page in a sandboxed frame.</span>
+    <span data-vi>Kéo thử từng thông số bố cục, tìm bảy lỗi thường gặp ở bản xấu và chấm tự động trang tài liệu thành phần bạn tự gõ.</span>
+  </p>
+
+  <!-- PART 1: KEO THU -->
+  <section class="san" aria-labelledby="td-keo">
+    <h2 id="td-keo">
+      <span data-en>1. Drag and compare with the model</span>
+      <span data-vi>1. Kéo thử và so với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Move any slider to see how layout width, accent thickness, stage room, and tabular digits change scannability.</span>
+      <span data-vi>Kéo từng thanh để thấy bề rộng cột, độ dày vạch phân biệt, khoảng thở sân thử và chữ số thẳng hàng ảnh hưởng thế nào tới độ dễ quét.</span>
+    </p>
+
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Sidebar width</span><span data-vi>Bề rộng mục lục</span>: <span id="v-toc" class="so">200 px</span></span>
+        <input id="r-toc" type="range" min="140" max="280" step="4" value="200">
+      </label>
+      <label>
+        <span><span data-en>Column gap</span><span data-vi>Khoảng cách hai cột</span>: <span id="v-gap" class="so">48 px</span></span>
+        <input id="r-gap" type="range" min="12" max="72" step="4" value="48">
+      </label>
+      <label>
+        <span><span data-en>Do / Don't top bar</span><span data-vi>Vạch trên Nên / Đừng</span>: <span id="v-bar" class="so">3 px</span></span>
+        <input id="r-bar" type="range" min="0" max="8" step="1" value="3">
+      </label>
+      <label>
+        <span><span data-en>Stage min-height</span><span data-vi>Chiều cao sân thử</span>: <span id="v-stage" class="so">140 px</span></span>
+        <input id="r-stage" type="range" min="72" max="220" step="4" value="140">
+      </label>
+      <label>
+        <span><span data-en>Decision title width</span><span data-vi>Cột tên quyết định</span>: <span id="v-dec" class="so">210 px</span></span>
+        <input id="r-dec" type="range" min="120" max="280" step="6" value="210">
+      </label>
+    </div>
+
+    <div class="nut-hang">
+      <button id="b-tab" type="button" aria-pressed="true">
+        <span data-en>Digits: tabular-nums</span>
+        <span data-vi>Chữ số: đều ngang (tabular-nums)</span>
+      </button>
+      <button id="b-nen" type="button" aria-pressed="false">
+        <span data-en>Dark preview</span>
+        <span data-vi>Xem nền tối</span>
+      </button>
+      <button id="b-ve-mau" type="button">
+        <span data-en>Reset to model</span>
+        <span data-vi>Về mẫu</span>
+      </button>
+    </div>
+
+    <div class="khung-luoi">
+      <div id="pv" class="xem-truoc">
+        <div class="pv-shell">
+          <aside class="pv-nav">
+            <div class="pv-nav-ten">Nút bấm · v1.4</div>
+            <div class="pv-nav-muc">
+              <span class="dang">Dùng khi nào</span>
+              <span>Ví dụ chạy được</span>
+              <span>Lý do thiết kế</span>
+              <span>Lịch sử thay đổi</span>
+            </div>
+          </aside>
+          <div class="pv-main">
+            <div>
+              <h3 class="pv-h">Nút bấm</h3>
+              <p class="pv-p">Kích hoạt một hành động ngay tại trang hiện tại.</p>
+            </div>
+            <div class="pv-rules">
+              <div class="pv-card pv-do">
+                <strong>Nên dùng</strong>
+                Lưu, gửi biểu mẫu, xác nhận một bước quan trọng.
+              </div>
+              <div class="pv-card pv-dn">
+                <strong>Đừng dùng</strong>
+                Mở trang khác hoặc đặt hai nút chính cạnh nhau.
+              </div>
+            </div>
+            <div class="pv-play">
+              <div class="pv-stage">
+                <button class="pv-nut" type="button">Lưu thay đổi</button>
+              </div>
+              <div class="pv-code">&lt;button class="nut nut--chinh nut--vua" type="button"&gt;Lưu thay đổi&lt;/button&gt;</div>
+            </div>
+            <div class="pv-dec">
+              <b>Một nút chính cho mỗi khung</b>
+              <span>Giảm phân vân khi đọc nhanh; thao tác phụ lùi về kiểu viền.</span>
+            </div>
+            <div class="pv-chg">
+              <div class="pv-chg-r">
+                <span class="pv-meta"><strong>v1.4</strong> <span class="pv-tag them">Thêm</span> 14/03/2026</span>
+                <span>Trạng thái đang chờ với aria-busy.</span>
+              </div>
+              <div class="pv-chg-r">
+                <span class="pv-meta"><strong>v1.2</strong> <span class="pv-tag pha">Phá vỡ</span> 10/02/2026</span>
+                <span>Đổi tên lớp từ .nut-do sang .nut--nguy.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <ul id="lech-ds" class="lech-ds" aria-live="polite"></ul>
+        <div class="ma-chep">
+          <div class="nut-hang">
+            <button id="b-chep-css" type="button">
+              <span data-en>Copy CSS</span>
+              <span data-vi>Chép CSS</span>
+            </button>
+            <a href="ttg-10-6-tai-lieu/mau.html" target="_blank" rel="noopener">
+              <span data-en>Open full model</span>
+              <span data-vi>Mở mẫu trọn trang</span>
+            </a>
+          </div>
+          <pre><code id="css-ra"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: TIM LOI -->
+  <section class="san" aria-labelledby="td-loi">
+    <h2 id="td-loi">
+      <span data-en>2. Spot the 7 mistakes</span>
+      <span data-vi>2. Tìm 7 lỗi trong bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click (or press Enter on) each flawed block in the ugly documentation page below.</span>
+      <span data-vi>Bấm trực tiếp (hoặc nhấn phím Enter) vào từng chỗ thấy sai trong trang tài liệu xấu bên dưới.</span>
+    </p>
+
+    <div class="nut-hang">
+      <span id="dem-loi" class="ket" aria-live="polite">0 / 7</span>
+      <button id="b-goi-y" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="b-xoa-loi" type="button">
+        <span data-en>Reset</span>
+        <span data-vi>Làm lại</span>
+      </button>
+      <a href="ttg-10-6-tai-lieu/xau.html" target="_blank" rel="noopener">
+        <span data-en>Open ugly file</span>
+        <span data-vi>Mở tệp bản xấu</span>
+      </a>
+    </div>
+
+    <div class="xau-wrap" data-xau>
+      <div class="xau-nav" data-loi="1" tabindex="0" role="button">
+        <strong>Mục lục Nút bấm (v1.4)</strong>
+        <div class="xau-links">
+          <span>Dùng khi nào</span><span>Ví dụ</span><span>Ghi chú</span><span>Lịch sử</span>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0;font-size:20px">Nút bấm</h3>
+        <p class="xau-lead" data-loi="2" tabindex="0" role="button">Thành phần nút bấm dùng để kích hoạt hành động trong biểu mẫu và thanh thao tác trên trang.</p>
+      </div>
+      <div class="xau-rules" data-loi="3" tabindex="0" role="button">
+        <div class="xau-card">
+          <strong>Nên dùng</strong>
+          <div class="xau-demo"><span class="xau-btn">Lưu hồ sơ</span><span class="xau-btn phu">Huỷ</span></div>
+          Thao tác thay đổi dữ liệu ngay tại chỗ.
+        </div>
+        <div class="xau-card">
+          <strong>Đừng dùng</strong>
+          <div class="xau-demo"><span class="xau-btn">Gửi ngay</span><span class="xau-btn">Lưu nháp</span></div>
+          Mở sang trang khác bằng nút thay cho thẻ liên kết.
+        </div>
+      </div>
+      <div class="xau-play" data-loi="4" tabindex="0" role="button">
+        <div class="xau-stage"><span class="xau-btn">Lưu thay đổi</span></div>
+        <div class="xau-bar"><span>Kiểu: Chính</span><span>Cỡ: Vừa</span><span>Trạng thái: Thường</span></div>
+        <div class="xau-code" data-loi="5" tabindex="0" role="button">&lt;button class="nut-do"&gt;Bấm vào đây&lt;/button&gt;</div>
+      </div>
+      <div class="xau-dec" data-loi="6" tabindex="0" role="button">
+        <strong>Ghi chú thiết kế:</strong> Nhóm dùng ba biến thể và ba cỡ nút theo bản thiết kế mới nhất. Mọi người lấy đúng tên lớp ở trên để tránh lệch giao diện.
+      </div>
+      <ul class="xau-chg" data-loi="7" tabindex="0" role="button">
+        <li>v1.4 <span class="xau-tag">Thêm</span> 14/03/2026 — Bổ sung trạng thái đang chờ.</li>
+        <li>v1.2 <span class="xau-tag">Phá vỡ</span> 10/02/2026 — Đổi tên lớp nút nguy hiểm.</li>
+        <li>v1.0 <span class="xau-tag">Thêm</span> 18/01/2026 — Bản đầu tiên.</li>
+      </ul>
+    </div>
+
+    <div id="loi-ds" class="loi-ds" aria-live="polite"></div>
+  </section>
+
+  <!-- PART 3: TU CHAM -->
+  <section class="san" aria-labelledby="td-cham">
+    <h2 id="td-cham">
+      <span data-en>3. Grade your page and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã và chồng hình so với mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file (with CSS and JavaScript). Your code runs inside an isolated sandboxed iframe with a 3-second timeout and reports real measured layout and live playground sync.</span>
+      <span data-vi>Dán trọn tệp HTML của bạn (gồm CSS và JavaScript). Mã chạy trong khung cách ly có giờ hết hạn 3 giây, đo trực tiếp bố cục thật và tự bấm thử sân ví dụ.</span>
+    </p>
+
+    <div class="nut-hang">
+      <button id="b-cham" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="b-dan-lg" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="b-dan-xau" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+      <a href="ttg-10-6-tai-lieu/loi-giai.html" target="_blank" rel="noopener">
+        <span data-en>Open solution file</span>
+        <span data-vi>Mở tệp lời giải</span>
+      </a>
+    </div>
+
+    <textarea id="o-ma" class="o-ma" aria-label="HTML code to grade" placeholder="<!doctype html>..."></textarea>
+    <div id="tom-tat-kq" class="ket" style="display:none" aria-live="polite"></div>
+    <ul id="kq-ds" class="kq-ds"></ul>
+    <iframe id="khung-cham" class="cham-an" sandbox="allow-scripts" title="Auto-grader sandbox"></iframe>
+
+    <h3>
+      <span data-en>Visual overlay: your page on top of the model</span>
+      <span data-vi>Chồng hình: bản của bạn trên bản mẫu</span>
+    </h3>
+    <div class="dieu-khien">
+      <label>
+        <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span>: <span id="v-mo" class="so">50%</span></span>
+        <input id="r-mo" type="range" min="0" max="100" step="5" value="50">
+      </label>
+    </div>
+    <div class="chong-khung">
+      <iframe id="khung-mau" src="ttg-10-6-tai-lieu/mau.html" title="Model reference"></iframe>
+      <iframe id="khung-chong" sandbox="allow-scripts" title="Student code overlay"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  const fmtSo = (n, d = 0) => new Intl.NumberFormat(UX.lang === 'vi' ? 'vi-VN' : 'en-US', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  }).format(n);
+
+  /* ---------- PART 1: DRAG PARAMETERS ---------- */
+  const MAU = { toc: 200, gap: 48, bar: 3, stage: 140, dec: 210, tab: true };
+  let st = { ...MAU, toi: false };
+  let henChepCss = 0;
+
+  const rToc = $('#r-toc'), rGap = $('#r-gap'), rBar = $('#r-bar'), rStage = $('#r-stage'), rDec = $('#r-dec');
+  const pv = $('#pv');
+
+  function veKeo() {
+    st.toc = +rToc.value;
+    st.gap = +rGap.value;
+    st.bar = +rBar.value;
+    st.stage = +rStage.value;
+    st.dec = +rDec.value;
+
+    $('#v-toc').textContent = fmtSo(st.toc) + ' px';
+    $('#v-gap').textContent = fmtSo(st.gap) + ' px';
+    $('#v-bar').textContent = fmtSo(st.bar) + ' px';
+    $('#v-stage').textContent = fmtSo(st.stage) + ' px';
+    $('#v-dec').textContent = fmtSo(st.dec) + ' px';
+
+    pv.style.setProperty('--toc-w', st.toc + 'px');
+    pv.style.setProperty('--col-gap', st.gap + 'px');
+    pv.style.setProperty('--rule-bar', st.bar + 'px');
+    pv.style.setProperty('--stage-h', st.stage + 'px');
+    pv.style.setProperty('--dec-w', st.dec + 'px');
+    pv.style.setProperty('--num-var', st.tab ? 'tabular-nums' : 'proportional-nums');
+    pv.classList.toggle('toi', st.toi);
+
+    $('#b-tab').setAttribute('aria-pressed', String(st.tab));
+    $('#b-nen').setAttribute('aria-pressed', String(st.toi));
+
+    $('#css-ra').textContent = [
+      `.doc-shell {`,
+      `  grid-template-columns: ${st.toc}px minmax(0, 1fr);`,
+      `  gap: ${st.gap}px;`,
+      `}`,
+      `.rule-card { border-top-width: ${st.bar}px; }`,
+      `.play-stage { min-height: ${st.stage}px; }`,
+      `.dec-item { grid-template-columns: ${st.dec}px minmax(0, 1fr); }`,
+      `.chg-meta { font-variant-numeric: ${st.tab ? 'tabular-nums' : 'proportional-nums'}; }`
+    ].join('\n');
+
+    const lech = [];
+    const them = (tenEn, tenVi, hien, goc) => {
+      const d = hien - goc;
+      if (d !== 0) {
+        const dau = d > 0 ? '+' : '';
+        lech.push(UX.t(
+          `${tenEn}: ${fmtSo(hien)} px (${dau}${fmtSo(d)} px from model)`,
+          `${tenVi}: ${fmtSo(hien)} px (lệch ${dau}${fmtSo(d)} px so với mẫu)`
+        ));
+      }
+    };
+    them('Sidebar width', 'Bề rộng mục lục', st.toc, MAU.toc);
+    them('Column gap', 'Khoảng cách hai cột', st.gap, MAU.gap);
+    them('Do / Don\'t top bar', 'Vạch trên Nên / Đừng', st.bar, MAU.bar);
+    them('Stage min-height', 'Chiều cao sân thử', st.stage, MAU.stage);
+    them('Decision column', 'Cột tên quyết định', st.dec, MAU.dec);
+    if (!st.tab) {
+      lech.push(UX.t('Changelog digits: proportional-nums (model uses tabular-nums)', 'Chữ số lịch sử: không đều ngang (mẫu dùng tabular-nums)'));
+    }
+
+    const ul = $('#lech-ds');
+    if (!lech.length) {
+      ul.innerHTML = `<li class="khop">${UX.t('Every parameter matches the model.', 'Mọi thông số đang khớp đúng với bản mẫu.')}</li>`;
+    } else {
+      ul.innerHTML = lech.map((x) => `<li>${x}</li>`).join('');
+    }
+  }
+
+  [rToc, rGap, rBar, rStage, rDec].forEach((el) => el.addEventListener('input', veKeo));
+  $('#b-tab').addEventListener('click', () => { st.tab = !st.tab; veKeo(); });
+  $('#b-nen').addEventListener('click', () => { st.toi = !st.toi; veKeo(); });
+  $('#b-ve-mau').addEventListener('click', () => {
+    rToc.value = MAU.toc; rGap.value = MAU.gap; rBar.value = MAU.bar;
+    rStage.value = MAU.stage; rDec.value = MAU.dec; st.tab = MAU.tab;
+    veKeo();
+  });
+  $('#b-chep-css').addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText($('#css-ra').textContent).catch(() => {});
+    const b = $('#b-chep-css');
+    b.textContent = UX.t('Copied', 'Đã chép');
+    clearTimeout(henChepCss);
+    henChepCss = setTimeout(() => {
+      b.innerHTML = '<span data-en>Copy CSS</span><span data-vi>Chép CSS</span>';
+    }, 1400);
+  });
+
+  /* ---------- PART 2: SPOT THE 7 FLAWS ---------- */
+  const LOI = {
+    1: {
+      ten: ['Non-sticky top table of contents', 'Mục lục nằm trên đỉnh, trôi mất khi cuộn'],
+      sao: ['Once you scroll down to the changelog, you lose section links and have to scroll all the way back up.', 'Cuộn xuống phần lịch sử thay đổi là mất hết đường nhảy mục, phải kéo ngược lên đầu trang.'],
+      sua: ['Move the navigation into a 200 px left grid column with position: sticky and align-items: start on the grid.', 'Đưa mục lục sang cột trái rộng 200 px, đặt position: sticky và align-items: start trên lưới cha.']
+    },
+    2: {
+      ten: ['Lead text fails contrast (about 2.2:1)', 'Chữ mô tả mở đầu quá nhạt (tương phản khoảng 2,2 lần)'],
+      sao: ['Light gray #a4a8a5 on #f4f4f2 washes out on bright screens and falls well below the 4.5:1 AA minimum.', 'Màu xám #a4a8a5 trên nền #f4f4f2 bị mờ trên màn hình sáng, thấp hơn nhiều so với ngưỡng AA 4,5 lần.'],
+      sua: ['Darken the muted ink token to #56605b on light backgrounds so contrast exceeds 6:1.', 'Đổi màu chữ phụ sang #56605b trên nền sáng để đạt tương phản trên 6 lần.']
+    },
+    3: {
+      ten: ['Do and Don\'t look identical with cramped radii', 'Nên dùng và Đừng dùng giống hệt nhau, khe góc phình'],
+      sao: ['Stacking two identical boxes with 8 px padding and matching 16 px inner/outer radii forces you to read headings to tell them apart.', 'Hai khung giống hệt nhau, đệm 8 px chật chội và bo góc trong ngoài đều 16 px làm mất phân biệt bằng mắt.'],
+      sua: ['Place both cards side by side in a 2-column grid with 20 px padding, 12 px radius, and a 3 px green vs red top border.', 'Xếp hai thẻ ngang hàng thành hai cột, đệm 20 px, bo góc 12 px và phân biệt bằng vạch trên 3 px xanh và đỏ.']
+    },
+    4: {
+      ten: ['Heavy shadow, nested borders, cramped stage', 'Bóng đổ dày, viền lồng viền, sân thử quá chật'],
+      sao: ['Three nested boxes plus a 32 px drop shadow add visual noise while the 54 px stage barely fits a medium button.', 'Ba lớp viền lồng nhau kèm bóng dày 32 px gây rối mắt, trong khi sân thử cao 54 px làm nút bị chật.'],
+      sua: ['Use one clean 1 px outer border, drop the heavy shadow, and give .play-stage at least 140 px height.', 'Giữ một viền ngoài 1 px gọn gàng, bỏ bóng dày và đặt chiều cao tối thiểu 140 px cho sân thử.']
+    },
+    5: {
+      ten: ['Hardcoded outdated code snippet', 'Đoạn mã viết cứng tên lớp cũ, không đổi theo nút'],
+      sao: ['Showing static class="nut-do" that ignores the dropdowns leads teammates to copy broken, deprecated markup.', 'In sẵn class="nut-do" không ăn theo tuỳ chọn khiến đồng đội chép nhầm tên lớp đã bỏ từ bản cũ.'],
+      sua: ['Drive both the preview button and #ma-mau from one update function triggered on load and on every control change.', 'Dùng một hàm cập nhật duy nhất cho cả nút thử lẫn #ma-mau ngay khi tải trang và mỗi khi đổi tuỳ chọn.']
+    },
+    6: {
+      ten: ['Notes without rationale or trade-offs', 'Ghi chú thiết kế thiếu lý do và đánh đổi'],
+      sao: ['Repeating "we have three variants" never explains why a rule exists, so future teammates undo it by accident.', 'Chỉ nhắc lại có ba biến thể mà không nói vì sao chọn vậy khiến người đến sau rất dễ sửa ngược lại.'],
+      sua: ['Split each decision into a scannable 210 px title column paired with an explicit Why and Trade-off.', 'Tách từng quyết định thành hai cột có tên rõ ở cột trái 210 px cùng hai dòng Lý do và Đánh đổi ở cột phải.']
+    },
+    7: {
+      ten: ['Unaligned dates and hidden breaking change', 'Ngày không thẳng cột và giấu thay đổi phá vỡ'],
+      sao: ['Proportional digits wobble vertically and a gray Breaking badge blends in, hiding a class rename that breaks callers.', 'Chữ số không đều làm cột ngày xộc xệch, còn nhãn Phá vỡ màu xám lẫn vào nền khiến người dùng bỏ sót lỗi vỡ mã.'],
+      sua: ['Put version, colored semantic tag, and tabular-nums date in a dedicated 156 px column, with red highlighting for breaking changes.', 'Đặt phiên bản, nhãn màu theo vai trò và ngày dùng tabular-nums vào cột 156 px, tô đỏ rõ cho mục Phá vỡ.']
+    }
+  };
+
+  const daTim = new Set();
+  function veLoi() {
+    $('#dem-loi').textContent = `${daTim.size} / 7`;
+    const hop = $('#loi-ds');
+    if (!daTim.size) {
+      hop.innerHTML = '';
+      return;
+    }
+    hop.innerHTML = [...daTim].sort((a, b) => a - b).map((id) => {
+      const m = LOI[id];
+      return `<div class="loi-muc"><strong>#${id} · ${UX.t(m.ten[0], m.ten[1])}</strong><p style="margin:4px 0">${UX.t(m.sao[0], m.sao[1])}</p><p style="margin:0"><em>${UX.t('Fix:', 'Cách sửa:')}</em> ${UX.t(m.sua[0], m.sua[1])}</p></div>`;
+    }).join('');
+  }
+
+  $$('.xau-wrap [data-loi]').forEach((el) => {
+    const chon = (ev) => {
+      ev.stopPropagation();
+      const id = Number(el.dataset.loi);
+      daTim.add(id);
+      el.classList.add('da-tim');
+      el.classList.remove('goi-y');
+      veLoi();
+    };
+    el.addEventListener('click', chon);
+    el.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); chon(ev); }
+    });
+  });
+
+  $('#b-goi-y').addEventListener('click', () => {
+    $$('.xau-wrap [data-loi]').forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!daTim.has(i)) {
+        const el = $(`.xau-wrap [data-loi="${i}"]`);
+        if (el) { el.classList.add('goi-y'); el.scrollIntoView({ block: 'nearest' }); }
+        break;
+      }
+    }
+  });
+
+  $('#b-xoa-loi').addEventListener('click', () => {
+    daTim.clear();
+    $$('.xau-wrap [data-loi]').forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    veLoi();
+  });
+
+  /* ---------- PART 3: SANDBOXED AUTO-GRADER (sandbox="allow-scripts", postMessage) ---------- */
+  const khungCham = $('#khung-cham');
+  const khungChong = $('#khung-chong');
+  const oMa = $('#o-ma');
+  let maPhien = '';
+  let henCham = 0;
+
+  function taoDoanDo(token) {
+    return `<script>(function(){
+      function rgb(s){ var m = String(s||'').match(/\\d+(\\.\\d+)?/g); return m ? m.slice(0,3).map(Number) : [255,255,255]; }
+      function lum(c){ var a = c.map(function(v){ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; }
+      function cr(a,b){ var l1=lum(rgb(a)), l2=lum(rgb(b)); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); }
+      function bgOf(el){
+        var cur = el;
+        while(cur && cur.nodeType===1){
+          var bg = getComputedStyle(cur).backgroundColor;
+          if(bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
+          cur = cur.parentElement;
+        }
+        return 'rgb(255, 255, 255)';
+      }
+      setTimeout(function(){
+        var kq = {};
+        var shell = document.querySelector('.doc-shell');
+        var nav = document.querySelector('.doc-nav');
+        if(shell && nav){
+          var csS = getComputedStyle(shell);
+          var csN = getComputedStyle(nav);
+          var cols = csS.gridTemplateColumns.split(/\\s+/).filter(Boolean);
+          kq.c1 = {
+            grid: csS.display === 'grid',
+            cols: cols.length,
+            navW: Math.round(nav.getBoundingClientRect().width),
+            gap: Math.round(parseFloat(csS.columnGap) || 0),
+            align: csS.alignItems,
+            pos: csN.position,
+            top: Math.round(parseFloat(csN.top) || 0)
+          };
+        }
+        var rg = document.querySelector('.rule-grid');
+        var rdo = document.querySelector('.rule-do');
+        var rdn = document.querySelector('.rule-dont');
+        if(rg && rdo && rdn){
+          var csRg = getComputedStyle(rg);
+          var csDo = getComputedStyle(rdo);
+          var csDn = getComputedStyle(rdn);
+          kq.c2 = {
+            cols: csRg.gridTemplateColumns.split(/\\s+/).filter(Boolean).length,
+            gap: Math.round(parseFloat(csRg.columnGap) || 0),
+            wDo: Math.round(parseFloat(csDo.borderTopWidth) || 0),
+            wDn: Math.round(parseFloat(csDn.borderTopWidth) || 0),
+            colDo: csDo.borderTopColor,
+            colDn: csDn.borderTopColor,
+            colSide: csDo.borderLeftColor
+          };
+        }
+        var stage = document.querySelector('.play-stage');
+        if(stage){
+          var csSt = getComputedStyle(stage);
+          kq.c3 = {
+            minH: Math.round(parseFloat(csSt.minHeight) || 0),
+            h: Math.round(stage.getBoundingClientRect().height),
+            disp: csSt.display
+          };
+        }
+        var kieu = document.getElementById('chon-kieu');
+        var co = document.getElementById('chon-co');
+        var tt = document.getElementById('chon-trang-thai');
+        var nut = document.getElementById('nut-thu');
+        var ma = document.getElementById('ma-mau');
+        if(kieu && co && tt && nut && ma){
+          var initCode = (ma.textContent || '').trim();
+          var initOk = initCode.indexOf('<button') !== -1 && initCode.indexOf('nut--chinh') !== -1;
+          kieu.value = 'nguy'; co.value = 'lon'; tt.value = 'cho';
+          kieu.dispatchEvent(new Event('change', { bubbles: true }));
+          var afterCls = nut.className || '';
+          var afterBusy = nut.getAttribute('aria-busy') === 'true';
+          var afterCode = (ma.textContent || '').trim();
+          var syncOk = afterCls.indexOf('nut--nguy') !== -1 && afterCls.indexOf('nut--lon') !== -1 && afterBusy && afterCode.indexOf('nut--nguy') !== -1 && afterCode.indexOf('aria-busy="true"') !== -1;
+          kieu.value = 'chinh'; co.value = 'vua'; tt.value = 'thuong';
+          kieu.dispatchEvent(new Event('change', { bubbles: true }));
+          kq.c4 = { initOk: initOk, syncOk: syncOk, initCode: initCode.slice(0, 60), afterCode: afterCode.slice(0, 60) };
+        }
+        var dec = document.querySelector('.dec-item');
+        if(dec){
+          var csD = getComputedStyle(dec);
+          var first = dec.firstElementChild;
+          kq.c5 = {
+            grid: csD.display === 'grid',
+            cols: csD.gridTemplateColumns.split(/\\s+/).filter(Boolean).length,
+            leftW: first ? Math.round(first.getBoundingClientRect().width) : 0,
+            gap: Math.round(parseFloat(csD.columnGap) || 0),
+            padY: Math.round(parseFloat(csD.paddingTop) || 0),
+            borderB: parseFloat(csD.borderBottomWidth) || 0
+          };
+        }
+        var chg = document.querySelector('.chg-row');
+        var meta = document.querySelector('.chg-meta');
+        var tThem = document.querySelector('.tag-them');
+        var tPha = document.querySelector('.tag-pha');
+        if(chg && meta && tThem && tPha){
+          var csC = getComputedStyle(chg);
+          var csM = getComputedStyle(meta);
+          var csT = getComputedStyle(tThem);
+          var csP = getComputedStyle(tPha);
+          kq.c6 = {
+            grid: csC.display === 'grid',
+            cols: csC.gridTemplateColumns.split(/\\s+/).filter(Boolean).length,
+            leftW: Math.round(meta.getBoundingClientRect().width),
+            tab: String(csM.fontVariantNumeric || '').indexOf('tabular-nums') !== -1,
+            bgDiff: csP.backgroundColor !== csT.backgroundColor && csP.color !== csT.color
+          };
+        }
+        var lead = document.querySelector('.doc-lead');
+        kq.c7 = {
+          contrast: lead ? Math.round(cr(getComputedStyle(lead).color, bgOf(lead)) * 100) / 100 : 0,
+          overflow: document.documentElement.scrollWidth > window.innerWidth + 2
+        };
+        window.parent.postMessage({ type: 'ttg-10-6-kq', token: '${token}', kq: kq }, '*');
+      }, 120);
+    })();<\/script>`;
+  }
+
+  function chenDo(html, token) {
+    const doan = taoDoanDo(token);
+    if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, doan + '</body>');
+    return html + doan;
+  }
+
+  function danhGia(kq) {
+    const ds = [];
+    const c1 = kq.c1;
+    const ok1 = Boolean(c1 && c1.grid && c1.cols === 2 && c1.navW >= 170 && c1.navW <= 240 && c1.gap >= 28 && c1.gap <= 64 && c1.align === 'start' && c1.pos === 'sticky' && c1.top >= 16 && c1.top <= 56);
+    ds.push({
+      ok: ok1,
+      ten: UX.t('Step 1 — Two-column layout & sticky sidebar', 'Bước 1 — Khung hai cột và mục lục bám theo'),
+      doDuoc: c1
+        ? UX.t(`grid=${c1.grid}, cols=${c1.cols}, sidebar=${fmtSo(c1.navW)} px, gap=${fmtSo(c1.gap)} px, align=${c1.align}, position=${c1.pos}, top=${fmtSo(c1.top)} px`,
+               `lưới=${c1.grid ? 'có' : 'không'}, cột=${c1.cols}, mục lục=${fmtSo(c1.navW)} px, khoảng cách=${fmtSo(c1.gap)} px, căn=${c1.align}, bám=${c1.pos}, top=${fmtSo(c1.top)} px`)
+        : UX.t('Missing .doc-shell or .doc-nav', 'Thiếu .doc-shell hoặc .doc-nav'),
+      can: UX.t('2-column Grid, sidebar 170–240 px, gap 28–64 px, align-items: start, .doc-nav sticky top 16–56 px.',
+                'Grid 2 cột, mục lục 170–240 px, gap 28–64 px, align-items: start, .doc-nav sticky với top 16–56 px.')
+    });
+
+    const c2 = kq.c2;
+    const ok2 = Boolean(c2 && c2.cols === 2 && c2.gap >= 12 && c2.gap <= 32 && c2.wDo >= 2 && c2.wDo <= 6 && c2.wDn >= 2 && c2.wDn <= 6 && c2.colDo !== c2.colDn && c2.colDo !== c2.colSide);
+    ds.push({
+      ok: ok2,
+      ten: UX.t('Step 2 — Side-by-side Do & Don\'t cards', 'Bước 2 — Cặp thẻ Nên dùng và Đừng dùng'),
+      doDuoc: c2
+        ? UX.t(`cols=${c2.cols}, gap=${fmtSo(c2.gap)} px, top border=${c2.wDo} px / ${c2.wDn} px, distinct colors=${c2.colDo !== c2.colDn}`,
+               `cột=${c2.cols}, gap=${fmtSo(c2.gap)} px, viền trên=${c2.wDo} px / ${c2.wDn} px, khác màu=${c2.colDo !== c2.colDn ? 'có' : 'không'}`)
+        : UX.t('Missing .rule-grid, .rule-do or .rule-dont', 'Thiếu .rule-grid, .rule-do hoặc .rule-dont'),
+      can: UX.t('2 columns, gap 12–32 px, border-top-width 2–6 px with distinct semantic colors on .rule-do and .rule-dont.',
+                '2 cột, gap 12–32 px, border-top-width 2–6 px và màu khác nhau cho .rule-do và .rule-dont.')
+    });
+
+    const c3 = kq.c3;
+    const ok3 = Boolean(c3 && c3.minH >= 110 && c3.minH <= 200 && c3.h >= 110);
+    ds.push({
+      ok: ok3,
+      ten: UX.t('Step 3a — Playground stage breathing room', 'Bước 3a — Khoảng thở của sân thử'),
+      doDuoc: c3
+        ? UX.t(`min-height=${fmtSo(c3.minH)} px, actual height=${fmtSo(c3.h)} px`,
+               `min-height=${fmtSo(c3.minH)} px, chiều cao thật=${fmtSo(c3.h)} px`)
+        : UX.t('Missing .play-stage', 'Thiếu .play-stage'),
+      can: UX.t('.play-stage min-height between 110 px and 200 px.', '.play-stage có min-height trong khoảng 110–200 px.')
+    });
+
+    const c4 = kq.c4;
+    const ok4 = Boolean(c4 && c4.initOk && c4.syncOk);
+    ds.push({
+      ok: ok4,
+      ten: UX.t('Step 3b — Live preview synced with generated HTML', 'Bước 3b — Sân thử đồng bộ với đoạn mã HTML'),
+      doDuoc: c4
+        ? UX.t(`on load synced=${c4.initOk}, live change synced=${c4.syncOk}`,
+               `đồng bộ lúc mở=${c4.initOk ? 'có' : 'không'}, đổi tuỳ chọn cập nhật mã=${c4.syncOk ? 'có' : 'không'}`)
+        : UX.t('Missing playground controls or #nut-thu / #ma-mau', 'Thiếu bộ chọn hoặc #nut-thu / #ma-mau'),
+      can: UX.t('capNhatViDu() runs on load and updates both #nut-thu classes/aria-busy and #ma-mau on change.',
+                'Chạy hàm đồng bộ ngay khi mở trang và cập nhật cả lớp/aria-busy của #nut-thu lẫn chữ trong #ma-mau khi đổi tuỳ chọn.')
+    });
+
+    const c5 = kq.c5;
+    const ok5 = Boolean(c5 && c5.grid && c5.cols === 2 && c5.leftW >= 160 && c5.leftW <= 260 && c5.gap >= 16 && c5.gap <= 44 && c5.padY >= 12 && c5.padY <= 32 && c5.borderB >= 1);
+    ds.push({
+      ok: ok5,
+      ten: UX.t('Step 4 — Two-column design decision log', 'Bước 4 — Nhật ký lý do thiết kế hai cột'),
+      doDuoc: c5
+        ? UX.t(`cols=${c5.cols}, title col=${fmtSo(c5.leftW)} px, gap=${fmtSo(c5.gap)} px, padding=${fmtSo(c5.padY)} px, rule=${c5.borderB} px`,
+               `cột=${c5.cols}, cột tiêu đề=${fmtSo(c5.leftW)} px, gap=${fmtSo(c5.gap)} px, đệm dọc=${fmtSo(c5.padY)} px, gạch ngang=${c5.borderB} px`)
+        : UX.t('Missing .dec-item', 'Thiếu .dec-item'),
+      can: UX.t('2-column Grid, left column 160–260 px, gap 16–44 px, vertical padding 12–32 px, bottom divider.',
+                'Grid 2 cột, cột trái 160–260 px, gap 16–44 px, đệm dọc 12–32 px và đường ngăn dưới.')
+    });
+
+    const c6 = kq.c6;
+    const ok6 = Boolean(c6 && c6.grid && c6.cols === 2 && c6.leftW >= 120 && c6.leftW <= 200 && c6.tab && c6.bgDiff);
+    ds.push({
+      ok: ok6,
+      ten: UX.t('Step 5 — Changelog columns, tabular digits & breaking tag', 'Bước 5 — Cột lịch sử, chữ số đều và nhãn Phá vỡ nổi bật'),
+      doDuoc: c6
+        ? UX.t(`cols=${c6.cols}, meta col=${fmtSo(c6.leftW)} px, tabular-nums=${c6.tab}, distinct breaking tag=${c6.bgDiff}`,
+               `cột=${c6.cols}, cột mốc=${fmtSo(c6.leftW)} px, tabular-nums=${c6.tab ? 'có' : 'không'}, nhãn Phá vỡ khác màu=${c6.bgDiff ? 'có' : 'không'}`)
+        : UX.t('Missing .chg-row, .chg-meta, .tag-them or .tag-pha', 'Thiếu .chg-row, .chg-meta, .tag-them hoặc .tag-pha'),
+      can: UX.t('2-column Grid (meta 120–200 px), font-variant-numeric: tabular-nums on .chg-meta, distinct color for .tag-pha.',
+                'Grid 2 cột (cột mốc 120–200 px), đặt tabular-nums cho .chg-meta và màu riêng rõ rệt cho .tag-pha.')
+    });
+
+    const c7 = kq.c7;
+    const ok7 = Boolean(c7 && c7.contrast >= 4.5 && !c7.overflow);
+    ds.push({
+      ok: ok7,
+      ten: UX.t('Readability — AA contrast & no horizontal overflow', 'Độ đọc — Tương phản đạt AA và không tràn ngang'),
+      doDuoc: c7
+        ? UX.t(`lead contrast=${fmtSo(c7.contrast, 2)}:1, horizontal overflow=${c7.overflow}`,
+               `tương phản chữ mở đầu=${fmtSo(c7.contrast, 2)} lần, tràn ngang=${c7.overflow ? 'có' : 'không'}`)
+        : UX.t('Could not measure .doc-lead', 'Không đo được .doc-lead'),
+      can: UX.t('.doc-lead contrast at least 4.5:1 and scrollWidth <= innerWidth.',
+                'Tương phản của .doc-lead từ 4,5 lần trở lên và trang không tràn ngang.')
+    });
+
+    const dat = ds.filter((x) => x.ok).length;
+    const tt = $('#tom-tat-kq');
+    tt.style.display = 'block';
+    tt.className = 'ket' + (dat === ds.length ? '' : ' hong');
+    tt.textContent = UX.t(
+      `Passed ${dat} of ${ds.length} checks.`,
+      `Đạt ${dat} trên ${ds.length} tiêu chí.`
+    );
+
+    $('#kq-ds').innerHTML = ds.map((x) => `<li class="${x.ok ? '' : 'truot'}"><strong>${x.ok ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')} · ${x.ten}</strong><div>${UX.t('Measured:', 'Đo được:')} ${x.doDuoc}</div>${x.ok ? '' : `<div>${UX.t('Target:', 'Cần:')} ${x.can}</div>`}</li>`).join('');
+  }
+
+  window.addEventListener('message', (ev) => {
+    if (ev.source !== khungCham.contentWindow) return;
+    if (!ev.data || ev.data.type !== 'ttg-10-6-kq' || ev.data.token !== maPhien) return;
+    clearTimeout(henCham);
+    danhGia(ev.data.kq || {});
+  });
+
+  function chayCham() {
+    const html = oMa.value.trim();
+    if (!html) return;
+    maPhien = 'p' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    clearTimeout(henCham);
+    const tt = $('#tom-tat-kq');
+    tt.style.display = 'block';
+    tt.className = 'ket luu-y';
+    tt.textContent = UX.t('Measuring in isolated sandbox...', 'Đang đo trong khung cách ly...');
+    khungCham.srcdoc = chenDo(html, maPhien);
+    khungChong.srcdoc = html;
+    henCham = setTimeout(() => {
+      khungCham.srcdoc = '';
+      tt.className = 'ket hong';
+      tt.textContent = UX.t('Timed out after 3 seconds. Check for infinite loops or script errors.', 'Quá hạn 3 giây. Hãy kiểm tra vòng lặp treo hoặc lỗi kịch bản trong mã của bạn.');
+    }, 3000);
+  }
+
+  async function napTep(ten) {
+    const thu = [`ttg-10-6-tai-lieu/${ten}`, `tep/${ten}`];
+    for (const d of thu) {
+      try {
+        const r = await fetch(d);
+        if (!r.ok) continue;
+        oMa.value = await r.text();
+        chayCham();
+        return;
+      } catch {}
+    }
+    const tt = $('#tom-tat-kq');
+    tt.style.display = 'block';
+    tt.className = 'ket luu-y';
+    tt.textContent = UX.t('Could not fetch local file directly; open it from the link and paste its code here.', 'Trình duyệt chặn đọc tệp cục bộ khi mở trực tiếp; bạn mở link bên cạnh rồi chép dán vào ô này.');
+  }
+
+  $('#b-cham').addEventListener('click', chayCham);
+  $('#b-dan-lg').addEventListener('click', () => napTep('loi-giai.html'));
+  $('#b-dan-xau').addEventListener('click', () => napTep('xau.html'));
+
+  $('#r-mo').addEventListener('input', () => {
+    const v = +$('#r-mo').value;
+    $('#v-mo').textContent = fmtSo(v) + '%';
+    khungChong.style.opacity = String(v / 100);
+  });
+
+  window.addEventListener('pagehide', () => {
+    clearTimeout(henChepCss);
+    clearTimeout(henCham);
+  });
+
+  UX.khiDoiTieng(() => { veKeo(); veLoi(); });
+  veKeo();
+  veLoi();
+})();
+</script>
+</body>
+</html>

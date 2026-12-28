@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài liệu nhóm Mộc Lan — Bản cần sửa</title>
+  <script src="../react/react-hoc.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f5f5;
+      color: #222;
+      font: 400 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .page-head {
+      margin: 0 0 16px;
+    }
+
+    .page-head h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 650;
+    }
+
+    .page-head p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .fake-tab {
+      padding: 6px 10px;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #fff;
+      color: #333;
+    }
+
+    .fake-tab.on {
+      background: #edf5f2;
+      border-color: #c3dbd3;
+    }
+
+    /* Bad: removes focus ring completely with no replacement */
+    button,
+    .btn {
+      outline: none;
+    }
+
+    button:focus,
+    button:focus-visible {
+      outline: none;
+    }
+
+    .flat-btn {
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background: #fff;
+      color: #333;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .doc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .doc-row:last-child {
+      border-bottom: 0;
+    }
+
+    .doc-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doc-title {
+      margin: 0 0 2px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .doc-meta {
+      margin: 0;
+      font-size: 13px;
+      color: #6f7572;
+    }
+
+    .doc-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Bad: 26x26px cramped target, div instead of button, no label */
+    .tiny-icon {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d5d5d5;
+      border-radius: 5px;
+      background: #fff;
+      color: #444;
+      cursor: pointer;
+    }
+
+    .tiny-icon.pinned {
+      background: #e4f1ec;
+      color: #0e6b54;
+    }
+
+    .tiny-icon svg,
+    .no-ring-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .no-ring-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d5d5d5;
+      border-radius: 5px;
+      background: #fff;
+      color: #9a291e;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Bad: washed-out contrast (2.03:1) and no live region role */
+    .quiet-status {
+      padding: 10px 16px;
+      background: #ffffff;
+      border-top: 1px solid #eee;
+      color: #b2b7b4;
+      font-size: 13px;
+    }
+
+    /* Bad: fake modal built as a plain div instead of native dialog */
+    .fake-modal {
+      margin-top: 20px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid #d4d4d4;
+      border-radius: 14px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .fake-modal-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .fake-modal-desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .fake-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .fake-close {
+      padding: 7px 12px;
+      border: 1px solid #ccc;
+      border-radius: 14px;
+      background: #fff;
+      color: #333;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .fake-danger {
+      padding: 7px 12px;
+      border: 1px solid #b43326;
+      border-radius: 14px;
+      background: #b43326;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/jsx">
+    const { useState } = React;
+
+    const INITIAL_DOCS = [
+      { id: 'grid', title: 'Quy chuẩn lưới trang chủ', note: 'Bản chốt cho điện thoại và máy tính', author: 'Minh Khôi', updated: 'Hôm nay', pinned: true },
+      { id: 'colors', title: 'Bảng màu sáng tối quý 4', note: 'Đã đo tương phản chữ và vòng chọn trên hai nền', author: 'Thanh Hà', updated: 'Hôm qua', pinned: false },
+      { id: 'copy', title: 'Lời văn nút bấm và báo lỗi', note: 'Ba nguyên tắc viết ngắn gọn, không đổ lỗi', author: 'Quốc Bảo', updated: '3 ngày trước', pinned: false },
+      { id: 'handoff', title: 'Danh mục kiểm tra bàn phím trước khi phát hành bản 2.4', note: 'Thứ tự Tab, hộp thoại xác nhận và trình đọc màn hình', author: 'Ngọc Lan', updated: 'Tuần trước', pinned: false },
+    ];
+
+    function PinSvg({ filled }) {
+      return (
+        <svg viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8">
+          <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+        </svg>
+      );
+    }
+
+    function TrashSvg() {
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+        </svg>
+      );
+    }
+
+    function App() {
+      const [docs, setDocs] = useState(INITIAL_DOCS);
+      const [filter, setFilter] = useState('all');
+      const [pending, setPending] = useState(INITIAL_DOCS[0]);
+      const [note, setNote] = useState('Đang hiện 4 tài liệu, trong đó 1 mục đã ghim.');
+
+      const pinnedCount = docs.filter((d) => d.pinned).length;
+      const list = filter === 'pinned' ? docs.filter((d) => d.pinned) : docs;
+
+      function togglePin(doc) {
+        const next = !doc.pinned;
+        setDocs((prev) => prev.map((d) => (d.id === doc.id ? { ...d, pinned: next } : d)));
+        setNote(next ? `Đã ghim ${doc.title}.` : `Đã bỏ ghim ${doc.title}.`);
+      }
+
+      function removeDoc(doc) {
+        const rest = docs.filter((d) => d.id !== doc.id);
+        setDocs(rest);
+        setPending(null);
+        setNote(`Đã xoá ${doc.title}. Còn ${rest.length} tài liệu.`);
+      }
+
+      return (
+        <main className="page">
+          <header className="page-head">
+            <h1>Tài liệu nhóm Mộc Lan</h1>
+            <p>Ghim mục cần dùng nhanh hoặc gỡ bản cũ khỏi kệ chung.</p>
+          </header>
+
+          <section className="panel">
+            <div className="panel-head">
+              <div className="filter-group" data-loi="1">
+                <div className={`fake-tab ${filter === 'all' ? 'on' : ''}`} onClick={() => setFilter('all')}>
+                  Tất cả ({docs.length})
+                </div>
+                <div className={`fake-tab ${filter === 'pinned' ? 'on' : ''}`} onClick={() => setFilter('pinned')}>
+                  Đã ghim ({pinnedCount})
+                </div>
+              </div>
+              <button
+                type="button"
+                className="flat-btn"
+                data-loi="4"
+                onClick={() => { setDocs(INITIAL_DOCS); setFilter('all'); setNote('Đã khôi phục đủ 4 tài liệu mẫu.'); }}
+              >
+                Khôi phục
+              </button>
+            </div>
+
+            <ul className="doc-list">
+              {list.map((doc, idx) => (
+                <li key={doc.id} className="doc-row">
+                  <div className="doc-info">
+                    <p className="doc-title">{doc.title}</p>
+                    <p className="doc-meta">{doc.note} · {doc.author} · {doc.updated}</p>
+                  </div>
+                  <div className="doc-actions">
+                    <div
+                      className={`tiny-icon ${doc.pinned ? 'pinned' : ''}`}
+                      data-loi="3"
+                      onClick={() => togglePin(doc)}
+                    >
+                      <PinSvg filled={doc.pinned} />
+                    </div>
+                    <button
+                      type="button"
+                      className="no-ring-btn"
+                      data-loi="2"
+                      onClick={() => setPending(doc)}
+                    >
+                      <TrashSvg />
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="quiet-status" data-loi="7">{note}</div>
+          </section>
+
+          {pending && (
+            <div className="fake-modal" data-loi="5">
+              <div className="fake-modal-title">Xoá khỏi danh sách nhóm?</div>
+              <p className="fake-modal-desc">
+                Tài liệu <strong>{pending.title}</strong> sẽ được gỡ khỏi kệ dùng chung.
+              </p>
+              <div className="fake-modal-actions">
+                <div className="fake-close" data-loi="6" onClick={() => setPending(null)}>
+                  Giữ lại
+                </div>
+                <div className="fake-danger" onClick={() => removeDoc(pending)}>
+                  Xoá tài liệu
+                </div>
+              </div>
+            </div>
+          )}
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

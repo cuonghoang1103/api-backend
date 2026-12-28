@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5.1: Mô phỏng ngân sách khung hình và khung rớt</title>
-<meta name="tieu-de-en" content="5.1: Frame budget and dropped frames simulator">
-<meta name="tieu-de-vi" content="5.1: Mô phỏng ngân sách khung hình và khung rớt">
+<title>5.1: Mô phỏng ngân sách khung hình, tìm lỗi và tự chấm</title>
+<meta name="tieu-de-en" content="5.1: Frame budget simulator, bug hunt, and self-check">
+<meta name="tieu-de-vi" content="5.1: Mô phỏng ngân sách khung hình, tìm lỗi và tự chấm">
 <link rel="stylesheet" href="chung.css">
 <script src="chung.js"></script>
 <style>
   .hang-nut { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
   .nhom { display: grid; gap: var(--s2); }
   .nhan-nho { font-size: var(--c1); color: var(--phu); font-weight: 500; }
-  .luoi-dk { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-bottom: var(--s4); }
+  .luoi-dk { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-bottom: var(--s4); }
   .luoi-so { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); margin-bottom: var(--s4); }
   .o-so { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); min-width: 0; }
   .o-so .nhan { font-size: 13px; color: var(--phu); margin-bottom: var(--s1); }
@@ -23,15 +23,15 @@
   .o-so.dat { border-color: var(--nhan); background: var(--nhan-nen); }
   .o-so.dat .gia-tri { color: var(--nhan); }
 
-  .chuoi { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); margin-bottom: var(--s3); }
-  .buoc { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s2) var(--s3); background: var(--mat); }
+  .chuoi { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); margin-bottom: var(--s3); }
+  .buoc { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s2) var(--s3); background: var(--nen); }
   .buoc.bo-qua { opacity: 0.45; border-style: dashed; }
   .buoc.chay { border-color: var(--nhan); }
   .buoc .ten { font-size: 13px; font-weight: 600; }
   .buoc .ms { font-size: var(--c2); }
 
-  .thanh-khung { position: relative; height: 28px; border-radius: 8px; background: var(--ma); border: 1px solid var(--ke); overflow: hidden; margin-bottom: var(--s2); }
-  .thanh-lap { height: 100%; background: var(--nhan); width: 0%; transition: width 120ms ease-out; }
+  .thanh-khung { position: relative; height: 24px; border-radius: 8px; background: var(--ma); border: 1px solid var(--ke); overflow: hidden; margin-bottom: var(--s2); }
+  .thanh-lap { height: 100%; background: var(--nhan); width: 0%; }
   .thanh-lap.vuot { background: var(--canh); }
   .vach-moc { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--chu); }
 
@@ -39,29 +39,56 @@
   .lan { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); }
   .lan-dau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); font-size: var(--c1); margin-bottom: var(--s2); }
   .ray { position: relative; height: 48px; border-radius: 8px; background: var(--mat); border: 1px solid var(--ke); overflow: hidden; }
-  .the-chay { position: absolute; top: 8px; left: 8px; width: 56px; height: 30px; border-radius: 6px; background: var(--nhan); color: var(--mat); display: grid; place-items: center; font-size: 13px; font-weight: 650; will-change: transform; }
+  .the-chay { position: absolute; top: 8px; left: 8px; width: 52px; height: 30px; border-radius: 6px; background: var(--nhan); color: var(--mat); display: grid; place-items: center; font-size: 13px; font-weight: 650; }
   .the-chay.dung { background: var(--canh); }
 
-  .bieu-do-khung { position: relative; height: 120px; border: 1px solid var(--ke); border-radius: 8px; background: var(--nen); padding: var(--s2); display: flex; align-items: flex-end; gap: 3px; overflow: hidden; }
+  .bieu-do-khung { position: relative; height: 112px; border: 1px solid var(--ke); border-radius: 8px; background: var(--nen); padding: var(--s2); display: flex; align-items: flex-end; gap: 3px; overflow: hidden; }
   .cot-khung { flex: 1 1 0; min-width: 3px; background: var(--nhan); border-radius: 2px 2px 0 0; }
   .cot-khung.rot { background: var(--canh); }
   .vach-ngan { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--chu); pointer-events: none; }
   .chu-vach { position: absolute; right: 8px; font-size: 12px; color: var(--chu); background: var(--nen); padding: 0 4px; border-radius: 4px; }
 
-  .ds-thu-thach { display: grid; gap: var(--s3); margin: var(--s3) 0; }
-  .muc-tt { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); display: grid; gap: var(--s1); }
-  .muc-tt.xong { border-color: var(--nhan); background: var(--nhan-nen); }
-  .tt-dau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); align-items: center; }
-  .nhan-tt { font-size: 13px; font-weight: 650; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--ke); background: var(--mat); }
-  .muc-tt.xong .nhan-tt { border-color: var(--nhan); color: var(--nhan); }
-  .ghi-chu-slider { display: flex; justify-content: space-between; font-size: var(--c1); }
+  .ghi-chu-slider { display: flex; justify-content: space-between; font-size: var(--c1); gap: var(--s2); }
   .td-muc { margin-top: 0; }
-  .mb-4 { margin-bottom: var(--s4); }
-  .mb-2 { margin-bottom: var(--s2); }
-  .mb-0 { margin-bottom: 0; }
   .co-nho { font-size: var(--c1); }
   button.nguy-hiem { border-color: var(--canh); color: var(--canh); }
   button.nguy-hiem:hover { background: var(--canh-nen); }
+  .ma-song { font-size: 13px; line-height: 1.5; max-height: 240px; }
+
+  /* Section 2: Bug hunt on ugly bench (neutral labels matching tep/xau.html) */
+  .khung-xau { border: 1px solid var(--ke); border-radius: 10px; background: var(--nen); overflow: hidden; margin-bottom: var(--s3); }
+  .xau-sticky { padding: 10px 14px; background: var(--ma); border-bottom: 1px solid var(--ke); font-size: 13px; color: var(--phu); cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .xau-than { padding: var(--s4); display: grid; gap: var(--s3); }
+  .xau-grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .xau-vung { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--mat); cursor: pointer; min-height: 44px; }
+  .xau-dau { display: flex; justify-content: space-between; font-size: 13px; }
+  .xau-ray { margin-top: var(--s2); height: 42px; border-radius: 10px; background: var(--nen); border: 1px solid var(--ke); padding: 5px; display: flex; align-items: center; }
+  .xau-puck { width: 44px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--mat); }
+  .xau-puck.a { background: var(--canh); box-shadow: 0 12px 24px rgba(163, 59, 31, 0.55); }
+  .xau-puck.b { background: var(--nhan); }
+  .xau-bars { height: 64px; border: 1px solid var(--ke); border-radius: 6px; padding: 6px; background: var(--nen); display: flex; align-items: flex-end; gap: 3px; cursor: pointer; }
+  .xau-bars span { flex: 1; background: var(--nhan); border-radius: 2px 2px 0 0; }
+  .xau-stat { display: grid; gap: 4px; font-size: 13px; margin-top: var(--s2); padding: var(--s2); border-radius: 6px; border: 1px solid var(--ke); cursor: pointer; }
+  .xau-note { padding: var(--s3); border-radius: 8px; background: var(--mat); border: 1px solid var(--ke); font-size: 13px; color: var(--phu); cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  [data-xau] [data-loi]:hover { border-color: var(--nhan); }
+  [data-xau] [data-loi].da-tim { outline: 2px solid var(--nhan); outline-offset: 2px; background: var(--nhan-nen); }
+  [data-xau] [data-loi].goi-y { outline: 3px dashed var(--canh); outline-offset: 2px; }
+  .ds-loi { display: grid; gap: var(--s2); margin: var(--s3) 0 0; padding: 0; list-style: none; }
+  .ds-loi li { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); font-size: var(--c1); }
+
+  /* Section 3: Grader and overlay */
+  textarea.o-ma { width: 100%; min-height: 200px; font: 400 13px/1.5 var(--mono); color: var(--chu); background: var(--nen); border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); resize: vertical; margin-bottom: var(--s3); }
+  .ds-cham { display: grid; gap: var(--s2); margin: var(--s3) 0; padding: 0; list-style: none; }
+  .muc-cham { border: 1px solid var(--ke); border-radius: 8px; padding: var(--s3); background: var(--nen); font-size: var(--c1); }
+  .muc-cham.dat { border-color: var(--nhan); background: var(--nhan-nen); }
+  .muc-cham.truot { border-color: var(--canh); background: var(--canh-nen); }
+  .muc-cham-dau { display: flex; justify-content: space-between; gap: var(--s2); align-items: baseline; margin-bottom: 4px; }
+  .khung-chong { position: relative; width: 100%; height: 520px; border: 1px solid var(--ke); border-radius: 10px; overflow: hidden; background: var(--nen); margin-top: var(--s3); }
+  .khung-chong iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #khung-cham { position: fixed; width: 860px; height: 640px; left: 0; top: 0; border: 0; opacity: 0.001; pointer-events: none; z-index: -1; }
+  .tab-nhay { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s4); }
+  .tab-nhay a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--ke); border-radius: 8px; color: var(--chu); text-decoration: none; font-size: var(--c1); background: var(--mat); }
+  .tab-nhay a:hover { border-color: var(--nhan); color: var(--nhan); }
 </style>
 </head>
 <body>
@@ -75,47 +102,33 @@
   </div>
 
   <h1>
-    <span data-en>Frame budget and dropped frames simulator</span>
-    <span data-vi>Mô phỏng ngân sách khung hình và khung rớt</span>
+    <span data-en>Frame budget lab: test sliders, spot bugs, and self-check</span>
+    <span data-vi>Phòng thử khung hình: kéo thử, tìm lỗi và tự chấm</span>
   </h1>
   <p class="phu">
-    <span data-en>Adjust refresh rate, CSS property cost, and JavaScript work per frame to push a frame past its VSync deadline and watch dropped frames happen live. Motion stays paused until you press Start or Step.</span>
-    <span data-vi>Chỉnh tần số màn hình, chi phí thuộc tính CSS và thời gian JavaScript mỗi khung để tự tay làm tràn mốc VSync và nhìn khung rớt trực tiếp. Chuyển động đứng yên cho tới khi bạn bấm Chạy hoặc Bước.</span>
+    <span data-en>Adjust refresh rate, CSS property cost, and JS load to see frames drop live, hunt seven real motion bugs on the flawed version, then paste your own HTML to grade and overlay against the model.</span>
+    <span data-vi>Kéo thông số tần số quét, chi phí thuộc tính CSS và thời gian JS để thấy khung rớt trực tiếp, tìm bảy lỗi chuyển động thật trên bản xấu, rồi dán mã của bạn để tự chấm và chồng hình lên mẫu.</span>
   </p>
 
-  <section class="san" aria-labelledby="td-mau">
-    <h2 id="td-mau" class="td-muc">
-      <span data-en>1. Compare presets</span>
-      <span data-vi>1. So nhanh các trạng thái</span>
-    </h2>
-    <div class="hang-nut" role="group" aria-label="Presets">
-      <button type="button" id="mau-hong">
-        <span data-en>Broken: 60 Hz janky (left + 10 ms JS)</span>
-        <span data-vi>Hỏng: 60 Hz giật (left + 10 ms JS)</span>
-      </button>
-      <button type="button" id="mau-sua" aria-pressed="true">
-        <span data-en>Fixed: 60 Hz smooth (transform + 4 ms JS)</span>
-        <span data-vi>Đã sửa: 60 Hz mượt (transform + 4 ms JS)</span>
-      </button>
-      <button type="button" id="mau-30">
-        <span data-en>Steady 30 Hz (power saver, not janky)</span>
-        <span data-vi>30 Hz đều (tiết kiệm pin, không giật)</span>
-      </button>
-    </div>
-  </section>
+  <nav class="tab-nhay" aria-label="Sections">
+    <a href="#keo-thu"><span data-en>1. Try the sliders</span><span data-vi>1. Kéo thử</span></a>
+    <a href="#tim-loi"><span data-en>2. Spot 7 bugs</span><span data-vi>2. Tìm lỗi</span></a>
+    <a href="#tu-cham"><span data-en>3. Self-check &amp; overlay</span><span data-vi>3. Tự chấm &amp; chồng hình</span></a>
+    <a href="ttg-5-1-mot-khung-hinh/mau.html" target="_blank" rel="noopener"><span data-en>Open model</span><span data-vi>Mở trang mẫu</span></a>
+  </nav>
 
-  <section class="san" aria-labelledby="td-dk">
-    <h2 id="td-dk" class="td-muc">
-      <span data-en>2. Configure one frame</span>
-      <span data-vi>2. Cấu hình một khung hình</span>
+  <!-- SECTION 1: KÉO THỬ -->
+  <section class="san" id="keo-thu" aria-labelledby="td-keo">
+    <h2 id="td-keo" class="td-muc">
+      <span data-en>1. Try the sliders: frame budget and VSync</span>
+      <span data-vi>1. Kéo thử: ngân sách khung hình và VSync</span>
     </h2>
+
+    <div class="ket" id="diff-mau" role="status" aria-live="polite"></div>
 
     <div class="luoi-dk">
       <div class="nhom">
-        <span class="nhan-nho">
-          <span data-en>Display refresh rate (VSync)</span>
-          <span data-vi>Tần số quét màn hình (VSync)</span>
-        </span>
+        <span class="nhan-nho"><span data-en>Refresh rate (VSync)</span><span data-vi>Tần số quét (VSync)</span></span>
         <div class="hang-nut" role="group" aria-label="Refresh rate">
           <button type="button" class="btn-hz" data-hz="30" aria-pressed="false">30 Hz</button>
           <button type="button" class="btn-hz" data-hz="60" aria-pressed="true">60 Hz</button>
@@ -124,11 +137,8 @@
       </div>
 
       <div class="nhom">
-        <span class="nhan-nho">
-          <span data-en>Animated CSS property</span>
-          <span data-vi>Thuộc tính CSS đang động</span>
-        </span>
-        <div class="hang-nut" role="group" aria-label="CSS property">
+        <span class="nhan-nho"><span data-en>Lane 1 (Puck A) CSS property</span><span data-vi>Thuộc tính CSS của Làn 1 (Con trượt A)</span></span>
+        <div class="hang-nut" role="group" aria-label="Lane 1 CSS property">
           <button type="button" class="btn-prop" data-prop="transform" aria-pressed="true">transform</button>
           <button type="button" class="btn-prop" data-prop="paint" aria-pressed="false">background</button>
           <button type="button" class="btn-prop" data-prop="layout" aria-pressed="false">left / width</button>
@@ -136,567 +146,504 @@
       </div>
 
       <div class="nhom">
+        <span class="nhan-nho"><span data-en>Lane 2 (Puck B) thread</span><span data-vi>Luồng chạy của Làn 2 (Con trượt B)</span></span>
+        <div class="hang-nut" role="group" aria-label="Lane 2 thread">
+          <button type="button" class="btn-lane2" data-comp="1" aria-pressed="true"><span data-en>Compositor (transform)</span><span data-vi>Luồng hợp thành (transform)</span></button>
+          <button type="button" class="btn-lane2" data-comp="0" aria-pressed="false"><span data-en>Main thread (left)</span><span data-vi>Luồng chính (left)</span></button>
+        </div>
+      </div>
+
+      <div class="nhom">
         <label for="js-ms">
           <span class="ghi-chu-slider">
-            <span class="nhan-nho">
-              <span data-en>JavaScript work per frame</span>
-              <span data-vi>Thời gian JavaScript mỗi khung</span>
-            </span>
-            <span class="so" id="hien-js">4.0 ms</span>
+            <span class="nhan-nho"><span data-en>JS work per frame</span><span data-vi>JS mỗi khung</span></span>
+            <span class="so" id="hien-js">4,0 ms</span>
           </span>
         </label>
         <input id="js-ms" type="range" min="0" max="30" step="0.5" value="4">
       </div>
 
       <div class="nhom">
-        <span class="nhan-nho">
-          <span data-en>Scroll listener on Lane 2</span>
-          <span data-vi>Listener cuộn trên làn 2</span>
-        </span>
-        <div class="hang-nut" role="group" aria-label="Scroll listener mode">
-          <button type="button" class="btn-scroll" data-passive="1" aria-pressed="true">
-            <span data-en>Passive (compositor)</span>
-            <span data-vi>Passive (luồng hợp thành)</span>
-          </button>
-          <button type="button" class="btn-scroll" data-passive="0" aria-pressed="false">
-            <span data-en>Blocking (waits for JS)</span>
-            <span data-vi>Chặn cuộn (chờ JS)</span>
-          </button>
-        </div>
+        <label for="dur-s">
+          <span class="ghi-chu-slider">
+            <span class="nhan-nho"><span data-en>Slide duration</span><span data-vi>Thời lượng trượt</span></span>
+            <span class="so" id="hien-dur">2,0 s</span>
+          </span>
+        </label>
+        <input id="dur-s" type="range" min="0.8" max="4.0" step="0.2" value="2.0">
+      </div>
+
+      <div class="nhom">
+        <label for="spike-ms">
+          <span class="ghi-chu-slider">
+            <span class="nhan-nho"><span data-en>Busy spike duration</span><span data-vi>Độ dài cú chặn JS</span></span>
+            <span class="so" id="hien-spike">45 ms</span>
+          </span>
+        </label>
+        <input id="spike-ms" type="range" min="10" max="80" step="5" value="45">
+      </div>
+
+      <div class="nhom">
+        <label for="thresh-ms">
+          <span class="ghi-chu-slider">
+            <span class="nhan-nho"><span data-en>Slow-frame threshold</span><span data-vi>Ngưỡng đếm khung chậm</span></span>
+            <span class="so" id="hien-thresh">25 ms</span>
+          </span>
+        </label>
+        <input id="thresh-ms" type="range" min="16" max="60" step="1" value="25">
       </div>
     </div>
 
-    <div class="hang-nut mb-4">
-      <button type="button" id="nut-chay" class="chinh">
-        <span data-en>Start</span>
-        <span data-vi>Chạy</span>
-      </button>
-      <button type="button" id="nut-buoc">
-        <span data-en>Step 1 VSync</span>
-        <span data-vi>Bước 1 VSync</span>
-      </button>
-      <button type="button" id="nut-khung" class="nguy-hiem">
-        <span data-en>Trigger 45 ms JS spike</span>
-        <span data-vi>Tạo cú khựng JS 45 ms</span>
-      </button>
-      <button type="button" id="nut-dat-lai">
-        <span data-en>Reset stats</span>
-        <span data-vi>Đặt lại số đo</span>
-      </button>
+    <div class="hang-nut" style="margin-bottom:var(--s4)">
+      <button type="button" id="nut-chay" class="chinh" aria-pressed="false"><span data-en>Start</span><span data-vi>Chạy</span></button>
+      <button type="button" id="nut-buoc"><span data-en>Step 1 VSync</span><span data-vi>Bước 1 VSync</span></button>
+      <button type="button" id="nut-khung" class="nguy-hiem"><span data-en>Trigger JS spike</span><span data-vi>Tạo cú chặn JS</span></button>
+      <button type="button" id="nut-ve-mau"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
     </div>
 
-    <p class="phu co-nho mb-2">
-      <span data-en>Stage timings below are illustrative simulated values to show relative cost, not live device measurements.</span>
-      <span data-vi>Thời gian từng bước dưới đây là số giả lập để minh hoạ tương quan chi phí, không phải số đo thật từ máy bạn.</span>
-    </p>
-    <div class="chuoi" id="chuoi-buoc" aria-label="Rendering pipeline stages">
-      <div class="buoc chay" data-stage="js"><div class="ten">1. JS</div><div class="ms so" id="st-js">4.0 ms</div></div>
-      <div class="buoc chay" data-stage="style"><div class="ten">2. Style</div><div class="ms so" id="st-style">0.6 ms</div></div>
-      <div class="buoc bo-qua" data-stage="layout"><div class="ten">3. Layout</div><div class="ms so" id="st-layout">0.0 ms</div></div>
-      <div class="buoc bo-qua" data-stage="paint"><div class="ten">4. Paint</div><div class="ms so" id="st-paint">0.0 ms</div></div>
-      <div class="buoc chay" data-stage="composite"><div class="ten">5. Composite</div><div class="ms so" id="st-comp">1.4 ms</div></div>
-    </div>
+    <div class="hai">
+      <div>
+        <div class="chuoi" id="chuoi-buoc" aria-label="Pipeline stages">
+          <div class="buoc chay" data-stage="js"><div class="ten">1. JS</div><div class="ms so" id="st-js">4,0 ms</div></div>
+          <div class="buoc chay" data-stage="style"><div class="ten">2. Style</div><div class="ms so" id="st-style">0,6 ms</div></div>
+          <div class="buoc bo-qua" data-stage="layout"><div class="ten">3. Layout</div><div class="ms so" id="st-layout">0,0 ms</div></div>
+          <div class="buoc bo-qua" data-stage="paint"><div class="ten">4. Paint</div><div class="ms so" id="st-paint">0,0 ms</div></div>
+          <div class="buoc chay" data-stage="composite"><div class="ten">5. Composite</div><div class="ms so" id="st-comp">1,4 ms</div></div>
+        </div>
+        <div class="thanh-khung" aria-hidden="true">
+          <div class="thanh-lap" id="thanh-lap"></div>
+          <div class="vach-moc" id="vach-moc"></div>
+        </div>
+        <p class="phu co-nho" id="tom-tat-thanh"></p>
+      </div>
 
-    <div class="thanh-khung" aria-hidden="true">
-      <div class="thanh-lap" id="thanh-lap"></div>
-      <div class="vach-moc" id="vach-moc"></div>
+      <div>
+        <div class="hang-nut" style="justify-content:space-between;margin-bottom:var(--s2)">
+          <span class="nhan-nho"><span data-en>Live CSS &amp; JS from your controls</span><span data-vi>Đoạn CSS &amp; JS ứng với thông số đang kéo</span></span>
+          <button type="button" id="nut-chep-ma"><span data-en>Copy code</span><span data-vi>Chép mã</span></button>
+        </div>
+        <pre class="ma-song"><code id="ma-song-code"></code></pre>
+      </div>
     </div>
-    <p class="phu co-nho mb-0" id="tom-tat-thanh"></p>
-  </section>
-
-  <section class="san" aria-labelledby="td-san">
-    <h2 id="td-san" class="td-muc">
-      <span data-en>3. Watch frames and threads live</span>
-      <span data-vi>3. Quan sát khung hình và hai luồng trực tiếp</span>
-    </h2>
 
     <div class="luoi-so">
       <div class="o-so" id="o-ngan-sach">
         <div class="nhan"><span data-en>Frame budget</span><span data-vi>Ngân sách khung</span></div>
-        <div class="gia-tri so" id="so-ngan-sach">16.7 ms</div>
+        <div class="gia-tri so" id="so-ngan-sach">16,7 ms</div>
         <div class="phu-chu" id="so-hz-phu">60 Hz</div>
       </div>
       <div class="o-so" id="o-tong-ms">
-        <div class="nhan"><span data-en>Work per frame</span><span data-vi>Thời gian xử lý</span></div>
-        <div class="gia-tri so" id="so-tong-ms">6.0 ms</div>
-        <div class="phu-chu" id="so-chenh">+10.7 ms</div>
+        <div class="nhan"><span data-en>Work per frame</span><span data-vi>Thời gian vẽ</span></div>
+        <div class="gia-tri so" id="so-tong-ms">6,0 ms</div>
+        <div class="phu-chu" id="so-chenh"></div>
       </div>
       <div class="o-so" id="o-fps">
-        <div class="nhan"><span data-en>Effective FPS</span><span data-vi>FPS thực tế</span></div>
+        <div class="nhan"><span data-en>Effective FPS</span><span data-vi>Khung/giây thực</span></div>
         <div class="gia-tri so" id="so-fps">60 fps</div>
-        <div class="phu-chu" id="so-rot">0 / 0 (0.0%)</div>
+        <div class="phu-chu" id="so-rot"></div>
       </div>
       <div class="o-so" id="o-nhay">
-        <div class="nhan"><span data-en>Max hold &amp; jump</span><span data-vi>Khựng dài nhất &amp; nhảy</span></div>
-        <div class="gia-tri so" id="so-nhay">16.7 ms</div>
-        <div class="phu-chu" id="so-buoc-px">4.0 px (1.0x)</div>
-      </div>
-      <div class="o-so" id="o-nhip">
-        <div class="nhan"><span data-en>Cadence (p90/p10)</span><span data-vi>Độ đều nhịp (p90/p10)</span></div>
-        <div class="gia-tri so" id="so-nhip">1.00x</div>
-        <div class="phu-chu" id="so-nhip-phu">steady</div>
+        <div class="nhan"><span data-en>Longest hold &amp; leap</span><span data-vi>Khung dài nhất &amp; bước nhảy</span></div>
+        <div class="gia-tri so" id="so-nhay">16,7 ms</div>
+        <div class="phu-chu" id="so-buoc-px"></div>
       </div>
     </div>
 
     <div class="duong-ray">
       <div class="lan">
         <div class="lan-dau">
-          <strong>
-            <span data-en>Lane 1: JS-driven card (updated each frame via JS + selected property)</span>
-            <span data-vi>Làn 1: Thẻ do JS điều khiển mỗi khung (chạy JS + thuộc tính đã chọn)</span>
-          </strong>
+          <strong><span data-en>Lane 1: Puck A (JS + selected CSS property)</span><span data-vi>Làn 1: Con trượt A (JS + thuộc tính CSS đã chọn)</span></strong>
           <span class="so phu" id="tt-lan-1"></span>
         </div>
-        <div class="ray" id="ray-1">
-          <div class="the-chay" id="the-1">UI</div>
-        </div>
+        <div class="ray" id="ray-1"><div class="the-chay" id="the-1">A</div></div>
       </div>
-
       <div class="lan">
         <div class="lan-dau">
-          <strong>
-            <span data-en>Lane 2: Native scrolling / CSS transform layer (compositor thread)</span>
-            <span data-vi>Làn 2: Lớp cuộn tự nhiên / hoạt ảnh CSS transform (luồng hợp thành)</span>
-          </strong>
+          <strong><span data-en>Lane 2: Puck B (compositor or main thread)</span><span data-vi>Làn 2: Con trượt B (luồng hợp thành hoặc luồng chính)</span></strong>
           <span class="so phu" id="tt-lan-2"></span>
         </div>
-        <div class="ray" id="ray-2">
-          <div class="the-chay" id="the-2">SCR</div>
-        </div>
+        <div class="ray" id="ray-2"><div class="the-chay" id="the-2">B</div></div>
       </div>
     </div>
 
-    <div class="nhan-nho mb-2">
-      <span data-en>Last 36 VSync intervals (green = VSync presents a new frame, red = missed VSync repeating old frame; height = work time)</span>
-      <span data-vi>36 nhịp VSync gần nhất (xanh = nhịp có khung mới, đỏ = nhịp lặp khung cũ; chiều cao = thời gian xử lý)</span>
+    <div class="nhan-nho" style="margin-bottom:var(--s2)">
+      <span data-en>Last 36 VSync beats (green = new frame on time, terracotta = missed VSync repeating old frame)</span>
+      <span data-vi>36 nhịp VSync gần nhất (xanh = khung mới đúng nhịp, cam đất = lỡ VSync phải lặp khung cũ)</span>
     </div>
     <div class="bieu-do-khung" id="bieu-do" aria-live="off">
       <div class="vach-ngan" id="vach-ngan"></div>
-      <span class="chu-vach so" id="chu-vach">16.7 ms</span>
+      <span class="chu-vach so" id="chu-vach">16,7 ms</span>
     </div>
   </section>
 
-  <section class="san" aria-labelledby="td-tt">
-    <h2 id="td-tt" class="td-muc">
-      <span data-en>4. Mini challenge</span>
-      <span data-vi>4. Thử thách nhỏ</span>
+  <!-- SECTION 2: TÌM LỖI -->
+  <section class="san" id="tim-loi" aria-labelledby="td-loi">
+    <h2 id="td-loi" class="td-muc">
+      <span data-en>2. Spot 7 motion and performance bugs</span>
+      <span data-vi>2. Tìm 7 lỗi chuyển động và độ mượt</span>
     </h2>
     <p class="phu">
-      <span data-en>Complete all three experiments using the controls above. The page grades each task automatically as you run or step frames.</span>
-      <span data-vi>Hoàn thành cả ba thí nghiệm bằng các nút điều khiển ở trên. Trang tự chấm từng mục ngay khi bạn chạy hoặc bấm Bước.</span>
+      <span data-en>Inspect the full ugly version in DevTools (open it in a new tab), then click each flawed area below. Found bugs reveal why they drop frames and how to fix them.</span>
+      <span data-vi>Mở bản xấu ở tab mới để soi bằng DevTools, rồi bấm vào từng vùng bạn thấy sai bên dưới. Mỗi lỗi tìm đúng sẽ hiện nguyên nhân gây giật và cách sửa trong một câu.</span>
     </p>
-    <div class="ket" id="hop-diem" role="status" aria-live="polite"></div>
-    <div class="ds-thu-thach">
-      <div class="muc-tt" id="tt-1">
-        <div class="tt-dau">
-          <strong>
-            <span data-en>Task 1: Overflow a 60 Hz frame budget on purpose</span>
-            <span data-vi>Mục 1: Cố tình làm tràn ngân sách 60 Hz</span>
-          </strong>
-          <span class="nhan-tt" id="tt-1-nhan"></span>
-        </div>
-        <div class="phu co-nho">
-          <span data-en>Set 60 Hz, raise JS work or choose left / width so total work exceeds 16.7 ms, and run at least 12 VSyncs with dropped frames above 0%.</span>
-          <span data-vi>Chọn 60 Hz, tăng JS hoặc chọn left / width để tổng thời gian vượt 16,7 ms, rồi chạy ít nhất 12 nhịp VSync với tỉ lệ khung rớt trên 0%.</span>
-        </div>
-      </div>
+    <div class="hang-nut" style="margin-bottom:var(--s3)">
+      <span class="so" id="dem-loi">0 / 7</span>
+      <button type="button" id="nut-goi-y"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+      <button type="button" id="nut-loi-lai"><span data-en>Reset hunt</span><span data-vi>Làm lại</span></button>
+      <a href="ttg-5-1-mot-khung-hinh/xau.html" target="_blank" rel="noopener"><span data-en>Open full ugly version</span><span data-vi>Mở bản xấu toàn màn hình</span></a>
+    </div>
 
-      <div class="muc-tt" id="tt-2">
-        <div class="tt-dau">
-          <strong>
-            <span data-en>Task 2: Keep a 120 Hz screen at 0% drops with 4 ms JS</span>
-            <span data-vi>Mục 2: Giữ màn 120 Hz đạt 0% khung rớt khi JS tốn 4 ms</span>
-          </strong>
-          <span class="nhan-tt" id="tt-2-nhan"></span>
-        </div>
-        <div class="phu co-nho">
-          <span data-en>Switch to 120 Hz (8.3 ms budget), keep JS work at 4.0 ms or higher, pick the CSS property that stays under 8.3 ms, and log at least 12 clean frames (0 drops).</span>
-          <span data-vi>Đổi sang 120 Hz (ngân sách 8,3 ms), giữ JS từ 4,0 ms trở lên, chọn thuộc tính CSS sao cho tổng dưới 8,3 ms, và chạy ít nhất 12 khung sạch (0 khung rớt).</span>
-        </div>
+    <div data-xau class="khung-xau">
+      <div class="xau-sticky" data-loi="1" tabindex="0" role="button">
+        <span data-en>Two-lane bench · Translucent frosted sticky top bar</span>
+        <span data-vi>Đường ray thử nghiệm · Thanh nền trong mờ dính đầu trang</span>
       </div>
-
-      <div class="muc-tt" id="tt-3">
-        <div class="tt-dau">
-          <strong>
-            <span data-en>Task 3: Prove compositor scrolling survives a 45 ms JS spike</span>
-            <span data-vi>Mục 3: Chứng minh luồng hợp thành vẫn cuộn êm khi JS khựng 45 ms</span>
-          </strong>
-          <span class="nhan-tt" id="tt-3-nhan"></span>
+      <div class="xau-than">
+        <div class="hang-nut">
+          <button type="button" class="chinh" data-loi="2"><span data-en>Running on load</span><span data-vi>Đang chạy sẵn</span></button>
+          <span class="co-nho phu"><span data-en>Both pucks start moving as soon as the page opens.</span><span data-vi>Hai con trượt tự chạy ngay khi vừa mở trang.</span></span>
         </div>
-        <div class="phu co-nho">
-          <span data-en>Keep Lane 2 on Passive (compositor), then click Trigger 45 ms JS spike while running or stepping so Lane 1 freezes while Lane 2 stays smooth.</span>
-          <span data-vi>Giữ Làn 2 ở chế độ Passive (luồng hợp thành), rồi bấm Tạo cú khựng JS 45 ms khi đang chạy hoặc bấm Bước để Làn 1 khựng còn Làn 2 vẫn êm.</span>
+        <div class="xau-grid">
+          <div class="nhom">
+            <div class="xau-vung" data-loi="4" tabindex="0" role="button">
+              <div class="xau-dau">
+                <strong><span data-en>Top lane</span><span data-vi>Làn trên</span></strong>
+                <span class="phu"><span data-en>Puck A</span><span data-vi>Con trượt A</span></span>
+              </div>
+              <div class="xau-ray"><div class="xau-puck a">A</div></div>
+            </div>
+            <div class="xau-vung" data-loi="3" tabindex="0" role="button">
+              <div class="xau-dau">
+                <strong><span data-en>Bottom lane</span><span data-vi>Làn dưới</span></strong>
+                <span class="phu"><span data-en>Puck B</span><span data-vi>Con trượt B</span></span>
+              </div>
+              <div class="xau-ray"><div class="xau-puck b">B</div></div>
+            </div>
+          </div>
+          <div class="nhom">
+            <div class="xau-bars" data-loi="5" tabindex="0" role="button" aria-label="Frame rhythm bars">
+              <span style="height:28%"></span><span style="height:28%"></span><span style="height:78%"></span><span style="height:28%"></span><span style="height:28%"></span><span style="height:28%"></span><span style="height:28%"></span><span style="height:28%"></span>
+            </div>
+            <div class="xau-stat" data-loi="6" tabindex="0" role="button">
+              <div><strong><span data-en>Background mode:</span><span data-vi>Chế độ nền:</span></strong> <span data-en>Always on</span><span data-vi>Luôn chạy</span></div>
+              <div><strong><span data-en>Slow frame limit:</span><span data-vi>Ngưỡng khung chậm:</span></strong> 100 ms</div>
+            </div>
+          </div>
+        </div>
+        <div class="xau-note" data-loi="7" tabindex="0" role="button">
+          <span data-en>Motion runs continuously on every device.</span>
+          <span data-vi>Hiệu ứng chạy liên tục trên mọi thiết bị.</span>
         </div>
       </div>
     </div>
+
+    <div class="ket luu-y" id="hop-loi" role="status" aria-live="polite"></div>
+    <ul class="ds-loi" id="ds-loi"></ul>
+  </section>
+
+  <!-- SECTION 3: TỰ CHẤM & CHỒNG HÌNH -->
+  <section class="san" id="tu-cham" aria-labelledby="td-cham">
+    <h2 id="td-cham" class="td-muc">
+      <span data-en>3. Self-check and visual overlay</span>
+      <span data-vi>3. Tự chấm mã và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. The grader runs it inside a script-only sandboxed iframe, tests live motion, hidden-tab pausing, frame counting, and 390 px layout via postMessage, and grades eight criteria.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn vào ô dưới. Máy chấm chạy mã trong khung cát chỉ cho script, kiểm hành vi thật của con trượt, dừng khi ẩn tab, đếm khung chậm và tràn ngang ở 390 px qua postMessage, rồi chấm tám tiêu chí.</span>
+    </p>
+    <div class="hang-nut" style="margin-bottom:var(--s3)">
+      <button type="button" id="btn-grade" class="chinh"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+      <button type="button" id="btn-paste-sol"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+      <button type="button" id="btn-paste-bad"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+      <button type="button" id="btn-clear"><span data-en>Clear</span><span data-vi>Xoá</span></button>
+    </div>
+    <label for="ma-hoc-vien" class="nhan-nho" style="display:block;margin-bottom:var(--s1)">
+      <span data-en>Your complete HTML file (including style and script)</span>
+      <span data-vi>Tệp HTML đầy đủ của bạn (gồm cả thẻ style và script)</span>
+    </label>
+    <textarea id="ma-hoc-vien" class="o-ma" spellcheck="false"></textarea>
+    <div class="ket luu-y" id="ket-cham" role="status" aria-live="polite"></div>
+    <ul class="ds-cham" id="ds-cham"></ul>
+
+    <h3><span data-en>Visual overlay: your page over the model</span><span data-vi>Chồng hình: bản của bạn trên bản mẫu</span></h3>
+    <div class="nhom" style="max-width:340px">
+      <label for="overlay-alpha">
+        <span class="ghi-chu-slider">
+          <span class="nhan-nho"><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span></span>
+          <span class="so" id="hien-alpha">50%</span>
+        </span>
+      </label>
+      <input id="overlay-alpha" type="range" min="0" max="100" step="5" value="50">
+    </div>
+    <div class="khung-chong">
+      <iframe id="chong-mau" src="ttg-5-1-mot-khung-hinh/mau.html" title="Model reference"></iframe>
+      <iframe id="chong-ban" sandbox="allow-scripts" title="Your pasted page" style="opacity:0.5"></iframe>
+    </div>
+    <iframe id="khung-cham" sandbox="allow-scripts" title="Grader sandbox"></iframe>
   </section>
 </main>
+
 <script>
 (() => {
-  const PROPS = {
-    transform: { style: 0.6, layout: 0, paint: 0, comp: 1.4, labelEn: 'JS + Style + Composite', labelVi: 'JS + Style + Composite' },
-    paint:     { style: 1.2, layout: 0, paint: 4.2, comp: 1.4, labelEn: 'JS + Style + Paint + Composite', labelVi: 'JS + Style + Paint + Composite' },
-    layout:    { style: 1.8, layout: 5.4, paint: 3.6, comp: 1.4, labelEn: 'JS + Style + Layout + Paint + Composite', labelVi: 'JS + Style + Layout + Paint + Composite' }
-  };
-
-  const state = {
-    hz: 60,
-    prop: 'transform',
-    jsMs: 4.0,
-    passiveScroll: true,
-    running: false,
-    pendingSpikeMs: 0,
-    // Simulation clock in ms
-    simTime: 0,
-    vsyncCount: 0,
-    // Lane 1 (main-thread animated UI)
-    uiInFlight: null,
-    uiInFlightWorkMs: 0,
-    uiLastDrawTime: 0,
-    uiLastStepPx: 4.0,
-    uiPosPx: 0,
-    uiDir: 1,
-    uiDropped: 0,
-    uiHolds: [],
-    // Lane 2 (compositor scrolling layer)
-    scrInFlight: null,
-    scrLastDrawTime: 0,
-    scrPosPx: 0,
-    scrDir: 1,
-    scrDropped: 0,
-    // History of last 36 VSync ticks: { ms, dropped }
-    bars: [],
-    // Challenge completion flags
-    done1: false,
-    done2: false,
-    done3: false,
-    clean120Streak: 0
-  };
-
-  const SPEED = 240; // px per second
-  let timerId = null;
-  let lastRaf = 0;
-  let accum = 0;
-
   const el = (id) => document.getElementById(id);
+  const fmt = (n, d = 1) => {
+    const s = Number(n).toFixed(d);
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
 
-  function budgetMs() {
-    return 1000 / state.hz;
+  /* ========== SECTION 1: SIMULATOR ========== */
+  const MODEL = { hz: 60, prop: 'transform', lane2Comp: true, jsMs: 4.0, durS: 2.0, spikeMs: 45, threshMs: 25 };
+  const PROPS = {
+    transform: { style: 0.6, layout: 0, paint: 0, comp: 1.4, en: 'JS + Style + Composite', vi: 'JS + Style + Composite' },
+    paint:     { style: 1.2, layout: 0, paint: 4.2, comp: 1.4, en: 'JS + Style + Paint + Composite', vi: 'JS + Style + Paint + Composite' },
+    layout:    { style: 1.8, layout: 5.4, paint: 3.6, comp: 1.4, en: 'JS + Style + Layout + Paint + Composite', vi: 'JS + Style + Layout + Paint + Composite' }
+  };
+
+  const st = {
+    ...MODEL, running: false, pendingSpike: 0,
+    simTime: 0, vsyncs: 0,
+    uiInFlight: null, uiWork: 0, uiLast: 0, uiStep: 2.2, uiPos: 0, uiDir: 1, uiDrop: 0, uiHolds: [],
+    scrInFlight: null, scrLast: 0, scrPos: 0, scrDir: 1, scrDrop: 0,
+    bars: []
+  };
+
+  let rafId = 0, lastRaf = 0, accum = 0;
+
+  const budgetMs = () => 1000 / st.hz;
+  const speedPx = () => 260 / st.durS;
+  const breakdown = (extra = 0) => {
+    const p = PROPS[st.prop];
+    const js = st.jsMs + extra;
+    return { js, style: p.style, layout: p.layout, paint: p.paint, comp: p.comp, total: js + p.style + p.layout + p.paint + p.comp };
+  };
+
+  function trackMax(id) {
+    const r = el(id);
+    return r ? Math.max(120, r.clientWidth - 68) : 260;
   }
 
-  function frameBreakdown(extraJs = 0) {
-    const p = PROPS[state.prop];
-    const js = state.jsMs + extraJs;
-    const total = js + p.style + p.layout + p.paint + p.comp;
-    return { js, style: p.style, layout: p.layout, paint: p.paint, comp: p.comp, total };
+  function stepPos(pos, dir, dt, maxW) {
+    let next = pos + dir * (speedPx() * dt) / 1000;
+    let nd = dir;
+    if (next >= maxW) { next = maxW - (next - maxW); nd = -1; }
+    else if (next <= 0) { next = -next; nd = 1; }
+    return [Math.max(0, Math.min(maxW, next)), nd];
   }
 
-  function resetStats() {
-    state.simTime = 0;
-    state.vsyncCount = 0;
-    state.uiInFlight = null;
-    state.uiInFlightWorkMs = 0;
-    state.uiLastDrawTime = 0;
-    state.uiLastStepPx = (SPEED * budgetMs()) / 1000;
-    state.uiPosPx = 0;
-    state.uiDir = 1;
-    state.uiDropped = 0;
-    state.uiHolds = [];
-    state.scrInFlight = null;
-    state.scrLastDrawTime = 0;
-    state.scrPosPx = 0;
-    state.scrDir = 1;
-    state.scrDropped = 0;
-    state.bars = [];
-    state.clean120Streak = 0;
-    state.pendingSpikeMs = 0;
-    renderAll();
+  function resetSim() {
+    st.simTime = 0; st.vsyncs = 0;
+    st.uiInFlight = null; st.uiWork = 0; st.uiLast = 0; st.uiStep = (speedPx() * budgetMs()) / 1000;
+    st.uiPos = 0; st.uiDir = 1; st.uiDrop = 0; st.uiHolds = [];
+    st.scrInFlight = null; st.scrLast = 0; st.scrPos = 0; st.scrDir = 1; st.scrDrop = 0;
+    st.bars = []; st.pendingSpike = 0;
+    renderSim(false, false);
   }
 
-  function trackWidth(rayId) {
-    const r = el(rayId);
-    if (!r) return 260;
-    return Math.max(120, r.clientWidth - 72);
-  }
-
-  function advancePosition(pos, dir, dtMs, maxW) {
-    let next = pos + dir * (SPEED * dtMs) / 1000;
-    let nextDir = dir;
-    if (next >= maxW) {
-      next = maxW - (next - maxW);
-      nextDir = -1;
-    } else if (next <= 0) {
-      next = -next;
-      nextDir = 1;
-    }
-    return [Math.max(0, Math.min(maxW, next)), nextDir];
-  }
-
-  function stepOneVsync() {
+  function stepOne() {
     const bud = budgetMs();
-    const tickStart = state.simTime;
-    state.simTime += bud;
-    state.vsyncCount += 1;
+    const start = st.simTime;
+    st.simTime += bud;
+    st.vsyncs += 1;
+    const spike = st.pendingSpike;
+    st.pendingSpike = 0;
 
-    const spike = state.pendingSpikeMs;
-    state.pendingSpikeMs = 0;
-
-    // Lane 1: real VSync in-flight state machine
-    let uiMissed = false;
-    let uiBarMs = frameBreakdown(spike).total;
-    if (state.uiInFlight === null) {
-      const finish = tickStart + uiBarMs;
-      if (finish <= state.simTime + 0.01) {
-        const dt = state.simTime - state.uiLastDrawTime;
-        state.uiLastDrawTime = state.simTime;
-        state.uiLastStepPx = (SPEED * dt) / 1000;
-        state.uiHolds.push(dt);
-        if (state.uiHolds.length > 60) state.uiHolds.shift();
-        const [np, nd] = advancePosition(state.uiPosPx, state.uiDir, dt, trackWidth('ray-1'));
-        state.uiPosPx = np;
-        state.uiDir = nd;
+    let uiMiss = false;
+    let barMs = breakdown(spike).total;
+    if (st.uiInFlight === null) {
+      if (start + barMs <= st.simTime + 0.01) {
+        const dt = st.simTime - st.uiLast;
+        st.uiLast = st.simTime;
+        st.uiStep = (speedPx() * dt) / 1000;
+        st.uiHolds.push(dt);
+        if (st.uiHolds.length > 60) st.uiHolds.shift();
+        [st.uiPos, st.uiDir] = stepPos(st.uiPos, st.uiDir, dt, trackMax('ray-1'));
       } else {
-        state.uiInFlight = finish;
-        state.uiInFlightWorkMs = uiBarMs;
-        uiMissed = true;
-        state.uiDropped += 1;
+        st.uiInFlight = start + barMs;
+        st.uiWork = barMs;
+        uiMiss = true;
+        st.uiDrop += 1;
       }
     } else {
-      if (spike > 0) {
-        state.uiInFlight += spike;
-        state.uiInFlightWorkMs += spike;
-      }
-      uiBarMs = state.uiInFlightWorkMs;
-      if (state.uiInFlight <= state.simTime + 0.01) {
-        const dt = state.simTime - state.uiLastDrawTime;
-        state.uiLastDrawTime = state.simTime;
-        state.uiLastStepPx = (SPEED * dt) / 1000;
-        state.uiHolds.push(dt);
-        if (state.uiHolds.length > 60) state.uiHolds.shift();
-        const [np, nd] = advancePosition(state.uiPosPx, state.uiDir, dt, trackWidth('ray-1'));
-        state.uiPosPx = np;
-        state.uiDir = nd;
-        state.uiInFlight = null;
-        state.uiInFlightWorkMs = 0;
+      if (spike > 0) { st.uiInFlight += spike; st.uiWork += spike; }
+      barMs = st.uiWork;
+      if (st.uiInFlight <= st.simTime + 0.01) {
+        const dt = st.simTime - st.uiLast;
+        st.uiLast = st.simTime;
+        st.uiStep = (speedPx() * dt) / 1000;
+        st.uiHolds.push(dt);
+        if (st.uiHolds.length > 60) st.uiHolds.shift();
+        [st.uiPos, st.uiDir] = stepPos(st.uiPos, st.uiDir, dt, trackMax('ray-1'));
+        st.uiInFlight = null; st.uiWork = 0;
       } else {
-        uiMissed = true;
-        state.uiDropped += 1;
+        uiMiss = true; st.uiDrop += 1;
       }
     }
 
-    // Lane 2: compositor scrolling layer
-    // Passive scroll runs on compositor (1.4 ms), independent of main-thread JS/spikes.
-    // Blocking scroll must wait on main-thread JS + spike.
-    let scrMissed = false;
-    const scrWork = state.passiveScroll ? 1.4 : (state.jsMs + spike + 1.4);
-    if (state.scrInFlight === null) {
-      const finish = tickStart + scrWork;
-      if (finish <= state.simTime + 0.01) {
-        const dt = state.simTime - state.scrLastDrawTime;
-        state.scrLastDrawTime = state.simTime;
-        const [np, nd] = advancePosition(state.scrPosPx, state.scrDir, dt, trackWidth('ray-2'));
-        state.scrPosPx = np;
-        state.scrDir = nd;
+    let scrMiss = false;
+    const scrWork = st.lane2Comp ? 1.4 : (st.jsMs + spike + PROPS.layout.style + PROPS.layout.layout + PROPS.layout.paint + PROPS.layout.comp);
+    if (st.scrInFlight === null) {
+      if (start + scrWork <= st.simTime + 0.01) {
+        const dt = st.simTime - st.scrLast;
+        st.scrLast = st.simTime;
+        [st.scrPos, st.scrDir] = stepPos(st.scrPos, st.scrDir, dt, trackMax('ray-2'));
       } else {
-        state.scrInFlight = finish;
-        scrMissed = true;
-        state.scrDropped += 1;
+        st.scrInFlight = start + scrWork; scrMiss = true; st.scrDrop += 1;
       }
     } else {
-      if (!state.passiveScroll && spike > 0) state.scrInFlight += spike;
-      if (state.scrInFlight <= state.simTime + 0.01) {
-        const dt = state.simTime - state.scrLastDrawTime;
-        state.scrLastDrawTime = state.simTime;
-        const [np, nd] = advancePosition(state.scrPosPx, state.scrDir, dt, trackWidth('ray-2'));
-        state.scrPosPx = np;
-        state.scrDir = nd;
-        state.scrInFlight = null;
+      if (!st.lane2Comp && spike > 0) st.scrInFlight += spike;
+      if (st.scrInFlight <= st.simTime + 0.01) {
+        const dt = st.simTime - st.scrLast;
+        st.scrLast = st.simTime;
+        [st.scrPos, st.scrDir] = stepPos(st.scrPos, st.scrDir, dt, trackMax('ray-2'));
+        st.scrInFlight = null;
       } else {
-        scrMissed = true;
-        state.scrDropped += 1;
+        scrMiss = true; st.scrDrop += 1;
       }
     }
 
-    state.bars.push({ ms: uiBarMs, dropped: uiMissed });
-    if (state.bars.length > 36) state.bars.shift();
-
-    // Update challenge progress
-    if (state.hz === 60 && frameBreakdown(0).total > bud && state.vsyncCount >= 12 && state.uiDropped > 0) {
-      state.done1 = true;
-    }
-    if (state.hz === 120 && state.jsMs >= 4.0 && frameBreakdown(0).total <= bud && !uiMissed) {
-      state.clean120Streak += 1;
-      if (state.clean120Streak >= 12) state.done2 = true;
-    } else if (state.hz !== 120 || uiMissed) {
-      state.clean120Streak = 0;
-    }
-    if (spike >= 40 && state.passiveScroll && uiMissed && !scrMissed) {
-      state.done3 = true;
-    }
-
-    renderDynamic(uiMissed, scrMissed);
+    st.bars.push({ ms: barMs, dropped: uiMiss });
+    if (st.bars.length > 36) st.bars.shift();
+    renderSim(uiMiss, scrMiss);
   }
 
   function loop(now) {
-    if (!state.running) return;
+    if (!st.running || document.hidden) { setRun(false); return; }
     if (!lastRaf) lastRaf = now;
     const dt = Math.min(100, now - lastRaf);
     lastRaf = now;
     accum += dt;
     const bud = budgetMs();
-    let guard = 0;
-    while (accum >= bud && guard < 4) {
-      accum -= bud;
-      stepOneVsync();
-      guard += 1;
-    }
-    timerId = requestAnimationFrame(loop);
+    let g = 0;
+    while (accum >= bud && g < 4) { accum -= bud; stepOne(); g += 1; }
+    rafId = requestAnimationFrame(loop);
   }
 
-  function setRunning(flag) {
-    state.running = flag;
-    if (flag) {
-      lastRaf = 0;
-      accum = 0;
-      timerId = requestAnimationFrame(loop);
-    } else if (timerId) {
-      cancelAnimationFrame(timerId);
-      timerId = null;
-    }
-    renderPlayButton();
-  }
-
-  function renderPlayButton() {
+  function setRun(on) {
+    st.running = on;
+    if (on) { lastRaf = 0; accum = 0; rafId = requestAnimationFrame(loop); }
+    else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     const b = el('nut-chay');
-    b.textContent = state.running ? UX.t('Pause', 'Tạm dừng') : UX.t('Start', 'Chạy');
-    b.setAttribute('aria-pressed', String(state.running));
+    b.textContent = on ? UX.t('Pause', 'Tạm dừng') : UX.t('Start', 'Chạy');
+    b.setAttribute('aria-pressed', String(on));
   }
 
-  function renderPipeline() {
-    const bud = budgetMs();
-    const br = frameBreakdown(0);
-    el('hien-js').textContent = state.jsMs.toFixed(1) + ' ms';
-    el('st-js').textContent = br.js.toFixed(1) + ' ms';
-    el('st-style').textContent = br.style.toFixed(1) + ' ms';
-    el('st-layout').textContent = br.layout.toFixed(1) + ' ms';
-    el('st-paint').textContent = br.paint.toFixed(1) + ' ms';
-    el('st-comp').textContent = br.comp.toFixed(1) + ' ms';
+  function renderDiffAndCode() {
+    const diffs = [];
+    if (st.hz !== MODEL.hz) diffs.push(UX.t(`refresh ${st.hz} Hz (${st.hz - MODEL.hz > 0 ? '+' : ''}${st.hz - MODEL.hz} Hz)`, `tần số ${st.hz} Hz (${st.hz - MODEL.hz > 0 ? '+' : ''}${st.hz - MODEL.hz} Hz)`));
+    if (st.prop !== MODEL.prop) diffs.push(UX.t(`Lane 1 property ${st.prop} (model: transform)`, `thuộc tính Làn 1 ${st.prop} (mẫu: transform)`));
+    if (st.lane2Comp !== MODEL.lane2Comp) diffs.push(UX.t('Lane 2 on main thread (model: compositor)', 'Làn 2 trên luồng chính (mẫu: luồng hợp thành)'));
+    if (Math.abs(st.jsMs - MODEL.jsMs) > 0.01) {
+      const d = st.jsMs - MODEL.jsMs;
+      diffs.push(UX.t(`JS ${d > 0 ? '+' : ''}${fmt(d, 1)} ms`, `JS ${d > 0 ? '+' : ''}${fmt(d, 1)} ms`));
+    }
+    if (Math.abs(st.durS - MODEL.durS) > 0.01) {
+      const d = st.durS - MODEL.durS;
+      diffs.push(UX.t(`duration ${d > 0 ? '+' : ''}${fmt(d, 1)} s`, `thời lượng ${d > 0 ? '+' : ''}${fmt(d, 1)} s`));
+    }
+    if (st.spikeMs !== MODEL.spikeMs) {
+      const d = st.spikeMs - MODEL.spikeMs;
+      diffs.push(UX.t(`spike ${d > 0 ? '+' : ''}${d} ms`, `cú chặn ${d > 0 ? '+' : ''}${d} ms`));
+    }
+    if (st.threshMs !== MODEL.threshMs) {
+      const d = st.threshMs - MODEL.threshMs;
+      diffs.push(UX.t(`threshold ${d > 0 ? '+' : ''}${d} ms`, `ngưỡng ${d > 0 ? '+' : ''}${d} ms`));
+    }
+    const box = el('diff-mau');
+    box.className = diffs.length ? 'ket luu-y' : 'ket';
+    box.textContent = diffs.length
+      ? UX.t(`Differs from model: ${diffs.join(' · ')}`, `Đang lệch mẫu: ${diffs.join(' · ')}`)
+      : UX.t('Matches the model settings (60 Hz, transform, Lane 2 compositor, 4.0 ms JS, 2.0 s slide, 45 ms spike, 25 ms threshold).', 'Đang khớp hoàn toàn với mẫu (60 Hz, transform, Làn 2 luồng hợp thành, JS 4,0 ms, trượt 2,0 s, cú chặn 45 ms, ngưỡng 25 ms).');
 
-    const stages = { js: br.js > 0, style: br.style > 0, layout: br.layout > 0, paint: br.paint > 0, composite: true };
-    UX.$$('#chuoi-buoc .buoc').forEach((node) => {
-      const active = stages[node.dataset.stage];
-      node.classList.toggle('chay', active);
-      node.classList.toggle('bo-qua', !active);
+    const lane1Rule = st.prop === 'transform'
+      ? `.puck-a {\n  animation: slide-a ${st.durS.toFixed(1)}s linear infinite alternate;\n}\n@keyframes slide-a {\n  from { transform: translateX(0); }\n  to { transform: translateX(260px); }\n}`
+      : st.prop === 'paint'
+        ? `.puck-a {\n  animation: tint-a ${st.durS.toFixed(1)}s linear infinite alternate;\n}\n@keyframes tint-a {\n  from { background-color: #0f6e56; }\n  to { background-color: #b4431f; }\n}`
+        : `.puck-a {\n  animation: slide-left ${st.durS.toFixed(1)}s linear infinite alternate;\n}\n@keyframes slide-left {\n  from { left: 0px; }\n  to { left: 260px; }\n}`;
+    const lane2Rule = st.lane2Comp
+      ? `/* Lane 2: compositor */\n@keyframes slide-transform { from { transform: translateX(0); } to { transform: translateX(260px); } }`
+      : `/* Lane 2: main thread */\n@keyframes slide-b-left { from { left: 0px; } to { left: 260px; } }`;
+    const jsRule = `const SLOW_MS = ${st.threshMs};\nwhile (performance.now() - start < ${st.spikeMs}) {}`;
+    el('ma-song-code').textContent = `${lane1Rule}\n\n${lane2Rule}\n\n${jsRule}`;
+  }
+
+  function renderSim(uiMiss = false, scrMiss = false) {
+    const bud = budgetMs();
+    const br = breakdown(0);
+    const diff = bud - br.total;
+
+    el('hien-js').textContent = fmt(st.jsMs, 1) + ' ms';
+    el('hien-dur').textContent = fmt(st.durS, 1) + ' s';
+    el('hien-spike').textContent = st.spikeMs + ' ms';
+    el('hien-thresh').textContent = st.threshMs + ' ms';
+
+    el('st-js').textContent = fmt(br.js, 1) + ' ms';
+    el('st-style').textContent = fmt(br.style, 1) + ' ms';
+    el('st-layout').textContent = fmt(br.layout, 1) + ' ms';
+    el('st-paint').textContent = fmt(br.paint, 1) + ' ms';
+    el('st-comp').textContent = fmt(br.comp, 1) + ' ms';
+
+    const active = { js: br.js > 0, style: br.style > 0, layout: br.layout > 0, paint: br.paint > 0, composite: true };
+    UX.$$('#chuoi-buoc .buoc').forEach((n) => {
+      n.classList.toggle('chay', active[n.dataset.stage]);
+      n.classList.toggle('bo-qua', !active[n.dataset.stage]);
     });
 
     const maxScale = Math.max(bud * 1.8, 36);
-    const fillPct = Math.min(100, (br.total / maxScale) * 100);
-    const budPct = Math.min(98, (bud / maxScale) * 100);
-    const fill = el('thanh-lap');
-    fill.style.width = fillPct.toFixed(1) + '%';
-    fill.classList.toggle('vuot', br.total > bud);
-    el('vach-moc').style.left = budPct.toFixed(1) + '%';
+    el('thanh-lap').style.width = Math.min(100, (br.total / maxScale) * 100).toFixed(1) + '%';
+    el('thanh-lap').classList.toggle('vuot', br.total > bud);
+    el('vach-moc').style.left = Math.min(98, (bud / maxScale) * 100).toFixed(1) + '%';
 
-    const pInfo = PROPS[state.prop];
-    const diff = bud - br.total;
-    const statusText = diff >= 0
-      ? UX.t(
-          `${pInfo.labelEn}: ${br.total.toFixed(1)} ms of ${bud.toFixed(1)} ms budget (${diff.toFixed(1)} ms spare).`,
-          `${pInfo.labelVi}: ${br.total.toFixed(1)} ms trên ngân sách ${bud.toFixed(1)} ms (dư ${diff.toFixed(1)} ms).`
-        )
-      : UX.t(
-          `${pInfo.labelEn}: ${br.total.toFixed(1)} ms exceeds the ${bud.toFixed(1)} ms budget by ${Math.abs(diff).toFixed(1)} ms (frames will drop).`,
-          `${pInfo.labelVi}: ${br.total.toFixed(1)} ms vượt ngân sách ${bud.toFixed(1)} ms thêm ${Math.abs(diff).toFixed(1)} ms (sẽ rớt khung).`
-        );
-    el('tom-tat-thanh').textContent = statusText;
-  }
+    const pInfo = PROPS[st.prop];
+    el('tom-tat-thanh').textContent = diff >= 0
+      ? UX.t(`${pInfo.en}: ${fmt(br.total, 1)} ms of ${fmt(bud, 1)} ms (${fmt(diff, 1)} ms spare).`, `${pInfo.vi}: ${fmt(br.total, 1)} ms trên ngân sách ${fmt(bud, 1)} ms (dư ${fmt(diff, 1)} ms).`)
+      : UX.t(`${pInfo.en}: ${fmt(br.total, 1)} ms exceeds ${fmt(bud, 1)} ms by ${fmt(Math.abs(diff), 1)} ms.`, `${pInfo.vi}: ${fmt(br.total, 1)} ms vượt ngân sách ${fmt(bud, 1)} ms thêm ${fmt(Math.abs(diff), 1)} ms.`);
 
-  function renderDynamic(uiMissed = false, scrMissed = false) {
-    const bud = budgetMs();
-    const br = frameBreakdown(0);
-    const diff = bud - br.total;
-
-    el('so-ngan-sach').textContent = bud.toFixed(1) + ' ms';
-    el('so-hz-phu').textContent = state.hz + ' Hz';
-
-    el('so-tong-ms').textContent = br.total.toFixed(1) + ' ms';
-    el('so-chenh').textContent = diff >= 0
-      ? UX.t(`+${diff.toFixed(1)} ms spare`, `dư +${diff.toFixed(1)} ms`)
-      : UX.t(`${diff.toFixed(1)} ms over`, `tràn ${Math.abs(diff).toFixed(1)} ms`);
+    el('so-ngan-sach').textContent = fmt(bud, 1) + ' ms';
+    el('so-hz-phu').textContent = st.hz + ' Hz';
+    el('so-tong-ms').textContent = fmt(br.total, 1) + ' ms';
+    el('so-chenh').textContent = diff >= 0 ? UX.t(`+${fmt(diff, 1)} ms spare`, `dư +${fmt(diff, 1)} ms`) : UX.t(`${fmt(diff, 1)} ms over`, `tràn ${fmt(Math.abs(diff), 1)} ms`);
     el('o-tong-ms').classList.toggle('canh', diff < 0);
     el('o-tong-ms').classList.toggle('dat', diff >= 0);
 
-    const dropPct = state.vsyncCount ? (state.uiDropped / state.vsyncCount) * 100 : 0;
-    const effFps = state.vsyncCount
-      ? Math.round(((state.vsyncCount - state.uiDropped) / state.vsyncCount) * state.hz)
-      : state.hz;
+    const dropPct = st.vsyncs ? (st.uiDrop / st.vsyncs) * 100 : 0;
+    const effFps = st.vsyncs ? Math.round(((st.vsyncs - st.uiDrop) / st.vsyncs) * st.hz) : st.hz;
     el('so-fps').textContent = effFps + ' fps';
-    el('so-rot').textContent = UX.t(
-      `${state.uiDropped} / ${state.vsyncCount} dropped (${dropPct.toFixed(1)}%)`,
-      `rớt ${state.uiDropped} / ${state.vsyncCount} (${dropPct.toFixed(1)}%)`
-    );
-    el('o-fps').classList.toggle('canh', state.uiDropped > 0);
-    el('o-fps').classList.toggle('dat', state.vsyncCount >= 10 && state.uiDropped === 0);
+    el('so-rot').textContent = UX.t(`${st.uiDrop} / ${st.vsyncs} dropped (${fmt(dropPct, 1)}%)`, `rớt ${st.uiDrop} / ${st.vsyncs} (${fmt(dropPct, 1)}%)`);
+    el('o-fps').classList.toggle('canh', st.uiDrop > 0);
+    el('o-fps').classList.toggle('dat', st.vsyncs >= 10 && st.uiDrop === 0);
 
-    const holds = state.uiHolds.length ? state.uiHolds : [bud];
-    const sorted = [...holds].sort((a, b) => a - b);
-    const pct = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
-    const p10 = pct(0.1);
-    const p50 = pct(0.5);
-    const p90 = pct(0.9);
-    const maxHold = sorted[sorted.length - 1];
-    const ratio = p90 / Math.max(0.1, p10);
-    const maxStep = (SPEED * maxHold) / 1000;
-    const mult = maxHold / bud;
+    const holds = st.uiHolds.length ? st.uiHolds : [bud];
+    const maxHold = Math.max(...holds);
+    const maxStep = (speedPx() * maxHold) / 1000;
+    el('so-nhay').textContent = fmt(maxHold, 1) + ' ms';
+    el('so-buoc-px').textContent = `${fmt(maxStep, 1)} px (${fmt(maxHold / bud, 1)}x)`;
+    el('o-nhay').classList.toggle('canh', maxHold > st.threshMs);
 
-    el('so-nhay').textContent = maxHold.toFixed(1) + ' ms';
-    el('so-buoc-px').textContent = `${maxStep.toFixed(1)} px (${mult.toFixed(1)}x)`;
-    el('o-nhay').classList.toggle('canh', mult > 1.4);
+    el('the-1').style.transform = `translateX(${st.uiPos.toFixed(1)}px)`;
+    el('the-1').classList.toggle('dung', uiMiss);
+    el('tt-lan-1').textContent = uiMiss
+      ? UX.t('Missed VSync (holding old frame)', 'Lỡ VSync (lặp khung cũ)')
+      : UX.t(`step ${fmt(st.uiStep, 1)} px`, `bước ${fmt(st.uiStep, 1)} px`);
 
-    el('so-nhip').textContent = ratio.toFixed(2) + 'x';
-    const irregular = ratio >= 1.3 || maxHold > p50 * 1.35;
-    const steadyReduced = !irregular && mult >= 1.4;
-    const steadyNative = !irregular && !steadyReduced;
-    el('so-nhip-phu').textContent = steadyNative
-      ? UX.t('steady cadence', 'nhịp đều')
-      : steadyReduced
-        ? UX.t('steady, reduced rate (missed VSync)', 'đều nhưng giảm tần số (lỡ VSync)')
-        : UX.t('irregular jank', 'nhịp bị gãy');
-    el('o-nhip').classList.toggle('canh', !steadyNative);
-
-    const c1 = el('the-1');
-    c1.style.transform = `translateX(${state.uiPosPx.toFixed(1)}px)`;
-    c1.classList.toggle('dung', uiMissed);
-    el('tt-lan-1').textContent = uiMissed
-      ? UX.t('Missed VSync (holding old frame)', 'Lỡ VSync (giữ khung cũ)')
-      : UX.t(`last step ${state.uiLastStepPx.toFixed(1)} px`, `bước vừa vẽ ${state.uiLastStepPx.toFixed(1)} px`);
-
-    const c2 = el('the-2');
-    c2.style.transform = `translateX(${state.scrPosPx.toFixed(1)}px)`;
-    c2.classList.toggle('dung', scrMissed);
-    el('tt-lan-2').textContent = scrMissed
+    el('the-2').style.transform = `translateX(${st.scrPos.toFixed(1)}px)`;
+    el('the-2').classList.toggle('dung', scrMiss);
+    el('tt-lan-2').textContent = scrMiss
       ? UX.t('Blocked waiting for main thread', 'Bị chặn chờ luồng chính')
-      : !state.passiveScroll
-        ? UX.t(`waiting on JS (${state.scrDropped} drops)`, `cuộn chờ JS, đã rớt ${state.scrDropped}`)
-        : UX.t(`compositor smooth (${state.scrDropped} drops)`, `luồng hợp thành êm (rớt ${state.scrDropped})`);
+      : UX.t(`${st.lane2Comp ? 'compositor' : 'main thread'} (${st.scrDrop} drops)`, `${st.lane2Comp ? 'luồng hợp thành' : 'luồng chính'} (rớt ${st.scrDrop})`);
 
-    // Draw 36 VSync bars
     const chart = el('bieu-do');
-    const maxBarMs = Math.max(bud * 2.2, 42);
-    const lineBottom = Math.min(92, (bud / maxBarMs) * 100);
+    const maxBar = Math.max(bud * 2.2, 46);
+    const lineBottom = Math.min(92, (bud / maxBar) * 100);
     el('vach-ngan').style.bottom = lineBottom.toFixed(1) + '%';
-    const lbl = el('chu-vach');
-    lbl.style.bottom = Math.min(84, lineBottom + 2).toFixed(1) + '%';
-    lbl.textContent = bud.toFixed(1) + ' ms';
-
+    el('chu-vach').style.bottom = Math.min(82, lineBottom + 2).toFixed(1) + '%';
+    el('chu-vach').textContent = fmt(bud, 1) + ' ms';
     UX.$$('.cot-khung', chart).forEach((n) => n.remove());
     for (let i = 0; i < 36; i++) {
       const b = document.createElement('div');
       b.className = 'cot-khung';
-      const item = state.bars[i - (36 - state.bars.length)];
+      const item = st.bars[i - (36 - st.bars.length)];
       if (item) {
-        const h = Math.max(6, Math.min(100, (item.ms / maxBarMs) * 100));
-        b.style.height = h.toFixed(1) + '%';
+        b.style.height = Math.max(6, Math.min(100, (item.ms / maxBar) * 100)).toFixed(1) + '%';
         if (item.dropped) b.classList.add('rot');
       } else {
         b.style.height = '4%';
@@ -704,106 +651,508 @@
       }
       chart.appendChild(b);
     }
-
-    renderChallenges();
+    renderDiffAndCode();
   }
 
-  function renderChallenges() {
-    const list = [
-      ['tt-1', 'tt-1-nhan', state.done1],
-      ['tt-2', 'tt-2-nhan', state.done2],
-      ['tt-3', 'tt-3-nhan', state.done3]
-    ];
-    let score = 0;
-    for (const [boxId, badgeId, ok] of list) {
-      if (ok) score += 1;
-      el(boxId).classList.toggle('xong', ok);
-      el(badgeId).textContent = ok ? UX.t('Passed', 'Đạt') : UX.t('Pending', 'Chưa đạt');
+  function syncSimButtons() {
+    UX.$$('.btn-hz').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hz) === st.hz)));
+    UX.$$('.btn-prop').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.prop === st.prop)));
+    UX.$$('.btn-lane2').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.comp === '1') === st.lane2Comp)));
+    el('js-ms').value = String(st.jsMs);
+    el('dur-s').value = String(st.durS);
+    el('spike-ms').value = String(st.spikeMs);
+    el('thresh-ms').value = String(st.threshMs);
+  }
+
+  /* ========== SECTION 2: BUG HUNT (7 BUGS) ========== */
+  const BUGS = {
+    1: {
+      en: ['Sticky heavy backdrop-filter blur(20px)', 'Re-blurs pixels beneath the bar whenever the content underneath changes, such as during scrolling, pushing weak GPUs over budget.', 'Remove the sticky blur or switch to a solid translucent background without backdrop-filter.'],
+      vi: ['Thanh dính dùng kính mờ nặng backdrop-filter: blur(20px)', 'Trình duyệt phải làm mờ lại nền mỗi khi nội dung phía dưới đổi, ví dụ lúc cuộn, rất dễ đẩy khung vượt ngân sách trên máy yếu.', 'Bỏ lớp kính mờ dính hoặc thay bằng nền đặc có độ trong nhẹ.']
+    },
+    2: {
+      en: ['Auto-running animation on page load', 'Starts moving before the learner clicks Start, distracting the eye immediately.', 'Set animation-play-state: paused by default and start only when the Run button toggles .is-running.'],
+      vi: ['Tự chạy chuyển động ngay khi mở trang', 'Chạy liên tục trước cả khi người dùng bấm Chạy, gây rối mắt ngay từ lúc tải.', 'Đặt animation-play-state: paused mặc định và chỉ chạy khi bấm nút Chạy.']
+    },
+    3: {
+      en: ['Smooth lane B still animates left', 'Animating left triggers Layout and Paint on the main thread every frame, so Lane B stalls alongside Lane A.', 'Move Lane B with transform: translateX() so it stays on the compositor thread.'],
+      vi: ['Làn B vẫn trượt bằng thuộc tính left', 'Động left buộc chạy lại Layout và Paint trên luồng chính ở mọi khung nên Làn B cũng khựng như Làn A.', 'Đổi Làn B sang dùng transform: translateX() để chạy trên luồng hợp thành.']
+    },
+    4: {
+      en: ['Animating heavy box-shadow every frame', 'Changing a large blurred box-shadow inside @keyframes forces expensive Paint work on every single frame.', 'Remove box-shadow from @keyframes and keep motion on transform or opacity.'],
+      vi: ['Động bóng đổ box-shadow dày trong mỗi khung', 'Thay đổi bóng mờ lớn trong @keyframes buộc trình duyệt phải tô lại Paint rất đắt ở mọi khung.', 'Bỏ box-shadow khỏi @keyframes, chỉ động transform hoặc opacity.']
+    },
+    5: {
+      en: ['Layout thrashing in the bar update loop', 'Reading bar.offsetHeight right after writing bar.style.height forces repeated synchronous layout inside one frame.', 'Write all bar styles without interleaved layout reads, and draw the 25 ms reference line in CSS.'],
+      vi: ['Đọc offsetHeight xen kẽ ghi style trong cùng vòng lặp', 'Vừa ghi bar.style.height vừa đọc bar.offsetHeight ép trình duyệt tính lại bố cục liên tiếp trong một khung.', 'Chỉ ghi kiểu một lượt không đọc bố cục xen kẽ, và vẽ đường ngưỡng 25 ms bằng CSS.']
+    },
+    6: {
+      en: ['Never pauses in hidden tabs & 100 ms limit hides spikes', 'Without visibilitychange it keeps running when you return and logs a giant fake gap for your time away, while a 100 ms limit completely misses 45 ms stalls.', 'Pause when document.hidden is true and flag frames over 25 ms.'],
+      vi: ['Không dừng khi ẩn tab và ngưỡng 100 ms che mất cú khựng', 'Thiếu visibilitychange khiến trang tự chạy tiếp khi bạn quay lại và ghi nhầm khoảng trống giả, còn ngưỡng 100 ms bỏ lọt hoàn toàn cú chặn 45 ms.', 'Nghe sự kiện visibilitychange để dừng khi document.hidden là đúng, và hạ ngưỡng đếm về 25 ms.']
+    },
+    7: {
+      en: ['Missing prefers-reduced-motion media query', 'Users who enabled reduced motion in their OS still see nonstop sliding motion.', 'Add @media (prefers-reduced-motion: reduce) to set animation: none and update the status note.'],
+      vi: ['Thiếu luật @media (prefers-reduced-motion: reduce)', 'Người dùng đã bật giảm chuyển động trên hệ thống vẫn bị ép xem hai con trượt chạy liên tục.', 'Thêm @media (prefers-reduced-motion: reduce) để tắt animation và cập nhật dòng chú thích.']
     }
-    const hop = el('hop-diem');
-    hop.className = score === 3 ? 'ket' : 'ket luu-y';
-    hop.textContent = score === 3
-      ? UX.t('Score: 3 / 3. You proved frame budgets, 120 Hz headroom, and compositor thread isolation.', 'Điểm: 3 / 3. Bạn đã tự chứng minh ngân sách khung hình, khoảng trống ở 120 Hz và sự tách biệt của luồng hợp thành.')
-      : UX.t(`Score: ${score} / 3 completed. Press Start or Step 1 VSync after changing controls to verify each task.`, `Điểm: ${score} / 3 hoàn thành. Bấm Chạy hoặc Bước 1 VSync sau khi chỉnh thông số để trang tự chấm từng mục.`);
-  }
+  };
+  const found = new Set();
 
-  function syncButtons() {
-    UX.$$('.btn-hz').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hz) === state.hz)));
-    UX.$$('.btn-prop').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.prop === state.prop)));
-    UX.$$('.btn-scroll').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.passive === '1') === state.passiveScroll)));
-    el('js-ms').value = String(state.jsMs);
-  }
-
-  function setPreset(kind) {
-    el('mau-hong').setAttribute('aria-pressed', String(kind === 'hong'));
-    el('mau-sua').setAttribute('aria-pressed', String(kind === 'sua'));
-    el('mau-30').setAttribute('aria-pressed', String(kind === '30'));
-    if (kind === 'hong') {
-      state.hz = 60;
-      state.prop = 'layout';
-      state.jsMs = 10.0;
-      state.passiveScroll = false;
-    } else if (kind === 'sua') {
-      state.hz = 60;
-      state.prop = 'transform';
-      state.jsMs = 4.0;
-      state.passiveScroll = true;
+  function renderBugs(lastId = null) {
+    el('dem-loi').textContent = `${found.size} / 7`;
+    UX.$$('[data-xau] [data-loi]').forEach((n) => {
+      n.classList.toggle('da-tim', found.has(Number(n.dataset.loi)));
+      n.classList.remove('goi-y');
+    });
+    const box = el('hop-loi');
+    if (found.size === 7) {
+      box.className = 'ket';
+      box.textContent = UX.t('You found all 7 / 7 motion and performance bugs.', 'Bạn đã tìm đủ 7 / 7 lỗi chuyển động và độ mượt.');
+    } else if (lastId) {
+      const b = BUGS[lastId][UX.lang];
+      box.className = 'ket';
+      box.textContent = UX.t(`Bug #${lastId}: ${b[0]}. ${b[1]} Fix: ${b[2]}`, `Lỗi số ${lastId}: ${b[0]}. ${b[1]} Cách sửa: ${b[2]}`);
     } else {
-      state.hz = 30;
-      state.prop = 'paint';
-      state.jsMs = 6.0;
-      state.passiveScroll = true;
+      box.className = 'ket luu-y';
+      box.textContent = UX.t(`Found ${found.size} of 7 bugs. Click any flawed zone above or press Hint.`, `Đã tìm ${found.size} trên 7 lỗi. Bấm vào vùng bạn nghi có lỗi ở trên hoặc bấm Gợi ý.`);
     }
-    syncButtons();
-    resetStats();
+    const ul = el('ds-loi');
+    ul.innerHTML = '';
+    [...found].sort((a, b) => a - b).forEach((id) => {
+      const b = BUGS[id][UX.lang];
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>#${id}. ${b[0]}</strong><br>${b[1]}<br><em>${UX.t('Fix:', 'Cách sửa:')}</em> ${b[2]}`;
+      ul.appendChild(li);
+    });
   }
 
-  function renderAll() {
-    renderPlayButton();
-    renderPipeline();
-    renderDynamic(false, false);
+  /* ========== SECTION 3: SELF-CHECK WITH SANDBOX ALLOW-SCRIPTS + POSTMESSAGE ========== */
+  let activeToken = '';
+  let gradeTimer = 0;
+  let lastGradeData = null;
+
+  function buildProbeScript(token) {
+    return `<script data-probe="1">
+(function(){
+  var TOK = ${JSON.stringify(token)};
+  function post(payload) { parent.postMessage(payload, '*'); }
+  function waitRaf(n, cb) {
+    if (n <= 0) return cb();
+    requestAnimationFrame(function(){ waitRaf(n - 1, cb); });
   }
+  function parseSlow(text) {
+    var m = String(text || '').match(/(\\d+)\\s*\\/\\s*(\\d+)/);
+    return m ? { slow: Number(m[1]), total: Number(m[2]) } : { slow: 0, total: 0 };
+  }
+  function inspectCSSOM() {
+    var hasReduced = false;
+    var hasStickyBlur = false;
+    var hasShadowAnim = false;
+    var kfMap = {};
+    var disabledMedia = [];
+    function walk(rules, inReduce) {
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.type === 4) {
+          var cond = (r.conditionText || (r.media && r.media.mediaText) || '');
+          var isRed = /prefers-reduced-motion\\s*:\\s*reduce/i.test(cond);
+          walk(r.cssRules || [], inReduce || isRed);
+          if (isRed && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            try {
+              disabledMedia.push({ media: r.media, orig: r.media.mediaText });
+              r.media.mediaText = 'not all';
+            } catch (e) {}
+          }
+        } else if (r.type === 7) {
+          var body = '';
+          for (var j = 0; j < r.cssRules.length; j++) body += r.cssRules[j].cssText + '\\n';
+          kfMap[r.name] = body;
+          if (/box-shadow/i.test(body)) hasShadowAnim = true;
+        } else if (r.type === 1) {
+          var css = r.cssText || '';
+          if (/backdrop-filter\\s*:\\s*blur/i.test(css)) hasStickyBlur = true;
+          if (inReduce) {
+            var sel = r.selectorText || '';
+            var targetsPuck = /\\.puck|\\*/.test(sel);
+            var st = r.style;
+            var stopsAnim = (st && (st.animationName === 'none' || st.animationPlayState === 'paused' || st.animationDuration === '0s' || /\\bnone\\b/i.test(st.animation || '')))
+              || /animation(?:-name)?\\s*:\\s*none|animation-play-state\\s*:\\s*paused|animation-duration\\s*:\\s*0s/i.test(css);
+            if (targetsPuck && stopsAnim) hasReduced = true;
+          }
+        }
+      }
+    }
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      try { walk(document.styleSheets[s].cssRules || [], false); } catch (e) {}
+    }
+    return { hasReduced: hasReduced, hasStickyBlur: hasStickyBlur, hasShadowAnim: hasShadowAnim, kfMap: kfMap, disabledMedia: disabledMedia };
+  }
+
+  try {
+    var cssText = Array.from(document.querySelectorAll('style')).map(function(s){ return s.textContent || ''; }).join('\\n');
+    var jsText = Array.from(document.querySelectorAll('script:not([data-probe])')).map(function(s){ return s.textContent || ''; }).join('\\n');
+    var om = inspectCSSOM();
+    if (!om.hasStickyBlur && /backdrop-filter\\s*:\\s*blur/i.test(cssText)) om.hasStickyBlur = true;
+
+    var bench = document.querySelector('.bench') || document.getElementById('bench');
+    var puckA = document.querySelector('.puck-a');
+    var puckB = document.querySelector('.puck-b');
+    var btnRun = document.getElementById('btn-run');
+    var btnBusy = document.getElementById('btn-busy');
+    var frameStrip = document.getElementById('frame-strip');
+    var statSlowEl = document.getElementById('stat-slow');
+    var btns = Array.from(document.querySelectorAll('button'));
+
+    var csA0 = puckA ? getComputedStyle(puckA) : null;
+    var csB0 = puckB ? getComputedStyle(puckB) : null;
+    var initPlayA = csA0 ? csA0.animationPlayState : '';
+    var initPlayB = csB0 ? csB0.animationPlayState : '';
+    var initNameA = csA0 ? csA0.animationName : '';
+    var initNameB = csB0 ? csB0.animationName : '';
+    var initStill = (!puckA || initPlayA === 'paused' || initNameA === 'none') && (!puckB || initPlayB === 'paused' || initNameB === 'none');
+    var ariaInit = btnRun ? (btnRun.getAttribute('aria-pressed') || '') : '';
+
+    var minBtnH = btns.length ? Math.min.apply(null, btns.map(function(b){ return b.getBoundingClientRect().height; })) : 0;
+    var overflow860 = document.documentElement.scrollWidth > window.innerWidth + 1;
+    var barCount = frameStrip ? frameStrip.querySelectorAll('.bar').length : 0;
+    var normalBarBg = (frameStrip && frameStrip.querySelector('.bar')) ? getComputedStyle(frameStrip.querySelector('.bar')).backgroundColor : '';
+
+    var thrashRe = /style\\.(?:height|width|top|left|transform)[\\s\\S]{0,160}(?:offsetHeight|offsetWidth|offsetTop|offsetLeft|clientHeight|clientWidth|scrollHeight|scrollWidth|getBoundingClientRect|getComputedStyle)|(?:offsetHeight|offsetWidth|offsetTop|offsetLeft|clientHeight|clientWidth|scrollHeight|scrollWidth|getBoundingClientRect|getComputedStyle)[\\s\\S]{0,160}style\\.(?:height|width|top|left|transform)/;
+    var hasThrash = thrashRe.test(jsText);
+
+    var busyMs = -1;
+    if (btnBusy) {
+      var bt0 = performance.now();
+      btnBusy.click();
+      busyMs = performance.now() - bt0;
+    }
+
+    var rectA0 = puckA ? puckA.getBoundingClientRect().left : 0;
+    var rectB0 = puckB ? puckB.getBoundingClientRect().left : 0;
+
+    var afterPlayA = '', afterPlayB = '', afterNameA = '', afterNameB = '', ariaAfter = '';
+    if (btnRun) {
+      btnRun.click();
+      var csA1 = puckA ? getComputedStyle(puckA) : null;
+      var csB1 = puckB ? getComputedStyle(puckB) : null;
+      afterPlayA = csA1 ? csA1.animationPlayState : '';
+      afterPlayB = csB1 ? csB1.animationPlayState : '';
+      afterNameA = csA1 ? csA1.animationName : '';
+      afterNameB = csB1 ? csB1.animationName : '';
+      ariaAfter = btnRun.getAttribute('aria-pressed') || '';
+    }
+
+    var kfA = om.kfMap[afterNameA] || om.kfMap[initNameA] || '';
+    var kfB = om.kfMap[afterNameB] || om.kfMap[initNameB] || '';
+    var aUsesLeft = /\\bleft\\s*:/.test(kfA);
+    var bUsesTransform = (/(?:transform\\s*:[^;]*(?:translate|matrix)|\\btranslate\\s*:)/i).test(kfB);
+    var bUsesLeft = /\\bleft\\s*:/.test(kfB);
+
+    waitRaf(4, function() {
+      var statBefore = parseSlow(statSlowEl ? statSlowEl.textContent : '');
+      var spinStart = performance.now();
+      while (performance.now() - spinStart < 55) {}
+
+      waitRaf(3, function() {
+        var rectA1 = puckA ? puckA.getBoundingClientRect().left : 0;
+        var rectB1 = puckB ? puckB.getBoundingClientRect().left : 0;
+        var csA2 = puckA ? getComputedStyle(puckA) : null;
+        var csB2 = puckB ? getComputedStyle(puckB) : null;
+        var aMoved = Math.abs(rectA1 - rectA0) > 0.5 || (csA2 && Math.abs(parseFloat(csA2.left) || 0) > 0.5);
+        var bMoved = Math.abs(rectB1 - rectB0) > 0.5 || (csB2 && csB2.transform && csB2.transform !== 'none') || (csB2 && csB2.translate && csB2.translate !== 'none');
+
+        var statAfter = parseSlow(statSlowEl ? statSlowEl.textContent : '');
+        var barsNow = frameStrip ? Array.from(frameStrip.querySelectorAll('.bar')) : [];
+        var hasSlowBar = barsNow.some(function(b) {
+          return b.classList.contains('is-slow') && getComputedStyle(b).backgroundColor !== normalBarBg;
+        });
+        if (!hasSlowBar && barsNow.length) {
+          hasSlowBar = barsNow.some(function(b) {
+            return getComputedStyle(b).backgroundColor !== normalBarBg;
+          });
+        }
+        var normalAllSlow = statBefore.total >= 2 && statBefore.slow === statBefore.total;
+        var countedSpike = statAfter.total > statBefore.total && statAfter.slow > statBefore.slow;
+
+        /* Test visibilitychange behavior live */
+        var visPaused = false;
+        if (btnRun) {
+          var csV0 = puckA ? getComputedStyle(puckA) : null;
+          var runningBeforeVis = (bench && bench.classList.contains('is-running')) || (csV0 && csV0.animationName !== 'none' && csV0.animationPlayState === 'running');
+          if (runningBeforeVis) {
+            try {
+              Object.defineProperty(document, 'hidden', { configurable: true, get: function(){ return true; } });
+              Object.defineProperty(document, 'visibilityState', { configurable: true, get: function(){ return 'hidden'; } });
+              document.dispatchEvent(new Event('visibilitychange'));
+              var csV1 = puckA ? getComputedStyle(puckA) : null;
+              var stillRunning = (bench && bench.classList.contains('is-running')) || (csV1 && csV1.animationName !== 'none' && csV1.animationPlayState === 'running');
+              visPaused = !stillRunning;
+            } catch (e) {}
+            try { delete document.hidden; delete document.visibilityState; } catch (e) {}
+          }
+        }
+
+        /* Ask parent to resize sandbox iframe to 390px to verify mobile overflow */
+        var onMsg = function(ev) {
+          if (!ev.data || ev.data.type !== 'ttg-5-1-check-390' || ev.data.token !== TOK) return;
+          window.removeEventListener('message', onMsg);
+          var overflow390 = document.documentElement.scrollWidth > window.innerWidth + 1;
+          for (var k = 0; k < om.disabledMedia.length; k++) {
+            try { om.disabledMedia[k].media.mediaText = om.disabledMedia[k].orig; } catch (e) {}
+          }
+          post({
+            type: 'ttg-5-1-grade',
+            token: TOK,
+            data: {
+              hasPucks: !!(puckA && puckB),
+              aUsesLeft: aUsesLeft,
+              aMoved: aMoved,
+              bUsesTransform: bUsesTransform,
+              bMoved: bMoved,
+              bUsesLeft: bUsesLeft,
+              initStill: initStill,
+              initPlayA: initPlayA,
+              initPlayB: initPlayB,
+              afterPlayA: afterPlayA,
+              afterPlayB: afterPlayB,
+              afterNameA: afterNameA,
+              afterNameB: afterNameB,
+              ariaInit: ariaInit,
+              ariaAfter: ariaAfter,
+              visPaused: visPaused,
+              busyMs: busyMs,
+              hasBusyBtn: !!btnBusy,
+              barCount: barCount,
+              statTotal: statAfter.total,
+              countedSpike: countedSpike,
+              normalAllSlow: normalAllSlow,
+              hasSlowBar: hasSlowBar,
+              hasThrash: hasThrash,
+              hasReducedMedia: om.hasReduced,
+              hasStickyBlur: om.hasStickyBlur,
+              hasShadowAnim: om.hasShadowAnim,
+              minBtnH: minBtnH,
+              overflow860: overflow860,
+              overflow390: overflow390
+            }
+          });
+        };
+        window.addEventListener('message', onMsg);
+        post({ type: 'ttg-5-1-resize-390', token: TOK });
+      });
+    });
+  } catch (err) {
+    post({ type: 'ttg-5-1-grade', token: TOK, error: String(err) });
+  }
+})();
+<` + `/script>`;
+  }
+
+  function evaluateCriteria(d) {
+    return [
+      {
+        ok: d.hasPucks && d.aUsesLeft && d.aMoved && d.bUsesTransform && d.bMoved && !d.bUsesLeft,
+        en: ['Step 1: Lane A slides with left, Lane B with transform', `Measured: .puck-a left=${d.aUsesLeft}, moved=${d.aMoved}; .puck-b transform/translate=${d.bUsesTransform}, moved=${d.bMoved}, left=${d.bUsesLeft}.`, 'Need: .puck-a moving via left keyframes; .puck-b moving via transform or translate without left. Check Step 1 CSS.'],
+        vi: ['Bước 1: Làn A trượt bằng left, Làn B trượt bằng transform', `Đo được: .puck-a dùng left=${d.aUsesLeft}, có dịch chuyển=${d.aMoved}; .puck-b dùng transform/translate=${d.bUsesTransform}, có dịch chuyển=${d.bMoved}, dùng left=${d.bUsesLeft}.`, 'Cần: .puck-a trượt thật bằng left; .puck-b trượt thật bằng transform hoặc translate và không dùng left. Sửa ở CSS Bước 1.']
+      },
+      {
+        ok: d.initStill && d.afterPlayA === 'running' && d.afterPlayB === 'running' && d.afterNameA !== 'none' && d.afterNameB !== 'none' && d.ariaAfter === 'true',
+        en: ['Step 2: Starts paused, Run button starts motion and toggles aria-pressed', `Measured: still on load=${d.initStill}, after click=${d.afterPlayA || 'none'}/${d.afterPlayB || 'none'}, aria-pressed=${d.ariaAfter || 'missing'}.`, 'Need: paused or stopped on load, both pucks running after clicking #btn-run, and aria-pressed="true" while running. Check Step 2.'],
+        vi: ['Bước 2: Mở trang đứng yên, bấm Chạy mới trượt và đổi aria-pressed', `Đo được: đứng yên lúc mở=${d.initStill}, sau khi bấm=${d.afterPlayA || 'không'}/${d.afterPlayB || 'không'}, aria-pressed=${d.ariaAfter || 'thiếu'}.`, 'Cần: đứng yên lúc mở, cả hai chạy khi bấm #btn-run và aria-pressed chuyển thành "true". Sửa ở Bước 2.']
+      },
+      {
+        ok: d.visPaused,
+        en: ['Step 2: Pauses automatically when tab is hidden', `Measured: paused on simulated hidden-tab visibilitychange = ${d.visPaused}.`, 'Need: listen to visibilitychange on document and call setRunning(false) when document.hidden is true. Check Step 2 JS.'],
+        vi: ['Bước 2: Tự dừng khi chuyển sang tab khác', `Đo được: dừng thật khi giả lập ẩn tab (visibilitychange) = ${d.visPaused}.`, 'Cần: nghe sự kiện visibilitychange trên document và gọi setRunning(false) khi document.hidden là đúng. Sửa ở JS Bước 2.']
+      },
+      {
+        ok: d.hasBusyBtn && d.busyMs >= 28 && d.busyMs <= 120,
+        en: ['Step 3: Main-thread busy button blocks measurably', `Measured: #btn-busy click took ${d.busyMs >= 0 ? fmt(d.busyMs, 1) + ' ms' : 'button missing'}.`, 'Need: #btn-busy running a synchronous loop from 30 ms to 100 ms (45 ms in model; grader allows 28–120 ms for timer jitter). Check Step 3 JS.'],
+        vi: ['Bước 3: Nút làm bận luồng chính chặn đo được thật', `Đo được: bấm #btn-busy tốn ${d.busyMs >= 0 ? fmt(d.busyMs, 1) + ' ms' : 'thiếu nút'}.`, 'Cần: #btn-busy chạy vòng lặp đồng bộ từ 30 ms tới 100 ms (mẫu là 45 ms; máy cho phép 28–120 ms do sai số đồng hồ). Sửa ở JS Bước 3.']
+      },
+      {
+        ok: d.barCount >= 12 && d.barCount <= 30 && d.statTotal > 0 && d.countedSpike && !d.normalAllSlow && d.hasSlowBar && !d.hasThrash,
+        en: ['Step 4: Frame strip (12–30 bars), live slow-frame counter, tinted slow bar, no thrashing', `Measured: ${d.barCount} bars, frames counted=${d.statTotal}, caught 55 ms spike=${d.countedSpike}, slow bar tinted=${d.hasSlowBar}, layout thrashing=${d.hasThrash}.`, 'Need: 12–30 .bar slots in #frame-strip, live rAF updates to #stat-slow with a 20–35 ms threshold, distinct color on .bar.is-slow, and no layout reads inside style write loops. Check Step 4.'],
+        vi: ['Bước 4: Dải 12–30 ô, đếm khung chậm thật, tô màu cột trễ, không đọc xen ghi', `Đo được: ${d.barCount} ô, khung đã đo=${d.statTotal}, bắt được cú chặn 55 ms=${d.countedSpike}, cột trễ đổi màu=${d.hasSlowBar}, đọc bố cục xen ghi=${d.hasThrash}.`, 'Cần: 12–30 ô .bar trong #frame-strip, vòng rAF cập nhật #stat-slow với ngưỡng 20–35 ms, tô màu riêng cho .bar.is-slow, không đọc bố cục trong vòng ghi. Sửa ở Bước 4.']
+      },
+      {
+        ok: d.hasReducedMedia,
+        en: ['Step 5: Respects prefers-reduced-motion: reduce', `Measured: CSSOM @media (prefers-reduced-motion: reduce) disables puck animation = ${d.hasReducedMedia}.`, 'Need: @media (prefers-reduced-motion: reduce) disabling animation on .puck. Check Step 5 CSS.'],
+        vi: ['Bước 5: Tôn trọng prefers-reduced-motion: reduce', `Đo được: luật @media (prefers-reduced-motion: reduce) trong CSSOM tắt hoạt ảnh = ${d.hasReducedMedia}.`, 'Cần: thêm @media (prefers-reduced-motion: reduce) tắt animation cho .puck. Sửa ở CSS Bước 5.']
+      },
+      {
+        ok: !d.hasStickyBlur && !d.hasShadowAnim,
+        en: ['Anti-jank guard: no sticky blur or animated box-shadow', `Measured: backdrop-filter blur=${d.hasStickyBlur}, box-shadow in @keyframes=${d.hasShadowAnim}.`, 'Need: zero backdrop-filter blur on sticky bars and zero box-shadow animation inside @keyframes.'],
+        vi: ['Chắn lỗi giật: không kính mờ dính và không động box-shadow', `Đo được: backdrop-filter blur=${d.hasStickyBlur}, box-shadow trong @keyframes=${d.hasShadowAnim}.`, 'Cần: bỏ backdrop-filter blur dính và không đưa box-shadow vào @keyframes.']
+      },
+      {
+        ok: d.minBtnH >= 44 && !d.overflow860 && !d.overflow390,
+        en: ['Tap target >= 44 px and zero horizontal overflow (860 px & 390 px)', `Measured: shortest button ${fmt(d.minBtnH, 0)} px, overflow at 860 px=${d.overflow860}, overflow at 390 px=${d.overflow390}.`, 'Need: every button at least 44 px tall and zero horizontal overflow at both 860 px and 390 px.'],
+        vi: ['Nút bấm cao ít nhất 44 px và không tràn ngang (860 px & 390 px)', `Đo được: nút thấp nhất ${fmt(d.minBtnH, 0)} px, tràn ở 860 px=${d.overflow860}, tràn ở 390 px=${d.overflow390}.`, 'Cần: mọi nút cao tối thiểu 44 px và không xuất hiện thanh cuộn ngang ở cả 860 px lẫn 390 px.']
+      }
+    ];
+  }
+
+  function renderGradeResult(data, errMsg = '') {
+    const summary = el('ket-cham');
+    const ul = el('ds-cham');
+    ul.innerHTML = '';
+    if (errMsg) {
+      summary.className = 'ket hong';
+      summary.textContent = errMsg;
+      return;
+    }
+    if (!data) {
+      summary.className = 'ket luu-y';
+      summary.textContent = UX.t('Paste your HTML above and click Grade my code (or try Paste model solution / Paste ugly version).', 'Dán mã HTML của bạn vào ô trên rồi bấm Chấm bài (hoặc thử Dán lời giải mẫu / Dán bản xấu).');
+      return;
+    }
+    const items = evaluateCriteria(data);
+    const passed = items.filter((x) => x.ok).length;
+    summary.className = passed === items.length ? 'ket' : 'ket hong';
+    summary.textContent = UX.t(`Passed ${passed} / ${items.length} criteria.`, `Đạt ${passed} / ${items.length} tiêu chí.`);
+    items.forEach((item) => {
+      const t = item[UX.lang];
+      const li = document.createElement('li');
+      li.className = 'muc-cham ' + (item.ok ? 'dat' : 'truot');
+      li.innerHTML = `<div class="muc-cham-dau"><strong>${t[0]}</strong><span class="so">${item.ok ? UX.t('Pass', 'Đạt') : UX.t('Fix', 'Chưa đạt')}</span></div><div>${t[1]}</div><div class="phu">${t[2]}</div>`;
+      ul.appendChild(li);
+    });
+  }
+
+  function runGrade() {
+    const code = el('ma-hoc-vien').value.trim();
+    if (!code) {
+      renderGradeResult(null, UX.t('Please paste your HTML file first.', 'Hãy dán tệp HTML của bạn trước khi bấm Chấm bài.'));
+      return;
+    }
+    const frame = el('khung-cham');
+    frame.style.width = '860px';
+    el('chong-ban').srcdoc = code;
+    activeToken = 't' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    const probe = buildProbeScript(activeToken);
+    const injected = /<\/body>/i.test(code) ? code.replace(/<\/body>/i, probe + '</body>') : (code + probe);
+    clearTimeout(gradeTimer);
+    el('ket-cham').className = 'ket luu-y';
+    el('ket-cham').textContent = UX.t('Measuring in sandbox…', 'Đang chạy đo trong khung cát…');
+    gradeTimer = setTimeout(() => {
+      activeToken = '';
+      frame.style.width = '860px';
+      renderGradeResult(null, UX.t('Timed out after 5 seconds. Check if your script has a syntax error or an infinite loop.', 'Quá giờ sau 5 giây. Kiểm tra xem mã JS có lỗi cú pháp hoặc vòng lặp vô hạn không.'));
+    }, 5000);
+    frame.srcdoc = injected;
+  }
+
+  window.addEventListener('message', (e) => {
+    const frame = el('khung-cham');
+    if (!frame || e.source !== frame.contentWindow) return;
+    if (!e.data || e.data.token !== activeToken) return;
+    if (e.data.type === 'ttg-5-1-resize-390') {
+      frame.style.width = '390px';
+      requestAnimationFrame(() => {
+        if (frame.contentWindow && activeToken === e.data.token) {
+          frame.contentWindow.postMessage({ type: 'ttg-5-1-check-390', token: activeToken }, '*');
+        }
+      });
+      return;
+    }
+    if (e.data.type !== 'ttg-5-1-grade') return;
+    clearTimeout(gradeTimer);
+    activeToken = '';
+    frame.style.width = '860px';
+    if (e.data.error) {
+      lastGradeData = null;
+      renderGradeResult(null, UX.t('Runtime error in pasted code: ', 'Lỗi chạy trong mã vừa dán: ') + e.data.error);
+      return;
+    }
+    lastGradeData = e.data.data;
+    renderGradeResult(lastGradeData);
+  });
+
+  async function loadSampleIntoBox(file, fallback) {
+    try {
+      const res = await fetch('ttg-5-1-mot-khung-hinh/' + file);
+      if (res.ok) {
+        el('ma-hoc-vien').value = await res.text();
+        runGrade();
+        return;
+      }
+    } catch {}
+    el('ma-hoc-vien').value = fallback;
+    runGrade();
+  }
+
+  const FALLBACK_SOL = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>.btn{min-height:44px}.puck{position:relative;width:48px;height:36px}.puck-a{animation:slide-left 2s linear infinite alternate}.puck-b{animation:slide-transform 2s linear infinite alternate}.puck-a,.puck-b{animation-play-state:paused}.bench.is-running .puck{animation-play-state:running}.bar{display:inline-block;width:6px;height:8%;background:#0f6e56}.bar.is-slow{background:#b4431f}@keyframes slide-left{from{left:0px}to{left:260px}}@keyframes slide-transform{from{transform:translateX(0)}to{transform:translateX(260px)}}@media (prefers-reduced-motion:reduce){.puck,.bench.is-running .puck{animation:none}}</style></head><body><section class="bench" id="bench"><button id="btn-run" class="btn" aria-pressed="false">Chạy</button><button id="btn-busy" class="btn">Làm bận máy</button><button id="btn-reset" class="btn">Đặt lại</button><div class="puck puck-a">A</div><div class="puck puck-b">B</div><div id="frame-strip"></div><span id="stat-slow">0 / 0</span></section><script>const bench=document.getElementById('bench'),btnRun=document.getElementById('btn-run'),btnBusy=document.getElementById('btn-busy'),frameStrip=document.getElementById('frame-strip'),statSlow=document.getElementById('stat-slow'),SLOW_MS=25,samples=[];let rafId=0,lastTime=0,slowCount=0,totalCount=0;for(let i=0;i<24;i++){const b=document.createElement('span');b.className='bar';frameStrip.appendChild(b);}function setRunning(on){bench.classList.toggle('is-running',on);btnRun.setAttribute('aria-pressed',String(on));}btnRun.addEventListener('click',()=>{setRunning(!bench.classList.contains('is-running'));if(bench.classList.contains('is-running')&&!rafId){lastTime=0;rafId=requestAnimationFrame(tick);}});document.addEventListener('visibilitychange',()=>{if(document.hidden)setRunning(false);});btnBusy.addEventListener('click',()=>{const t0=performance.now();while(performance.now()-t0<45){}});function tick(now){if(!bench.classList.contains('is-running')||document.hidden){rafId=0;lastTime=0;return;}if(lastTime){const dt=now-lastTime;totalCount+=1;if(dt>SLOW_MS)slowCount+=1;samples.push(dt);if(samples.length>24)samples.shift();frameStrip.querySelectorAll('.bar').forEach((b,i)=>{const ms=samples[i]||0;b.style.height=Math.min(100,Math.max(14,(ms/60)*100))+'%';b.classList.toggle('is-slow',ms>SLOW_MS);});statSlow.textContent=slowCount+' / '+totalCount;}lastTime=now;rafId=requestAnimationFrame(tick);}<` + `/script></body></html>`;
+  const FALLBACK_BAD = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>.sticky{backdrop-filter:blur(20px)}.btn{min-height:36px}.puck-a{position:relative;animation:a 2s linear infinite}.puck-b{position:relative;animation:b 2s linear infinite}@keyframes a{from{left:0;box-shadow:0 2px 4px #000}to{left:260px;box-shadow:0 18px 34px #000}}@keyframes b{from{left:0}to{left:260px}}</style></head><body><button id="btn-run" class="btn">Đang chạy</button><button id="btn-busy" class="btn">Làm bận</button><div class="puck puck-a">A</div><div class="puck puck-b">B</div><div id="frame-strip"></div><span id="stat-slow">0 / 0</span><script>const f=document.getElementById('frame-strip'),s=document.getElementById('stat-slow');let last=0,slow=0,tot=0;for(let i=0;i<24;i++){const e=document.createElement('span');e.className='bar';f.appendChild(e);}document.getElementById('btn-busy').addEventListener('click',()=>{const t0=performance.now();while(performance.now()-t0<45){}});function tick(now){if(last){const dt=now-last;tot++;if(dt>100)slow++;f.querySelectorAll('.bar').forEach(b=>{b.style.height='20%';const h=b.offsetHeight;b.dataset.h=h;});s.textContent=slow+' / '+tot;}last=now;requestAnimationFrame(tick);}requestAnimationFrame(tick);<` + `/script></body></html>`;
 
   addEventListener('DOMContentLoaded', () => {
-    el('mau-hong').addEventListener('click', () => setPreset('hong'));
-    el('mau-sua').addEventListener('click', () => setPreset('sua'));
-    el('mau-30').addEventListener('click', () => setPreset('30'));
+    UX.$$('.btn-hz').forEach((b) => b.addEventListener('click', () => { st.hz = Number(b.dataset.hz); syncSimButtons(); resetSim(); }));
+    UX.$$('.btn-prop').forEach((b) => b.addEventListener('click', () => { st.prop = b.dataset.prop; syncSimButtons(); resetSim(); }));
+    UX.$$('.btn-lane2').forEach((b) => b.addEventListener('click', () => { st.lane2Comp = b.dataset.comp === '1'; syncSimButtons(); renderSim(); }));
+    el('js-ms').addEventListener('input', (e) => { st.jsMs = Number(e.target.value); renderSim(); });
+    el('dur-s').addEventListener('input', (e) => { st.durS = Number(e.target.value); renderSim(); });
+    el('spike-ms').addEventListener('input', (e) => { st.spikeMs = Number(e.target.value); renderSim(); });
+    el('thresh-ms').addEventListener('input', (e) => { st.threshMs = Number(e.target.value); renderSim(); });
 
-    UX.$$('.btn-hz').forEach((b) => b.addEventListener('click', () => {
-      state.hz = Number(b.dataset.hz);
-      syncButtons();
-      resetStats();
-    }));
-    UX.$$('.btn-prop').forEach((b) => b.addEventListener('click', () => {
-      state.prop = b.dataset.prop;
-      syncButtons();
-      resetStats();
-    }));
-    UX.$$('.btn-scroll').forEach((b) => b.addEventListener('click', () => {
-      state.passiveScroll = b.dataset.passive === '1';
-      syncButtons();
-      renderAll();
-    }));
-    el('js-ms').addEventListener('input', (e) => {
-      state.jsMs = Number(e.target.value);
-      state.clean120Streak = 0;
-      renderPipeline();
-      renderDynamic(false, false);
-    });
-    el('nut-chay').addEventListener('click', () => setRunning(!state.running));
-    el('nut-buoc').addEventListener('click', () => {
-      setRunning(false);
-      stepOneVsync();
-    });
-    el('nut-khung').addEventListener('click', () => {
-      state.pendingSpikeMs = 45;
-      if (!state.running) stepOneVsync();
-    });
-    el('nut-dat-lai').addEventListener('click', () => resetStats());
+    el('nut-chay').addEventListener('click', () => setRun(!st.running));
+    el('nut-buoc').addEventListener('click', () => { setRun(false); stepOne(); });
+    el('nut-khung').addEventListener('click', () => { st.pendingSpike = st.spikeMs; if (!st.running) stepOne(); });
+    el('nut-ve-mau').addEventListener('click', () => { Object.assign(st, MODEL); setRun(false); syncSimButtons(); resetSim(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) setRun(false); });
 
-    UX.khiDoiTieng(() => renderAll());
-    syncButtons();
-    renderAll();
+    el('nut-chep-ma').addEventListener('click', () => {
+      const txt = el('ma-song-code').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          el('nut-chep-ma').textContent = UX.t('Copied', 'Đã chép');
+          setTimeout(() => { el('nut-chep-ma').textContent = UX.t('Copy code', 'Chép mã'); }, 1500);
+        }).catch(() => {});
+      }
+    });
+
+    UX.$$('[data-xau] [data-loi]').forEach((node) => {
+      const pick = () => {
+        const id = Number(node.dataset.loi);
+        found.add(id);
+        renderBugs(id);
+      };
+      node.addEventListener('click', pick);
+      node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+
+    el('nut-goi-y').addEventListener('click', () => {
+      const next = [1, 2, 3, 4, 5, 6, 7].find((id) => !found.has(id));
+      if (!next) return;
+      UX.$$('[data-xau] [data-loi]').forEach((n) => n.classList.toggle('goi-y', Number(n.dataset.loi) === next));
+    });
+
+    el('nut-loi-lai').addEventListener('click', () => { found.clear(); renderBugs(); });
+
+    el('btn-grade').addEventListener('click', runGrade);
+    el('btn-paste-sol').addEventListener('click', () => loadSampleIntoBox('loi-giai.html', FALLBACK_SOL));
+    el('btn-paste-bad').addEventListener('click', () => loadSampleIntoBox('xau.html', FALLBACK_BAD));
+    el('btn-clear').addEventListener('click', () => {
+      el('ma-hoc-vien').value = '';
+      el('chong-ban').srcdoc = '';
+      lastGradeData = null;
+      renderGradeResult(null);
+    });
+    el('overlay-alpha').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      el('hien-alpha').textContent = v + '%';
+      el('chong-ban').style.opacity = (v / 100).toFixed(2);
+    });
+
+    UX.khiDoiTieng(() => {
+      setRun(st.running);
+      renderSim();
+      renderBugs();
+      renderGradeResult(lastGradeData);
+    });
+
+    syncSimButtons();
+    resetSim();
+    renderBugs();
+    renderGradeResult(null);
   });
 })();
 </script>

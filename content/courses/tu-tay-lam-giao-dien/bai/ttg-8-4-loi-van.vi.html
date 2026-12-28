@@ -1,0 +1,469 @@
+<span class="eyebrow">Chương 8 · Bài 8.4</span>
+<h2>Lời văn của giao diện</h2>
+<p class="lead">Lời văn ngắn trên giao diện (tiếng Anh gọi là microcopy) là thứ người dùng đọc trước cả màu sắc hay bố cục. Xong bài này, bạn sẽ có trên máy một trang đối chiếu trước và sau cho Sổ Đọc gồm bảng năm câu mẫu, hộp xóa có nút động từ, ô báo lỗi chỉ đường và thông báo mất mạng dễ đọc to.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-4-loi-van/mau.html" target="_blank" rel="noopener">trang mẫu của bài này</a> và ngắm kỹ chừng ba phút, chưa xem mã nguồn. Ghi lại ba câu đoán, cuối bài mình so với số đo thật.</p>
+<ol>
+  <li>Ở bảng năm câu mẫu, đệm trên dưới mỗi dòng cỡ mấy điểm ảnh, và khe giữa hai nút hộp thoại bằng hay khác số đó?</li>
+  <li>Nút xóa màu đỏ đất bên Sau cao cỡ mấy điểm ảnh, và chữ trắng trên nền đó có vượt mức tương phản AA (ngưỡng dễ đọc chuẩn từ 4,5 lần) không?</li>
+  <li>Đọc to thông báo mất mạng bên Trước rồi bên Sau: bản cũ dài cỡ mấy chục từ, và bản sửa rút ngắn đi đã quá một nửa chưa?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành các lớp</h3>
+<p>Trang mẫu chia thành bốn lớp rõ ràng để câu chữ đứng ra trước mắt.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Khung đối chiếu hai cột</span><span class="lz-d">Đặt bản cũ trên nền trầm cạnh bản sửa có viền màu nhấn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Bảng năm câu mẫu</span><span class="lz-d">Khóa một giọng nói chung qua năm khoảnh khắc lặp lại.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Hộp xác nhận và ô lỗi</span><span class="lz-d">Đổi nút thành động từ và viết lỗi chỉ thẳng phần thiếu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Nhịp đọc thành tiếng</span><span class="lz-d">Rút chữ công văn thành lời ngắn, giới hạn rộng và mở dòng.</span></div>
+</div>
+<p>Giờ bạn mở <a href="/tai-lieu/ttg/ttg-8-4-loi-van/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu thành một tệp HTML riêng. Trong đó có sẵn bảng màu sáng tối, khung hai cột và ba thẻ bản cũ; bạn viết CSS dưới dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: giữ giọng sản phẩm trong năm câu mẫu</h3>
+<p>Giọng sản phẩm giống người bạn ngồi cạnh chỉ bài: bạn nhớ họ qua năm câu họ hay nói nhất, không phải qua tính từ trừu tượng. Xong bước này, bảng <code>#voice-sheet</code> xếp gọn ba cột, gạch bỏ câu cũ và chốt trọn năm câu điềm tĩnh.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-4-loi-van/buoc-1.webp" width="1120" height="510" loading="lazy" alt="Bảng năm câu mẫu giữ giọng đã chia ba cột thẳng hàng, câu cũ bị gạch ngang và năm câu mới giữ cùng một giọng điềm tĩnh"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Ở CSS, điền <code>padding</code> dọc cho <code>.voice-row</code> để chữ tách khỏi đường kẻ, và đặt <code>text-decoration</code> cho <code>.voice-old</code> để gạch bỏ câu cũ. Ở HTML của <code>#voice-sheet</code>, hai dòng mẫu đã viết sẵn; bạn viết tiếp ba câu lúc trống, lúc lỗi và lúc xong cho cùng một giọng.</p>
+<pre><code>.voice-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 8px 16px;
+  align-items: baseline;
+  padding: ___ 0;
+  border-top: 1px solid var(--line);
+}
+.voice-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.voice-row:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 720px) {
+  .voice-row {
+    grid-template-columns: 1fr;
+  }
+}
+.voice-old {
+  color: var(--muted);
+  text-decoration: ___;
+}
+.voice-new {
+  color: var(--ink);
+  font-weight: 500;
+}</code></pre>
+<pre><code>&lt;div class="voice-sheet" id="voice-sheet"&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc trống&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Không tìm thấy bản ghi.&lt;/span&gt;
+    &lt;span class="voice-new"&gt;___&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Nút chính&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Xác nhận&lt;/span&gt;
+    &lt;span class="voice-new"&gt;Lưu vào kệ&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc chờ&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Đang xử lý yêu cầu&lt;/span&gt;
+    &lt;span class="voice-new"&gt;Đang lưu ghi chú của bạn&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc lỗi&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Lỗi nhập liệu không hợp lệ.&lt;/span&gt;
+    &lt;span class="voice-new"&gt;___&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc xong&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Thao tác thành công.&lt;/span&gt;
+    &lt;span class="voice-new"&gt;___&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">bài 3.4 khoá Nền tảng web</a>:</strong> <code>minmax(0, 1fr)</code> chia phần chỗ còn lại theo tỉ lệ <code>fr</code> nhưng vẫn cho cột co lại khi gặp chuỗi dài.</p></div>
+<p><strong>Đúng rồi khi:</strong> năm dòng xếp thành ba cột, cột giữa có nét gạch ngang, hết chữ "Chưa viết lại" và đọc liền năm câu mới nghe như một người nói.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi kệ sách còn trống, câu nào nhắc ngay bước kế tiếp mà không nghe lạnh như báo cáo cơ sở dữ liệu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn đệm dọc vừa tách khỏi đường kẻ và cách người ta đánh dấu một mục đã bỏ trên giấy. Ba câu mới nên gọi thẳng đồ vật thật trong Sổ Đọc, tránh dấu chấm than dồn dập.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS dùng <code>padding: 12px 0</code> và <code>text-decoration: line-through</code>. Ba câu mới là <code>Kệ sách còn trống. Thêm cuốn bạn đang đọc dở nhé.</code>, <code>Email còn thiếu đuôi tên miền.</code> và <code>Đã cất vào kệ Đọc xong.</code></p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>.voice-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 8px 16px;
+  align-items: baseline;
+  padding: 12px 0; /* 12px keeps 5 rows scannable without feeling cramped */
+  border-top: 1px solid var(--line);
+}
+.voice-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.voice-row:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 720px) {
+  .voice-row {
+    grid-template-columns: 1fr;
+  }
+}
+.voice-old {
+  color: var(--muted);
+  text-decoration: line-through; /* marks robotic copy as retired */
+}
+.voice-new {
+  color: var(--ink);
+  font-weight: 500;
+}</code></pre>
+<pre><code>&lt;div class="voice-sheet" id="voice-sheet"&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc trống&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Không tìm thấy bản ghi.&lt;/span&gt;
+    &lt;span class="voice-new"&gt;Kệ sách còn trống. Thêm cuốn bạn đang đọc dở nhé.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Nút chính&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Xác nhận&lt;/span&gt;
+    &lt;span class="voice-new"&gt;Lưu vào kệ&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc chờ&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Đang xử lý yêu cầu&lt;/span&gt;
+    &lt;span class="voice-new"&gt;Đang lưu ghi chú của bạn&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc lỗi&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Lỗi nhập liệu không hợp lệ.&lt;/span&gt;
+    &lt;span class="voice-new"&gt;Email còn thiếu đuôi tên miền.&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="voice-row"&gt;
+    &lt;span class="voice-moment"&gt;Lúc xong&lt;/span&gt;
+    &lt;span class="voice-old"&gt;Thao tác thành công.&lt;/span&gt;
+    &lt;span class="voice-new"&gt;Đã cất vào kệ Đọc xong.&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Năm câu mẫu nằm gọn trên một bảng để ai viết màn hình mới cũng đối chiếu được ngay.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> sửa dòng năm thành <code>Tuyệt vời quá bạn ơi!! Thành công rực rỡ!!</code> rồi đọc liền năm dòng; câu cuối nghe như người lạ chen ngang.</p>
+
+<h3>Bước 2: nút bấm là động từ</h3>
+<p>Nút bấm giống biển chỉ đường ở ngã rẽ: ghi thẳng hướng đi thì người lái quyết trong một giây, còn ghi "Đồng ý" thì ai cũng phải dừng lại đọc trên. Xong bước này, <code>#dialog-after</code> nêu tên sách, đổi hai nút thành động từ đối lập và tách màu nút xóa.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-4-loi-van/buoc-2.webp" width="1120" height="790" loading="lazy" alt="Hộp xác nhận xóa bên Sau có tiêu đề nêu tên sách, nút an toàn viền mảnh và nút xóa đỏ đất tách biệt"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Ở CSS, điền <code>gap</code> cho <code>.actions</code> để tránh bấm nhầm và <code>min-height</code> cho <code>.btn</code> đủ vùng chạm (xem Bài 2.1). Ở HTML của <code>#dialog-after</code>, hỏi thẳng về cuốn <code>Đêm ở ga Lào Cai</code>, thay câu mô tả bằng <code>Các ghi chú bạn đã gõ vẫn nằm trong thùng rác 30 ngày.</code>, rồi đổi hai nút thành cụm động từ (từ hai từ trở lên).</p>
+<pre><code>.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: ___;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: ___;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  border-color: var(--accent);
+}
+.btn--danger {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+.btn--danger:hover {
+  opacity: 0.9;
+}
+.btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn--accent:hover {
+  opacity: 0.9;
+}</code></pre>
+<pre><code>&lt;article class="panel panel--after" id="dialog-after"&gt;
+  &lt;span class="tag"&gt;Sau&lt;/span&gt;
+  &lt;h3 class="card-title"&gt;___&lt;/h3&gt;
+  &lt;p class="card-copy"&gt;Các ghi chú bạn đã gõ vẫn nằm trong thùng rác 30 ngày.&lt;/p&gt;
+  &lt;div class="actions"&gt;
+    &lt;button class="btn btn--ghost" type="button"&gt;___&lt;/button&gt;
+    &lt;button class="btn btn--danger" type="button"&gt;___&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+<p><strong>Đúng rồi khi:</strong> che dòng mô tả đi bạn vẫn biết nút nào giữ sách và nút nào xóa, nút xóa nổi màu đỏ đất, và thu cửa sổ về 390 điểm ảnh thì hai nút vẫn nằm gọn trong thẻ, không tràn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu tiêu đề hỏi có xóa cuốn sách không, hai câu đáp ngắn nhất bằng động từ là gì để khỏi phải đoán nghĩa chữ Hủy?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt khe nút vừa thoáng ngón tay và chiều cao chạm ngưỡng bấm an toàn trên điện thoại. Ghép động từ với tên sách ở tiêu đề, rồi đặt hai động từ trái ngược cho hai nút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS điền <code>gap: 12px</code> và <code>min-height: 44px</code>. HTML điền tiêu đề <code>Xóa cuốn Đêm ở ga Lào Cai khỏi kệ?</code>, nút an toàn <code>Giữ lại</code> và nút xóa <code>Xóa khỏi kệ</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px; /* prevents accidental taps between safe and destructive buttons */
+  justify-content: flex-end;
+  margin-top: auto;
+}
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px; /* comfortable touch target */
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  border-color: var(--accent);
+}
+.btn--danger {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+.btn--danger:hover {
+  opacity: 0.9;
+}
+.btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn--accent:hover {
+  opacity: 0.9;
+}</code></pre>
+<pre><code>&lt;article class="panel panel--after" id="dialog-after"&gt;
+  &lt;span class="tag"&gt;Sau&lt;/span&gt;
+  &lt;h3 class="card-title"&gt;Xóa cuốn Đêm ở ga Lào Cai khỏi kệ?&lt;/h3&gt;
+  &lt;p class="card-copy"&gt;Các ghi chú bạn đã gõ vẫn nằm trong thùng rác 30 ngày.&lt;/p&gt;
+  &lt;div class="actions"&gt;
+    &lt;button class="btn btn--ghost" type="button"&gt;Giữ lại&lt;/button&gt;
+    &lt;button class="btn btn--danger" type="button"&gt;Xóa khỏi kệ&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+<p>Nút động từ giúp mắt quyết định ngay không cần đọc lại câu hỏi, còn thùng rác 30 ngày giúp người dùng yên tâm.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi hai nút thành <code>Hủy xóa</code> và <code>Hủy</code>; chính bạn cũng phải khựng lại mới nhớ nút nào giữ sách.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: hộp thoại phủ định kép.</strong> Hỏi "Hủy thao tác xóa?" cạnh nút "Hủy" và "Đồng ý" rất dễ làm người dùng xóa nhầm. Luôn hỏi khẳng định và lặp động từ đó lên nút chính.</p></div>
+
+<h3>Bước 3: báo lỗi không đổ lỗi</h3>
+<p>Lời báo lỗi tử tế giống người giữ quầy thư viện nói nhẹ thẻ sách bị mờ số nên nhờ bạn đọc ba số cuối, thay vì gắt bạn đưa thẻ hỏng. Câu lỗi tốt chỉ phần dữ liệu thiếu kèm ví dụ sửa và biểu tượng đi cùng (xem Bài 2.4).</p>
+<p><img src="/tai-lieu/ttg/ttg-8-4-loi-van/buoc-3.webp" width="1120" height="1060" loading="lazy" alt="Ô nhập email bên Sau có viền và nền báo lỗi dịu, biểu tượng tròn đứng cạnh câu chỉ rõ phần còn thiếu"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Ở CSS, tô <code>border-color</code> và <code>background</code> của <code>.input--err</code> bằng hai biến lỗi trong <code>:root</code>. Ở HTML của <code>#field-after</code>, viết nhãn <code>&lt;label&gt;</code> nêu email này dùng để nhận tóm tắt đọc sách hằng tuần, rồi thay câu quát bằng lời chỉ phần đuôi tên miền thiếu kèm ví dụ <code>minhanh@example.test</code>.</p>
+<pre><code>.input--err {
+  border-color: ___;
+  background: ___;
+}
+.err-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--danger);
+}</code></pre>
+<pre><code>&lt;article class="panel panel--after" id="field-after"&gt;
+  &lt;span class="tag"&gt;Sau&lt;/span&gt;
+  &lt;label class="field-label" for="email-after"&gt;___&lt;/label&gt;
+  &lt;input class="input input--err" id="email-after" type="email" value="minhanh@gmail" aria-invalid="true" aria-describedby="err-after" readonly&gt;
+  &lt;p class="err-msg" id="err-after"&gt;
+    &lt;svg class="err-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"&gt;
+      &lt;circle cx="10" cy="10" r="8"/&gt;
+      &lt;path d="M10 6.2v4.6M10 13.8h.01" stroke-linecap="round"/&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;___&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/article&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> <code>aria-invalid="true"</code> báo cho trình đọc màn hình biết ô nhập đang có lỗi, còn <code>aria-describedby</code> nối ô nhập với dòng giải thích bên dưới.</p></div>
+<p><strong>Đúng rồi khi:</strong> ô nhập ở <code>#field-after</code> nổi viền đỏ đất cùng nền pha dịu, biểu tượng tròn thẳng hàng bên trái dòng lỗi và không còn lời trách móc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chuỗi <code>minhanh@gmail</code> đang thiếu mảnh nào? Câu này đang nói về ai: người gõ hay thứ vừa gõ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghép cặp biến cảnh báo đậm và nhạt trong <code>:root</code> cho viền và nền ô nhập. Viết nhãn nêu mục đích email rồi mô tả phần thiếu kèm địa chỉ mẫu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS điền <code>border-color: var(--danger)</code> và <code>background: var(--danger-soft)</code>. HTML điền nhãn <code>Email nhận tóm tắt tuần</code> và câu <code>Email này còn thiếu đuôi tên miền, ví dụ minhanh@example.test.</code></p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>.input--err {
+  border-color: var(--danger);
+  background: var(--danger-soft); /* subtle tint draws attention without shouting */
+}
+.err-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--danger);
+}</code></pre>
+<pre><code>&lt;article class="panel panel--after" id="field-after"&gt;
+  &lt;span class="tag"&gt;Sau&lt;/span&gt;
+  &lt;label class="field-label" for="email-after"&gt;Email nhận tóm tắt tuần&lt;/label&gt;
+  &lt;input class="input input--err" id="email-after" type="email" value="minhanh@gmail" aria-invalid="true" aria-describedby="err-after" readonly&gt;
+  &lt;p class="err-msg" id="err-after"&gt;
+    &lt;svg class="err-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"&gt;
+      &lt;circle cx="10" cy="10" r="8"/&gt;
+      &lt;path d="M10 6.2v4.6M10 13.8h.01" stroke-linecap="round"/&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;Email này còn thiếu đuôi tên miền, ví dụ minhanh@example.test.&lt;/span&gt;
+  &lt;/p&gt;
+&lt;/article&gt;</code></pre>
+<p>Chủ ngữ "Email này" mô tả dữ liệu thay vì trách người gõ, còn <code>aria-describedby</code> nối sẵn gợi ý cho trình đọc màn hình.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi câu lỗi thành <code>Mã 422: Giá trị không khớp mẫu kiểm tra.</code> Nghe rất kỹ thuật nhưng người đọc vẫn chẳng biết cần thêm gì vào <code>minhanh@gmail</code>.</p>
+
+<h3>Bước 4: đọc to lên để kiểm nhịp câu và độ rộng dòng</h3>
+<p>Đọc to lời văn giống xỏ thử đôi giày mới đi quanh phòng: trên kệ đôi nào cũng ổn, bước thật mới biết chỗ cấn gót. Xong bước này, <code>#notice-after</code> rút còn hai câu ngắn với độ rộng gọn và dòng thoáng.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-4-loi-van/buoc-4.webp" width="1120" height="1380" loading="lazy" alt="Trang hoàn chỉnh sau Bước 4 với thông báo mất mạng bên Sau ngắn gọn, mép chữ dừng gọn trước mép thẻ và nút hành động rõ ràng"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Ở CSS của <code>.prose-good</code>, <code>max-width: 36ch</code> đã cho sẵn, bạn mở <code>line-height</code> cho dòng thoáng. Ở HTML của <code>#notice-after</code>, bỏ chữ công văn như "quý khách" hay "quy trình", viết tiêu đề thẳng, hai câu ngắn trấn an ghi chú còn trên máy và đổi nút thành động từ gọn.</p>
+<pre><code>.notice-head {
+  text-wrap: balance;
+}
+.prose-good {
+  margin: 0 0 18px;
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: ___;
+  color: var(--muted);
+}</code></pre>
+<pre><code>&lt;article class="panel panel--after" id="notice-after"&gt;
+  &lt;span class="tag"&gt;Sau&lt;/span&gt;
+  &lt;h3 class="card-title notice-head"&gt;___&lt;/h3&gt;
+  &lt;p class="prose-good"&gt;___&lt;/p&gt;
+  &lt;div class="actions"&gt;
+    &lt;button class="btn btn--accent" type="button"&gt;___&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.3 và Bài 2.5:</strong> đơn vị <code>ch</code> đo xấp xỉ bề rộng chữ số <code>0</code> để khống chế độ dài dòng, còn <code>text-wrap: balance</code> chia tiêu đề nhiều dòng cho đều nhau.</p></div>
+<p><strong>Đúng rồi khi:</strong> đoạn trong <code>#notice-after</code> còn hai câu ngắn, mép phải chữ dừng trước mép thẻ một khoảng rõ và nút ghi <code>Đồng bộ lại</code>.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Mạng rớt lúc đang ghi chú thì người dùng lo nhất điều gì? Nếu trấn an ngay câu đầu, có cần lời văn hành chính không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mở khoảng dòng thoáng hơn bản cũ để mắt dễ tìm lại đầu dòng sau. Chia đoạn văn thành hai câu thường: dữ liệu còn nguyên trên máy, và bấm nút khi có mạng lại.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>CSS điền <code>line-height: 1.6</code>. HTML điền tiêu đề <code>Chưa đồng bộ được vì mạng vừa rớt</code>, thân <code>Ghi chú mới vẫn còn nguyên trên máy này. Khi có mạng lại, bấm nút dưới để gửi lên.</code> và nút <code>Đồng bộ lại</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>.notice-head {
+  text-wrap: balance; /* keeps two-line headings even instead of stranding one word */
+}
+.prose-good {
+  margin: 0 0 18px;
+  max-width: 36ch; /* stops well before the card edge for a calm reading measure */
+  font-size: 15px;
+  line-height: 1.6; /* open leading so the eye finds the next line easily */
+  color: var(--muted);
+}</code></pre>
+<pre><code>&lt;article class="panel panel--after" id="notice-after"&gt;
+  &lt;span class="tag"&gt;Sau&lt;/span&gt;
+  &lt;h3 class="card-title notice-head"&gt;Chưa đồng bộ được vì mạng vừa rớt&lt;/h3&gt;
+  &lt;p class="prose-good"&gt;Ghi chú mới vẫn còn nguyên trên máy này. Khi có mạng lại, bấm nút dưới để gửi lên.&lt;/p&gt;
+  &lt;div class="actions"&gt;
+    &lt;button class="btn btn--accent" type="button"&gt;Đồng bộ lại&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+<p>Đoạn mới giải tỏa thẳng nỗi lo mất ghi chú, còn 36 ký tự dừng gọn trước mép thẻ và khoảng dòng 1,6 giữ nhịp đọc êm.</p>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đặt <code>max-width: none</code> và <code>line-height: 1.15</code> trên <code>.prose-good</code>: dòng đầu kéo dài tới sát mép phải thẻ còn hai dòng ép sát lại khiến khối văn thấp hẳn đi.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: cố pha trò lúc gặp sự cố.</strong> Một câu vui lúc màn hình trống tạo thiện cảm, nhưng lúc mất mạng thì câu đùa kiểu "Ối giời ơi, hỏng rồi!!" chỉ gây sốt ruột. Khi lỗi, bình tĩnh chỉ đường luôn thắng.</p></div>
+
+<h3>So với mẫu</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-8-4-loi-van.html?lang=vi" target="_blank" rel="noopener">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Mở phòng thí nghiệm tương tác bài 8.4</span><span class="lc-sub">Kéo thử giọng nói, nhãn nút, độ rộng dòng, săn 7 lỗi và tự chấm</span></span>
+  <span class="lc-cta">Mở mô phỏng</span>
+</a>
+<p>So lại ba câu đoán. Câu 1: đệm dọc mỗi dòng bảng giọng nói là 12 điểm ảnh, bằng đúng khe 12 điểm ảnh giữa hai nút hộp thoại. Câu 2: nút đỏ đất cao 44 điểm ảnh, tương phản chữ trắng đạt 5,92 lần (vượt AA). Câu 3: bản cũ 50 từ, bản sửa 19 từ, giảm 62 phần trăm.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Giá trị ở mẫu</th><th>Vì sao chọn số này</th></tr></thead>
+  <tbody>
+    <tr><td>Bảng năm câu</td><td><code>padding: 12px 0</code>, <code>line-through</code></td><td>Năm dòng gọn mắt và gạch bỏ câu cũ không cần tô đỏ.</td></tr>
+    <tr><td>Nút hành động</td><td><code>min-height: 44px</code>, <code>gap: 12px</code></td><td>Đủ vùng chạm an toàn và tách nút xóa khỏi nút giữ.</td></tr>
+    <tr><td>Độ rộng và dòng</td><td><code>max-width: 36ch</code>, <code>line-height: 1.6</code></td><td>Trong thẻ 400–420 điểm ảnh, 36 ký tự dừng gọn trước mép thẻ.</td></tr>
+    <tr><td>Thông báo mạng</td><td>19 từ (cũ 50 từ)</td><td>Đọc gọn hai nhịp và giải tỏa ngay nỗi lo mất ghi chú.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Thông báo mất mạng bản cũ: 50 từ (câu dài nhất 35 từ).
+Thông báo mất mạng bản sửa: 19 từ, giảm 62 phần trăm số từ.
+Tương phản chữ chính trên thẻ sáng: 16,51 lần, đạt AA.
+Tương phản chữ phụ trên thẻ sáng: 6,71 lần, đạt AA.
+Tương phản chữ trắng trên nút xóa nền sáng: 5,92 lần, đạt AA.
+Tương phản chữ báo lỗi trên nền sáng: 5,92 lần, đạt AA.
+Tương phản chữ báo lỗi trên nền tối: 6,72 lần, đạt AA.</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-4-loi-van/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (hoặc mục 2 trang mô phỏng) và tìm đủ bảy lỗi thật trong 5 phút trước khi xem đáp án.</p>
+<details><summary>Đáp án bảy lỗi trên bản xấu</summary>
+<ol>
+  <li>Thẻ Trước và Sau cùng nền trắng và viền giống nhau nên mắt không tách được bản chốt.</li>
+  <li>Câu năm trong bảng giọng nói bỗng hét chữ in hoa và hai dấu chấm than.</li>
+  <li>Tiêu đề hộp xác nhận ghi chung chung "Xác nhận thao tác", giấu tên cuốn sách.</li>
+  <li>Hai nút "Hủy" và "Đồng ý" mơ hồ, cùng màu xám và chỉ cao 28 điểm ảnh.</li>
+  <li>Ô email lỗi chỉ đổi màu viền nhạt, thiếu nền phụ và biểu tượng cảnh báo.</li>
+  <li>Dòng lỗi viết hoa gắt và đổ lỗi "Bạn đã nhập sai" mà không chỉ ra thiếu gì.</li>
+  <li>Thông báo mất mạng dài 50 từ công văn, không giới hạn rộng và dòng sát 1,15.</li>
+</ol>
+</details>
+
+<h3>Tự chấm bài của bạn</h3>
+<p>Vào mục 3 của <a href="/tai-lieu/ttg/ttg-8-4-loi-van.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán trọn tệp HTML rồi bấm <strong>Chấm bài</strong> để máy đo bảy tiêu chí và chồng bản của bạn lên mẫu. Xong rồi mới mở <a href="/tai-lieu/ttg/ttg-8-4-loi-van/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Bài làm chính (30 đến 45 phút, tự tay làm không dùng AI)</strong></p>
+<p>Viết lại toàn bộ lời văn cho một sản phẩm hư cấu của riêng bạn (như sổ nấu ăn hay sổ chi tiêu). Bạn giữ năm ID <code>#voice-sheet</code>, <code>#dialog-after</code>, <code>#field-after</code>, <code>#err-after</code>, <code>#notice-after</code> và các lớp <code>.pair</code>, <code>.panel</code>, <code>.panel--before</code>, <code>.panel--after</code>, <code>.voice-row</code>, <code>.voice-old</code>, <code>.voice-new</code>, <code>.card-title</code>, <code>.field-label</code>, <code>.actions</code>, <code>.btn--ghost</code>, <code>.btn--danger</code>, <code>.input</code>, <code>.input--err</code>, <code>.prose-good</code>.</p>
+<p>Bạn hãy đổi ít nhất ba quyết định, miễn là vẫn nằm trong khoảng đạt. Thẻ <code>.panel</code> có thể đệm từ 16 đến 36px và bo góc từ 8 đến 24px. Mỗi dòng <code>.voice-row</code> cần đệm trên dưới ít nhất 6px. Hai nút hộp thoại cần nhãn từ hai từ trở lên, cao ít nhất 44px và cách nhau ít nhất 8px. Chữ trên nút xóa phải đạt tương phản từ 4,5 lần. Ở ô lỗi, bạn giữ biểu tượng SVG và viết câu nhắc dài từ 20 đến 120 ký tự. Bạn đổi tiêu đề cùng nhãn email khác bản cũ, bỏ các cụm đổ lỗi hay công văn như <code>Bạn đã nhập sai</code>, <code>LỖI:</code>, <code>quý khách</code> hay <code>quy trình</code>. Đoạn thông báo mất mạng nên dài từ 5 đến 28 từ và có <code>line-height</code> từ 1,6 đến 1,85. Độ rộng <code>max-width</code> nằm giữa 220 và 400px, không dùng đơn vị phần trăm. Chẳng hạn, bạn thử màu nhấn <code>#2e4a8f</code>, đệm thẻ 28px, độ rộng <code>38ch</code> và khoảng dòng 1,7.</p>
+<p><strong>Đạt khi:</strong> qua 7/7 tiêu chí máy chấm, rõ hai nền sáng tối, không tràn ở 390px và đọc to trôi chảy.</p>
+</div>
+<p>Ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã đổi gì?</li>
+  <li>Vì sao quyết định đó hợp với người dùng của bạn?</li>
+  <li>Bạn đã thử phương án nào rồi bỏ?</li>
+</ol>
+<p>Ví dụ:</p>
+<ol>
+  <li>Mình đổi lời văn sang sổ nấu ăn Bếp Nhỏ, chọn màu nhấn nâu đất và rộng dòng 38 ký tự.</li>
+  <li>Người nấu hay nhìn nhanh lúc tay ướt nên nút "Bỏ món này" tránh bấm nhầm.</li>
+  <li>Mình từng thử đùa "Cháy bếp rồi!" ở lỗi mạng nhưng đọc to thấy sốt ruột nên bỏ.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Nhóm không có UX writer (người chuyên viết chữ giao diện), em dựa vào đâu khi tự viết nút và báo lỗi?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Em chốt năm câu mẫu cho lúc trống, nút, chờ, lỗi và xong để giữ một giọng. Rồi em đổi nút sang động từ cụ thể thay cho Đồng ý hay Hủy, viết báo lỗi nêu phần thiếu kèm ví dụ và đọc to để bỏ chữ công văn. Đánh đổi là nút dài hơn nên em kiểm xem nút có bị xuống dòng ở 390 điểm ảnh không, cùng chiều cao 44 điểm ảnh. Bài Sổ Đọc nhờ vậy rút thông báo từ 50 xuống 19 từ."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I lock the voice in five sample lines, name buttons with verbs, describe missing input with an example instead of blaming, and read notices aloud to cut stiff wording. Because verb buttons are wider, I check 390px wrapping, contrast, and 44px height."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">microcopy</span><span class="v">lời văn giao diện: chữ ngắn trên nút, nhãn và thông báo dẫn dắt hành động.</span></div>
+  <div class="kv"><span class="k">product voice</span><span class="v">giọng sản phẩm: tính cách nhất quán toát ra trên mọi màn hình.</span></div>
+  <div class="kv"><span class="k">tone</span><span class="v">sắc thái: cùng một giọng nhưng dịu lúc lỗi và ấm lúc xong việc.</span></div>
+  <div class="kv"><span class="k">verb label</span><span class="v">nhãn động từ: tên nút gọi thẳng hành động thay vì Đồng ý.</span></div>
+  <div class="kv"><span class="k">measure</span><span class="v">độ rộng dòng đọc: giới hạn ký tự mỗi dòng để mắt chuyển dòng nhẹ.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chốt giọng sản phẩm bằng năm câu mẫu thật thay vì tính từ trừu tượng.</li>
+  <li>Nút bấm là động từ rõ nghĩa, đủ cao và tách biệt hành động nguy hiểm.</li>
+  <li>Báo lỗi chỉ ra phần thiếu kèm ví dụ sửa, không đổ lỗi và luôn có biểu tượng; đọc to mọi câu lên để bỏ chữ công văn.</li>
+</ul>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chính thức về text-wrap và ngắt dòng tiêu đề</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI WCAG 2.2 (w3.org)</span><span class="lc-sub">Hướng dẫn mô tả lỗi rõ ràng bằng chữ thay vì chỉ dùng màu</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-1-ux-writing" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI cho lập trình viên: Bài 9.1 Viết chữ UX tiếng Việt</span><span class="lc-sub">Mở rộng thêm cách rút gọn câu chữ và kiểm thử khả dụng</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

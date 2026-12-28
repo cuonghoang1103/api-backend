@@ -1,0 +1,564 @@
+<span class="eyebrow">Chương 11 · Bài 11.3</span>
+<h2>Một trang, ba phong cách</h2>
+<p class="lead">Xong bài này, bạn có một tệp HTML duy nhất nhưng hiện ra ba trang khác hẳn nhau: tĩnh lặng, vui nhộn và trang trọng. Bạn không sửa thẻ HTML nào, chỉ đổi giá trị của thuộc tính <code>data-phong-cach</code>.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/mau.html" target="_blank" rel="noopener">trang mẫu của bài này</a> trên màn hình rộng để thấy cả ba cột cạnh nhau, rồi lùi ra một sải tay và nheo mắt nhìn.</p>
+<p>Đừng mở DevTools vội. Bạn đoán bằng mắt ba câu sau rồi ghi lại, cuối bài mình so:</p>
+<ol>
+  <li>Khoảng đệm từ mép khung vào tới chữ ở bản Tĩnh lặng rộng hơn bản Vui nhộn bao nhiêu điểm ảnh?</li>
+  <li>Bốn góc ngoài của bản Tĩnh lặng và bản Vui nhộn có bán kính bo vào khoảng bao nhiêu điểm ảnh?</li>
+  <li>Rê chuột lên nút chính ở bản Vui nhộn rồi sang bản Tĩnh lặng: thời gian phản hồi của hai nút chênh nhau khoảng mấy trăm mili giây?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Nhìn như ba trang riêng, nhưng mẫu chỉ có bốn lớp:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Khung HTML chung</span><span class="lz-t">một nội dung lặp ba lần</span><span class="lz-d">Ba cột dùng y hệt thẻ và chữ, chỉ khác giá trị của thuộc tính <code>data-phong-cach</code>.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp nối token</span><span class="lz-t">luật chung đọc từ biến</span><span class="lz-d">Khung trang gọi mọi giá trị qua biến CSS, như bạn đã tập ở Bài 10.1.</span></div>
+  <div class="lz-layer"><span class="lz-k">Ba bộ token</span><span class="lz-t">đổi cảm giác từ xa</span><span class="lz-d">Mỗi phong cách ghi đè lại họ phông, độ thoáng, độ cong góc, viền và bóng đổ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Chi tiết sau cùng</span><span class="lz-t">vài nét hình và nhịp riêng</span><span class="lz-d">Mỗi bản thêm vài chi tiết nhỏ sau khi token đã chốt.</span></div>
+</div>
+<p>Hãy tải <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu bat-dau.html</a> về thư mục làm bài. Bạn tải thêm <a href="/tai-lieu/ttg/phong.zip">gói phông phong.zip</a>, giải nén rồi đặt thư mục <code>phong</code> cạnh thư mục chứa bài.</p>
+<p>Tệp này đã có lưới ba cột, dữ liệu mẫu, hình SVG và bảng màu sáng tối. Cần ôn biến CSS thì bạn xem <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>. Mã của mọi bước dán nối tiếp sau dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: Nối khung trang vào bộ token dùng chung</h3>
+<p>Trong tệp bắt đầu, ba cột chưa có khung và hai nút trông như chữ thường. Xong bước này, cả ba thành ba khung giống nhau. Nối token giống như đưa mọi công tắc trong phòng về một bảng trên tường: muốn đổi không khí thì chỉ cần gạt bảng đó.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-1.webp" width="1200" height="690" loading="lazy" alt="Ba cột Sổ Thứ Bảy đã có khung nền sáng, khoảng đệm đều và nút bấm rõ ràng, cả ba trông giống hệt nhau"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Trên <code>.trang</code>, <code>font-family</code> chọn phông và <code>padding</code> đẩy chữ vào trong mép. Còn <code>border-radius</code> bo góc khung và <code>gap</code> tách các khối dọc. Bạn xem nhóm biến mặc định ở <code>:root</code> rồi điền:</p>
+<pre><code>.trang {
+  background: var(--nen);
+  color: var(--chu);
+  font-family: ___;
+  padding: ___;
+  border: var(--vien);
+  border-radius: ___;
+  box-shadow: var(--bong);
+  display: flex;
+  flex-direction: column;
+  gap: ___;
+}
+
+.tieu-de {
+  font-family: var(--phong-tieu-de);
+  font-size: var(--co-tieu-de);
+  line-height: var(--dong-tieu-de);
+  letter-spacing: var(--gian-tieu-de);
+  font-weight: var(--dam-tieu-de);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--dem-nut);
+  border-radius: var(--bo-nut);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nut-chinh {
+  background: var(--nhan);
+  color: var(--nhan-chu);
+  border: var(--vien-nut);
+  box-shadow: var(--bong-nut);
+}
+
+.nut-phu {
+  background: var(--mat);
+  color: var(--chu);
+  border: var(--vien-phu);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 1.3:</strong> <code>text-wrap: balance</code> chia các dòng tiêu đề cho đều.</p></div>
+<p><strong>Đúng rồi khi:</strong> ba cột đều có khung viền mảnh, chữ lùi khỏi mép, nút chính có nền tối, và ba cột vẫn giống nhau như đúc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu bạn gõ số cứng vào <code>.trang</code> thay vì gọi biến, liệu bước sau đổi biến trên <code>data-phong-cach</code> có tác dụng không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tìm trong khối <code>:root</code> bốn biến giữ phông thân bài, độ đệm mép, độ bo khung và khe dọc, rồi bọc từng tên biến trong hàm <code>var()</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>font-family: var(--phong-than);</code>, <code>padding: var(--dem);</code>, <code>border-radius: var(--bo-goc);</code> và <code>gap: var(--nhip);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>    .trang {
+      background: var(--nen);
+      color: var(--chu);
+      font-family: var(--phong-than);
+      padding: var(--dem);
+      border: var(--vien);
+      border-radius: var(--bo-goc);
+      box-shadow: var(--bong);
+      display: flex;
+      flex-direction: column;
+      gap: var(--nhip);
+    }
+
+    .tieu-de {
+      font-family: var(--phong-tieu-de);
+      font-size: var(--co-tieu-de);
+      line-height: var(--dong-tieu-de);
+      letter-spacing: var(--gian-tieu-de);
+      font-weight: var(--dam-tieu-de);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .nut {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--dem-nut);
+      border-radius: var(--bo-nut);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nut-chinh {
+      background: var(--nhan);
+      color: var(--nhan-chu);
+      border: var(--vien-nut);
+      box-shadow: var(--bong-nut);
+    }
+
+    .nut-phu {
+      background: var(--mat);
+      color: var(--chu);
+      border: var(--vien-phu);
+    }</code></pre><p>Mọi thuộc tính thị giác đều đọc qua biến nên lớp vỏ này đứng yên ở mọi bước sau.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tạm <code>padding: var(--dem)</code> thành <code>padding: 0</code>. Chữ ở cả ba cột dính sát viền cùng lúc, vì một dòng đang điều khiển cả ba bản. Xong thì trả lại.</p>
+
+<h3>Bước 2: Dựng bản Tĩnh lặng bằng bộ token đầu tiên</h3>
+<p>Cột trái mang <code>data-phong-cach="tinh-lang"</code> sẽ thoáng ra và dịu xuống. Nó giống một phòng đọc sáng sớm có bàn rộng: không món nào to tiếng vì quanh mỗi món đều có chỗ trống.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-2.webp" width="1200" height="760" loading="lazy" alt="Cột trái đã đổi sang bản Tĩnh lặng thoáng rộng với sắc xanh rêu dịu và góc cong nhẹ, hai cột kia vẫn trung tính"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Biến <code>--phong-tieu-de</code> chọn một phông không chân có đủ dấu Việt. Hai biến <code>--dem</code> và <code>--nhip</code> nới mép khung và khe dọc. Còn <code>--bo-goc</code> và <code>--bo-nut</code> bo mềm khung và nút:</p>
+<pre><code>[data-phong-cach="tinh-lang"] {
+  --nen: var(--tl-nen);
+  --mat: var(--tl-mat);
+  --chu: var(--tl-chu);
+  --phu: var(--tl-phu);
+  --ke: var(--tl-ke);
+  --nhan: var(--tl-nhan);
+  --nhan-chu: var(--tl-nhan-chu);
+  --phong-tieu-de: ___;
+  --phong-than: var(--phong-tieu-de);
+  --co-tieu-de: 24px;
+  --dong-tieu-de: 1.32;
+  --gian-tieu-de: -0.015em;
+  --dam-tieu-de: 600;
+  --dem: ___;
+  --nhip: ___;
+  --bo-goc: ___;
+  --bo-nut: ___;
+  --dem-nut: 18px;
+  --vien: 1px solid var(--tl-ke);
+  --vien-nut: 1px solid transparent;
+  --vien-phu: 1px solid var(--tl-ke);
+  --bong: 0 1px 3px rgb(20 35 30 / 0.05);
+  --bong-nut: none;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cột trái cao và thoáng hơn hẳn hai cột kia, nút chuyển xanh rêu và góc khung cong êm hơn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trong ba phông của gói bài này, phông nào trung tính và không quá tròn cũng không có chân? Góc nút nằm bên trong nên cong nhỏ hơn hay lớn hơn góc khung ngoài?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn phông không chân hiện đại trong gói phông kèm phông hệ thống dự phòng. Nới đệm khung và khe dọc rộng hơn hẳn mức mặc định, rồi chọn góc khung mềm vừa và cho góc nút nhỏ hơn một chút.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--phong-tieu-de: 'Be Vietnam Pro', system-ui, sans-serif;</code>, <code>--dem: 28px;</code>, <code>--nhip: 22px;</code>, <code>--bo-goc: 14px;</code> và <code>--bo-nut: 10px;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>    [data-phong-cach="tinh-lang"] {
+      --nen: var(--tl-nen);
+      --mat: var(--tl-mat);
+      --chu: var(--tl-chu);
+      --phu: var(--tl-phu);
+      --ke: var(--tl-ke);
+      --nhan: var(--tl-nhan);
+      --nhan-chu: var(--tl-nhan-chu);
+      --phong-tieu-de: 'Be Vietnam Pro', system-ui, sans-serif;
+      --phong-than: var(--phong-tieu-de);
+      --co-tieu-de: 24px;
+      --dong-tieu-de: 1.32;
+      --gian-tieu-de: -0.015em;
+      --dam-tieu-de: 600;
+      /* Generous padding and vertical rhythm let the eye rest */
+      --dem: 28px;
+      --nhip: 22px;
+      --bo-goc: 14px;
+      --bo-nut: 10px;
+      --dem-nut: 18px;
+      --vien: 1px solid var(--tl-ke);
+      --vien-nut: 1px solid transparent;
+      --vien-phu: 1px solid var(--tl-ke);
+      --bong: 0 1px 3px rgb(20 35 30 / 0.05);
+      --bong-nut: none;
+    }</code></pre><p>Đệm rộng đi cùng viền mảnh để mắt vào thẳng chữ mà không vướng cạnh khung.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> hạ <code>--dem</code> xuống <code>12px</code> và <code>--nhip</code> xuống <code>10px</code>. Màu và phông vẫn nguyên mà sự yên tĩnh biến mất, vì chữ bị ép sát lại. Xong thì trả về số cũ.</p>
+
+<h3>Bước 3: Dựng bản Vui nhộn bằng bộ token thứ hai</h3>
+<p>Cột giữa mang <code>data-phong-cach="vui-nhon"</code> có nhịp chặt hơn, góc tròn hơn và viền đậm. Hãy hình dung một miếng nhãn dán bằng giấy dày: đầu chữ tròn, viền mực rõ và cái bóng cứng lệch sang một bên.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-3.webp" width="1200" height="760" loading="lazy" alt="Cột giữa đã thành bản Vui nhộn nền kem, chữ nét tròn, nút hình viên thuốc, viền đậm và bóng cứng lệch"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Biến <code>--phong-tieu-de</code> đổi sang phông có đầu nét tròn. Hai biến <code>--bo-goc</code> và <code>--bo-nut</code> bo tròn khung và biến nút thành viên thuốc. Biến <code>--vien</code> vẽ viền mực dày, còn <code>--bong</code> tạo lớp bóng cứng:</p>
+<pre><code>[data-phong-cach="vui-nhon"] {
+  --nen: var(--vn-nen);
+  --mat: var(--vn-mat);
+  --chu: var(--vn-chu);
+  --phu: var(--vn-phu);
+  --ke: var(--vn-vien);
+  --nhan: var(--vn-nhan);
+  --nhan-chu: var(--vn-nhan-chu);
+  --phong-tieu-de: ___;
+  --phong-than: var(--phong-tieu-de);
+  --co-tieu-de: 25px;
+  --dong-tieu-de: 1.24;
+  --gian-tieu-de: -0.01em;
+  --dam-tieu-de: 700;
+  --dem: 22px;
+  --nhip: 16px;
+  --bo-goc: ___;
+  --bo-nut: ___;
+  --dem-nut: 20px;
+  --vien: ___;
+  --vien-nut: var(--vien);
+  --vien-phu: var(--vien);
+  --bong: ___;
+  --bong-nut: none;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cột giữa có chữ tròn, nút cong hai đầu, viền đậm và một vệt bóng sắc chạy dọc cạnh phải và đáy.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Để cái bóng trông như miếng giấy dán nổi lên thay vì bóng mờ, độ nhoè thứ ba trong <code>box-shadow</code> cần bằng bao nhiêu?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn phông đầu nét tròn có đủ dấu Việt. Cho góc khung tròn hơn bản Tĩnh lặng rõ rệt và dùng bán kính thật lớn để hai đầu nút thành hình bán nguyệt. Viền dày hơn hẳn đường mảnh thường dùng và lấy màu mực của bảng này, còn bóng thì lệch ngang dọc đều nhau.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--phong-tieu-de: 'Nunito', system-ui, sans-serif;</code>, <code>--bo-goc: 22px;</code>, <code>--bo-nut: 999px;</code>, <code>--vien: 2px solid var(--vn-vien);</code> và <code>--bong: 4px 4px 0 var(--vn-vien);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>    [data-phong-cach="vui-nhon"] {
+      --nen: var(--vn-nen);
+      --mat: var(--vn-mat);
+      --chu: var(--vn-chu);
+      --phu: var(--vn-phu);
+      --ke: var(--vn-vien);
+      --nhan: var(--vn-nhan);
+      --nhan-chu: var(--vn-nhan-chu);
+      --phong-tieu-de: 'Nunito', system-ui, sans-serif;
+      --phong-than: var(--phong-tieu-de);
+      --co-tieu-de: 25px;
+      --dong-tieu-de: 1.24;
+      --gian-tieu-de: -0.01em;
+      --dam-tieu-de: 700;
+      /* Tighter spacing gives more energetic density */
+      --dem: 22px;
+      --nhip: 16px;
+      --bo-goc: 22px;
+      --bo-nut: 999px;
+      --dem-nut: 20px;
+      /* Crisp ink outline and zero-blur offset shadow feel tactile */
+      --vien: 2px solid var(--vn-vien);
+      --vien-nut: var(--vien);
+      --vien-phu: var(--vien);
+      --bong: 4px 4px 0 var(--vn-vien);
+      --bong-nut: none;
+    }</code></pre><p>Viền đậm cùng bóng cứng cho cảm giác đồ in mà vẫn sạch mắt ở nền tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--bong</code> thành <code>0 14px 30px rgb(0 0 0 / 0.35)</code> và <code>--bo-nut</code> thành <code>4px</code>. Quầng đen làm nền kem trông bẩn, còn nút gần vuông thì lạc lõng trong khung tròn. Xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ đổi bảng màu mà giữ nguyên chữ, góc và nhịp.</strong> Lùi một bước chân mà nhìn, cả ba bản chỉ như một trang tô lại màu. Hãy đổi cả dáng chữ, độ thoáng và góc bo.</p></div>
+
+<h3>Bước 4: Dựng bản Trang trọng bằng bộ token thứ ba</h3>
+<p>Cột cuối mang <code>data-phong-cach="trang-trong"</code> trông như một tờ tập san in trên giấy ngà: mép cắt vuông, không bóng, để chữ có chân cỡ lớn lo phần chững chạc.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-4.webp" width="1200" height="760" loading="lazy" alt="Cột cuối đã thành bản Trang trọng dùng chữ có chân cỡ lớn, góc khung và nút vuông sắc, không có bóng đổ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút. Biến <code>--phong-tieu-de</code> đổi sang phông có chân. Biến <code>--co-tieu-de</code> nâng cỡ tiêu đề, còn <code>--dam-tieu-de</code> hạ độ đậm xuống nét vừa. Hai biến <code>--bo-goc</code> và <code>--bo-nut</code> lo góc của khung và nút:</p>
+<pre><code>[data-phong-cach="trang-trong"] {
+  --nen: var(--tt-nen);
+  --mat: var(--tt-mat);
+  --chu: var(--tt-chu);
+  --phu: var(--tt-phu);
+  --ke: var(--tt-ke);
+  --nhan: var(--tt-nhan);
+  --nhan-chu: var(--tt-nhan-chu);
+  --phong-tieu-de: ___;
+  --phong-than: var(--phong-tieu-de);
+  --co-than: 16px;
+  --co-tieu-de: ___;
+  --dong-tieu-de: 1.18;
+  --gian-tieu-de: -0.02em;
+  --dam-tieu-de: ___;
+  --dem: 24px;
+  --nhip: 18px;
+  --bo-goc: ___;
+  --bo-nut: ___;
+  --dem-nut: 20px;
+  --vien: 1px solid var(--tt-ke);
+  --vien-nut: 1px solid var(--tt-nhan);
+  --vien-phu: 1px solid var(--tt-chu);
+  --bong: none;
+  --bong-nut: none;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> cột cuối có tiêu đề chữ có chân lớn nhất trong ba bản, và mọi góc khung, góc nút đều vuông.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao tiêu đề chữ có chân cỡ lớn ở độ đậm vừa lại trông đĩnh đạc hơn khi in thật đậm như biển quảng cáo?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn phông có chân kiểu báo in trong gói phông kèm Georgia dự phòng. Tăng cỡ tiêu đề nhỉnh hơn hai bản trước vài điểm ảnh nhưng đặt độ đậm ở mức trung bình, rồi đưa cả hai biến bo góc về mức không cong.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--phong-tieu-de: 'Newsreader', Georgia, serif;</code>, <code>--co-tieu-de: 28px;</code>, <code>--dam-tieu-de: 500;</code>, <code>--bo-goc: 0px;</code> và <code>--bo-nut: 0px;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>    [data-phong-cach="trang-trong"] {
+      --nen: var(--tt-nen);
+      --mat: var(--tt-mat);
+      --chu: var(--tt-chu);
+      --phu: var(--tt-phu);
+      --ke: var(--tt-ke);
+      --nhan: var(--tt-nhan);
+      --nhan-chu: var(--tt-nhan-chu);
+      --phong-tieu-de: 'Newsreader', Georgia, serif;
+      --phong-than: var(--phong-tieu-de);
+      /* Serif needs slightly larger body size to match sans x-height */
+      --co-than: 16px;
+      --co-tieu-de: 28px;
+      --dong-tieu-de: 1.18;
+      --gian-tieu-de: -0.02em;
+      --dam-tieu-de: 500;
+      --dem: 24px;
+      --nhip: 18px;
+      /* Sharp 0px paper edges and zero drop shadow keep an editorial tone */
+      --bo-goc: 0px;
+      --bo-nut: 0px;
+      --dem-nut: 20px;
+      --vien: 1px solid var(--tt-ke);
+      --vien-nut: 1px solid var(--tt-nhan);
+      --vien-phu: 1px solid var(--tt-chu);
+      --bong: none;
+      --bong-nut: none;
+    }</code></pre><p>Newsreader trông nhỏ hơn Be Vietnam Pro ở cùng cỡ, nên chữ thân đặt 16px để ba cột cân nhau khi đọc.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi tạm <code>--phong-tieu-de</code> sang <code>'Nunito', system-ui, sans-serif</code> mà giữ màu đỏ rượu và góc vuông. Vẻ trang trọng hụt đi rõ, dù màu không đổi. Xem xong thì trả lại Newsreader.</p>
+
+<h3>Bước 5: Thay hình và nhịp chuyển động sau cùng</h3>
+<p>Token đã lo xong phần lớn cảm giác, giờ ta mới thêm vài nét riêng và nhịp phản hồi cho từng bản. Việc này giống may áo: chọn vải và dáng cắt trước, cổ áo và hàng khuy để sau cùng.</p>
+<p><img src="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/buoc-5.webp" width="1200" height="780" loading="lazy" alt="Bản hoàn chỉnh: Tĩnh lặng có dải lịch nền dịu, Vui nhộn có tem giờ hơi nghiêng, Trang trọng có đường kẻ đôi và dòng số kỳ in nghiêng"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Biến <code>--toc-do</code> chỉnh nhịp phản hồi của nút (ôn <code>transition</code> ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>). Ở Vui nhộn, <code>transform</code> xoay nhẹ tem giờ. Ở Trang trọng, <code>border-bottom</code> vẽ đường kẻ đôi, còn <code>font-style</code> làm nghiêng dòng số kỳ:</p>
+<pre><code>.nut {
+  transition: transform var(--toc-do) var(--duong-cong),
+    background-color var(--toc-do) ease,
+    opacity var(--toc-do) ease,
+    box-shadow var(--toc-do) var(--duong-cong);
+}
+
+[data-phong-cach="tinh-lang"] {
+  --toc-do: ___;
+  --duong-cong: ease-out;
+}
+
+[data-phong-cach="tinh-lang"] .dong-lich {
+  background: var(--mat);
+  border-radius: var(--bo-nut);
+  padding: 12px 14px;
+}
+
+[data-phong-cach="tinh-lang"] .nut-chinh:hover {
+  opacity: 0.9;
+}
+
+[data-phong-cach="vui-nhon"] {
+  --toc-do: ___;
+  --duong-cong: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bong-nut: 2px 2px 0 var(--vn-vien);
+}
+
+[data-phong-cach="vui-nhon"] .gio {
+  background: var(--mat);
+  border: var(--vien);
+  border-radius: var(--bo-nut);
+  padding: 2px 10px;
+  transform: ___;
+}
+
+[data-phong-cach="vui-nhon"] .nut-chinh:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--bong);
+}
+
+[data-phong-cach="trang-trong"] {
+  --toc-do: 200ms;
+  --duong-cong: ease;
+}
+
+[data-phong-cach="trang-trong"] .dau-trang {
+  border-bottom: ___;
+  padding-bottom: 12px;
+}
+
+[data-phong-cach="trang-trong"] .so-ky {
+  font-style: ___;
+}
+
+[data-phong-cach="trang-trong"] .dong-lich {
+  border-top: 1px solid var(--tt-ke);
+  padding-top: 12px;
+}
+
+[data-phong-cach="trang-trong"] .nut-chinh:hover {
+  background: var(--tt-chu);
+  border-color: var(--tt-chu);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> Tĩnh lặng có dải nền dịu sau hai dòng lịch, Vui nhộn có tem giờ hơi nghiêng và nút nhấc lên khi rê chuột, còn Trang trọng có đường kẻ đôi dưới tên trang.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bản Trang trọng đang ở mức giữa hai trăm mili giây, vậy Tĩnh lặng nên chậm hay nhanh hơn, còn Vui nhộn thì sao? Kiểu viền nào vẽ được hai vạch song song?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tĩnh lặng cần thời gian dài hơn mức giữa, Vui nhộn cần ngắn hơn. Xoay tem giờ ngược chiều kim đồng hồ một góc rất nhỏ. Đường kẻ đôi cần đủ dày để thấy khe hở, và lấy màu kẻ của bản này. Dòng số kỳ thì dùng kiểu chữ nghiêng quen thuộc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--toc-do: 300ms;</code> cho Tĩnh lặng, <code>--toc-do: 160ms;</code> cho Vui nhộn, <code>transform: rotate(-2deg);</code> trên <code>.gio</code>, <code>border-bottom: 3px double var(--tt-ke);</code> trên <code>.dau-trang</code> và <code>font-style: italic;</code> trên <code>.so-ky</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>    .nut {
+      transition: transform var(--toc-do) var(--duong-cong),
+        background-color var(--toc-do) ease,
+        opacity var(--toc-do) ease,
+        box-shadow var(--toc-do) var(--duong-cong);
+    }
+
+    [data-phong-cach="tinh-lang"] {
+      /* Slower transition matches the unhurried pace */
+      --toc-do: 300ms;
+      --duong-cong: ease-out;
+    }
+
+    [data-phong-cach="tinh-lang"] .dong-lich {
+      background: var(--mat);
+      border-radius: var(--bo-nut);
+      padding: 12px 14px;
+    }
+
+    [data-phong-cach="tinh-lang"] .nut-chinh:hover {
+      opacity: 0.9;
+    }
+
+    [data-phong-cach="vui-nhon"] {
+      /* Fast springy curve adds subtle bounce on hover */
+      --toc-do: 160ms;
+      --duong-cong: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --bong-nut: 2px 2px 0 var(--vn-vien);
+    }
+
+    [data-phong-cach="vui-nhon"] .gio {
+      background: var(--mat);
+      border: var(--vien);
+      border-radius: var(--bo-nut);
+      padding: 2px 10px;
+      transform: rotate(-2deg);
+    }
+
+    [data-phong-cach="vui-nhon"] .nut-chinh:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--bong);
+    }
+
+    [data-phong-cach="trang-trong"] {
+      --toc-do: 200ms;
+      --duong-cong: ease;
+    }
+
+    [data-phong-cach="trang-trong"] .dau-trang {
+      border-bottom: 3px double var(--tt-ke);
+      padding-bottom: 12px;
+    }
+
+    [data-phong-cach="trang-trong"] .so-ky {
+      font-style: italic;
+    }
+
+    [data-phong-cach="trang-trong"] .dong-lich {
+      border-top: 1px solid var(--tt-ke);
+      padding-top: 12px;
+    }
+
+    [data-phong-cach="trang-trong"] .nut-chinh:hover {
+      background: var(--tt-chu);
+      border-color: var(--tt-chu);
+    }</code></pre><p>Mỗi bản chỉ thêm vài luật nhỏ nên sau này gỡ một phong cách ra rất dễ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>3px double</code> trên <code>.dau-trang</code> thành <code>1px double</code>. Hai vạch gộp thành một, vì kiểu <code>double</code> cần ít nhất 3px mới có chỗ cho khe hở ở giữa. Xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉnh chi tiết từng khối trước khi chốt token.</strong> Viết hàng chục luật riêng khi phông, khoảng đệm và góc bo còn chưa định xong thì các luật sẽ đè chéo nhau. Hãy chốt token trước.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Trang mô phỏng: kéo thử token, tìm lỗi và tự chấm</span>
+    <span class="lc-sub">Kéo từng thông số rồi chép CSS vừa chỉnh.</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Giờ bạn mở tờ giấy ghi ba câu đoán lúc đầu bài ra so lại:</p>
+<ol>
+  <li>Đệm khung bản Tĩnh lặng là <code>28px</code>, còn bản Vui nhộn là <code>22px</code>, chênh nhau <code>6px</code>.</li>
+  <li>Bo góc ngoài của Tĩnh lặng là <code>14px</code>, còn của Vui nhộn là <code>22px</code>.</li>
+  <li>Nút Vui nhộn chuyển động trong <code>160ms</code>, còn Tĩnh lặng là <code>300ms</code>, chênh nhau <code>140ms</code>.</li>
+</ol>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Tĩnh lặng</th><th>Vui nhộn</th><th>Trang trọng</th><th>Vì sao chọn vậy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Phông chữ</td><td>Be Vietnam Pro</td><td>Nunito</td><td>Newsreader</td><td>Dáng chữ đổi tính cách rất mạnh, và cả ba đủ dấu Việt.</td></tr>
+    <tr><td>Tiêu đề</td><td>24px · 600</td><td>25px · 700</td><td>28px · 500</td><td>Chữ có chân lớn mà nét vừa trông như sách in.</td></tr>
+    <tr><td>Đệm và khe</td><td>28px · 22px</td><td>22px · 16px</td><td>24px · 18px</td><td>Rộng thì yên, chặt thì năng động.</td></tr>
+    <tr><td>Bo góc</td><td>14px · nút 10px</td><td>22px · nút 999px</td><td>0px · nút 0px</td><td>Ba nấc cong phân biệt được từ xa.</td></tr>
+    <tr><td>Viền và bóng</td><td>1px · bóng nhẹ</td><td>2px · bóng cứng 4px</td><td>1px · không bóng</td><td>Bóng cứng giống nhãn dán, bỏ bóng thì giống mặt giấy.</td></tr>
+    <tr><td>Nhịp nút</td><td>300ms · ease-out</td><td>160ms · bật nhẹ</td><td>200ms · ease</td><td>Chậm thì khoan thai, nhanh thì sinh động.</td></tr>
+  </tbody>
+</table>
+<p>Không bản nào đẹp hơn bản nào, mỗi bản hợp một việc. Theo kinh nghiệm, Tĩnh lặng hợp tài liệu đọc lâu, Vui nhộn hợp câu lạc bộ hay lớp cuối tuần, còn Trang trọng hợp tập san hay trang triển lãm.</p>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Tĩnh lặng (nền sáng): chữ chính 14,12 lần, chữ phụ 6,76 lần, nút chính 7,24 lần, đều đạt AA.
+Tĩnh lặng (nền tối): chữ chính 14,38 lần, nút chính 7,79 lần; tỉ lệ tiêu đề trên chữ thân 1,60 lần.
+Vui nhộn (nền sáng): chữ chính 16,24 lần, chữ phụ 7,71 lần, nút chính 5,43 lần, đều đạt AA.
+Vui nhộn (nền tối): chữ chính 15,73 lần, nút chính 7,03 lần; tỉ lệ tiêu đề trên chữ thân 1,67 lần.
+Trang trọng (nền sáng): chữ chính 16,81 lần, chữ phụ 7,43 lần, nút chính 10,03 lần, đều đạt AA.
+Trang trọng (nền tối): chữ chính 15,06 lần, nút chính 7,90 lần; tỉ lệ tiêu đề trên chữ thân 1,75 lần.
+Chênh lệch giữa ba bản: đệm khung từ 22 px tới 28 px, bo góc từ 0 px tới 22 px, tốc độ chuyển động từ 160 ms tới 300 ms.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/xau.html" target="_blank" rel="noopener">phiên bản xấu xau.html</a> (hoặc bấm trực tiếp ở mục 2 trang mô phỏng) và tìm đủ 7 lỗi trong 5 phút trước khi mở đáp án:</p>
+<details><summary>Đáp án 7 lỗi ở phiên bản xấu</summary><ol>
+  <li>Lỗi 1 (tiêu đề Trang trọng): chỉ đổi màu đỏ rượu mà giữ nguyên chữ và góc của bản Tĩnh lặng nên hai bản lẫn vào nhau.</li>
+  <li>Lỗi 2 (vùng mở đầu Tĩnh lặng): đệm khung tụt còn 8px làm chữ dính sát mép và mất hết khoảng thở.</li>
+  <li>Lỗi 3 (tiêu đề Vui nhộn): dùng Poppins thiếu dấu tiếng Việt nên chữ có dấu rơi về phông hệ thống.</li>
+  <li>Lỗi 4 (khung Vui nhộn): bóng đen nhoè 32px làm bẩn nền kem thay vì dùng bóng cứng sắc nét.</li>
+  <li>Lỗi 5 (nút chính Tĩnh lặng): tương phản chỉ đạt 1,67 lần và nút cao có 30px nên khó đọc khó bấm.</li>
+  <li>Lỗi 6 (nút chính Vui nhộn): nút vuông 0px nằm trong vỏ cong 26px làm hai hình đối chọi nhau.</li>
+  <li>Lỗi 7 (danh sách Trang trọng): bọc mỗi mục vào hộp trắng có bóng tạo cảnh hộp lồng hộp nặng nề.</li>
+</ol></details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục 3 trong <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán HTML và CSS của bạn rồi bấm Chấm bài để máy đo 7 tiêu chí. Kéo thanh độ rõ để chồng bản của bạn lên mẫu. Tự sửa xong bạn hãy mở <a href="/tai-lieu/ttg/ttg-11-3-ba-phong-cach/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu loi-giai.html</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Bài làm chính (30–45 phút, tự gõ không dùng AI)</strong></p>
+  <p>Bạn đem nội dung trang đầu ở Bài 2.5 vào ba phong cách này, soi theo năm luật ở Bài 11.2. Đổi ít nhất ba quyết định mà vẫn đạt 7 trên 7:</p>
+  <ul>
+    <li><strong>Cần giữ:</strong> ba giá trị <code>data-phong-cach</code> (<code>tinh-lang</code>, <code>vui-nhon</code>, <code>trang-trong</code>) và các lớp <code>.trang</code>, <code>.tieu-de</code>, <code>.nut-chinh</code>, <code>.dau-trang</code>, <code>.so-ky</code>, <code>.gio</code>, <code>.dong-lich</code>.</li>
+    <li><strong>Khoảng máy chấp nhận:</strong> đệm Tĩnh lặng 22–36px và rộng hơn ít nhất 4px so với bản khác; bo góc Trang trọng tối đa 4px, Tĩnh lặng 8–18px, Vui nhộn từ 18px với nút từ 16px; nút chính cao từ 44px và tương phản từ 4,5 lần; chuyển động Tĩnh lặng từ 240ms và Vui nhộn 1–200ms.</li>
+    <li><strong>Tự do đổi:</strong> chữ và bảng màu của dự án bạn, Fraunces cho bản Trang trọng, hoặc đệm Tĩnh lặng 32px cùng góc khung 10px.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> tệp qua đủ 7 tiêu chí, không tràn ngang ở 390px, đọc rõ ở hai nền sáng tối, và bạn chốt được một bản.</p>
+</div>
+<p>Ghi ba dòng <strong>nhật ký thiết kế</strong>:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> bản bạn chốt và những token đã chỉnh.</li>
+  <li><strong>Vì sao:</strong> nó hợp người đọc nào, lúc nào.</li>
+  <li><strong>Bỏ gì:</strong> bản hoặc chi tiết bạn đã loại.</li>
+</ol>
+<p>Ví dụ ba dòng thật cho trang ôn thi cá nhân:</p>
+<ol>
+  <li>Mình chọn bản Tĩnh lặng, đẩy đệm lên 32px, góc khung 10px và đổi màu nhấn sang xanh chàm đậm.</li>
+  <li>Mình đọc trang này buổi tối nhiều giờ liền nên cần nền dịu và chữ thoáng.</li>
+  <li>Mình bỏ bản Vui nhộn vì tem nghiêng làm mình phân tâm lúc học.</li>
+</ol>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Nếu hai sản phẩm dùng chung một bộ component nhưng cần cảm giác khác hẳn nhau, bạn sẽ tổ chức CSS thế nào?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Mình giữ một khung HTML và đẩy phông chữ, khoảng đệm, bo góc, viền và tốc độ chuyển động vào bộ token gắn trên thuộc tính như <code>data-phong-cach</code>. Đánh đổi là vài chi tiết như đường kẻ đôi hay tem nghiêng vẫn cần luật riêng ở cuối. Mình từng dựng thử một trang ba phong cách theo cách này, và đo tương phản chỗ nào cũng trên 5,4 lần ở cả nền sáng lẫn tối."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I keep one HTML structure and drive fonts, spacing, radii, borders, and motion pace through CSS tokens scoped to a data attribute. I only add a few small shape overrides at the end as a trade-off for keeping components shared, and I verified over 5.4:1 contrast in both themes."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design token</span><span class="v">biến đặt tên theo vai trò để đổi đồng loạt diện mạo toàn trang.</span></div>
+  <div class="kv"><span class="k">data attribute</span><span class="v">thuộc tính bắt đầu bằng <code>data-</code> giúp CSS chọn đúng bộ luật theo phong cách.</span></div>
+  <div class="kv"><span class="k">visual voice</span><span class="v">cảm giác chung của giao diện tạo từ phông chữ, khoảng trắng, góc bo và nhịp.</span></div>
+  <div class="kv"><span class="k">hard offset shadow</span><span class="v">bóng đổ không nhoè lệch rõ sang một hướng, tạo cảm giác nhãn dán in ấn.</span></div>
+  <div class="kv"><span class="k">editorial rule</span><span class="v">đường kẻ ngang mảnh hoặc kẻ đôi chia vùng nội dung thay cho hộp đóng khung.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Một khung HTML cùng <code>data-phong-cach</code> cho bạn thử nhiều phong cách mà không nhân đôi mã.</li>
+  <li>Muốn khác từ xa thì đổi cả phông, độ thoáng, góc bo, viền và nhịp, không chỉ đổi màu.</li>
+  <li>Thay token trước, thêm chi tiết hình sau cùng.</li>
+  <li>Chọn bản hợp mục đích và ghi lý do vào nhật ký.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Using CSS custom properties</span><span class="lc-sub">developer.mozilla.org · Tài liệu chuẩn về biến CSS và kế thừa theo vùng chọn</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">📐</span>
+  <span class="lc-body"><span class="lc-title">W3C: Understanding Contrast (Minimum)</span><span class="lc-sub">w3.org · Chuẩn tương phản AA áp dụng cho mọi bảng màu sáng tối</span></span>
+</a>

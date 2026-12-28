@@ -1,399 +1,360 @@
 <span class="eyebrow">Chương 5 · Bài 5.8</span>
 <h2>Lab: biến một trang giật thành trang mượt</h2>
-<p class="lead">Học xong bài lab này, bạn nhận được một trang đang cuộn giật cục, cô lập từng lỗi trong năm lỗi thật và sửa theo số đo thay vì đoán mò. Bạn cũng biết tự soát trước khi mở pull request (PR) và báo cáo trước/sau bằng tiếng Anh.</p>
+<p class="lead">Cuối bài này, bạn sẽ tự tay sửa sạch năm lỗi giật thật trên một trang danh mục khoá học, kèm bảng số đo trước và sau để gửi cùng mã.</p>
 
-<h3>Cảnh quen thuộc: năm chi tiết nhỏ biến lượt cuộn thành phim chiếu chậm</h3>
-<p>Hình dung một trang sản phẩm làm xong trong một sprint. Thanh đầu trang dính có lớp kính mờ, nhãn khuyến mãi nhấp nhô ở góc, hàm cuộn cân chiều cao thẻ, mục đánh giá gắn 1.000 thẻ khi cuộn tới và bộ đếm chạy bằng <code>setInterval(..., 16)</code>. Nhìn riêng từng đoạn, cái nào cũng gọn nên qua review rất nhanh.</p>
-<p>Trên laptop có card đồ hoạ rời, trang vẫn ổn. Sang máy văn phòng thiếu tăng tốc GPU hay điện thoại giá rẻ, năm lỗi nhỏ chồng lên làm mỗi cú vuốt khựng lại. Ngân sách khung giống băng chuyền ở xưởng: trên màn 60 Hz, cứ 16,67 ms một ô trống đi qua, nên khung xong trễ sẽ lỡ nhịp và gây giật. Bài lab này nối <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">Web Foundations 15.1</a> thành một vòng lặp sửa gọn.</p>
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn hãy mở <a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/mau.html" target="_blank" rel="noopener">trang mẫu</a>, cuộn hết trang rồi bấm <strong>Chạy kiểm tra</strong>. Ghi ba câu đoán dưới đây để cuối bài so lại.</p>
+<ol>
+  <li>Màn 60 Hz cho bao nhiêu mili giây mỗi khung, và khung dài hơn mốc nào bị tính là chậm?</li>
+  <li>Trên máy vẽ phần mềm thiếu GPU, thanh kính mờ dính từng đẩy tỉ lệ khung chậm lên chừng bao nhiêu phần trăm?</li>
+  <li>Với một nghìn nhận xét ở cuối trang, nếu gắn dần qua nhiều khung thì mỗi khung nên gắn chừng bao nhiêu thẻ?</li>
+</ol>
 
-<h3>Vòng lặp gỡ giật: đo mốc đầu, cô lập, sửa một lỗi, đo lại</h3>
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Đo mốc đầu</span><span class="lz-d">Cuộn ở CPU chậm 4x và vẽ phần mềm, ghi % chậm và dài nhất.</span></div>
-  <div class="lz-step"><span class="lz-k">2</span><span class="lz-t">Cô lập</span><span class="lz-d">Tắt từng lỗi xem bỏ thứ nào giảm giật nhiều nhất.</span></div>
-  <div class="lz-step"><span class="lz-k">3</span><span class="lz-t">Sửa một lỗi</span><span class="lz-d">Sửa nút thắt đã xác nhận trước khi đụng tệp khác.</span></div>
-  <div class="lz-step"><span class="lz-k">4</span><span class="lz-t">Đo lại</span><span class="lz-d">Lặp đúng quãng cuộn đó rồi ghi dòng mới vào bảng.</span></div>
-  <div class="lz-step"><span class="lz-k">5</span><span class="lz-t">Chốt ngưỡng</span><span class="lz-d">Kiểm khung chậm &lt; 1% máy thường, &lt; 5% máy yếu/phần mềm, giảm chuyển động.</span></div>
+<h3>Mổ trang mẫu thành năm vùng và lấy tệp bắt đầu</h3>
+<p>Trang danh mục Tiệm Mã có năm vùng dễ gây giật. Bạn sẽ đi theo một vòng lặp: đo mốc đầu, cô lập, sửa một lỗi, đo lại rồi ghi bảng.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Thanh đầu trang</span><span class="lz-d">Dính ở mép trên mà không cản lượt cuộn trên máy yếu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Nhãn nổi</span><span class="lz-d">Nhấp nhô nhẹ khi chạy và đứng yên khi bật giảm chuyển động.</span></div>
+  <div class="lz-layer"><span class="lz-k">Hàng thẻ</span><span class="lz-d">Giữ đáy sáu thẻ thẳng hàng mà không dàn trang lại lúc cuộn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Mục nhận xét</span><span class="lz-d">Hiện dần khi cuộn tới và bỏ qua vẽ phần tử ngoài màn hình.</span></div>
+  <div class="lz-layer"><span class="lz-k">Đồng hồ phiên</span><span class="lz-d">Chạy khớp nhịp màn hình và tự nghỉ ngay khi ẩn tab.</span></div>
 </div>
-<p>Bạn đo <code>idleMs</code> trước (trung vị khoảng <code>requestAnimationFrame</code>, viết tắt rAF, lúc trang đứng yên), rồi chấm các khung cuộn bằng hàm dưới đây. Chỉ màn 30 Hz thật (<code>idleMs</code> quanh 33 ms) mới nâng ngưỡng lên <code>idleMs * 1.5</code>, nên trang giật đều 33 ms trên màn 60 Hz vẫn bị bắt ở ngưỡng 25 ms. Ở kết quả, <code>p95</code> là mốc mà 95% số khung ngắn hơn hoặc bằng mức này.</p>
-<pre><code class="language-js">function analyzeFrames(deltas, idleMs = 16.7) {
-  const s = [...deltas].sort((a, b) =&gt; a - b);
-  const pick = (q) =&gt; s[Math.min(s.length - 1, Math.floor(q * s.length))];
-  const limit = idleMs &gt; 25 &amp;&amp; idleMs &lt; 36 ? idleMs * 1.5 : 25;
-  const slow = deltas.filter((v) =&gt; v &gt; limit).length;
-  return { limit: +limit.toFixed(1), pct: +((slow / deltas.length) * 100).toFixed(1), p95: +pick(0.95).toFixed(1), max: +s.at(-1).toFixed(1) };
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> và lưu về máy. Dải ở đầu trang chỉ dò mã minh hoạ chứ không đo khung thật. Muốn đo thật, bạn mở DevTools, sang tab <strong>Performance</strong> và bật CPU chậm 4 lần. Bấm Record rồi cuộn tới mục nhận xét trong hai giây. Đo thêm một lượt với cờ <code>--disable-gpu</code> để máy chỉ vẽ bằng CPU (<strong>SwiftShader</strong>), rồi ghi tỉ lệ khung chậm vào bảng cuối bài.</p>
+
+<h3>Bước 1: đổi thanh đầu trang sang nền đặc khi máy vẽ phần mềm</h3>
+<p>Kính mờ dính trên máy thiếu GPU giống như đặt tấm kính mờ lên tờ báo rồi cứ nhích trang lại tô mờ từng chữ bằng bút chì. Ta dùng <strong>WebGL</strong> (giao diện đồ hoạ 3D của trình duyệt) đọc tên bộ vẽ lúc tải để máy thiếu GPU tự đổi sang nền đặc.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/buoc-1.webp" width="1120" height="1200" loading="lazy" alt="Trang danh mục sau bước 1 với chấm Thanh đầu trang trên bảng kiểm mã chuyển xanh lá và các cột minh hoạ hạ xuống"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Dán CSS dưới dòng <code>/* Your code starts here */</code> trong <code>&lt;style&gt;</code> và dán <code>detectSoftwareRender</code> vào <code>&lt;script id="lab-code"&gt;</code>. Đặt <code>background</code> bằng biến nền đặc có sẵn, tắt hai dòng lọc mờ và gắn lớp <code>sw-render</code> lên phần tử gốc.</p>
+<pre><code>.sw-render .site-head {
+  background: ___;
+  -webkit-backdrop-filter: ___;
+  backdrop-filter: ___;
+  border-bottom: 1px solid var(--line);
 }</code></pre>
-<p>Trên bốn lượt ghi mẫu (bảng đủ ở mục gập dưới), trang năm lỗi dính 50% khung chậm (dài nhất 154 ms), sửa hết về 0% (17,1 ms). Bản giật đều 33 ms trên màn 60 Hz vẫn không đạt (100% chậm), còn màn tiết kiệm pin (<code>idleMs</code> 33,4 ms) nới ngưỡng lên 50,1 ms nên đạt.</p>
-
-<h3>Năm lỗi thật trên trang lab (trước và sau)</h3>
-<p><strong>Lỗi 1: thanh đầu trang dính có lớp mờ.</strong> <code>backdrop-filter: blur(16px)</code> buộc trình duyệt làm mờ lại nền đang trôi mỗi khung. Khi vẽ không GPU, việc này giống đặt tấm kính lên tờ báo rồi cứ nhích trang lại tự tô mờ từng chữ bên dưới bằng bút chì. Ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>, máy có GPU gần 0% khung chậm, còn máy vẽ phần mềm (SwiftShader) dính 12–35% khung quá 25 ms. Trên trang đo cô lập, lớp mờ gây 26–32% khung chậm, bỏ mờ thì còn 0–0,3%. CSS không tự biết máy đang vẽ phần mềm, nên JS đọc tên bộ vẽ WebGL, gắn class lên <code>&lt;html&gt;</code> rồi đổi sang nền đặc (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>).</p>
-<pre><code class="language-css">/* Trước */
-.header { position: sticky; top: 0; background: rgb(255 255 255 / 0.72); backdrop-filter: blur(16px); }
-/* Sau: nền đặc dự phòng khi JS phát hiện vẽ phần mềm */
-.sw-render .header { background: #ffffff; backdrop-filter: none; border-bottom: 1px solid #dcdcd3; }</code></pre>
-<pre><code class="language-js">// Gắn class lên &lt;html&gt; khi thiếu WebGL hoặc đang vẽ phần mềm
-const gl = document.createElement('canvas').getContext('webgl');
-const dbg = gl?.getExtension('WEBGL_debug_renderer_info');
-const r = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER) || '';
-if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(r)) {
-  document.documentElement.classList.add('sw-render');
+<pre><code>function detectSoftwareRender() {
+  const gl = document.createElement('canvas').getContext('webgl');
+  const dbg = gl ? gl.getExtension('WEBGL_debug_renderer_info') : null;
+  const name = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : (gl ? gl.getParameter(gl.RENDERER) : '');
+  if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(name)) {
+    document.___.classList.add('sw-render');
+  }
+}
+detectSoftwareRender();</code></pre>
+<p><strong>Đúng rồi khi:</strong> chấm <strong>Thanh đầu trang</strong> trên bảng kiểm mã chuyển xanh lá. Khi bạn tự thêm lớp <code>sw-render</code> vào <code>&lt;html&gt;</code> trong DevTools, thanh đầu trang hiện nền đặc.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu bạn chỉ hạ bán kính mờ xuống nhỏ hơn thay vì tắt hẳn, máy vẽ phần mềm có còn phải lọc mờ nền cuộn từng khung không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn biến nền thẻ đặc ở đầu tệp, dùng từ khoá tắt bộ lọc ở hai dòng mờ, và gọi thuộc tính trỏ tới thẻ gốc trên <code>document</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>var(--surface)</code>, <code>none</code> cho hai dòng lọc mờ và <code>documentElement</code> trong JavaScript.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>.sw-render .site-head {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--line);
 }</code></pre>
+<pre><code>function detectSoftwareRender() {
+  const gl = document.createElement('canvas').getContext('webgl');
+  const dbg = gl ? gl.getExtension('WEBGL_debug_renderer_info') : null;
+  const name = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : (gl ? gl.getParameter(gl.RENDERER) : '');
+  if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(name)) {
+    document.documentElement.classList.add('sw-render');
+  }
+}
+detectSoftwareRender();</code></pre>
+<p>CSS không tự biết máy vẽ phần mềm, nên ta đọc tên bộ vẽ WebGL một lần lúc tải như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>background</code> về <code>var(--head-glass)</code> và <code>backdrop-filter</code> thành <code>blur(4px)</code> rồi tải lại. Chấm Thanh đầu trang đỏ lại ngay. Dù bạn thêm lớp <code>sw-render</code> vào <code>&lt;html&gt;</code>, thanh vẫn mờ. Xong thì trả lại như cũ.</p>
 
-<p><strong>Lỗi 2: tạo chuyển động bằng <code>left</code> và <code>top</code>.</strong> Đổi toạ độ bố cục kích hoạt Layout, Paint và Composite mỗi khung. Chuyển sang <code>transform</code> (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Web Foundations 12.2</a>) để nhãn trượt trên luồng hợp thành (compositor thread).</p>
-<pre><code class="language-css">/* Trước: chạy Layout + Paint mỗi khung */
-@keyframes bob-bad { from { top: 84px; left: 16px; } to { top: 96px; left: 28px; } }
-/* Sau: chỉ chạy bước composite */
-@keyframes bob-good { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(12px, 12px, 0); } }</code></pre>
-<p><strong>Thử làm sai xem sao:</strong> Mở tab Rendering trong DevTools, bật <strong>Paint flashing</strong> rồi đổi nhãn từ <code>bob-good</code> (<code>transform</code>) sang <code>bob-bad</code> (<code>top</code> và <code>left</code>). Nhìn vào nhãn, mảng xanh lá nháy liên tục mỗi khung vì trình duyệt phải vẽ lại nó. Xong thì đổi về <code>bob-good</code> để mảng xanh tắt hẳn.</p>
+<h3>Bước 2: chuyển nhãn nổi sang <code>transform</code> và tôn trọng giảm chuyển động</h3>
+<p>Cho nhãn chuyển động bằng <code>top</code> và <code>right</code> giống như mỗi khung hình lại tháo bức tranh khỏi tường đóng đinh chỗ mới, thay vì trượt cả khung đã vẽ sẵn theo rãnh trên luồng hợp thành, như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a> và <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/buoc-2.webp" width="1120" height="1200" loading="lazy" alt="Trang danh mục sau bước 2 với chấm Nhãn nổi xanh lá và bốn khung xem trước sạch viền vẽ lại"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút bằng cách dán CSS này ngay dưới mã Bước 1 trong <code>&lt;style&gt;</code>. Trong <code>@keyframes float-good</code>, <code>transform</code> dịch nhãn từ gốc lên khoảng nửa dòng chữ thân bài. Ở <code>prefers-reduced-motion</code>, bạn khớp chế độ giảm chuyển động và tắt <code>animation</code>.</p>
+<pre><code>@keyframes float-good {
+  from { transform: ___; }
+  to { transform: ___; }
+}
+.promo-badge.is-running {
+  animation: float-good 1.6s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: ___) {
+  .promo-badge.is-running {
+    animation: ___;
+  }
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> chấm <strong>Nhãn nổi</strong> chuyển xanh lá, bốn ô xem trước sạch viền vẽ lại và nhãn đứng yên lúc bật giảm chuyển động.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Đổi <code>top</code> và <code>right</code> mỗi khung hình thì trình duyệt phải làm lại những bước vẽ nào thay vì chỉ ghép lớp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng hàm dịch chuyển ba trục của <code>transform</code> đi từ gốc lên trên theo trục y, rồi trong truy vấn đa phương tiện khớp mức giảm chuyển động và tắt hoạt hình.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>translate3d(0, 0, 0)</code>, <code>translate3d(0, -12px, 0)</code>, <code>reduce</code> và <code>animation: none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>@keyframes float-good {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -12px, 0); }
+}
+.promo-badge.is-running {
+  animation: float-good 1.6s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-badge.is-running {
+    animation: none;
+  }
+}</code></pre>
+<p><code>translate3d</code> giữ chuyển động ở bước hợp thành nên không vẽ lại, còn luật giảm chuyển động bảo vệ người dễ chóng mặt.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bật <strong>Paint flashing</strong> trong tab Rendering, đổi <code>float-good</code> thành <code>float-bad</code> rồi bấm <strong>Chạy kiểm tra</strong>. Mảng xanh lá sẽ nháy quanh nhãn mỗi khung. Xem xong bạn trả lại <code>float-good</code>.</p>
 
-<p><strong>Lỗi 3: đọc ghi xen kẽ (layout thrashing).</strong> Đọc <code>offsetHeight</code> ngay sau khi ghi <code>style.minHeight</code> ép dàn trang đồng bộ (forced reflow) từng thẻ. Giống thợ mộc bào xong một tấm ván lại dừng đo cả phòng rồi mới bào tấm tiếp. Đổi <code>NodeList</code> sang mảng, đọc hết một lượt rồi ghi một lần lúc tải trang hay đổi cỡ cửa sổ, không chạy lúc cuộn.</p>
-<pre><code class="language-js">const cards = [...document.querySelectorAll('.card')];
-// Trước: N lần dàn trang bị ép (xoá, đọc, ghi xen kẽ)
-for (const c of cards) { c.style.minHeight = ''; const h = c.offsetHeight; c.style.minHeight = Math.max(h, 120) + 'px'; }
-// Sau: gom đọc trước, gom ghi sau (chạy lúc tải/đổi cỡ, không chạy mỗi lần cuộn)
-cards.forEach((c) =&gt; { c.style.minHeight = ''; });
-const maxH = Math.max(120, ...cards.map((c) =&gt; c.offsetHeight));
-cards.forEach((c) =&gt; { c.style.minHeight = maxH + 'px'; });</code></pre>
+<h3>Bước 3: gom đọc trước khi ghi để cắt dàn trang dồn dập</h3>
+<p>Đọc chiều cao ngay sau khi ghi kiểu trong vòng lặp gây dàn trang cưỡng bức (Forced reflow): giống thợ mộc bào xong một tấm ván lại dừng đo cả phòng rồi mới bào tấm tiếp. Bạn gom đọc hết một lượt, ghi sau cùng và chỉ chạy lúc tải hay đổi cỡ.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/buoc-3.webp" width="1120" height="1220" loading="lazy" alt="Trang danh mục sau bước 3 với chấm Hàng thẻ xanh lá và đáy sáu thẻ khoá học trên cả hai hàng thẳng hàng nhau"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút bằng cách xoá <code>equalizeCards</code> cũ cùng dòng nghe <code>scroll</code> trong <code>&lt;script id="lab-code"&gt;</code> rồi dán bản mới. Lượt đọc lấy chiều cao gồm đệm và viền, lượt ghi đặt chiều cao tối thiểu chung, rồi lắng nghe sự kiện đổi cỡ cửa sổ.</p>
+<pre><code>function equalizeCards() {
+  const cards = Array.from(document.querySelectorAll('.course-card'));
+  cards.forEach((c) =&gt; { c.style.minHeight = ''; });
+  const heights = cards.map((c) =&gt; c.___);
+  const maxH = heights.reduce((a, b) =&gt; Math.max(a, b), 240);
+  cards.forEach((c) =&gt; { c.style.___ = maxH + 'px'; });
+}
+equalizeCards();
+window.addEventListener('___', equalizeCards);</code></pre>
+<p><strong>Đúng rồi khi:</strong> đáy ba thẻ mỗi hàng thẳng tắp ngay khi mở trang, chấm <strong>Hàng thẻ</strong> chuyển xanh lá và các cột minh hoạ tương ứng hạ phẳng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Chiều cao các thẻ khoá học có đổi khi bạn chỉ cuộn trang lên xuống không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đọc thuộc tính DOM trả về chiều cao nguyên điểm ảnh gồm đệm và viền, ghi lại đúng thuộc tính chiều cao tối thiểu vừa xoá, rồi chọn sự kiện khi cửa sổ đổi cỡ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền lần lượt <code>offsetHeight</code>, <code>minHeight</code> và <code>'resize'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>function equalizeCards() {
+  const cards = Array.from(document.querySelectorAll('.course-card'));
+  cards.forEach((c) =&gt; { c.style.minHeight = ''; });
+  const heights = cards.map((c) =&gt; c.offsetHeight);
+  const maxH = heights.reduce((a, b) =&gt; Math.max(a, b), 240);
+  cards.forEach((c) =&gt; { c.style.minHeight = maxH + 'px'; });
+}
+equalizeCards();
+window.addEventListener('resize', equalizeCards);</code></pre>
+<p>Gom đọc trước khi ghi ép trình duyệt tính bố cục đúng một lần cho cả nhóm thẻ thay vì sáu lần liên tiếp.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>'resize'</code> về <code>'scroll'</code> rồi gộp lại vòng <code>for</code> xen kẽ và bấm Record ở tab Performance khi cuộn. Loạt lát tím Forced reflow sẽ xếp san sát. Xong thì trả lại.</p>
 
-<p><strong>Lỗi 4: dựng 1.000 nút DOM giữa lúc cuộn.</strong> Gắn 1.000 nút một lượt giống dồn cả xe gạch qua khung cửa làm tắc lối đi. Ở ca làng pixel (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>), dựng chừng 600 nút lúc cuộn đã tốn 150–200 ms dàn trang. Cộng thêm hoạt hình tính lại kiểu mỗi khung và luật <code>body:has(...)</code>, trang ở CPU chậm 4x dính 7% khung chậm và một cú khựng 324 ms. Hãy chia mẻ 40 nút qua <code>DocumentFragment</code>, bật <code>content-visibility: auto</code> hoặc ảo hoá danh sách (<a href="/courses/react/learn?lessonSlug=rx-13-3-danh-sach-dai">React 13.3</a>).</p>
-<pre><code class="language-js">// Sau: chia mẻ 40 nút mỗi khung thay vì gắn liền 1.000 nút lúc cuộn
-function appendChunks(total, size = 40) {
+<h3>Bước 4: chia mẻ một nghìn nhận xét qua nhiều khung hình</h3>
+<p>Gắn liền một nghìn thẻ giữa lúc cuộn giống như đẩy cả xe gạch qua khung cửa hẹp trong một lượt làm tắc lối đi. Ta chia thành từng mẻ nhỏ qua mảnh DOM tạm gắn dần qua nhiều khung để trình duyệt vẫn kịp vẽ xen giữa.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/buoc-4.webp" width="1120" height="1220" loading="lazy" alt="Trang danh mục sau bước 4 đã cuộn xuống mục nhận xét, hiện bộ đếm 1000 nhận xét và lưới thẻ nhận xét chia mẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán CSS cho sẵn vào <code>&lt;style&gt;</code>, xoá <code>mountReviews</code> cũ trong <code>&lt;script id="lab-code"&gt;</code> rồi dán bản chia mẻ vào đó. Bạn chọn cỡ mẻ <code>CHUNK_SIZE</code>, tạo mảnh DOM tạm và hẹn các mẻ chạy theo khung kế tiếp.</p>
+<pre class="cho-san"><code>.review-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 84px;
+}</code></pre>
+<pre><code>const CHUNK_SIZE = ___;
+function mountReviews(total = 1000) {
+  if (reviewsLoaded) return;
+  reviewsLoaded = true;
   let i = 0;
   const step = () =&gt; {
-    const f = document.createDocumentFragment(), end = Math.min(i + size, total);
-    for (; i &lt; end; i++) f.append(makeCard(i));
-    list.append(f);
+    const frag = document.___();
+    const end = Math.min(i + CHUNK_SIZE, total);
+    for (; i &lt; end; i++) frag.append(makeReviewCard(i));
+    reviewsBox.append(frag);
+    reviewsCount.textContent = i + ' nhận xét';
+    if (i &lt; total) ___(step);
+  };
+  ___(step);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở <a href="/courses/react/learn?lessonSlug=rx-13-3-danh-sach-dai">React 13.3</a>:</strong> <code>content-visibility</code> bỏ qua dàn trang và vẽ thẻ ngoài màn hình. <code>contain-intrinsic-size</code> ước lượng chiều cao giữ chỗ để thanh cuộn không giật.</p></div>
+<p><strong>Đúng rồi khi:</strong> chấm <strong>Nhận xét</strong> xanh lá, cột cao nhất hạ phẳng và bộ đếm tăng đều lên một nghìn khi cuộn xuống.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu cả nghìn thẻ được gắn hết trong một lượt, trình duyệt có kịp vẽ khung hình nào xen giữa không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đặt cỡ mẻ vài chục thẻ để mỗi khung dựng nhẹ mà danh sách vẫn xong trong chưa đầy một giây, gọi phương thức tạo mảnh DOM tạm và dùng hàm hẹn khung kế tiếp ở cả hai chỗ gọi <code>step</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>40</code>, <code>createDocumentFragment</code> và <code>requestAnimationFrame</code> ở cả hai chỗ gọi <code>step</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>.review-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 84px;
+}</code></pre>
+<pre><code>const CHUNK_SIZE = 40;
+function mountReviews(total = 1000) {
+  if (reviewsLoaded) return;
+  reviewsLoaded = true;
+  let i = 0;
+  const step = () =&gt; {
+    const frag = document.createDocumentFragment();
+    const end = Math.min(i + CHUNK_SIZE, total);
+    for (; i &lt; end; i++) frag.append(makeReviewCard(i));
+    reviewsBox.append(frag);
+    reviewsCount.textContent = i + ' nhận xét';
     if (i &lt; total) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }</code></pre>
+<p>Chia mẻ giữ việc dựng DOM mỗi khung đủ nhẹ, còn <code>content-visibility: auto</code> bỏ qua vẽ các thẻ tuốt phía dưới.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> bật CPU chậm 4 lần ở Performance, đổi <code>CHUNK_SIZE</code> thành <code>1000</code> rồi tải lại và cuộn xuống. Cả nghìn thẻ dồn vào một tác vụ dài hơn xung quanh (dài bao nhiêu tuỳ máy). Xong thì trả lại.</p>
 
-<p><strong>Lỗi 5: <code>setInterval(..., 16)</code> chạy không dừng.</strong> Nó giống máy đếm nhịp gõ lệch phách với nhịp vẽ màn hình. Trên màn 60 Hz (ngân sách 16,67 ms), bộ hẹn giờ 16 ms gọi 62 lượt trong 60 khung mỗi giây nên 2 khung chạy hai lần. Khi ẩn tab, Chrome và Firefox bóp bộ hẹn giờ còn khoảng 1 lần/giây, nên sau 10 giây vẫn thừa khoảng 10 lượt thay vì 0 khi tự dừng. Đổi sang <code>requestAnimationFrame</code>, hãy tính chuyển động theo khoảng <code>dt</code> giữa hai mốc <code>t</code> để màn 120 Hz không chạy nhanh gấp đôi màn 60 Hz. Ở ca liên quan trong <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>, gom nhiều vòng hoạt hình cộng dồn 82 khung/giây về một đồng hồ rAF chung (không phải số đo thay <code>setInterval</code>) giúp giảm tải đoạn 5 giây bận nhất: tỷ lệ thời gian luồng chính làm việc giảm từ 6,6–7,4% xuống 4,1–4,3%.</p>
-<pre><code class="language-js">// Sau: rAF theo dt, tự dừng khi tab ẩn hoặc khuất màn hình
-let raf = 0, inView = true, prev = 0;
-const tick = (t) =&gt; {
-  if (document.hidden || !inView) { raf = 0; prev = 0; return; }
-  const dt = prev ? Math.min(t - prev, 50) : 16.7;
-  prev = t;
-  update(dt); // tính chuyển động theo dt (ms), không cộng bước cố định
-  raf = requestAnimationFrame(tick);
-};
-const sync = () =&gt; { if (!document.hidden &amp;&amp; inView &amp;&amp; !raf) { prev = 0; raf = requestAnimationFrame(tick); } };
-document.addEventListener('visibilitychange', sync);
-new IntersectionObserver(([e]) =&gt; { inView = e.isIntersecting; sync(); }).observe(widget);
-sync();</code></pre>
+<h3>Bước 5: thay <code>setInterval</code> bằng <code>requestAnimationFrame</code> tự dừng khi ẩn</h3>
+<p>Dùng <code>setInterval</code> chạy đồng hồ giống máy đếm nhịp gõ lệch phách cạnh người đánh trống: thỉnh thoảng hai nhịp dẫm lên nhau và phòng trống rồi nó vẫn gõ. Chuyển sang <code>requestAnimationFrame</code> giúp đồng hồ khớp mọi màn hình và nghỉ ngay lúc ẩn tab như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Bài 5.3</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/buoc-5.webp" width="1120" height="1220" loading="lazy" alt="Trang danh mục sau bước 5 khi đang chạy kiểm tra, đồng hồ chỉ 00:03, trạng thái Đang chạy và cả năm chấm đều xanh lá"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút bằng cách xoá <code>timerId</code> và <code>syncClock</code> cũ trong <code>&lt;script id="lab-code"&gt;</code> rồi dán bản mới. Đọc thuộc tính báo tab ẩn trên <code>document</code>, huỷ lịch vẽ <code>rafId</code> lúc dừng và lắng nghe sự kiện đổi hiển thị của tab.</p>
+<pre><code>let rafId = 0, prevTs = 0;
+const shouldPauseClock = () =&gt; document.___ || !sessionRunning;
+function tickClock(ts) {
+  if (shouldPauseClock()) { rafId = 0; prevTs = 0; return; }
+  const dt = prevTs ? Math.min(ts - prevTs, 50) : 0;
+  prevTs = ts;
+  elapsedMs += dt;
+  renderClock(elapsedMs);
+  rafId = requestAnimationFrame(tickClock);
+}
+function syncClock() {
+  if (shouldPauseClock()) {
+    ___(rafId);
+    rafId = 0;
+    prevTs = 0;
+    return;
+  }
+  if (!rafId) {
+    prevTs = 0;
+    rafId = requestAnimationFrame(tickClock);
+  }
+}
+document.addEventListener('___', syncClock);</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 7.1:</strong> <code>dt</code> là khoảng thời gian giữa hai khung (delta time), giúp đồng hồ chạy đúng tốc độ trên cả màn 60 Hz lẫn 120 Hz.</p></div>
+<p><strong>Đúng rồi khi:</strong> cả năm chấm xanh lá; thêm tạm <code>console.count('tick')</code> trong <code>tickClock</code>, bấm <strong>Chạy kiểm tra</strong> rồi đổi tab mười giây thì bộ đếm đứng yên đúng 0 lượt tăng thêm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi bạn đổi sang tab khác, thuộc tính nào trên <code>document</code> bật thành đúng và sự kiện nào báo khoảnh khắc đó?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Kiểm tra thuộc tính boolean của Page Visibility API trên <code>document</code>, gọi hàm huỷ khung đi cặp với <code>requestAnimationFrame</code>, và lắng nghe sự kiện đổi hiển thị của tab.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền lần lượt <code>hidden</code>, <code>cancelAnimationFrame</code> và <code>'visibilitychange'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>let rafId = 0, prevTs = 0;
+const shouldPauseClock = () =&gt; document.hidden || !sessionRunning;
+function tickClock(ts) {
+  if (shouldPauseClock()) { rafId = 0; prevTs = 0; return; }
+  const dt = prevTs ? Math.min(ts - prevTs, 50) : 0;
+  prevTs = ts;
+  elapsedMs += dt;
+  renderClock(elapsedMs);
+  rafId = requestAnimationFrame(tickClock);
+}
+function syncClock() {
+  if (shouldPauseClock()) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    prevTs = 0;
+    return;
+  }
+  if (!rafId) {
+    prevTs = 0;
+    rafId = requestAnimationFrame(tickClock);
+  }
+}
+document.addEventListener('visibilitychange', syncClock);</code></pre>
+<p>Huỷ lịch vẽ khi <code>document.hidden</code> bật giữ đúng 0 lượt gọi trong tab nền, còn kẹp <code>dt</code> tránh nhảy cóc sau khi nghỉ.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm thay lại vòng <code>setInterval</code> cũ kèm <code>console.count('tick')</code>, bấm <strong>Chạy kiểm tra</strong> rồi đổi tab mười giây. Đồng hồ gần như đứng yên (chỉ nhích chừng 0,16 giây), nhưng Console vẫn báo bộ hẹn giờ thức dậy khoảng mỗi giây một lần. Xong thì khôi phục lại.</p>
 
-<table>
-  <thead>
-    <tr><th>Dấu hiệu DevTools</th><th>Thủ phạm</th><th>Cách sửa</th><th>Mốc kiểm</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Mượt trên GPU, 12–35% khung chậm lúc vẽ phần mềm</td><td>Thanh dính <code>backdrop-filter: blur()</code></td><td>Nền đặc hoặc dự phòng phần mềm</td><td>Dưới 1% máy thường, dưới 5% máy yếu</td></tr>
-    <tr><td>Ô tím Layout và xanh Paint từng khung</td><td>Tạo chuyển động bằng <code>left</code> / <code>top</code></td><td>Dùng <code>transform</code> / <code>opacity</code></td><td>Paint flashing tắt hẳn</td></tr>
-    <tr><td>Hàng loạt thanh tím mảnh báo Forced reflow</td><td>Đọc ghi DOM xen kẽ</td><td>Đọc hết kích thước rồi mới ghi</td><td>1 khối Layout mỗi lần gọi</td></tr>
-    <tr><td>Khựng 150–300+ ms lúc cuộn</td><td>Dựng đồng bộ hàng trăm nút</td><td>Chia mẻ 40 nút, <code>content-visibility</code>, ảo hoá danh sách</td><td>Khung dài nhất dưới 25 ms</td></tr>
-    <tr><td>Vẫn chạy khi đã chuyển tab</td><td><code>setInterval</code> không dừng</td><td><code>rAF</code> + <code>visibilitychange</code> + observer</td><td>0 lượt khi tab ẩn</td></tr>
-  </tbody>
-</table>
-
-<h3>Trang mô phỏng: bật tắt từng lỗi và xem thời gian khung thật</h3>
+<h3>So với mẫu</h3>
 <div class="link-card codelab">
   <span class="lc-ico">🧪</span>
   <span class="lc-body">
-    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot.html?lang=vi">Mở phòng lab mô phỏng năm lỗi giật</a></span>
-    <span class="lc-sub">Bật tắt từng lỗi, chạy bài đo cuộn thật, ghi bảng trước/sau và giải thử thách đọc dấu vết.</span>
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot.html?lang=vi">Mở phòng lab mô phỏng và kéo thử thông số</a></span>
+    <span class="lc-sub">Kéo năm thanh thông số, bật tắt từng lỗi, chạy mô phỏng cuộn và tự chấm mã.</span>
   </span>
 </div>
-<ol>
-  <li>Giữ cả năm lỗi bật, bấm <strong>Chạy đo cuộn</strong> và <strong>Ghi dòng vào bảng</strong> để lưu mốc đầu.</li>
-  <li>Tắt lần lượt Lỗi 3 và Lỗi 4 rồi đo lại để xem khung dài nhất tụt mạnh.</li>
-  <li>Tắt nốt ba lỗi còn lại, rồi bấm <strong>Giả lập ẩn tab</strong> để xác nhận 0 lượt chạy nền.</li>
-  <li>Giải mục <strong>Thử thách</strong> cuối trang và chép câu mô tả PR tiếng Anh tạo sẵn.</li>
-</ol>
-
-<h3>Bảng trước/sau và phiếu tự kiểm trước khi gửi pull request</h3>
+<p>Giờ mình so ba câu đoán đầu bài với số đo thật của chương này:</p>
+<ul>
+  <li><strong>Câu 1:</strong> màn 60 Hz cho <strong>16,67 ms</strong> mỗi khung và mốc khung chậm là <strong>25 ms</strong>, như ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-1-mot-khung-hinh">Bài 5.1</a> và <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>.</li>
+  <li><strong>Câu 2:</strong> ở <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>, kính mờ <code>blur(16px)</code> đạt <strong>12–35%</strong> khung chậm dưới SwiftShader (trên trang đo riêng là <strong>26–32%</strong>, còn <strong>0–0,3%</strong> khi bỏ mờ).</li>
+  <li><strong>Câu 3:</strong> mẻ <strong>40 thẻ</strong> qua <code>DocumentFragment</code> chia 1.000 nhận xét thành 25 khung nhẹ thay vì dồn một lượt lúc cuộn.</li>
+</ul>
 <table>
   <thead>
-    <tr><th>Giai đoạn</th><th>Quá 25 ms</th><th>Dài nhất</th><th>Dấu vết chính</th></tr>
+    <tr><th>Phần sửa</th><th>Cách làm</th><th>Lý do</th></tr>
   </thead>
   <tbody>
-    <tr><td>Mốc đầu (5 lỗi)</td><td>Ghi %</td><td>Ghi ms</td><td>Forced reflow, khựng 1.000 thẻ, mờ</td></tr>
-    <tr><td>Sửa 1: nền đặc thanh dính</td><td>Ghi %</td><td>Ghi ms</td><td>Khung chậm khi vẽ phần mềm giảm rõ</td></tr>
-    <tr><td>Sửa 2: nhãn <code>transform</code></td><td>Ghi %</td><td>Ghi ms</td><td>Hết Layout và Paint từng khung</td></tr>
-    <tr><td>Sửa 3: gom đọc trước khi ghi</td><td>Ghi %</td><td>Ghi ms</td><td>0 cảnh báo forced reflow</td></tr>
-    <tr><td>Sửa 4: chia mẻ 1.000 thẻ</td><td>Ghi %</td><td>Ghi ms</td><td>Hết cú khựng lúc cuộn tới</td></tr>
-    <tr><td>Sửa 5: rAF dừng khi ẩn</td><td>&lt; 1% / &lt; 5%</td><td>&lt; 25 ms</td><td>0 lượt chạy lúc ẩn tab</td></tr>
+    <tr><td>Thanh đầu trang</td><td>Nền đặc và <code>backdrop-filter: none</code> lúc vẽ phần mềm</td><td>Giữ mờ trên GPU và nhắm dưới 5% khung chậm trên phần mềm</td></tr>
+    <tr><td>Nhãn và thẻ</td><td><code>translate3d</code>, giảm chuyển động, gom đọc trên <code>resize</code></td><td>Chạy ở luồng hợp thành (<a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind CSS 9.5</a>) và còn một lần tính bố cục cho cả nhóm thẻ</td></tr>
+    <tr><td>1.000 nhận xét</td><td>Mẻ 40 thẻ <code>DocumentFragment</code> và <code>content-visibility: auto</code></td><td>Tránh dồn dựng DOM vào một khung và bỏ vẽ ngoài màn hình</td></tr>
+    <tr><td>Đồng hồ</td><td>rAF theo <code>dt</code> dừng khi ẩn tab</td><td>Giữ 0 lượt chạy nền và chuyển động có nghĩa (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Bài 5.7</a>)</td></tr>
   </tbody>
 </table>
-<p>Trước khi mở PR đụng tới cuộn, thanh dính, chuyển động hay danh sách dài, bạn rà sáu mục:</p>
-<ol>
-  <li>Đo đủ CPU chậm 4x và vẽ phần mềm (không GPU).</li>
-  <li>Giữ dưới 1% khung chậm (quá 25 ms) trên máy thường và dưới 5% trên máy yếu hoặc vẽ phần mềm.</li>
-  <li>Không tạo chuyển động bằng <code>left</code>, <code>top</code>, <code>width</code>, <code>height</code> và có nền đặc dự phòng cho lớp mờ dính nặng khi vẽ phần mềm.</li>
-  <li>Không đọc bố cục trong vòng lặp ghi kiểu, bật <code>passive</code> cho listener <code>touchstart</code>, <code>touchmove</code>, <code>wheel</code> và không gắn đồng bộ hơn 500 nút lúc cuộn.</li>
-  <li>Dùng <code>requestAnimationFrame</code> tự dừng khi ẩn tab hay khuất màn hình và tôn trọng giảm chuyển động (<code>prefers-reduced-motion</code>, <a href="/courses/tailwind-css/learn?lessonSlug=tw-9-5-chuyen-dong">Tailwind CSS 9.5</a>).</li>
-  <li>Đính kèm bảng trước/sau cùng cấu hình đo vào mô tả PR.</li>
-</ol>
-
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: sửa một lèo cả năm lỗi rồi mới đo.</strong> Bạn sẽ không biết lỗi nào thật sự gây giật và dễ cắt nhầm chi tiết đẹp vốn vô hại. Sửa từng nghi phạm, đo lại trên cùng quãng cuộn và ghi bảng rồi mới sang bước sau.</p></div>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử làm chậm CPU 4 lần.</strong> Cách này bắt tốt layout thrashing và cú khựng dựng DOM nhưng bỏ lọt thanh dính <code>backdrop-filter: blur(16px)</code> trên máy thiếu tăng tốc GPU. Luôn đo thêm lượt vẽ phần mềm trên bản build production ở cửa sổ ẩn danh.</p></div>
-
-<div class="callout ok">
-<p><strong>🧪 Thực hành (35 phút): tự chữa trang năm lỗi trên máy bạn</strong></p>
-<p>Xong bài này, bạn có trang <code>lab-smooth/index.html</code> cuộn êm trên máy yếu lẫn vẽ phần mềm kèm bảng sáu dòng.</p>
-<ol>
-  <li>Tạo <code>lab-smooth/index.html</code> gài đủ năm lỗi: thanh dính <code>blur(16px)</code>, nhãn <code>left</code> và <code>top</code>, <code>setInterval(..., 16)</code>, vòng lặp khi cuộn xoá <code>minHeight = ''</code>, đọc <code>offsetHeight</code> rồi gán <code>Math.max(h, 120) + 'px'</code> trên 120 thẻ (không cộng dồn), và sự kiện cuộn gắn 1.000 thẻ đánh giá.</li>
-  <li>Chạy <code>npx serve</code>, mở trang ở cửa sổ ẩn danh Chromium rồi dán <code>analyzeFrames</code> và <code>measureScroll</code> dưới đây vào Console. Ghi mốc đầu ở <strong>CPU 4x</strong> và <strong>vẽ phần mềm</strong> khi mở Chrome với <code>--disable-gpu</code> (xác nhận Software/SwiftShader ở <code>chrome://gpu</code>).</li>
-  <li>Điền chỗ trống trong khung mã dưới để sửa từng lỗi, chạy lại <code>measureScroll()</code> trên cùng quãng cuộn và ghi tiếp vào bảng sáu dòng.</li>
-  <li>Đổi tab 10 giây để kiểm 0 lượt chạy nền, rồi bật <code>prefers-reduced-motion: reduce</code> ở tab Rendering để xem nhãn đứng yên.</li>
-</ol>
-<pre><code class="language-html">&lt;!-- Khung chỗ cần tự điền khi sửa 5 lỗi trong lab-smooth/index.html --&gt;
-&lt;style&gt;
-  .sw-render .header {
-    background: #ffffff;
-    backdrop-filter: ___;
-    border-bottom: 1px solid #dcdcd3;
-  }
-  @keyframes bob-good {
-    from { transform: ___; }
-    to { transform: ___; }
-  }
-  @media (prefers-reduced-motion: ___) {
-    .badge { animation: ___; }
-  }
-&lt;/style&gt;
-&lt;script&gt;
-  window.addEventListener('___', equalizeCards);
-  const CHUNK_SIZE = ___;
-  const shouldPause = () =&gt; ___ || !inView;
-&lt;/script&gt;</code></pre>
-<pre><code class="language-js">// Dán vào DevTools Console sau analyzeFrames để đo lặp lại đúng một quãng cuộn
-async function measureScroll(ms = 1600, dist = 900) {
-  const rec = (fn) =&gt; new Promise((ok) =&gt; {
-    const out = [], t0 = performance.now(); let prev = t0;
-    const step = (now) =&gt; { if (now - t0 &gt; 30) out.push(now - prev); prev = now; fn(now - t0) ? requestAnimationFrame(step) : ok(out); };
-    requestAnimationFrame(step);
-  });
-  window.scrollTo(0, 0);
-  const idle = (await rec((e) =&gt; e &lt; 250)).sort((a, b) =&gt; a - b);
-  const idleMs = idle[Math.floor(idle.length / 2)] || 16.7;
-  const deltas = await rec((e) =&gt; {
-    const p = Math.min(1, e / ms);
-    window.scrollTo(0, p &lt; 0.7 ? (p / 0.7) * dist : dist * (1 - (p - 0.7) / 0.3));
-    return p &lt; 1;
-  });
-  const res = analyzeFrames(deltas, idleMs);
-  console.table(res);
-  return res;
-}</code></pre>
-<p><strong>Đạt khi:</strong> có đủ 6 dòng đo trên cùng quãng cuộn. Máy thường dưới 1% khung chậm (dài nhất dưới 25 ms). Cả CPU chậm 4x lẫn vẽ phần mềm (<code>--disable-gpu</code>) đều dưới 5% khung chậm. Performance báo 0 forced reflow và 0 lượt chạy lúc tab ẩn.</p>
-</div>
-<details><summary>Nấc 1: hỏi ngược</summary><p>Thuộc tính mới của nhãn có bắt trình duyệt tính lại vị trí phần tử quanh nó không? Nếu cân thẻ lúc đổi cỡ cửa sổ thay vì lúc cuộn, bạn lắng nghe sự kiện nào? Khi đổi tab, thuộc tính nào báo trang đang ở tab nền?</p></details>
-<details><summary>Nấc 2: chỉ hướng</summary><p>Với lớp mờ khi vẽ phần mềm và giảm chuyển động, hãy tắt hẳn hiệu ứng. Nhãn dùng hàm dịch chuyển trên luồng hợp thành, hàm cân thẻ chạy lúc đổi cỡ cửa sổ sau khi gom đọc trước khi ghi. Danh sách đánh giá chia mẻ nhỏ qua mảnh DOM tạm, vòng lặp khung hình tự dừng khi trang khuất.</p></details>
-<details><summary>Nấc 3: chỉ dòng</summary><p>Điền lần lượt: <code>backdrop-filter: none</code>, dịch nhãn từ <code>translate3d(0, 0, 0)</code> tới <code>translate3d(12px, 12px, 0)</code>, <code>@media (prefers-reduced-motion: reduce)</code> và <code>animation: none</code>. Ở JS, gắn <code>equalizeCards</code> vào <code>'resize'</code>, đặt <code>CHUNK_SIZE = 40</code> qua <code>DocumentFragment</code> mỗi khung, dừng khi <code>document.hidden || !inView</code>. Với vẽ phần mềm, kiểm tên bộ vẽ WebGL khớp <code>/swiftshader|llvmpipe|software|basic render/i</code> để gắn <code>sw-render</code> lên <code>document.documentElement</code>, rồi gọi <code>sync</code> từ <code>visibilitychange</code> và <code>IntersectionObserver</code>.</p></details>
-<details><summary>Mở khi đã thử: bài làm mẫu</summary><pre><code class="language-html">&lt;!doctype html&gt;
-&lt;html lang="vi"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;Lab trang mượt&lt;/title&gt;
-  &lt;style&gt;
-    body { margin: 0; font-family: system-ui, sans-serif; background: #f6f6f2; color: #1f1f1c; }
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: rgb(255 255 255 / 0.72);
-      backdrop-filter: blur(16px);
-    }
-    .sw-render .header {
-      background: #ffffff;
-      backdrop-filter: none;
-      border-bottom: 1px solid #dcdcd3;
-    }
-    .badge {
-      position: fixed;
-      top: 76px;
-      right: 20px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #1b6b4a;
-      color: #ffffff;
-      animation: bob-good 1.6s ease-in-out infinite alternate;
-    }
-    @keyframes bob-good {
-      from { transform: translate3d(0, 0, 0); }
-      to { transform: translate3d(12px, 12px, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .badge { animation: none; }
-    }
-    main { max-width: 960px; margin: 0 auto; padding: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
-    .card { padding: 14px; background: #ffffff; border: 1px solid #e2e2da; border-radius: 8px; }
-    .review {
-      padding: 10px 12px;
-      margin-top: 8px;
-      background: #ffffff;
-      border-radius: 6px;
-      content-visibility: auto;
-      contain-intrinsic-size: 36px;
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header class="header"&gt;
-    &lt;strong&gt;Trang sản phẩm mượt&lt;/strong&gt;
-    &lt;span&gt;Bản đã sửa 5 lỗi&lt;/span&gt;
-  &lt;/header&gt;
-  &lt;div class="badge"&gt;Ưu đãi&lt;/div&gt;
-  &lt;main&gt;
-    &lt;p id="clock"&gt;Bộ đếm: 0s&lt;/p&gt;
-    &lt;section id="cards" class="grid"&gt;&lt;/section&gt;
-    &lt;section id="reviews"&gt;&lt;h2&gt;Đánh giá&lt;/h2&gt;&lt;/section&gt;
-  &lt;/main&gt;
-  &lt;script&gt;
-    const gl = document.createElement('canvas').getContext('webgl');
-    const dbg = gl?.getExtension('WEBGL_debug_renderer_info');
-    const r = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER) || '';
-    if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(r)) {
-      document.documentElement.classList.add('sw-render');
-    }
-
-    const cardsBox = document.getElementById('cards');
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i &lt; 120; i++) {
-      const el = document.createElement('article');
-      el.className = 'card';
-      el.textContent = i % 3 === 0 ? `Thẻ ${i + 1} có mô tả dài hơn để kiểm tra cân chiều cao.` : `Thẻ ${i + 1}`;
-      frag.append(el);
-    }
-    cardsBox.append(frag);
-
-    const cards = [...cardsBox.querySelectorAll('.card')];
-    function equalizeCards() {
-      cards.forEach((c) =&gt; { c.style.minHeight = ''; });
-      const maxH = Math.max(120, ...cards.map((c) =&gt; c.offsetHeight));
-      cards.forEach((c) =&gt; { c.style.minHeight = maxH + 'px'; });
-    }
-    equalizeCards();
-    window.addEventListener('resize', equalizeCards);
-
-    const reviewsBox = document.getElementById('reviews');
-    const CHUNK_SIZE = 40;
-    let reviewsLoaded = false;
-    function appendChunks(total, size = CHUNK_SIZE) {
-      let i = 0;
-      const step = () =&gt; {
-        const f = document.createDocumentFragment();
-        const end = Math.min(i + size, total);
-        for (; i &lt; end; i++) {
-          const item = document.createElement('div');
-          item.className = 'review';
-          item.textContent = `Đánh giá #${i + 1}`;
-          f.append(item);
-        }
-        reviewsBox.append(f);
-        if (i &lt; total) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-    new IntersectionObserver(([entry], obs) =&gt; {
-      if (entry.isIntersecting &amp;&amp; !reviewsLoaded) {
-        reviewsLoaded = true;
-        appendChunks(1000, CHUNK_SIZE);
-        obs.disconnect();
-      }
-    }).observe(reviewsBox);
-
-    const clock = document.getElementById('clock');
-    let raf = 0, inView = true, prev = 0, elapsed = 0;
-    const shouldPause = () =&gt; document.hidden || !inView;
-    const tick = (t) =&gt; {
-      if (shouldPause()) { raf = 0; prev = 0; return; }
-      const dt = prev ? Math.min(t - prev, 50) : 16.7;
-      prev = t;
-      elapsed += dt;
-      clock.textContent = 'Bộ đếm: ' + Math.floor(elapsed / 1000) + 's';
-      raf = requestAnimationFrame(tick);
-    };
-    const sync = () =&gt; {
-      if (shouldPause()) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-        prev = 0;
-        return;
-      }
-      if (!raf) {
-        prev = 0;
-        raf = requestAnimationFrame(tick);
-      }
-    };
-    document.addEventListener('visibilitychange', sync);
-    new IntersectionObserver(([e]) =&gt; { inView = e.isIntersecting; sync(); }).observe(clock);
-    sync();
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre><p>Lưu thành <code>lab-smooth/index.html</code> rồi đo bằng <code>measureScroll()</code>: thanh đầu trang dính đổi sang nền đặc khi chạy <code>--disable-gpu</code>, nhãn đứng yên lúc giảm chuyển động, Performance báo 0 forced reflow và bộ đếm dừng khi ẩn tab.</p></details>
-
 <details><summary>Số đo cho người tò mò</summary>
-<p>Kết quả hàm <code>analyzeFrames</code> trên bốn bản ghi mẫu:</p>
-<div class="out">Trước khi sửa (60 Hz, 5 lỗi)   | ngưỡng   25 ms | chậm    50% (10/20) | p95   154 ms | dài nhất   154 ms | vượt ngưỡng (&gt;= 5% chậm)
-Sau khi sửa (60 Hz, 0 lỗi)     | ngưỡng   25 ms | chậm     0% (0/20) | p95  17,1 ms | dài nhất  17,1 ms | đạt máy thường (&lt; 1%)
-Giật đều 33 ms trên màn 60 Hz  | ngưỡng   25 ms | chậm   100% (20/20) | p95  33,6 ms | dài nhất  33,6 ms | vượt ngưỡng (&gt;= 5% chậm)
-Tiết kiệm pin (rỗi 33,4 ms)    | ngưỡng 50,1 ms | chậm     0% (0/20) | p95  33,6 ms | dài nhất  33,6 ms | đạt máy thường (&lt; 1%)</div>
-<p>Ngân sách khung theo tần số quét và độ lệch của <code>setInterval(16)</code> trên màn 60 Hz:</p>
-<div class="out"> 30 Hz: 33,33 ms mỗi khung
- 60 Hz: 16,67 ms mỗi khung
- 90 Hz: 11,11 ms mỗi khung
-120 Hz:  8,33 ms mỗi khung
-1 giây chạy setInterval(16) trên màn 60 Hz: 62 lượt trong 60 khung (2 khung chạy hai lần)
-10 giây ẩn tab không dừng: khoảng 10 lượt gọi (bị bóp còn khoảng 1 lượt/giây, so với 0 khi tự dừng)</div>
+<div class="out">Màn 30 Hz: ngân sách 33,33 ms cho mỗi khung hình
+Màn 60 Hz: ngân sách 16,67 ms cho mỗi khung hình
+Màn 90 Hz: ngân sách 11,11 ms cho mỗi khung hình
+Màn 120 Hz: ngân sách 8,33 ms cho mỗi khung hình
+Một giây chạy setInterval(16) trên màn 60 Hz: 62 lượt trong 60 khung (2 khung chạy hai lần)
+Mười giây ẩn tab không dừng: khoảng 10 lượt gọi (so với 0 lượt khi tự dừng)
+Bốn dãy 20 khung dưới đây là ví dụ tự đặt để minh hoạ cách tính ngưỡng và p95:
+Ví dụ nhiều khung giật (màn 60 Hz): ngưỡng 25 ms, chậm 50% (10/20), p95 154 ms, dài nhất 154 ms, vượt ngưỡng (từ 5% trở lên)
+Ví dụ khung mượt đều (màn 60 Hz): ngưỡng 25 ms, chậm 0% (0/20), p95 17,1 ms, dài nhất 17,1 ms, đạt máy thường (dưới 1%)
+Ví dụ giật đều 33 ms trên màn 60 Hz: ngưỡng 25 ms, chậm 100% (20/20), p95 33,6 ms, dài nhất 33,6 ms, vượt ngưỡng (từ 5% trở lên)
+Ví dụ tiết kiệm pin (nhịp đứng yên 33,4 ms): ngưỡng 50,1 ms, chậm 0% (0/20), p95 33,6 ms, dài nhất 33,6 ms, đạt máy thường (dưới 1%)</div>
 </details>
 
-<h3>Hỏi đáp đi làm: trình bày kết quả đo bằng tiếng Anh</h3>
-<p><strong>Reviewer hỏi:</strong> "Sao lại bỏ lớp mờ thanh menu trên máy yếu? Máy mình xem vẫn mượt."</p>
-<p><strong>Trả lời:</strong> Đưa số đo chế độ vẽ phần mềm và nói rõ máy có GPU vẫn giữ lớp mờ, chỉ máy vẽ phần mềm mới đổi sang nền đặc.</p>
-<p><strong>Designer hỏi:</strong> "Sửa giật nghĩa là phải xoá sạch hoạt hình sao?"</p>
-<p><strong>Trả lời:</strong> Không. Giữ chuyển động có nghĩa 150–300 ms (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-7-chuyen-dong-co-nghia">Bài 5.7</a>) bằng <code>transform</code> và <code>opacity</code>, dừng vòng lặp khi khuất màn hình và tôn trọng chế độ giảm chuyển động.</p>
-<p><strong>Câu tiếng Anh dùng ngay ở chỗ làm:</strong></p>
-<ul>
-  <li><strong>Mô tả PR:</strong> "Under 4x CPU throttling, scrolling hit 26% frames over 25 ms (max 154 ms) from layout thrashing and a 1,000-node scroll spike. Batching reads/writes and chunking DOM insertion cut slow frames to 0% (max 19 ms) with no visual change."</li>
-  <li><strong>Nhắn designer:</strong> "On software rendering without a GPU, sticky 16 px blur pushed slow frames to 26–32%. An opaque fallback cut it under 0.3% while keeping blur on GPU devices."</li>
-</ul>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: sửa một lèo năm lỗi rồi mới đo.</strong> Bạn không biết lỗi nào gây giật và dễ cắt nhầm chi tiết đẹp. Hãy sửa từng lỗi rồi đo lại cùng quãng cuộn.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ đo ở CPU chậm bốn lần.</strong> Cách này bỏ lọt kính mờ dính vì GPU vẫn chạy. Luôn đo thêm lượt <code>--disable-gpu</code> ở cửa sổ ẩn danh.</p></div>
 
-<h3>🗂 Thuật ngữ (EN - VI)</h3>
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> và tìm bảy lỗi giật trong năm phút trước khi mở đáp án.</p>
+<details><summary>Mở sau 5 phút: đáp án 7 lỗi ở phiên bản xấu</summary>
+<ol>
+  <li>Thanh đầu trang dính dùng kính mờ 20 px nhưng thiếu nền đặc dự phòng cho máy vẽ phần mềm.</li>
+  <li>Nhãn nổi chuyển động bằng <code>top</code> và <code>right</code> nên ép Layout và Paint mỗi khung.</li>
+  <li>Lưới thẻ đọc <code>offsetHeight</code> xen kẽ ghi <code>minHeight</code> lúc cuộn, gây dàn trang dồn dập.</li>
+  <li>Mục nhận xét gắn liền một nghìn nút trong một lượt cuộn và thiếu <code>content-visibility: auto</code>.</li>
+  <li>Đồng hồ dùng <code>setInterval(16)</code> lệch nhịp 60 Hz và không dừng khi ẩn tab.</li>
+  <li>Thẻ khoá học dùng <code>transition: all 480ms</code> kèm <code>margin-top</code> và bóng dày khi rê chuột.</li>
+  <li>Dải chữ nhấp nhô bằng <code>margin-left</code> nhưng thiếu quy tắc <code>prefers-reduced-motion: reduce</code>.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và so với lời giải</h3>
+<p>Dán mã vào mục <strong>Tự chấm</strong> ở <a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot.html?lang=vi">trang mô phỏng</a> để chấm bảy tiêu chí ở 390 px và 1280 px rồi chồng hình lên mẫu. Đạt đủ rồi bạn mở <a href="/tai-lieu/ttg/ttg-5-8-lab-giat-thanh-muot/loi-giai.html" target="_blank" rel="noopener">lời giải</a> để so.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Thực hành chính (35 phút, không dùng AI):</strong> Đổi trang vừa đạt 7/7 sang chủ đề riêng với ít nhất ba quyết định tự chọn và ghi bảng sáu dòng đo thật từ Performance.</p>
+<ul>
+  <li><strong>Giữ nguyên:</strong> bạn giữ lại các bộ chọn <code>.site-head</code>, <code>.promo-badge</code>, <code>.course-card</code>, <code>.review-item</code>, <code>.sw-render</code>, <code>#reviews-list</code>, <code>#session-clock</code> và <code>#btn-run</code>. Tên hàm và hằng trong JS thì đổi tự do.</li>
+  <li><strong>Khoảng đạt:</strong> hiệu ứng rê thẻ cần dài từ <code>120</code> đến <code>300 ms</code> và không dùng <code>transition: all</code>. Mỗi khung gắn từ <code>10</code> đến <code>120</code> thẻ, còn các thẻ hàng đầu chênh cao không quá <code>2 px</code>.</li>
+  <li><strong>Tự do đổi:</strong> bạn thoải mái đổi bảng màu sáng tối, quãng trượt <code>translate3d</code>, hình SVG và nội dung thẻ.</li>
+</ul>
+<details><summary>Mẫu bảng sáu dòng để ghi kết quả đo</summary>
+<table>
+  <thead>
+    <tr><th>Giai đoạn</th><th>Quá 25 ms (%)</th><th>Dài nhất (ms)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mốc đầu (5 lỗi)</td><td>Tự ghi</td><td>Tự ghi</td></tr>
+    <tr><td>Sau Bước 1</td><td>Tự ghi</td><td>Tự ghi</td></tr>
+    <tr><td>Sau Bước 2</td><td>Tự ghi</td><td>Tự ghi</td></tr>
+    <tr><td>Sau Bước 3</td><td>Tự ghi</td><td>Tự ghi</td></tr>
+    <tr><td>Sau Bước 4</td><td>Tự ghi</td><td>Tự ghi</td></tr>
+    <tr><td>Sau Bước 5</td><td>Tự ghi</td><td>Tự ghi</td></tr>
+  </tbody>
+</table>
+</details>
+<p><strong>Đạt khi:</strong> bạn xong bài khi trang đạt 7/7, chữ đọc rõ ở cả nền sáng lẫn tối, và bạn có đủ bảng sáu dòng cùng nhật ký ba dòng.</p>
+<p><strong>Nhật ký thiết kế (3 dòng):</strong></p>
+<ol>
+  <li>Mình đã chọn gì?</li>
+  <li>Vì sao mình chọn như vậy?</li>
+  <li>Mình đã bỏ phương án nào?</li>
+</ol>
+<p><em>Ví dụ:</em> (1) Mình chọn nền giấy ngà, nhấn xanh rêu, mẻ 30 thẻ và rê 160 ms. (2) Theo mắt mình, 160 ms gọn hơn và mẻ 30 giúp máy cũ cuộn đều hơn. (3) Mình bỏ <code>margin-top</code> lúc rê vì làm xô hàng dưới.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Trang danh sách khoá học mượt trên máy bạn nhưng khách dùng laptop văn phòng kêu giật, bạn xử lý sao?"</p>
+<p><strong>Trả lời mẫu (30 giây):</strong> "Mình tái hiện ở CPU chậm bốn lần lẫn vẽ phần mềm tắt GPU vì kính mờ dính hay trốn sau GPU mạnh. Sau mốc đầu, mình sửa từng lỗi trên cùng quãng cuộn: nền đặc dự phòng, <code>transform</code>, gom đọc trên <code>resize</code>, mẻ 40 nút và rAF dừng khi ẩn tab. Đánh đổi là máy vẽ phần mềm chấp nhận nền đặc thay cho kính mờ, còn máy có GPU giữ nguyên, rồi mình kèm bảng khung quá 25 ms vào PR."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I reproduce stutter under 4x CPU throttling and software rendering, fix one bug at a time on the same scroll path, drop sticky blur only on software renderers, and attach the slow-frame table to the PR."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
 <div class="kv-grid">
-  <div class="kv"><span class="k">frame budget</span><span class="v">ngân sách khung: tối đa 16,67 ms ở 60 Hz, 8,33 ms ở 120 Hz.</span></div>
-  <div class="kv"><span class="k">slow frame (&gt; 25 ms)</span><span class="v">khung chậm: ngưỡng thực tế bắt cú giật rõ trên màn 60 Hz.</span></div>
-  <div class="kv"><span class="k">layout thrashing</span><span class="v">dàn trang dồn dập: ghi kiểu xen kẽ với đọc kích thước trong vòng lặp.</span></div>
-  <div class="kv"><span class="k">forced synchronous layout</span><span class="v">dàn trang đồng bộ bị ép chạy ngay khi JS đọc kích thước lúc kiểu vừa đổi chưa kịp tính lại.</span></div>
-  <div class="kv"><span class="k">compositor thread</span><span class="v">luồng hợp thành: ghép lớp và chạy transform, opacity ngoài luồng chính.</span></div>
-  <div class="kv"><span class="k">software rendering</span><span class="v">vẽ phần mềm bằng CPU (như SwiftShader) khi không có tăng tốc GPU.</span></div>
-  <div class="kv"><span class="k">content-visibility</span><span class="v">thuộc tính CSS bỏ qua layout và paint cho phần đang nằm ngoài màn hình.</span></div>
+  <div class="kv"><span class="k">frame budget</span><span class="v">Thời gian tối đa để vẽ xong một khung hình kịp nhịp màn hình.</span></div>
+  <div class="kv"><span class="k">layout thrashing</span><span class="v">Ghi kiểu xen kẽ đọc kích thước khiến trình duyệt phải dàn trang liên tục.</span></div>
+  <div class="kv"><span class="k">compositor thread</span><span class="v">Luồng ghép lớp hình và chạy transform hay opacity tách khỏi luồng chính.</span></div>
+  <div class="kv"><span class="k">software rendering</span><span class="v">Chế độ vẽ bằng CPU khi thiếu GPU, khiến kính mờ nặng lên rõ rệt.</span></div>
+  <div class="kv"><span class="k">content-visibility</span><span class="v">Thuộc tính CSS bỏ qua dàn trang và vẽ cho khối ngoài màn hình.</span></div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
 <ul>
-  <li>Giữ đúng vòng lặp: đo mốc đầu, cô lập, sửa một lỗi, đo lại rồi ghi bảng trước/sau.</li>
-  <li>Đo đủ CPU chậm 4x lẫn vẽ phần mềm để lớp mờ dính không trốn sau GPU mạnh.</li>
-  <li>Tạo chuyển động bằng <code>transform</code> và <code>opacity</code>, gom đọc trước khi ghi và chia mẻ khi gắn nhiều nút DOM.</li>
-  <li>Thay <code>setInterval</code> bằng <code>requestAnimationFrame</code> tự dừng lúc ẩn tab hay khuất màn hình.</li>
-  <li>Giữ dưới 1% khung chậm máy thường, dưới 5% máy yếu hay vẽ phần mềm và luôn kèm số đo trong PR.</li>
+  <li>Đi đúng vòng: đo mốc đầu, cô lập, sửa một lỗi, đo lại cùng quãng cuộn rồi ghi bảng.</li>
+  <li>Đo cả CPU chậm bốn lần lẫn vẽ phần mềm để kính mờ dính không ẩn sau GPU.</li>
+  <li>Chuyển động bằng <code>transform</code>, gom đọc trên <code>resize</code>, chia mẻ DOM và dừng rAF khi ẩn tab.</li>
 </ul>
 
 <h3>Nguồn tham khảo</h3>
 <ul>
-  <li>MDN (developer.mozilla.org): Rendering performance, requestAnimationFrame, Page Visibility API, content-visibility.</li>
-  <li>web.dev (web.dev): Rendering Performance, Avoid layout thrashing, Compositor-only properties.</li>
+  <li>MDN Web Docs (developer.mozilla.org): Rendering performance, Page Visibility API, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-1-rendering-pipeline">bài 15.1 khoá Nền tảng web</a>.</li>
+  <li>web.dev (web.dev): Rendering Performance, Avoid layout thrashing.</li>
   <li>Chrome for Developers (developer.chrome.com): Analyze runtime performance in DevTools.</li>
-  <li>W3C (w3.org): CSS Containment, Media Queries Level 5 (prefers-reduced-motion).</li>
 </ul>
-
-<a class="link-card lien-ket-cheo" href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo" target="_blank" rel="noopener">
-  <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Bài 5.5: Ca thật, thanh menu mờ dính</span><span class="lc-sub">Ca đo lớp mờ dính và làng pixel trên cuongthai.com</span></span>
-  <span class="lc-cta">Mở bài</span>
-</a>

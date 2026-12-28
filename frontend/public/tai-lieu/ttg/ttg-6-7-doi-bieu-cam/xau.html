@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kibi — Bản xấu có 7 lỗi</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --stage: #efeee7;
+    --line: #dfddd4;
+    --ink: #1b2420;
+    --shell-lit: #3e7365;
+    --shell-shade: #2a5247;
+    --metal-lit: #667872;
+    --metal-shade: #485752;
+    --visor: #15201d;
+    --visor-hi: #2b423c;
+    --eye: #7ef2cb;
+    --mouth: #58d4ac;
+    --catchlight: #ffffff;
+    --signal-lit: #eb9834;
+    --signal-shade: #c27419;
+    --panel: #1f332e;
+    --ground-shadow: rgba(21, 32, 29, 0.14);
+  }
+
+  .ground-shadow { fill: var(--ground-shadow); }
+  .shell-lit { fill: var(--shell-lit); }
+  .shell-shade { fill: var(--shell-shade); }
+  .metal-lit { fill: var(--metal-lit); }
+  .metal-shade { fill: var(--metal-shade); }
+  .visor { fill: var(--visor); }
+  .visor-hi { fill: var(--visor-hi); }
+  .eye { fill: var(--eye); }
+  .mouth { fill: var(--mouth); }
+  .catchlight { fill: var(--catchlight); }
+  .signal-lit { fill: var(--signal-lit); }
+  .signal-shade { fill: var(--signal-shade); }
+  .panel { fill: var(--panel); }
+
+  /* Mistake 2: Thick square-ended brows crowded right against the eyes */
+  .brow {
+    fill: none;
+    stroke: var(--eye);
+    stroke-width: 7;
+    stroke-linecap: butt;
+  }
+
+  /* Mistake 1: Sharp mitered polyline mouth touching visor edge */
+  .mouth-line {
+    fill: none;
+    stroke: var(--mouth);
+    stroke-width: 4;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  /* Mistake 5: Heavy black drop shadow on the inner stage */
+  .stage {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--stage);
+    border-radius: 12px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+  }
+
+  .robot {
+    display: block;
+    width: 100%;
+    max-width: 288px;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 680;
+  }
+
+  .desc {
+    margin: 0 0 14px;
+    color: #56615b;
+  }
+
+  /* Mistake 3: Cramped buttons with 2px gap and tiny 28px height */
+  .moods {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin: 0 0 10px;
+  }
+
+  .mood-btn {
+    min-height: 28px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.1;
+    cursor: pointer;
+  }
+
+  /* Mistake 4: Loud lime active state with unreadable white text (1.17:1) */
+  .mood-btn[aria-pressed="true"] {
+    background: #c9ff4f;
+    border-color: #c9ff4f;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .status-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Mistake 6: Washed-out caption (1.90:1) squeezed right against divider */
+  .trait {
+    margin: 0;
+    padding-top: 4px;
+    color: #b7beb9;
+    font-size: 14px;
+  }
+
+  /* Mistake 7: Loud red replay button clashing with calm palette + abrupt jump */
+  .replay-btn {
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 4px;
+    border: 0;
+    background: #d93829;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 680px) {
+    .card {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .robot {
+      max-width: 248px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="stage" data-loi="5">
+      <svg class="robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="robot-title robot-desc">
+        <title id="robot-title">Kibi — bản xấu</title>
+        <desc id="robot-desc">Bản xấu của Kibi với bảy lỗi về nét mặt, nút bấm, màu sắc và chuyển động.</desc>
+
+        <defs>
+          <clipPath id="clip-head">
+            <rect x="88" y="60" width="144" height="104" rx="30"/>
+          </clipPath>
+          <clipPath id="clip-torso">
+            <rect x="108" y="174" width="104" height="80" rx="24"/>
+          </clipPath>
+          <clipPath id="clip-bulb">
+            <circle cx="160" cy="32" r="9"/>
+          </clipPath>
+          <clipPath id="clip-arm-left">
+            <rect x="86" y="188" width="20" height="52" rx="10"/>
+          </clipPath>
+          <clipPath id="clip-arm-right">
+            <rect x="214" y="188" width="20" height="52" rx="10"/>
+          </clipPath>
+        </defs>
+
+        <ellipse id="ground-shadow" cx="160" cy="292" rx="64" ry="8" class="ground-shadow"/>
+
+        <g id="legs">
+          <rect x="128" y="246" width="20" height="36" rx="10" class="metal-lit"/>
+          <rect x="172" y="246" width="20" height="36" rx="10" class="metal-shade"/>
+          <rect x="120" y="272" width="30" height="16" rx="8" class="metal-lit"/>
+          <rect x="170" y="272" width="30" height="16" rx="8" class="metal-shade"/>
+        </g>
+
+        <g id="arms">
+          <g id="arm-left" transform="rotate(10 108 198)">
+            <circle cx="108" cy="198" r="9" class="metal-lit"/>
+            <g clip-path="url(#clip-arm-left)">
+              <rect x="86" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+              <rect x="82" y="184" width="20" height="52" rx="10" class="shell-lit"/>
+            </g>
+            <circle cx="96" cy="242" r="8" class="metal-lit"/>
+          </g>
+          <g id="arm-right" transform="rotate(-38 212 198)">
+            <circle cx="212" cy="198" r="9" class="metal-shade"/>
+            <g clip-path="url(#clip-arm-right)">
+              <rect x="214" y="188" width="20" height="52" rx="10" class="shell-shade"/>
+              <rect x="213" y="182" width="20" height="52" rx="10" class="shell-lit"/>
+            </g>
+            <circle cx="224" cy="242" r="8" class="metal-shade"/>
+          </g>
+        </g>
+
+        <g id="torso" clip-path="url(#clip-torso)">
+          <rect x="108" y="174" width="104" height="80" rx="24" class="shell-shade"/>
+          <rect x="96" y="166" width="104" height="80" rx="24" class="shell-lit"/>
+        </g>
+
+        <g id="chest-panel">
+          <rect x="126" y="196" width="68" height="34" rx="10" class="panel"/>
+          <circle cx="144" cy="213" r="7" class="eye"/>
+          <circle cx="142" cy="211" r="2" class="catchlight"/>
+          <rect x="160" y="206" width="22" height="5" rx="2.5" class="signal-lit"/>
+          <rect x="160" y="215" width="14" height="5" rx="2.5" class="mouth"/>
+        </g>
+
+        <rect id="neck" x="144" y="160" width="32" height="18" rx="6" class="metal-shade"/>
+
+        <g id="ears">
+          <rect x="76" y="96" width="14" height="32" rx="7" class="metal-lit"/>
+          <rect x="230" y="96" width="14" height="32" rx="7" class="metal-shade"/>
+        </g>
+
+        <g id="antenna">
+          <rect x="148" y="54" width="24" height="8" rx="4" class="metal-lit"/>
+          <rect x="157" y="40" width="6" height="16" rx="3" class="metal-shade"/>
+          <g clip-path="url(#clip-bulb)">
+            <circle cx="160" cy="32" r="9" class="signal-shade"/>
+            <circle cx="157" cy="29" r="9" class="signal-lit"/>
+          </g>
+          <circle cx="157" cy="29" r="2.5" class="catchlight"/>
+        </g>
+
+        <g id="head" clip-path="url(#clip-head)">
+          <rect x="88" y="60" width="144" height="104" rx="30" class="shell-shade"/>
+          <rect x="76" y="50" width="144" height="104" rx="30" class="shell-lit"/>
+        </g>
+
+        <g id="face">
+          <rect id="visor" x="104" y="76" width="112" height="72" rx="14" class="visor"/>
+          <rect x="109" y="96" width="4" height="24" rx="2" class="visor-hi"/>
+          <g id="eyes">
+            <circle cx="136" cy="110" r="12" class="eye"/>
+            <circle cx="132" cy="106" r="4" class="catchlight"/>
+            <circle cx="184" cy="110" r="12" class="eye"/>
+            <circle cx="180" cy="106" r="4" class="catchlight"/>
+          </g>
+          <g id="brows" data-loi="2">
+            <path id="brow-left" class="brow" d="M 122 97 L 150 97"/>
+            <path id="brow-right" class="brow" d="M 170 97 L 198 97"/>
+          </g>
+          <g id="mouth" data-loi="1">
+            <path id="mouth-path" class="mouth-line" d="M 118 128 L 160 147 L 202 128"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <section class="info">
+      <h1>Kibi</h1>
+      <p class="desc">Bấm chọn từng cảm xúc, rồi thử đổi ý ngay lúc Kibi đang chuyển nét mặt giữa chừng.</p>
+      <div class="moods" data-loi="3" role="group" aria-label="Chọn biểu cảm cho Kibi">
+        <button type="button" class="mood-btn" data-mood="happy" data-loi="4" aria-pressed="true">Vui</button>
+        <button type="button" class="mood-btn" data-mood="sad" aria-pressed="false">Buồn</button>
+        <button type="button" class="mood-btn" data-mood="surprised" aria-pressed="false">Ngạc nhiên</button>
+        <button type="button" class="mood-btn" data-mood="thinking" aria-pressed="false">Nghĩ</button>
+      </div>
+      <div class="status-row">
+        <p id="mood-note" class="trait" data-loi="6">Vui: miệng cong lên mềm mại, hai mày nâng nhẹ.</p>
+        <button type="button" id="replay" class="replay-btn" data-loi="7">Chạy lại</button>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const mouthEl = document.getElementById('mouth-path');
+  const browLeftEl = document.getElementById('brow-left');
+  const browRightEl = document.getElementById('brow-right');
+  const buttons = [...document.querySelectorAll('.mood-btn')];
+  const noteEl = document.getElementById('mood-note');
+  const replayBtn = document.getElementById('replay');
+  const HARD = {
+    happy: {
+      m: 'M 118 128 L 160 147 L 202 128',
+      l: 'M 122 97 L 150 97',
+      r: 'M 170 97 L 198 97',
+      t: 'Vui: miệng gấp khúc chạm sát đáy kính.',
+    },
+    sad: {
+      m: 'M 126 144 L 160 124 L 194 144',
+      l: 'M 122 99 L 150 93',
+      r: 'M 170 93 L 198 99',
+      t: 'Buồn: đổi giật cục ngay trong một khung hình.',
+    },
+    surprised: {
+      m: 'M 148 124 L 172 124 L 172 146 L 148 146 Z',
+      l: 'M 122 84 L 150 84',
+      r: 'M 170 84 L 198 84',
+      t: 'Ngạc nhiên: miệng thành hình vuông cứng.',
+    },
+    thinking: {
+      m: 'M 144 136 L 180 136',
+      l: 'M 122 97 L 150 97',
+      r: 'M 170 97 L 198 97',
+      t: 'Nghĩ: hai mày vẫn ngang nhau nên khó nhận ra.',
+    },
+  };
+  let active = 'happy';
+
+  function snap(k) {
+    active = k;
+    const d = HARD[k];
+    mouthEl.setAttribute('d', d.m);
+    browLeftEl.setAttribute('d', d.l);
+    browRightEl.setAttribute('d', d.r);
+    noteEl.textContent = d.t;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mood === k)));
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => snap(b.dataset.mood)));
+  replayBtn.addEventListener('click', () => snap(active));
+</script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<span class="eyebrow">Chương 10 · Bài 10.3</span>
+<h2>Trạng thái và bàn phím</h2>
+<p class="lead">Giao diện nhìn đẹp khi đứng yên nhưng phím Tab đi không tới, hộp thoại làm rơi tiêu điểm hay trình đọc màn hình im lặng thì chưa thể đưa vào sản phẩm. Xong bài này, bạn sẽ tự tay hoàn thiện một bảng tài liệu nhóm bằng React dùng trơn tru bằng bàn phím lẫn chuột.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/mau.html" target="_blank" rel="noopener">bản mẫu Tài liệu nhóm Mộc Lan</a> rồi bỏ tay khỏi chuột trong một phút. Hãy thử đi bằng <code>Tab</code>, <code>Space</code>, <code>Enter</code> và <code>Escape</code>, rồi ghi lại ba câu đoán dưới đây để cuối bài mình so.</p>
+<ol>
+  <li>Nhìn hai nút biểu tượng ở cuối mỗi dòng: bạn đoán chiều cao tối thiểu của mỗi nút là bao nhiêu điểm ảnh để ngón tay không bấm hụt?</li>
+  <li>Nhìn nút Khôi phục ở góc phải khi chưa xoá mục nào: bạn đoán độ mờ của nó là bao nhiêu phần trăm, và nút đang bật lún xuống mấy điểm ảnh khi nhấn giữ?</li>
+  <li>Nhấn <code>Tab</code> cho tới khi vòng xanh hiện quanh một nút: bạn đoán nét vòng dày mấy điểm ảnh và khe hở tách khỏi mép nút rộng mấy điểm ảnh?</li>
+</ol>
+<p>Ghi nhanh ra giấy rồi để nguyên đó, cuối bài mình sẽ mở bảng số đo ra đối chiếu.</p>
+
+<h3>Chia mẫu thành bốn lớp</h3>
+<p>Toàn bộ trải nghiệm bàn phím của bảng tài liệu này gồm bốn lớp rõ rệt ghép chồng lên nhau.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Nút bấm thật</span><span class="lz-d">Mọi chỗ bấm được đều là nút gốc của HTML để phím Tab dừng đúng chỗ và hiện rõ trạng thái rê, nhấn hay khoá.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Vòng chọn bàn phím</span><span class="lz-d">Vòng tiêu điểm chỉ bật sáng rõ khi bạn đi bằng bàn phím và giữ im lặng khi bạn bấm chuột.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Hộp thoại gốc</span><span class="lz-d">Hộp thoại khoá nền phía sau khi mở, đóng bằng phím Escape và trả tiêu điểm về đúng vị trí cũ.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Lời cho trình đọc màn hình</span><span class="lz-d">Nút chỉ có biểu tượng đều có tên rõ ràng, nút bật tắt báo được trạng thái và thanh đáy đọc nhẹ từng thay đổi.</span></div>
+</div>
+
+<p>Bây giờ bạn lưu <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu <code>bat-dau.html</code></a> về máy, rồi tải <a href="/tai-lieu/ttg/react/react-hoc.js" target="_blank" rel="noopener"><code>react-hoc.js</code></a> đặt vào thư mục <code>react</code> nằm cạnh thư mục bài để bấm đúp là chạy. Trong dự án thật bạn sẽ dùng Vite, còn phần JSX giữ nguyên. Tệp này đã có sẵn màu sáng tối, bố cục và bốn tài liệu mẫu, chỉ để hỏng phần nút, hộp thoại và thanh trạng thái.</p>
+
+<h3>Bước 1: Đổi sang nút thật và đủ trạng thái chạm</h3>
+<p>Gắn <code>onClick</code> lên thẻ <code>div</code> giống như vẽ cái chuông cửa lên tường gạch. Người nhìn thấy thì chạm chuột vào vẫn kêu, nhưng người đi men theo tường bằng phím Tab sẽ trượt thẳng qua. Dùng thẻ nút thật giúp trình duyệt tự nối sẵn đường đi của Tab, phím Space, phím Enter và trạng thái khoá.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-1.webp" width="960" height="560" loading="lazy" alt="Bảng tài liệu nhóm Mộc Lan với các nút thật, nút ghim đang rê chuột và nút khôi phục mờ"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong <code>ActionButton</code>, bạn đổi sang thẻ nút thật và đặt <code>type</code> để nó không vô tình gửi biểu mẫu bao quanh. Trong CSS, bạn thêm <code>min-height</code> để vùng bấm đủ rộng cho ngón tay, và thêm <code>transform</code> trên <code>:active:not(:disabled)</code> để nút lún nhẹ khi nhấn. Cuối cùng, bạn đặt <code>opacity</code> trên <code>:disabled</code> để nút đang khoá dịu hẳn xuống.</p>
+<pre><code>function ActionButton({ className = '', active = false, buttonRef, disabled = false, onClick, children }) {
+  return (
+    &lt;___
+      ref={buttonRef}
+      type="___"
+      disabled={disabled}
+      className={`btn ${active ? 'is-active' : ''} ${className}`.trim()}
+      onClick={onClick}
+    &gt;
+      {children}
+    &lt;/button&gt;
+  );
+}
+
+.btn {
+  min-height: ___;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.btn:active:not(:disabled) {
+  transform: ___;
+}
+
+.btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:disabled {
+  opacity: ___;
+  cursor: not-allowed;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> bạn nhấn <code>Tab</code> thấy tiêu điểm dừng lần lượt ở hai nút lọc và các nút trên từng dòng, nhấn <code>Space</code> ghim được mục, còn nút Khôi phục mờ xuống và bị Tab bỏ qua khi chưa xoá gì.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Một nút nằm trong biểu mẫu mà quên ghi <code>type</code> sẽ mặc định thành nút gì? Và vùng chạm tối thiểu trên điện thoại thường lấy mốc nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hãy dùng thẻ nút gốc của HTML với kiểu nút thường, giữ chiều cao chạm theo chuẩn quen thuộc của Bài 2.1, dịch nút xuống theo trục dọc một nấc rất nhỏ khi nhấn giữ, và đặt độ mờ của nút khoá gần mức giữa thang.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>&lt;button</code>, <code>type="button"</code>, <code>min-height: 44px;</code>, <code>transform: translateY(1px);</code> và <code>opacity: 0.45;</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Real button element so Tab, Enter, Space, and disabled work natively */
+function ActionButton({ className = '', active = false, buttonRef, disabled = false, onClick, children }) {
+  return (
+    &lt;button
+      ref={buttonRef}
+      type="button"
+      disabled={disabled}
+      className={`btn ${active ? 'is-active' : ''} ${className}`.trim()}
+      onClick={onClick}
+    &gt;
+      {children}
+    &lt;/button&gt;
+  );
+}</code></pre><pre><code>/* Step 1: Touch target size and interactive button states */
+.btn {
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-alt);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}</code></pre><p>Thẻ <code>&lt;button type="button"&gt;</code> trả lại đầy đủ hành vi bàn phím mà không cần tự bắt phím, còn <code>:not(:disabled)</code> giữ nút đang khoá đứng yên khi rê qua.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>opacity</code> của <code>.btn:disabled</code> lên <code>1</code>. Nút Khôi phục trông như bấm được dù không chạy gì. Xem xong bạn trả lại giá trị cũ.</p>
+
+<h3>Bước 2: Vẽ vòng chọn đẹp mà vẫn rõ với <code>:focus-visible</code></h3>
+<p>Vòng chọn tiêu điểm giống như đèn rọi sân khấu cho người đi bằng bàn phím. Viết <code>outline: none</code> vì thấy bấm chuột bị vướng viền sẽ tắt luôn đèn sân khấu khiến người nhấn Tab bước đi trong bóng tối. Lớp giả <code>:focus-visible</code> chỉ bật đèn khi bạn dùng bàn phím, còn <code>outline-offset</code> chừa một khe nhỏ để vòng không dính vào viền nút.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-2.webp" width="960" height="560" loading="lazy" alt="Bảng tài liệu với vòng chọn xanh đậm tách rõ khỏi viền nút ghim đầu tiên"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút. Bạn điền lớp giả tiêu điểm dành cho bàn phím và chọn độ dày cho <code>outline</code> để vòng hiện rõ. Kế đó, bạn thêm <code>outline-offset</code> tách vòng khỏi mép nút, rồi hoàn thiện truy vấn <code>prefers-reduced-motion</code> để tắt chuyển tiếp khi người dùng muốn giảm chuyển động.</p>
+<pre><code>.btn:___,
+.btn.is-focus {
+  outline: ___ solid var(--ring);
+  outline-offset: ___;
+}
+
+.btn-danger:focus-visible {
+  outline-color: var(--danger);
+}
+
+@media (prefers-reduced-motion: ___) {
+  .btn {
+    transition: none;
+  }
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.6:</strong> truy vấn <code>prefers-reduced-motion</code> hỏi hệ điều hành xem người dùng có muốn giảm chuyển động không để bỏ hiệu ứng thừa.</p></div>
+<p><strong>Đúng rồi khi:</strong> bạn nhấn <code>Tab</code> thấy vòng xanh tách rõ khỏi mép nút trên cả hai nền, còn bấm chuột thì vòng không bám lại.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bộ chọn nào chỉ hiện vòng chọn khi đi bằng bàn phím thay vì lúc bấm chuột?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hãy dùng lớp giả tiêu điểm dành cho bàn phím, chọn độ dày vừa đủ rõ khi lướt mắt, chừa một khe tách đủ thoáng để vòng không dính vào viền nút và dùng từ khoá giảm chuyển động trong truy vấn media.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>.btn:focus-visible</code>, <code>outline: 2px solid var(--ring);</code>, <code>outline-offset: 2px;</code> và <code>@media (prefers-reduced-motion: reduce)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Visible focus ring for keyboard navigation */
+.btn:focus-visible,
+.btn.is-focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.btn-danger:focus-visible {
+  outline-color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}</code></pre><p><code>outline</code> vẽ ngoài hộp nên không làm xô lệch nút, còn <code>--ring</code> tự sáng lên ở nền tối.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đặt <code>outline-offset</code> thành <code>0px</code> rồi nhấn Tab tới nút ghim đầu tiên. Vòng chọn dính vào viền xanh sẵn có thành một nét đục. Xem xong bạn trả lại giá trị cũ.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: xoá <code>outline: none</code> cho gọn mắt.</strong> Tắt vòng chọn khiến người dùng bàn phím mất dấu hoàn toàn. Hãy giữ nguyên vòng chọn và chỉnh nó qua <code>:focus-visible</code>.</p></div>
+
+<h3>Bước 3: Hộp thoại <code>&lt;dialog&gt;</code> giữ và trả tiêu điểm</h3>
+<p>Mở thẻ <code>&lt;dialog&gt;</code> bằng <code>showModal()</code> giống như bước vào phòng họp rồi khép cửa lại. Trình duyệt tự lo lớp trên cùng, tấm màn mờ, khoá nền phía sau (<code>inert</code>) để <code>Tab</code> ở yên bên trong và phím <code>Escape</code>. Mã React của bạn chỉ cần đồng bộ <code>onClose</code> về state và trả tiêu điểm về nút cũ qua <code>triggerRef</code>, hoặc về <code>fallbackRef</code> nếu dòng đó đã bị xoá.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-3.webp" width="960" height="560" loading="lazy" alt="Hộp thoại xác nhận xoá mở giữa màn hình trên nền mờ với hai nút Giữ lại và Xoá tài liệu"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Trong <code>ConfirmDialog</code>, bạn điền thẻ hộp thoại gốc và gọi phương thức mở modal trên <code>el</code> để trình duyệt khoá nền sau. Tiếp theo, bạn gắn prop sự kiện đóng để bắt phím Escape và gọi phương thức trả tiêu điểm trên <code>target</code>. Cuối cùng, bạn điền phần tử giả để tô tấm nền mờ phía sau hộp thoại.</p>
+<pre><code>function ConfirmDialog({ doc, triggerRef, fallbackRef, onCancel, onConfirm }) {
+  const dialogRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() =&gt; {
+    const el = dialogRef.current;
+    if (!el) return;
+    if (doc) {
+      if (!el.open) el.___();
+      wasOpenRef.current = true;
+    } else if (wasOpenRef.current) {
+      if (el.open) el.close();
+      wasOpenRef.current = false;
+      const target = triggerRef.current?.isConnected
+        ? triggerRef.current
+        : fallbackRef.current;
+      target?.___();
+    }
+  }, [doc, triggerRef, fallbackRef]);
+
+  function handleClose() {
+    if (doc) onCancel();
+  }
+
+  return (
+    &lt;___
+      ref={dialogRef}
+      className="confirm-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-desc"
+      ___={handleClose}
+      onClick={(e) =&gt; { if (e.target === dialogRef.current) onCancel(); }}
+    &gt;
+      {doc &amp;&amp; (
+        &lt;div className="dialog-body"&gt;
+          &lt;h2 id="dialog-title" className="dialog-title"&gt;Xoá khỏi danh sách nhóm?&lt;/h2&gt;
+          &lt;p id="dialog-desc" className="dialog-desc"&gt;
+            Tài liệu &lt;strong&gt;{doc.title}&lt;/strong&gt; sẽ được gỡ khỏi kệ dùng chung. Bạn vẫn có thể khôi phục danh sách mẫu ngay sau đó.
+          &lt;/p&gt;
+          &lt;div className="dialog-actions"&gt;
+            &lt;ActionButton onClick={onCancel}&gt;Giữ lại&lt;/ActionButton&gt;
+            &lt;ActionButton className="btn-danger" onClick={() =&gt; onConfirm(doc)}&gt;
+              Xoá tài liệu
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/dialog&gt;
+  );
+}
+
+.confirm-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(15, 23, 20, 0.18);
+}
+
+.confirm-dialog::___ {
+  background: rgba(16, 22, 20, 0.45);
+}
+
+.dialog-body {
+  padding: 24px;
+}
+
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.dialog-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+  color: #ffffff;
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> hàm <code>min(440px, calc(100vw - 32px))</code> giữ hộp thoại gọn trên máy tính mà vẫn có lề an toàn trên điện thoại.</p></div>
+<p><strong>Đúng rồi khi:</strong> nhấn <code>Enter</code> ở nút thùng rác mở hộp thoại trên nền mờ, <code>Tab</code> chỉ xoay giữa hai nút bên trong, <code>Escape</code> trả tiêu điểm về nút thùng rác cũ, còn bấm Xoá tài liệu thì tiêu điểm nhảy về nút Tất cả.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Phương thức mở nào của hộp thoại khoá nền phía sau thành modal, và sự kiện nào báo cho React biết Escape vừa đóng hộp?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng thẻ hộp thoại gốc, mở bằng phương thức có chữ modal, bắt sự kiện đóng kiểu React, gọi phương thức tiêu điểm trên phần tử đích và dùng phần tử giả cho tấm phông mờ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>el.showModal()</code>, <code>target?.focus()</code>, <code>&lt;dialog</code>, <code>onClose={handleClose}</code> và <code>.confirm-dialog::backdrop</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Native modal dialog that traps focus and returns it on close */
+function ConfirmDialog({ doc, triggerRef, fallbackRef, onCancel, onConfirm }) {
+  const dialogRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() =&gt; {
+    const el = dialogRef.current;
+    if (!el) return;
+    if (doc) {
+      if (!el.open) el.showModal();
+      wasOpenRef.current = true;
+    } else if (wasOpenRef.current) {
+      if (el.open) el.close();
+      wasOpenRef.current = false;
+      const target = triggerRef.current?.isConnected
+        ? triggerRef.current
+        : fallbackRef.current;
+      target?.focus();
+    }
+  }, [doc, triggerRef, fallbackRef]);
+
+  function handleClose() {
+    if (doc) onCancel();
+  }
+
+  return (
+    &lt;dialog
+      ref={dialogRef}
+      className="confirm-dialog"
+      aria-labelledby="dialog-title"
+      aria-describedby="dialog-desc"
+      onClose={handleClose}
+      onClick={(e) =&gt; { if (e.target === dialogRef.current) onCancel(); }}
+    &gt;
+      {doc &amp;&amp; (
+        &lt;div className="dialog-body"&gt;
+          &lt;h2 id="dialog-title" className="dialog-title"&gt;Xoá khỏi danh sách nhóm?&lt;/h2&gt;
+          &lt;p id="dialog-desc" className="dialog-desc"&gt;
+            Tài liệu &lt;strong&gt;{doc.title}&lt;/strong&gt; sẽ được gỡ khỏi kệ dùng chung. Bạn vẫn có thể khôi phục danh sách mẫu ngay sau đó.
+          &lt;/p&gt;
+          &lt;div className="dialog-actions"&gt;
+            &lt;ActionButton onClick={onCancel}&gt;Giữ lại&lt;/ActionButton&gt;
+            &lt;ActionButton className="btn-danger" onClick={() =&gt; onConfirm(doc)}&gt;
+              Xoá tài liệu
+            &lt;/ActionButton&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/dialog&gt;
+  );
+}</code></pre><pre><code>/* Step 3: Native dialog surface and dimmed backdrop */
+.confirm-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(15, 23, 20, 0.18);
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(16, 22, 20, 0.45);
+}
+
+.dialog-body {
+  padding: 24px;
+}
+
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.dialog-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+  color: #ffffff;
+}</code></pre><p>Đặt nút Giữ lại lên trước giúp tiêu điểm mặc định rơi vào lựa chọn an toàn, còn <code>wasOpenRef</code> tránh trả tiêu điểm nhầm lúc mới tải trang.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>el.showModal()</code> sang <code>el.show()</code> rồi bấm nút xoá. Nền mờ biến mất, <code>Escape</code> không đóng được và phím <code>Tab</code> trôi thẳng ra danh sách sau. Xem xong bạn trả về <code>showModal()</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: dùng <code>&lt;dialog open&gt;</code> hoặc <code>show()</code>.</strong> Hai cách này không khoá nền nên không có <code>::backdrop</code> và không giữ Tab. Hãy luôn gọi <code>showModal()</code> trong <code>useEffect</code>.</p></div>
+
+<h3>Bước 4: Nói cho trình đọc màn hình biết điều đang xảy ra</h3>
+<p>Nút chỉ vẽ biểu tượng giống như bạn gật đầu khi đang nghe điện thoại. Người đối diện thấy ngay, còn đầu dây bên kia chỉ nghe im lặng. Khi bạn đặt tên nút, báo trạng thái bật tắt và thêm thanh thông báo trực tiếp, mọi tín hiệu bằng mắt đều thành lời đọc rõ ràng.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/buoc-4.webp" width="960" height="600" loading="lazy" alt="Bảng tài liệu hoàn chỉnh có thanh trạng thái gọn ở đáy báo số tài liệu và số mục đã ghim"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Trong <code>DocRowActions</code>, bạn điền thuộc tính trạng thái nhấn cho nút ghim và thuộc tính nhãn đọc cho cả hai nút biểu tượng. Ở <code>StatusBanner</code>, bạn điền giá trị cho <code>role</code> và <code>aria-live</code> để trình đọc màn hình đọc nhẹ câu thông báo mới khi người dùng ngừng tay.</p>
+<pre><code>function DocRowActions({ doc, isFocusDemo, onTogglePin, onRequestDelete }) {
+  return (
+    &lt;div className="doc-actions"&gt;
+      &lt;button
+        type="button"
+        className={`btn icon-btn ${doc.pinned ? 'is-active' : ''} ${isFocusDemo ? 'is-focus' : ''}`.trim()}
+        ___={doc.pinned}
+        ___={doc.pinned ? `Bỏ ghim ${doc.title}` : `Ghim ${doc.title}`}
+        onClick={() =&gt; onTogglePin(doc)}
+      &gt;
+        &lt;PinIcon filled={doc.pinned} /&gt;
+      &lt;/button&gt;
+      &lt;button
+        type="button"
+        className="btn icon-btn btn-delete"
+        ___={`Xoá ${doc.title}`}
+        onClick={(e) =&gt; onRequestDelete(doc, e.currentTarget)}
+      &gt;
+        &lt;TrashIcon /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function StatusBanner({ message }) {
+  return (
+    &lt;p className="status-bar" role="___" aria-live="___"&gt;
+      {message}
+    &lt;/p&gt;
+  );
+}
+
+.status-bar {
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> thanh trạng thái hiện ở đáy bảng và đổi chữ mỗi lần bạn ghim hay xoá, còn ngăn Accessibility trong DevTools hiện đủ tên tiếng Việt cho từng nút biểu tượng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu mọi nút thùng rác đều không gắn tên tài liệu kèm theo, người nghe máy đọc làm sao biết mình sắp xoá dòng nào? Và thao tác ghim một mục nên ngắt lời ngay hay chờ câu hiện tại đọc xong?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nút bật tắt cần thuộc tính ARIA báo trạng thái đang nhấn, nút chỉ có hình vẽ cần thuộc tính gán nhãn văn bản trực tiếp, còn thanh thông báo đáy cần vai trò báo trạng thái nhẹ nhàng cùng mức đọc lịch sự.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>aria-pressed={doc.pinned}</code> và <code>aria-label</code> trên hai nút, cùng <code>role="status"</code> và <code>aria-live="polite"</code> trên thanh thông báo.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Screen-reader labels, toggle states, and polite live announcements */
+function DocRowActions({ doc, isFocusDemo, onTogglePin, onRequestDelete }) {
+  return (
+    &lt;div className="doc-actions"&gt;
+      &lt;button
+        type="button"
+        className={`btn icon-btn ${doc.pinned ? 'is-active' : ''} ${isFocusDemo ? 'is-focus' : ''}`.trim()}
+        aria-pressed={doc.pinned}
+        aria-label={doc.pinned ? `Bỏ ghim ${doc.title}` : `Ghim ${doc.title}`}
+        onClick={() =&gt; onTogglePin(doc)}
+      &gt;
+        &lt;PinIcon filled={doc.pinned} /&gt;
+      &lt;/button&gt;
+      &lt;button
+        type="button"
+        className="btn icon-btn btn-delete"
+        aria-label={`Xoá ${doc.title}`}
+        onClick={(e) =&gt; onRequestDelete(doc, e.currentTarget)}
+      &gt;
+        &lt;TrashIcon /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function StatusBanner({ message }) {
+  return (
+    &lt;p className="status-bar" role="status" aria-live="polite"&gt;
+      {message}
+    &lt;/p&gt;
+  );
+}</code></pre><pre><code>/* Step 4: Polite live region status bar */
+.status-bar {
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}</code></pre><p>Gắn tên tài liệu vào <code>aria-label</code> giúp phân biệt từng dòng ngay khi nghe, còn <code>role="status"</code> và <code>aria-live="polite"</code> đọc cập nhật mới mà không cắt lời.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> xoá <code>aria-label</code> ở nút ghim rồi soi ngăn Accessibility trong DevTools. Tên tiếp cận lập tức rỗng vì SVG đã ẩn bằng <code>aria-hidden="true"</code>. Soi xong bạn khôi phục lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim.html?lang=vi" target="_blank" rel="noopener">
+    <span class="lc-ico">🎛</span>
+    <span class="lc-body"><span class="lc-title">Mở trang mô phỏng: kéo thử thông số trạng thái và bàn phím</span><span class="lc-sub">Kéo độ dày vòng chọn, khoảng tách, chiều cao nút và mở hộp thoại thật</span></span>
+    <span class="lc-cta">Mở mô phỏng</span>
+  </a>
+</div>
+<p>Giờ mình so lại ba câu đoán đầu bài. Mỗi nút cao tối thiểu <code>44px</code>, nút Khôi phục mờ còn <code>0,45</code>, nút nhấn giữ lún <code>1px</code>, còn vòng chọn dày <code>2px</code> và tách mép <code>2px</code> với tương phản 6,46 lần ở nền sáng và 9,19 lần ở nền tối.</p>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Chiều cao tối thiểu nút</td><td><code>44px</code></td><td>Đủ vùng chạm an toàn và cân với biểu tượng 20 điểm ảnh kèm đệm 11 điểm ảnh.</td></tr>
+    <tr><td>Độ mờ nút đang khoá</td><td><code>0,45</code></td><td>Nhìn rõ là chưa bấm được nhưng chữ vẫn đọc ra dễ dàng.</td></tr>
+    <tr><td>Vòng chọn <code>:focus-visible</code></td><td><code>2px</code> dày, <code>2px</code> tách</td><td>Tách khỏi viền nút đang chọn sẵn và vượt ngưỡng tương phản 3 lần ở hai nền.</td></tr>
+    <tr><td>Thanh trạng thái đáy</td><td><code>13px</code>, tương phản <code>5,75</code> lần</td><td>Nhẹ mắt so với chữ chính nhưng vẫn đạt chuẩn AA ở cả hai nền.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Chiều cao tối thiểu của nút bấm trong lời giải: 44 px (bản xấu chỉ có 26 px ở nút ghim).
+Vòng chọn khi nhấn Tab: nét dày 2 px, tách khỏi viền nút 2 px.
+Tương phản vòng chọn trên nền thẻ ở chế độ sáng: 6,46 lần, đạt ngưỡng 3,00 cho thành phần giao diện.
+Tương phản vòng chọn trên nền thẻ ở chế độ tối: 9,19 lần, đạt ngưỡng 3,00 cho thành phần giao diện.
+Tương phản chữ thanh trạng thái ở chế độ sáng: 5,75 lần, đạt mức AA.
+Tương phản chữ thanh trạng thái ở chế độ tối: 6,22 lần, đạt mức AA.
+Tương phản chữ thanh trạng thái ở bản xấu: 2,03 lần, dưới ngưỡng AA 4,50.</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> trong năm phút, thử đi bằng <code>Tab</code> và <code>Escape</code>, rồi bấm tìm bảy lỗi ở mục 2 trên trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi trong bản xấu</summary>
+<ol>
+  <li>Thanh lọc dùng thẻ <code>div</code> nên phím Tab bỏ qua và thiếu <code>aria-pressed</code>.</li>
+  <li>Nút xoá bị gỡ sạch vòng chọn bằng <code>outline: none</code> nên mất dấu bàn phím.</li>
+  <li>Nút ghim chỉ rộng cao 26 điểm ảnh, làm bằng <code>div</code> và thiếu cả <code>aria-label</code> lẫn <code>aria-pressed</code>.</li>
+  <li>Nút Khôi phục thiếu <code>disabled</code> và trạng thái rê nhấn nên luôn trông như bấm được.</li>
+  <li>Hộp thoại làm bằng <code>div</code> thường thay cho <code>&lt;dialog&gt;</code> và <code>showModal()</code> nên Tab trôi ra ngoài.</li>
+  <li>Đóng hộp thoại không lưu <code>triggerRef</code> nên tiêu điểm bị rơi mất.</li>
+  <li>Dòng trạng thái thiếu <code>role="status"</code> và chữ xám nhạt chỉ đạt tương phản 2,03 lần.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục 3 trên trang mô phỏng, dán tệp HTML rồi bấm Chấm bài để máy kiểm tra trong khung cách ly và chồng hình lên mẫu. Sửa xong thì mở <a href="/tai-lieu/ttg/ttg-10-3-trang-thai-ban-phim/loi-giai.html" target="_blank" rel="noopener">tệp lời giải mẫu</a> để so sau cùng.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Tự làm trong 30 đến 45 phút, không nhờ AI viết hộ.</strong> Đổi bảng vừa dựng thành danh sách của riêng bạn với ít nhất ba quyết định khác mẫu mà vẫn qua máy chấm.</p>
+<p>Giữ nguyên <code>#root</code>, các lớp <code>.panel</code>, <code>.btn</code>, <code>.doc-row</code>, <code>.btn-delete</code>, thẻ <code>&lt;dialog&gt;</code> có <code>aria-labelledby</code> và vùng <code>role="status"</code>. Máy chấm chấp nhận vòng dày <code>2px</code> tới <code>4px</code>, tách <code>1px</code> tới <code>5px</code>, nút cao từ <code>44px</code>, độ mờ khoá <code>0,30</code> tới <code>0,65</code>, tương phản vòng từ <code>3,00</code> và thanh trạng thái từ <code>4,50</code>. Bạn tự do đổi màu nhấn, bo góc và nội dung; ví dụ màu xanh chàm <code>#1d4ed8</code> (tối <code>#7aa2ff</code>), vòng <code>3px</code> tách <code>3px</code>, nút cao <code>48px</code> và độ mờ <code>0,50</code> vẫn đạt đủ.</p>
+<p><strong>Đạt khi:</strong> qua 8 trên 8 tiêu chí máy chấm, thao tác trọn vòng bằng bàn phím thuần và không tràn ngang ở 390 điểm ảnh.</p>
+</div>
+<p>Làm xong, ghi nhanh <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã chọn đổi gì so với mẫu.</li>
+  <li>Vì sao bạn chọn phương án đó.</li>
+  <li>Bạn đã thử gì rồi bỏ.</li>
+</ol>
+<p>Ví dụ: mình đổi sang bốn bài đọc cuối tuần, nâng vòng chọn lên 3 điểm ảnh màu xanh chàm cho rõ trên màn hình cũ, và bỏ bóng đậm vì thấy nặng mắt ở nền tối.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Trong React, bạn dựng hộp thoại xác nhận cho bàn phím thế nào, và vì sao không dùng <code>div</code>?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Hộp thoại bằng <code>div</code> hay để Tab trôi ra sau và rơi tiêu điểm khi đóng. Mình dùng <code>&lt;dialog&gt;</code> mở bằng <code>showModal()</code> trong <code>useEffect</code> để trình duyệt lo lớp trên cùng, nền mờ, khoá nền và <code>Escape</code>. Đánh đổi là mình phải đồng bộ <code>onClose</code> về state và dùng <code>triggerRef</code> trả tiêu điểm về nút cũ hoặc nút lọc dự phòng, rồi kiểm lại bằng bàn phím thuần trên DevTools."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "A div overlay lets Tab leak behind it and drops focus on close. I use native dialog with showModal inside useEffect so the browser handles top-layer stacking, backdrop, inert background, and Escape, then I sync onClose to React state and restore focus through a trigger ref with a fallback."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">:focus-visible</span><span class="v">chỉ hiện vòng chọn khi đi bằng phím, giữ gọn khi bấm chuột.</span></div>
+  <div class="kv"><span class="k">showModal()</span><span class="v">mở hộp thoại khoá nền trên lớp trên cùng và giữ Tab bên trong.</span></div>
+  <div class="kv"><span class="k">inert</span><span class="v">tạm vô hiệu phần nền phía sau hộp thoại với cả chuột lẫn phím.</span></div>
+  <div class="kv"><span class="k">aria-pressed</span><span class="v">báo cho trình đọc màn hình biết nút bật tắt đang bật hay tắt.</span></div>
+  <div class="kv"><span class="k">role="status"</span><span class="v">vùng thông báo nhẹ đọc cập nhật mới khi người dùng tạm dừng.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Dùng <code>&lt;button type="button"&gt;</code> cao tối thiểu 44 điểm ảnh và đủ trạng thái rê, nhấn, bật, khoá.</li>
+  <li>Vẽ vòng chọn bằng <code>:focus-visible</code> kèm <code>outline-offset</code>, không xoá trắng <code>outline</code>.</li>
+  <li>Mở <code>&lt;dialog&gt;</code> bằng <code>showModal()</code>, đồng bộ <code>onClose</code> và trả tiêu điểm về nút mở hoặc nút dự phòng.</li>
+  <li>Gắn <code>aria-label</code> cho nút biểu tượng, <code>aria-pressed</code> cho nút bật tắt và <code>role="status"</code> cho thanh thông báo.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Phần tử &lt;dialog&gt;</span><span class="lc-sub">developer.mozilla.org · Cách dùng showModal(), ::backdrop và sự kiện close</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible" target="_blank" rel="noopener">
+  <span class="lc-ico">📘</span>
+  <span class="lc-body"><span class="lc-title">MDN: Lớp giả :focus-visible</span><span class="lc-sub">developer.mozilla.org · Phân biệt tiêu điểm bàn phím với cú bấm chuột</span></span>
+</a>

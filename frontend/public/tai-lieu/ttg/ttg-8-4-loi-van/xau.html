@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lời văn của Sổ Đọc — Bản xấu</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --ink: #1b201e;
+      --muted: #6e7571;
+      --line: #d9d6cc;
+      --accent: #0f6e56;
+      --danger: #d9381e;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15px/1.5 var(--font);
+    }
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+    .page-head {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-head h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+    }
+    .block {
+      margin-top: 26px;
+    }
+    .block-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 640;
+    }
+    .voice-sheet {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .voice-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 8px 14px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+    .voice-row:first-child { border-top: 0; }
+    @media (max-width: 720px) {
+      .voice-row { grid-template-columns: 1fr; }
+    }
+    .voice-moment { font-size: 13px; font-weight: 600; color: var(--accent); }
+    .voice-old { color: var(--muted); }
+    .voice-new { color: var(--ink); }
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .pair { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    .card-copy {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+    .btn {
+      font: inherit;
+      font-size: 13px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: #f0efe9;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      font: inherit;
+      background: var(--surface);
+      border: 1px solid #d99b8c;
+      border-radius: 6px;
+    }
+    .err-msg {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--danger);
+    }
+    .prose-good {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.15;
+      color: var(--muted);
+    }
+    [data-loi] {
+      scroll-margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>Lời văn của Sổ Đọc</h1>
+      <p class="lead">Bảng câu mẫu và ba khối giao diện còn mắc bảy lỗi thường gặp.</p>
+    </header>
+
+    <section class="block">
+      <h2 class="block-title">Năm câu mẫu giữ giọng</h2>
+      <div class="voice-sheet" id="voice-sheet">
+        <div class="voice-row">
+          <span class="voice-moment">Lúc trống</span>
+          <span class="voice-old">Không tìm thấy bản ghi.</span>
+          <span class="voice-new">Kệ sách còn trống. Thêm cuốn bạn đang đọc dở nhé.</span>
+        </div>
+        <div class="voice-row">
+          <span class="voice-moment">Nút chính</span>
+          <span class="voice-old">Xác nhận</span>
+          <span class="voice-new">Lưu vào kệ</span>
+        </div>
+        <div class="voice-row">
+          <span class="voice-moment">Lúc chờ</span>
+          <span class="voice-old">Đang xử lý yêu cầu</span>
+          <span class="voice-new">Đang lưu ghi chú của bạn</span>
+        </div>
+        <div class="voice-row">
+          <span class="voice-moment">Lúc lỗi</span>
+          <span class="voice-old">Lỗi nhập liệu không hợp lệ.</span>
+          <span class="voice-new">Email còn thiếu đuôi tên miền.</span>
+        </div>
+        <div class="voice-row" data-loi="2">
+          <span class="voice-moment">Lúc xong</span>
+          <span class="voice-old">Thao tác thành công.</span>
+          <span class="voice-new">TUYỆT VỜI QUÁ BẠN ƠI!! Thao tác đã thành công rực rỡ!!</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="block-title">Hộp xác nhận xóa</h2>
+      <div class="pair">
+        <article class="panel panel--before" data-loi="1">
+          <span class="tag">Trước</span>
+          <h3 class="card-title">Xác nhận thao tác</h3>
+          <p class="card-copy">Bạn có chắc chắn muốn thực hiện hành động này không? Dữ liệu sẽ bị xóa khỏi danh sách.</p>
+        </article>
+        <article class="panel panel--after" id="dialog-after">
+          <span class="tag">Sau</span>
+          <h3 class="card-title" data-loi="3">Xác nhận thao tác</h3>
+          <p class="card-copy">Bạn có chắc muốn tiếp tục thao tác xóa khỏi danh sách hiện tại không?</p>
+          <div class="actions" data-loi="4">
+            <button class="btn btn--ghost" type="button">Hủy</button>
+            <button class="btn btn--danger" type="button">Đồng ý</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="block-title">Ô nhập có báo lỗi</h2>
+      <div class="pair">
+        <article class="panel panel--before">
+          <span class="tag">Trước</span>
+          <label class="field-label" for="u-email-1">Email</label>
+          <input class="input" id="u-email-1" type="email" value="minhanh@gmail" readonly>
+        </article>
+        <article class="panel panel--after" id="field-after">
+          <span class="tag">Sau</span>
+          <label class="field-label" for="u-email-2">Email</label>
+          <input class="input input--err" id="u-email-2" type="email" value="minhanh@gmail" data-loi="5" readonly>
+          <p class="err-msg" id="err-after" data-loi="6">LỖI: Bạn đã nhập sai định dạng email! Vui lòng nhập lại đúng quy định.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="block-title">Thông báo khi mất mạng</h2>
+      <div class="pair">
+        <article class="panel panel--before">
+          <span class="tag">Trước</span>
+          <h3 class="card-title">Thông báo gián đoạn đồng bộ</h3>
+          <p class="card-copy">Mạng bị ngắt khi đang gửi dữ liệu lên máy chủ.</p>
+        </article>
+        <article class="panel panel--after" id="notice-after">
+          <span class="tag">Sau</span>
+          <h3 class="card-title notice-head">Thông báo gián đoạn đồng bộ</h3>
+          <p class="prose-good" data-loi="7">Hệ thống ghi nhận tài khoản của quý khách chưa hoàn tất quá trình đồng bộ hóa dữ liệu đọc sách lên máy chủ lưu trữ do kết nối mạng tạm thời bị gián đoạn. Vui lòng nhấn nút bên dưới để thử tiến hành lại quy trình đồng bộ.</p>
+          <div class="actions">
+            <button class="btn btn--accent" type="button">Tiếp tục thực hiện</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đường path và đường cong Bézier — Mô phỏng</title>
+<meta name="tieu-de-en" content="Paths and hand-drawn Bézier curves — Interactive lab">
+<meta name="tieu-de-vi" content="Đường path và đường cong Bézier — Mô phỏng">
+<link rel="stylesheet" href="chung.css">
+<script src="chung.js"></script>
+<style>
+  :root {
+    --stage-bg: #efeee6;
+    --grid-line: rgba(34, 48, 43, 0.11);
+    --axis-line: rgba(15, 110, 86, 0.28);
+    --pot: #efe6d5;
+    --pot-rim: #e1d3ba;
+    --leaf: #3f7d65;
+    --leaf-shade: #2d5f4c;
+    --sun: #f3ddb0;
+    --sun-line: #b8751e;
+    --stroke: #22302b;
+    --eye: #22302b;
+    --catchlight: #ffffff;
+    --ground-shadow: rgba(34, 48, 43, 0.14);
+    --handle-stroke: #0f6e56;
+    --handle-warn: #a33b1f;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --stage-bg: #131a1c;
+      --grid-line: rgba(215, 227, 221, 0.1);
+      --axis-line: rgba(111, 208, 174, 0.3);
+      --pot: #2b3532;
+      --pot-rim: #212a27;
+      --leaf: #56a88a;
+      --leaf-shade: #3c7d65;
+      --sun: #30291c;
+      --sun-line: #e3a349;
+      --stroke: #d7e3dd;
+      --eye: #82e6c3;
+      --catchlight: #ffffff;
+      --ground-shadow: rgba(0, 0, 0, 0.42);
+      --handle-stroke: #6fd0ae;
+      --handle-warn: #f2a08a;
+    }
+  }
+
+  .links-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    margin: 0 0 var(--s5);
+    font-size: var(--c1);
+  }
+
+  .links-bar a {
+    color: var(--nhan);
+  }
+
+  .lab-grid {
+    display: grid;
+    gap: var(--s5);
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lab-grid > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 780px) {
+    .lab-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .stage-box {
+    background: var(--stage-bg);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    padding: var(--s3);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .stage-box svg {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 320px;
+    height: auto;
+    touch-action: none;
+  }
+
+  .pot-fill { fill: var(--pot); }
+  .pot-rim { fill: var(--pot-rim); }
+  .leaf-fill { fill: var(--leaf); }
+  .leaf-shade { fill: var(--leaf-shade); }
+  .sun-fill { fill: var(--sun); }
+  .eye { fill: var(--eye); }
+  .catchlight { fill: var(--catchlight); }
+  .ground-shadow { fill: var(--ground-shadow); }
+  .line-only { fill: none; }
+
+  .ctrl-grid {
+    display: grid;
+    gap: var(--s3) var(--s4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    margin: 0 0 var(--s4);
+  }
+
+  .ctrl {
+    display: grid;
+    gap: var(--s1);
+    min-width: 0;
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .ctrl input[type="range"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ctrl-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    color: var(--chu);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0 0 var(--s4);
+  }
+
+  .handle-dot {
+    cursor: grab;
+  }
+
+  .handle-dot:active {
+    cursor: grabbing;
+  }
+
+  .diff-list {
+    margin: 0 0 var(--s3);
+    padding-left: 1.25rem;
+    font-size: var(--c1);
+  }
+
+  .diff-list li {
+    margin-bottom: var(--s1);
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s2);
+    margin: 0 0 var(--s2);
+    font-size: var(--c1);
+    color: var(--phu);
+  }
+
+  .code-out {
+    font-size: 13px;
+    line-height: 1.5;
+    max-height: 300px;
+    max-width: 100%;
+    overflow: auto;
+  }
+
+  /* Spot the 7 mistakes */
+  [data-xau] .hit-target {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 24;
+    cursor: pointer;
+  }
+
+  [data-xau] .hit-area {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 14;
+    cursor: pointer;
+  }
+
+  [data-xau] .hit-sun {
+    stroke-width: 30;
+  }
+
+  [data-xau] .hit-pot {
+    stroke-width: 2;
+  }
+
+  [data-xau] .hit-rim {
+    stroke-width: 6;
+  }
+
+  [data-xau] [role="button"]:focus-visible {
+    outline: none;
+    stroke: var(--nhan);
+    stroke-width: 5;
+    stroke-dasharray: 5 4;
+  }
+
+  .hint-ring {
+    fill: none;
+    stroke: var(--canh);
+    stroke-width: 3;
+    stroke-dasharray: 6 5;
+    pointer-events: none;
+  }
+
+  .found-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .found-item {
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3);
+    font-size: var(--c1);
+    overflow-wrap: break-word;
+  }
+
+  .found-item strong {
+    display: block;
+    margin-bottom: var(--s1);
+    color: var(--chu);
+  }
+
+  /* Self-grader & overlay */
+  textarea.code-input {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--s3);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--chu);
+    background: var(--nen);
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    resize: vertical;
+    margin: 0 0 var(--s3);
+  }
+
+  .grade-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s4);
+    display: grid;
+    gap: var(--s2);
+  }
+
+  .grade-row {
+    border: 1px solid var(--ke);
+    border-radius: 8px;
+    padding: var(--s3);
+    font-size: var(--c1);
+    background: var(--nen);
+    overflow-wrap: break-word;
+  }
+
+  .grade-row.ok {
+    background: var(--nhan-nen);
+    border-color: var(--nhan);
+  }
+
+  .grade-row.bad {
+    background: var(--canh-nen);
+    border-color: var(--canh);
+  }
+
+  .grade-title {
+    font-weight: 650;
+    margin-bottom: 2px;
+  }
+
+  .overlay-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    background: var(--stage-bg);
+    border: 1px solid var(--ke);
+    border-radius: var(--bo);
+    overflow: hidden;
+  }
+
+  .overlay-base,
+  .overlay-user {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .overlay-user {
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .hidden-frame {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    left: -9999px;
+    top: 0;
+    border: 0;
+    visibility: hidden;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="dau">
+    <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-6-2-duong-path">
+      <span data-en>Back to the lesson</span>
+      <span data-vi>Về bài học</span>
+    </a>
+    <button id="doi-tieng" type="button">English</button>
+  </div>
+
+  <h1>
+    <span data-en>Paths and hand-drawn Bézier curves</span>
+    <span data-vi>Đường path và đường cong Bézier vẽ tay</span>
+  </h1>
+  <p class="phu">
+    <span data-en>Pull the handles, spot seven real path mistakes, then grade and overlay your own file against the model.</span>
+    <span data-vi>Kéo tay cầm để thấy đường cong đổi ngay, tìm bảy lỗi path thường gặp, rồi tự chấm và chồng hình mã của bạn lên mẫu.</span>
+  </p>
+
+  <nav class="links-bar" aria-label="Lesson files">
+    <a href="ttg-6-2-duong-path/mau.html" target="_blank" rel="noopener"><span data-en>Model (mau.html)</span><span data-vi>Bản mẫu (mau.html)</span></a>
+    <a href="ttg-6-2-duong-path/bat-dau.html" target="_blank" rel="noopener"><span data-en>Starter (bat-dau.html)</span><span data-vi>Tệp bắt đầu (bat-dau.html)</span></a>
+    <a href="ttg-6-2-duong-path/xau.html" target="_blank" rel="noopener"><span data-en>Ugly version (xau.html)</span><span data-vi>Bản xấu (xau.html)</span></a>
+    <a href="ttg-6-2-duong-path/loi-giai.html" target="_blank" rel="noopener"><span data-en>Solution (loi-giai.html)</span><span data-vi>Lời giải (loi-giai.html)</span></a>
+  </nav>
+
+  <!-- Section 1: Pull handles & sliders -->
+  <section class="san" aria-labelledby="sec-keo">
+    <h2 id="sec-keo">
+      <span data-en>1. Pull the handles and read the path</span>
+      <span data-vi>1. Kéo thử tay cầm và đọc lệnh path</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Drag the round control points right on the drawing or move the sliders. Watch the stem join angle stay at 0 degrees only when both handles line up.</span>
+      <span data-vi>Bạn có thể kéo trực tiếp các chấm tay cầm ngay trên hình hoặc kéo thanh trượt. Hãy để ý góc nối thân cây chỉ bằng 0 độ khi hai tay cầm nằm thẳng hàng.</span>
+    </p>
+
+    <div class="lab-grid">
+      <div>
+        <div class="stage-box">
+          <svg id="lab-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Interactive Mầm Gốm SVG">
+            <g id="lab-grid"></g>
+            <ellipse cx="160" cy="274" rx="64" ry="8" class="ground-shadow"/>
+            <path id="lab-sun-arc" class="sun-fill" d="M 88 164 A 72 72 0 0 1 232 164 Z"/>
+            <path id="lab-sun-halo" class="line-only" stroke="var(--sun-line)" stroke-width="2" stroke-linecap="round" d="M 76 164 A 84 84 0 0 1 244 164"/>
+            <path id="lab-stem" class="line-only" stroke="var(--stroke)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M 160 164 C 160 148, 142 146, 152 130 C 162 114, 168 106, 160 96"/>
+            <path id="lab-pot-body" class="pot-fill" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 106 184 L 214 184 L 198 268 L 122 268 Z"/>
+            <path id="lab-pot-rim" class="pot-rim" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 96 164 L 224 164 L 220 184 L 100 184 Z"/>
+            <path id="lab-leaf-left" class="leaf-fill" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 160 96 Q 128 96 96 64 Q 132 60 160 96 Z"/>
+            <path id="lab-leaf-right" class="leaf-shade" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/>
+            <circle cx="142" cy="218" r="5.5" class="eye"/>
+            <circle cx="140" cy="216" r="1.8" class="catchlight"/>
+            <circle cx="178" cy="218" r="5.5" class="eye"/>
+            <circle cx="176" cy="216" r="1.8" class="catchlight"/>
+            <path id="lab-smile" class="line-only" stroke="var(--stroke)" stroke-width="3.5" stroke-linecap="round" d="M 146 232 Q 160 244 174 232"/>
+            <!-- Interactive Bézier handle overlay -->
+            <g id="lab-handles"></g>
+          </svg>
+        </div>
+        <div id="lab-status" class="ket" style="margin-top:12px" aria-live="polite"></div>
+      </div>
+
+      <div>
+        <div class="ctrl-grid">
+          <label class="ctrl">
+            <span class="ctrl-head">
+              <span><span data-en>Smile Q control y</span><span data-vi>Điểm kéo Q nụ cười (y)</span></span>
+              <span class="so" id="val-smileY">244</span>
+            </span>
+            <input id="in-smileY" type="range" min="222" max="254" step="1" value="244">
+          </label>
+
+          <label class="ctrl">
+            <span class="ctrl-head">
+              <span><span data-en>Left leaf Q belly y</span><span data-vi>Điểm kéo Q bụng lá trái (y)</span></span>
+              <span class="so" id="val-leafY">96</span>
+            </span>
+            <input id="in-leafY" type="range" min="74" max="126" step="1" value="96">
+          </label>
+
+          <label class="ctrl">
+            <span class="ctrl-head">
+              <span><span data-en>Stem outgoing handle x</span><span data-vi>Tay cầm ra của thân (x)</span></span>
+              <span class="so" id="val-stemX">162</span>
+            </span>
+            <input id="in-stemX" type="range" min="132" max="182" step="1" value="162">
+          </label>
+
+          <label class="ctrl">
+            <span class="ctrl-head">
+              <span><span data-en>Stem outgoing handle y</span><span data-vi>Tay cầm ra của thân (y)</span></span>
+              <span class="so" id="val-stemY">114</span>
+            </span>
+            <input id="in-stemY" type="range" min="96" max="134" step="1" value="114">
+          </label>
+
+          <label class="ctrl">
+            <span class="ctrl-head">
+              <span><span data-en>Sun arc radius A</span><span data-vi>Bán kính vòm nắng A</span></span>
+              <span class="so" id="val-sunR">72</span>
+            </span>
+            <input id="in-sunR" type="range" min="48" max="86" step="1" value="72">
+          </label>
+
+          <label class="ctrl">
+            <span class="ctrl-head">
+              <span><span data-en>Main stroke width</span><span data-vi>Độ dày nét chính</span></span>
+              <span class="so" id="val-strokeW">4</span>
+            </span>
+            <input id="in-strokeW" type="range" min="2" max="6.5" step="0.5" value="4">
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-sweep" type="button" aria-pressed="true">
+            <span data-en>Sun sweep-flag: 1 (up)</span>
+            <span data-vi>Hướng cung nắng sweep: 1 (lên)</span>
+          </button>
+          <button id="btn-round" type="button" aria-pressed="true">
+            <span data-en>Caps &amp; joins: round</span>
+            <span data-vi>Đầu và góc nét: round</span>
+          </button>
+          <button id="btn-guides" type="button" aria-pressed="true">
+            <span data-en>Grid &amp; handles: on</span>
+            <span data-vi>Lưới và tay cầm: bật</span>
+          </button>
+          <button id="btn-reset" type="button">
+            <span data-en>Reset to model</span>
+            <span data-vi>Về mẫu</span>
+          </button>
+        </div>
+
+        <div id="diff-box"></div>
+
+        <div class="code-head">
+          <span>
+            <span data-en>Live SVG &amp; CSS lines</span>
+            <span data-vi>Các dòng SVG và CSS đang đổi</span>
+          </span>
+          <button id="btn-copy" type="button">
+            <span data-en>Copy code</span>
+            <span data-vi>Chép mã</span>
+          </button>
+        </div>
+        <pre class="code-out"><code id="live-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Spot the 7 mistakes -->
+  <section class="san" aria-labelledby="sec-loi">
+    <h2 id="sec-loi">
+      <span data-en>2. Spot the 7 mistakes on the ugly version</span>
+      <span data-vi>2. Tìm 7 lỗi trên phiên bản xấu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Click (or press Tab and Enter) directly on the parts of the drawing that look broken.</span>
+      <span data-vi>Bấm trực tiếp (hoặc dùng phím Tab và Enter) lên từng chỗ trông sai trên hình bên dưới.</span>
+    </p>
+
+    <div class="btn-row">
+      <div class="ket" id="loi-count" style="margin:0" aria-live="polite"></div>
+      <button id="btn-hint" type="button">
+        <span data-en>Hint</span>
+        <span data-vi>Gợi ý</span>
+      </button>
+      <button id="btn-loi-reset" type="button">
+        <span data-en>Reset hunt</span>
+        <span data-vi>Tìm lại từ đầu</span>
+      </button>
+    </div>
+
+    <div class="lab-grid">
+      <div class="stage-box" data-xau>
+        <svg id="xau-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Ugly version with 7 path mistakes">
+          <ellipse cx="160" cy="274" rx="64" ry="8" class="ground-shadow"/>
+          <path data-loi="5" class="sun-fill" d="M 88 164 A 72 72 0 0 0 232 164 Z"/>
+          <path data-loi="7" class="line-only" stroke="var(--stroke)" stroke-width="5" stroke-linecap="butt" d="M 76 164 A 84 84 0 0 1 244 164"/>
+          <path data-loi="6" class="line-only" stroke="var(--stroke)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" d="M 160 164 C 160 148, 142 146, 152 130 C 134 118, 174 106, 160 96"/>
+          <path data-loi="1" class="pot-fill" stroke="var(--stroke)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" d="M 106 184 L 214 184 L 204 268 L 112 268"/>
+          <path data-loi="2" class="pot-rim" stroke="var(--stroke)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" d="M 106 164 L 236 164 L 220 184 L 106 184 Z"/>
+          <path data-loi="4" class="leaf-fill" stroke="var(--stroke)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" d="M 160 96 Q 90 128 96 64 Q 134 72 160 96 Z"/>
+          <path class="leaf-shade" stroke="var(--stroke)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/>
+          <circle cx="142" cy="218" r="5.5" class="eye"/>
+          <circle cx="140" cy="216" r="1.8" class="catchlight"/>
+          <circle cx="178" cy="218" r="5.5" class="eye"/>
+          <circle cx="176" cy="216" r="1.8" class="catchlight"/>
+          <path data-loi="3" class="line-only" stroke="var(--stroke)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" d="M 146 232 L 160 242 L 174 232"/>
+
+          <!-- Generous transparent hit targets (>= 44px equivalent) for touch and keyboard -->
+          <path class="hit-area hit-sun" data-hit="5" tabindex="0" role="button" aria-label="Sun dome behind pot" d="M 88 164 A 72 72 0 0 0 232 164 Z"/>
+          <path class="hit-target" data-hit="7" tabindex="0" role="button" aria-label="Outer halo arc" d="M 76 164 A 84 84 0 0 1 244 164"/>
+          <path class="hit-target" data-hit="6" tabindex="0" role="button" aria-label="Sprout stem" d="M 160 164 C 160 148, 142 146, 152 130 C 134 118, 174 106, 160 96"/>
+          <path class="hit-area hit-pot" data-hit="1" tabindex="0" role="button" aria-label="Pot body" d="M 106 184 L 214 184 L 204 268 L 112 268 Z"/>
+          <path class="hit-area hit-rim" data-hit="2" tabindex="0" role="button" aria-label="Pot rim" d="M 106 164 L 236 164 L 220 184 L 106 184 Z"/>
+          <path class="hit-area" data-hit="4" tabindex="0" role="button" aria-label="Left leaf" d="M 160 96 Q 90 128 96 64 Q 134 72 160 96 Z"/>
+          <path class="hit-target" data-hit="3" tabindex="0" role="button" aria-label="Smile line" d="M 146 232 L 160 242 L 174 232"/>
+          <g id="loi-hint-layer"></g>
+        </svg>
+      </div>
+
+      <div>
+        <ul id="found-list" class="found-list" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Self-grader and overlay -->
+  <section class="san" aria-labelledby="sec-cham">
+    <h2 id="sec-cham">
+      <span data-en>3. Self-check and overlay on the model</span>
+      <span data-vi>3. Tự chấm mã và chồng hình lên mẫu</span>
+    </h2>
+    <p class="phu">
+      <span data-en>Paste your complete HTML file below. The checker renders it in a script-free sandboxed iframe, measures real SVG geometry and computed strokes, and overlays your drawing on the model.</span>
+      <span data-vi>Dán toàn bộ tệp HTML của bạn vào ô dưới. Máy chấm dựng mã trong khung iframe không chạy script, đo thật hình học SVG cùng nét đã tính, rồi chồng bản của bạn lên mẫu.</span>
+    </p>
+
+    <label for="code-in" style="display:block;font-size:14px;color:var(--phu);margin-bottom:6px">
+      <span data-en>Your HTML + CSS + SVG code</span>
+      <span data-vi>Mã HTML, CSS và SVG của bạn</span>
+    </label>
+    <textarea id="code-in" class="code-input" spellcheck="false"></textarea>
+
+    <div class="btn-row">
+      <button id="btn-grade" class="chinh" type="button">
+        <span data-en>Grade my code</span>
+        <span data-vi>Chấm bài</span>
+      </button>
+      <button id="btn-paste-ok" type="button">
+        <span data-en>Paste model solution</span>
+        <span data-vi>Dán lời giải mẫu</span>
+      </button>
+      <button id="btn-paste-bad" type="button">
+        <span data-en>Paste ugly version</span>
+        <span data-vi>Dán bản xấu</span>
+      </button>
+    </div>
+
+    <div id="grade-summary" class="ket" aria-live="polite" hidden></div>
+
+    <div class="lab-grid">
+      <div>
+        <ul id="grade-list" class="grade-list"></ul>
+      </div>
+
+      <div>
+        <div class="ctrl" style="margin-bottom:12px">
+          <span class="ctrl-head">
+            <span><span data-en>Overlay opacity (yours over model)</span><span data-vi>Độ rõ bản của bạn chồng trên mẫu</span></span>
+            <span class="so" id="val-opacity">55%</span>
+          </span>
+          <input id="in-opacity" type="range" min="0" max="100" step="1" value="55">
+        </div>
+
+        <div class="overlay-wrap" aria-label="Overlay comparison">
+          <svg class="overlay-base" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+            <ellipse cx="160" cy="274" rx="64" ry="8" class="ground-shadow"/>
+            <path class="sun-fill" d="M 88 164 A 72 72 0 0 1 232 164 Z"/>
+            <path class="line-only" stroke="var(--sun-line)" stroke-width="2" stroke-linecap="round" d="M 76 164 A 84 84 0 0 1 244 164"/>
+            <path class="line-only" stroke="var(--stroke)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M 160 164 C 160 148, 142 146, 152 130 C 162 114, 168 106, 160 96"/>
+            <path class="pot-fill" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 106 184 L 214 184 L 198 268 L 122 268 Z"/>
+            <path class="pot-rim" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 96 164 L 224 164 L 220 184 L 100 184 Z"/>
+            <path class="leaf-fill" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 160 96 Q 128 96 96 64 Q 132 60 160 96 Z"/>
+            <path class="leaf-shade" stroke="var(--stroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/>
+            <circle cx="142" cy="218" r="5.5" class="eye"/>
+            <circle cx="140" cy="216" r="1.8" class="catchlight"/>
+            <circle cx="178" cy="218" r="5.5" class="eye"/>
+            <circle cx="176" cy="216" r="1.8" class="catchlight"/>
+            <path class="line-only" stroke="var(--stroke)" stroke-width="3.5" stroke-linecap="round" d="M 146 232 Q 160 244 174 232"/>
+          </svg>
+          <iframe id="overlay-frame" class="overlay-user" sandbox="allow-same-origin" title="User SVG overlay" style="opacity:0.55"></iframe>
+        </div>
+        <p class="phu" style="font-size:14px;margin-top:8px;text-align:center">
+          <span data-en>Model sits underneath. Slide left to check the model, right to inspect your paths.</span>
+          <span data-vi>Bản mẫu nằm bên dưới. Kéo sang trái để xem mẫu, sang phải để soi nét của bạn.</span>
+        </p>
+      </div>
+    </div>
+
+    <iframe id="cham-frame" class="hidden-frame" sandbox="allow-same-origin" title="Grading sandbox"></iframe>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+  const fmt = (n, d = 1) => {
+    const s = Number.isInteger(n) && d === 0 ? String(n) : Number(n).toFixed(d).replace(/\.0$/, '');
+    return UX.lang === 'vi' ? s.replace('.', ',') : s;
+  };
+  const fmtDeg = (n) => {
+    const s = Number(n).toFixed(1);
+    return (UX.lang === 'vi' ? s.replace('.', ',') : s) + '°';
+  };
+
+  /* ---------------- Section 1: Interactive Bézier Lab ---------------- */
+  const MODEL = {
+    smileY: 244,
+    leafY: 96,
+    stemX: 162,
+    stemY: 114,
+    sunR: 72,
+    strokeW: 4,
+    sweep: 1,
+    round: true,
+    guides: true,
+  };
+  const state = { ...MODEL };
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}) => {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    return node;
+  };
+
+  // Build faint 20-unit drafting grid once
+  const gridG = $('#lab-grid');
+  for (let i = 20; i < 320; i += 20) {
+    const isAxis = i === 160;
+    gridG.appendChild(el('line', {
+      x1: i, y1: 0, x2: i, y2: 320,
+      stroke: isAxis ? 'var(--axis-line)' : 'var(--grid-line)',
+      'stroke-width': isAxis ? 1.5 : 1,
+      'stroke-dasharray': isAxis ? '4 4' : 'none',
+    }));
+    gridG.appendChild(el('line', {
+      x1: 0, y1: i, x2: 320, y2: i,
+      stroke: 'var(--grid-line)',
+      'stroke-width': 1,
+    }));
+  }
+
+  function kinkAngle(h3x, h3y) {
+    const vIn = [152 - 142, 130 - 146]; // (+10, -16)
+    const vOut = [h3x - 152, h3y - 130];
+    const mag = Math.hypot(vIn[0], vIn[1]) * Math.hypot(vOut[0], vOut[1]);
+    if (mag === 0) return 180;
+    const cos = Math.max(-1, Math.min(1, (vIn[0] * vOut[0] + vIn[1] * vOut[1]) / mag));
+    return (Math.acos(cos) * 180) / Math.PI;
+  }
+
+  function renderLab() {
+    const haloR = state.sunR + 12;
+    const sunD = `M ${160 - state.sunR} 164 A ${state.sunR} ${state.sunR} 0 0 ${state.sweep} ${160 + state.sunR} 164 Z`;
+    const haloD = `M ${160 - haloR} 164 A ${haloR} ${haloR} 0 0 ${state.sweep} ${160 + haloR} 164`;
+    const stemD = `M 160 164 C 160 148, 142 146, 152 130 C ${state.stemX} ${state.stemY}, 168 106, 160 96`;
+    const leafLD = `M 160 96 Q 128 ${state.leafY} 96 64 Q 132 60 160 96 Z`;
+    const smileD = `M 146 232 Q 160 ${state.smileY} 174 232`;
+
+    $('#lab-sun-arc').setAttribute('d', sunD);
+    $('#lab-sun-halo').setAttribute('d', haloD);
+    $('#lab-stem').setAttribute('d', stemD);
+    $('#lab-leaf-left').setAttribute('d', leafLD);
+    $('#lab-smile').setAttribute('d', smileD);
+
+    const cap = state.round ? 'round' : 'butt';
+    const join = state.round ? 'round' : 'miter';
+    const stemW = Number((state.strokeW + 0.5).toFixed(1));
+    const smileW = Number(Math.max(1.5, state.strokeW - 0.5).toFixed(1));
+    const haloW = Number(Math.max(1.5, state.strokeW * 0.5).toFixed(1));
+    for (const id of ['lab-pot-body', 'lab-pot-rim', 'lab-leaf-left', 'lab-leaf-right']) {
+      const node = $('#' + id);
+      node.setAttribute('stroke-width', state.strokeW);
+      node.setAttribute('stroke-linecap', cap);
+      node.setAttribute('stroke-linejoin', join);
+    }
+    $('#lab-stem').setAttribute('stroke-width', stemW);
+    $('#lab-stem').setAttribute('stroke-linecap', cap);
+    $('#lab-stem').setAttribute('stroke-linejoin', join);
+    $('#lab-smile').setAttribute('stroke-width', smileW);
+    $('#lab-smile').setAttribute('stroke-linecap', cap);
+    $('#lab-smile').setAttribute('stroke-linejoin', join);
+    $('#lab-sun-halo').setAttribute('stroke-width', haloW);
+    $('#lab-sun-halo').setAttribute('stroke-linecap', cap);
+    $('#lab-sun-halo').setAttribute('stroke-linejoin', join);
+
+    // Sync inputs and readouts
+    $('#in-smileY').value = state.smileY;
+    $('#in-leafY').value = state.leafY;
+    $('#in-stemX').value = state.stemX;
+    $('#in-stemY').value = state.stemY;
+    $('#in-sunR').value = state.sunR;
+    $('#in-strokeW').value = state.strokeW;
+
+    $('#val-smileY').textContent = fmt(state.smileY, 0);
+    $('#val-leafY').textContent = fmt(state.leafY, 0);
+    $('#val-stemX').textContent = fmt(state.stemX, 0);
+    $('#val-stemY').textContent = fmt(state.stemY, 0);
+    $('#val-sunR').textContent = fmt(state.sunR, 0);
+    $('#val-strokeW').textContent = fmt(state.strokeW, 1);
+
+    $('#btn-sweep').setAttribute('aria-pressed', String(state.sweep === 1));
+    $('#btn-sweep').innerHTML = state.sweep === 1
+      ? '<span data-en>Sun sweep-flag: 1 (up)</span><span data-vi>Hướng cung nắng sweep: 1 (lên)</span>'
+      : '<span data-en>Sun sweep-flag: 0 (down)</span><span data-vi>Hướng cung nắng sweep: 0 (xuống)</span>';
+
+    $('#btn-round').setAttribute('aria-pressed', String(state.round));
+    $('#btn-round').innerHTML = state.round
+      ? '<span data-en>Caps &amp; joins: round</span><span data-vi>Đầu và góc nét: round</span>'
+      : '<span data-en>Caps &amp; joins: butt / miter</span><span data-vi>Đầu và góc nét: butt / miter</span>';
+
+    $('#btn-guides').setAttribute('aria-pressed', String(state.guides));
+    $('#btn-guides').innerHTML = state.guides
+      ? '<span data-en>Grid &amp; handles: on</span><span data-vi>Lưới và tay cầm: bật</span>'
+      : '<span data-en>Grid &amp; handles: off</span><span data-vi>Lưới và tay cầm: tắt</span>';
+
+    // Grid & Bézier handles overlay
+    gridG.style.display = state.guides ? '' : 'none';
+    const hg = $('#lab-handles');
+    hg.innerHTML = '';
+    const angle = kinkAngle(state.stemX, state.stemY);
+    const smooth = angle <= 4;
+
+    if (state.guides) {
+      const tangentColor = smooth ? 'var(--handle-stroke)' : 'var(--handle-warn)';
+      // Stem incoming handle (142, 146) -> join (152, 130) -> outgoing handle (stemX, stemY)
+      hg.appendChild(el('line', { x1: 142, y1: 146, x2: 152, y2: 130, stroke: tangentColor, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
+      hg.appendChild(el('line', { x1: 152, y1: 130, x2: state.stemX, y2: state.stemY, stroke: tangentColor, 'stroke-width': 1.8 }));
+      hg.appendChild(el('circle', { cx: 142, cy: 146, r: 4, fill: 'var(--mat)', stroke: tangentColor, 'stroke-width': 2 }));
+      hg.appendChild(el('rect', { x: 148, y: 126, width: 8, height: 8, rx: 1.5, fill: tangentColor }));
+
+      // Left leaf Q handle (128, leafY)
+      hg.appendChild(el('line', { x1: 160, y1: 96, x2: 128, y2: state.leafY, stroke: 'var(--handle-stroke)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
+      hg.appendChild(el('line', { x1: 96, y1: 64, x2: 128, y2: state.leafY, stroke: 'var(--handle-stroke)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
+
+      // Smile Q handle (160, smileY)
+      hg.appendChild(el('line', { x1: 146, y1: 232, x2: 160, y2: state.smileY, stroke: 'var(--handle-stroke)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
+      hg.appendChild(el('line', { x1: 174, y1: 232, x2: 160, y2: state.smileY, stroke: 'var(--handle-stroke)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
+
+      // Draggable handle dots
+      const addDragDot = (key, cx, cy, color) => {
+        hg.appendChild(el('circle', { class: 'handle-dot', 'data-drag': key, cx, cy, r: 14, fill: 'transparent' }));
+        hg.appendChild(el('circle', { class: 'handle-dot', 'data-drag': key, cx, cy, r: 6, fill: color, stroke: 'var(--mat)', 'stroke-width': 2 }));
+      };
+      addDragDot('stem', state.stemX, state.stemY, tangentColor);
+      addDragDot('leaf', 128, state.leafY, 'var(--handle-stroke)');
+      addDragDot('smile', 160, state.smileY, 'var(--handle-stroke)');
+    }
+
+    // Status banner (tangent continuity readout)
+    const status = $('#lab-status');
+    status.className = smooth ? 'ket' : 'ket hong';
+    status.textContent = smooth
+      ? UX.t(
+          `Stem join angle: ${fmtDeg(angle)} — handles line up cleanly with no kink.`,
+          `Góc gãy ở điểm nối thân: ${fmtDeg(angle)} — hai tay cầm thẳng hàng, đường cong nối mượt.`
+        )
+      : UX.t(
+          `Stem join angle: ${fmtDeg(angle)} — outgoing handle broke off the tangent line, creating a kink.`,
+          `Góc gãy ở điểm nối thân: ${fmtDeg(angle)} — tay cầm ra đã lệch khỏi đường thẳng tiếp tuyến, làm thân bị gãy khúc.`
+        );
+
+    // Deviations from model
+    const diffs = [];
+    const pushDiff = (enLabel, viLabel, cur, mod, unit = '') => {
+      if (cur === mod) return;
+      const d = cur - mod;
+      const sign = d > 0 ? '+' : '';
+      diffs.push(UX.t(
+        `${enLabel}: ${fmt(cur, 1)}${unit} (model ${fmt(mod, 1)}${unit}, ${sign}${fmt(d, 1)}${unit})`,
+        `${viLabel}: ${fmt(cur, 1)}${unit} (mẫu ${fmt(mod, 1)}${unit}, lệch ${sign}${fmt(d, 1)}${unit})`
+      ));
+    };
+    pushDiff('Smile Q y', 'Điểm kéo Q nụ cười', state.smileY, MODEL.smileY);
+    pushDiff('Left leaf Q y', 'Điểm kéo Q lá trái', state.leafY, MODEL.leafY);
+    pushDiff('Stem handle x', 'Tay cầm thân x', state.stemX, MODEL.stemX);
+    pushDiff('Stem handle y', 'Tay cầm thân y', state.stemY, MODEL.stemY);
+    pushDiff('Sun radius', 'Bán kính vòm nắng', state.sunR, MODEL.sunR);
+    pushDiff('Stroke width', 'Độ dày nét chính', state.strokeW, MODEL.strokeW, 'px');
+    if (state.sweep !== MODEL.sweep) {
+      diffs.push(UX.t('Sun sweep-flag: 0 (model 1)', 'Hướng cung nắng sweep: 0 (mẫu 1)'));
+    }
+    if (state.round !== MODEL.round) {
+      diffs.push(UX.t('Caps & joins: butt / miter (model round)', 'Đầu và góc nét: butt / miter (mẫu round)'));
+    }
+
+    const diffBox = $('#diff-box');
+    if (!diffs.length) {
+      diffBox.innerHTML = `<p class="phu" style="font-size:14px">${UX.t('Matches the model on every parameter.', 'Mọi thông số đang khớp đúng bản mẫu.')}</p>`;
+    } else {
+      diffBox.innerHTML = `<p style="font-size:14px;margin-bottom:6px"><strong>${UX.t('Deviations from model:', 'Các số đang lệch mẫu:')}</strong></p><ul class="diff-list">${diffs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+
+    // Live SVG & CSS code
+    $('#live-code').textContent =
+`<path id="sun-arc" d="${sunD}"/>
+<path id="sun-halo" d="${haloD}"/>
+<path id="stem" d="${stemD}"/>
+<path id="leaf-left" d="${leafLD}"/>
+<path id="smile" d="${smileD}"/>
+
+.ink-stroke,
+.halo-stroke {
+  stroke-linecap: ${cap};
+  stroke-linejoin: ${join};
+}
+
+.ink-stroke { stroke-width: ${state.strokeW}; }
+#stem { stroke-width: ${stemW}; }
+#smile { stroke-width: ${smileW}; }
+.halo-stroke { stroke-width: ${haloW}; }`;
+  }
+
+  // Slider & button bindings
+  const bindRange = (id, key) => {
+    $('#' + id).addEventListener('input', (e) => {
+      state[key] = Number(e.target.value);
+      renderLab();
+    });
+  };
+  bindRange('in-smileY', 'smileY');
+  bindRange('in-leafY', 'leafY');
+  bindRange('in-stemX', 'stemX');
+  bindRange('in-stemY', 'stemY');
+  bindRange('in-sunR', 'sunR');
+  bindRange('in-strokeW', 'strokeW');
+
+  $('#btn-sweep').addEventListener('click', () => { state.sweep = state.sweep === 1 ? 0 : 1; renderLab(); });
+  $('#btn-round').addEventListener('click', () => { state.round = !state.round; renderLab(); });
+  $('#btn-guides').addEventListener('click', () => { state.guides = !state.guides; renderLab(); });
+  $('#btn-reset').addEventListener('click', () => { Object.assign(state, MODEL); renderLab(); });
+
+  $('#btn-copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('#live-code').textContent);
+      const btn = $('#btn-copy');
+      btn.textContent = UX.t('Copied', 'Đã chép');
+      setTimeout(() => {
+        btn.innerHTML = '<span data-en>Copy code</span><span data-vi>Chép mã</span>';
+      }, 1400);
+    } catch {}
+  });
+
+  // Pointer dragging right on SVG canvas
+  let activeDrag = null;
+  const labSvg = $('#lab-svg');
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+  const svgCoords = (e) => {
+    const r = labSvg.getBoundingClientRect();
+    return [((e.clientX - r.left) / r.width) * 320, ((e.clientY - r.top) / r.height) * 320];
+  };
+
+  labSvg.addEventListener('pointerdown', (e) => {
+    const key = e.target.getAttribute && e.target.getAttribute('data-drag');
+    if (!key) return;
+    activeDrag = key;
+    labSvg.setPointerCapture(e.pointerId);
+  });
+
+  labSvg.addEventListener('pointermove', (e) => {
+    if (!activeDrag) return;
+    const [x, y] = svgCoords(e);
+    if (activeDrag === 'stem') {
+      state.stemX = clamp(x, 132, 182);
+      state.stemY = clamp(y, 96, 134);
+    } else if (activeDrag === 'leaf') {
+      state.leafY = clamp(y, 74, 126);
+    } else if (activeDrag === 'smile') {
+      state.smileY = clamp(y, 222, 254);
+    }
+    renderLab();
+  });
+
+  const endDrag = () => { activeDrag = null; };
+  labSvg.addEventListener('pointerup', endDrag);
+  labSvg.addEventListener('pointercancel', endDrag);
+
+  /* ---------------- Section 2: Spot the 7 Mistakes ---------------- */
+  const FLAWS = {
+    1: {
+      enTitle: '1. Unclosed pot body (missing Z) and lopsided base',
+      viTitle: '1. Thân chậu hở nét vì thiếu Z và đáy lệch trục',
+      enWhy: 'Omitting Z leaves the left edge unstroked, and base points 112 and 204 shift the pot off center.',
+      viWhy: 'Quên chữ Z làm cạnh trái không có viền, còn hai chân 112 và 204 lệch khỏi trục giữa 160.',
+      enFix: 'Fix: close with Z and mirror the base symmetrically to 122 and 198.',
+      viFix: 'Cách sửa: thêm Z ở cuối chuỗi lệnh và đặt hai điểm đáy đối xứng tại 122 và 198.',
+      hint: { cx: 112, cy: 226, r: 34 },
+    },
+    2: {
+      enTitle: '2. Crooked rim overhang with sharp miter corners',
+      viTitle: '2. Vành chậu lệch sang phải và góc nhọn gắt',
+      enWhy: 'The rim sits flush on the left (106) while sticking out far on the right (236) with spiky corners.',
+      viWhy: 'Vành chậu bằng mép ở bên trái (106) nhưng thò dài sang bên phải (236) kèm góc nhọn.',
+      enFix: 'Fix: center the rim from 96 to 224 and apply stroke-linejoin: round.',
+      viFix: 'Cách sửa: căn đối xứng vành từ 96 tới 224 và đặt stroke-linejoin: round.',
+      hint: { cx: 224, cy: 174, r: 28 },
+    },
+    3: {
+      enTitle: '3. Rigid V-shaped L smile with flat butt caps',
+      viTitle: '3. Miệng cười vẽ bằng đoạn thẳng L gấp khúc chữ V',
+      enWhy: 'Two straight L segments turn the smile into a stiff angle, and butt caps chop both ends flat.',
+      viWhy: 'Hai đoạn thẳng L bẻ miệng thành góc nhọn cứng nhắc, còn đầu nét butt cắt cụt hai khoé miệng.',
+      enFix: 'Fix: replace L with Q 160 244 174 232 and round both ends with stroke-linecap: round.',
+      viFix: 'Cách sửa: đổi sang Q 160 244 174 232 và bo tròn hai đầu bằng stroke-linecap: round.',
+      hint: { cx: 160, cy: 237, r: 24 },
+    },
+    4: {
+      enTitle: '4. Over-pulled left leaf Q handle drooping the belly',
+      viTitle: '4. Lá trái kéo tay cầm quá sâu làm bụng lá xệ',
+      enWhy: 'Pulling the control point down to (90, 128) makes the leaf belly droop and ruins its clean tapered silhouette.',
+      viWhy: 'Kéo điểm điều khiển xuống tận (90, 128) làm bụng lá xệ hẳn xuống, lá mất dáng thon gọn.',
+      enFix: 'Fix: pull the handle gently to (128, 96) and set stroke-linejoin: round so the tapered tip stays smooth.',
+      viFix: 'Cách sửa: thu điểm kéo về (128, 96) và đổi stroke-linejoin thành round để đầu lá thon mà vẫn êm.',
+      hint: { cx: 112, cy: 90, r: 30 },
+    },
+    5: {
+      enTitle: '5. Sun arc flipped upside down (sweep-flag 0)',
+      viTitle: '5. Vòm nắng lật ngược xuống dưới do sweep-flag bằng 0',
+      enWhy: 'Setting sweep-flag to 0 curves the semicircle downward behind the pot instead of rising behind the sprout.',
+      viWhy: 'Đặt sweep-flag bằng 0 khiến nửa vòng tròn vòng xuống đáy chậu thay vì mọc lên sau tán lá.',
+      enFix: 'Fix: flip sweep-flag from 0 to 1 so the arc curves clockwise over the top.',
+      viFix: 'Cách sửa: đổi sweep-flag từ 0 sang 1 để cung tròn uốn lên phía trên.',
+      hint: { cx: 222, cy: 196, r: 14 },
+    },
+    6: {
+      enTitle: '6. Broken tangent at stem C join (88-degree kink)',
+      viTitle: '6. Thân cây gãy khúc tại điểm nối hai đoạn cong C',
+      enWhy: 'The outgoing handle (134, 118) sits on the wrong side of join (152, 130), snapping the stem into a sharp elbow.',
+      viWhy: 'Tay cầm ra (134, 118) nằm lệch khỏi trục đối xứng qua điểm nối (152, 130), làm thân bẻ gập gần vuông góc.',
+      enFix: 'Fix: mirror (142, 146) across (152, 130) to place the outgoing handle at (162, 114).',
+      viFix: 'Cách sửa: lấy đối xứng (142, 146) qua điểm nối (152, 130) để đặt tay cầm ra tại (162, 114).',
+      hint: { cx: 152, cy: 130, r: 24 },
+    },
+    7: {
+      enTitle: '7. Heavy dark background halo with flat chopped ends',
+      viTitle: '7. Vòng hào quang nền dày nặng ngang nét chính',
+      enWhy: 'A 5px dark arc with butt caps fights the sprout for attention instead of sitting quietly behind it.',
+      viWhy: 'Vòng nền dày 5 đơn vị cùng màu viền chính và đầu cắt ngang khiến nền tranh nhau sự chú ý với tán lá.',
+      enFix: 'Fix: thin the halo to stroke-width: 2, use the warm accent tone, and add stroke-linecap: round.',
+      viFix: 'Cách sửa: hạ độ dày xuống 2, dùng màu nhấn ấm dịu hơn và bo tròn hai đầu nét.',
+      hint: { cx: 236, cy: 130, r: 28 },
+    },
+  };
+
+  const found = new Set();
+  let hintId = null;
+
+  function renderLoi() {
+    const countEl = $('#loi-count');
+    countEl.className = found.size === 7 ? 'ket' : 'ket luu-y';
+    countEl.textContent = UX.t(
+      `Found ${found.size} / 7 mistakes`,
+      `Đã tìm thấy ${found.size} / 7 lỗi`
+    );
+
+    const hintLayer = $('#loi-hint-layer');
+    hintLayer.innerHTML = '';
+    if (hintId && !found.has(hintId)) {
+      const h = FLAWS[hintId].hint;
+      hintLayer.appendChild(el('circle', { class: 'hint-ring', cx: h.cx, cy: h.cy, r: h.r }));
+    }
+    for (const id of found) {
+      const h = FLAWS[id].hint;
+      hintLayer.appendChild(el('circle', {
+        cx: h.cx, cy: h.cy, r: 11,
+        fill: 'var(--nhan)', stroke: 'var(--mat)', 'stroke-width': 2, 'pointer-events': 'none',
+      }));
+      const txt = el('text', {
+        x: h.cx, y: h.cy + 4, 'text-anchor': 'middle',
+        fill: 'var(--mat)', 'font-size': 12, 'font-weight': 700, 'pointer-events': 'none',
+      });
+      txt.textContent = String(id);
+      hintLayer.appendChild(txt);
+    }
+
+    const list = $('#found-list');
+    if (!found.size) {
+      list.innerHTML = `<li class="found-item">${UX.t('No mistakes marked yet. Click any crooked, open, or spiky part of the drawing.', 'Chưa đánh dấu lỗi nào. Hãy bấm vào chỗ bị hở nét, lệch trục, gãy khúc hoặc nhọn gắt trên hình.')}</li>`;
+      return;
+    }
+    list.innerHTML = [...found].sort((a, b) => a - b).map((id) => {
+      const f = FLAWS[id];
+      return `<li class="found-item"><strong>${UX.t(f.enTitle, f.viTitle)}</strong><div>${UX.t(f.enWhy, f.viWhy)}</div><div style="margin-top:4px;color:var(--nhan)">${UX.t(f.enFix, f.viFix)}</div></li>`;
+    }).join('');
+  }
+
+  function pickFlaw(id) {
+    if (!FLAWS[id]) return;
+    found.add(id);
+    if (hintId === id) hintId = null;
+    renderLoi();
+  }
+
+  $$('[data-hit]').forEach((node) => {
+    const id = Number(node.getAttribute('data-hit'));
+    node.addEventListener('click', () => pickFlaw(id));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pickFlaw(id);
+      }
+    });
+  });
+
+  $('#btn-hint').addEventListener('click', () => {
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        hintId = i;
+        renderLoi();
+        return;
+      }
+    }
+  });
+
+  $('#btn-loi-reset').addEventListener('click', () => {
+    found.clear();
+    hintId = null;
+    renderLoi();
+  });
+
+  /* ---------------- Section 3: Self-Grader & Overlay ---------------- */
+  const SAMPLE_OK = `<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --pot: #efe6d5; --pot-rim: #e1d3ba; --leaf: #3f7d65; --leaf-shade: #2d5f4c;
+    --sun: #f3ddb0; --sun-line: #b8751e; --stroke: #22302b; --eye: #22302b;
+    --catchlight: #ffffff; --ground-shadow: rgba(34, 48, 43, 0.14);
+  }
+  .ground-shadow { fill: var(--ground-shadow); }
+  .pot-fill { fill: var(--pot); }
+  .pot-rim { fill: var(--pot-rim); }
+  .leaf-fill { fill: var(--leaf); }
+  .leaf-shade { fill: var(--leaf-shade); }
+  .sun-fill { fill: var(--sun); }
+  .eye { fill: var(--eye); }
+  .catchlight { fill: var(--catchlight); }
+  .line-only { fill: none; }
+  .ink-stroke { stroke: var(--stroke); stroke-width: 4; }
+  .halo-stroke { stroke: var(--sun-line); stroke-width: 4; }
+  .ink-stroke, .halo-stroke { stroke-linecap: round; stroke-linejoin: round; }
+  #stem { stroke-width: 4.5; }
+  #smile { stroke-width: 3.5; }
+  .halo-stroke { stroke-width: 2; }
+</style>
+</head>
+<body>
+  <svg id="scene" viewBox="0 0 320 320" width="320" height="320">
+    <ellipse id="ground-shadow" cx="160" cy="274" rx="64" ry="8" class="ground-shadow"/>
+    <g id="backdrop">
+      <path id="sun-arc" class="sun-fill" d="M 88 164 A 72 72 0 0 1 232 164 Z"/>
+      <path id="sun-halo" class="line-only halo-stroke" d="M 76 164 A 84 84 0 0 1 244 164"/>
+    </g>
+    <g id="sprout-stem">
+      <path id="stem" class="line-only ink-stroke" d="M 160 164 C 160 148, 142 146, 152 130 C 162 114, 168 106, 160 96"/>
+    </g>
+    <g id="pot-group">
+      <path id="pot-body" class="pot-fill ink-stroke" d="M 106 184 L 214 184 L 198 268 L 122 268 Z"/>
+      <path id="pot-rim" class="pot-rim ink-stroke" d="M 96 164 L 224 164 L 220 184 L 100 184 Z"/>
+    </g>
+    <g id="sprout-leaves">
+      <path id="leaf-left" class="leaf-fill ink-stroke" d="M 160 96 Q 128 96 96 64 Q 132 60 160 96 Z"/>
+      <path id="leaf-right" class="leaf-shade ink-stroke" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/>
+    </g>
+    <g id="face">
+      <circle cx="142" cy="218" r="5.5" class="eye"/>
+      <circle cx="140" cy="216" r="1.8" class="catchlight"/>
+      <circle cx="178" cy="218" r="5.5" class="eye"/>
+      <circle cx="176" cy="216" r="1.8" class="catchlight"/>
+      <path id="smile" class="line-only ink-stroke" d="M 146 232 Q 160 244 174 232"/>
+    </g>
+  </svg>
+</body>
+</html>`;
+
+  const SAMPLE_BAD = `<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --pot: #efe6d5; --pot-rim: #e1d3ba; --leaf: #3f7d65; --leaf-shade: #2d5f4c;
+    --sun: #f3ddb0; --sun-line: #b8751e; --stroke: #22302b; --eye: #22302b;
+    --catchlight: #ffffff; --ground-shadow: rgba(34, 48, 43, 0.14);
+  }
+  .ground-shadow { fill: var(--ground-shadow); }
+  .pot-fill { fill: var(--pot); }
+  .pot-rim { fill: var(--pot-rim); }
+  .leaf-fill { fill: var(--leaf); }
+  .leaf-shade { fill: var(--leaf-shade); }
+  .sun-fill { fill: var(--sun); }
+  .eye { fill: var(--eye); }
+  .catchlight { fill: var(--catchlight); }
+  .line-only { fill: none; }
+  .ink-stroke { stroke: var(--stroke); stroke-width: 4; stroke-linecap: butt; stroke-linejoin: miter; }
+  .halo-stroke { stroke: var(--stroke); stroke-width: 5; stroke-linecap: butt; stroke-linejoin: miter; }
+</style>
+</head>
+<body>
+  <svg id="scene" viewBox="0 0 320 320" width="320" height="320">
+    <ellipse id="ground-shadow" cx="160" cy="274" rx="64" ry="8" class="ground-shadow"/>
+    <g id="backdrop">
+      <path id="sun-arc" class="sun-fill" d="M 88 164 A 72 72 0 0 0 232 164 Z"/>
+      <path id="sun-halo" class="line-only halo-stroke" d="M 76 164 A 84 84 0 0 1 244 164"/>
+    </g>
+    <g id="sprout-stem">
+      <path id="stem" class="line-only ink-stroke" d="M 160 164 C 160 148, 142 146, 152 130 C 134 118, 174 106, 160 96"/>
+    </g>
+    <g id="pot-group">
+      <path id="pot-body" class="pot-fill ink-stroke" d="M 106 184 L 214 184 L 204 268 L 112 268"/>
+      <path id="pot-rim" class="pot-rim ink-stroke" d="M 106 164 L 236 164 L 220 184 L 106 184 Z"/>
+    </g>
+    <g id="sprout-leaves">
+      <path id="leaf-left" class="leaf-fill ink-stroke" d="M 160 96 Q 90 128 96 64 Q 134 72 160 96 Z"/>
+      <path id="leaf-right" class="leaf-shade ink-stroke" d="M 160 96 Q 186 58 226 58 Q 196 92 160 96 Z"/>
+    </g>
+    <g id="face">
+      <circle cx="142" cy="218" r="5.5" class="eye"/>
+      <circle cx="140" cy="216" r="1.8" class="catchlight"/>
+      <circle cx="178" cy="218" r="5.5" class="eye"/>
+      <circle cx="176" cy="216" r="1.8" class="catchlight"/>
+      <path id="smile" class="line-only ink-stroke" d="M 146 232 L 160 242 L 174 232"/>
+    </g>
+  </svg>
+</body>
+</html>`;
+
+  function parsePathCmds(d) {
+    const out = [];
+    const re = /([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)/g;
+    let m;
+    while ((m = re.exec(d || '')) !== null) {
+      const nums = (m[2].match(/-?\d*\.?\d+(?:e[+-]?\d+)?/gi) || []).map(Number);
+      out.push({ cmd: m[1], nums });
+    }
+    return out;
+  }
+
+  function countQuadSegments(d) {
+    let count = 0;
+    for (const { cmd, nums } of parsePathCmds(d)) {
+      if (cmd === 'Q' || cmd === 'q') count += Math.floor(nums.length / 4);
+      else if (cmd === 'T' || cmd === 't') count += Math.floor(nums.length / 2);
+    }
+    return count;
+  }
+
+  function extractCubicSegments(d) {
+    const cmds = parsePathCmds(d);
+    const segs = [];
+    let cx = 0, cy = 0, lastC2 = null;
+    for (const { cmd, nums } of cmds) {
+      if (cmd === 'M' && nums.length >= 2) {
+        cx = nums[0]; cy = nums[1]; lastC2 = null;
+      } else if (cmd === 'm' && nums.length >= 2) {
+        cx += nums[0]; cy += nums[1]; lastC2 = null;
+      } else if (cmd === 'C') {
+        for (let i = 0; i + 5 < nums.length; i += 6) {
+          const p0 = [cx, cy];
+          const c1 = [nums[i], nums[i + 1]];
+          const c2 = [nums[i + 2], nums[i + 3]];
+          const p1 = [nums[i + 4], nums[i + 5]];
+          segs.push({ p0, c1, c2, p1 });
+          cx = p1[0]; cy = p1[1]; lastC2 = c2;
+        }
+      } else if (cmd === 'c') {
+        for (let i = 0; i + 5 < nums.length; i += 6) {
+          const p0 = [cx, cy];
+          const c1 = [cx + nums[i], cy + nums[i + 1]];
+          const c2 = [cx + nums[i + 2], cy + nums[i + 3]];
+          const p1 = [cx + nums[i + 4], cy + nums[i + 5]];
+          segs.push({ p0, c1, c2, p1 });
+          cx = p1[0]; cy = p1[1]; lastC2 = c2;
+        }
+      } else if (cmd === 'S' || cmd === 's') {
+        for (let i = 0; i + 3 < nums.length; i += 4) {
+          const p0 = [cx, cy];
+          const c1 = lastC2 ? [2 * cx - lastC2[0], 2 * cy - lastC2[1]] : [cx, cy];
+          const rel = cmd === 's';
+          const c2 = [rel ? cx + nums[i] : nums[i], rel ? cy + nums[i + 1] : nums[i + 1]];
+          const p1 = [rel ? cx + nums[i + 2] : nums[i + 2], rel ? cy + nums[i + 3] : nums[i + 3]];
+          segs.push({ p0, c1, c2, p1 });
+          cx = p1[0]; cy = p1[1]; lastC2 = c2;
+        }
+      }
+    }
+    return segs;
+  }
+
+  let lastResults = null;
+
+  function renderGradeResults() {
+    if (!lastResults) return;
+    const passed = lastResults.filter((r) => r.ok).length;
+    const sum = $('#grade-summary');
+    sum.hidden = false;
+    sum.className = passed === lastResults.length ? 'ket' : 'ket hong';
+    sum.textContent = UX.t(
+      `Passed ${passed} / ${lastResults.length} checks.`,
+      `Đạt ${passed} / ${lastResults.length} tiêu chí.`
+    );
+
+    $('#grade-list').innerHTML = lastResults.map((r) => `
+      <li class="grade-row ${r.ok ? 'ok' : 'bad'}">
+        <div class="grade-title">${r.ok ? '✓ ' : '✗ '}${UX.t(r.enName, r.viName)}</div>
+        <div>${UX.t(r.enMsg, r.viMsg)}</div>
+      </li>
+    `).join('');
+  }
+
+  function runGrade() {
+    const raw = $('#code-in').value.trim();
+    if (!raw) return;
+    const frame = $('#cham-frame');
+    frame.onload = () => {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      const results = [];
+
+      const byId = (id) => doc.getElementById(id);
+      const bbox = (node) => { try { return node.getBBox(); } catch { return null; } };
+      const cs = (node) => win.getComputedStyle(node);
+
+      // 1. Step 1: Pot body & rim (closed with Z, centered near 160, rim overhangs body)
+      const potBody = byId('pot-body');
+      const potRim = byId('pot-rim');
+      if (potBody && potRim) {
+        const dB = potBody.getAttribute('d') || '';
+        const dR = potRim.getAttribute('d') || '';
+        const closed = /[Zz]\s*$/.test(dB.trim()) && /[Zz]\s*$/.test(dR.trim());
+        const bb = bbox(potBody), br = bbox(potRim);
+        const sized = bb && br && bb.width >= 40 && bb.height >= 40 && br.width >= 40 && br.height >= 8;
+        const cB = bb ? bb.x + bb.width / 2 : 0;
+        const cR = br ? br.x + br.width / 2 : 0;
+        const sym = Math.abs(cB - 160) <= 6 && Math.abs(cR - 160) <= 6;
+        const overhang = br && bb && br.width > bb.width && br.y < bb.y;
+        const ok = closed && sized && sym && overhang;
+        results.push({
+          ok,
+          enName: 'Step 1 — Closed, symmetric pot body and rim (M, L, Z)',
+          viName: 'Bước 1 — Thân chậu và vành chậu khép kín, cân trục (M, L, Z)',
+          enMsg: ok
+            ? `Measured centers ${fmt(cB, 1)} and ${fmt(cR, 1)} (need 154–166), rim ${fmt(br.width, 0)} > body ${fmt(bb.width, 0)}, both closed with Z.`
+            : `Closed with Z: ${closed ? 'yes' : 'no'}; centers ${fmt(cB, 1)} & ${fmt(cR, 1)} (need 154–166); rim wider than body: ${overhang ? 'yes' : 'no'}. Check #pot-body and #pot-rim.`,
+          viMsg: ok
+            ? `Đo được tâm ngang ${fmt(cB, 1)} và ${fmt(cR, 1)} (cần 154–166), vành rộng ${fmt(br.width, 0)} hơn thân ${fmt(bb.width, 0)}, cả hai đều đóng bằng Z.`
+            : `Đóng kín bằng Z: ${closed ? 'có' : 'thiếu'}; tâm ${fmt(cB, 1)} và ${fmt(cR, 1)} (cần 154–166); vành rộng hơn thân: ${overhang ? 'đúng' : 'chưa'}. Sửa ở #pot-body và #pot-rim.`,
+        });
+      } else {
+        results.push({
+          ok: false,
+          enName: 'Step 1 — Closed, symmetric pot body and rim (M, L, Z)',
+          viName: 'Bước 1 — Thân chậu và vành chậu khép kín, cân trục (M, L, Z)',
+          enMsg: 'Missing #pot-body or #pot-rim path inside the SVG.',
+          viMsg: 'Thiếu thẻ path #pot-body hoặc #pot-rim trong SVG.',
+        });
+      }
+
+      // 2. Step 2: Smile Q curve + paired Q leaves
+      const smile = byId('smile');
+      const leafL = byId('leaf-left');
+      const leafR = byId('leaf-right');
+      if (smile && leafL && leafR) {
+        const dS = smile.getAttribute('d') || '';
+        const dL = leafL.getAttribute('d') || '';
+        const dR = leafR.getAttribute('d') || '';
+        const sQ = countQuadSegments(dS) >= 1;
+        let dip = 0;
+        if (sQ && typeof smile.getTotalLength === 'function') {
+          const len = smile.getTotalLength();
+          if (len > 0) {
+            const p0 = smile.getPointAtLength(0);
+            const pMid = smile.getPointAtLength(len / 2);
+            const pEnd = smile.getPointAtLength(len);
+            dip = pMid.y - (p0.y + pEnd.y) / 2;
+          }
+        }
+        const lQ = countQuadSegments(dL) >= 2 && /[Zz]\s*$/.test(dL.trim());
+        const rQ = countQuadSegments(dR) >= 2 && /[Zz]\s*$/.test(dR.trim());
+        const bL = bbox(leafL), bR = bbox(leafR);
+        const sized = bL && bR && bL.width >= 32 && bL.height >= 18 && bR.width >= 32 && bR.height >= 18 && bL.height <= 60;
+        const ok = sQ && dip >= 2 && dip <= 12 && lQ && rQ && sized;
+        results.push({
+          ok,
+          enName: 'Step 2 — Quadratic Bézier smile and two leaves (Q)',
+          viName: 'Bước 2 — Nụ cười và hai chiếc lá vẽ bằng đường cong Q',
+          enMsg: ok
+            ? `Smile uses Q (midpoint dip ${fmt(dip, 1)} units, need 2–12); leaves measure ${fmt(bL.width, 0)}×${fmt(bL.height, 0)} and ${fmt(bR.width, 0)}×${fmt(bR.height, 0)}.`
+            : `Smile uses Q: ${sQ ? 'yes' : 'no'} (midpoint dip ${fmt(dip, 1)}, need 2–12); left leaf height ${bL ? fmt(bL.height, 0) : 0} (need 18–60); both leaves closed Q: ${lQ && rQ ? 'yes' : 'no'}. Check #smile, #leaf-left, #leaf-right.`,
+          viMsg: ok
+            ? `Miệng dùng lệnh Q (đáy cung võng ${fmt(dip, 1)} đơn vị, cần 2–12); hai lá đạt cỡ ${fmt(bL.width, 0)}×${fmt(bL.height, 0)} và ${fmt(bR.width, 0)}×${fmt(bR.height, 0)}.`
+            : `Miệng dùng Q: ${sQ ? 'có' : 'không'} (đáy cung võng ${fmt(dip, 1)}, cần 2–12); cao lá trái ${bL ? fmt(bL.height, 0) : 0} (cần 18–60); hai lá đóng Q: ${lQ && rQ ? 'đủ' : 'thiếu'}. Sửa ở #smile, #leaf-left, #leaf-right.`,
+        });
+      } else {
+        results.push({
+          ok: false,
+          enName: 'Step 2 — Quadratic Bézier smile and two leaves (Q)',
+          viName: 'Bước 2 — Nụ cười và hai chiếc lá vẽ bằng đường cong Q',
+          enMsg: 'Missing #smile, #leaf-left, or #leaf-right inside the SVG.',
+          viMsg: 'Thiếu #smile, #leaf-left hoặc #leaf-right trong SVG.',
+        });
+      }
+
+      // 3. Step 3: Sun arc & outer halo (A with upward sweep on both)
+      const sunArc = byId('sun-arc');
+      const sunHalo = byId('sun-halo');
+      if (sunArc && sunHalo) {
+        const dA = sunArc.getAttribute('d') || '';
+        const dH = sunHalo.getAttribute('d') || '';
+        const hasA = /[Aa]/.test(dA) && /[Aa]/.test(dH);
+        const bA = bbox(sunArc), bH = bbox(sunHalo);
+        const risesUp = bA && bH && bA.y < 140 && bH.y < 140;
+        const wider = bA && bH && bH.width >= bA.width + 8;
+        const ok = hasA && risesUp && wider;
+        results.push({
+          ok,
+          enName: 'Step 3 — Rising sun dome and concentric halo (A)',
+          viName: 'Bước 3 — Vòm nắng mọc lên và vòng hào quang đồng tâm (A)',
+          enMsg: ok
+            ? `Sun dome top reaches y = ${fmt(bA.y, 1)} and halo reaches y = ${fmt(bH.y, 1)} (both need < 140); halo width ${fmt(bH.width, 0)} exceeds dome ${fmt(bA.width, 0)} by ${fmt(bH.width - bA.width, 0)}.`
+            : `Uses A: ${hasA ? 'yes' : 'no'}; dome top y = ${bA ? fmt(bA.y, 1) : '?'}, halo top y = ${bH ? fmt(bH.y, 1) : '?'} (both need < 140, sweep-flag 1); halo wider by >= 8: ${wider ? 'yes' : 'no'}. Check #sun-arc and #sun-halo.`,
+          viMsg: ok
+            ? `Đỉnh vòm nắng lên tới y = ${fmt(bA.y, 1)} và vòng hào quang tới y = ${fmt(bH.y, 1)} (cả hai cần nhỏ hơn 140); vòng ngoài rộng hơn vòm nắng ${fmt(bH.width - bA.width, 0)} đơn vị.`
+            : `Dùng lệnh A: ${hasA ? 'có' : 'không'}; đỉnh vòm y = ${bA ? fmt(bA.y, 1) : '?'}, đỉnh vòng ngoài y = ${bH ? fmt(bH.y, 1) : '?'} (cả hai cần dưới 140, sweep-flag là 1); vòng ngoài rộng hơn ít nhất 8: ${wider ? 'đúng' : 'chưa'}. Sửa ở #sun-arc và #sun-halo.`,
+        });
+      } else {
+        results.push({
+          ok: false,
+          enName: 'Step 3 — Rising sun dome and concentric halo (A)',
+          viName: 'Bước 3 — Vòm nắng mọc lên và vòng hào quang đồng tâm (A)',
+          enMsg: 'Missing #sun-arc or #sun-halo inside #backdrop.',
+          viMsg: 'Thiếu #sun-arc hoặc #sun-halo bên trong #backdrop.',
+        });
+      }
+
+      // 4 & 5. Step 4: Two-segment cubic C stem & collinear smooth join
+      const stem = byId('stem');
+      if (stem) {
+        const dSt = stem.getAttribute('d') || '';
+        const segs = extractCubicSegments(dSt);
+        const bSt = bbox(stem);
+        const tall = bSt && bSt.height >= 45;
+        const okCount = segs.length >= 2 && tall;
+        results.push({
+          ok: okCount,
+          enName: 'Step 4a — Two-segment cubic Bézier stem (C)',
+          viName: 'Bước 4a — Thân cây uốn chữ S gồm hai đoạn cong C',
+          enMsg: okCount
+            ? `Measured ${segs.length} cubic segments spanning ${fmt(bSt.height, 1)} units tall (need >= 2 segments and >= 45 height).`
+            : `Found ${segs.length} cubic segments (need >= 2) and height ${bSt ? fmt(bSt.height, 1) : 0} (need >= 45). Check #stem.`,
+          viMsg: okCount
+            ? `Đo được ${segs.length} đoạn cong bậc ba, cao ${fmt(bSt.height, 1)} đơn vị (cần từ 2 đoạn và cao từ 45 trở lên).`
+            : `Đếm được ${segs.length} đoạn C (cần từ 2 đoạn) và cao ${bSt ? fmt(bSt.height, 1) : 0} (cần từ 45). Sửa ở #stem.`,
+        });
+
+        if (segs.length >= 2) {
+          const s1 = segs[0], s2 = segs[1];
+          const vIn = [s1.p1[0] - s1.c2[0], s1.p1[1] - s1.c2[1]];
+          const vOut = [s2.c1[0] - s2.p0[0], s2.c1[1] - s2.p0[1]];
+          const mag = Math.hypot(vIn[0], vIn[1]) * Math.hypot(vOut[0], vOut[1]);
+          const deg = mag > 0
+            ? (Math.acos(Math.max(-1, Math.min(1, (vIn[0] * vOut[0] + vIn[1] * vOut[1]) / mag))) * 180) / Math.PI
+            : 180;
+          const okSmooth = deg <= 8;
+          results.push({
+            ok: okSmooth,
+            enName: 'Step 4b — Smooth stem join with no kink (collinear handles)',
+            viName: 'Bước 4b — Điểm nối thân mượt, không gãy khúc',
+            enMsg: okSmooth
+              ? `Measured join bend ${fmtDeg(deg)} (need <= 8°). Both handles align cleanly across the join.`
+              : `Measured join bend ${fmtDeg(deg)} (need <= 8°). Mirror the incoming handle across the join point in #stem.`,
+            viMsg: okSmooth
+              ? `Đo được độ gãy tại điểm nối là ${fmtDeg(deg)} (cần tối đa 8°). Hai tay cầm nằm thẳng hàng.`
+              : `Đo được độ gãy tại điểm nối là ${fmtDeg(deg)} (cần tối đa 8°). Hãy lấy đối xứng tay cầm vào qua điểm nối trong #stem.`,
+          });
+        } else {
+          results.push({
+            ok: false,
+            enName: 'Step 4b — Smooth stem join with no kink (collinear handles)',
+            viName: 'Bước 4b — Điểm nối thân mượt, không gãy khúc',
+            enMsg: 'Need at least two cubic segments on #stem to measure the join tangent.',
+            viMsg: 'Cần ít nhất hai đoạn cong C trên #stem mới đo được góc nối.',
+          });
+        }
+      } else {
+        results.push({
+          ok: false,
+          enName: 'Step 4a — Two-segment cubic Bézier stem (C)',
+          viName: 'Bước 4a — Thân cây uốn chữ S gồm hai đoạn cong C',
+          enMsg: 'Missing #stem path inside #sprout-stem.',
+          viMsg: 'Thiếu thẻ path #stem bên trong #sprout-stem.',
+        });
+        results.push({
+          ok: false,
+          enName: 'Step 4b — Smooth stem join with no kink (collinear handles)',
+          viName: 'Bước 4b — Điểm nối thân mượt, không gãy khúc',
+          enMsg: 'Missing #stem path to check tangent continuity.',
+          viMsg: 'Thiếu #stem để kiểm tra độ mượt điểm nối.',
+        });
+      }
+
+      // 6. Step 5a: Round caps and joins
+      if (potBody && leafL && smile && stem) {
+        const capOk = cs(smile).strokeLinecap === 'round' && cs(stem).strokeLinecap === 'round';
+        const joinOk = cs(potBody).strokeLinejoin === 'round' && cs(leafL).strokeLinejoin === 'round';
+        const ok = capOk && joinOk;
+        results.push({
+          ok,
+          enName: 'Step 5a — Soft rounded stroke caps and joins',
+          viName: 'Bước 5a — Bo tròn đầu nét và góc nối',
+          enMsg: ok
+            ? 'Measured stroke-linecap: round and stroke-linejoin: round on contours, leaves, stem, and smile.'
+            : `Measured cap=${cs(smile).strokeLinecap}, join=${cs(leafL).strokeLinejoin} (both need round). Check .ink-stroke and .halo-stroke in CSS.`,
+          viMsg: ok
+            ? 'Đo được stroke-linecap: round và stroke-linejoin: round trên viền chậu, lá, thân và miệng.'
+            : `Đo được đầu nét ${cs(smile).strokeLinecap} và góc nối ${cs(leafL).strokeLinejoin} (cả hai cần round). Sửa ở .ink-stroke và .halo-stroke trong CSS.`,
+        });
+      } else {
+        results.push({
+          ok: false,
+          enName: 'Step 5a — Soft rounded stroke caps and joins',
+          viName: 'Bước 5a — Bo tròn đầu nét và góc nối',
+          enMsg: 'Add the SVG paths first so stroke-linecap and stroke-linejoin can be measured.',
+          viMsg: 'Cần đủ các path SVG trước khi đo stroke-linecap và stroke-linejoin.',
+        });
+      }
+
+      // 7. Step 5b: Stroke weight hierarchy (stem > contour 3..6 > smile >= 1.5, halo 1..3 and >= 1 thinner than contour)
+      if (potBody && sunHalo && stem && smile) {
+        const potW = parseFloat(cs(potBody).strokeWidth) || 0;
+        const stemW = parseFloat(cs(stem).strokeWidth) || 0;
+        const smileW = parseFloat(cs(smile).strokeWidth) || 0;
+        const haloW = parseFloat(cs(sunHalo).strokeWidth) || 0;
+        const ok =
+          potW >= 3 && potW <= 6 &&
+          stemW > potW && stemW <= 7 &&
+          smileW >= 1.5 && smileW < potW &&
+          haloW >= 1 && haloW <= 3 && haloW <= potW - 1;
+        results.push({
+          ok,
+          enName: 'Step 5b — Stroke weight hierarchy (stem > contour > smile, lighter halo)',
+          viName: 'Bước 5b — Phân bậc độ dày nét (thân > viền > miệng, vòng nền mảnh)',
+          enMsg: ok
+            ? `Measured stem ${fmt(stemW, 1)}px > contour ${fmt(potW, 1)}px > smile ${fmt(smileW, 1)}px, and halo ${fmt(haloW, 1)}px (need 1–3px and at least 1px thinner than contour).`
+            : `Measured stem ${fmt(stemW, 1)}px, contour ${fmt(potW, 1)}px, smile ${fmt(smileW, 1)}px, halo ${fmt(haloW, 1)}px. Keep contour 3–6px, #stem thicker (<= 7px), #smile thinner (>= 1.5px), and .halo-stroke 1–3px (at least 1px thinner than contour).`,
+          viMsg: ok
+            ? `Đo được thân ${fmt(stemW, 1)}px > viền ${fmt(potW, 1)}px > miệng ${fmt(smileW, 1)}px, còn vòng nền ${fmt(haloW, 1)}px (cần 1–3px và mảnh hơn viền ít nhất 1px).`
+            : `Đo được thân ${fmt(stemW, 1)}px, viền ${fmt(potW, 1)}px, miệng ${fmt(smileW, 1)}px, vòng nền ${fmt(haloW, 1)}px. Giữ viền chính 3–6px, #stem dày hơn viền (tối đa 7px), #smile mảnh hơn viền (từ 1,5px) và .halo-stroke 1–3px (mảnh hơn viền ít nhất 1px).`,
+        });
+      } else {
+        results.push({
+          ok: false,
+          enName: 'Step 5b — Stroke weight hierarchy (stem > contour > smile, lighter halo)',
+          viName: 'Bước 5b — Phân bậc độ dày nét (thân > viền > miệng, vòng nền mảnh)',
+          enMsg: 'Missing #pot-body, #stem, #smile, or #sun-halo to compare stroke widths.',
+          viMsg: 'Thiếu #pot-body, #stem, #smile hoặc #sun-halo để so độ dày nét.',
+        });
+      }
+
+      lastResults = results;
+      renderGradeResults();
+
+      // Build clean aligned 320x320 overlay iframe using only user's <style> + #scene SVG
+      const styles = [...doc.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+      const userSvg = doc.getElementById('scene') || doc.querySelector('svg');
+      const ov = $('#overlay-frame');
+      if (userSvg) {
+        ov.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>${styles}
+          html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;display:grid;place-items:center}
+          svg{display:block;width:100%;height:100%;max-width:none}
+        </style></head><body>${userSvg.outerHTML}</body></html>`;
+      } else {
+        ov.srcdoc = '';
+      }
+    };
+    frame.srcdoc = raw;
+  }
+
+  $('#btn-grade').addEventListener('click', runGrade);
+  $('#btn-paste-ok').addEventListener('click', () => {
+    $('#code-in').value = SAMPLE_OK;
+    runGrade();
+  });
+  $('#btn-paste-bad').addEventListener('click', () => {
+    $('#code-in').value = SAMPLE_BAD;
+    runGrade();
+  });
+
+  $('#in-opacity').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#val-opacity').textContent = v + '%';
+    $('#overlay-frame').style.opacity = String(v / 100);
+  });
+
+  // Initial render & language switch updates
+  UX.khiDoiTieng(() => {
+    renderLab();
+    renderLoi();
+    renderGradeResults();
+  });
+  renderLab();
+  renderLoi();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,907 @@
+<span class="eyebrow">Chương 10 · Bài 10.1</span>
+<h2>Token của riêng mình</h2>
+<p class="lead">Học xong bài này, trên máy bạn sẽ có một trang ghi chép mang tên Sổ Mộc do chính tay bạn gõ. Mọi màu sắc, chữ, khoảng cách, bo góc, bóng đổ và nhịp chuyển động đều đọc từ một khối token duy nhất, nên một cú bấm đổi cả trang sang phong cách tạp chí mà không sửa dòng thành phần nào.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Bạn mở <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/mau.html" target="_blank" rel="noopener">trang mẫu Sổ Mộc</a>, rê chuột qua các thẻ rồi bấm qua lại giữa hai nút Mộc và Tạp chí.</p>
+<ol>
+  <li>Đoạn chữ dẫn dưới tiêu đề chính ở bản Mộc sáng đạt tương phản khoảng mấy lần (3, 6 hay 10 lần)?</li>
+  <li>Giữa nút chính bản Mộc sáng và bản Tạp chí sáng, nút nào có độ tương phản cao hơn, và cả hai có đạt chuẩn AAA không?</li>
+  <li>Ở chế độ nền tối bản Mộc, chữ phụ trên nền trang có độ tương phản cao hơn hay thấp hơn nền sáng, và chênh khoảng mấy lần?</li>
+</ol>
+<p>Bạn ghi ba câu đoán lại, cuối bài mình cùng so với số đo thật.</p>
+
+<h3>Mổ trang mẫu thành năm lớp token</h3>
+<p>Trang Sổ Mộc trông đồng bộ vì mọi phần tử đều nghe lời năm lớp quy ước xếp chồng dưới đây.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Màu vai trò</span><span class="lz-t">đặt theo nhiệm vụ</span><span class="lz-d">Nền trang, mặt thẻ, mực chữ, viền và màu nhấn đều mang tên vai trò.</span></div>
+  <div class="lz-layer"><span class="lz-k">Chữ và khoảng thở</span><span class="lz-t">một thang chung</span><span class="lz-d">Phông chữ, bốn cỡ chữ và sáu nấc khoảng cách giữ nhịp đọc đều.</span></div>
+  <div class="lz-layer"><span class="lz-k">Góc và bóng</span><span class="lz-t">khớp hình và sáng</span><span class="lz-d">Độ cong giữa vỏ với ảnh bìa ăn khớp, kèm bóng dịu hai lớp.</span></div>
+  <div class="lz-layer"><span class="lz-k">Nhịp chuyển động</span><span class="lz-t">êm và biết dừng</span><span class="lz-d">Thời lượng cho nút và thẻ, kèm viền tiêu điểm và giảm chuyển động.</span></div>
+  <div class="lz-layer"><span class="lz-k">Đổi phong cách</span><span class="lz-t">một khối gốc</span><span class="lz-d">Ghi đè bộ biến trên thẻ gốc là cả trang khoác diện mạo mới.</span></div>
+</div>
+<p>Bạn lưu <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu bat-dau.html</a> về máy, tải <a href="/tai-lieu/ttg/phong.zip" target="_blank" rel="noopener">bộ phông phong.zip</a> rồi giải nén thư mục <code>phong</code> đặt cạnh thư mục bài. Tệp này đã có khung HTML, ba hình SVG và lưới sẵn (cần ôn biến CSS xem lại <a href="/courses/web-foundations/learn?lessonSlug=wf-12-4-tokens-theming">bài 12.4 khoá Nền tảng web</a>), còn phần token bắt đầu ngay sau dòng <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: đặt màu theo vai trò, không theo tên màu</h3>
+<p>Đặt tên biến là <code>--green</code> sẽ hỏng ngay khi bạn đổi màu thương hiệu. Hãy coi biến màu như công tắc đèn dán nhãn theo phòng ("bếp", "bàn đọc") chứ không dán "bóng vàng", để mai này thay bóng khác thì nhãn vẫn đúng. Xong bước này, trang đen trắng sẽ có nền giấy ấm, thẻ nổi rõ và một màu nhấn chung.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-1.webp" width="1120" height="680" loading="lazy" alt="Trang Sổ Mộc sau Bước 1 với nền giấy ấm, thẻ trắng và màu nhấn xanh thông"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút theo cách đặt tên vai trò ở <a href="/courses/tailwind-css/learn?lessonSlug=tw-5-3-dat-ten">bài 5.3 khoá Tailwind CSS</a>. Ở <code>body</code>, bạn gán nền trang cho <code>background</code> và mực chính cho <code>color</code>. Ở logo cùng nút chính, bạn nối màu nhấn cho <code>background</code> và chữ đi kèm cho <code>color</code>; ở <code>.card</code>, nối mặt thẻ với viền nhẹ.</p>
+<pre><code>/* Step 1: Role-based colour tokens */
+:root {
+  color-scheme: light;
+  --bg-page: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ece9e0;
+  --ink-primary: #1c221f;
+  --ink-muted: #555f5a;
+  --border-subtle: #dedad0;
+  --accent: #1b5e4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ea;
+  --danger: #9e351c;
+  --danger-soft: #fbe9e3;
+}
+
+body {
+  background: var(___);
+  color: var(___);
+}
+
+.brand,
+.nav-links a,
+.skin-btn,
+.btn-ghost {
+  color: var(--ink-primary);
+}
+
+.brand-mark,
+.btn-primary {
+  background: var(___);
+  color: var(___);
+}
+
+.lead-copy,
+.card-desc,
+.card-meta,
+.foot-bar {
+  color: var(--ink-muted);
+}
+
+.card {
+  background: var(___);
+  border: 1px solid var(___);
+}
+
+.card-cover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-warn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.card-link {
+  color: var(--accent);
+}
+
+.foot-bar {
+  border-top: 1px solid var(--border-subtle);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> nền chuyển sang giấy ấm, ba thẻ nổi trắng có viền mảnh, còn logo và nút chính mang cùng sắc xanh thông.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nền trang và mặt thẻ có nằm cùng lớp không? Chữ trên nút nhấn đọc biến mực chung hay biến mực dành riêng cho màu nhấn?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đọc tên các biến trong <code>:root</code> rồi ghép theo đúng nhiệm vụ: nền chung, chữ chính, cặp màu nhấn, mặt thẻ và đường viền.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--bg-page</code>, <code>--ink-primary</code> cho <code>body</code>; <code>--accent</code>, <code>--accent-ink</code> cho nút chính; <code>--bg-surface</code>, <code>--border-subtle</code> cho <code>.card</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>/* Step 1: Role-based colour tokens */
+:root {
+  color-scheme: light;
+  --bg-page: #f5f3ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ece9e0;
+  --ink-primary: #1c221f;
+  --ink-muted: #555f5a;
+  --border-subtle: #dedad0;
+  --accent: #1b5e4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ea;
+  --danger: #9e351c;
+  --danger-soft: #fbe9e3;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--ink-primary);
+}
+
+.brand,
+.nav-links a,
+.skin-btn,
+.btn-ghost {
+  color: var(--ink-primary);
+}
+
+.brand-mark,
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lead-copy,
+.card-desc,
+.card-meta,
+.foot-bar {
+  color: var(--ink-muted);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-cover {
+  background: var(--bg-subtle);
+}
+
+.btn-ghost {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-warn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.card-link {
+  color: var(--accent);
+}
+
+.foot-bar {
+  border-top: 1px solid var(--border-subtle);
+}</code></pre><p>Mọi bề mặt và hình SVG đều đọc biến vai trò, nên sửa một dòng ở gốc là đồng bộ cả trang.</p></details>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: đặt tên biến theo sắc màu như <code>--green</code> hay <code>--white</code>.</strong> Khi bật nền tối, <code>--white</code> lại phải mang màu than tối khiến người đọc mã dễ nhầm. Luôn đặt tên theo vai trò hiển thị.</p></div>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--accent</code> thành <code>#2452a6</code> rồi tải lại. Logo, nút chính, nhãn, liên kết và hình SVG đổi xanh dương đồng loạt dù bạn không sửa luật thành phần nào. Xong thì trả lại <code>#1b5e4b</code>.</p>
+
+<h3>Bước 2: chữ và khoảng cách theo một thang chung</h3>
+<p>Các khối lúc này vẫn dính sát nhau và chữ chạm viền. Hãy hình dung thang khoảng cách như kệ sách đục lỗ cách đều 4 điểm ảnh: đặt ván vào là khớp nấc, khỏi phải chọn bừa số lẻ. Xong bước này, trang có thứ bậc chữ rõ và ba thẻ tách nhau thoáng mắt.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-2.webp" width="1120" height="880" loading="lazy" alt="Trang Sổ Mộc sau Bước 2 với chữ Be Vietnam Pro rõ thứ bậc và khoảng thoáng giữa các thẻ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút theo nhịp 4 điểm ảnh ở Bài 1.2. Trong <code>:root</code>, bạn điền ba nấc còn trống là <code>--space-2</code>, <code>--space-4</code> và <code>--space-5</code>. Ở <code>.notes</code>, bạn đặt <code>gap</code> rộng hơn khoảng bên trong thẻ; còn ở <code>.card-body</code>, bạn chọn biến đệm trên trong <code>padding</code> để chữ tách khỏi ảnh bìa.</p>
+<pre><code>/* Step 2: Typography and spacing scale */
+:root {
+  --font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 19px;
+  --text-xl: clamp(26px, 3.2vw, 34px);
+  /* 4px base rhythm */
+  --space-1: 4px;
+  --space-2: ___;
+  --space-3: 12px;
+  --space-4: ___;
+  --space-5: ___;
+  --space-6: 32px;
+}
+
+body {
+  font: 400 var(--text-base) / 1.6 var(--font-body);
+}
+
+.page {
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.topbar {
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.brand {
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.nav-links {
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.lead-copy {
+  margin-bottom: var(--space-5);
+}
+
+.actions {
+  gap: var(--space-3);
+}
+
+.btn {
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.notes {
+  /* Outer gap wider than inner card padding */
+  gap: var(___);
+  margin-bottom: var(--space-6);
+}
+
+.card {
+  padding: var(--space-2);
+}
+
+.card-body {
+  padding: var(___) var(--space-2) var(--space-2);
+  gap: var(--space-3);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.card-desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.tag {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.card-meta,
+.card-link,
+.foot-bar {
+  font-size: var(--text-sm);
+}
+
+.foot-bar {
+  padding-top: var(--space-4);
+  gap: var(--space-2) var(--space-4);
+}</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 2.5:</strong> <code>clamp(26px, 3.2vw, 34px)</code> giữ cỡ tiêu đề co giãn theo chiều rộng màn hình (đơn vị <code>vw</code>) nhưng luôn khóa trong hai ngưỡng biên.</p></div>
+<p><strong>Đúng rồi khi:</strong> ba thẻ tách rời có khe thoáng, chữ lùi hẳn khỏi đường viền và các cấp tiêu đề phân tách rõ ràng.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Bậc một là 4 và bậc ba là 12, vậy những bội số của 4 còn thiếu là mấy? Khe giữa hai thẻ cần lớn hơn hay nhỏ hơn đệm trong thẻ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mỗi nấc tăng theo bội số của 4; chọn nấc lớn hơn cho khoảng ngoài của lưới và nấc vừa cho đệm trên của thân thẻ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--space-2: 8px;</code>, <code>--space-4: 16px;</code>, <code>--space-5: 24px;</code>; lưới dùng <code>gap: var(--space-5);</code> và thân thẻ dùng <code>padding: var(--space-4) var(--space-2) var(--space-2);</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>/* Step 2: Typography and spacing scale */
+:root {
+  --font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 19px;
+  --text-xl: clamp(26px, 3.2vw, 34px);
+  /* 4px base rhythm */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+body {
+  font: 400 var(--text-base) / 1.6 var(--font-body);
+}
+
+.page {
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.topbar {
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.brand {
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.nav-links {
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.intro {
+  margin-bottom: var(--space-6);
+}
+
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.lead-copy {
+  margin-bottom: var(--space-5);
+}
+
+.actions {
+  gap: var(--space-3);
+}
+
+.btn {
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.notes {
+  /* Outer gap wider than inner card padding */
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.card {
+  padding: var(--space-2);
+}
+
+.card-body {
+  padding: var(--space-4) var(--space-2) var(--space-2);
+  gap: var(--space-3);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.card-desc {
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.tag {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.card-meta,
+.card-link,
+.foot-bar {
+  font-size: var(--text-sm);
+}
+
+.foot-bar {
+  padding-top: var(--space-4);
+  gap: var(--space-2) var(--space-4);
+}</code></pre><p>Đệm ngang trong thẻ cộng lại là 16 điểm ảnh, nhỏ hơn khe 24 điểm ảnh giữa các thẻ nên từng khối tách biệt hẳn.</p></details>
+
+<h3>Bước 3: bo góc đồng tâm và bóng đổ nhiều lớp</h3>
+<p>Mọi khung vẫn vuông góc và nằm bẹt. Hãy nghĩ việc bo góc như lồng ảnh vào khung có bo giấy trắng: hai đường cong phải chung một tâm thì viền trắng mới đều quanh góc cua, còn ánh sáng từ trên đổ hai lớp bóng gần sắc và xa dịu (như Bài 3.1). Xong bước này, từng thẻ tròn mượt và nổi êm.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-3.webp" width="1120" height="880" loading="lazy" alt="Trang Sổ Mộc sau Bước 3 với góc bo đồng tâm trên thẻ và ảnh bìa cùng bóng đổ nhẹ"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Trong <code>:root</code>, bạn tính <code>--radius-md</code> bằng góc vỏ trừ lớp đệm thẻ, và chọn một số lớn cho <code>--radius-pill</code> để nhãn tròn hai đầu. Ở <code>.card</code>, bạn nối góc lớn cho <code>border-radius</code> và bóng nghỉ cho <code>box-shadow</code>; ở <code>.card-cover</code>, bạn nối góc trong cho <code>border-radius</code>.</p>
+<pre><code>/* Step 3: Concentric corners and layered shadows */
+:root {
+  --radius-sm: 6px;
+  /* Concentric inner corner */
+  --radius-md: ___;
+  --radius-lg: 16px;
+  --radius-pill: ___;
+  /* Contact shadow plus soft ambient diffuse shadow */
+  --shadow-sm: 0 1px 2px rgba(28, 34, 31, 0.06), 0 4px 12px rgba(28, 34, 31, 0.05);
+  --shadow-md: 0 2px 6px rgba(28, 34, 31, 0.08), 0 12px 24px rgba(28, 34, 31, 0.09);
+}
+
+.brand-mark {
+  border-radius: var(--radius-sm);
+}
+
+.card {
+  border-radius: var(___);
+  box-shadow: var(___);
+}
+
+.card-cover {
+  border-radius: var(___);
+}
+
+.btn {
+  border-radius: var(--radius-md);
+}
+
+.tag {
+  border-radius: var(--radius-pill);
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> vỏ thẻ cong mượt, dải trắng quanh góc ảnh đều nhau, nhãn tròn viên thuốc và thẻ có bóng dịu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vỏ thẻ cong 16 điểm ảnh ôm lớp đệm 8 điểm ảnh: bán kính trong bằng mấy để hai vòng cung chung một tâm?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Hai vòng cung song song cần chung một tâm, hãy nghĩ tới lớp đệm giữa vỏ thẻ và ảnh bìa; còn nhãn viên thuốc cần bán kính lớn hơn hẳn chiều cao nhãn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--radius-md: 8px;</code>, <code>--radius-pill: 999px;</code>; <code>.card</code> dùng <code>var(--radius-lg)</code> và <code>var(--shadow-sm)</code>; <code>.card-cover</code> dùng <code>var(--radius-md)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>/* Step 3: Concentric corners and layered shadows */
+:root {
+  --radius-sm: 6px;
+  /* Concentric inner radius: outer 16px minus card padding 8px */
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  /* Contact shadow plus soft ambient diffuse shadow */
+  --shadow-sm: 0 1px 2px rgba(28, 34, 31, 0.06), 0 4px 12px rgba(28, 34, 31, 0.05);
+  --shadow-md: 0 2px 6px rgba(28, 34, 31, 0.08), 0 12px 24px rgba(28, 34, 31, 0.09);
+}
+
+.brand-mark {
+  border-radius: var(--radius-sm);
+}
+
+.card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-cover {
+  border-radius: var(--radius-md);
+}
+
+.btn {
+  border-radius: var(--radius-md);
+}
+
+.tag {
+  border-radius: var(--radius-pill);
+}</code></pre><p>Vỏ cong 16 trừ đệm 8 còn đúng 8 điểm ảnh nên hai đường cong đồng tâm và dải trắng đều mọi phía.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--radius-md</code> thành <code>16px</code> bằng góc vỏ. Dải trắng ở khúc cua chéo phình rộng ra hẳn, ảnh trông như tuột khỏi khung. Xong thì trả lại <code>8px</code>.</p>
+
+<h3>Bước 4: nhịp chuyển động và trạng thái chạm</h3>
+<p>Rê chuột lên thẻ hay nhấn Tab lúc này vẫn chưa có phản hồi. Hãy nghĩ nhịp chuyển động như bản lề và công tắc trong một căn nhà: công tắc bật tức thì còn cánh tủ trượt êm trong một nhịp ngắn. Xong bước này, thẻ nhấc nhẹ khi rê và bàn phím có viền chọn rõ.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-4.webp" width="1120" height="880" loading="lazy" alt="Trang Sổ Mộc sau Bước 4 khi rê chuột vào thẻ đầu làm thẻ nhấc nhẹ kèm bóng sâu và viền xanh"></p>
+<p><strong>Bạn thử trước</strong> chừng 5 phút. Ở <code>:root</code>, bạn điền nhịp nhanh cho <code>--dur-fast</code> và nhịp vừa cho <code>--dur-base</code> (ôn cú pháp <code>transition</code> ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">bài 12.2 khoá Nền tảng web</a>). Ở <code>.card:hover</code>, bạn điền mức nhấc lên cho <code>translateY</code> và bóng sâu hơn cho <code>box-shadow</code>.</p>
+<pre><code>/* Step 4: Motion rhythm and interactive states */
+:root {
+  --dur-fast: ___;
+  --dur-base: ___;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}
+
+.card {
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(___);
+  box-shadow: var(___);
+  border-color: var(--accent);
+}
+
+.btn,
+.skin-btn,
+.nav-links a,
+.card-link {
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.92);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.nav-links a:hover,
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre>
+<p><strong>Đúng rồi khi:</strong> rê chuột làm thẻ nhấc nhẹ kèm bóng sâu và viền xanh, nhấn nút thì lún gọn, nhấn Tab hiện viền xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Muốn nhấc thẻ lên trên thì <code>translateY</code> mang dấu âm hay dương? Nút bấm cần phản hồi nhanh hơn hay chậm hơn thẻ?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn thời lượng ngắn dưới một phần năm giây cho nút, chậm hơn chút cho thẻ nổi, nhấc lên chỉ vài điểm ảnh nhỏ rồi gọi bóng đậm hơn từ Bước 3.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>--dur-fast: 120ms;</code>, <code>--dur-base: 220ms;</code>; ở <code>.card:hover</code> dùng <code>translateY(-2px)</code> và <code>var(--shadow-md)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>/* Step 4: Motion rhythm and interactive states */
+:root {
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}
+
+.card {
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.btn,
+.skin-btn,
+.nav-links a,
+.card-link {
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.92);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.nav-links a:hover,
+.card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}</code></pre><p>Chỉ cần đưa hai biến thời lượng về không trong <code>prefers-reduced-motion</code> là toàn bộ chuyển động dừng gọn.</p></details>
+
+<h3>Bước 5: đổi toàn bộ phong cách bằng một khối token</h3>
+<p>Đổi phong cách giờ giống thay bộ đèn sân khấu mà không dời một chiếc ghế nào: bạn chỉ ghi đè bộ biến trên thẻ gốc và thêm vài dòng JavaScript gắn thuộc tính khi bấm nút. Xong bước này, khay chọn Mộc và Tạp chí gọn gàng ở góc trên và bấm là cả trang đổi hẳn diện mạo.</p>
+<p><img src="/tai-lieu/ttg/ttg-10-1-token-rieng/buoc-5.webp" width="1120" height="880" loading="lazy" alt="Trang Sổ Mộc hoàn chỉnh sau Bước 5 với khay chọn phong cách Mộc và Tạp chí ở góc trên"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút: dán CSS vào cuối <code>&lt;style&gt;</code> và JavaScript vào <code>&lt;script&gt;</code> trước <code>&lt;/body&gt;</code>. Ở bộ chọn <code>:root</code> của Tạp chí, bạn điền tên thuộc tính <code>data-*</code> cùng hai góc gọn cho <code>--radius-md</code> và <code>--radius-lg</code>. Trong JavaScript, bạn điền khoá trên <code>dataset</code> và phép so sánh trong <code>aria-pressed</code>.</p>
+<pre><code>/* Step 5: Switch the entire style from one token block */
+.skin-switch {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1);
+  gap: var(--space-1);
+}
+
+.skin-btn {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.skin-btn[aria-pressed="true"] {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+:root[___="editorial"] {
+  --font-display: 'Newsreader', ui-serif, Georgia, serif;
+  --bg-page: #f8f4eb;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #efe8da;
+  --ink-primary: #221b17;
+  --ink-muted: #63564c;
+  --border-subtle: #d8cdbc;
+  --accent: #98361c;
+  --accent-ink: #fffdf9;
+  --accent-soft: #f6e6df;
+  --danger: #8f2424;
+  --danger-soft: #f9e3e3;
+  --radius-sm: 2px;
+  --radius-md: ___;
+  --radius-lg: ___;
+  --radius-pill: 2px;
+  --shadow-sm: 0 1px 0 rgba(34, 27, 23, 0.08);
+  --shadow-md: 0 4px 0 rgba(34, 27, 23, 0.14);
+  --dur-fast: 80ms;
+  --dur-base: 140ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-page: #141816;
+    --bg-surface: #1d2320;
+    --bg-subtle: #262e2a;
+    --ink-primary: #ecefe9;
+    --ink-muted: #a3aea8;
+    --border-subtle: #313b36;
+    --accent: #6ec9a8;
+    --accent-ink: #11221c;
+    --accent-soft: #1b352c;
+    --danger: #f09a84;
+    --danger-soft: #3c221b;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  :root[data-skin="editorial"] {
+    --bg-page: #191512;
+    --bg-surface: #231d19;
+    --bg-subtle: #2e2620;
+    --ink-primary: #f3ece2;
+    --ink-muted: #b5a799;
+    --border-subtle: #3f352d;
+    --accent: #e88c6c;
+    --accent-ink: #21130e;
+    --accent-soft: #3b241c;
+    --danger: #f29292;
+    --danger-soft: #3d2020;
+    --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 4px 0 rgba(0, 0, 0, 0.6);
+  }
+}</code></pre>
+<pre><code>const buttons = document.querySelectorAll('[data-set-skin]');
+
+function setSkin(skin) {
+  if (skin === 'studio') {
+    delete document.documentElement.dataset.skin;
+  } else {
+    document.documentElement.dataset.___ = skin;
+  }
+  buttons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(___));
+  });
+}
+
+buttons.forEach((btn) => {
+  btn.addEventListener('click', () => setSkin(btn.dataset.setSkin));
+});</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.4:</strong> khối <code>@media (prefers-color-scheme: dark)</code> ghi đè đúng bộ biến màu và bóng ở chế độ tối.</p></div>
+<p><strong>Đúng rồi khi:</strong> khay chọn làm nổi nút bật, bấm Tạp chí thì tiêu đề chuyển phông Newsreader, góc gắt gọn và nút sang đất nung.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nhánh <code>if</code> vừa xoá khoá nào trên <code>dataset</code>? Thuộc tính HTML ứng với khoá đó viết thế nào?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Thuộc tính dữ liệu ở thẻ gốc phải khớp khoá trong <code>dataset</code>; bản báo in dùng góc rất gọn, còn <code>aria-pressed</code> so sánh đúng sai nút đang duyệt với phong cách chọn.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Viết <code>:root[data-skin="editorial"]</code>, <code>--radius-md: 2px;</code>, <code>--radius-lg: 4px;</code>; trong JavaScript điền <code>dataset.skin</code> và <code>btn.dataset.setSkin === skin</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>/* Step 5: Switch the entire style from one token block */
+.skin-switch {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1);
+  gap: var(--space-1);
+}
+
+.skin-btn {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.skin-btn[aria-pressed="true"] {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+:root[data-skin="editorial"] {
+  --font-display: 'Newsreader', ui-serif, Georgia, serif;
+  --bg-page: #f8f4eb;
+  --bg-surface: #fffdf9;
+  --bg-subtle: #efe8da;
+  --ink-primary: #221b17;
+  --ink-muted: #63564c;
+  --border-subtle: #d8cdbc;
+  --accent: #98361c;
+  --accent-ink: #fffdf9;
+  --accent-soft: #f6e6df;
+  --danger: #8f2424;
+  --danger-soft: #f9e3e3;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-pill: 2px;
+  --shadow-sm: 0 1px 0 rgba(34, 27, 23, 0.08);
+  --shadow-md: 0 4px 0 rgba(34, 27, 23, 0.14);
+  --dur-fast: 80ms;
+  --dur-base: 140ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-page: #141816;
+    --bg-surface: #1d2320;
+    --bg-subtle: #262e2a;
+    --ink-primary: #ecefe9;
+    --ink-muted: #a3aea8;
+    --border-subtle: #313b36;
+    --accent: #6ec9a8;
+    --accent-ink: #11221c;
+    --accent-soft: #1b352c;
+    --danger: #f09a84;
+    --danger-soft: #3c221b;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  :root[data-skin="editorial"] {
+    --bg-page: #191512;
+    --bg-surface: #231d19;
+    --bg-subtle: #2e2620;
+    --ink-primary: #f3ece2;
+    --ink-muted: #b5a799;
+    --border-subtle: #3f352d;
+    --accent: #e88c6c;
+    --accent-ink: #21130e;
+    --accent-soft: #3b241c;
+    --danger: #f29292;
+    --danger-soft: #3d2020;
+    --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 4px 0 rgba(0, 0, 0, 0.6);
+  }
+}</code></pre><pre><code>const buttons = document.querySelectorAll('[data-set-skin]');
+
+function setSkin(skin) {
+  if (skin === 'studio') {
+    delete document.documentElement.dataset.skin;
+  } else {
+    document.documentElement.dataset.skin = skin;
+  }
+  buttons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setSkin === skin));
+  });
+}
+
+buttons.forEach((btn) => {
+  btn.addEventListener('click', () => setSkin(btn.dataset.setSkin));
+});</code></pre><p>Trong dự án thật, bạn chỉ cần tách khối này ra tệp <code>tokens.css</code> dùng chung cho cả sản phẩm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá dòng <code>delete document.documentElement.dataset.skin;</code>, bấm Tạp chí rồi bấm lại Mộc. Nút Mộc sáng lên nhưng cả trang kẹt ở Tạp chí vì thuộc tính gốc chưa gỡ. Khôi phục dòng đó lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: viết cứng một ngoại lệ ngay trên thành phần.</strong> Lỡ gõ <code>background: #ffffff</code> vào một thẻ sẽ vẫn ổn ở nền sáng nhưng chói trắng khi sang nền tối. Luôn bật thử cả phong cách phụ và nền tối sau mỗi thay đổi.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title">Trang mô phỏng bài 10.1: kéo thử token, tìm lỗi và tự chấm</span>
+    <span class="lc-sub">Kéo từng thanh token rồi dán tệp của bạn vào chấm tự động</span>
+  </span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-10-1-token-rieng.html?lang=vi" target="_blank" rel="noopener">Mở mô phỏng</a>
+</div>
+<p>Đáp án ba câu đoán lúc đầu bài:</p>
+<ol>
+  <li>Đoạn chữ dẫn trên nền giấy sáng đạt tương phản <strong>5,97 lần</strong>, vượt chuẩn AA.</li>
+  <li>Nút chính Mộc sáng đạt <strong>7,64 lần</strong>, cao hơn Tạp chí sáng <strong>7,18 lần</strong>; cả hai đều đạt AAA.</li>
+  <li>Ở nền tối bản Mộc, chữ phụ đạt <strong>7,83 lần</strong>, cao hơn nền sáng tới <strong>1,86 lần</strong> để chữ sáng trên nền sẫm vẫn sắc nét.</li>
+</ol>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo mẫu</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Màu nền và nhấn</td><td><code>#f5f3ee</code> · <code>#1b5e4b</code></td><td>Tách lớp thẻ trắng êm mắt và giữ nút chính đạt 7,64 lần.</td></tr>
+    <tr><td>Khoảng cách</td><td>4 tới 32 px</td><td>Khe ngoài 24 px rộng hơn đệm ngang 16 px trong thẻ.</td></tr>
+    <tr><td>Bo góc thẻ và bìa</td><td>16 px · 8 px</td><td>16 trừ đệm 8 còn 8, giữ khe góc đều 8,0 px.</td></tr>
+    <tr><td>Bóng và nhịp</td><td>2 lớp · 120 và 220 ms</td><td>Thẻ nổi êm, bấm nảy gọn và rê chuột mượt.</td></tr>
+    <tr><td>Bản Tạp chí</td><td>Góc 4 và 2 px · Newsreader</td><td>Đổi hẳn cá tính từ đúng một khối biến gốc.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Chữ chính trên mặt thẻ (Mộc sáng): 16,18 lần, đạt mức AAA
+Chữ phụ trên nền trang (Mộc sáng): 5,97 lần, đạt mức AA
+Chữ trắng trên nút chính (Mộc sáng): 7,64 lần, đạt mức AAA
+Chữ cảnh báo trên nền cảnh báo nhẹ (Mộc sáng): 6,00 lần, đạt mức AA
+Chữ phụ trên nền trang (Mộc tối): 7,83 lần, đạt mức AAA
+Chữ chính trên nút nhấn (Mộc tối): 8,34 lần, đạt mức AAA
+Chữ phụ trên nền trang (Tạp chí sáng): 6,45 lần, đạt mức AA
+Chữ trên nút chính (Tạp chí sáng): 7,18 lần, đạt mức AAA
+Chữ phụ trên nền trang (Tạp chí tối): 7,74 lần, đạt mức AAA
+Khe chéo ở góc thẻ khi góc trong 8 px: 8,0 px, bằng đúng cạnh thẳng 8 px
+Khe chéo nếu để góc trong bằng góc ngoài 16 px: phình ra 11,3 px
+Khe chéo nếu để góc trong vuông 0 px: bị bóp còn 4,7 px</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/xau.html" target="_blank" rel="noopener">phiên bản xấu xau.html</a> hoặc Phần 2 trang mô phỏng, tìm 7 lỗi viết cứng trong 5 phút trước khi xem đáp án.</p>
+<details><summary>Đáp án 7 lỗi trong phiên bản xấu</summary>
+<ol>
+  <li><strong>Nút chính lệch màu:</strong> viết cứng xanh dương chọi màu xanh thông, cần đổi sang <code>var(--accent)</code>.</li>
+  <li><strong>Chữ dẫn quá nhạt:</strong> chỉ đạt 2,05 lần tương phản, cần dùng <code>var(--ink-muted)</code>.</li>
+  <li><strong>Khe thẻ quá chật:</strong> <code>gap: 6px</code> hẹp hơn đệm trong thẻ nên ba thẻ dính sát nhau.</li>
+  <li><strong>Bo góc trong bằng ngoài:</strong> cùng bo 16 px quanh đệm 8 px làm khe góc phình 11,3 px.</li>
+  <li><strong>Chữ thẻ hai sát mép:</strong> đệm ngang bị đặt về không khiến chữ chạm đường viền.</li>
+  <li><strong>Thẻ ba bóng đen đặc:</strong> bóng một lớp 36% làm thẻ nặng và lệch hai thẻ bên cạnh.</li>
+  <li><strong>Nút đổi phong cách hỏng:</strong> cao chỉ 26 px, mất viền chọn và các thẻ không đổi khi bấm.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và so chồng hình</h3>
+<p>Mở Phần 3 trang mô phỏng, dán tệp của bạn để máy chấm 8 tiêu chí và chồng hình với mẫu, rồi đối chiếu <a href="/tai-lieu/ttg/ttg-10-1-token-rieng/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu loi-giai.html</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30 đến 45 phút, không dùng AI): đổi token theo gu riêng</strong></p>
+  <p>Từ tệp vừa dựng, bạn đổi ít nhất <strong>ba quyết định token</strong> mà vẫn đạt 8/8 trên máy chấm. Giữ nguyên các lớp khung (<code>.notes</code>, <code>.card</code>, <code>.card-cover</code>, <code>.card-body</code>, <code>.card-title</code>, <code>.lead-copy</code>, <code>.btn-primary</code>), hai nút <code>[data-set-skin]</code> và năm biến vai trò ở <code>:root</code>.</p>
+  <p>Khoảng máy chấm cho phép: tương phản nút từ 4,5 lần, khe <code>.notes</code> 16 đến 40 px không nhỏ hơn đệm ngang thẻ, bo góc thẻ 4 đến 24 px khớp đồng tâm với ảnh bìa (lệch tối đa 2 px), nhịp thẻ 120 đến 350 ms và bản Tạp chí đổi ít nhất ba đặc trưng. Xong thì ghi <strong>nhật ký thiết kế</strong> ba dòng:</p>
+  <ol>
+    <li><strong>Chọn gì:</strong> ba quyết định token bạn đã đổi.</li>
+    <li><strong>Vì sao:</strong> lý do mắt bạn thấy hợp và rõ hơn.</li>
+    <li><strong>Bỏ gì:</strong> một phương án bạn thử rồi bỏ.</li>
+  </ol>
+  <p><em>Ví dụ:</em> (1) Chọn nhấn chàm (<code>#1f4378</code>), vỏ thẻ 20 px kèm ảnh 12 px và nhịp 180 ms. (2) Nút chàm giữ tương phản trên 8 lần, còn 20 trừ 8 giữ viền ảnh đều. (3) Bỏ bóng đậm vì trông nặng mặt thẻ.</p>
+  <p><strong>Đạt khi:</strong> đạt 8/8 trên máy chấm, đổi mượt hai phong cách, không tràn ngang ở 390 px và đủ ba dòng nhật ký.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Vì sao bạn đặt biến CSS theo vai trò thay vì đặt tên <code>--green</code>?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Đặt <code>--green</code> nhanh lúc đầu, nhưng khi thêm nền tối hay đổi màu thương hiệu thì phải dò từng tệp. Mình gom màu, chữ, khoảng cách, góc, bóng và nhịp vào một khối token ở <code>:root</code>. Tốn thêm mười phút ban đầu, nhưng ở trang Sổ Mộc mình đổi sang bản Tạp chí và nền tối bằng một khối ghi đè mà không sửa thành phần nào, mọi cặp chữ đều vượt AA."</p>
+<p><strong>Tiếng Anh ngắn:</strong> "Naming tokens <code>--green</code> breaks once dark mode or a rebrand lands. I put colour, type, spacing, radii, shadows, and motion in one role-based <code>:root</code> block, which let me flip two skins and dark mode with zero component edits and verified AA contrast."</p>
+
+<h3>🗂 Thuật ngữ</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">design token</span><span class="v">biến lưu một quyết định màu, chữ, khoảng cách, góc, bóng hay nhịp dùng chung toàn trang.</span></div>
+  <div class="kv"><span class="k">semantic token</span><span class="v">biến đặt tên theo vai trò hiển thị thay vì tên sắc màu.</span></div>
+  <div class="kv"><span class="k">custom property</span><span class="v">biến CSS viết bằng <code>--</code> và đọc lại qua <code>var()</code>.</span></div>
+  <div class="kv"><span class="k">concentric radius</span><span class="v">góc trong bằng góc ngoài trừ lớp đệm để hai đường cong chung tâm.</span></div>
+  <div class="kv"><span class="k">theme override</span><span class="v">khối ghi đè token theo thuộc tính gốc như <code>data-skin</code> mà không sửa thành phần.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đặt tên biến theo vai trò (<code>--bg-surface</code>, <code>--accent</code>) để tên luôn đúng ở cả nền tối lẫn giao diện mới.</li>
+  <li>Gom cả sáu nhóm màu, chữ, khoảng cách, góc, bóng và nhịp vào một tệp token chung.</li>
+  <li>Khi thành phần chỉ đọc token, đổi phong cách cả trang chỉ cần ghi đè một khối biến.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN: Using CSS custom properties</span><span class="lc-sub">developer.mozilla.org · Tài liệu chuẩn về biến CSS và kế thừa</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-6-2-token" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">UX/UI cho lập trình viên: Bài 6.2 Design token</span><span class="lc-sub">Phân tầng token nguyên thuỷ, ngữ nghĩa và thành phần</span></span>
+  <span class="lc-cta">Mở bài</span>
+</a>

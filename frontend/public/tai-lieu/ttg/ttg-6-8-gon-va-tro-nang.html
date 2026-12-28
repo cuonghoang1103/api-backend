@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6.8 — Tệp gọn và hình ai cũng hiểu</title>
+<meta name="tieu-de-en" content="6.8 — Small files and accessible drawings">
+<meta name="tieu-de-vi" content="6.8 — Tệp gọn và hình ai cũng hiểu">
+<link rel="stylesheet" href="chung.css"><script src="chung.js"></script>
+<style>
+  .tep-links{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s4)}
+  .tep-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s3);border:1px solid var(--ke);border-radius:8px;color:var(--nhan);text-decoration:none;font-size:var(--c1);background:var(--mat)}
+  .tep-links a:hover{border-color:var(--nhan)}
+
+  .sim-grid{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+  .sim-grid>*{min-width:0}
+  .sim-grid pre{max-width:100%;overflow-x:auto}
+  @media (max-width:860px){.sim-grid{grid-template-columns:minmax(0,1fr)}}
+
+  .preview-pair{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1.35fr) minmax(190px,1fr);align-items:stretch}
+  .preview-pair>*{min-width:0}
+  @media (max-width:560px){.preview-pair{grid-template-columns:minmax(0,1fr)}}
+
+  .sim-card{background:#ffffff;color:#1b2420;border:1px solid #dfddd4;border-radius:14px;padding:14px;display:grid;gap:12px;min-width:0}
+  .sim-night{background:#192022;color:#eaf0ed;border:1px solid #2d383b;border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+  .sim-stage{background:#efeee7;border-radius:10px;padding:10px;display:grid;justify-items:center;gap:6px;min-width:0}
+  .sim-night-stage{background:#13191b;border-radius:10px;padding:10px;display:grid;place-items:center;min-width:0}
+  .sim-robot{display:block;width:100%;max-width:196px;height:auto}
+  .sim-badge{display:block;width:128px;max-width:100%;height:auto}
+  .sim-cap{margin:0;font-size:12px;color:#56615b;text-align:center}
+  .sim-list{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid #dfddd4;display:grid;gap:8px;font-size:13px}
+  .sim-night .sim-list{border-top-color:#2d383b}
+  .sim-list li{display:flex;align-items:center;gap:8px}
+  .sim-ico{width:18px;height:18px;flex:0 0 18px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  .sim-shell-lit{fill:var(--sim-shell-lit,#3e7365)}
+  .sim-shell-shade{fill:var(--sim-shell-shade,#2a5247)}
+  .sim-metal-lit{fill:var(--sim-metal-lit,#667872)}
+  .sim-metal-shade{fill:var(--sim-metal-shade,#485752)}
+  .sim-visor{fill:#15201d}
+  .sim-visor-hi{fill:#2b423c}
+  .sim-eye{fill:#7ef2cb}
+  .sim-mouth{fill:#58d4ac}
+  .sim-catchlight{fill:#ffffff}
+  .sim-signal-lit{fill:#eb9834}
+  .sim-signal-shade{fill:#c27419}
+  .sim-panel{fill:#1f332e}
+  .sim-shadow{fill:rgba(21,32,29,.14)}
+  .sim-frame{fill:none;stroke:#c8c5b8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .sim-night .sim-visor{fill:#0e1614}
+  .sim-night .sim-visor-hi{fill:#233832}
+  .sim-night .sim-eye{fill:#86f7d1}
+  .sim-night .sim-mouth{fill:#62dbb4}
+  .sim-night .sim-signal-lit{fill:#f4ad52}
+  .sim-night .sim-signal-shade{fill:#c97f26}
+
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:var(--s2);margin:var(--s3) 0}
+  .metric{background:var(--nen);border:1px solid var(--ke);border-radius:8px;padding:var(--s2) var(--s3);min-width:0}
+  .metric .k{display:block;font-size:12px;color:var(--phu)}
+  .metric .v{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+
+  .ctrl-list{display:grid;gap:var(--s3);min-width:0}
+  .ctrl-row{display:grid;gap:4px;min-width:0}
+  .ctrl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--c1)}
+  .toggle-row{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+  .code-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s2);margin:var(--s3) 0 var(--s2)}
+  .sr-box{background:var(--nen);border:1px solid var(--ke);border-radius:8px;padding:var(--s3);font-size:var(--c1);margin-top:var(--s3);overflow-wrap:break-word}
+  .sr-box ul{margin:var(--s2) 0 0;padding-left:20px}
+
+  /* Section 2: Spot the 7 mistakes */
+  .xau-wrap{margin:var(--s3) 0}
+  .xau-wrap [data-loi]{cursor:pointer;transition:outline-color .15s ease}
+  .xau-wrap [data-loi]:hover{outline:2px dashed var(--nhan);outline-offset:3px}
+  .xau-wrap [data-loi].da-tim{outline:3px solid var(--nhan);outline-offset:3px}
+  .xau-wrap [data-loi].goi-y{outline:3px dashed var(--vang);outline-offset:4px}
+  .xau-showcase{display:grid;gap:16px;grid-template-columns:minmax(0,1.65fr) minmax(210px,1fr);align-items:stretch}
+  .xau-showcase>*{min-width:0}
+  @media (max-width:760px){.xau-showcase{grid-template-columns:minmax(0,1fr)}}
+  .xau-card{background:#ffffff;color:#1b2420;border:1px solid #dfddd4;border-radius:20px;padding:12px;box-shadow:0 16px 32px rgba(0,0,0,.2);display:grid;grid-template-columns:minmax(180px,220px) minmax(0,1fr);gap:14px;align-items:center;min-width:0}
+  .xau-card>*{min-width:0}
+  @media (max-width:540px){.xau-card{grid-template-columns:minmax(0,1fr)}}
+  .xau-stage{background:#efeee7;border-radius:20px;padding:10px;display:grid;place-items:center;min-width:0}
+  .xau-traits,.xau-night-list{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid #dfddd4;display:grid;gap:8px;font-size:13px}
+  .xau-night-list{border-top-color:#2d383b}
+  .xau-traits li,.xau-night-list li{display:flex;align-items:center;gap:8px}
+  .xau-night{background:#192022;color:#eaf0ed;border:1px solid #2d383b;border-radius:20px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+  .xau-night-stage{background:#13191b;border-radius:12px;padding:10px;display:grid;place-items:center;min-width:0}
+  .xau-ico{flex:0 0 auto;fill:none;stroke:#1b2420;stroke-linecap:round;stroke-linejoin:round}
+  .loi-list{display:grid;gap:var(--s2);margin-top:var(--s3);overflow-wrap:break-word}
+
+  /* Section 3: Self-grader */
+  textarea.ma-dan{width:100%;max-width:100%;box-sizing:border-box;min-height:190px;padding:var(--s3);border:1px solid var(--ke);border-radius:8px;background:var(--ma);color:var(--chu);font:400 13px/1.5 var(--mono);resize:vertical}
+  .cham-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+  .crit-list{display:grid;gap:var(--s2);margin-top:var(--s3)}
+  .crit-item{border:1px solid var(--ke);border-radius:8px;padding:var(--s3);background:var(--nen);min-width:0;overflow-wrap:break-word}
+  .crit-item.ok{background:var(--nhan-nen);border-color:var(--nhan)}
+  .crit-item.no{background:var(--canh-nen);border-color:var(--canh)}
+  .crit-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);font-weight:620}
+  .crit-meta{font-size:var(--c1);color:var(--phu);margin-top:4px}
+  .crit-item.ok .crit-meta,.crit-item.no .crit-meta{color:var(--chu)}
+
+  .overlay-stage{position:relative;width:100%;height:480px;border:1px solid var(--ke);border-radius:10px;overflow:hidden;background:var(--nen);margin-top:var(--s3)}
+  .overlay-stage.hep{max-width:390px;height:660px}
+  .overlay-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+  #cham-frame{position:absolute;width:960px;height:540px;left:-9999px;top:0;visibility:hidden;border:0}
+  .sprite-hidden{position:absolute;width:0;height:0;overflow:hidden}
+</style>
+</head>
+<body>
+<svg id="sim-sprite" class="sprite-hidden" aria-hidden="true">
+  <defs>
+    <symbol id="sim-wave" viewBox="0 0 24 24"><path d="M5 15a7 7 0 0 1 14 0M8 15a4 4 0 0 1 8 0M12 15v4"/></symbol>
+    <symbol id="sim-lamp" viewBox="0 0 24 24"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0c0 2-1 3-1 4H9c0-1-1-2-1-4M10 21h4"/></symbol>
+    <symbol id="sim-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3M9 12l2 2 4-4"/></symbol>
+    <g id="sim-eye"><circle r="12" class="sim-eye"/><circle cx="-4" cy="-4" r="4" class="sim-catchlight"/></g>
+    <rect id="sim-ear" width="14" height="32" rx="7"/>
+  </defs>
+</svg>
+
+<main>
+<div class="dau">
+  <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-6-8-gon-va-tro-nang"><span data-en>Back to the lesson</span><span data-vi>Về bài học</span></a>
+  <button id="doi-tieng" type="button">English</button>
+</div>
+
+<h1><span data-en>6.8 — Small files and accessible drawings</span><span data-vi>6.8 — Tệp gọn và hình ai cũng hiểu</span></h1>
+<p class="phu"><span data-en>Pull the real knobs on Kibi's SVG, spot the seven mistakes on the bloated export, then grade your own file against the model.</span><span data-vi>Kéo thử các thông số thật trên bản vẽ Kibi, tìm bảy lỗi trên bản xuất phình to, rồi tự chấm mã của bạn so với mẫu.</span></p>
+
+<nav class="tep-links" aria-label="Lesson files">
+  <a href="ttg-6-8-gon-va-tro-nang/mau.html" target="_blank" rel="noopener"><span data-en>Open model</span><span data-vi>Mở mẫu</span></a>
+  <a href="ttg-6-8-gon-va-tro-nang/bat-dau.html" target="_blank" rel="noopener"><span data-en>Open starter</span><span data-vi>Mở tệp bắt đầu</span></a>
+  <a href="ttg-6-8-gon-va-tro-nang/xau.html" target="_blank" rel="noopener"><span data-en>Open ugly version</span><span data-vi>Mở bản xấu</span></a>
+  <a href="ttg-6-8-gon-va-tro-nang/loi-giai.html" target="_blank" rel="noopener"><span data-en>Open solution</span><span data-vi>Mở lời giải</span></a>
+</nav>
+
+<!-- PART 1: TRY THE KNOBS -->
+<section class="san" aria-labelledby="sec-keo">
+  <h2 id="sec-keo"><span data-en>1. Pull the knobs</span><span data-vi>1. Kéo thử thông số</span></h2>
+  <div class="sim-grid">
+    <div>
+      <div class="preview-pair">
+        <div class="sim-card">
+          <div class="sim-stage">
+            <svg id="sim-robot" class="sim-robot" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="sim-r-title" aria-describedby="sim-r-desc">
+              <title id="sim-r-title">Kibi</title>
+              <desc id="sim-r-desc">Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn.</desc>
+              <defs>
+                <clipPath id="sc-head"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+                <clipPath id="sc-torso"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+                <clipPath id="sc-bulb"><circle cx="160" cy="32" r="9"/></clipPath>
+                <clipPath id="sc-al"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+                <clipPath id="sc-ar"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+              </defs>
+              <g id="sim-frame-slot"><path id="sim-frame-path" class="sim-frame" d="M16 34V16h18M304 34V16h-18M16 286v18h18M304 286v18h-18"/></g>
+              <ellipse cx="160" cy="292" rx="64" ry="8" class="sim-shadow"/>
+              <g>
+                <rect x="128" y="246" width="20" height="36" rx="10" class="sim-metal-lit"/>
+                <rect x="172" y="246" width="20" height="36" rx="10" class="sim-metal-shade"/>
+                <rect x="120" y="272" width="30" height="16" rx="8" class="sim-metal-lit"/>
+                <rect x="170" y="272" width="30" height="16" rx="8" class="sim-metal-shade"/>
+              </g>
+              <g>
+                <g transform="rotate(10 108 198)">
+                  <circle cx="108" cy="198" r="9" class="sim-metal-lit"/>
+                  <g clip-path="url(#sc-al)"><rect x="86" y="188" width="20" height="52" rx="10" class="sim-shell-shade"/><rect x="82" y="184" width="20" height="52" rx="10" class="sim-shell-lit"/></g>
+                  <circle cx="96" cy="242" r="8" class="sim-metal-lit"/>
+                </g>
+                <g transform="rotate(-38 212 198)">
+                  <circle cx="212" cy="198" r="9" class="sim-metal-shade"/>
+                  <g clip-path="url(#sc-ar)"><rect x="214" y="188" width="20" height="52" rx="10" class="sim-shell-shade"/><rect x="213" y="182" width="20" height="52" rx="10" class="sim-shell-lit"/></g>
+                  <circle cx="224" cy="242" r="8" class="sim-metal-shade"/>
+                </g>
+              </g>
+              <g clip-path="url(#sc-torso)"><rect x="108" y="174" width="104" height="80" rx="24" class="sim-shell-shade"/><rect x="96" y="166" width="104" height="80" rx="24" class="sim-shell-lit"/></g>
+              <g>
+                <rect x="126" y="196" width="68" height="34" rx="10" class="sim-panel"/>
+                <circle cx="144" cy="213" r="7" class="sim-eye"/>
+                <circle cx="142" cy="211" r="2" class="sim-catchlight"/>
+                <rect x="160" y="206" width="22" height="5" rx="2.5" class="sim-signal-lit"/>
+                <rect x="160" y="215" width="14" height="5" rx="2.5" class="sim-mouth"/>
+              </g>
+              <rect x="144" y="160" width="32" height="18" rx="6" class="sim-metal-shade"/>
+              <g id="sim-robot-ears">
+                <use href="#sim-ear" x="76" y="96" class="sim-metal-lit"/>
+                <use href="#sim-ear" x="230" y="96" class="sim-metal-shade"/>
+              </g>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="sim-metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="sim-metal-shade"/>
+              <g clip-path="url(#sc-bulb)"><circle cx="160" cy="32" r="9" class="sim-signal-shade"/><circle cx="157" cy="29" r="9" class="sim-signal-lit"/></g>
+              <circle cx="157" cy="29" r="2.5" class="sim-catchlight"/>
+              <g clip-path="url(#sc-head)"><rect x="88" y="60" width="144" height="104" rx="30" class="sim-shell-shade"/><rect x="76" y="50" width="144" height="104" rx="30" class="sim-shell-lit"/></g>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="sim-visor"/>
+              <rect x="112" y="82" width="28" height="4" rx="2" class="sim-visor-hi"/>
+              <circle cx="160" cy="127" r="10" class="sim-mouth"/>
+              <circle cx="160" cy="120" r="13" class="sim-visor"/>
+              <g id="sim-robot-eyes">
+                <use href="#sim-eye" x="136" y="110"/>
+                <use href="#sim-eye" x="184" y="110"/>
+              </g>
+            </svg>
+            <p class="sim-cap"><span data-en>Light surface</span><span data-vi>Nền sáng</span></p>
+          </div>
+          <ul class="sim-list">
+            <li><svg class="sim-ico" data-ico="wave" viewBox="0 0 24 24" aria-hidden="true"><use href="#sim-wave"/></svg><span data-en>Gentle greeting</span><span data-vi>Chào nhẹ đầu buổi</span></li>
+            <li><svg class="sim-ico" data-ico="lamp" viewBox="0 0 24 24" aria-hidden="true"><use href="#sim-lamp"/></svg><span data-en>Warm signal</span><span data-vi>Đèn tín hiệu ấm</span></li>
+            <li><svg class="sim-ico" data-ico="shield" viewBox="0 0 24 24" aria-hidden="true"><use href="#sim-shield"/></svg><span data-en>Clear day and night</span><span data-vi>Rõ cả ngày lẫn đêm</span></li>
+          </ul>
+        </div>
+
+        <div class="sim-night" id="sim-night">
+          <div class="sim-night-stage">
+            <svg id="sim-badge" class="sim-badge" viewBox="64 16 192 160" width="192" height="160" aria-hidden="true">
+              <defs>
+                <clipPath id="sc-mhead"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+                <clipPath id="sc-mbulb"><circle cx="160" cy="32" r="9"/></clipPath>
+              </defs>
+              <g id="sim-badge-ears">
+                <use href="#sim-ear" x="76" y="96" class="sim-metal-lit"/>
+                <use href="#sim-ear" x="230" y="96" class="sim-metal-shade"/>
+              </g>
+              <rect x="148" y="54" width="24" height="8" rx="4" class="sim-metal-lit"/>
+              <rect x="157" y="40" width="6" height="16" rx="3" class="sim-metal-shade"/>
+              <g clip-path="url(#sc-mbulb)"><circle cx="160" cy="32" r="9" class="sim-signal-shade"/><circle cx="157" cy="29" r="9" class="sim-signal-lit"/></g>
+              <circle cx="157" cy="29" r="2.5" class="sim-catchlight"/>
+              <g clip-path="url(#sc-mhead)"><rect x="88" y="60" width="144" height="104" rx="30" class="sim-shell-shade"/><rect x="76" y="50" width="144" height="104" rx="30" class="sim-shell-lit"/></g>
+              <rect x="104" y="76" width="112" height="72" rx="14" class="sim-visor"/>
+              <rect x="112" y="82" width="28" height="4" rx="2" class="sim-visor-hi"/>
+              <circle cx="160" cy="127" r="10" class="sim-mouth"/>
+              <circle cx="160" cy="120" r="13" class="sim-visor"/>
+              <g id="sim-badge-eyes">
+                <use href="#sim-eye" x="136" y="110"/>
+                <use href="#sim-eye" x="184" y="110"/>
+              </g>
+            </svg>
+          </div>
+          <p style="margin:0;font-size:13px;color:#a1aea8"><span data-en>Dark surface preview</span><span data-vi>Xem trên nền tối</span></p>
+          <ul class="sim-list">
+            <li><svg class="sim-ico" data-ico="wave" viewBox="0 0 24 24" aria-hidden="true"><use href="#sim-wave"/></svg><span data-en>Gentle greeting</span><span data-vi>Chào nhẹ đầu buổi</span></li>
+            <li><svg class="sim-ico" data-ico="lamp" viewBox="0 0 24 24" aria-hidden="true"><use href="#sim-lamp"/></svg><span data-en>Warm signal</span><span data-vi>Đèn tín hiệu ấm</span></li>
+            <li><svg class="sim-ico" data-ico="shield" viewBox="0 0 24 24" aria-hidden="true"><use href="#sim-shield"/></svg><span data-en>Clear day and night</span><span data-vi>Rõ cả ngày lẫn đêm</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <div class="metric"><span class="k"><span data-en>Live SVG size</span><span data-vi>Cỡ SVG đang hiện</span></span><span class="v" id="m-bytes">—</span></div>
+        <div class="metric"><span class="k"><span data-en>Shape nodes</span><span data-vi>Số thẻ hình</span></span><span class="v" id="m-nodes">—</span></div>
+        <div class="metric"><span class="k"><span data-en>Dark shell contrast</span><span data-vi>Tương phản vỏ tối</span></span><span class="v" id="m-shell-c">—</span></div>
+        <div class="metric"><span class="k"><span data-en>Dark icon contrast</span><span data-vi>Tương phản biểu tượng</span></span><span class="v" id="m-ico-c">—</span></div>
+      </div>
+
+      <div id="sim-diff" class="ket" aria-live="polite"></div>
+      <div id="sr-readout" class="sr-box" hidden></div>
+    </div>
+
+    <div>
+      <div class="ctrl-list">
+        <div class="ctrl-row">
+          <div class="ctrl-head"><label for="inp-dec"><span data-en>Decimal places in coordinates</span><span data-vi>Số chữ số thập phân</span></label><span class="so" id="val-dec">0</span></div>
+          <input id="inp-dec" type="range" min="0" max="4" step="1" value="0">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><label for="inp-inset"><span data-en>Frame corner inset</span><span data-vi>Khoảng lùi góc khung</span></label><span class="so" id="val-inset">16 px</span></div>
+          <input id="inp-inset" type="range" min="8" max="36" step="2" value="16">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><label for="inp-arm"><span data-en>Corner tick length</span><span data-vi>Độ dài nét góc</span></label><span class="so" id="val-arm">18 px</span></div>
+          <input id="inp-arm" type="range" min="8" max="32" step="2" value="18">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><label for="inp-dark-l"><span data-en>Dark-mode shell lightness</span><span data-vi>Độ sáng vỏ ở nền tối</span></label><span class="so" id="val-dark-l">45%</span></div>
+          <input id="inp-dark-l" type="range" min="26" max="62" step="1" value="45">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head"><label for="inp-ico-sw"><span data-en>Icon stroke width</span><span data-vi>Độ dày nét biểu tượng</span></label><span class="so" id="val-ico-sw">2 px</span></div>
+          <input id="inp-ico-sw" type="range" min="1.2" max="3.0" step="0.2" value="2">
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <button id="btn-merge" type="button" aria-pressed="true"><span data-en>Merge 4 corners into 1 path</span><span data-vi>Gộp 4 góc vào 1 path</span></button>
+        <button id="btn-use" type="button" aria-pressed="true"><span data-en>Reuse with &lt;use&gt;</span><span data-vi>Dùng lại bằng &lt;use&gt;</span></button>
+        <button id="btn-cc" type="button" aria-pressed="true"><span data-en>Icons use currentColor</span><span data-vi>Biểu tượng dùng currentColor</span></button>
+        <button id="btn-sr" type="button" aria-pressed="false"><span data-en>Screen-reader view</span><span data-vi>Góc nhìn trình đọc màn hình</span></button>
+      </div>
+
+      <div class="code-bar">
+        <strong><span data-en>Live SVG &amp; CSS output</span><span data-vi>Mã SVG &amp; CSS đang đổi</span></strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="btn-copy" type="button"><span data-en>Copy code</span><span data-vi>Chép mã</span></button>
+          <button id="btn-reset" type="button"><span data-en>Reset to model</span><span data-vi>Về mẫu</span></button>
+        </div>
+      </div>
+      <pre><code id="live-code"></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2: SPOT THE 7 MISTAKES -->
+<section class="san" aria-labelledby="sec-loi">
+  <h2 id="sec-loi"><span data-en>2. Spot the 7 mistakes</span><span data-vi>2. Tìm 7 lỗi trên bản xấu</span></h2>
+  <p class="phu"><span data-en>Click any part that looks sloppy, hard to read on dark surfaces, or broken for screen readers.</span><span data-vi>Bấm vào chỗ bạn thấy lệch, khó nhìn ở nền tối, hoặc gây rối cho trình đọc màn hình.</span></p>
+  <div class="dieu-khien" style="margin-bottom:var(--s3)">
+    <div class="so" id="dem-loi" aria-live="polite">0 / 7</div>
+    <button id="btn-goi-y" type="button"><span data-en>Hint</span><span data-vi>Gợi ý</span></button>
+    <button id="btn-lam-lai-loi" type="button"><span data-en>Reset</span><span data-vi>Làm lại</span></button>
+  </div>
+
+  <div class="xau-wrap" data-xau>
+    <div class="xau-showcase">
+      <article class="xau-card" data-loi="7" tabindex="0">
+        <div class="xau-stage" data-loi="5" tabindex="0">
+          <svg viewBox="0 0 320 320" width="210" height="210" style="display:block;max-width:100%;height:auto">
+            <defs>
+              <clipPath id="xc-h"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath>
+              <clipPath id="xc-t"><rect x="108" y="174" width="104" height="80" rx="24"/></clipPath>
+              <clipPath id="xc-b"><circle cx="160" cy="32" r="9"/></clipPath>
+              <clipPath id="xc-al"><rect x="86" y="188" width="20" height="52" rx="10"/></clipPath>
+              <clipPath id="xc-ar"><rect x="214" y="188" width="20" height="52" rx="10"/></clipPath>
+            </defs>
+            <g data-loi="1" tabindex="0">
+              <rect x="0" y="0" width="76" height="76" fill="transparent"/>
+              <rect x="244" y="0" width="76" height="76" fill="transparent"/>
+              <rect x="0" y="244" width="76" height="76" fill="transparent"/>
+              <rect x="244" y="244" width="76" height="76" fill="transparent"/>
+              <path d="M 8 26 L 8 8 L 26 8" fill="none" stroke="#c8c5b8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 304 40 L 304 22 L 286 22" fill="none" stroke="#c8c5b8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 24 286 L 24 304 L 42 304" fill="none" stroke="#c8c5b8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 312 290 L 312 308 L 294 308" fill="none" stroke="#c8c5b8" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="160" cy="292" rx="64" ry="8" fill="rgba(21,32,29,.14)"/>
+            <rect x="128" y="246" width="20" height="36" rx="10" fill="#667872"/>
+            <rect x="172" y="246" width="20" height="36" rx="10" fill="#485752"/>
+            <rect x="120" y="272" width="30" height="16" rx="8" fill="#667872"/>
+            <rect x="170" y="272" width="30" height="16" rx="8" fill="#485752"/>
+            <g transform="rotate(10 108 198)"><circle cx="108" cy="198" r="9" fill="#667872"/><g clip-path="url(#xc-al)"><rect x="86" y="188" width="20" height="52" rx="10" fill="#2a5247"/><rect x="82" y="184" width="20" height="52" rx="10" fill="#3e7365"/></g><circle cx="96" cy="242" r="8" fill="#667872"/></g>
+            <g transform="rotate(-38 212 198)"><circle cx="212" cy="198" r="9" fill="#485752"/><g clip-path="url(#xc-ar)"><rect x="214" y="188" width="20" height="52" rx="10" fill="#2a5247"/><rect x="213" y="182" width="20" height="52" rx="10" fill="#3e7365"/></g><circle cx="224" cy="242" r="8" fill="#485752"/></g>
+            <g clip-path="url(#xc-t)"><rect x="108" y="174" width="104" height="80" rx="24" fill="#2a5247"/><rect x="96" y="166" width="104" height="80" rx="24" fill="#3e7365"/></g>
+            <rect x="126" y="196" width="68" height="34" rx="10" fill="#1f332e"/>
+            <circle cx="144" cy="213" r="7" fill="#7ef2cb"/>
+            <circle cx="142" cy="211" r="2" fill="#ffffff"/>
+            <rect x="160" y="206" width="22" height="5" rx="2.5" fill="#eb9834"/>
+            <rect x="160" y="215" width="14" height="5" rx="2.5" fill="#58d4ac"/>
+            <rect x="144" y="160" width="32" height="18" rx="6" fill="#485752"/>
+            <rect x="76" y="96" width="14" height="32" rx="7" fill="#667872"/>
+            <rect x="230" y="96" width="14" height="32" rx="7" fill="#485752"/>
+            <rect x="148" y="54" width="24" height="8" rx="4" fill="#667872"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" fill="#485752"/>
+            <g clip-path="url(#xc-b)"><circle cx="160" cy="32" r="9" fill="#c27419"/><circle cx="157" cy="29" r="9" fill="#eb9834"/></g>
+            <circle cx="157" cy="29" r="2.5" fill="#ffffff"/>
+            <g clip-path="url(#xc-h)"><rect x="88" y="60" width="144" height="104" rx="30" fill="#2a5247"/><rect x="76" y="50" width="144" height="104" rx="30" fill="#3e7365"/></g>
+            <rect x="104" y="76" width="112" height="72" rx="14" fill="#15201d"/>
+            <rect x="112" y="82" width="28" height="4" rx="2" fill="#2b423c"/>
+            <circle cx="160" cy="127" r="10" fill="#58d4ac"/>
+            <circle cx="160" cy="120" r="13" fill="#15201d"/>
+            <g data-loi="2" tabindex="0">
+              <circle cx="136" cy="110" r="12" fill="#7ef2cb"/>
+              <circle cx="132" cy="106" r="4" fill="#ffffff"/>
+              <circle cx="187" cy="104" r="9" fill="#7ef2cb"/>
+              <circle cx="185" cy="102" r="2.5" fill="#ffffff"/>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 6px;font-size:24px">Kibi</h3>
+          <p style="margin:0 0 12px;font-size:14px;color:#56615b"><span data-en>Companion robot built from rounded rectangles and circles.</span><span data-vi>Nhân vật đồng hành dựng từ hình chữ nhật bo góc và hình tròn.</span></p>
+          <ul class="xau-traits" data-loi="6" tabindex="0">
+            <li><svg class="xau-ico" viewBox="0 0 24 24" width="26" height="26" stroke-width="3"><path d="M5 15a7 7 0 0 1 14 0M8 15a4 4 0 0 1 8 0M12 15v4"/></svg><span data-en>Right arm raised slightly to greet you.</span><span data-vi>Tay phải nghiêng nhẹ như sắp vẫy chào.</span></li>
+            <li><svg class="xau-ico" viewBox="0 0 24 24" width="14" height="14" stroke-width="1.2"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0c0 2-1 3-1 4H9c0-1-1-2-1-4M10 21h4"/></svg><span data-en>Single warm antenna beacon.</span><span data-vi>Đèn ăng-ten giữ một điểm ấm duy nhất.</span></li>
+            <li><svg class="xau-ico" viewBox="0 0 24 24" width="22" height="22" stroke-width="2.4"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3M9 12l2 2 4-4"/></svg><span data-en>Works day and night.</span><span data-vi>Hợp cả ban ngày lẫn buổi tối.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <aside class="xau-night">
+        <div class="xau-night-stage" data-loi="3" tabindex="0">
+          <svg viewBox="64 16 192 160" width="140" height="116" style="display:block">
+            <defs><clipPath id="xc-mh"><rect x="88" y="60" width="144" height="104" rx="30"/></clipPath><clipPath id="xc-mb"><circle cx="160" cy="32" r="9"/></clipPath></defs>
+            <rect x="76" y="96" width="14" height="32" rx="7" fill="#2d3835"/>
+            <rect x="230" y="96" width="14" height="32" rx="7" fill="#222b29"/>
+            <rect x="148" y="54" width="24" height="8" rx="4" fill="#2d3835"/>
+            <rect x="157" y="40" width="6" height="16" rx="3" fill="#222b29"/>
+            <g clip-path="url(#xc-mb)"><circle cx="160" cy="32" r="9" fill="#8b5514"/><circle cx="157" cy="29" r="9" fill="#b36d19"/></g>
+            <circle cx="157" cy="29" r="2.5" fill="#ffffff"/>
+            <g clip-path="url(#xc-mh)"><rect x="88" y="60" width="144" height="104" rx="30" fill="#182b26"/><rect x="76" y="50" width="144" height="104" rx="30" fill="#223b34"/></g>
+            <rect x="104" y="76" width="112" height="72" rx="14" fill="#0e1614"/>
+            <rect x="112" y="82" width="28" height="4" rx="2" fill="#1b2b27"/>
+            <circle cx="160" cy="127" r="10" fill="#58d4ac"/>
+            <circle cx="160" cy="120" r="13" fill="#0e1614"/>
+            <circle cx="136" cy="110" r="12" fill="#7ef2cb"/>
+            <circle cx="132" cy="106" r="4" fill="#ffffff"/>
+            <circle cx="184" cy="110" r="12" fill="#7ef2cb"/>
+            <circle cx="180" cy="106" r="4" fill="#ffffff"/>
+          </svg>
+        </div>
+        <h3 style="margin:0;font-size:18px;color:#eaf0ed"><span data-en>Kibi at night</span><span data-vi>Kibi ban đêm</span></h3>
+        <ul class="xau-night-list" data-loi="4" tabindex="0">
+          <li><svg class="xau-ico" viewBox="0 0 24 24" width="18" height="18" stroke-width="2"><path d="M5 15a7 7 0 0 1 14 0M8 15a4 4 0 0 1 8 0M12 15v4"/></svg><span data-en>Gentle greeting</span><span data-vi>Chào nhẹ đầu buổi</span></li>
+          <li><svg class="xau-ico" viewBox="0 0 24 24" width="18" height="18" stroke-width="2"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0c0 2-1 3-1 4H9c0-1-1-2-1-4M10 21h4"/></svg><span data-en>Warm signal</span><span data-vi>Đèn tín hiệu ấm</span></li>
+          <li><svg class="xau-ico" viewBox="0 0 24 24" width="18" height="18" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3M9 12l2 2 4-4"/></svg><span data-en>Tidy corner</span><span data-vi>Gọn gàng góc trang</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <div id="loi-feedback" class="loi-list" aria-live="polite"></div>
+</section>
+
+<!-- PART 3: SELF-GRADER & OVERLAY -->
+<section class="san" aria-labelledby="sec-cham">
+  <h2 id="sec-cham"><span data-en>3. Grade your own file</span><span data-vi>3. Tự chấm bài của bạn</span></h2>
+  <p class="phu"><span data-en>Paste your complete HTML file below (including &lt;style&gt; and &lt;body&gt;). The grader runs inside a sandboxed iframe, measures real DOM geometry, contrast, ARIA attributes, and SVG byte size, then compares it over the model.</span><span data-vi>Dán toàn bộ nội dung tệp HTML của bạn (gồm cả &lt;style&gt; và &lt;body&gt;) vào ô dưới đây. Máy chấm chạy trong khung cách ly, đo hình học DOM, tương phản màu, thuộc tính trợ năng và cỡ byte SVG thật, rồi chồng lên mẫu để so.</span></p>
+
+  <label for="ma-dan" style="display:block;font-size:var(--c1);color:var(--phu);margin-bottom:6px"><span data-en>Your complete HTML file</span><span data-vi>Mã tệp HTML hoàn chỉnh của bạn</span></label>
+  <textarea id="ma-dan" class="ma-dan" spellcheck="false" placeholder="<!doctype html>..."></textarea>
+
+  <div class="cham-actions">
+    <button id="btn-cham" class="chinh" type="button"><span data-en>Grade my code</span><span data-vi>Chấm bài</span></button>
+    <button id="btn-dan-mau" type="button"><span data-en>Paste model solution</span><span data-vi>Dán lời giải mẫu</span></button>
+    <button id="btn-dan-xau" type="button"><span data-en>Paste ugly version</span><span data-vi>Dán bản xấu</span></button>
+  </div>
+
+  <div id="cham-tong" class="ket" hidden aria-live="polite"></div>
+  <div id="cham-ket" class="crit-list" aria-live="polite"></div>
+
+  <iframe id="cham-frame" sandbox="allow-scripts" title="Self-grader sandbox"></iframe>
+
+  <h3><span data-en>Overlay against the model</span><span data-vi>Chồng hình so với mẫu</span></h3>
+  <div class="dieu-khien">
+    <label style="min-width:220px">
+      <span><span data-en>Your page opacity</span><span data-vi>Độ rõ bản của bạn</span> (<span class="so" id="val-op">50%</span>)</span>
+      <input id="inp-op" type="range" min="0" max="100" step="5" value="50">
+    </label>
+    <button id="btn-w-desk" type="button" aria-pressed="true"><span data-en>Desktop width</span><span data-vi>Cỡ máy tính</span></button>
+    <button id="btn-w-mob" type="button" aria-pressed="false"><span data-en>390 px phone</span><span data-vi>Điện thoại 390 px</span></button>
+  </div>
+  <div class="overlay-stage" id="overlay-stage">
+    <iframe id="ov-mau" src="ttg-6-8-gon-va-tro-nang/mau.html" title="Model preview"></iframe>
+    <iframe id="ov-ban" sandbox="allow-scripts" title="Your page preview" style="opacity:.5"></iframe>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = UX.$;
+  const $$ = UX.$$;
+
+  const fmt = (n, d = 0) => {
+    const loc = UX.lang === 'vi' ? 'vi-VN' : 'en-US';
+    return new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+  };
+  const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  /* Color helpers for live contrast */
+  const hslToHex = (h, s, l) => {
+    s /= 100; l /= 100;
+    const k = (n) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))));
+    return '#' + [f(0), f(8), f(4)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  };
+  const lin = (c) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const lum = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  };
+  const contrastHex = (a, b) => {
+    const l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+
+  /* PART 1: KNOBS */
+  const MODEL = { dec: 0, inset: 16, arm: 18, darkL: 45, icoSw: 2.0, merge: true, use: true, cc: true, sr: false };
+  const state = { ...MODEL };
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const fCoord = (v, dec) => {
+    const n = Number(v);
+    if (dec === 0) return Number.isInteger(n) ? String(n) : String(n);
+    const jitter = (Math.round(n) % 2 === 0 ? 0.0012 : 0.0029);
+    return (n + jitter).toFixed(dec);
+  };
+
+  /* Snapshot static numeric attributes on Part 1 robot/badge shapes so decimal slider updates real DOM */
+  const NUM_ATTRS = ['x', 'y', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height'];
+  const staticAttrs = [];
+  for (const root of [$('#sim-robot'), $('#sim-badge')]) {
+    root.querySelectorAll('rect,circle,ellipse').forEach((el) => {
+      if (el.closest('#sim-robot-ears,#sim-robot-eyes,#sim-badge-ears,#sim-badge-eyes')) return;
+      for (const a of NUM_ATTRS) {
+        const val = el.getAttribute(a);
+        if (val !== null && /^-?\d+(?:\.\d+)?$/.test(val)) staticAttrs.push([el, a, Number(val)]);
+      }
+    });
+  }
+
+  const ICON_PATHS = {
+    wave: (d) => [
+      `M${fCoord(5, d)} ${fCoord(15, d)}a${fCoord(7, d)} ${fCoord(7, d)} 0 0 1 ${fCoord(14, d)} 0`,
+      `M${fCoord(8, d)} ${fCoord(15, d)}a${fCoord(4, d)} ${fCoord(4, d)} 0 0 1 ${fCoord(8, d)} 0`,
+      `M${fCoord(12, d)} ${fCoord(15, d)}v${fCoord(4, d)}`,
+    ],
+    lamp: (d) => [
+      `M${fCoord(12, d)} ${fCoord(3, d)}v${fCoord(3, d)}`,
+      `M${fCoord(5, d)} ${fCoord(6, d)}l${fCoord(2, d)} ${fCoord(2, d)}`,
+      `M${fCoord(19, d)} ${fCoord(6, d)}l${fCoord(-2, d)} ${fCoord(2, d)}`,
+      `M${fCoord(8, d)} ${fCoord(14, d)}a${fCoord(4, d)} ${fCoord(4, d)} 0 1 1 ${fCoord(8, d)} 0c0 ${fCoord(2, d)} ${fCoord(-1, d)} ${fCoord(3, d)} ${fCoord(-1, d)} ${fCoord(4, d)}H${fCoord(9, d)}c0 ${fCoord(-1, d)} ${fCoord(-1, d)} ${fCoord(-2, d)} ${fCoord(-1, d)} ${fCoord(-4, d)}`,
+      `M${fCoord(10, d)} ${fCoord(21, d)}h${fCoord(4, d)}`,
+    ],
+    shield: (d) => [
+      `M${fCoord(12, d)} ${fCoord(3, d)}l${fCoord(7, d)} ${fCoord(3, d)}v${fCoord(5, d)}c0 ${fCoord(5, d)} ${fCoord(-3, d)} ${fCoord(8, d)} ${fCoord(-7, d)} ${fCoord(10, d)}c${fCoord(-4, d)} ${fCoord(-2, d)} ${fCoord(-7, d)} ${fCoord(-5, d)} ${fCoord(-7, d)} ${fCoord(-10, d)}V${fCoord(6, d)}l${fCoord(7, d)} ${fCoord(-3, d)}`,
+      `M${fCoord(9, d)} ${fCoord(12, d)}l${fCoord(2, d)} ${fCoord(2, d)} ${fCoord(4, d)} ${fCoord(-4, d)}`,
+    ],
+  };
+
+  const buildFrameD = (ins, arm, dec) => {
+    const r = 320 - ins;
+    const y1 = ins + arm;
+    const y2 = r - arm;
+    const a = fCoord(arm, dec);
+    const ma = '-' + a;
+    return [
+      `M${fCoord(ins, dec)} ${fCoord(y1, dec)}V${fCoord(ins, dec)}h${a}`,
+      `M${fCoord(r, dec)} ${fCoord(y1, dec)}V${fCoord(ins, dec)}h${ma}`,
+      `M${fCoord(ins, dec)} ${fCoord(y2, dec)}v${a}h${a}`,
+      `M${fCoord(r, dec)} ${fCoord(y2, dec)}v${a}h${ma}`,
+    ].join('');
+  };
+
+  const buildSplitFramePaths = (ins, arm, dec) => {
+    const r = 320 - ins;
+    const y1 = ins + arm;
+    const y2 = r - arm;
+    const x1 = ins + arm;
+    const x2 = r - arm;
+    const sw = fCoord(2, dec);
+    const corners = [
+      `M ${fCoord(ins, dec)} ${fCoord(y1, dec)} L ${fCoord(ins, dec)} ${fCoord(ins, dec)} L ${fCoord(x1, dec)} ${fCoord(ins, dec)}`,
+      `M ${fCoord(r, dec)} ${fCoord(y1, dec)} L ${fCoord(r, dec)} ${fCoord(ins, dec)} L ${fCoord(x2, dec)} ${fCoord(ins, dec)}`,
+      `M ${fCoord(ins, dec)} ${fCoord(y2, dec)} L ${fCoord(ins, dec)} ${fCoord(r, dec)} L ${fCoord(x1, dec)} ${fCoord(r, dec)}`,
+      `M ${fCoord(r, dec)} ${fCoord(y2, dec)} L ${fCoord(r, dec)} ${fCoord(r, dec)} L ${fCoord(x2, dec)} ${fCoord(r, dec)}`,
+    ];
+    return corners.map((d) => `<path d="${d}" fill="none" stroke="#c8c5b8" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  };
+
+  const buildEarsMarkup = (useSym, dec) => {
+    if (useSym) {
+      return `<use href="#sim-ear" x="${fCoord(76, dec)}" y="${fCoord(96, dec)}" class="sim-metal-lit"/><use href="#sim-ear" x="${fCoord(230, dec)}" y="${fCoord(96, dec)}" class="sim-metal-shade"/>`;
+    }
+    return `<rect x="${fCoord(76, dec)}" y="${fCoord(96, dec)}" width="${fCoord(14, dec)}" height="${fCoord(32, dec)}" rx="${fCoord(7, dec)}" class="sim-metal-lit"/><rect x="${fCoord(230, dec)}" y="${fCoord(96, dec)}" width="${fCoord(14, dec)}" height="${fCoord(32, dec)}" rx="${fCoord(7, dec)}" class="sim-metal-shade"/>`;
+  };
+
+  const buildEyesMarkup = (useSym, dec) => {
+    if (useSym) {
+      return `<use href="#sim-eye" x="${fCoord(136, dec)}" y="${fCoord(110, dec)}"/><use href="#sim-eye" x="${fCoord(184, dec)}" y="${fCoord(110, dec)}"/>`;
+    }
+    return `<circle cx="${fCoord(136, dec)}" cy="${fCoord(110, dec)}" r="${fCoord(12, dec)}" class="sim-eye"/><circle cx="${fCoord(132, dec)}" cy="${fCoord(106, dec)}" r="${fCoord(4, dec)}" class="sim-catchlight"/><circle cx="${fCoord(184, dec)}" cy="${fCoord(110, dec)}" r="${fCoord(12, dec)}" class="sim-eye"/><circle cx="${fCoord(180, dec)}" cy="${fCoord(106, dec)}" r="${fCoord(4, dec)}" class="sim-catchlight"/>`;
+  };
+
+  let baseLiveBytes = null;
+
+  const renderKnobs = () => {
+    $('#val-dec').textContent = fmt(state.dec);
+    $('#val-inset').textContent = fmt(state.inset) + ' px';
+    $('#val-arm').textContent = fmt(state.arm) + ' px';
+    $('#val-dark-l').textContent = fmt(state.darkL) + '%';
+    $('#val-ico-sw').textContent = fmt(state.icoSw, 1) + ' px';
+
+    for (const [el, a, raw] of staticAttrs) {
+      el.setAttribute(a, fCoord(raw, state.dec));
+    }
+
+    const dDisplay = buildFrameD(state.inset, state.arm, state.dec);
+    $('#sim-frame-slot').innerHTML = state.merge
+      ? `<path id="sim-frame-path" class="sim-frame" d="${dDisplay}"/>`
+      : buildSplitFramePaths(state.inset, state.arm, state.dec);
+
+    const earsHtml = buildEarsMarkup(state.use, state.dec);
+    const eyesHtml = buildEyesMarkup(state.use, state.dec);
+    $('#sim-robot-ears').innerHTML = earsHtml;
+    $('#sim-badge-ears').innerHTML = earsHtml;
+    $('#sim-robot-eyes').innerHTML = eyesHtml;
+    $('#sim-badge-eyes').innerHTML = eyesHtml;
+
+    const shellLitHex = state.darkL === 45 ? '#529482' : hslToHex(164, 29, state.darkL);
+    const shellShadeHex = state.darkL === 45 ? '#346457' : hslToHex(164, 31, Math.max(14, state.darkL - 15));
+    const night = $('#sim-night');
+    night.style.setProperty('--sim-shell-lit', shellLitHex);
+    night.style.setProperty('--sim-shell-shade', shellShadeHex);
+    night.style.setProperty('--sim-metal-lit', hslToHex(160, 8, Math.min(68, state.darkL + 5)));
+    night.style.setProperty('--sim-metal-shade', hslToHex(160, 9, Math.max(18, state.darkL - 10)));
+
+    $$('.sim-ico').forEach((el) => {
+      const name = el.dataset.ico || 'wave';
+      if (state.use) {
+        el.innerHTML = `<use href="#sim-${name}"/>`;
+      } else {
+        el.innerHTML = ICON_PATHS[name](state.dec).map((d) => `<path d="${d}"/>`).join('');
+      }
+      el.setAttribute('stroke-width', String(state.icoSw));
+      if (state.cc) {
+        el.removeAttribute('stroke');
+        el.style.stroke = 'currentColor';
+      } else {
+        el.style.stroke = '';
+        el.setAttribute('stroke', '#1b2420');
+      }
+    });
+
+    /* Measure real live SVG bytes and shape node count directly from the rendered Part 1 DOM */
+    const liveSvgs = [
+      ...(state.use ? [$('#sim-sprite')] : []),
+      $('#sim-robot'),
+      $('#sim-badge'),
+      ...$$('.sim-ico'),
+    ];
+    const liveMarkup = liveSvgs.map((s) => s.outerHTML).join('\n');
+    const bytes = new Blob([liveMarkup]).size;
+    const nodes = liveSvgs.reduce((sum, s) => sum + s.querySelectorAll('path,rect,circle,ellipse,use').length, 0);
+    if (baseLiveBytes === null) baseLiveBytes = bytes;
+    const deltaBytes = bytes - baseLiveBytes;
+
+    const cShell = contrastHex(shellLitHex, '#13191b');
+    const cIco = contrastHex(state.cc ? '#eaf0ed' : '#1b2420', '#192022');
+
+    const deltaLabel = deltaBytes === 0
+      ? UX.t('model', 'mẫu')
+      : `${deltaBytes > 0 ? '+' : '-'}${fmt(Math.abs(deltaBytes))} B`;
+    $('#m-bytes').textContent = `${fmt(bytes)} B (${deltaLabel})`;
+    $('#m-nodes').textContent = fmt(nodes);
+    $('#m-shell-c').textContent = UX.t(`${fmt(cShell, 2)}:1`, `${fmt(cShell, 2)} lần`);
+    $('#m-ico-c').textContent = UX.t(`${fmt(cIco, 2)}:1`, `${fmt(cIco, 2)} lần`);
+
+    /* Live code snippet */
+    const frameSnippet = state.merge
+      ? `<path id="stage-frame" class="frame"\n  d="${dDisplay}"/>`
+      : `<!-- 4 separate paths instead of 1 -->\n<path d="M${fCoord(state.inset, state.dec)} ${fCoord(state.inset + state.arm, state.dec)} L${fCoord(state.inset, state.dec)} ${fCoord(state.inset, state.dec)} L${fCoord(state.inset + state.arm, state.dec)} ${fCoord(state.inset, state.dec)}" stroke="#c8c5b8"/>\n<!-- ... + 3 more corners -->`;
+
+    const useSnippet = state.use
+      ? `<g id="eyes">\n  <use href="#kibi-eye" x="136" y="110"/>\n  <use href="#kibi-eye" x="184" y="110"/>\n</g>`
+      : `<g id="eyes">\n  <circle cx="${fCoord(136, state.dec)}" cy="${fCoord(110, state.dec)}" r="12" class="eye"/>\n  <circle cx="${fCoord(132, state.dec)}" cy="${fCoord(106, state.dec)}" r="4" class="catchlight"/>\n  <circle cx="${fCoord(184, state.dec)}" cy="${fCoord(110, state.dec)}" r="12" class="eye"/>\n  <circle cx="${fCoord(180, state.dec)}" cy="${fCoord(106, state.dec)}" r="4" class="catchlight"/>\n</g>`;
+
+    const cssSnippet = `[data-theme="dark"] {\n  --shell-lit: ${shellLitHex};\n  --shell-shade: ${shellShadeHex};\n}\n.ico {\n  stroke: ${state.cc ? 'currentColor' : '#1b2420'};\n  stroke-width: ${state.icoSw};\n}`;
+
+    $('#live-code').textContent = `${frameSnippet}\n\n${useSnippet}\n\n${cssSnippet}`;
+
+    /* Diff vs model */
+    const diffs = [];
+    if (state.dec !== MODEL.dec) diffs.push(UX.t(`decimals +${state.dec}`, `số lẻ +${state.dec}`));
+    if (state.inset !== MODEL.inset) diffs.push(UX.t(`inset ${state.inset - MODEL.inset > 0 ? '+' : ''}${state.inset - MODEL.inset} px`, `lùi góc ${state.inset - MODEL.inset > 0 ? '+' : ''}${state.inset - MODEL.inset} px`));
+    if (state.arm !== MODEL.arm) diffs.push(UX.t(`tick ${state.arm - MODEL.arm > 0 ? '+' : ''}${state.arm - MODEL.arm} px`, `nét góc ${state.arm - MODEL.arm > 0 ? '+' : ''}${state.arm - MODEL.arm} px`));
+    if (state.darkL !== MODEL.darkL) diffs.push(UX.t(`dark lightness ${state.darkL - MODEL.darkL > 0 ? '+' : ''}${state.darkL - MODEL.darkL}%`, `độ sáng vỏ tối ${state.darkL - MODEL.darkL > 0 ? '+' : ''}${state.darkL - MODEL.darkL}%`));
+    if (Math.abs(state.icoSw - MODEL.icoSw) > 0.05) diffs.push(UX.t(`icon stroke ${(state.icoSw - MODEL.icoSw) > 0 ? '+' : ''}${fmt(state.icoSw - MODEL.icoSw, 1)} px`, `nét biểu tượng ${(state.icoSw - MODEL.icoSw) > 0 ? '+' : ''}${fmt(state.icoSw - MODEL.icoSw, 1)} px`));
+    if (!state.merge) diffs.push(UX.t('corners split into 4 paths', '4 góc tách rời'));
+    if (!state.use) diffs.push(UX.t('no <use> reuse', 'chưa dùng <use>'));
+    if (!state.cc) diffs.push(UX.t('hardcoded icon color', 'màu biểu tượng cứng'));
+
+    const diffEl = $('#sim-diff');
+    if (!diffs.length) {
+      diffEl.className = 'ket';
+      diffEl.textContent = UX.t('Matches the model on every setting.', 'Đang khớp mẫu ở mọi thông số.');
+    } else {
+      diffEl.className = 'ket luu-y';
+      diffEl.textContent = UX.t('Differs from model: ', 'Đang lệch mẫu: ') + diffs.join(' · ');
+    }
+
+    const srBox = $('#sr-readout');
+    srBox.hidden = !state.sr;
+    if (state.sr) {
+      srBox.innerHTML = UX.t(
+        '<strong>What a screen reader announces on the model:</strong><ul><li><code>image</code> Name: "Kibi — companion robot." Description: "A teal robot built from rounded rectangles and circles, smiling softly with its right hand raised."</li><li><em>All 6 small icons and the dark preview badge are skipped (<code>aria-hidden="true"</code>) because the text beside them already carries the meaning.</em></li></ul>',
+        '<strong>Thứ trình đọc màn hình đọc lên ở bản mẫu:</strong><ul><li><code>hình ảnh</code> Tên: "Kibi — robot đồng hành." Mô tả: "Con robot màu xanh ngọc dựng từ hình chữ nhật bo góc và hình tròn, miệng hơi cười và tay phải đưa nhẹ ra như sắp vẫy chào."</li><li><em>Cả 6 biểu tượng nhỏ và huy hiệu ban đêm đều được bỏ qua (<code>aria-hidden="true"</code>) vì dòng chữ ngay cạnh đã nói đủ nghĩa.</em></li></ul>'
+      );
+    }
+  };
+
+  $('#inp-dec').addEventListener('input', (e) => { state.dec = Number(e.target.value); renderKnobs(); });
+  $('#inp-inset').addEventListener('input', (e) => { state.inset = Number(e.target.value); renderKnobs(); });
+  $('#inp-arm').addEventListener('input', (e) => { state.arm = Number(e.target.value); renderKnobs(); });
+  $('#inp-dark-l').addEventListener('input', (e) => { state.darkL = Number(e.target.value); renderKnobs(); });
+  $('#inp-ico-sw').addEventListener('input', (e) => { state.icoSw = Number(e.target.value); renderKnobs(); });
+
+  const bindToggle = (id, key) => {
+    const btn = $(id);
+    btn.addEventListener('click', () => {
+      state[key] = !state[key];
+      btn.setAttribute('aria-pressed', String(state[key]));
+      renderKnobs();
+    });
+  };
+  bindToggle('#btn-merge', 'merge');
+  bindToggle('#btn-use', 'use');
+  bindToggle('#btn-cc', 'cc');
+  bindToggle('#btn-sr', 'sr');
+
+  $('#btn-reset').addEventListener('click', () => {
+    Object.assign(state, MODEL);
+    $('#inp-dec').value = MODEL.dec;
+    $('#inp-inset').value = MODEL.inset;
+    $('#inp-arm').value = MODEL.arm;
+    $('#inp-dark-l').value = MODEL.darkL;
+    $('#inp-ico-sw').value = MODEL.icoSw;
+    $('#btn-merge').setAttribute('aria-pressed', 'true');
+    $('#btn-use').setAttribute('aria-pressed', 'true');
+    $('#btn-cc').setAttribute('aria-pressed', 'true');
+    $('#btn-sr').setAttribute('aria-pressed', 'false');
+    renderKnobs();
+  });
+
+  $('#btn-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#live-code').textContent); } catch {}
+    const b = $('#btn-copy');
+    const prev = b.innerHTML;
+    b.textContent = UX.t('Copied', 'Đã chép');
+    setTimeout(() => { b.innerHTML = prev; }, 1200);
+  });
+
+  /* PART 2: SPOT THE 7 MISTAKES */
+  const LOI = {
+    1: {
+      en: ['Split 4-decimal corner paths', 'Four separate paths with 4-decimal numbers bloat the file and drift off-grid.', 'Round coordinates to whole numbers and merge all four corners into one path.'],
+      vi: ['Bốn góc khung tách rời và đầy số lẻ', 'Tách thành bốn thẻ path với bốn chữ số lẻ vừa phình tệp vừa dễ lệch khoảng lùi giữa các góc.', 'Làm tròn sang số nguyên và gộp cả bốn góc vào một thẻ path duy nhất.'],
+    },
+    2: {
+      en: ['Copy-pasted eyes drifted out of sync', 'Duplicating raw circles instead of <use> let the right eye end up smaller and higher.', 'Define #kibi-eye once in <defs> and stamp both eyes symmetrically with <use>.'],
+      vi: ['Chép tay hai mắt nên sửa lệch một bên', 'Sao chép các vòng tròn thay vì dùng <use> làm mắt phải bị nhỏ hơn và lệch cao hơn mắt trái.', 'Định nghĩa #kibi-eye một lần trong <defs> rồi dán hai mắt đối xứng bằng <use>.'],
+    },
+    3: {
+      en: ['Hardcoded shell color on dark stage', 'The dark-green hex fill barely separates from the dark background (1.47:1 contrast).', 'Bind .shell-lit and .shell-shade to CSS variables lifted in [data-theme="dark"] and prefers-color-scheme: dark.'],
+      vi: ['Màu vỏ cứng khiến Kibi chìm vào nền tối', 'Tô cứng màu xanh sẫm làm vỏ robot chỉ đạt tương phản 1,47 lần trên nền đêm.', 'Nối .shell-lit và .shell-shade với biến CSS được nâng sáng ở nền tối.'],
+    },
+    4: {
+      en: ['Hardcoded dark icon stroke on dark card', 'Fixed #1b2420 strokes on a #192022 surface give 1.04:1 contrast, making icons vanish.', 'Set .ico { stroke: currentColor; } so every icon automatically matches its label text.'],
+      vi: ['Biểu tượng tô màu tối cứng nên tàng hình trên thẻ đêm', 'Nét #1b2420 trên nền #192022 chỉ đạt tương phản 1,04 lần, nhìn gần như mất hút.', 'Đổi sang .ico { stroke: currentColor; } để biểu tượng tự mượn màu chữ bên cạnh.'],
+    },
+    5: {
+      en: ['Meaningful Kibi SVG has no accessible name or caption', 'Screen readers cannot tell what is drawn without role="img", <title>, <desc>, aria-labelledby, and aria-describedby.', 'Add role="img", aria-labelledby="robot-title" aria-describedby="robot-desc", <title>, <desc>, and a concise <figcaption>.'],
+      vi: ['Hình Kibi thiếu tên cho trình đọc màn hình và thiếu chú thích', 'Thiếu role="img", <title>, <desc>, aria-labelledby và aria-describedby khiến người dùng trình đọc màn hình không biết hình vẽ gì.', 'Gắn role="img", aria-labelledby="robot-title" aria-describedby="robot-desc", <title>, <desc> và <figcaption> ngắn dưới khung.'],
+    },
+    6: {
+      en: ['Exposed, mismatched decorative icons', 'Icons next to text lack aria-hidden="true" and vary wildly in size (14px to 26px) and stroke.', 'Stamp all icons from one <symbol> sprite at uniform 18px size and hide them with aria-hidden="true".'],
+      vi: ['Biểu tượng trang trí vừa lộ với trình đọc vừa cỡ to nhỏ lộn xộn', 'Dán tay từng SVG làm kích thước nhảy từ 14px tới 26px và không ẩn khỏi trình đọc màn hình.', 'Dán chung từ bộ <symbol> ở cỡ đều 18px và thêm aria-hidden="true".'],
+    },
+    7: {
+      en: ['Cramped card padding and heavy drop shadow', 'Tight 12px padding crowds the stage and text against the border while the thick drop shadow makes the card look muddy.', 'Open card padding to 24px, soften the stage radius to 12px, and drop the heavy shadow.'],
+      vi: ['Đệm thẻ quá chật và bóng đổ quá dày', 'Đệm chỉ 12px làm nội dung sát mép khung, còn bóng đổ dày làm thẻ nặng nề và đục.', 'Nới đệm thẻ lên 24px, hạ bo góc khung trong xuống 12px và bỏ bóng đổ dày.'],
+    },
+  };
+
+  const found = new Set();
+  const renderFound = () => {
+    $('#dem-loi').textContent = `${found.size} / 7`;
+    const box = $('#loi-feedback');
+    if (!found.size) { box.innerHTML = ''; return; }
+    box.innerHTML = [...found].sort((a, b) => a - b).map((n) => {
+      const [title, why, fix] = LOI[n][UX.lang];
+      return `<div class="ket"><strong>#${n} — ${escHtml(title)}</strong><br>${escHtml(why)} ${escHtml(fix)}</div>`;
+    }).join('');
+  };
+
+  const xauWrap = $('.xau-wrap');
+  const handleSpot = (el) => {
+    const t = el?.closest('[data-loi]');
+    if (!t) return;
+    const id = Number(t.dataset.loi);
+    if (!LOI[id]) return;
+    t.classList.remove('goi-y');
+    t.classList.add('da-tim');
+    found.add(id);
+    renderFound();
+  };
+  xauWrap.addEventListener('click', (e) => { handleSpot(e.target); });
+  xauWrap.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSpot(e.target); }
+  });
+
+  $('#btn-goi-y').addEventListener('click', () => {
+    $$('[data-loi].goi-y', xauWrap).forEach((el) => el.classList.remove('goi-y'));
+    for (let i = 1; i <= 7; i++) {
+      if (!found.has(i)) {
+        const el = $(`[data-loi="${i}"]`, xauWrap);
+        if (el) { el.classList.add('goi-y'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        break;
+      }
+    }
+  });
+
+  $('#btn-lam-lai-loi').addEventListener('click', () => {
+    found.clear();
+    $$('[data-loi]', xauWrap).forEach((el) => el.classList.remove('da-tim', 'goi-y'));
+    renderFound();
+  });
+
+  /* PART 3: SANDBOXED SELF-GRADER (allow-scripts ONLY, postMessage + event.source + timeout) */
+  const chamFrame = $('#cham-frame');
+  const ovBan = $('#ov-ban');
+  let activeRunId = 0;
+  let timer = null;
+  let lastReport = null;
+
+  const probeScript = (runId) => `<script>
+(function(){
+  function send(payload){ try { parent.postMessage({ type: 'ttg-6-8-grade', runId: ${runId}, data: payload }, '*'); } catch(e){} }
+  function parseRgb(s){
+    var m = (s || '').match(/rgba?\\((\\d+(?:\\.\\d+)?),\\s*(\\d+(?:\\.\\d+)?),\\s*(\\d+(?:\\.\\d+)?)/);
+    return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+  }
+  function lin(c){ var v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function lum(rgb){ return rgb ? 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]) : 0; }
+  function contrast(a, b){ var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
+
+  function disableDarkMedia(rules){
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.type === 4 && r.media && /prefers-color-scheme\\s*:\\s*dark/i.test(r.media.mediaText)) {
+        r.media.mediaText = 'not all';
+      } else if (r.cssRules && r.cssRules.length) {
+        disableDarkMedia(r.cssRules);
+      }
+    }
+  }
+
+  function parseFrameSubpaths(d){
+    var tokens = (d || '').match(/[MmLlHhVvZz]|[-+]?(?:\\d+\\.?\\d*|\\.\\d+)/g) || [];
+    var subs = [], cur = null, cx = 0, cy = 0, sx = 0, sy = 0, cmd = '', i = 0;
+    function isNum(t){ return t !== undefined && !/^[A-Za-z]$/.test(t); }
+    function addPt(x, y){
+      if (!cur) { cur = { minX: x, maxX: x, minY: y, maxY: y }; subs.push(cur); }
+      else {
+        if (x < cur.minX) cur.minX = x;
+        if (x > cur.maxX) cur.maxX = x;
+        if (y < cur.minY) cur.minY = y;
+        if (y > cur.maxY) cur.maxY = y;
+      }
+    }
+    while (i < tokens.length) {
+      if (/^[A-Za-z]$/.test(tokens[i])) { cmd = tokens[i++]; }
+      if (cmd === 'M' || cmd === 'm') {
+        var first = true;
+        while (isNum(tokens[i]) && isNum(tokens[i + 1])) {
+          var nx = Number(tokens[i++]), ny = Number(tokens[i++]);
+          if (cmd === 'm') { cx += nx; cy += ny; } else { cx = nx; cy = ny; }
+          if (first) { cur = null; sx = cx; sy = cy; first = false; }
+          addPt(cx, cy);
+        }
+      } else if (cmd === 'L' || cmd === 'l') {
+        while (isNum(tokens[i]) && isNum(tokens[i + 1])) {
+          var lx = Number(tokens[i++]), ly = Number(tokens[i++]);
+          if (cmd === 'l') { cx += lx; cy += ly; } else { cx = lx; cy = ly; }
+          addPt(cx, cy);
+        }
+      } else if (cmd === 'H' || cmd === 'h') {
+        while (isNum(tokens[i])) {
+          var hx = Number(tokens[i++]);
+          cx = (cmd === 'h') ? cx + hx : hx;
+          addPt(cx, cy);
+        }
+      } else if (cmd === 'V' || cmd === 'v') {
+        while (isNum(tokens[i])) {
+          var vy = Number(tokens[i++]);
+          cy = (cmd === 'v') ? cy + vy : vy;
+          addPt(cx, cy);
+        }
+      } else if (cmd === 'Z' || cmd === 'z') {
+        cx = sx; cy = sy; addPt(cx, cy);
+      } else {
+        i++;
+      }
+    }
+    return subs;
+  }
+
+  function isFrameSymmetric(d){
+    var subs = parseFrameSubpaths(d);
+    if (subs.length !== 4) return false;
+    for (var i = 0; i < subs.length; i++) {
+      var s = subs[i];
+      var w = s.maxX - s.minX, h = s.maxY - s.minY;
+      if (w < 8 || w > 60 || h < 8 || h > 60) return false;
+      if (s.minX < 0 || s.maxX > 320 || s.minY < 0 || s.maxY > 320) return false;
+    }
+    var tl = subs.find(function(s){ return s.maxX < 160 && s.maxY < 160; });
+    var tr = subs.find(function(s){ return s.minX > 160 && s.maxY < 160; });
+    var bl = subs.find(function(s){ return s.maxX < 160 && s.minY > 160; });
+    var br = subs.find(function(s){ return s.minX > 160 && s.minY > 160; });
+    if (!tl || !tr || !bl || !br) return false;
+    var okXTop = Math.abs((tl.minX + tr.maxX) - 320) <= 2 && Math.abs((tl.maxX + tr.minX) - 320) <= 2 && Math.abs(tl.minY - tr.minY) <= 2 && Math.abs(tl.maxY - tr.maxY) <= 2;
+    var okXBot = Math.abs((bl.minX + br.maxX) - 320) <= 2 && Math.abs((bl.maxX + br.minX) - 320) <= 2 && Math.abs(bl.minY - br.minY) <= 2 && Math.abs(bl.maxY - br.maxY) <= 2;
+    var okY = Math.abs((tl.minY + bl.maxY) - 320) <= 2 && Math.abs((tl.maxY + bl.minY) - 320) <= 2 && Math.abs((tr.minY + br.maxY) - 320) <= 2 && Math.abs((tr.maxY + br.minY) - 320) <= 2;
+    return okXTop && okXBot && okY;
+  }
+
+  function getUseRef(u){
+    var h = (u.getAttribute('href') || u.getAttribute('xlink:href') || '').trim();
+    if (!h || h.charAt(0) !== '#') return null;
+    return document.getElementById(h.slice(1));
+  }
+
+  function getUseCenterX(u){
+    var ref = getUseRef(u);
+    var ux = Number(u.getAttribute('x') || 0);
+    if (ref) {
+      var rb = null;
+      try { rb = ref.getBBox(); } catch(e){}
+      if (rb && rb.width > 0) return ux + rb.x + rb.width / 2;
+      var rw = Number(ref.getAttribute('width') || 0);
+      if (rw > 0) return ux + rw / 2;
+    }
+    try { var b = u.getBBox(); if (b && b.width > 0) return b.x + b.width / 2; } catch(e){}
+    return ux;
+  }
+
+  function measure(){
+    var cssText = Array.prototype.map.call(document.querySelectorAll('style'), function(s){ return s.textContent || ''; }).join('\\n');
+    var hasDarkMedia = /prefers-color-scheme\\s*:\\s*dark/i.test(cssText);
+
+    /* Disable prefers-color-scheme: dark rules before reading light-card colors so dark OS still grades accurately */
+    try {
+      for (var si = 0; si < document.styleSheets.length; si++) {
+        var sh = document.styleSheets[si];
+        if (sh.cssRules) disableDarkMedia(sh.cssRules);
+      }
+    } catch(e){}
+
+    var robot = document.querySelector('svg.robot');
+    var frame = document.querySelector('#stage-frame');
+    var frameGroup = document.querySelector('#stage-frame-group');
+    var frameD = frame ? (frame.getAttribute('d') || '') : '';
+    var frameM = (frameD.match(/[Mm]/g) || []).length;
+    var frameHas2Dec = /\\d\\.\\d{2,}/.test(frameD);
+    var frameBox = frame && frame.getBBox ? frame.getBBox() : { width: 0, height: 0 };
+    var frameSymmetric = Boolean(frame) && isFrameSymmetric(frameD);
+
+    var eyeUses = Array.prototype.slice.call(document.querySelectorAll('#eyes use')).filter(function(u){ return Boolean(getUseRef(u)); });
+    var earUses = Array.prototype.slice.call(document.querySelectorAll('#ears use')).filter(function(u){ return Boolean(getUseRef(u)); });
+    var allValidUses = Array.prototype.slice.call(document.querySelectorAll('svg use')).filter(function(u){ return Boolean(getUseRef(u)); });
+
+    var eyeMidErr = 999, eyeSpread = 0;
+    if (eyeUses.length >= 2) {
+      var ec0 = getUseCenterX(eyeUses[0]), ec1 = getUseCenterX(eyeUses[1]);
+      eyeMidErr = Math.abs(((ec0 + ec1) / 2) - 160);
+      eyeSpread = Math.abs(ec1 - ec0);
+    }
+    var earMidErr = 999, earSpread = 0;
+    if (earUses.length >= 2) {
+      var ac0 = getUseCenterX(earUses[0]), ac1 = getUseCenterX(earUses[1]);
+      earMidErr = Math.abs(((ac0 + ac1) / 2) - 160);
+      earSpread = Math.abs(ac1 - ac0);
+    }
+
+    var icos = Array.prototype.slice.call(document.querySelectorAll('svg.ico'));
+    var icoValidUses = icos.filter(function(svg){
+      var u = svg.querySelector('use');
+      if (!u) return false;
+      var ref = getUseRef(u);
+      return Boolean(ref && (ref.tagName.toLowerCase() === 'symbol' || ref.closest('defs')));
+    }).length;
+
+    var lightShell = document.querySelector('.card .shell-lit');
+    var darkShell = document.querySelector('.night-card .shell-lit') || document.querySelector('[data-theme="dark"] .shell-lit');
+    var darkStage = document.querySelector('.night-stage');
+    var darkCard = document.querySelector('.night-card') || document.querySelector('[data-theme="dark"]');
+    var darkIco = document.querySelector('.night-card .ico') || document.querySelector('[data-theme="dark"] .ico');
+
+    var lightShellRgb = lightShell ? parseRgb(getComputedStyle(lightShell).fill) : null;
+    var darkShellRgb = darkShell ? parseRgb(getComputedStyle(darkShell).fill) : null;
+    var darkStageRgb = darkStage ? parseRgb(getComputedStyle(darkStage).backgroundColor) : [19, 25, 27];
+    var darkCardRgb = darkCard ? parseRgb(getComputedStyle(darkCard).backgroundColor) : [25, 32, 34];
+    var darkIcoRgb = darkIco ? parseRgb(getComputedStyle(darkIco).stroke) : null;
+
+    var darkShellContrast = darkShellRgb ? contrast(darkShellRgb, darkStageRgb) : 0;
+    var darkShellLighter = (lightShellRgb && darkShellRgb) ? (lum(darkShellRgb) > lum(lightShellRgb) + 0.02) : false;
+    var darkIcoContrast = darkIcoRgb ? contrast(darkIcoRgb, darkCardRgb) : 0;
+
+    var role = robot ? robot.getAttribute('role') : '';
+    var labelledBy = robot ? (robot.getAttribute('aria-labelledby') || '').trim().split(/\\s+/).filter(Boolean) : [];
+    var describedBy = robot ? (robot.getAttribute('aria-describedby') || '').trim().split(/\\s+/).filter(Boolean) : [];
+    var titleEl = robot ? robot.querySelector('title') : null;
+    var descEl = robot ? robot.querySelector('desc') : null;
+    var titleId = titleEl ? (titleEl.getAttribute('id') || '').trim() : '';
+    var descId = descEl ? (descEl.getAttribute('id') || '').trim() : '';
+    var titleLinked = Boolean(titleId && labelledBy.indexOf(titleId) !== -1);
+    var descLinked = Boolean(descId && (describedBy.indexOf(descId) !== -1 || labelledBy.indexOf(descId) !== -1));
+    var figcap = document.querySelector('figcaption');
+
+    var hiddenCount = icos.filter(function(el){ return el.getAttribute('aria-hidden') === 'true'; }).length;
+    var badgeEl = document.querySelector('svg.robot-badge');
+    var badgeHidden = Boolean(badgeEl && badgeEl.getAttribute('aria-hidden') === 'true');
+    var icoWidths = icos.map(function(el){ return el.getBoundingClientRect().width; });
+    var icoMin = icoWidths.length ? Math.min.apply(null, icoWidths) : 0;
+    var icoMax = icoWidths.length ? Math.max.apply(null, icoWidths) : 0;
+
+    var reqIds = ['head','torso','face','visor','eyes','mouth','arms','arm-left','arm-right','legs','antenna','ears'];
+    var missingIds = reqIds.filter(function(id){ return !document.getElementById(id); });
+
+    var allSvgs = Array.prototype.slice.call(document.querySelectorAll('svg'));
+    var allSvgHtml = allSvgs.map(function(s){ return s.outerHTML; }).join('\\n');
+    var robotHtml = robot ? robot.outerHTML : '';
+    var robotBytes = new Blob([robotHtml]).size;
+    var totalSvgBytes = new Blob([allSvgHtml]).size;
+    var has3Dec = /\\d\\.\\d{3,}/.test(allSvgHtml);
+
+    send({
+      hasFrame: Boolean(frame) && !frameGroup,
+      frameM: frameM,
+      frameHas2Dec: frameHas2Dec,
+      frameSymmetric: frameSymmetric,
+      frameW: Math.round(frameBox.width),
+      frameH: Math.round(frameBox.height),
+      eyeUses: eyeUses.length,
+      earUses: earUses.length,
+      icoValidUses: icoValidUses,
+      allUses: allValidUses.length,
+      eyeMidErr: Number(eyeMidErr.toFixed(1)),
+      eyeSpread: Number(eyeSpread.toFixed(1)),
+      earMidErr: Number(earMidErr.toFixed(1)),
+      earSpread: Number(earSpread.toFixed(1)),
+      darkShellContrast: Number(darkShellContrast.toFixed(2)),
+      darkShellLighter: darkShellLighter,
+      darkIcoContrast: Number(darkIcoContrast.toFixed(2)),
+      hasDarkMedia: hasDarkMedia,
+      role: role || '',
+      titleLinked: titleLinked,
+      descLinked: descLinked,
+      titleLen: titleEl ? (titleEl.textContent || '').trim().length : 0,
+      descLen: descEl ? (descEl.textContent || '').trim().length : 0,
+      capLen: figcap ? (figcap.textContent || '').trim().length : 0,
+      icoCount: icos.length,
+      hiddenCount: hiddenCount,
+      badgeHidden: badgeHidden,
+      icoMin: Number(icoMin.toFixed(1)),
+      icoMax: Number(icoMax.toFixed(1)),
+      missingIds: missingIds,
+      robotBytes: robotBytes,
+      totalSvgBytes: totalSvgBytes,
+      has3Dec: has3Dec
+    });
+  }
+  var ran = false;
+  function go(){ if (ran) return; ran = true; setTimeout(measure, 30); }
+  if (document.readyState !== 'loading') go();
+  else document.addEventListener('DOMContentLoaded', go);
+  window.addEventListener('load', go);
+})();
+<\/script>`;
+
+  const evaluate = (m) => [
+    {
+      pass: m.hasFrame && m.frameM >= 4 && !m.frameHas2Dec && m.frameW >= 240 && m.frameH >= 240 && m.frameSymmetric,
+      title: UX.t('Step 1 — Merged integer corner frame', 'Bước 1 — Khung bốn góc gộp vào một path số nguyên'),
+      detail: UX.t(
+        `Measured: ${m.hasFrame ? '1 path' : 'missing/split'}, ${m.frameM} M subpaths, ${m.frameHas2Dec ? 'has 2+ decimals' : 'clean integers'}, ${m.frameSymmetric ? '4 symmetric corners' : 'corners not symmetric'}, box ${m.frameW}×${m.frameH}. Target: 1 #stage-frame path, 4 symmetric corners inside 0–320, ≤ 1 decimal, span ≥ 240×240.`,
+        `Đo được: ${m.hasFrame ? '1 path' : 'thiếu hoặc bị tách'}, ${m.frameM} nhánh M, ${m.frameHas2Dec ? 'còn từ 2 số lẻ' : 'số nguyên gọn'}, ${m.frameSymmetric ? '4 góc đối xứng qua 160' : '4 góc chưa đối xứng'}, khung ${m.frameW}×${m.frameH}. Cần: 1 thẻ #stage-frame, đủ 4 góc đối xứng trong khung 0–320, không còn 2 chữ số lẻ, trải rộng ít nhất 240×240.`
+      ),
+      fix: UX.t('Replace #stage-frame with one integer <path> placing 4 symmetrical corners mirrored across 160.', 'Gộp bốn góc đối xứng qua 160 vào một <path id="stage-frame"> với toạ độ số nguyên.'),
+    },
+    {
+      pass: m.eyeUses >= 2 && m.earUses >= 2 && m.icoCount >= 6 && m.icoValidUses === m.icoCount && m.allUses >= 10 && m.eyeMidErr <= 2 && m.eyeSpread >= 20 && m.earMidErr <= 2 && m.earSpread >= 100,
+      title: UX.t('Step 2 — Reuse eyes, ears, and icons with <use>', 'Bước 2 — Dùng lại mắt, tai và biểu tượng bằng <use>'),
+      detail: UX.t(
+        `Measured: ${m.eyeUses} eye <use> (err ${fmt(m.eyeMidErr, 1)} px), ${m.earUses} ear <use> (err ${fmt(m.earMidErr, 1)} px), ${m.icoValidUses}/${m.icoCount} icons linked to real <symbol>s. Target: ≥ 2 eyes & ears symmetric around 160 (err ≤ 2 px), all 6 icons wired to real symbols.`,
+        `Đo được: ${m.eyeUses} <use> mắt (lệch ${fmt(m.eyeMidErr, 1)} px), ${m.earUses} <use> tai (lệch ${fmt(m.earMidErr, 1)} px), ${m.icoValidUses}/${m.icoCount} biểu tượng trỏ đúng <symbol> có thật. Cần: đủ 2 mắt và 2 tai đối xứng quanh 160 (lệch ≤ 2 px), đủ 6 biểu tượng nối đúng symbol.`
+      ),
+      fix: UX.t('Define #kibi-eye and #kibi-ear in <defs>, stamp both symmetrically around x = 160, and wire every .ico <use> to a real <symbol> ID.', 'Định nghĩa #kibi-eye và #kibi-ear trong <defs>, dán đối xứng quanh x = 160 và nối từng .ico tới <symbol> có thật.'),
+    },
+    {
+      pass: m.darkShellContrast >= 4.0 && m.darkShellLighter && m.darkIcoContrast >= 7.0,
+      title: UX.t('Step 3 — Theme-aware shell and currentColor icons on dark card', 'Bước 3 — Vỏ Kibi và biểu tượng currentColor trên nền tối'),
+      detail: UX.t(
+        `Measured: dark shell contrast ${fmt(m.darkShellContrast, 2)}:1 (${m.darkShellLighter ? 'lifted' : 'not lifted'}), dark icon contrast ${fmt(m.darkIcoContrast, 2)}:1. Target: shell ≥ 4.0:1 and lifted, icons ≥ 7.0:1.`,
+        `Đo được: vỏ tối tương phản ${fmt(m.darkShellContrast, 2)} lần (${m.darkShellLighter ? 'đã nâng sáng' : 'chưa nâng sáng'}), biểu tượng tối ${fmt(m.darkIcoContrast, 2)} lần. Cần: vỏ từ 4,0 lần và sáng hơn bản ngày, biểu tượng từ 7,0 lần.`
+      ),
+      fix: UX.t('Bind .shell-lit/.shell-shade to CSS variables and set .ico { stroke: currentColor; }.', 'Nối .shell-lit/.shell-shade với biến CSS và đặt .ico { stroke: currentColor; }.'),
+    },
+    {
+      pass: m.hasDarkMedia,
+      title: UX.t('Step 3 — Automatic OS dark theme', 'Bước 3 — Tự đổi màu khi máy bật nền tối'),
+      detail: UX.t(
+        `Measured: ${m.hasDarkMedia ? 'found @media (prefers-color-scheme: dark)' : 'no prefers-color-scheme: dark rule'}. Target: include @media (prefers-color-scheme: dark).`,
+        `Đo được: ${m.hasDarkMedia ? 'có @media (prefers-color-scheme: dark)' : 'chưa thấy luật prefers-color-scheme: dark'}. Cần: giữ khối @media (prefers-color-scheme: dark).`
+      ),
+      fix: UX.t('Keep the @media (prefers-color-scheme: dark) token override in <style>.', 'Giữ lại khối @media (prefers-color-scheme: dark) trong <style>.'),
+    },
+    {
+      pass: m.role === 'img' && m.titleLinked && m.descLinked && m.titleLen >= 4 && m.descLen >= 20 && m.capLen >= 10,
+      title: UX.t('Step 4 — Meaningful Kibi SVG named and captioned', 'Bước 4 — Hình Kibi có tên, mô tả và chú thích rõ'),
+      detail: UX.t(
+        `Measured: role="${m.role || 'none'}", title linked: ${m.titleLinked ? 'yes' : 'no'} (${m.titleLen} chars), desc linked: ${m.descLinked ? 'yes' : 'no'} (${m.descLen} chars), caption ${m.capLen} chars. Target: role="img", aria-labelledby to <title> (≥ 4), aria-describedby to <desc> (≥ 20), figcaption ≥ 10.`,
+        `Đo được: role="${m.role || 'trống'}", nối title: ${m.titleLinked ? 'có' : 'chưa'} (${m.titleLen} ký tự), nối desc: ${m.descLinked ? 'có' : 'chưa'} (${m.descLen} ký tự), figcaption ${m.capLen} ký tự. Cần: role="img", aria-labelledby trỏ <title> (≥ 4), aria-describedby trỏ <desc> (≥ 20), figcaption ≥ 10.`
+      ),
+      fix: UX.t('Add role="img", aria-labelledby="robot-title" aria-describedby="robot-desc", <title>, <desc>, and <figcaption>.', 'Thêm role="img", aria-labelledby="robot-title" aria-describedby="robot-desc", <title>, <desc> và <figcaption>.'),
+    },
+    {
+      pass: m.icoCount >= 6 && m.hiddenCount === m.icoCount && m.badgeHidden && m.icoMin >= 14 && m.icoMax <= 24 && (m.icoMax - m.icoMin) <= 2,
+      title: UX.t('Step 4 — Decorative icons and night badge hidden and uniform', 'Bước 4 — Biểu tượng và huy hiệu đêm ẩn khỏi trình đọc, đều cỡ'),
+      detail: UX.t(
+        `Measured: ${m.hiddenCount}/${m.icoCount} icons hidden, night badge hidden: ${m.badgeHidden ? 'yes' : 'no'}, width range ${fmt(m.icoMin, 1)}–${fmt(m.icoMax, 1)} px. Target: all 6 icons and .robot-badge have aria-hidden="true", uniform size 14–24 px (diff ≤ 2 px).`,
+        `Đo được: ${m.hiddenCount}/${m.icoCount} biểu tượng ẩn, huy hiệu đêm ẩn: ${m.badgeHidden ? 'có' : 'chưa'}, bề rộng ${fmt(m.icoMin, 1)}–${fmt(m.icoMax, 1)} px. Cần: cả 6 .ico và .robot-badge có aria-hidden="true", cỡ đều 14–24 px (lệch ≤ 2 px).`
+      ),
+      fix: UX.t('Add aria-hidden="true" to every decorative .ico SVG and to .robot-badge, and keep icon CSS sizes uniform.', 'Thêm aria-hidden="true" cho mọi .ico và cho .robot-badge, đồng thời giữ cùng kích thước bằng CSS.'),
+    },
+    {
+      pass: m.missingIds.length === 0 && m.robotBytes <= 6200 && m.totalSvgBytes <= 9500 && !m.has3Dec,
+      title: UX.t('Size & Kibi continuity — Compact SVG with all Kibi IDs intact', 'Đo cỡ & giữ nguyên Kibi — Tệp gọn và đủ các id của Kibi'),
+      detail: UX.t(
+        `Measured: robot ${fmt(m.robotBytes)} B, all SVGs ${fmt(m.totalSvgBytes)} B, 3+ decimals: ${m.has3Dec ? 'yes' : 'no'}, missing IDs: ${m.missingIds.length ? m.missingIds.join(', ') : 'none'}. Target: robot ≤ 6,200 B, total ≤ 9,500 B, no 3+ decimals, 0 missing IDs.`,
+        `Đo được: robot ${fmt(m.robotBytes)} byte, tổng SVG ${fmt(m.totalSvgBytes)} byte, số 3+ chữ số lẻ: ${m.has3Dec ? 'còn' : 'không'}, thiếu id: ${m.missingIds.length ? m.missingIds.join(', ') : 'không'}. Cần: robot ≤ 6.200 byte, tổng ≤ 9.500 byte, không còn số 3 chữ số lẻ, đủ mọi id Kibi.`
+      ),
+      fix: UX.t('Trim extra decimals, remove editor metadata, and keep all original Kibi group IDs.', 'Bớt số lẻ thừa, bỏ rác trình vẽ và giữ nguyên các id bộ phận của Kibi.'),
+    },
+  ];
+
+  const renderGrade = (m) => {
+    lastReport = m;
+    const items = evaluate(m);
+    const passed = items.filter((x) => x.pass).length;
+    const tong = $('#cham-tong');
+    tong.hidden = false;
+    tong.className = passed === items.length ? 'ket' : 'ket hong';
+    tong.textContent = UX.t(
+      `Passed ${passed} of ${items.length} checks.`,
+      `Đạt ${passed} trên ${items.length} tiêu chí.`
+    );
+    $('#cham-ket').innerHTML = items.map((it) => `
+      <div class="crit-item ${it.pass ? 'ok' : 'no'}">
+        <div class="crit-head"><span>${escHtml(it.title)}</span><span>${it.pass ? UX.t('Pass', 'Đạt') : UX.t('Needs fix', 'Chưa đạt')}</span></div>
+        <div class="crit-meta">${escHtml(it.detail)}${it.pass ? '' : '<br><strong>' + UX.t('Fix: ', 'Sửa: ') + '</strong>' + escHtml(it.fix)}</div>
+      </div>
+    `).join('');
+  };
+
+  window.addEventListener('message', (ev) => {
+    if (ev.source !== chamFrame.contentWindow) return;
+    if (!ev.data || ev.data.type !== 'ttg-6-8-grade' || ev.data.runId !== activeRunId) return;
+    clearTimeout(timer);
+    renderGrade(ev.data.data);
+  });
+
+  const runGrader = () => {
+    const code = $('#ma-dan').value.trim();
+    if (!code) return;
+    activeRunId += 1;
+    const rid = activeRunId;
+    clearTimeout(timer);
+    const injected = /<\/body>/i.test(code)
+      ? code.replace(/<\/body>/i, probeScript(rid) + '</body>')
+      : code + probeScript(rid);
+    chamFrame.srcdoc = injected;
+    ovBan.srcdoc = code;
+    timer = setTimeout(() => {
+      chamFrame.srcdoc = '';
+      const tong = $('#cham-tong');
+      tong.hidden = false;
+      tong.className = 'ket hong';
+      tong.textContent = UX.t(
+        'Timed out after 3 seconds. Check if your pasted code contains an infinite loop or broken script tag.',
+        'Hết 3 giây chờ mà khung chấm không trả kết quả. Kiểm tra xem mã bạn dán có vòng lặp treo hay thẻ script lỗi không.'
+      );
+    }, 3000);
+  };
+
+  $('#btn-cham').addEventListener('click', runGrader);
+
+  const loadSample = async (file) => {
+    for (const prefix of ['ttg-6-8-gon-va-tro-nang/', 'tep/']) {
+      try {
+        const res = await fetch(prefix + file);
+        if (res.ok) {
+          $('#ma-dan').value = await res.text();
+          runGrader();
+          return;
+        }
+      } catch {}
+    }
+    const tong = $('#cham-tong');
+    tong.hidden = false;
+    tong.className = 'ket luu-y';
+    tong.textContent = UX.t(
+      'Open this page through a local server or copy the file directly from ttg-6-8-gon-va-tro-nang/' + file,
+      'Hãy mở trang qua máy chủ cục bộ hoặc mở trực tiếp tệp ttg-6-8-gon-va-tro-nang/' + file + ' rồi dán vào ô trên.'
+    );
+  };
+
+  $('#btn-dan-mau').addEventListener('click', () => loadSample('loi-giai.html'));
+  $('#btn-dan-xau').addEventListener('click', () => loadSample('xau.html'));
+
+  $('#inp-op').addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    $('#val-op').textContent = fmt(v) + '%';
+    ovBan.style.opacity = String(v / 100);
+  });
+  $('#btn-w-desk').addEventListener('click', () => {
+    $('#overlay-stage').classList.remove('hep');
+    $('#btn-w-desk').setAttribute('aria-pressed', 'true');
+    $('#btn-w-mob').setAttribute('aria-pressed', 'false');
+  });
+  $('#btn-w-mob').addEventListener('click', () => {
+    $('#overlay-stage').classList.add('hep');
+    $('#btn-w-desk').setAttribute('aria-pressed', 'false');
+    $('#btn-w-mob').setAttribute('aria-pressed', 'true');
+  });
+
+  UX.khiDoiTieng(() => {
+    renderKnobs();
+    renderFound();
+    if (lastReport) renderGrade(lastReport);
+  });
+
+  renderKnobs();
+})();
+</script>
+</body>
+</html>

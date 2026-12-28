@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm ảnh chụp · Sổ Học Nắng (Bản xấu)</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #ededed;
+    color: #222;
+    font: 400 15px/1.5 ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .app {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 18px 14px 36px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #777;
+  }
+
+  /* Fault 1: motion keeps pulsing with cramped padding and no freeze switch */
+  .capture-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: #fff176;
+    color: #6b4d00;
+    border: 1px solid #d4a600;
+    font-size: 12px;
+  }
+
+  .pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d91b42;
+    animation: pulse-ugly 0.65s linear infinite;
+  }
+
+  @keyframes pulse-ugly {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.15;
+      transform: scale(1.7);
+    }
+  }
+
+  /* Fault 2: only one desktop light case, heavy muddy shadow */
+  .matrix-single {
+    margin-bottom: 20px;
+  }
+
+  .case-btn {
+    width: 100%;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 2px solid #999;
+    border-radius: 10px;
+    text-align: left;
+    font: inherit;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    cursor: pointer;
+  }
+
+  /* Fault 5: outer radius equals inner canvas radius (22px and 22px) */
+  .panel {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .shot {
+    margin: 0;
+  }
+
+  .shot figcaption {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .shot canvas {
+    display: block;
+    width: 100%;
+    border: 1px solid #bbb;
+    border-radius: 22px;
+    background: #fafafa;
+  }
+
+  /* Fault 3: distorted aspect ratio on current snapshot */
+  #cv-curr {
+    height: 118px;
+  }
+
+  /* Fault 6: low contrast labels and cramped controls under 30px */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    color: #a9afb0;
+    font-size: 12px;
+  }
+
+  .controls button {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 12px;
+    background: #f5f5f5;
+    color: #9ea4a5;
+    border: 1px solid #ddd;
+  }
+
+  /* Fault 7: color-only loud banner with no counts, ratio, or coordinates */
+  .report {
+    margin-top: 8px;
+    padding: 6px 8px;
+    background: #ff6b6b;
+    color: #fff200;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  @media (max-width: 780px) {
+    .stage {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Kiểm ảnh chụp · Sổ Học Nắng</h1>
+      <p>Bản dựng #214</p>
+    </div>
+    <span class="capture-pill" data-loi="1">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>Đang chạy hoạt hình khi chụp</span>
+    </span>
+  </header>
+
+  <section class="matrix-single" data-loi="2">
+    <button class="case-btn" type="button" data-case="2">
+      <strong>1280px · Nền sáng</strong> — Chỉ kiểm một cỡ máy tính nền sáng
+    </button>
+  </section>
+
+  <section class="panel" data-loi="5">
+    <div class="stage">
+      <figure class="shot">
+        <figcaption>Ảnh chuẩn</figcaption>
+        <canvas id="cv-base" width="320" height="200"></canvas>
+      </figure>
+      <figure class="shot" data-loi="3">
+        <figcaption>Ảnh mới</figcaption>
+        <canvas id="cv-curr" width="320" height="200"></canvas>
+      </figure>
+      <figure class="shot" data-loi="4">
+        <figcaption>Bản đồ lệch (ngưỡng bằng 0)</figcaption>
+        <canvas id="cv-diff" width="320" height="200"></canvas>
+      </figure>
+    </div>
+
+    <div class="controls" data-loi="6">
+      <span>Ngưỡng màu: 0</span>
+      <input id="range-tol" type="range" min="0" max="60" value="0">
+      <button type="button">Chạy</button>
+    </div>
+
+    <div class="report" data-loi="7">LỖI! CÓ KHÁC BIỆT!</div>
+  </section>
+</main>
+
+<script>
+  const W = 320;
+  const H = 200;
+
+  function toDataSvg(inner) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">' + inner + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function desktopScene(sideBg, dotX) {
+    return [
+      '<rect width="320" height="200" fill="#eeece4"/>',
+      '<rect x="12" y="10" width="296" height="180" rx="8" fill="#ffffff" stroke="#dfdcd2" stroke-width="1"/>',
+      '<rect x="13" y="11" width="294" height="26" fill="#f7f6f2"/>',
+      '<rect x="13" y="37" width="294" height="1" fill="#dfdcd2"/>',
+      '<circle cx="28" cy="24" r="5" fill="#0e6655"/>',
+      '<rect x="40" y="21" width="48" height="6" rx="3" fill="#1a1f1d"/>',
+      '<rect x="250" y="17" width="44" height="14" rx="5" fill="#0e6655"/>',
+      '<rect x="13" y="38" width="68" height="151" fill="' + sideBg + '"/>',
+      '<rect x="81" y="38" width="1" height="151" fill="#dfdcd2"/>',
+      '<rect x="24" y="52" width="44" height="6" rx="3" fill="#0e6655"/>',
+      '<rect x="24" y="68" width="38" height="5" rx="2" fill="#6a736e"/>',
+      '<rect x="94" y="50" width="84" height="8" rx="3" fill="#1a1f1d"/>',
+      '<rect x="' + dotX + '" y="52" width="6" height="6" rx="3" fill="#0e6655"/>',
+      '<rect x="94" y="68" width="96" height="106" rx="8" fill="#f7f6f2" stroke="#dfdcd2" stroke-width="1"/>',
+      '<rect x="200" y="68" width="96" height="106" rx="8" fill="#f7f6f2" stroke="#dfdcd2" stroke-width="1"/>'
+    ].join('');
+  }
+
+  function loadSvg(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.src = url;
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    const c1 = document.getElementById('cv-base').getContext('2d', { willReadFrequently: true });
+    const c2 = document.getElementById('cv-curr').getContext('2d', { willReadFrequently: true });
+    const c3 = document.getElementById('cv-diff').getContext('2d');
+    const [img1, img2] = await Promise.all([
+      loadSvg(toDataSvg(desktopScene('#faf9f5', 186))),
+      loadSvg(toDataSvg(desktopScene('#f5f4f0', 189)))
+    ]);
+    c1.drawImage(img1, 0, 0, W, H);
+    c2.drawImage(img2, 0, 0, W, H);
+    const a = c1.getImageData(0, 0, W, H).data;
+    const b = c2.getImageData(0, 0, W, H).data;
+    const out = c3.createImageData(W, H);
+    const d = out.data;
+    /* Fault 4: tol = 0 and loud neon yellow over solid green with zero context */
+    for (let i = 0; i < a.length; i += 4) {
+      const diff = a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2];
+      if (diff) {
+        d[i] = 255; d[i + 1] = 230; d[i + 2] = 0; d[i + 3] = 255;
+      } else {
+        d[i] = 30; d[i + 1] = 175; d[i + 2] = 65; d[i + 3] = 255;
+      }
+    }
+    c3.putImageData(out, 0, 0);
+  });
+</script>
+</body>
+</html>

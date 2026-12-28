@@ -1,0 +1,448 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.1</span>
+<h2>A character with a temperament: the state table</h2>
+<p class="lead">By the end of this lesson, you will have a single HTML file where robot Kibi reacts with a three-sentence temperament contract, one state table, one triage rule for colliding events and calm idle life that pauses when hidden.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before writing code, open <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/mau.html" target="_blank" rel="noopener">Kibi's model page</a>, click each event button, press the three-event burst button and rest your mouse for a few seconds. Jot down your guesses for these three questions so we can compare them at the end:</p>
+<ol>
+  <li>When Kibi shifts into greet and then into celebrate, roughly how many degrees does the head tilt and how high does the right arm lift?</li>
+  <li>When you send three events at once and immediately click hover, how many seconds does alert hold before yielding?</li>
+  <li>Once settled back to calm, roughly how many seconds does Kibi wait at minimum before an idle move, and about how many pixels on screen do the pupils glance?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>A believable interface character stands on four layers that work together:</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1</span><span class="lz-t">Temperament contract</span><span class="lz-d">Three short sentences define identity, reaction and hard limits for every motion choice.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2</span><span class="lz-t">State table</span><span class="lz-d">One lookup map connects each incoming event to a target state without scattered conditionals.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3</span><span class="lz-t">Triage rule</span><span class="lz-d">Ranks and short hold windows work together so casual hovers cannot wipe out urgent warnings.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4</span><span class="lz-t">Idle life</span><span class="lz-d">Small quiet gestures keep Kibi alive while pausing on hidden tabs and reduced motion.</span></div>
+</div>
+<p>Now save a local copy of the <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/bat-dau.html" target="_blank" rel="noopener">starter file</a>. It already includes the layout, light and dark tokens, Kibi's SVG, button wiring and paint helpers; the temperament, state table, triage rule and idle loop are left blank for you.</p>
+
+<h3>Step 1: lock the temperament in three sentences and pose limits</h3>
+<p>Listing vague adjectives like friendly or cute never tells you how many degrees Kibi's head should tilt. We replace adjectives with a three-sentence contract, just like a director handing an actor a three-line character card before rehearsal: who you are, how you handle trouble and what you never do.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-1.webp" width="1040" height="780" loading="lazy" alt="Kibi page after step 1 showing three temperament sentences on the right while Kibi stands still on the left"></p>
+<p><strong>Try it first</strong> for about 8 minutes. In CSS (at <code>/* Your CSS starts here */</code>), use <code>transform</code> to tilt Kibi's head gently on greet and lift the right arm below shoulder height on celebrate (the arm pivots at the shoulder, so negative angles lift upward). Use <code>fill</code> to shift the antenna bulb color on alert.</p>
+<pre><code>  /* Step 1: Restrained poses that match Kibi's calm three-sentence temperament */
+  [data-state="greet"] #head-group {
+    transform: rotate(___);
+  }
+
+  [data-state="celebrate"] #arm-right {
+    transform: rotate(___);
+  }
+
+  [data-state="alert"] #antenna-bulb {
+    fill: ___;
+  }</code></pre>
+<p>Then paste this JS at <code>/* Your JS starts here */</code> and finish the boundary sentence:</p>
+<pre><code>    /* Step 1: Three-sentence temperament contract */
+    const TEMPERAMENT = [
+      { role: 'Bản sắc', text: 'Kibi là người bạn điềm tĩnh, luôn giữ nhịp chậm và rõ ràng.' },
+      { role: 'Phản ứng', text: 'Khi có lỗi, Kibi dừng lại giữ bình tĩnh xử lý trước rồi mới ăn mừng chuyện nhỏ.' },
+      { role: 'Giới hạn', text: '___' }
+    ];
+
+    paintTemperament(TEMPERAMENT);</code></pre>
+<p><strong>You got it when:</strong> the right column shows all three rows, and changing <code>data-state</code> on <code>#kibi-stage</code> in DevTools tilts the head gently right on <code>greet</code>, raises the right arm below shoulder height on <code>celebrate</code>, and deepens the antenna bulb from bright orange to deep rust on <code>alert</code>.</p>
+<details><summary>Hint 1: a question back</summary><p>For a calm character, should the greeting head tilt be subtle or dramatic? And if the celebrate wave rises above greet while staying below horizontal, how much wider should that negative arm angle open?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a tiny positive angle for greet and a negative arm angle wider than greet that stays below shoulder height. Check the top of the file for an error color token for the bulb, and state what Kibi avoids in the third sentence.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform: rotate(5deg);</code>, <code>transform: rotate(-58deg);</code>, <code>fill: var(--alert);</code> and <code>'Kibi không nhảy tưng bừng, không chớp đèn gắt và không cắt ngang lúc bạn đang tập trung.'</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary>
+<pre><code>  [data-state="greet"] #head-group {
+    transform: rotate(5deg); /* Small 5deg tilt feels curious without tipping over */
+  }
+
+  [data-state="celebrate"] #arm-right {
+    transform: rotate(-58deg); /* Stops below shoulder line so the wave stays calm */
+  }
+
+  [data-state="alert"] #antenna-bulb {
+    fill: var(--alert);
+  }</code></pre>
+<pre><code>    const TEMPERAMENT = [
+      { role: 'Bản sắc', text: 'Kibi là người bạn điềm tĩnh, luôn giữ nhịp chậm và rõ ràng.' },
+      { role: 'Phản ứng', text: 'Khi có lỗi, Kibi dừng lại giữ bình tĩnh xử lý trước rồi mới ăn mừng chuyện nhỏ.' },
+      { role: 'Giới hạn', text: 'Kibi không nhảy tưng bừng, không chớp đèn gắt và không cắt ngang lúc bạn đang tập trung.' }
+    ];
+
+    paintTemperament(TEMPERAMENT);</code></pre>
+<p>The boundary sentence keeps the head tilt subtle and stops the wave below shoulder height.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change the greet head tilt to <code>22deg</code> and set <code>data-state="greet"</code> in DevTools. Kibi's head tilts more than four times farther sideways, breaking the calm mood. Change it back when done.</p>
+
+<h3>Step 2: build the state table from events to reactions</h3>
+<p>Putting scattered conditionals inside five click handlers quickly gets messy as soon as you add one more state. We put every rule into one state table, just like a train departure board at a station: look up the incoming event and you immediately know which state Kibi enters.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-2.webp" width="1040" height="820" loading="lazy" alt="Kibi page after step 2 showing all five rows in the state board with Greet highlighted"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Paste this JS skeleton after Step 1. In <code>TRANSITIONS</code>, map <code>load</code> and <code>fail</code> to their keys in <code>STATES</code> so the buttons switch Kibi's face. Inside <code>applyState</code>, check whether <code>next</code> exists in <code>STATES</code> to ignore unknown states, then pass that looked-up entry into <code>paintSpeech</code> to update the speech bubble.</p>
+<pre><code>    /* Step 2: Declarative state definitions and event-to-state transition table */
+    const STATES = {
+      idle: { label: 'Bình tĩnh', line: 'Đang ở đây, khi nào cần cứ gọi.' },
+      greet: { label: 'Chú ý', line: 'Chào bạn, mình đang nghe đây.' },
+      busy: { label: 'Đang tập trung', line: 'Đang xử lý, chờ mình một nhịp.' },
+      celebrate: { label: 'Ăn mừng', line: 'Xong rồi, nhẹ nhàng mà chắc.' },
+      alert: { label: 'Cần xử lý', line: 'Có chỗ chưa ổn, kiểm tra lại nhé.' }
+    };
+
+    const TRANSITIONS = {
+      reset: 'idle',
+      hover: 'greet',
+      load: ___,
+      win: 'celebrate',
+      fail: ___
+    };
+
+    resolveNext = (events) => TRANSITIONS[events[events.length - 1]] || currentState;
+
+    function applyState(next) {
+      if (!___) return;
+      currentState = next;
+      stage.dataset.state = next;
+      paintSpeech(___);
+      stateBoard.querySelectorAll('[data-row]').forEach((row) => {
+        row.classList.toggle('is-active', row.dataset.row === next);
+      });
+    }
+
+    paintBoard(STATES);
+    trigger(['hover']);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Lesson 4.5 (Web Foundations)</a>:</strong> <code>dataset</code> lets JavaScript read and write <code>data-*</code> attributes directly on HTML elements, and <code>classList.toggle</code> adds or removes a CSS class based on a condition.</p></div>
+<p><strong>You got it when:</strong> all five rows appear with Greet highlighted, Kibi tilts on load and clicking each event button updates Kibi's face immediately.</p>
+<details><summary>Hint 1: a question back</summary><p>Which two keys in <code>STATES</code> match loading and failure? If <code>applyState</code> receives a state name missing from the table, what should it check before updating the speech bubble?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Check the five keys in <code>STATES</code> for <code>load</code> and <code>fail</code>. Inside <code>applyState</code>, both the early guard and the argument to <code>paintSpeech</code> read the same entry looked up by <code>next</code> inside <code>STATES</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>load: 'busy',</code> and <code>fail: 'alert'</code>. Inside <code>applyState</code>, put <code>STATES[next]</code> into both blanks: <code>if (!STATES[next]) return;</code> and <code>paintSpeech(STATES[next]);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary>
+<pre><code>    const STATES = {
+      idle: { label: 'Bình tĩnh', line: 'Đang ở đây, khi nào cần cứ gọi.' },
+      greet: { label: 'Chú ý', line: 'Chào bạn, mình đang nghe đây.' },
+      busy: { label: 'Đang tập trung', line: 'Đang xử lý, chờ mình một nhịp.' },
+      celebrate: { label: 'Ăn mừng', line: 'Xong rồi, nhẹ nhàng mà chắc.' },
+      alert: { label: 'Cần xử lý', line: 'Có chỗ chưa ổn, kiểm tra lại nhé.' }
+    };
+
+    const TRANSITIONS = {
+      reset: 'idle',
+      hover: 'greet',
+      load: 'busy',
+      win: 'celebrate',
+      fail: 'alert'
+    };
+
+    resolveNext = (events) => TRANSITIONS[events[events.length - 1]] || currentState;
+
+    function applyState(next) {
+      if (!STATES[next]) return;
+      currentState = next;
+      stage.dataset.state = next;
+      paintSpeech(STATES[next]);
+      stateBoard.querySelectorAll('[data-row]').forEach((row) => {
+        row.classList.toggle('is-active', row.dataset.row === next);
+      });
+    }
+
+    paintBoard(STATES);
+    trigger(['hover']);</code></pre>
+<p>Holding all states and transitions in two plain objects lets you change Kibi's behavior in one place.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>fail: 'alert'</code> to <code>fail: 'alrt'</code> and click the error button. Because <code>STATES['alrt']</code> does not exist, <code>applyState</code> returns early and Kibi does not react. Fix the typo afterward.</p>
+
+<h3>Step 3: set one triage rule when multiple events collide</h3>
+<p>When a user hovers past Kibi at the exact moment a request fails, a casual event arriving last will wipe out the warning unless you enforce one clear <strong>triage rule</strong>. It works like a clinic triage desk: an urgent fever both goes ahead of a routine check-in and holds the exam room long enough to be seen instead of getting pushed out a second later.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-3.webp" width="1040" height="820" loading="lazy" alt="Kibi page after step 3 showing priority dots on every row, the decision log and Kibi celebrating"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Paste this JS skeleton after Step 2 (<code>holdUntil</code> is already declared in the starter file). Set the rank and hold duration for <code>alert</code> in <code>PRIORITY</code> and <code>HOLD_MS</code> so warnings stay on top and remain readable. Inside <code>pickWithPriority</code>, write the <code>if</code> condition that keeps <code>currentState</code> while <code>holdUntil</code> is active and <code>winner</code> ranks lower, then update <code>holdUntil</code> from <code>now</code> and <code>HOLD_MS</code>.</p>
+<pre><code>    /* Step 3: Arbitration rule combining priority ranks and hold windows */
+    const PRIORITY = {
+      idle: 0,
+      greet: 1,
+      celebrate: 2,
+      busy: 3,
+      alert: ___
+    };
+
+    const HOLD_MS = {
+      idle: 0,
+      greet: 1200,
+      celebrate: 1800,
+      busy: 2000,
+      alert: ___
+    };
+
+    function pickWithPriority(events) {
+      const now = Date.now();
+      const candidates = events.map((ev) => TRANSITIONS[ev]).filter(Boolean);
+      if (!candidates.length) return currentState;
+      const winner = candidates.reduce((best, st) =>
+        PRIORITY[st] &gt; PRIORITY[best] ? st : best
+      );
+      if (___) {
+        paintLog(events, STATES[currentState].label, 'đang giữ trạng thái ưu tiên cao hơn');
+        return currentState;
+      }
+      holdUntil = ___;
+      paintLog(events, STATES[winner].label, events.length &gt; 1 ? 'ưu tiên cao nhất thắng' : 'đổi trạng thái');
+      return winner;
+    }
+
+    paintPriorities(PRIORITY);
+    resolveNext = pickWithPriority;
+    trigger(['win', 'hover']);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-4-arrays-objects">Lesson 4.4 (Web Foundations)</a>:</strong> <code>reduce</code> walks through an array and folds its items down to one single result.</p></div>
+<p><strong>You got it when:</strong> every board row displays priority dots, the log confirms celebrate beat greet, and pressing the three-event burst followed immediately by greet keeps Kibi steadily in alert.</p>
+<details><summary>Hint 1: a question back</summary><p>In the triage rule, where should alert rank and should it hold longer or shorter than busy? When a weaker event arrives during an active hold, which two conditions must both be true to keep the current state?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Rank alert at the top and hold it longer than busy. Inside the <code>if</code> statement, check both that <code>now</code> is still before the hold deadline and that <code>winner</code> ranks below the current state; below it, add the winner's hold duration to <code>now</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>alert: 4</code> and <code>alert: 2400</code>. Inside <code>pickWithPriority</code>, fill the guard with <code>now &lt; holdUntil &amp;&amp; PRIORITY[winner] &lt; PRIORITY[currentState]</code> and assign <code>holdUntil = now + HOLD_MS[winner];</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary>
+<pre><code>    const PRIORITY = {
+      idle: 0,
+      greet: 1,
+      celebrate: 2,
+      busy: 3,
+      alert: 4
+    };
+
+    const HOLD_MS = {
+      idle: 0,
+      greet: 1200,
+      celebrate: 1800,
+      busy: 2000,
+      alert: 2400 /* Holds long enough to be read before a casual hover can overwrite it */
+    };
+
+    function pickWithPriority(events) {
+      const now = Date.now();
+      const candidates = events.map((ev) => TRANSITIONS[ev]).filter(Boolean);
+      if (!candidates.length) return currentState;
+      const winner = candidates.reduce((best, st) =>
+        PRIORITY[st] &gt; PRIORITY[best] ? st : best
+      );
+      if (now &lt; holdUntil &amp;&amp; PRIORITY[winner] &lt; PRIORITY[currentState]) {
+        paintLog(events, STATES[currentState].label, 'đang giữ trạng thái ưu tiên cao hơn');
+        return currentState;
+      }
+      holdUntil = now + HOLD_MS[winner];
+      paintLog(events, STATES[winner].label, events.length &gt; 1 ? 'ưu tiên cao nhất thắng' : 'đổi trạng thái');
+      return winner;
+    }
+
+    paintPriorities(PRIORITY);
+    resolveNext = pickWithPriority;
+    trigger(['win', 'hover']);</code></pre>
+<p>One triage rule combining priority ranks and hold windows enforces the second temperament sentence regardless of event arrival order.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> change <code>HOLD_MS.alert</code> to <code>0</code>, click the three-event burst button, then click greet right away. Because <code>holdUntil</code> expires immediately, the alert disappears at once and Kibi flips to greet. Restore your value afterward.</p>
+
+<h3>Step 4: add calm idle life</h3>
+<p>A character frozen forever looks lifeless, while fidgeting nonstop distracts the reader. Calm idle motion is like a quiet study partner across the desk: an occasional blink or glance signals presence without pulling focus, and they stay completely still when you step away or ask for quiet.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/buoc-4.webp" width="1040" height="820" loading="lazy" alt="Completed Kibi page after step 4 showing the three idle cue pills below the stage with Blink highlighted"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Paste this CSS after Step 1 to close <code>#eyelids</code> on blink and shift <code>#pupils</code> slightly on glance:</p>
+<pre><code>  /* Step 4: Subtle idle micro-motions using transform only */
+  [data-idle="blink"] #eyelids {
+    transform: scaleY(___);
+  }
+
+  [data-idle="glance"] #pupils {
+    transform: translateX(___);
+  }</code></pre>
+<p>Then paste this JS skeleton after Step 3 (the timers, hidden-tab pause and page-exit cleanup are already filled in). Set a calm base delay in <code>IDLE_DELAY_MS</code> so Kibi never feels fidgety. Inside <code>scheduleNextIdle</code>, use <code>rng()</code> to pick one cue from <code>IDLE_CUES</code> for <code>pick</code>. Then assign its id to <code>stage.dataset.idle</code> to trigger the SVG move and call <code>paintIdleStrip</code> to highlight the matching pill.</p>
+<pre><code>    /* Step 4: Calm idle loop with reduced-motion guard, hidden-tab pause and cleanup */
+    const IDLE_CUES = [
+      { id: 'blink', label: 'Chớp mắt', ms: 160 },
+      { id: 'glance', label: 'Liếc nhẹ', ms: 900 },
+      { id: 'nod', label: 'Gật nhẹ', ms: 700 }
+    ];
+
+    const IDLE_DELAY_MS = ___;
+
+    function scheduleNextIdle() {
+      stopIdleTimers();
+      if (!loopRunning || document.hidden || motionQuery.matches) return;
+      const wait = IDLE_DELAY_MS + Math.round(rng() * 1400);
+      idleTimer = setTimeout(() => {
+        if (currentState !== 'idle' || document.hidden || motionQuery.matches) return;
+        const pick = ___;
+        /* Set stage.dataset.idle and call paintIdleStrip for the chosen cue */
+        ___
+        cueTimer = setTimeout(() => {
+          stage.dataset.idle = '';
+          paintIdleStrip(IDLE_CUES, '', 'Nhịp rảnh: đang thở đều');
+          scheduleNextIdle();
+        }, pick.ms);
+      }, wait);
+    }
+
+    const { onVisibilityChange, onMotionChange, replayDemo } = setupIdleHelpers(IDLE_CUES, scheduleNextIdle);
+
+    function cleanup(event) {
+      loopRunning = false;
+      stopIdleTimers();
+      if (event && event.persisted) return;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener('change', onMotionChange);
+      replayBtn.removeEventListener('click', replayDemo);
+    }
+
+    motionQuery.addEventListener('change', onMotionChange);
+    replayBtn.addEventListener('click', replayDemo);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', cleanup);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-5-1-event-loop">Lesson 5.1</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-13-4-mocking-ci">Lesson 13.4</a>, <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Lesson 15.4 (Web Foundations)</a> and <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>:</strong> <code>setTimeout</code> schedules code after a delay in milliseconds. <code>window.matchMedia</code> reads the system reduced-motion setting from JavaScript. The <code>visibilitychange</code> event fires when a tab hides or returns, while <code>pagehide</code> and <code>event.persisted</code> stop timers on exit while keeping listeners if the browser caches the page. The fixed seed <code>SEED = 81</code> for <code>rng()</code> keeps Replay repeatable when you test.</p></div>
+<p><strong>You got it when:</strong> the idle strip shows three cue pills with the first highlighted; clicking Replay makes Kibi celebrate, settle back to calm about 2 seconds later, and glance a few seconds after that; switching tabs pauses the loop and emulating reduced motion keeps it still.</p>
+<details><summary>Hint 1: a question back</summary><p>What vertical scale factor lets the eyelids cover the eyes, and how far should the pupils shift inside the visor? Between idle gestures, should Kibi wait several seconds or half a second, and how do you pick a random entry from the cue list?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Eyelids start collapsed so blinking scales them to full height, pupils shift a tiny amount and the base delay spans several seconds. Inside <code>scheduleNextIdle</code>, multiply <code>rng()</code> by the length of <code>IDLE_CUES</code> and floor it to pick one cue, then assign its id to <code>stage.dataset.idle</code> and call <code>paintIdleStrip</code> following the two reset lines right below.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>scaleY(1)</code>, <code>translateX(3px)</code> and <code>IDLE_DELAY_MS = 3200</code>. Inside <code>scheduleNextIdle</code>, write <code>const pick = IDLE_CUES[Math.floor(rng() * IDLE_CUES.length)];</code>, then write <code>stage.dataset.idle = pick.id;</code> and <code>paintIdleStrip(IDLE_CUES, pick.id, `Nhịp rảnh: ${pick.label}`);</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary>
+<pre><code>  [data-idle="blink"] #eyelids {
+    transform: scaleY(1);
+  }
+
+  [data-idle="glance"] #pupils {
+    transform: translateX(3px); /* 3px stays well inside the visor frame */
+  }</code></pre>
+<pre><code>    const IDLE_CUES = [
+      { id: 'blink', label: 'Chớp mắt', ms: 160 },
+      { id: 'glance', label: 'Liếc nhẹ', ms: 900 },
+      { id: 'nod', label: 'Gật nhẹ', ms: 700 }
+    ];
+
+    const IDLE_DELAY_MS = 3200; /* Long enough to feel calm, never fidgety */
+
+    function scheduleNextIdle() {
+      stopIdleTimers();
+      if (!loopRunning || document.hidden || motionQuery.matches) return;
+      const wait = IDLE_DELAY_MS + Math.round(rng() * 1400);
+      idleTimer = setTimeout(() => {
+        if (currentState !== 'idle' || document.hidden || motionQuery.matches) return;
+        const pick = IDLE_CUES[Math.floor(rng() * IDLE_CUES.length)];
+        stage.dataset.idle = pick.id;
+        paintIdleStrip(IDLE_CUES, pick.id, `Nhịp rảnh: ${pick.label}`);
+        cueTimer = setTimeout(() => {
+          stage.dataset.idle = '';
+          paintIdleStrip(IDLE_CUES, '', 'Nhịp rảnh: đang thở đều');
+          scheduleNextIdle();
+        }, pick.ms);
+      }, wait);
+    }
+
+    const { onVisibilityChange, onMotionChange, replayDemo } = setupIdleHelpers(IDLE_CUES, scheduleNextIdle);
+
+    function cleanup(event) {
+      loopRunning = false;
+      stopIdleTimers();
+      if (event && event.persisted) return;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener('change', onMotionChange);
+      replayBtn.removeEventListener('click', replayDemo);
+    }
+
+    motionQuery.addEventListener('change', onMotionChange);
+    replayBtn.addEventListener('click', replayDemo);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', cleanup);</code></pre>
+<p>Idle cues animate only <code>transform</code> (cheap as in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>) and stop cleanly when hidden or reduced.</p>
+</details>
+<p><strong>Now break it on purpose:</strong> drop <code>IDLE_DELAY_MS</code> to <code>400</code> and click Replay. Once Kibi settles back to calm about 2 seconds later, it blinks, glances and nods more than once every two seconds, making the right column tiring to read. Restore your original value afterward.</p>
+
+<h3>Compare with the model</h3>
+<a class="link-card codelab" href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai.html?lang=en" target="_blank" rel="noopener">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body"><span class="lc-title">Open the 8.1 interactive lab</span><span class="lc-sub">Pull 6 live controls, hunt 7 bugs in the ugly version and run the sandboxed grader</span></span>
+</a>
+<p>Here are the answers to your three opening guesses:</p>
+<ul>
+  <li>On greet, Kibi's head tilts <code>5°</code>, and on celebrate the right arm lifts to <code>-58°</code>.</li>
+  <li>Alert sits at priority 4 and holds the stage for <code>2.4 seconds</code> before yielding.</li>
+  <li>Once back in calm, Kibi waits at least <code>3.2 seconds</code> before an idle move. During a glance, the pupils shift <code>3 SVG units</code> (about <code>2 px</code> on screen).</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Value</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Head tilt / arm wave</td><td><code>5deg</code> / <code>-58deg</code></td><td>Reads clearly as attentive and calm without tipping off balance.</td></tr>
+    <tr><td>Alert hold time</td><td><code>2400 ms</code></td><td>Gives users enough time to read the error without a hover erasing it.</td></tr>
+    <tr><td>Idle start delay</td><td><code>3200 ms</code></td><td>In practice, waiting over three seconds feels alive without distraction.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Primary text contrast on light card: 15.91:1 (meets AAA).
+Secondary text contrast on light stage: 5.73:1 (meets AA).
+Alert text contrast on light alert tint: 4.70:1 (meets AA).
+Dark theme primary text contrast: 14.31:1; dark alert contrast: 7.12:1.
+Ugly version button contrast: 2.54:1, well below the 4.50:1 AA threshold.
+Three order permutations of fail + hover + win: all 3 resolve to alert.
+First 4 idle cues after Replay from seed 81: glance, glance, blink, nod.</div>
+</details>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: letting later events overwrite urgent warnings.</strong> A stray hover turns an error face back into a smile. Fix it with a triage rule combining numeric priority ranks and a short hold window.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap: leaving idle timers running in hidden tabs.</strong> Even though browsers throttle background timers, callbacks can still wake up and waste battery. Clear timers on <code>visibilitychange</code> and stop on <code>pagehide</code>, only removing listeners when <code>!event.persisted</code>.</p></div>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/xau.html" target="_blank" rel="noopener">the ugly version of Kibi</a> (or the bug hunt in the lab) and spot all 7 flaws in 5 minutes before opening the answer key.</p>
+<details>
+  <summary>Answer key for the 7 bugs</summary>
+  <ol>
+    <li><strong>Bug 1:</strong> The temperament block lists vague adjectives pressed against the edge with no boundary rule.</li>
+    <li><strong>Bug 2:</strong> Heavy dark drop shadows stacked on both card and stage make the frame muddy instead of using crisp borders.</li>
+    <li><strong>Bug 3:</strong> A 22-degree head tilt, -88-degree arm swing and neon-red bulb shatter the calm temperament.</li>
+    <li><strong>Bug 4:</strong> The state board drops both busy and alert states and omits priority ranks.</li>
+    <li><strong>Bug 5:</strong> The event log shows a later hover overwriting an error warning.</li>
+    <li><strong>Bug 6:</strong> Buttons shrink to 28 px height, fail AA contrast with pale gray text and remove focus rings.</li>
+    <li><strong>Bug 7:</strong> Idle shakes every 0.4 seconds, runs in hidden tabs and ignores reduced motion.</li>
+  </ol>
+</details>
+
+<h3>Grade your work and overlay the model</h3>
+<p>Paste your full HTML file into section 3 of <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai.html?lang=en#sec-cham" target="_blank" rel="noopener">the 8.1 lab</a> to run all 7 automated checks and drag the overlay slider over the model. Only after passing every check should you open the <a href="/tai-lieu/ttg/ttg-8-1-bang-trang-thai/loi-giai.html" target="_blank" rel="noopener">model solution</a> to compare naming.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Practice (35 minutes, by hand with no AI): turn Kibi into your own character</strong></p>
+  <p>Reshape the SVG (head, ears and antenna), change the colors and rewrite the three temperament sentences. To pass all 7 checks, keep <code>#kibi-stage</code>, <code>#head-group</code>, <code>#arm-right</code>, <code>#antenna-bulb</code>, <code>#pupils</code>, <code>#eyelids</code>, <code>#temperament-list</code>, <code>#state-board</code>, <code>#event-log</code>, <code>#idle-strip</code>, <code>#replay-btn</code>, <code>#trigger-wrap</code> plus <code>data-event</code>, <code>data-burst</code>, <code>data-cue</code> and the five state names.</p>
+  <ul>
+    <li>Keep AA text contrast in both themes, a visible antenna bulb color shift on alert, and three temperament sentences (18+ characters each, with a boundary sentence using <em>never</em> or <em>not</em>).</li>
+    <li>Tune the greet head tilt between <code>2deg</code> and <code>12deg</code>, the celebrate arm between <code>-85deg</code> and <code>-30deg</code> and <code>HOLD_MS.alert</code> between <code>1200</code> and <code>4000</code> ms.</li>
+    <li>Keep the outer radius larger than the stage radius, buttons at least <code>44px</code> tall and <code>IDLE_DELAY_MS</code> between <code>2400</code> and <code>5000</code> ms.</li>
+  </ul>
+  <p><strong>Done when:</strong> your file passes 7 out of 7 checks, looks clean in light and dark mode at 390 px and 1280 px, and includes a three-line design journal:</p>
+  <ol>
+    <li><strong>What you chose:</strong> name the three concrete changes you committed to.</li>
+    <li><strong>Why:</strong> explain how they fit your character's context.</li>
+    <li><strong>What you dropped:</strong> note one idea you cut after seeing it on screen.</li>
+  </ol>
+  <p><em>Example:</em> (1) Reshaped a round head and small ears, switched to a slate palette and set a 3-second alert hold. (2) The character sits next to deadline reminders, so it needs a calm look and extra reading time. (3) Dropped a 1.5-second nod because it felt restless.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "When building a small interactive character in a UI, how do you manage its states so overlapping events do not make it glitch?"</p>
+<p><strong>30-second spoken answer:</strong> "I avoid scattering conditionals across click handlers because an error and a hover end up overwriting each other. I start with a three-sentence temperament contract to cap angles and motion, then run everything through one state table with a triage rule combining priorities and short hold windows. The trade-off is that hovers during an alert hold are ignored rather than queued, which in my judgment keeps errors readable. I verify by triggering the three-event burst followed right away by hover so alert holds steady, and by switching tabs to confirm the idle loop pauses."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">temperament contract</span><span class="v">Three plain sentences stating who the character is, how it reacts and what it never does.</span></div>
+  <div class="kv"><span class="k">state table</span><span class="v">One lookup map from incoming events to target states instead of scattered conditionals.</span></div>
+  <div class="kv"><span class="k">priority ranking</span><span class="v">Numeric levels inside the triage rule that pick the most urgent state when events collide.</span></div>
+  <div class="kv"><span class="k">hold window</span><span class="v">A short lock protecting urgent warnings from casual interruptions.</span></div>
+  <div class="kv"><span class="k">seeded PRNG</span><span class="v">A fixed-seed generator that creates natural yet repeatable idle timing for testing.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>A three-sentence temperament contract (identity, reaction, limit) anchors every angle, duration and color.</li>
+  <li>One state table paired with a triage rule stops casual hovers from wiping out urgent warnings.</li>
+  <li>Keep idle cues sparse, animate only <code>transform</code>, respect reduced motion, pause when hidden and clean up on <code>pagehide</code>.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">Page Visibility API and the visibilitychange event</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs (developer.mozilla.org)</span><span class="lc-sub">The prefers-reduced-motion media query and matchMedia</span></span>
+</a>
+<a class="link-card lien-ket-cheo" href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events" target="_blank" rel="noopener">
+  <span class="lc-ico">🔗</span>
+  <span class="lc-body"><span class="lc-title">Web Foundations 4.5</span><span class="lc-sub">The DOM and events: making pages interactive</span></span>
+</a>

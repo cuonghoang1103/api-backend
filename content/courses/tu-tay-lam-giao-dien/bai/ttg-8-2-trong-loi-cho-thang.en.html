@@ -1,0 +1,479 @@
+<span class="eyebrow">Chapter 8 · Lesson 8.2</span>
+<h2>Empty, error, waiting, winning</h2>
+<p class="lead">Most interfaces only look polished when real data is already on screen, while the four moments that decide trust get neglected. By the end of this lesson, you will have one standalone HTML file you typed by hand showing a four-moment note sync board with Kibi.</p>
+
+<h3>Look first, then guess</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/mau.html" target="_blank" rel="noopener">the model sync board</a> and click the replay button in the top-right corner. Write down three quick guesses on paper; we will compare them against real measurements at the end.</p>
+<ol>
+  <li>Roughly how many pixels wide is the grid gap separating the four cards on desktop?</li>
+  <li>When you click replay, about how many confetti pieces fall inside Kibi's winning stage, and roughly how many seconds do they last?</li>
+  <li>What minimum height in pixels do the buttons use so a thumb on a phone never misses?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>We split the dashboard into four layers so each visual choice maps to one user feeling. For the wider UX view of product states, see <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-3-3-trang-thai">Lesson 3.3 in UX/UI for Developers</a>.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Layer 1 · Four stages</span><span class="lz-t">Give every moment an equal seat</span><span class="lz-d">Each state gets its own stage with Kibi, whose head, eyes, mouth, and arm shift to match the moment.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 2 · Empty moment</span><span class="lz-t">Turn blank space into an invitation</span><span class="lz-d">The card marks an open slot and offers one clear primary button.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 3 · Error moment</span><span class="lz-t">Stay calm and point the way out</span><span class="lz-d">A muted warm tint replaces harsh red, confirms local data is safe, and opens two exit paths.</span></div>
+  <div class="lz-layer"><span class="lz-k">Layer 4 · Waiting and winning</span><span class="lz-t">Tell the truth and stop on time</span><span class="lz-d">A determinate progress bar reports file counts and estimated seconds left, while a light celebration stays inside the stage and fades quickly.</span></div>
+</div>
+<p>Now open <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and save a copy locally. It already includes the four-card HTML markup, four Kibi SVG figures from Lesson 6.4, light and dark color tokens, and starter helpers to create and paint seeded confetti pieces.</p>
+
+<h3>Step 1: arrange all four moments and set Kibi's poses</h3>
+<p>The four cards currently stack tightly and every Kibi wears the same smile. Placing them in a two-column grid with distinct poses works like four signs in a train station: "no trains yet" and "platform changed" should never share the same expression. For a quick Grid refresher, check <a href="/courses/web-foundations/learn?lessonSlug=wf-3-4-css-grid">Lesson 3.4 in Web Foundations</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-1.webp" width="1120" height="680" loading="lazy" alt="Four state cards arranged in a two-column grid with distinct Kibi head tilts, eyes, mouth, and arm poses"></p>
+<p><strong>Try it first</strong> for about 8 minutes. Set <code>gap</code> on the board grid. Then use <code>transform</code> rotations to tilt Kibi's head left when empty, slightly right on error, and swing the right arm outward when winning. Paste your rules below the starter comment inside the style tag.</p>
+<pre><code>  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: ___;
+  }
+
+  [data-state="empty"] .kibi-head-group {
+    transform: rotate(___);
+  }
+
+  [data-state="error"] .kibi-head-group {
+    transform: rotate(___);
+  }
+
+  [data-state="error"] .kibi-mouth-smile {
+    display: none;
+  }
+
+  [data-state="error"] .kibi-mouth-calm {
+    display: inline;
+  }
+
+  [data-state="winning"] .kibi-eyes-open {
+    display: none;
+  }
+
+  [data-state="winning"] .kibi-eyes-happy {
+    display: inline;
+  }
+
+  [data-state="winning"] .kibi-arm-right {
+    transform: rotate(___);
+  }</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 2.5:</strong> <code>minmax(0, 1fr)</code> splits columns evenly while letting them shrink when long text sits inside.</p></div>
+<p><strong>You got it when:</strong> the four cards form an even two-by-two grid, Kibi's error mouth turns into a calm flat line, and the winning Kibi shows happy curved eyes with its right arm swung outward.</p>
+<details><summary>Hint 1: a question back</summary><p>Should a curious head tilt move by just a few degrees or dozens of degrees? Since the starter right arm rotates by a negative angle outward, does swinging it farther out need a deeper negative angle or a smaller one?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a four-pixel multiple for the grid gap that feels one step roomier than inner card padding. Use a small negative angle for the empty head, a small positive angle for the error head, and a deeper negative angle for the winning arm without hitting the frame edge.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>gap: 20px</code>, <code>transform: rotate(-6deg)</code> for the empty head, <code>transform: rotate(4deg)</code> for the error head, and <code>transform: rotate(-56deg)</code> for the winning right arm.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>  /* Step 1: Four-state grid and distinct Kibi expressions */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px; /* Keeps all four states distinct without splitting the page apart */
+  }
+
+  [data-state="empty"] .kibi-head-group {
+    transform: rotate(-6deg); /* Slight head tilt reads as curious, waiting for a note */
+  }
+
+  [data-state="error"] .kibi-head-group {
+    transform: rotate(4deg);
+  }
+
+  [data-state="error"] .kibi-mouth-smile {
+    display: none;
+  }
+
+  [data-state="error"] .kibi-mouth-calm {
+    display: inline; /* Flat mouth avoids grinning during an error */
+  }
+
+  [data-state="winning"] .kibi-eyes-open {
+    display: none;
+  }
+
+  [data-state="winning"] .kibi-eyes-happy {
+    display: inline;
+  }
+
+  [data-state="winning"] .kibi-arm-right {
+    transform: rotate(-56deg); /* Swung right arm waves outward without leaving the stage */
+  }</code></pre><p>Small posture shifts and swapped faces separate all four moments at a glance.</p></details>
+<p><strong>Now break it on purpose:</strong> change the winning arm angle to <code>-110deg</code>. The hand points just above the shoulder, angled sharply outward instead of waving casually. Restore the original angle afterward.</p>
+
+<h3>Step 2: guide the first action in the empty state</h3>
+<p>The empty card still wears a solid stage border and its primary button blends into secondary controls. A helpful empty state works like a marked parking bay with one clear entrance, showing a newcomer exactly where to start.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-2.webp" width="1120" height="680" loading="lazy" alt="Empty card with a dashed stage border and a prominent teal primary action button"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Switch <code>border-style</code> on the empty stage to dashes. Set <code>min-height</code> on all buttons for comfortable tapping. Then set <code>background</code>, <code>border-color</code>, and <code>color</code> on the primary button using the starter accent token pair.</p>
+<pre><code>  [data-state="empty"] .stage {
+    border-style: ___;
+  }
+
+  .btn {
+    min-height: ___;
+  }
+
+  .btn-primary {
+    background: ___;
+    border-color: ___;
+    color: ___;
+  }
+
+  .btn-secondary {
+    background: transparent;
+  }</code></pre>
+<p><strong>You got it when:</strong> the empty stage shifts to a dashed outline, every button grows taller for easy tapping, and the first-note button becomes the single solid teal anchor.</p>
+<details><summary>Hint 1: a question back</summary><p>Which CSS keyword turns a solid line into dashes? What minimum pixel height keeps touch targets reliable on a phone?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Use the standard dashed border keyword and the familiar accessible touch target height. For the primary button, read the accent surface and ink variables defined at the top of the starter file.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>border-style: dashed</code>, <code>min-height: 44px</code>, and on the primary button use <code>background: var(--accent)</code>, <code>border-color: var(--accent)</code>, and <code>color: var(--accent-ink)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>  /* Step 2: Empty state invitation and clear primary action */
+  [data-state="empty"] .stage {
+    border-style: dashed; /* Signals an open slot waiting for the first item */
+  }
+
+  .btn {
+    min-height: 44px; /* Meets comfortable touch and pointer target size */
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn-secondary {
+    background: transparent;
+  }</code></pre><p>Using the accent tokens lets the primary button adapt cleanly in dark mode without extra rules.</p></details>
+<p><strong>Now break it on purpose:</strong> apply the primary fill and text color to <code>.btn-secondary</code> as well. Secondary buttons like Save backup, Open notes, and Replay also turn solid teal, stripping the empty card of its single anchor. Switch secondary back to transparent afterward.</p>
+
+<h3>Step 3: keep the error state calm and point the way out</h3>
+<p>The error card still looks cold and neutral, Kibi's bulb glows cheerful orange, and the two buttons carry equal visual weight. Calm error design works like an airport agent during a gate change: no blaring siren, quick confirmation that your bag is safe, and two clear exits. For more on calm error copy, read <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-9-2-thong-bao-loi">Lesson 9.2 in UX/UI for Developers</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-3.webp" width="1120" height="680" loading="lazy" alt="Error card styled with a soft warm terracotta tint on the stage, safety note, Kibi bulb, and retry button"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Fill <code>background</code> on the error stage and safety note with the soft warning surface token. Switch the SVG <code>fill</code> of Kibi's bulb to the stronger warning token. Then assign <code>border-color</code>, <code>color</code>, and <code>background</code> on the retry button.</p>
+<pre><code>  [data-state="error"] .stage,
+  [data-state="error"] .safe-note {
+    background: ___;
+  }
+
+  [data-state="error"] .kibi-bulb {
+    fill: ___;
+  }
+
+  .btn-retry {
+    border-color: ___;
+    color: ___;
+    background: ___;
+  }</code></pre>
+<p><strong>You got it when:</strong> the error stage and local-safety note warm into a muted terracotta tint, Kibi's bulb shifts darker than the waiting bulb, and the retry button leads the backup button beside it.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do broad backgrounds need a lighter tint than borders and text? Which warning variable pair in the starter file separates the soft fill from the stronger foreground?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about which broad surfaces need a calm background tint and which smaller details need a stronger color to stay legible right away.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>background: var(--warn-soft)</code> for the stage, safety note, and retry background; <code>fill: var(--warn)</code> for Kibi's bulb; and <code>border-color: var(--warn)</code> plus <code>color: var(--warn)</code> for the retry button.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>  /* Step 3: Calm error tone and clear recovery path */
+  [data-state="error"] .stage,
+  [data-state="error"] .safe-note {
+    background: var(--warn-soft); /* Warm earth tint stays calm instead of flashing red */
+  }
+
+  [data-state="error"] .kibi-bulb {
+    fill: var(--warn);
+  }
+
+  .btn-retry {
+    border-color: var(--warn);
+    color: var(--warn);
+    background: var(--warn-soft);
+  }</code></pre><p>Muted terracotta signals trouble calmly, while retry plus local backup ensures the user is never stranded.</p></details>
+<p><strong>Now break it on purpose:</strong> add <code>[data-state="error"] .safe-note { background: #dc2626; color: #ffffff; }</code> and reload. The reassurance line suddenly screams like a fatal alarm. Remove that test rule afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: bright red error boxes that blame the user.</strong> Saturated red paired with raw 500 codes makes people worry their work is lost. Lower the color intensity, confirm local data is intact, and place retry and fallback buttons right below.</p></div>
+
+<h3>Step 4: tell the truth while waiting</h3>
+<p>In the waiting card, the bar stays invisible and the text only says "processing". Waiting blind feels like standing at a bus stop without an arrival board: ten seconds feels like a minute. For a quick DOM refresher, see <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Lesson 4.5 in Web Foundations</a>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-4.webp" width="1120" height="680" loading="lazy" alt="Waiting card displaying a teal progress bar filled three-quarters with completed file counts and estimated seconds left"></p>
+<p><strong>Try it first</strong> for about 9 minutes. Paste the CSS inside the style tag: set <code>transform</code> so the bar starts collapsed to zero, and set <code>transform-origin</code> so it expands from the left edge. Then paste the JavaScript below <code>/* Your script starts here */</code> and write the body of <code>renderWait</code> to compute the ratio, estimate remaining seconds, and update both the bar and waiting caption.</p>
+<pre><code>  .progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--stage);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transform: ___;
+    transform-origin: ___;
+  }</code></pre>
+<pre><code>    function renderWait(done, total, secPerFile) {
+      // 1. Compute ratio clamped from 0 to 1 and rounded-up remaining seconds
+      const ratio = ___;
+      const remaining = ___;
+      // 2. Scale progressFill, set aria-valuenow, and write count + seconds to waitNote
+      ___
+    }
+
+    renderWait(3, 4, 1);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 10.3:</strong> <code>aria-valuenow</code> exposes the live numeric progress to screen readers.</p></div>
+<p><strong>You got it when:</strong> the waiting bar fills three-quarters across from the left edge and the caption displays 3 of 4 files with about 1 second left.</p>
+<details><summary>Hint 1: a question back</summary><p>What horizontal scale leaves the bar empty at the start, and which edge pins a left-to-right bar? Given total files and completed files, how do you get the leftover file count?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Start the bar collapsed completely along the horizontal axis and anchor its origin at the edge where progress begins plus the vertical center. Inside the function, clamp finished divided by total between zero and one, and multiply unfinished files by seconds per file before rounding up. Then scale the fill bar, write the rounded percentage into the numeric progress attribute, and update the waiting caption with file counts and remaining seconds.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>transform: scaleX(0)</code> and <code>transform-origin: left center</code>. Inside <code>renderWait</code>, fill in <code>Math.min(1, Math.max(0, done / total))</code> and <code>Math.ceil((total - done) * secPerFile)</code>, then set <code>progressFill.style.transform = `scaleX(${ratio})`</code>, <code>progressBar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)))</code>, and assign the file-and-seconds status string to <code>waitNote.textContent</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>  /* Step 4: Progress track and honest fill bar */
+  .progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--stage);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center; /* Scales smoothly from the left without relayout */
+  }</code></pre><pre><code>    /* Step 4: Honest waiting progress and time estimate */
+    function renderWait(done, total, secPerFile) {
+      const ratio = Math.min(1, Math.max(0, done / total));
+      const remaining = Math.ceil((total - done) * secPerFile);
+      const pct = Math.round(ratio * 100);
+      progressFill.style.transform = `scaleX(${ratio})`;
+      progressBar.setAttribute('aria-valuenow', String(pct));
+      waitNote.textContent = remaining &gt; 0
+        ? `Đã xong ${done} trên ${total} tệp · còn khoảng ${remaining} giây`
+        : `Đã xong ${total} trên ${total} tệp · hoàn tất`;
+    }
+
+    renderWait(3, 4, 1);</code></pre><p>Using <code>scaleX</code> avoids triggering layout on every frame, matching <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>.</p></details>
+<p><strong>Now break it on purpose:</strong> delete the <code>transform-origin</code> line and reload. The teal bar floats in the center of the track with empty space on both sides. Restore it once you see it.</p>
+
+<h3>Step 5: celebrate just enough and know when to stop</h3>
+<p>The winning card still has no completion cue beyond its heading. Celebrating a routine save works like a quick warm nod from a friend beside you: pleasant for a beat, then completely out of your way.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/buoc-5.webp" width="1120" height="680" loading="lazy" alt="Winning card showing the completion pill and light confetti pieces confined inside Kibi's stage"></p>
+<p><strong>Try it first</strong> for about 10 minutes. Paste the CSS inside the style tag and set <code>display</code> to reveal <code>.win-badge</code>. Then append the JavaScript below Step 4, choosing a restrained <code>CONFETTI_COUNT</code> and brief <code>CELEBRATE_MS</code>. Finish the bodies of <code>drawConfetti</code>, <code>stopLoop</code>, and <code>runReplay</code> following the comments so the celebration stops on time.</p>
+<pre><code>  .win-badge {
+    display: ___;
+  }
+
+  .confetti-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }</code></pre>
+<pre><code>    const CONFETTI_COUNT = ___;
+    const CELEBRATE_MS = ___;
+    const CONFETTI_COLORS = ['#0f6e56', '#eb9834', '#58d4ac', '#3e7365'];
+    const pieces = createPieces(CONFETTI_COUNT, 802, CONFETTI_COLORS);
+    let rafId = 0;
+
+    function drawConfetti(elapsed) {
+      // Clear winCanvas; return early once elapsed reaches CELEBRATE_MS; else call paintPieces
+      ___
+    }
+
+    function stopLoop() {
+      // Cancel active rafId with cancelAnimationFrame and reset it to 0
+      ___
+    }
+
+    function runReplay() {
+      // Stop any active loop; skip animation when reduceMotion.matches
+      // Otherwise run requestAnimationFrame across wait and celebration, stopping if document.hidden
+      ___
+    }
+
+    replayBtn.addEventListener('click', runReplay);
+    document.addEventListener('visibilitychange', () =&gt; {
+      if (document.hidden) stopLoop();
+    });
+    window.addEventListener('pagehide', stopLoop);
+
+    drawConfetti(420);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Web Foundations Lesson 12.1:</strong> <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking"><code>inset: 0</code></a> pins all four edges of the overlay flush to the parent stage. Setting <code>pointer-events: none</code> lets clicks pass straight through the confetti layer so controls stay reachable.</p></div>
+<div class="callout"><p><strong>Quick review from earlier lessons:</strong> The <code>canvas</code> element (Lesson 7.1) is the pixel surface drawn on by the starter <code>paintPieces</code> helper. Calling <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho"><code>requestAnimationFrame</code></a> (Lesson 5.3) runs <code>tick</code> once per display refresh. The <code>visibilitychange</code> event (Lesson 7.7) detects hidden tabs so the loop pauses. The <code>pagehide</code> event (Lesson 7.7) runs when leaving the page to cancel any pending frame with <code>cancelAnimationFrame</code>.</p></div>
+<p><strong>You got it when:</strong> the winning card shows its soft green pill, a modest scatter of paper pieces stays neatly inside Kibi's stage, and clicking replay plays the wait bar into the short burst before clearing.</p>
+<details><summary>Hint 1: a question back</summary><p>For a routine save, does a warm nod need a handful of pieces or hundreds covering Kibi's face? If someone enables reduced motion or switches tabs, should the frame loop keep running?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Reveal the badge using an inline flex box so its label stays centered. Keep the piece count modest so Kibi stays clear and the burst shorter than the pause between two clicks. Across the three functions, clear the canvas and exit once time is up before calling the starter painter, cancel any pending frame when stopping, and skip or halt replay frames when reduced motion is on or the tab is hidden.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Fill in <code>display: inline-flex</code>, <code>CONFETTI_COUNT = 16</code>, and <code>CELEBRATE_MS = 1200</code>. In <code>drawConfetti</code>, call <code>winCtx.clearRect(0, 0, winCanvas.width, winCanvas.height)</code>, return when <code>elapsed &gt;= CELEBRATE_MS</code>, then call <code>paintPieces(winCtx, pieces, elapsed, CELEBRATE_MS)</code>. In <code>stopLoop</code>, call <code>cancelAnimationFrame(rafId)</code> and reset <code>rafId = 0</code>. In <code>runReplay</code>, guard with <code>reduceMotion.matches</code> and <code>document.hidden</code>, then drive the four-second wait plus confetti through <code>requestAnimationFrame(tick)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 5</summary><pre><code>  /* Step 5: Restrained win badge and bounded confetti layer */
+  .win-badge {
+    display: inline-flex;
+  }
+
+  .confetti-layer {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Celebration never blocks clicks on controls */
+  }</code></pre><pre><code>    /* Step 5: Restrained celebration with reduced-motion and tab-hide guards */
+    const CONFETTI_COUNT = 16; /* Enough to feel warm without cluttering the stage */
+    const CELEBRATE_MS = 1200; /* Short enough to finish before the next click */
+    const CONFETTI_COLORS = ['#0f6e56', '#eb9834', '#58d4ac', '#3e7365'];
+    const pieces = createPieces(CONFETTI_COUNT, 802, CONFETTI_COLORS);
+    let rafId = 0;
+
+    function drawConfetti(elapsed) {
+      winCtx.clearRect(0, 0, winCanvas.width, winCanvas.height);
+      if (elapsed &gt;= CELEBRATE_MS) return;
+      paintPieces(winCtx, pieces, elapsed, CELEBRATE_MS);
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function runReplay() {
+      stopLoop();
+      if (reduceMotion.matches) {
+        renderWait(4, 4, 1);
+        drawConfetti(CELEBRATE_MS);
+        return;
+      }
+      const start = performance.now();
+      const waitDuration = 4000;
+      function tick(now) {
+        if (document.hidden) {
+          stopLoop();
+          return;
+        }
+        const dt = now - start;
+        if (dt &lt; waitDuration) {
+          const done = Math.min(4, Math.floor((dt / waitDuration) * 4));
+          renderWait(done, 4, 1);
+        } else {
+          renderWait(4, 4, 1);
+          drawConfetti(dt - waitDuration);
+        }
+        if (dt &lt; waitDuration + CELEBRATE_MS) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = 0;
+          drawConfetti(CELEBRATE_MS);
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    replayBtn.addEventListener('click', runReplay);
+    document.addEventListener('visibilitychange', () =&gt; {
+      if (document.hidden) stopLoop();
+    });
+    window.addEventListener('pagehide', stopLoop);
+
+    drawConfetti(420);</code></pre><p>A fixed seed freezes a clean opening frame, while <code>runReplay</code> honors reduced motion (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>) and halts whenever the tab hides.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>CONFETTI_COUNT</code> to <code>120</code> and reload. The top of Kibi's head and eye visor fill with dense colorful pieces, crowding the stage. Drop it back afterward.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap: leaving celebration loops running in hidden tabs or ignoring reduced motion.</strong> Uncancelled animation frames drain battery and disturb motion-sensitive users. Always check <code>prefers-reduced-motion</code> and cancel the loop whenever the tab is hidden.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang.html?lang=en" target="_blank" rel="noopener">Open Interactive Lab 8.2: dials, bug hunt, and self-check</a></span>
+    <span class="lc-sub">Move the sliders to watch spacing, waiting estimates, error tone, and confetti update live.</span>
+  </span>
+</div>
+<p>Check your three guesses against the model. The grid gap is <code>20px</code>, the winning burst uses <code>16</code> pieces over <code>1.2</code> seconds, and every button keeps a <code>44px</code> minimum height.</p>
+<table>
+  <thead>
+    <tr><th>Part</th><th>Measurement</th><th>Why this value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Four-card grid gap</td><td><code>20px</code></td><td>Wider than card padding (<code>16px</code>) so the four moments stay clearly separated.</td></tr>
+    <tr><td>Outer and stage radius</td><td><code>24px</code> and <code>8px</code></td><td>Subtracting <code>16px</code> padding keeps the diagonal corner gap completely even.</td></tr>
+    <tr><td>Error retry contrast</td><td><code>6.32:1</code></td><td>Muted terracotta on a soft warm fill stays calm while passing AA cleanly.</td></tr>
+    <tr><td>Winning budget</td><td><code>16</code> pieces · <code>1.2</code> s</td><td>Warm inside Kibi's stage and gone before the next user action.</td></tr>
+  </tbody>
+</table>
+<details>
+  <summary>Numbers for the curious</summary>
+  <div class="out">Primary text on light card surface: 15.91:1 (meets AAA)
+Secondary text on light card surface: 6.77:1 (meets AA)
+Primary button label on teal fill (light): 6.20:1 (meets AA)
+Retry button label on calm error tint (light): 6.32:1 (meets AA)
+Primary button label on teal fill (dark): 9.44:1 (meets AAA)
+Retry button label on calm error tint (dark): 7.58:1 (meets AAA)
+Minimum button target height: 44 px
+Winning celebration budget: 16 paper pieces over 1.2 seconds</div>
+</details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/xau.html" target="_blank" rel="noopener">the ugly version</a> and take five minutes to spot all seven real mistakes before opening the answers.</p>
+<details>
+  <summary>Open after hunting: all 7 bugs</summary>
+  <ol>
+    <li>The empty card stops at "0 records" with no primary button to create the first note.</li>
+    <li>Inside the error card, Kibi keeps grinning and waving cheerfully.</li>
+    <li>The error box flashes harsh red with a heavy shadow and blames the user with a raw 500 code.</li>
+    <li>The error card offers only a tiny 28 px "Close" button with no retry or local backup exit.</li>
+    <li>The waiting card spins endlessly with "Please wait a bit..." and hides remaining time.</li>
+    <li>140 loud confetti rectangles cover the whole winning card, obscuring text and buttons.</li>
+    <li>Matching 20 px outer and inner radii widen the diagonal corner gap to 11.3 px alongside cramped padding and heavy black shadows.</li>
+  </ol>
+</details>
+
+<h3>Self-check and overlay</h3>
+<p>Open the Self-check section in <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang.html?lang=en" target="_blank" rel="noopener">Interactive Lab 8.2</a>, paste your code to measure all seven checks inside a sandboxed iframe, and slide the overlay against the model. Once all checks pass, compare with <a href="/tai-lieu/ttg/ttg-8-2-trong-loi-cho-thang/loi-giai.html" target="_blank" rel="noopener">the reference solution</a>.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+  <p><strong>🧪 Main practice (30 to 45 minutes, by hand without AI)</strong></p>
+  <p>Reshape the board you built by changing at least three decisions: the domain copy, the light and dark color palette, or the shape and pace of the winning burst.</p>
+  <p>Keep these hooks for the grader: <code>data-state</code>, <code>.board</code>, <code>.stage</code>, <code>.kibi-head-group</code>, <code>.kibi-mouth-smile</code>, <code>.kibi-mouth-calm</code>, <code>.kibi-eyes-open</code>, <code>.kibi-eyes-happy</code>, <code>.kibi-arm-right</code>, <code>.kibi-bulb</code>, <code>.safe-note</code>, <code>.btn-primary</code>, <code>.btn-secondary</code>, <code>.btn-retry</code>, <code>[role="progressbar"]</code>, <code>#progress-fill</code>, <code>#wait-note</code>, <code>.win-badge</code>, and <code>#win-canvas</code>. The grader accepts your version when it meets these bounds:</p>
+  <ul>
+    <li>The grid <code>gap</code> stays between <code>12px</code> and <code>32px</code>.</li>
+    <li>Every button reaches at least <code>44px</code> tall.</li>
+    <li>Primary and retry buttons hit at least <code>4.5:1</code> contrast.</li>
+    <li>The waiting bar anchors on the left between <code>10%</code> and <code>95%</code> with estimated seconds or minutes.</li>
+    <li>The winning stage draws between <code>4</code> and <code>36</code> confetti pieces inside its frame.</li>
+    <li>Confetti covers at most <code>5%</code> of the stage and stops within <code>2.5</code> seconds.</li>
+  </ul>
+  <p><strong>Done when:</strong> your version passes all seven automated checks, you verify light and dark themes plus zero overflow at 390 pixels wide, and you include the three-line design journal.</p>
+</div>
+<p>Write a three-line <strong>design journal</strong>:</p>
+<ol>
+  <li>What did you change from the model?</li>
+  <li>Why does that fit your product context?</li>
+  <li>What alternative did you consider and drop?</li>
+</ol>
+<p>Realistic three-line example:</p>
+<ol>
+  <li>I reframed the board as a resume PDF export tool, shifted the accent to deep slate blue, and drew 14 small dots over 1 second.</li>
+  <li>Job applications call for calm focus, so deep blue hit 7.1:1 contrast and a shorter win lets users open the PDF right away.</li>
+  <li>I dropped full-screen confetti after testing 50 pieces in the lab because the burst cluttered the heading.</li>
+</ol>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How do you design loading, error, and success states so users stay calm and confident?"</p>
+<p><strong>30-second sample answer:</strong> "Most UIs neglect error and waiting states. In my four-state sync panel, Kibi shifts posture per state, errors use muted terracotta above 6:1 contrast, confirm local notes are safe, and offer retry plus backup. The trade-off is less alarm than bright red, yet to my eye both exits stand out more clearly. Waiting shows file counts and simulated second estimates, while winning caps confetti to 16 pieces over 1.2 seconds inside the stage and honors reduced motion."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">empty state</span><span class="v">The first-run screen before data exists, guiding users into their first action.</span></div>
+  <div class="kv"><span class="k">recovery path</span><span class="v">Concrete actions inside an error state that let users retry or protect their work.</span></div>
+  <div class="kv"><span class="k">determinate progress</span><span class="v">A waiting indicator backed by real percentages or counts instead of a blind spinner.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">A media query checking whether the operating system requests minimal animation.</span></div>
+  <div class="kv"><span class="k">seeded random</span><span class="v">A deterministic generator that reproduces the exact same opening frame on every load.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Empty, waiting, error, and winning states deserve the same craft as the main screen, with characters matching each mood.</li>
+  <li>Keep errors calm with safe-data reassurance and clear exits; keep waiting honest with file counts and estimated seconds left.</li>
+  <li>Keep celebrations brief, bounded inside the stage, and respectful of <code>prefers-reduced-motion</code> and hidden tabs.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/progressbar_role" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: ARIA progressbar role (developer.mozilla.org)</span><span class="lc-sub">Official guide for marking up determinate progress bars accessibly.</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: prefers-reduced-motion (developer.mozilla.org)</span><span class="lc-sub">How to respect reduced-motion preferences in CSS and JavaScript.</span></span>
+</a>

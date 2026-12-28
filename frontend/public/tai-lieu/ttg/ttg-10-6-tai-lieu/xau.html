@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nút bấm — Bản tài liệu mắc bảy lỗi</title>
+<style>
+:root {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --surface-2: #ecece8;
+  --ink: #222222;
+  --muted: #a4a8a5;
+  --line: #d5d5d0;
+  --accent: #0f6b56;
+  --dont: #b83724;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15.5px/1.55 var(--font);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+.doc-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 14px 48px;
+}
+
+/* Flaw 1: Sidebar dumped at the top, not sticky, wastes vertical space */
+.doc-nav {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+
+.doc-links {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doc-links a {
+  color: #555;
+  text-decoration: underline;
+  font-size: 13.5px;
+}
+
+.doc-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Flaw 2: Low-contrast muted lead text (#a4a8a5 on #f4f4f2 ~ 2.1:1) */
+.doc-lead {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.doc-sec {
+  margin-top: 24px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+/* Flaw 3: Do and Don't look identical, cramped padding, no color bar */
+.rule-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.rule-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.rule-demo {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  margin: 6px 0;
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* Flaw 4: Heavy muddy shadow + nested boxes inside playground */
+.play {
+  background: var(--surface);
+  border: 2px solid #c5c5bf;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+}
+
+.play-stage {
+  min-height: 62px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.play-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+/* Flaw 5: Static outdated code snippet disconnected from controls */
+.play-code {
+  border: 1px solid var(--line);
+  padding: 6px;
+  background: #eaeae4;
+}
+
+pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-x: auto;
+}
+
+/* Flaw 6: Decision list crammed into a single flat block without rationale or columns */
+.dec-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+}
+
+.dec-item {
+  padding: 4px 0;
+}
+
+.dec-title {
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.dec-why {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Flaw 7: Changelog without column alignment, proportional digits, breaking change hidden in gray */
+.chg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chg-row {
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.chg-meta {
+  display: inline;
+  margin-right: 6px;
+  font-variant-numeric: proportional-nums;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 12px;
+  background: #e6e6e1;
+  color: #666660;
+  border-radius: 4px;
+}
+
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.nut--nho {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.nut--vua {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14.5px;
+}
+
+.nut--chinh {
+  background: var(--accent);
+  color: #fff;
+}
+
+.nut--phu {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <aside class="doc-nav" data-loi="1">
+    <strong>Mục lục Nút bấm (v1.4)</strong>
+    <ul class="doc-links">
+      <li><a href="#khi-nao">Dùng khi nào</a></li>
+      <li><a href="#vi-du">Ví dụ</a></li>
+      <li><a href="#ly-do">Ghi chú</a></li>
+      <li><a href="#lich-su">Lịch sử</a></li>
+    </ul>
+  </aside>
+
+  <main class="doc-main">
+    <header class="doc-head">
+      <h1>Nút bấm</h1>
+      <p class="doc-lead" data-loi="2">Thành phần nút bấm dùng để kích hoạt hành động trong biểu mẫu và thanh thao tác trên trang.</p>
+    </header>
+
+    <section id="khi-nao" class="doc-sec">
+      <h2>Dùng khi nào</h2>
+      <div class="rule-grid" data-loi="3">
+        <div class="rule-card rule-do">
+          <h3>Nên dùng</h3>
+          <div class="rule-demo">
+            <button class="nut nut--chinh nut--nho" type="button">Lưu hồ sơ</button>
+            <button class="nut nut--phu nut--nho" type="button">Huỷ</button>
+          </div>
+          <ul class="rule-list">
+            <li>Thao tác thay đổi dữ liệu ngay tại chỗ.</li>
+            <li>Mỗi khung thao tác chỉ giữ một nút chính.</li>
+          </ul>
+        </div>
+        <div class="rule-card rule-dont">
+          <h3>Đừng dùng</h3>
+          <div class="rule-demo">
+            <button class="nut nut--chinh nut--nho" type="button">Gửi ngay</button>
+            <button class="nut nut--chinh nut--nho" type="button">Lưu nháp</button>
+          </div>
+          <ul class="rule-list">
+            <li>Mở sang trang khác bằng nút thay cho thẻ liên kết.</li>
+            <li>Đặt hai nút chính cạnh nhau.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="vi-du" class="doc-sec">
+      <h2>Ví dụ</h2>
+      <div class="play" data-loi="4">
+        <div class="play-stage">
+          <button id="nut-thu" class="nut nut--chinh nut--vua" type="button">Lưu thay đổi</button>
+        </div>
+        <div class="play-bar">
+          <label>Kiểu
+            <select id="chon-kieu">
+              <option value="chinh">Chính</option>
+              <option value="phu">Phụ</option>
+              <option value="nguy">Nguy hiểm</option>
+            </select>
+          </label>
+          <label>Cỡ
+            <select id="chon-co">
+              <option value="nho">Nhỏ</option>
+              <option value="vua" selected>Vừa</option>
+              <option value="lon">Lớn</option>
+            </select>
+          </label>
+          <label>Trạng thái
+            <select id="chon-trang-thai">
+              <option value="thuong">Thường</option>
+              <option value="cho">Đang chờ</option>
+              <option value="khoa">Khoá</option>
+            </select>
+          </label>
+        </div>
+        <div class="play-code" data-loi="5">
+          <pre><code id="ma-mau">&lt;button class="nut-do"&gt;Bấm vào đây&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="ly-do" class="doc-sec">
+      <h2>Ghi chú thiết kế</h2>
+      <div class="dec-list" data-loi="6">
+        <article class="dec-item">
+          <h3 class="dec-title">Một nút chính · Trạng thái chờ · Biến thể nguy hiểm</h3>
+          <p class="dec-why">Nhóm dùng ba biến thể và ba cỡ nút theo bản thiết kế mới nhất. Mọi người lấy đúng tên lớp ở trên để tránh lệch giao diện giữa các trang.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lich-su" class="doc-sec">
+      <h2>Lịch sử thay đổi</h2>
+      <ol class="chg-list" data-loi="7">
+        <li class="chg-row">
+          <span class="chg-meta"><span class="chg-ver">v1.4</span> <span class="tag tag-them">Thêm</span> <span class="chg-date">14/03/2026</span></span>
+          Bổ sung trạng thái đang chờ.
+        </li>
+        <li class="chg-row">
+          <span class="chg-meta"><span class="chg-ver">v1.3</span> <span class="tag tag-sua">Sửa</span> <span class="chg-date">28/02/2026</span></span>
+          Chỉnh màu nút ở nền tối.
+        </li>
+        <li class="chg-row">
+          <span class="chg-meta"><span class="chg-ver">v1.2</span> <span class="tag tag-pha">Phá vỡ</span> <span class="chg-date">10/02/2026</span></span>
+          Đổi tên lớp nút nguy hiểm.
+        </li>
+        <li class="chg-row">
+          <span class="chg-meta"><span class="chg-ver">v1.0</span> <span class="tag tag-them">Thêm</span> <span class="chg-date">18/01/2026</span></span>
+          Bản đầu tiên.
+        </li>
+      </ol>
+    </section>
+  </main>
+</div>
+</body>
+</html>

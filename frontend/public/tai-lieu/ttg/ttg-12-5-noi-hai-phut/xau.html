@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kịch bản nói hai phút (bản có 7 lỗi) — Lê Hoài Nam</title>
+<style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-soft: #ebe8e0;
+  --ink: #1b1f1d;
+  --muted: #555d58;
+  --line: #dcd8ce;
+  --accent: #8c3b1f;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font); }
+.page { max-width: 920px; margin: 0 auto; padding: 28px 20px 44px; }
+.sheet-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.sheet-head h1 { margin: 0 0 4px; font-size: clamp(22px, 3vw, 28px); line-height: 1.25; font-weight: 680; }
+.sheet-sub { margin: 0; color: var(--muted); font-size: 15px; }
+.preview-thumb { flex: 0 0 auto; width: 112px; height: 68px; }
+.pace-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.pace-total { font-family: var(--mono); color: var(--ink); font-weight: 600; }
+.pace-name { display: block; font-size: 13px; font-weight: 600; }
+.pace-sec { display: block; font-size: 12px; color: var(--muted); }
+
+/* Flaw 1: equal columns hide the 25/35/30/30 speaking time proportions */
+.pace-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.pace-seg {
+  padding: 6px;
+  border-radius: 4px;
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+/* Flaw 2: zero gap between beats and cramped padding */
+.beat-list {
+  display: grid;
+  gap: 0;
+}
+
+/* Flaw 3: single flat column mixes metadata and spoken script */
+.beat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.beat-step { font-size: 12px; color: var(--muted); margin: 0; }
+.beat-title { margin: 0 0 4px; font-size: 17px; line-height: 1.3; font-weight: 650; }
+.beat-body { min-width: 0; }
+.lang-tag { font-family: var(--mono); font-size: 12px; font-weight: 650; color: var(--accent); margin-right: 6px; }
+
+/* Flaw 4: tiny 26px journal link with 2.33:1 low-contrast muted text */
+.journal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-soft);
+  color: #9c9990;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* Flaw 5: tight line-height, no max-width measure, English blends into white surface */
+.cue-vi {
+  font-size: 16px;
+  line-height: 1.25;
+  max-width: none;
+  margin: 0 0 4px;
+}
+
+.cue-en {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.25;
+  max-width: none;
+  margin: 0;
+}
+
+/* Flaw 6: heavy dark box-shadow and small non-tabular clock */
+.practice-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 18px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+}
+
+.panel-title { margin: 0 0 8px; font-size: 16px; font-weight: 650; }
+.timer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.timer-clock { font-size: 16px; font-weight: 600; font-variant-numeric: normal; }
+.timer-status { font-size: 14px; color: var(--muted); margin: 0; }
+
+/* Flaw 7: undersized 30px buttons, outline stripped, no active beat highlight */
+.timer-actions { display: flex; gap: 6px; }
+.btn-primary, .btn-ghost {
+  font: inherit;
+  font-size: 14px;
+  min-height: 30px;
+  padding: 2px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+}
+.btn-primary { background: var(--accent); color: #ffffff; border: 1px solid var(--accent); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn-primary:focus, .btn-ghost:focus, .journal-link:focus { outline: none; }
+
+.check-list { list-style: none; padding: 12px 0 0; margin: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.check-item { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="sheet-head">
+    <div>
+      <h1>Kịch bản nói hai phút: trang cá nhân hoainam.example</h1>
+      <p class="sheet-sub">Lê Hoài Nam · Chủ đề mang đi phỏng vấn: lưới thẻ dự án và chế độ nền tối</p>
+    </div>
+    <svg class="preview-thumb" viewBox="0 0 112 68" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="110" height="66" rx="8" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5"/>
+      <rect x="12" y="12" width="38" height="6" rx="3" fill="currentColor" fill-opacity="0.22"/>
+      <rect x="12" y="24" width="88" height="14" rx="4" fill="var(--accent)" fill-opacity="0.2"/>
+      <rect x="12" y="44" width="88" height="14" rx="4" fill="currentColor" fill-opacity="0.1"/>
+    </svg>
+  </header>
+
+  <section aria-label="Phân bổ thời gian nói">
+    <div class="pace-head">
+      <span>Bốn chặng theo nhịp nói</span>
+      <span class="pace-total">Tổng: 02:00 (120 giây)</span>
+    </div>
+    <div class="pace-bar" data-loi="1">
+      <div class="pace-seg is-active" id="seg-1" data-sec="25">
+        <span class="pace-name">Vấn đề</span>
+        <span class="pace-sec">25 giây</span>
+      </div>
+      <div class="pace-seg" id="seg-2" data-sec="35">
+        <span class="pace-name">Quyết định</span>
+        <span class="pace-sec">35 giây</span>
+      </div>
+      <div class="pace-seg" id="seg-3" data-sec="30">
+        <span class="pace-name">Đánh đổi</span>
+        <span class="pace-sec">30 giây</span>
+      </div>
+      <div class="pace-seg" id="seg-4" data-sec="30">
+        <span class="pace-name">Kết quả</span>
+        <span class="pace-sec">30 giây</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="beat-list" aria-label="Bốn chặng kịch bản">
+    <article class="beat is-active" id="beat-1" data-loi="2">
+      <div class="beat-meta">
+        <p class="beat-step">0:00–0:25 · Chặng 1</p>
+        <h2 class="beat-title">Vấn đề</h2>
+        <a class="journal-link" id="journal-1" href="nhat-ky.html#ngay-04" target="_blank" rel="noopener" data-loi="4">Mở #ngay-04 · c41a2b</a>
+      </div>
+      <div class="beat-body">
+        <p class="cue-vi"><span class="lang-tag">VI</span>Bản đầu trang cá nhân của mình xếp ba thẻ dự án trên một hàng ở màn hình điện thoại 390px, nên tên dự án gãy thành bốn dòng và chữ phụ ở nền tối tụt tương phản còn 3,1 lần.</p>
+        <p class="cue-en" id="cue-en-1"><span class="lang-tag">EN</span>My first mobile layout squeezed three project cards into 390 pixels, wrapping titles onto four lines and dropping dark-mode caption contrast to 3.1 to 1.</p>
+      </div>
+    </article>
+
+    <article class="beat" id="beat-2" data-loi="3">
+      <div class="beat-meta">
+        <p class="beat-step">0:25–1:00 · Chặng 2</p>
+        <h2 class="beat-title">Quyết định</h2>
+        <a class="journal-link" id="journal-2" href="nhat-ky.html#ngay-07" target="_blank" rel="noopener">Mở #ngay-07 · 8f3d10</a>
+      </div>
+      <div class="beat-body">
+        <p class="cue-vi"><span class="lang-tag">VI</span>Mình chuyển xuống một cột ở 390px, nâng độ sáng chữ phụ ở nền tối để đạt chuẩn đọc, và gom toàn bộ liên kết chính về đúng một màu nhấn đất nung thay vì ba màu cạnh tranh nhau.</p>
+        <p class="cue-en" id="cue-en-2" data-loi="5"><span class="lang-tag">EN</span>I switched mobile to a single column, lightened secondary dark-mode text, and reduced three competing link colours to one terracotta accent.</p>
+      </div>
+    </article>
+
+    <article class="beat" id="beat-3">
+      <div class="beat-meta">
+        <p class="beat-step">1:00–1:30 · Chặng 3</p>
+        <h2 class="beat-title">Đánh đổi</h2>
+        <a class="journal-link" id="journal-3" href="nhat-ky.html#ngay-09" target="_blank" rel="noopener">Mở #ngay-09 · 52b0e4</a>
+      </div>
+      <div class="beat-body">
+        <p class="cue-vi"><span class="lang-tag">VI</span>Để hiện trọn hai dự án ngay màn hình đầu trên điện thoại, mình bỏ ảnh bìa lớn và giữ một hình phác nhỏ. Trang bớt rực rỡ hơn, đổi lại người xem thấy ngay tên dự án và nút mở bài mà không phải cuộn nhiều.</p>
+        <p class="cue-en" id="cue-en-3"><span class="lang-tag">EN</span>To fit two projects above the fold on a phone, I dropped large cover images. The page looks quieter, so visitors reach the project title and live link without scrolling.</p>
+      </div>
+    </article>
+
+    <article class="beat" id="beat-4">
+      <div class="beat-meta">
+        <p class="beat-step">1:30–2:00 · Chặng 4</p>
+        <h2 class="beat-title">Kết quả đo</h2>
+        <a class="journal-link" id="journal-4" href="nhat-ky.html#ngay-11" target="_blank" rel="noopener">Mở #ngay-11 · d9a71c</a>
+      </div>
+      <div class="beat-body">
+        <p class="cue-vi"><span class="lang-tag">VI</span>Sau khi sửa, tương phản chữ phụ nền tối tăng từ 3,1 lên 5,4 lần, bề rộng cuộn ngang ở 390px bằng 0, và thời gian vẽ mỗi khung hình khi cuộn trên máy giả lập chậm bốn lần giữ ở 8,2 ms.</p>
+        <p class="cue-en" id="cue-en-4"><span class="lang-tag">EN</span>After the fix, dark-mode caption contrast rose from 3.1 to 5.4, horizontal overflow at 390 pixels dropped to zero, and scroll frames stayed at 8.2 milliseconds under 4x CPU throttling.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="practice-panel" aria-label="Tập nói và thu lại" data-loi="6">
+    <h2 class="panel-title">Tập nói với đồng hồ và nghe lại bản thu</h2>
+    <div class="timer-row">
+      <span class="timer-clock" id="clock">02:00</span>
+      <div class="timer-actions" data-loi="7">
+        <button class="btn-primary" id="btn-start" type="button">Bắt đầu 2 phút</button>
+        <button class="btn-ghost" id="btn-reset" type="button">Đặt lại</button>
+      </div>
+      <p class="timer-status" id="timer-status">Đang chờ ở chặng 1: Vấn đề.</p>
+    </div>
+    <ul class="check-list">
+      <li><label class="check-item"><input type="checkbox"><span>Kết thúc trọn bốn chặng trong khoảng 1 phút 50 giây tới 2 phút 05 giây.</span></label></li>
+      <li><label class="check-item"><input type="checkbox"><span>Mở đúng trang nhật ký ở mỗi chặng mà không phải tìm qua nhiều tab.</span></label></li>
+      <li><label class="check-item"><input type="checkbox"><span>Nghe lại bản thu âm bằng điện thoại: giọng nói tự nhiên, không đọc vẹt chữ trên màn hình.</span></label></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

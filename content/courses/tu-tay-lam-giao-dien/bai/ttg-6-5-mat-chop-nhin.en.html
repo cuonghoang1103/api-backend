@@ -1,0 +1,546 @@
+<span class="eyebrow">Chapter 6 · Lesson 6.5</span>
+<h2>Eyes that blink and follow the pointer</h2>
+<p class="lead">In Lesson 6.4 you built Kibi from rounded rectangles and circles, yet the eyes still stare ahead. By the end of this lesson, Kibi will smoothly follow your pointer, blink on an irregular rhythm, and rest automatically on hidden tabs or reduced motion.</p>
+
+<h3>Look first, then guess</h3>
+<p>Before reading on, open <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/mau.html" target="_blank" rel="noopener">the finished Kibi model</a>, sweep your pointer into the corners, and watch the eyes for half a minute. Jot three guesses on paper so we can compare them at the end.</p>
+<ol>
+<li>When Kibi glances hard into a corner, roughly how many units of bright rim stay visible around the dark pupil?</li>
+<li>Flick your pointer briskly from left to right across the window: roughly how many tenths of a second do the eyes take to almost finish catching up?</li>
+<li>Sit still for half a minute: roughly how many seconds separate the shortest and longest normal blink waits, and how many milliseconds does one blink last?</li>
+</ol>
+
+<h3>Breaking the model into layers</h3>
+<p>Each eye already sits centered on its own local origin like the joints from Lesson 6.3, with four clean layers working underneath.</p>
+<div class="lz-stack">
+<div class="lz-layer"><span class="lz-k">Layer 1 · Boundary</span><span class="lz-t">Keep every pupil inside its bright socket</span><span class="lz-d">Whenever the pointer moves, we measure the distance from each eye center and shorten any vector past the limit.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 2 · Gaze lag</span><span class="lz-t">Follow a beat behind instead of snapping</span><span class="lz-d">Each frame closes a small slice of the remaining gap so the eyes feel weighted rather than twitchy.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 3 · Blink clock</span><span class="lz-t">Blink unevenly from a fixed seed</span><span class="lz-d">Random wait intervals with occasional double blinks avoid a rigid beat, and closing runs faster than opening.</span></div>
+<div class="lz-layer"><span class="lz-k">Layer 4 · Pause and cleanup</span><span class="lz-t">Rest on hidden tabs and page exit</span><span class="lz-d">Listeners watch tab visibility, reduced-motion settings, and page exit so frames and timers stop cleanly.</span></div>
+</div>
+<p>Download <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/bat-dau.html" target="_blank" rel="noopener">the starter file</a> and open it in your browser. It already includes Kibi with the Lesson 6.4 IDs, light and dark tokens, the <code>clientToSvg</code> helper, and the seeded <code>makeRandom</code> generator.</p>
+
+<h3>Step 1: clamp the pupil inside the eye socket</h3>
+<p>By the end of this step, both pupils will turn toward the amber dot and stay tucked inside their bright sockets even when you sweep to the window corner. Because the pointer travels hundreds of pixels away, we must cap each pupil's travel. Picture a marble rolling in a shallow saucer: no matter how hard you tilt it, the curved rim holds the marble inside. Limiting a vector to a circle like this is called clamping.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-1.webp" width="860" height="440" loading="lazy" alt="Both pupils turn up and right toward the amber dot while staying neatly inside the mint rims"></p>
+<p><strong>Try it first</strong> for about 7 minutes. At the script marker, set <code>MAX_OFFSET</code> for the farthest the pupil center can travel. Inside <code>clampOffset</code>, call <code>Math.hypot</code> to find the straight-line distance from eye center to pointer, compute the shrink <code>ratio</code> when it passes the limit, and multiply <code>dx</code> and <code>dy</code> by that ratio.</p>
+<pre><code>const pupils = Array.from(svg.querySelectorAll('.pupil-group'));
+const MAX_OFFSET = ___;
+
+function clampOffset(dx, dy, maxDist) {
+  const dist = ___;
+  if (dist &lt;= maxDist || dist === 0) return { x: dx, y: dy };
+  const ratio = ___;
+  return { x: ___, y: ___ };
+}
+
+function updateGoals(point) {
+  EYE_CENTERS.forEach((eye, i) =&gt; {
+    goals[i] = clampOffset(point.x - eye.x, point.y - eye.y, MAX_OFFSET);
+  });
+}
+
+function renderPupils(offsets) {
+  pupils.forEach((el, i) =&gt; {
+    el.setAttribute('transform', `translate(${offsets[i].x.toFixed(2)} ${offsets[i].y.toFixed(2)})`);
+  });
+}
+
+function handlePointerMove(e) {
+  const pt = clientToSvg(e.clientX, e.clientY);
+  moveDot(pt);
+  updateGoals(pt);
+  if (!loopActive) renderPupils(goals);
+}
+
+updateGoals(START_TARGET);
+current[0] = { x: goals[0].x, y: goals[0].y };
+current[1] = { x: goals[1].x, y: goals[1].y };
+renderPupils(current);
+window.addEventListener('pointermove', handlePointerMove);</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Lesson 4.5 (Web Foundations)</a>:</strong> <code>window.addEventListener('pointermove', …)</code> runs your handler whenever the pointer moves.</p></div>
+<p><strong>You got it when:</strong> on reload both pupils aim up-right toward the amber dot instead of staring straight ahead, and sweeping to the window edge keeps them tucked neatly inside the glowing rims.</p>
+<details><summary>Hint 1: a question back</summary><p>If a line is many times longer than the allowed limit yet must keep its exact angle, what fraction should you multiply both axes by?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Think about which eye measurements decide how far a pupil can travel while staying inside, and how to shorten a line segment without changing its direction.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>MAX_OFFSET = 5</code>, <code>dist = Math.hypot(dx, dy)</code>, <code>ratio = maxDist / dist</code>, and return <code>{ x: dx * ratio, y: dy * ratio }</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 1</summary><pre><code>    /* Step 1: Clamp each pupil inside the socket with a 2px glowing rim */
+    const pupils = Array.from(svg.querySelectorAll('.pupil-group'));
+    const MAX_OFFSET = 5; // 12 socket radius - 5 pupil radius - 2 rim margin
+
+    function clampOffset(dx, dy, maxDist) {
+      const dist = Math.hypot(dx, dy);
+      if (dist &lt;= maxDist || dist === 0) return { x: dx, y: dy };
+      const ratio = maxDist / dist;
+      return { x: dx * ratio, y: dy * ratio };
+    }
+
+    function updateGoals(point) {
+      EYE_CENTERS.forEach((eye, i) =&gt; {
+        goals[i] = clampOffset(point.x - eye.x, point.y - eye.y, MAX_OFFSET);
+      });
+    }
+
+    function renderPupils(offsets) {
+      pupils.forEach((el, i) =&gt; {
+        el.setAttribute('transform', `translate(${offsets[i].x.toFixed(2)} ${offsets[i].y.toFixed(2)})`);
+      });
+    }
+
+    function handlePointerMove(e) {
+      const pt = clientToSvg(e.clientX, e.clientY);
+      moveDot(pt);
+      updateGoals(pt);
+      if (!loopActive) renderPupils(goals);
+    }
+
+    updateGoals(START_TARGET);
+    current[0] = { x: goals[0].x, y: goals[0].y };
+    current[1] = { x: goals[1].x, y: goals[1].y };
+    renderPupils(current);
+    window.addEventListener('pointermove', handlePointerMove);</code></pre><p>Each eye measures from its own center, so both pupils gently converge whenever the pointer nears Kibi's nose.</p></details>
+<p><strong>Now break it on purpose:</strong> replace <code>maxDist / dist</code> with <code>1</code>. Move onto Kibi's dark visor and each dark pupil blends into the visor, leaving almost only the white catchlight. Sweep to the window corner and the pupils leave the SVG frame completely, leaving empty mint sockets. Restore it right after.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: dividing by zero right on the eye center.</strong> Without <code>dist === 0</code>, landing on an eye center creates <code>NaN</code>, breaking <code>transform</code> so the pupil vanishes.</p></div>
+
+<h3>Step 2: lag the gaze by a beat with linear interpolation</h3>
+<p>By the end of this step, the Replay button turns active and flicking your pointer across the window makes Kibi's eyes glide smoothly after it and settle gently. Assigning targets directly makes every tiny hand tremor look jerky. Watch a friend glance your way: their eyes sweep briskly at first and slow down as they arrive. Nudging a current value toward a target by a small fraction of the remaining distance each frame is called linear interpolation, or lerp.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-2.webp" width="860" height="440" loading="lazy" alt="The Replay button is enabled in dark teal, ready to demonstrate Kibi's smooth lagging gaze"></p>
+<p><strong>Try it first</strong> for about 7 minutes. The <code>requestAnimationFrame</code> loop follows <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-3-raf-dong-ho">Lesson 5.3</a>. Fill in <code>FOLLOW_SPEED</code>, the blend <code>factor</code> using the provided <code>dt</code>, and the two lines nudging <code>current[i].x</code> and <code>current[i].y</code>.</p>
+<pre><code>const lids = Array.from(svg.querySelectorAll('.eye-lid'));
+const FOLLOW_SPEED = ___;
+let rafId = 0;
+let lastTime = 0;
+
+function stepFrame(now) {
+  const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+  lastTime = now;
+  const factor = Math.min(1, ___);
+
+  for (let i = 0; i &lt; current.length; i++) {
+    current[i].x += ___;
+    current[i].y += ___;
+  }
+  renderPupils(current);
+
+  const scaleY = blinkScale(now);
+  lids.forEach((lid) =&gt; {
+    lid.setAttribute('transform', `scale(1 ${scaleY.toFixed(3)})`);
+  });
+
+  if (loopActive) rafId = requestAnimationFrame(stepFrame);
+}
+
+function startLoop() {
+  if (loopActive) return;
+  loopActive = true;
+  lastTime = 0;
+  rafId = requestAnimationFrame(stepFrame);
+}
+
+function stopLoop() {
+  loopActive = false;
+  cancelAnimationFrame(rafId);
+  rafId = 0;
+  lastTime = 0;
+}
+
+function replayGaze() {
+  moveDot(START_TARGET);
+  updateGoals(START_TARGET);
+  if (!allowMotion) {
+    renderPupils(goals);
+    return;
+  }
+  current[0] = { x: -4.5, y: 1.8 };
+  current[1] = { x: -4.5, y: 1.8 };
+  renderPupils(current);
+  if (!loopActive) startLoop();
+}
+
+replayBtn.disabled = false;
+replayBtn.addEventListener('click', replayGaze);
+startLoop();</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lesson 7.1:</strong> delta time <code>dt</code> measures elapsed seconds between frames and caps spikes so motion stays steady across refresh rates.</p></div>
+<p><strong>You got it when:</strong> the Replay button becomes active; clicking it or flicking your pointer across the page makes both pupils glide across a beat behind and settle softly instead of teleporting.</p>
+<details><summary>Hint 1: a question back</summary><p>Why does closing a fixed share of the remaining gap automatically start briskly and slow down near the target?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Pick a moderate speed per second so the eyes catch up in a few tenths of a second. Think about whether a late frame needs a larger or smaller step, and where the remaining distance on each axis is measured from.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>FOLLOW_SPEED = 8</code>, <code>FOLLOW_SPEED * dt</code>, and add <code>(goals[i].x - current[i].x) * factor</code> plus <code>(goals[i].y - current[i].y) * factor</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 2</summary><pre><code>    /* Step 2: Ease pupils toward the goal one beat behind the pointer */
+    const lids = Array.from(svg.querySelectorAll('.eye-lid'));
+    const FOLLOW_SPEED = 8; // reaches 95% of the gap in about 350ms at 60fps
+    let rafId = 0;
+    let lastTime = 0;
+
+    function stepFrame(now) {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const factor = Math.min(1, FOLLOW_SPEED * dt);
+
+      for (let i = 0; i &lt; current.length; i++) {
+        current[i].x += (goals[i].x - current[i].x) * factor;
+        current[i].y += (goals[i].y - current[i].y) * factor;
+      }
+      renderPupils(current);
+
+      const scaleY = blinkScale(now);
+      lids.forEach((lid) =&gt; {
+        lid.setAttribute('transform', `scale(1 ${scaleY.toFixed(3)})`);
+      });
+
+      if (loopActive) rafId = requestAnimationFrame(stepFrame);
+    }
+
+    function startLoop() {
+      if (loopActive) return;
+      loopActive = true;
+      lastTime = 0;
+      rafId = requestAnimationFrame(stepFrame);
+    }
+
+    function stopLoop() {
+      loopActive = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastTime = 0;
+    }
+
+    function replayGaze() {
+      moveDot(START_TARGET);
+      updateGoals(START_TARGET);
+      if (!allowMotion) {
+        renderPupils(goals);
+        return;
+      }
+      current[0] = { x: -4.5, y: 1.8 };
+      current[1] = { x: -4.5, y: 1.8 };
+      renderPupils(current);
+      if (!loopActive) startLoop();
+    }
+
+    replayBtn.disabled = false;
+    replayBtn.addEventListener('click', replayGaze);
+    startLoop();</code></pre><p>Sharing one frame clock that only mutates <code>transform</code> keeps painting cheap, just as in <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Lesson 5.2</a>.</p></details>
+<p><strong>Now break it on purpose:</strong> raise <code>FOLLOW_SPEED</code> to <code>60</code> and the lag vanishes into twitchy snaps; drop it to <code>1</code> and the eyes drag sleepily behind. Restore it afterward.</p>
+
+<h3>Step 3: irregular blinks so the character feels alive</h3>
+<p>By the end of this step, the Blink button will work to squash both eyelids neatly in place, and leaving Kibi idle will trigger blinks on uneven waits. Picture a music box: pins spaced unevenly along the drum play an irregular rhythm, yet winding it back to the start always plays the exact same tune. The starting number that plays that role is called a seed, so clicking Replay repeats the same blink sequence.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-3.webp" width="860" height="440" loading="lazy" alt="Both Replay and Blink buttons are enabled so Kibi blinks on uneven seeded intervals"></p>
+<p><strong>Try it first</strong> for about 7 minutes. Fill in <code>BLINK_CLOSE</code>, <code>BLINK_OPEN</code>, and the wait bounds <code>MIN_BLINK_GAP</code> and <code>MAX_BLINK_GAP</code> in milliseconds. Inside <code>nextBlinkDelay</code>, <code>rand()</code> returns a random number from 0 up to just below 1 using our fixed seed; use it to compute <code>gap</code> between those bounds.</p>
+<pre><code>const BLINK_CLOSE = ___;
+const BLINK_OPEN = ___;
+const MIN_OPEN = 0.08;
+const MIN_BLINK_GAP = ___;
+const MAX_BLINK_GAP = ___;
+const DOUBLE_CHANCE = 0.22;
+const DOUBLE_GAP = 260;
+
+let rand = makeRandom(SEED);
+let blinkStart = -1;
+let blinkTimer = 0;
+let doubleArmed = false;
+
+blinkScale = (now) =&gt; {
+  if (blinkStart &lt; 0) return 1;
+  const elapsed = Math.max(0, now - blinkStart);
+  if (elapsed &lt; BLINK_CLOSE) {
+    return 1 - (1 - MIN_OPEN) * (elapsed / BLINK_CLOSE);
+  }
+  if (elapsed &lt; BLINK_CLOSE + BLINK_OPEN) {
+    return MIN_OPEN + (1 - MIN_OPEN) * ((elapsed - BLINK_CLOSE) / BLINK_OPEN);
+  }
+  blinkStart = -1;
+  return 1;
+};
+
+function triggerBlink() {
+  if (!allowMotion) return;
+  blinkStart = performance.now();
+}
+
+function nextBlinkDelay() {
+  if (doubleArmed) {
+    doubleArmed = false;
+    return DOUBLE_GAP;
+  }
+  const gap = ___;
+  doubleArmed = rand() &lt; DOUBLE_CHANCE;
+  return Math.round(gap);
+}
+
+function scheduleBlink() {
+  clearTimeout(blinkTimer);
+  blinkTimer = setTimeout(() =&gt; {
+    triggerBlink();
+    if (loopActive) scheduleBlink();
+  }, nextBlinkDelay());
+}
+
+function stopBlinks() {
+  clearTimeout(blinkTimer);
+  blinkTimer = 0;
+  blinkStart = -1;
+}
+
+blinkBtn.disabled = false;
+blinkBtn.addEventListener('click', triggerBlink);
+replayBtn.addEventListener('click', () =&gt; {
+  rand = makeRandom(SEED);
+  doubleArmed = false;
+  triggerBlink();
+  if (loopActive) scheduleBlink();
+});
+scheduleBlink();</code></pre>
+<p><strong>You got it when:</strong> the Blink button becomes active; clicking it squashes both eyes cleanly in place into a slim glowing slit, while waiting lets Kibi blink on uneven gaps.</p>
+<details><summary>Hint 1: a question back</summary><p>Why do we chain fresh <code>setTimeout</code> calls instead of setting one fixed <code>setInterval</code>?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Closing should finish slightly faster than opening, with wait bounds spanning a few seconds in milliseconds. Think about how to shift and stretch a number from 0 up to 1 so it lands cleanly between the two wait bounds.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Set <code>BLINK_CLOSE = 70</code>, <code>BLINK_OPEN = 110</code>, <code>MIN_BLINK_GAP = 2200</code>, <code>MAX_BLINK_GAP = 5400</code>, and <code>gap = MIN_BLINK_GAP + rand() * (MAX_BLINK_GAP - MIN_BLINK_GAP)</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 3</summary><pre><code>    /* Step 3: Irregular seeded blinks with faster close (70ms) than open (110ms) */
+    const BLINK_CLOSE = 70;
+    const BLINK_OPEN = 110;
+    const MIN_OPEN = 0.08; // leaves a crisp 1.92-unit glowing slit when closed
+    const MIN_BLINK_GAP = 2200;
+    const MAX_BLINK_GAP = 5400;
+    const DOUBLE_CHANCE = 0.22;
+    const DOUBLE_GAP = 260;
+
+    let rand = makeRandom(SEED);
+    let blinkStart = -1;
+    let blinkTimer = 0;
+    let doubleArmed = false;
+
+    blinkScale = (now) =&gt; {
+      if (blinkStart &lt; 0) return 1;
+      const elapsed = Math.max(0, now - blinkStart);
+      if (elapsed &lt; BLINK_CLOSE) {
+        return 1 - (1 - MIN_OPEN) * (elapsed / BLINK_CLOSE);
+      }
+      if (elapsed &lt; BLINK_CLOSE + BLINK_OPEN) {
+        return MIN_OPEN + (1 - MIN_OPEN) * ((elapsed - BLINK_CLOSE) / BLINK_OPEN);
+      }
+      blinkStart = -1;
+      return 1;
+    };
+
+    function triggerBlink() {
+      if (!allowMotion) return;
+      blinkStart = performance.now();
+    }
+
+    function nextBlinkDelay() {
+      if (doubleArmed) {
+        doubleArmed = false;
+        return DOUBLE_GAP;
+      }
+      const gap = MIN_BLINK_GAP + rand() * (MAX_BLINK_GAP - MIN_BLINK_GAP);
+      doubleArmed = rand() &lt; DOUBLE_CHANCE;
+      return Math.round(gap);
+    }
+
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      blinkTimer = setTimeout(() =&gt; {
+        triggerBlink();
+        if (loopActive) scheduleBlink();
+      }, nextBlinkDelay());
+    }
+
+    function stopBlinks() {
+      clearTimeout(blinkTimer);
+      blinkTimer = 0;
+      blinkStart = -1;
+    }
+
+    blinkBtn.disabled = false;
+    blinkBtn.addEventListener('click', triggerBlink);
+    replayBtn.addEventListener('click', () =&gt; {
+      rand = makeRandom(SEED);
+      doubleArmed = false;
+      triggerBlink();
+      if (loopActive) scheduleBlink();
+    });
+    scheduleBlink();</code></pre><p>A fixed seed gives an organic rhythm that still replays identically for testing.</p></details>
+<p><strong>Now break it on purpose:</strong> put <code>return 1000;</code> at the top of <code>nextBlinkDelay</code> and watch for ten seconds: every blink lands rigidly once every second, losing its natural rhythm. Delete that line afterward.</p>
+
+<h3>Step 4: pause on hidden tabs, honor reduced motion, and clean up</h3>
+<p>By the end of this step, the status line will light up with a green dot, Kibi will rest whenever the tab hides or reduced motion is on, and listeners will detach on exit. Browsers pause frames in hidden tabs, yet pending blink timers keep firing, so we actively stop both. Treat an animation loop like a desk fan: switch it off when you leave the room, and unplug it when you move out.</p>
+<p><img src="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/buoc-4.webp" width="860" height="440" loading="lazy" alt="The status line below the buttons shows an active green dot and live tracking message"></p>
+<p><strong>Try it first</strong> for about 6 minutes. The reduced-motion check and page-exit cleanup are already filled in. Inside <code>syncMotionState</code>, fill in the flag on <code>document</code> that tells whether the tab is hidden, then pass the same tab-visibility event name to both <code>removeEventListener</code> and <code>addEventListener</code> on <code>document</code>.</p>
+<pre><code>const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function pauseAll(message) {
+  allowMotion = false;
+  stopLoop();
+  stopBlinks();
+  lids.forEach((lid) =&gt; lid.setAttribute('transform', 'scale(1 1)'));
+  setStatus(message, false);
+}
+
+function syncMotionState() {
+  if (___) {
+    pauseAll('Đã tạm nghỉ khi ẩn thẻ');
+    return;
+  }
+  if (reducedMotion.matches) {
+    pauseAll('Chế độ giảm chuyển động');
+    renderPupils(goals);
+    return;
+  }
+  allowMotion = true;
+  startLoop();
+  scheduleBlink();
+  setStatus('Đang dõi theo con trỏ', true);
+}
+
+function destroy() {
+  stopLoop();
+  stopBlinks();
+  window.removeEventListener('pointermove', handlePointerMove);
+  document.removeEventListener(___, syncMotionState);
+  reducedMotion.removeEventListener('change', syncMotionState);
+}
+
+document.addEventListener(___, syncMotionState);
+reducedMotion.addEventListener('change', syncMotionState);
+window.addEventListener('pagehide', (e) =&gt; {
+  if (!e.persisted) destroy();
+});
+syncMotionState();</code></pre>
+<div class="callout"><p><strong>Borrowed for now, taught in Lessons 7.7 and 10.4:</strong> <code>window.matchMedia('(prefers-reduced-motion: reduce)')</code> builds on <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Lesson 5.6</a>, reading the CSS reduced-motion query in JavaScript and exposing a match flag on <code>.matches</code>. The <code>'pagehide'</code> event builds on <a href="/courses/web-foundations/learn?lessonSlug=wf-15-4-memory-leaks">Lesson 15.4</a>, firing on exit so we can detach listeners. The <code>e.persisted</code> flag tells you the browser cached the page for the Back button, so we skip cleanup then.</p></div>
+<p><strong>You got it when:</strong> the status line lights up with a green dot; opening DevTools, switching to the Rendering panel, and emulating reduced motion stops blinking immediately and updates the status message.</p>
+<details><summary>Hint 1: a question back</summary><p>When a tab hides, why must we cancel both the animation loop and the pending blink timer?</p></details>
+<details><summary>Hint 2: a direction</summary><p>Look at the property on <code>document</code> that tells whether the tab is out of sight, and the event fired when tab visibility shifts; detach that same event inside <code>destroy</code>.</p></details>
+<details><summary>Hint 3: the exact line</summary><p>Put <code>document.hidden</code> in the first condition, and pass <code>'visibilitychange'</code> to both <code>removeEventListener</code> and <code>addEventListener</code>.</p></details>
+<details><summary>Open after you have tried: full code for step 4</summary><pre><code>    /* Step 4: Pause on hidden tab, respect prefers-reduced-motion, clean up on exit */
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function pauseAll(message) {
+      allowMotion = false;
+      stopLoop();
+      stopBlinks();
+      lids.forEach((lid) =&gt; lid.setAttribute('transform', 'scale(1 1)'));
+      setStatus(message, false);
+    }
+
+    function syncMotionState() {
+      if (document.hidden) {
+        pauseAll('Đã tạm nghỉ khi ẩn thẻ');
+        return;
+      }
+      if (reducedMotion.matches) {
+        pauseAll('Chế độ giảm chuyển động');
+        renderPupils(goals);
+        return;
+      }
+      allowMotion = true;
+      startLoop();
+      scheduleBlink();
+      setStatus('Đang dõi theo con trỏ', true);
+    }
+
+    function destroy() {
+      stopLoop();
+      stopBlinks();
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('visibilitychange', syncMotionState);
+      reducedMotion.removeEventListener('change', syncMotionState);
+    }
+
+    document.addEventListener('visibilitychange', syncMotionState);
+    reducedMotion.addEventListener('change', syncMotionState);
+    window.addEventListener('pagehide', (e) =&gt; {
+      if (!e.persisted) destroy();
+    });
+    syncMotionState();</code></pre><p>Resetting eyelids in <code>pauseAll</code> keeps Kibi from freezing half-closed when paused.</p></details>
+<p><strong>Now break it on purpose:</strong> comment out the <code>document.hidden</code> guard, add <code>console.count('blink')</code> inside <code>triggerBlink</code>, switch to another tab for about 20 seconds, and come back: the count climbed while you were away even though frames paused. Remove the log and restore the guard.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap: forgetting to reset <code>lastTime = 0</code> on resume.</strong> Skipping that reset and <code>dt</code> cap causes a huge delta spike on return that yanks the pupils.</p></div>
+
+<h3>Compare with the model</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🧪</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin.html?lang=en" target="_blank" rel="noopener">Open the Lesson 6.5 interactive lab</a></span>
+    <span class="lc-sub">Tune six eye parameters live, simulate hidden tabs, find seven flaws, and run the grader</span>
+  </span>
+</div>
+<p>Check your three opening guesses now. At full gaze, a 2-unit glowing rim stays visible thanks to a travel limit of 5. Flicking across the window at speed 8 takes roughly 0.35 seconds for the eyes to nearly settle. Normal blink waits span from 2.2 to 5.4 seconds. One full blink lasts 180 ms, with closing, opening, and double-blink details below.</p>
+<table>
+<thead><tr><th>Part</th><th>Value</th><th>Why this value</th></tr></thead>
+<tbody>
+<tr><td>Max pupil travel</td><td><code>MAX_OFFSET = 5</code></td><td>Socket 12 minus pupil 5 minus 2 rim units separates the pupil cleanly from the dark visor.</td></tr>
+<tr><td>Follow speed</td><td><code>FOLLOW_SPEED = 8</code></td><td>Reaches 95% in roughly 350 ms at 60 fps, calm without feeling sluggish.</td></tr>
+<tr><td>Delta cap</td><td><code>dt &lt;= 0.05</code> s</td><td>Stops lag spikes so speed times delta always stays under 1.</td></tr>
+<tr><td>Blink envelope</td><td>Close <code>70 ms</code>, open <code>110 ms</code></td><td>From animation experience, a faster close than open tends to feel more natural.</td></tr>
+<tr><td>Blink wait range</td><td><code>2200–5400 ms</code>, double <code>260 ms</code></td><td>Uneven waits avoid a mechanical feel, and seed 6501 keeps tests repeatable.</td></tr>
+</tbody>
+</table>
+<details><summary>Numbers for the curious</summary><div class="out">Maximum pupil offset: socket radius 12 minus pupil radius 5 minus 2 rim margin equals 5 SVG units.
+Left eye aiming at (264, 72): raw distance 133.52, clamped to (+4.79, -1.42), vector length 5.00.
+Right eye aiming at (264, 72): raw distance 88.57, clamped to (+4.52, -2.15), vector length 5.00.
+Gaze lag at 60 frames per second: each frame closes 13.3% of the remaining gap, hitting 50% in 5 frames (83 ms) and 95% in 21 frames (350 ms).
+First six blink intervals from seed 6501: 4.62 s, 2.55 s, 2.46 s, 3.85 s, 4.33 s, 0.26 s.
+One blink lasts 180 ms: 70 ms closing, 110 ms opening, leaving a 1.92-unit glowing slit.
+Pupil-to-socket contrast: 11.94:1 in light mode and 14.05:1 in dark mode.</div></details>
+
+<h3>The ugly version</h3>
+<p>Open <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/xau.html" target="_blank" rel="noopener">the ugly version</a> for five minutes to hunt seven flaws, or click each mistake directly in Section 2 of the interactive lab before opening the answers.</p>
+<details><summary>Answers: the 7 flaws in the ugly version</summary><ol>
+<li>Flaw 1 (<code>data-loi="1"</code>): the left pupil is unclamped and escapes outside the mint socket.</li>
+<li>Flaw 2 (<code>data-loi="2"</code>): the right eyelid scales around the SVG origin, yanking it upward.</li>
+<li>Flaw 3 (<code>data-loi="3"</code>): the catchlight sits outside the pupil group and stays frozen behind.</li>
+<li>Flaw 4 (<code>data-loi="4"</code>): pupils snap with zero interpolation, jittering on hand tremors.</li>
+<li>Flaw 5 (<code>data-loi="5"</code>): blinking uses a rigid 1000 ms <code>setInterval</code> like a turn signal.</li>
+<li>Flaw 6 (<code>data-loi="6"</code>): the loop never pauses when hidden and ignores <code>prefers-reduced-motion</code>.</li>
+<li>Flaw 7 (<code>data-loi="7"</code>): buttons are 28 pixels tall with faint text below AA contrast.</li>
+</ol></details>
+
+<h3>Auto-grade and overlay</h3>
+<p>Paste your HTML file into Section 3 of the interactive lab and click Grade my code. The sandboxed runner executes your script without same-origin access for two seconds and posts seven live checks. Try Paste model solution and Paste ugly version, slide the overlay, and only then open <a href="/tai-lieu/ttg/ttg-6-5-mat-chop-nhin/loi-giai.html" target="_blank" rel="noopener">the solution</a> to compare.</p>
+
+<h3>Make it yours</h3>
+<div class="callout ok">
+<p><strong>🧪 Practice (30–45 minutes, no AI):</strong> Starting from your file, change at least three eye decisions on Kibi to match your taste while still passing all 7 grader checks.</p>
+<p>Keep the IDs <code>#kibi</code>, <code>#eyes</code>, <code>#eye-left</code>, <code>#eye-right</code>, <code>#replay</code>, and <code>#blink-btn</code> along with the classes <code>.eye</code>, <code>.eye-lid</code>, <code>.pupil-group</code>, <code>.pupil</code>, and <code>.catchlight</code>, and keep scheduling blinks with chained <code>setTimeout</code> instead of <code>setInterval</code>. One passing combination sets the pupil to <code>r="6"</code>, <code>MAX_OFFSET = 4</code>, <code>FOLLOW_SPEED = 5</code>, and normal blink waits from <code>3000</code> to <code>6500 ms</code>.</p>
+<details><summary>Ranges accepted by the grader</summary>
+<p>The grader accepts a socket radius from 10 to 14 and a pupil radius from 3.5 to 7.5, as long as the pupil stays at least 2 units smaller than the socket. When you sweep the pointer across the screen, each pupil must travel at least 2 px while staying inside its socket.</p>
+<p>On a brisk flick, the immediate jump must stay below 72%. After two frames, the eye must cover between 3% and 80% of the gap, which works well with <code>FOLLOW_SPEED</code> from 4 to 16.</p>
+<p>Sampled blink waits must vary by at least 250 ms, with at least one wait falling between 1200 and 9000 ms. Both buttons must be at least 44 px tall.</p>
+</details>
+<p>Write a 3-line <strong>design journal</strong>:</p>
+<ol>
+<li>What I chose: your three concrete changes with numbers.</li>
+<li>Why: what personality each tweak creates to your eye.</li>
+<li>What I dropped: one experiment you cut because it felt fake.</li>
+</ol>
+<p><strong>Example:</strong> 1. I set pupil radius to 6, follow speed to 5, and blink waits to 3 to 6.5 seconds. 2. To my eye, wider pupils and a slower glide suit a calm reading page. 3. I dropped a 60% double-blink rate because it looked twitchy, dialing it down to 15%.</p>
+<p><strong>Done when:</strong> your custom Kibi passes all 7 lab checks, looks clean in both themes, pauses when hidden, and includes your 3-line journal.</p>
+</div>
+
+<h3>If an interviewer asks</h3>
+<p><strong>Question:</strong> "How would you animate an SVG character's eyes to follow the pointer and blink naturally while handling performance and accessibility?"</p>
+<p><strong>A 30-second answer:</strong> "The main risks are pupils escaping their sockets, jittery tracking, and timers still firing in background tabs. I centered each eye at its own origin so blinking scales in place and clamped the pupil vector with <code>Math.hypot</code> to keep a bright rim. I chained <code>setTimeout</code> to schedule irregular seeded blinks, while a single <code>requestAnimationFrame</code> loop renders both the interpolated gaze and the eyelids. The slight lag behind fast flicks feels calmer to my eye. I pause both the loop and timers on <code>visibilitychange</code>, respect <code>prefers-reduced-motion</code>, and detach listeners on <code>pagehide</code> when the page is not cached."</p>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">clamping</span><span class="v">Limiting a number or vector length inside a chosen maximum boundary.</span></div>
+  <div class="kv"><span class="k">linear interpolation (lerp)</span><span class="v">Advancing a current value toward a target by a small fraction each frame.</span></div>
+  <div class="kv"><span class="k">delta time</span><span class="v">Elapsed seconds between consecutive frames so motion stays consistent across displays.</span></div>
+  <div class="kv"><span class="k">seeded PRNG</span><span class="v">A generator that reproduces the exact same pseudo-random sequence from a starting seed.</span></div>
+  <div class="kv"><span class="k">visibilitychange</span><span class="v">A browser event firing whenever the user hides or returns to the current tab.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+<li>Clamp pupil offsets with <code>Math.hypot</code> to preserve a bright rim, and guard against dividing by zero.</li>
+<li>Chain <code>setTimeout</code> to schedule irregular blinks, while a single <code>requestAnimationFrame</code> loop with capped <code>dt</code> renders both interpolated gaze and eyelids.</li>
+<li>Pause on hidden tabs, honor <code>prefers-reduced-motion</code>, and clean up on <code>pagehide</code>; Lesson 6.6 next adds flexible arms to Kibi.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — Page Visibility API (developer.mozilla.org)</span><span class="lc-sub">Official reference for document.hidden and visibilitychange</span></span>
+</a>
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs — Window.requestAnimationFrame (developer.mozilla.org)</span><span class="lc-sub">Syncing an animation loop with the display refresh rate</span></span>
+</a>

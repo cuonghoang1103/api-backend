@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="chup" content="960x660">
+<title>Đêm pháo hoa ven sông</title>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --ink: #1a2024;
+    --muted: #566068;
+    --border: #ddd9ce;
+    --accent: #1b5e5a;
+    --accent-ink: #ffffff;
+    --sky: #090e1a;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1318;
+      --surface: #151c24;
+      --ink: #eceee8;
+      --muted: #98a3ab;
+      --border: #27313d;
+      --accent: #72d0b4;
+      --accent-ink: #0c1715;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.5 var(--font);
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-bottom: 14px;
+  }
+  .title-group h1 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 24px);
+    line-height: 1.25;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+  .title-group p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    font: 500 14px/1 var(--font);
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .stage {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--sky);
+  }
+  #sky {
+    display: block;
+    width: 100%;
+    aspect-ratio: 920 / 520;
+    min-height: 300px;
+    cursor: crosshair;
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (max-width: 560px) {
+    body { padding: 14px 12px; }
+    #sky { aspect-ratio: 4 / 3; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="bar">
+    <div class="title-group">
+      <h1>Đêm pháo hoa ven sông</h1>
+      <p>Bấm vào bầu trời để bắn thêm quả mới.</p>
+    </div>
+    <div class="controls">
+      <button id="replay" class="primary" type="button">Chạy lại</button>
+      <button id="toggle" type="button">Tạm dừng</button>
+    </div>
+  </header>
+  <div class="stage">
+    <canvas id="sky" aria-label="Bầu trời pháo hoa ven sông"></canvas>
+  </div>
+  <p class="note" id="status">Nhấn Space để bắn một quả giữa trời, hoặc bấm chuột vào vị trí bạn muốn.</p>
+</main>
+<script>
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+const replayBtn = document.getElementById('replay');
+const toggleBtn = document.getElementById('toggle');
+const statusEl = document.getElementById('status');
+
+const SKY_HEX = '#090e1a';
+const PALETTE = [38, 12, 182, 332, 48];
+const SHOW = [
+  [0, 0.20, 0.34],
+  [16, 0.78, 0.30],
+  [30, 0.50, 0.24],
+  [44, 0.33, 0.30],
+  [52, 0.66, 0.28],
+  [78, 0.42, 0.28],
+  [94, 0.60, 0.34],
+  [106, 0.26, 0.38]
+];
+const SNAPSHOT_FRAME = 118;
+const FIXED_DT = 1 / 60;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const rockets = [];
+const sparks = [];
+let width = 920;
+let height = 520;
+let seed = 4207;
+let frame = 0;
+let rafId = 0;
+let running = false;
+let lastTime = 0;
+
+function rand() {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+
+const stars = Array.from({ length: 42 }, () => ({
+  x: rand(),
+  y: rand() * 0.72,
+  r: 0.6 + rand() * 1.1,
+  a: 0.22 + rand() * 0.42
+}));
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = Math.max(320, Math.round(rect.width || 920));
+  height = Math.max(260, Math.round(rect.height || 520));
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function drawBackdrop() {
+  ctx.fillStyle = SKY_HEX;
+  ctx.fillRect(0, 0, width, height);
+  for (const s of stars) {
+    ctx.fillStyle = `rgba(226, 234, 255, ${s.a})`;
+    ctx.beginPath();
+    ctx.arc(s.x * width, s.y * height, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawHorizon() {
+  const baseY = height - 34;
+  ctx.fillStyle = '#060a13';
+  ctx.fillRect(0, baseY, width, 34);
+  ctx.fillStyle = '#0d1527';
+  const towers = [
+    [0.03, 24, 22], [0.08, 40, 16], [0.14, 22, 30], [0.23, 30, 18],
+    [0.35, 18, 26], [0.60, 26, 20], [0.69, 46, 18], [0.76, 28, 24],
+    [0.85, 34, 18], [0.91, 22, 24]
+  ];
+  for (const [rx, th, tw] of towers) {
+    ctx.fillRect(rx * width, baseY - th, tw, th);
+  }
+  ctx.fillStyle = 'rgba(255, 220, 150, 0.28)';
+  const lights = [
+    [0.086, 28], [0.092, 18], [0.238, 18], [0.698, 34], [0.704, 20], [0.858, 22]
+  ];
+  for (const [rx, dy] of lights) {
+    ctx.fillRect(rx * width, baseY - dy, 2, 3);
+  }
+  ctx.fillStyle = 'rgba(130, 165, 220, 0.14)';
+  ctx.fillRect(0, baseY, width, 1);
+}
+
+function launchRocket(x, targetY) {
+  const hue = PALETTE[Math.floor(rand() * PALETTE.length)];
+  rockets.push({
+    x,
+    y: height - 34,
+    vx: (rand() - 0.5) * 36,
+    vy: -520,
+    targetY,
+    hue
+  });
+}
+
+function drawRockets() {
+  for (const r of rockets) {
+    ctx.fillStyle = `hsla(${r.hue}, 96%, 72%, 0.28)`;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = `hsl(${r.hue}, 96%, 84%)`;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawSparks() {
+  for (const s of sparks) {
+    ctx.globalAlpha = Math.max(0, s.life);
+    ctx.fillStyle = `hsl(${s.hue}, 94%, 64%)`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.radius * (0.4 + 0.6 * s.life), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function clearFrame() {
+  if (typeof fadeSky === 'function') {
+    fadeSky();
+  } else {
+    drawBackdrop();
+  }
+}
+
+function drawAllLights() {
+  drawRockets();
+  drawSparks();
+}
+
+function renderFrame() {
+  clearFrame();
+  if (typeof drawWithBlend === 'function') {
+    drawWithBlend(drawAllLights);
+  } else {
+    drawAllLights();
+  }
+  drawHorizon();
+}
+
+function stepOnce(dt) {
+  if (typeof updateRockets === 'function') {
+    for (const [at, rx, ry] of SHOW) {
+      if (frame === at) {
+        launchRocket(rx * width, ry * height);
+      }
+    }
+    if (running && frame > SNAPSHOT_FRAME && frame % 72 === 0) {
+      launchRocket((0.18 + rand() * 0.64) * width, (0.20 + rand() * 0.22) * height);
+    }
+    updateRockets(dt);
+  }
+  if (typeof updateSparks === 'function') updateSparks(dt);
+  if (typeof trimSparks === 'function') trimSparks();
+  renderFrame();
+  frame++;
+}
+
+function resetState() {
+  rockets.length = 0;
+  sparks.length = 0;
+  seed = 4207;
+  frame = 0;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  drawBackdrop();
+}
+
+function stopLoop() {
+  running = false;
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  toggleBtn.textContent = 'Tiếp tục';
+}
+
+function renderSnapshot() {
+  stopLoop();
+  resetState();
+  for (let i = 0; i < SNAPSHOT_FRAME; i++) {
+    stepOnce(FIXED_DT);
+  }
+}
+
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min((now - lastTime) / 1000, 0.05);
+  lastTime = now;
+  stepOnce(dt || FIXED_DT);
+  rafId = requestAnimationFrame(loop);
+}
+
+function startLive(fromStart) {
+  if (reducedMotion) {
+    renderSnapshot();
+    statusEl.textContent = 'Chế độ giảm chuyển động đang bật, nên trang giữ một khung tĩnh rõ nét.';
+    return;
+  }
+  if (fromStart) resetState();
+  if (!running) {
+    running = true;
+    toggleBtn.textContent = 'Tạm dừng';
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+}
+
+function onPointerDown(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = Math.min(Math.max(e.clientY - rect.top, 48), height - 110);
+  if (typeof updateRockets === 'function') launchRocket(x, y);
+  if (!reducedMotion && !running) startLive(false);
+  else if (reducedMotion) renderFrame();
+}
+
+function onKeyDown(e) {
+  if (e.code === 'Space' && e.target === document.body) {
+    e.preventDefault();
+    if (typeof updateRockets === 'function') {
+      launchRocket((0.2 + rand() * 0.6) * width, (0.22 + rand() * 0.2) * height);
+    }
+    if (!reducedMotion && !running) startLive(false);
+  }
+}
+
+function onVisibility() {
+  if (document.hidden && running) stopLoop();
+}
+
+function onResize() {
+  const wasRunning = running;
+  resize();
+  if (!wasRunning) renderSnapshot();
+}
+
+function cleanup(event) {
+  stopLoop();
+  if (event.persisted) return; /* Back may bring this page back */
+  canvas.removeEventListener('pointerdown', onPointerDown);
+  window.removeEventListener('keydown', onKeyDown);
+  document.removeEventListener('visibilitychange', onVisibility);
+  window.removeEventListener('resize', onResize);
+}
+
+function init() {
+  resize();
+  replayBtn.addEventListener('click', () => startLive(true));
+  toggleBtn.addEventListener('click', () => (running ? stopLoop() : startLive(false)));
+  canvas.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('keydown', onKeyDown);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('resize', onResize);
+  window.addEventListener('pagehide', cleanup);
+  renderSnapshot();
+}
+
+/* Step 1: launch and lift rockets */
+const GRAVITY = 320;
+
+function updateRockets(dt) {
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.vy += GRAVITY * dt;
+    r.x += r.vx * dt;
+    r.y += r.vy * dt;
+    if (r.y <= r.targetY || r.vy >= 0) {
+      if (typeof burst === 'function') burst(r.x, r.y, r.hue);
+      rockets.splice(i, 1);
+    }
+  }
+}
+
+/* Step 2: burst into sparks that fall and fade */
+const SPARKS_PER_BURST = 84;
+const DRAG = 0.982;
+
+function burst(x, y, hue) {
+  for (let i = 0; i < SPARKS_PER_BURST; i++) {
+    const angle = (Math.PI * 2 * i) / SPARKS_PER_BURST + (rand() - 0.5) * 0.14;
+    const speed = 75 + rand() * 195;
+    sparks.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      hue: hue + (rand() - 0.5) * 24,
+      radius: 1.6 + rand() * 1.4,
+      life: 1,
+      decay: 0.55 + rand() * 0.45
+    });
+  }
+}
+
+function updateSparks(dt) {
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.vx *= DRAG;
+    s.vy = s.vy * DRAG + GRAVITY * 0.68 * dt;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life -= s.decay * dt;
+    if (s.life <= 0) sparks.splice(i, 1);
+  }
+}
+
+/* Step 3: light trails by translucent sky veil */
+const TRAIL_ALPHA = 0.16;
+
+function fadeSky() {
+  ctx.fillStyle = `rgba(9, 14, 26, ${TRAIL_ALPHA})`;
+  ctx.fillRect(0, 0, width, height);
+}
+
+/* Step 4: additive blending for glowing cores */
+function drawWithBlend(paintLights) {
+  ctx.globalCompositeOperation = 'lighter';
+  paintLights();
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+init();
+</script>
+</body>
+</html>

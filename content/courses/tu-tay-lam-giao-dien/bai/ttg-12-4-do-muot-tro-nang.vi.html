@@ -1,0 +1,484 @@
+<span class="eyebrow">Chương 12 · Bài 12.4</span>
+<h2>Đo độ mượt và khả năng tiếp cận</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự tay dựng một trang kiểm tra phát hành cho dự án cá nhân: đi trọn bằng phím Tab, đọc rõ ở hai nền sáng tối, có bảng số xếp lỗi nặng nhất lên đầu và thẻ trượt êm trên máy yếu.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/mau.html" target="_blank" rel="noopener">trang mẫu của Trần Gia Hân</a> (sinh viên hư cấu). Bạn cuộn, rê thẻ, bấm Tab từ đầu trang và đổi nền tối, rồi ghi ba câu đoán để cuối bài so.</p>
+<ol>
+  <li>Mỗi liên kết trên thanh đầu cao tối thiểu mấy điểm ảnh, còn vòng chọn dày và cách mép nút mấy điểm ảnh?</li>
+  <li>Ở dòng mô tả dưới tiêu đề chính, chữ phụ đạt mấy lần tương phản, và nền tối có chỉ đảo màu nền sáng không?</li>
+  <li>Khi rê vào thẻ đầu tiên, thẻ nhấc mấy điểm ảnh và chạy trong bao nhiêu phần nghìn giây?</li>
+</ol>
+
+<h3>Mổ trang mẫu thành các lớp</h3>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Bàn phím và vùng bấm</span><span class="lz-d">Mở lối nhảy vào nội dung chính, giữ liên kết đủ cao và hiện rõ vòng chọn.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Tương phản hai nền</span><span class="lz-d">Giữ chữ phụ và nhãn trạng thái rõ ở hai nền, kèm ký hiệu riêng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Bảng số ưu tiên</span><span class="lz-d">Xếp cột số thẳng hàng dọc và đẩy lỗi nặng nhất lên hàng đầu.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Độ mượt trên máy yếu</span><span class="lz-d">Ghim thanh đầu nhẹ máy và nhấc thẻ trên lớp ghép không xê dịch bố cục.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Thích nghi</span><span class="lz-d">Tắt trượt khi máy giảm chuyển động và gom thẻ thành một cột ở điện thoại.</span></div>
+</div>
+<p>Tải <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy; tệp có sẵn HTML ngữ nghĩa, SVG và nền trang, phần bạn gõ nằm dưới <code>/* Your code starts here */</code>.</p>
+
+<h3>Bước 1: mở lối cho bàn phím và nới vùng bấm</h3>
+<p>Một trang gọn mắt vẫn làm người dùng vấp nếu vòng chọn bàn phím biến mất hoặc liên kết quá thấp. Lối đi bàn phím giống vạch dẫn đường ở sân ga: người đi chuột bước qua tự nhiên, còn người dùng phím chạm ngay lối tắt ở nhịp Tab đầu tiên. "Tiêu điểm" (<em>focus</em>) là chỗ phím Tab đang đậu vào, còn <code>:focus-visible</code> chỉ bật vòng chọn khi đi bằng bàn phím.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-1.webp" width="1120" height="680" loading="lazy" alt="Liên kết bỏ qua hiện ở góc trên trái kèm vòng chọn rõ, các nút điều hướng cao đều nhau"></p>
+<p><strong>Bạn thử trước</strong> (8 phút). Đẩy <code>top</code> của <code>.skip-link</code> lên trên mép màn hình, rồi kéo <code>top</code> xuống trong <code>:focus-visible</code>. Đặt <code>min-height</code> cho các liên kết để đủ cao. Thêm <code>outline</code> và <code>outline-offset</code> trên <code>:focus-visible</code> để vòng chọn tách khỏi mép nút.</p>
+<pre><code>  .skip-link {
+    position: absolute;
+    top: ___;
+    left: 16px;
+    z-index: 20;
+    background: var(--nhan);
+    color: var(--nhan-chu);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible,
+  .is-focus .skip-link {
+    top: ___;
+  }
+
+  .skip-link,
+  .dieu-huong a,
+  .nut-chinh,
+  .nut-xem {
+    display: inline-flex;
+    align-items: center;
+    min-height: ___;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  .is-focus .skip-link {
+    outline: ___;
+    outline-offset: ___;
+  }</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở bài <a href="/courses/web-foundations/learn?lessonSlug=wf-12-1-position-stacking">Position và ngữ cảnh xếp chồng</a>:</strong> <code>position: absolute</code> và <code>z-index: 20</code> nhấc liên kết bỏ qua nổi trên thanh đầu.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút bỏ qua ẩn gọn phía trên và bấm Tab làm nó hiện ở góc trên trái kèm vòng chọn rõ.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Nếu giấu liên kết bằng <code>display: none</code> thì phím Tab có dừng ở đó được không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Đẩy liên kết lên trên bằng số âm lớn hơn chiều cao của nó rồi kéo xuống số dương nhỏ khi có tiêu điểm. Chọn mốc chiều cao ngón tay cho nút, còn vòng chọn lấy màu nhấn kèm khe hở nhỏ.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>top: -64px</code>, <code>top: 12px</code>, <code>min-height: 44px</code>, <code>outline: 3px solid var(--nhan)</code> và <code>outline-offset: 3px</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary><pre><code>  .skip-link {
+    position: absolute;
+    top: -64px;
+    left: 16px;
+    z-index: 20;
+    background: var(--nhan);
+    color: var(--nhan-chu);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus-visible,
+  .is-focus .skip-link {
+    top: 12px;
+  }
+
+  .skip-link,
+  .dieu-huong a,
+  .nut-chinh,
+  .nut-xem {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  .is-focus .skip-link {
+    outline: 3px solid var(--nhan);
+    outline-offset: 3px;
+  }</code></pre><p>Ẩn bằng toạ độ âm giữ liên kết trong thứ tự Tab, còn khoảng hở tách vòng chọn khỏi nền nút đậm.</p></details>
+<details><summary>Thử thêm: kiểm bằng trình đọc màn hình</summary><p>Trên macOS, bạn bấm <code>Cmd + F5</code> để bật VoiceOver rồi bấm <code>VO + U</code> mở Landmarks; trên Windows, bạn mở NVDA rồi bấm <code>D</code>. Trang đạt khi trình đọc gọi đủ <code>banner</code>, <code>navigation</code>, <code>main</code>, <code>contentinfo</code> và tên ẩn của bảng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>outline-offset</code> về <code>0</code> rồi bấm Tab tới nút "Liên hệ". Vòng dính liền vào nút, trông như nút chỉ to thêm một chút, khó nhận ra là đang được chọn; xem xong trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: xoá vòng chọn bằng <code>outline: none</code>.</strong> Làm vậy là bịt mắt người dùng bàn phím. Dùng <code>:focus-visible</code> để vòng chỉ hiện lúc bấm phím.</p></div>
+
+<h3>Bước 2: nâng tương phản hai nền sáng tối và nhãn có ký hiệu</h3>
+<p>Chữ phụ nhạt giống bảng giờ tàu in bằng bút chì mờ trên giấy ngà: đọc mười giây là mỏi mắt. Lần tương phản là độ chênh độ sáng giữa chữ và nền; theo chuẩn WCAG AA, chữ thường cần ít nhất <code>4,5</code> lần ở cả hai nền.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-2.webp" width="1120" height="1240" loading="lazy" alt="Chữ mô tả đậm rõ hơn, nút Liên hệ nổi chữ trắng và bảng phía dưới có viên thuốc trạng thái kèm ký hiệu"></p>
+<p><strong>Bạn thử trước</strong> (8 phút). Ghi đè <code>--phu</code> và <code>--dat-chu</code> trong <code>:root</code> cho nền sáng vượt mốc 4,5 lần. Rồi làm tương tự trong <code>@media (prefers-color-scheme: dark)</code> cho nền tối (xem Bài 1.5 và <a href="/courses/ux-ui-for-developers/learn?lessonSlug=uxui-7-1-wcag">bài WCAG</a>).</p>
+<pre><code>  :root {
+    --phu: ___;
+    --dat-chu: ___;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --phu: ___;
+      --dat-chu: ___;
+    }
+  }
+
+  .nhan-tt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nhan-tt.dat {
+    background: var(--dat-nen);
+    color: var(--dat-chu);
+  }
+
+  .nhan-tt.cho {
+    background: var(--cho-nen);
+    color: var(--cho-chu);
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> đoạn mô tả đọc rõ hẳn, chữ "Đã sửa" thành viên thuốc có dấu tích rõ, và bật giả lập nền tối trong DevTools không dòng nào bị chìm.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên nền trắng sáng, chữ phụ cần đậm tới đâu để đỡ mỏi mắt, còn trên nền tối nên chọn sáng dịu hay trắng gắt?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Chọn xám rêu đậm và xanh lá đậm cho nền sáng, xám sáng dịu và xanh bạc hà sáng cho nền tối, rồi kiểm tỉ lệ trong bộ chọn màu DevTools.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Nền sáng đặt <code>--phu: #4b5752</code>, <code>--dat-chu: #0e5a46</code>; nền tối đặt <code>--phu: #a6b4ae</code>, <code>--dat-chu: #86dec0</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary><pre><code>  :root {
+    --phu: #4b5752;
+    --dat-chu: #0e5a46;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --phu: #a6b4ae;
+      --dat-chu: #86dec0;
+    }
+  }
+
+  .nhan-tt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nhan-tt.dat {
+    background: var(--dat-nen);
+    color: var(--dat-chu);
+  }
+
+  .nhan-tt.cho {
+    background: var(--cho-nen);
+    color: var(--cho-chu);
+  }</code></pre><p>Cả bốn màu đều dư chuẩn AA nên giữ thứ bậc dịu mắt mà vẫn sắc trên màn hình chói.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>--phu</code> nền tối về <code>#56635e</code> rồi bật nền tối trong DevTools. Mọi chú thích chìm hẳn vào thẻ tối; xem xong trả lại.</p>
+
+<h3>Bước 3: dựng bảng số trước và sau, đẩy lỗi nặng nhất lên đầu</h3>
+<p>Bảng số gọn giống tờ hoá đơn in thẳng hàng: khi hàng đơn vị và dấu thập phân nằm thẳng dưới nhau, mắt trượt một đường dọc là so xong hai cột, còn hàng đầu tô nền ấm để lộ lỗi nặng nhất cần sửa trước.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-3.webp" width="1120" height="1350" loading="lazy" alt="Toàn bộ bảng số trong khung bo góc, hai cột số thẳng mép phải và hàng đầu nổi nền ấm"></p>
+<p><strong>Bạn thử trước</strong> (10 phút). Gộp viền đôi của <code>.bang-do</code> bằng <code>border-collapse</code> và chừa khoảng thở trong ô bằng <code>padding</code>. Trên <code>.cot-so</code>, chỉnh <code>text-align</code> và bật chữ số đều chiều rộng bằng <code>font-variant-numeric</code>. Cuối cùng tô <code>background</code> cho <code>.hang-nang-nhat</code> bằng biến nền ưu tiên sẵn có.</p>
+<pre><code>  .cuon-bang {
+    overflow-x: auto;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 14px;
+  }
+
+  .bang-do {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: ___;
+    font-size: 15px;
+  }
+
+  .bang-do th,
+  .bang-do td {
+    padding: ___;
+    text-align: left;
+    border-bottom: 1px solid var(--ke);
+    vertical-align: middle;
+  }
+
+  .bang-do th {
+    color: var(--phu);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bang-do tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .bang-do .cot-so {
+    text-align: ___;
+    font-variant-numeric: ___;
+    white-space: nowrap;
+  }
+
+  .hang-nang-nhat {
+    background: ___;
+  }
+
+  .muc-1 {
+    background: var(--uu-tien-chip);
+    color: var(--uu-tien-chu);
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> bảng nằm trong khung bo góc có đường kẻ mảnh, hai cột "Trước" và "Sau" thẳng tắp bên phải, và hàng "Ưu tiên 1" nổi nền ấm dịu.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao hoá đơn luôn ép số về một phía, và bạn muốn mắt người xem dừng ở hàng nào đầu tiên?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Gộp viền ô thành một đường rồi chừa đệm thoáng quanh chữ. Căn cột số về mép kết thúc bằng kiểu số đều chiều rộng, và dùng biến màu nền ưu tiên sẵn có cho hàng đầu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>border-collapse: collapse</code>, <code>padding: 14px 16px</code>, <code>text-align: right</code>, <code>font-variant-numeric: tabular-nums</code> và <code>background: var(--uu-tien-nen)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary><pre><code>  .cuon-bang {
+    overflow-x: auto;
+    background: var(--mat);
+    border: 1px solid var(--ke);
+    border-radius: 14px;
+  }
+
+  .bang-do {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  .bang-do th,
+  .bang-do td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--ke);
+    vertical-align: middle;
+  }
+
+  .bang-do th {
+    color: var(--phu);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bang-do tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .bang-do .cot-so {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hang-nang-nhat {
+    background: var(--uu-tien-nen);
+  }
+
+  .muc-1 {
+    background: var(--uu-tien-chip);
+    color: var(--uu-tien-chu);
+  }</code></pre><p>Chữ số rộng đều từng ô (<em>tabular numerals</em>) kết hợp căn phải giúp mắt so cột nhanh, còn <code>.cuon-bang</code> giữ bảng gọn trên điện thoại.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>.cot-so</code> về căn trái và bỏ kiểu số bằng ô. Mép phải của các số không còn thẳng nhau nên mắt phải dò lại từng hàng; xem xong trả lại.</p>
+
+<h3>Bước 4: ghim thanh đầu nhẹ máy và nhấc thẻ bằng lớp ghép</h3>
+<p>Khi đo với CPU giả lập chậm 4 lần (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-4-do-performance">Bài 5.4</a>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-5-ca-that-lop-mo">Bài 5.5</a>), thanh kính mờ và rê thẻ đụng bố cục dễ gây giật nhất. Dịch thẻ trên lớp ghép (<em>compositor layer</em>, <a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-2-re-va-dat">Bài 5.2</a>) giống trượt tấm ảnh in sẵn trên bàn thay vì vẽ lại cả tranh.</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-4.webp" width="1120" height="700" loading="lazy" alt="Thanh đầu có đường kẻ đáy gọn và thẻ đầu tiên nhấc nhẹ lên kèm viền màu nhấn"></p>
+<p><strong>Bạn thử trước</strong> (8 phút). Đặt <code>position</code> cho <code>.dau-trang</code> để bám mép trên không kính mờ. Trên <code>.the-du-an</code>, chỉ nêu thuộc tính cần đổi trong <code>transition-property</code> và chọn <code>transition-duration</code> gọn tay. Khi rê hoặc có tiêu điểm, dùng <code>transform</code> nhấc nhẹ thẻ lên.</p>
+<pre><code>  .dau-trang {
+    position: ___;
+    top: 0;
+    z-index: 10;
+    background: var(--nen-dau);
+    border-bottom: 1px solid var(--ke);
+  }
+
+  .the-du-an {
+    transition-property: ___;
+    transition-duration: ___;
+    transition-timing-function: ease-out;
+  }
+
+  .the-du-an:hover,
+  .the-du-an:focus-within {
+    transform: ___;
+    border-color: var(--nhan);
+  }</code></pre>
+<p><strong>Đúng rồi khi:</strong> cuộn xuống thấy thanh đầu bám gọn không khựng, còn rê hay bấm Tab vào thẻ thì thẻ nhấc êm cùng viền xanh.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao nên ghi rõ từng thuộc tính trong <code>transition-property</code> thay vì viết <code>all</code>?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Ghim thanh đầu kiểu bám mép khi cuộn. Hỏi xem khi rê vào thẻ, những gì trên thẻ thật sự đổi rồi chỉ nêu đúng chừng đó với thời lượng gọn tay, và dịch thẻ lên theo trục dọc.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Đặt <code>position: sticky</code>, <code>transition-property: transform, border-color</code>, <code>transition-duration: 180ms</code> và <code>transform: translateY(-4px)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary><pre><code>  .dau-trang {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--nen-dau);
+    border-bottom: 1px solid var(--ke);
+  }
+
+  .the-du-an {
+    transition-property: transform, border-color;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  .the-du-an:hover,
+  .the-du-an:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--nhan);
+  }</code></pre><p>Bỏ kính mờ cắt công vẽ lại nền khi cuộn; phần nhấc bằng <code>transform</code> chạy trên lớp ghép, còn <code>border-color</code> vẽ lại nhẹ không đụng bố cục.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> thay phép dịch chuyển dọc bằng <code>margin-top</code> âm cùng cỡ rồi rê chuột. Thẻ giật phắt lên, không trượt, và thẻ cao thêm đúng bằng khoảng vừa nhấc; xem xong trả lại.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: chỉ thử trên máy tính khoẻ.</strong> Máy mạnh che lỗi kính mờ và <code>transition: all</code> rất dễ. Luôn bật CPU slowdown 4× trong tab Performance rồi cuộn để lộ khung vượt 16,7 ms.</p></div>
+
+<h3>Bước 5: tôn trọng chế độ giảm chuyển động</h3>
+<p>Chế độ giảm chuyển động (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>) giống việc tắt đèn nhấp nháy ở ngã tư cho người dễ chóng mặt, còn đèn xanh đỏ vẫn đổi màu. Xong bước này, người đã tắt chuyển động rê vào thẻ chỉ thấy viền đổi màu; trên màn hình 390 px hai thẻ xếp một cột (phần này đã cho sẵn).</p>
+<p><img src="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/buoc-5.webp" width="390" height="820" loading="lazy" alt="Trang ở bề rộng 390 điểm ảnh có thanh đầu tự xuống dòng và hai thẻ xếp một cột không tràn ngang"></p>
+<p><strong>Bạn thử trước</strong> (6 phút). Điền điều kiện <code>@media</code> nhận biết chế độ giảm chuyển động và kéo <code>transition-duration</code> về gần không. Trong luật rê thẻ bên dưới, huỷ <code>transform</code> để thẻ đứng yên mà vẫn đổi màu viền.</p>
+<pre><code>  @media (___) {
+    .the-du-an {
+      transition-duration: ___;
+    }
+
+    .the-du-an:hover,
+    .the-du-an:focus-within {
+      transform: ___;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dau-noi {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-block: 10px;
+    }
+
+    .luoi-du-an {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở bài <a href="/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive">Thiết kế responsive</a>:</strong> khối <code>@media (max-width: 720px)</code> cho thanh đầu xuống dòng và gom lưới thành một cột ở màn hình hẹp.</p></div>
+<p><strong>Đúng rồi khi:</strong> bật giả lập giảm chuyển động trong tab Rendering của DevTools, rê vào thẻ chỉ thấy viền đổi màu tức thì; co cửa sổ về 390 điểm ảnh thì hai thẻ xếp một cột gọn.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Khi người dùng tắt chuyển động, ta nên bỏ luôn đổi màu viền hay chỉ bỏ phần dịch chuyển?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Truy vấn đầu hỏi hệ điều hành về tuỳ chọn giảm chuyển động, thu ngắn thời lượng gần bằng không và tắt phép dịch thẻ khi rê.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Điền <code>prefers-reduced-motion: reduce</code>, <code>transition-duration: 0.01ms</code> và <code>transform: none</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary><pre><code>  @media (prefers-reduced-motion: reduce) {
+    .the-du-an {
+      transition-duration: 0.01ms;
+    }
+
+    .the-du-an:hover,
+    .the-du-an:focus-within {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dau-noi {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-block: 10px;
+    }
+
+    .luoi-du-an {
+      grid-template-columns: 1fr;
+    }
+  }</code></pre><p>Dùng <code>0.01ms</code> giữ sự kiện kết thúc chuyển cảnh chạy đúng nếu cần, còn tắt <code>transform</code> ngăn thẻ nhảy giật khi rê.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> tạm xoá <code>transform: none</code> rồi bật giả lập giảm chuyển động và rê thẻ. Thẻ vẫn nhảy lên tức thì dù người dùng đã tắt chuyển động; xem xong trả lại.</p>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛️</span>
+  <span class="lc-body"><span class="lc-title">Trang mô phỏng: kéo thử, tìm 7 lỗi và tự chấm</span><span class="lc-sub">Kéo thanh trượt để thấy tương phản, độ nhấc và bảng số đổi ngay</span></span>
+  <a class="lc-cta" href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang.html?lang=vi">Mở mô phỏng</a>
+</div>
+<p>So ba câu đoán với số đo thật của trang mẫu:</p>
+<ul>
+  <li><strong>Câu 1:</strong> vùng bấm cao tối thiểu <code>44px</code>; vòng chọn dày <code>3px</code>, cách mép <code>3px</code>.</li>
+  <li><strong>Câu 2:</strong> chữ phụ đạt <code>7,54</code> lần ở nền sáng và <code>7,53</code> lần ở nền tối; nền tối phối riêng, không đảo màu.</li>
+  <li><strong>Câu 3:</strong> thẻ nhấc <code>4px</code> trong <code>180ms</code> nhờ <code>transform</code> trên lớp ghép.</li>
+</ul>
+<table>
+  <thead>
+    <tr><th>Phần</th><th>Số đo</th><th>Vì sao số đó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Vùng bấm</td><td><code>min-height: 44px</code></td><td>Đủ cao cho đầu ngón tay trên điện thoại và con trỏ chuột.</td></tr>
+    <tr><td>Vòng chọn phím</td><td><code>3px</code>, cách <code>3px</code></td><td>Nổi rõ quanh cả liên kết thường lẫn nút tô màu nhấn.</td></tr>
+    <tr><td>Chữ phụ hai nền</td><td><code>#4b5752</code> / <code>#a6b4ae</code></td><td>Đạt khoảng 7,5 lần tương phản ở hai nền, êm mắt mà sắc.</td></tr>
+    <tr><td>Đệm bảng và số</td><td><code>14px 16px</code>, <code>tabular-nums</code></td><td>Chừa khoảng thở quanh ô và giữ cột số thẳng hàng dọc.</td></tr>
+    <tr><td>Hiệu ứng thẻ</td><td><code>transform</code>, <code>-4px</code>, <code>180ms</code></td><td>Phần nhấc chạy trên lớp ghép, viền vẽ lại nhẹ không đụng bố cục.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary><div class="out">Chữ chính trên nền thẻ sáng: 16,62 lần, đạt chuẩn AA
+Chữ nút Liên hệ trên nền nhấn sáng: 7,89 lần, đạt chuẩn AA
+Chữ phụ trước khi sửa trên nền thẻ sáng: 2,59 lần, chưa đạt chuẩn AA
+Chữ phụ sau khi sửa trên nền thẻ sáng: 7,54 lần, đạt chuẩn AA
+Nhãn đạt ngưỡng trước khi sửa ở nền sáng: 2,08 lần, chưa đạt chuẩn AA
+Nhãn đạt ngưỡng sau khi sửa ở nền sáng: 7,21 lần, đạt chuẩn AA
+Chữ nút Liên hệ trên nền nhấn tối: 9,00 lần, đạt chuẩn AA
+Chữ phụ trước khi sửa trên nền thẻ tối: 2,58 lần, chưa đạt chuẩn AA
+Chữ phụ sau khi sửa trên nền thẻ tối: 7,53 lần, đạt chuẩn AA
+Nhãn đạt ngưỡng sau khi sửa ở nền tối: 8,48 lần, đạt chuẩn AA
+Ngân sách mỗi khung hình ở 60 Hz: 16,7 ms
+Số giả định minh hoạ khung cuộn trên bảng mẫu trước khi sửa: 38,4 ms, vượt ngân sách 21,7 ms
+Số giả định minh hoạ khung cuộn trên bảng mẫu sau khi sửa: 9,2 ms, còn dư 7,5 ms</div></details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/xau.html" target="_blank" rel="noopener">bản trước khi soát lỗi</a> trong 5 phút để tìm đủ 7 lỗi trước khi xem đáp án.</p>
+<details><summary>Đáp án 7 lỗi cần tìm</summary>
+<ol>
+  <li><strong>Lỗi 1:</strong> thanh đầu dính dùng kính mờ dày và bóng nặng gây giật lúc cuộn.</li>
+  <li><strong>Lỗi 2:</strong> liên kết điều hướng cao khoảng 26 px và xoá vòng chọn bằng <code>outline: none</code>.</li>
+  <li><strong>Lỗi 3:</strong> chữ mô tả xám nhạt trên nền kem chỉ đạt khoảng 2,1 lần tương phản.</li>
+  <li><strong>Lỗi 4:</strong> thẻ dùng <code>transition: all</code> với <code>margin-top</code> và thiếu luật giảm chuyển động.</li>
+  <li><strong>Lỗi 5:</strong> ô bảng chật 5 px, viền kép và cột số căn trái không bằng ô.</li>
+  <li><strong>Lỗi 6:</strong> lỗi cuộn 38,4 ms nặng nhất bị đẩy xuống hàng cuối không nổi bật.</li>
+  <li><strong>Lỗi 7:</strong> nhãn "Đã sửa" dưới 2 lần tương phản và thiếu ký hiệu đi kèm.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Vào mục 3 trên <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang.html?lang=vi">trang mô phỏng</a> để chấm đủ 7 tiêu chí và chồng hình lên mẫu, rồi xem chú thích ở <a href="/tai-lieu/ttg/ttg-12-4-do-muot-tro-nang/loi-giai.html" target="_blank" rel="noopener">lời giải mẫu</a>.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+  <p><strong>🧪 Thực hành (30–45 phút, không dùng AI): Đo trang cá nhân của bạn</strong></p>
+  <p>Đo thật trang cá nhân từ Bài 12.1 tới 12.3 rồi thay tên, dự án và bảng bằng số thật của bạn. Giữ các lớp <code>.skip-link</code>, <code>.dau-trang</code>, <code>.dieu-huong</code>, <code>.nut-chinh</code>, <code>.luoi-du-an</code>, <code>.the-du-an</code>, <code>.nut-xem</code>, <code>.mo-ta</code>, <code>.cuon-bang</code>, <code>.bang-do</code>, <code>.cot-so</code>, <code>.hang-nang-nhat</code>, <code>.nhan-tt.dat</code> và đổi ít nhất ba quyết định:</p>
+  <ul>
+    <li><strong>Màu sắc:</strong> bạn tự do đổi bảng màu và tên biến, miễn là chữ phụ, nhãn đạt và nút chính đều đạt từ <code>4,5</code> lần trở lên ở cả hai nền (chẳng hạn nhấn <code>#1d4d7a</code>, chữ phụ <code>#47525e</code> sáng và <code>#a7b3c2</code> tối).</li>
+    <li><strong>Kích thước:</strong> mỗi liên kết cao từ <code>44px</code> trở lên (chẳng hạn <code>48px</code>). Vòng chọn dày từ 2 đến 5 px và cách mép nút từ 2 đến 6 px. Mỗi ô bảng có đệm trên dưới từ 10 đến 22 px, hai bên từ 12 đến 24 px.</li>
+    <li><strong>Chuyển động:</strong> chọn thời lượng từ 80 đến 300 ms và nhấc thẻ bằng <code>transform</code> hoặc <code>translate</code>. Thanh đầu không dùng <code>backdrop-filter</code>, chế độ giảm chuyển động phải tắt dịch chuyển và trang không tràn ở <code>390px</code>.</li>
+  </ul>
+  <p><strong>Đạt khi:</strong> trang mang số đo thật của bạn, đạt 7/7 trên máy chấm và đi trọn bằng phím Tab.</p>
+</div>
+<p>Ghi ba dòng vào <strong>nhật ký thiết kế</strong> để dùng cho phần trình bày hai phút ở Bài 12.5:</p>
+<ol>
+  <li><strong>Chọn gì:</strong> thay đổi bạn chốt sau khi đo.</li>
+  <li><strong>Vì sao:</strong> bằng chứng đo trên máy chậm, bàn phím hoặc tương phản.</li>
+  <li><strong>Bỏ gì:</strong> chi tiết bạn cắt để giữ độ mượt và độ rõ.</li>
+</ol>
+<p>Ví dụ (số minh hoạ): 1) Đổi thanh đầu sang nền gần đục và nâng chữ phụ tối lên 7,1 lần. 2) Ở CPU 4×, khung cuộn giảm từ 34,2 ms xuống 8,9 ms. 3) Bỏ kính mờ vì theo mắt mình thanh phẳng mượt hơn.</p>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi:</strong> "Làm sao bạn biết trang cá nhân mượt trên máy yếu và ai cũng dùng được?"</p>
+<p><strong>Trả lời 30 giây (điền số bạn tự đo):</strong> "Mình đo trong Performance với CPU chậm 4 lần thay vì đoán trên máy khoẻ. Lỗi nặng nhất đẩy khung cuộn lên [số ms trước], nên mình đổi thanh dính sang nền gần đục và nhấc thẻ bằng <code>transform</code> trong [thời lượng]. Mình bỏ hiệu ứng kính mờ, đổi lại thời gian mỗi khung giảm còn [số ms sau]. Mình cũng đã kiểm vòng Tab, mốc trình đọc màn hình, tương phản [tỉ lệ bạn đo] ở hai nền và chế độ giảm chuyển động."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I profiled scrolling at 4x CPU throttling, dropped header blur, and lifted cards with <code>transform</code>. Frames fell from [before ms] to [after ms], alongside verified Tab focus, contrast, and reduced motion."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">CPU throttling</span><span class="v">Giả lập giảm tốc độ xử lý trong DevTools để thử như máy yếu.</span></div>
+  <div class="kv"><span class="k">compositor layer</span><span class="v">Lớp ghép đồ hoạ giúp dịch phần tử bằng <code>transform</code> không tính lại bố cục.</span></div>
+  <div class="kv"><span class="k">skip link</span><span class="v">Liên kết ẩn đầu trang hiện khi bấm Tab để nhảy vào nội dung chính.</span></div>
+  <div class="kv"><span class="k">tabular numerals</span><span class="v">Chữ số đều chiều rộng giúp các cột số liệu thẳng hàng dọc.</span></div>
+  <div class="kv"><span class="k">prefers-reduced-motion</span><span class="v">Truy vấn CSS nhận biết người dùng đã tắt chuyển động trên máy.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Đo cuộn ở CPU 4×, đi hết trang bằng Tab và kiểm mốc trình đọc màn hình trước khi phát hành.</li>
+  <li>Ghi bảng số trước và sau, xếp lỗi nặng nhất lên đầu để sửa đúng thứ tệ nhất trước.</li>
+  <li>Bỏ kính mờ trên thanh dính, nhấc thẻ bằng <code>transform</code>, giữ nút 44 px và tương phản đạt AA hai nền.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: prefers-reduced-motion</span><span class="lc-sub">developer.mozilla.org · Hướng dẫn tôn trọng tuỳ chọn giảm chuyển động</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">
+  <span class="lc-ico">♿</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI: Contrast (Minimum) WCAG 2.2</span><span class="lc-sub">w3.org · Chuẩn tương phản tối thiểu mức AA cho chữ trên web</span></span>
+</a>

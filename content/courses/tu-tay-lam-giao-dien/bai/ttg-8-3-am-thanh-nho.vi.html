@@ -1,0 +1,521 @@
+<span class="eyebrow">Chương 8 · Bài 8.3</span>
+<h2>Âm thanh nhỏ, có nút tắt</h2>
+<p class="lead">Học xong bài này, bạn sẽ tự dựng được một phiếu việc cùng robot Kibi có tiếng gõ nhẹ khi tích việc và lưu nháp, kèm nút tắt rõ ràng biết nhớ lựa chọn của người dùng.</p>
+
+<h3>Nhìn trước, đoán sau</h3>
+<p>Trước khi đọc tiếp, bạn mở <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/mau.html" target="_blank" rel="noopener">trang mẫu</a>, tích vài ô việc, bấm Lưu nháp và thử nút bật tắt ở góc phải. Ghi lại ba ước lượng sau để cuối bài cùng so.</p>
+<ol>
+  <li>Trang mẫu tải bao nhiêu tệp âm thanh từ ngoài, và phần mã thêm vào nặng khoảng mấy kilobyte?</li>
+  <li>Trên thang 0 tới 1, trần âm lượng khóa cứng và mức mặc định của tiếng gõ nằm quanh số nào?</li>
+  <li>Đoạn mở tiếng đầu mỗi nốt dài khoảng mấy mili giây, và nút tắt đạt tương phản mấy lần trên nền sáng?</li>
+</ol>
+
+<h3>Mổ mẫu thành các lớp</h3>
+<p>Phiếu việc này gồm năm lớp.</p>
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Lớp 1</span><span class="lz-t">Cổng mở sau lần chạm</span><span class="lz-d">Bộ âm thanh đứng chờ và chỉ thức dậy khi bạn bấm vào trang.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 2</span><span class="lz-t">Lớp tạo tiếng nhẹ</span><span class="lz-d">Mỗi tiếng phản hồi đều ngắn, êm và tắt sạch không có tiếng cạch.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 3</span><span class="lz-t">Công tắc tắt tiếng</span><span class="lz-d">Nút ở góc phải hiện rõ trạng thái và ngắt sạch tiếng khi tắt.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 4</span><span class="lz-t">Sắc thái theo hành động</span><span class="lz-d">Mỗi thao tác có nhịp tiếng riêng kèm nhịp đèn ở ăng ten Kibi.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp 5</span><span class="lz-t">Trí nhớ và dọn dẹp</span><span class="lz-d">Trang nhớ lựa chọn bật tắt và tạm dừng âm thanh khi ẩn tab.</span></div>
+</div>
+<p>Bạn lưu <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/bat-dau.html" target="_blank" rel="noopener">tệp bắt đầu</a> về máy. Khung HTML, Kibi và bảng màu đã sẵn. Bạn dán CSS trước <code>&lt;/style&gt;</code> và JavaScript dưới <code>/* Your JavaScript starts here */</code>.</p>
+
+<h3>Bước 1: Chỉ đánh thức bộ âm thanh sau lần chạm đầu tiên</h3>
+<p>Xong bước này, dải trạng thái đổi sang "Sẵn sàng khi bạn chạm", còn bộ âm thanh nằm im để trình duyệt không chặn tự phát. Nó giống vòi nước cảm ứng: ống lắp sẵn, chạm tay nước mới chảy. Trong Web Audio, đường ống đó là <code>AudioContext</code>, được tạo lười khi người dùng bấm.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-1.webp" width="820" height="640" loading="lazy" alt="Thẻ phiếu việc sau Bước 1 với dải trạng thái hiện dòng Sẵn sàng khi bạn chạm"></p>
+<p><strong>Bạn thử trước</strong> chừng 6 phút, dán dưới <code>/* Your JavaScript starts here */</code>. Bạn khởi đầu <code>audioCtx</code> rỗng. Trong <code>ensureAudio()</code>, bạn lấy <code>window.AudioContext || window.webkitAudioContext</code> để tạo mới khi chưa có và đánh thức nếu đang treo. Cuối bước, bạn gọi <code>setStripMode('ready', 'Sẵn sàng khi bạn chạm')</code>.</p>
+<pre><code>    let audioCtx = ___;
+
+    function ensureAudio() {
+      if (audioCtx.state === ___) {
+        audioCtx.___();
+      }
+      return audioCtx;
+    }</code></pre>
+<p><strong>Đúng rồi khi:</strong> dải phản hồi đổi sang "Sẵn sàng khi bạn chạm", còn gõ <code>audioCtx</code> lúc mở trang vẫn là <code>null</code>. Bấm trang, chạy <code>ensureAudio(); audioCtx.suspend()</code> rồi gọi lại <code>ensureAudio()</code>, lúc này <code>audioCtx.state</code> là <code>'running'</code>.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Biến chưa giữ đối tượng nào nên mang giá trị gì, và trạng thái đang tạm treo của ngữ cảnh âm thanh gọi là gì?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Dùng giá trị rỗng chuẩn cho đối tượng trong JavaScript, rồi nhớ cặp trạng thái tạm dừng cùng lệnh đánh thức của Web Audio.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ba chỗ trống là <code>null</code>, <code>'suspended'</code> và <code>resume</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 1</summary>
+<pre><code>    /* Step 1: Lazy-create AudioContext only after a user gesture */
+    let audioCtx = null;
+
+    function ensureAudio() {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    setStripMode('ready', 'Sẵn sàng khi bạn chạm');</code></pre>
+<p>Tạo lười tránh cảnh báo chặn autoplay lúc mở trang và giữ một ngữ cảnh chung cho cả tab.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> gọi <code>ensureAudio()</code> ở cuối mã rồi tải lại. Console báo chặn tự phát và ngữ cảnh vẫn bị treo. Xem xong thì xóa đi.</p>
+
+<h3>Bước 2: Tổng hợp một tiếng gõ nhỏ, ngắn và tắt dần mượt</h3>
+<p>Xong bước này, vạch ngang trên dải phản hồi uốn thành đường cong xanh, và gọi thử trong Console sẽ vang tiếng gõ khẽ. Gõ vào ly sứ, tiếng lên nhanh rồi ngân nhỏ dần và tắt hẳn. Hình dáng độ to theo thời gian đó là đường bao (envelope), do <code>GainNode</code> điều khiển.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-2.webp" width="820" height="640" loading="lazy" alt="Thẻ phiếu việc sau Bước 2 với đường cong sóng tắt dần màu xanh hiện lên trên dải phản hồi"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút, dán dưới Bước 1. Trong <code>playTone</code>, bạn lấy <code>ctx = ensureAudio()</code>, tính <code>start = ctx.currentTime + delay</code>, rồi điền trần <code>MAX_GAIN</code>, đoạn mở tiếng, lệnh giảm âm mềm và điểm dừng <code>osc.stop</code>. Cuối cùng, bạn gọi <code>renderEnvelope</code> để vẽ đường cong.</p>
+<pre><code>    const MAX_GAIN = ___;
+
+    function playTone(freq, duration = 0.09, volume = MAX_GAIN * 0.75, delay = 0) {
+      const level = Math.min(volume, MAX_GAIN);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(level, start + ___);
+      gain.gain.___(0.001, start + duration);
+      osc.stop(start + ___ + 0.01);
+    }</code></pre>
+<div class="callout"><p><strong>Mượn trước:</strong> Bộ dao động <code>osc = ctx.createOscillator()</code> phát sóng <code>'sine'</code> ở tần số <code>freq</code>, nối qua <code>gain</code> tới <code>ctx.destination</code> rồi chạy <code>osc.start(start)</code>. Bước này bạn chỉ chỉnh đường bao của <code>GainNode</code>.</p></div>
+<p><strong>Đúng rồi khi:</strong> vạch ngang uốn thành đường cong xanh hạ về đáy, và bấm trang rồi chạy <code>playTone(520)</code> trong Console phát tiếng gõ sạch.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Âm ngân ngoài đời rớt đều theo đường thẳng hay giảm nhanh lúc đầu rồi mảnh dần, và vì sao cần một đoạn mở tiếng ngắn trước khi đạt đỉnh?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Tiếng gõ cần trần âm lượng rất thấp cùng đoạn mở ngắn tránh tiếng cạch. Hãy nghĩ tới kiểu giảm âm rớt nhanh rồi mảnh dần về sát không, và dừng nguồn phát ngay sau hết độ dài nốt.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>0.08</code>, <code>0.008</code>, <code>exponentialRampToValueAtTime</code> và <code>duration</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 2</summary>
+<pre><code>    /* Step 2: Synthesize a short, quiet tone with an exponential fade-out */
+    const MAX_GAIN = 0.08;
+
+    function playTone(freq, duration = 0.09, volume = MAX_GAIN * 0.75, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const level = Math.min(volume, MAX_GAIN);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(level, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.01);
+      renderEnvelope(duration, level);
+    }
+
+    renderEnvelope(0.09, MAX_GAIN * 0.75);</code></pre>
+<p>Mở tiếng 8 ms rồi giảm hàm mũ về 0,001 giúp loa dừng êm không bị cạch, còn <code>Math.min</code> khóa trần âm lượng.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: giảm hàm mũ về đúng 0.</strong> Hàm <code>exponentialRampToValueAtTime</code> không nhận đích 0 nên trình duyệt ném RangeError trước <code>osc.start</code>, khiến không có tiếng nào phát ra. Luôn giảm về <code>0.001</code> rồi dừng dao động.</p></div>
+</details>
+<p><strong>Thử làm sai xem sao:</strong> đổi <code>osc.type</code> sang <code>'square'</code> và xóa dòng giảm âm, rồi chạy <code>playTone(520, 0.25)</code>. Loa rè chói kèm tiếng cạch gắt. Nghe xong thì trả lại.</p>
+
+<h3>Bước 3: Dựng nút tắt âm thanh rõ ràng trước khi nối tiếng</h3>
+<p>Xong bước này, nút góc phải hóa thành viên thuốc xanh ghi "Âm thanh: Bật", bấm một cái chuyển sang xám ghi "Âm thanh: Tắt". Nó giống công tắc đèn bàn ngay tầm tay: nhìn một cái biết bật hay tắt. Thuộc tính <code>aria-pressed</code> báo trạng thái đó cho bàn phím và trình đọc màn hình.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-3.webp" width="820" height="640" loading="lazy" alt="Thẻ phiếu việc sau Bước 3 với nút bật tắt âm thanh hình viên thuốc màu xanh ngọc ở góc trên phải"></p>
+<p><strong>Bạn thử trước</strong> chừng 8 phút. Dán CSS trước <code>&lt;/style&gt;</code>: tạo dáng viên thuốc cho <code>.sound-btn</code> với <code>min-height</code> đủ chạm, tô màu nhấn khi <code>[aria-pressed="true"]</code>, rồi ẩn <code>.wave-off</code> khi bật và <code>.wave-on</code> khi tắt.</p>
+<pre><code>  .sound-btn {
+    min-height: ___;
+  }
+
+  .sound-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 10.3:</strong> <code>:focus-visible</code> chỉ hiện vòng chọn khi dùng bàn phím. Riêng <code>transition</code> xem ở <a href="/courses/web-foundations/learn?lessonSlug=wf-12-2-transition-animation">Bài 12.2 khoá Nền tảng Web</a>.</p></div>
+<p>Dán JS dưới Bước 2. Bạn cập nhật <code>aria-pressed</code>, chữ <code>toggleLabel</code> và <code>card.dataset.sound</code> trong <code>syncToggleUI</code>. Khi bấm, bạn đảo cờ, gọi lại hàm đó và chỉ kêu lúc vừa bật lại.</p>
+<pre><code>    let soundEnabled = true;
+
+    function syncToggleUI() {
+      toggleBtn.setAttribute('aria-pressed', ___);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      soundEnabled = ___;
+      if (___) playTone(580, 0.08);
+    });</code></pre>
+<p><strong>Đúng rồi khi:</strong> nút góc phải thành viên thuốc xanh chỉ hiện sóng loa, trong DevTools cao ít nhất 44 px, bấm vào im lặng chuyển sang "Âm thanh: Tắt".</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao thuộc tính HTML cần chuỗi thay vì boolean thô, và khi bấm tắt tiếng thì nút có nên phát tiếng nữa không?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhớ chiều cao vùng bấm chuẩn cho ngón tay. Ở JS, ép cờ sang chuỗi khi ghi thuộc tính, đảo cờ khi bấm, và chỉ phát tiếng lúc vừa bật lại.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở CSS là <code>44px</code>. Ở JavaScript là <code>String(soundEnabled)</code>, <code>!soundEnabled</code> và <code>soundEnabled</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 3</summary>
+<pre><code>  /* Step 3: Accessible sound toggle with clear active and muted states */
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--stage);
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .sound-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .sound-btn[aria-pressed="true"] .wave-off {
+    display: none;
+  }
+
+  .sound-btn[aria-pressed="false"] .wave-on {
+    display: none;
+  }
+
+  .sound-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }</code></pre>
+<pre><code>    /* Step 3: Accessible sound toggle with aria-pressed and clear label */
+    let soundEnabled = true;
+
+    function syncToggleUI() {
+      toggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+      toggleLabel.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      card.dataset.sound = soundEnabled ? 'on' : 'off';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      syncToggleUI();
+      if (soundEnabled) {
+        playTone(580, 0.08);
+      }
+    });
+
+    syncToggleUI();</code></pre>
+<p>Gắn CSS theo <code>[aria-pressed]</code> giữ hình ảnh và trình đọc màn hình luôn khớp nhau.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> ghi cứng <code>aria-pressed</code> là <code>'true'</code> trong <code>syncToggleUI</code> rồi bấm nút. Chữ đổi sang Tắt nhưng màu xanh và hình loa không đổi theo. Xem xong thì trả lại.</p>
+
+<h3>Bước 4: Cho từng khoảnh khắc một sắc thái riêng và nhịp đèn của Kibi</h3>
+<p>Xong bước này, ba nút sắc thái thành thẻ bấm gọn, còn khung Kibi sáng viền cam và nháy lớn bóng ăng ten mỗi lần phản hồi. Nó giống tiếng gõ cửa của người quen: hai tiếng nhẹ đi lên báo xong việc khác hẳn một tiếng trầm khi bỏ chọn. Dù tắt loa, Kibi vẫn nháy đèn để người dùng không mất phản hồi.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-4.webp" width="820" height="640" loading="lazy" alt="Thẻ phiếu việc sau Bước 4 với ba nút sắc thái bo tròn, nút Tích xong nổi xanh và khung Kibi sáng viền cam kèm ăng ten nháy lớn"></p>
+<p><strong>Bạn thử trước</strong> chừng 10 phút. Dán CSS trước <code>&lt;/style&gt;</code>: tạo dáng ba nút <code>.cue-chip</code> kèm trạng thái <code>.is-active</code>, rồi điền <code>border-color</code> và độ nhích <code>transform</code> cho khung Kibi.</p>
+<pre><code>  .kibi-stage.is-chiming {
+    border-color: ___;
+    box-shadow: 0 0 0 3px rgba(235, 152, 52, 0.22);
+    transform: translateY(___);
+  }
+
+  .kibi-stage.is-chiming .kibi-antenna {
+    transform: scale(1.28);
+  }</code></pre>
+<p>Dán sẵn bảng cao độ <code>CUES</code> và nhãn <code>CUE_LABELS</code> dưới Bước 3:</p>
+<pre class="cho-san"><code>    const CUES = {
+      check: [
+        { freq: 520, duration: 0.07, volume: 0.055, delay: 0 },
+        { freq: 660, duration: 0.11, volume: 0.065, delay: 0.055 }
+      ],
+      uncheck: [
+        { freq: 420, duration: 0.08, volume: 0.045, delay: 0 }
+      ],
+      save: [
+        { freq: 480, duration: 0.08, volume: 0.05, delay: 0 },
+        { freq: 600, duration: 0.08, volume: 0.05, delay: 0.06 },
+        { freq: 720, duration: 0.12, volume: 0.06, delay: 0.12 }
+      ]
+    };
+
+    const CUE_LABELS = {
+      check: 'Nhịp gõ hoàn tất',
+      uncheck: 'Nhịp bỏ chọn nhẹ',
+      save: 'Đã lưu nháp xong'
+    };</code></pre>
+<p>Tiếp theo, bạn viết <code>showVisualCue(name)</code> để tô thẻ chọn, đổi chữ dải phản hồi và bật tắt lớp <code>is-chiming</code> trên <code>kibiStage</code> nếu không bật giảm chuyển động. Trong khung dưới, bạn chặn tiếng sau <code>showVisualCue</code>, nối khóa khi tích việc, rồi gắn sự kiện cho <code>saveBtn</code>, <code>replayBtn</code> và <code>cueChips</code>.</p>
+<pre><code>    function playCue(name) {
+      const notes = CUES[name];
+      if (!notes) return;
+      showVisualCue(name);
+      if (!___) return;
+      notes.forEach((n) => playTone(n.freq, n.duration, n.volume, n.delay));
+    }
+
+    taskList.addEventListener('change', (e) => {
+      if (!e.target.matches('.task-check')) return;
+      playCue(e.target.checked ? ___ : 'uncheck');
+    });</code></pre>
+<div class="callout"><p><strong>Mượn trước, học kỹ ở Bài 5.6:</strong> <code>window.matchMedia('(prefers-reduced-motion: reduce)')</code> tôn trọng chế độ giảm chuyển động (<a href="/courses/tu-tay-lam-giao-dien/learn?lessonSlug=ttg-5-6-dieu-tiet">Bài 5.6</a>). Còn <code>e.target.matches</code> xem ở <a href="/courses/web-foundations/learn?lessonSlug=wf-4-5-dom-events">Bài 4.5 khoá Nền tảng Web</a>.</p></div>
+<p><strong>Đúng rồi khi:</strong> nút "Tích xong" nổi xanh, khung Kibi sáng viền cam, nhích lên một chút kèm ăng ten nháy, tích việc kêu hai nốt lên, bỏ tích một nốt trầm và tắt tiếng Kibi vẫn phản hồi.</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Trên trục dọc CSS, đi lên mang dấu âm hay dương, và biến cờ nào ở Bước 3 giữ trạng thái loa?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Mượn biến màu sáng của ăng ten Kibi ở đầu tệp CSS cho viền và nhích khung lên thật khẽ. Ở JS, thoát sớm khi cờ Bước 3 đang tắt rồi gọi đúng khóa hoàn tất trong <code>CUES</code>.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Ở CSS là <code>var(--signal-lit)</code> và <code>-2px</code>. Ở JavaScript là <code>soundEnabled</code> và <code>'check'</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 4</summary>
+<pre><code>  /* Step 4: Tactile cue preview chips and subtle Kibi visual pulse */
+  .cue-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cue-chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 560;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  .cue-chip:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .cue-chip.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cue-chip:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .kibi-stage.is-chiming {
+    border-color: var(--signal-lit);
+    box-shadow: 0 0 0 3px rgba(235, 152, 52, 0.22);
+    transform: translateY(-2px);
+  }
+
+  .kibi-stage.is-chiming .kibi-antenna {
+    transform: scale(1.28);
+  }</code></pre>
+<pre><code>    /* Step 4: Distinct short cues for check, uncheck, and save, plus visual feedback */
+    const CUES = {
+      check: [
+        { freq: 520, duration: 0.07, volume: 0.055, delay: 0 },
+        { freq: 660, duration: 0.11, volume: 0.065, delay: 0.055 }
+      ],
+      uncheck: [
+        { freq: 420, duration: 0.08, volume: 0.045, delay: 0 }
+      ],
+      save: [
+        { freq: 480, duration: 0.08, volume: 0.05, delay: 0 },
+        { freq: 600, duration: 0.08, volume: 0.05, delay: 0.06 },
+        { freq: 720, duration: 0.12, volume: 0.06, delay: 0.12 }
+      ]
+    };
+
+    const CUE_LABELS = {
+      check: 'Nhịp gõ hoàn tất',
+      uncheck: 'Nhịp bỏ chọn nhẹ',
+      save: 'Đã lưu nháp xong'
+    };
+
+    let chimeTimer = null;
+
+    function showVisualCue(name) {
+      highlightChip(name);
+      setStripMode('active', CUE_LABELS[name] || 'Sẵn sàng khi bạn chạm');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      kibiStage.classList.add('is-chiming');
+      clearTimeout(chimeTimer);
+      chimeTimer = setTimeout(() => {
+        kibiStage.classList.remove('is-chiming');
+      }, 220);
+    }
+
+    function playCue(name) {
+      const notes = CUES[name];
+      if (!notes) return;
+      showVisualCue(name);
+      if (!soundEnabled) return;
+      notes.forEach((n) => playTone(n.freq, n.duration, n.volume, n.delay));
+    }
+
+    taskList.addEventListener('change', (e) => {
+      if (!e.target.matches('.task-check')) return;
+      playCue(e.target.checked ? 'check' : 'uncheck');
+    });
+
+    saveBtn.addEventListener('click', () => playCue('save'));
+    replayBtn.addEventListener('click', () => playCue('check'));
+    cueChips.forEach((chip) => {
+      chip.addEventListener('click', () => playCue(chip.dataset.cue));
+    });
+
+    highlightChip('check');</code></pre>
+<p>Gọi <code>showVisualCue</code> trước nhánh kiểm tra tắt tiếng bảo đảm âm thanh chỉ là lớp cộng thêm.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> chuyển dòng gọi <code>showVisualCue(name)</code> xuống dưới nhánh thoát khi tắt tiếng, tắt loa rồi tích việc. Kibi đứng im như đơ. Xem xong thì đưa lại lên trên.</p>
+
+<h3>Bước 5: Nhớ lựa chọn người dùng và tạm dừng khi ẩn tab</h3>
+<p>Xong bước này, dòng ghi chú nhớ lựa chọn hiện dưới thanh tiến độ, và tắt tiếng xong bấm F5 nút vẫn ở trạng thái Tắt. Nó giống quán quen nhớ bạn uống ít đường: hôm sau quay lại không phải dặn lại. Trình duyệt giữ lựa chọn đó qua <code>localStorage</code>.</p>
+<p><img src="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/buoc-5.webp" width="820" height="640" loading="lazy" alt="Thẻ phiếu việc hoàn chỉnh sau Bước 5 với dòng ghi chú Tự nhớ lựa chọn dưới thanh tiến độ"></p>
+<p><strong>Bạn thử trước</strong> chừng 7 phút, dán dưới Bước 4. Bạn bọc đọc ghi <code>localStorage</code> bằng <code>try / catch</code>, rồi nạp <code>soundEnabled</code>, gọi <code>syncToggleUI()</code>, hiện <code>prefNote</code> và lưu lại khi bấm nút.</p>
+<pre><code>    const STORAGE_KEY = 'kibi-sound-enabled';
+
+    function readSoundPref() {
+      const saved = localStorage.___(STORAGE_KEY);
+      return saved === null ? true : saved === ___;
+    }
+
+    function saveSoundPref(enabled) {
+      localStorage.___(STORAGE_KEY, ___);
+    }</code></pre>
+<p>Phần tạm dừng khi ẩn tab và đóng ngữ cảnh khi rời trang theo thói quen ở Bài 7.7, bạn dán kèm vào cuối bước:</p>
+<pre class="cho-san"><code>    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      clearTimeout(chimeTimer);
+      if (audioCtx && audioCtx.state !== 'closed') {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    });</code></pre>
+<p><strong>Đúng rồi khi:</strong> dòng ghi chú nhớ lựa chọn hiện dưới thanh tiến độ, và tắt tiếng rồi bấm F5 nút vẫn ở "Âm thanh: Tắt".</p>
+<details><summary>Nấc 1: hỏi ngược</summary><p>Vì sao bộ nhớ cục bộ luôn trả về chuỗi thay vì boolean, và chuyện gì xảy ra nếu gọi nó khi bị khóa lưu trữ mà không bọc lỗi?</p></details>
+<details><summary>Nấc 2: chỉ hướng</summary><p>Nhớ hai thao tác đọc ghi theo khóa của bộ nhớ trình duyệt, so chuỗi vừa đọc với chuỗi báo bật, và ép cờ sang chuỗi trước khi lưu.</p></details>
+<details><summary>Nấc 3: chỉ dòng</summary><p>Bốn chỗ trống là <code>getItem</code>, <code>'true'</code>, <code>setItem</code> và <code>String(enabled)</code>.</p></details>
+<details><summary>Mở khi đã thử: mã đầy đủ của bước 5</summary>
+<pre><code>    /* Step 5: Remember the user's mute choice and suspend audio when tab hides */
+    const STORAGE_KEY = 'kibi-sound-enabled';
+
+    function readSoundPref() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved === null ? true : saved === 'true';
+      } catch {
+        return true;
+      }
+    }
+
+    function saveSoundPref(enabled) {
+      try {
+        localStorage.setItem(STORAGE_KEY, String(enabled));
+      } catch {}
+    }
+
+    soundEnabled = readSoundPref();
+    syncToggleUI();
+    prefNote.hidden = false;
+
+    toggleBtn.addEventListener('click', () => {
+      saveSoundPref(soundEnabled);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      clearTimeout(chimeTimer);
+      if (audioCtx && audioCtx.state !== 'closed') {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    });</code></pre>
+<p>Bọc <code>try / catch</code> tránh dừng script ở chế độ riêng tư, còn gán <code>audioCtx = null</code> sau <code>close()</code> giúp bấm Back quay lại trang vẫn có tiếng.</p></details>
+<p><strong>Thử làm sai xem sao:</strong> đổi câu trả về trong <code>readSoundPref</code> thành <code>return Boolean(saved);</code>, tắt tiếng rồi bấm F5. Chuỗi <code>'false'</code> không rỗng nên loa tự bật lại. Thử xong thì trả lại.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy: quên bọc <code>try / catch</code> quanh <code>localStorage</code>.</strong> Trong iframe cô lập hay chế độ riêng tư chặt, đọc <code>localStorage</code> có thể ném SecurityError làm dừng phần script sau đó. Bạn hãy luôn bọc đọc ghi với giá trị dự phòng.</p></div>
+
+<h3>So với mẫu</h3>
+<div class="link-card codelab">
+  <span class="lc-ico">🎛</span>
+  <span class="lc-body">
+    <span class="lc-title"><a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho.html?lang=vi" target="_blank" rel="noopener">Mở trang mô phỏng: kéo thử đường bao, tìm 7 lỗi và tự chấm</a></span>
+    <span class="lc-sub">Chỉnh tần số, độ dài, âm lượng rồi nghe thử ngay.</span>
+  </span>
+</div>
+<p>Giờ mình so đáp án ba câu đoán lúc đầu (dB là thang so độ to):</p>
+<ol>
+  <li>Trang mẫu tải <strong>0 tệp</strong> ngoài. Toàn bộ JavaScript qua năm bước (kể cả chú thích) nặng 4.769 byte.</li>
+  <li>Trần âm lượng khóa ở <strong>0,08</strong> (nhỏ hơn bản xấu 15,0 dB), mức mặc định 0,06 (nhỏ hơn 17,5 dB) với sóng <strong>sine</strong>.</li>
+  <li>Đoạn mở tiếng dài <strong>8 ms</strong> để tránh tiếng cạch, còn nút tắt đạt tương phản <strong>5,32 lần</strong> trên nền sáng.</li>
+</ol>
+<table>
+  <thead><tr><th>Phần</th><th>Số đo của mẫu</th><th>Vì sao chọn số đó</th></tr></thead>
+  <tbody>
+    <tr><td>Âm lượng mặc định / trần</td><td>0,06 / tối đa 0,08</td><td>Mặc định nhỏ hơn bản xấu 17,5 dB, trần nhỏ hơn 15,0 dB.</td></tr>
+    <tr><td>Đường bao và độ dài</td><td>Tiếng lên trong 8 ms, mỗi nốt dài 70–120 ms rồi tắt dần</td><td>Tránh tiếng cạch ở hai đầu và giữ tiếng sát cú chạm.</td></tr>
+    <tr><td>Tích / Bỏ tích / Lưu</td><td>520→660 / 420 / 480→600→720 Hz</td><td>Cao độ khác hướng giúp tai phân biệt mà không cần to.</td></tr>
+    <tr><td>Nút bật tắt</td><td>Cao ≥ 44 px, có <code>aria-pressed</code></td><td>Bấm gọn bằng ngón tay và đúng chuẩn trình đọc màn hình.</td></tr>
+  </tbody>
+</table>
+<details><summary>Số đo cho người tò mò</summary>
+<div class="out">Tệp âm thanh ngoài cần tải: 0 tệp (0 byte); toàn bộ JavaScript bạn viết qua năm bước (kể cả chú thích) nặng 4769 byte
+Mức âm lượng mặc định 0,06 (-24,4 dB, nhỏ hơn bản xấu 0,45 tới 17,5 dB), trần tối đa 0,08 (-21,9 dB, nhỏ hơn bản xấu 15,0 dB)
+Quãng hai nốt khi tích xong (520 Hz lên 660 Hz): tỉ lệ 1,27 lần, tổng thời gian 165 ms; lưu nháp kết thúc sau 240 ms
+Tương phản nền sáng: chữ chính 15,91 lần, chữ phụ trên dải phản hồi 5,82 lần, nút bật tiếng 5,32 lần (đều đạt AA)
+Tương phản nền tối: chữ chính 14,31 lần, nút bật tiếng 6,88 lần (đều đạt AA)</div>
+</details>
+
+<h3>Phiên bản xấu</h3>
+<p>Mở <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/xau.html" target="_blank" rel="noopener">phiên bản xấu</a> (vặn nhỏ loa trước) tìm 7 lỗi trong 5 phút, hoặc bấm tìm ở mục 2 trang mô phỏng.</p>
+<details><summary>Đáp án 7 lỗi trên phiên bản xấu</summary>
+<ol>
+  <li>Tạo <code>AudioContext</code> ngay khi mở trang thay vì đợi lần chạm đầu.</li>
+  <li>Nút tắt cao 26 px, thiếu chữ và thiếu <code>aria-pressed</code>.</li>
+  <li>Âm lượng 0,45 và độ dài 450 ms kêu quá to, mệt tai.</li>
+  <li>Dùng sóng vuông và cắt ngang ở <code>stop()</code> tạo tiếng cạch.</li>
+  <li>Mọi nút kêu 440 Hz và nút Lưu bỏ qua trạng thái tắt tiếng.</li>
+  <li>Tắt loa mất phản hồi hình, còn khi đang bật tiếng thì Kibi rung mạnh mỗi lần tích, bỏ qua giảm chuyển động.</li>
+  <li>Không lưu vào <code>localStorage</code> và không tạm dừng khi ẩn tab.</li>
+</ol>
+</details>
+
+<h3>Tự chấm và chồng hình</h3>
+<p>Mở mục 3 trong <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho.html?lang=vi" target="_blank" rel="noopener">trang mô phỏng</a>, dán trọn tệp HTML rồi bấm Chấm bài. Xong 8 tiêu chí và khung chồng hình, bạn mở <a href="/tai-lieu/ttg/ttg-8-3-am-thanh-nho/loi-giai.html" target="_blank" rel="noopener">lời giải đầy đủ</a> để đối chiếu.</p>
+
+<h3>Biến nó thành của bạn</h3>
+<div class="callout ok">
+<p><strong>🧪 Tự biến tấu (30 đến 45 phút, tự tay làm không dùng AI)</strong></p>
+<p>Đổi ít nhất ba quyết định theo gu riêng mà vẫn đạt đủ 8 tiêu chí. Giữ <code>#sound-toggle</code>, <code>.task-check</code>, <code>#save-btn</code>, <code>#kibi-stage</code> và <code>#cue-status</code> cho máy chấm.</p>
+<ul>
+  <li>Đổi sang sóng <code>triangle</code> (máy nhận <code>sine</code> hoặc <code>triangle</code>) và chọn ít nhất hai cao độ, ví dụ 440 lên 554 Hz khi tích và 330 Hz khi bỏ tích.</li>
+  <li>Chỉnh đỉnh âm lượng từ 0,01 tới 0,12 (trên 0,08 thì nâng cả <code>MAX_GAIN</code>), độ dài 30 đến 250 ms, đuôi giảm về ≤ 0,005. Bạn thay bốn việc bằng lịch riêng và giữ nút tắt cao ≥ 44 px.</li>
+</ul>
+<p><strong>Đạt khi:</strong> tệp qua đủ 8 tiêu chí, nghe êm và giữ trạng thái tắt sau F5. Viết <strong>nhật ký thiết kế</strong> ba dòng:</p>
+<ol>
+  <li>Bạn đã chọn đổi gì so với mẫu.</li>
+  <li>Vì sao bạn chọn con số hay chất âm đó.</li>
+  <li>Bạn đã bỏ ý tưởng nào sau khi thử.</li>
+</ol>
+<p>Ví dụ: 1. Mình đổi sang <code>triangle</code>, hạ đỉnh về 0,04 và đặt 440 lên 554 Hz dài 70 ms. 2. Theo tai mình, sóng này ấm như gỗ gõ. 3. Mình thử tiếng lúc rê chuột nhưng thấy rối nên bỏ.</p>
+</div>
+
+<h3>Nếu phỏng vấn hỏi</h3>
+<p><strong>Câu hỏi thật:</strong> "Nếu nhóm muốn thêm âm thanh phản hồi nhỏ cho ứng dụng web, bạn cài đặt thế nào để không gây phiền?"</p>
+<p><strong>Trả lời trong 30 giây:</strong> "Âm thanh web dễ làm giật mình. Mình tổng hợp bằng Web Audio để khỏi tải tệp và chỉ mở <code>AudioContext</code> sau lần chạm đầu. Mình giữ âm lượng dưới 0,08, mỗi nốt quanh 100 ms và giảm hàm mũ về 0,001 để tránh tiếng cạch. Đánh đổi là chất âm giản dị hơn âm thu thật, nhưng trang nhẹ. Người dùng có nút tắt 44 px lưu trong <code>localStorage</code>. Khi ẩn tab thì tiếng dừng còn Kibi vẫn nháy. Mình đã kiểm bằng cách tắt tiếng rồi bấm F5: nút giữ Tắt, tích việc không kêu nhưng Kibi vẫn phản hồi."</p>
+<p><strong>Bản tiếng Anh ngắn:</strong> "I synthesize cues with Web Audio, unlock audio on click, and keep gain under 0.08 for about 100 ms with a smooth fade-out. Users get a 44 px switch saved in localStorage, while audio pauses when the tab hides. It trades recorded timbre for speed. Muting and reloading kept it Off and Kibi pulsing."</p>
+
+<h3>🗂 Thuật ngữ (EN – VI)</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Web Audio API</span><span class="v">Giao diện trình duyệt tạo âm thanh bằng JavaScript.</span></div>
+  <div class="kv"><span class="k">AudioContext</span><span class="v">Ngữ cảnh điều phối đồng hồ và các nút âm thanh.</span></div>
+  <div class="kv"><span class="k">OscillatorNode</span><span class="v">Bộ dao động phát cao độ theo sóng sine hay triangle.</span></div>
+  <div class="kv"><span class="k">GainNode</span><span class="v">Nút chỉnh biên độ giữa nguồn phát và loa.</span></div>
+  <div class="kv"><span class="k">envelope</span><span class="v">Đường bao giúp tiếng lên nhẹ và tắt sạch.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Tổng hợp tiếng bằng Web Audio và chỉ mở <code>AudioContext</code> sau lần chạm đầu.</li>
+  <li>Giữ tiếng nhỏ, ngắn và giảm hàm mũ về 0,001 để tránh tiếng cạch.</li>
+  <li>Dựng nút tắt đủ rộng, nhớ lựa chọn và giữ phản hồi hình khi tắt loa.</li>
+</ul>
+
+<a class="link-card" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener">
+  <span class="lc-ico">📗</span>
+  <span class="lc-body"><span class="lc-title">MDN Web Docs: Web Audio API (developer.mozilla.org)</span><span class="lc-sub">Tài liệu chuẩn về AudioContext, OscillatorNode và GainNode.</span></span>
+</a>
+<a class="link-card" href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener">
+  <span class="lc-ico">📙</span>
+  <span class="lc-body"><span class="lc-title">W3C WAI-ARIA Authoring Practices: Toggle Button (w3.org)</span><span class="lc-sub">Quy chuẩn dùng aria-pressed cho nút công tắc bật tắt.</span></span>
+</a>

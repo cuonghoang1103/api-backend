@@ -19,7 +19,7 @@ export default {
   <li>Find the scheduled job that slows the machine at a fixed hour.</li>
 </ul>
 </div>
-<p><strong>What we saw and what we did not.</strong> Panel names, command names and error codes follow Microsoft's documentation. The smaller menu entries inside were not compared with the screen of a Windows 11 machine, so a word or two may differ. The PowerShell results were really run.</p>
+<p><strong>What we saw and what we did not.</strong> Panel and menu names were compared with the text files inside an English Windows 11 machine, not with the screen, so positions may differ a little. Error codes follow Microsoft's documentation. The PowerShell results were really run.</p>
 <table><thead><tr><th>Panel</th><th>Open with</th><th>Look first at</th></tr></thead><tbody>
 <tr><td>Event Viewer</td><td><code>eventvwr.msc</code></td><td>the Level and Source columns</td></tr>
 <tr><td>Services</td><td><code>services.msc</code></td><td>Status and Startup Type, <strong>read together</strong></td></tr>
@@ -58,7 +58,7 @@ Get-WinEvent -FilterHashtable @{ LogName = 'System'; Level = 1, 2; StartTime = $
 <p>A trick few people know: the filter window has an <strong>XML</strong> tab. It contains the filter you just clicked together, written out. Copy the text into PowerShell and you have a command to reuse forever:</p>
 <pre><code class="language-powershell">$xml = '&lt;QueryList&gt;&lt;Query Path="System"&gt;&lt;Select&gt;*[System[(Level=2) and TimeCreated[timediff(@SystemTime) &amp;lt;= 86400000]]]&lt;/Select&gt;&lt;/Query&gt;&lt;/QueryList&gt;'
 Get-WinEvent -FilterXml $xml | Format-Table TimeCreated, Id, ProviderName      # the string is copied from Event Viewer's XML tab</code></pre>
-<p>This block was not run while writing. How to read each kind of event is in <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-6-doc-log-ba-he">Lesson 21.6</a>. To save filters and go deeper, see <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-3-4-loc-luu">Log A to Z, 3.4</a>.</p>
+<p>This block was run for real: it returned the same number of rows as <code>-FilterHashtable</code>. How to read each kind of event is in <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-6-doc-log-ba-he">Lesson 21.6</a>. To save filters and go deeper, see <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-3-4-loc-luu">Log A to Z, 3.4</a>.</p>
 <h3>2. Services: stopped does not mean broken</h3>
 <p>A service is a program that runs in the background without a window. Two columns must be read together:</p>
 <table><thead><tr><th>Startup Type</th><th>Status</th><th>Means</th></tr></thead><tbody>
@@ -88,7 +88,7 @@ PathName  : C:&#92;WINDOWS&#92;System32&#92;OpenSSH&#92;sshd.exe</div>
 <tr><td>Code 45</td><td>the device is not connected</td><td>nothing to do</td></tr>
 </tbody></table>
 <p>"Silent speakers": open the group <strong>Sound, video and game controllers</strong>. No strange mark means the driver is fine and the fault is elsewhere, often Windows playing through an external monitor or headphones. With Code 28, go to the maker's site and search for the <strong>exact model</strong> (<a href="/courses/linux-bash/learn?lessonSlug=lnx-21-2-may-nay-la-may-gi">Lesson 21.2</a>).</p>
-<p>To list only devices with problems (not run while writing, from Microsoft's documentation, needs an administrator window):</p>
+<p>To list only devices with problems (run in an administrator window; devices that were simply disabled are listed too):</p>
 <pre><code class="language-text">pnputil /enum-devices /problem</code></pre>
 <p>Do not download third-party "driver updaters". Drivers run in the deepest layer of Windows; a wrong one can keep the machine from starting.</p>
 <h3>4. Disk Management: look at the drawing, do not click</h3>
@@ -162,7 +162,7 @@ Count Name
 <tr><td>Scheduled jobs</td><td><code>taskschd.msc</code></td><td><code>Get-ScheduledTask</code>, <code>schtasks /query</code></td></tr>
 <tr><td>Is it protected</td><td><code>start windowsdefender:</code></td><td><code>Get-MpComputerStatus</code></td></tr>
 </tbody></table>
-<p>In this lesson the XML block and <code>pnputil</code> were not run; every block with output was.</p>
+<p>Every command block in this lesson was run for real.</p>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
 <p><strong>You need:</strong> a Windows machine. Only look, change nothing.</p>
@@ -242,7 +242,7 @@ Count Name
   <li>Tìm việc hẹn giờ làm máy chậm đúng một giờ cố định.</li>
 </ul>
 </div>
-<p><strong>Chỗ nào đã thấy, chỗ nào chưa.</strong> Tên bảng, tên lệnh và mã lỗi theo tài liệu Microsoft. Tên các mục menu nhỏ bên trong bọn mình chưa đối chiếu bằng mắt trên Windows 11, nên có thể khác một hai chữ. Kết quả PowerShell là chạy thật.</p>
+<p><strong>Chỗ nào đã thấy, chỗ nào chưa.</strong> Tên bảng và mục menu đã đối chiếu với tệp chữ bên trong một máy Windows 11 tiếng Anh, chưa nhìn trên màn hình, nên vị trí có thể khác đôi chút. Mã lỗi theo tài liệu Microsoft. Kết quả PowerShell là chạy thật.</p>
 <table><thead><tr><th>Bảng</th><th>Mở bằng</th><th>Nhìn gì trước</th></tr></thead><tbody>
 <tr><td>Event Viewer</td><td><code>eventvwr.msc</code></td><td>cột Level và Source</td></tr>
 <tr><td>Services</td><td><code>services.msc</code></td><td>hai cột Status và Startup Type, <strong>đọc cùng nhau</strong></td></tr>
@@ -281,7 +281,7 @@ Get-WinEvent -FilterHashtable @{ LogName = 'System'; Level = 1, 2; StartTime = $
 <p>Mẹo ít người biết: trong cửa sổ lọc có thẻ <strong>XML</strong>. Nó viết sẵn bộ lọc bạn vừa bấm bằng chuột. Chép chuỗi đó vào PowerShell là có lệnh dùng lại mãi:</p>
 <pre><code class="language-powershell">$xml = '&lt;QueryList&gt;&lt;Query Path="System"&gt;&lt;Select&gt;*[System[(Level=2) and TimeCreated[timediff(@SystemTime) &amp;lt;= 86400000]]]&lt;/Select&gt;&lt;/Query&gt;&lt;/QueryList&gt;'
 Get-WinEvent -FilterXml $xml | Format-Table TimeCreated, Id, ProviderName      # chuỗi chép từ thẻ XML của Event Viewer</code></pre>
-<p>Khối này chưa chạy lúc soạn. Cách đọc từng loại sự kiện nằm ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-6-doc-log-ba-he">Bài 21.6</a>. Muốn lưu bộ lọc và đi sâu hơn thì sang <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-3-4-loc-luu">Log A đến Z, 3.4</a>.</p>
+<p>Khối này đã chạy thật: ra đúng số dòng như khi lọc bằng <code>-FilterHashtable</code>. Cách đọc từng loại sự kiện nằm ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-6-doc-log-ba-he">Bài 21.6</a>. Muốn lưu bộ lọc và đi sâu hơn thì sang <a href="/courses/log-tu-a-den-z/learn?lessonSlug=log-3-4-loc-luu">Log A đến Z, 3.4</a>.</p>
 <h3>2. Services: đang dừng chưa chắc là hỏng</h3>
 <p>Dịch vụ là chương trình chạy nền không có cửa sổ. Hai cột phải đọc cùng nhau:</p>
 <table><thead><tr><th>Startup Type</th><th>Status</th><th>Nghĩa là</th></tr></thead><tbody>
@@ -311,7 +311,7 @@ PathName  : C:&#92;WINDOWS&#92;System32&#92;OpenSSH&#92;sshd.exe</div>
 <tr><td>Code 45</td><td>thiết bị đang không cắm</td><td>không cần làm gì</td></tr>
 </tbody></table>
 <p>"Loa mất tiếng": mở nhóm <strong>Sound, video and game controllers</strong>. Không có dấu lạ thì driver ổn, lỗi ở chỗ khác, thường là Windows đang phát ra màn hình ngoài hay tai nghe. Có Code 28 thì vào trang của hãng máy, tìm theo <strong>đúng tên máy</strong> (<a href="/courses/linux-bash/learn?lessonSlug=lnx-21-2-may-nay-la-may-gi">Bài 21.2</a>).</p>
-<p>Liệt kê riêng thiết bị có vấn đề (chưa chạy lúc soạn, theo tài liệu Microsoft, cần cửa sổ quản trị):</p>
+<p>Liệt kê riêng thiết bị có vấn đề (đã chạy trong cửa sổ quản trị; danh sách có cả thiết bị chỉ bị tắt):</p>
 <pre><code class="language-text">pnputil /enum-devices /problem</code></pre>
 <p>Đừng tải "driver updater" của bên thứ ba. Driver chạy ở tầng sâu nhất của Windows; một bản sai có thể làm máy không khởi động được.</p>
 <h3>4. Disk Management: nhìn hình, đừng bấm</h3>
@@ -385,7 +385,7 @@ Count Name
 <tr><td>Việc hẹn giờ</td><td><code>taskschd.msc</code></td><td><code>Get-ScheduledTask</code>, <code>schtasks /query</code></td></tr>
 <tr><td>Đang được bảo vệ không</td><td><code>start windowsdefender:</code></td><td><code>Get-MpComputerStatus</code></td></tr>
 </tbody></table>
-<p>Trong bài, khối XML và <code>pnputil</code> chưa chạy; các khối có kết quả đều chạy thật.</p>
+<p>Mọi khối lệnh trong bài đều đã chạy thật.</p>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
 <p><strong>Bạn cần:</strong> một máy Windows. Chỉ xem, không đổi gì.</p>

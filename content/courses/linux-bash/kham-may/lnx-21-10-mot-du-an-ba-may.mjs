@@ -19,7 +19,7 @@ export default {
   <li>Let other machines test on all three systems at every push.</li>
 </ul>
 </div>
-<p>The project, the people and the repository address are invented. The macOS and Fedora parts were run for real. <strong>The Windows part of this lesson has not been run</strong>: the statements about Windows rest on Node's official documentation, linked at the end.</p>
+<p>The project, the people and the repository address are invented. The macOS, Fedora and Windows parts were run for real; only the GitHub Actions block was not.</p>
 <h3>Six steps, the same everywhere</h3>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Get the code</span><span class="lz-d"><code>git clone</code>, read the README and the <code>scripts</code> part of <code>package.json</code></span></div>
@@ -82,6 +82,9 @@ src/may-chu.js:3:import { moKho } from './Csdl.js';</div>
 <tr><td>Windows</td><td><code>file:///C:/du-an/so-viec/…</code></td><td><code>/C:/du-an/so-viec/…</code></td><td>no, there is an extra slash in front</td></tr>
 <tr><td>Any system, folder with a space</td><td><code>file:///home/an/so%20viec/…</code></td><td><code>/home/an/so%20viec/…</code></td><td>no, <code>%20</code> is not a space</td></tr>
 </tbody></table>
+<p>The error on a real Windows machine (folder name changed):</p>
+<div class="out">Error: ENOENT: no such file or directory, open 'C:&#92;C:&#92;du-an&#92;so-viec&#92;cau-hinh.json'</div>
+<p><code>C:&#92;</code> appears <strong>twice</strong>: that is the signature of the <code>.pathname</code> bug.</p>
 <p>Node's documentation lists <code>/C:/path/</code> as the incorrect result of this very expression. The last row is the one to remember: this "Windows bug" also hits a Mac user who keeps the project in a folder named <code>My work</code>.</p>
 <h3>Fix both, then test where it broke</h3>
 <pre><code class="language-bash">git diff -U0 main origin/da-sua -- src | grep '^[-+] *[a-z]'</code></pre>
@@ -135,19 +138,25 @@ node -e "import('./src/csdl.js').then(({ moKho }) =&gt; console.table(moKho('thu
 <h3>The same work on Windows</h3>
 <pre><code class="language-powershell">git clone -b main https://github.com/ten-nhom/so-viec.git      # an invented name
 cd so-viec
+git switch da-sua                                              # the branch with both fixes
 npm.cmd ci
 npm.cmd test
 $env:PORT = 4210; $env:DB_FILE = 'thu.db'
 $p = Start-Process node 'src/chay.js' -RedirectStandardOutput app.log -RedirectStandardError app.err -WindowStyle Hidden -PassThru
 Invoke-RestMethod http://localhost:4210/viec -Method Post -Body '{"ten":"mua sua"}'
-Get-Content app.log | ConvertFrom-Json | Where-Object ma -ge 400
+Invoke-RestMethod http://localhost:4210/viec -Method Post -Body 'xx'      # wrong on purpose: a red 400 is expected
+Get-Content app.log | ConvertFrom-Json | Where-Object ma -ge 400 | Format-Table luc, duong, ma
 Stop-Process -Id $p.Id                                         # exactly the process you started
 Remove-Item Env:PORT, Env:DB_FILE</code></pre>
-<p>This block has <strong>not been run</strong>. Three differences from bash:</p>
+<p>The filter line prints the one failed request (PowerShell 5.1):</p>
+<div class="out">luc                      duong  ma
+---                      -----  --
+2026-12-28T22:08:44.513Z /viec 400</div>
+<p>The code came from a local copy, because the GitHub address is invented. Three differences from bash:</p>
 <ul>
   <li>Environment variables are set with <code>$env:NAME</code> and <strong>stay</strong> until the window closes. In bash, a variable in front of a command lasts for that command only. That is why the last line cleans up.</li>
   <li><code>npm.cmd</code> instead of <code>npm</code>, to stay clear of the script policy.</li>
-  <li><code>Start-Process</code> separates the normal log from the error log. Remember to read <code>app.err</code> too.</li>
+  <li><code>Start-Process</code> separates the normal log from the error log. Remember to read <code>app.err</code> too. Start <code>node</code> directly here, not <code>npm.cmd start</code>: otherwise <code>$p.Id</code> belongs to npm, and stopping it leaves <code>node</code> running and holding the port.</li>
 </ul>
 <h3>Let three machines test for you</h3>
 <p>You do not own three computers. GitHub does. The file <code>.github/workflows/thu.yml</code>:</p>
@@ -199,7 +208,7 @@ jobs:
 <tr><td>Find where files are imported</td><td><code>grep -n "from './" src/*.js</code></td><td><code>Select-String "from '&#92;./" src&#92;*.js</code></td></tr>
 <tr><td>Look at SQLite data</td><td><code>sqlite3 thu.db 'SELECT …'</code></td><td>through Node, as in the block above</td></tr>
 </tbody></table>
-<p>The Windows column and the GitHub Actions block were not run while writing.</p>
+<p>The GitHub Actions block was not run while writing.</p>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
 <p><strong>You need:</strong> a project of your own and at least two of the three: a Mac, a Windows machine, Linux (WSL is fine).</p>
@@ -274,7 +283,7 @@ jobs:
   <li>Để máy khác thử thay bạn trên cả ba hệ mỗi lần đẩy mã.</li>
 </ul>
 </div>
-<p>Tên dự án, người và địa chỉ kho mã trong bài là hư cấu. Phần macOS và Fedora đã chạy thật. <strong>Phần Windows trong bài này chưa chạy</strong>: những câu về Windows dựa trên tài liệu chính thức của Node, có dẫn ở cuối bài.</p>
+<p>Tên dự án, người và địa chỉ kho mã trong bài là hư cấu. Phần macOS, Fedora và Windows đã chạy thật; riêng khối GitHub Actions thì chưa.</p>
 <h3>Sáu bước, máy nào cũng vậy</h3>
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Lấy mã</span><span class="lz-d"><code>git clone</code>, đọc README và phần <code>scripts</code> trong <code>package.json</code></span></div>
@@ -337,6 +346,9 @@ src/may-chu.js:3:import { moKho } from './Csdl.js';</div>
 <tr><td>Windows</td><td><code>file:///C:/du-an/so-viec/…</code></td><td><code>/C:/du-an/so-viec/…</code></td><td>không, vì thừa dấu gạch ở đầu</td></tr>
 <tr><td>Hệ nào cũng vậy, thư mục có dấu cách</td><td><code>file:///home/an/so%20viec/…</code></td><td><code>/home/an/so%20viec/…</code></td><td>không, vì <code>%20</code> không phải dấu cách</td></tr>
 </tbody></table>
+<p>Dòng lỗi trên một máy Windows thật (đã đổi tên thư mục):</p>
+<div class="out">Error: ENOENT: no such file or directory, open 'C:&#92;C:&#92;du-an&#92;so-viec&#92;cau-hinh.json'</div>
+<p>Chữ <code>C:&#92;</code> xuất hiện <strong>hai lần</strong>: thấy vậy là biết ngay lỗi <code>.pathname</code>.</p>
 <p>Tài liệu của Node ghi thẳng <code>/C:/path/</code> là kết quả sai của cách viết này. Dòng cuối của bảng đáng nhớ nhất: lỗi "của Windows" này cũng đánh cả người dùng Mac đặt dự án trong thư mục <code>Bai tap</code>.</p>
 <h3>Chữa cả hai, rồi thử lại chỗ đã hỏng</h3>
 <pre><code class="language-bash">git diff -U0 main origin/da-sua -- src | grep '^[-+] *[a-z]'</code></pre>
@@ -390,19 +402,25 @@ node -e "import('./src/csdl.js').then(({ moKho }) =&gt; console.table(moKho('thu
 <h3>Cùng việc đó trên Windows</h3>
 <pre><code class="language-powershell">git clone -b main https://github.com/ten-nhom/so-viec.git      # tên hư cấu
 cd so-viec
+git switch da-sua                                              # nhánh đã sửa hai lỗi
 npm.cmd ci
 npm.cmd test
 $env:PORT = 4210; $env:DB_FILE = 'thu.db'
 $p = Start-Process node 'src/chay.js' -RedirectStandardOutput app.log -RedirectStandardError app.err -WindowStyle Hidden -PassThru
 Invoke-RestMethod http://localhost:4210/viec -Method Post -Body '{"ten":"mua sua"}'
-Get-Content app.log | ConvertFrom-Json | Where-Object ma -ge 400
+Invoke-RestMethod http://localhost:4210/viec -Method Post -Body 'xx'      # cố ý gửi sai: báo đỏ (400) là đúng
+Get-Content app.log | ConvertFrom-Json | Where-Object ma -ge 400 | Format-Table luc, duong, ma
 Stop-Process -Id $p.Id                                         # đúng tiến trình mình vừa mở
 Remove-Item Env:PORT, Env:DB_FILE</code></pre>
-<p>Khối này <strong>chưa chạy</strong>. Ba chỗ khác với bash:</p>
+<p>Dòng lọc in ra đúng một yêu cầu hỏng (PowerShell 5.1):</p>
+<div class="out">luc                      duong  ma
+---                      -----  --
+2026-12-28T22:08:44.513Z /viec 400</div>
+<p>Lúc chạy, mã lấy từ một bản sao trên máy, vì địa chỉ GitHub là hư cấu. Ba chỗ khác với bash:</p>
 <ul>
   <li>Biến môi trường đặt bằng <code>$env:TÊN</code> và <strong>ở lại</strong> tới khi đóng cửa sổ. Bash đặt trước lệnh thì chỉ có tác dụng cho lệnh đó. Vì vậy có dòng dọn ở cuối.</li>
   <li><code>npm.cmd</code> thay cho <code>npm</code>, để khỏi vướng chính sách chạy script.</li>
-  <li><code>Start-Process</code> tách riêng log thường và log lỗi. Nhớ xem cả <code>app.err</code>.</li>
+  <li><code>Start-Process</code> tách riêng log thường và log lỗi. Nhớ xem cả <code>app.err</code>. Ở đây gọi thẳng <code>node</code>, đừng gọi <code>npm.cmd start</code>: khi đó <code>$p.Id</code> là số của npm, dừng nó thì <code>node</code> vẫn chạy và vẫn giữ cổng.</li>
 </ul>
 <h3>Để ba máy thử thay bạn</h3>
 <p>Bạn không có ba máy tính. GitHub có. Tệp <code>.github/workflows/thu.yml</code>:</p>
@@ -454,7 +472,7 @@ jobs:
 <tr><td>Tìm chỗ gọi tệp</td><td><code>grep -n "from './" src/*.js</code></td><td><code>Select-String "from '&#92;./" src&#92;*.js</code></td></tr>
 <tr><td>Xem dữ liệu SQLite</td><td><code>sqlite3 thu.db 'SELECT …'</code></td><td>qua Node như khối ở trên</td></tr>
 </tbody></table>
-<p>Cột Windows và khối GitHub Actions trong bài chưa chạy lúc soạn.</p>
+<p>Khối GitHub Actions trong bài chưa chạy lúc soạn.</p>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
 <p><strong>Bạn cần:</strong> một dự án của chính bạn và ít nhất hai trong ba: máy Mac, máy Windows, Linux (WSL cũng được).</p>

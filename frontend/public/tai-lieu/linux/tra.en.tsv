@@ -1,0 +1,42 @@
+may	System and version	Get-CimInstance Win32_OperatingSystem	sw_vers	cat /etc/os-release
+may	CPU	Get-CimInstance Win32_Processor	sysctl -n machdep.cpu.brand_string	lscpu
+may	Number of cores	$env:NUMBER_OF_PROCESSORS	sysctl -n hw.ncpu	nproc
+may	Memory	Get-CimInstance Win32_PhysicalMemory	sysctl -n hw.memsize	free -h
+may	List of disks	Get-PhysicalDisk	diskutil list	lsblk
+may	Up since when	(Get-CimInstance Win32_OperatingSystem).LastBootUpTime	uptime	uptime
+may	Battery	powercfg /batteryreport	pmset -g batt	upower -d
+ban	Who uses the CPU	Get-Process | Sort-Object CPU -Descending | Select-Object -First 10	ps -Aro pcpu,comm | head	ps -eo pcpu,comm --sort=-pcpu | head
+ban	Who holds memory	Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10	ps -Amo rss,comm | head	ps -eo rss,comm --sort=-rss | head
+ban	Watch live	Get-Counter '\Processor(_Total)\% Processor Time' -Continuous	top -o cpu	top
+ban	Find a process by name	Get-Process node	pgrep -lf node	pgrep -af node
+ban	Stop one process by number [CHANGES]	Stop-Process -Id 1234	kill 1234	kill 1234
+ban	Running services	Get-Service | Where-Object Status -eq Running	launchctl list	systemctl list-units --type=service --state=running
+ban	Scheduled jobs	Get-ScheduledTask	crontab -l	systemctl list-timers
+o	Free space	Get-Volume	df -h	df -h
+o	Heavy folders	Get-ChildItem -Recurse -File | Measure-Object Length -Sum	du -sh * | sort -rh	du -sh * | sort -rh
+o	Files over 1 GB	Get-ChildItem -Recurse -File | Where-Object Length -gt 1GB	find . -size +1G	find . -size +1G
+o	Find a file by name	Get-ChildItem -Recurse -Filter *.log	find . -name '*.log'	find . -name '*.log'
+o	Find text in files	Select-String -Path *.log -Pattern loi	grep -rn loi .	grep -rn loi .
+o	Hash	Get-FileHash tep.zip	shasum -a 256 tep.zip	sha256sum tep.zip
+o	Who has the file open	resmon	lsof tep.db	lsof tep.db
+o	Open with the default app	Invoke-Item .	open .	xdg-open .
+o	Copy output to the clipboard [CHANGES]	Get-Content a.txt | Set-Clipboard	pbcopy < a.txt	wl-copy < a.txt
+mang	Address of this machine	Get-NetIPAddress -AddressFamily IPv4	ifconfig	ip -br addr
+mang	Gateway	Get-NetRoute -DestinationPrefix 0.0.0.0/0	route -n get default	ip route
+mang	Is the Internet reachable	Test-Connection 1.1.1.1 -Count 3	ping -c 3 1.1.1.1	ping -c 3 1.1.1.1
+mang	Name to address	Resolve-DnsName example.com	dig +short example.com	getent hosts example.com
+mang	Is a remote port open	Test-NetConnection example.com -Port 443	nc -vz example.com 443	nc -vz example.com 443
+mang	Who holds port 3000	Get-NetTCPConnection -LocalPort 3000	lsof -nP -iTCP:3000	ss -ltnp
+mang	Ask a website	curl.exe -I https://example.com	curl -I https://example.com	curl -I https://example.com
+log	Recent system errors	Get-WinEvent -FilterHashtable @{LogName='System';Level=1,2} -MaxEvents 20	/usr/bin/log show --last 10m --predicate 'messageType == error'	journalctl -p err -n 20
+log	Follow a log file	Get-Content app.log -Wait -Tail 20	tail -f app.log	tail -f app.log
+log	Boots	Get-WinEvent -FilterHashtable @{LogName='System';Id=6005} -MaxEvents 5	last reboot	journalctl --list-boots
+log	Log of one service	Get-WinEvent -FilterHashtable @{LogName='Application';ProviderName='ten'} -MaxEvents 20	/usr/bin/log show --last 1h --process ten	journalctl -u ten -n 50
+app	Where is this command	Get-Command node -All	type -a node	type -a node
+app	What is installed	winget list	brew list	rpm -qa / apt list --installed
+app	What needs updating	winget upgrade	brew outdated	dnf check-update / apt list --upgradable
+app	Search for a package	winget search jq	brew search jq	dnf search jq / apt search jq
+app	Install [CHANGES]	winget install --id jqlang.jq -e	brew install jq	sudo dnf install jq / sudo apt install jq
+giup	Help for a command	Get-Help Get-Volume -Examples	man df	man df
+giup	Which commands deal with…	Get-Command *volume*	man -k partition	man -k partition
+giup	What I typed before	Get-History	history	history

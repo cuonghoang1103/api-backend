@@ -1,0 +1,42 @@
+may	Hệ và phiên bản	Get-CimInstance Win32_OperatingSystem	sw_vers	cat /etc/os-release
+may	CPU	Get-CimInstance Win32_Processor	sysctl -n machdep.cpu.brand_string	lscpu
+may	Số nhân	$env:NUMBER_OF_PROCESSORS	sysctl -n hw.ncpu	nproc
+may	RAM	Get-CimInstance Win32_PhysicalMemory	sysctl -n hw.memsize	free -h
+may	Danh sách ổ	Get-PhysicalDisk	diskutil list	lsblk
+may	Bật từ bao giờ	(Get-CimInstance Win32_OperatingSystem).LastBootUpTime	uptime	uptime
+may	Pin	powercfg /batteryreport	pmset -g batt	upower -d
+ban	Ai ăn CPU	Get-Process | Sort-Object CPU -Descending | Select-Object -First 10	ps -Aro pcpu,comm | head	ps -eo pcpu,comm --sort=-pcpu | head
+ban	Ai giữ RAM	Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10	ps -Amo rss,comm | head	ps -eo rss,comm --sort=-rss | head
+ban	Theo dõi liên tục	Get-Counter '\Processor(_Total)\% Processor Time' -Continuous	top -o cpu	top
+ban	Tìm tiến trình theo tên	Get-Process node	pgrep -lf node	pgrep -af node
+ban	Dừng một tiến trình theo số [ĐỔI]	Stop-Process -Id 1234	kill 1234	kill 1234
+ban	Dịch vụ đang chạy	Get-Service | Where-Object Status -eq Running	launchctl list	systemctl list-units --type=service --state=running
+ban	Việc hẹn giờ	Get-ScheduledTask	crontab -l	systemctl list-timers
+o	Ổ còn bao nhiêu	Get-Volume	df -h	df -h
+o	Thư mục nào nặng	Get-ChildItem -Recurse -File | Measure-Object Length -Sum	du -sh * | sort -rh	du -sh * | sort -rh
+o	Tệp trên 1 GB	Get-ChildItem -Recurse -File | Where-Object Length -gt 1GB	find . -size +1G	find . -size +1G
+o	Tìm tệp theo tên	Get-ChildItem -Recurse -Filter *.log	find . -name '*.log'	find . -name '*.log'
+o	Tìm chữ trong tệp	Select-String -Path *.log -Pattern loi	grep -rn loi .	grep -rn loi .
+o	Mã băm	Get-FileHash tep.zip	shasum -a 256 tep.zip	sha256sum tep.zip
+o	Ai đang mở tệp	resmon	lsof tep.db	lsof tep.db
+o	Mở bằng ứng dụng mặc định	Invoke-Item .	open .	xdg-open .
+o	Chép kết quả vào khay nhớ [ĐỔI]	Get-Content a.txt | Set-Clipboard	pbcopy < a.txt	wl-copy < a.txt
+mang	Địa chỉ của máy	Get-NetIPAddress -AddressFamily IPv4	ifconfig	ip -br addr
+mang	Cổng ra	Get-NetRoute -DestinationPrefix 0.0.0.0/0	route -n get default	ip route
+mang	Ra Internet được không	Test-Connection 1.1.1.1 -Count 3	ping -c 3 1.1.1.1	ping -c 3 1.1.1.1
+mang	Tên ra số	Resolve-DnsName example.com	dig +short example.com	getent hosts example.com
+mang	Cổng bên kia mở không	Test-NetConnection example.com -Port 443	nc -vz example.com 443	nc -vz example.com 443
+mang	Ai giữ cổng 3000	Get-NetTCPConnection -LocalPort 3000	lsof -nP -iTCP:3000	ss -ltnp
+mang	Hỏi một trang web	curl.exe -I https://example.com	curl -I https://example.com	curl -I https://example.com
+log	Lỗi gần đây của hệ	Get-WinEvent -FilterHashtable @{LogName='System';Level=1,2} -MaxEvents 20	/usr/bin/log show --last 10m --predicate 'messageType == error'	journalctl -p err -n 20
+log	Theo dõi một tệp log	Get-Content app.log -Wait -Tail 20	tail -f app.log	tail -f app.log
+log	Các lần khởi động	Get-WinEvent -FilterHashtable @{LogName='System';Id=6005} -MaxEvents 5	last reboot	journalctl --list-boots
+log	Log của một dịch vụ	Get-WinEvent -FilterHashtable @{LogName='Application';ProviderName='ten'} -MaxEvents 20	/usr/bin/log show --last 1h --process ten	journalctl -u ten -n 50
+app	Lệnh này nằm ở đâu	Get-Command node -All	type -a node	type -a node
+app	Đã cài những gì	winget list	brew list	rpm -qa / apt list --installed
+app	Cái gì cần cập nhật	winget upgrade	brew outdated	dnf check-update / apt list --upgradable
+app	Tìm gói	winget search jq	brew search jq	dnf search jq / apt search jq
+app	Cài [ĐỔI]	winget install --id jqlang.jq -e	brew install jq	sudo dnf install jq / sudo apt install jq
+giup	Hướng dẫn của một lệnh	Get-Help Get-Volume -Examples	man df	man df
+giup	Lệnh nào liên quan tới…	Get-Command *volume*	man -k partition	man -k partition
+giup	Lệnh tôi đã gõ	Get-History	history	history

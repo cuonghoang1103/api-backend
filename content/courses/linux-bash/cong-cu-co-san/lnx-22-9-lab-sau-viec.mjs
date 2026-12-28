@@ -19,7 +19,7 @@ export default {
 </ul>
 </div>
 <div class="callout ok">
-<p><strong>You need:</strong> Node.js, a browser and your own machine. No network, no administrator rights. Fully run on macOS; on Fedora we ran the setup, the check and the clean-up. <strong>Not tried</strong> on Windows: the program uses only Node and should work, while the way to each answer depends on the system.</p>
+<p><strong>You need:</strong> Node.js, a browser and your own machine. No network, no administrator rights. Fully run on macOS. On Windows the setup, the check, the clean-up and five of the six jobs were run with commands; job 3 in the Resource Monitor window is <strong>not tried yet</strong>. On Fedora we ran the setup, the check and the clean-up. The way to each answer depends on the system.</p>
 </div>
 <p>The program creates three small processes, one folder and two log files, all inside a folder called <code>sau-viec</code> ("six jobs"). One process keeps a CPU core busy on purpose, so the fan may speak up. They end by themselves after 40 minutes, or as soon as you type <code>stop</code>.</p>
 <h3>🧪 Practice (15–20 min)</h3>
@@ -124,6 +124,7 @@ score: 0/6</div>
   <div class="lz-node"><span class="lz-badge">🧾</span><div class="lz-nbody"><div class="lz-ntitle">Job 5</div><div class="lz-nsub">"A customer sent this code. Where did it break?"</div></div></div>
   <div class="lz-node"><span class="lz-badge">🕸️</span><div class="lz-nbody"><div class="lz-ntitle">Job 6</div><div class="lz-nsub">"The page opens, but one box is missing."</div></div></div>
 </div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — trying to delete the report in job 3.</strong> The practice program opens the file in a way that still allows deletion, so on Windows too the delete <strong>really happens</strong>. In real life the message comes from programs that open a file for themselves alone. Your job is only to find who holds it.</p></div>
 <h3>Six jobs, six ways in</h3>
 <table><thead><tr><th>Job</th><th>Windows 11</th><th>macOS</th><th>Linux</th></tr></thead><tbody>
 <tr><td>1. Who keeps a core busy</td><td>Task Manager, Details</td><td>Activity Monitor, CPU</td><td>System Monitor</td></tr>
@@ -234,7 +235,7 @@ score: 0/6</div>
 </ul>
 </div>
 <div class="callout ok">
-<p><strong>Bạn cần:</strong> Node.js, một trình duyệt, và máy của chính bạn. Không cần mạng, không cần quyền quản trị. Đã chạy thật trọn vẹn trên macOS; trên Fedora đã chạy phần dựng, chấm và dọn. Trên Windows <strong>chưa thử</strong>: chương trình chỉ dùng Node nên có lẽ chạy được, còn cách tìm đáp án thì theo từng hệ.</p>
+<p><strong>Bạn cần:</strong> Node.js, một trình duyệt, và máy của chính bạn. Không cần mạng, không cần quyền quản trị. Đã chạy thật trọn vẹn trên macOS. Trên Windows đã chạy phần dựng, chấm, dọn và giải năm việc bằng lệnh; riêng việc 3, tìm bằng cửa sổ Resource Monitor, thì <strong>chưa thử</strong>. Trên Fedora đã chạy phần dựng, chấm và dọn. Cách tìm đáp án thì theo từng hệ.</p>
 </div>
 <p>Chương trình dựng ra ba tiến trình nhỏ, một thư mục và hai tệp log, tất cả nằm trong thư mục <code>sau-viec</code>. Một tiến trình cố tình làm bận một nhân CPU, nên quạt có thể kêu. Chúng tự tắt sau 40 phút, hoặc ngay khi bạn gõ <code>stop</code>.</p>
 <h3>🧪 Thực hành (15–20 phút)</h3>
@@ -339,6 +340,7 @@ score: 0/6</div>
   <div class="lz-node"><span class="lz-badge">🧾</span><div class="lz-nbody"><div class="lz-ntitle">Việc 5</div><div class="lz-nsub">"Khách gửi cái mã này, hỏng ở đâu?"</div></div></div>
   <div class="lz-node"><span class="lz-badge">🕸️</span><div class="lz-nbody"><div class="lz-ntitle">Việc 6</div><div class="lz-nsub">"Trang hiện ra nhưng thiếu một ô."</div></div></div>
 </div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — xoá thử bản báo cáo ở việc 3.</strong> Chương trình trong phòng tập mở tệp theo kiểu vẫn cho xoá, nên trên Windows cũng <strong>xoá được thật</strong>. Ngoài đời, câu báo lỗi kia đến từ chương trình mở tệp cho riêng mình. Việc của bạn chỉ là tìm ai đang giữ.</p></div>
 <h3>Sáu việc, sáu lối vào</h3>
 <table><thead><tr><th>Việc</th><th>Windows 11</th><th>macOS</th><th>Linux</th></tr></thead><tbody>
 <tr><td>1. Ai làm bận một nhân</td><td>Task Manager, Details</td><td>Activity Monitor, CPU</td><td>System Monitor</td></tr>

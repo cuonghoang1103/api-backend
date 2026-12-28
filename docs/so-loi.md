@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 29/12/2026 — Web (khoá Linux & Bash) — Bốn chỗ viết sai cho Windows ở Chương 21, 22 và tệp tra lệnh không có đường tải (LNXWIN2912)
+- **Triệu chứng:** bài 21.9 nói Git Bash chạy được `khammay`, thật ra nó báo chưa hỗ trợ; `tra '[ĐỔI]'` in gần cả bảng; bài 22.9 kể tệp đang mở không xoá được nhưng làm theo thì mất tệp; nút More details chỉ có ở Windows 10; bài 21.12 bảo lưu `tra.tsv` mà không có chỗ tải.
+- **Nguyên nhân:** các đoạn Windows được viết khi chưa có máy Windows để chạy thử; `-like` coi `[...]` là ký tự đại diện; tệp bảng nằm ở thư mục soạn, chưa đưa vào `public`.
+- **Cách sửa (commit cùng mục này):** chạy thật trên Windows 11 rồi sửa 42 chỗ ở 7 bài; đưa hai tệp bảng vào `/tai-lieu/linux/` và gắn liên kết tải.
+- **Ảnh hưởng:** chỉ nội dung bài; slug và tiến độ học giữ nguyên.
+- **Bài học:** lệnh cho hệ nào phải chạy trên hệ đó trước khi phát hành; bài nhắc tới một tệp thì phải mở thử được đường tải của nó.
+
 ### 29/12/2026 — Web (khoá Tự tay làm giao diện) — Bấm Quay lại thì trang mẫu bài 4.1 chết nút (TTGQUAYLAI2912)
 - **Triệu chứng:** ở bài 4.1, mở trang mẫu hoặc trang lời giải, rời đi rồi bấm Quay lại: cả sáu nút không phản ứng. Trong lúc soát 44 bài mới trước khi phát hành còn gặp vài máy chấm chấm trượt chính lời giải mẫu (12.4, 9.2).
 - **Nguyên nhân:** trang gỡ bộ nghe ở `pagehide` nhưng không gắn lại khi trình duyệt khôi phục trang từ bộ nhớ (bfcache). Máy chấm: hàm duyệt CSS bỏ sót luật nằm trong nhóm, và khung chấm nằm ngoài màn hình bị trình duyệt cho ngủ.

@@ -18,9 +18,9 @@ export default {
   <li>Get the same numbers with PowerShell.</li>
 </ul>
 </div>
-<p><strong>What we saw and what we did not.</strong> Tab and button names follow Microsoft's documentation for Windows 11, linked at the end; we <strong>have not checked them on a screen ourselves</strong>. For the names of sections and columns in Resource Monitor and the colours in Reliability Monitor we found no recent page that spells them out, so yours may differ a little. A Windows in another language shows other names. The PowerShell results were really run on a Windows 11 machine.</p>
+<p><strong>What we saw and what we did not.</strong> Tab, button and column names were compared with the text files inside an English Windows 11 machine (a preview build). We <strong>have not looked at the screen ourselves</strong>, so positions may differ a little, and the colours in Reliability Monitor are still unchecked. What each item means follows Microsoft's documentation, linked at the end. A Windows in another language shows other names. The PowerShell results were really run on a Windows 11 machine.</p>
 <h3>Window 1: Task Manager</h3>
-<p>Open it with <code>Ctrl + Shift + Esc</code>, or <code>Win + R</code> and <code>taskmgr</code>. If you only see a short list, choose <strong>More details</strong>.</p>
+<p>Open it with <code>Ctrl + Shift + Esc</code>, or <code>Win + R</code> and <code>taskmgr</code>. On Windows 10, if you only see a short list, choose <strong>More details</strong>.</p>
 <table><thead><tr><th>Tab</th><th>Question it answers</th><th>Look first at</th></tr></thead><tbody>
 <tr><td>Processes</td><td>who is using the machine</td><td>click the CPU column title, then Memory, then Disk, to sort from the top</td></tr>
 <tr><td>Performance</td><td>what is in short supply</td><td>four charts: which one is <strong>flat at the top</strong>?</td></tr>
@@ -73,7 +73,7 @@ Location : HKU&#92;S-1-5-19&#92;SOFTWARE&#92;Microsoft&#92;Windows&#92;CurrentVe
 <p>The command counts <strong>more</strong> than Task Manager because it includes the system's own accounts. Do not be surprised when the two lists differ.</p>
 <h3>Window 2: Resource Monitor</h3>
 <p>Open it with <code>resmon</code>. It has five tabs: Overview, CPU, Memory, Disk, Network. Two things it can do and Task Manager cannot:</p>
-<p><strong>Job 1: which file keeps the disk busy.</strong> The <strong>Disk</strong> tab, the <strong>Disk Activity</strong> section, sorted by <strong>Total</strong>. Every row is a program with the <strong>path of the file</strong> it is reading or writing. You see at once whether it is an update, cloud synchronisation or the search index.</p>
+<p><strong>Job 1: which file keeps the disk busy.</strong> The <strong>Disk</strong> tab, the <strong>Disk Activity</strong> section, sorted by <strong>Total (B/sec)</strong>. Every row is a program with the <strong>path of the file</strong> it is reading or writing. You see at once whether it is an update, cloud synchronisation or the search index.</p>
 <p><strong>Job 2: who is holding this file.</strong> Windows says "the file is open in another program" without saying which:</p>
 <ol>
   <li>Open <code>resmon</code>, go to the <strong>CPU</strong> tab.</li>
@@ -137,10 +137,12 @@ Fault offset: 0x00000000003351ee</div>
 <tr><td>Since which day</td><td><code>perfmon /rel</code></td><td>the block below</td></tr>
 <tr><td>Stop a program</td><td>End task</td><td><code>Stop-Process -Id …</code></td></tr>
 </tbody></table>
-<p>Reading Reliability Monitor's data with a command (not run while writing, some machines need an administrator window):</p>
+<p>Reading Reliability Monitor's data with a command (run in an administrator window; a normal window may be refused):</p>
 <pre><code class="language-powershell">Get-CimInstance Win32_ReliabilityRecords | Sort-Object TimeGenerated -Descending |
   Select-Object -First 10 TimeGenerated, SourceName, ProductName
-Get-CimInstance Win32_ReliabilityStabilityMetrics | Select-Object -First 7 TimeGenerated, SystemStabilityIndex      # stability score, 10 is the best</code></pre>
+Get-CimInstance Win32_ReliabilityStabilityMetrics | Group-Object { $_.TimeGenerated.ToString('yyyy-MM-dd') } |
+  Select-Object -First 7 Name, @{n='Diem';e={$_.Group[0].SystemStabilityIndex}}      # one stability score (Diem) per day, 10 is the best</code></pre>
+<p>Windows stores one score per hour. <code>Group-Object</code> keeps the latest one of each day, like the calendar in the window.</p>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok">
 <p><strong>You need:</strong> a Windows 10 or 11 machine. No administrator rights.</p>
@@ -214,9 +216,9 @@ Get-CimInstance Win32_ReliabilityStabilityMetrics | Select-Object -First 7 TimeG
   <li>Lấy lại đúng những con số ấy bằng PowerShell.</li>
 </ul>
 </div>
-<p><strong>Chỗ nào đã thấy, chỗ nào chưa.</strong> Tên thẻ và nút trong bài theo tài liệu Microsoft cho Windows 11, dẫn ở cuối bài; bọn mình <strong>chưa tự mắt đối chiếu</strong> trên màn hình. Riêng tên ô, tên cột trong Resource Monitor và màu dấu trong Reliability Monitor thì chưa tìm được trang tài liệu mới nào ghi rõ, nên trên máy bạn có thể khác đôi chút. Windows tiếng Việt sẽ ghi khác. Kết quả PowerShell là chạy thật trên một máy Windows 11.</p>
+<p><strong>Chỗ nào đã thấy, chỗ nào chưa.</strong> Tên thẻ, nút và cột đã đối chiếu với tệp chữ bên trong một máy Windows 11 tiếng Anh (bản dùng thử). Bọn mình <strong>chưa tự mắt nhìn trên màn hình</strong>, nên vị trí có thể khác đôi chút, và màu dấu trong Reliability Monitor thì chưa kiểm được. Nghĩa của từng mục theo tài liệu Microsoft, dẫn ở cuối bài. Windows tiếng Việt sẽ ghi khác. Kết quả PowerShell là chạy thật trên một máy Windows 11.</p>
 <h3>Cửa sổ 1: Task Manager</h3>
-<p>Mở: <code>Ctrl + Shift + Esc</code>, hoặc <code>Win + R</code> rồi gõ <code>taskmgr</code>. Nếu chỉ thấy một danh sách ngắn, bấm <strong>More details</strong>.</p>
+<p>Mở: <code>Ctrl + Shift + Esc</code>, hoặc <code>Win + R</code> rồi gõ <code>taskmgr</code>. Trên Windows 10, nếu chỉ thấy một danh sách ngắn, bấm <strong>More details</strong>.</p>
 <table><thead><tr><th>Thẻ</th><th>Trả lời câu hỏi</th><th>Nhìn gì trước</th></tr></thead><tbody>
 <tr><td>Processes</td><td>ai đang dùng máy</td><td>bấm tiêu đề cột CPU, rồi Memory, rồi Disk để xếp từ cao xuống</td></tr>
 <tr><td>Performance</td><td>máy thiếu thứ gì</td><td>bốn biểu đồ: cái nào <strong>nằm ngang ở đỉnh</strong>?</td></tr>
@@ -269,7 +271,7 @@ Location : HKU&#92;S-1-5-19&#92;SOFTWARE&#92;Microsoft&#92;Windows&#92;CurrentVe
 <p>Lệnh đếm được <strong>nhiều hơn</strong> Task Manager vì nó tính cả các tài khoản của hệ thống. Đừng ngạc nhiên khi hai danh sách lệch nhau.</p>
 <h3>Cửa sổ 2: Resource Monitor</h3>
 <p>Mở: <code>resmon</code>. Có năm thẻ: Overview, CPU, Memory, Disk, Network. Hai việc nó làm được mà Task Manager không làm:</p>
-<p><strong>Việc 1: ổ bận vì tệp nào.</strong> Thẻ <strong>Disk</strong>, ô <strong>Disk Activity</strong>, xếp theo cột <strong>Total</strong>. Mỗi dòng là một chương trình cùng <strong>đường dẫn tệp</strong> nó đang đọc ghi. Bạn thấy ngay là do bản cập nhật, do đồng bộ đám mây, hay do chỉ mục tìm kiếm.</p>
+<p><strong>Việc 1: ổ bận vì tệp nào.</strong> Thẻ <strong>Disk</strong>, ô <strong>Disk Activity</strong>, xếp theo cột <strong>Total (B/sec)</strong>. Mỗi dòng là một chương trình cùng <strong>đường dẫn tệp</strong> nó đang đọc ghi. Bạn thấy ngay là do bản cập nhật, do đồng bộ đám mây, hay do chỉ mục tìm kiếm.</p>
 <p><strong>Việc 2: ai đang giữ tệp này.</strong> Windows báo "tệp đang được mở trong chương trình khác" mà không nói chương trình nào:</p>
 <ol>
   <li>Mở <code>resmon</code>, sang thẻ <strong>CPU</strong>.</li>
@@ -333,10 +335,12 @@ Fault offset: 0x00000000003351ee</div>
 <tr><td>Hỏng từ hôm nào</td><td><code>perfmon /rel</code></td><td>khối bên dưới</td></tr>
 <tr><td>Dừng một chương trình</td><td>End task</td><td><code>Stop-Process -Id …</code></td></tr>
 </tbody></table>
-<p>Lấy dữ liệu của Reliability Monitor bằng lệnh (chưa chạy lúc soạn, cần cửa sổ quản trị trên một số máy):</p>
+<p>Lấy dữ liệu của Reliability Monitor bằng lệnh (đã chạy trong cửa sổ quản trị; cửa sổ thường có thể bị từ chối):</p>
 <pre><code class="language-powershell">Get-CimInstance Win32_ReliabilityRecords | Sort-Object TimeGenerated -Descending |
   Select-Object -First 10 TimeGenerated, SourceName, ProductName
-Get-CimInstance Win32_ReliabilityStabilityMetrics | Select-Object -First 7 TimeGenerated, SystemStabilityIndex      # điểm ổn định, cao nhất là 10</code></pre>
+Get-CimInstance Win32_ReliabilityStabilityMetrics | Group-Object { $_.TimeGenerated.ToString('yyyy-MM-dd') } |
+  Select-Object -First 7 Name, @{n='Diem';e={$_.Group[0].SystemStabilityIndex}}      # mỗi ngày một điểm ổn định, cao nhất là 10</code></pre>
+<p>Windows ghi mỗi giờ một điểm. <code>Group-Object</code> gộp lại và giữ điểm mới nhất của từng ngày, giống cuốn lịch trong cửa sổ.</p>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok">
 <p><strong>Bạn cần:</strong> một máy Windows 10 hoặc 11. Không cần quyền quản trị.</p>

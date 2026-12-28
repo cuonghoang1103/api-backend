@@ -103,13 +103,13 @@ export default {
 </tbody></table>
 <div class="pitfall co-tieu-de"><p><strong>Trap — copying a command for another system and seeing it run.</strong> An error is fine, because you know it is wrong. The danger is a command that <strong>runs but does something else</strong>: <code>curl -I</code> in PowerShell 5.1 does not give curl's result, and the Linux form of <code>sed -i</code> on a Mac prints a puzzling error, because it takes the file name for a sed command. Before copying, check which system the article was written for.</p></div>
 <h3>The <code>tra</code> command: this page inside your terminal</h3>
-<p>The tables above also exist as a file, one job per line, columns separated by tabs. Save it as <code>~/tra.tsv</code> and add this function:</p>
+<p>The tables above also exist as a file, one job per line, columns separated by tabs. <a href="/tai-lieu/linux/tra.en.tsv" download="tra.tsv">Download <code>tra.tsv</code></a>, move it to your home folder as <code>~/tra.tsv</code> and add this function:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Put this into ~/.zshrc or ~/.bashrc</span>
 tra() {
   local cot=5; [ "$(uname -s)" = Darwin ] &amp;&amp; cot=4      # column 3 Windows, 4 macOS, 5 Linux
   grep -iF -- "$1" ~/tra.tsv | awk -F'&#92;t' -v c="$cot" '{ printf "%s&#92;n    %s&#92;n", $2, $c } END { if (!NR) print "nothing found" }'
 }</code></pre>
-<p><code>-F</code> takes your words literally, so a search with <code>[</code> or <code>.</code> in it does not turn into a pattern. The search also looks inside the commands: <code>tra lsof</code> works too.</p>
+<p><code>-F</code> takes your words literally, so a search with <code>[</code> or <code>.</code> in it does not turn into a pattern. The search also looks inside the commands: <code>tra lsof</code> works too. If capital letters with accents find nothing, as in <code>tra 'CỔNG'</code>, type <code>locale charmap</code>: it must say <code>UTF-8</code>. macOS has no <code>vi_VN.UTF-8</code>, so use <code>LANG=en_US.UTF-8</code> there.</p>
 <p>On a Mac (the sample file is the Vietnamese one; an English one exists too):</p>
 <pre><code class="language-bash">tra ram
 tra 'cổng 3000'</code></pre>
@@ -128,11 +128,12 @@ Ai giữ RAM
     ps -eo rss,comm --sort=-rss | head
 Ai giữ cổng 3000
     ss -ltnp</div>
-<p>The PowerShell version, <strong>not run</strong> while writing:</p>
+<p>The PowerShell version, run on 5.1 and 7:</p>
 <pre><code class="language-powershell"><span class="tok-comment"># Put this into $PROFILE</span>
 function tra([string]$Tu) {
+  $Mau = '*' + [WildcardPattern]::Escape($Tu) + '*'      # [ ] and * in your words stay plain text
   Import-Csv "$HOME&#92;tra.tsv" -Delimiter "&#96;t" -Header nhom, viec, win, mac, linux -Encoding UTF8 |
-    Where-Object { "$($_.nhom) $($_.viec) $($_.win)" -like "*$Tu*" } | Format-List viec, win
+    Where-Object { "$($_.nhom) $($_.viec) $($_.win)" -like $Mau } | Format-List viec, win
 }</code></pre>
 <p>When you meet a useful new command, add a line to <code>tra.tsv</code>. After a few months it becomes your own page, and that is the best one.</p>
 <h3>When the page has no answer</h3>
@@ -162,7 +163,7 @@ echo "da xem $(wc -l &lt; ten-lenh.txt | tr -d ' ') lenh"</code></pre>
 <div class="out">khong co: wl-copy
 khong co: apt
 da xem 36 lenh</div>
-<p>("khong co" means missing, "da xem 36 lenh" means 36 commands checked.) Both gaps have a reason: <code>apt</code> belongs to Ubuntu, and <code>wl-copy</code> is in the package <code>wl-clipboard</code>, which must be installed. This check only says that a command <strong>exists</strong>, not that its flags are right. The Windows column was not checked this way while writing; most of it was run for real in lessons 21.1–21.8.</p>
+<p>("khong co" means missing, "da xem 36 lenh" means 36 commands checked.) Both gaps have a reason: <code>apt</code> belongs to Ubuntu, and <code>wl-copy</code> is in the package <code>wl-clipboard</code>, which must be installed. This check only says that a command <strong>exists</strong>, not that its flags are right. The Windows column was checked with <code>Get-Command</code> on a Windows 11 machine: 49 commands in 42 rows, none missing, and the flag names of the PowerShell commands exist too.</p>
 <h3>Going further</h3>
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">📎</span><div class="lz-nbody"><div class="lz-ntitle">A page for the team</div><div class="lz-nsub">Keep <code>tra.tsv</code> in the shared repository. Whoever finds a wrong line sends a change, just like code.</div></div></div>
@@ -333,13 +334,13 @@ da xem 36 lenh</div>
 </tbody></table>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — chép lệnh của hệ khác rồi thấy nó chạy được.</strong> Báo lỗi thì không sao, vì bạn biết là sai. Nguy hiểm là khi lệnh <strong>chạy mà làm việc khác</strong>: gõ <code>curl -I</code> trong PowerShell 5.1 không ra kết quả của curl, còn <code>sed -i</code> kiểu Linux trên Mac báo một câu lỗi khó hiểu, vì nó tưởng tên tệp là lệnh của sed. Trước khi chép, nhìn xem bài viết đó dành cho hệ nào.</p></div>
 <h3>Lệnh <code>tra</code>: bảng này ngay trong terminal</h3>
-<p>Bảng ở trên có sẵn dạng tệp, mỗi việc một dòng, các cột cách nhau bằng dấu tab. Lưu thành <code>~/tra.tsv</code> rồi thêm hàm này:</p>
+<p>Bảng ở trên có sẵn dạng tệp, mỗi việc một dòng, các cột cách nhau bằng dấu tab. <a href="/tai-lieu/linux/tra.vi.tsv" download="tra.tsv">Tải tệp <code>tra.tsv</code></a>, chuyển vào thư mục nhà thành <code>~/tra.tsv</code> rồi thêm hàm này:</p>
 <pre><code class="language-bash"><span class="tok-comment"># Đặt vào ~/.zshrc hoặc ~/.bashrc</span>
 tra() {
   local cot=5; [ "$(uname -s)" = Darwin ] &amp;&amp; cot=4      # cột 3 Windows, 4 macOS, 5 Linux
   grep -iF -- "$1" ~/tra.tsv | awk -F'&#92;t' -v c="$cot" '{ printf "%s&#92;n    %s&#92;n", $2, $c } END { if (!NR) print "không thấy" }'
 }</code></pre>
-<p><code>-F</code> tìm đúng từng chữ bạn gõ, nên có <code>[</code> hay <code>.</code> cũng không bị hiểu thành mẫu tìm. Hàm tìm cả trong lệnh: gõ <code>tra lsof</code> cũng ra.</p>
+<p><code>-F</code> tìm đúng từng chữ bạn gõ, nên có <code>[</code> hay <code>.</code> cũng không bị hiểu thành mẫu tìm. Hàm tìm cả trong lệnh: gõ <code>tra lsof</code> cũng ra. Nếu chữ hoa có dấu không ra gì, như <code>tra 'CỔNG'</code>, hãy gõ <code>locale charmap</code>: phải thấy <code>UTF-8</code>. macOS không có <code>vi_VN.UTF-8</code>, nên trên Mac dùng <code>LANG=en_US.UTF-8</code>.</p>
 <p>Trên Mac:</p>
 <pre><code class="language-bash">tra ram
 tra 'cổng 3000'</code></pre>
@@ -358,11 +359,12 @@ Ai giữ RAM
     ps -eo rss,comm --sort=-rss | head
 Ai giữ cổng 3000
     ss -ltnp</div>
-<p>Bản PowerShell, <strong>chưa chạy</strong> lúc soạn bài:</p>
+<p>Bản PowerShell, đã chạy trên 5.1 và 7:</p>
 <pre><code class="language-powershell"><span class="tok-comment"># Đặt vào $PROFILE</span>
 function tra([string]$Tu) {
+  $Mau = '*' + [WildcardPattern]::Escape($Tu) + '*'      # dấu [ ] và * bạn gõ chỉ là chữ thường
   Import-Csv "$HOME&#92;tra.tsv" -Delimiter "&#96;t" -Header nhom, viec, win, mac, linux -Encoding UTF8 |
-    Where-Object { "$($_.nhom) $($_.viec) $($_.win)" -like "*$Tu*" } | Format-List viec, win
+    Where-Object { "$($_.nhom) $($_.viec) $($_.win)" -like $Mau } | Format-List viec, win
 }</code></pre>
 <p>Gặp lệnh mới hay, thêm một dòng vào <code>tra.tsv</code>. Sau vài tháng nó thành bảng của riêng bạn, và đó mới là bảng tốt nhất.</p>
 <h3>Khi bảng tra không có</h3>
@@ -392,7 +394,7 @@ echo "da xem $(wc -l &lt; ten-lenh.txt | tr -d ' ') lenh"</code></pre>
 <div class="out">khong co: wl-copy
 khong co: apt
 da xem 36 lenh</div>
-<p>Hai chỗ thiếu đều có lý do: <code>apt</code> là của Ubuntu, còn <code>wl-copy</code> nằm trong gói <code>wl-clipboard</code>, phải cài thêm. Phép kiểm này chỉ nói lệnh <strong>có tồn tại</strong>, chưa nói cờ đi kèm đã đúng. Cột Windows chưa kiểm lại bằng cách này trong lúc soạn; phần lớn đã chạy thật ở các bài 21.1–21.8.</p>
+<p>Hai chỗ thiếu đều có lý do: <code>apt</code> là của Ubuntu, còn <code>wl-copy</code> nằm trong gói <code>wl-clipboard</code>, phải cài thêm. Phép kiểm này chỉ nói lệnh <strong>có tồn tại</strong>, chưa nói cờ đi kèm đã đúng. Cột Windows kiểm bằng <code>Get-Command</code> trên một máy Windows 11: 49 lệnh trong 42 dòng, không thiếu lệnh nào, và tên các cờ của lệnh PowerShell cũng có thật.</p>
 <h3>Nâng cao</h3>
 <div class="lz-map">
   <div class="lz-node"><span class="lz-badge">📎</span><div class="lz-nbody"><div class="lz-ntitle">Bảng cho cả nhóm</div><div class="lz-nsub">Để <code>tra.tsv</code> trong kho mã chung. Ai sửa được một dòng sai thì gửi thay đổi, như sửa mã.</div></div></div>

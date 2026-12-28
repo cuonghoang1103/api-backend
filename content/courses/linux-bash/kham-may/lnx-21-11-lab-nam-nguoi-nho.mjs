@@ -19,7 +19,7 @@ export default {
 </ul>
 </div>
 <div class="callout ok">
-<p><strong>You need:</strong> macOS, Linux, or Windows with Git Bash. The <code>khammay</code> file from <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-9-khammay">Lesson 21.9</a>. No network, no administrator rights, nobody's computer is touched: the five machines are fake files and every number is invented. Run for real on macOS; not tried on Git Bash.</p>
+<p><strong>You need:</strong> macOS, Linux, or Windows with Git Bash. The <code>khammay</code> file from <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-9-khammay">Lesson 21.9</a>. No network, no administrator rights, nobody's computer is touched: the five machines are fake files and every number is invented. Run for real on macOS and in Git Bash on Windows.</p>
 </div>
 <p>This practice room has <strong>no written solution</strong>. There are three levels of hints, and a marking script that only says right or not yet.</p>
 <h3>🧪 Practice (15–20 min)</h3>
@@ -214,7 +214,7 @@ diem: 0/5</div>
 </ul>
 </div>
 <div class="callout ok">
-<p><strong>Bạn cần:</strong> macOS, Linux, hoặc Windows có Git Bash. Tệp <code>khammay</code> ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-9-khammay">Bài 21.9</a>. Không cần mạng, không cần quyền quản trị, không đụng tới máy của ai: năm cái máy này là hồ sơ giả, mọi số liệu đều bịa. Đã chạy thật trên macOS; Git Bash chưa thử.</p>
+<p><strong>Bạn cần:</strong> macOS, Linux, hoặc Windows có Git Bash. Tệp <code>khammay</code> ở <a href="/courses/linux-bash/learn?lessonSlug=lnx-21-9-khammay">Bài 21.9</a>. Không cần mạng, không cần quyền quản trị, không đụng tới máy của ai: năm cái máy này là hồ sơ giả, mọi số liệu đều bịa. Đã chạy thật trên macOS và trong Git Bash trên Windows.</p>
 </div>
 <p>Phòng tập này <strong>không có lời giải viết sẵn</strong>. Có gợi ý ba bậc, và một script chấm chỉ nói đúng hay chưa.</p>
 <h3>🧪 Thực hành (15–20 phút)</h3>

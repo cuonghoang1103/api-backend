@@ -177,7 +177,7 @@ ma 2</div>
 ma 2</div>
 <p>Reading it: <code>o-dia</code> is the disk ("con 10 GB" means 10 GB left), <code>bat-may</code> is uptime in days, <code>mang</code> is the network with its packet loss, <code>dns</code> says whether names resolve; <code>ma</code> is the exit code. Both machines are nearly out of disk space, and the tool says so before anyone complains. Exit code 2 tells a script the same without reading words.</p>
 <h3>The PowerShell version for Windows</h3>
-<p>Git Bash can run the bash version, but your relatives do not have Git Bash. Every Windows machine has PowerShell.</p>
+<p>The bash version cannot examine Windows, not even inside Git Bash: it prints <code>chua ho tro he nay</code> ("this system is not supported yet") and exits with code 64. So Windows gets its own version in PowerShell, which every Windows machine has.</p>
 <pre><code class="language-powershell"><span class="tok-comment"># khammay.ps1: a quick, read-only check-up for Windows. Works on PowerShell 5.1 and 7</span>
 param([switch]$Json, [switch]$RiengTu, [string]$Gia)
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
@@ -572,7 +572,7 @@ ma 2</div>
 ma 2</div>
 <p>Cả hai máy đều sắp đầy ổ, và công cụ nói ra trước khi có ai kêu. Mã thoát 2 cho script biết điều đó mà không cần đọc chữ.</p>
 <h3>Bản PowerShell cho Windows</h3>
-<p>Git Bash chạy được bản bash, nhưng máy của họ hàng không có Git Bash. PowerShell thì máy Windows nào cũng có.</p>
+<p>Bản bash không khám được Windows, kể cả trong Git Bash: nó báo <code>chua ho tro he nay</code> và thoát với mã 64. Vì vậy Windows có bản riêng, viết bằng PowerShell, thứ máy Windows nào cũng có.</p>
 <pre><code class="language-powershell"><span class="tok-comment"># khammay.ps1: khám nhanh một máy Windows, chỉ đọc. Chạy được trên PowerShell 5.1 và 7</span>
 param([switch]$Json, [switch]$RiengTu, [string]$Gia)
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'

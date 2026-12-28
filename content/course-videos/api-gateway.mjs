@@ -1,0 +1,47 @@
+/**
+ * Video track for the "api-gateway" course (27/12/2026).
+ * Bài giảng tiếng Việt do kênh tự làm (vi: …) — gan-web.mts (video-bai-giang/xuat) tự điền theo thong-tin.json.
+ *   node scripts/course-video-seed.mjs --file ./content/course-videos/api-gateway.mjs --apply
+ */
+export default {
+  courseSlug: 'api-gateway',
+  defaultVideoTrack: 'VI',
+  lessons: {
+    'api-gateway-0-9-bat-dau-khi-nao-can': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/00-vi-sao-can-api-gateway/00-02-bat-dau-khi-nao-can-9c3dfca9.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-0-1-so-sanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/00-nhap-mon-api-gateway/00-01-so-sanh-4af7adcf.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-0-2-cai-dat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/00-nhap-mon-api-gateway/00-02-cai-dat-kong-docker-compose-070ee3c5.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-1-1-service-route': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/01-dinh-tuyen-co-ban/01-01-service-va-route-74c81e13.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-1-2-upstream-lb': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/01-dinh-tuyen-co-ban/01-02-upstream-va-can-bang-tai-8c079528.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-1-3-khai-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/01-dinh-tuyen-co-ban/01-03-khai-bao-va-gitops-4c186c3e.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-7-1-kong-vs-nginx': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/07-chon-cong-nghe-api-gateway/07-01-kong-so-voi-nginx-thuan-fb0a9b4d.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-9-1-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/09-phong-van-va-du-an-cuoi-khoa/09-01-phong-van-c679003b.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/00-vi-sao-can-api-gateway/00-01-bat-dau-tai-day-8810e399.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-7-2-cloud': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/07-chon-gateway-thuc-te/07-02-gateway-co-san-tren-cloud-07e2a9ef.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-7-3-spring-node': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/07-gateway-trong-stack/07-03-spring-node-9dd33386.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-8-3-bao-mat-admin': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/08-van-hanh-va-bao-mat/08-03-bao-mat-admin-a07f7b7d.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-5-3-tracing': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/05-quan-sat-va-lan-vet/05-03-tracing-f0070177.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-5-1-log': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/05-quan-sat-va-log/05-01-log-truy-cap-va-log-tap-trung-8b9b4396.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-5-2-metrics': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/05-quan-sat-va-log/05-02-do-dac-prometheus-grafana-1f0c7a3b.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-6-3-circuit-breaker': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/06-phat-hanh-an-toan-qua-gateway/06-03-retry-circuit-breaker-va-xuong-cap-nhe-nhang-91282d79.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-7-4-bang-chon': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/07-chon-api-gateway/07-04-bang-chon-ccb6c8ec.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-8-1-diem-chet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/08-van-hanh-do-tin-cay/08-01-diem-chet-aa8388ef.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-8-2-tan-cong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/08-van-hanh-va-bao-mat/08-02-tan-cong-8a0d83f9.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-2-1-key-auth': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/02-xac-thuc-va-phan-quyen/02-01-api-key-va-consumer-f7927ef6.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-2-3-oauth2-oidc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/02-xac-thuc-va-phan-quyen/02-03-oauth2-va-openid-connect-4e854682.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-3-2-redis-cum': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/03-gioi-han-luot-goi/03-02-redis-cum-fb0f3d40.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-4-2-cache': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/04-bien-doi-cache-va-toi-uu/04-02-cache-de62d2d3.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-6-1-versioning': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/06-nang-cap-va-ben-bi/06-01-versioning-4c99dee5.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-2-2-jwt': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/02-xac-thuc-va-phan-quyen/02-02-kiem-jwt-o-gateway-f2a5c44c.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-2-4-acl-mtls': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/02-xac-thuc-va-phan-quyen/02-04-acl-gioi-han-ip-va-mtls-xuong-service-bdb30445.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-3-4-kich-thuoc-bot': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/03-bao-ve-va-gioi-han/03-04-kich-thuoc-bot-11970596.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-3-1-thuat-toan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/03-gioi-han-luot-goi/03-01-thuat-toan-gioi-han-luot-goi-b26b211f.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-3-3-quota-goi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/03-gioi-han-luot-goi/03-03-quota-goi-f5d653ed.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-4-1-bien-doi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/04-bien-doi-cache-va-toi-uu/04-01-bien-doi-691cf18f.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-4-4-bff-gop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/04-bien-doi-va-gop-request/04-04-bff-gop-26dc5526.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-4-3-cors-nen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/04-chinh-sach-bien/04-03-cors-nen-va-timeout-d2c915e0.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-6-2-canary': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/06-phat-hanh-an-toan-qua-gateway/06-02-phat-hanh-canary-va-blue-green-80fc9a9b.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-9-2-capstone': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/09-phong-van-va-du-an-cuoi-khoa/09-02-capstone-8ae51834.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-9-3-quiz': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/09-phong-van-va-du-an-cuoi-khoa/09-03-quiz-2afd32bc.mp4' }, defaultVideoTrack: 'VI'},
+    'api-gateway-5-4-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/api-gateway/05-quan-sat-va-lan-vet/05-04-canh-bao-cada0078.mp4' }, defaultVideoTrack: 'VI' },
+  },
+};

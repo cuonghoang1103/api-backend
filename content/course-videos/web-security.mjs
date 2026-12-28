@@ -1,0 +1,47 @@
+/**
+ * Video track for the "web-security" course (28/12/2026).
+ * Bài giảng tiếng Việt do kênh tự làm (vi: …) — gan-web.mts (video-bai-giang/xuat) tự điền theo thong-tin.json.
+ *   node scripts/course-video-seed.mjs --file ./content/course-videos/web-security.mjs --apply
+ */
+export default {
+  courseSlug: 'web-security',
+  defaultVideoTrack: 'VI',
+  lessons: {
+    'sec-10-1-checklist': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/10-ra-soat-bao-mat/10-01-checklist-bao-mat-35202c17.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-0-3-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-nen-tang-bao-mat/00-05-lab-0-moc-du-an-0-8cee40cd.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-0-1-phong-thi-nghiem': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-nen-tang-va-phong-thi-nghiem/00-03-phong-thi-nghiem-1107c940.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-10-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/10-ra-soat-bao-mat-truoc-phat-hanh/10-05-lab-ra-soat-bao-mat-moc-du-an-10-a2ea9909.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-0-9-bat-dau-khi-khong-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/00-tu-duy-va-moi-truong-an-toan/00-02-bat-dau-khi-khong-co-1e040024.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-2-1-cac-loai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/02-xss/02-01-ba-loai-xss-66fdf92a.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-11-4-bao-cao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/11-du-an-cuoi-khoa/11-04-viet-bao-cao-bao-mat-48bd3e9b.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-1-2-nosql': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/01-injection/01-02-nosql-orm-injection-90e50ff1.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-1-3-lenh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/01-injection/01-03-lenh-he-thong-va-thu-muc-b9c36be3.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-2-2-react': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/02-xss/02-02-xss-react-nextjs-fae5a309.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/01-injection/01-05-lab-va-moc-du-an-1-56559e12.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/02-xss-va-csp/02-05-lab-xss-strict-csp-moc-du-an-2-dc4bc422.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-3-2-vai-tro': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/03-phan-quyen-hong/03-02-vai-tro-va-quyen-han-4dafd559.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-3-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/03-phan-quyen-hong/03-05-lab-phan-quyen-hong-bd55bcc5.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-4-2-phien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/04-xac-thuc-va-phien/04-02-phien-va-cookie-61844f69.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-4-3-jwt': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/04-xac-thuc-va-phien-dang-nhap/04-03-nhung-cai-bay-cua-jwt-d2f41e68.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-1-1-sql': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/01-injection/01-01-sql-injection-e81c53dc.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-4-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/04-xac-thuc-phien/04-05-lab-995f1961.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-4-4-brute-force': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/04-xac-thuc-va-phien-dang-nhap/04-04-do-mat-khau-nhoi-thong-tin-va-mfa-df14fff0.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-5-1-csrf': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/05-csrf-cors-clickjacking/05-01-csrf-11532022.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-2-3-sanitize': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/02-xss/02-03-sanitize-238bb8cf.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-11-3-test': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/11-du-an-cuoi-khoa/11-03-test-hoi-quy-a0dcb44c.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-11-2-va': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/11-du-an-cuoi-khoa/11-02-va-cho-dung-4022efba.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-11-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/11-tong-duyet-capstone/11-05-lab-tong-duyet-216f0fb4.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-3-1-idor': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/03-phan-quyen-hong/03-01-idor-bola-4b2563b6.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-4-1-mat-khau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/04-xac-thuc-va-phien/04-01-luu-mat-khau-38323e36.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-5-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/05-phong-thu-tang-trinh-duyet/05-05-lab-csrf-cors-clickjacking-header-moc-5-6879ee9d.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-10-3-ra-soat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/10-ra-soat-bao-mat/10-03-ra-soat-06840296.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-10-4-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/10-ra-soat-bao-mat/10-04-phong-van-22d591d5.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-3-3-mass-assignment': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/03-phan-quyen-hong/03-03-gan-hang-loat-ef81e278.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-3-4-test-quyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/03-phan-quyen-hong/03-04-test-quyen-2c93847e.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-6-3-xml-deser': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/06-ssrf-tai-tep-va-phan-tich-nguy-hiem/06-03-phan-tich-nguy-hiem-xml-yaml-deserialize-964233d5.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-7-1-env': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/07-bi-mat-va-cau-hinh/07-01-bi-mat-song-o-dau-8ca2eccb.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-10-2-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/10-ra-soat-bao-mat/10-02-cong-cu-quet-ec3ef2d9.mp4' }, defaultVideoTrack: 'VI'},
+    'sec-5-2-cors': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/05-csrf-cors-clickjacking/05-02-cau-hinh-cors-sai-de3c0744.mp4' }, defaultVideoTrack: 'VI' },
+    'sec-11-1-tim-lo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-security/11-du-an-cuoi-khoa-pha-roi-va/11-01-tim-muoi-lo-hong-af088b9c.mp4' }, defaultVideoTrack: 'VI' },
+  },
+};

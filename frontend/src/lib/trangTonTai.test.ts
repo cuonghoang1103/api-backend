@@ -137,3 +137,13 @@ test('/api/ton-tai: component AI có thật ⇒ 200, bịa ⇒ 404, hỏi sai �
   assert.ok(n > 1000, `${n} component`);
   assert.equal(hoi('loai=ai-templates&ma=agents&nhom=x&ten=y'), 404); assert.equal(hoi('loai=ai-templates&ma=x&nhom=x&ten=y'), 404); assert.equal(hoi('loai=sach&ma=..%2Fx'), 404); assert.equal(hoi('loai=la'), 400);
 });
+
+test('địa chỉ bài viết có DẤU CHẤM cũng phải được hỏi (28/12/2026: /blog/x.php từng trả 200)', () => {
+  // Mẫu `[^/.]+` bỏ qua mọi địa chỉ có dấu chấm ⇒ middleware không chạy ⇒ trang mỏng trả 200.
+  for (const muc of ['blog', 'tech-trends']) for (const ma of ['abc.php', '.cau-hinh', 'a.b.c', 'bai-that-1.5']) {
+    assert.ok(khop(`/${muc}/${ma}`), `/${muc}/${ma} phải vào middleware`);
+    assert.ok(cauHoiCho(`/${muc}/${ma}`), `/${muc}/${ma} phải có câu hỏi`);
+  }
+  assert.equal(cauHoiCho('/tech-trends/rss.xml'), null, 'nguồn tin RSS là trang thật');
+  assert.equal(cauHoiCho('/blog/opengraph-image-1a2b'), null);
+});

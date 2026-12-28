@@ -463,11 +463,6 @@ module.exports = withSentryConfig(nextConfig, {
   // about source map upload / organization slug — those are
   // expected when SENTRY_AUTH_TOKEN is not set, and not errors.
   silent: true,
-  // Hide source maps from the public build. The Sentry project
-  // gets the source maps uploaded separately for stack-trace
-  // symbolication, but end users shouldn't be able to download
-  // them and read our source.
-  hideSourceMaps: true,
   // Tree-shake unused Sentry SDK code out of the bundle. This
   // is webpack-only — Turbopack doesn't support these options.
   webpack: {
@@ -503,4 +498,8 @@ module.exports = withSentryConfig(nextConfig, {
   // Avoids the "No Sentry organization slug" warning during
   // local builds. CI/prod sets SENTRY_AUTH_TOKEN to enable.
   dryRun: !process.env.SENTRY_AUTH_TOKEN,
+}, {
+  // Bản đồ mã nguồn không ra ngoài. @sentry/nextjs 7 chỉ đọc cờ này ở tham số THỨ BA; đặt ở tham số thứ hai là bị bỏ qua mà
+  // không báo gì (28/12/2026). Cờ chỉ bỏ dòng trỏ tới .map, tệp vẫn được sinh ⇒ Dockerfile xoá tệp, nginx chặn thêm một lớp.
+  hideSourceMaps: true,
 });

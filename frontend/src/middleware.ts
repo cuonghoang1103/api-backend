@@ -248,6 +248,8 @@ export const config = {
    { source: '/code-lab/:mon([^/.]+)/:bai([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    // Trang chi tiết công khai (lib/trangTonTai.ts). Next đọc matcher lúc dựng nên phải viết chữ thẳng, không sinh từ bảng được.
    { source: '/:muc(blog|tech-trends|projects|games|voice|exp-hub|kham-pha|maker-lab|roadmap|repos|forum|tu-dien-lenh|exam|books|language)/:ma([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
+   // Địa chỉ bài viết có dấu chấm (`/blog/x.php`): mẫu `[^/.]+` ở trên bỏ qua ⇒ từng trả 200. Chỉ hai mục này vì public/ có tệp thật dưới games/, books/.
+   { source: '/:muc(blog|tech-trends)/:ma((?!rss\\.xml)[^/]*\\.[^/]*)', missing: [{ type: 'header', key: 'rsc' }] },
    { source: '/:muc(repos/tag|code-lab/su-co|tu-dien-lenh/nhom|academy/courses)/:ma([^/.]+)', missing: [{ type: 'header', key: 'rsc' }] },
    { source: '/language/:tieng([^/.]+)/:phan([^/.]+)/:ma([^/.]+)*', missing: [{ type: 'header', key: 'rsc' }] },
    { source: '/courses/:slug([^/.]+)/:trang(learn|gop-y)', missing: [{ type: 'header', key: 'rsc' }] },

@@ -141,6 +141,9 @@ RUN node scripts/stamp-sw.mjs
 # Lỗi kiểu vẫn làm hỏng cả lượt dựng ảnh. tsconfig.anh.json bỏ tệp test (chúng cần content/, scripts/ ngoài gói này), như Next vẫn làm.
 RUN NEXT_KIEU_RIENG=1 npm run build && NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit -p tsconfig.anh.json
 
+# Bản đồ mã nguồn của phần chạy trên trình duyệt: không đưa vào ảnh chạy, kẻo ai cũng tải được mã gốc (28/12/2026).
+RUN find .next/static -type f -name '*.map' -delete
+
 # ─── Stage 3: Runner (production container) ───────────────────
 # NOTE: Use node:22-slim (Debian-based) instead of node:22-alpine because
 # Next.js SWC requires glibc (ld-linux-x86-64.so.2) which Alpine/musl lacks.

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 28/12/2026 — Web — bản đồ mã nguồn tải được từ ngoài, địa chỉ bài viết giả có dấu chấm trả 200 (LOMAP2812)
+- **Triệu chứng:** tệp `.js.map` của phần chạy trên trình duyệt trả 200 dù cấu hình ghi "ẩn". Vài địa chỉ bịa dưới `/blog/` và `/tech-trends/` có dấu chấm cũng trả 200 thay vì 404.
+- **Nguyên nhân:** `hideSourceMaps` đặt ở tham số thứ hai của `withSentryConfig`, còn @sentry/nextjs 7 đọc ở tham số thứ ba nên bỏ qua. Mẫu `[^/.]+` trong `matcher` của middleware không khớp địa chỉ có dấu chấm, nên bước kiểm "có thật không" không chạy.
+- **Cách sửa (commit cùng mục này):** chuyển cờ đúng chỗ, Dockerfile xoá `.map` khỏi ảnh chạy, nginx trả 404 cho `.map` và cho các đuôi web không dùng; thêm một dòng matcher cho hai mục bài viết.
+- **Ảnh hưởng:** kho mã vốn công khai nên không lộ thêm bí mật; người đọc không bị gì. Máy dò lỗ hổng làm web tốn công trả lời.
+- **Bài học:** cờ bảo mật phải kiểm bằng kết quả thật (gọi thử địa chỉ), đừng tin dòng cấu hình. Cờ đặt sai chỗ thường không báo lỗi.
+
 ### 28/12/2026 — Web khoá học — khoá API Gateway thiếu nhãn "đang soạn" (NHANAPIGW2812)
 - **Triệu chứng:** ghép xong ba chương đầu thì khoá hiện như đã soạn đủ, trong khi chương 3 tới 9 mới có đề cương. Bộ kiểm trước khi đẩy mã báo đỏ.
 - **Nguyên nhân:** nhãn tự tắt khi quá 20% bài đã soạn. Khoá vượt mốc này mà chưa có tên trong `_dang-soan.json`; lúc ghép chỉ chạy kiểm của từng bài, không chạy `khoaDaSoan.khai.test.ts`.

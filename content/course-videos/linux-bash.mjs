@@ -160,5 +160,7 @@ export default {
     'lnx-20-2-ban-do-windows': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-02-ban-do-windows-362dbb93.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-20-3-powershell-hang-ngay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-03-powershell-hang-ngay-2fd3cdcc.mp4' }, defaultVideoTrack: 'VI' },
     'lnx-20-4-script-powershell': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-04-script-powershell-0c6214f9.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-20-5-cmd-git-bash': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-05-cmd-git-bash-b16e4c89.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-20-6-du-an-tren-windows': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/20-lam-chu-windows-bang-dong-lenh/20-06-du-an-tren-windows-878e12fe.mp4' }, defaultVideoTrack: 'VI' },
   },
 };
